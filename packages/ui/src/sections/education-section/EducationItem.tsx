@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@shared/config";
 
-import { RevealCard } from "../../cards";
+import { Card } from "../../cards";
 import { TimelineBody, TimelineHeader, TimelineIcon, TimelineItem } from "../../display";
 import { Typography } from "../../display/typography";
 import { educationItemStyles } from "./styles";
@@ -19,19 +19,21 @@ export function EducationItem({ education, language = "en" }: EducationItemOptio
         </Typography>
       </TimelineHeader>
       <TimelineBody className={educationItemStyles.element2}>
-        <RevealCard
-          brief={education.description}
+        <Card
           className={educationItemStyles.element3}
-          heading={
-            <>
-              <h3>{education.institution}</h3>
-              <p className={educationItemStyles.element4}>
-                {education.degree} {text.inField} {education.fieldOfStudy}
-              </p>
-            </>
-          }
-          language={language}
-          title={education.institution}
+          reveal={{
+            brief: education.description,
+            heading: (
+              <>
+                <h3>{education.institution}</h3>
+                <p className={educationItemStyles.element4}>
+                  {education.degree} {text.inField} {education.fieldOfStudy}
+                </p>
+              </>
+            ),
+            language,
+            title: education.institution,
+          }}
         >
           <p className={educationItemStyles.element5}>{education.description}</p>
           {education.institutionLink && (
@@ -44,7 +46,7 @@ export function EducationItem({ education, language = "en" }: EducationItemOptio
               {text.visitInstitution}
             </Link>
           )}
-        </RevealCard>
+        </Card>
       </TimelineBody>
     </TimelineItem>
   );

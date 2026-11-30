@@ -30,50 +30,41 @@ export function SectionItemCard({
   switch (type) {
     case "reveal":
       return (
-        <Card heading={<h3>{item.title}</h3>} title={item.title} type="reveal">
-          {item.content}
-        </Card>
+        <Card reveal={{ heading: <h3>{item.title}</h3>, title: item.title }}>{item.content}</Card>
       );
-
     case "content":
-      return (
-        <Card title={item.title} type="content">
-          {item.content}
-        </Card>
-      );
-
+      return <Card contentOptions={{ title: item.title }}>{item.content}</Card>;
     case "variants":
-      return <Card type="variants">{content}</Card>;
-
+      return <Card variant="default">{content}</Card>;
     case "appearance":
       return (
-        <Card surface={surface} type="appearance">
+        <Card appearance="default" surface={surface}>
           {content}
         </Card>
       );
-
     case "hover":
       return (
         <Card
-          trigger={
-            <Button type="button" variant="outline">
-              {item.title}
-            </Button>
-          }
-          type="hover"
+          hoverCard={{
+            trigger: (
+              <Button type="button" variant="outline">
+                {item.title}
+              </Button>
+            ),
+          }}
         >
           {item.content}
         </Card>
       );
-
     default:
       return (
         <Card
+          animated={type === "animated"}
           className={accordion ? "section-disclosure-card" : "section-item-card"}
           interaction={accordion ? "static" : "lift"}
           layout="plain"
           surface={surface}
-          type={type}
+          withTilt={type === "tilt"}
         >
           {content}
         </Card>

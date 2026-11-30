@@ -109,7 +109,35 @@ export const Education: Story = {
   render: () => <EducationsSection educations={[education]} />,
 };
 export const Experience: Story = {
-  render: () => <ExperienceSection experiences={[experience]} />,
+  render: () => (
+    <ExperienceSection
+      experiences={[
+        experience,
+        {
+          ...experience,
+          achievements: ["Set the type for a quarterly field report."],
+          company: { ...company, id: "north-press", name: "North Press" },
+          companyId: "north-press",
+          finishedAt: "2023-05-01",
+          id: "north-press-role",
+          projects: [],
+          role: "Editorial designer",
+          startedAt: "2021-02-01",
+        },
+        {
+          ...experience,
+          achievements: ["Kept the reading room open through a renovation."],
+          company: { ...company, id: "harbor-library", name: "Harbor Library" },
+          companyId: "harbor-library",
+          finishedAt: "2021-01-01",
+          id: "harbor-library-role",
+          projects: [],
+          role: "Studio assistant",
+          startedAt: "2019-04-01",
+        },
+      ]}
+    />
+  ),
 };
 export const Projects: Story = {
   render: () => <ProjectsSection projects={[project]} />,

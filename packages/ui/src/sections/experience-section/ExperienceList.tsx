@@ -1,19 +1,69 @@
-import type React from "react";
+"use client";
 
-import { Timeline } from "../../display";
+import "./experience-folders.css";
+
+import type { CSSProperties } from "react";
+import { useMemo, useState } from "react";
+
+import type { ExperienceWithCompanyProjectAndSkills } from "@shared/lib/types";
+
 import { ExperienceItem } from "./ExperienceItem";
-import { experienceListStyles } from "./styles";
 import type { ExperienceListProps } from "./types";
 
-export const ExperienceList: React.FC<ExperienceListProps> = ({
+/** A current role comes first; otherwise, show the latest role by start date. */
+function compareExperienceDates(
+  a: ExperienceWithCompanyProjectAndSkills,
+  b: ExperienceWithCompanyProjectAndSkills,
+) {
+  const aCurrent = !a.finishedAt;
+  const bCurrent = !b.finishedAt;
+  if (aCurrent !== bCurrent) return aCurrent ? -1 : 1;
+
+  const byStartDate = Date.parse(b.startedAt) - Date.parse(a.startedAt);
+  if (!Number.isNaN(byStartDate) && byStartDate !== 0) return byStartDate;
+
+  return Date.parse(b.finishedAt || b.startedAt) - Date.parse(a.finishedAt || a.startedAt);
+}
+
+export function ExperienceList({
   experiences = [],
+  direction = "vertical",
   language = "en",
-}) => {
-  return (
-    <Timeline className={experienceListStyles.element1}>
-      {experiences.map((experience) => (
-        <ExperienceItem experience={experience} key={experience.id} language={language} />
-      ))}
-    </Timeline>
+}: ExperienceListProps) {
+  const orderedExperiences = useMemo(
+    () => [...experiences].sort(compareExperienceDates),
+    [experiences],
   );
-};
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const activeId = orderedExperiences.some(({ id }) => id === selectedId)
+    ? selectedId
+    : orderedExperiences[0]?.id;
+
+  if (orderedExperiences.length === 0) return null;
+
+  // Tab positions never change when another folder becomes active. Moving tabs
+  // beneath the pointer caused repeated hover selections and a blank/flickering
+  // sheet during the animation. Older tabs sit above the newest tab, whose
+  // content is initially visible; selection changes only the front layer.
+  return (
+    <ol
+      aria-label="Experience folders"
+      className="experience-folders"
+      data-direction={direction}
+      style={{ "--folder-count": orderedExperiences.length } as CSSProperties}
+    >
+      {orderedExperiences.map((experience, index) => (
+        <ExperienceItem
+          active={experience.id === activeId}
+          direction={direction}
+          experience={experience}
+          index={orderedExperiences.length - index - 1}
+          key={experience.id}
+          language={language}
+          onActivate={() => setSelectedId(experience.id)}
+          total={orderedExperiences.length}
+        />
+      ))}
+    </ol>
+  );
+}

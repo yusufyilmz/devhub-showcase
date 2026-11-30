@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { RevealCard } from "../../cards";
+import { Card } from "../../cards";
 import { WorkMedia } from "../../display";
 import { SkillItem } from "../skills-section/SkillItem";
 import { projectItemStyles } from "./styles";
@@ -11,19 +11,21 @@ import type { ProjectItemOptions } from "./types";
 export function ProjectItem({ project, language = "en" }: ProjectItemOptions) {
   const text = getPortfolioCopy(language);
   return (
-    <RevealCard
-      brief={project.description}
+    <Card
       className={projectItemStyles.element1}
-      heading={
-        <>
-          {project.imageUrl && <WorkMedia imageUrl={project.imageUrl} title={project.title} />}
-          <h3>{project.title}</h3>
-          {project.role && <p className={projectItemStyles.element2}>{project.role}</p>}
-        </>
-      }
-      id={project.id}
-      language={language}
-      title={project.title}
+      reveal={{
+        brief: project.description,
+        heading: (
+          <>
+            {project.imageUrl && <WorkMedia imageUrl={project.imageUrl} title={project.title} />}
+            <h3>{project.title}</h3>
+            {project.role && <p className={projectItemStyles.element2}>{project.role}</p>}
+          </>
+        ),
+        id: project.id,
+        language,
+        title: project.title,
+      }}
     >
       <p className={projectItemStyles.element3}>{project.description}</p>
       <div className={projectItemStyles.element4}>
@@ -61,6 +63,6 @@ export function ProjectItem({ project, language = "en" }: ProjectItemOptions) {
           </Link>
         </p>
       )}
-    </RevealCard>
+    </Card>
   );
 }
