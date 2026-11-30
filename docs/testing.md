@@ -43,7 +43,7 @@ database policies or real iPhone/Safari behavior.
 
 [CI / CD](../.github/workflows/ci.yml) runs these independent jobs on pull requests and main:
 
-- **Code quality:** `pnpm check`, architecture, cycles and dependency audit.
+- **Code quality:** `pnpm check`, architecture, cycles and dependency audit. This job reports its own result independently of the deployment gate.
 - **Unit tests:** Vitest `unit` project only, without database setup.
 - **PGlite database tests:** Vitest `pglite` project with isolated in-process
   fixtures. No Supabase Docker setup is needed; these are not hosted Supabase/RLS
@@ -54,8 +54,8 @@ database policies or real iPhone/Safari behavior.
   Chromium, non-blocking per the existing browser-test policy. Studio builds
   before Playwright; Fitness's Playwright web server builds its app.
 
-The final **Verify** check requires code quality, unit, PGlite, production build,
-and Storybook jobs to pass. Only verified, affected apps deploy from `main`.
+The **Verify** check requires unit, PGlite, production build, and Storybook jobs
+to pass. Only verified, affected apps deploy from `main`.
 The [standalone browser workflow](../.github/workflows/e2e.yml) is manual-only,
 avoiding duplicate browser runs on main. The
 [PR quality workflow](../.github/workflows/quality-pr.yml) runs the extra checks

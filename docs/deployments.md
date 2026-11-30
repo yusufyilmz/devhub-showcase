@@ -35,8 +35,9 @@ Every main push retains its selection instead of being cancelled by an unrelated
 push. Per-app queued runs can be replaced by a newer queued run of the same app,
 whose source includes those changes.
 
-The Verify job aggregates independent code-quality, unit, PGlite, full monorepo
-build and Storybook build gates. Studio and Fitness browser journeys run as
+The Verify job requires the unit tests, PGlite tests, full monorepo build and
+Storybook build. Code Quality reports separately in CI and may fail while an
+affected app deploys. Studio and Fitness browser journeys run as
 parallel, non-blocking jobs using synthetic fixtures. A manual browser workflow
 remains available without duplicating every main push.
 

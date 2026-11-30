@@ -189,6 +189,16 @@ describe("free-only workflow policy", () => {
       }
     },
   );
+  it("keeps code quality visible without requiring it for deployment", () => {
+    const ci = workflowJobs.filter(([file]) => file === "ci.yml");
+    expect(ci.some(([, name]) => name === "quality")).toBe(true);
+    expect(ci.find(([, name]) => name === "verify")?.[2].needs).toEqual([
+      "unit",
+      "database",
+      "build",
+      "storybook",
+    ]);
+  });
   it("requires verification and affected-app selection before either production deployment", () => {
     const workflow = parse(readFileSync(".github/workflows/ci.yml", "utf8")) as {
       jobs: Record<string, Job>;

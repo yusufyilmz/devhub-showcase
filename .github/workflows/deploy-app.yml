@@ -19,7 +19,11 @@ permissions:
 
 jobs:
   deploy:
-    if: ${{ github.event.repository.private == false && github.repository == 'yusufyilmz/devhub-showcase' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    if: >-
+      ${{ github.event.repository.private == false
+      && github.repository == 'yusufyilmz/devhub-showcase'
+      && github.ref == 'refs/heads/main'
+      && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 25
@@ -38,7 +42,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "24"
+          node-version-file: .nvmrc
           package-manager-cache: false
       - name: Skip superseded releases of this app
         id: release

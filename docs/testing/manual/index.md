@@ -27,7 +27,7 @@ For local fixture setup and commands, see [testing and verification](../../testi
 
 Fitness OS: [Reusable notifications, background reminders and PWA](notifications.md).
 
-Deployment tooling: [App routing, Fitness cutover and free Actions](deployments.md).
+Deployment tooling covers app routing, non-blocking Code Quality, and free Actions. [App deployment guide](deployments.md)
 
 ## Feature guides
 

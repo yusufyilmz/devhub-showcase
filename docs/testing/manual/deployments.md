@@ -24,6 +24,15 @@ production acceptance; do not modify real fitness records to test routing.
 | 12   | [Workflow dispatch](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml)               | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml`     | On main, select Fitness in Run workflow after cutover. Try a non-main branch separately.                                    | Main verifies then deploys only Fitness; non-main never gets production deployment steps.        | Manual-target selection and workflow gates tested locally; no production dispatch run.           |
 | 13   | [Concurrent runs](https://github.com/yusufyilmz/devhub-showcase/actions)                                  | `/yusufyilmz/devhub-showcase/actions`                      | Inspect real runs when approved changes arrive close together.                                                              | Old same-app releases skip; an unrelated app change does not discard a pending app release.      | Local real-Git stale-release tests passed; concurrent live deployment not run.                   |
 
+## Code Quality and Verify
+
+In an approved post-merge run with a Code Quality failure, open the job list and
+inspect **Verify** and the selected deployment jobs. Expect **Verify** to pass
+when Unit tests, PGlite database tests, Production monorepo build, and Build
+Storybook succeed. The affected deployment should start and Code Quality should
+still show its failure. A failure in any of the four required jobs should block
+the deployment. Hosted check **Not run**. [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml)
+
 ## Verification recorded on 2026-11-05
 
 - `pnpm check`: passed.

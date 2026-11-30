@@ -503,21 +503,20 @@ its semantics and page layout. Existing published palettes use the explicit
 `surface="portfolio"` adapter, which maps local card tokens without overwriting
 root shadcn tokens. New semantic screens use the default surface.
 
-
 ## Cross-app design contract (November 2026)
 
 This section **extends** the token and component recipes above. It does not reset their colors, typography, or established dimensions. It defines how to apply them consistently to the **MyDevStudio public site, published CV/portfolio, authenticated Studio, Fitness OS and Storybook**. [Once UI](https://docs.once-ui.com/components/overview) is a reference for layout composition, blocks and polished interactions, not a runtime dependency. Product-specific component behavior and data contracts remain with their owning apps.
 
 ### Experience hierarchy and page compositions
 
-| Surface | Composition | Primary action and visual restraint |
-| --- | --- | --- |
-| MyDevStudio marketing home | Shared header → concise introduction/hero → capabilities/feature blocks → portfolio examples → assistant composer when available → FAQ/footer | One primary CTA per region; do not claim unavailable AI or billing capabilities |
-| Published `/{username}` portfolio and CV | Sticky 78px chrome → hero/introduction → configured section blocks in user-defined order → contact/links/footer | Honor publication visibility and the selected portfolio theme, never expose owner-only controls or private data |
-| Studio owner/editor | Navigation/workspace context → page title/status → action toolbar → editor/preview in balanced panels → inline success/error feedback | Save/publish clearly distinct; preserve unsaved state, revision conflict and owner access controls |
-| Studio assistants, Job Hunter and billing | Compact workspace navigation → task/conversation/results area → persistent contextual controls; tables where data dense | Label loading, source, entitlement and irreversible actions; do not imply AI success until confirmed |
-| Fitness OS | Responsive day/week calendar or agenda → chronological task rows → drill-down details, meal/gym task flows and reminders | Touch-first completion/drag affordances; time order matters more than decorative categories; preserve task ownership and skip logic |
-| Storybook | Isolated components with theme/brand/spacing controls and meaningful state fixtures | Story states demonstrate controls, not personal credentials or production records |
+| Surface                                   | Composition                                                                                                                                   | Primary action and visual restraint                                                                                                 |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| MyDevStudio marketing home                | Shared header → concise introduction/hero → capabilities/feature blocks → portfolio examples → assistant composer when available → FAQ/footer | One primary CTA per region; do not claim unavailable AI or billing capabilities                                                     |
+| Published `/{username}` portfolio and CV  | Sticky 78px chrome → hero/introduction → configured section blocks in user-defined order → contact/links/footer                               | Honor publication visibility and the selected portfolio theme, never expose owner-only controls or private data                     |
+| Studio owner/editor                       | Navigation/workspace context → page title/status → action toolbar → editor/preview in balanced panels → inline success/error feedback         | Save/publish clearly distinct; preserve unsaved state, revision conflict and owner access controls                                  |
+| Studio assistants, Job Hunter and billing | Compact workspace navigation → task/conversation/results area → persistent contextual controls; tables where data dense                       | Label loading, source, entitlement and irreversible actions; do not imply AI success until confirmed                                |
+| Fitness OS                                | Responsive day/week calendar or agenda → chronological task rows → drill-down details, meal/gym task flows and reminders                      | Touch-first completion/drag affordances; time order matters more than decorative categories; preserve task ownership and skip logic |
+| Storybook                                 | Isolated components with theme/brand/spacing controls and meaningful state fixtures                                                           | Story states demonstrate controls, not personal credentials or production records                                                   |
 
 **Illustrative Studio screen:**
 
@@ -556,12 +555,12 @@ These are **targets for future UI changes**, not claims that every illustrated s
 
 Use existing breakpoints and available CSS variables as the source of truth. For new compositions, target:
 
-| Width | Gutters | Layout |
-| --- | --- | --- |
-| 320–639px | 16px | One-column content; horizontal tabs scroll with visible affordance; drawers for long navigation |
-| 640–1023px | 24px | Flexible two-column cards where readable; editors switch between stacked/toggleable preview |
-| 1024–1279px | 32px | Side navigation + workspace, bounded content |
-| >=1280px | 40px | Limit reading/content width to ~1200–1280px; avoid infinitely stretched text |
+| Width       | Gutters | Layout                                                                                          |
+| ----------- | ------- | ----------------------------------------------------------------------------------------------- |
+| 320–639px   | 16px    | One-column content; horizontal tabs scroll with visible affordance; drawers for long navigation |
+| 640–1023px  | 24px    | Flexible two-column cards where readable; editors switch between stacked/toggleable preview     |
+| 1024–1279px | 32px    | Side navigation + workspace, bounded content                                                    |
+| >=1280px    | 40px    | Limit reading/content width to ~1200–1280px; avoid infinitely stretched text                    |
 
 Maintain the existing **4px base scale and Compact / Comfortable / Spacious presets**; do not replace them with an incompatible 8px-only spacing model. Composition gaps should generally use multiples of 8px, with 4px for small icon/label alignment. Desktop marketing sections may use the existing 82px published-page rhythm. Prefer 44px usable touch targets for primary mobile interactions; the 24–36px compact controls documented above remain appropriate in dense desktop toolbars when their tap targets are enlarged on touch layouts. Use tabular numerals for hours, workout reps, prices and analytics.
 
@@ -582,19 +581,19 @@ Use the existing component and palette semantics from the sections above, not ne
 
 ### Theme and state matrix
 
-Test these as *independent* dimensions: foundation appearance (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [style architecture](packages/ui/src/styles/STYLES.md) before editing the token pipeline.
+Test these as _independent_ dimensions: foundation appearance (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [style architecture](packages/ui/src/styles/STYLES.md) before editing the token pipeline.
 
 Every major block must define:
 
-| State | Expected treatment |
-| --- | --- |
-| Loading | Skeleton matches final text/media geometry and reserves space |
-| Empty | Useful explanation, clear action if allowed, no fabricated sample records |
-| Error | Error message + safe retry while preserving user edits |
-| Permission denied | Explicit sign-in/access state, without private data fallback |
-| Saving/processing | Non-duplicating action, disabled only as needed, status announced |
-| Success | Confirmed result and clear next action, not an optimistic promise |
-| Offline/notification unavailable | Honest fallback and recovery instructions |
+| State                            | Expected treatment                                                        |
+| -------------------------------- | ------------------------------------------------------------------------- |
+| Loading                          | Skeleton matches final text/media geometry and reserves space             |
+| Empty                            | Useful explanation, clear action if allowed, no fabricated sample records |
+| Error                            | Error message + safe retry while preserving user edits                    |
+| Permission denied                | Explicit sign-in/access state, without private data fallback              |
+| Saving/processing                | Non-duplicating action, disabled only as needed, status announced         |
+| Success                          | Confirmed result and clear next action, not an optimistic promise         |
+| Offline/notification unavailable | Honest fallback and recovery instructions                                 |
 
 For authentication, billing, AI and saved tasks, **visual polish must not change behavior**: keep the server as authority for access, published snapshots, subscriptions, revisions, and ownership. Do not make disabled integrations look available.
 
@@ -618,4 +617,3 @@ For changes to prominent screens, capture and review **375×812 mobile, 768×102
 - Loading, empty, failure, disabled and permission states have coherent visual output.
 - Authentication, private-profile visibility, persisted preferences, billing and state revisions remain unchanged by visual-only work.
 - Run and report relevant `pnpm check:docs`, `pnpm check:links`, `pnpm check`, `pnpm test`, Storybook build, targeted app builds, and Playwright/visual tests from an actual checkout. A GitHub file change alone does **not** verify these checks.
-
