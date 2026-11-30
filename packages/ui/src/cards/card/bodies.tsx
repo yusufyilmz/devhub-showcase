@@ -450,7 +450,7 @@ export function PatternLayer({ pattern }: { pattern: "dots" | "grid" }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0"
+      className="pointer-events-none absolute inset-0 -z-10"
       data-card-pattern={pattern}
       style={{
         backgroundImage: patternImage(pattern),

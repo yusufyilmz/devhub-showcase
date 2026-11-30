@@ -30,22 +30,12 @@ import { type CardFeatures, cardDomProps, resolveFeatures } from "./features";
 import { cardSurfaceClassName } from "./styles";
 import type { CardV2Props, ContentOptions, HoverCardOptions } from "./types";
 
-export function Card({ children, ...props }: CardV2Props) {
-  if (!props.hoverCard) return <CardSurface props={props}>{children}</CardSurface>;
-  return (
-    <HoverCardFrame options={props.hoverCard} props={props}>
-      {children}
-    </HoverCardFrame>
-  );
+export function Card({ hoverCard, ...surfaceProps }: CardV2Props) {
+  if (!hoverCard) return <CardSurface {...surfaceProps} />;
+  return <HoverCardFrame options={hoverCard} surfaceProps={surfaceProps} />;
 }
 
-function CardSurface({
-  children,
-  props,
-}: {
-  children?: ReactNode;
-  props: Omit<CardV2Props, "children">;
-}) {
+function CardSurface({ children, ...props }: CardV2Props) {
   const features = resolveFeatures(props);
   const reveal = useRevealController(features.mode === "reveal");
   const spotlight = useSpotlight(features.spotlight);
@@ -65,11 +55,15 @@ function CardSurface({
         <AccentLayer accent={features.accent} duration={features.transitionDuration} />
       ) : null}
       {features.pattern ? <PatternLayer pattern={features.pattern} /> : null}
-      <div className={contentFrameClass(features.mode, features.layout)}>
-        <CardContents features={features} reveal={reveal}>
-          {children}
-        </CardContents>
-      </div>
+      {features.mode === "children" ? (
+        children
+      ) : (
+        <div className={contentFrameClass(features.mode)}>
+          <CardContents features={features} reveal={reveal}>
+            {children}
+          </CardContents>
+        </div>
+      )}
     </Comp>
   );
 }
@@ -88,7 +82,11 @@ function shellProps(
       allowOverflow: features.allowOverflow,
       animated: features.animated,
       appearance: features.appearance,
-      className: features.className,
+      className: cn(
+        features.pattern && "isolate",
+        features.stack && !features.asChild && "px-md",
+        features.className,
+      ),
       content: features.content,
       float: features.float,
       glow: features.glow,
@@ -127,8 +125,7 @@ function shellProps(
   };
 }
 
-function contentFrameClass(mode: CardFeatures["mode"], layout: CardFeatures["layout"]) {
-  if (mode === "children") return layout === "plain" ? "relative z-10" : "relative z-10 px-md";
+function contentFrameClass(mode: CardFeatures["mode"]) {
   if (mode === "overlay" || mode === "content" || mode === "project") return "contents";
   return "relative z-10 w-full";
 }
@@ -217,21 +214,21 @@ function chain<Event>(
 }
 
 function HoverCardFrame({
-  children,
   options,
-  props,
+  surfaceProps,
 }: {
-  children?: ReactNode;
   options: HoverCardOptions;
-  props: Omit<CardV2Props, "children">;
+  surfaceProps: Omit<CardV2Props, "hoverCard">;
 }) {
   const { content, contentProps, trigger, ...rootProps } = options;
   return (
     <HoverCard {...rootProps}>
       <HoverCardTrigger asChild>
-        {trigger ?? <CardSurface props={props}>{children}</CardSurface>}
+        {trigger ?? <CardSurface {...surfaceProps} tabIndex={surfaceProps.tabIndex ?? 0} />}
       </HoverCardTrigger>
-      <HoverCardContent {...contentProps}>{trigger ? children : content}</HoverCardContent>
+      <HoverCardContent {...contentProps}>
+        {trigger ? surfaceProps.children : content}
+      </HoverCardContent>
     </HoverCard>
   );
 }

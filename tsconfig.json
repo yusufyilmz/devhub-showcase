@@ -34,6 +34,7 @@
     "apps/my-dev-studio/e2e/**/*.ts",
     "apps/my-dev-studio/playwright.config.ts",
     "apps/my-fitness-app/e2e/**/*.ts",
-    "apps/my-fitness-app/playwright.config.ts"
+    "apps/my-fitness-app/playwright.config.ts",
+    "apps/my-dev-studio/next.config.test.mjs"
   ]
 }

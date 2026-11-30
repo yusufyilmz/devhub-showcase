@@ -5,6 +5,7 @@ import { useId } from "react";
 
 import { formatPortfolioPeriod, getPortfolioCopy } from "@shared/config";
 
+import { Button } from "../../buttons/button";
 import { SkillItem } from "../skills-section/SkillItem";
 import type { ExperienceProps } from "./types";
 
@@ -42,7 +43,7 @@ export function ExperienceItem({
     >
       <article>
         <h3 className="experience-folder-tab">
-          <button
+          <Button
             aria-controls={detailsId}
             aria-expanded={active}
             aria-label={`${companyName} - ${period}`}
@@ -57,13 +58,14 @@ export function ExperienceItem({
             }}
             title={`${companyName} - ${period}`}
             type="button"
+            variant="unstyled"
           >
             <span className="experience-folder-tab-name">{companyName}</span>
             <span aria-hidden="true" className="experience-folder-tab-separator">
               -
             </span>
             <span className="experience-folder-tab-date">{period}</span>
-          </button>
+          </Button>
         </h3>
         <div className="experience-folder-sheet" id={detailsId}>
           {active ? (

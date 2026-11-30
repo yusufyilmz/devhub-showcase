@@ -66,10 +66,8 @@ export type CardFeatures = {
   fullWidth?: boolean;
   glow?: boolean;
   hover: boolean;
-  hoverCard?: CardV2Props["hoverCard"];
   hoverScale?: number;
   hoverTranslateY?: number;
-  layout?: CardV2Props["layout"];
   mode: CardMode;
   overlay?: HoverOverlayOptions;
   pattern?: CardV2Props["pattern"];
@@ -113,10 +111,8 @@ export function resolveFeatures(props: CardV2Props): CardFeatures {
       mode,
       Boolean(props.contentOptions?.onCardClick),
     ),
-    hoverCard: props.hoverCard,
     hoverScale: props.hoverScale,
     hoverTranslateY: props.hoverTranslateY,
-    layout: props.layout,
     mode,
     overlay: props.hoverOverlay,
     pattern: props.pattern,

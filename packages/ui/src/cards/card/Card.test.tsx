@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { createRef } from "react";
+
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Card, CardHeader, CardTitle } from "./Card";
 
@@ -16,6 +18,23 @@ describe("Card v2", () => {
     expect(card.hasAttribute("withSpotlight")).toBe(false);
     expect(card.hasAttribute("animated")).toBe(false);
   });
+
+  it.each([undefined, "plain"] as const)(
+    "keeps both children in the surface layout with layout=%s",
+    (layout) => {
+      render(
+        <Card aria-label="Newsletter" className="grid grid-cols-2" layout={layout}>
+          <h2>Get updates</h2>
+          <a href="/subscribe">Subscribe</a>
+        </Card>,
+      );
+      const card = screen.getByLabelText("Newsletter");
+      expect(Array.from(card.children)).toEqual([
+        screen.getByRole("heading", { name: "Get updates" }),
+        screen.getByRole("link", { name: "Subscribe" }),
+      ]);
+    },
+  );
 
   it("follows the pointer with a spotlight layer and ignores touch", () => {
     render(
@@ -137,6 +156,46 @@ describe("Card v2", () => {
       "hover-card-trigger",
     );
     expect(screen.getByText("More details")).toBeTruthy();
+  });
+
+  it("opens and closes the default hover preview through pointer events", async () => {
+    const onPointerEnter = vi.fn();
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <Card
+        aria-label="Project preview"
+        hoverCard={{ closeDelay: 0, content: "More details", openDelay: 0 }}
+        onPointerEnter={onPointerEnter}
+        ref={ref}
+      >
+        Project
+      </Card>,
+    );
+    const card = screen.getByLabelText("Project preview");
+    const measureAnchor = vi.spyOn(card, "getBoundingClientRect");
+    expect(ref.current).toBe(card);
+    expect(card.hasAttribute("hovercard")).toBe(false);
+    expect(screen.queryByText("More details")).toBeNull();
+    fireEvent.pointerEnter(card, { pointerType: "mouse" });
+    expect(onPointerEnter).toHaveBeenCalledOnce();
+    expect(await screen.findByText("More details")).toBeTruthy();
+    await waitFor(() => expect(measureAnchor).toHaveBeenCalled());
+    expect(card.dataset.state).toBe("open");
+    fireEvent.pointerLeave(card, { pointerType: "mouse" });
+    await waitFor(() => expect(screen.queryByText("More details")).toBeNull());
+    expect(card.dataset.state).toBe("closed");
+  });
+
+  it("opens the default hover preview when the surface receives focus", async () => {
+    render(
+      <Card aria-label="Project preview" hoverCard={{ content: "More details", openDelay: 0 }}>
+        Project
+      </Card>,
+    );
+    const card = screen.getByLabelText("Project preview");
+    act(() => card.focus());
+    expect(document.activeElement).toBe(card);
+    expect(await screen.findByText("More details")).toBeTruthy();
   });
 
   it("exposes the shared header slots", () => {

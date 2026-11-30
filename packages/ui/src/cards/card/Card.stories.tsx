@@ -86,7 +86,7 @@ export const TextReveal: Story = {
 export const Hover: Story = {
   args: {
     children: "Preview a project",
-    hoverCard: { content: "Additional project details", open: true },
+    hoverCard: { content: "Additional project details" },
   },
 };
 
