@@ -1,93 +1,118 @@
-import Link from "next/link";
-import type React from "react";
+"use client";
 
-import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@shared/config";
+import type { CSSProperties } from "react";
+import { useId } from "react";
 
-import { CardBody, RevealCard } from "../../cards";
-import {
-  List,
-  ListItem,
-  TimelineBody,
-  TimelineHeader,
-  TimelineIcon,
-  TimelineItem,
-} from "../../display";
-import { Typography } from "../../display/typography";
-import { Divider } from "../../layout";
+import { formatPortfolioPeriod, getPortfolioCopy } from "@shared/config";
+
+import { Button } from "../../buttons/button";
 import { SkillItem } from "../skills-section/SkillItem";
-import { experienceItemStyles } from "./styles";
 import type { ExperienceProps } from "./types";
 
-export const ExperienceItem: React.FC<ExperienceProps> = ({ experience, language = "en" }) => {
+export function ExperienceItem({
+  experience,
+  active = true,
+  direction = "vertical",
+  index = 0,
+  language = "en",
+  onActivate,
+  total = 1,
+}: ExperienceProps) {
   const text = getPortfolioCopy(language);
-  const skills = experience.projects.flatMap((project) => project.skills);
-  const uniqueSkills = new Set(skills.map((skill) => skill.name));
+  const detailsId = useId();
+  const companyName = experience.company?.name || experience.role;
+  const period = formatPortfolioPeriod(experience.startedAt, experience.finishedAt, language);
+  const skills = [
+    ...new Set(
+      experience.projects.flatMap((project) =>
+        project.skills.map((skill) => skill.name).filter((name): name is string => Boolean(name)),
+      ),
+    ),
+  ];
+  const position = {
+    "--folder-index": index,
+    "--folder-layer": active ? total + 1 : index + 1,
+  } as CSSProperties;
 
   return (
-    <TimelineItem className={experienceItemStyles.element1}>
-      <TimelineHeader className={experienceItemStyles.element2}>
-        <TimelineIcon />
-        <Typography className={experienceItemStyles.element3}>
-          {formatDateRange(experience.startedAt, experience.finishedAt, language)}
-        </Typography>
-      </TimelineHeader>
-      <TimelineBody className={experienceItemStyles.element4}>
-        <RevealCard
-          brief={experience.achievements[0]}
-          className={experienceItemStyles.element5}
-          heading={
-            <CardBody className={experienceItemStyles.element6}>
-              <Typography className={experienceItemStyles.element7} variant="h3">
-                <Link
-                  className={experienceItemStyles.element8}
-                  href={experience.company?.link ?? "#"}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {experience.company?.name}
-                </Link>
-              </Typography>
-              <Typography className={experienceItemStyles.element9} variant="h4">
-                {experience.role}
-              </Typography>
-            </CardBody>
-          }
-          id={`experience-${experience.id}`}
-          language={language}
-          title={experience.company?.name ?? experience.role}
-        >
-          <Divider className={experienceItemStyles.element10} />
-          <CardBody className={experienceItemStyles.element11}>
-            <List className={experienceItemStyles.element12}>
-              {experience.achievements.map((achievement) => (
-                <ListItem key={achievement}>
-                  <Typography className={experienceItemStyles.element13} variant="overline">
-                    {achievement}
-                  </Typography>
-                </ListItem>
-              ))}
-            </List>
-          </CardBody>
-          <CardBody className={experienceItemStyles.element14}>
-            <div className={experienceItemStyles.element15}>
-              {[...uniqueSkills].map((skill) => skill && <SkillItem key={skill} name={skill} />)}
-            </div>
-          </CardBody>
-          <CardBody className={experienceItemStyles.element16}>
-            {experience.projects.length > 0 && (
-              <div className={experienceItemStyles.element17}>
-                <h4>{text.selectedProjects}</h4>
-                {experience.projects.map((project) => (
-                  <div key={project.id}>
-                    <h5>{project.title}</h5>
-                    <p>{project.description}</p>
+    <li
+      className="experience-folder"
+      data-active={active}
+      data-direction={direction}
+      style={position}
+    >
+      <article>
+        <h3 className="experience-folder-tab">
+          <Button
+            aria-controls={detailsId}
+            aria-expanded={active}
+            aria-label={`${companyName} - ${period}`}
+            onClick={onActivate}
+            onFocus={onActivate}
+            // Hover targets stay fixed: a tab never moves when selected,
+            // so pointer-enter cannot retrigger from a shifting layout.
+            onPointerEnter={(event) => {
+              if (!active && (event.pointerType === "mouse" || event.pointerType === "pen")) {
+                onActivate?.();
+              }
+            }}
+            title={`${companyName} - ${period}`}
+            type="button"
+            variant="unstyled"
+          >
+            <span className="experience-folder-tab-name">{companyName}</span>
+            <span aria-hidden="true" className="experience-folder-tab-separator">
+              -
+            </span>
+            <span className="experience-folder-tab-date">{period}</span>
+          </Button>
+        </h3>
+        <div className="experience-folder-sheet" id={detailsId}>
+          {active ? (
+            <div className="experience-folder-body">
+              <p className="experience-folder-role">{experience.role}</p>
+              <p className="experience-folder-period">{period}</p>
+              <div className="experience-folder-details">
+                {experience.company?.link ? (
+                  <a
+                    className="experience-folder-link"
+                    href={experience.company.link}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {companyName}
+                  </a>
+                ) : null}
+                {experience.achievements.length > 0 ? (
+                  <ul>
+                    {experience.achievements.map((achievement) => (
+                      <li key={achievement}>{achievement}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {skills.length > 0 ? (
+                  <div className="experience-folder-skills">
+                    {skills.map((skill) => (
+                      <SkillItem key={skill} name={skill} />
+                    ))}
                   </div>
-                ))}
+                ) : null}
+                {experience.projects.length > 0 ? (
+                  <div className="experience-folder-projects">
+                    <h4>{text.selectedProjects}</h4>
+                    {experience.projects.map((project) => (
+                      <div key={project.id}>
+                        <h5>{project.title}</h5>
+                        {project.description ? <p>{project.description}</p> : null}
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-            )}
-          </CardBody>
-        </RevealCard>
-      </TimelineBody>
-    </TimelineItem>
+            </div>
+          ) : null}
+        </div>
+      </article>
+    </li>
   );
-};
+}

@@ -1,4 +1,4 @@
-import { RevealCardBase } from "../../cards";
+import { Card } from "../../cards";
 import { featuresStyles } from "./styles";
 
 const steps = [
@@ -27,16 +27,18 @@ const steps = [
 
 export function HomeProcessSection() {
   return steps.map(({ brief, details, id, title }) => (
-    <RevealCardBase
+    <Card
       backdrop="accent"
-      brief={brief}
       className={featuresStyles.element9}
-      heading={<h3>{title}</h3>}
       id={id}
       key={id}
-      title={title}
+      reveal={{
+        brief: brief,
+        heading: <h3>{title}</h3>,
+        title: title,
+      }}
     >
       <p>{details}</p>
-    </RevealCardBase>
+    </Card>
   ));
 }

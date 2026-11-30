@@ -1,5 +1,5 @@
+import { cardStoryImages } from "@fixtures/card-story-images";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { BellRing } from "lucide-react";
 
 import { Button } from "../../buttons/button";
 import {
@@ -11,334 +11,289 @@ import {
   CardHeader,
   CardTitle,
 } from "./Card";
+import type { CardAppearance, CardVariant } from "./types";
 
 const meta = {
-  component: Card,
-  parameters: {
-    layout: "centered",
+  args: {
+    children: "A single surface for every card treatment.",
+    className: "w-72 max-w-full",
   },
+  component: Card,
+  parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI/Cards/Card",
+  title: "UI/Cards v2/Card",
 } satisfies Meta<typeof Card>;
 
 export default meta;
-export const CardTypes = {
+type Story = StoryObj<typeof meta>;
+
+const appearances: CardAppearance[] = ["default", "header", "muted", "subtle", "none"];
+const variants: CardVariant[] = ["default", "elevated", "glass", "gradient", "subtle"];
+
+export const Default: Story = {};
+
+export const Spotlight: Story = {
+  args: { children: "Move the pointer across the card.", spotlight: true },
+};
+
+export const SpotlightAccent: Story = {
+  args: {
+    children: "A smaller accent spotlight.",
+    spotlight: { color: "var(--accent)", radius: 96 },
+  },
+};
+
+export const Animated: Story = { args: { animated: true, children: "Entrance motion." } };
+
+export const Tilt: Story = { args: { children: "Tilts toward the pointer.", withTilt: true } };
+
+export const Float: Story = { args: { children: "A floating card.", float: true } };
+
+export const Pulse: Story = { args: { children: "A pulsing card.", pulse: true } };
+
+export const FadeIn: Story = { args: { children: "Fades in on mount.", fadeIn: true } };
+
+export const Backdrop: Story = { args: { backdrop: "accent", children: "Accent backdrop." } };
+
+export const Glow: Story = { args: { children: "Glow on hover.", withGlow: true } };
+
+export const Accent: Story = {
+  args: { accent: { position: "bottom" }, children: "Accent along the bottom edge." },
+};
+
+export const PatternDots: Story = { args: { children: "Dotted pattern.", pattern: "dots" } };
+
+export const PatternGrid: Story = { args: { children: "Grid pattern.", pattern: "grid" } };
+
+export const Reveal: Story = {
+  args: {
+    children: "The full story, revealed on focus, hover, or activation.",
+    reveal: {
+      brief: "A short introduction",
+      heading: <h3>Case study</h3>,
+      title: "Case study",
+    },
+  },
+};
+
+export const TextReveal: Story = {
+  args: {
+    children: undefined,
+    textReveal: { revealText: "Hidden copy stays in the disclosure.", text: "Summary" },
+  },
+};
+
+export const Hover: Story = {
+  args: {
+    children: "Preview a project",
+    hoverCard: { content: "Additional project details" },
+  },
+};
+
+export const HoverOverlay: Story = {
+  args: {
+    children: undefined,
+    hoverOverlay: {
+      description: "The second frame fades in on hover.",
+      hoverImage: cardStoryImages.evening,
+      image: cardStoryImages.morning,
+      title: "Frames",
+    },
+  },
+};
+
+export const Tools: Story = {
+  args: {
+    children: undefined,
+    tools: { description: "Icons lift on hover.", title: "Toolkit" },
+  },
+};
+
+export const Content: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,26rem)]",
+    contentOptions: {
+      description: "Findings from a week of research.",
+      title: "Research notes",
+      variant: "solid",
+    },
+  },
+};
+
+export const ContentAuthor: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,26rem)]",
+    contentOptions: {
+      author: { name: "Mina Chen", subtitle: "Designer" },
+      description: "Findings from a week of research.",
+      metadata: "5 min read",
+      title: "Research notes",
+      variant: "solid",
+    },
+  },
+};
+
+export const ContentSplit: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,26rem)]",
+    contentOptions: {
+      author: { name: "Mina Chen", subtitle: "Designer" },
+      backgroundImage: cardStoryImages.morning,
+      description: "A split layout over a photograph.",
+      layout: "split",
+      metadata: "5 min read",
+      title: "Field notes",
+      variant: "default",
+    },
+  },
+};
+
+export const ContentStacked: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,26rem)]",
+    contentOptions: {
+      author: { name: "Mina Chen", subtitle: "Research and design" },
+      description: "A stacked layout with the author above the copy.",
+      layout: "stacked",
+      metadata: "12 min read",
+      title: "Workspace navigation",
+      variant: "solid",
+    },
+  },
+};
+
+export const ContentGradient: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,26rem)]",
+    contentOptions: {
+      backgroundColor: "linear-gradient(135deg, var(--primary), var(--accent))",
+      description: "A gradient surface.",
+      title: "Gradient",
+      variant: "gradient",
+    },
+  },
+};
+
+export const ContentMinimal: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,26rem)]",
+    contentOptions: { description: "A minimal surface.", title: "Minimal", variant: "minimal" },
+  },
+};
+
+export const Project: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,32rem)]",
+    project: {
+      caseStudyHref: "#case-study",
+      description: "A portfolio for a landscape photography practice.",
+      projectHref: "#project",
+      title: "A landscape photography portfolio",
+    },
+  },
+};
+
+export const ProjectCarousel: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,32rem)]",
+    project: {
+      description: "Screenshots move through a carousel.",
+      images: [
+        { alt: "Blue hills in the morning", src: cardStoryImages.morning },
+        { alt: "Purple hills in the evening", src: cardStoryImages.evening },
+      ],
+      projectHref: "#project",
+      title: "Field photographs",
+    },
+  },
+};
+
+export const ProjectTeam: Story = {
+  args: {
+    children: undefined,
+    className: "w-[min(85vw,32rem)]",
+    project: {
+      avatars: [
+        { alt: "Mina Chen", value: "MC" },
+        { alt: "Sol Ortiz", value: "SO" },
+      ],
+      description: "The people who made the project.",
+      projectHref: "#project",
+      title: "Studio team",
+    },
+  },
+};
+
+export const Appearances: Story = {
   render: () => (
-    <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
-      <Card
-        brief="A short introduction"
-        heading={<h3>Case study</h3>}
-        title="Case study"
-        type="reveal"
-      >
-        The full story, revealed on focus, hover or activation.
-      </Card>
-      <Card type="variants" variant="glass">
-        Glass variant
-      </Card>
-      <Card appearance="muted" type="appearance">
-        Muted appearance
-      </Card>
-      <Card
-        description="Content card with a title and description."
-        title="A new chapter"
-        type="content"
-        variant="solid"
-      />
-      <Card trigger={<a href="#project">Preview a project</a>} type="hover">
-        Additional project details
-      </Card>
-      <Card type="tilt">
-        <CardContent>A subtle, motion-aware tilt.</CardContent>
-      </Card>
-      <Card type="animated">
-        <CardContent>A short entrance animation.</CardContent>
-      </Card>
+    <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
+      {appearances.map((appearance) => (
+        <Card appearance={appearance} className="w-72 max-w-full" key={appearance}>
+          {appearance}
+        </Card>
+      ))}
     </div>
   ),
 };
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Variants: Story = {
   render: () => (
-    <Card className="w-[min(85vw,350px)]">
-      <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card description goes here</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm">This is the card content. You can put any content here.</p>
-      </CardContent>
-    </Card>
+    <div className="rounded-3xl bg-gradient-to-br from-primary/50 to-accent/50 p-8">
+      <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
+        {variants.map((variant) => (
+          <Card className="w-72 max-w-full" key={variant} variant={variant}>
+            {variant}
+          </Card>
+        ))}
+      </div>
+    </div>
   ),
 };
 
-const notifications = [
-  {
-    description: "1 hour ago",
-    title: "Your call has been confirmed.",
+export const Effects: Story = {
+  args: {
+    accent: true,
+    animated: true,
+    appearance: "muted",
+    children: "Glow, accent, pattern, glass, tilt, and entrance motion together.",
+    pattern: "dots",
+    spotlight: true,
+    variant: "glass",
+    withGlow: true,
+    withTilt: true,
   },
-  {
-    description: "1 hour ago",
-    title: "You have a new message!",
-  },
-  {
-    description: "2 hours ago",
-    title: "Your subscription is expiring soon!",
-  },
-];
-
-export const WithFooter = () => (
-  <Card {...argsWithFooter}>
-    <CardHeader>
-      <CardTitle>Notifications</CardTitle>
-      <CardDescription>You have 3 unread messages.</CardDescription>
-    </CardHeader>
-    <CardContent className="grid gap-4">
-      {notifications.map((notification) => (
-        <div className="flex items-center gap-4" key={notification.title}>
-          <BellRing className="size-6" />
-          <div>
-            <p>{notification.title}</p>
-            <p className="text-foreground/60">{notification.description}</p>
-          </div>
-        </div>
-      ))}
-    </CardContent>
-    <CardFooter>
-      <Button variant="link">Close</Button>
-    </CardFooter>
-  </Card>
-);
-
-const argsWithFooter = {
-  className: "w-[min(85vw,350px)]",
 };
 
-export const WithAction: Story = {
+export const Slots: Story = {
   render: () => (
     <Card className="w-[min(85vw,350px)]">
       <CardHeader>
-        <CardTitle>Create Account</CardTitle>
-        <CardDescription>Enter your details to create an account</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">Your account will be created instantly.</p>
-      </CardContent>
-      <CardFooter className="gap-2">
-        <Button className="flex-1" variant="outline">
-          Cancel
-        </Button>
-        <Button className="flex-1">Continue</Button>
-      </CardFooter>
-    </Card>
-  ),
-};
-
-export const WithActionAndFooter: Story = {
-  render: () => (
-    <Card className="w-[min(85vw,350px)]">
-      <CardHeader>
-        <CardTitle>Notification Settings</CardTitle>
-        <CardDescription>Manage your notification preferences</CardDescription>
+        <CardDescription>Notifications</CardDescription>
+        <CardTitle>Three unread messages</CardTitle>
         <CardAction>
           <Button size="sm" variant="ghost">
             Edit
           </Button>
         </CardAction>
       </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">
-          You will receive notifications for important updates.
-        </p>
-      </CardContent>
-    </Card>
-  ),
-};
-
-export const Multiple: Story = {
-  render: () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl">
-      <Card>
-        <CardHeader>
-          <CardTitle>Analytics</CardTitle>
-          <CardDescription>View your analytics</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold text-foreground">12,345</div>
-          <p className="text-xs text-muted-foreground">Total visitors this month</p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Revenue</CardTitle>
-          <CardDescription>Monthly revenue</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold text-foreground">$54,231</div>
-          <p className="text-xs text-muted-foreground">+12% from last month</p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Active Users</CardTitle>
-          <CardDescription>Currently online</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold text-foreground">573</div>
-          <p className="text-xs text-muted-foreground">+201 since yesterday</p>
-        </CardContent>
-      </Card>
-    </div>
-  ),
-};
-
-export const FullExample: Story = {
-  render: () => (
-    <Card className="w-[min(85vw,400px)]">
-      <CardHeader>
-        <CardTitle>Premium Plan</CardTitle>
-        <CardDescription>Unlock all features with our premium plan</CardDescription>
-        <CardAction>
-          <div className="bg-primary text-primary-foreground px-2 py-1 rounded text-xs font-semibold">
-            Popular
-          </div>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          <div>
-            <div className="text-3xl font-bold text-foreground">
-              $29<span className="text-sm font-normal text-muted-foreground">/month</span>
-            </div>
-          </div>
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <span className="text-primary">✓</span>
-              <span>Unlimited projects</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="text-primary">✓</span>
-              <span>Advanced analytics</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="text-primary">✓</span>
-              <span>Priority support</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="text-primary">✓</span>
-              <span>Custom integrations</span>
-            </li>
-          </ul>
-        </div>
-      </CardContent>
-      <CardFooter>
-        <Button className="w-full">Get Started</Button>
-      </CardFooter>
-    </Card>
-  ),
-};
-
-export const ThemeAdaptive: Story = {
-  render: () => (
-    <div className="space-y-4 max-w-md">
-      <p className="text-sm text-muted-foreground text-center">
-        Use the theme controls in Storybook toolbar to see cards adapt!
-      </p>
-      <Card>
-        <CardHeader>
-          <CardTitle>Theme Adaptive Card</CardTitle>
-          <CardDescription>This card adapts to all theme settings</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-2">
-            <p className="text-sm">
-              <strong>Colors:</strong> Background, text, and borders change with theme and brand
-            </p>
-            <p className="text-sm">
-              <strong>Spacing:</strong> Padding adapts to spacing scale
-            </p>
-            <p className="text-sm">
-              <strong>Borders:</strong> Border radius changes with border setting
-            </p>
-            <p className="text-sm">
-              <strong>Shadows:</strong> Shadow depth adapts to shadow setting
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  ),
-};
-
-/** Compare static and interactive elevation using the brand and mode toolbar. */
-export const ProductSurfaces: Story = {
-  render: () => (
-    <div className="grid max-w-3xl gap-6 p-6 sm:grid-cols-2">
-      <Card interaction="static">
-        <CardHeader>
-          <CardTitle>Portfolio settings</CardTitle>
-          <CardDescription>Quiet depth for editing surfaces.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>Your draft stays private until you publish.</p>
+      <div className="flex items-center gap-md">
+        <CardContent className="min-w-0 flex-1">
+          <p className="text-sm text-muted-foreground">
+            Header, content, action, and footer compose on the plain card.
+          </p>
         </CardContent>
         <CardFooter>
-          <Button>Save changes</Button>
+          <Button variant="link">Close</Button>
         </CardFooter>
-      </Card>
-      <Card asChild interaction="lift">
-        <article>
-          <CardHeader>
-            <CardTitle>Selected work</CardTitle>
-            <CardDescription>Hover or focus the link to lift this card.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p>Soft elevation and a defined border in every palette.</p>
-          </CardContent>
-          <CardFooter>
-            <Button asChild variant="outline">
-              <a href="#project">View project ↗</a>
-            </Button>
-          </CardFooter>
-        </article>
-      </Card>
-    </div>
-  ),
-};
-
-export const AccentBackdrop: Story = {
-  render: () => (
-    <Card backdrop="accent" className="w-[min(85vw,30rem)]">
-      <CardHeader>
-        <CardTitle>Ready to review</CardTitle>
-        <CardDescription>Three new portfolio sections are in your draft.</CardDescription>
-      </CardHeader>
-      <CardFooter>
-        <Button variant="outline">Review draft</Button>
-      </CardFooter>
-    </Card>
-  ),
-};
-
-export const Shortcuts: Story = {
-  render: () => (
-    <Card
-      className="w-[min(85vw,30rem)]"
-      withBackdrop
-      withFooter={<Button variant="outline">Review draft</Button>}
-      withHeader={
-        <>
-          <CardTitle>Ready to review</CardTitle>
-          <CardDescription>Three new portfolio sections are in your draft.</CardDescription>
-        </>
-      }
-      withScale
-      withShadow={false}
-    >
-      <CardContent>Review the changes before publishing.</CardContent>
+      </div>
     </Card>
   ),
 };

@@ -3,7 +3,7 @@ import type React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../buttons/button";
-import { Card } from "../../cards/card/Card";
+import { Card } from "../../cards";
 import {
   Flex,
   FlexBetween,

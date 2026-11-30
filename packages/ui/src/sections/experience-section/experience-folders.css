@@ -1,0 +1,285 @@
+/* A theme-aware archive of folders with stable, full-width tabs. */
+.experience-folders {
+  --folder-surface: var(--mui-palette-background-paper, var(--background, Canvas));
+  --folder-tab-height: 2.35rem;
+  --folder-tab-step: calc(var(--folder-tab-height) - 1px);
+  --folder-stack-top: calc(
+    (var(--folder-count) - 1) *
+    var(--folder-tab-step) +
+    var(--folder-tab-height)
+  );
+  --folder-border: color-mix(in srgb, currentColor 20%, transparent);
+  --folder-shadow: color-mix(in srgb, currentColor 11%, transparent);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.35rem 0 1.65rem;
+  margin: 0;
+  list-style: none;
+  isolation: isolate;
+}
+
+/* Every folder occupies the same grid cell. Only the active sheet is shown. */
+.experience-folder {
+  position: relative;
+  z-index: var(--folder-layer);
+  grid-area: 1 / 1;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.experience-folder > article {
+  position: relative;
+  display: flow-root;
+}
+
+/* The tabs have fixed positions, independent of which folder is active.
+   Each tab has exactly the same width and horizontal alignment as its sheet. */
+.experience-folder-tab {
+  position: absolute;
+  inset-block-start: calc(var(--folder-index) * var(--folder-tab-step));
+  inset-inline: 0;
+  z-index: 2;
+  width: 100%;
+  height: var(--folder-tab-height);
+  margin: 0;
+  pointer-events: auto;
+}
+
+.experience-folder-tab button {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.95rem;
+  overflow: hidden;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--folder-surface) 95%, currentColor 5%);
+  border: 1px solid var(--folder-border);
+  border-radius: 0.55rem 0.55rem 0 0;
+  box-shadow: 0 -0.1rem 0.45rem var(--folder-shadow);
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.experience-folder[data-active="true"] .experience-folder-tab button {
+  background: var(--folder-surface);
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  box-shadow: 0 -0.2rem 0.7rem var(--folder-shadow);
+}
+
+.experience-folder-tab button:hover {
+  background: color-mix(in srgb, var(--folder-surface) 91%, currentColor 9%);
+}
+
+.experience-folder-tab button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.experience-folder-tab-name,
+.experience-folder-tab-date {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.experience-folder-tab-name {
+  flex: 0 1 auto;
+}
+
+.experience-folder-tab-date {
+  flex: 0 1 auto;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+}
+
+.experience-folder-tab-separator {
+  flex: 0 0 auto;
+  opacity: 0.6;
+}
+
+.experience-folder-sheet {
+  position: relative;
+  min-height: 15rem;
+  margin-block-start: var(--folder-stack-top);
+  color: inherit;
+  background: var(--folder-surface);
+  border: 1px solid var(--folder-border);
+  border-radius: 0 0 0.9rem 0.9rem;
+  box-shadow: 0 0.75rem 2.1rem var(--folder-shadow);
+}
+
+/* An inactive sheet must never cover the active sheet, even during hover.
+   Avoid opacity transitions between stacked sheets, which produced the empty
+   frame visible in Storybook when one sheet occluded another. */
+.experience-folder[data-active="false"] .experience-folder-sheet {
+  display: none;
+}
+
+.experience-folder[data-active="true"] .experience-folder-sheet {
+  pointer-events: auto;
+  border-color: color-mix(in srgb, currentColor 27%, transparent);
+  box-shadow: 0 1rem 2.35rem color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.experience-folder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 15rem;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  animation: experience-folder-content 180ms ease-out both;
+}
+
+@keyframes experience-folder-content {
+  from {
+    opacity: 0.85;
+    transform: translateY(0.15rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.experience-folder-role {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 680;
+  line-height: 1.3;
+}
+
+.experience-folder-period {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.experience-folder-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  margin-top: 0.65rem;
+  border-top: 1px solid var(--folder-border);
+}
+
+.experience-folder-link {
+  align-self: flex-start;
+  font-size: 0.83rem;
+  font-weight: 650;
+  color: inherit;
+}
+
+.experience-folder-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.experience-folder-details ul {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.experience-folder-details li {
+  position: relative;
+  padding-inline-start: 0.85rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.experience-folder-details li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 0.35rem;
+  content: "";
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.experience-folder-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.experience-folder-projects h4,
+.experience-folder-projects h5 {
+  margin: 0 0 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 680;
+}
+
+.experience-folder-projects h4 {
+  margin-bottom: 0.5rem;
+}
+
+.experience-folder-projects p {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, currentColor 73%, transparent);
+}
+
+/* Horizontal mode uses stable tab positions too. Tabs overlap sideways and
+   keep the sheet below them, with horizontal scrolling for small screens. */
+.experience-folders[data-direction="horizontal"] {
+  --folder-stack-top: var(--folder-tab-height);
+  --folder-horizontal-step: 12rem;
+  padding-top: 0.6rem;
+  padding-bottom: 1.9rem;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.experience-folder[data-direction="horizontal"] .experience-folder-tab {
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--folder-index) * var(--folder-horizontal-step));
+  inset-inline-end: auto;
+  width: 14rem;
+}
+
+@media (max-width: 600px) {
+  .experience-folder-tab button {
+    padding: 0 0.65rem;
+    font-size: 0.73rem;
+  }
+
+  .experience-folders[data-direction="horizontal"] {
+    --folder-horizontal-step: 10rem;
+  }
+
+  .experience-folder[data-direction="horizontal"] .experience-folder-tab {
+    width: 11.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-folder-tab button {
+    transition: none;
+  }
+
+  .experience-folder-body {
+    animation: none;
+  }
+}

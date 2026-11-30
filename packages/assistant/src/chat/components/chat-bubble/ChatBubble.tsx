@@ -5,7 +5,7 @@ import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-import { AppearanceCard } from "@shared/ui/cards";
+import { Card } from "@shared/ui/cards";
 import { convertSystemProps, extractSystemProps, type SystemProps } from "@shared/ui/utils";
 
 const chatBubbleVariants = cva(
@@ -62,12 +62,10 @@ export const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
     const systemStyles = convertSystemProps(systemProps);
 
     return (
-      <AppearanceCard
+      <Card
         appearance={variant === "system" ? "subtle" : "default"}
         className={cn(chatBubbleVariants({ size, variant }), "rounded-2xl px-4 py-3", className)}
         data-slot="chat-bubble-enhanced"
-        enableGlow={enableGlow}
-        enableHover={enableHover && variant !== "system"}
         hoverScale={1.01}
         hoverTranslateY={-1}
         ref={ref}
@@ -76,6 +74,8 @@ export const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
           maxWidth,
         }}
         transitionDuration={200}
+        withGlow={enableGlow}
+        withHover={enableHover && variant !== "system"}
         {...otherProps}
       />
     );

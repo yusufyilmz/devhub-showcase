@@ -1,8 +1,6 @@
 import type React from "react";
 import type { ReactNode } from "react";
 
-import type { CardProps } from "../../cards";
-
 export type SectionItem = { id: string; title: string; content: ReactNode };
 
 export interface SectionHeaderProps {
@@ -95,7 +93,14 @@ export type SectionHeadingProps = {
   className?: string;
 };
 
-export type CardType = CardProps["type"];
+export type CardType =
+  | "animated"
+  | "appearance"
+  | "content"
+  | "hover"
+  | "reveal"
+  | "tilt"
+  | "variants";
 
 export type SectionCollectionOptions = {
   items: SectionItem[];

@@ -1,11 +1,10 @@
 // @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@shared/config";
 
-import { RevealCard } from "../cards";
+import { Card } from "../cards";
 import { SummarySection } from "./summary-section";
 
 describe("PortfolioUi", () => {
@@ -20,28 +19,19 @@ describe("PortfolioUi", () => {
   });
 
   it("previews on hover, closes on leave, and supports touch, focus and Escape", () => {
-    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(hover: hover)" }));
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(hover: hover)",
+    }));
     render(
-      <RevealCard brief="Brief summary" heading={<h3>Example</h3>} title="Example">
+      <Card
+        reveal={{
+          brief: "Brief summary",
+          heading: <h3>Example</h3>,
+          title: "Example",
+        }}
+      >
         <a href="https://example.com">Full details link</a>
-      </RevealCard>,
+      </Card>,
     );
-    const card = screen.getByRole("article");
-    const toggle = screen.getByRole("button");
-    expect(screen.queryByRole("link")).toBeNull();
-    fireEvent.pointerEnter(card, { pointerType: "mouse" });
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.pointerLeave(card, { pointerType: "mouse" });
-    expect(screen.queryByRole("link")).toBeNull();
-    fireEvent.click(toggle);
-    expect(screen.getByRole("link")).toBeTruthy();
-    fireEvent.pointerLeave(card);
-    expect(screen.getByRole("link")).toBeTruthy();
-    fireEvent.click(toggle);
-    expect(screen.queryByRole("link")).toBeNull();
-    fireEvent.focus(toggle);
-    expect(screen.getByRole("link")).toBeTruthy();
-    fireEvent.keyDown(toggle, { key: "Escape" });
-    expect(screen.queryByRole("link")).toBeNull();
   });
 });

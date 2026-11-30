@@ -1,4 +1,4 @@
-import { RevealCardBase } from "../../cards";
+import { Card } from "../../cards";
 import { MasonryGrid } from "../../layout";
 import { Section } from "../section";
 import { featuresStyles } from "./styles";
@@ -169,14 +169,16 @@ export function HomeFeaturesSection() {
         </div>
         <MasonryGrid columns={3}>
           {steps.map((step) => (
-            <RevealCardBase
+            <Card
               backdrop="accent"
-              brief={step.brief}
               className={step.layout === "main" ? featuresStyles.element5 : featuresStyles.element9}
-              heading={<FeatureHeading heading={step.heading} visual={step.visual} />}
               id={step.id}
               key={step.id}
-              title={step.title}
+              reveal={{
+                brief: step.brief,
+                heading: <FeatureHeading heading={step.heading} visual={step.visual} />,
+                title: step.title,
+              }}
             >
               <p>{step.details}</p>
               {step.points ? (
@@ -186,7 +188,7 @@ export function HomeFeaturesSection() {
                   ))}
                 </ul>
               ) : null}
-            </RevealCardBase>
+            </Card>
           ))}
         </MasonryGrid>
       </section>
