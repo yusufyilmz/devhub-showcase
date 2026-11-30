@@ -249,7 +249,7 @@ All feature and implementation checks in this plan are **Not run**. Source inspe
 
 ## Execution checklist
 
-- [ ] **P0.1** Reconcile the November 18 plans with the local implementation and inventory reusable renderers, layouts, export paths and fixtures.
+- [x] **P0.1** Reconcile the November 18 plans with the local implementation and inventory reusable renderers, layouts, export paths and fixtures.
 - [ ] **P0.2** Review route namespace, ownership, document versions, quotas, release and media decisions, and measure a generic two-page prototype.
 - [ ] **P1.1** Add versioned site, page and section document contracts, the registry and scoped references, and prove validation and projection boundaries.
 - [ ] **P1.2** Add JSONB tables, RLS, generated DB types and atomic page and section saving with revision checks and PGlite coverage.
@@ -268,3 +268,9 @@ All feature and implementation checks in this plan are **Not run**. Source inspe
 - [ ] **P5.2** Run mocked assistant verification and document the real provider and quota review in preview.
 - [ ] **P6.1** Verify domain ownership, canonical routing and hosted fallback before enabling custom domains.
 - [ ] **P6.2** Evaluate new integrations and capacity changes against actual pilot usage, cost and support evidence.
+
+## Completion evidence
+
+| Task | Verified evidence                                                                                                                                                                                                                      |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0.1 | [Builder reuse audit](../../docs/reference/pageforge-builder-audit.md) inventories all 48 authorable sections and six layout definitions. Focused Vitest run passed 29 tests in five files, and all 19 package catalogs checked clean. |
