@@ -35,4 +35,6 @@ Studio's `dev` and `build` commands use Turbopack through the Next.js default. I
 
 Run `pnpm --filter my-fitness-app dev` and open the [Fitness demo](http://localhost:3002/preview). The startup banner identifies Turbopack. Reload the demo to compare the initial compile with a warm request. The demo shows fictional tasks. With the fixture environment, signed-out visitors reach `/login` from the home page and `GET /api/state` returns `401`.
 
+In the isolated dev checkout, the demo returned `200` in 45.8s on the first request and 0.83s on reload. Login returned `200`, and the signed-out state request returned `401`. This run used polling because the test sandbox restricts the native file watcher.
+
 Run `pnpm --filter my-fitness-app build` to verify the production bundle, then use `pnpm --filter my-fitness-app start` to check the same paths. The local build passed, and Chromium verified the login redirect, state guard, and interactive demo at 1280px and 390px.
