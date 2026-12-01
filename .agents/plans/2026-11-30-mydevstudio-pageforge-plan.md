@@ -250,7 +250,7 @@ All feature and implementation checks in this plan are **Not run**. Source inspe
 ## Execution checklist
 
 - [x] **P0.1** Reconcile the November 18 plans with the local implementation and inventory reusable renderers, layouts, export paths and fixtures.
-- [ ] **P0.2** Review route namespace, ownership, document versions, quotas, release and media decisions, and measure a generic two-page prototype.
+- [x] **P0.2** Review route namespace, ownership, document versions, quotas, release and media decisions, and measure a generic two-page prototype.
 - [ ] **P1.1** Add versioned site, page and section document contracts, the registry and scoped references, and prove validation and projection boundaries.
 - [ ] **P1.2** Add JSONB tables, RLS, generated DB types and atomic page and section saving with revision checks and PGlite coverage.
 - [ ] **P1.3** Ship the Site Builder and Page Builder behind a flag and verify blank-site creation, section editing, reload, preview, publication, withdrawal and rollback.
@@ -271,6 +271,7 @@ All feature and implementation checks in this plan are **Not run**. Source inspe
 
 ## Completion evidence
 
-| Task | Verified evidence                                                                                                                                                                                                                      |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P0.1 | [Builder reuse audit](../../docs/reference/pageforge-builder-audit.md) inventories all 48 authorable sections and six layout definitions. Focused Vitest run passed 29 tests in five files, and all 19 package catalogs checked clean. |
+| Task | Verified evidence                                                                                                                                                                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0.1 | [Builder reuse audit](../../docs/reference/pageforge-builder-audit.md) inventories all 48 authorable sections and six layout definitions. Focused Vitest run passed 29 tests in five files, and all 19 package catalogs checked clean.            |
+| P0.2 | [Release boundaries and sizing](../../docs/reference/pageforge-release-boundaries.md) verify the two-page and 50-page prototype and document ownership, quota, media and rollback decisions. Legacy route and publication checks passed 15 tests. |
