@@ -335,8 +335,8 @@
         },
         {
           "component": "`Chip`, `Tag`",
-          "folder": "`chip`, `tag`",
-          "use": "Compact labels"
+          "folder": "`tag`",
+          "use": "Compact labels with optional selection, removal, and shine"
         },
         {
           "component": "`Toaster`, `toast`, `SnackbarNotification`",

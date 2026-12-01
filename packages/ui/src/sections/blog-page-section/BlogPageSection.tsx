@@ -1,70 +1,70 @@
-import { Card } from "../../cards";
-import { ItemContent } from "../collection-view/CollectionView";
+import { cn } from "cn";
+
 import { SectionPresentation } from "../section-presentation";
 import type { SectionProps } from "../types";
+import { PostPreview } from "./PostPreview";
+import { Posts } from "./Posts";
 
 export function BlogPageSection(props: SectionProps) {
   const { section, language } = props;
-  if (section.options?.layout !== "blog-featured") {
+  const { alignment, description, layout } = section.options ?? {};
+  const split = layout === "blog-featured";
+  if (!split && section.renderer !== "cards") {
     return <SectionPresentation {...props} type="blog-page" />;
   }
-  if (!section.visible || (!section.items.length && !section.options.description)) return null;
+  if (!section.visible || (!section.items.length && !description)) return null;
 
   const [featured, ...posts] = section.items;
   const headingId = `${section.id}-heading`;
   return (
     <section
       aria-labelledby={headingId}
-      className="@container scroll-mt-24 grid min-w-0 gap-lg py-xl"
-      data-section-layout="blog-featured"
+      className="@container grid min-w-0 scroll-mt-24 gap-lg border-t border-border/70 py-xl"
+      data-section-layout={layout}
       data-section-type="blog-page"
       id={section.id}
     >
-      <header className="grid min-w-0 gap-s">
+      <header
+        className={cn(
+          "grid min-w-0 gap-s",
+          alignment === "center" && "justify-items-center text-center",
+          alignment === "right" && "justify-items-end text-end",
+        )}
+      >
         <h2
-          className="text-balance text-3xl font-semibold tracking-tight @lg:text-4xl"
+          className="m-0 text-balance text-3xl font-semibold tracking-tight @lg:text-5xl"
           id={headingId}
         >
           {section.title}
         </h2>
-        {section.options.description && (
-          <p className="max-w-prose leading-relaxed text-muted-foreground">
-            {section.options.description}
+        {description && (
+          <p className="m-0 max-w-prose text-base leading-relaxed text-muted-foreground">
+            {description}
           </p>
         )}
       </header>
-      <div className="grid min-w-0 items-start gap-lg @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        {featured && (
-          <Card
-            asChild
-            className="grid min-w-0 content-start gap-md border-border/70 p-md @lg:p-lg"
-            interaction="static"
-            layout="plain"
-          >
-            <article className="wrap-anywhere">
-              <h3 className="text-balance text-2xl font-semibold tracking-tight">
-                {featured.title}
-              </h3>
-              <div className="grid min-w-0 gap-s leading-relaxed text-muted-foreground">
-                <ItemContent item={featured} language={language} />
-              </div>
-            </article>
-          </Card>
-        )}
-        {posts.length > 0 && (
-          <ol className="m-0 min-w-0 list-none divide-y divide-border/70 border-y border-border/70 p-0">
-            {posts.map((item) => (
-              <li
-                className="grid min-w-0 gap-xs py-md text-sm leading-relaxed text-muted-foreground wrap-anywhere [&_.work-media]:max-w-[12rem]"
-                key={item.id}
-              >
-                <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
-                <ItemContent item={item} language={language} />
-              </li>
+      {featured && (
+        <div
+          className={cn(
+            "grid min-w-0 gap-lg",
+            split && posts.length > 0 && "@4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
+          )}
+        >
+          <PostPreview item={featured} language={language} variant={split ? "card" : "featured"} />
+          {posts.length > 0 &&
+            (split ? (
+              <ul className="m-0 grid min-w-0 list-none content-start gap-md p-0">
+                {posts.map((item) => (
+                  <li className="@container min-w-0" key={item.id}>
+                    <PostPreview item={item} language={language} variant="row" />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Posts language={language} section={{ ...section, items: posts }} />
             ))}
-          </ol>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

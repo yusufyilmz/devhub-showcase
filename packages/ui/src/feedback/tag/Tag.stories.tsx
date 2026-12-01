@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Tag } from "./Tag";
@@ -43,4 +45,28 @@ export const LongLabel: Story = {
       <Tag label="PortfolioDocumentationForContributors" variant="info" />
     </div>
   ),
+};
+
+export const Shiny: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-s">
+      <Tag label="Portfolio" shiny size="l" variant="brand" />
+      <Tag label="Published" shiny size="l" variant="success" />
+      <Tag label="Draft" shiny size="l" variant="warning" />
+    </div>
+  ),
+};
+
+export const Interactive: Story = {
+  render: function InteractiveTags() {
+    const [selected, setSelected] = useState(false);
+    const [visible, setVisible] = useState(true);
+
+    return (
+      <div className="flex flex-wrap gap-s">
+        <Tag label="Design" onClick={() => setSelected(!selected)} selected={selected} shiny />
+        {visible && <Tag label="Development" onRemove={() => setVisible(false)} shiny />}
+      </div>
+    );
+  },
 };

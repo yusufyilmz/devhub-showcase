@@ -48,22 +48,11 @@ export function ExperienceItem({
             aria-expanded={active}
             aria-label={`${companyName} - ${period}`}
             onClick={onActivate}
-            onFocus={onActivate}
-            // Hover targets stay fixed: a tab never moves when selected,
-            // so pointer-enter cannot retrigger from a shifting layout.
-            onPointerEnter={(event) => {
-              if (!active && (event.pointerType === "mouse" || event.pointerType === "pen")) {
-                onActivate?.();
-              }
-            }}
             title={`${companyName} - ${period}`}
             type="button"
             variant="unstyled"
           >
             <span className="experience-folder-tab-name">{companyName}</span>
-            <span aria-hidden="true" className="experience-folder-tab-separator">
-              -
-            </span>
             <span className="experience-folder-tab-date">{period}</span>
           </Button>
         </h3>

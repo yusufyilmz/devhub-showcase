@@ -69,27 +69,32 @@ describe("ExperienceList", () => {
     expect(screen.queryByText("Printed the field guide.")).toBeNull();
   });
 
-  it("brings a different folder to the front on hover, focus, or click", () => {
+  it("moves the clicked vertical header to the front slot above its details", () => {
     render(<ExperienceList experiences={roles} />);
     const north = screen.getByRole("button", { name: /North Press/ });
     const harbor = screen.getByRole("button", { name: /Harbor Library/ });
     const atlas = screen.getByRole("button", { name: /Atlas Studio/ });
 
-    fireEvent.pointerEnter(north, { pointerType: "mouse" });
+    fireEvent.click(north);
     expect(north.getAttribute("aria-expanded")).toBe("true");
-    // Selecting a folder does not move tabs beneath the cursor.
     expect(north.closest(".experience-folder")?.getAttribute("style")).toContain(
-      "--folder-index: 1",
+      "--folder-index: 2; --folder-layer: 4",
     );
     expect(atlas.closest(".experience-folder")?.getAttribute("style")).toContain(
-      "--folder-index: 2",
+      "--folder-index: 1; --folder-layer: 2",
     );
     expect(atlas.getAttribute("aria-expanded")).toBe("false");
     expect(screen.getByText("Printed the field guide.")).toBeTruthy();
     expect(screen.queryByText("Shipped the archive.")).toBeNull();
 
-    fireEvent.focus(harbor);
+    fireEvent.click(harbor);
     expect(harbor.getAttribute("aria-expanded")).toBe("true");
+    expect(harbor.closest(".experience-folder")?.getAttribute("style")).toContain(
+      "--folder-index: 2; --folder-layer: 4",
+    );
+    expect(north.closest(".experience-folder")?.getAttribute("style")).toContain(
+      "--folder-index: 0; --folder-layer: 1",
+    );
     expect(screen.getByText("Archived the catalog.")).toBeTruthy();
 
     fireEvent.click(atlas);
@@ -97,16 +102,22 @@ describe("ExperienceList", () => {
     expect(screen.getByText("Shipped the archive.")).toBeTruthy();
   });
 
-  it("keeps the selected folder stable while the pointer moves inside it", () => {
+  it("keeps the current folder open when another tab is hovered or focused", () => {
     render(<ExperienceList experiences={roles} />);
     const north = screen.getByRole("button", { name: /North Press/ });
     const harbor = screen.getByRole("button", { name: /Harbor Library/ });
+    const atlas = screen.getByRole("button", { name: /Atlas Studio/ });
 
-    fireEvent.pointerEnter(north, { pointerType: "mouse" });
-    fireEvent.pointerMove(harbor, { pointerType: "mouse" });
-    expect(north.getAttribute("aria-expanded")).toBe("true");
+    fireEvent(
+      north,
+      Object.assign(new MouseEvent("pointerover", { bubbles: true }), { pointerType: "mouse" }),
+    );
+    expect(north.getAttribute("aria-expanded")).toBe("false");
+
+    fireEvent.focus(harbor);
     expect(harbor.getAttribute("aria-expanded")).toBe("false");
-    expect(screen.getByText("Printed the field guide.")).toBeTruthy();
+    expect(atlas.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText("Shipped the archive.")).toBeTruthy();
   });
 
   it("supports a horizontal folder stack", () => {

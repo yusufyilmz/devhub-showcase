@@ -31,6 +31,8 @@ export function ItemContent({
   video = false,
   language,
   hideLink = false,
+  hideMedia = false,
+  hideMetadata = false,
 }: ItemContentOptions) {
   const prose = item.body
     .split(/\n\s*\n/)
@@ -42,9 +44,9 @@ export function ItemContent({
     ));
   return (
     <>
-      <ItemMedia item={item} language={language} video={video} />
-      {item.value && <p className={presenterStyles.element2}>{item.value}</p>}
-      {item.period && <p className={presenterStyles.element3}>{item.period}</p>}
+      {!hideMedia && <ItemMedia item={item} language={language} video={video} />}
+      {!hideMetadata && item.value && <p className={presenterStyles.element2}>{item.value}</p>}
+      {!hideMetadata && item.period && <p className={presenterStyles.element3}>{item.period}</p>}
       {quote ? <blockquote>{prose}</blockquote> : prose}
       {item.details?.length ? (
         <ul>

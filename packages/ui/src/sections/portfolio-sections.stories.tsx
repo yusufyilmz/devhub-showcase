@@ -67,6 +67,32 @@ const experience = {
   updatedAt: timestamp,
 } satisfies ExperienceWithCompanyProjectAndSkills;
 
+const experiences = [
+  experience,
+  {
+    ...experience,
+    achievements: ["Set the type for a quarterly field report."],
+    company: { ...company, id: "north-press", name: "North Press" },
+    companyId: "north-press",
+    finishedAt: "2023-05-01",
+    id: "north-press-role",
+    projects: [],
+    role: "Editorial designer",
+    startedAt: "2021-02-01",
+  },
+  {
+    ...experience,
+    achievements: ["Kept the reading room open through a renovation."],
+    company: { ...company, id: "harbor-library", name: "Harbor Library" },
+    companyId: "harbor-library",
+    finishedAt: "2021-01-01",
+    id: "harbor-library-role",
+    projects: [],
+    role: "Studio assistant",
+    startedAt: "2019-04-01",
+  },
+];
+
 const skill = {
   createdAt: timestamp,
   experienceYear: null,
@@ -109,42 +135,58 @@ export const Education: Story = {
   render: () => <EducationsSection educations={[education]} />,
 };
 export const Experience: Story = {
+  render: () => <ExperienceSection experiences={experiences} />,
+};
+export const ExperienceHorizontal: Story = {
+  render: () => <ExperienceSection direction="horizontal" experiences={experiences} />,
+};
+export const Projects: Story = {
   render: () => (
-    <ExperienceSection
-      experiences={[
-        experience,
+    <ProjectsSection
+      projects={[
+        { ...project, imageUrl: "/examples/atlas-interface.svg", skills: [skill] },
         {
-          ...experience,
-          achievements: ["Set the type for a quarterly field report."],
-          company: { ...company, id: "north-press", name: "North Press" },
-          companyId: "north-press",
-          finishedAt: "2023-05-01",
-          id: "north-press-role",
-          projects: [],
-          role: "Editorial designer",
-          startedAt: "2021-02-01",
-        },
-        {
-          ...experience,
-          achievements: ["Kept the reading room open through a renovation."],
-          company: { ...company, id: "harbor-library", name: "Harbor Library" },
-          companyId: "harbor-library",
-          finishedAt: "2021-01-01",
-          id: "harbor-library-role",
-          projects: [],
-          role: "Studio assistant",
-          startedAt: "2019-04-01",
+          ...project,
+          description: "A visual identity that helped a neighborhood arts festival feel welcoming.",
+          id: "orbit-project",
+          imageUrl: "/examples/orbit-brand.svg",
+          title: "Orbit festival identity",
         },
       ]}
     />
   ),
 };
-export const Projects: Story = {
-  render: () => <ProjectsSection projects={[project]} />,
+export const Skills: Story = {
+  render: () => (
+    <SkillSection
+      skills={{
+        Design: [skill, { ...skill, id: "prototyping", name: "Prototyping" }],
+        Research: [
+          { ...skill, id: "interviews", name: "User interviews" },
+          { ...skill, id: "accessibility", name: "Accessibility audits" },
+        ],
+      }}
+    />
+  ),
 };
-export const Skills: Story = { render: () => <SkillSection skills={{ Design: [skill] }} /> };
 export const CurriculumVitae: Story = { render: () => <CVSection /> };
-export const Referrals: Story = { render: () => <ReferralSection referrals={[referral]} /> };
+export const Referrals: Story = {
+  render: () => (
+    <ReferralSection
+      referrals={[
+        referral,
+        {
+          ...referral,
+          feedback: "Alex helped us test a complicated idea with a simple prototype.",
+          id: "second-referral",
+          name: "Jamie Rivera",
+          recommendation: null,
+          relationship: "Product lead",
+        },
+      ]}
+    />
+  ),
+};
 export const ReviewQueue: Story = {
   render: () => (
     <ReviewSection
@@ -184,22 +226,47 @@ export const Article: Story = {
   render: () => (
     <Post
       item={{
-        body: "A short note on making an archive easier to explore.",
+        body: "When we first met the archive team, finding a report meant knowing who had written it. The first prototype gave readers another way in by letting them browse by subject.\n\nWe tested that approach with people who had never used the archive. Their questions helped us choose clearer labels and decide what information belonged in each search result.",
+        details: [
+          "Show a short description on each result.",
+          "Use subject labels readers already know.",
+        ],
         id: "example-post",
+        imageUrl: "/examples/atlas-interface.svg",
+        period: "June 2026",
         title: "Designing for discovery",
         url: "",
+        value: "Design practice",
       }}
     />
   ),
 };
 export const Contents: Story = {
   render: () => (
-    <TableOfContents
-      {...sectionStory("table-of-contents")}
-      anchors={[
-        { id: "introduction", title: "Introduction" },
-        { id: "work", title: "Selected work" },
-      ]}
-    />
+    <div className="grid items-start gap-lg md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <TableOfContents
+        {...sectionStory("table-of-contents")}
+        anchors={[
+          { id: "introduction", title: "Introduction" },
+          { id: "work", title: "Selected work" },
+        ]}
+      />
+      <div className="grid gap-xl">
+        <section className="scroll-mt-6" id="introduction">
+          <h2 className="mb-s text-2xl font-semibold">Introduction</h2>
+          <p className="max-w-prose text-muted-foreground">
+            This portfolio covers the research, prototypes, and final work behind two studio
+            projects.
+          </p>
+        </section>
+        <section className="scroll-mt-6" id="work">
+          <h2 className="mb-s text-2xl font-semibold">Selected work</h2>
+          <p className="max-w-prose text-muted-foreground">
+            The Atlas archive and Orbit festival identity each started with interviews and a small
+            prototype.
+          </p>
+        </section>
+      </div>
+    </div>
   ),
 };

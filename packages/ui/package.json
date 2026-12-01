@@ -26,7 +26,7 @@
     "./form": "./src/forms/form/index.ts",
     "./tag": "./src/feedback/tag/index.ts",
     "./select": "./src/forms/select/index.ts",
-    "./chip": "./src/feedback/chip/index.ts",
+    "./chip": "./src/feedback/tag/Chip.tsx",
     "./pagination": "./src/navigation/pagination/index.ts",
     "./textarea": "./src/forms/textarea/index.ts",
     "./notification": "./src/feedback/notification/index.ts",

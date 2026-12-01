@@ -12,6 +12,8 @@ export type ItemContentOptions = {
   item: CustomSection["items"][number];
   quote?: boolean;
   hideLink?: boolean;
+  hideMedia?: boolean;
+  hideMetadata?: boolean;
   video?: boolean;
   language?: SectionProps["language"];
 };
