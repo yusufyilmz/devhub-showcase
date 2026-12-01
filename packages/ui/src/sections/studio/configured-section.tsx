@@ -1,3 +1,5 @@
+import { Languages } from "lucide-react";
+
 import {
   formatPortfolioPeriod,
   getPortfolioCopy,
@@ -7,7 +9,9 @@ import {
   selectPortfolioContent,
 } from "@shared/config";
 
+import { Card } from "../../cards";
 import {
+  Section,
   SectionAccordion,
   SectionCarousel,
   SectionGrid,
@@ -123,7 +127,7 @@ function sectionItems(
       }));
     case "languages":
       return profile.languages.map((item) => ({
-        content: <p>{item.proficiency}</p>,
+        content: item.proficiency && <p>{item.proficiency}</p>,
         id: item.id,
         title: item.language,
       }));
@@ -154,10 +158,9 @@ export function ConfiguredSection({
     ),
   }));
   const view = sectionRendererViews[section.renderer];
-  const direction =
-    view === "cards" || view === "gallery" || view === "list"
-      ? profile.sectionSettings?.[section.kind]?.direction
-      : undefined;
+  const direction = ["cards", "gallery", "list"].includes(view)
+    ? profile.sectionSettings?.[section.kind]?.direction
+    : undefined;
   if (showEducationExample && section.kind === "education" && !profile.education.length) {
     items.push({
       content: (
@@ -174,6 +177,16 @@ export function ConfiguredSection({
   const text = getPortfolioCopy(profile.portfolioLanguage);
   const label = section.kind === "languages" ? text.spokenLanguages : text[section.kind];
   const props = { items, label };
+  if (section.renderer === "language-cards") {
+    return (
+      <LanguageCards
+        direction={direction}
+        id={previewId ?? section.kind}
+        portfolioType={profile.portfolioType}
+        {...props}
+      />
+    );
+  }
   return (
     <section
       className={configuredSectionStyles.element1}
@@ -199,6 +212,55 @@ export function ConfiguredSection({
     </section>
   );
 }
+
+function LanguageCards({
+  direction,
+  id,
+  items,
+  label,
+  portfolioType = "engineer",
+}: Pick<SectionViewOptions, "items" | "label"> & {
+  direction?: "row" | "column";
+  id: string;
+  portfolioType: PortfolioProfile["portfolioType"];
+}) {
+  return (
+    <Section
+      className={
+        portfolioType !== "engineer"
+          ? "folio-section scroll-mt-6 border-t border-border py-14 max-[600px]:py-[38px]"
+          : undefined
+      }
+      eyebrow=""
+      sectionId={id}
+      title={label}
+    >
+      <ul
+        className="m-0 grid list-none gap-md p-0 data-[direction=column]:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        data-direction={direction}
+      >
+        {items.map((item) => (
+          <Card asChild key={item.id}>
+            <li className="flex min-w-0 flex-row items-start gap-md border-border/75 p-md">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                <Languages aria-hidden="true" className="size-5" />
+              </span>
+              <div className="flex min-w-0 flex-col items-start gap-xs">
+                <h3 className="m-0 wrap-anywhere text-lg font-semibold leading-snug">
+                  {item.title}
+                </h3>
+                <div className="text-sm text-muted-foreground empty:hidden [&_p]:m-0">
+                  {item.content}
+                </div>
+              </div>
+            </li>
+          </Card>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
 function SectionView({ renderer, items, label }: SectionViewOptions) {
   const view = sectionRendererViews[renderer];
   if (view === "timeline")

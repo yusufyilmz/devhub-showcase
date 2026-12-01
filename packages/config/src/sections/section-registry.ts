@@ -56,12 +56,12 @@ export const sectionRegistry = {
   },
   languages: {
     defaults: {
-      consultant: "language-list",
-      creator: "language-list",
-      designer: "language-list",
-      engineer: "language-list",
-      minimal: "language-list",
-      trainer: "language-list",
+      consultant: "language-cards",
+      creator: "language-cards",
+      designer: "language-cards",
+      engineer: "language-cards",
+      minimal: "language-cards",
+      trainer: "language-cards",
     },
     name: "Languages",
     renderers: ["language-list", "language-cards"],

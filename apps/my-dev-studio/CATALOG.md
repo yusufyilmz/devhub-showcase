@@ -10,10 +10,10 @@ No public package export map or main entry is declared.
 
 | Script         | Command                                                                                                                                                                                                                                                                |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `build`        | `next build --webpack`                                                                                                                                                                                                                                                 |
+| `build`        | `next build`                                                                                                                                                                                                                                                           |
 | `clean`        | `node -e "require('node:fs').rmSync('.next',{recursive:true,force:true})"`                                                                                                                                                                                             |
 | `demo:seed`    | `node --env-file-if-exists=.env.local scripts/seed-demo.mjs`                                                                                                                                                                                                           |
-| `dev`          | `next dev --webpack --port=3001`                                                                                                                                                                                                                                       |
+| `dev`          | `next dev --port=3001`                                                                                                                                                                                                                                                 |
 | `format`       | `biome format --write .`                                                                                                                                                                                                                                               |
 | `format:check` | `biome format .`                                                                                                                                                                                                                                                       |
 | `kill`         | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:3001 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
@@ -43,6 +43,7 @@ No public package export map or main entry is declared.
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
 | `lucide-react`              | `^1.78.0`        | dependencies    |
 | `next`                      | `16.4.6`         | dependencies    |
+| `pdfmake`                   | `0.3.15`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |

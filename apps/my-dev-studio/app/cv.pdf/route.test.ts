@@ -70,7 +70,9 @@ describe("CvPdf", () => {
       const response = await GET();
       expect(response.status).toBe(200);
       expect(response.headers.get("Content-Type")).toBe("application/pdf");
-      expect(response.headers.get("Content-Disposition")).toContain("New_Name_CV.pdf");
+      expect(response.headers.get("Content-Disposition")).toBe(
+        'attachment; filename="New_Name_CV.pdf"',
+      );
       expect(response.headers.get("Cache-Control")).toBe("no-store");
       expect(response.headers.get("X-Profile-Revision")).toBe("9");
       expect(
@@ -80,6 +82,14 @@ describe("CvPdf", () => {
       ).toBe("%PDF-");
       expect((await GET()).headers.get("X-Profile-Revision")).toBe("10");
       expect(published).toHaveBeenCalledTimes(2);
+    });
+    it("opens the PDF inline when requested by the résumé link", async () => {
+      published.mockResolvedValue({ profile: { ...profile, name: "New Name" }, revision: 9 });
+      const response = await GET(new Request("https://example.com/cv.pdf?view=1"));
+      expect(response.headers.get("Content-Disposition")).toBe(
+        'inline; filename="New_Name_CV.pdf"',
+      );
+      expect(response.headers.get("Content-Type")).toBe("application/pdf");
     });
     it("fails clearly when published storage is unavailable", async () => {
       published.mockRejectedValue(new Error("Unavailable"));

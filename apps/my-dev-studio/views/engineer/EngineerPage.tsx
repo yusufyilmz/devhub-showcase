@@ -1,3 +1,5 @@
+import "./engineer-page.css";
+
 import type { ComponentProps, ReactNode } from "react";
 
 import {
@@ -17,7 +19,6 @@ import {
   ExperienceSection,
   ProjectsSection,
   ReferralSection,
-  Section,
   SkillSection,
   SummarySection,
 } from "@shared/ui/sections";
@@ -57,18 +58,6 @@ export function EngineerPage({
     "education-timeline": educations.length > 0 && (
       <EducationsSection educations={educations} language={profile.portfolioLanguage} />
     ),
-    "language-list": profile.languages.length > 0 && (
-      <Section
-        eyebrow={text.spokenLanguages}
-        sectionId="languages"
-        subtitle=""
-        title={text.spokenLanguages}
-      >
-        <p>
-          {profile.languages.map((item) => `${item.language} (${item.proficiency})`).join(" · ")}
-        </p>
-      </Section>
-    ),
     "project-cards": projects.length > 0 && (
       <ProjectsSection language={profile.portfolioLanguage} projects={projects} />
     ),
@@ -94,7 +83,7 @@ export function EngineerPage({
         >
           <SummarySection featured={featured} profile={profile} />
         </HeroSurface>
-        <div className="portfolio-inner [width:100%] [max-width:1200px] [padding:0_40px] [margin:auto] max-[767px]:[padding:0_22px]">
+        <div className="portfolio-inner">
           <RegisteredSections arrange={arrange} profile={sourceProfile} renderers={renderers} />
           {extras && <ReferralSection language={profile.portfolioLanguage} referrals={referrals} />}
         </div>

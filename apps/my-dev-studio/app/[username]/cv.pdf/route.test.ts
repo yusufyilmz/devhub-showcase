@@ -35,4 +35,26 @@ describe("CvPdf", () => {
     expect(response.headers.get("location")).toBe("https://example.com/current-owner/cv.pdf");
     expect(mocks.render).not.toHaveBeenCalled();
   });
+
+  it("preserves the inline preview when redirecting a previous username", async () => {
+    mocks.publicRead.mockResolvedValue(null);
+    mocks.resolve.mockResolvedValue({ id: "same-profile", username: "current-owner" });
+    const response = await GET(new Request("https://example.com/old-owner/cv.pdf?view=1"), {
+      params: Promise.resolve({ username: "old-owner" }),
+    });
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe(
+      "https://example.com/current-owner/cv.pdf?view=1",
+    );
+  });
+
+  it("requests inline rendering for a published PDF preview", async () => {
+    const snapshot = { id: "same-profile" };
+    mocks.publicRead.mockResolvedValue(snapshot);
+    mocks.render.mockResolvedValue(new Response(null));
+    await GET(new Request("https://example.com/alice/cv.pdf?view=1"), {
+      params: Promise.resolve({ username: "alice" }),
+    });
+    expect(mocks.render).toHaveBeenCalledWith(snapshot, "inline");
+  });
 });

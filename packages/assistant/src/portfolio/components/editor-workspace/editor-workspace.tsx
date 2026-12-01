@@ -77,7 +77,7 @@ export function EditorWorkspace({
         sectionListId={sectionListId}
         username={username}
       />
-      <SidebarInset className="editor-workspace-body [flex:1] [min-width:0]">
+      <SidebarInset className="editor-workspace-body [flex:1] [min-width:0] gap-md">
         {heading}
         <div className="editor-workspace-main [min-width:0] [overflow:clip] [background:var(--card)] [border:1px_solid_var(--border)] [border-radius:16px]">
           <div

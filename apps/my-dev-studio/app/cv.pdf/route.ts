@@ -9,16 +9,17 @@ export const runtime = "nodejs";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request?: Request) {
   try {
     const snapshot = await getPublishedProfile("cv");
     const pdf = await renderCv(snapshot.profile, template);
     const name =
       snapshot.profile.name.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Profile";
+    const preview = request && new URL(request.url).searchParams.get("view") === "1";
     return new Response(new Uint8Array(pdf), {
       headers: {
         "Cache-Control": "no-store",
-        "Content-Disposition": `attachment; filename="${name}_CV.pdf"`,
+        "Content-Disposition": `${preview ? "inline" : "attachment"}; filename="${name}_CV.pdf"`,
         "Content-Type": "application/pdf",
         "X-Content-Type-Options": "nosniff",
         "X-Profile-Revision": String(snapshot.revision),

@@ -13,6 +13,7 @@ export const SkillCategoryItem: React.FC<SkillCategoryItemProps> = ({ name, skil
       interaction="static"
       layout="plain"
       surface="portfolio"
+      variant="gradient"
     >
       <h3 className="m-0 border-b border-border/70 pb-s text-lg font-semibold text-card-foreground wrap-anywhere">
         {capitalizeFirstLetter(name)}

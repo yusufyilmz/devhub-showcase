@@ -396,11 +396,23 @@ Sizes: `xs` 24px, `sm` 28px, default 32px, `lg` 36px. Icon-only sizes match thos
 
 ### Card
 
-`packages/ui/src/components/card`
+`@shared/ui/cards` · [implementation](packages/ui/src/cards/card/Card.tsx)
 
 Background `{colors.card}`, text `{colors.ink}`, 1px border, radius `{rounded.xl}`, vertical padding `{spacing.md}`, column layout with a `{spacing.md}` gap. Header and footer pad horizontally by `{spacing.md}`. The title is 16px semibold. Description is 14px muted. Hover washes 4% foreground over the fill. `interaction="lift"` swaps that wash for an 8% accent tint and a stronger accent border. The card does not move.
 
 **`section-card`** is the published version. Background `{colors.surface-studio}`, 14px radius, 24px padding, and the soft shadow above. Hover shifts the border toward the accent.
+
+| `variant`  | Surface                                           | Use                                                |
+| ---------- | ------------------------------------------------- | -------------------------------------------------- |
+| `default`  | Solid card fill without a shadow                  | Ordinary content and repeated panels               |
+| `elevated` | Solid fill with a large shadow                    | A lead panel that needs more depth                 |
+| `glass`    | Translucent fill with backdrop blur               | Cards over visible media or decorative backgrounds |
+| `gradient` | Theme primary and accent tones over the card fill | A highlighted group, such as portfolio skills      |
+| `subtle`   | Muted fill with a softer border                   | Secondary or nested content                        |
+
+Set the surface with `variant`, then choose `layout` and `interaction` separately. The Skills grid uses `variant="gradient"`, `layout="plain"`, and `interaction="static"`. The category stays stationary while each skill tag handles its own hover effect. For cards built with `contentOptions`, set `contentOptions.variant` instead. The `appearance` prop adds another fill treatment, so combine it with `variant` only when the intended composition uses both.
+
+Compare the [Card Variants story](http://127.0.0.1:6006/?path=/story/ui-cards-v2-card--variants) in light and dark before using glass or gradient for text-heavy content.
 
 ### Input and textarea
 

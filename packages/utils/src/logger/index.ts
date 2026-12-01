@@ -24,9 +24,6 @@ const createLogger = (hostname: string): Logger => {
 
   if (env.NODE_ENV !== "production") {
     options.level = "debug";
-    options.transport = {
-      target: "pino-pretty",
-    };
   }
 
   if (env.LOG_LEVEL) {

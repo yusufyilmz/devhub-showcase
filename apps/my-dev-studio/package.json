@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "next build --webpack",
+    "build": "next build",
     "clean": "node -e \"require('node:fs').rmSync('.next',{recursive:true,force:true})\"",
     "demo:seed": "node --env-file-if-exists=.env.local scripts/seed-demo.mjs",
-    "dev": "next dev --webpack --port=3001",
+    "dev": "next dev --port=3001",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "kill": "node -e \"const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:3001 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }\"",
@@ -35,6 +35,7 @@
     "@supabase/supabase-js": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
+    "pdfmake": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"

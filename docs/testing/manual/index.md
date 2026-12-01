@@ -1,6 +1,6 @@
 # Manual feature testing
 
-Local tooling: [Local development setup and test login](local-development.md).
+Local tooling: [Local development, Turbopack, and test login](local-development.md).
 
 Shared feature ownership: [Assistant, chat, companion and portfolio migration](assistant-package.md).
 
@@ -47,7 +47,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Page section rail and hover previews                               | Implemented where the page has navigable sections                                                             | [Open guide](section-navigation.md)     |
 | Shared controls, feedback, forms and layout                        | Implemented; flat Once-style surfaces; local Storybook required                                               | [Open guide](shared-ui.md)              |
 | Studio editor header, section hierarchy and footer                 | Implemented; verify at desktop and phone widths                                                               | [Open guide](editor-presentation.md)    |
-| Featured engineer portfolio                                        | Implemented for the main public portfolio                                                                     | [Open guide](featured-portfolio.md)     |
+| Engineer portfolio and featured introduction                       | Section spacing, language cards, résumé preview, experience folders, and the featured hero                    | [Open guide](featured-portfolio.md)     |
 | Assistant companions                                               | Animated launchers, chat input companions, request reactions, guest guidance and notices                      | [Open guide](agent-companion.md)        |
 | Portfolio referral reviews                                         | Owner-only moderation under the original portfolio username                                                   | [Guide](portfolio-reviews.md)           |
 | Companion feature guides                                           | Timed contextual tips, feature catalogs, and private completion progress                                      | [Guide](companion-feature-guide.md)     |

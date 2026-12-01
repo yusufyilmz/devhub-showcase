@@ -55,9 +55,15 @@ export function RegisteredSections({
     );
   }
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: too complex logic
   function render(section: Entry) {
     if (section.kind === "custom") return renderCustom(section);
     if (!section.settings.visible) return null;
+    if (section.renderer === "language-cards") {
+      return profile.languages.length > 0 ? (
+        <ConfiguredSection profile={profile} section={section} />
+      ) : null;
+    }
     if (profile.sectionSettings?.[section.kind]?.renderer) {
       if (arrange && section.kind !== "about" && !getSectionItems(profile, section.kind).length)
         return null;

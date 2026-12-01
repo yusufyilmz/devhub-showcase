@@ -30,7 +30,7 @@ describe("SectionRegistry", () => {
       }
     }
   });
-  it("preserves defaults for existing documents, including designer work first and engineer timelines", () => {
+  it("resolves defaults for existing documents, including designer work first and engineer language cards", () => {
     const defaultSections = getPortfolioSections({});
     expect(defaultSections.map(({ renderer }) => renderer)).toEqual([
       "about-card",
@@ -38,7 +38,7 @@ describe("SectionRegistry", () => {
       "project-cards",
       "skill-groups",
       "education-timeline",
-      "language-list",
+      "language-cards",
     ]);
     const designer = getPortfolioSections({ portfolioType: "designer" });
     expect(designer[0]?.renderer).toBe("project-gallery");
@@ -81,6 +81,7 @@ describe("SectionRegistry", () => {
   it("dispatches by renderer in saved order without introducing DOM wrappers", () => {
     const saved = {
       ...profile,
+      languages: [],
       sectionOrder: [...portfolioSectionIds].reverse(),
     };
     const markup = renderToStaticMarkup(
@@ -89,7 +90,6 @@ describe("SectionRegistry", () => {
         renderers={{
           "about-card": <section>A</section>,
           "education-timeline": <section>E</section>,
-          "language-list": <section>F</section>,
           "project-cards": <section>C</section>,
           "skill-groups": <section>D</section>,
           timeline: <section>B</section>,
@@ -97,7 +97,7 @@ describe("SectionRegistry", () => {
       />,
     );
     expect(markup).toBe(
-      "<section>F</section><section>E</section><section>D</section><section>C</section><section>B</section><section>A</section>",
+      "<section>E</section><section>D</section><section>C</section><section>B</section><section>A</section>",
     );
     expect(() =>
       renderToStaticMarkup(<RegisteredSections profile={profile} renderers={{}} />),
