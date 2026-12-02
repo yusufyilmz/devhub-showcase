@@ -687,7 +687,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `react-dom`                       | `19.3.1`         | dependencies    |
 | `react-hook-form`                 | `^7.92.0`        | dependencies    |
 | `react-resizable-panels`          | `^2.1.9`         | dependencies    |
-| `recharts`                        | `^2.15.4`        | dependencies    |
+| `recharts`                        | `^3.11.3`        | dependencies    |
 | `shadcn`                          | `^4.23.0`        | dependencies    |
 | `sonner`                          | `^2.0.8`         | dependencies    |
 | `tw-animate-css`                  | `^1.4.0`         | dependencies    |

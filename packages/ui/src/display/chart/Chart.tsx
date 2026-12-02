@@ -151,6 +151,7 @@ function ChartTooltipRow({
   item,
   nameKey,
   nestLabel,
+  payload,
   tooltipLabel,
 }: ChartTooltipRowOptions) {
   const key = tooltipItemKey(nameKey, item);
@@ -159,9 +160,7 @@ function ChartTooltipRow({
   const rowClass = cn(chartStyles.rowClass, indicator === "dot" && chartStyles.rowClass2);
 
   if (formatter && item?.value !== undefined && item.name) {
-    return (
-      <div className={rowClass}>{formatter(item.value, item.name, item, index, item.payload)}</div>
-    );
+    return <div className={rowClass}>{formatter(item.value, item.name, item, index, payload)}</div>;
   }
 
   return (
@@ -250,9 +249,10 @@ function ChartTooltipContent({
             index={index}
             indicator={indicator}
             item={item}
-            key={item.dataKey}
+            key={item.graphicalItemId}
             nameKey={nameKey}
             nestLabel={nestLabel}
+            payload={payload}
             tooltipLabel={tooltipLabel}
           />
         ))}

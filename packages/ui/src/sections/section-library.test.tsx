@@ -41,7 +41,7 @@ const newId = () => `12345678-1234-4234-8234-${String(++sequence).padStart(12, "
 
 describe("SectionLibrary", () => {
   afterEach(cleanup);
-  it.skip("provides working public renderer and editor entry points for all 42 source section families and native additions", () => {
+  it("provides working public renderer and editor entry points for all 42 source section families and native additions", () => {
     const fixture = JSON.parse(readFileSync(pageforgeFixture, "utf8"));
     expect(fixture.content.main[0].blocks).toHaveLength(42);
     for (const type of authorableSectionTypes) {
@@ -77,7 +77,13 @@ describe("SectionLibrary", () => {
       });
       // Provider-specific URLs are validated separately below.
       const View = sectionRenderers[type];
-      expect(renderToStaticMarkup(<View section={section} />)).toContain(section.title);
+      const markup = renderToStaticMarkup(
+        <View anchors={[{ id: "sample-target", title: "Sample section" }]} section={section} />,
+      );
+      expect(markup, type).toContain(section.title);
+      if (type === "table-of-contents") {
+        expect(markup).toContain('href="#sample-target"');
+      }
       const Editor = sectionEditors[type];
       expect(renderToStaticMarkup(<Editor onChange={() => {}} section={section} />)).toContain(
         "Section description",
