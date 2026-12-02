@@ -27,12 +27,14 @@ export function PageInspector({
   onDirtyChange: (dirty: boolean) => void;
   disabled: boolean;
 }) {
-  const [pending, setPending] = useState({ presentation: placement.presentation, section });
-  const [dirty, setDirty] = useState(false);
+  const [changes, setChanges] = useState<{
+    presentation: PageForgePlacement["presentation"];
+    section: PageForgeSection;
+  }>();
+  const pending = changes ?? { presentation: placement.presentation, section };
 
   function update(section: PageForgeSection, presentation = pending.presentation) {
-    setPending({ presentation, section });
-    setDirty(true);
+    setChanges({ presentation, section });
     onDirtyChange(true);
   }
 
@@ -48,18 +50,29 @@ export function PageInspector({
       {pending.section.kind === "hero" && (
         <HeroImageEditor assets={assets} section={pending.section} update={update} />
       )}
-      <div>
+      <div className="flex flex-wrap gap-xs">
         <Button
-          disabled={!dirty}
+          disabled={!changes}
           onClick={() => {
             if (onApply(pending.section, pending.presentation)) {
-              setDirty(false);
+              setChanges(undefined);
               onDirtyChange(false);
             }
           }}
         >
           Apply section changes
         </Button>
+        {changes && (
+          <Button
+            onClick={() => {
+              setChanges(undefined);
+              onDirtyChange(false);
+            }}
+            variant="outline"
+          >
+            Discard inspector changes
+          </Button>
+        )}
       </div>
     </fieldset>
   );

@@ -139,10 +139,10 @@ export function PageBuilder({
             Open saved preview
           </Button>
           <Button
-            disabled={editor.busy || editor.conflict || !editor.hasEdits || dirty}
+            disabled={editor.busy || editor.conflict || !editor.hasEdits}
             onClick={editor.save}
           >
-            {editor.retry ? "Retry save" : "Save page"}
+            {editor.retry ? "Retry save" : dirty ? "Save applied changes" : "Save page"}
           </Button>
         </div>
       </div>
@@ -159,7 +159,8 @@ export function PageBuilder({
       )}
       {dirty && (
         <p className="text-sm">
-          Apply section changes in the inspector before saving or switching sections.
+          Apply the inspector changes to include them in the next save. Saving now saves only the
+          applied changes.
         </p>
       )}
       <div className="grid min-w-0 gap-lg lg:grid-cols-[minmax(17rem,1fr)_minmax(0,2fr)]">
@@ -267,7 +268,7 @@ export function PageBuilder({
             <PageInspector
               assets={assets}
               disabled={locked}
-              key={`${active.id}-${editor.draft.revision}`}
+              key={active.id}
               onApply={(next, presentation) =>
                 editor.apply({ placementId: active.id, presentation, section: next, type: "edit" })
               }

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { pageLimits } from "@shared/config";
 import type { PageForgeDraft } from "@shared/lib/repositories/pageforge";
 import { pageForgePageContentSchema } from "@shared/lib/schemas/pageforge";
 import {
@@ -10,6 +11,10 @@ import {
 } from "@shared/lib/services/pageforge-edits";
 
 export type PageEdit = PageForgeEditRequest["operations"][number];
+
+function serializeEdits(expectedRevision: number, operations: PageEdit[], requestId: string) {
+  return JSON.stringify({ expectedRevision, operations, requestId });
+}
 
 export function usePageDraft(initial: PageForgeDraft, endpoint: string) {
   const [draft, setDraft] = useState(initial);
@@ -23,14 +28,24 @@ export function usePageDraft(initial: PageForgeDraft, endpoint: string) {
 
   function apply(edit: PageEdit) {
     if (inFlight.current || retry) return false;
-    if (edits.length === 80) {
+    const batch = [...edits, edit];
+    // Reserve room for the largest revision after reapplying a conflicting draft.
+    const estimatedBody = serializeEdits(
+      2_147_483_646,
+      batch,
+      "00000000-0000-0000-0000-000000000000",
+    );
+    if (
+      batch.length > pageLimits.placementsPerPage ||
+      new TextEncoder().encode(estimatedBody).byteLength > pageLimits.bytes
+    ) {
       setMessage("Save the current batch before applying more edits.");
       return false;
     }
     try {
       const next = applyPageForgeEdits(draft, [edit]);
       setDraft({ ...draft, ...next });
-      setEdits([...edits, edit]);
+      setEdits(batch);
       if (!conflict) setMessage("");
       return true;
     } catch {
@@ -47,7 +62,7 @@ export function usePageDraft(initial: PageForgeDraft, endpoint: string) {
     const requestId = request.current;
     try {
       const response = await fetch(endpoint, {
-        body: JSON.stringify({ expectedRevision: draft.revision, operations: edits, requestId }),
+        body: serializeEdits(draft.revision, edits, requestId),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });

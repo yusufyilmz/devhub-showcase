@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PageBuilder } from "./page-builder";
 
@@ -8,7 +8,10 @@ const pageId = "10000000-0000-4000-8000-000000000001";
 const siteId = "10000000-0000-4000-8000-000000000002";
 
 describe("PageForge page builder", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
 
   it("moves a section with focus recovery and keeps duplicated section content independent", async () => {
     render(
@@ -58,5 +61,13 @@ describe("PageForge page builder", () => {
         .map(({ textContent }) => textContent),
     ).toEqual(["Home", "Text", "Introduction", "Copy"]);
     expect(screen.getByRole("button", { name: "Phone" }).getAttribute("aria-pressed")).toBe("true");
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ revision: 2 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const inspector = screen.getByRole<HTMLInputElement>("textbox", { name: "Heading" });
+    fireEvent.change(inspector, { target: { value: "Still in inspector" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save applied changes" }));
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Revision 2"));
+    expect(inspector.value).toBe("Still in inspector");
+    expect(String(fetchMock.mock.calls[0]?.[1]?.body)).not.toContain("Still in inspector");
   });
 });

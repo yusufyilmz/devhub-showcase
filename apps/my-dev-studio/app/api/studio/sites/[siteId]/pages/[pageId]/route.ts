@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { AuthAccessError, sameOrigin } from "@shared/auth";
+import { pageLimits } from "@shared/config";
 import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
 import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
 import {
@@ -64,7 +65,7 @@ export async function PATCH(request: Request, { params }: Context) {
     const scope = path.safeParse(await params);
     if (!scope.success) return reply({ error: "Page not found" }, 404);
 
-    const maxBytes = 250_000;
+    const maxBytes = pageLimits.bytes;
     if (Number(request.headers.get("content-length")) > maxBytes) {
       return reply({ error: "Edit exceeds 250000 bytes" }, 413);
     }

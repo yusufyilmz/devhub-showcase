@@ -20,3 +20,8 @@
 - `pnpm exec vitest run --project pglite packages/lib/src/db/rls/pageforge.test.ts`
 - `pnpm exec vitest run --project unit apps/my-dev-studio/views/pageforge`
 - [Document, API and Storybook guide](pageforge-foundation.md)
+
+## Draft limits and system appearance
+
+- Apply repeated edits to a long section until the editor asks you to save the current batch. Save the applied changes, then apply the text still in the inspector and save again.
+- Set a site's theme to **System**. With the published page open signed out, switch the operating system between light and dark. The site follows the system preference. A site set to **Light** or **Dark** keeps that appearance.

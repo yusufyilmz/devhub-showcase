@@ -13,6 +13,7 @@ import type {
 
 import { Button } from "../../buttons/button";
 import { SectionFrame } from "../section/section-frame";
+import { PageForgeTheme } from "./page-theme";
 
 type ResolvePage = (pageId: string) => string | undefined;
 
@@ -165,10 +166,10 @@ export function PageForgePageComposition({
 
   const aside = document.layout === "split-scroll" ? renderRegion("aside") : null;
   return (
-    <div
+    <PageForgeTheme
       className="@container relative grid min-w-0 bg-background text-foreground"
-      data-theme={settings.theme === "system" ? undefined : settings.theme}
       lang={settings.language}
+      theme={settings.theme}
     >
       <a
         className={cn(
@@ -248,6 +249,6 @@ export function PageForgePageComposition({
           </p>
         </footer>
       )}
-    </div>
+    </PageForgeTheme>
   );
 }

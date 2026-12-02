@@ -12,9 +12,10 @@ const initial: PageForgeDraft = {
   sections: [],
   slug: "home",
 };
+const placementId = "10000000-0000-4000-8000-000000000001";
 const add: PageEdit = {
   ids: {
-    placementId: "10000000-0000-4000-8000-000000000001",
+    placementId,
     sectionId: "10000000-0000-4000-8000-000000000002",
   },
   index: 0,
@@ -44,6 +45,31 @@ describe("PageForge draft editor requests", () => {
     expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(fetchMock.mock.calls[1]?.[1]?.body);
     expect(result.current.hasEdits).toBe(false);
     expect(result.current.draft.revision).toBe(2);
+  });
+
+  it("rejects an edit that would make the queue unsavable and saves the accepted batch", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ revision: 2 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { result } = renderHook(() => usePageDraft(initial, "/page"));
+    act(() => {
+      result.current.apply(add);
+    });
+    for (let index = 0; index < 7; index++) {
+      act(() => {
+        expect(
+          result.current.apply({
+            placementId,
+            section: { body: "界".repeat(12000), kind: "text", schemaVersion: 1 },
+            type: "edit",
+          }),
+        ).toBe(index < 6);
+      });
+    }
+    expect(result.current.message).toMatch(/save the current batch/i);
+    await act(() => result.current.save());
+    const body = String(fetchMock.mock.calls[0]?.[1]?.body);
+    expect(new TextEncoder().encode(body).byteLength).toBeLessThanOrEqual(250_000);
+    expect(JSON.parse(body).operations).toHaveLength(7);
   });
 
   it("preserves local edits after conflicts and explicitly replays them on the latest revision", async () => {
