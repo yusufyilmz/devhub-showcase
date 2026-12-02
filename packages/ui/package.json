@@ -19,6 +19,7 @@
     "./sections": "./src/sections/index.ts",
     "./section-editors": "./src/sections/studio/editors.ts",
     "./home-section": "./src/sections/home-section/index.ts",
+    "./pageforge": "./src/sections/pageforge/index.ts",
     "./theme": "./src/theme/index.ts",
     "./providers": "./src/providers/index.ts",
     "./sidebar": "./src/navigation/sidebar/index.ts",

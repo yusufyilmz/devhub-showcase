@@ -9,7 +9,7 @@ const nextConfig = {
       { destination: "/studio/:path*", permanent: false, source: "/admin/:path*" },
     ];
   },
-  serverExternalPackages: ["openai", "pino", "pdfmake"],
+  serverExternalPackages: ["openai", "pino", "pdfmake", "sharp"],
   transpilePackages: [
     "@shared/env",
     "@shared/calendar",

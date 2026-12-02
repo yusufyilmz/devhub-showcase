@@ -10,7 +10,7 @@ export default generatePlaywrightConfig("http://localhost:3100", {
   testMatch: "**/*.spec.{ts,tsx}",
   webServer: [
     {
-      command: "pnpm exec tsx e2e/fixture-server.mjs",
+      command: "node --import tsx e2e/fixture-server.mjs",
       reuseExistingServer: false,
       url: "http://127.0.0.1:3101/health",
     },
@@ -23,6 +23,7 @@ export default generatePlaywrightConfig("http://localhost:3100", {
         NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "e2e-public-placeholder",
         NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3101",
         OPENAI_API_KEY: "",
+        PAGEFORGE_BUILDER: "true",
         REDIS_TOKEN: "",
         REDIS_URL: "",
         SUPABASE_SERVICE_ROLE_KEY: "fixture-scheduler-service",

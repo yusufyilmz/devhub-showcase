@@ -34,6 +34,126 @@ type CompanionProgressRow = {
 export interface Database {
   public: {
     Tables: {
+      site_page_revisions: {
+        Row: {
+          created_at: string;
+          document: Json;
+          owner_id: string;
+          page_id: string;
+          request: Json;
+          request_id: string;
+          revision: number;
+          sections: Json;
+          site_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          document: Json;
+          owner_id: string;
+          page_id: string;
+          request: Json;
+          request_id: string;
+          revision: number;
+          sections: Json;
+          site_id: string;
+        };
+        Update: {
+          created_at?: string;
+          document?: Json;
+          owner_id?: string;
+          page_id?: string;
+          request?: Json;
+          request_id?: string;
+          revision?: number;
+          sections?: Json;
+          site_id?: string;
+        };
+        Relationships: [{"foreignKeyName":"site_page_revisions_page_id_site_id_owner_id_fkey","columns":["page_id","site_id","owner_id"],"isOneToOne":false,"referencedRelation":"site_pages","referencedColumns":["id","site_id","owner_id"]}];
+      };
+      site_pages: {
+        Row: {
+          archived_at: string | null;
+          document: Json;
+          id: string;
+          owner_id: string;
+          revision: number;
+          site_id: string;
+          slug: string;
+        };
+        Insert: {
+          archived_at?: string | null;
+          document: Json;
+          id?: string;
+          owner_id?: string;
+          revision?: number;
+          site_id: string;
+          slug: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          document?: Json;
+          id?: string;
+          owner_id?: string;
+          revision?: number;
+          site_id?: string;
+          slug?: string;
+        };
+        Relationships: [{"foreignKeyName":"site_pages_site_id_owner_id_fkey","columns":["site_id","owner_id"],"isOneToOne":false,"referencedRelation":"sites","referencedColumns":["id","owner_id"]}];
+      };
+      site_sections: {
+        Row: {
+          document: Json;
+          id: string;
+          owner_id: string;
+          page_id: string;
+          site_id: string;
+        };
+        Insert: {
+          document: Json;
+          id?: string;
+          owner_id?: string;
+          page_id: string;
+          site_id: string;
+        };
+        Update: {
+          document?: Json;
+          id?: string;
+          owner_id?: string;
+          page_id?: string;
+          site_id?: string;
+        };
+        Relationships: [{"foreignKeyName":"site_sections_page_id_site_id_owner_id_fkey","columns":["page_id","site_id","owner_id"],"isOneToOne":false,"referencedRelation":"site_pages","referencedColumns":["id","site_id","owner_id"]}];
+      };
+      sites: {
+        Row: {
+          active_release_id: string | null;
+          archived_at: string | null;
+          handle: string;
+          id: string;
+          owner_id: string;
+          release_epoch: number;
+          settings: Json;
+        };
+        Insert: {
+          active_release_id?: string | null;
+          archived_at?: string | null;
+          handle: string;
+          id?: string;
+          owner_id?: string;
+          release_epoch?: number;
+          settings: Json;
+        };
+        Update: {
+          active_release_id?: string | null;
+          archived_at?: string | null;
+          handle?: string;
+          id?: string;
+          owner_id?: string;
+          release_epoch?: number;
+          settings?: Json;
+        };
+        Relationships: [];
+      };
       billing_assignments: {
         Row: {
           account_id: string;
@@ -860,6 +980,54 @@ export interface Database {
       [_ in never]: never;
     };
     Functions: {
+      save_site_page: {
+        Args: { edit_request: Json; edit_request_id: string; expected_revision: number; next_document: Json; next_sections: Json; target_page: string; target_site: string };
+        Returns: Json;
+      };
+      manage_site_page: {
+        Args: { operation: string; page_slug?: string; page_title?: string; replacement_home?: string; target_page?: string; target_site: string };
+        Returns: string;
+      };
+      pageforge_upload_asset: {
+        Args: { asset_label: string; png_base64: string; target_site: string };
+        Returns: string;
+      };
+      pageforge_list_assets: {
+        Args: { target_site: string };
+        Returns: Json;
+      };
+      pageforge_set_asset_approval: {
+        Args: { approved: boolean; target_asset: string; target_site: string };
+        Returns: boolean;
+      };
+      pageforge_read_draft_asset: {
+        Args: { target_asset: string; target_site: string };
+        Returns: string;
+      };
+      pageforge_release_review: {
+        Args: { target_site: string };
+        Returns: Json;
+      };
+      pageforge_change_release: {
+        Args: { change_kind: string; change_request: string; restore_release?: string; review_token: string; target_site: string };
+        Returns: Json;
+      };
+      pageforge_read_release: {
+        Args: { target_handle: string; target_path: string };
+        Returns: Json;
+      };
+      pageforge_public_paths: {
+        Args: {  };
+        Returns: Json;
+      };
+      pageforge_read_public_asset: {
+        Args: { target_asset: string; target_handle: string };
+        Returns: string;
+      };
+      pageforge_apply_template: {
+        Args: { site_settings: Json; target_handle: string; target_site?: string; template_key: string; template_pages: Json };
+        Returns: string;
+      };
       enqueue_linkedin_alert: {
         Args: { address_token: string; verified_sender: string; candidates: Json };
         Returns: number;
