@@ -77,10 +77,10 @@ describe("ExperienceList", () => {
 
     fireEvent.click(north);
     expect(north.getAttribute("aria-expanded")).toBe("true");
-    expect(north.closest(".experience-folder")?.getAttribute("style")).toContain(
+    expect(north.closest("li")?.getAttribute("style")).toContain(
       "--folder-index: 2; --folder-layer: 4",
     );
-    expect(atlas.closest(".experience-folder")?.getAttribute("style")).toContain(
+    expect(atlas.closest("li")?.getAttribute("style")).toContain(
       "--folder-index: 1; --folder-layer: 2",
     );
     expect(atlas.getAttribute("aria-expanded")).toBe("false");
@@ -89,10 +89,10 @@ describe("ExperienceList", () => {
 
     fireEvent.click(harbor);
     expect(harbor.getAttribute("aria-expanded")).toBe("true");
-    expect(harbor.closest(".experience-folder")?.getAttribute("style")).toContain(
+    expect(harbor.closest("li")?.getAttribute("style")).toContain(
       "--folder-index: 2; --folder-layer: 4",
     );
-    expect(north.closest(".experience-folder")?.getAttribute("style")).toContain(
+    expect(north.closest("li")?.getAttribute("style")).toContain(
       "--folder-index: 0; --folder-layer: 1",
     );
     expect(screen.getByText("Archived the catalog.")).toBeTruthy();
@@ -118,6 +118,20 @@ describe("ExperienceList", () => {
     expect(harbor.getAttribute("aria-expanded")).toBe("false");
     expect(atlas.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("Shipped the archive.")).toBeTruthy();
+  });
+
+  it("restores the latest experience and the original stack order from the reset button", () => {
+    render(<ExperienceList experiences={roles} />);
+    const atlas = screen.getByRole("button", { name: /Atlas Studio/ });
+    const harbor = screen.getByRole("button", { name: /Harbor Library/ });
+
+    fireEvent.click(harbor);
+    fireEvent.click(screen.getByRole("button", { name: "Reset experience order" }));
+
+    expect(atlas.getAttribute("aria-expanded")).toBe("true");
+    expect(harbor.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByText("Shipped the archive.")).toBeTruthy();
+    expect(harbor.closest("li")?.style.getPropertyValue("--folder-index")).toBe("0");
   });
 
   it("supports a horizontal folder stack", () => {

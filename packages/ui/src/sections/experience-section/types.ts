@@ -1,7 +1,9 @@
 import type { Language } from "@shared/config";
 import type { ExperienceWithCompanyProjectAndSkills } from "@shared/lib/types";
 
-export type ExperienceDirection = "vertical" | "horizontal";
+import type { FolderStackDirection } from "../../display/folder-stack";
+
+export type ExperienceDirection = FolderStackDirection;
 
 export type ExperienceProps = {
   experience: ExperienceWithCompanyProjectAndSkills;

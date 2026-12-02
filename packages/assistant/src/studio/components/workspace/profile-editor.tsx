@@ -537,7 +537,7 @@ export function ProfileEditor({
               eyebrow="Portfolio editor"
               title="Edit your portfolio"
             >
-              <div className="flex items-center gap-3 border-t border-border bg-card/55 px-[clamp(1.125rem,4vw,2.25rem)] py-2 text-[0.8125rem] text-muted-foreground max-[767px]:gap-2 max-[767px]:text-[10px]">
+              <div className="flex flex-wrap items-center gap-3 border-t border-border bg-card/55 px-[clamp(1.125rem,4vw,2.25rem)] py-2 text-[0.8125rem] text-muted-foreground max-[767px]:gap-2 max-[767px]:text-[10px]">
                 <span
                   className={
                     dirty
@@ -546,9 +546,7 @@ export function ProfileEditor({
                   }
                 />
                 <span>{dirty ? "You have unsaved changes" : "All changes saved"}</span>
-                <span className="ml-2 border-l border-border pl-3.5 max-[767px]:hidden">
-                  Revision {saved.revision}
-                </span>
+                <span className="border-l border-border pl-3.5">Revision {saved.revision}</span>
               </div>
             </StudioHeading>
           }

@@ -4,6 +4,7 @@ export * from "./carousel";
 export * from "./chart";
 export * from "./code";
 export * from "./data-table";
+export * from "./folder-stack";
 export * from "./icons";
 export * from "./iframe-preview";
 export * from "./inline-code";

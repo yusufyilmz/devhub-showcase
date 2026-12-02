@@ -34,6 +34,13 @@ No deployment or live provider verification is claimed.
 | 7    | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open Draft tools; test checklist, undo/redo; reload unsaved work.                      | Controls remain available; actionable recovery notice appears above the workspace; stale revisions still block saving.                                 | Not run                  |
 | 8    | [Public portfolio](http://localhost:3100/desktop-preview-owner)    | `/desktop-preview-owner`      | Visit while signed out, then open the owner editor using another disposable account.   | Private public page stays unavailable; unauthorized owner edits stay blocked.                                                                          | Not run                  |
 
+## Save status footer
+
+| Step | Clickable URL                                                      | Route path                    | Action                                                                       | Expected result                                                                                                                                       | Actual result |
+| ---- | ------------------------------------------------------------------ | ----------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| 1    | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open the editor, change the professional title, then click **Save changes**. | The status and revision sit flush against the bottom of the heading card. The status reflects the unsaved edit and the revision updates after saving. | Not run       |
+| 2    | [Mobile editor](http://localhost:3100/mobile-preview-owner/edit)   | `/mobile-preview-owner/edit`  | Open at 390px and check the bottom of the heading card.                      | The save status and revision fit in the footer without extra space inside the card.                                                                   | Not run       |
+
 ## Previous device preview and lightbox checks
 
 | Step | Clickable URL                                                      | Route path                    | Action                                                                                     | Expected result                                                                                                                                       | Actual result / evidence                               |

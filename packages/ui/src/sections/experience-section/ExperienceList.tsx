@@ -1,13 +1,12 @@
 "use client";
 
-import "./experience-folders.css";
+import { useMemo } from "react";
 
-import type { CSSProperties } from "react";
-import { useMemo, useState } from "react";
-
+import { getPortfolioCopy } from "@shared/config";
 import type { ExperienceWithCompanyProjectAndSkills } from "@shared/lib/types";
 
-import { ExperienceItem } from "./ExperienceItem";
+import { FolderStack } from "../../display/folder-stack";
+import { createExperienceFolder } from "./ExperienceItem";
 import type { ExperienceListProps } from "./types";
 
 /** A current role comes first; otherwise, show the latest role by start date. */
@@ -30,48 +29,20 @@ export function ExperienceList({
   direction = "vertical",
   language = "en",
 }: ExperienceListProps) {
-  const orderedExperiences = useMemo(
-    () => [...experiences].sort(compareExperienceDates),
-    [experiences],
+  const entries = useMemo(
+    () =>
+      [...experiences]
+        .sort(compareExperienceDates)
+        .map((entry) => createExperienceFolder(entry, language)),
+    [experiences, language],
   );
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const activeIndex = Math.max(
-    0,
-    orderedExperiences.findIndex(({ id }) => id === selectedId),
-  );
-
-  if (orderedExperiences.length === 0) return null;
-  const frontSlot = orderedExperiences.length - 1;
 
   return (
-    <ol
-      aria-label="Experience folders"
-      className="experience-folders"
-      data-direction={direction}
-      style={{ "--folder-count": orderedExperiences.length } as CSSProperties}
-    >
-      {orderedExperiences.map((experience, index) => {
-        const active = index === activeIndex;
-        let slot = frontSlot - index;
-        // Close the gap left by the selected header while preserving keyboard order.
-        if (direction === "vertical") {
-          if (active) slot = frontSlot;
-          else if (index < activeIndex) slot -= 1;
-        }
-
-        return (
-          <ExperienceItem
-            active={active}
-            direction={direction}
-            experience={experience}
-            index={slot}
-            key={experience.id}
-            language={language}
-            onActivate={() => setSelectedId(experience.id)}
-            total={orderedExperiences.length}
-          />
-        );
-      })}
-    </ol>
+    <FolderStack
+      direction={direction}
+      entries={entries}
+      label="Experience folders"
+      resetLabel={getPortfolioCopy(language).resetExperienceOrder}
+    />
   );
 }

@@ -14,6 +14,7 @@
     "./navigation": "./src/navigation/index.ts",
     "./section-navigator": "./src/navigation/section-navigator/index.ts",
     "./display": "./src/display/index.ts",
+    "./folder-stack": "./src/display/folder-stack/index.ts",
     "./layout": "./src/layout/index.ts",
     "./sections": "./src/sections/index.ts",
     "./section-editors": "./src/sections/studio/editors.ts",
