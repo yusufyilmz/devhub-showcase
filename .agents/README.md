@@ -4,7 +4,7 @@ Use lookup to select relevant context from catalogs, skills, documentation and d
 
 ## Quick start
 
-Use Node from `.nvmrc` (currently v24.15.0), pnpm from `package.json` (currently 12.21.0), and installed workspace dependencies. Run from the repository root:
+Use Node from `.nvmrc` (currently v24.15.0), pnpm from `package.json` (currently 12.25.1), and installed workspace dependencies. Run from the repository root:
 
 ```sh
 pnpm --silent lookup catalog "button" --package @shared/ui --limit 2

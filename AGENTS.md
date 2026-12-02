@@ -131,7 +131,7 @@ Use these current paths when a skill refers to an older layout:
 
 ## Dev environment
 
-Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packageManager` for pnpm (currently `12.21.0`; Node engine `>=24.15.0 <25`). Workflow files under `.github/workflows` still pin pnpm `12.21.0`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
+Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packageManager` for pnpm (currently `12.25.1`; Node engine `>=24.15.0 <25`). Workflow files under `.github/workflows` still pin pnpm `12.25.1`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
 
 - Studio dev server: `pnpm --filter my-dev-studio dev` (port 3001)
 - Fitness dev server: `pnpm --filter my-fitness-app dev` (port 3002)
