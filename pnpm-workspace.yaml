@@ -34,6 +34,7 @@ catalog:
   remark-parse: "11.0.0"
   unified: "11.0.5"
   tsx: "4.23.15"
+  sharp: 0.35.5
   stripe: 23.2.0
   "@playwright/test": "1.65.1"
   "@biomejs/biome": "2.6.8"

@@ -10,6 +10,7 @@ import {
 } from "../../../packages/config/src/sections/authorable-sections.ts";
 import { calendarFixture } from "./support/calendar-fixture.mjs";
 import { jobsFixture } from "./support/jobs-fixture.mjs";
+import { pageForgeFixture } from "./support/pageforge-fixture.mjs";
 
 // Test-only transport fixture, never imported by application code. Public
 // records are read only. Two isolated fake accounts can save their own starter.
@@ -543,7 +544,8 @@ createServer(async (request, response) => {
 async function personalWorkspaceFixture(request, response, url, owner) {
   return (
     (await jobsFixture(request, response, url, owner)) ||
-    (await calendarFixture(request, response, url, owner))
+    (await calendarFixture(request, response, url, owner)) ||
+    (await pageForgeFixture(request, response, url, owner?.owner_id))
   );
 }
 

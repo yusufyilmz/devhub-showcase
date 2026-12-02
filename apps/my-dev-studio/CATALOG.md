@@ -46,6 +46,7 @@ No public package export map or main entry is declared.
 | `pdfmake`                   | `0.3.15`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |
+| `sharp`                     | `0.35.5`         | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
 | `@shared/test`              | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |

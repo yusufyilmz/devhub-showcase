@@ -1,0 +1,74 @@
+import type { PageForgeAsset } from "@shared/lib/repositories/pageforge-releases";
+import { Button } from "@shared/ui/button";
+import { Input } from "@shared/ui/input";
+import { Label } from "@shared/ui/label";
+
+import { draftAssetPath } from "@/services/pageforge/builder-paths";
+
+export function SiteImages({
+  siteId,
+  assets,
+  result,
+  setApproval,
+}: {
+  siteId: string;
+  assets: PageForgeAsset[];
+  result?: string;
+  setApproval: (id: string, approved: boolean, form: FormData) => Promise<void>;
+}) {
+  return (
+    <section className="grid gap-md rounded-xl border border-border bg-card p-lg" id="images">
+      <h2 className="text-xl font-semibold">Site images</h2>
+      {result === "uploaded" && (
+        <p role="status">Image uploaded. Review it before approving public use.</p>
+      )}
+      {result === "invalid" && (
+        <p role="alert">
+          Upload failed. Use a PNG, JPEG or WebP under 2 MB and within the site's image allowance.
+        </p>
+      )}
+      <form
+        action={`/api/studio/sites/${siteId}/assets`}
+        className="grid max-w-lg gap-sm"
+        encType="multipart/form-data"
+        method="post"
+      >
+        <Label className="grid gap-xs">
+          Image name
+          <Input maxLength={120} name="label" required />
+        </Label>
+        <Label className="grid gap-xs">
+          Image file
+          <Input accept="image/png,image/jpeg,image/webp" name="image" required type="file" />
+        </Label>
+        <div>
+          <Button type="submit">Upload image</Button>
+        </div>
+      </form>
+      <ul className="grid gap-xs">
+        {assets.map((asset) => (
+          <li className="flex flex-wrap items-center gap-sm" key={asset.id}>
+            <span>
+              {asset.label} · {asset.status}
+            </span>
+            {asset.status !== "revoked" && (
+              <Button
+                href={draftAssetPath(siteId, asset.id)}
+                rel="noopener"
+                target="_blank"
+                variant="link"
+              >
+                Inspect image
+              </Button>
+            )}
+            <form action={setApproval.bind(null, asset.id, asset.status !== "approved")}>
+              <Button type="submit" variant="outline">
+                {asset.status === "approved" ? "Revoke approval" : "Approve image"}
+              </Button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

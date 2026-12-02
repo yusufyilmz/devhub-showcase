@@ -1,0 +1,175 @@
+import { readFile } from "node:fs/promises";
+
+import { PGlite } from "@electric-sql/pglite";
+
+const migrations = [
+  "090000_pageforge_drafts",
+  "090100_pageforge_atomic_save",
+  "090200_pageforge_page_management",
+  "090300_pageforge_media",
+  "090400_pageforge_releases",
+  "090500_pageforge_templates",
+];
+let database;
+
+async function initialize() {
+  const db = new PGlite();
+  await db.exec(`
+    create schema auth; create schema private; create role anon; create role authenticated;
+    grant usage on schema auth to authenticated;
+    create table auth.users(id uuid primary key);
+    create function auth.uid() returns uuid language sql stable as $$
+      select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+    $$;
+  `);
+  for (const migration of migrations) {
+    const file = new URL(
+      `../../../../supabase/migrations/20261202${migration}.sql`,
+      import.meta.url,
+    );
+    await db.exec(await readFile(file, "utf8"));
+  }
+  return db;
+}
+
+const rpcArgs = {
+  manage_site_page: [
+    "target_site",
+    "operation",
+    "target_page",
+    "page_title",
+    "page_slug",
+    "replacement_home",
+  ],
+  pageforge_apply_template: [
+    "template_key",
+    "target_handle",
+    "site_settings",
+    "template_pages",
+    "target_site",
+  ],
+  pageforge_change_release: [
+    "target_site",
+    "change_kind",
+    "review_token",
+    "change_request",
+    "restore_release",
+  ],
+  pageforge_list_assets: ["target_site"],
+  pageforge_public_paths: [],
+  pageforge_read_draft_asset: ["target_site", "target_asset"],
+  pageforge_read_public_asset: ["target_handle", "target_asset"],
+  pageforge_read_release: ["target_handle", "target_path"],
+  pageforge_release_review: ["target_site"],
+  pageforge_set_asset_approval: ["target_site", "target_asset", "approved"],
+  pageforge_upload_asset: ["target_site", "asset_label", "png_base64"],
+  save_site_page: [
+    "target_site",
+    "target_page",
+    "expected_revision",
+    "edit_request_id",
+    "edit_request",
+    "next_document",
+    "next_sections",
+  ],
+};
+
+async function body(request) {
+  const chunks = [];
+  for await (const chunk of request) chunks.push(chunk);
+  return JSON.parse(Buffer.concat(chunks).toString() || "{}");
+}
+
+function equal(url, column) {
+  const value = url.searchParams.get(column);
+  return value?.startsWith("eq.") ? value.slice(3) : null;
+}
+
+async function queryTable(tx, relation, request, url, input) {
+  const id = equal(url, "id");
+  const owner = equal(url, "owner_id");
+  if (relation === "sites") {
+    if (request.method === "POST")
+      return (
+        await tx.query(
+          "insert into public.sites(owner_id,handle,settings) values($1,$2,$3) returning id",
+          [input.owner_id, input.handle, input.settings],
+        )
+      ).rows;
+    if (request.method === "PATCH")
+      return (
+        await tx.query(
+          "update public.sites set settings=$1 where id=$2 and owner_id=$3 returning id",
+          [input.settings, id, owner],
+        )
+      ).rows;
+    return (
+      await tx.query(
+        "select id,handle,settings from public.sites where archived_at is null and ($1::uuid is null or id=$1) and owner_id=$2 order by handle",
+        [id, owner],
+      )
+    ).rows;
+  }
+  const site = equal(url, "site_id");
+  if (relation === "site_page_revisions") {
+    return (
+      await tx.query(
+        "select request, revision from public.site_page_revisions where site_id=$1 and owner_id=$2 and page_id=$3 and request_id=$4",
+        [site, owner, equal(url, "page_id"), equal(url, "request_id")],
+      )
+    ).rows;
+  }
+  return (
+    await tx.query(
+      `
+    select page.id, page.slug, page.revision, page.document,
+      coalesce((select jsonb_agg(jsonb_build_object('id',piece.id,'document',piece.document))
+        from public.site_sections piece where piece.page_id=page.id), '[]'::jsonb) site_sections
+    from public.site_pages page
+    where page.site_id=$1 and page.owner_id=$2 and page.archived_at is null and ($3::uuid is null or page.id=$3)
+    order by page.slug
+  `,
+      [site, owner, id],
+    )
+  ).rows;
+}
+
+export async function pageForgeFixture(request, response, url, owner) {
+  const relation = url.pathname.split("/").at(-1);
+  const rpc = url.pathname.startsWith("/rest/v1/rpc/") && Object.hasOwn(rpcArgs, relation);
+  const table = /^\/rest\/v1\/(sites|site_pages|site_page_revisions)$/.test(url.pathname);
+  if (!rpc && !table) return false;
+  try {
+    const input = request.method === "GET" ? {} : await body(request);
+    database ??= initialize();
+    const db = await database;
+    const data = await db.transaction(async (tx) => {
+      if (owner)
+        await tx.query("insert into auth.users(id) values ($1) on conflict do nothing", [owner]);
+      await tx.query("select set_config('request.jwt.claim.sub',$1,true)", [owner ?? ""]);
+      await tx.exec(owner ? "set local role authenticated" : "set local role anon");
+      if (rpc) {
+        const keys = rpcArgs[relation];
+        const params = keys.map((key) =>
+          key === "next_sections" || key === "template_pages"
+            ? JSON.stringify(input[key])
+            : (input[key] ?? null),
+        );
+        const args = keys.map((_, index) => `$${index + 1}`).join(",");
+        return (await tx.query(`select public.${relation}(${args}) as value`, params)).rows[0]
+          .value;
+      }
+      const rows = await queryTable(tx, relation, request, url, input);
+      return request.headers.accept?.includes("vnd.pgrst.object") ? (rows[0] ?? null) : rows;
+    });
+    response.end(JSON.stringify(data));
+  } catch (error) {
+    response.writeHead(error.code === "42501" ? 403 : 400).end(
+      JSON.stringify({
+        code: error.code ?? "FIXTURE",
+        message: error.message,
+      }),
+    );
+  }
+  return true;
+}

@@ -84,6 +84,7 @@ const server = {
   OPENAI_NOTIFICATIONS_AGENT_ID: text,
   OPENAI_NOTIFICATIONS_INSTRUCTIONS: text,
   OPENAI_NOTIFICATIONS_MODEL: text,
+  PAGEFORGE_BUILDER: flag,
   REDIS_TOKEN: redisToken.optional(),
   REDIS_URL: redisUrl.optional(),
   SITE: text,

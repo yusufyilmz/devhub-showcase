@@ -55,9 +55,10 @@ const getActiveProfile = cache(async () => {
 });
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const platform = await isPlatformPage();
-  const snapshot = platform ? null : await getActiveProfile();
   const path = (await headers()).get("x-profile-path") ?? "/";
+  const pageForge = path.startsWith("/s/");
+  const platform = await isPlatformPage();
+  const snapshot = platform || pageForge ? null : await getActiveProfile();
   const showPublicCompanion =
     path === "/login" || path.endsWith("/access") || path.startsWith("/p/examples/");
   const { profile, documentLanguage, appearance, portfolioTheme, example } = getPagePresentation(
@@ -82,9 +83,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
       documentLanguage={documentLanguage}
       portfolioTheme={portfolioTheme}
-      structuredData={structuredData}
+      structuredData={pageForge ? undefined : structuredData}
     >
-      <AccountPreferences />
+      {!pageForge && <AccountPreferences />}
       {children}
       {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
     </PageShell>

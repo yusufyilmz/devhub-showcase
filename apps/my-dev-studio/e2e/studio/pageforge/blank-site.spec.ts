@@ -1,0 +1,118 @@
+import { randomUUID } from "node:crypto";
+
+import { type BrowserContext, expect, test } from "@playwright/test";
+
+async function signIn(context: BrowserContext, id: string) {
+  const expires_at = Math.floor(Date.now() / 1000) + 3600;
+  const token = `fixture.${Buffer.from(JSON.stringify({ exp: expires_at, sub: id })).toString("base64url")}.signature`;
+  const session = {
+    access_token: token,
+    expires_at,
+    expires_in: 3600,
+    refresh_token: "fixture-refresh",
+    token_type: "bearer",
+    user: { email: "pageforge-fixture@example.test", id },
+  };
+  await context.addCookies([
+    {
+      name: "sb-127-auth-token",
+      sameSite: "Lax",
+      url: "http://localhost:3100",
+      value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
+    },
+  ]);
+}
+
+test("a blank site publishes two isolated pages and withdraws both public routes", async ({
+  page,
+  context,
+  browser,
+}, info) => {
+  const mobile = info.project.name.startsWith("mobile");
+  const owner = `65656565-6565-4565-8565-65656565656${mobile ? "1" : "0"}`;
+  const other = `33333333-3333-4333-8333-33333333333${mobile ? "1" : "0"}`;
+  const handle = `fixture-${randomUUID().slice(0, 8)}`;
+  await signIn(context, owner);
+  const visitor = await browser.newContext({ baseURL: "http://localhost:3100" });
+  const foreign = await browser.newContext({ baseURL: "http://localhost:3100" });
+  try {
+    await signIn(foreign, other);
+    await page.goto("/studio/sites");
+    await page.getByLabel("Site name").fill("Fixture Studio");
+    await page.getByLabel("Site handle").fill(handle);
+    await page.getByRole("button", { exact: true, name: "Create site" }).click();
+    await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+    const site = page.url();
+    await page.getByRole("textbox", { name: "Page name" }).fill("Home");
+    await page.getByRole("textbox", { name: "Page slug" }).fill("home");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await page.getByRole("combobox", { name: "Section type" }).selectOption("hero");
+    await page.getByRole("button", { name: "Add section" }).click();
+    await expect(page.getByRole("button", { exact: true, name: "Hero" })).toBeFocused();
+    await page.getByRole("textbox", { name: "Heading" }).fill("Original hero");
+    await page.getByRole("button", { name: "Apply section changes" }).click();
+
+    await page.getByRole("button", { name: "Phone" }).click();
+    await expect(page.getByRole("button", { name: "Phone" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByRole("button", { name: "Save page" }).click();
+    await expect(page.getByRole("status")).toContainText("All changes saved");
+    const homeEditor = page.url();
+    const preview = await page
+      .getByRole("link", { name: "Open saved preview" })
+      .getAttribute("href");
+    if (!preview) throw new Error("The owner preview link is missing");
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    expect((await foreign.request.get(preview)).status()).toBe(404);
+
+    await page.goto(site);
+    await page.getByRole("textbox", { name: "Page name" }).fill("About");
+    await page.getByRole("textbox", { name: "Page slug" }).fill("about");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await page.getByLabel("Page layout").selectOption("split-scroll");
+    await page.getByRole("button", { name: "Add section" }).click();
+    await page.getByLabel("Region for Text").selectOption("aside");
+    await page.getByRole("button", { name: "Save page" }).click();
+    await expect(page.getByRole("status")).toContainText("All changes saved");
+    await page.goto(site);
+    await page.getByRole("link", { name: "Review publication" }).click();
+    await page.getByRole("button", { name: "Publish reviewed draft" }).click();
+    await expect(page.getByRole("status")).toContainText("is live");
+    const guest = await visitor.newPage();
+    await guest.goto(`/s/${handle}`);
+    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    await guest.goto(`/s/${handle}/about`);
+    await expect(guest.getByRole("complementary", { name: "Related content" })).toBeVisible();
+
+    const stale = await context.newPage();
+    await stale.goto(homeEditor);
+    await page.goto(homeEditor);
+    await page.getByRole("textbox", { name: "Heading" }).fill("Private replacement");
+    await page.getByRole("button", { name: "Apply section changes" }).click();
+    await page.getByRole("button", { name: "Save page" }).click();
+    await expect(page.getByRole("status")).toContainText("All changes saved");
+    await stale.getByRole("textbox", { name: "Heading" }).fill("Stale editor text");
+    await stale.getByRole("button", { name: "Apply section changes" }).click();
+    await stale.getByRole("button", { name: "Save page" }).click();
+    await expect(stale.getByRole("status")).toContainText("A newer revision");
+    await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Stale editor text");
+    await stale.close();
+
+    await guest.goto(`/s/${handle}`);
+    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    await expect(guest.getByText("Private replacement")).toHaveCount(0);
+    await page.goto(`${site}/release`);
+    await page.getByRole("button", { name: "Withdraw live site" }).click();
+    await expect(page.getByRole("status")).toContainText("withdrawn");
+    expect((await visitor.request.get(`/s/${handle}`)).status()).toBe(404);
+    expect((await visitor.request.get(`/s/${handle}/about`)).status()).toBe(404);
+    expect((await visitor.request.get("/yusufyilmz")).status()).toBe(200);
+    expect((await visitor.request.get("/yusufyilmz/cv.pdf")).status()).toBe(200);
+  } finally {
+    await visitor.close();
+    await foreign.close();
+  }
+});

@@ -1,0 +1,253 @@
+import Image from "next/image";
+import { useId } from "react";
+
+import { cn } from "cn";
+
+import type { PageRegionId } from "@shared/config";
+import type {
+  PageForgePageContent,
+  PageForgePlacement,
+  PageForgeSection,
+  PageForgeSettings,
+} from "@shared/lib/schemas/pageforge";
+
+import { Button } from "../../buttons/button";
+import { SectionFrame } from "../section/section-frame";
+
+type ResolvePage = (pageId: string) => string | undefined;
+
+export type PageForgePageCompositionProps = {
+  settings: PageForgeSettings;
+  embedded?: boolean;
+  content: PageForgePageContent;
+  pageId: string;
+  navigationLabels: Readonly<Record<string, string>>;
+  hrefForPage: ResolvePage;
+  assetUrl?: ResolvePage;
+};
+
+const shellWidth = "mx-auto w-full max-w-6xl px-md @min-[40rem]:px-xl";
+const focusLink =
+  "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+const bodyText = "whitespace-pre-wrap wrap-break-word leading-relaxed";
+
+const sectionRenderers = {
+  cta: (
+    { destination, label }: Extract<PageForgeSection, { kind: "cta" }>,
+    variant: string,
+    hrefForPage: ResolvePage,
+  ) => {
+    const href = destination.type === "page" ? hrefForPage(destination.pageId) : destination.url;
+    return href ? (
+      <Button
+        className="h-auto max-w-full whitespace-normal wrap-break-word py-s"
+        href={href}
+        variant={variant === "link" ? "link" : "default"}
+      >
+        {label}
+      </Button>
+    ) : null;
+  },
+  hero: ({ body, image }: Extract<PageForgeSection, { kind: "hero" }>, assetUrl?: ResolvePage) => {
+    const src = image && assetUrl?.(image.assetId);
+    return (
+      <div className="grid gap-md">
+        {body && <p className={cn(bodyText, "text-lg")}>{body}</p>}
+        {image && (
+          <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
+            {src && (
+              <Image
+                alt={image.alt}
+                className="object-cover"
+                fill
+                sizes="(min-width: 768px) 60vw, 100vw"
+                src={src}
+                unoptimized
+              />
+            )}
+          </div>
+        )}
+      </div>
+    );
+  },
+  text: ({ body }: Extract<PageForgeSection, { kind: "text" }>) =>
+    body ? <p className={bodyText}>{body}</p> : null,
+};
+
+function PageForgeSectionView({
+  assetUrl,
+  section,
+  placement,
+  hrefForPage,
+}: {
+  assetUrl?: ResolvePage;
+  section: PageForgeSection;
+  placement: PageForgePlacement;
+  hrefForPage: ResolvePage;
+}) {
+  const headingId = useId();
+  const { variant, width, surface } = placement.presentation;
+  const body =
+    section.kind === "cta"
+      ? sectionRenderers.cta(section, variant, hrefForPage)
+      : section.kind === "hero"
+        ? sectionRenderers.hero(section, assetUrl)
+        : sectionRenderers.text(section);
+  if (!section.heading && !body) return null;
+  return (
+    <SectionFrame
+      className={cn(section.kind === "hero" && variant === "centered" && "text-center")}
+      heading={
+        section.heading && (
+          <h2
+            className="wrap-break-word text-2xl font-semibold tracking-tight @min-[40rem]:text-3xl"
+            id={headingId}
+          >
+            {section.heading}
+          </h2>
+        )
+      }
+      layout={variant}
+      sectionType={section.kind}
+      surface={surface}
+      width={width}
+    >
+      {body}
+    </SectionFrame>
+  );
+}
+
+export function PageForgePageComposition({
+  assetUrl,
+  settings,
+  embedded,
+  content,
+  pageId,
+  navigationLabels,
+  hrefForPage,
+}: PageForgePageCompositionProps) {
+  const mainId = useId();
+  const Content = embedded ? "section" : "main";
+  const PageHeading = embedded ? "h2" : "h1";
+  const { document, sections } = content;
+  const sectionById = new Map(sections.map(({ id, document: section }) => [id, section]));
+  const navigation = settings.navigation.flatMap((id) => {
+    const href = hrefForPage(id);
+    const label = navigationLabels[id];
+    return href && label ? [{ href, id, label }] : [];
+  });
+  const home = settings.homePageId ? hrefForPage(settings.homePageId) : undefined;
+
+  function renderRegion(region: PageRegionId) {
+    const placements = document.placements.filter(
+      (placement) => placement.visible && placement.region === region,
+    );
+    if (!placements.length) return null;
+    return (
+      <div className="grid min-w-0 content-start gap-xl" data-pageforge-region={region}>
+        {placements.map((placement) => {
+          const section = sectionById.get(placement.sectionId);
+          return (
+            section && (
+              <PageForgeSectionView
+                assetUrl={assetUrl}
+                hrefForPage={hrefForPage}
+                key={placement.id}
+                placement={placement}
+                section={section}
+              />
+            )
+          );
+        })}
+      </div>
+    );
+  }
+
+  const aside = document.layout === "split-scroll" ? renderRegion("aside") : null;
+  return (
+    <div
+      className="@container relative grid min-w-0 bg-background text-foreground"
+      data-theme={settings.theme === "system" ? undefined : settings.theme}
+      lang={settings.language}
+    >
+      <a
+        className={cn(
+          focusLink,
+          "sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-background focus:p-sm",
+        )}
+        href={`#${mainId}`}
+      >
+        Skip to content
+      </a>
+      <header className="border-b border-border">
+        <div
+          className={cn(
+            shellWidth,
+            "flex flex-wrap items-center gap-sm py-md @min-[40rem]:justify-between",
+          )}
+        >
+          {home ? (
+            <a className={cn(focusLink, "max-w-full wrap-break-word font-semibold")} href={home}>
+              {settings.title}
+            </a>
+          ) : (
+            <span className="wrap-break-word font-semibold">{settings.title}</span>
+          )}
+          {navigation.length > 0 && (
+            <nav aria-label="Site">
+              <ul className="flex flex-wrap gap-x-lg gap-y-sm">
+                {navigation.map(({ id, href, label }) => (
+                  <li key={id}>
+                    <a
+                      aria-current={id === pageId ? "page" : undefined}
+                      className={cn(
+                        focusLink,
+                        "wrap-break-word underline-offset-4 hover:underline aria-[current=page]:underline",
+                      )}
+                      href={href}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </header>
+      <Content
+        aria-label={embedded ? document.title : undefined}
+        className={cn(shellWidth, "grid gap-xl py-xl @min-[40rem]:py-(--spacing-2xl)")}
+        id={mainId}
+        tabIndex={-1}
+      >
+        <PageHeading className="wrap-break-word text-3xl font-semibold tracking-tight @min-[40rem]:text-4xl">
+          {document.title}
+        </PageHeading>
+        {renderRegion("header")}
+        {renderRegion("hero")}
+        <div
+          className={cn(
+            "grid min-w-0 gap-xl",
+            aside && "@min-[48rem]:grid-cols-[2fr_minmax(0,1fr)]",
+          )}
+        >
+          <div className="grid min-w-0 content-start gap-xl">{renderRegion("main")}</div>
+          {aside && (
+            <aside aria-label="Related content" className="min-w-0">
+              {aside}
+            </aside>
+          )}
+        </div>
+        {renderRegion("footer")}
+      </Content>
+      {settings.footer && (
+        <footer className="border-t border-border">
+          <p className={cn(shellWidth, "wrap-break-word py-lg text-sm text-muted-foreground")}>
+            {settings.footer}
+          </p>
+        </footer>
+      )}
+    </div>
+  );
+}
