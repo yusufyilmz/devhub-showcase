@@ -4,13 +4,15 @@ Next.js app for the fitness workspace, package name `my-fitness-app`. Routes liv
 
 ## Run
 
-From the repository root, with Node `>=24.15.0 <25` and pnpm 11:
+From the repository root, use the Node and pnpm versions pinned by `.nvmrc` and the root `package.json`:
 
 ```sh
 pnpm --filter my-fitness-app dev
 ```
 
 Open [http://localhost:3002](http://localhost:3002). The signed-out demo is [http://localhost:3002/preview](http://localhost:3002/preview). Copy [`.env.example`](.env.example) to `.env.local` and set the Supabase URL, publishable key, and server-only `SUPABASE_DB_URL`. Add `http://localhost:3002/auth/callback` to that project's redirect URLs. Sign in at [http://localhost:3002/login](http://localhost:3002/login).
+
+Development and production builds use Turbopack through the Next.js default. Restart the dev server after switching from Webpack. If its cache causes startup errors, stop the server and run `pnpm --filter my-fitness-app clean` before restarting.
 
 Appearance uses the same theme controls as MyDevStudio. Each site stores its choice on its own origin.
 

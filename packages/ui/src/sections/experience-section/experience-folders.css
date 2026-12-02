@@ -1,21 +1,25 @@
-/* A theme-aware archive of folders with stable, full-width tabs. */
 .experience-folders {
-  --folder-surface: var(--mui-palette-background-paper, var(--background, Canvas));
-  --folder-tab-height: 2.35rem;
+  --folder-accent: var(--primary, currentColor);
+  --folder-surface: var(--card, Canvas);
+  --folder-tab-height: clamp(2.85rem, 4.25vw, 3.3rem);
   --folder-tab-step: calc(var(--folder-tab-height) - 1px);
   --folder-stack-top: calc(
     (var(--folder-count) - 1) *
     var(--folder-tab-step) +
     var(--folder-tab-height)
   );
-  --folder-border: color-mix(in srgb, currentColor 20%, transparent);
-  --folder-shadow: color-mix(in srgb, currentColor 11%, transparent);
+  --folder-border: var(--border, color-mix(in srgb, currentColor 20%, transparent));
+  --folder-active-border: color-mix(in srgb, var(--folder-accent) 42%, var(--folder-border));
+  --folder-muted: var(--muted-foreground, currentColor);
+  --folder-shadow: color-mix(in srgb, var(--folder-accent) 9%, transparent);
+  --folder-motion: 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
 
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding: 0.35rem 0 1.65rem;
+  padding: 0.35rem 0 0;
   margin: 0;
+  color: var(--card-foreground, inherit);
   list-style: none;
   isolation: isolate;
 }
@@ -34,53 +38,59 @@
   display: flow-root;
 }
 
-/* The tabs have fixed positions, independent of which folder is active.
-   Each tab has exactly the same width and horizontal alignment as its sheet. */
 .experience-folder-tab {
   position: absolute;
   inset-block-start: calc(var(--folder-index) * var(--folder-tab-step));
   inset-inline: 0;
   z-index: 2;
-  width: 100%;
   height: var(--folder-tab-height);
   margin: 0;
   pointer-events: auto;
 }
 
+.experience-folder[data-direction="vertical"] .experience-folder-tab {
+  transition:
+    inset-block-start var(--folder-motion),
+    inset-inline var(--folder-motion);
+}
+
+.experience-folder[data-direction="vertical"]:where([data-active="false"]) .experience-folder-tab {
+  inset-inline: 0.55rem;
+}
+
 .experience-folder-tab button {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.6rem;
   align-items: center;
   width: 100%;
   height: 100%;
-  padding: 0 0.95rem;
+  padding: 0 clamp(0.75rem, 2vw, 1.2rem);
   overflow: hidden;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: clamp(0.875rem, 1.8vw, 1rem);
   font-weight: 650;
   line-height: 1.3;
   color: inherit;
   text-align: start;
   white-space: nowrap;
   cursor: pointer;
-  background: color-mix(in srgb, var(--folder-surface) 95%, currentColor 5%);
+  background: var(--folder-surface);
   border: 1px solid var(--folder-border);
-  border-radius: 0.55rem 0.55rem 0 0;
-  box-shadow: 0 -0.1rem 0.45rem var(--folder-shadow);
+  border-radius: 0.7rem 0.7rem 0 0;
   transition:
     background 200ms ease,
     border-color 200ms ease,
     box-shadow 200ms ease;
 }
 
-.experience-folder[data-active="true"] .experience-folder-tab button {
-  background: var(--folder-surface);
-  border-color: color-mix(in srgb, currentColor 28%, transparent);
-  box-shadow: 0 -0.2rem 0.7rem var(--folder-shadow);
+.experience-folder-tab button:hover {
+  background: color-mix(in srgb, var(--folder-surface) 93%, var(--folder-accent));
 }
 
-.experience-folder-tab button:hover {
-  background: color-mix(in srgb, var(--folder-surface) 91%, currentColor 9%);
+.experience-folder[data-active="true"] .experience-folder-tab button {
+  background: color-mix(in srgb, var(--folder-surface) 84%, var(--folder-accent));
+  border-color: var(--folder-active-border);
+  box-shadow: 0 -0.2rem 0.7rem var(--folder-shadow);
 }
 
 .experience-folder-tab button:focus-visible {
@@ -101,12 +111,13 @@
 
 .experience-folder-tab-date {
   flex: 0 1 auto;
-  color: color-mix(in srgb, currentColor 76%, transparent);
-}
-
-.experience-folder-tab-separator {
-  flex: 0 0 auto;
-  opacity: 0.6;
+  max-inline-size: 60%;
+  margin-inline-start: auto;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--folder-muted);
+  text-align: end;
 }
 
 .experience-folder-sheet {
@@ -116,46 +127,40 @@
   color: inherit;
   background: var(--folder-surface);
   border: 1px solid var(--folder-border);
-  border-radius: 0 0 0.9rem 0.9rem;
-  box-shadow: 0 0.75rem 2.1rem var(--folder-shadow);
+  border-radius: 0 0 1rem 1rem;
 }
 
-/* An inactive sheet must never cover the active sheet, even during hover.
-   Avoid opacity transitions between stacked sheets, which produced the empty
-   frame visible in Storybook when one sheet occluded another. */
 .experience-folder[data-active="false"] .experience-folder-sheet {
   display: none;
 }
 
 .experience-folder[data-active="true"] .experience-folder-sheet {
   pointer-events: auto;
-  border-color: color-mix(in srgb, currentColor 27%, transparent);
-  box-shadow: 0 1rem 2.35rem color-mix(in srgb, currentColor 14%, transparent);
+  border-color: var(--folder-active-border);
+  box-shadow: 0 0.75rem 1.9rem var(--folder-shadow);
+  transform-origin: top center;
+  animation: experience-folder-open var(--folder-motion);
 }
 
 .experience-folder-body {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  min-height: 15rem;
   padding: clamp(1rem, 3vw, 1.55rem);
-  animation: experience-folder-content 180ms ease-out both;
 }
 
-@keyframes experience-folder-content {
+@keyframes experience-folder-open {
   from {
-    opacity: 0.85;
-    transform: translateY(0.15rem);
+    transform: translateY(0.65rem) scale(0.95);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .experience-folder-role {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
   font-weight: 680;
   line-height: 1.3;
 }
@@ -164,7 +169,7 @@
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.4;
-  color: color-mix(in srgb, currentColor 72%, transparent);
+  color: var(--folder-muted);
 }
 
 .experience-folder-details {
@@ -239,11 +244,11 @@
   color: color-mix(in srgb, currentColor 73%, transparent);
 }
 
-/* Horizontal mode uses stable tab positions too. Tabs overlap sideways and
-   keep the sheet below them, with horizontal scrolling for small screens. */
+/* Horizontal headers share a row above the sheet and scroll on narrow screens. */
 .experience-folders[data-direction="horizontal"] {
   --folder-stack-top: var(--folder-tab-height);
-  --folder-horizontal-step: 12rem;
+  --folder-horizontal-width: 16rem;
+  --folder-horizontal-step: calc(var(--folder-horizontal-width) + 0.25rem);
   padding-top: 0.6rem;
   padding-bottom: 1.9rem;
 
@@ -256,30 +261,22 @@
   inset-block-start: 0;
   inset-inline-start: calc(var(--folder-index) * var(--folder-horizontal-step));
   inset-inline-end: auto;
-  width: 14rem;
+  width: var(--folder-horizontal-width);
 }
 
 @media (max-width: 600px) {
-  .experience-folder-tab button {
-    padding: 0 0.65rem;
-    font-size: 0.73rem;
-  }
-
   .experience-folders[data-direction="horizontal"] {
-    --folder-horizontal-step: 10rem;
-  }
-
-  .experience-folder[data-direction="horizontal"] .experience-folder-tab {
-    width: 11.75rem;
+    --folder-horizontal-width: 14rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .experience-folder[data-direction="vertical"] .experience-folder-tab,
   .experience-folder-tab button {
     transition: none;
   }
 
-  .experience-folder-body {
+  .experience-folder[data-active="true"] .experience-folder-sheet {
     animation: none;
   }
 }

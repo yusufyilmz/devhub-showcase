@@ -14,27 +14,29 @@ export const SocialLinks = ({ profile = fallback }: SocialLinksOptions) => {
         <Tooltip>
           <TooltipTrigger asChild>
             <IconButtonWithLink href={profile.linkedin} label="LinkedIn">
-              <LinkedInIcon fontSize="large" />
+              <LinkedInIcon fontSize="medium" />
             </IconButtonWithLink>
           </TooltipTrigger>
           <TooltipContent>LinkedIn</TooltipContent>
         </Tooltip>
       )}
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <IconButtonWithLink href={`mailto:${profile.email}`} label={text.email}>
-            <EmailIcon fontSize="large" />
-          </IconButtonWithLink>
-        </TooltipTrigger>
-        <TooltipContent>{text.email}</TooltipContent>
-      </Tooltip>
+      {profile.email && (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <IconButtonWithLink href={`mailto:${profile.email}`} label={text.email}>
+              <EmailIcon fontSize="medium" />
+            </IconButtonWithLink>
+          </TooltipTrigger>
+          <TooltipContent>{text.email}</TooltipContent>
+        </Tooltip>
+      )}
 
       {profile.github && (
         <Tooltip>
           <TooltipTrigger asChild>
             <IconButtonWithLink href={profile.github} label="GitHub">
-              <GitHubIcon fontSize="large" />
+              <GitHubIcon fontSize="medium" />
             </IconButtonWithLink>
           </TooltipTrigger>
           <TooltipContent>GitHub</TooltipContent>
@@ -47,7 +49,7 @@ export const SocialLinks = ({ profile = fallback }: SocialLinksOptions) => {
               href={`tel:${profile.phone.replaceAll(" ", "")}`}
               label={text.phone}
             >
-              <PhoneIcon fontSize="large" />
+              <PhoneIcon fontSize="medium" />
             </IconButtonWithLink>
           </TooltipTrigger>
           <TooltipContent>{text.phone}</TooltipContent>

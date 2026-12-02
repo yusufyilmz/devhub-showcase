@@ -79,10 +79,14 @@ function sectionContent(exampleUrl: (file: string) => string) {
       description: "Longer notes on the work behind the scenes.",
       items: [
         {
+          ...form,
           body: "What changed when I treated performance as a design constraint.",
           period: "May 2026",
           title: "Designing for a slower web",
+          value: "Design practice",
         },
+        { ...atlas, period: "April 2026", title: "Making an archive searchable" },
+        { ...orbit, period: "March 2026", title: "Designing a festival identity" },
       ],
       title: "Studio journal",
     },

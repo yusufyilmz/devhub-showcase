@@ -20,5 +20,13 @@ describe("unlisted CV indexing", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     expect(response.headers.get("cache-control")).toBe("private, no-store");
+    expect(response.headers.get("content-disposition")).toMatch(/^attachment;/);
+  });
+
+  it("serves the same PDF as an inline preview when requested", async () => {
+    const response = await cvResponse({ profile, revision: 3, updatedAt: "" }, "inline");
+    expect(response.headers.get("content-disposition")).toMatch(/^inline; filename=/);
+    expect(response.headers.get("content-type")).toBe("application/pdf");
+    expect(await response.text()).toBe("%PDF");
   });
 });

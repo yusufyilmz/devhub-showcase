@@ -1,3 +1,3 @@
 export const socialLinksStyles = {
-  element1: "flex justify-center gap-4 mt-4",
+  element1: "flex max-w-full flex-wrap justify-center gap-xs empty:hidden [&_a]:size-11",
 } as const;

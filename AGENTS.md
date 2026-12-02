@@ -88,7 +88,7 @@ Queries use lexical AND matching: use a few specific keywords. Follow `hasMore` 
 
 ## Skills and repository checks
 
-Canonical skills live in `.agents/skills`; `.claude/skills` and `.cursor/skills` link there. Use [the repository skills guide](.agents/README.md) for full CLI commands, `pnpm cli:skills validate` or `pnpm check:skills` for validation, and `pnpm cli:skills symlink --dry-run` to inspect editor links. An evidence marker is not proof that a test passed.
+Canonical skills live in `.agents/skills`. Use [the repository skills guide](.agents/README.md) for authoring and discovery, `pnpm check:skills` for validation, and `pnpm cli:skills symlink --dry-run` to inspect optional editor links. An evidence marker is not proof that a test passed.
 
 ### Repository authoring skills
 
@@ -104,9 +104,34 @@ Read the matching process skill before its work. For audits and maintenance of `
 - [Verification before completion](.agents/skills/verification-before-completion/SKILL.md) before claiming that work is complete, fixed, or passing.
 - [Repository lookup](.agents/skills/repository-lookup/SKILL.md) before opening a large catalog, doc, skill reference, or design note.
 
+### Skill map by area
+
+| Work area                                                | Start here                                                                                                                                  |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace, CI, packages without a dedicated skill        | [Development](.agents/skills/mydevstudio-development/SKILL.md)                                                                              |
+| Publication, privacy, billing, and ownership             | [Product rules](.agents/skills/mydevstudio-business/SKILL.md)                                                                               |
+| Shared UI, cards, themes, and CSS                        | [UI package](.agents/skills/developing-ui-package/SKILL.md) and [Card variant guide](DESIGN.md#card)                                        |
+| Portfolio renderers, settings, and previews              | [Portfolio sections](.agents/skills/mydevstudio-sections/SKILL.md)                                                                          |
+| MyDevStudio routes, screens, and services                | [Studio app](.agents/skills/developing-my-dev-studio-app/SKILL.md) and [app instructions](apps/my-dev-studio/AGENTS.md)                     |
+| Fitness OS                                               | [Fitness app instructions](apps/my-fitness-app/AGENTS.md) and [Development](.agents/skills/mydevstudio-development/SKILL.md)                |
+| Stories, fixtures, and previews                          | [Storybook](.agents/skills/developing-storybook-app/SKILL.md)                                                                               |
+| Profile documents, theme definitions, and localized copy | [Config package](.agents/skills/developing-config-package/SKILL.md)                                                                         |
+| Data access, schemas, and server logic                   | [Lib package](.agents/skills/developing-lib-package/SKILL.md)                                                                               |
+| Authentication and sessions                              | [Auth package](.agents/skills/developing-auth-package/SKILL.md)                                                                             |
+| Chat, companions, and the portfolio editor               | [Assistant package](.agents/skills/developing-assistant-package/SKILL.md)                                                                   |
+| CV formatting and PDF generation                         | [CV rendering](.agents/skills/developing-cv-package/SKILL.md)                                                                               |
+| Browser hooks, stores, and shared helpers                | [Runtime package](.agents/skills/developing-runtime-package/SKILL.md) and [Utils package](.agents/skills/developing-utils-package/SKILL.md) |
+| Trello integration                                       | [Trello package](.agents/skills/developing-trello-package/SKILL.md)                                                                         |
+
+Use these current paths when a skill refers to an older layout:
+
+- `@shared/ui/sections` owns section renderers and section editors. The assistant package owns portfolio editor composition, chat, companions, and PDF generation.
+- MyDevStudio routes use `app/`, app screens use `views/`, and app service bindings use `services/`.
+- MyDevStudio `dev` and `build` use the Next.js Turbopack default. Run the workspace scripts so the app selects its configured port and bundler.
+
 ## Dev environment
 
-Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packageManager` for pnpm (currently `12.21.0`; Node engine `>=24.15.0 <25`). Workflow files under `.github/workflows` still pin pnpm `12.21.0`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
+Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packageManager` for pnpm (currently `12.25.1`; Node engine `>=24.15.0 <25`). Workflow files under `.github/workflows` still pin pnpm `12.25.1`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
 
 - Studio dev server: `pnpm --filter my-dev-studio dev` (port 3001)
 - Fitness dev server: `pnpm --filter my-fitness-app dev` (port 3002)
@@ -118,14 +143,6 @@ Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packag
 - Workspace check: `node .agents/skills/mydevstudio-development/scripts/check-workspace.mjs`
 
 Lint and format with Biome. Do not add ESLint. Do not relax Biome or TypeScript rules to get a green check. Do not hand-edit generated Next.js files.
-
-Read the matching skill before a large change:
-
-- [Development](.agents/skills/mydevstudio-development/SKILL.md)
-- [Business rules](.agents/skills/mydevstudio-business/SKILL.md)
-- [Sections](.agents/skills/mydevstudio-sections/SKILL.md)
-
-For package or app work, read its [matching domain skill](.agents/skills/using-superpowers/references/skill-map.md#package-and-app-skills) alongside the root and app-specific instructions.
 
 Use [features](docs/features.md), [architecture](docs/architecture.md), [conventions](docs/conventions.md), [testing](docs/testing.md), and [DESIGN.md](DESIGN.md). Before changing a public export, read the owning `packages/<package>/CATALOG.md`; CV rendering and assistant work both use [the assistant catalog](packages/assistant/CATALOG.md). Catalogs are generated, not hand-edited.
 

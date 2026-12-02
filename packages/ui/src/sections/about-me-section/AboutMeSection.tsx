@@ -9,6 +9,14 @@ import type { AboutMeSectionOptions } from "./types";
 
 const { id } = copy.header.sections.aboutMe;
 
+function resumePreviewHref(href = "/cv.pdf") {
+  if (!/^\/(?![/\\])/.test(href)) return href;
+  const url = new URL(href, "https://portfolio.invalid");
+  if (!url.pathname.endsWith("/cv.pdf")) return href;
+  url.searchParams.set("view", "1");
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export const AboutMeSection = ({ profile = fallback }: AboutMeSectionOptions) => {
   const text = getPortfolioCopy(profile.portfolioLanguage);
   return (
@@ -25,16 +33,16 @@ export const AboutMeSection = ({ profile = fallback }: AboutMeSectionOptions) =>
               aria-label={text.resume}
               className={aboutMeSectionStyles.element5}
               endIcon={<PdfIcon />}
-              href={profile.cvUrl ?? "/cv.pdf"}
+              href={resumePreviewHref(profile.cvUrl)}
               rel="noopener noreferrer"
               target="_blank"
-              variant="text"
+              variant="outline"
             >
               {text.resume}
             </Button>
+            <SocialLinks profile={profile} />
           </div>
         </div>
-        <SocialLinks profile={profile} />
       </div>
     </Section>
   );

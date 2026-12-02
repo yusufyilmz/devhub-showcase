@@ -1,6 +1,6 @@
-import { SectionPresentation } from "../section-presentation";
 import type { SectionProps } from "../types";
+import { TableOfContents } from "./TableOfContents";
 
 export function TableOfContentsSection(props: SectionProps) {
-  return <SectionPresentation {...props} type="table-of-contents" />;
+  return <TableOfContents {...props} />;
 }

@@ -6,7 +6,7 @@
 
 **Architecture:** Keep portable rendering/editor controls in `packages/ui`, JSON metadata in `packages/config`, validation/import/domain logic in `packages/lib`, and assistant proposals in `packages/assistant`. MyDevStudio owns routes, authorization bindings, and application composition. Preserve the existing legacy renderer until a portfolio explicitly adopts the new document.
 
-**Tech stack:** Existing React, Next.js, TypeScript, Tailwind, shared theme tokens, Zod, Storybook, Vitest, and Playwright. Use current root `package.json` for runtime versions, currently Node `>=24.15.0 <25` and `pnpm@12.21.0`; older AGENTS references to pnpm 11 need reconciliation.
+**Tech stack:** Existing React, Next.js, TypeScript, Tailwind, shared theme tokens, Zod, Storybook, Vitest, and Playwright. Use current root `package.json` for runtime versions, currently Node `>=24.15.0 <25` and `pnpm@12.25.1`; older AGENTS references to pnpm 11 need reconciliation.
 
 **Spec:** [Page Creation and Editing Design](2026-11-18-page-builder-design.md). The spec includes inspected source commits, live Once UI references, layout/spacing rules, limits, and scope decisions. This plan is proposed for review; no implementation tasks are complete.
 

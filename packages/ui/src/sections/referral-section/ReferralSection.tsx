@@ -13,14 +13,14 @@ export const ReferralSection: React.FC<ReferralSectionProps> = ({ referrals, lan
   return (
     <Section
       className={referralSectionStyles.section}
-      eyebrow={text.testimonials}
+      eyebrow=""
       sectionId="referrals"
       subtitle={text.testimonialsSubtitle}
       title={text.testimonials}
     >
       <ul className={referralSectionStyles.grid}>
         {referrals.map((referral) => (
-          <li key={referral.id}>
+          <li className="min-w-0 only:max-w-3xl" key={referral.id}>
             <ReferralItem referral={referral} />
           </li>
         ))}

@@ -35,16 +35,14 @@ export function ExperienceList({
     [experiences],
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const activeId = orderedExperiences.some(({ id }) => id === selectedId)
-    ? selectedId
-    : orderedExperiences[0]?.id;
+  const activeIndex = Math.max(
+    0,
+    orderedExperiences.findIndex(({ id }) => id === selectedId),
+  );
 
   if (orderedExperiences.length === 0) return null;
+  const frontSlot = orderedExperiences.length - 1;
 
-  // Tab positions never change when another folder becomes active. Moving tabs
-  // beneath the pointer caused repeated hover selections and a blank/flickering
-  // sheet during the animation. Older tabs sit above the newest tab, whose
-  // content is initially visible; selection changes only the front layer.
   return (
     <ol
       aria-label="Experience folders"
@@ -52,18 +50,28 @@ export function ExperienceList({
       data-direction={direction}
       style={{ "--folder-count": orderedExperiences.length } as CSSProperties}
     >
-      {orderedExperiences.map((experience, index) => (
-        <ExperienceItem
-          active={experience.id === activeId}
-          direction={direction}
-          experience={experience}
-          index={orderedExperiences.length - index - 1}
-          key={experience.id}
-          language={language}
-          onActivate={() => setSelectedId(experience.id)}
-          total={orderedExperiences.length}
-        />
-      ))}
+      {orderedExperiences.map((experience, index) => {
+        const active = index === activeIndex;
+        let slot = frontSlot - index;
+        // Close the gap left by the selected header while preserving keyboard order.
+        if (direction === "vertical") {
+          if (active) slot = frontSlot;
+          else if (index < activeIndex) slot -= 1;
+        }
+
+        return (
+          <ExperienceItem
+            active={active}
+            direction={direction}
+            experience={experience}
+            index={slot}
+            key={experience.id}
+            language={language}
+            onActivate={() => setSelectedId(experience.id)}
+            total={orderedExperiences.length}
+          />
+        );
+      })}
     </ol>
   );
 }

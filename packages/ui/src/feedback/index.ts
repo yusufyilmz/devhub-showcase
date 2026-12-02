@@ -2,7 +2,6 @@ export * from "./alert";
 export * from "./alert-dialog";
 export * from "./badge";
 export * from "./banner";
-export * from "./chip";
 export * from "./empty-state";
 export * from "./error-boundary";
 export * from "./feedback";

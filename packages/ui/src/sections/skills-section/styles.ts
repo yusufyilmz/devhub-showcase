@@ -1,27 +1,6 @@
 import { studioButtonClass } from "../../buttons";
 import { eyebrowClass } from "../../display/typography";
 
-export const skillItemStyles = {
-  element1:
-    "bg-main-light text-sm text-main-blue rounded-full px-3 py-1 shine-effect [transition:color_160ms,_background_160ms] inline-flex items-center",
-} as const;
-
-export const skillCategoryItemStyles = {
-  element1:
-    "section-card relative m-0 w-full rounded-[14px] border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-card p-6 shadow-[0_6px_26px_color-mix(in_srgb,var(--foreground)_5%,transparent)] transition-[border-color,box-shadow] duration-150 hover:border-[color-mix(in_srgb,var(--primary)_55%,transparent)] hover:shadow-[0_12px_32px_color-mix(in_srgb,var(--foreground)_8%,transparent)] max-[767px]:p-[18px] [&_li]:cursor-default [&_li]:py-1.5 [&_li]:leading-[1.75] [&_.text-xs]:text-xs [&_.text-textColor-lightSlate]:text-[13px] [&_.text-textColor-lightSlate]:leading-[1.8]",
-  element2: "flex flex-col",
-  element3: "text-left font-semibold text-main-white mb-3 text-2xl",
-  element4: "bg-main-light-slate mb-6 mt-0",
-  element5: "flex justify-start flex-wrap gap-2",
-} as const;
-
-export const skillSectionStyles = {
-  element1: "mt-8",
-  element2: "flex h-full",
-  element3: "overflow-y-auto mt-2 no-scrollbar [scrollbar-width:thin] w-full mb-10",
-  element4: "pl-0 md:pl-4 py-4",
-} as const;
-
 export const skillsEditorStyles = {
   element1:
     "editor-card mb-[18px] rounded-[14px] border border-border bg-card p-7 max-[767px]:p-[18px]",

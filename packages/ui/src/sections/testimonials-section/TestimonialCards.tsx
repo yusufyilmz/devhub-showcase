@@ -18,15 +18,15 @@ export function TestimonialCards({ section }: Pick<SectionProps, "section">) {
     >
       {section.items.map((item) => (
         <Card asChild interaction="static" key={item.id} layout="plain">
-          <figure className="m-0 flex min-w-0 flex-col gap-md border-border/75 p-md sm:p-lg">
+          <figure className="m-0 flex h-full min-w-0 flex-col gap-md border-border/70 p-md text-card-foreground only:max-w-3xl sm:p-lg">
             <span
               aria-hidden="true"
-              className="grid size-9 place-items-center rounded-full bg-primary/10 text-primary"
+              className="grid size-10 place-items-center rounded-lg bg-muted text-foreground"
             >
               <Quote className="size-4" />
             </span>
             {item.body && (
-              <blockquote className="section-testimonial-quote text-base leading-relaxed whitespace-pre-line sm:text-lg">
+              <blockquote className="m-0 text-base leading-relaxed whitespace-pre-line wrap-anywhere sm:text-lg">
                 {item.body}
               </blockquote>
             )}
@@ -38,7 +38,7 @@ export function TestimonialCards({ section }: Pick<SectionProps, "section">) {
                 <code>{item.code}</code>
               </pre>
             )}
-            <figcaption className="mt-auto flex items-center gap-sm border-t border-border/70 pt-sm">
+            <figcaption className="mt-auto flex items-center gap-sm border-t border-border/70 pt-md">
               {isSectionImage(item.imageUrl) ? (
                 <img
                   alt=""
@@ -52,7 +52,7 @@ export function TestimonialCards({ section }: Pick<SectionProps, "section">) {
               ) : (
                 <span
                   aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 font-semibold text-primary"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-muted font-semibold text-foreground"
                 >
                   {item.title.trim().slice(0, 1).toUpperCase()}
                 </span>

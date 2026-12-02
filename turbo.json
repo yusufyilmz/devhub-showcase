@@ -206,6 +206,7 @@
       "outputs": ["dist/**"]
     },
     "test": {
+      "cache": true,
       "description": "Run a package test script.",
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tools/test/**", "$TURBO_ROOT$/vitest.config.mts"],
       "outputLogs": "errors-only",

@@ -13,6 +13,7 @@ import { Card } from "../../cards";
 import { LocationMap } from "../../display";
 import { ContactForm } from "../../forms";
 import { HeroSurface } from "../../layout";
+import { Posts } from "../blog-page-section/Posts";
 import { CollectionView } from "../collection-view/CollectionView";
 import { DashboardContent } from "../dashboard-section/DashboardContent";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
@@ -92,13 +93,7 @@ function FramedIntro({ anchors, language, preview, section, type }: SectionPrese
   return frame;
 }
 
-export function SpecialView({
-  section,
-  type,
-  anchors,
-  language,
-  preview,
-}: SpecialViewOptions): ReactNode {
+export function SpecialView({ section, type, language, preview }: SpecialViewOptions): ReactNode {
   const text = getPortfolioCopy(language);
   const options = section.options ?? {};
   switch (authorableSections[type].view) {
@@ -114,20 +109,8 @@ export function SpecialView({
           title={section.title}
         />
       ) : null;
-    case "toc":
-      return (
-        <nav aria-label={section.title}>
-          <ol>
-            {anchors
-              ?.filter((item) => item.id !== section.id)
-              .map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.title}</a>
-                </li>
-              ))}
-          </ol>
-        </nav>
-      );
+    case "posts":
+      return <Posts language={language} section={section} />;
     case "dashboard":
       return <DashboardContent section={section} />;
     case "newsletter":

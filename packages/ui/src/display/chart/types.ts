@@ -17,9 +17,7 @@ export type ChartContextProps = {
   config: ChartConfig;
 };
 
-export type RechartsTooltipItem = NonNullable<
-  React.ComponentProps<typeof RechartsPrimitive.Tooltip>["payload"]
->[number];
+export type RechartsTooltipItem = RechartsPrimitive.TooltipContentProps["payload"][number];
 
 export type ChartOptions = { id: string; config: ChartConfig };
 
@@ -47,6 +45,7 @@ export type ChartTooltipRowOptions = {
   item: RechartsTooltipItem;
   nameKey?: string;
   nestLabel: boolean;
+  payload: RechartsPrimitive.TooltipContentProps["payload"];
   tooltipLabel: React.ReactNode;
 };
 
@@ -61,17 +60,23 @@ export type TooltipItemKeyOptions = string | undefined;
 
 export type TooltipItemColorOptions = string | undefined;
 
-export type ChartTooltipContentOptions = React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
+export type ChartTooltipContentOptions = Partial<
+  Pick<
+    RechartsPrimitive.TooltipContentProps,
+    "active" | "payload" | "label" | "labelFormatter" | "formatter"
+  >
+> &
   React.ComponentProps<"div"> & {
     hideLabel?: boolean;
     hideIndicator?: boolean;
     indicator?: "line" | "dot" | "dashed";
     nameKey?: string;
     labelKey?: string;
+    labelClassName?: string;
   };
 
 export type ChartLegendContentOptions = React.ComponentProps<"div"> &
-  Pick<RechartsPrimitive.LegendProps, "payload" | "verticalAlign"> & {
+  Pick<RechartsPrimitive.DefaultLegendContentProps, "payload" | "verticalAlign"> & {
     hideIcon?: boolean;
     nameKey?: string;
   };

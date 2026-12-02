@@ -77,7 +77,13 @@ describe("SectionLibrary", () => {
       });
       // Provider-specific URLs are validated separately below.
       const View = sectionRenderers[type];
-      expect(renderToStaticMarkup(<View section={section} />)).toContain(section.title);
+      const markup = renderToStaticMarkup(
+        <View anchors={[{ id: "sample-target", title: "Sample section" }]} section={section} />,
+      );
+      expect(markup, type).toContain(section.title);
+      if (type === "table-of-contents") {
+        expect(markup).toContain('href="#sample-target"');
+      }
       const Editor = sectionEditors[type];
       expect(renderToStaticMarkup(<Editor onChange={() => {}} section={section} />)).toContain(
         "Section description",
