@@ -8,6 +8,12 @@ When shell access exists, run `pwd`, `git rev-parse --show-toplevel`, and `git s
 
 Preserve existing staged and unstaged work. Apply only the requested changes; do not copy whole files from another checkout without comparing them. Do not stage, commit, or publish changes unless requested. Report verification from the checkout where it actually ran.
 
+## Product direction
+
+MyDevStudio is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case), **Studio** (one signed-in workspace at `/studio`), optional app pages (Calendar first) and **MyFitness**. Work comes from the Notion board "Devhub showcase" as feature tickets (`PFG-0xx`) and V12 screen tickets. V12 mockups supply content and flow; the deployed site at <https://mydevstudio.vercel.app/> sets the visual quality bar. Read the [product direction skill](.agents/skills/mydevstudio-product-direction/SKILL.md) before any ticket or user-facing page.
+
+Every UI change follows the active theme (semantic tokens, never new hex values), extends an existing styled composition instead of writing bare markup, and is checked with screenshots against the live site in light, dark and one alternate theme.
+
 ## Apps and packages
 
 Workspace members are `apps/*`, `packages/*`, and `tools/*`. The Next.js app package name is `my-dev-studio`. Shared packages use the `@shared/*` name. There is no `apps/web` package.
@@ -127,6 +133,7 @@ Read the skill for every package affected by the task. For shared card component
 | --- | --- |
 | Workspace, dependencies and CI | [Development](.agents/skills/mydevstudio-development/SKILL.md) |
 | Product rules and billing | [Business rules](.agents/skills/mydevstudio-business/SKILL.md) |
+| Notion tickets, V12 screens, visual quality bar and theming | [Product direction](.agents/skills/mydevstudio-product-direction/SKILL.md) |
 | PageForge sections and variants | [Sections](.agents/skills/mydevstudio-sections/SKILL.md) |
 | Shared UI, buttons, cards and themes | [UI package](.agents/skills/developing-ui-package/SKILL.md) |
 | Studio App Router and services | [Studio app](.agents/skills/developing-my-dev-studio-app/SKILL.md) |

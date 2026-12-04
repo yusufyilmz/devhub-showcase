@@ -84,6 +84,8 @@ describe("PageForge public releases", () => {
       create schema auth; create schema private; create role anon; create role authenticated; create role service_role bypassrls;
       grant usage on schema auth to authenticated;
       create table auth.users(id uuid primary key);
+      create table public.portfolio_profiles(id text primary key, owner_id uuid, username text unique);
+      create table private.portfolio_username_aliases(username text primary key, profile_id text);
       create table public.billing_entitlements(account_id uuid primary key, plan text, status text, period_start timestamptz, period_end timestamptz, chat_limit integer default 0, editor_limit integer default 0);
       grant all on public.billing_entitlements to service_role;
       create function auth.uid() returns uuid language sql stable as $$
@@ -107,6 +109,11 @@ describe("PageForge public releases", () => {
       "20261203090300_pageforge_rollout",
       "20261203090400_pageforge_collections",
       "20261203090500_pageforge_domains",
+      "20261204090000_reserved_handles",
+      "20261204093000_handle_claims",
+      "20261204100000_pageforge_draft_handles",
+      "20261204100100_pageforge_published_routes",
+      "20261204100200_handle_path_integrity",
     ]) {
       await db.exec(
         readFileSync(
@@ -142,6 +149,91 @@ describe("PageForge public releases", () => {
     ))!;
   }
   afterEach(async () => db.close());
+
+  it("allocates a handleless site and its first page once per submission", async () => {
+    const request = crypto.randomUUID();
+    const input = {
+      settings: {
+        homePageId: null,
+        language: "en",
+        navigation: [],
+        schemaVersion: 1,
+        theme: "system",
+        title: "First site",
+      },
+      slug: "first-page",
+      title: "First page",
+    };
+    const allocate = () =>
+      query<string>("select public.pageforge_allocate($1,'first-page',$2) as value", [
+        request,
+        input,
+      ]);
+    const page = await allocate();
+    expect(await allocate()).toBe(page);
+    const draft = await query<{ handle: string | null; home: string }>(
+      `select jsonb_build_object('handle', site.handle, 'home', site.settings->>'homePageId') as value
+       from public.sites site join public.site_pages page on page.site_id = site.id
+       where page.id = $1`,
+      [page],
+    );
+    expect(draft).toEqual({ handle: null, home: page });
+    await session(other);
+    expect(await query("select id as value from public.site_pages where id=$1", [page])).toBe(
+      undefined,
+    );
+  });
+
+  it("publishes linked translations from a release and retains the old handle on rename", async () => {
+    await save(1, "Public text");
+    const translated = await query<string>(
+      "select public.manage_site_page($1,'create',null,'Hakkında','hakkinda') as value",
+      [site],
+    );
+    await db.query("update public.sites set settings = settings || $2::jsonb where id=$1", [
+      site,
+      { translations: [{ locale: "tr", pageId: translated, sourcePageId: about }] },
+    ]);
+    const token = await review();
+    await session();
+    expect(await read("tr/about")).toBeNull();
+    await session(owner);
+    await change("publish", token);
+    await db.query("update public.sites set handle='renamed-site' where id=$1", [site]);
+    await db.query("update public.sites set settings=settings-'translations' where id=$1", [site]);
+    await session();
+    expect(await read("tr/about")).toMatchObject({
+      alternates: { en: "about", tr: "tr/about" },
+      handle: "renamed-site",
+      id: translated,
+      locale: "tr",
+      path: "tr/about",
+    });
+    expect(await read("hakkinda")).toMatchObject({ path: "tr/about" });
+    expect(await read("tr/missing")).toBeNull();
+    await session(other);
+    await expect(
+      db.query("update public.sites set handle='foreign-claim' where id=$1 returning id", [site]),
+    ).resolves.toMatchObject({ rows: [] });
+  });
+
+  it("allocates a distinct slug for a second independently submitted page title", async () => {
+    const request = crypto.randomUUID();
+    const input = { site, slug: "about", title: "About" };
+    const allocate = () =>
+      query<string>("select public.pageforge_allocate($1,'titled-page',$2) as value", [
+        request,
+        input,
+      ]);
+    const page = await allocate();
+    expect(await allocate()).toBe(page);
+    expect(await query("select slug as value from public.site_pages where id=$1", [page])).toBe(
+      `about-${request.slice(0, 8)}`,
+    );
+    expect(await query("select slug as value from public.site_pages where id=$1", [about])).toBe(
+      "about",
+    );
+  });
 
   it("publishes both routes, isolates edits, rejects stale review and replays the original write", async () => {
     await save(1, "Public text");

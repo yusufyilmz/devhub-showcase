@@ -5,12 +5,19 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 
 import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeAuthoringSlugSchema, pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
 import { instantiatePageForgeTemplate } from "@shared/lib/services/pageforge-templates";
 import { logger } from "@shared/utils/logger";
 
+import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
-import { pagePath, sitePath, sitesPath } from "@/services/pageforge/builder-paths";
+import {
+  newPagePath,
+  newSitePath,
+  pagePath,
+  sitePath,
+  sitesPath,
+} from "@/services/pageforge/builder-paths";
 import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-repository";
 
 function reason(error: unknown) {
@@ -51,6 +58,65 @@ export async function createSite(form: FormData) {
   redirect(sitePath(id));
 }
 
+export async function createPageFromTitle(
+  siteId: string | null,
+  _previous: { error?: string; title: string },
+  form: FormData,
+) {
+  const path = siteId ? newPagePath(siteId) : newSitePath;
+  const repository = await requirePageForgeBuilder(path);
+  const input = form.get("title");
+  const title = typeof input === "string" ? input.slice(0, 120) : "";
+  let destination: string;
+  try {
+    const name = z.string().trim().min(1).max(120).parse(input);
+    const requestId = pageForgeIdSchema.parse(form.get("requestId"));
+    const slug = name
+      .toLowerCase()
+      .replaceAll("ı", "i")
+      .normalize("NFKD")
+      .replace(/\p{Mark}/gu, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .slice(0, 52)
+      .replace(/^-|-$/g, "");
+    const draftSlug = pageForgeAuthoringSlugSchema.safeParse(slug).success
+      ? slug
+      : `page-${requestId.slice(0, 8)}`;
+    if (siteId) {
+      const id = pageForgeIdSchema.parse(siteId);
+      const page = await repository.createTitledPage(id, name, draftSlug, requestId);
+      destination = pagePath(id, page);
+    } else {
+      const locale = await getInterfaceLocale(path);
+      const result = await repository.createFirstPage(name, draftSlug, locale, requestId);
+      destination = pagePath(result.siteId, result.pageId);
+    }
+  } catch (error) {
+    if (!(error instanceof z.ZodError) && !(error instanceof PageForgePersistenceError))
+      throw error;
+    if (
+      error instanceof PageForgePersistenceError &&
+      !["PFG01", "PFG02", "23505", "P0002", "22023", "23514", "23502"].includes(error.code)
+    ) {
+      logger.warn("PageForge could not create a draft");
+      return { error: "save", title };
+    }
+    return { error: reason(error), title };
+  }
+  redirect(destination);
+}
+
+export async function claimSiteHandle(siteId: string, form: FormData) {
+  const repository = await requirePageForgeBuilder();
+  const id = pageForgeIdSchema.parse(siteId);
+  try {
+    await repository.claimHandle(id, z.string().parse(form.get("handle")));
+  } catch (error) {
+    redirect(`${sitePath(id)}?error=${reason(error)}#public-handle`);
+  }
+  redirect(`${sitePath(id)}?handle=saved#public-handle`);
+}
+
 export async function saveSiteSettings(siteId: string, form: FormData) {
   const repository = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
@@ -62,11 +128,12 @@ export async function saveSiteSettings(siteId: string, form: FormData) {
       .parse(form.get("navigation"))
       .split(/[\s,]+/)
       .filter(Boolean);
+    const language = z.string().parse(form.get("language"));
     await repository.updateSiteSettings(id, {
       ...site.settings,
       footer: z.string().parse(form.get("footer")),
       homePageId: z.string().parse(form.get("homePageId")) || null,
-      language: z.string().parse(form.get("language")),
+      language,
       navigation,
       theme: z.enum(["system", "light", "dark"]).parse(form.get("theme")),
       title: z.string().parse(form.get("title")),
@@ -75,6 +142,28 @@ export async function saveSiteSettings(siteId: string, form: FormData) {
     redirect(`${sitePath(id)}?error=${reason(error)}`);
   }
   redirect(sitePath(id));
+}
+
+export async function saveSiteTranslations(siteId: string, form: FormData) {
+  const repository = await requirePageForgeBuilder();
+  const id = pageForgeIdSchema.parse(siteId);
+  const path = `${sitePath(id)}/languages`;
+  try {
+    const site = await repository.readSite(id);
+    if (!site) notFound();
+    const sourcePageId = pageForgeIdSchema.parse(form.get("sourcePageId"));
+    const pageId = form.get("pageId");
+    const locale = z.enum(["en", "tr"]).parse(form.get("locale"));
+    const translations = (site.settings.translations ?? []).filter(
+      (item) => item.sourcePageId !== sourcePageId || item.locale !== locale,
+    );
+    if (pageId !== "")
+      translations.push({ locale, pageId: pageForgeIdSchema.parse(pageId), sourcePageId });
+    await repository.updateSiteSettings(id, { ...site.settings, translations });
+  } catch (error) {
+    redirect(`${path}?error=${reason(error)}`);
+  }
+  redirect(`${path}?saved=1`);
 }
 
 export async function manageSitePage(

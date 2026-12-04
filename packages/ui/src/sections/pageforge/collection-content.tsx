@@ -1,5 +1,6 @@
 import type { CustomSection } from "@shared/config";
 import type { PageForgeCollectionProjection } from "@shared/lib/repositories/pageforge-collections";
+import type { PageForgePage } from "@shared/lib/schemas/pageforge";
 
 import { BlogPageSection } from "../blog-page-section/BlogPageSection";
 import { Post } from "../blog-page-section/Post";
@@ -8,6 +9,11 @@ import { PropertySection } from "../property-section/PropertySection";
 import { ShopItemsSection } from "../shop-items-section/ShopItemsSection";
 
 type Entry = PageForgeCollectionProjection["entries"][number];
+
+function contentLanguage(language: string | undefined) {
+  const primary = language?.split("-")[0];
+  return primary === "es" || primary === "tr" || primary === "en" ? primary : undefined;
+}
 
 const availabilityLabels = {
   available: "Available",
@@ -39,19 +45,27 @@ export function PageForgeCollectionList({
   embedded,
   href,
   language,
+  layout,
 }: {
   collection: PageForgeCollectionProjection;
   embedded?: boolean;
   href: (path: string) => string;
   language?: string;
+  layout?: PageForgePage["layout"];
 }) {
+  const renderer =
+    layout === "gallery"
+      ? "gallery"
+      : layout === "split-scroll" || collection.kind === "post"
+        ? "list"
+        : "cards";
   const section: CustomSection = {
     id: `custom-${collection.slug}`,
     items: collection.entries.map((entry) =>
       item(entry, href(`${collection.slug}/${entry.slug}`), language),
     ),
     options: { description: collection.entries.length ? undefined : "No entries are available." },
-    renderer: "cards",
+    renderer,
     title: collection.title,
     visible: true,
   };
@@ -61,8 +75,8 @@ export function PageForgeCollectionList({
     property: PropertySection,
   }[collection.kind];
   return (
-    <div>
-      <View section={section} />
+    <div data-collection-layout={renderer}>
+      <View language={contentLanguage(language)} section={section} />
       {embedded && (
         <a className="underline underline-offset-4" href={href(collection.slug)}>
           Browse {collection.title}
@@ -74,10 +88,25 @@ export function PageForgeCollectionList({
 
 export function PageForgeCollectionDetail({
   entry,
+  kind,
   language,
 }: {
   entry: Entry;
+  kind: PageForgeCollectionProjection["kind"];
   language?: string;
 }) {
-  return <Post item={item(entry, "", language)} showTitle={false} />;
+  const content = item(entry, "", language);
+  if (kind === "post") {
+    return <Post item={content} language={contentLanguage(language)} showTitle={false} />;
+  }
+  return (
+    <section className="grid gap-md rounded-xl border border-border bg-card p-lg">
+      {content.value && <p className="font-semibold">{content.value}</p>}
+      {content.period && <p className="text-muted-foreground">{content.period}</p>}
+      {entry.summary && <p>{entry.summary}</p>}
+      {entry.body && entry.body !== entry.summary && (
+        <p className="whitespace-pre-wrap wrap-break-word">{entry.body}</p>
+      )}
+    </section>
+  );
 }

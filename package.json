@@ -5,6 +5,7 @@
   "scripts": {
     "assist": "biome check --write --formatter-enabled=false --linter-enabled=false .",
     "build": "turbo run build",
+
     "postbuild": "pnpm generate:catalogs",
     "build:fitness": "turbo run build --filter=my-fitness-app",
     "build:packages": "turbo run build --filter='./packages/*'",
@@ -51,6 +52,7 @@
     "cv:generate": "turbo gen cv --config tools/cli/generators/config.ts",
     "dev": "turbo run dev",
     "dev:setup": "node tools/cli/scripts/setup-development.mjs",
+    "dev:studio": "turbo --filter my-dev-studio dev",
     "fix:docs": "pnpm format:docs && pnpm lint:docs:fix",
     "fix:skills": "node tools/cli/skills/cli.ts validate --fix",
     "format": "biome format --write .",

@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
+import { useMessages } from "@shared/i18n/react";
 import { cvPath } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
 import { useStudioRequest } from "@shared/runtime/studio";
@@ -21,13 +22,6 @@ import {
 } from "@shared/ui/icons";
 import { type ProfileMenuGroup, ProfileMenu as ProfileMenuView } from "@shared/ui/profile-menu";
 
-const jobLinks = [
-  { href: "/studio/jobs", icon: BriefcaseIcon, label: "Job Hunter" },
-  { href: "/studio/jobs?tab=saved", icon: BookmarkIcon, label: "Saved jobs" },
-  { href: "/studio/jobs?tab=applications", icon: ClipboardListIcon, label: "Applications" },
-  { href: "/studio/jobs?tab=settings", icon: SettingsIcon, label: "Job settings" },
-];
-
 export function ProfileMenu({
   canAccessTrello,
   canImportLinkedInAlerts,
@@ -45,12 +39,19 @@ export function ProfileMenu({
   studioHref: string;
   username?: string;
 }) {
+  const labels = useMessages().studio.menu;
+  const jobLinks = [
+    { href: "/studio/jobs", icon: BriefcaseIcon, label: labels.jobHunter },
+    { href: "/studio/jobs?tab=saved", icon: BookmarkIcon, label: labels.savedJobs },
+    { href: "/studio/jobs?tab=applications", icon: ClipboardListIcon, label: labels.applications },
+    { href: "/studio/jobs?tab=settings", icon: SettingsIcon, label: labels.jobSettings },
+  ];
   const request = useStudioRequest();
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
 
   async function signOut() {
-    if (busy || (protectDraft && !window.confirm("Sign out? Unsaved changes may be lost."))) return;
+    if (busy || (protectDraft && !window.confirm(labels.signOutConfirm))) return;
     setBusy(true);
     setFailure("");
     try {
@@ -60,7 +61,7 @@ export function ProfileMenu({
       useUserConfigStore.getState().clearUser();
       window.location.assign("/login");
     } catch {
-      setFailure("Could not sign out. Try again.");
+      setFailure(labels.signOutError);
       setBusy(false);
     }
   }
@@ -68,32 +69,34 @@ export function ProfileMenu({
   const portfolio: ProfileMenuGroup = {
     id: "portfolio",
     items: [
-      ...(username ? [{ href: cvPath(username), icon: FoldersIcon, label: "My portfolio" }] : []),
-      { href: studioHref, icon: EditIcon, label: "Edit profile" },
-      { href: "/studio/chat", icon: ChatIcon, label: "Studio assistant" },
-      { href: "/studio/calendar", icon: ClipboardListIcon, label: "My Calendar" },
+      ...(username
+        ? [{ href: cvPath(username), icon: FoldersIcon, label: labels.myPortfolio }]
+        : []),
+      { href: studioHref, icon: EditIcon, label: labels.editProfile },
+      { href: "/studio/chat", icon: ChatIcon, label: labels.studioAssistant },
+      { href: "/studio/calendar", icon: ClipboardListIcon, label: labels.calendar },
       ...(canManagePortfolios
-        ? [{ href: "/studio/portfolios", icon: FoldersIcon, label: "Manage portfolios" }]
+        ? [{ href: "/studio/portfolios", icon: FoldersIcon, label: labels.managePortfolios }]
         : []),
       ...(canAccessTrello
-        ? [{ href: "/studio/trello", icon: DashboardIcon, label: "Trello boards" }]
+        ? [{ href: "/studio/trello", icon: DashboardIcon, label: labels.trello }]
         : []),
     ],
-    label: "Portfolio",
+    label: labels.portfolio,
   };
   const jobs: ProfileMenuGroup = {
     id: "jobs",
     items: [
       ...jobLinks,
       ...(canImportLinkedInAlerts
-        ? [{ href: "/studio/jobs?tab=linkedin", icon: LinkedInIcon, label: "LinkedIn alerts" }]
+        ? [{ href: "/studio/jobs?tab=linkedin", icon: LinkedInIcon, label: labels.linkedIn }]
         : []),
     ],
-    label: "Jobs",
+    label: labels.jobs,
   };
   const billing: ProfileMenuGroup = {
     id: "billing",
-    items: [{ href: "/studio/billing", icon: CreditCardIcon, label: "Plan and billing" }],
+    items: [{ href: "/studio/billing", icon: CreditCardIcon, label: labels.plan }],
   };
 
   return (
@@ -101,14 +104,17 @@ export function ProfileMenu({
       failure={failure}
       groups={[portfolio, jobs, billing]}
       initials={initials}
+      menuLabel={labels.profileMenu}
       signOut={{
         busy,
+        label: labels.signOut,
         onSignOut: () => {
           signOut();
         },
+        pendingLabel: labels.signingOut,
       }}
       subtitle={username ? `@${username}` : undefined}
-      title="My profile"
+      title={labels.profile}
     />
   );
 }

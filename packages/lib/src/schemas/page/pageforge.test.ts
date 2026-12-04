@@ -46,6 +46,22 @@ function fixture() {
 }
 
 describe("PageForge documents", () => {
+  it("normalizes public handles and rejects platform reservations before persistence", () => {
+    expect(schemas.pageForgeHandleSchema.parse("  Olive-Kitchen  ")).toBe("olive-kitchen");
+    expect(schemas.pageForgeHandleSchema.safeParse("Studio").success).toBe(false);
+    expect(schemas.pageForgeHandleSchema.safeParse("portfolios").success).toBe(false);
+  });
+
+  it("reserves compatibility and locale paths while leaving app defaults available for pages", () => {
+    for (const slug of schemas.reservedPagePaths) {
+      expect(schemas.pageForgeAuthoringSlugSchema.safeParse(slug).success, slug).toBe(false);
+    }
+    for (const slug of ["calendar", "tasks", "fitness", "boards", "assistant", "jobs"]) {
+      expect(schemas.pageForgeAuthoringSlugSchema.parse(slug)).toBe(slug);
+    }
+    expect(schemas.pageForgeSlugSchema.parse("tr")).toBe("tr");
+  });
+
   it("round-trips an ordered multi-page site with independent sections", () => {
     expect("pageForgeSiteSchema" in schemas).toBe(true);
     const input = fixture();

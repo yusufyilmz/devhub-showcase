@@ -15,6 +15,11 @@ const migrations = [
   "20261203090300_pageforge_rollout",
   "20261203090400_pageforge_collections",
   "20261203090500_pageforge_domains",
+  "20261204090000_reserved_handles",
+  "20261204093000_handle_claims",
+  "20261204100000_pageforge_draft_handles",
+  "20261204100100_pageforge_published_routes",
+  "20261204100200_handle_path_integrity",
 ];
 let database;
 
@@ -24,6 +29,8 @@ async function initialize() {
     create schema auth; create schema private; create role anon; create role authenticated; create role service_role;
     grant usage on schema auth to authenticated;
     create table auth.users(id uuid primary key);
+    create table public.portfolio_profiles(id text primary key, owner_id uuid, username text unique);
+    create table private.portfolio_username_aliases(username text primary key, profile_id text);
     create table public.billing_entitlements(account_id uuid primary key, plan text, status text, period_start timestamptz, period_end timestamptz);
     create function auth.uid() returns uuid language sql stable as $$
       select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
@@ -126,6 +133,13 @@ async function queryTable(tx, relation, request, url, input) {
           [input.owner_id, input.handle, input.settings],
         )
       ).rows;
+    if (request.method === "PATCH" && "handle" in input)
+      return (
+        await tx.query(
+          "update public.sites set handle=$1 where id=$2 and owner_id=$3 returning id",
+          [input.handle, id, owner],
+        )
+      ).rows;
     if (request.method === "PATCH")
       return (
         await tx.query(
@@ -152,11 +166,12 @@ async function queryTable(tx, relation, request, url, input) {
   return (
     await tx.query(
       `
-    select page.id, page.slug, page.revision, page.document,
+    select page.id, page.site_id, page.slug, page.revision, page.document,
       coalesce((select jsonb_agg(jsonb_build_object('id',piece.id,'document',piece.document))
         from public.site_sections piece where piece.page_id=page.id), '[]'::jsonb) site_sections
     from public.site_pages page
-    where page.site_id=$1 and page.owner_id=$2 and (page.archived_at is not null) = $4 and ($3::uuid is null or page.id=$3)
+    where ($1::uuid is null or page.site_id=$1) and page.owner_id=$2
+      and (page.archived_at is not null) = $4 and ($3::uuid is null or page.id=$3)
     order by page.slug
   `,
       [site, owner, id, url.searchParams.get("archived_at") === "not.is.null"],

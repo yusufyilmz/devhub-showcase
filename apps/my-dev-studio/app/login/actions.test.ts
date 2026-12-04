@@ -1,11 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  deleteCookie: vi.fn(),
   getUser: vi.fn(),
   headers: vi.fn(),
   oauth: vi.fn(),
+  setCookie: vi.fn(),
 }));
-vi.mock("next/headers", () => ({ headers: mocks.headers }));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ delete: mocks.deleteCookie, set: mocks.setCookie }),
+  headers: mocks.headers,
+}));
 vi.mock("next/navigation", () => ({
   redirect: (destination: string): never => {
     throw new Error(destination);
@@ -56,6 +61,16 @@ describe("Google sign-in action", () => {
       },
       provider: "google",
     });
+  });
+  it("preserves an allowed creation path without changing the registered callback", async () => {
+    await expect(signInWithGoogle("/studio/sites/new")).rejects.toThrow(provider);
+    expect(mocks.setCookie).toHaveBeenCalledWith(
+      "pageforge-create-return",
+      "/studio/sites/new",
+      expect.objectContaining({ httpOnly: true, sameSite: "lax", secure: true }),
+    );
+    await expect(signInWithGoogle("//other.example")).rejects.toThrow(provider);
+    expect(mocks.setCookie).toHaveBeenCalledTimes(1);
   });
   it.each(["https://elsewhere.example", "null", ""])(
     "rejects a missing or mismatched origin: %s",

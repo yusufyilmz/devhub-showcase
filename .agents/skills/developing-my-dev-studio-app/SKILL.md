@@ -21,9 +21,9 @@ Feature folders:
 
 | Feature | Owns |
 | --- | --- |
-| `admin` | `services/admin`: workspace auth, session handlers, Google profile import, billing POST. `features/admin`: owner edit link |
+| `admin` | `services/admin`: workspace auth, session handlers, Google profile import, billing POST. `views/user/OwnerEditLink.tsx`: owner edit link |
 | `billing` | Stripe gateway, billing client, pricing, premium configuration, account status |
-| `management` | `services/management`: managed portfolio access and API responses. `features/management`: managed workspace screen |
+| `management` | `services/management`: managed portfolio access and API responses. `views/studio/ManagedStudioWorkspace.tsx`: managed workspace screen |
 
 `services/admin/get-auth-handlers.ts` builds `@shared/auth` handlers with `/login`, `/studio`, and `/auth/callback`. `/admin` and `/admin/*` redirect to the matching `/studio` URL. `requireWorkspace` is the portfolio guard. It is not a generic login helper. Do not copy it into `@shared/auth`.
 
@@ -35,9 +35,9 @@ Feature folders:
 | Studio | `app/[username]/edit/page.tsx`, `app/studio/page.tsx` | Confirmed owner |
 | Personal API | `app/api/admin/profile/route.ts`, `app/api/admin/cv/route.ts` | Origin check on mutations, then `requireWorkspace` |
 | Managed | `app/studio/portfolios`, `app/api/admin/managed` | Separate administrator flow. Transfer is explicit |
-| Billing | `app/api/billing/checkout`, `portal`, `webhook`, `pricing` | Gateway in `features/billing` |
+| Billing | `app/api/billing/checkout`, `portal`, `webhook`, `pricing` | Gateway in `@shared/billing` (`/server`, `/handler`); account binding in `services/billing` |
 | Chat and import | `app/api/portfolio-chat`, `app/api/admin/assistant`, `app/api/admin/cv-import` | Access, then `@shared/lib/cache`, then the assistant model |
-| Compatibility | `app/p/[id]`, `app/p/examples/[slug]`, `app/cv.pdf` | Keep the documented fallback. Do not use it for arbitrary usernames |
+| Compatibility | `app/portfolios/[id]`, `app/portfolios/examples/[slug]`, `app/cv.pdf`; `/p/*` and `/s/*` redirect in `next.config.mjs` | Keep the documented fallback. Do not use it for arbitrary usernames |
 | Platform | `app/page.tsx`, `app/sitemap.ts`, `app/robots.ts` | Home and metadata. Personal metadata belongs on the username route |
 
 The profile save route reads the body as text, rejects a body over 250000 characters, parses JSON as `unknown`, and calls `ProfileService.save`. Keep the revision conflict response. Do not log the body.

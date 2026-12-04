@@ -10,6 +10,8 @@ import { Textarea } from "@shared/ui/textarea";
 
 import {
   collectionsPath,
+  newPagePath,
+  newSitePath,
   pageForgeAssistantPath,
   pagePath,
   previewPath,
@@ -20,7 +22,7 @@ import {
 
 import { NavigationEditor } from "./navigation-editor";
 
-type Site = { id: string; handle: string; settings: PageForgeSettings };
+type Site = { id: string; handle: string | null; settings: PageForgeSettings };
 type Page = { id: string; title: string; slug: string };
 type Manage = (
   operation: "create" | "rename" | "duplicate" | "archive",
@@ -60,6 +62,7 @@ export function SitesView({
     <main className={frame} id="admin-content" tabIndex={-1}>
       <h1 className="text-3xl font-semibold tracking-tight">Sites</h1>
       <div className="flex flex-wrap gap-sm">
+        <StudioButton href={newSitePath}>Create a site from a page</StudioButton>
         <StudioButton href={`${sitesPath}/templates`} variant="outline">
           Browse site templates
         </StudioButton>
@@ -108,7 +111,7 @@ export function SitesView({
               <div className="flex flex-wrap items-center justify-between gap-sm">
                 <div>
                   <h2 className="text-xl font-semibold">{settings.title}</h2>
-                  <p className="text-muted-foreground">{handle}</p>
+                  <p className="text-muted-foreground">{handle ?? "Private draft"}</p>
                 </div>
                 <StudioButton href={sitePath(id)} variant="outline">
                   Manage {settings.title}
@@ -156,8 +159,12 @@ export function SiteSettingsView({
   addTemplate,
   images,
   customDomains,
+  claimHandle,
+  handleSaved,
 }: {
   archived: Page[];
+  claimHandle?: (form: FormData) => Promise<void>;
+  handleSaved?: boolean;
   customDomains?: boolean;
   restore: (id: string) => Promise<void>;
   site: Site;
@@ -177,15 +184,19 @@ export function SiteSettingsView({
           All sites
         </StudioButton>
         <h1 className="text-3xl font-semibold tracking-tight">{settings.title}</h1>
-        <p className="text-muted-foreground">{handle}</p>
+        <p className="text-muted-foreground">{handle ?? "Private draft"}</p>
         <div className="flex flex-wrap gap-sm">
+          <StudioButton href={newPagePath(site.id)}>Create page</StudioButton>
           <StudioButton href={releasePath(site.id)} variant="outline">
             Review publication
           </StudioButton>
           <StudioButton href={collectionsPath(site.id)} variant="outline">
             Collections
           </StudioButton>
-          {customDomains && (
+          <StudioButton href={`${sitePath(site.id)}/languages`} variant="outline">
+            Languages
+          </StudioButton>
+          {customDomains && handle && (
             <StudioButton href={`${sitePath(site.id)}/domains`} variant="outline">
               Custom domain
             </StudioButton>
@@ -193,6 +204,33 @@ export function SiteSettingsView({
         </div>
       </div>
       <FormError error={error} />
+      {claimHandle && (
+        <section className={panel} id="public-handle">
+          <h2 className="text-xl font-semibold">Public address</h2>
+          <p>
+            Choose the site handle before publishing. Previous handles continue to lead to the same
+            site.
+          </p>
+          {handleSaved && <p role="status">Public address saved.</p>}
+          <form action={claimHandle} className="grid max-w-md gap-sm">
+            <Label className={field}>
+              Site handle
+              <Input
+                autoCapitalize="none"
+                defaultValue={handle ?? ""}
+                maxLength={50}
+                minLength={3}
+                name="handle"
+                pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
+                required
+              />
+            </Label>
+            <Button className="w-fit" type="submit">
+              Save handle
+            </Button>
+          </form>
+        </section>
+      )}
       {usage && (
         <p>
           {usage.pages.used} of {usage.pages.limit} page slots used · {usage.images.used} of{" "}

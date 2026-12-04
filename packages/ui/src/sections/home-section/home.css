@@ -167,6 +167,13 @@
   --muted-foreground: rgb(var(--portfolio-muted-light));
   --secondary: rgb(var(--portfolio-soft-light));
 }
+/* The preview accent paints the frame's primary color in both modes. */
+.home-preview-browser[data-preview-accent] {
+  --primary: rgb(var(--portfolio-accent-dark));
+}
+:root[data-theme="light"] .home-preview-browser[data-preview-accent] {
+  --primary: rgb(var(--portfolio-accent-light));
+}
 .home-preview-browser[data-portfolio-theme] :is(.home-sample-intro, .home-cv-paper) h2 {
   font-family: var(--portfolio-display);
   font-weight: var(--portfolio-heading-weight);

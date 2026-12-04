@@ -8,11 +8,11 @@ export const homeEn = {
     projects: "Your projects",
   },
   homeCTASection: {
-    description: "Start with your story. Make the rest yours.",
-    eyebrow: "YOUR WORK IS ALREADY THERE.",
-    note: "Your portfolio. Your pace.",
-    title1: "Give it a place",
-    title2: "to live",
+    description: "Choose a starting point or create something entirely your own.",
+    eyebrow: "MAKE IT YOURS",
+    note: "Start with a title. Publish when you’re ready.",
+    title1: "Your next website",
+    title2: "starts here",
   },
   homeFAQSection: {
     eyebrow: "A FEW THINGS TO KNOW",
@@ -166,6 +166,7 @@ export const homeEn = {
   },
   homeFooter: {
     commonQuestions: "Common questions",
+    createWebsite: "Create your website",
     credit: "© {year} MyDevStudio",
     description: "Build a portfolio and CV that grow with your work.",
     explore: "Explore",
@@ -178,6 +179,7 @@ export const homeEn = {
     signIn: "Sign in",
     sourceOnGitHub: "Source on GitHub",
     studio: "Studio",
+    websiteExamples: "Website examples",
   },
   homeHeader: {
     myStudio: "My studio",
@@ -192,17 +194,222 @@ export const homeEn = {
     switchToLight: "Switch to light theme",
   },
   homeHeroSection: {
+    createPage: "Create a page",
     createPortfolio: "Create your portfolio",
     description:
-      "Build a portfolio and a downloadable CV from the same saved details. Start with your existing CV or build your draft one section at a time.",
-    eyebrow: "A LITTLE SPACE. A LOT OF YOU.",
-    noCode: "No code needed",
+      "A portfolio, a restaurant, a blog, a shop. Create a website with character, shape it your way, and publish when you’re ready.",
+    exploreExamples: "Explore examples",
+    eyebrow: "YOUR IDEAS, YOUR CORNER OF THE WEB",
+    noCode: "Start with a title",
     openStudio: "Open your studio",
     privateUntilPublish: "Private until you publish",
     seePortfolio: "See a real portfolio",
-    titleLine1: "Your work.",
-    titleLine2: "Your story.",
-    titleLine3: "One place.",
+    titleLine1: "Make something",
+    titleLine2: "unmistakably",
+    titleLine3: "yours.",
+  },
+  homeLanding: {
+    idea: {
+      eyebrow: "A little help, a lot of possibility",
+      note: "Shape your page with Studio. You review every change.",
+      placeholder: "What would you like to create?",
+      title: "Where would you like to start?",
+    },
+    nav: {
+      examples: "Examples",
+      fitness: "MyFitness",
+      pageforge: "PageForge",
+    },
+    studio: {
+      accent: "Different ways to show it.",
+      agenda: ["07:30 · Mobility", "12:30 · Lunch", "18:00 · Strength"],
+      cards: [
+        {
+          brief: "Start blank or from a template. Build with sections, not a rigid page.",
+          details:
+            "Give it a title and a private draft opens in the editor. Add, reorder and style sections, then preview before you publish.",
+          id: "pageforge",
+          label: "PageForge",
+          title: "Create a site that feels like you.",
+        },
+        {
+          brief: "A portfolio and a downloadable CV from the same details.",
+          details:
+            "Portfolio Builder is a PageForge use case. Choose a layout and CV format; one update keeps both ready.",
+          id: "portfolio",
+          label: "Portfolio & CV",
+          title: "Your work. Your story.",
+        },
+        {
+          brief: "Switch themes, accents and light or dark without touching your content.",
+          details: "Try Studio, Paper, Graphite and Bloom in the live preview below.",
+          id: "themes",
+          label: "Themes",
+          title: "One page. Many personalities.",
+        },
+        {
+          brief: "Galleries, timelines, menus, pricing, FAQs and more.",
+          details:
+            "Every section has layouts to choose from. Explore them with real examples below.",
+          id: "sections",
+          label: "Sections",
+          title: "Shape every chapter.",
+        },
+        {
+          brief: "Workouts, meals and reminders in a private daily agenda.",
+          details:
+            "MyFitness stays private to you. Install it on your phone and keep your day in view.",
+          id: "fitness",
+          label: "MyFitness",
+          title: "Make room for your routine.",
+        },
+        {
+          brief: "Drafts stay private until you choose to publish.",
+          details:
+            "Preview as a visitor, choose which pages are public and publish when you are ready.",
+          id: "studio",
+          label: "Studio",
+          title: "Create privately. Publish confidently.",
+        },
+      ],
+      description:
+        "Pages, portfolios, themes, sections and your daily routine share one private workspace.",
+      draft: "Private draft",
+      eyebrow: "EVERYTHING IN ONE STUDIO",
+      sections: ["Hero", "Gallery", "Menu", "Pricing", "FAQ"],
+      title: "Different work.",
+      view: "Open",
+    },
+    themes: {
+      accent: "Your character.",
+      description:
+        "The same content in every theme. Switch themes and accents, then flip between the portfolio and the CV.",
+      eyebrow: "TRY THE LOOK LIVE",
+      title: "Your theme.",
+    },
+    variants: "Section layout",
+    websites: {
+      accent: "Different worlds.",
+      cards: [
+        {
+          headline: "Stay a little longer.",
+          id: "restaurant",
+          intro: "Seasonal plates · open Tue–Sun",
+          items: [
+            {
+              meta: "€12",
+              name: "Burrata & figs",
+            },
+            {
+              meta: "€24",
+              name: "Wood-fired bream",
+            },
+            {
+              meta: "€8",
+              name: "Olive oil cake",
+            },
+          ],
+          label: "Restaurant",
+          name: "olive kitchen",
+          nav: ["Menu", "Story", "Book"],
+          url: "olivekitchen.site",
+        },
+        {
+          headline: "Ideas made real.",
+          id: "portfolio",
+          intro: "Product designer & frontend engineer",
+          items: [
+            {
+              meta: "Product design",
+              name: "Atlas",
+            },
+            {
+              meta: "Brand identity",
+              name: "Orbit",
+            },
+          ],
+          label: "Portfolio",
+          name: "yn.",
+          nav: ["Work", "About", "CV"],
+          url: "yn.site",
+        },
+        {
+          headline: "Ideas worth keeping.",
+          id: "blog",
+          intro: "Slow work, in practice",
+          items: [
+            {
+              meta: "6 min read",
+              name: "Notes from a quiet studio",
+            },
+            {
+              meta: "4 min read",
+              name: "Designing for one reader",
+            },
+            {
+              meta: "8 min read",
+              name: "A year of small releases",
+            },
+          ],
+          label: "Blog",
+          name: "fieldnotes.",
+          nav: ["Journal", "Ideas", "About"],
+          url: "fieldnotes.site",
+        },
+        {
+          headline: "Less blah. More ta-da!",
+          id: "shop",
+          intro: "Small-batch objects for slow homes",
+          items: [
+            {
+              meta: "€48",
+              name: "Stoneware vase",
+            },
+            {
+              meta: "€120",
+              name: "Linen lamp",
+            },
+            {
+              meta: "€22",
+              name: "Speckled mug",
+            },
+          ],
+          label: "Shop",
+          name: "WILD GROVE",
+          nav: ["Shop", "Objects", "Bag (2)"],
+          url: "wildgrove.site",
+        },
+        {
+          headline: "The unfamiliar feels inevitable.",
+          id: "services",
+          intro: "Book a call",
+          items: [
+            {
+              meta: "4–6 weeks",
+              name: "Brand strategy",
+            },
+            {
+              meta: "6–8 weeks",
+              name: "Identity systems",
+            },
+            {
+              meta: "From €6k",
+              name: "Launch websites",
+            },
+          ],
+          label: "Services",
+          name: "studio mellow.",
+          nav: ["Work", "Services", "Contact"],
+          url: "studiomellow.site",
+        },
+      ],
+      description:
+        "A good website should feel like the person or business behind it. Explore five distinct directions, all made with the same building blocks.",
+      eyebrow: "WEBSITES WITH PERSONALITY",
+      template: "Open template",
+      title: "Different ideas.",
+      view: "View example",
+    },
   },
   homeLibrarySection: {
     cards: {

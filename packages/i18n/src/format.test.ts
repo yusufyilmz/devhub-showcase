@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { format, formatCurrency, placeholderNames, plural } from "./format";
+import {
+  format,
+  formatCurrency,
+  formatDate,
+  formatNumber,
+  placeholderNames,
+  plural,
+} from "./format";
 
 describe("format", () => {
   it("replaces named placeholders and keeps unknown ones visible", () => {
@@ -26,5 +33,14 @@ describe("format", () => {
   it("formats currency with locale conventions", () => {
     expect(formatCurrency("en", 1234.5, "USD")).toBe("$1,234.50");
     expect(formatCurrency("tr", 1234.5, "TRY")).toContain("1.234,50");
+  });
+
+  it("formats dates and numbers with the selected interface locale", () => {
+    expect(formatNumber("en", 1234.5)).toBe("1,234.5");
+    expect(formatNumber("tr", 1234.5)).toBe("1.234,5");
+    const date = new Date("2026-12-04T12:00:00Z");
+    const options = { day: "numeric", month: "long", timeZone: "UTC", year: "numeric" } as const;
+    expect(formatDate("en", date, options)).toBe("December 4, 2026");
+    expect(formatDate("tr", date, options)).toBe("4 Aralık 2026");
   });
 });

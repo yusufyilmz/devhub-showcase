@@ -8,9 +8,11 @@
 @import "../sections/section/sections.css";
 
 @source "../../../../apps/my-dev-studio/app";
-@source "../../../../apps/my-dev-studio/features";
+@source "../../../../apps/my-dev-studio/views";
+@source "../../../../apps/my-dev-studio/services";
 @source "../../../../apps/my-fitness-app/app";
-@source "../../../../apps/my-fitness-app/features";
+@source "../../../../apps/my-fitness-app/views";
+@source "../../../../apps/my-fitness-app/services";
 @source "../../../../apps/storybook-app/src";
 @source "..";
 @source "../../../assistant/src";

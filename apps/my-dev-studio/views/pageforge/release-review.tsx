@@ -57,7 +57,7 @@ export function ReleaseReviewView({
   change: Change;
 }) {
   const home = review.pages.find(({ id }) => id === review.settings.homePageId);
-  const canPublish = home?.visible && review.unapprovedImages === 0;
+  const canPublish = review.handle && home?.visible && review.unapprovedImages === 0;
   return (
     <main
       className="mx-auto grid w-full max-w-4xl gap-lg px-md py-xl"
@@ -76,6 +76,11 @@ export function ReleaseReviewView({
       )}
       <section className="grid gap-sm rounded-xl border border-border bg-card p-lg">
         <h2 className="text-xl font-semibold">Draft pages</h2>
+        {!review.handle && (
+          <StudioButton href={`${sitePath(siteId)}#public-handle`} variant="link">
+            Choose a public address before publishing
+          </StudioButton>
+        )}
         {!home?.visible && <p>Add a visible section to the homepage before publishing.</p>}
         {review.unapprovedImages > 0 && (
           <p>Approve or remove {review.unapprovedImages} image placements before publishing.</p>
@@ -122,7 +127,7 @@ export function ReleaseReviewView({
               Publish reviewed draft
             </Button>
           </ReleaseForm>
-          {review.active && (
+          {review.active && review.handle && (
             <>
               <StudioButton href={publicSitePath(review.handle)} variant="outline">
                 Visit live site

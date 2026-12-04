@@ -7,7 +7,9 @@ description: Develop controls, sections, studio and portfolio surfaces, theme, n
 
 `packages/ui` is `@shared/ui`. It owns primitive controls, the theme and notification providers, portfolio sections and editors, studio and portfolio surfaces, and global CSS. Profile facts live in `@shared/config` and `@shared/lib`. Routes, fetching, and authorization live in `apps/my-dev-studio`. Session decisions live in `@shared/auth`.
 
-Read [the file map](references/map.md) and [packages/ui/CATALOG.md](../../../packages/ui/CATALOG.md) before adding a public export. Visual recipes are in the root [DESIGN.md](../../../DESIGN.md). For a section, also read [mydevstudio-sections](../mydevstudio-sections/SKILL.md) and `docs/features/section-system.md`. For owner, publish, and privacy behavior, read [mydevstudio-business](../mydevstudio-business/SKILL.md). Workspace commands are in [mydevstudio-development](../mydevstudio-development/SKILL.md).
+Read [the file map](references/map.md) and [packages/ui/CATALOG.md](../../../packages/ui/CATALOG.md) before adding a public export. Visual recipes are in the root [DESIGN.md](../../../DESIGN.md). For a section, also read [mydevstudio-sections](../mydevstudio-sections/SKILL.md) and `docs/dev-studio/section-system.md`. For owner, publish, and privacy behavior, read [mydevstudio-business](../mydevstudio-business/SKILL.md). Workspace commands are in [mydevstudio-development](../mydevstudio-development/SKILL.md).
+
+Before building or restyling a user-facing surface, read the [product direction skill](../mydevstudio-product-direction/SKILL.md), especially [theming](../mydevstudio-product-direction/references/theming.md): components read semantic tokens only, and new surfaces extend existing styled compositions.
 
 ## Current feature ownership
 
@@ -17,7 +19,7 @@ Portfolio/studio, sections, chat, companion, examples and CV rendering now live 
 
 Stop at the first match:
 
-1. The URL, metadata, or HTTP handler must exist. Put that in `apps/my-dev-studio/app`, and put data access in `features/`. Pass the result into the component.
+1. The URL, metadata, or HTTP handler must exist. Put that in `apps/my-dev-studio/app`, screens in `views/` and data access in `services/`. Pass the result into the component.
 2. A primitive control, generic layout, stylesheet or token belongs here. Portfolio/studio, section, editor, chat and companion compositions belong in `packages/assistant`.
 3. The piece is only a re-export. Do not add it. Callers import the existing entry point.
 
@@ -58,7 +60,7 @@ Editor building blocks live in `src/editors`: `CollectionEditor`, `SortableList`
 
 ## Studio and portfolio surfaces
 
-Fetching and navigation stay in the app feature. The screen accepts the snapshot, the save function, and links as props. Do not add `features/<name>.tsx` in the app that only re-exports a shared component. Billing presentation may live here. The Stripe gateway, prices, and account status stay in `apps/my-dev-studio/features/billing`.
+Fetching and navigation stay in the app's `services/` and `views/`. The screen accepts the snapshot, the save function, and links as props. Do not add an app file that only re-exports a shared component. Billing presentation may live here. The Stripe gateway, prices, and account status stay in `@shared/billing` and `apps/my-dev-studio/services/billing`.
 
 | Surface                   | Path                | Export                                    |
 | ------------------------- | ------------------- | ----------------------------------------- |

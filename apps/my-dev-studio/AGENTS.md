@@ -39,4 +39,4 @@ pnpm --filter my-dev-studio build
 pnpm exec vitest run --project unit apps/my-dev-studio/services/assistant/studio-assistant.test.ts
 ```
 
-Colocate `route.test.ts` with `route.ts`. Browser tests live in `e2e/`. Use fixtures, not production Supabase, Stripe, OpenAI, or Redis.
+Colocate `route.test.ts` with `route.ts`. Browser tests live in `uitests/e2e/` and screenshot tests in `uitests/visual/`. Use fixtures, not production Supabase, Stripe, OpenAI, or Redis.

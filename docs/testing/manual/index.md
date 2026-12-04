@@ -56,6 +56,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Full-page compositions and Storybook previews | Implemented for MyDevStudio screen families | [Open guide](page-compositions.md) |
 | PageForge draft contract and shared composition | Editor saves and conflict recovery through Server Actions | [Open guide](pageforge-foundation.md) |
 | PageForge private Site Builder and Page Builder | Optional configured workspace with saved owner previews | [Open guide](pageforge-builder.md) |
+| PageForge Studio routing and published languages | Site switching, title-only drafts, claims, translated URLs and collections | [Open guide](pageforge-studio-routing.md) |
 | PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](pageforge-release.md) |
 | PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](pageforge-pilot.md) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](pageforge-collections.md) |

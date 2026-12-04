@@ -2,7 +2,7 @@
 
 This repository hosts two Next.js apps that share one Supabase project and the same signed-in users.
 
-- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features.
+- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/mydevstudio-product-direction/references/product-model.md).
 - **My Fitness Studio** (`apps/my-fitness-app`) is a fitness workspace: plans and tasks, Today and Week views, a public demo, optional workout and shopping drafts, and browser reminders.
 
 [MyDevStudio](https://mydevstudio.vercel.app) · [My Fitness Studio](https://myfitnessstudio.vercel.app) · [Yusuf's portfolio](https://yusufdevhub.vercel.app) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
@@ -17,6 +17,8 @@ This repository hosts two Next.js apps that share one Supabase project and the s
 - Reusable section renderers and editors, media sections and saved section templates.
 - PDF CVs generated from saved profile content, with Classic, Editorial, Compact and two ATS-friendly formats.
 - Administrator-managed portfolios with controlled ownership transfer.
+- PageForge (in rollout): private draft sites at `/studio/sites/{siteId}`, sections and templates, owner preview, explicit releases and published sites at `/{handle}`.
+- English and Turkish interface at `/` and `/tr`, plus connected Studio tools (Assistant, Calendar, Trello boards).
 - Saved public and owner AI knowledge inspection, optional CV extraction, and Pro visitor chat and private editing proposals. Pro checkout uses Stripe test mode.
 
 My Fitness Studio, for a confirmed account:
@@ -93,10 +95,17 @@ Next.js App Router and React run in a pnpm/Turborepo workspace. TypeScript, Biom
 | `apps/my-dev-studio` | Portfolio routes, server adapters, metadata, and composition |
 | `apps/my-fitness-app` | Fitness routes, task workspace, demo, and notification delivery |
 | `apps/storybook-app` | Storybook for shared UI |
-| `packages/config` | Profile types, themes, section metadata, and page copy |
+| `packages/config` | Profile types, portfolio themes, section metadata, and page copy |
+| `packages/i18n` | English and Turkish message catalogs and locale helpers |
 | `packages/lib` | Shared database access, repositories, validation, and Fitness persistence |
 | `packages/auth` | Shared sign-in used by both apps |
-| `packages/ui` | Controls, layout, theme tokens, and global CSS |
+| `packages/ui` | Controls, sections, layout, theme tokens, and global CSS |
+| `packages/runtime` | Browser hooks and client stores, including appearance preferences |
+| `packages/billing` | Stripe billing adapters, entitlements and premium access |
+| `packages/calendar` | Shared agenda and calendar controls, Google integration |
+| `packages/trello` | Trello board UI and client |
+| `packages/notifications` | Web push delivery helpers |
+| `packages/env` | Shared environment schema and validation |
 | `packages/assistant` | Studio, portfolio, and fitness assistant compositions, plus CV PDFs |
 | `packages/utils` | Logging and generic utilities |
 | `supabase/migrations` | Reviewed schema and access-policy history |

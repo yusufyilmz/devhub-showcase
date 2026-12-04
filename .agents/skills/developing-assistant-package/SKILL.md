@@ -7,7 +7,7 @@ description: Change portfolio chat, owner edit proposals, and CV import models i
 
 `packages/assistant` is `@shared/assistant`. It owns models and reusable chat/assistant backend workflows. Workflows validate permitted context, enforce publication and quota checks, and call providers. App routes verify request identity and origin and supply validated configuration; proposals never write profiles automatically.
 
-Read [the file map](references/map.md) and [packages/assistant/CATALOG.md](../../../packages/assistant/CATALOG.md). Read `docs/features/portfolio-ai-foundation.md` before changing what a visitor or an owner can ask. Read [mydevstudio-business](../mydevstudio-business/SKILL.md) for publication boundaries.
+Read [the file map](references/map.md) and [packages/assistant/CATALOG.md](../../../packages/assistant/CATALOG.md). Read `docs/dev-studio/portfolio-ai-foundation.md` before changing what a visitor or an owner can ask. Read [mydevstudio-business](../mydevstudio-business/SKILL.md) for publication boundaries.
 
 ## Models
 
@@ -28,7 +28,7 @@ Keep these in the app even if the model file is the file you are editing:
 
 | Concern | Owner |
 | --- | --- |
-| Confirmed owner for edit and CV import | `features/admin` and `@shared/auth` |
+| Confirmed owner for edit and CV import | `apps/my-dev-studio/services/admin` and `@shared/auth` |
 | Visitor chat access | `@shared/assistant/chat` and `@shared/assistant/premium-chat`; app adapters bind configuration |
 | Attempt limits | `@shared/lib/cache` `allowPortfolioChat`, `allowStudioAssistant`, `allowCvImport` |
 | Proposal schema | `@shared/lib/profiles` |

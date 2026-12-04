@@ -28,7 +28,9 @@ async function customHost(request: NextRequest, hostname: string) {
   }
   const target = request.nextUrl.clone();
   target.pathname = hostedPath;
-  return NextResponse.rewrite(target);
+  const headers = new Headers(request.headers);
+  headers.set("x-profile-path", hostedPath);
+  return NextResponse.rewrite(target, { request: { headers } });
 }
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {

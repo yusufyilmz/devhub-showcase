@@ -3,6 +3,8 @@ export const sitePath = (siteId: string) => `${sitesPath}/${siteId}`;
 export const pagePath = (siteId: string, pageId: string) => `${sitePath(siteId)}/pages/${pageId}`;
 export const previewPath = (siteId: string, pageId: string) =>
   `${pagePath(siteId, pageId)}/preview`;
+export const newSitePath = `${sitesPath}/new`;
+export const newPagePath = (siteId: string) => `${sitePath(siteId)}/pages/new`;
 
 export const releasePath = (siteId: string) => `${sitePath(siteId)}/release`;
 export const publicSitePath = (handle: string, path = "") => `/${handle}${path ? `/${path}` : ""}`;

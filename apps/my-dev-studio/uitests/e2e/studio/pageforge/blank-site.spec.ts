@@ -23,6 +23,27 @@ async function signIn(context: BrowserContext, id: string) {
   ]);
 }
 
+test("Studio opens a private first page before a public handle is claimed", async ({
+  page,
+  context,
+}, info) => {
+  const mobile = info.project.name.startsWith("mobile");
+  await signIn(context, `45454545-4545-4545-8545-45454545454${mobile ? "1" : "0"}`);
+  await page.goto("/studio");
+  await expect(page.getByRole("heading", { name: "Your sites" })).toBeVisible();
+  await page.getByRole("link", { name: "Create a site" }).click();
+  await page.getByRole("textbox", { name: "Page title" }).fill("Studio fixture");
+  await page.getByRole("button", { name: "Create page" }).click();
+  await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+\/pages\/[a-f0-9-]+$/);
+  const site = page.url().replace(/\/pages\/[^/]+$/, "");
+  await page.goto(site);
+  await expect(page.getByText("Private draft", { exact: true })).toBeVisible();
+  await page.getByRole("link", { exact: true, name: "Create page" }).click();
+  await page.getByRole("textbox", { name: "Page title" }).fill("About");
+  await page.getByRole("button", { name: "Create page" }).click();
+  await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+\/pages\/[a-f0-9-]+$/);
+});
+
 test("a blank site publishes two isolated pages and withdraws both public routes", async ({
   page,
   context,

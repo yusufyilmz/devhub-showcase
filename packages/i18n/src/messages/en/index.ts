@@ -4,6 +4,7 @@ import { type HomeMessages, homeEn } from "./home";
 import { type LoginMessages, loginEn } from "./login";
 import { type PagesMessages, pagesEn } from "./pages";
 import { type SectionsMessages, sectionsEn } from "./sections";
+import { type StudioMessages, studioEn } from "./studio";
 
 export const en = {
   calendar: calendarEn,
@@ -12,6 +13,7 @@ export const en = {
   login: loginEn,
   pages: pagesEn,
   sections: sectionsEn,
+  studio: studioEn,
 };
 
 export type Messages = {
@@ -21,4 +23,5 @@ export type Messages = {
   login: LoginMessages;
   pages: PagesMessages;
   sections: SectionsMessages;
+  studio: StudioMessages;
 };

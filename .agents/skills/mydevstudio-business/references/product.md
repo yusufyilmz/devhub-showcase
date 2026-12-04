@@ -2,17 +2,17 @@
 
 MyDevStudio lets each account create a portfolio website and a downloadable CV from one profile document. It is not only a CV generator. Google sign-in uses Supabase Auth. Anonymous visitors can read published portfolios. Signing in does not allow editing another person's portfolio.
 
-| Route or concept     | Contract                                             |
-| -------------------- | ---------------------------------------------------- |
-| `/`                  | Product homepage and fictional layout examples       |
-| `/{username}`        | Public portfolio only when that profile is published |
-| `/{username}/edit`   | That owner's protected editor                        |
-| `/{username}/cv.pdf` | Public CV only for a published portfolio             |
-| `/studio`            | Authenticated editor entry                           |
-| `/studio/portfolios` | Membership-restricted portfolio management           |
-| `/p/examples/{slug}` | Fictional examples, not real accounts                |
+| Route or concept              | Contract                                             |
+| ----------------------------- | ---------------------------------------------------- |
+| `/`                           | Product homepage and fictional layout examples       |
+| `/{username}`                 | Public portfolio only when that profile is published |
+| `/{username}/edit`            | That owner's protected editor                        |
+| `/{username}/cv.pdf`          | Public CV only for a published portfolio             |
+| `/studio`                     | Authenticated editor entry                           |
+| `/studio/portfolios`          | Membership-restricted portfolio management           |
+| `/portfolios/examples/{slug}` | Fictional examples, not real accounts                |
 
-Routes live in `apps/my-dev-studio/app`. Data access for those routes lives in `apps/my-dev-studio/features`.
+Routes live in `apps/my-dev-studio/app`. Screens live in `apps/my-dev-studio/views` and data access in `apps/my-dev-studio/services`. The wider PageForge site model is in the [product direction skill](../../mydevstudio-product-direction/references/product-model.md).
 
 New users choose a layout, edit their own details, and publish explicitly. Saving a private edit does not make the portfolio public. Missing and private profiles return 404 to public readers. Changing a username changes the public link. Keep the existing reserved-name validation.
 
@@ -24,4 +24,4 @@ Portfolio type (Engineer, Designer, Consultant, Minimal), theme, color mode, acc
 
 Public project views exclude projects marked private, including preview adapters. Custom content is escaped text with validated links. Remote images and media load in the visitor's browser. The app server does not fetch arbitrary user URLs. Social showcases are selected public work, not synchronized account feeds.
 
-Before changing a rule, read `packages/lib/src/schemas/profile/profile.ts`, the profile services and repositories, the matching route under `apps/my-dev-studio/app`, and the feature module under `apps/my-dev-studio/features`. For auth, RLS, or migrations, read the current policies. Use fictional identities in tests and public PR examples.
+Before changing a rule, read `packages/lib/src/schemas/profile/profile.ts`, the profile services and repositories, the matching route under `apps/my-dev-studio/app`, and the matching view and service under `apps/my-dev-studio/views` and `apps/my-dev-studio/services`. For auth, RLS, or migrations, read the current policies. Use fictional identities in tests and public PR examples.

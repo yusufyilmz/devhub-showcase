@@ -274,6 +274,21 @@ Component styles sit beside their components. Portfolio layout, presets, and the
 
 Implementation detail for contributors: [packages/ui/src/styles/STYLES.md](packages/ui/src/styles/STYLES.md) mirrors this section and links back here.
 
+### Theming pipeline
+
+Users repaint the product through the Appearance dialog (`AppearanceOptions`). Their choices persist in `useThemeStore` (`@shared/runtime/user`), are validated against `themeOptions` (`@shared/config/theme`) and are written to `<html>` as `data-*` attributes before paint:
+
+| Attribute | Values | Resolved by |
+| --- | --- | --- |
+| `data-theme` | light, dark (system resolves to one) | every token layer |
+| `data-accent` (platform) / `data-brand` (foundation hosts) | 17 palettes: white plus the 16 ramps below | `foundation/platform-rgb.css` / `tokens/palettes.css` |
+| `data-portfolio-theme` + `--portfolio-*` vars | 8 themes: studio, paper, graphite, bloom, gloom, ink, dune, harbor | `packages/config/src/portfolio/themes.ts`, `platform-rgb.css`, `portfolio/presets.css` |
+| `data-spacing`, `data-radius`, `data-border`, `data-shadow`, `data-font`, `data-weight`, `data-tracking`, `data-scale`, motion | presets in `themeOptions` | `tokens/appearance.css` |
+
+On platform pages (`data-platform="mydevstudio"`), `portfolio/semantic-bridge.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
+
+Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/views`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
+
 ## Colors
 
 The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive actions use the red-600 step, not the brand accent.
@@ -517,7 +532,7 @@ This section **extends** the token and component recipes above. It does not rese
 
 | Surface | Composition | Primary action and visual restraint |
 | --- | --- | --- |
-| MyDevStudio marketing home | Shared header → concise introduction/hero → capabilities/feature blocks → portfolio examples → assistant composer when available → FAQ/footer | One primary CTA per region; do not claim unavailable AI or billing capabilities |
+| MyDevStudio marketing home | V12 order: shared header → Aurora hero with Create page → five miniature website examples → assistant composer → feature cards → live theme preview (Portfolio/CV) → section explorer → FAQ → closing CTA and footer. See the [product direction skill](.agents/skills/mydevstudio-product-direction/references/visual-direction.md) | One primary CTA per region; do not claim unavailable AI or billing capabilities |
 | Published `/{username}` portfolio and CV | Sticky 78px chrome → hero/introduction → configured section blocks in user-defined order → contact/links/footer | Honor publication visibility and the selected portfolio theme, never expose owner-only controls or private data |
 | Studio owner/editor | Navigation/workspace context → page title/status → action toolbar → editor/preview in balanced panels → inline success/error feedback | Save/publish clearly distinct; preserve unsaved state, revision conflict and owner access controls |
 | Studio assistants, Job Hunter and billing | Compact workspace navigation → task/conversation/results area → persistent contextual controls; tables where data dense | Label loading, source, entitlement and irreversible actions; do not imply AI success until confirmed |

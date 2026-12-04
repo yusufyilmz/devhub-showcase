@@ -9,7 +9,7 @@ description: Change shared browser hooks and client stores in @shared/runtime. U
 
 Read [the file map](references/map.md) and [packages/runtime/CATALOG.md](../../../packages/runtime/CATALOG.md).
 
-The caller passes the URL. A studio screen in `@shared/ui` receives that URL, or a request function, from `apps/my-dev-studio/features`. Do not hard-code `/api/admin/profile` or any other app path in this package.
+The caller passes the URL. A studio screen in `@shared/ui` receives that URL, or a request function, from `apps/my-dev-studio/services` or `views`. Do not hard-code `/api/admin/profile` or any other app path in this package.
 
 ## Hooks
 

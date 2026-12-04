@@ -8,6 +8,8 @@ import {
   placementWidths,
 } from "@shared/config";
 
+import { usernameSchema } from "../profile/username";
+
 export const pageForgeLayouts = ["flow", "split-scroll", "cover", "gallery"] as const;
 export const pageForgeSectionRegistry = {
   cta: ["button", "link"],
@@ -21,8 +23,26 @@ const routeKey = z
   .trim()
   .toLowerCase()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-export const pageForgeHandleSchema = routeKey.pipe(z.string().min(3).max(50));
+export const pageForgeHandleSchema = usernameSchema;
 export const pageForgeSlugSchema = routeKey.pipe(z.string().min(1).max(64));
+export const reservedPagePaths = [
+  "en",
+  "tr",
+  "access",
+  "chat",
+  "cv.pdf",
+  "icon.svg",
+  "share.png",
+  "edit",
+  "homepage",
+  "review",
+  "studio",
+] as const;
+/** Use for authoring; readers also accept locale and compatibility path segments. */
+export const pageForgeAuthoringSlugSchema = pageForgeSlugSchema.refine(
+  (slug) => !reservedPagePaths.includes(slug as (typeof reservedPagePaths)[number]),
+  "This page path is reserved",
+);
 export const pageForgeIdSchema = z.uuid().transform((id) => id.toLowerCase());
 const title = z.string().trim().min(1).max(120);
 
@@ -52,6 +72,16 @@ const settingsV1 = z.strictObject({
   schemaVersion: z.literal(1),
   theme: z.enum(["system", "light", "dark"]),
   title,
+  translations: z
+    .array(
+      z.strictObject({
+        locale: z.enum(["en", "tr"]),
+        pageId: pageForgeIdSchema,
+        sourcePageId: pageForgeIdSchema,
+      }),
+    )
+    .max(50)
+    .optional(),
 });
 
 export const pageForgePlacementSchema = z.strictObject({

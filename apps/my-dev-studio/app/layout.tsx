@@ -16,6 +16,7 @@ import { readAccountPreferences } from "@/services/account/account-preferences-d
 import { readWorkspaceSnapshot } from "@/services/admin/get-auth";
 import { getPublishedProfile } from "@/services/cv/get-published-profile";
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
+import { getPublicPageForgePresentation } from "@/services/pageforge/public-release";
 import { getPublicProfile, getUsernameProfile } from "@/services/portfolio/get-profile";
 import { getPagePresentation } from "@/services/site/get-presentation";
 import {
@@ -25,7 +26,6 @@ import {
   isStudioPath,
   platformMetadata,
 } from "@/services/site/get-site";
-import { hasPublicSite } from "@/views/pageforge/public-site";
 
 import {
   assignBillingProfileAction,
@@ -67,8 +67,7 @@ const getActiveProfile = cache(async () => {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const path = (await headers()).get("x-profile-path") ?? "/";
-  const handle = path.split("/")[1] ?? "";
-  const pageForge = !isPlatformPath(path) && handle !== "" && (await hasPublicSite(handle));
+  const pageForge = isPlatformPath(path) ? null : await getPublicPageForgePresentation(path);
   const platform = await isPlatformPage();
   const interfaceLocale =
     platform || path.endsWith("/edit") ? await getInterfaceLocale(path) : "en";
@@ -97,7 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <PageShell
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      documentLanguage={documentLanguage}
+      documentLanguage={pageForge?.documentLanguage ?? documentLanguage}
       portfolioTheme={portfolioTheme}
       structuredData={pageForge ? undefined : structuredData}
     >

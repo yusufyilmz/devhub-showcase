@@ -45,7 +45,7 @@
     ]
   },
   "permissions": {
-    "allow": ["Bash(pnpm install)", "Bash(pnpm install *)"],
+    "allow": ["Bash(pnpm install)", "Bash(pnpm run supabase:*)", "Bash(pnpm install *)"],
     "deny": [
       "Read(pnpm-lock.yaml)",
       "Read(**/.next/**)",

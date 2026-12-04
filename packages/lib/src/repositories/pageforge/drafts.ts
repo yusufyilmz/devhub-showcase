@@ -3,12 +3,12 @@ import { z } from "zod";
 import {
   type PageForgePageContent,
   type PageForgeSettings,
+  pageForgeAuthoringSlugSchema,
   pageForgeHandleSchema,
   pageForgePageContentSchema,
   pageForgePageSchema,
   pageForgeSettingsSchema,
   pageForgeSiteSchema,
-  pageForgeSlugSchema,
 } from "../../schemas/page/pageforge";
 import type { Json, SupabaseDbClient } from "../../types";
 
@@ -90,6 +90,51 @@ export class PageForgeDraftRepository {
     return data.id;
   }
 
+  async createFirstPage(title: string, slug: string, language: string, requestId: string) {
+    const settings = pageForgeSettingsSchema.parse({
+      homePageId: null,
+      language,
+      navigation: [],
+      schemaVersion: 1,
+      theme: "system",
+      title,
+    });
+    const pageId = await this.allocate(requestId, "first-page", {
+      settings,
+      slug: pageForgeAuthoringSlugSchema.parse(slug),
+      title: settings.title,
+    });
+    const { data, error } = await this.client
+      .from("site_pages")
+      .select("site_id")
+      .eq("id", pageId)
+      .eq("owner_id", this.ownerId)
+      .single();
+    if (error) throw new PageForgePersistenceError(error.code);
+    return { pageId, siteId: data.site_id };
+  }
+
+  async createTitledPage(siteId: string, title: string, slug: string, requestId: string) {
+    return this.allocate(requestId, "titled-page", {
+      site: siteId,
+      slug: pageForgeAuthoringSlugSchema.parse(slug),
+      title,
+    });
+  }
+
+  async claimHandle(siteId: string, handle: string) {
+    const { data, error } = await this.client
+      .from("sites")
+      .update({ handle: pageForgeHandleSchema.parse(handle) })
+      .eq("id", siteId)
+      .eq("owner_id", this.ownerId)
+      .is("archived_at", null)
+      .select("id")
+      .maybeSingle();
+    if (error) throw new PageForgePersistenceError(error.code);
+    if (!data) throw new PageForgePersistenceError("P0002");
+  }
+
   async applyTemplate(
     key: string,
     handle: string | undefined,
@@ -126,7 +171,13 @@ export class PageForgeDraftRepository {
       .is("archived_at", null)
       .maybeSingle();
     if (error) throw new PageForgePersistenceError(error.code);
-    return data && { ...data, settings: pageForgeSettingsSchema.parse(data.settings) };
+    return (
+      data && {
+        ...data,
+        handle: z.string().nullable().parse(data.handle),
+        settings: pageForgeSettingsSchema.parse(data.settings),
+      }
+    );
   }
 
   async updateSiteSettings(siteId: string, settings: PageForgeSettings) {
@@ -170,6 +221,7 @@ export class PageForgeDraftRepository {
     if (error) throw new PageForgePersistenceError(error.code);
     return data.map((site) => ({
       ...site,
+      handle: z.string().nullable().parse(site.handle),
       settings: pageForgeSettingsSchema.parse(site.settings),
     }));
   }
@@ -203,7 +255,8 @@ export class PageForgeDraftRepository {
       requestId?: string;
     },
   ) {
-    const slug = options.slug === undefined ? undefined : pageForgeSlugSchema.parse(options.slug);
+    const slug =
+      options.slug === undefined ? undefined : pageForgeAuthoringSlugSchema.parse(options.slug);
     const title =
       options.title === undefined
         ? undefined

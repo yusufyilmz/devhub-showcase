@@ -40,7 +40,7 @@ export function PublicCollectionView({
     <PageForgePageComposition
       content={{
         document: {
-          layout: "flow",
+          layout: collection.kind === "post" ? "flow" : "gallery",
           placements: [],
           schemaVersion: 1,
           title: entry?.title ?? collection.title,
@@ -57,7 +57,11 @@ export function PublicCollectionView({
           <StudioButton className="w-fit" href={index} variant="link">
             Back to {collection.title}
           </StudioButton>
-          <PageForgeCollectionDetail entry={entry} language={settings.language} />
+          <PageForgeCollectionDetail
+            entry={entry}
+            kind={collection.kind}
+            language={settings.language}
+          />
         </>
       ) : (
         <>
@@ -87,6 +91,7 @@ export function PublicCollectionView({
             collection={collection}
             href={href}
             language={settings.language}
+            layout={collection.kind === "post" ? "flow" : "gallery"}
           />
           <nav aria-label="Collection pages" className="flex flex-wrap gap-sm">
             {collection.page > 1 && (

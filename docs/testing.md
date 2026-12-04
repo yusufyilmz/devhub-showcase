@@ -97,7 +97,7 @@ Use existing fixtures and test helpers. Add regression coverage for behavior cha
 ```sh
 pnpm exec vitest run --project unit apps/my-dev-studio/app/page.test.tsx
 pnpm exec vitest run packages/lib/src/db/rls/managed-rls.test.ts
-pnpm exec playwright test e2e/home --project=desktop-chromium
+pnpm exec playwright test uitests/e2e/home --project=desktop-chromium
 pnpm test:watch
 pnpm test:e2e:ui
 ```
@@ -106,7 +106,7 @@ Rebuild before testing changed application code with Playwright. Targeted tests 
 
 ## Browser environment
 
-Playwright specs live under `e2e/` in a folder for the page they cover: `home` (`/`), `portfolio` (`/[username]`), `edit` (`/[username]/edit`), `login`, `admin/billing`, `admin/portfolios`, and `examples` (`/p/examples`). A flow that edits and then checks the published profile stays in `edit`. `e2e/fixture-server.mjs` stays at the e2e root.
+Studio Playwright specs live under `apps/my-dev-studio/uitests/e2e/` in a folder for the page they cover: `home` (`/`), `portfolio` (`/[username]`), `edit` (`/[username]/edit`), `login`, `admin/billing`, `admin/portfolios`, and `examples` (`/portfolios/examples`). A flow that edits and then checks the published profile stays in `edit`. `uitests/e2e/fixture-server.mjs` stays at that root.
 
 The Playwright configuration owns three servers and does not reuse existing ones:
 
@@ -134,7 +134,7 @@ Step-by-step actions and expected results for onboarding, recovery, AI review an
 
 All browser paths below run in both desktop Chromium and Pixel 7 emulation with isolated synthetic owners.
 
-| Journey | Browser suite under `e2e/` | Required outcomes |
+| Journey | Browser suite under `uitests/e2e/` | Required outcomes |
 | --- | --- | --- |
 | Choose layout, edit, publish, download CV | `edit/portfolio-types.spec.ts` | Save/reload, locale/layout selection, private before publishing, public afterward |
 | Import and review CV | `edit/cv-import.spec.ts` | Consent, review, excluded fields, explicit apply/save, anonymous denial, published PDF |

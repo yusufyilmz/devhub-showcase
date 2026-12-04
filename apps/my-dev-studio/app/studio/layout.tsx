@@ -3,17 +3,23 @@ import { headers } from "next/headers";
 
 import { StudioShell } from "@shared/assistant/portfolio";
 import { StudioCompanion } from "@shared/assistant/studio-companion";
+import { getMessages } from "@shared/i18n";
+import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
 import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 
+import { saveStudioLocaleAction } from "@/services/account/save-account-locale";
 import { getAccountMenu } from "@/services/home/get-account-menu";
 import { getHomeAction } from "@/services/home/get-home-links";
+import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
 import { isPageForgeEnabled } from "@/services/pageforge/builder-access";
-import { sitesPath } from "@/services/pageforge/builder-paths";
+import { sitePath, sitesPath } from "@/services/pageforge/builder-paths";
+import { getPageForgeDraftRepository } from "@/services/pageforge/get-draft-repository";
+import { InterfaceLanguageForm } from "@/views/studio/interface-language-form";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
-  title: "Portfolio studio",
+  title: "Studio",
 };
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const path = (await headers()).get("x-profile-path") ?? "";
@@ -22,15 +28,37 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const showCompanion =
     path === "/studio/billing" || path === "/studio/portfolios" || path.endsWith("/review");
   const action = await getHomeAction();
+  const locale = await getInterfaceLocale(path);
+  const canBuild = action.signedIn && isPageForgeEnabled();
+  const id = pageForgeIdSchema.safeParse(path.split("/")[3]);
+  const activeSite =
+    canBuild && id.success && path.startsWith(`${sitesPath}/`)
+      ? await getPageForgeDraftRepository()
+          .then((repo) => repo.readSite(id.data))
+          .catch(() => null)
+      : null;
   return (
     <StudioShell
       contentId="admin-content"
+      locale={locale}
       showFooter={!path.endsWith("/edit")}
       tools={
-        <div className="admin-tools flex items-center gap-3">
-          {action.signedIn && isPageForgeEnabled() && (
+        <div className="admin-tools flex flex-wrap items-center justify-end gap-2">
+          {canBuild && (
             <StudioButton href={sitesPath} variant="ghost">
-              Sites
+              {getMessages(locale).studio.shell.sites}
+            </StudioButton>
+          )}
+          {action.signedIn && (
+            <InterfaceLanguageForm action={saveStudioLocaleAction} compact locale={locale} />
+          )}
+          {activeSite && (
+            <StudioButton
+              className="max-w-40 truncate"
+              href={sitePath(activeSite.id)}
+              variant="ghost"
+            >
+              {activeSite.settings.title}
             </StudioButton>
           )}
           <ThemeToggle />

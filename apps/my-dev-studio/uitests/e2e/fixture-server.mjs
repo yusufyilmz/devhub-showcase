@@ -8,6 +8,7 @@ import {
   authorableSectionTypes,
   getSectionRenderers,
 } from "../../../../packages/config/src/sections/authorable-sections.ts";
+import { accountPreferencesFixture } from "./support/account-preferences-fixture.mjs";
 import { calendarFixture } from "./support/calendar-fixture.mjs";
 import { jobsFixture } from "./support/jobs-fixture.mjs";
 import { pageForgeFixture } from "./support/pageforge-fixture.mjs";
@@ -141,6 +142,24 @@ const workflowOwners = starters.map((owner, index) => ({
   id: `64646464-6464-4464-8464-64646464646${index}`,
   owner_id: `65656565-6565-4565-8565-65656565656${index}`,
   username: `${index ? "mobile" : "desktop"}-workflow-owner`,
+}));
+const studioCreationOwners = workflowOwners.map((owner, index) => ({
+  ...owner,
+  id: `46464646-4646-4464-8464-46464646464${index}`,
+  owner_id: `45454545-4545-4545-8545-45454545454${index}`,
+  username: `${index ? "mobile" : "desktop"}-studio-creation-owner`,
+}));
+const interfaceLanguageOwners = workflowOwners.map((owner, index) => ({
+  ...owner,
+  id: `48484848-4848-4848-8848-48484848484${index}`,
+  owner_id: `49494949-4949-4949-8949-49494949494${index}`,
+  username: `${index ? "mobile" : "desktop"}-language-owner`,
+}));
+const handleNamespaceOwners = workflowOwners.map((owner, index) => ({
+  ...owner,
+  id: `47474747-4747-4747-8747-47474747474${index}`,
+  owner_id: `43434343-4343-4343-8343-43434343434${index}`,
+  username: `${index ? "mobile" : "desktop"}-handle-owner`,
 }));
 const previewOwners = aiOwners.map((owner, index) => ({
   ...owner,
@@ -551,6 +570,7 @@ createServer(async (request, response) => {
 
 async function personalWorkspaceFixture(request, response, url, owner) {
   return (
+    (await accountPreferencesFixture(request, response, url, owner?.owner_id)) ||
     (await jobsFixture(request, response, url, owner)) ||
     (await calendarFixture(request, response, url, owner)) ||
     (await pageForgeFixture(request, response, url, owner?.owner_id))
@@ -573,6 +593,9 @@ function fixtureOwner(request) {
       ...pageForgeOwners,
       ...workspaceOwners,
       ...workflowOwners,
+      ...studioCreationOwners,
+      ...interfaceLanguageOwners,
+      ...handleNamespaceOwners,
       ...publicationOwners,
       ...scheduleOwners,
       ...passwordOwners,
