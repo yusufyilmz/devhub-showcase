@@ -22,6 +22,7 @@ Workspace members are `apps/*`, `packages/*`, and `tools/*`. The Next.js app pac
 | `packages/billing` | `@shared/billing` | Stripe billing adapters, entitlements and premium access |
 | `packages/calendar` | `@shared/calendar` | Shared agenda/calendar controls and Google integration |
 | `packages/env` | `@shared/env` | Shared T3/Zod environment schema and validation |
+| `packages/i18n` | `@shared/i18n` | Locales, typed English and Turkish message catalogs, and formatting helpers |
 | `packages/lib` | `@shared/lib` | Shared services, repositories, schemas, database clients and Redis cache |
 | `packages/auth` | `@shared/auth` | Session helpers and Google sign-in |
 | `packages/notifications` | `@shared/notifications` | Web push delivery and notification helpers |
@@ -63,7 +64,7 @@ If the catalog has no component that fits, add it in `packages/ui`. All workspac
 
 ## Keep feature descriptions current
 
-Check homepage and README claims against [the feature inventory](docs/features.md), including configuration requirements for AI, scheduled discovery, browser push, LinkedIn email forwarding and Stripe test checkout. Keep the homepage FAQ (`packages/config/src/copy/site-copy/faq.ts`) aligned with the visible feature cards. The inventory names where each feature's code lives.
+Check homepage and README claims against [the feature inventory](docs/features.md), including configuration requirements for AI, scheduled discovery, browser push, LinkedIn email forwarding and Stripe test checkout. Keep the homepage FAQ (`packages/i18n/src/messages/en/home.ts`, with the Turkish answers in `packages/i18n/src/messages/tr/home.ts`) aligned with the visible feature cards. The inventory names where each feature's code lives.
 
 ## State and removed directories
 

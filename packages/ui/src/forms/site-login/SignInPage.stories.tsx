@@ -1,26 +1,28 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { copy } from "@shared/config";
+import { getMessages } from "@shared/i18n";
 
 import { ThemeToggle } from "../../theme/theme-toggle";
 import { LoginPanel } from "./login-panel";
 import { LoginTitle } from "./login-title";
+import { loginSiteSettings } from "./site-settings";
 
-const content = copy.loginSites["my-dev-studio"];
+const text = getMessages("en").login.siteLoginScreen["my-dev-studio"];
+const settings = loginSiteSettings["my-dev-studio"];
 const meta = {
   args: {
     animateVisual: true,
-    backHref: content.backHref,
-    backLabel: content.backLabel,
-    brand: content.brand,
+    backHref: settings.backHref,
+    backLabel: text.backLabel,
+    brand: text.brand,
     brandActions: <ThemeToggle />,
-    description: content.description,
-    eyebrow: content.eyebrow,
+    description: text.description,
+    eyebrow: text.eyebrow,
     googleAction: "#storybook-google",
     sessionEndpoint: "#storybook-session",
-    submitLabel: content.submitLabel,
+    submitLabel: text.submitLabel,
     successPath: "#storybook-success",
-    title: <LoginTitle emphasis={content.titleEmphasis} lines={content.titleLines} />,
+    title: <LoginTitle emphasis={settings.titleEmphasis} lines={text.titleLines} />,
   },
   component: LoginPanel,
   parameters: { layout: "fullscreen", pageCanvas: true },
@@ -31,4 +33,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const SignInError: Story = { args: { initialError: content.errors.google_failed } };
+export const SignInError: Story = { args: { initialError: text.errors.google_failed } };

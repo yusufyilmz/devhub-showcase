@@ -14,8 +14,8 @@ describe("platform route classification", () => {
       "/studio/calendar",
       "/studio/chat",
       "/studio/portfolios",
-      "/reviews",
-      "/p/examples/maya-chen",
+      "/studio/reviews",
+      "/portfolios/examples/maya-chen",
     ]) {
       expect(isPlatformPath(path), path).toBe(true);
     }
@@ -28,6 +28,7 @@ describe("platform route classification", () => {
     // Public access/chat are already platform routes; do not rewrite their lookup path here.
     expect(isPlatformPath("/ada/chat")).toBe(true);
     expect(isPlatformPath("/ada/access")).toBe(true);
+    expect(isPlatformPath("/tr")).toBe(true);
     expect(isStudioPath("/studio-engineer")).toBe(false);
   });
 });

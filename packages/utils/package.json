@@ -19,10 +19,6 @@
       "import": "./src/logger/cli.ts",
       "require": "./src/logger/cli.ts"
     },
-    "./i18n": {
-      "import": "./src/i18n/index.ts",
-      "require": "./src/i18n/index.ts"
-    },
     "./date": "./src/date/index.ts",
     "./cache": "./src/cache/index.ts",
     "./errors": "./src/errors/index.ts",

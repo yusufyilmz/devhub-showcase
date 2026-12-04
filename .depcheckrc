@@ -26,7 +26,6 @@ ignores:
   - markdownlint-cli2-formatter-pretty
   - pino-pretty
   - postcss
-  - prettier
   - react
   - react-dom
   - remark-gfm

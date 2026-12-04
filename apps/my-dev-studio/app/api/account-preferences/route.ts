@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { requireConfirmedUser, sameOrigin } from "@shared/auth";
 import { themeOptions } from "@shared/config/theme";
+import { isLocale } from "@shared/i18n";
 import { createServerClient } from "@shared/lib/supabase";
 
 const headers = { "Cache-Control": "private, no-store" };
@@ -18,6 +19,7 @@ function valid(key: string, value: unknown) {
       value === null || (typeof value === "string" && ["light", "dark", "system"].includes(value))
     );
   if (key === "layout:studio" || key === "layout:portfolio") return layout.safeParse(value).success;
+  if (key === "locale") return value === null || isLocale(value);
   if (key === "tips:studio" || key === "tips:portfolio") return typeof value === "boolean";
   if (!key.startsWith("theme:")) return false;
   const name = key.slice(6);

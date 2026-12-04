@@ -744,6 +744,9 @@ importers:
       '@shared/env':
         specifier: workspace:*
         version: link:../../packages/env
+      '@shared/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@shared/lib':
         specifier: workspace:*
         version: link:../../packages/lib
@@ -963,6 +966,9 @@ importers:
       '@shared/env':
         specifier: workspace:*
         version: link:../env
+      '@shared/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@shared/lib':
         specifier: workspace:*
         version: link:../lib
@@ -1128,6 +1134,9 @@ importers:
 
   packages/calendar:
     dependencies:
+      '@shared/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@shared/ui':
         specifier: workspace:*
         version: link:../ui
@@ -1193,6 +1202,25 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  packages/i18n:
+    dependencies:
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+    devDependencies:
+      '@shared/typescript-config':
+        specifier: workspace:*
+        version: link:../../tools/typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1446,6 +1474,9 @@ importers:
       '@shared/config':
         specifier: workspace:*
         version: link:../config
+      '@shared/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@shared/lib':
         specifier: workspace:*
         version: link:../lib

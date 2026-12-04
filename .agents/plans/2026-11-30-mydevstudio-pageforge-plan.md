@@ -1,8 +1,6 @@
 # MyDevStudio and PageForge AI product and implementation plan
 
-**Date** November 30, 2026  
-**Status** Proposed for review. The roadmap describes future implementation.  
-**Goal** Let somebody build and publish a custom site from a blank canvas, with editable pages and sections stored as versioned JSON in Supabase. Add templates and an AI assistant on that same document model.
+**Date** November 30, 2026 **Status** Proposed for review. The roadmap describes future implementation. **Goal** Let somebody build and publish a custom site from a blank canvas, with editable pages and sections stored as versioned JSON in Supabase. Add templates and an AI assistant on that same document model.
 
 ## 1. Product direction
 

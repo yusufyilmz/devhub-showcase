@@ -27,7 +27,7 @@ describe("PageForge custom hostname routing", () => {
       new NextRequest("https://shop.example.com/journal/entry?tag=design"),
     );
     expect(response.headers.get("x-middleware-rewrite")).toBe(
-      "https://shop.example.com/s/tenant-site/journal/entry?tag=design",
+      "https://shop.example.com/tenant-site/journal/entry?tag=design",
     );
     expect(mocks.updateSession).not.toHaveBeenCalled();
   });
@@ -50,7 +50,7 @@ describe("PageForge custom hostname routing", () => {
     });
     const fallback = await proxy(new NextRequest("https://shop.example.com/about?tag=design"));
     expect(fallback.status).toBe(307);
-    expect(new URL(fallback.headers.get("location") ?? "").pathname).toBe("/s/tenant-site/about");
+    expect(new URL(fallback.headers.get("location") ?? "").pathname).toBe("/tenant-site/about");
     mocks.resolveHost.mockResolvedValueOnce(null);
     const unrelated = await proxy(
       new NextRequest("http://localhost:3001/", {

@@ -58,7 +58,7 @@ const demos = [
 for (const [slug, name, type, theme, language] of demos) {
   test(`${name} opens a complete fictional ${type} portfolio and CV`, async ({ page, request }) => {
     // This second app server deliberately has no database configuration.
-    const response = await page.goto(`http://localhost:3102/p/examples/${slug}`);
+    const response = await page.goto(`http://localhost:3102/portfolios/examples/${slug}`);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(name.split(" ")[0] ?? name);
     await expect(page.locator("html")).toHaveAttribute("lang", language);
@@ -73,7 +73,9 @@ for (const [slug, name, type, theme, language] of demos) {
     expect(schema).not.toContain("Yusuf");
     await expect(page.getByText("Fictional portfolio · Sample work and CV")).toBeVisible();
     await expect(page.locator('a[href="/studio"]')).toHaveText("Create your portfolio ↗");
-    await expect(page.locator(`a[href="/p/examples/${slug}/cv.pdf"]`).first()).toBeVisible();
+    await expect(
+      page.locator(`a[href="/portfolios/examples/${slug}/cv.pdf"]`).first(),
+    ).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
       false,
     );
@@ -82,7 +84,7 @@ for (const [slug, name, type, theme, language] of demos) {
         fullPage: true,
         path: test.info().outputPath("designer-demo.png"),
       });
-    const pdf = await request.get(`http://localhost:3102/p/examples/${slug}/cv.pdf`);
+    const pdf = await request.get(`http://localhost:3102/portfolios/examples/${slug}/cv.pdf`);
     expect(pdf.status()).toBe(200);
     expect(pdf.headers()["x-robots-tag"]).toBe("noindex, nofollow");
     expect(pdf.headers()["content-language"]).toBe(language);
@@ -90,8 +92,8 @@ for (const [slug, name, type, theme, language] of demos) {
   });
 }
 test("unknown demos return 404 without a database fallback", async ({ page, request }) => {
-  const pageResponse = await page.goto("http://localhost:3102/p/examples/not-a-demo");
+  const pageResponse = await page.goto("http://localhost:3102/portfolios/examples/not-a-demo");
   expect(pageResponse?.status()).toBe(404);
-  const pdf = await request.get("http://localhost:3102/p/examples/not-a-demo/cv.pdf");
+  const pdf = await request.get("http://localhost:3102/portfolios/examples/not-a-demo/cv.pdf");
   expect(pdf.status()).toBe(404);
 });

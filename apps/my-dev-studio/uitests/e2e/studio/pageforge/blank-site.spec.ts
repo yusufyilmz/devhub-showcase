@@ -82,9 +82,9 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await page.getByRole("button", { name: "Publish reviewed draft" }).click();
     await expect(page.getByRole("status")).toContainText("is live");
     const guest = await visitor.newPage();
-    await guest.goto(`/s/${handle}`);
+    await guest.goto(`/${handle}`);
     await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await guest.goto(`/s/${handle}/about`);
+    await guest.goto(`/${handle}/about`);
     await expect(guest.getByRole("complementary", { name: "Related content" })).toBeVisible();
 
     const stale = await context.newPage();
@@ -101,14 +101,14 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Stale editor text");
     await stale.close();
 
-    await guest.goto(`/s/${handle}`);
+    await guest.goto(`/${handle}`);
     await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
     await expect(guest.getByText("Private replacement")).toHaveCount(0);
     await page.goto(`${site}/release`);
     await page.getByRole("button", { name: "Withdraw live site" }).click();
     await expect(page.getByRole("status")).toContainText("withdrawn");
-    expect((await visitor.request.get(`/s/${handle}`)).status()).toBe(404);
-    expect((await visitor.request.get(`/s/${handle}/about`)).status()).toBe(404);
+    expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
+    expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
     expect((await visitor.request.get("/yusufyilmz")).status()).toBe(200);
     expect((await visitor.request.get("/yusufyilmz/cv.pdf")).status()).toBe(200);
   } finally {
@@ -205,13 +205,13 @@ for (const starter of [...pilots, ...expansion]) {
     });
     try {
       const guest = await visitor.newPage();
-      await guest.goto(`/s/${handle}`);
+      await guest.goto(`/${handle}`);
       await expect(guest.getByRole("heading", { name: starter.heading })).toBeVisible();
       if ("action" in starter) {
         const action = guest.getByRole("link", { name: starter.action });
         await action.focus();
         await guest.keyboard.press("Enter");
-        await expect(guest).toHaveURL(new RegExp(`/s/${handle}/${starter.slug}$`));
+        await expect(guest).toHaveURL(new RegExp(`/${handle}/${starter.slug}$`));
         await expect(guest.getByRole("heading", { name: starter.state })).toBeVisible();
         await expect(guest.getByRole("link", { name: starter.target })).toHaveAttribute(
           "href",
@@ -220,7 +220,7 @@ for (const starter of [...pilots, ...expansion]) {
       }
       if (starter.key === "restaurant-menu") {
         await guest.getByRole("link", { name: "View the menu" }).click();
-        await expect(guest).toHaveURL(new RegExp(`/s/${handle}/menu$`));
+        await expect(guest).toHaveURL(new RegExp(`/${handle}/menu$`));
         await expect(guest.getByText("€0.00")).toBeVisible();
         await expect(guest.getByText("Ask for price")).toBeVisible();
       }

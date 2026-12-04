@@ -1,4 +1,5 @@
 import { authorableSections, authorableSectionTypes, type CustomSection } from "@shared/config";
+import { format, getMessages, type Locale } from "@shared/i18n";
 
 import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
@@ -118,39 +119,37 @@ const samples: CustomSection[] = [
   },
 ];
 
-const libraryCards: LibraryCard[] = [
-  {
-    articleClass: pricingStyles.element5,
-    button: "cv",
-    buttonClass: libraryStyles.element8,
-    description:
-      "Upload a PDF, DOCX or text CV. OpenAI extracts the details for you to review and edit. Apply only what you want, then save when you are ready.",
-    eyebrow: "START WITH WHAT YOU HAVE",
-    eyebrowAs: "span",
-    eyebrowClass: libraryStyles.element7,
-    id: "cv-import",
-    note: "Sign in first. Import availability depends on the service configuration. Nothing is published automatically.",
-    title: "Your CV, a new beginning.",
-  },
-  {
-    articleClass: pricingStyles.element5,
-    button: "templates",
-    buttonClass: libraryStyles.element11,
-    description:
-      "Save section configurations as private templates, export them as JSON, or review a compatible PageForge import. Include authored content only when you choose to.",
-    eyebrow: "KEEP YOUR FAVORITES",
-    eyebrowAs: "span",
-    eyebrowClass: libraryStyles.element10,
-    id: "templates",
-    points: [
-      "Private template library",
-      "Review before replacing or adding sections",
-      "Keep your identity and sharing settings",
-    ],
-    title: "A starting point you can reuse.",
-    variant: "link",
-  },
-];
+/** Card layout stays in code; copy comes from the catalog. */
+function libraryCards(locale: Locale): LibraryCard[] {
+  const { cards } = getMessages(locale).home.homeLibrarySection;
+  return [
+    {
+      articleClass: pricingStyles.element5,
+      button: "cv",
+      buttonClass: libraryStyles.element8,
+      description: cards.cvImport.description,
+      eyebrow: cards.cvImport.eyebrow,
+      eyebrowAs: "span",
+      eyebrowClass: libraryStyles.element7,
+      id: "cv-import",
+      note: cards.cvImport.note,
+      title: cards.cvImport.title,
+    },
+    {
+      articleClass: pricingStyles.element5,
+      button: "templates",
+      buttonClass: libraryStyles.element11,
+      description: cards.templates.description,
+      eyebrow: cards.templates.eyebrow,
+      eyebrowAs: "span",
+      eyebrowClass: libraryStyles.element10,
+      id: "templates",
+      points: cards.templates.points,
+      title: cards.templates.title,
+      variant: "link",
+    },
+  ];
+}
 
 const featuredExamples = samples.map((section) => {
   const exampleId = section.sectionType ?? "custom";
@@ -177,7 +176,9 @@ const libraryExamples = [
     })),
 ];
 
-export function HomeLibrarySection({ action }: HomeLibrarySectionOptions) {
+export function HomeLibrarySection({ action, locale = "en" }: HomeLibrarySectionOptions) {
+  const { homeLibrarySection } = getMessages(locale).home;
+  const labels = getMessages(locale).home.homePricingSection.buttons;
   return (
     <Section asChild>
       <section
@@ -187,25 +188,23 @@ export function HomeLibrarySection({ action }: HomeLibrarySectionOptions) {
       >
         <div className={libraryStyles.element2}>
           <div className={libraryStyles.element3}>
-            <p className={libraryStyles.element4}>BUILD IT YOUR WAY</p>
+            <p className={libraryStyles.element4}>{homeLibrarySection.eyebrow}</p>
             <h2 id="library-title">
-              Your story.
+              {homeLibrarySection.title1}
               <br />
-              <span>More ways to tell it.</span>
+              <span>{homeLibrarySection.title2}</span>
             </h2>
             <p>
-              Choose from {authorableSectionTypes.length} section types. Mix galleries, timelines,
-              services, FAQs, video and more. Reorder them, choose their layout or add a section of
-              your own.
+              {format(homeLibrarySection.description, { count: authorableSectionTypes.length })}
             </p>
           </div>
           <div className={libraryStyles.element5}>
             <strong>
               {authorableSectionTypes.length}
-              <span>section types</span>
+              <span>{homeLibrarySection.sectionTypes}</span>
             </strong>
-            <p>A place for every part of your story.</p>
-            <span>SELECT · ARRANGE · MAKE IT YOURS</span>
+            <p>{homeLibrarySection.sectionTypesNote}</p>
+            <span>{homeLibrarySection.sectionTypesSteps}</span>
           </div>
         </div>
         <LibraryPicker items={libraryExamples} />
@@ -213,8 +212,8 @@ export function HomeLibrarySection({ action }: HomeLibrarySectionOptions) {
           <SectionGallery />
         </div>
         <div className={libraryStyles.element6}>
-          {libraryCards.map((card) => {
-            const button = cardButton(card.button, action);
+          {libraryCards(locale).map((card) => {
+            const button = cardButton(card.button, action, labels);
             return (
               <Card asChild key={card.id} layout="plain" surface="portfolio">
                 <article className={card.articleClass}>

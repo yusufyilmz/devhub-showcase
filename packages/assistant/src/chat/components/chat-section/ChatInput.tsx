@@ -3,7 +3,7 @@
 import type React from "react";
 import { useState } from "react";
 
-import { copy } from "@shared/config";
+import { useMessages } from "@shared/i18n/react";
 import type { ChatType } from "@shared/lib/types";
 import { IconButton } from "@shared/ui/icon-button";
 import { SendIcon } from "@shared/ui/icons";
@@ -22,6 +22,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   type,
   chatFinished,
 }) => {
+  const { chatSectionInput } = useMessages().chat;
   const [input, setInput] = useState("");
 
   const handleSendButtonClick = () => {
@@ -53,13 +54,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={handleKeyDown}
         onKeyUp={handleKeyUp}
-        placeholder={copy.chat[chatFinished ? "end" : type].placeholder}
+        placeholder={chatSectionInput.placeholders[chatFinished ? "end" : type]}
         type="text"
         unstyled
         value={input}
       />
       <IconButton
-        aria-label="Send message"
+        aria-label={chatSectionInput.sendMessage}
         className="icon-button [color:var(--foreground)] px-4 py-2 bg-main-primary text-main-white rounded-lg hover:bg-gray-600 disabled:bg-gray-700 disabled:text-main-white"
         disabled={botIsTyping || chatFinished}
         onClick={handleSendButtonClick}

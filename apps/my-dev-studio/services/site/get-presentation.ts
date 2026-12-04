@@ -1,4 +1,5 @@
 import { storage } from "@shared/config";
+import type { Locale } from "@shared/i18n";
 import type { ProfileSnapshot } from "@shared/lib/profile";
 
 import { getExampleForPath } from "@/services/examples/data";
@@ -11,10 +12,13 @@ export function getPagePresentation(
   path: string,
   platform: boolean,
   snapshot: ProfileSnapshot | null,
+  interfaceLocale: Locale = "en",
 ) {
   const example = getExampleForPath(path);
   const profile = example?.profile ?? snapshot?.profile;
   const editing = isStudioPath(path) || path.endsWith("/edit");
+  // Platform and workspace pages use the interface locale; visitor portfolios keep their own.
+  const interfacePage = editing || (platform && !example);
   const appearance = (editing ? undefined : profile?.appearance) ?? {
     accent: "cyan" as const,
     defaultTheme: "light" as const,
@@ -26,10 +30,9 @@ export function getPagePresentation(
       : profileStorageKey(snapshot.id);
   return {
     appearance,
-    documentLanguage: editing ? "en" : (profile?.portfolioLanguage ?? "en"),
+    documentLanguage: interfacePage ? interfaceLocale : (profile?.portfolioLanguage ?? "en"),
     example,
-    portfolioTheme:
-      (platform && !example) || editing ? undefined : (profile?.appearance?.theme ?? "studio"),
+    portfolioTheme: interfacePage ? undefined : (profile?.appearance?.theme ?? "studio"),
     profile,
     storageKey,
   };

@@ -1,18 +1,25 @@
+import type { Locale } from "@shared/i18n";
+import { getMessages } from "@shared/i18n";
+
 import { Section } from "../section";
 import { capabilitiesStyles } from "./styles";
 
-export function HomeCapabilitiesSection() {
+export function HomeCapabilitiesSection({ locale = "en" }: { locale?: Locale }) {
+  const { homeCapabilitiesSection } = getMessages(locale).home;
   return (
     <Section asChild>
-      <section aria-label="What you can include" className={capabilitiesStyles.element1}>
-        <span>A PLACE FOR</span>
-        <span>Your projects</span>
+      <section
+        aria-label={homeCapabilitiesSection.ariaLabel}
+        className={capabilitiesStyles.element1}
+      >
+        <span>{homeCapabilitiesSection.eyebrow}</span>
+        <span>{homeCapabilitiesSection.projects}</span>
         <i aria-hidden="true">✳</i>
-        <span>Your experience</span>
+        <span>{homeCapabilitiesSection.experience}</span>
         <i aria-hidden="true">✳</i>
-        <span>Your personality</span>
+        <span>{homeCapabilitiesSection.personality}</span>
         <i aria-hidden="true">✳</i>
-        <span>Your next chapter</span>
+        <span>{homeCapabilitiesSection.nextChapter}</span>
       </section>
     </Section>
   );

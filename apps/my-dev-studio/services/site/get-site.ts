@@ -40,12 +40,13 @@ export const isStudioPath = (path: string) => path === "/studio" || path.startsW
 /** The proxy overwrites this header from the actual pathname. */
 export const isPlatformPath = (path: string) =>
   path === "/" ||
+  path === "/tr" ||
   path === "/login" ||
   isStudioPath(path) ||
-  path === "/reviews" ||
+  path === "/studio/reviews" ||
   /^\/[a-z0-9-]+\/(?:access|chat)$/.test(path) ||
-  path === "/p/examples" ||
-  path.startsWith("/p/examples/");
+  path === "/portfolios/examples" ||
+  path.startsWith("/portfolios/examples/");
 export const isPlatformPage = cache(async () => {
   const path = (await headers()).get("x-profile-path") ?? "/";
   return isPlatformPath(path);

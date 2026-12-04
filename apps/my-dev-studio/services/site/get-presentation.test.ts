@@ -34,17 +34,17 @@ describe("Examples", () => {
     }
   });
   it("scopes demos to the reserved existing namespace without claiming user names", () => {
-    expect(getExampleForPath("/p/examples/maya-chen")?.profile.name).toBe("Maya Chen");
+    expect(getExampleForPath("/portfolios/examples/maya-chen")?.profile.name).toBe("Maya Chen");
     for (const path of [
       "/maya-chen",
       "/examples/maya-chen",
-      "/p/examples/missing",
-      "/p/examples/maya-chen/edit",
+      "/portfolios/examples/missing",
+      "/portfolios/examples/maya-chen/edit",
     ])
       expect(getExampleForPath(path)).toBeUndefined();
   });
   it("uses demo language and appearance without a saved profile and isolates theme storage", () => {
-    const demo = getPagePresentation("/p/examples/samir-kaya", true, null);
+    const demo = getPagePresentation("/portfolios/examples/samir-kaya", true, null);
     expect(demo.documentLanguage).toBe("tr");
     expect(demo.portfolioTheme).toBe("graphite");
     expect(demo.storageKey).toBe("mydevstudio:theme:example-theme:samir-kaya");

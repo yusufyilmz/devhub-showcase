@@ -173,7 +173,6 @@
   "explorer.sortOrder": "type",
   "files.associations": {
     ".env*": "dotenv",
-    ".prettierrc": "jsonc",
     "*.css.d.ts": "typescript",
     "*.md": "markdown",
     "*.mdc": "markdown",

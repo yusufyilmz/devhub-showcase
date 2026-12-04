@@ -4,8 +4,6 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { Slot } from "@radix-ui/react-slot";
 import { ArrowLeft, ArrowUpRight, Download, House, LoaderCircle, Plus } from "lucide-react";
 
-import { copy } from "@shared/config";
-
 import { isStandalone, studioButtonClasses } from "./styles";
 import type { StudioButtonKind, StudioButtonProps } from "./types";
 
@@ -13,10 +11,11 @@ const kinds: Record<
   StudioButtonKind,
   { startIcon?: ReactNode; endIcon?: ReactNode; label?: ReactNode }
 > = {
-  add: { label: copy.cta.addProject, startIcon: <Plus /> },
-  back: { label: copy.cta.goBack, startIcon: <ArrowLeft className="rtl:rotate-180" /> },
+  // Labels are not set here: callers pass localized children, so server and client trees share this file.
+  add: { startIcon: <Plus /> },
+  back: { startIcon: <ArrowLeft className="rtl:rotate-180" /> },
   download: { label: "Download CV", startIcon: <Download /> },
-  home: { label: copy.cta.home, startIcon: <House /> },
+  home: { startIcon: <House /> },
   project: { endIcon: <ArrowUpRight /> },
 };
 
@@ -35,9 +34,10 @@ function StudioButtonContent({
   children,
   endIcon,
   loading,
+  loadingLabel,
   preset,
   startIcon,
-}: Pick<StudioButtonProps, "children" | "endIcon" | "loading" | "startIcon"> & {
+}: Pick<StudioButtonProps, "children" | "endIcon" | "loading" | "loadingLabel" | "startIcon"> & {
   preset?: StudioButtonPreset;
 }) {
   const leadingIcon = loading ? (
@@ -48,7 +48,7 @@ function StudioButtonContent({
   return (
     <>
       <Icon icon={leadingIcon} position="inline-start" />
-      {loading ? copy.cta.loading : (children ?? preset?.label)}
+      {loading ? (loadingLabel ?? children) : (children ?? preset?.label)}
       <Icon icon={endIcon ?? preset?.endIcon} position="inline-end" />
     </>
   );
@@ -79,6 +79,7 @@ export function StudioButton({
   colorScheme,
   fullWidth,
   loading,
+  loadingLabel,
   disabled,
   startIcon,
   endIcon,
@@ -99,6 +100,7 @@ export function StudioButton({
     <StudioButtonContent
       endIcon={endIcon}
       loading={loading}
+      loadingLabel={loadingLabel}
       preset={kind ? kinds[kind] : undefined}
       startIcon={startIcon}
     >

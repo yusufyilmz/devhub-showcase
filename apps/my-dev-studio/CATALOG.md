@@ -24,7 +24,7 @@ No public package export map or main entry is declared.
 | `test`         | `vitest run`                                                                                                                                                                                                                                                           |
 | `test:e2e`     | `playwright test --project desktop-chromium --project mobile-chromium`                                                                                                                                                                                                 |
 | `test:ui`      | `playwright test --project visual-chromium`                                                                                                                                                                                                                            |
-| `typecheck`    | `tsc --noEmit`                                                                                                                                                                                                                                                         |
+| `typecheck`    | `next typegen && tsc --noEmit`                                                                                                                                                                                                                                         |
 | `types:check`  | `pnpm typecheck`                                                                                                                                                                                                                                                       |
 
 | Dependency                  | Declared version | Kind            |
@@ -35,6 +35,7 @@ No public package export map or main entry is declared.
 | `@shared/calendar`          | `workspace:*`    | dependencies    |
 | `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/env`               | `workspace:*`    | dependencies    |
+| `@shared/i18n`              | `workspace:*`    | dependencies    |
 | `@shared/lib`               | `workspace:*`    | dependencies    |
 | `@shared/notifications`     | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |

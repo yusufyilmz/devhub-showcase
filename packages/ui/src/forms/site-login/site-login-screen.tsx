@@ -2,11 +2,12 @@
 
 import type { ReactNode } from "react";
 
-import { copy, type LoginSiteId } from "@shared/config";
 import { urls } from "@shared/config/urls";
+import { useMessages } from "@shared/i18n/react";
 
 import { LoginPanel } from "./login-panel";
 import { LoginTitle } from "./login-title";
+import { type LoginSiteId, loginSiteSettings } from "./site-settings";
 
 function resolveLoginError(errors: Record<string, string>, error?: string) {
   return typeof error === "string" && Object.hasOwn(errors, error) ? (errors[error] ?? "") : "";
@@ -31,27 +32,28 @@ export function SiteLoginScreen({
   signInWithGoogle?: (formData: FormData) => Promise<void>;
   localTestLogin?: boolean;
 }) {
-  const siteCopy = copy.loginSites[site];
+  const siteText = useMessages().login.siteLoginScreen[site];
+  const settings = loginSiteSettings[site];
   const resolvedError =
-    initialError ?? resolveLoginError(siteCopy.errors, authFailed ? "google_failed" : errorCode);
+    initialError ?? resolveLoginError(siteText.errors, authFailed ? "google_failed" : errorCode);
 
   return (
     <LoginPanel
       animateVisual={site === "my-dev-studio"}
-      backHref={siteCopy.backHref}
-      backLabel={siteCopy.backLabel}
-      brand={siteCopy.brand}
+      backHref={settings.backHref}
+      backLabel={siteText.backLabel}
+      brand={siteText.brand}
       brandActions={brandActions}
-      contentId={"contentId" in siteCopy ? siteCopy.contentId : undefined}
-      description={siteCopy.description}
-      eyebrow={siteCopy.eyebrow}
+      contentId={settings.contentId}
+      description={siteText.description}
+      eyebrow={siteText.eyebrow}
       googleAction={googleEnabled ? (signInWithGoogle ?? urls.auth.google()) : undefined}
       initialError={resolvedError}
       localTestLogin={localTestLogin}
       sessionEndpoint={urls.auth.session()}
-      submitLabel={siteCopy.submitLabel}
-      successPath={siteCopy.successPath}
-      title={<LoginTitle emphasis={siteCopy.titleEmphasis} lines={[...siteCopy.titleLines]} />}
+      submitLabel={siteText.submitLabel}
+      successPath={settings.successPath}
+      title={<LoginTitle emphasis={settings.titleEmphasis} lines={siteText.titleLines} />}
     />
   );
 }

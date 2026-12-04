@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
+import { format } from "@shared/i18n";
+import { useMessages } from "@shared/i18n/react";
 import { Badge } from "@shared/ui/badge";
 import { EmptyState } from "@shared/ui/empty-state";
 import { dateLabel } from "@shared/utils/date";
@@ -17,13 +19,6 @@ export interface DayAgendaProps {
   renderItem?: (item: CalendarItem) => ReactNode;
 }
 
-const sourceLabels: Record<CalendarItem["source"], string> = {
-  fitness: "Fitness",
-  "google-calendar": "Google Calendar",
-  "google-tasks": "Google Tasks",
-  studio: "Studio",
-};
-
 function itemLink(href?: string) {
   if (!href || /[\s\\]/u.test(href)) return undefined;
   if (/^[/?#]/.test(href) && !href.startsWith("//")) {
@@ -36,6 +31,7 @@ function itemLink(href?: string) {
 }
 
 export function AgendaItem({ item }: { item: CalendarItem }) {
+  const { agendaItem } = useMessages().calendar;
   const link = itemLink(item.href);
   const titleClass = `min-w-0 text-sm font-medium [overflow-wrap:anywhere] ${item.completed ? "line-through" : ""}`;
   return (
@@ -47,9 +43,9 @@ export function AgendaItem({ item }: { item: CalendarItem }) {
           </time>
         )}
         <Badge className="whitespace-normal text-left [overflow-wrap:anywhere]" variant="secondary">
-          {item.sourceLabel || sourceLabels[item.source]}
+          {item.sourceLabel || agendaItem.sources[item.source]}
         </Badge>
-        {item.completed && <span>Completed</span>}
+        {item.completed && <span>{agendaItem.completed}</span>}
       </div>
       {link ? (
         <a
@@ -71,25 +67,24 @@ export function AgendaItem({ item }: { item: CalendarItem }) {
   );
 }
 
-export function DayAgenda({
-  date,
-  items,
-  renderItem,
-  emptyMessage = "Nothing scheduled",
-}: DayAgendaProps) {
+export function DayAgenda({ date, items, renderItem, emptyMessage }: DayAgendaProps) {
+  const { dayAgenda } = useMessages().calendar;
   const sorted = [...items].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
   const groups = Map.groupBy(sorted, (item) =>
-    item.time ? `${item.time.slice(0, 2)}:00` : "No time set",
+    item.time ? `${item.time.slice(0, 2)}:00` : dayAgenda.noTimeSet,
   );
 
   return (
-    <section aria-label={`Agenda for ${dateLabel(date)}`} className="grid min-w-0 gap-4 sm:gap-5">
+    <section
+      aria-label={format(dayAgenda.agendaFor, { date: dateLabel(date) })}
+      className="grid min-w-0 gap-4 sm:gap-5"
+    >
       {items.length === 0 && (
         <EmptyState
           className="rounded-lg border border-dashed border-border bg-muted/30 py-6 [&_p:empty]:hidden"
           description=""
           height="auto"
-          title={emptyMessage}
+          title={emptyMessage ?? dayAgenda.nothingScheduled}
         />
       )}
       {Array.from(groups, ([hour, entries]) => (

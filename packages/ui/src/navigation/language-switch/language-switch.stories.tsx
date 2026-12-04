@@ -1,0 +1,20 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { LanguageSwitch } from "./language-switch";
+
+const meta = {
+  args: {
+    hrefs: { en: "/", tr: "/tr" },
+    label: "Switch language",
+    locale: "en",
+  },
+  component: LanguageSwitch,
+  title: "Navigation/LanguageSwitch",
+} satisfies Meta<typeof LanguageSwitch>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const English: Story = { args: { locale: "en" } };
+export const Turkish: Story = { args: { locale: "tr" } };
+export const SignedIn: Story = { args: { locale: "en", signedIn: true } };

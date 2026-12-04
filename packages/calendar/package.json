@@ -19,6 +19,7 @@
     "types:check": "pnpm typecheck"
   },
   "dependencies": {
+    "@shared/i18n": "workspace:*",
     "@shared/ui": "workspace:*",
     "@shared/utils": "workspace:*",
     "lucide-react": "catalog:",

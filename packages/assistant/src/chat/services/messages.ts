@@ -1,27 +1,30 @@
-import { copy } from "@shared/config";
+import { getMessages } from "@shared/i18n";
 import { type ChatMessage, ChatRole, type ReferralMessage } from "@shared/lib/types";
+
+// Fixed replies are English until the visitor chat's locale is chosen (see the i18n plan).
+const text = getMessages("en").chat.chatMessages;
 
 export const cvWelcomeMessage: ChatMessage = {
   category: "greeting",
-  content: copy.chatMessages.cvWelcomeMessage,
+  content: text.cvWelcomeMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
-  title: "Welcome to Yusuf’s DevHub Chat Assistant",
+  title: text.titles.cvWelcome,
   type: "cv",
 };
 
 export const referralWelcomeMessage: ReferralMessage = {
   category: "greeting",
-  content: copy.chatMessages.referralWelcomeMessage,
+  content: text.referralWelcomeMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
-  title: "Welcome to Yusuf’s Referral Chat Assistant",
+  title: text.titles.referralWelcome,
   type: "referral",
 };
 
 export const referralFinishMessage: ReferralMessage = {
   category: "end",
-  content: copy.chatMessages.referralFinishMessage,
+  content: text.referralFinishMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
   type: "referral",
@@ -29,34 +32,34 @@ export const referralFinishMessage: ReferralMessage = {
 
 export const failureMessage: ChatMessage = {
   category: "error",
-  content: copy.chatMessages.failureMessage,
+  content: text.failureMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
-  title: "Oops!",
+  title: text.titles.error,
   type: "cv",
 };
 
 export const processErrorMessage: ChatMessage = {
   category: "error",
-  content: copy.chatMessages.processErrorMessage,
+  content: text.processErrorMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
-  title: "Oops!",
+  title: text.titles.error,
   type: "cv",
 };
 
 export const goodbyeMessage: ChatMessage = {
   category: "end",
-  content: copy.chatMessages.goodbyeMessage,
+  content: text.goodbyeMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
-  title: "Goodbye!",
+  title: text.titles.goodbye,
   type: "cv",
 };
 
 export const outOfTopicMessage: ChatMessage = {
   category: "outOfTopic",
-  content: copy.chatMessages.outOfTopicMessage,
+  content: text.outOfTopicMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
   type: "cv",
@@ -64,7 +67,7 @@ export const outOfTopicMessage: ChatMessage = {
 
 export const greetingMessage: ChatMessage = {
   category: "greeting",
-  content: copy.chatMessages.greetingMessage,
+  content: text.greetingMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
   type: "cv",
@@ -72,7 +75,7 @@ export const greetingMessage: ChatMessage = {
 
 export const unknownMessage: ChatMessage = {
   category: "unknown",
-  content: copy.chatMessages.unknownMessage,
+  content: text.unknownMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
   type: "cv",
@@ -80,7 +83,7 @@ export const unknownMessage: ChatMessage = {
 
 export const notMeaningfulMessage: ChatMessage = {
   category: "notMeaningful",
-  content: copy.chatMessages.notMeaningfulMessage,
+  content: text.notMeaningfulMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
   type: "cv",
@@ -88,7 +91,7 @@ export const notMeaningfulMessage: ChatMessage = {
 
 export const simpleResponseMessage: ChatMessage = {
   category: "simpleResponse",
-  content: copy.chatMessages.simpleResponseMessage,
+  content: text.simpleResponseMessage,
   role: ChatRole.System,
   timestamp: Date.now(),
   type: "cv",

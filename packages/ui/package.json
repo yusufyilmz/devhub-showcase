@@ -200,6 +200,7 @@
     "@radix-ui/react-tooltip": "catalog:",
     "@shared/auth": "workspace:*",
     "@shared/config": "workspace:*",
+    "@shared/i18n": "workspace:*",
     "@shared/lib": "workspace:*",
     "@shared/runtime": "workspace:*",
     "@shared/utils": "workspace:*",

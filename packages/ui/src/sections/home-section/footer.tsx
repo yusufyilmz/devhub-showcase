@@ -1,44 +1,50 @@
 import { ArrowUpRight } from "lucide-react";
 
+import { format, getMessages } from "@shared/i18n";
+
 import { Brand, Footer } from "../../navigation";
 import type { HomeFooterOptions } from "./types";
 
-export function HomeFooter({ action }: HomeFooterOptions) {
+export function HomeFooter({ action, locale = "en" }: HomeFooterOptions) {
+  const { homeFooter } = getMessages(locale).home;
   return (
     <Footer
       brand={<Brand />}
-      credit={`© ${new Date().getFullYear()} MyDevStudio`}
-      description="Build a portfolio and CV that grow with your work."
+      credit={format(homeFooter.credit, { year: new Date().getFullYear() })}
+      description={homeFooter.description}
       groups={[
         {
           links: [
-            { href: action.href, label: action.signedIn ? "Open studio" : "Sign in" },
-            { href: "/#pricing", label: "Plans" },
+            {
+              href: action.href,
+              label: action.signedIn ? homeFooter.openStudio : homeFooter.signIn,
+            },
+            { href: "/#pricing", label: homeFooter.plans },
           ],
-          title: "Studio",
+          title: homeFooter.studio,
         },
         {
           links: [
-            { href: "/#examples", label: "Portfolio examples" },
-            { href: "/#features", label: "Studio features" },
-            { href: "/#how-it-works", label: "How it works" },
+            { href: "/#examples", label: homeFooter.explorePortfolioExamples },
+            { href: "/#features", label: homeFooter.exploreStudioFeatures },
+            { href: "/#how-it-works", label: homeFooter.exploreHowItWorks },
           ],
-          title: "Explore",
+          title: homeFooter.explore,
         },
         {
           links: [
-            { href: "/#questions", label: "Common questions" },
+            { href: "/#questions", label: homeFooter.commonQuestions },
             {
               external: true,
               href: "https://github.com/yusufyilmz/devhub-showcase",
               label: (
                 <>
-                  Source on GitHub <ArrowUpRight aria-hidden="true" size={14} />
+                  {homeFooter.sourceOnGitHub} <ArrowUpRight aria-hidden="true" size={14} />
                 </>
               ),
             },
           ],
-          title: "Resources",
+          title: homeFooter.resources,
         },
       ]}
     />

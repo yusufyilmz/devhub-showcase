@@ -515,11 +515,11 @@ for (const item of portfolioExamples) {
   ];
 }
 
-export const examplePath = (slug: string) => `/p/examples/${slug}`;
+export const examplePath = (slug: string) => `/portfolios/examples/${slug}`;
 export const getPortfolioExample = (slug: string) =>
   portfolioExamples.find((item) => item.slug === slug);
 export function getExampleForPath(path: string) {
-  const slug = path.match(/^\/p\/examples\/([a-z0-9-]+)\/?$/)?.[1];
+  const slug = path.match(/^\/portfolios\/examples\/([a-z0-9-]+)\/?$/)?.[1];
   return slug ? getPortfolioExample(slug) : undefined;
 }
 export function exampleViewProfile(item: PortfolioExample): PortfolioProfile {

@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test --project desktop-chromium --project mobile-chromium",
     "test:ui": "playwright test --project visual-chromium",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "types:check": "pnpm typecheck"
   },
   "dependencies": {
@@ -27,6 +27,7 @@
     "@shared/calendar": "workspace:*",
     "@shared/config": "workspace:*",
     "@shared/env": "workspace:*",
+    "@shared/i18n": "workspace:*",
     "@shared/lib": "workspace:*",
     "@shared/notifications": "workspace:*",
     "@shared/runtime": "workspace:*",

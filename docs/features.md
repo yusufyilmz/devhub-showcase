@@ -124,7 +124,7 @@ The layout gallery offers fictional examples for each supported layout. Filters,
 
 Examples live at `/p/examples/{slug}`, with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/services/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
 
-Code: homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ copy is `packages/config/src/copy/site-copy/faq.ts`; keep it aligned with the visible feature cards and this inventory.
+Code: homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ copy is in the message catalogs `packages/i18n/src/messages/en/home.ts` and `packages/i18n/src/messages/tr/home.ts`; keep them aligned with the visible feature cards and this inventory.
 
 ## Search and public branding
 

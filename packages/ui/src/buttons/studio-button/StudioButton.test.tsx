@@ -53,7 +53,7 @@ describe("StudioButton", () => {
   it("uses the same loading state for native actions and links", () => {
     const click = vi.fn();
     const { rerender } = render(
-      <StudioButton fullWidth loading onClick={click}>
+      <StudioButton fullWidth loading loadingLabel="Loading..." onClick={click}>
         Save
       </StudioButton>,
     );
@@ -65,7 +65,7 @@ describe("StudioButton", () => {
     fireEvent.click(button);
 
     rerender(
-      <StudioButton href="/demo" loading onClick={click}>
+      <StudioButton href="/demo" loading loadingLabel="Loading..." onClick={click}>
         Open
       </StudioButton>,
     );
@@ -79,7 +79,7 @@ describe("StudioButton", () => {
   it("keeps a slotted link inert while loading", () => {
     const click = vi.fn();
     render(
-      <StudioButton asChild loading>
+      <StudioButton asChild loading loadingLabel="Loading...">
         <a href="/demo" onClick={click}>
           Open
         </a>

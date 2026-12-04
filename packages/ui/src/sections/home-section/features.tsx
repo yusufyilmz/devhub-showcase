@@ -1,3 +1,5 @@
+import { getMessages, type Locale } from "@shared/i18n";
+
 import { Card } from "../../cards";
 import { MasonryGrid } from "../../layout";
 import { Section } from "../section";
@@ -16,89 +18,27 @@ type FeatureStep = {
   visual?: FeatureVisual;
 };
 
-const steps: readonly FeatureStep[] = [
-  {
-    brief:
-      "Share what you’ve built, what you’ve learned and where you want to go. Your projects and experience take center stage.",
-    details:
-      "Give each project its context, bring your experience together, and let visitors explore the details at their own pace.",
-    heading: ["A link that’s", "yours to share."],
-    id: "portfolio-link",
-    layout: "main",
-    points: [
-      "Your own shareable portfolio link",
-      "Projects, experience and the story behind them",
-      "A private draft until you choose to publish",
-    ],
-    title: "your own portfolio",
-    visual: "link",
-  },
-  {
-    brief: "Pair any layout with a theme, color palette and light or dark mode.",
-    details:
-      "Find a starting point that feels right, then make the details your own. Your content stays with you when you change the look.",
-    heading: ["A little more you."],
-    id: "portfolio-style",
-    points: [
-      "Portfolio themes, color palettes and light or dark mode",
-      "Engineer, Designer, Consultant, Minimal, Trainer and Content creator layouts",
-      "Separate portfolio and CV language settings",
-    ],
-    title: "your portfolio style",
-    visual: "style",
-  },
-  {
-    brief: "Keep your portfolio and CV connected through the same saved details.",
-    details:
-      "Choose what goes on your site and what goes into your PDF. CV formats include Classic, Editorial, Compact and two ATS-friendly layouts.",
-    heading: ["One update. Both ready."],
-    id: "portfolio-cv",
-    title: "your portfolio and CV",
-    visual: "cv",
-  },
-  {
-    brief: "Sign in with Google to open your private workspace.",
-    details:
-      "Start with the work you already have. You can edit and preview your draft before publishing it.",
-    heading: ["Open your studio"],
-    id: "how-it-works",
-    title: "Open your studio",
-  },
-  {
-    brief: "Import your CV or add your details by hand.",
-    details:
-      "Work through Profile, Work experience, Projects and other sections in guided setup. Skip sections and return to them before saving your private draft.",
-    heading: ["Put your story together"],
-    id: "build-portfolio",
-    title: "Put your story together",
-  },
-  {
-    brief: "Choose a username and publish your portfolio when it’s ready.",
-    details:
-      "Preview the website and CV separately. Save a private draft, then choose when to publish and who can access your portfolio.",
-    heading: ["Share it when you’re ready"],
-    id: "share-portfolio",
-    title: "Share it when you’re ready",
-  },
-  {
-    brief: "Save roles and track applications in your private Job Hunter workspace.",
-    details:
-      "Save searches and review matches against your CV when discovery is configured. Prepare a tailored CV and cover letter for review, then apply on the employer’s site. With email forwarding configured, you can also review LinkedIn job alerts here.",
-    heading: ["Find and track jobs"],
-    id: "job-hunter",
-    title: "Job Hunter",
-  },
-  {
-    brief: "Set your Studio appearance and choose how the companion helps.",
-    details:
-      "Sign in to sync appearance and companion preferences across devices. Use the companion’s feature guide to explore the studio and keep track of what you’ve tried.",
-    heading: ["Make the studio work for you"],
-    id: "studio-preferences",
-    title: "Studio preferences",
-  },
-];
+/** Card order and visuals stay in code; copy comes from the catalog. */
+function featureSteps(locale: Locale): readonly FeatureStep[] {
+  const { steps } = getMessages(locale).home.homeFeaturesSection;
+  return [
+    { ...steps.portfolioLink, id: "portfolio-link", layout: "main", visual: "link" },
+    { ...steps.portfolioStyle, id: "portfolio-style", visual: "style" },
+    { ...steps.portfolioCv, id: "portfolio-cv", visual: "cv" },
+    { ...steps.howItWorks, id: "how-it-works" },
+    { ...steps.buildPortfolio, id: "build-portfolio" },
+    { ...steps.sharePortfolio, id: "share-portfolio" },
+    { ...steps.jobHunter, id: "job-hunter" },
+    { ...steps.studioPreferences, id: "studio-preferences" },
+  ];
+}
 
-function FeatureHeading({ heading, visual }: Pick<FeatureStep, "heading" | "visual">) {
+function FeatureHeading({
+  heading,
+  locale,
+  visual,
+}: Pick<FeatureStep, "heading" | "visual"> & { locale: Locale }) {
+  const { homeFeaturesSection } = getMessages(locale).home;
   if (visual === "link") {
     return (
       <>
@@ -110,9 +50,9 @@ function FeatureHeading({ heading, visual }: Pick<FeatureStep, "heading" | "visu
         <div className={featuresStyles.element7}>
           <span aria-hidden="true">↗</span>
           <div>
-            <small>YOUR PERSONAL LINK</small>
+            <small>{homeFeaturesSection.yourPersonalLink}</small>
             <p>
-              mydevstudio.vercel.app/<strong>yourname</strong>
+              mydevstudio.vercel.app/<strong>{homeFeaturesSection.yourName}</strong>
             </p>
           </div>
         </div>
@@ -128,7 +68,7 @@ function FeatureHeading({ heading, visual }: Pick<FeatureStep, "heading" | "visu
           <span />
           <span />
           <div>
-            Aa<span>you.</span>
+            Aa<span>{homeFeaturesSection.styleWord}</span>
           </div>
         </div>
         <h3>{heading[0]}</h3>
@@ -152,23 +92,21 @@ function FeatureHeading({ heading, visual }: Pick<FeatureStep, "heading" | "visu
   return <h3>{heading[0]}</h3>;
 }
 
-export function HomeFeaturesSection() {
+export function HomeFeaturesSection({ locale = "en" }: { locale?: Locale }) {
+  const { homeFeaturesSection } = getMessages(locale).home;
   return (
     <Section asChild>
       <section aria-labelledby="features-title" className={featuresStyles.element1} id="features">
         <div className={featuresStyles.element2}>
           <h2 id="features-title">
-            Build your portfolio and CV.
+            {homeFeaturesSection.title1}
             <br />
-            <span>Keep your job search organized.</span>
+            <span>{homeFeaturesSection.title2}</span>
           </h2>
-          <p>
-            Set up your portfolio, choose how to share it, and keep job matches and application
-            drafts in your private studio.
-          </p>
+          <p>{homeFeaturesSection.description}</p>
         </div>
         <MasonryGrid columns={3}>
-          {steps.map((step) => (
+          {featureSteps(locale).map((step) => (
             <Card
               backdrop="accent"
               className={step.layout === "main" ? featuresStyles.element5 : featuresStyles.element9}
@@ -176,7 +114,9 @@ export function HomeFeaturesSection() {
               key={step.id}
               reveal={{
                 brief: step.brief,
-                heading: <FeatureHeading heading={step.heading} visual={step.visual} />,
+                heading: (
+                  <FeatureHeading heading={step.heading} locale={locale} visual={step.visual} />
+                ),
                 title: step.title,
               }}
             >

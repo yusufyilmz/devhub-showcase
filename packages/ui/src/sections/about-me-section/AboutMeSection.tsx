@@ -1,4 +1,4 @@
-import { copy, profile as fallback, getPortfolioCopy } from "@shared/config";
+import { profile as fallback, getPortfolioCopy } from "@shared/config";
 
 import { StudioButton } from "../../buttons/studio-button";
 import { PdfIcon, Typography } from "../../display";
@@ -7,7 +7,7 @@ import { SocialLinks } from "../social-links-section/SocialLinks";
 import { aboutMeSectionStyles } from "./styles";
 import type { AboutMeSectionOptions } from "./types";
 
-const { id } = copy.header.sections.aboutMe;
+const id = "about-me";
 
 function resumePreviewHref(href = "/cv.pdf") {
   if (!/^\/(?![/\\])/.test(href)) return href;

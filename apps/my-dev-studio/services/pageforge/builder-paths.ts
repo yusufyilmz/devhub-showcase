@@ -5,8 +5,7 @@ export const previewPath = (siteId: string, pageId: string) =>
   `${pagePath(siteId, pageId)}/preview`;
 
 export const releasePath = (siteId: string) => `${sitePath(siteId)}/release`;
-export const publicSitePath = (handle: string, path = "") =>
-  `/s/${handle}${path ? `/${path}` : ""}`;
+export const publicSitePath = (handle: string, path = "") => `/${handle}${path ? `/${path}` : ""}`;
 export const draftAssetPath = (siteId: string, id: string) =>
   `/api/studio/sites/${siteId}/assets/${id}`;
 export const publicAssetPath = (handle: string, id: string) =>

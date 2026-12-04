@@ -186,7 +186,7 @@ export function SiteSettingsView({
             Collections
           </StudioButton>
           {customDomains && (
-            <StudioButton href={`${sitePath(site.id)}/domain`} variant="outline">
+            <StudioButton href={`${sitePath(site.id)}/domains`} variant="outline">
               Custom domain
             </StudioButton>
           )}
