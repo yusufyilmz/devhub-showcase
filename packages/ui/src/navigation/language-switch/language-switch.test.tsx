@@ -25,28 +25,20 @@ describe("LanguageSwitch", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("saves the choice to the signed-in account preferences", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify({ accountId: "a1" })))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ saved: true })));
-    vi.stubGlobal("fetch", fetchMock);
+  it("hands the choice to the app-supplied save function without calling the network", async () => {
+    const saveLocale = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("fetch", vi.fn());
     render(
       <LanguageSwitch
         hrefs={{ en: "/", tr: "/tr" }}
         label="Switch language"
         locale="tr"
-        signedIn
+        saveLocale={saveLocale}
       />,
     );
     fireEvent.click(screen.getByRole("link", { name: "Switch language" }));
     expect(screen.getByRole("link", { name: "Switch language" }).getAttribute("href")).toBe("/");
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    const [, patch] = fetchMock.mock.calls[1] as [string, RequestInit];
-    expect(patch.method).toBe("PATCH");
-    expect(JSON.parse(String(patch.body))).toEqual({
-      accountId: "a1",
-      preferences: { locale: "en" },
-    });
+    expect(saveLocale).toHaveBeenCalledWith("en");
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

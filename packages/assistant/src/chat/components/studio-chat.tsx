@@ -2,27 +2,37 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 
-import { urls } from "@shared/config/urls";
 import type { ProfileSnapshot } from "@shared/lib/profile";
 import { editCvPath } from "@shared/lib/profiles";
-import { useStudioRequest } from "@shared/runtime/studio";
 import { Button } from "@shared/ui/button";
+import {
+  type AssistantActions,
+  AssistantActionsProvider,
+  type ProfileActionResult,
+  type ProfileSaveInput,
+} from "@shared/ui/providers";
 
 import { AiAssistantEditor } from "../../studio/components/index";
 
 export function StudioChat({
   initial,
   accountMenu,
+  assistantActions,
+  saveProfile,
 }: {
   initial: ProfileSnapshot;
   accountMenu?: ReactNode;
+  assistantActions: AssistantActions;
+  saveProfile: (
+    managedId: string | undefined,
+    input: ProfileSaveInput,
+  ) => Promise<ProfileActionResult>;
 }) {
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial.profile);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
-  const request = useStudioRequest();
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved.profile);
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -40,19 +50,14 @@ export function StudioChat({
     setError("");
     setStatus("");
     try {
-      const response = await request(urls.studio.profile(), {
-        body: JSON.stringify({
-          profile: draft,
-          revision: saved.revision,
-          ...(saved.username ? { username: saved.username } : {}),
-        }),
-        headers: { "Content-Type": "application/json" },
-        method: "PUT",
+      const response = await saveProfile(undefined, {
+        profile: draft,
+        revision: saved.revision,
+        ...(saved.username ? { username: saved.username } : {}),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not save your draft.");
-      setSaved(result);
-      setDraft(result.profile);
+      if (!response.ok) throw new Error(response.error || "Could not save your draft.");
+      setSaved(response.snapshot);
+      setDraft(response.snapshot.profile);
       setStatus("Saved privately. Publish from the editor to update your public website and CV.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not save.");
@@ -61,23 +66,25 @@ export function StudioChat({
     }
   }
   return (
-    <AiAssistantEditor
-      chat={{
-        accountMenu,
-        actions: (
-          <Button disabled={!dirty || saving} onClick={save} variant="outline">
-            {saving ? "Saving…" : "Save draft"}
-          </Button>
-        ),
-        editorHref: saved.username ? editCvPath(saved.username) : "/studio",
-        error,
-        status,
-      }}
-      managed={false}
-      onChange={setDraft}
-      profile={draft}
-      profileId={saved.id}
-      revision={saved.revision}
-    />
+    <AssistantActionsProvider actions={assistantActions}>
+      <AiAssistantEditor
+        chat={{
+          accountMenu,
+          actions: (
+            <Button disabled={!dirty || saving} onClick={save} variant="outline">
+              {saving ? "Saving…" : "Save draft"}
+            </Button>
+          ),
+          editorHref: saved.username ? editCvPath(saved.username) : "/studio",
+          error,
+          status,
+        }}
+        managed={false}
+        onChange={setDraft}
+        profile={draft}
+        profileId={saved.id}
+        revision={saved.revision}
+      />
+    </AssistantActionsProvider>
   );
 }

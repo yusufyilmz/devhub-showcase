@@ -37,6 +37,7 @@ export function JobsClient({
   importEnabled = true,
   initial,
   initialTab,
+  readAction,
   statuses,
 }: {
   changeAction: (command: string) => ReturnType<typeof submitJobCommand>;
@@ -44,6 +45,7 @@ export function JobsClient({
   importEnabled?: boolean;
   initial: Data;
   initialTab: React.ComponentProps<typeof JobsDashboard>["initialTab"];
+  readAction: () => Promise<Data | { error: string; fields?: unknown }>;
   statuses: readonly string[];
 }) {
   const [data, setData] = useState(initial);
@@ -86,6 +88,12 @@ export function JobsClient({
     return result;
   }
 
+  async function reload() {
+    const result = await readAction();
+    if ("error" in result) throw jobError(result);
+    return result;
+  }
+
   async function action(task: () => Promise<string>, refresh = true) {
     if (lock.current) return false;
     lock.current = true;
@@ -93,7 +101,7 @@ export function JobsClient({
     setFeedback("");
     try {
       const message = await task();
-      if (refresh) setData(await read(await fetch(endpoint, { cache: "no-store" })));
+      if (refresh) setData(await reload());
       setFeedback(message);
       return true;
     } catch (error) {

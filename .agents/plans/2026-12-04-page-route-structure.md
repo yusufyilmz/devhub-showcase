@@ -196,3 +196,14 @@ Not done:
 
 - Migration not applied to any database.
 - Studio routes, redirects (`/s`, `/p`, `/reviews`, `/{handle}/studio`), site-ID routes and app pages.
+
+## Correction: app pages are categories, not routes (V12 "Use an app")
+
+Source: `MyDevStudio-Mockups-V12.html`, screens `site-app-library`, `site-app-settings`, `site-calendar-draft`.
+
+- Six app **types** form a catalog: Calendar, Tasks, Fitness, Board, Assistant, Jobs.
+- Adding one to a site creates an app **page** in that site, with its own title, path, audience and release state. The path is chosen by the owner (the mockup suggests `calendar`, `boards`), so nothing is hard-coded in `app/`.
+- Studio: **Create page → Use an app** (library), and **App pages** lists the installed pages for the site with their URL, audience, source and release state. Configure opens the draft for that one page.
+- Routing: installed app pages resolve through the handle catch-all (`/{handle}/{pageSlug}`) and render by the page's type. There are no fixed `/{handle}/calendar` or `/{handle}/fitness` folders.
+- Removed: the placeholder folders `app/[username]/{calendar,tasks,fitness,boards,assistant,jobs,sample-fitness}`.
+- Studio routes for this: `/studio/sites/{siteId}/pages/new` (includes the app library), and `/studio/sites/{siteId}/apps` (installed app pages, placeholder).

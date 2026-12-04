@@ -14,7 +14,13 @@ import {
   profile,
 } from "@shared/config";
 import { profileSchema } from "@shared/lib/profiles";
-import type { CvLibrary, PortfolioActions, SectionLibrary } from "@shared/ui/providers";
+import type {
+  CvLibrary,
+  PortfolioActions,
+  ProfileActionResult,
+  ProfileSaveInput,
+  SectionLibrary,
+} from "@shared/ui/providers";
 import {
   CustomPortfolioSection,
   CustomSectionsEditor,
@@ -24,6 +30,22 @@ import {
 import { StudioProfileEditor as ProfileEditor } from "@/views/studio/StudioProfileEditor";
 
 import { RegisteredSections } from "../views/published/RegisteredSections";
+
+type SavedSnapshot = Extract<ProfileActionResult, { ok: true }>["snapshot"];
+
+/** Replaces only the profile save action so the editor's real save path records each draft. */
+function withProfileSave(
+  base: PortfolioActions,
+  save: (input: ProfileSaveInput) => SavedSnapshot,
+): PortfolioActions {
+  return {
+    ...base,
+    profile: {
+      ...base.profile,
+      save: async (_managedId, input) => ({ ok: true, snapshot: save(input) }),
+    },
+  };
+}
 
 const section: CustomSection = {
   id: "custom-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
@@ -51,6 +73,14 @@ const cvLibrary: CvLibrary = {
 };
 
 const portfolioActions: PortfolioActions = {
+  cvImport: {
+    extract: async () => ({ error: "Not used in this test.", ok: false, status: 503 }),
+    status: async () => ({ error: "Not used in this test.", ok: false, status: 503 }),
+  },
+  google: {
+    importProfile: async () => ({ error: "Not used in this test.", ok: false, status: 503 }),
+    setup: async () => ({ error: "Not used in this test.", ok: false, status: 503 }),
+  },
   history: {
     list: async () => ({
       currentRevision: 0,
@@ -60,9 +90,17 @@ const portfolioActions: PortfolioActions = {
     }),
     read: async () => ({ error: "Revision missing or expired.", ok: false }),
   },
+  profile: {
+    knowledge: async () => ({ error: "Not used in this test.", ok: false, status: 404 }),
+    save: async () => ({ error: "Not used in this test.", ok: false, status: 409 }),
+  },
   publication: {
     change: async () => ({ isPublic: false, ok: true, revision: 1 }),
     load: async () => ({ currentRevision: 0, ok: true, published: null, publishedCv: null }),
+  },
+  schedule: {
+    change: async () => ({ error: "Not used in this test.", ok: false, status: 503 }),
+    load: async () => ({ error: "Not used in this test.", ok: false, status: 503 }),
   },
 };
 
@@ -256,22 +294,20 @@ describe("CustomSections", () => {
       username: "example-owner",
     };
     let saved = initial;
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (_url, options) => {
-        saved = {
-          ...initial,
-          profile: profileSchema.parse(JSON.parse(options.body).profile),
-          revision: 2,
-        };
-        return { json: async () => saved, ok: true };
-      }),
-    );
+    const actions = withProfileSave(portfolioActions, (input) => {
+      saved = { ...initial, profile: profileSchema.parse(input.profile), revision: 2 };
+      return saved;
+    });
     const editor = render(
       <ProfileEditor
+        assistantActions={{
+          interviewPrep: vi.fn(),
+          propose: vi.fn(),
+          status: vi.fn(),
+        }}
         cvLibrary={cvLibrary}
         initial={initial}
-        portfolioActions={portfolioActions}
+        portfolioActions={actions}
         sectionLibrary={sectionLibrary}
       />,
     );
@@ -311,6 +347,11 @@ describe("CustomSections", () => {
     editor.unmount();
     render(
       <ProfileEditor
+        assistantActions={{
+          interviewPrep: vi.fn(),
+          propose: vi.fn(),
+          status: vi.fn(),
+        }}
         cvLibrary={cvLibrary}
         initial={saved}
         portfolioActions={portfolioActions}

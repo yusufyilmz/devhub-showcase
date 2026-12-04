@@ -7,8 +7,15 @@ import { validateProfile } from "@shared/lib/profiles";
 
 import { AiAssistantEditor } from "./ai-assistant-editor";
 
-const request = vi.hoisted(() => vi.fn());
-vi.mock("@shared/runtime/studio", () => ({ useStudioRequest: () => request }));
+const assistant = vi.hoisted(() => ({
+  interviewPrep: vi.fn(),
+  propose: vi.fn(),
+  status: vi.fn(),
+}));
+vi.mock("@shared/ui/providers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@shared/ui/providers")>()),
+  useAssistantActions: () => assistant,
+}));
 const draft = validateProfile(profile);
 const proposal = {
   changes: [
@@ -30,15 +37,10 @@ async function generate() {
 }
 describe("AI field review", () => {
   beforeEach(() => {
-    request.mockReset();
+    vi.clearAllMocks();
     sessionStorage.clear();
-    request.mockImplementation(async (_url, init) =>
-      Response.json(
-        init?.method === "POST"
-          ? { proposal, revision: 4 }
-          : { enabled: true, limit: 10, usage: 0 },
-      ),
-    );
+    assistant.status.mockResolvedValue({ enabled: true, limit: 10, ok: true, usage: 0 });
+    assistant.propose.mockResolvedValue({ ok: true, proposal, revision: 4 });
   });
   afterEach(cleanup);
   it("requires a decision and changes only accepted fields, with undo available", async () => {
@@ -91,13 +93,7 @@ describe("AI field review", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
   it("rejects a response for a different saved revision", async () => {
-    request.mockImplementation(async (_url, init) =>
-      Response.json(
-        init?.method === "POST"
-          ? { proposal, revision: 3 }
-          : { enabled: true, limit: 10, usage: 0 },
-      ),
-    );
+    assistant.propose.mockResolvedValueOnce({ ok: true, proposal, revision: 3 });
     const onChange = vi.fn();
     render(
       <AiAssistantEditor

@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { accountPreferenceSession, cleanThemePreferences } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
+
+import { readAccountPreferencesAction } from "./account-preferences-action";
+import type { AccountPreferencesData } from "./account-preferences-data";
 
 function themeValues(values: Record<string, unknown>) {
   const mode = values.mode;
@@ -34,8 +37,10 @@ function themePatch(next: Theme, previous: Theme) {
   return patch;
 }
 
-export function AccountPreferences() {
+/** `initial` is read on the server with the page, so saved values apply before the first paint. */
+export function AccountPreferences({ initial }: { initial?: AccountPreferencesData | null }) {
   const [saveError, setSaveError] = useState(false);
+  const seed = useRef(initial);
   useEffect(() => {
     const controller = new AbortController();
     let accountId: string | undefined;
@@ -80,25 +85,32 @@ export function AccountPreferences() {
     const hasChanges = () => writing || Object.keys(pending).length > 0;
     const canApply = () => !controller.signal.aborted && !hasChanges();
 
+    function applyAccount(data: AccountPreferencesData) {
+      accountId = data.accountId;
+      applying = true;
+      try {
+        accountPreferenceSession.load(data.preferences);
+        useThemeStore.setState(themeValues(data.preferences));
+      } finally {
+        applying = false;
+      }
+    }
+
     async function refresh() {
       if (refreshing || hasChanges()) return;
       refreshing = true;
       try {
-        const response = await fetch("/api/account-preferences", { signal: controller.signal });
-        if (!response.ok || !canApply()) return;
-        const data = await response.json();
-        if (!canApply()) return;
-        accountId = data.accountId;
-        applying = true;
-        accountPreferenceSession.load(data.preferences);
-        useThemeStore.setState(themeValues(data.preferences));
+        const data = await readAccountPreferencesAction();
+        if (!data || !canApply()) return;
+        applyAccount(data);
       } catch {
-        // Guest preferences stay available if the account endpoint cannot be reached.
+        // Guest preferences stay available if the account cannot be read.
       } finally {
-        applying = false;
         refreshing = false;
       }
     }
+
+    if (seed.current && canApply()) applyAccount(seed.current);
 
     const stopCompanion = accountPreferenceSession.onChange(queue);
     const stopTheme = useThemeStore.subscribe((next, previous) => {

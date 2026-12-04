@@ -5,6 +5,8 @@ import { requireConfirmedUser } from "@shared/auth";
 import { BillingSettings } from "@shared/billing/components";
 import { createServerClient } from "@shared/lib/supabase";
 
+import { readBillingProfileAction } from "./actions";
+
 export default async function BillingPage({
   searchParams,
 }: {
@@ -25,6 +27,7 @@ export default async function BillingPage({
           title="Subscription settings"
         />
       }
+      readProfile={readBillingProfileAction}
       returned={returned}
     />
   );

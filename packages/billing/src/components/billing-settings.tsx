@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { BillingProvider } from "../provider/billing-context";
+import { BillingProvider, type ProfileStatusRead } from "../provider/billing-context";
 import type { BillingRequest } from "../types";
 import { BillingControls } from "./billing-controls";
 import { ChatSettings } from "./chat-settings";
@@ -8,15 +8,17 @@ import { StudioPlanDetails } from "./plan-details";
 
 export function BillingSettings({
   heading,
+  readProfile,
   request,
   returned = false,
 }: {
   heading: ReactNode;
+  readProfile?: ProfileStatusRead;
   request?: BillingRequest;
   returned?: boolean;
 }) {
   return (
-    <BillingProvider request={request}>
+    <BillingProvider readProfile={readProfile} request={request}>
       <main
         className="mx-auto mt-10 mb-20 w-[min(960px,calc(100%_-_40px))] text-sm leading-[1.65] text-[var(--foreground)]"
         id="admin-content"

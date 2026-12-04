@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 
 import { LanguageSwitch } from "./language-switch";
 
@@ -7,6 +8,7 @@ const meta = {
     hrefs: { en: "/", tr: "/tr" },
     label: "Switch language",
     locale: "en",
+    saveLocale: fn(),
   },
   component: LanguageSwitch,
   title: "Navigation/LanguageSwitch",
@@ -17,4 +19,4 @@ type Story = StoryObj<typeof meta>;
 
 export const English: Story = { args: { locale: "en" } };
 export const Turkish: Story = { args: { locale: "tr" } };
-export const SignedIn: Story = { args: { locale: "en", signedIn: true } };
+export const SignedIn: Story = { args: { locale: "en", saveLocale: fn() } };

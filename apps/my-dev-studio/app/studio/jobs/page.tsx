@@ -10,7 +10,7 @@ import { chatgptImportEnabled } from "@/services/jobs/get-config";
 import { loadJobs } from "@/services/jobs/get-workspace";
 import { JobsClient } from "@/services/jobs/jobs-client";
 
-import { changeJobAction, importJobResearchAction } from "./actions";
+import { changeJobAction, importJobResearchAction, loadJobsAction } from "./actions";
 
 export const maxDuration = 60;
 export const metadata: Metadata = { title: "Job Hunter" };
@@ -36,6 +36,7 @@ export default async function JobsPage({
         importEnabled={chatgptImportEnabled()}
         initial={data}
         initialTab={initialTab}
+        readAction={loadJobsAction}
         statuses={applicationStatuses}
       />
     );

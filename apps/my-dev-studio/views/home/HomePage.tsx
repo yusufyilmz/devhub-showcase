@@ -18,6 +18,8 @@ import {
 } from "@shared/ui/home-section";
 import { SkipLink } from "@shared/ui/navigation";
 
+import { saveAccountLocaleAction } from "@/services/account/save-account-locale";
+
 export function HomePage({
   accountMenu,
   action,
@@ -39,7 +41,12 @@ export function HomePage({
   return (
     <div className="home-page">
       <SkipLink href="#home-content">{homePage.skipToContent}</SkipLink>
-      <HomeHeader accountMenu={accountMenu} action={action} locale={locale} />
+      <HomeHeader
+        accountMenu={accountMenu}
+        action={action}
+        locale={locale}
+        saveLocale={action.signedIn ? saveAccountLocaleAction : undefined}
+      />
       <main id="home-content">
         <HomeHeroSection action={action} exampleHref={exampleHref} locale={locale} />
         <HomeCapabilitiesSection locale={locale} />

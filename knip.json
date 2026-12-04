@@ -1,7 +1,13 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreBinaries": ["gitleaks", "supabase"],
-  "ignoreFiles": ["packages/trello/**", "packages/utils/**", "**/.storybook/**", "**/scripts/**"],
+  "ignoreFiles": [
+    "packages/trello/**",
+    "packages/utils/**",
+    "**/.storybook/**",
+    "**/scripts/**",
+    "tools/cli/claude/**"
+  ],
   "rules": {
     "binaries": "warn",
     "cycles": "error",

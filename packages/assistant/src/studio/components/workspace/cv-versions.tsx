@@ -4,8 +4,7 @@ import { useCallback } from "react";
 import type { PortfolioProfile } from "@shared/config";
 import { urls } from "@shared/config/urls";
 import type { CvVariant } from "@shared/lib/profiles";
-import { useStudioRequest } from "@shared/runtime/studio";
-import { useCvLibrary } from "@shared/ui/providers";
+import { useAssistantActions, useCvLibrary } from "@shared/ui/providers";
 
 import { CvVersionsEditor } from "../../../portfolio/components/index";
 
@@ -17,7 +16,7 @@ export function PrivateCvVersions({
   profile: PortfolioProfile;
   sourceRevision: number;
 }) {
-  const request = useStudioRequest();
+  const assistant = useAssistantActions();
   const library = useCvLibrary();
   const load = useCallback(async () => {
     const result = await library.load();
@@ -36,18 +35,16 @@ export function PrivateCvVersions({
   const requestInterviewPrep = useCallback<
     NonNullable<React.ComponentProps<typeof CvVersionsEditor>["requestInterviewPrep"]>
   >(
-    async (input, signal) => {
-      const response = await request(urls.studio.interviewPrep(), {
-        body: JSON.stringify({ ...input, requestId: crypto.randomUUID() }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-        signal,
+    async (input) => {
+      // Server actions cannot receive the browser's abort signal, so cancellation only drops the UI state.
+      const response = await assistant.interviewPrep({
+        ...input,
+        requestId: crypto.randomUUID(),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error ?? "Interview prep is unavailable.");
-      return data;
+      if (!response.ok) throw new Error(response.error || "Interview prep is unavailable.");
+      return response.prep;
     },
-    [request],
+    [assistant],
   );
   return (
     <CvVersionsEditor

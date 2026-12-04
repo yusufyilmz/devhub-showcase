@@ -6,7 +6,7 @@ import { LanguageSwitch } from "../../navigation/language-switch";
 import { ThemeToggle } from "../../theme";
 import type { HomeHeaderOptions } from "./types";
 
-export function HomeHeader({ action, accountMenu, locale = "en" }: HomeHeaderOptions) {
+export function HomeHeader({ action, accountMenu, locale = "en", saveLocale }: HomeHeaderOptions) {
   const { homeHeader } = getMessages(locale).home;
   const links = [
     { href: "#examples", label: homeHeader.navExamples },
@@ -32,7 +32,7 @@ export function HomeHeader({ action, accountMenu, locale = "en" }: HomeHeaderOpt
             hrefs={{ en: "/", tr: "/tr" }}
             label={homeHeader.switchLanguage}
             locale={locale}
-            signedIn={action.signedIn}
+            saveLocale={saveLocale}
           />
           {(!action.signedIn || !accountMenu) && (
             <div className="@max-[760px]:hidden">

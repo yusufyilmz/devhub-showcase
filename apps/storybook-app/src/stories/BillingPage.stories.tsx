@@ -20,9 +20,6 @@ const request: BillingRequest = async (input, init) => {
       mode: "test",
     });
   }
-  if (input.endsWith("/profile")) {
-    return Response.json({ id: "fixture", isPublic: false });
-  }
   return Response.json({
     access: "free",
     aiConfigured: true,
@@ -45,6 +42,7 @@ const meta = {
         title="Subscription settings"
       />
     ),
+    readProfile: async () => ({ ok: true, profile: { id: "fixture", isPublic: false } }),
     request,
   },
   component: BillingSettings,

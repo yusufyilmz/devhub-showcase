@@ -6,11 +6,13 @@ import { headers } from "next/headers";
 import { cache } from "react";
 
 import { StudioCompanion } from "@shared/assistant/studio-companion";
+import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
 import { LocaleProvider } from "@shared/i18n/react";
 import { PageShell } from "@shared/ui/page-shell";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
+import { readAccountPreferences } from "@/services/account/account-preferences-data";
 import { readWorkspaceSnapshot } from "@/services/admin/get-auth";
 import { getPublishedProfile } from "@/services/cv/get-published-profile";
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
@@ -24,6 +26,11 @@ import {
   platformMetadata,
 } from "@/services/site/get-site";
 import { hasPublicSite } from "@/views/pageforge/public-site";
+
+import {
+  assignBillingProfileAction,
+  readBillingSummaryAction,
+} from "./studio/billing/account-actions";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -66,6 +73,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const interfaceLocale =
     platform || path.endsWith("/edit") ? await getInterfaceLocale(path) : "en";
   const snapshot = platform || pageForge ? null : await getActiveProfile();
+  const initialPreferences = await readAccountPreferences().catch(() => null);
   const showPublicCompanion =
     path === "/login" || path.endsWith("/access") || path.startsWith("/portfolios/examples/");
   const { profile, documentLanguage, appearance, portfolioTheme, example } = getPagePresentation(
@@ -94,8 +102,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       structuredData={pageForge ? undefined : structuredData}
     >
       <LocaleProvider locale={interfaceLocale}>
-        {!pageForge && <AccountPreferences />}
-        {children}
+        {!pageForge && <AccountPreferences initial={initialPreferences} />}
+        <BillingProvider assign={assignBillingProfileAction} readSummary={readBillingSummaryAction}>
+          {children}
+        </BillingProvider>
         {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
       </LocaleProvider>
     </PageShell>

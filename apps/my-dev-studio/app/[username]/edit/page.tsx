@@ -8,13 +8,24 @@ import { loadPendingPortfolioReviews } from "@/services/review/get-service";
 import { StudioProfileEditor } from "@/views/studio/StudioProfileEditor";
 
 import {
+  assistantProposeAction,
+  assistantStatusAction,
   changePublicationAction,
+  changePublicationScheduleAction,
+  cvImportExtractAction,
+  cvImportStatusAction,
+  googleProfileSetupAction,
+  importGoogleProfileAction,
+  interviewPrepAction,
   listProfileHistoryAction,
   loadCvLibraryAction,
   loadPublicationAction,
+  loadPublicationScheduleAction,
   loadSectionLibraryAction,
+  profileKnowledgeAction,
   readProfileRevisionAction,
   saveCvLibraryAction,
+  saveProfileAction,
   saveSectionLibraryAction,
   submitPortfolioReviewAction,
 } from "./actions";
@@ -45,13 +56,22 @@ export default async function EditCvPage({
   const openReviews = canModerate && query?.tab === "reviews";
   return (
     <StudioProfileEditor
+      assistantActions={{
+        interviewPrep: interviewPrepAction,
+        propose: assistantProposeAction,
+        status: assistantStatusAction,
+      }}
       cvLibrary={{ load: loadCvLibraryAction, save: saveCvLibraryAction }}
       initial={snapshot}
       initiallyArranging={initiallyArranging}
       initialTab={openReviews ? "Reviews" : query?.tab === "sections" ? "Sections" : "Profile"}
       portfolioActions={{
+        cvImport: { extract: cvImportExtractAction, status: cvImportStatusAction },
+        google: { importProfile: importGoogleProfileAction, setup: googleProfileSetupAction },
         history: { list: listProfileHistoryAction, read: readProfileRevisionAction },
+        profile: { knowledge: profileKnowledgeAction, save: saveProfileAction },
         publication: { change: changePublicationAction, load: loadPublicationAction },
+        schedule: { change: changePublicationScheduleAction, load: loadPublicationScheduleAction },
       }}
       reviews={
         canModerate ? (

@@ -6,7 +6,12 @@ export type HomeCTASectionOptions = { action: PageAction; locale?: Locale };
 
 export type HomeFooterOptions = { action: PageAction; locale?: Locale };
 
-export type HomeHeaderOptions = { action: PageAction; accountMenu?: ReactNode; locale?: Locale };
+export type HomeHeaderOptions = {
+  action: PageAction;
+  accountMenu?: ReactNode;
+  locale?: Locale;
+  saveLocale?: (locale: Locale) => Promise<unknown> | undefined;
+};
 
 export type HomeHeroSectionOptions = {
   action: PageAction;

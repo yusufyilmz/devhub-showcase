@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 
-import { urls } from "@shared/config/urls";
 import { StudioButton } from "@shared/ui/studio-button";
 
-import { useAccountStatus, useBillingRequest } from "../provider/billing-context";
+import { useAccountStatus, useAssignBilling } from "../provider/billing-context";
 import { AccountOverview, type AccountStatus } from "./account-overview";
 
 export function ChatSettings() {
@@ -38,7 +37,7 @@ export function ChatSettings() {
 }
 
 function AssignmentControls({ data, refresh }: { data: AccountStatus; refresh: () => void }) {
-  const request = useBillingRequest();
+  const assign = useAssignBilling();
   const [busy, setBusy] = useState(false);
   const [error, showError] = useState("");
   const { billing, profile } = data;
@@ -48,11 +47,7 @@ function AssignmentControls({ data, refresh }: { data: AccountStatus; refresh: (
     setBusy(true);
     showError("");
     try {
-      const result = await request(urls.billing.root(), {
-        body: JSON.stringify({ chatEnabled, profileId }),
-        headers: { "Content-Type": "application/json" },
-        method: "PUT",
-      });
+      const result = await assign({ chatEnabled, profileId });
       if (!result.ok) throw new Error("Unavailable");
       refresh();
     } catch {

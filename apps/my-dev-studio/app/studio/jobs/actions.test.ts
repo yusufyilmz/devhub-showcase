@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   allow: vi.fn(async () => true),
   importer: vi.fn(async () => ({ duplicates: 0, imported: 1, summary: "Found a role." })),
+  loadJobs: vi.fn(async () => ({ jobs: [] })),
   workspace: vi.fn(async () => ({ user: { id: "signed-in" } })),
 }));
 
@@ -11,11 +12,15 @@ vi.mock("@/services/admin/get-auth", () => ({
 }));
 
 vi.mock("@/services/jobs/import-chatgpt", () => ({ importChatgptResearch: mocks.importer }));
+vi.mock("@/services/jobs/get-workspace", () => ({
+  JobsError: class extends Error {},
+  loadJobs: mocks.loadJobs,
+}));
 vi.mock("@shared/lib/cache", () => ({ allowJobResearchImport: mocks.allow }));
 
 import { ProfileAccessError } from "@shared/lib/profile";
 
-import { importJobResearchAction } from "./actions";
+import { importJobResearchAction, loadJobsAction } from "./actions";
 
 const example = JSON.stringify({
   jobs: [{ company: "Example", originalUrl: "https://example.com/jobs/1", title: "Engineer" }],
@@ -102,5 +107,22 @@ describe("ChatGPT job research action", () => {
       JSON.parse(example),
       false,
     );
+  });
+});
+
+describe("Job Hunter load action", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("loads only the confirmed workspace's jobs", async () => {
+    expect(await loadJobsAction()).toEqual({ jobs: [] });
+    expect(mocks.loadJobs).toHaveBeenCalledWith({ user: { id: "signed-in" } });
+  });
+
+  it("returns a failure result without loading when the user is not signed in", async () => {
+    mocks.workspace.mockRejectedValueOnce(new ProfileAccessError());
+    const response = await loadJobsAction();
+    expect(response).toHaveProperty("error");
+    expect(response).toHaveProperty("status", 403);
+    expect(mocks.loadJobs).not.toHaveBeenCalled();
   });
 });
