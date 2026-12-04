@@ -49,14 +49,11 @@
 
 | Command / check | Result | Evidence or reason not run |
 | --- | --- | --- |
-| `pnpm check` | Not run | |
-| `pnpm test` or relevant focused unit tests | Not run | |
-| `pnpm --filter my-dev-studio build` when dev studio app behavior changes | Not run | |
-| `pnpm --filter my-dev-studio build` when app behavior changes | Not run | |
-
-                       |
-
-| `pnpm exec playwright test <affected specs>` when browser behavior changes | Not run | |
+| `pnpm check` | Not run | TODO: Provide reason |
+| `pnpm test` or relevant focused unit tests | Not run | TODO: Provide reason |
+| `pnpm check:docs` for documentation changes | Not run | TODO: Provide reason |
+| `pnpm --filter my-dev-studio build` when app behavior changes | Not run | TODO: Provide reason |
+| `pnpm exec playwright test <affected specs>` when browser behavior changes | Not run | TODO: Provide reason |
 
 Browser CI runs only on pushes to `main` and is non-blocking. Distinguish local test results, PR CI and deployed verification; do not claim one from another.
 

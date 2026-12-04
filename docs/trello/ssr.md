@@ -77,14 +77,14 @@ async function fetchBoardData(boardId: string) {
     trelloService.getBoard(boardId),
     trelloService.getListsOnBoard(boardId),
     trelloService.getCardsOnBoard(boardId),
-    trelloService.boards.getBoardMembers(boardId)
+    trelloService.boards.getBoardMembers(boardId),
   ]);
 
   return {
     board: boardResult.data,
     cards: cardsResult.data || [],
     lists: listsResult.data || [],
-    members: membersResult.data || []
+    members: membersResult.data || [],
   };
 }
 ```
@@ -133,7 +133,7 @@ export async function generateMetadata({ params }: TrelloBoardPageProps) {
 
   return {
     description: boardResult.data.desc || `Trello board: ${boardResult.data.name}`,
-    title: `${boardResult.data.name} | Trello Board`
+    title: `${boardResult.data.name} | Trello Board`,
   };
 }
 ```

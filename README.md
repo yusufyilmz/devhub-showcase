@@ -47,14 +47,14 @@ Fitness uses its own ignored env file. Copy [apps/my-fitness-app/.env.example](a
 
 For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `supabase start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual/local-development.md).
 
-| Configuration                                                      | Purpose                                                        |
-| ------------------------------------------------------------------ | -------------------------------------------------------------- |
+| Configuration | Purpose |
+| --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Authentication and profile storage; anon key remains supported |
-| `NEXT_PUBLIC_SITE_URL`                                             | Canonical origin for links and metadata                        |
-| `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL`, `OPENAI_MODEL`              | Portfolio chat and portfolio model configuration               |
-| `REDIS_URL`, `REDIS_TOKEN`                                         | Required rate-limit storage for AI features                    |
-| `OPENAI_CV_MODEL`, `CV_IMPORT_DAILY_LIMIT`                         | Optional CV extraction model and global import cap             |
-| `APPLICATION_NAME`, `LOG_LEVEL`                                    | Existing Pino logging                                          |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for links and metadata |
+| `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL`, `OPENAI_MODEL` | Portfolio chat and portfolio model configuration |
+| `REDIS_URL`, `REDIS_TOKEN` | Required rate-limit storage for AI features |
+| `OPENAI_CV_MODEL`, `CV_IMPORT_DAILY_LIMIT` | Optional CV extraction model and global import cap |
+| `APPLICATION_NAME`, `LOG_LEVEL` | Existing Pino logging |
 
 Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Redis, deployment or service-role credentials through `NEXT_PUBLIC_` variables.
 
@@ -64,23 +64,23 @@ Shared workspace tooling lives in [`tools/cli`](tools/cli/README.md) (`@shared/c
 
 Run these from the repository root.
 
-| Command                                    | Purpose                                                   |
-| ------------------------------------------ | --------------------------------------------------------- |
-| `pnpm dev`                                 | Start workspace development through Turborepo             |
-| `pnpm --filter my-dev-studio dev`          | MyDevStudio on port 3001                                  |
-| `pnpm --filter my-fitness-app dev`         | My Fitness Studio on port 3002                            |
-| `pnpm check`                               | Link, catalog, export, lint, docs, skill, and type checks |
-| `pnpm check:format` / `pnpm format`        | Check / write formatting                                  |
-| `pnpm lint` / `pnpm lint:fix`              | Check / fix lint issues                                   |
-| `pnpm test` / `pnpm test:watch`            | Unit tests / watch mode                                   |
-| `pnpm test:fitness`                        | Fitness app unit tests                                    |
-| `pnpm test:coverage`                       | V8 coverage for the configured source subset              |
-| `pnpm build`                               | Full workspace production build                           |
-| `pnpm build:studio` / `pnpm build:fitness` | Production build for one app                              |
-| `pnpm test:e2e` / `pnpm test:e2e:fitness`  | Studio / Fitness Playwright suites                        |
-| `pnpm test:e2e:report`                     | Open the Studio browser test report                       |
-| `pnpm storybook`                           | Storybook for shared UI on port 6006                      |
-| `pnpm cv:generate`                         | Generate a local PDF from a public profile                |
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start workspace development through Turborepo |
+| `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
+| `pnpm --filter my-fitness-app dev` | My Fitness Studio on port 3002 |
+| `pnpm check` | Link, catalog, export, lint, docs, skill, and type checks |
+| `pnpm check:format` / `pnpm format` | Check / write formatting |
+| `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
+| `pnpm test` / `pnpm test:watch` | Unit tests / watch mode |
+| `pnpm test:fitness` | Fitness app unit tests |
+| `pnpm test:coverage` | V8 coverage for the configured source subset |
+| `pnpm build` | Full workspace production build |
+| `pnpm build:studio` / `pnpm build:fitness` | Production build for one app |
+| `pnpm test:e2e` / `pnpm test:e2e:fitness` | Studio / Fitness Playwright suites |
+| `pnpm test:e2e:report` | Open the Studio browser test report |
+| `pnpm storybook` | Storybook for shared UI on port 6006 |
+| `pnpm cv:generate` | Generate a local PDF from a public profile |
 
 See [testing](docs/testing.md) for browser prerequisites and coverage limitations. Package-specific aliases may differ from root commands; root `format:check`, `lint:check` and `assist:check` are not the documented entry points.
 
@@ -88,18 +88,18 @@ See [testing](docs/testing.md) for browser prerequisites and coverage limitation
 
 Next.js App Router and React run in a pnpm/Turborepo workspace. TypeScript, Biome and Tailwind CSS support both apps. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml); internal dependencies use `workspace:*`.
 
-| Location              | Responsibility                                                            |
-| --------------------- | ------------------------------------------------------------------------- |
-| `apps/my-dev-studio`  | Portfolio routes, server adapters, metadata, and composition              |
-| `apps/my-fitness-app` | Fitness routes, task workspace, demo, and notification delivery           |
-| `apps/storybook-app`  | Storybook for shared UI                                                   |
-| `packages/config`     | Profile types, themes, section metadata, and page copy                    |
-| `packages/lib`        | Shared database access, repositories, validation, and Fitness persistence |
-| `packages/auth`       | Shared sign-in used by both apps                                          |
-| `packages/ui`         | Controls, layout, theme tokens, and global CSS                            |
-| `packages/assistant`  | Studio, portfolio, and fitness assistant compositions, plus CV PDFs       |
-| `packages/utils`      | Logging and generic utilities                                             |
-| `supabase/migrations` | Reviewed schema and access-policy history                                 |
+| Location | Responsibility |
+| --- | --- |
+| `apps/my-dev-studio` | Portfolio routes, server adapters, metadata, and composition |
+| `apps/my-fitness-app` | Fitness routes, task workspace, demo, and notification delivery |
+| `apps/storybook-app` | Storybook for shared UI |
+| `packages/config` | Profile types, themes, section metadata, and page copy |
+| `packages/lib` | Shared database access, repositories, validation, and Fitness persistence |
+| `packages/auth` | Shared sign-in used by both apps |
+| `packages/ui` | Controls, layout, theme tokens, and global CSS |
+| `packages/assistant` | Studio, portfolio, and fitness assistant compositions, plus CV PDFs |
+| `packages/utils` | Logging and generic utilities |
+| `supabase/migrations` | Reviewed schema and access-policy history |
 
 Supabase is the persistence integration for both apps. Prisma is not used. Install, check and build commands do not apply migrations. The published main profile, when configured, supplies the original portfolio content and chat context; bundled content supplies the supported fallback. Named private or missing profiles must never fall back to another person's data. A Fitness account is the same signed-in user, with its own plans and tasks.
 
@@ -109,34 +109,34 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 
 ### Hubs
 
-| Guide                                  | Read it for                                                       |
-| -------------------------------------- | ----------------------------------------------------------------- |
-| [Features](docs/features.md)           | Current capabilities, user flows and limitations                  |
-| [Architecture](docs/architecture.md)   | Package boundaries, data flow and trust boundaries                |
-| [Contributing](CONTRIBUTING.md)        | Setup, development workflow and PR expectations                   |
-| [Testing](docs/testing.md)             | Verification commands, coverage and debugging                     |
+| Guide | Read it for |
+| --- | --- |
+| [Features](docs/features.md) | Current capabilities, user flows and limitations |
+| [Architecture](docs/architecture.md) | Package boundaries, data flow and trust boundaries |
+| [Contributing](CONTRIBUTING.md) | Setup, development workflow and PR expectations |
+| [Testing](docs/testing.md) | Verification commands, coverage and debugging |
 | [Observability](docs/observability.md) | Free logging baseline, Sentry adoption plan and incident response |
-| [Conventions](docs/conventions.md)     | TypeScript, React, validation and dependency rules                |
-| [Agent instructions](AGENTS.md)        | Working safely with coding agents                                 |
+| [Conventions](docs/conventions.md) | TypeScript, React, validation and dependency rules |
+| [Agent instructions](AGENTS.md) | Working safely with coding agents |
 
 ### Features
 
-| Guide                                                                                                                                                                                                                           | Read it for                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [Personal workspaces](docs/dev-studio/multiuser-cvs.md), [Google login](docs/dev-studio/google-login.md)                                                                                                                        | Authentication and profile setup                                       |
-| [AI foundation](docs/dev-studio/portfolio-ai-foundation.md)                                                                                                                                                                     | Public/owner knowledge, saved AI profile inspector and chat boundaries |
-| [Managed portfolios](docs/dev-studio/managed-portfolios.md), [CV import](docs/dev-studio/cv-import.md)                                                                                                                          | Administration, transfer and extraction                                |
-| [Section system](docs/dev-studio/section-system.md), [section templates](docs/dev-studio/section-templates.md)                                                                                                                  | Section editing and composition                                        |
-| [Premium access](docs/dev-studio/premium-access.md), [premium chat](docs/dev-studio/premium-portfolio-chat.md), [Stripe billing](docs/dev-studio/stripe-billing.md)                                                             | Entitlements, chat and test billing                                    |
-| [Fitness login](docs/testing/manual/fitness-login.md), [workspaces](docs/testing/manual/fitness-workspaces.md), [task plans](docs/testing/manual/fitness-task-plans.md), [assistant](docs/testing/manual/fitness-assistants.md) | Plans, demo, reminders, and reviewed drafts                            |
+| Guide | Read it for |
+| --- | --- |
+| [Personal workspaces](docs/dev-studio/multiuser-cvs.md), [Google login](docs/dev-studio/google-login.md) | Authentication and profile setup |
+| [AI foundation](docs/dev-studio/portfolio-ai-foundation.md) | Public/owner knowledge, saved AI profile inspector and chat boundaries |
+| [Managed portfolios](docs/dev-studio/managed-portfolios.md), [CV import](docs/dev-studio/cv-import.md) | Administration, transfer and extraction |
+| [Section system](docs/dev-studio/section-system.md), [section templates](docs/dev-studio/section-templates.md) | Section editing and composition |
+| [Premium access](docs/dev-studio/premium-access.md), [premium chat](docs/dev-studio/premium-portfolio-chat.md), [Stripe billing](docs/dev-studio/stripe-billing.md) | Entitlements, chat and test billing |
+| [Fitness login](docs/testing/manual/fitness-login.md), [workspaces](docs/testing/manual/fitness-workspaces.md), [task plans](docs/testing/manual/fitness-task-plans.md), [assistant](docs/testing/manual/fitness-assistants.md) | Plans, demo, reminders, and reviewed drafts |
 
 ### Reference
 
-| Guide                                                                                                                    | Read it for                                |
-| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| [Shared packages](docs/reference/shared-packages.md), [section migration](docs/reference/pageforge-section-migration.md) | Reuse boundaries and compatibility         |
-| [Tailwind](docs/reference/tailwind.md)                                                                                   | Shared CSS pipeline and theme tokens       |
-| [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md)                                               | Historical security findings to revalidate |
+| Guide | Read it for |
+| --- | --- |
+| [Shared packages](docs/reference/shared-packages.md), [section migration](docs/reference/pageforge-section-migration.md) | Reuse boundaries and compatibility |
+| [Tailwind](docs/reference/tailwind.md) | Shared CSS pipeline and theme tokens |
+| [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) | Historical security findings to revalidate |
 
 ## CV generation
 

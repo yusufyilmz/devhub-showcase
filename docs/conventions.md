@@ -33,13 +33,13 @@ flowchart TD
 
 Keep these files, and the route-group or dynamic folders that hold them:
 
-| File                                                                                     | Role                          |
-| ---------------------------------------------------------------------------------------- | ----------------------------- |
-| `page.tsx`                                                                               | Server entry for one URL      |
-| `route.ts`, `route.tsx`                                                                  | HTTP handler                  |
-| `actions.ts`                                                                             | Server actions for that route |
-| `layout.tsx`, `template.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `default.tsx` | Page variants                 |
-| `sitemap.ts`, `robots.ts`, icons, Open Graph images                                      | Route metadata                |
+| File | Role |
+| --- | --- |
+| `page.tsx` | Server entry for one URL |
+| `route.ts`, `route.tsx` | HTTP handler |
+| `actions.ts` | Server actions for that route |
+| `layout.tsx`, `template.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `default.tsx` | Page variants |
+| `sitemap.ts`, `robots.ts`, icons, Open Graph images | Route metadata |
 
 A route file stays thin. It reads params, calls `services/`, and renders a view from `views/` or a shared package. Request parsing and status codes can stay in `route.ts`. Screen markup, domain workflows, cookie wiring, and reusable helpers stay out of `app/`.
 
@@ -132,31 +132,31 @@ Generic functions with no portfolio, publication, or billing rules live in `pack
 
 ### Other shared homes
 
-| Need                                               | Location                                           |
-| -------------------------------------------------- | -------------------------------------------------- |
-| Page copy, profile types, themes, section metadata | `packages/config` (`@shared/config`)               |
-| Sign-in and session helpers                        | `packages/auth` (`@shared/auth`)                   |
-| Browser hooks and client stores                    | `packages/runtime` (`@shared/runtime`)             |
-| Assistant, chat, companion, and CV rendering       | `packages/assistant` (`@shared/assistant`)         |
-| Web push delivery                                  | `packages/notifications` (`@shared/notifications`) |
-| Trello board UI                                    | `packages/trello` (`@shared/trello`)               |
-| Storybook for `@shared/ui`                         | `apps/storybook-app`                               |
+| Need | Location |
+| --- | --- |
+| Page copy, profile types, themes, section metadata | `packages/config` (`@shared/config`) |
+| Sign-in and session helpers | `packages/auth` (`@shared/auth`) |
+| Browser hooks and client stores | `packages/runtime` (`@shared/runtime`) |
+| Assistant, chat, companion, and CV rendering | `packages/assistant` (`@shared/assistant`) |
+| Web push delivery | `packages/notifications` (`@shared/notifications`) |
+| Trello board UI | `packages/trello` (`@shared/trello`) |
+| Storybook for `@shared/ui` | `apps/storybook-app` |
 
 Shared packages do not import `apps/my-dev-studio` or that app's env module. The app imports the package and passes verified identity, cookies, and configuration in.
 
 ### Examples
 
-| You are adding                                         | Put it in                                                        |
-| ------------------------------------------------------ | ---------------------------------------------------------------- |
-| The `/studio/jobs` URL                                 | `app/studio/jobs/page.tsx`                                       |
-| The jobs HTTP handler                                  | `app/api/jobs/route.ts`                                          |
-| Server actions for that route                          | `app/studio/jobs/actions.ts`, or the route folder's `actions.ts` |
-| Jobs screen markup used only by MyDevStudio            | `views/jobs/`                                                    |
-| A button, section, or layout used in more than one app | `packages/ui`                                                    |
-| Loading the signed-in owner's jobs for this app        | `services/jobs/`                                                 |
-| Normalizing a job listing for every caller             | `packages/lib`                                                   |
-| A date or URL helper with no domain rules              | `packages/utils`                                                 |
-| FAQ or portfolio copy                                  | `packages/config`                                                |
+| You are adding | Put it in |
+| --- | --- |
+| The `/studio/jobs` URL | `app/studio/jobs/page.tsx` |
+| The jobs HTTP handler | `app/api/jobs/route.ts` |
+| Server actions for that route | `app/studio/jobs/actions.ts`, or the route folder's `actions.ts` |
+| Jobs screen markup used only by MyDevStudio | `views/jobs/` |
+| A button, section, or layout used in more than one app | `packages/ui` |
+| Loading the signed-in owner's jobs for this app | `services/jobs/` |
+| Normalizing a job listing for every caller | `packages/lib` |
+| A date or URL helper with no domain rules | `packages/utils` |
+| FAQ or portfolio copy | `packages/config` |
 
 ## Tooling and dependencies
 

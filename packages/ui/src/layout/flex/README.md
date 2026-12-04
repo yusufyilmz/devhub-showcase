@@ -38,28 +38,28 @@ import { Flex } from '@shared/ui/flex'
 
 ### Layout Props
 
-| Prop        | Type                                                                | Default    | Description     |
-| ----------- | ------------------------------------------------------------------- | ---------- | --------------- |
-| `direction` | `'row' \| 'row-reverse' \| 'column' \| 'column-reverse'`            | `'row'`    | Flex direction  |
-| `align`     | `'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'`           | `'start'`  | Align items     |
-| `justify`   | `'start' \| 'center' \| 'end' \| 'between' \| 'around' \| 'evenly'` | `'start'`  | Justify content |
-| `wrap`      | `'nowrap' \| 'wrap' \| 'wrap-reverse'`                              | `'nowrap'` | Flex wrap       |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `'row' \| 'row-reverse' \| 'column' \| 'column-reverse'` | `'row'` | Flex direction |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'` | `'start'` | Align items |
+| `justify` | `'start' \| 'center' \| 'end' \| 'between' \| 'around' \| 'evenly'` | `'start'` | Justify content |
+| `wrap` | `'nowrap' \| 'wrap' \| 'wrap-reverse'` | `'nowrap'` | Flex wrap |
 
 ### Spacing Props
 
-| Prop      | Type                                                               | Default  | Description       |
-| --------- | ------------------------------------------------------------------ | -------- | ----------------- |
-| `gap`     | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'md'`   | Gap between items |
-| `padding` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'none'` | Internal padding  |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'md'` | Gap between items |
+| `padding` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'none'` | Internal padding |
 
 ### Styling Props
 
-| Prop         | Type                                                                                                                       | Default  | Description      |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------- |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
 | `background` | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'card' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'none'` | Background color |
-| `border`     | `'none' \| 'subtle' \| 'primary' \| 'accent' \| 'destructive'`                                                             | `'none'` | Border style     |
-| `radius`     | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`                                                                         | `'md'`   | Border radius    |
-| `shadow`     | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                           | `'none'` | Box shadow       |
+| `border` | `'none' \| 'subtle' \| 'primary' \| 'accent' \| 'destructive'` | `'none'` | Border style |
+| `radius` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Border radius |
+| `shadow` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'none'` | Box shadow |
 
 ### Size Props
 

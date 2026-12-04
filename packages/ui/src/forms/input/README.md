@@ -38,14 +38,14 @@ import { Input } from '@shared/ui/components/v2'
 
 ### Input Props
 
-| Prop                 | Type                                                                          | Default     | Description          |
-| -------------------- | ----------------------------------------------------------------------------- | ----------- | -------------------- |
-| `variant`            | `'default' \| 'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'default'` | Input variant        |
-| `size`               | `'sm' \| 'default' \| 'lg'`                                                   | `'default'` | Input size           |
-| `state`              | `'default' \| 'error' \| 'success' \| 'warning'`                              | `'default'` | Input state          |
-| `leftIcon`           | `ReactNode`                                                                   | -           | Left icon            |
-| `rightIcon`          | `ReactNode`                                                                   | -           | Right icon           |
-| `containerClassName` | `string`                                                                      | -           | Container class name |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'default'` | Input variant |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Input size |
+| `state` | `'default' \| 'error' \| 'success' \| 'warning'` | `'default'` | Input state |
+| `leftIcon` | `ReactNode` | - | Left icon |
+| `rightIcon` | `ReactNode` | - | Right icon |
+| `containerClassName` | `string` | - | Container class name |
 
 ## Variants
 

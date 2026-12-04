@@ -28,10 +28,10 @@ Both apps disable Vercel-native **main** Git deployments in their `vercel.json` 
 
 ## Existing deployment targets and configuration
 
-| Application | Existing Vercel project | Root directory        | Public URL                                         |
-| ----------- | ----------------------- | --------------------- | -------------------------------------------------- |
-| Studio      | `devhub-showcase`       | `apps/my-dev-studio`  | [MyDevStudio](https://mydevstudio.vercel.app/)     |
-| Fitness OS  | `yusuf-fitness-os`      | `apps/my-fitness-app` | [Fitness OS](https://yusuf-fitness-os.vercel.app/) |
+| Application | Existing Vercel project | Root directory | Public URL |
+| --- | --- | --- | --- |
+| Studio | `devhub-showcase` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
+| Fitness OS | `yusuf-fitness-os` | `apps/my-fitness-app` | [Fitness OS](https://yusuf-fitness-os.vercel.app/) |
 
 The Fitness target is the same existing project used by the old private [yusuf-fitness-os repository](https://github.com/yusufyilmz/yusuf-fitness-os). Its project ID is `prj_cp0GZ3vAFURSFrA9uAa2v8793rfk`; the team is `team_CsUDyUnkEW9uWeCesk64Lq5D`. These identifiers are not credentials.
 

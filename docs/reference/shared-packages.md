@@ -32,7 +32,7 @@ export const auth = createAuthHandlers({
   callbackPath: "/auth/callback",
   createClient: () => createClient(), // Provide the fitness Database generic when available.
   loginPath: "/login",
-  successPath: "/dashboard"
+  successPath: "/dashboard",
 });
 ```
 

@@ -1,6 +1,6 @@
 # Working on MyDevStudio
 
-`devhub-showcase` is a pnpm/Turborepo monorepo for MyDevStudio (portfolio and CV), Fitness OS, Storybook, and shared packages. These instructions apply repository-wide; app-specific `AGENTS.md` files add scoped rules. The root `CLAUDE.md` imports this file with `@AGENTS.md`, so keep one shared source of instructions. Read files before editing and preserve unrelated work.
+`devhub-showcase` is a pnpm/Turborepo monorepo for MyDevStudio (portfolio and CV), Fitness OS, Storybook, and shared packages. These instructions apply repository-wide; app-specific `AGENTS.md` files add scoped rules. The root `CLAUDE.md` directs Claude to this file for applicable repository rules, so keep one shared source of instructions. Read files before editing and preserve unrelated work.
 
 ## Confirm the checkout
 

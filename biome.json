@@ -186,6 +186,11 @@
         "useJsxKeyInIterable": "error"
       },
       "nursery": {
+        "noDuplicateMapKeys": "error",
+        "noYamlBooleanKeys": "error",
+        "noYamlEmptyMapKeys": "error",
+        "noYamlEmptyMapValues": "off",
+        "noYamlEmptySequenceEntries": "error",
         "useConsistentHeadingLevel": "error",
         "useConsistentUnicodeBom": "error",
         "useExplicitType": "off",
@@ -287,11 +292,20 @@
   },
   "markdown": {
     "analyzeEmbeds": false,
+    "formatter": {
+      "enabled": true,
+      "formatEmbeds": true,
+      "indentWidth": 2,
+      "lineEnding": "lf",
+      "lineWidth": 100,
+      "proseWrap": "never"
+    },
     "linter": {
       "enabled": true
     },
     "parser": {
-      "frontmatter": true
+      "frontmatter": true,
+      "gfm": true
     }
   },
   "overrides": [
@@ -437,5 +451,17 @@
     "clientKind": "git",
     "enabled": true,
     "useIgnoreFile": true
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true,
+      "indentWidth": 2,
+      "lineEnding": "lf",
+      "lineWidth": 100,
+      "quoteStyle": "double"
+    },
+    "linter": {
+      "enabled": true
+    }
   }
 }

@@ -8,22 +8,22 @@
 
 No public package export map or main entry is declared.
 
-| Script | Command |
-| --- | --- |
-| `build` | `tsc -b && vite build` |
-| `build-storybook` | `storybook build` |
-| `dev` | `vite` |
-| `format` | `biome format --write .` |
-| `format:check` | `biome format .` |
-| `lint` | `biome lint .` |
-| `lint:check` | `biome lint .` |
-| `lint:fix` | `biome lint --write .` |
-| `preview` | `vite preview` |
-| `start` | `storybook dev -p 6006` |
-| `storybook` | `storybook dev -p 6006` |
-| `storybook:clean` | `node -e "const fs=require('node:fs'); for (const path of ['node_modules/.cache','node_modules/.vite']) fs.rmSync(path,{recursive:true,force:true})"` |
-| `storybook:kill` | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:6006 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
-| `typecheck` | `tsc -b` |
+| Script            | Command                                                                                                                                                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `build`           | `tsc -b && vite build`                                                                                                                                                                                                                                                 |
+| `build-storybook` | `storybook build`                                                                                                                                                                                                                                                      |
+| `dev`             | `vite`                                                                                                                                                                                                                                                                 |
+| `format`          | `biome format --write .`                                                                                                                                                                                                                                               |
+| `format:check`    | `biome format .`                                                                                                                                                                                                                                                       |
+| `lint`            | `biome lint .`                                                                                                                                                                                                                                                         |
+| `lint:check`      | `biome lint .`                                                                                                                                                                                                                                                         |
+| `lint:fix`        | `biome lint --write .`                                                                                                                                                                                                                                                 |
+| `preview`         | `vite preview`                                                                                                                                                                                                                                                         |
+| `start`           | `storybook dev -p 6006`                                                                                                                                                                                                                                                |
+| `storybook`       | `storybook dev -p 6006`                                                                                                                                                                                                                                                |
+| `storybook:clean` | `node -e "const fs=require('node:fs'); for (const path of ['node_modules/.cache','node_modules/.vite']) fs.rmSync(path,{recursive:true,force:true})"`                                                                                                                  |
+| `storybook:kill`  | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:6006 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
+| `typecheck`       | `tsc -b`                                                                                                                                                                                                                                                               |
 
 | Dependency                   | Declared version | Kind            |
 | ---------------------------- | ---------------- | --------------- |

@@ -12,7 +12,7 @@ import { NotificationClient, capturePwaInstall } from "@shared/notifications/cli
 const notifications = new NotificationClient({
   workerUrl: "/notifications-sw.js",
   scope: "/",
-  applicationServerKey: publicVapidKey
+  applicationServerKey: publicVapidKey,
 });
 await notifications.register();
 const install = capturePwaInstall(showInstallButton);
@@ -40,7 +40,7 @@ import { connectNotificationSocket } from "@shared/notifications/websocket";
 const disconnect = connectNotificationSocket({
   url: getFreshAuthenticatedSocketUrl,
   onMessage: displayInApp,
-  onState: showConnectionState
+  onState: showConnectionState,
 });
 // Close on logout/unmount; authorization and token rotation stay with your app.
 disconnect();

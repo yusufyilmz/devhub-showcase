@@ -25,13 +25,13 @@ pnpm test:e2e
 
 CI installs Chromium with `--with-deps` on Linux. For an app-only production build, use `NODE_ENV=production pnpm --filter my-dev-studio build`; the CI build job checks the full workspace independently from tests.
 
-| Check                | What it establishes                                                               |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `pnpm check`         | Biome checks, complexity limits and root/workspace types                          |
-| `pnpm test`          | Studio Vitest project, then the `my-fitness-app` suite                            |
+| Check | What it establishes |
+| --- | --- |
+| `pnpm check` | Biome checks, complexity limits and root/workspace types |
+| `pnpm test` | Studio Vitest project, then the `my-fitness-app` suite |
 | `pnpm test:coverage` | V8 coverage for configured portfolio services, date utilities and chat formatting |
-| `pnpm build`         | Workspace type/build tasks and production Next.js compilation                     |
-| `pnpm test:e2e`      | Desktop Chromium and Pixel 7 emulation against production output                  |
+| `pnpm build` | Workspace type/build tasks and production Next.js compilation |
+| `pnpm test:e2e` | Desktop Chromium and Pixel 7 emulation against production output |
 
 Coverage is a selected source subset, not a whole-repository percentage. A green suite does not certify live Google OAuth, real provider requests, production database policies or real iPhone/Safari behavior.
 
@@ -54,13 +54,13 @@ The repository retains its public-only, zero-spend GitHub Actions policy: workfl
 
 A unit test sits in the same folder as the source it covers and uses that file's base name.
 
-| Source                     | Unit test                       | Story, when the component has one  |
-| -------------------------- | ------------------------------- | ---------------------------------- |
-| `admin-login.tsx`          | `admin-login.test.tsx`          | `admin-login.stories.tsx`          |
+| Source | Unit test | Story, when the component has one |
+| --- | --- | --- |
+| `admin-login.tsx` | `admin-login.test.tsx` | `admin-login.stories.tsx` |
 | `admin-profile-editor.tsx` | `admin-profile-editor.test.tsx` | `admin-profile-editor.stories.tsx` |
-| `ai-assistant-editor.tsx`  | `ai-assistant-editor.test.tsx`  | `ai-assistant-editor.stories.tsx`  |
-| `user-profile.ts`          | `user-profile.test.ts`          | —                                  |
-| `route.ts`                 | `route.test.ts`                 | —                                  |
+| `ai-assistant-editor.tsx` | `ai-assistant-editor.test.tsx` | `ai-assistant-editor.stories.tsx` |
+| `user-profile.ts` | `user-profile.test.ts` | — |
+| `route.ts` | `route.test.ts` | — |
 
 Do not add a new suite under a central `tests/ui` or `tests/unit` folder. `tools/test/support` stays for Vitest setup and shared mocks.
 
@@ -80,15 +80,15 @@ describe("AdminLogin", () => {
 
 ## Choose meaningful tests
 
-| Change                       | Useful verification                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------- |
-| Profile types and validation | Valid/invalid input, earlier missing fields, save/import round trips              |
-| Ownership and publication    | Anonymous, owner, other user and administrator; private reads and denied writes   |
-| Managed transfer             | Revision conflicts, existing recipient content, access after transfer             |
-| Sections and editor          | Render defaults, serialized settings, keyboard interaction and reload persistence |
-| PDF generation               | Correct profile, visibility, language/settings, generated content                 |
-| AI integrations              | Missing configuration, limits, provider failures, no sensitive output             |
-| Documentation                | Relative links, executable commands, current source claims and setup status       |
+| Change | Useful verification |
+| --- | --- |
+| Profile types and validation | Valid/invalid input, earlier missing fields, save/import round trips |
+| Ownership and publication | Anonymous, owner, other user and administrator; private reads and denied writes |
+| Managed transfer | Revision conflicts, existing recipient content, access after transfer |
+| Sections and editor | Render defaults, serialized settings, keyboard interaction and reload persistence |
+| PDF generation | Correct profile, visibility, language/settings, generated content |
+| AI integrations | Missing configuration, limits, provider failures, no sensitive output |
+| Documentation | Relative links, executable commands, current source claims and setup status |
 
 Use existing fixtures and test helpers. Add regression coverage for behavior changes, not tests that merely repeat implementation details. Never weaken checks or assertions to hide a failure.
 
@@ -134,17 +134,17 @@ Step-by-step actions and expected results for onboarding, recovery, AI review an
 
 All browser paths below run in both desktop Chromium and Pixel 7 emulation with isolated synthetic owners.
 
-| Journey                                   | Browser suite under `e2e/`                             | Required outcomes                                                                                                                           |
-| ----------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Choose layout, edit, publish, download CV | `edit/portfolio-types.spec.ts`                         | Save/reload, locale/layout selection, private before publishing, public afterward                                                           |
-| Import and review CV                      | `edit/cv-import.spec.ts`                               | Consent, review, excluded fields, explicit apply/save, anonymous denial, published PDF                                                      |
-| Google import                             | `edit/google-import.spec.ts`                           | Selected permissions, review, draft preservation; fictional provider response                                                               |
-| AI editing                                | `edit/ai-editor.spec.ts`, `edit/ai-foundation.spec.ts` | Proposals do not autosave; denied access and undo                                                                                           |
-| Draft history and completion              | `edit/editor-guidance.spec.ts`                         | Checklist updates, undo/redo, explicit save and reload                                                                                      |
-| Responsive private preview                | `edit/responsive-preview.spec.ts`                      | Exact viewport widths, no internal overflow, live layout changes, keyboard reorder, no autosave, private content excluded, anonymous denial |
-| Premium features                          | `admin/billing/billing.spec.ts`                        | Usage/status rendering and denied or unavailable configuration; no live payment                                                             |
-| Managed portfolios                        | `admin/portfolios/managed-portfolios.spec.ts`          | Explicit publication, transfer and ownership boundaries                                                                                     |
-| Unknown/private pages                     | `portfolio/missing.spec.ts`, `portfolio/seo.spec.ts`   | No fallback profile or private metadata leakage                                                                                             |
+| Journey | Browser suite under `e2e/` | Required outcomes |
+| --- | --- | --- |
+| Choose layout, edit, publish, download CV | `edit/portfolio-types.spec.ts` | Save/reload, locale/layout selection, private before publishing, public afterward |
+| Import and review CV | `edit/cv-import.spec.ts` | Consent, review, excluded fields, explicit apply/save, anonymous denial, published PDF |
+| Google import | `edit/google-import.spec.ts` | Selected permissions, review, draft preservation; fictional provider response |
+| AI editing | `edit/ai-editor.spec.ts`, `edit/ai-foundation.spec.ts` | Proposals do not autosave; denied access and undo |
+| Draft history and completion | `edit/editor-guidance.spec.ts` | Checklist updates, undo/redo, explicit save and reload |
+| Responsive private preview | `edit/responsive-preview.spec.ts` | Exact viewport widths, no internal overflow, live layout changes, keyboard reorder, no autosave, private content excluded, anonymous denial |
+| Premium features | `admin/billing/billing.spec.ts` | Usage/status rendering and denied or unavailable configuration; no live payment |
+| Managed portfolios | `admin/portfolios/managed-portfolios.spec.ts` | Explicit publication, transfer and ownership boundaries |
+| Unknown/private pages | `portfolio/missing.spec.ts`, `portfolio/seo.spec.ts` | No fallback profile or private metadata leakage |
 
 Route/service unit tests separately verify invalid input, stale revisions, quotas and provider failures. Browser provider responses are fixtures; green results do not validate live OAuth, billing, email delivery or database policies. Keep the main-only, non-blocking browser workflow unchanged.
 
