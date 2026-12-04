@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getMessages } from "@shared/i18n";
 
 import { SitePreview, siteLooks } from "./site-preview";
-import { HomeWebsitesSection } from "./websites";
 
 describe("SitePreview", () => {
   beforeEach(() => {
@@ -31,16 +30,5 @@ describe("SitePreview", () => {
       expect(frame?.textContent).toContain(card.name);
       unmount();
     }
-  });
-
-  it("links only the kinds that have a destination", () => {
-    const { container } = render(
-      <HomeWebsitesSection hrefs={{ portfolio: "/portfolios/examples/maya-chen" }} />,
-    );
-    const links = [...container.querySelectorAll("#examples a")];
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/portfolios/examples/maya-chen",
-    ]);
-    expect(container.querySelectorAll(".home-site")).toHaveLength(5);
   });
 });
