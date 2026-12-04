@@ -2,6 +2,7 @@ import type { PageForgeAsset } from "@shared/lib/repositories/pageforge-releases
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { draftAssetPath } from "@/services/pageforge/builder-paths";
 
@@ -22,6 +23,12 @@ export function SiteImages({
       {result === "uploaded" && (
         <p role="status">Image uploaded. Review it before approving public use.</p>
       )}
+      {result === "paused" && <p role="alert">Image uploads are temporarily paused.</p>}
+      {result === "capacity" && (
+        <p role="alert">
+          Your image allowance is full. Existing images and drafts remain available.
+        </p>
+      )}
       {result === "invalid" && (
         <p role="alert">
           Upload failed. Use a PNG, JPEG or WebP under 2 MB and within the site's image allowance.
@@ -33,6 +40,7 @@ export function SiteImages({
         encType="multipart/form-data"
         method="post"
       >
+        <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
         <Label className="grid gap-xs">
           Image name
           <Input maxLength={120} name="label" required />
@@ -52,14 +60,14 @@ export function SiteImages({
               {asset.label} · {asset.status}
             </span>
             {asset.status !== "revoked" && (
-              <Button
+              <StudioButton
                 href={draftAssetPath(siteId, asset.id)}
                 rel="noopener"
                 target="_blank"
                 variant="link"
               >
                 Inspect image
-              </Button>
+              </StudioButton>
             )}
             <form action={setApproval.bind(null, asset.id, asset.status !== "approved")}>
               <Button type="submit" variant="outline">

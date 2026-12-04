@@ -1,8 +1,8 @@
 import { Badge } from "@shared/ui/badge";
-import { Button, StudioButton } from "@shared/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@shared/ui/cards";
 import { EmptyState } from "@shared/ui/empty-state";
 import { DashboardIcon, ExternalLinkIcon } from "@shared/ui/icons";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { TrelloBoard } from "../../types";
@@ -65,24 +65,24 @@ export function TrelloBoardDirectory({
               )}
               <CardFooter className="mt-auto flex flex-wrap justify-between gap-2 p-4">
                 {boardHref && (
-                  <Button
+                  <StudioButton
                     aria-label={`Open board: ${board.name}`}
                     href={boardHref(board.id)}
                     size="sm"
                     variant="outline"
                   >
                     Open board
-                  </Button>
+                  </StudioButton>
                 )}
                 {href && (
-                  <Button
+                  <StudioButton
                     aria-label={`Open ${board.name} in Trello`}
                     href={href}
                     size="sm"
                     variant={boardHref ? "ghost" : "outline"}
                   >
                     Open in Trello <ExternalLinkIcon aria-hidden="true" />
-                  </Button>
+                  </StudioButton>
                 )}
               </CardFooter>
             </Card>

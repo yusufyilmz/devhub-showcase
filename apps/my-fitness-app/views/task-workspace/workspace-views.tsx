@@ -25,6 +25,7 @@ import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { Progress } from "@shared/ui/progress";
+import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 import { Eyebrow } from "@shared/ui/typography";
 
@@ -308,9 +309,9 @@ function ReadOnlyBanner() {
       <AlertTitle>My Fitness Studio demo</AlertTitle>
       <AlertDescription>
         Explore a sample day with fictional activities.
-        <LibraryButton href="/" variant="outline">
+        <StudioButton href="/" variant="outline">
           Open my workspace
-        </LibraryButton>
+        </StudioButton>
       </AlertDescription>
     </Alert>
   );
@@ -603,14 +604,14 @@ function TodayActivity({
     return (
       <section className="card [padding:24px] [margin-bottom:20px] [background:var(--surface)] [border:1px_solid_var(--line)] [border-radius:12px] max-[700px]:[padding:18px] [box-shadow:0_2px_10px_var(--shadow-color)]">
         <p>This activity is no longer on this date. It may have been moved or regenerated.</p>
-        <LibraryButton
+        <StudioButton
           className="outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] [background:var(--surface)] [border:1px_solid_var(--line)] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]"
           onClick={() => openDay(date)}
           type="button"
           variant="unstyled"
         >
           Back to agenda
-        </LibraryButton>
+        </StudioButton>
       </section>
     );
   }

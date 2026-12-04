@@ -29,9 +29,9 @@ Implementation text inside a known source file is read from that file. A scoped 
 
 These prompts were reviewed against this skill. They were not executed in a separate agent session.
 
-| Prompt                                                       | Decision                                                                                                                                |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| "Where is the shared Button, and which package exports it?"  | `lookup catalog "button" --package @shared/ui --limit 1`, then `lookup symbol Button` with the same package. Open the source path only. |
-| "Change the label in this file" when the user gave the path. | Read that file. Do not look up the catalog.                                                                                             |
-| The command exits 4.                                         | Retry with `section` and a larger `--max-tokens`, or raise the budget. Do not open `DESIGN.md` from the start.                          |
-| The query would include a live token or CV text.             | Refuse that query. Search with a public symbol or feature name.                                                                         |
+| Prompt | Decision |
+| --- | --- |
+| "Where is the shared Button, and which package exports it?" | `lookup catalog "button" --package @shared/ui --limit 1`, then `lookup symbol Button` with the same package. Open the source path only. |
+| "Change the label in this file" when the user gave the path. | Read that file. Do not look up the catalog. |
+| The command exits 4. | Retry with `section` and a larger `--max-tokens`, or raise the budget. Do not open `DESIGN.md` from the start. |
+| The query would include a live token or CV text. | Refuse that query. Search with a public symbol or feature name. |

@@ -7,7 +7,17 @@ import { readWorkspaceSnapshot, requireWorkspace } from "@/services/admin/get-au
 import { loadPendingPortfolioReviews } from "@/services/review/get-service";
 import { StudioProfileEditor } from "@/views/studio/StudioProfileEditor";
 
-import { submitPortfolioReviewAction } from "./actions";
+import {
+  changePublicationAction,
+  listProfileHistoryAction,
+  loadCvLibraryAction,
+  loadPublicationAction,
+  loadSectionLibraryAction,
+  readProfileRevisionAction,
+  saveCvLibraryAction,
+  saveSectionLibraryAction,
+  submitPortfolioReviewAction,
+} from "./actions";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
@@ -35,9 +45,14 @@ export default async function EditCvPage({
   const openReviews = canModerate && query?.tab === "reviews";
   return (
     <StudioProfileEditor
+      cvLibrary={{ load: loadCvLibraryAction, save: saveCvLibraryAction }}
       initial={snapshot}
       initiallyArranging={initiallyArranging}
       initialTab={openReviews ? "Reviews" : query?.tab === "sections" ? "Sections" : "Profile"}
+      portfolioActions={{
+        history: { list: listProfileHistoryAction, read: readProfileRevisionAction },
+        publication: { change: changePublicationAction, load: loadPublicationAction },
+      }}
       reviews={
         canModerate ? (
           <ReviewSection
@@ -46,6 +61,7 @@ export default async function EditCvPage({
           />
         ) : undefined
       }
+      sectionLibrary={{ load: loadSectionLibraryAction, save: saveSectionLibraryAction }}
       user={{
         id: workspace.user.id,
         name: snapshot.profile.name,

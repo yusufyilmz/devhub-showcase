@@ -2,17 +2,17 @@
 
 Package `@shared/assistant/cv` in `packages/assistant`.
 
-| Symbol               | Role                                                                             |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `createCvData`       | Profile fields, labels, layout numbers, and visibility flags for the template    |
-| `createCvDefinition` | pdfmake document definition                                                      |
-| `renderCv`           | PDF bytes                                                                        |
-| `cvHelpers`          | Handlebars helpers shared with the CLI generator                                 |
-| `cvFormats`          | `classic`, `compact`, and `editorial` metrics inside `src/components/cv/data.ts` |
+| Symbol | Role |
+| --- | --- |
+| `createCvData` | Profile fields, labels, layout numbers, and visibility flags for the template |
+| `createCvDefinition` | pdfmake document definition |
+| `renderCv` | PDF bytes |
+| `cvHelpers` | Handlebars helpers shared with the CLI generator |
+| `cvFormats` | `classic`, `compact`, and `editorial` metrics inside `src/components/cv/data.ts` |
 
-| Export                     | File                                                                 |
-| -------------------------- | -------------------------------------------------------------------- |
-| `@shared/assistant/cv`     | `src/index.ts`                                                       |
+| Export | File |
+| --- | --- |
+| `@shared/assistant/cv` | `src/index.ts` |
 | `@shared/assistant/cv.hbs` | `templates/cv.json.hbs` with types from `src/types/cv-template.d.ts` |
 
 ## App routes that call the renderer

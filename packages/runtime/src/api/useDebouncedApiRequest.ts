@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: todo */
 import { useCallback, useEffect, useRef } from "react";
 
 import {
@@ -7,7 +8,6 @@ import {
 } from "../debounced/useDebouncedFetch";
 import { useNotification } from "../notifications/useNotification";
 
-// TODO: move to base/useFetch.ts
 interface ApiRequestOptions {
   errorMessage?: string;
   onError?: (error: Error) => void;

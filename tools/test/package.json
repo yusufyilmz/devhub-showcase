@@ -7,6 +7,7 @@
     "./fixtures/*": "./fixtures/*",
     "./playwright": "./support/playwright-config.ts",
     "./setup": "./support/vitest-setup.ts",
+    "./pglite-setup": "./support/pglite-setup.ts",
     "./mocks/*": "./mocks/*.ts"
   },
   "dependencies": {
@@ -19,6 +20,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

@@ -3,9 +3,9 @@ import { Suspense } from "react";
 
 import { TrelloBoardDirectory } from "@shared/trello/pages";
 import { TrelloService } from "@shared/trello/service";
-import { Button, StudioButton } from "@shared/ui/button";
 import { Feedback } from "@shared/ui/feedback";
 import { Skeleton } from "@shared/ui/skeleton";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { requirePortfolioAdmin } from "@/services/management/get-portfolios";
 import { trelloConfig } from "@/services/trello/get-config";
@@ -34,7 +34,7 @@ async function ConnectedBoards({
       title="Could not load Trello boards"
       variant="danger"
     >
-      <StudioButton href="/studio/trello" tone="secondary" variant="outline">
+      <StudioButton href="/studio/trello" variant="subtle">
         Try again
       </StudioButton>
     </Feedback>
@@ -70,7 +70,11 @@ export default async function TrelloBoardsPage() {
             Manage boards from your connected Trello account.
           </p>
         </div>
-        {config && <Button href="/studio/trello/new">Create board</Button>}
+        {config && (
+          <StudioButton href="/studio/trello/new" variant="default">
+            Create board
+          </StudioButton>
+        )}
       </header>
       {config ? (
         <Suspense fallback={<LoadingBoards />}>

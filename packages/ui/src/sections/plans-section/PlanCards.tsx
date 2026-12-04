@@ -2,7 +2,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 
 import { safeLink } from "@shared/utils";
 
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
 import { ItemMedia } from "../item-media/ItemMedia";
 import type { SectionProps } from "../types";
@@ -41,14 +41,14 @@ export function PlanCards({ language, section }: Pick<SectionProps, "language" |
               </pre>
             )}
             {safeLink(item.url) && (
-              <Button
+              <StudioButton
                 className="mt-auto h-auto min-h-10 w-full max-w-full whitespace-normal"
                 endIcon={<ArrowUpRight />}
                 href={item.url}
                 variant="outline"
               >
                 {item.title}
-              </Button>
+              </StudioButton>
             )}
           </article>
         </Card>

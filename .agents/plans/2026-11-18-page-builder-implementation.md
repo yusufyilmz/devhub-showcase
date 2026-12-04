@@ -6,7 +6,7 @@
 
 **Architecture:** Keep portable rendering/editor controls in `packages/ui`, JSON metadata in `packages/config`, validation/import/domain logic in `packages/lib`, and assistant proposals in `packages/assistant`. MyDevStudio owns routes, authorization bindings, and application composition. Preserve the existing legacy renderer until a portfolio explicitly adopts the new document.
 
-**Tech stack:** Existing React, Next.js, TypeScript, Tailwind, shared theme tokens, Zod, Storybook, Vitest, and Playwright. Use current root `package.json` for runtime versions, currently Node `>=24.15.0 <25` and `pnpm@12.25.1`; older AGENTS references to pnpm 11 need reconciliation.
+**Tech stack:** Existing React, Next.js, TypeScript, Tailwind, shared theme tokens, Zod, Storybook, Vitest, and Playwright. Use current root `package.json` for runtime versions, currently Node `>=26` and `pnpm@12.26.0`; older AGENTS references to pnpm 11 need reconciliation.
 
 **Spec:** [Page Creation and Editing Design](2026-11-18-page-builder-design.md). The spec includes inspected source commits, live Once UI references, layout/spacing rules, limits, and scope decisions. This plan is proposed for review; no implementation tasks are complete.
 
@@ -33,20 +33,20 @@
 
 Paths marked new are proposed. Verify paths on freshly fetched main before coding; update this map if the repository has moved. Colocate tests/stories with their implementation. Keep the current section folders instead of doing another package migration.
 
-| Responsibility                 | Files                                                                                                                                                                                                                |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Existing token foundation      | `packages/ui/src/styles/tokens/{primitives,appearance,spacing-utilities,tailwind}.css` — consume; avoid changing scale values                                                                                        |
-| Shared section framing         | New `packages/ui/src/sections/section/{section-frame,section-heading}.tsx`, `section-frame.test.tsx`, and `spacing-contract.stories.tsx`; existing `Section.tsx`, `SectionHeader.tsx`, `sections.css` and `index.ts` |
-| Section family alignment       | Existing folders under `packages/ui/src/sections`, especially `section-presentation`, `collection-view`, built-in presenters, and their stories                                                                      |
-| Page metadata and types        | New `packages/config/src/pages/{types,layouts,presets,legacy,resolve,public-projection}.ts`; existing `src/profile/profile.ts`                                                                                       |
-| Page validation and operations | New `packages/lib/src/schemas/page/{document,operations,template}.ts` and `src/services/page/{operations,presets,pageforge-import,templates}.ts`                                                                     |
-| Rendering                      | New `packages/ui/src/sections/page-renderer/{page-renderer,page-layout,page-region,placement-renderer}.tsx`, with `types.ts`, tests and stories                                                                      |
-| Builder controls               | New `packages/ui/src/sections/page-builder/{page-outline,page-inspector,page-preset-picker,page-section-picker,page-toolbar}.tsx` with colocated tests/stories                                                       |
-| Client history                 | New `packages/runtime/src/page-builder/{use-page-builder,history}.ts`; integrate existing recovery and draft update callbacks                                                                                        |
-| App composition                | New `apps/my-dev-studio/views/page-builder/page-builder-workspace.tsx`; existing `views/published/{PortfolioLayout,registered-sections}.tsx` and public route                                                        |
-| Create/edit integration        | Existing `packages/assistant/src/components/studio/workspace/{profile-editor,portfolio-setup,preview-content}.tsx` and `portfolio-setup/stage-content.tsx`                                                           |
-| Assistant                      | Existing `packages/assistant/src/models/{portfolio-edit-model,studio-agent-prompt}.ts`; new `models/page-proposal.ts`; existing task validation and request binding                                                  |
-| Guides and inventory           | New `docs/reference/section-layout-inventory.md`, `docs/testing/manual/page-builder.md`; existing `docs/testing/manual/shared-ui-inventory.md`, manual index, section-system and section-template docs               |
+| Responsibility | Files |
+| --- | --- |
+| Existing token foundation | `packages/ui/src/styles/tokens/{primitives,appearance,spacing-utilities,tailwind}.css` — consume; avoid changing scale values |
+| Shared section framing | New `packages/ui/src/sections/section/{section-frame,section-heading}.tsx`, `section-frame.test.tsx`, and `spacing-contract.stories.tsx`; existing `Section.tsx`, `SectionHeader.tsx`, `sections.css` and `index.ts` |
+| Section family alignment | Existing folders under `packages/ui/src/sections`, especially `section-presentation`, `collection-view`, built-in presenters, and their stories |
+| Page metadata and types | New `packages/config/src/pages/{types,layouts,presets,legacy,resolve,public-projection}.ts`; existing `src/profile/profile.ts` |
+| Page validation and operations | New `packages/lib/src/schemas/page/{document,operations,template}.ts` and `src/services/page/{operations,presets,pageforge-import,templates}.ts` |
+| Rendering | New `packages/ui/src/sections/page-renderer/{page-renderer,page-layout,page-region,placement-renderer}.tsx`, with `types.ts`, tests and stories |
+| Builder controls | New `packages/ui/src/sections/page-builder/{page-outline,page-inspector,page-preset-picker,page-section-picker,page-toolbar}.tsx` with colocated tests/stories |
+| Client history | New `packages/runtime/src/page-builder/{use-page-builder,history}.ts`; integrate existing recovery and draft update callbacks |
+| App composition | New `apps/my-dev-studio/views/page-builder/page-builder-workspace.tsx`; existing `views/published/{PortfolioLayout,registered-sections}.tsx` and public route |
+| Create/edit integration | Existing `packages/assistant/src/components/studio/workspace/{profile-editor,portfolio-setup,preview-content}.tsx` and `portfolio-setup/stage-content.tsx` |
+| Assistant | Existing `packages/assistant/src/models/{portfolio-edit-model,studio-agent-prompt}.ts`; new `models/page-proposal.ts`; existing task validation and request binding |
+| Guides and inventory | New `docs/reference/section-layout-inventory.md`, `docs/testing/manual/page-builder.md`; existing `docs/testing/manual/shared-ui-inventory.md`, manual index, section-system and section-template docs |
 
 ## Execution and verification loop
 

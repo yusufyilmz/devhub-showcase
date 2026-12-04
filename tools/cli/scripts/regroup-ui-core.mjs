@@ -178,8 +178,8 @@ async function updatePackageExports() {
   }
 
   exportsField["./button"] = "./src/buttons/button/index.ts";
-  exportsField["./buttons"] = "./src/buttons/buttons/index.ts";
-  exportsField["./action-button"] = "./src/buttons/action-button/index.ts";
+  exportsField["./buttons"] = "./src/buttons/button/presets.ts";
+  exportsField["./action-button"] = "./src/buttons/button/ActionButton.tsx";
   exportsField["./hover-card"] = "./src/cards/HoverCard.tsx";
   exportsField["./reveal-card"] = "./src/layout/reveal-card/index.ts";
 

@@ -135,6 +135,7 @@ function diagnostic(response: LookupResponse): string | undefined {
     return "No match; refine the query or inspect unresolved wildcard inventory";
   if (response.hasMore)
     return "Results incomplete; continue with --cursor or refine the query. Verify contracts in matching package exports/declarations.";
+  return undefined;
 }
 const exitCodes = { ambiguous: 0, budget_too_small: 4, error: 2, no_match: 3, ok: 0 } as const;
 export function serializeLookup(

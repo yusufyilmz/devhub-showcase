@@ -1,6 +1,6 @@
 import { authorableSections, authorableSectionTypes, type CustomSection } from "@shared/config";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
 import { LibraryPicker } from "../live-section-preview/library-picker";
 import { LiveSectionPreview } from "../live-section-preview/live-section-preview";
@@ -225,9 +225,13 @@ export function HomeLibrarySection({ action }: HomeLibrarySectionOptions) {
                   )}
                   <h3>{card.title}</h3>
                   {card.description ? <p>{card.description}</p> : null}
-                  <Button className={card.buttonClass} href={button.href} variant={card.variant}>
+                  <StudioButton
+                    className={card.buttonClass}
+                    href={button.href}
+                    variant={card.variant}
+                  >
                     {button.label}
-                  </Button>
+                  </StudioButton>
                   {card.note ? <p className={libraryStyles.element9}>{card.note}</p> : null}
                 </article>
               </Card>

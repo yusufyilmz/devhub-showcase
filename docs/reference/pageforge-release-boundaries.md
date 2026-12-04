@@ -6,12 +6,12 @@ This decision record guides the generic workspace, database and publishing work.
 
 ## Routes and identity
 
-| Surface                | Route                                                                           | Authority                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Builder workspace      | `/studio/sites/<siteId>/pages/<pageId>`                                         | Verified owner session, with the page ID scoped to the site ID. Site settings and preview follow the same owner boundary. |
-| Generic public site    | `/s/<handle>` and `/s/<handle>/<slug>`                                          | Active public release. The selected homepage uses the site root. Secondary pages use published slugs.                     |
-| Existing portfolio     | `/<username>`, `/<username>/cv.pdf`, `/<username>/edit`, and `/<username>/chat` | Existing portfolio publication, ownership or assistant rules, according to the route.                                     |
-| Existing profile alias | Previous eligible username paths                                                | Existing portfolio lookup and canonical redirect. Site handle claims use a separate registry.                             |
+| Surface | Route | Authority |
+| --- | --- | --- |
+| Builder workspace | `/studio/sites/<siteId>/pages/<pageId>` | Verified owner session, with the page ID scoped to the site ID. Site settings and preview follow the same owner boundary. |
+| Generic public site | `/s/<handle>` and `/s/<handle>/<slug>` | Active public release. The selected homepage uses the site root. Secondary pages use published slugs. |
+| Existing portfolio | `/<username>`, `/<username>/cv.pdf`, `/<username>/edit`, and `/<username>/chat` | Existing portfolio publication, ownership or assistant rules, according to the route. |
+| Existing profile alias | Previous eligible username paths | Existing portfolio lookup and canonical redirect. Site handle claims use a separate registry. |
 
 Use stable UUIDs for site, page, section and release relationships. Normalize handles and slugs to lowercase, and accept ASCII letters, digits and single hyphens between components. For the pilot, use 3 to 50 characters for site handles and 1 to 64 for authored page slugs. Reject empty or invalid identifiers. The release manifest uses a distinct root entry for the homepage. Own handle uniqueness globally in the site namespace and slug uniqueness within each site. Apply the same normalized key in the validator, route lookup and database constraint. Reserve exact system names in the namespace where those names are used, and check public route and alias claims together before publishing. Keep site handles fixed during the pilot. Internal links use stable page IDs, which resolve against the selected release.
 
@@ -48,9 +48,9 @@ node tools/test/fixtures/pageforge-release-sizing.mjs
 The fixture publishes Home and About, then repeats with 50 pages containing eight sections each. It records the compact JSON byte size of the manifest and projected pages and the total allocated bytes of the fixture's five PostgreSQL relations including indexes and TOAST. Lookup measures the elapsed time of one SQL query through a site's active release pointer, including PGlite result decoding. The sample uses 25 warmup queries and 200 measured lookups per case.
 
 | Pages | Sections | Manifest bytes | Projected pages bytes | Largest page bytes | Allocated relation bytes | Median lookup | p95 lookup |
-| ----- | -------- | -------------- | --------------------- | ------------------ | ------------------------ | ------------- | ---------- |
-| 2     | 16       | 109            | 8,383                 | 4,200              | 212,992                  | 0.543 ms      | 1.768 ms   |
-| 50    | 400      | 1,727          | 219,396               | 4,402              | 663,552                  | 0.482 ms      | 1.302 ms   |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 | 16 | 109 | 8,383 | 4,200 | 212,992 | 0.543 ms | 1.768 ms |
+| 50 | 400 | 1,727 | 219,396 | 4,402 | 663,552 | 0.482 ms | 1.302 ms |
 
 These are local in-memory PGlite results using generated text and asset references. They inform the proposed split between route metadata and per-page projections. Asset binaries, release history, RLS execution and network, rendering and cache latency need separate measurements. Keep the 50-page ceiling provisional until the production-shaped benchmark in preview measures a media-heavy site, retained revisions and concurrent publication.
 

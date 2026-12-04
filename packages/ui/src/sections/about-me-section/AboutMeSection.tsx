@@ -1,6 +1,6 @@
 import { copy, profile as fallback, getPortfolioCopy } from "@shared/config";
 
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { PdfIcon, Typography } from "../../display";
 import { Section } from "../../layout";
 import { SocialLinks } from "../social-links-section/SocialLinks";
@@ -29,7 +29,7 @@ export const AboutMeSection = ({ profile = fallback }: AboutMeSectionOptions) =>
             </Typography>
           ))}
           <div className={aboutMeSectionStyles.element4}>
-            <Button
+            <StudioButton
               aria-label={text.resume}
               className={aboutMeSectionStyles.element5}
               endIcon={<PdfIcon />}
@@ -39,7 +39,7 @@ export const AboutMeSection = ({ profile = fallback }: AboutMeSectionOptions) =>
               variant="outline"
             >
               {text.resume}
-            </Button>
+            </StudioButton>
             <SocialLinks profile={profile} />
           </div>
         </div>

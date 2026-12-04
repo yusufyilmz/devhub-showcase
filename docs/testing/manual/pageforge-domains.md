@@ -1,0 +1,12 @@
+# PageForge custom domains
+
+Use a disposable Premium account and a domain or subdomain you control. Apply the PageForge migrations through `20261203090500` on a disposable Supabase project. Set `PAGEFORGE_BUILDER=true` and `PAGEFORGE_CUSTOM_DOMAINS=true` in the isolated Studio deployment. Configure the Vercel project ID, optional team ID, server-only Vercel access token and Supabase service credentials.
+
+1. Publish a fictional site with an About page and one collection entry. Open **Custom domain** under site settings and claim its hostname. With the claim still unverified, the existing hosted PageForge URL should remain canonical.
+2. Attach the hostname to the Vercel project and configure its DNS. Follow Vercel's verification and certificate status in the dashboard. Copy the PageForge TXT name and value into the same DNS zone. [Vercel domain setup](https://vercel.com/docs/domains/set-up-custom-domain) · [Vercel certificates](https://vercel.com/docs/domains/working-with-ssl)
+3. Choose **Verify domain** after the HTTPS certificate is available. PageForge checks the TXT value, the target Vercel project and the DNS configuration. A verified host shows the released homepage at `/`, About at `/about`, and the collection entry at its two-segment path. The hosted URL remains available and both render the custom HTTPS canonical link.
+4. Try a mismatched TXT value, a second site claiming the same hostname, a hostname configured as a Vercel redirect, and a private Studio route on the custom host. Only the released site and its own media and report routes should resolve under the custom host.
+5. Remove the TXT record and recheck. An authoritative lack of a matching record expires verification. Temporary provider or DNS errors retain the existing verification until it expires. Verification lasts seven days from a successful check and an owner can renew it early. A pending claim can be reclaimed after one day. Premium loss falls back to hosted immediately.
+6. Detach the domain. The hosted URL becomes canonical and the previously verified host temporarily redirects there while its Vercel attachment remains. Remove the Vercel attachment separately. Withdrawing the release removes both public surfaces.
+
+PGlite covers ownership, private challenges, detachment and the hosted release lookup. Proxy tests cover host scoping and fallback. The hosted DNS and certificate journey requires a disposable configured domain.

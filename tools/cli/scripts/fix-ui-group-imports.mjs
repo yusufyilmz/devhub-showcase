@@ -16,8 +16,6 @@ const GROUPS = {
     "switch",
     "segmented-control",
     "button",
-    "buttons",
-    "action-button",
   ],
   cards: ["HoverCard"],
   content: [

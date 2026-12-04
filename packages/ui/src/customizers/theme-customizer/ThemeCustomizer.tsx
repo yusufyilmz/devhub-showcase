@@ -15,6 +15,7 @@ import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
 
 import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
 import { Typography } from "../../display/typography";
 import { Alert } from "../../feedback/alert";
@@ -398,19 +399,19 @@ Object.entries(themeConfig).forEach(([key, value]) => {
         </div>
         <FlexRow gap="sm" wrap>
           {showCode && (
-            <Button
+            <StudioButton
               aria-expanded={showCodePanel}
               onClick={() => setShowCodePanel(!showCodePanel)}
               startIcon={<CodeXml />}
               variant="outline"
             >
               {showCodePanel ? "Hide Code" : "Show Code"}
-            </Button>
+            </StudioButton>
           )}
           {showReset && (
-            <Button onClick={resetToDefaults} startIcon={<RotateCcw />} variant="outline">
+            <StudioButton onClick={resetToDefaults} startIcon={<RotateCcw />} variant="outline">
               Reset
-            </Button>
+            </StudioButton>
           )}
         </FlexRow>
       </FlexBetween>

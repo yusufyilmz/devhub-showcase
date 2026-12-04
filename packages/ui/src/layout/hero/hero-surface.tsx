@@ -37,6 +37,7 @@ export function HeroSurface({
   return (
     <div className={heroSurfaceStyles.element2} data-overlay={media.overlay}>
       {media.kind === "image" ? (
+        // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
         <img
           alt=""
           className={heroSurfaceStyles.element3}
@@ -47,6 +48,7 @@ export function HeroSurface({
       ) : (
         <>
           {media.poster && /^https?:\/\//i.test(media.poster) && (
+            // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
             <img
               alt=""
               className={heroSurfaceStyles.element4}

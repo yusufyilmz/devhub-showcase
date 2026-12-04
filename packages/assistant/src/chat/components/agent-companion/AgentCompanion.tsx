@@ -7,7 +7,7 @@ import { type CSSProperties, type RefObject, useMemo, useRef, useState } from "r
 import { cn } from "cn";
 import { ArrowLeftRight, MoveDiagonal, X } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { ChatBubble } from "../chat-bubble/index";
 import { AgentAvatar } from "./AgentAvatar";
@@ -50,7 +50,7 @@ function NoticeBubble({
       {notice.action && (
         <FeatureAction action={notice.action} onSelect={tip ? dismiss : undefined} />
       )}
-      <Button
+      <StudioButton
         aria-label={tip ? "Dismiss feature tip" : "Dismiss notification"}
         className="agent-notice-dismiss"
         onClick={dismiss}
@@ -58,7 +58,7 @@ function NoticeBubble({
         variant="unstyled"
       >
         <X aria-hidden="true" size={16} />
-      </Button>
+      </StudioButton>
     </ChatBubble>
   );
 }
@@ -102,7 +102,7 @@ function useAgentGuide(guide: AgentGuide | undefined, blocked: boolean) {
 
 function CompanionResize({ dock }: { dock: ReturnType<typeof useCompanionDock> }) {
   return (
-    <Button
+    <StudioButton
       aria-label="Resize companion"
       className="agent-resize-toggle"
       onClick={(event) => {
@@ -123,7 +123,7 @@ function CompanionResize({ dock }: { dock: ReturnType<typeof useCompanionDock> }
       variant="unstyled"
     >
       <MoveDiagonal aria-hidden="true" size={15} />
-    </Button>
+    </StudioButton>
   );
 }
 
@@ -187,7 +187,7 @@ export function AgentCompanion({
           <AgentAvatar activity={activity} agent={agent} />
         </span>
       ) : (
-        <Button
+        <StudioButton
           aria-label={label}
           className="agent-launcher"
           draggable={false}
@@ -210,11 +210,11 @@ export function AgentCompanion({
               {label}
             </span>
           )}
-        </Button>
+        </StudioButton>
       )}
       <div className="agent-companion-controls">
         {floating && (
-          <Button
+          <StudioButton
             aria-label={`Move companion to the ${opposite}`}
             className="agent-dock-toggle"
             onClick={() => dock.dock(opposite)}
@@ -223,7 +223,7 @@ export function AgentCompanion({
             variant="unstyled"
           >
             <ArrowLeftRight aria-hidden="true" size={15} />
-          </Button>
+          </StudioButton>
         )}
         {floating && <CompanionResize dock={dock} />}
         {guide && (

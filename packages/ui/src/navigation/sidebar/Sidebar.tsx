@@ -10,7 +10,7 @@ import { PanelLeftIcon } from "lucide-react";
 import { useIsMobile } from "@shared/runtime/browser";
 
 import { Button } from "../../buttons/button";
-import { Button as LibraryButton } from "../../buttons/button/Button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Skeleton } from "../../feedback/skeleton";
 import { Input } from "../../forms/input";
 import { Separator } from "../../layout/seperator";
@@ -81,6 +81,7 @@ function SidebarProvider({
       setOpenProp?.(openState);
 
       // This sets the cookie to keep the sidebar state.
+      // biome-ignore lint/suspicious/noDocumentCookie: the sidebar cookie must be written synchronously so the server reads it on the next request.
       document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
     },
     [setOpenProp, open, openProp],
@@ -269,7 +270,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <LibraryButton
+    <StudioButton
       aria-label="Toggle Sidebar"
       className={cn(
         sidebarStyles.sidebarRail,

@@ -1,8 +1,6 @@
 ---
 name: developing-trello-package
-description: Change the Trello board UI and client in @shared/trello. Use when
-  editing Trello services, board hooks, the board store, or board, card, list,
-  and comment screens in packages/trello.
+description: Change the Trello board UI and client in @shared/trello. Use when editing Trello services, board hooks, the board store, or board, card, list, and comment screens in packages/trello.
 ---
 
 # Developing the Trello package
@@ -15,13 +13,13 @@ Read [the file map](references/map.md) and [packages/trello/CATALOG.md](../../..
 
 `src/index.ts` exports services, hooks, the store, constants, and types. Board screens under `src/components` are not all re-exported from the root. The commented component exports in `src/index.ts` stay commented until a caller has a real subpath and a catalog row. `src/index-stub.ts` is not the package entry. `package.json` `main` is `src/index.ts`. There is no `exports` map. Add one if you introduce a subpath, and run `pnpm check:exports`.
 
-| Export                                                                                | Use                                      |
-| ------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `TrelloClient`, `TrelloService`                                                       | HTTP access to the Trello API            |
+| Export | Use |
+| --- | --- |
+| `TrelloClient`, `TrelloService` | HTTP access to the Trello API |
 | `TrelloBoardService`, `TrelloCardService`, `TrelloListService`, `TrelloMemberService` | Board, card, list, and member operations |
-| `TrelloApiService`                                                                    | `BoardService` alias                     |
-| `useTrelloBoards`, `useTrelloBoardView`                                               | Board data hooks                         |
-| `useTrelloStore`, `trelloActions`, `trelloSelectors`                                  | Client board state                       |
+| `TrelloApiService` | `BoardService` alias |
+| `useTrelloBoards`, `useTrelloBoardView` | Board data hooks |
+| `useTrelloStore`, `trelloActions`, `trelloSelectors` | Client board state |
 
 Screens live in `src/components/board`, `cards`, `integration`, `layout`, `pages`, and `ui`. Import them from those files only inside this package unless you add a public export on purpose.
 

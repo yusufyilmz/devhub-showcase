@@ -10,13 +10,21 @@ import {
   type PageForgeEditRequest,
 } from "@shared/lib/services/pageforge-edits";
 
+import type { loadPageDraft, savePageDraft } from "@/services/pageforge/page-draft";
+
+export type LoadDraftAction = () => ReturnType<typeof loadPageDraft>;
+export type SaveDraftAction = (body: string) => ReturnType<typeof savePageDraft>;
 export type PageEdit = PageForgeEditRequest["operations"][number];
 
 function serializeEdits(expectedRevision: number, operations: PageEdit[], requestId: string) {
   return JSON.stringify({ expectedRevision, operations, requestId });
 }
 
-export function usePageDraft(initial: PageForgeDraft, endpoint: string) {
+export function usePageDraft(
+  initial: PageForgeDraft,
+  loadAction: LoadDraftAction,
+  saveAction: SaveDraftAction,
+) {
   const [draft, setDraft] = useState(initial);
   const [edits, setEdits] = useState<PageEdit[]>([]);
   const [busy, setBusy] = useState(false);
@@ -61,16 +69,11 @@ export function usePageDraft(initial: PageForgeDraft, endpoint: string) {
     request.current ??= crypto.randomUUID();
     const requestId = request.current;
     try {
-      const response = await fetch(endpoint, {
-        body: serializeEdits(draft.revision, edits, requestId),
-        headers: { "Content-Type": "application/json" },
-        method: "PATCH",
-      });
-      if (!response.ok) {
-        handleSaveFailure(response.status);
+      const result = await saveAction(serializeEdits(draft.revision, edits, requestId));
+      if ("status" in result) {
+        handleSaveFailure(result.status);
         return;
       }
-      const result: { revision: number } = await response.json();
       if (!Number.isSafeInteger(result.revision)) throw new Error("Invalid revision");
       setDraft({ ...draft, revision: result.revision });
       setEdits([]);
@@ -111,9 +114,8 @@ export function usePageDraft(initial: PageForgeDraft, endpoint: string) {
     inFlight.current = true;
     setBusy(true);
     try {
-      const response = await fetch(endpoint, { cache: "no-store" });
-      if (!response.ok) throw new Error("No draft");
-      const latest: PageForgeDraft = await response.json();
+      const latest = await loadAction();
+      if ("status" in latest) throw new Error(latest.error);
       const content = pageForgePageContentSchema.parse({
         document: latest.document,
         sections: latest.sections,

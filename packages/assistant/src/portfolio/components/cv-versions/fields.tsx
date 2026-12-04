@@ -57,7 +57,11 @@ export function CvVersionFields({ variant, onChange }: CvVersionFieldsProps) {
               disabled={index === 0}
               onClick={() => {
                 const order = [...variant.order];
-                [order[index - 1], order[index]] = [order[index]!, order[index - 1]!];
+                const previous = order[index - 1];
+                const current = order[index];
+                if (previous === undefined || current === undefined) return;
+                order[index - 1] = current;
+                order[index] = previous;
                 onChange({ ...variant, order });
               }}
               type="button"

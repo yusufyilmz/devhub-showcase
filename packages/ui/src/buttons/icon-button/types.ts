@@ -21,7 +21,7 @@ export type IconButtonWithLinkProps = {
 };
 
 export interface StyledIconButtonProps
-  extends Omit<React.ComponentProps<typeof Button>, "variant"> {
+  extends Omit<React.ComponentProps<typeof Button>, "colorScheme" | "variant"> {
   /**
    * Enable glowing pulse animation for important actions
    * @default false

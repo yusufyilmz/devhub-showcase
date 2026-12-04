@@ -12,6 +12,7 @@
 | `@shared/typescript-config/build.json`         | `./build.json`         | —                |
 | `@shared/typescript-config/library.json`       | `./library.json`       | —                |
 | `@shared/typescript-config/nextjs.json`        | `./nextjs.json`        | —                |
+| `@shared/typescript-config/node.json`          | `./node.json`          | —                |
 | `@shared/typescript-config/react-library.json` | `./react-library.json` | —                |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.

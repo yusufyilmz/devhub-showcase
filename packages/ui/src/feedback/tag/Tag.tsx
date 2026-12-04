@@ -6,7 +6,7 @@ import "./tag.css";
 import { cn } from "cn";
 import { X } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { sizes, tagStyles, variants } from "./styles";
 import type { TagProps } from "./types";
 
@@ -38,7 +38,7 @@ export function Tag({
       data-slot="tag"
     >
       {onClick ? (
-        <Button
+        <StudioButton
           aria-pressed={selected}
           className={tagStyles.label}
           onClick={onClick}
@@ -46,12 +46,12 @@ export function Tag({
           variant="unstyled"
         >
           {content}
-        </Button>
+        </StudioButton>
       ) : (
         <span className="min-w-0 wrap-anywhere">{content}</span>
       )}
       {onRemove && (
-        <Button
+        <StudioButton
           aria-label={removeLabel ?? (label ? `Remove ${label}` : "Remove tag")}
           className={tagStyles.remove}
           onClick={onRemove}
@@ -59,7 +59,7 @@ export function Tag({
           variant="unstyled"
         >
           <X aria-hidden="true" size={12} />
-        </Button>
+        </StudioButton>
       )}
     </span>
   );

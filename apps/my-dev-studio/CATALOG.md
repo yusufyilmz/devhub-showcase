@@ -8,23 +8,24 @@
 
 No public package export map or main entry is declared.
 
-| Script         | Command                                                                                                                                                                                                                                                                |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `build`        | `next build`                                                                                                                                                                                                                                                           |
-| `clean`        | `node -e "require('node:fs').rmSync('.next',{recursive:true,force:true})"`                                                                                                                                                                                             |
-| `demo:seed`    | `node --env-file-if-exists=.env.local scripts/seed-demo.mjs`                                                                                                                                                                                                           |
-| `dev`          | `next dev --port=3001`                                                                                                                                                                                                                                                 |
-| `format`       | `biome format --write .`                                                                                                                                                                                                                                               |
-| `format:check` | `biome format .`                                                                                                                                                                                                                                                       |
-| `kill`         | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:3001 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
-| `lint`         | `biome lint .`                                                                                                                                                                                                                                                         |
-| `lint:check`   | `biome lint .`                                                                                                                                                                                                                                                         |
-| `lint:fix`     | `biome lint --write .`                                                                                                                                                                                                                                                 |
-| `start`        | `next start --port=3001`                                                                                                                                                                                                                                               |
-| `test`         | `vitest run`                                                                                                                                                                                                                                                           |
-| `test:e2e`     | `playwright test`                                                                                                                                                                                                                                                      |
-| `typecheck`    | `tsc --noEmit`                                                                                                                                                                                                                                                         |
-| `types:check`  | `pnpm typecheck`                                                                                                                                                                                                                                                       |
+| Script | Command |
+| --- | --- |
+| `build` | `next build` |
+| `clean` | `node -e "require('node:fs').rmSync('.next',{recursive:true,force:true})"` |
+| `demo:seed` | `node --env-file-if-exists=.env.local scripts/seed-demo.mjs` |
+| `dev` | `next dev --port=3001` |
+| `format` | `biome format --write .` |
+| `format:check` | `biome format .` |
+| `kill` | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:3001 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
+| `lint` | `biome lint .` |
+| `lint:check` | `biome lint .` |
+| `lint:fix` | `biome lint --write .` |
+| `start` | `next start --port=3001` |
+| `test` | `vitest run` |
+| `test:e2e` | `playwright test --project desktop-chromium --project mobile-chromium` |
+| `test:ui` | `playwright test --project visual-chromium` |
+| `typecheck` | `tsc --noEmit` |
+| `types:check` | `pnpm typecheck` |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
@@ -41,16 +42,14 @@ No public package export map or main entry is declared.
 | `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
-| `lucide-react`              | `^1.78.0`        | dependencies    |
+| `lucide-react`              | `^1.86.0`        | dependencies    |
 | `next`                      | `16.4.6`         | dependencies    |
-| `pdfmake`                   | `0.3.15`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |
 | `sharp`                     | `0.35.5`         | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
-| `@shared/test`              | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@storybook/react-vite`     | `^10.6.8`        | devDependencies |
+| `@storybook/react-vite`     | `^11.0.2`        | devDependencies |
 | `@tailwindcss/postcss`      | `4.3.5`          | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `@types/react`              | `19.3.0`         | devDependencies |

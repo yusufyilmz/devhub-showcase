@@ -2,17 +2,17 @@ name: CI / CD
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
   push:
-    branches: [ main ]
+    branches: [main]
 
   workflow_dispatch:
     inputs:
       application:
         description: Application to deploy after verification
         type: choice
-        options: [ all, studio, fitness ]
+        options: [all, studio, fitness]
         default: all
 
 permissions:
@@ -75,7 +75,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -112,7 +112,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -140,7 +140,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -168,7 +168,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -205,7 +205,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -234,7 +234,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -248,7 +248,6 @@ jobs:
         with:
           path: |
             apps/my-dev-studio/.next/cache
-            apps/my-fitness-app/.next/cache
           key: ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.job }}
           restore-keys: |
             ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-
@@ -259,51 +258,10 @@ jobs:
       - name: Studio browser tests
         run: pnpm test:e2e:studio
 
-  browser-fitness:
-    if: ${{ github.event.repository.private == false }}
-    name: Fitness Playwright (non-blocking)
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    continue-on-error: true
-    env:
-      NEXT_TELEMETRY_DISABLED: "1"
-      TURBO_TELEMETRY_DISABLED: "1"
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 12.25.1
-          cache: false
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Cache Next.js incremental build
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
-        with:
-          path: |
-            apps/my-dev-studio/.next/cache
-            apps/my-fitness-app/.next/cache
-          key: ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.job }}
-          restore-keys: |
-            ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-
-      # The Fitness Playwright webServer builds its app with fixture environment variables.
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
-      - name: Fitness browser tests
-        run: pnpm test:e2e:fitness
-
   verify:
     name: Verify
     # Code quality reports separately so it cannot block deployment.
-    needs: [ unit, database, build, storybook ]
+    needs: [unit, database, build, storybook]
     if: ${{ !cancelled() && github.event.repository.private == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -322,7 +280,7 @@ jobs:
 
   deploy-studio:
     name: Deploy Studio
-    needs: [ changes, verify ]
+    needs: [changes, verify]
 
     if: >-
       ${{ github.event.repository.private == false
@@ -339,26 +297,3 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       DEPLOY_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-
-  # ----------------------------------------
-  # Deploy Fitness OS
-  # ----------------------------------------
-  deploy-fitness:
-    name: Deploy Fitness OS
-    needs: [ changes, verify ]
-
-    if: >-
-      ${{ github.event.repository.private == false
-      && github.repository == 'yusufyilmz/devhub-showcase'
-      && github.ref == 'refs/heads/main'
-      && github.event_name != 'pull_request'
-      && needs.changes.outputs.fitness == 'true' }}
-    uses: ./.github/workflows/deploy-app.yml
-
-    with:
-      application: fitness
-
-    secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      DEPLOY_PROJECT_ID: ${{ vars.VERCEL_FITNESS_PROJECT_ID }}

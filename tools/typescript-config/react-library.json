@@ -2,7 +2,8 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "verbatimModuleSyntax": false
+    "lib": ["DOM", "DOM.Iterable", "ES2025"]
   },
-  "extends": "./base.json"
+  "extends": "./base.json",
+  "files": ["./css.d.ts"]
 }

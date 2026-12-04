@@ -2,9 +2,9 @@
 import { Plus, X } from "lucide-react";
 
 import type { MealIngredient } from "@shared/lib/types";
-import { Button as LibraryButton } from "@shared/ui/button";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 
 interface Props {
   items: MealIngredient[];
@@ -41,7 +41,7 @@ export function IngredientEditor({ mealTaskId, items, onChange }: Props) {
                 value={item.name}
               />
             </LibraryLabel>
-            <LibraryButton
+            <StudioButton
               aria-label={`Remove ${item.name}`}
               className="icon-btn [display:inline-flex] [align-items:center] [justify-content:center] [min-width:34px] [min-height:34px] [padding:8px] [color:var(--muted)] [background:transparent] [border:0] [border-radius:6px] hover:[background:var(--surface-soft)] hover:[color:var(--accent)] [background:var(--surface-soft)] danger [color:var(--danger)]"
               onClick={() => onChange(items.filter((i) => i.id !== item.id))}
@@ -49,7 +49,7 @@ export function IngredientEditor({ mealTaskId, items, onChange }: Props) {
               variant="unstyled"
             >
               <X size={16} />
-            </LibraryButton>
+            </StudioButton>
           </div>
           <div className="form-grid [display:grid] [grid-template-columns:1fr_1fr] [gap:15px] three [grid-template-columns:repeat(3,_1fr)] max-[700px]:[gap:8px]">
             <LibraryLabel unstyled>
@@ -135,7 +135,7 @@ export function IngredientEditor({ mealTaskId, items, onChange }: Props) {
           </LibraryLabel>
         </div>
       ))}
-      <LibraryButton
+      <StudioButton
         className="outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] [background:var(--surface)] [border:1px_solid_var(--line)] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]"
         onClick={() =>
           onChange([
@@ -161,7 +161,7 @@ export function IngredientEditor({ mealTaskId, items, onChange }: Props) {
       >
         <Plus size={16} />
         Add ingredient
-      </LibraryButton>
+      </StudioButton>
     </section>
   );
 }

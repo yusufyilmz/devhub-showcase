@@ -65,7 +65,7 @@ export const ArticleSidebar = () => {
 ### **Button Variant (Recommended)**
 
 ```tsx
-<ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />;
+<ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />
 ```
 
 **Renders:** `[🗃️ Convert to Trello Task]`
@@ -73,7 +73,7 @@ export const ArticleSidebar = () => {
 ### **Icon Variant (Compact)**
 
 ```tsx
-<ArticleToTrelloButton article={currentArticle} size="small" variant="icon" />;
+<ArticleToTrelloButton article={currentArticle} size="small" variant="icon" />
 ```
 
 **Renders:** `[🗃️]` (icon only with tooltip)
@@ -87,7 +87,7 @@ export const ArticleSidebar = () => {
   disabled={!currentArticle.title} // Disable if no title
   size="large"
   variant="button"
-/>;
+/>
 ```
 
 ## 📊 Article Data Mapping
@@ -107,12 +107,7 @@ export const ArticleSidebar = () => {
 ### **Generated Card Description Format:**
 
 ```markdown
-**Article:** Building Scalable React Components
-**Link:** /article/scalable-react-components-52307777
-**Summary:** A comprehensive guide to building maintainable components...
-**Created:** 12/10/2024
-**Modified:** 12/10/2024
-**Views:** 1,247
+**Article:** Building Scalable React Components **Link:** /article/scalable-react-components-52307777 **Summary:** A comprehensive guide to building maintainable components... **Created:** 12/10/2024 **Modified:** 12/10/2024 **Views:** 1,247
 
 **Content:**
 
@@ -196,17 +191,13 @@ const handleTrelloConversion = (article: CurrentArticle) => {
   analytics.track("article_converted_to_trello", {
     articleId: article.uuid,
     articleTitle: article.title,
-    wordCount: article.markdown?.length || 0,
+    wordCount: article.markdown?.length || 0
   });
 };
 
 return (
   <div onClick={() => handleTrelloConversion(currentArticle)}>
-    <ArticleToTrelloButton
-      article={currentArticle}
-      size="medium"
-      variant="button"
-    />
+    <ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />
   </div>
 );
 ```

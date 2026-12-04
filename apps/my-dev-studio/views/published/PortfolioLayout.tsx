@@ -10,11 +10,11 @@ import {
   type SectionRendererId,
   selectPortfolioContent,
 } from "@shared/config";
-import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Footer } from "@shared/ui/footer";
 import { Header, SkipLink } from "@shared/ui/header";
 import { HeroSurface } from "@shared/ui/layout";
+import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 
 import { type ArrangePortfolioSections, RegisteredSections } from "./RegisteredSections";
@@ -97,12 +97,13 @@ export function PortfolioLayout({
             </p>
             <div className="folio-actions mt-6 flex flex-wrap items-center gap-6 text-[13px] [&_a]:py-2.5">
               {projects.length > 0 && (
-                <Button
+                <StudioButton
                   className="folio-primary rounded-[3px] border border-primary bg-primary px-5 py-3.5 font-[650] text-background no-underline"
                   href="#work"
+                  variant="default"
                 >
                   {text.exploreWork} <span aria-hidden="true">↗</span>
-                </Button>
+                </StudioButton>
               )}
               <a href={`/${username}/cv.pdf`}>
                 {text.downloadCv} <span aria-hidden="true">↓</span>
@@ -168,6 +169,7 @@ function Work({ profile, visual = false }: { profile: PortfolioProfile; visual?:
                     {project.coverImage ? (
                       // Public user supplied images are loaded directly by the visitor;
                       // the app server never fetches arbitrary remote image URLs.
+                      // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
                       <img
                         alt={project.name}
                         height={600}

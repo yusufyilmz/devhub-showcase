@@ -12,24 +12,24 @@ Package `@shared/utils` in `packages/utils`.
 
 ## Helpers on the package root
 
-| File                               | Symbols                                                                |
-| ---------------------------------- | ---------------------------------------------------------------------- |
-| `src/helpers/createUUID.ts`        | `createUUID`                                                           |
-| `src/helpers/url.ts`               | `joinUrl`, `toAbsoluteUrl`, `ensureLeadingSlash`, `stripTrailingSlash` |
-| `src/helpers/url.test.ts`          | URL helper tests                                                       |
-| `src/helpers/format-date.ts`       | `formatDateRange`                                                      |
-| `src/helpers/format-text.ts`       | `capitalizeFirstLetter`                                                |
-| `src/helpers/fetchTimeout.ts`      | `fetchTimeout`                                                         |
-| `src/helpers/sleepMs.ts`           | `sleepMs`                                                              |
-| `src/helpers/flatten.ts`           | `flatten`, `flattenFlat`, `unflattenObject`                            |
-| `src/helpers/debugBus.ts`          | Debug bus emitters                                                     |
-| `src/helpers/wsMetrics.ts`         | In-process connection counters                                         |
-| `src/helpers/markdownUtils.ts`     | Markdown helper                                                        |
-| `src/helpers/camel-case.ts`        | Case conversion                                                        |
-| `src/helpers/nullsToUndefined.ts`  | `NullsToUndefined`                                                     |
-| `src/helpers/removeNulls.ts`       | Null removal                                                           |
-| `src/helpers/isNullOrUndefined.ts` | Null check                                                             |
-| `src/helpers/isMobile.ts`          | `isMobile` user-agent check, not the React hook                        |
+| File | Symbols |
+| --- | --- |
+| `src/helpers/createUUID.ts` | `createUUID` |
+| `src/helpers/url.ts` | `joinUrl`, `toAbsoluteUrl`, `ensureLeadingSlash`, `stripTrailingSlash` |
+| `src/helpers/url.test.ts` | URL helper tests |
+| `src/helpers/format-date.ts` | `formatDateRange` |
+| `src/helpers/format-text.ts` | `capitalizeFirstLetter` |
+| `src/helpers/fetchTimeout.ts` | `fetchTimeout` |
+| `src/helpers/sleepMs.ts` | `sleepMs` |
+| `src/helpers/flatten.ts` | `flatten`, `flattenFlat`, `unflattenObject` |
+| `src/helpers/debugBus.ts` | Debug bus emitters |
+| `src/helpers/wsMetrics.ts` | In-process connection counters |
+| `src/helpers/markdownUtils.ts` | Markdown helper |
+| `src/helpers/camel-case.ts` | Case conversion |
+| `src/helpers/nullsToUndefined.ts` | `NullsToUndefined` |
+| `src/helpers/removeNulls.ts` | Null removal |
+| `src/helpers/isNullOrUndefined.ts` | Null check |
+| `src/helpers/isMobile.ts` | `isMobile` user-agent check, not the React hook |
 
 The React viewport hook is `useIsMobile` in `@shared/runtime`.
 

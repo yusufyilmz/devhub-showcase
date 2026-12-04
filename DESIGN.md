@@ -217,11 +217,24 @@ See the [AI quick start](.agents/README.md) and [full CLI usage](tools/cli/READM
 
 ## Stylesheet architecture
 
-Keep tokens and the foundation layer in `packages/ui/src/styles`. Use Tailwind
-utilities and shared UI components for layouts and controls. Put component CSS
-next to the component that loads it. The global bundles load tokens, themes,
-layout rules and resets. Fitness styles live with the Fitness app. The
-Storybook demo shell lives with the Storybook app.
+Keep tokens and the foundation layer in `packages/ui/src/styles`. Global bundles load tokens, themes, layout rules and resets. The Storybook demo shell lives with the Storybook app.
+
+## Styling policy (mandatory)
+
+All component and page styling MUST use Tailwind CSS utilities and existing design tokens by default.
+
+1. Prefer Tailwind utilities for layouts, spacing, typography, colors, responsive behavior, hover states, transitions and animations.
+2. Do NOT create CSS files, CSS modules, styled-jsx or custom CSS classes when Tailwind can achieve the same result.
+3. Custom CSS is allowed ONLY when Tailwind cannot reasonably implement the required behavior.
+4. Exceptions include global resets, theme definitions, design tokens, font declarations, unavoidable third-party overrides and unsupported CSS behavior.
+5. Before introducing CSS, evaluate Tailwind utilities, variants, arbitrary values and existing shared components.
+6. All colors, spacing, typography, shadows and radii MUST respect existing theme tokens.
+7. Do not introduce hardcoded colors or duplicate Tailwind utilities in custom CSS.
+8. Document the technical justification for every new CSS exception.
+9. When modifying existing components, prefer migrating component-specific CSS to Tailwind where practical. Existing CSS does not require immediate removal.
+10. Prefer Tailwind transitions and animations. Use Framer Motion when more advanced interaction or animation orchestration is required.
+
+These rules apply to all apps, packages, shared components, page builders and Storybook examples.
 
 Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-brand`, `data-theme`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
 
@@ -291,18 +304,18 @@ Dark mode inverts the component theme: background becomes `#0a0a0a` and primary 
 
 Component type is Inter, loaded as `--font-heading`, `--font-body`, `--font-label`, and `--font-code`. Published chrome also references Geist Sans for body and Geist Mono for eyebrows and the scroll hint.
 
-| Style                  | Size | Weight | Line height | Tracking | Use                                     |
-| ---------------------- | ---- | ------ | ----------- | -------- | --------------------------------------- |
-| `{typography.display}` | 36px | 700    | 1.25        | -0.025em | `Typography` h1                         |
-| `{typography.h2}`      | 30px | 700    | 1.25        | -0.025em | h2                                      |
-| `{typography.h3}`      | 24px | 600    | 1.25        | -0.025em | h3                                      |
-| `{typography.h4}`      | 20px | 600    | 1.25        | -0.025em | h4                                      |
-| `{typography.lead}`    | 18px | 500    | 1.625       | 0        | Lead                                    |
-| `{typography.body}`    | 16px | 400    | 1.625       | 0        | Body                                    |
-| `{typography.body-sm}` | 14px | 500    | 1.25        | 0        | Buttons, small body                     |
-| `{typography.caption}` | 12px | 400    | 1.5         | 0        | Captions, badges                        |
-| `{typography.eyebrow}` | 11px | 500    | 1.6         | 0.15em   | Section labels, uppercase               |
-| `{typography.code}`    | 14px | 400    | 1.5         | 0        | Inline code on `{colors.muted}` surface |
+| Style | Size | Weight | Line height | Tracking | Use |
+| --- | --- | --- | --- | --- | --- |
+| `{typography.display}` | 36px | 700 | 1.25 | -0.025em | `Typography` h1 |
+| `{typography.h2}` | 30px | 700 | 1.25 | -0.025em | h2 |
+| `{typography.h3}` | 24px | 600 | 1.25 | -0.025em | h3 |
+| `{typography.h4}` | 20px | 600 | 1.25 | -0.025em | h4 |
+| `{typography.lead}` | 18px | 500 | 1.625 | 0 | Lead |
+| `{typography.body}` | 16px | 400 | 1.625 | 0 | Body |
+| `{typography.body-sm}` | 14px | 500 | 1.25 | 0 | Buttons, small body |
+| `{typography.caption}` | 12px | 400 | 1.5 | 0 | Captions, badges |
+| `{typography.eyebrow}` | 11px | 500 | 1.6 | 0.15em | Section labels, uppercase |
+| `{typography.code}` | 14px | 400 | 1.5 | 0 | Inline code on `{colors.muted}` surface |
 
 The type scale is multiplied by `--text-scale` (default 1): 12, 14, 16, 18, 20, 24, and 30px. Published hero titles are the exception. They use `clamp(52px, 7vw, 96px)`, weight 650, and tracking `-0.07em`.
 
@@ -402,13 +415,13 @@ Background `{colors.card}`, text `{colors.ink}`, 1px border, radius `{rounded.xl
 
 **`section-card`** is the published version. Background `{colors.surface-studio}`, 14px radius, 24px padding, and the soft shadow above. Hover shifts the border toward the accent.
 
-| `variant`  | Surface                                           | Use                                                |
-| ---------- | ------------------------------------------------- | -------------------------------------------------- |
-| `default`  | Solid card fill without a shadow                  | Ordinary content and repeated panels               |
-| `elevated` | Solid fill with a large shadow                    | A lead panel that needs more depth                 |
-| `glass`    | Translucent fill with backdrop blur               | Cards over visible media or decorative backgrounds |
-| `gradient` | Theme primary and accent tones over the card fill | A highlighted group, such as portfolio skills      |
-| `subtle`   | Muted fill with a softer border                   | Secondary or nested content                        |
+| `variant` | Surface | Use |
+| --- | --- | --- |
+| `default` | Solid card fill without a shadow | Ordinary content and repeated panels |
+| `elevated` | Solid fill with a large shadow | A lead panel that needs more depth |
+| `glass` | Translucent fill with backdrop blur | Cards over visible media or decorative backgrounds |
+| `gradient` | Theme primary and accent tones over the card fill | A highlighted group, such as portfolio skills |
+| `subtle` | Muted fill with a softer border | Secondary or nested content |
 
 Set the surface with `variant`, then choose `layout` and `interaction` separately. The Skills grid uses `variant="gradient"`, `layout="plain"`, and `interaction="static"`. The category stays stationary while each skill tag handles its own hover effect. For cards built with `contentOptions`, set `contentOptions.variant` instead. The `appearance` prop adds another fill treatment, so combine it with `variant` only when the intended composition uses both.
 
@@ -488,32 +501,13 @@ Portfolio sections share one frame, `.library-section`, styled in `packages/ui/s
 
 ### Assistant surfaces
 
-The homepage composer sits beneath the capabilities strip at a maximum width of
-800px. Use ChatComposer, a single rounded surface with one icon-only arrow action;
-its accessible name is Send message. Do not nest the old chat textarea panel in
-the homepage hero. StudioChatScreen provides the full-page conversation layout:
-a quiet workspace sidebar, a centered empty state, and a bottom composer once
-the conversation starts. Use semantic background, card, foreground, border and
-muted tokens, shared spacing and radius tokens, and a flat hairline surface.
-The mobile layout replaces the sidebar with an explicit workspace disclosure.
+The homepage composer sits beneath the capabilities strip at a maximum width of 800px. Use ChatComposer, a single rounded surface with one icon-only arrow action; its accessible name is Send message. Do not nest the old chat textarea panel in the homepage hero. StudioChatScreen provides the full-page conversation layout: a quiet workspace sidebar, a centered empty state, and a bottom composer once the conversation starts. Use semantic background, card, foreground, border and muted tokens, shared spacing and radius tokens, and a flat hairline surface. The mobile layout replaces the sidebar with an explicit workspace disclosure.
 
-HeroSurface supplies the shared low-contrast orbit treatment when no image or
-video is configured. Authored media keeps its existing overlay behavior.
-Example gallery previews are rendered portfolio content, not lazy iframes.
+HeroSurface supplies the shared low-contrast orbit treatment when no image or video is configured. Authored media keeps its existing overlay behavior. Example gallery previews are rendered portfolio content, not lazy iframes.
 
-Use `@shared/ui/card`, `@shared/ui/button`, `@shared/ui/input` and
-`@shared/ui/textarea` in product compositions. Elevation and focus styling live in
-`packages/ui/src/cards/surfaces.css`, loaded with the foundation bundle.
-Cards use `interaction="lift"` by default for an accent-tinted hover wash and
-a stronger border. Use `interaction="static"` for a preview frame or nested surface
-that should stay on the plain card fill. Hover is limited to fine pointers, with matching
-focus-within border color.
-Reduced motion removes the hover wash and transitions.
+Use `@shared/ui/card`, `@shared/ui/button`, `@shared/ui/input` and `@shared/ui/textarea` in product compositions. Elevation and focus styling live in `packages/ui/src/cards/surfaces.css`, loaded with the foundation bundle. Cards use `interaction="lift"` by default for an accent-tinted hover wash and a stronger border. Use `interaction="static"` for a preview frame or nested surface that should stay on the plain card fill. Hover is limited to fine pointers, with matching focus-within border color. Reduced motion removes the hover wash and transitions.
 
-Use `Card asChild layout="plain"` around an existing section or article to keep
-its semantics and page layout. Existing published palettes use the explicit
-`surface="portfolio"` adapter, which maps local card tokens without overwriting
-root shadcn tokens. New semantic screens use the default surface.
+Use `Card asChild layout="plain"` around an existing section or article to keep its semantics and page layout. Existing published palettes use the explicit `surface="portfolio"` adapter, which maps local card tokens without overwriting root shadcn tokens. New semantic screens use the default surface.
 
 ## Cross-app design contract (November 2026)
 
@@ -521,14 +515,14 @@ This section **extends** the token and component recipes above. It does not rese
 
 ### Experience hierarchy and page compositions
 
-| Surface                                   | Composition                                                                                                                                   | Primary action and visual restraint                                                                                                 |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| MyDevStudio marketing home                | Shared header → concise introduction/hero → capabilities/feature blocks → portfolio examples → assistant composer when available → FAQ/footer | One primary CTA per region; do not claim unavailable AI or billing capabilities                                                     |
-| Published `/{username}` portfolio and CV  | Sticky 78px chrome → hero/introduction → configured section blocks in user-defined order → contact/links/footer                               | Honor publication visibility and the selected portfolio theme, never expose owner-only controls or private data                     |
-| Studio owner/editor                       | Navigation/workspace context → page title/status → action toolbar → editor/preview in balanced panels → inline success/error feedback         | Save/publish clearly distinct; preserve unsaved state, revision conflict and owner access controls                                  |
-| Studio assistants, Job Hunter and billing | Compact workspace navigation → task/conversation/results area → persistent contextual controls; tables where data dense                       | Label loading, source, entitlement and irreversible actions; do not imply AI success until confirmed                                |
-| Fitness OS                                | Responsive day/week calendar or agenda → chronological task rows → drill-down details, meal/gym task flows and reminders                      | Touch-first completion/drag affordances; time order matters more than decorative categories; preserve task ownership and skip logic |
-| Storybook                                 | Isolated components with theme/brand/spacing controls and meaningful state fixtures                                                           | Story states demonstrate controls, not personal credentials or production records                                                   |
+| Surface | Composition | Primary action and visual restraint |
+| --- | --- | --- |
+| MyDevStudio marketing home | Shared header → concise introduction/hero → capabilities/feature blocks → portfolio examples → assistant composer when available → FAQ/footer | One primary CTA per region; do not claim unavailable AI or billing capabilities |
+| Published `/{username}` portfolio and CV | Sticky 78px chrome → hero/introduction → configured section blocks in user-defined order → contact/links/footer | Honor publication visibility and the selected portfolio theme, never expose owner-only controls or private data |
+| Studio owner/editor | Navigation/workspace context → page title/status → action toolbar → editor/preview in balanced panels → inline success/error feedback | Save/publish clearly distinct; preserve unsaved state, revision conflict and owner access controls |
+| Studio assistants, Job Hunter and billing | Compact workspace navigation → task/conversation/results area → persistent contextual controls; tables where data dense | Label loading, source, entitlement and irreversible actions; do not imply AI success until confirmed |
+| Fitness OS | Responsive day/week calendar or agenda → chronological task rows → drill-down details, meal/gym task flows and reminders | Touch-first completion/drag affordances; time order matters more than decorative categories; preserve task ownership and skip logic |
+| Storybook | Isolated components with theme/brand/spacing controls and meaningful state fixtures | Story states demonstrate controls, not personal credentials or production records |
 
 **Illustrative Studio screen:**
 
@@ -567,12 +561,12 @@ These are **targets for future UI changes**, not claims that every illustrated s
 
 Use existing breakpoints and available CSS variables as the source of truth. For new compositions, target:
 
-| Width       | Gutters | Layout                                                                                          |
-| ----------- | ------- | ----------------------------------------------------------------------------------------------- |
-| 320–639px   | 16px    | One-column content; horizontal tabs scroll with visible affordance; drawers for long navigation |
-| 640–1023px  | 24px    | Flexible two-column cards where readable; editors switch between stacked/toggleable preview     |
-| 1024–1279px | 32px    | Side navigation + workspace, bounded content                                                    |
-| >=1280px    | 40px    | Limit reading/content width to ~1200–1280px; avoid infinitely stretched text                    |
+| Width | Gutters | Layout |
+| --- | --- | --- |
+| 320–639px | 16px | One-column content; horizontal tabs scroll with visible affordance; drawers for long navigation |
+| 640–1023px | 24px | Flexible two-column cards where readable; editors switch between stacked/toggleable preview |
+| 1024–1279px | 32px | Side navigation + workspace, bounded content |
+| >=1280px | 40px | Limit reading/content width to ~1200–1280px; avoid infinitely stretched text |
 
 Maintain the existing **4px base scale and Compact / Comfortable / Spacious presets**; do not replace them with an incompatible 8px-only spacing model. Composition gaps should generally use multiples of 8px, with 4px for small icon/label alignment. Desktop marketing sections may use the existing 82px published-page rhythm. Prefer 44px usable touch targets for primary mobile interactions; the 24–36px compact controls documented above remain appropriate in dense desktop toolbars when their tap targets are enlarged on touch layouts. Use tabular numerals for hours, workout reps, prices and analytics.
 
@@ -597,15 +591,15 @@ Test these as _independent_ dimensions: foundation appearance (light/dark/system
 
 Every major block must define:
 
-| State                            | Expected treatment                                                        |
-| -------------------------------- | ------------------------------------------------------------------------- |
-| Loading                          | Skeleton matches final text/media geometry and reserves space             |
-| Empty                            | Useful explanation, clear action if allowed, no fabricated sample records |
-| Error                            | Error message + safe retry while preserving user edits                    |
-| Permission denied                | Explicit sign-in/access state, without private data fallback              |
-| Saving/processing                | Non-duplicating action, disabled only as needed, status announced         |
-| Success                          | Confirmed result and clear next action, not an optimistic promise         |
-| Offline/notification unavailable | Honest fallback and recovery instructions                                 |
+| State | Expected treatment |
+| --- | --- |
+| Loading | Skeleton matches final text/media geometry and reserves space |
+| Empty | Useful explanation, clear action if allowed, no fabricated sample records |
+| Error | Error message + safe retry while preserving user edits |
+| Permission denied | Explicit sign-in/access state, without private data fallback |
+| Saving/processing | Non-duplicating action, disabled only as needed, status announced |
+| Success | Confirmed result and clear next action, not an optimistic promise |
+| Offline/notification unavailable | Honest fallback and recovery instructions |
 
 For authentication, billing, AI and saved tasks, **visual polish must not change behavior**: keep the server as authority for access, published snapshots, subscriptions, revisions, and ownership. Do not make disabled integrations look available.
 

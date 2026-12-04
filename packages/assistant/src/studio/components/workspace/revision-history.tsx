@@ -2,8 +2,7 @@
 import { useCallback } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
-import { urls } from "@shared/config/urls";
-import { useStudioRequest } from "@shared/runtime/studio";
+import { usePortfolioActions } from "@shared/ui/providers";
 
 import { RevisionHistory } from "../../../portfolio/components/index";
 export function OwnerRevisionHistory({
@@ -17,22 +16,19 @@ export function OwnerRevisionHistory({
   revision: number;
   onChange: (profile: PortfolioProfile) => void;
 }) {
-  const request = useStudioRequest();
-  const endpoint = managedId ? urls.studio.managedHistory(managedId) : urls.studio.profileHistory();
+  const { history } = usePortfolioActions();
   const load = useCallback(async () => {
-    const response = await request(endpoint);
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
-    return data;
-  }, [request, endpoint]);
+    const result = await history.list(managedId);
+    if (!result.ok) throw new Error(result.error);
+    return result;
+  }, [history, managedId]);
   const read = useCallback(
     async (value: number) => {
-      const response = await request(`${endpoint}?revision=${value}`);
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      return data;
+      const result = await history.read(value, managedId);
+      if (!result.ok) throw new Error(result.error);
+      return result;
     },
-    [request, endpoint],
+    [history, managedId],
   );
   return (
     <RevisionHistory

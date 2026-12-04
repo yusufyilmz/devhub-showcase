@@ -3,7 +3,6 @@
 import type { PortfolioProfile } from "@shared/config";
 import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/cv-import";
 import { profileSchema } from "@shared/lib/profiles";
-import { StudioButton } from "@shared/ui/button";
 import { Field, LinesField } from "@shared/ui/forms";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
@@ -14,6 +13,7 @@ import {
   ProjectsEditor,
   SkillsEditor,
 } from "@shared/ui/sections";
+import { StudioButton } from "@shared/ui/studio-button";
 
 const labels: Record<CvImportGroup, string> = {
   about: "About",

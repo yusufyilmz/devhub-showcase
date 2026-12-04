@@ -1,5 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from "@shared/ui/alert";
-import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { env } from "@/env";
 import { configured } from "@/services/auth/auth";
@@ -18,9 +18,9 @@ export default async function Page() {
             The demo is available while the workspace is being set up.
           </AlertDescription>
         </Alert>
-        <Button href="/preview" variant="outline">
+        <StudioButton href="/preview" variant="outline">
           Explore the demo
-        </Button>
+        </StudioButton>
       </main>
     );
   return <FitnessApp />;

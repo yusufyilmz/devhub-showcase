@@ -49,10 +49,12 @@ function sharedCatalogSource(pkg: WorkspacePackage, existing: string | undefined
   const guidance = packageGuidance(existing);
   const renderedGuidance =
     pkg.manifest.name === "@shared/ui"
-      ? guidance.replace(
-          /^\| Attribute +\| Values +\|\n(?:\|[^\n]*\n)*?\| Portfolio accents [^\n]*\n/m,
-          "<!-- registry:theme-options -->\n",
-        )
+      ? guidance
+          .replace(
+            /^\| Attribute +\| Values +\|\n(?:\|[^\n]*\n)*?\| Portfolio accents [^\n]*\n/m,
+            "<!-- registry:theme-options -->\n",
+          )
+          .replace(/(^## Actions\n\n)(?:\|[^\n]*\n)+/m, "$1<!-- registry:actions -->\n")
       : guidance;
   return renderHbs(fs.readFileSync(packageTemplatePath, "utf8"), {
     agentsReadme: `${rootPrefix}.agents/README.md`,

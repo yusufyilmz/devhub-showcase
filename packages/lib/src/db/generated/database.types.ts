@@ -988,6 +988,26 @@ export interface Database {
         Args: { operation: string; page_slug?: string; page_title?: string; replacement_home?: string; target_page?: string; target_site: string };
         Returns: string;
       };
+      pageforge_report_release: {
+        Args: { target_handle: string; report_reason: string };
+        Returns: boolean;
+      };
+      pageforge_operator_withdraw: {
+        Args: { target_site: string; expected_release: string };
+        Returns: boolean;
+      };
+      pageforge_allocate: {
+        Args: { request_id: string; operation: string; input: Json; template_draft?: Json };
+        Returns: string;
+      };
+      pageforge_usage: {
+        Args: { target_site?: string };
+        Returns: Json;
+      };
+      pageforge_restore_draft_page: {
+        Args: { target_site: string; target_page: string };
+        Returns: string;
+      };
       pageforge_upload_asset: {
         Args: { asset_label: string; png_base64: string; target_site: string };
         Returns: string;
@@ -1010,6 +1030,34 @@ export interface Database {
       };
       pageforge_change_release: {
         Args: { change_kind: string; change_request: string; restore_release?: string; review_token: string; target_site: string };
+        Returns: Json;
+      };
+      pageforge_collection_drafts: {
+        Args: { target_site: string };
+        Returns: Json;
+      };
+      pageforge_read_collection: {
+        Args: { collection_slug: string; entry_slug?: string; filter_tag?: string; page_number?: number; target_handle: string; target_page?: string };
+        Returns: Json;
+      };
+      pageforge_write_collection: {
+        Args: { collection_slug: string; entry_slug: string; expected_revision: number; input: Json; target_site: string };
+        Returns: number;
+      };
+      pageforge_domain_claim: {
+        Args: { target_site: string };
+        Returns: Json;
+      };
+      pageforge_change_domain: {
+        Args: { hostname?: string; operation: string; target_site: string };
+        Returns: Json;
+      };
+      pageforge_finish_domain: {
+        Args: { challenge: string; hostname: string; matches: boolean; target_site: string };
+        Returns: boolean;
+      };
+      pageforge_domain_route: {
+        Args: { hostname?: string; target_handle?: string };
         Returns: Json;
       };
       pageforge_read_release: {

@@ -12,7 +12,7 @@ import {
   Volume2,
 } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Alert, AlertDescription } from "../../feedback/alert";
 import type { NotificationPreferencesProps } from "./types";
 
@@ -30,7 +30,7 @@ function DeviceAction({
   onClick: () => void;
 }) {
   return (
-    <Button
+    <StudioButton
       className="h-auto min-h-10 max-w-full justify-start py-2 whitespace-normal text-start"
       disabled={disabled}
       onClick={onClick}
@@ -40,7 +40,7 @@ function DeviceAction({
       variant="outline"
     >
       {label}
-    </Button>
+    </StudioButton>
   );
 }
 

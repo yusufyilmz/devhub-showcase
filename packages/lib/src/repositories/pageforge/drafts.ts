@@ -23,16 +23,60 @@ export class PageForgePersistenceError extends Error {
 
 const revisionSchema = z.strictObject({ revision: z.number().int().positive() });
 
+const usageCount = z.object({
+  limit: z.number().int().positive(),
+  used: z.number().int().nonnegative(),
+});
+const usageSchema = z.object({
+  images: usageCount,
+  pages: usageCount,
+  plan: z.enum(["free", "pro"]),
+  sites: usageCount,
+  storage: usageCount,
+});
+export type PageForgeUsage = z.output<typeof usageSchema>;
+
 export class PageForgeDraftRepository {
   constructor(
     private readonly client: SupabaseDbClient,
     private readonly ownerId: string,
   ) {}
 
-  async createSite(handle: string, settings: PageForgeSettings) {
+  async usage(siteId?: string) {
+    const { data, error } = await this.client.rpc("pageforge_usage", { target_site: siteId });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return data ? usageSchema.parse(data) : null;
+  }
+
+  async restorePage(siteId: string, pageId: string) {
+    const { data, error } = await this.client.rpc("pageforge_restore_draft_page", {
+      target_page: pageId,
+      target_site: siteId,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return data;
+  }
+
+  private async allocate(requestId: string, operation: string, input: Json, draft?: Json) {
+    const { data, error } = await this.client.rpc("pageforge_allocate", {
+      input,
+      operation,
+      request_id: requestId,
+      template_draft: draft,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return data;
+  }
+
+  async createSite(handle: string, settings: PageForgeSettings, requestId?: string) {
     const decoded = pageForgeSettingsSchema.parse(settings);
     if (decoded.homePageId || decoded.navigation.length)
       throw new PageForgePersistenceError("22023");
+    if (requestId)
+      return this.allocate(requestId, "site", {
+        handle: pageForgeHandleSchema.parse(handle),
+        settings: decoded,
+      });
     const { data, error } = await this.client
       .from("sites")
       .insert({
@@ -51,11 +95,20 @@ export class PageForgeDraftRepository {
     handle: string | undefined,
     template: z.input<typeof pageForgeSiteSchema>,
     siteId?: string,
+    request?: { id: string; selection: Json },
   ) {
     const { pages, settings } = pageForgeSiteSchema.parse(template);
+    const targetHandle = handle === undefined ? "" : pageForgeHandleSchema.parse(handle);
+    if (request)
+      return this.allocate(
+        request.id,
+        "template",
+        { handle: targetHandle, key, selection: request.selection, site: siteId },
+        { pages, settings },
+      );
     const { data, error } = await this.client.rpc("pageforge_apply_template", {
       site_settings: settings,
-      target_handle: handle === undefined ? "" : pageForgeHandleSchema.parse(handle),
+      target_handle: targetHandle,
       target_site: siteId,
       template_key: key,
       template_pages: pages,
@@ -121,14 +174,16 @@ export class PageForgeDraftRepository {
     }));
   }
 
-  async listPages(siteId: string) {
-    const { data, error } = await this.client
+  async listPages(siteId: string, archived = false) {
+    const query = this.client
       .from("site_pages")
       .select("id, slug, document")
       .eq("site_id", siteId)
       .eq("owner_id", this.ownerId)
-      .is("archived_at", null)
       .order("slug");
+    const { data, error } = await (archived
+      ? query.not("archived_at", "is", null)
+      : query.is("archived_at", null));
     if (error) throw new PageForgePersistenceError(error.code);
     return data.map(({ id, slug, document }) => ({
       id,
@@ -145,15 +200,26 @@ export class PageForgeDraftRepository {
       title?: string;
       slug?: string;
       replacementHome?: string;
+      requestId?: string;
     },
   ) {
+    const slug = options.slug === undefined ? undefined : pageForgeSlugSchema.parse(options.slug);
+    const title =
+      options.title === undefined
+        ? undefined
+        : z.string().trim().min(1).max(120).parse(options.title);
+    if (options.requestId && (operation === "create" || operation === "duplicate")) {
+      return this.allocate(options.requestId, operation, {
+        page: options.pageId,
+        site: siteId,
+        slug,
+        title,
+      });
+    }
     const { data, error } = await this.client.rpc("manage_site_page", {
       operation,
-      page_slug: options.slug === undefined ? undefined : pageForgeSlugSchema.parse(options.slug),
-      page_title:
-        options.title === undefined
-          ? undefined
-          : z.string().trim().min(1).max(120).parse(options.title),
+      page_slug: slug,
+      page_title: title,
       replacement_home: options.replacementHome,
       target_page: options.pageId,
       target_site: siteId,

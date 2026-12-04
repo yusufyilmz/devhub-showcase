@@ -50,6 +50,7 @@ function sectionItems(
         content: (
           <>
             {item.coverImage && (
+              // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
               <img
                 alt={item.name}
                 height={600}

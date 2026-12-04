@@ -7,8 +7,8 @@ import { useId, useState } from "react";
 
 import { RotateCcw } from "lucide-react";
 
-import { Button } from "../../buttons/button";
 import { IconButton } from "../../buttons/icon-button";
+import { StudioButton } from "../../buttons/studio-button";
 import type { FolderStackDirection, FolderStackEntry, FolderStackProps } from "./types";
 
 export function FolderStack({
@@ -108,7 +108,7 @@ export function FolderStackItem({
     >
       <article>
         <h3 className="folder-stack-item-tab">
-          <Button
+          <StudioButton
             aria-controls={detailsId}
             aria-expanded={active}
             aria-label={label}
@@ -119,7 +119,7 @@ export function FolderStackItem({
           >
             <span className="folder-stack-item-tab-name">{entry.title}</span>
             {entry.metadata && <span className="folder-stack-item-tab-date">{entry.metadata}</span>}
-          </Button>
+          </StudioButton>
         </h3>
         <div className="folder-stack-item-sheet" hidden={!active} id={detailsId}>
           {active ? entry.content : null}

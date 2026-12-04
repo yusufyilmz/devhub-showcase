@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/config";
@@ -40,7 +41,7 @@ export function ExampleThumbnail({ item }: { item: PortfolioExample }) {
         {profile.projects.map((project, index) => (
           <div key={project.id}>
             {item.covers[project.id] ? (
-              <img
+              <Image
                 alt=""
                 height="400"
                 loading="lazy"

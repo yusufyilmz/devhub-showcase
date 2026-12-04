@@ -8,16 +8,16 @@ Use the [shared setup and result rules](index.md#before-you-start). Replace `tes
 
 **Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
 
-| Step | Clickable URL                                            | Route path           | Action                                                                 | Expected result                                                                                                | Actual result / evidence |
-| ---- | -------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 1    | [Open](https://mydevstudio.vercel.app/test-owner/edit)   | `/test-owner/edit`   | Choose Unlisted under Portfolio discovery and save without publishing. | Existing sitemap inclusion and live indexing policy are unchanged.                                             | Not run                  |
-| 2    | [Open](https://mydevstudio.vercel.app/test-owner/edit)   | `/test-owner/edit`   | Review and confirm publication of the unlisted setting.                | The reviewed discovery choice becomes live; unlisted remains accessible by link.                               | Not run                  |
-| 3    | [Open](https://mydevstudio.vercel.app/sitemap.xml)       | `/sitemap.xml`       | Inspect the sitemap and open the unlisted page directly.               | The username is absent from discovery; direct access works and page robots metadata requests noindex/nofollow. | Not run                  |
-| 4    | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | Download the unlisted CV signed out and inspect headers.               | 200 PDF with noindex/nofollow and private/no-store. This is not password protection.                           | Not run                  |
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose Unlisted under Portfolio discovery and save without publishing. | Existing sitemap inclusion and live indexing policy are unchanged. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Review and confirm publication of the unlisted setting. | The reviewed discovery choice becomes live; unlisted remains accessible by link. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/sitemap.xml) | `/sitemap.xml` | Inspect the sitemap and open the unlisted page directly. | The username is absent from discovery; direct access works and page robots metadata requests noindex/nofollow. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | Download the unlisted CV signed out and inspect headers. | 200 PDF with noindex/nofollow and private/no-store. This is not password protection. | Not run |
 
 ## Related evidence and detail
 
-- [e2e/edit/publication.spec.ts](../../../apps/my-dev-studio/e2e/edit/publication.spec.ts)
+- [e2e/edit/publication.spec.ts](../../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
 - [docs/testing/publishing-policies.md](../../../docs/testing/publishing-policies.md)
 
 Return to the [manual testing index](index.md).

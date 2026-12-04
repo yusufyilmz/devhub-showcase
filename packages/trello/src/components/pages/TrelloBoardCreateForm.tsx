@@ -2,12 +2,12 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 
-import { StudioButton } from "@shared/ui/button";
 import { Card, CardContent } from "@shared/ui/cards";
 import { Feedback } from "@shared/ui/feedback";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
 
 import {
@@ -53,11 +53,11 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
                 <StudioButton href={state.workspaceHref}>Open board</StudioButton>
               )}
               {state.href && (
-                <StudioButton href={state.href} tone="secondary">
+                <StudioButton href={state.href} variant="subtle">
                   Open in Trello
                 </StudioButton>
               )}
-              <StudioButton href={boardsHref} tone="secondary" variant="outline">
+              <StudioButton href={boardsHref} variant="subtle">
                 Back to boards
               </StudioButton>
             </div>
@@ -129,7 +129,7 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
               <StudioButton disabled={pending} type="submit">
                 {pending ? "Creating board…" : "Create board"}
               </StudioButton>
-              <StudioButton href={boardsHref} tone="secondary" variant="outline">
+              <StudioButton href={boardsHref} variant="subtle">
                 Cancel
               </StudioButton>
             </div>

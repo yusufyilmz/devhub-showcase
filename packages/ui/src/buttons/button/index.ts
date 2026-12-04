@@ -1,2 +1,1 @@
-export { Button } from "./Button";
-export { StudioButton, studioButtonClass } from "./StudioButton";
+export { Button, buttonVariants } from "./Button";

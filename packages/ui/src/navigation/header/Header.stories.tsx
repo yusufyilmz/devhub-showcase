@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { profile } from "@shared/config";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { ThemeToggle } from "../../theme/theme-toggle";
 import { Brand } from "../brand";
 import { SkipLink } from "../skip-link/SkipLink";
@@ -30,9 +30,9 @@ export const Branded: Story = {
   args: {
     actions: (
       <>
-        <Button href="#sign-in" variant="outline">
+        <StudioButton href="#sign-in" variant="outline">
           Sign in
-        </Button>
+        </StudioButton>
         <ThemeToggle />
       </>
     ),

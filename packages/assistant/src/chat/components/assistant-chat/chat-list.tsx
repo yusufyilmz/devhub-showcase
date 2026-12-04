@@ -8,11 +8,11 @@ import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-import { ActionButton } from "@shared/ui/action-button";
 import { StyledIconButton } from "@shared/ui/icon-button";
 import { ChevronDownIcon, Loader2Icon } from "@shared/ui/icons";
 import { Paper } from "@shared/ui/paper";
 import { ScrollableContainer } from "@shared/ui/scrollable-container";
+import { StudioButton } from "@shared/ui/studio-button";
 
 const chatListVariants = cva("relative", {
   defaultVariants: {
@@ -107,13 +107,13 @@ export const ChatList = React.forwardRef<HTMLDivElement, ChatListProps>(
             {/* Load More Button */}
             {showLoadMore && (
               <div className="flex justify-center py-4">
-                <ActionButton
+                <StudioButton
                   className="gap-2"
                   colorScheme="primary"
                   disabled={loading}
                   onClick={onLoadMore}
                   size="sm"
-                  variant="outlined"
+                  variant="secondary"
                 >
                   {loading ? (
                     <>
@@ -123,7 +123,7 @@ export const ChatList = React.forwardRef<HTMLDivElement, ChatListProps>(
                   ) : (
                     loadMoreText
                   )}
-                </ActionButton>
+                </StudioButton>
               </div>
             )}
 

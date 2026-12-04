@@ -1,8 +1,6 @@
 ---
 name: developing-cv-package
-description: Render CV PDFs in @shared/assistant/cv. Use when changing pdfmake
-  output, the Handlebars CV template, CV layout metrics, accent colors, or which
-  profile fields appear in a downloaded CV in packages/assistant.
+description: Render CV PDFs in @shared/assistant/cv. Use when changing pdfmake output, the Handlebars CV template, CV layout metrics, accent colors, or which profile fields appear in a downloaded CV in packages/assistant.
 ---
 
 # Developing the CV package

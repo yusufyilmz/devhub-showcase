@@ -1,7 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // TypeScript 7 provides the native CLI rather than the existing JavaScript API.
-  experimental: { useTypeScriptCli: true },
+  experimental: {
+    // Server actions default to a 1MB body; the CV version library may be 2MB (services/cv-variants).
+    serverActions: { bodySizeLimit: "2mb" },
+    useTypeScriptCli: true,
+  },
   reactStrictMode: true,
   async redirects() {
     return [
@@ -28,5 +32,7 @@ const nextConfig = {
     resolveAlias: { handlebars: "handlebars/dist/cjs/handlebars.js" },
     rules: { "*.hbs": { type: "raw" } },
   },
+  // The production build type-checks app code only; tests stay in tsconfig.json.
+  typescript: { tsconfigPath: "tsconfig.build.json" },
 };
 export default nextConfig;

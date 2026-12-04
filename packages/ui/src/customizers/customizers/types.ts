@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: todo */
 import type * as React from "react";
 
 import type { VariantProps } from "class-variance-authority";

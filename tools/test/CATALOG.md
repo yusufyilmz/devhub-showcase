@@ -6,12 +6,13 @@
 
 ## Generated package reference
 
-| Import                    | Source / condition               | Declared symbols           |
-| ------------------------- | -------------------------------- | -------------------------- |
-| `@shared/test/fixtures/*` | `./fixtures/*`                   | —                          |
-| `@shared/test/mocks/*`    | `./mocks/*.ts`                   | —                          |
-| `@shared/test/playwright` | `./support/playwright-config.ts` | `generatePlaywrightConfig` |
-| `@shared/test/setup`      | `./support/vitest-setup.ts`      | —                          |
+| Import                      | Source / condition               | Declared symbols           |
+| --------------------------- | -------------------------------- | -------------------------- |
+| `@shared/test/fixtures/*`   | `./fixtures/*`                   | —                          |
+| `@shared/test/mocks/*`      | `./mocks/*.ts`                   | —                          |
+| `@shared/test/pglite-setup` | `./support/pglite-setup.ts`      | —                          |
+| `@shared/test/playwright`   | `./support/playwright-config.ts` | `generatePlaywrightConfig` |
+| `@shared/test/setup`        | `./support/vitest-setup.ts`      | —                          |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 

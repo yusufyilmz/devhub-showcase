@@ -2,8 +2,8 @@
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { Button } from "../../buttons/button";
 import { IconButton } from "../../buttons/icon-button/IconButton";
+import { StudioButton } from "../../buttons/studio-button";
 import { MenuIcon } from "../../display/icons/Icons";
 import {
   Sheet,
@@ -36,9 +36,9 @@ export function MobileMenu({ language = "en", hiddenLinks = [] }: MobileMenuOpti
         <div className="grid gap-xs px-md pb-md [&>a]:min-h-10 [&>a]:justify-start">
           <MenuItems closeOnSelect hiddenLinks={hiddenLinks} language={language} />
           <SheetClose asChild>
-            <Button className="mt-sm" href="/login" variant="outline">
+            <StudioButton className="mt-sm" href="/login" variant="outline">
               {text.createCv}
-            </Button>
+            </StudioButton>
           </SheetClose>
         </div>
       </SheetContent>

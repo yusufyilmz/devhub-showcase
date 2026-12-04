@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
-import { StudioButton } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { billingErrorMessage } from "../constants/messages";
 import { useBillingRequest } from "../provider/billing-context";
@@ -45,13 +45,7 @@ export function BillingControls() {
       <StudioButton className="mr-2" disabled={busy} onClick={() => open("checkout")} type="button">
         Try Pro checkout
       </StudioButton>{" "}
-      <StudioButton
-        disabled={busy}
-        onClick={() => open("portal")}
-        tone="secondary"
-        type="button"
-        variant="outline"
-      >
+      <StudioButton disabled={busy} onClick={() => open("portal")} type="button" variant="subtle">
         Manage subscription
       </StudioButton>
       {error && (

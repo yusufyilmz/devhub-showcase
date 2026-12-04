@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AuthAccessError, sameOrigin } from "@shared/auth";
 import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
 import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { logger } from "@shared/utils/logger";
 
 import { isPageForgeEnabled } from "@/services/pageforge/builder-access";
 import { sitePath } from "@/services/pageforge/builder-paths";
@@ -24,14 +25,24 @@ export async function POST(request: Request, { params }: { params: Promise<{ sit
     const form = await request.formData();
     const file = form.get("image");
     const label = z.string().trim().min(1).max(120).safeParse(form.get("label"));
-    if (!(file instanceof File) || !label.success) return back("invalid");
+    const allocation = pageForgeIdSchema.safeParse(form.get("requestId"));
+    if (!(file instanceof File) || !label.success || !allocation.success) return back("invalid");
     const rendition = await makePageForgeRendition(file);
-    await repository.uploadAsset(id.data, label.data, rendition);
+    await repository.uploadAsset(id.data, label.data, rendition, allocation.data);
     return back("uploaded");
   } catch (error) {
-    if (error instanceof AuthAccessError) return new Response(null, { status: 401 });
-    if (error instanceof PageForgePersistenceError && error.code === "P0002")
-      return new Response(null, { status: 404 });
-    return back("invalid");
+    return uploadFailure(error, back);
   }
+}
+
+function uploadFailure(error: unknown, back: (result: string) => Response) {
+  if (error instanceof AuthAccessError) return new Response(null, { status: 401 });
+  if (error instanceof PageForgePersistenceError && error.code === "P0002")
+    return new Response(null, { status: 404 });
+  if (error instanceof PageForgePersistenceError && error.code === "PFG02") return back("paused");
+  if (error instanceof PageForgePersistenceError && error.code === "PFG01") {
+    logger.info("PageForge image quota reached");
+    return back("capacity");
+  }
+  return back("invalid");
 }

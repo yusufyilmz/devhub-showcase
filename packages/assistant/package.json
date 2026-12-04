@@ -8,6 +8,7 @@
     "./fitness-contract": "./src/fitness/schemas/fitness-assistant-contract.ts",
     "./chat": "./src/chat/services/main-portfolio-chat.ts",
     "./premium-chat": "./src/chat/services/premium-portfolio-chat.ts",
+    "./pageforge-proposal": "./src/studio/services/pageforge-proposal.ts",
     "./fitness-context": "./src/fitness/services/fitness-context.ts",
     "./workout-draft": "./src/fitness/services/workout-draft.ts",
     "./studio": "./src/studio/components/index.ts",
@@ -86,6 +87,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

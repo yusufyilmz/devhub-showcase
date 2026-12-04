@@ -8,15 +8,13 @@
     "./build.json": "./build.json",
     "./library.json": "./library.json",
     "./nextjs.json": "./nextjs.json",
-    "./react-library.json": "./react-library.json"
+    "./react-library.json": "./react-library.json",
+    "./node.json": "./node.json"
   },
   "devDependencies": {
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
-  },
-  "publishConfig": {
-    "access": "public"
+    "node": ">=26"
   }
 }

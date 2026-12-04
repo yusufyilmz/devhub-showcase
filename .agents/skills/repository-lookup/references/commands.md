@@ -2,14 +2,14 @@
 
 Run these from the repository root with Node 24.15+ below 25 and pnpm 11. `pnpm lookup` and `pnpm cli:lookup` are the same script. Flags shown here are the ones that keep stdout small.
 
-| Need                               | Command                                                                                       |
-| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| Need | Command |
+| --- | --- |
 | A control, section, or catalog row | `pnpm --silent lookup catalog "<two words>" --package @shared/ui --limit 1 --max-tokens 1000` |
-| A declared export                  | `pnpm --silent lookup symbol ExactName --package @shared/ui --limit 1 --max-tokens 1000`      |
-| A skill                            | `pnpm --silent lookup skills "<two words>" --limit 1 --max-tokens 1000`                       |
-| A doc under `docs/`                | `pnpm --silent lookup docs "<two words>" --limit 1 --max-tokens 1000`                         |
-| A rule in `DESIGN.md`              | `pnpm --silent lookup design "<word>" --limit 1 --max-tokens 1000`                            |
-| The rest of a record               | `pnpm --silent lookup section '<id>' --max-tokens 4000`                                       |
+| A declared export | `pnpm --silent lookup symbol ExactName --package @shared/ui --limit 1 --max-tokens 1000` |
+| A skill | `pnpm --silent lookup skills "<two words>" --limit 1 --max-tokens 1000` |
+| A doc under `docs/` | `pnpm --silent lookup docs "<two words>" --limit 1 --max-tokens 1000` |
+| A rule in `DESIGN.md` | `pnpm --silent lookup design "<word>" --limit 1 --max-tokens 1000` |
+| The rest of a record | `pnpm --silent lookup section '<id>' --max-tokens 4000` |
 
 Replace `@shared/ui` with the package that owns the question. Catalog and symbol searches without `--package` scan more files and return more text. Default budgets are 2500 tokens for catalog, skills, docs, design, and section, and 1500 for symbol and capability. Pass `--max-tokens 1000` on the first query anyway.
 

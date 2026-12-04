@@ -4,13 +4,13 @@ After normal sign-in, users can choose Start from Google profile in onboarding o
 
 ## Available details
 
-| Choice                   | Google profile fields | Portfolio result                                             |
-| ------------------------ | --------------------- | ------------------------------------------------------------ |
-| Name and email           | names, emailAddresses | Full name and public email suggestions                       |
-| City, region and country | addresses             | Location suggestion; street/postal details are discarded     |
-| Phone                    | phoneNumbers          | Primary phone suggestion                                     |
-| Birthdate                | birthdays             | Optional birthDate suggestion only for a complete valid date |
-| Current job              | organizations         | Current job title suggestion; organization shown for review  |
+| Choice | Google profile fields | Portfolio result |
+| --- | --- | --- |
+| Name and email | names, emailAddresses | Full name and public email suggestions |
+| City, region and country | addresses | Location suggestion; street/postal details are discarded |
+| Phone | phoneNumbers | Primary phone suggestion |
+| Birthdate | birthdays | Optional birthDate suggestion only for a complete valid date |
+| Current job | organizations | Current job title suggestion; organization shown for review |
 
 A Google account is not a CV database. The owner may have no phone, address or job stored. Partial/denied permissions leave those fields unavailable. The mapper prefers primary entries and never invents work dates, proficiency, experience, projects or missing birthdate components. Organizations not marked current do not become a current job title.
 

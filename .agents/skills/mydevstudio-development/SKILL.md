@@ -1,8 +1,6 @@
 ---
 name: mydevstudio-development
-description: Develop, test and review MyDevStudio changes. Use for workspace
-  setup, package boundaries, dependencies, scripts, lint, type checks,
-  production builds, Playwright and GitHub Actions failures.
+description: Develop, test and review MyDevStudio changes. Use for workspace setup, package boundaries, dependencies, scripts, lint, type checks, production builds, Playwright and GitHub Actions failures.
 ---
 
 # MyDevStudio development
@@ -15,21 +13,21 @@ Inspect current package.json files, pnpm-workspace.yaml, and .github/workflows/c
 
 Shared libraries live in `packages/` and use `@shared/*`. Depend on them with `workspace:*`. There is no `packages/sections` package. Section renderers and editors are inside `@shared/ui`. Page copy lives in `@shared/config`.
 
-| Folder               | Package                | Use it for                                                                      |
-| -------------------- | ---------------------- | ------------------------------------------------------------------------------- |
-| `packages/ui`        | `@shared/ui`           | Controls, sections, studio and portfolio surfaces, theme, and global CSS        |
-| `packages/config`    | `@shared/config`       | Profile types, themes, and section metadata , Page copy, including the home FAQ |
-| `packages/auth`      | `@shared/auth`         | Sessions and Google sign-in                                                     |
-| `packages/assistant` | `@shared/assistant/cv` | CV PDFs                                                                         |
-| `packages/assistant` | `@shared/assistant`    | Portfolio and editing assistants                                                |
-| `packages/lib`       | `@shared/lib`          | Shared services, repositories, validation, database clients and Redis cache     |
-| `packages/runtime`   | `@shared/runtime`      | Shared runtime helpers                                                          |
-| `packages/utils`     | `@shared/utils`        | Logging and other utilities                                                     |
-| `packages/trello`    | `@shared/trello`       | Trello board UI                                                                 |
+| Folder | Package | Use it for |
+| --- | --- | --- |
+| `packages/ui` | `@shared/ui` | Controls, sections, studio and portfolio surfaces, theme, and global CSS |
+| `packages/config` | `@shared/config` | Profile types, themes, and section metadata , Page copy, including the home FAQ |
+| `packages/auth` | `@shared/auth` | Sessions and Google sign-in |
+| `packages/assistant` | `@shared/assistant/cv` | CV PDFs |
+| `packages/assistant` | `@shared/assistant` | Portfolio and editing assistants |
+| `packages/lib` | `@shared/lib` | Shared services, repositories, validation, database clients and Redis cache |
+| `packages/runtime` | `@shared/runtime` | Shared runtime helpers |
+| `packages/utils` | `@shared/utils` | Logging and other utilities |
+| `packages/trello` | `@shared/trello` | Trello board UI |
 
 Do not move auth, database access, or route handlers into `@shared/ui`. Do not add an app feature file that only re-exports one of these packages. Pass fetching and navigation through app routes and `apps/my-dev-studio/services/<domain>/`.
 
-When the change is inside one package or app, read that skill too. Use [the package/app skill map](../using-superpowers/references/skill-map.md#package-and-app-skills) rather than assuming a package-specific skill exists.
+When the change is inside one package or app, read that skill too. Use [the package/app skill map](../../../AGENTS.md#package-and-app-skills) rather than assuming a package-specific skill exists.
 
 Read [shared services and validation](references/services.md) when changing shared backends, schemas or typed database access.
 

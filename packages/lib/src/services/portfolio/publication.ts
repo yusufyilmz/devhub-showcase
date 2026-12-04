@@ -7,11 +7,10 @@ import { accessAttemptBucket, hashPortfolioPassword } from "./password";
 
 type PortfolioPublicationServiceDependencies = {
   workspace: (id?: string) => Promise<PortfolioWorkspace>;
-  sameOrigin: (request: Request) => boolean;
   portfolioAccessServer: () => PortfolioAccessServer;
 };
 
-const headers = { "Cache-Control": "private, no-store" };
+const maxRequestBytes = 1024;
 const inputSchema = z
   .object({
     password: z.string().min(12).max(128).optional(),
@@ -20,15 +19,34 @@ const inputSchema = z
   })
   .strict();
 
+export type PublicationStatusResult =
+  | {
+      ok: true;
+      currentRevision: number;
+      published: {
+        profile?: ReturnType<typeof validatePublicProfile>;
+        revision: number;
+        updated_at: string;
+        username: string;
+      } | null;
+      publishedCv: ReturnType<typeof validatePublicProfile> | null;
+    }
+  | { ok: false; error: string };
+
+export type PublicationChangeResult =
+  | { ok: true; isPublic: boolean; revision: number }
+  | { ok: false; error: string };
+
+const failureMessage = "Publication storage is unavailable. Your saved draft is unchanged.";
+
 class PortfolioPublicationService {
   constructor(private readonly dependencies: PortfolioPublicationServiceDependencies) {}
 
-  async publicationStatus(id?: string) {
+  async publicationStatus(id?: string): Promise<PublicationStatusResult> {
     try {
       const { client, repository } = await this.dependencies.workspace(id);
       const snapshot = await repository.read();
-      if (!snapshot?.id)
-        return Response.json({ error: "Profile unavailable." }, { headers, status: 404 });
+      if (!snapshot?.id) return { error: "Profile unavailable.", ok: false };
       const result = await client
         .from("portfolio_publications")
         .select("revision,username,updated_at,document")
@@ -49,104 +67,94 @@ class PortfolioPublicationService {
             username: result.data.username,
           }
         : null;
-      return Response.json(
-        {
-          currentRevision: snapshot.revision,
-          published,
-          publishedCv: cv.data ? validatePublicProfile(cv.data.document) : null,
-        },
-        { headers },
-      );
+      return {
+        currentRevision: snapshot.revision,
+        ok: true,
+        published,
+        publishedCv: cv.data ? validatePublicProfile(cv.data.document) : null,
+      };
     } catch (error) {
       return this.failure(error);
     }
   }
 
-  async changePublication(request: Request, id?: string) {
-    if (!this.dependencies.sameOrigin(request))
-      return Response.json({ error: "Invalid origin." }, { headers, status: 403 });
+  /** Changes publication for the authorized workspace; identity never comes from the input. */
+  async changePublication(input: unknown, id?: string): Promise<PublicationChangeResult> {
     try {
       const { client, repository } = await this.dependencies.workspace(id);
-      const raw = await request.text();
-      if (new TextEncoder().encode(raw).length > 1024)
-        return Response.json({ error: "Request too large." }, { headers, status: 413 });
-      const input = inputSchema.parse(JSON.parse(raw));
+      if (new TextEncoder().encode(JSON.stringify(input) ?? "").length > maxRequestBytes)
+        return { error: "Request too large.", ok: false };
+      const parsed = inputSchema.parse(input);
       // Identity comes from the authorized workspace, never from the request body.
       const snapshot = await repository.read();
-      if (!snapshot?.id)
-        return Response.json({ error: "Profile unavailable." }, { headers, status: 404 });
+      if (!snapshot?.id) return { error: "Profile unavailable.", ok: false };
       if (
-        input.password &&
-        (!input.publish || snapshot.profile.publicationVisibility !== "password")
+        parsed.password &&
+        (!parsed.publish || snapshot.profile.publicationVisibility !== "password")
       )
-        return Response.json(
-          { error: "Save password access mode before setting a publication password." },
-          { headers, status: 400 },
-        );
-      if (input.password && snapshot.revision !== input.revision)
-        return Response.json(
-          { error: "The saved revision changed. Refresh before publishing." },
-          { headers, status: 409 },
-        );
+        return {
+          error: "Save password access mode before setting a publication password.",
+          ok: false,
+        };
+      if (parsed.password && snapshot.revision !== parsed.revision)
+        return {
+          error: "The saved revision changed. Refresh before publishing.",
+          ok: false,
+        };
       let digest: string | undefined;
-      if (input.password) {
+      if (parsed.password) {
         const server = this.dependencies.portfolioAccessServer();
         const reserved = await server.client.rpc("reserve_portfolio_access_attempt", {
           request_bucket: accessAttemptBucket(snapshot.id, "owner-publication", server.secret),
         });
         if (reserved.error) throw new Error("storage");
         if (reserved.data !== true)
-          return Response.json(
-            { error: "Too many password changes. Try again later." },
-            { headers: { ...headers, "Retry-After": "300" }, status: 429 },
-          );
-        digest = await hashPortfolioPassword(input.password);
+          return { error: "Too many password changes. Try again later.", ok: false };
+        digest = await hashPortfolioPassword(parsed.password);
       }
       const result = digest
         ? await client.rpc("publish_portfolio_with_password", {
-            expected_revision: input.revision,
+            expected_revision: parsed.revision,
             password_digest: digest,
             profile_id: snapshot.id,
           })
         : await client.rpc("set_portfolio_publication", {
-            expected_revision: input.revision,
+            expected_revision: parsed.revision,
             profile_id: snapshot.id,
-            publish: input.publish,
+            publish: parsed.publish,
           });
-      return this.publicationResult(result, input.publish);
+      return this.publicationResult(result, parsed.publish);
     } catch (error) {
       return this.failure(error);
     }
   }
 
-  failure(error: unknown) {
+  failure(error: unknown): { ok: false; error: string } {
     if (error instanceof ProfileAccessError)
-      return Response.json({ error: "Publication access denied." }, { headers, status: 403 });
+      return { error: "Publication access denied.", ok: false };
     if (error instanceof ZodError || error instanceof SyntaxError)
-      return Response.json({ error: "Invalid publication request." }, { headers, status: 400 });
-    return Response.json(
-      { error: "Publication storage is unavailable. Your saved draft is unchanged." },
-      { headers, status: 503 },
-    );
+      return { error: "Invalid publication request.", ok: false };
+    return { error: failureMessage, ok: false };
   }
 
-  publicationResult(result: { data: unknown; error: { code?: string } | null }, publish: boolean) {
+  publicationResult(
+    result: { data: unknown; error: { code?: string } | null },
+    publish: boolean,
+  ): PublicationChangeResult {
     if (result.error?.code === "22023")
-      return Response.json(
-        { error: "A publication password is required. Use 12–128 characters." },
-        { headers, status: 400 },
-      );
+      return {
+        error: "A publication password is required. Use 12–128 characters.",
+        ok: false,
+      };
     if (result.error?.code === "40001" || result.error?.code === "23505")
-      return Response.json(
-        {
-          error:
-            "The saved revision or public URL changed. Refresh publication status before trying again.",
-        },
-        { headers, status: 409 },
-      );
+      return {
+        error:
+          "The saved revision or public URL changed. Refresh publication status before trying again.",
+        ok: false,
+      };
     if (result.error?.code === "42501") throw new ProfileAccessError();
     if (result.error) throw new Error("storage");
-    return Response.json({ isPublic: publish, revision: result.data }, { headers });
+    return { isPublic: publish, ok: true, revision: result.data as number };
   }
 }
 

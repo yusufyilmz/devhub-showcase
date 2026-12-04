@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { type CSSProperties, useId, useRef, useState } from "react";
 
 import {
@@ -14,6 +15,7 @@ import {
 } from "@shared/config";
 
 import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { portfolioPreviewInlineStyle1, portfolioPreviewStyles } from "./styles";
 
 const views = ["Portfolio", "CV"] as const;
@@ -46,7 +48,7 @@ export function PortfolioPreview() {
       <div className={portfolioPreviewStyles.element2}>
         <div aria-label="Example views" className={portfolioPreviewStyles.element3} role="tablist">
           {views.map((item, index) => (
-            <Button
+            <StudioButton
               aria-controls={`${id}-panel`}
               aria-selected={view === item}
               id={`${id}-${item}-tab`}
@@ -71,7 +73,7 @@ export function PortfolioPreview() {
               variant="unstyled"
             >
               {item}
-            </Button>
+            </StudioButton>
           ))}
         </div>
         <span className={portfolioPreviewStyles.element4}>Your story, two ways</span>
@@ -128,7 +130,7 @@ export function PortfolioPreview() {
                   <br />
                   and what makes it yours.
                 </p>
-                <Button
+                <StudioButton
                   onClick={() => {
                     setView("CV");
                     tabs.current[1]?.focus();
@@ -137,7 +139,7 @@ export function PortfolioPreview() {
                   variant="unstyled"
                 >
                   Preview your CV <span aria-hidden="true">↗</span>
-                </Button>
+                </StudioButton>
               </div>
               <div className={portfolioPreviewStyles.element15}>
                 <span>SELECTED WORK</span>
@@ -145,10 +147,11 @@ export function PortfolioPreview() {
               </div>
               <div className={portfolioPreviewStyles.element16}>
                 <div>
-                  <img
+                  <Image
                     alt="Illustrative interface project"
                     className={portfolioPreviewStyles.element17}
                     height={400}
+                    loading="eager"
                     src="/examples/atlas-interface.svg"
                     width={600}
                   />
@@ -156,10 +159,11 @@ export function PortfolioPreview() {
                   <small>Your craft, in action</small>
                 </div>
                 <div>
-                  <img
+                  <Image
                     alt="Illustrative brand identity project"
                     className={portfolioPreviewStyles.element18}
                     height={400}
+                    loading="eager"
                     src="/examples/orbit-brand.svg"
                     width={600}
                   />

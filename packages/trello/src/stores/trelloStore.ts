@@ -142,7 +142,7 @@ function collectArticleFields(
   },
   fieldMap: Map<string, { id: string }>,
 ) {
-  const customFields = [];
+  const customFields: { idCustomField: string; value: { text: string } }[] = [];
   for (const fieldDef of ARTICLE_CUSTOM_FIELDS) {
     const value = articleData[fieldDef.key];
     const field = fieldMap.get(fieldDef.name);
@@ -233,6 +233,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
           });
 
           if (response.success && response.data) {
+            const payload = response.data;
             storeLogger.info("Board created successfully", {
               action: "createBoard",
               boardId: response.data.id,
@@ -241,7 +242,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
             });
             set(
               (state) => ({
-                boards: [...state.boards, response.data!],
+                boards: [...state.boards, payload],
                 error: null,
               }),
               false,
@@ -306,6 +307,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
           });
 
           if (response.success && response.data) {
+            const payload = response.data;
             storeLogger.info("Card created successfully", {
               action: "createCard",
               cardId: response.data.id,
@@ -316,7 +318,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
             });
             set(
               (state) => ({
-                cards: [...state.cards, response.data!],
+                cards: [...state.cards, payload],
                 error: null,
               }),
               false,
@@ -382,6 +384,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
           });
 
           if (response.success && response.data) {
+            const payload = response.data;
             storeLogger.info("List created successfully", {
               action: "createList",
               boardId,
@@ -392,7 +395,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
             set(
               (state) => ({
                 error: null,
-                lists: [...state.lists, response.data!],
+                lists: [...state.lists, payload],
               }),
               false,
               "trello/createList/success",
@@ -1100,6 +1103,7 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
           });
 
           if (response.success && response.data) {
+            const payload = response.data;
             storeLogger.info("Card moved successfully", {
               action: "moveCard",
               cardId,
@@ -1111,10 +1115,9 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
 
             set(
               (state) => ({
-                cards: state.cards.map((card) => (card.id === cardId ? response.data! : card)),
+                cards: state.cards.map((card) => (card.id === cardId ? payload : card)),
                 error: null,
-                selectedCard:
-                  state.selectedCard?.id === cardId ? response.data! : state.selectedCard,
+                selectedCard: state.selectedCard?.id === cardId ? payload : state.selectedCard,
               }),
               false,
               "trello/moveCard/success",
@@ -1343,12 +1346,12 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
         try {
           const response = await service.updateCard(cardId, options);
           if (response.success && response.data) {
+            const payload = response.data;
             set(
               (state) => ({
-                cards: state.cards.map((card) => (card.id === cardId ? response.data! : card)),
+                cards: state.cards.map((card) => (card.id === cardId ? payload : card)),
                 error: null,
-                selectedCard:
-                  state.selectedCard?.id === cardId ? response.data! : state.selectedCard,
+                selectedCard: state.selectedCard?.id === cardId ? payload : state.selectedCard,
               }),
               false,
               "trello/updateCard/success",
@@ -1401,12 +1404,12 @@ export const useTrelloStore = createWithEqualityFn<TrelloStore>()(
         try {
           const response = await service.updateList(listId, updates);
           if (response.success && response.data) {
+            const payload = response.data;
             set(
               (state) => ({
                 error: null,
-                lists: state.lists.map((list) => (list.id === listId ? response.data! : list)),
-                selectedList:
-                  state.selectedList?.id === listId ? response.data! : state.selectedList,
+                lists: state.lists.map((list) => (list.id === listId ? payload : list)),
+                selectedList: state.selectedList?.id === listId ? payload : state.selectedList,
               }),
               false,
               "trello/updateList/success",

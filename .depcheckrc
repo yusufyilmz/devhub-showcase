@@ -18,6 +18,7 @@ ignores:
   - "@types/node"
   - "@types/react"
   - "@types/react-dom"
+  - "@testing-library/jest-dom"
   - dependency-cruiser
   - glob
   - js-tiktoken

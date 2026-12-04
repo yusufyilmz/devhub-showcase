@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Flex } from "../../layout/flex";
 import {
   Dialog,
@@ -57,7 +58,7 @@ export function GalleryLightbox({
           showCloseButton={false}
           size={size}
         >
-          <Flex direction="column" gap="lg" style={{ minWidth: "400px" }}>
+          <Flex className="min-w-0" direction="column" gap="lg">
             <header className={galleryLightboxStyles.header}>
               <DialogTitle>{active.title}</DialogTitle>
               <DialogDescription>{active.description || "Gallery preview"}</DialogDescription>
@@ -98,9 +99,9 @@ export function GalleryLightbox({
                 <ArrowRight aria-hidden="true" />
               </Button>
               {active.href && (
-                <Button href={active.href} variant="outline">
+                <StudioButton href={active.href} variant="outline">
                   Open full page ↗
-                </Button>
+                </StudioButton>
               )}
             </nav>
             <nav aria-label="Gallery thumbnails" className={galleryLightboxStyles.thumbnails}>

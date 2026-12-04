@@ -1,4 +1,4 @@
-import { studioButtonClass } from "../../buttons";
+import { studioButtonClass } from "../../buttons/studio-button";
 import { eyebrowClass } from "../../display/typography";
 
 export const skillsEditorStyles = {
@@ -12,6 +12,6 @@ export const skillsEditorStyles = {
   element5:
     "editor-section-heading mb-5 flex flex-wrap items-center justify-between gap-4 max-[767px]:items-start [&_h2]:my-1 [&_h2]:mb-2 [&_h2]:text-[clamp(1.375rem,2.6vw,1.875rem)] [&_h2]:leading-[1.17] [&_h2]:font-[670] [&_h2]:tracking-[-0.035em] [&_p:not(.eyebrow)]:max-w-[62ch] [&_p:not(.eyebrow)]:text-[0.9375rem] [&_p:not(.eyebrow)]:leading-normal [&_p:not(.eyebrow)]:text-muted-foreground",
   element6: eyebrowClass,
-  element7: studioButtonClass.secondary,
+  element7: studioButtonClass.subtle,
   element8: "form-error text-xs text-destructive",
 } as const;

@@ -8,22 +8,22 @@
 
 No public package export map or main entry is declared.
 
-| Script            | Command                                                                                                                                                                                                                                                                |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `build`           | `tsc -b && vite build`                                                                                                                                                                                                                                                 |
-| `build-storybook` | `storybook build`                                                                                                                                                                                                                                                      |
-| `dev`             | `vite`                                                                                                                                                                                                                                                                 |
-| `format`          | `biome format --write .`                                                                                                                                                                                                                                               |
-| `format:check`    | `biome format .`                                                                                                                                                                                                                                                       |
-| `lint`            | `biome lint .`                                                                                                                                                                                                                                                         |
-| `lint:check`      | `biome lint .`                                                                                                                                                                                                                                                         |
-| `lint:fix`        | `biome lint --write .`                                                                                                                                                                                                                                                 |
-| `preview`         | `vite preview`                                                                                                                                                                                                                                                         |
-| `start`           | `storybook dev -p 6006`                                                                                                                                                                                                                                                |
-| `storybook`       | `storybook dev -p 6006`                                                                                                                                                                                                                                                |
-| `storybook:clean` | `node -e "const fs=require('node:fs'); for (const path of ['node_modules/.cache','node_modules/.vite']) fs.rmSync(path,{recursive:true,force:true})"`                                                                                                                  |
-| `storybook:kill`  | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:6006 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
-| `typecheck`       | `tsc -b`                                                                                                                                                                                                                                                               |
+| Script | Command |
+| --- | --- |
+| `build` | `tsc -b && vite build` |
+| `build-storybook` | `storybook build` |
+| `dev` | `vite` |
+| `format` | `biome format --write .` |
+| `format:check` | `biome format .` |
+| `lint` | `biome lint .` |
+| `lint:check` | `biome lint .` |
+| `lint:fix` | `biome lint --write .` |
+| `preview` | `vite preview` |
+| `start` | `storybook dev -p 6006` |
+| `storybook` | `storybook dev -p 6006` |
+| `storybook:clean` | `node -e "const fs=require('node:fs'); for (const path of ['node_modules/.cache','node_modules/.vite']) fs.rmSync(path,{recursive:true,force:true})"` |
+| `storybook:kill` | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:6006 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
+| `typecheck` | `tsc -b` |
 
 | Dependency                   | Declared version | Kind            |
 | ---------------------------- | ---------------- | --------------- |
@@ -32,17 +32,18 @@ No public package export map or main entry is declared.
 | `react`                      | `19.3.1`         | dependencies    |
 | `react-dom`                  | `19.3.1`         | dependencies    |
 | `tailwindcss`                | `4.3.5`          | dependencies    |
-| `@chromatic-com/storybook`   | `^5.6.0`         | devDependencies |
+| `@chromatic-com/storybook`   | `^5.6.1`         | devDependencies |
 | `@shared/assistant`          | `workspace:*`    | devDependencies |
-| `@storybook/addon-a11y`      | `^10.6.8`        | devDependencies |
-| `@storybook/addon-vitest`    | `^10.6.8`        | devDependencies |
-| `@storybook/react-vite`      | `^10.6.8`        | devDependencies |
+| `@storybook/addon-a11y`      | `^11.0.2`        | devDependencies |
+| `@storybook/addon-vitest`    | `^11.0.2`        | devDependencies |
+| `@storybook/react-vite`      | `^11.0.2`        | devDependencies |
 | `@tailwindcss/vite`          | `4.3.5`          | devDependencies |
 | `@types/node`                | `26.6.6`         | devDependencies |
 | `@types/react`               | `19.3.0`         | devDependencies |
 | `@types/react-dom`           | `19.3.0`         | devDependencies |
-| `@vitejs/plugin-react`       | `^6.3.0`         | devDependencies |
+| `@vitejs/plugin-react`       | `^6.3.1`         | devDependencies |
 | `@vitest/browser-playwright` | `5.1.1`          | devDependencies |
-| `storybook`                  | `^10.6.8`        | devDependencies |
+| `react-docgen`               | `^8.0.2`         | devDependencies |
+| `storybook`                  | `^11.0.2`        | devDependencies |
 | `typescript`                 | `7.0.2`          | devDependencies |
-| `vite`                       | `^8.3.8`         | devDependencies |
+| `vite`                       | `^8.4.1`         | devDependencies |

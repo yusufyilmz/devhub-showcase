@@ -265,6 +265,32 @@
   display: flex;
   padding-left: 5px;
 }
+.section-mini-form > span {
+  width: 100%;
+  padding: 6px 8px;
+  color: var(--muted-foreground);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  border-radius: 4px;
+}
+.section-mini-cards > span {
+  display: grid;
+  gap: 5px;
+}
+.section-mini-skills > span {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 9px;
+  align-items: center;
+}
+.section-mini-skills i {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--primary) 75%,
+    color-mix(in srgb, var(--primary) 12%, transparent) 75%
+  );
+  border-radius: 3px;
+}
 .section-mini-people > div span {
   display: grid;
   place-items: center;
@@ -282,13 +308,6 @@
 }
 .section-mini-people > div span:nth-child(3) {
   background: #b59875;
-}
-.section-mini-form > span {
-  width: 100%;
-  padding: 6px 8px;
-  color: var(--muted-foreground);
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
-  border-radius: 4px;
 }
 .section-mini-map {
   position: relative;
@@ -317,10 +336,6 @@
   font-size: 24px;
   color: #ca5e5e;
 }
-.section-mini-cards > span {
-  display: grid;
-  gap: 5px;
-}
 .section-mini-cards i {
   display: block;
   height: 55px;
@@ -336,21 +351,6 @@
 .section-mini-skills {
   display: grid;
   gap: 8px;
-}
-.section-mini-skills > span {
-  display: grid;
-  grid-template-columns: 55px 1fr;
-  gap: 9px;
-  align-items: center;
-}
-.section-mini-skills i {
-  height: 6px;
-  background: linear-gradient(
-    to right,
-    var(--primary) 75%,
-    color-mix(in srgb, var(--primary) 12%, transparent) 75%
-  );
-  border-radius: 3px;
 }
 .section-mini-skills span:nth-child(2) i {
   background: linear-gradient(

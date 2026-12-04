@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 
 import { CreatePortfolio as CreatePortfolioView } from "@shared/assistant/management-ui";
 import { Button } from "@shared/ui/button";
@@ -15,7 +15,11 @@ import {
 } from "@shared/ui/dialog";
 import { SectionCatalog } from "@shared/ui/sections";
 
-export function CreatePortfolioDialog() {
+export function CreatePortfolioDialog({
+  createAction,
+}: {
+  createAction: NonNullable<ComponentProps<typeof CreatePortfolioView>["createAction"]>;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
@@ -33,6 +37,7 @@ export function CreatePortfolioDialog() {
         </DialogHeader>
         <div className="grid min-w-0 gap-lg lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <CreatePortfolioView
+            createAction={createAction}
             onCreated={(id) => {
               setOpen(false);
               router.push(`/studio/portfolios/${id}`);

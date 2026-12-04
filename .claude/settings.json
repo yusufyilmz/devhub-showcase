@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-on-edit.sh\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/prefer-lookup.sh\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Read"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-generated.sh\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "jq -n --arg m 'Superpowers skills are installed at user level. Before responding to the first task, invoke the using-superpowers skill with the Skill tool and follow it; use brainstorming, test-driven-development and verification-before-completion when they match. AGENTS.md and .agents/skills take precedence on conflicts.' '{hookSpecificOutput:{hookEventName:\"SessionStart\",additionalContext:$m}}'",
+            "type": "command"
+          }
+        ],
+        "matcher": "startup|resume|clear|compact"
+      }
+    ]
+  },
+  "permissions": {
+    "allow": ["Bash(pnpm install)", "Bash(pnpm install *)"],
+    "deny": [
+      "Read(pnpm-lock.yaml)",
+      "Read(**/.next/**)",
+      "Read(**/storybook-static/**)",
+      "Read(**/coverage/**)"
+    ]
+  }
+}

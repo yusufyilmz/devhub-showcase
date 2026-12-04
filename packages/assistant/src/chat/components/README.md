@@ -29,12 +29,12 @@ const messages = [
       avatar: "/avatar.jpg",
       id: "user1",
       name: "John Doe",
-      status: "online",
+      status: "online"
     },
     status: "read",
     timestamp: new Date(),
-    type: "text",
-  },
+    type: "text"
+  }
 ];
 
 function MyChat() {
@@ -53,7 +53,7 @@ function MyChat() {
   currentUser={{
     avatar: "/my-avatar.jpg",
     id: "me",
-    name: "You",
+    name: "You"
   }}
   fullHeight
   fullWidth
@@ -66,40 +66,40 @@ function MyChat() {
   size="lg"
   typingUsers={["Alice", "Bob"]}
   variant="card"
-/>;
+/>
 ```
 
 ## Props
 
 ### ChatProps
 
-| Prop                  | Type                                     | Default               | Description                            |
-| --------------------- | ---------------------------------------- | --------------------- | -------------------------------------- |
-| `messages`            | `ChatMessage[]`                          | `[]`                  | Array of chat messages                 |
-| `onSendMessage`       | `(content: string) => void`              | -                     | Callback when user sends a message     |
-| `onTyping`            | `(isTyping: boolean) => void`            | -                     | Callback when user starts/stops typing |
-| `typingUsers`         | `string[]`                               | `[]`                  | Array of usernames currently typing    |
-| `currentUser`         | `User`                                   | -                     | Current user information               |
-| `placeholder`         | `string`                                 | `"Type a message..."` | Input placeholder text                 |
-| `maxLength`           | `number`                                 | `1000`                | Maximum message length                 |
-| `showTypingIndicator` | `boolean`                                | `true`                | Show typing indicator                  |
-| `fullWidth`           | `boolean`                                | `false`               | Make chat full width                   |
-| `fullHeight`          | `boolean`                                | `false`               | Make chat full height                  |
-| `variant`             | `'default' \| 'card' \| 'ghost'`         | `'default'`           | Visual variant                         |
-| `size`                | `'sm' \| 'md' \| 'lg'`                   | `'md'`                | Size variant                           |
-| `shadow`              | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`                | Shadow variant                         |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `messages` | `ChatMessage[]` | `[]` | Array of chat messages |
+| `onSendMessage` | `(content: string) => void` | - | Callback when user sends a message |
+| `onTyping` | `(isTyping: boolean) => void` | - | Callback when user starts/stops typing |
+| `typingUsers` | `string[]` | `[]` | Array of usernames currently typing |
+| `currentUser` | `User` | - | Current user information |
+| `placeholder` | `string` | `"Type a message..."` | Input placeholder text |
+| `maxLength` | `number` | `1000` | Maximum message length |
+| `showTypingIndicator` | `boolean` | `true` | Show typing indicator |
+| `fullWidth` | `boolean` | `false` | Make chat full width |
+| `fullHeight` | `boolean` | `false` | Make chat full height |
+| `variant` | `'default' \| 'card' \| 'ghost'` | `'default'` | Visual variant |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+| `shadow` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Shadow variant |
 
 ### ChatMessage
 
-| Prop        | Type                                                       | Description                              |
-| ----------- | ---------------------------------------------------------- | ---------------------------------------- |
-| `id`        | `string`                                                   | Unique message identifier                |
-| `content`   | `string`                                                   | Message content                          |
-| `sender`    | `User`                                                     | Message sender information               |
-| `timestamp` | `Date`                                                     | When the message was sent                |
-| `isOwn`     | `boolean`                                                  | Whether the message is from current user |
-| `type`      | `'text' \| 'image' \| 'file' \| 'system'`                  | Message type                             |
-| `status`    | `'sending' \| 'sent' \| 'delivered' \| 'read' \| 'failed'` | Message status                           |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique message identifier |
+| `content` | `string` | Message content |
+| `sender` | `User` | Message sender information |
+| `timestamp` | `Date` | When the message was sent |
+| `isOwn` | `boolean` | Whether the message is from current user |
+| `type` | `'text' \| 'image' \| 'file' \| 'system'` | Message type |
+| `status` | `'sending' \| 'sent' \| 'delivered' \| 'read' \| 'failed'` | Message status |
 
 ### User
 
@@ -181,7 +181,7 @@ function RealTimeChat() {
   shadow="none"
   size="sm"
   variant="ghost"
-/>;
+/>
 ```
 
 ### Card-style Chat
@@ -195,7 +195,7 @@ function RealTimeChat() {
   shadow="xl"
   size="lg"
   variant="card"
-/>;
+/>
 ```
 
 ## Accessibility

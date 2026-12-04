@@ -46,10 +46,11 @@ import { createEmptyProfile, editCvPath } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
 import { type StudioRequest, useStudioRequest } from "@shared/runtime/studio";
 import { type StoredUser, useUserConfigStore, useUserStorageSync } from "@shared/runtime/user";
-import { Button, StudioButton } from "@shared/ui/button";
+import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { AgentCompanion } from "../../../chat/components/agent-companion/index";
 import { studioEditorGuide } from "../../../companion/components/guides";
@@ -500,9 +501,8 @@ export function ProfileEditor({
                     <StudioButton
                       disabled={editorDisabled}
                       onClick={arrangeLayout}
-                      tone="secondary"
                       type="button"
-                      variant="outline"
+                      variant="subtle"
                     >
                       Arrange layout
                     </StudioButton>
@@ -513,15 +513,14 @@ export function ProfileEditor({
                           ? () => setStep("template")
                           : startFromScratch
                       }
-                      tone="secondary"
                       type="button"
-                      variant="outline"
+                      variant="subtle"
                     >
                       {saved.profile.templateChosen === false
                         ? "Resume setup"
                         : "Start from scratch"}
                     </StudioButton>
-                    <StudioButton href="/studio/billing" tone="secondary" variant="outline">
+                    <StudioButton href="/studio/billing" variant="subtle">
                       Plan and usage
                     </StudioButton>
                   </div>
@@ -657,9 +656,8 @@ export function ProfileEditor({
                   setMessage("");
                 }
               }}
-              tone="secondary"
               type="button"
-              variant="outline"
+              variant="subtle"
             >
               Discard changes
             </StudioButton>
@@ -838,7 +836,7 @@ function SharingSettings({
           The public link changes only when you publish the saved username.
         </p>
         {publication}
-        <StudioButton href={downloadHref} tone="secondary" variant="outline">
+        <StudioButton href={downloadHref} variant="subtle">
           Download my saved CV
         </StudioButton>
       </div>
@@ -1045,7 +1043,7 @@ async function savePortfolioEditor(input: {
   stale: boolean;
   username: string;
 }) {
-  if (input.stale) return;
+  if (input.stale) return undefined;
   input.setBusy(true);
   input.showError("");
   input.setMessage("");
@@ -1077,6 +1075,7 @@ async function savePortfolioEditor(input: {
   } finally {
     input.setBusy(false);
   }
+  return undefined;
 }
 
 function editorSaveState(busy: boolean, stale: boolean, dirty: boolean) {

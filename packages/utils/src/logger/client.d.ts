@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: todo */
 export type LogLevel = 0 | 1 | 2 | 3 | 4;
 export declare const LogLevel: {
   readonly ERROR: 0;

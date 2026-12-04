@@ -9,6 +9,7 @@ import { Braces, ChevronDown, Database, Layers, Terminal, Workflow } from "lucid
 import { getPortfolioCopy } from "@shared/config";
 
 import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Avatar, AvatarFallback } from "../../display/avatar";
 import { AvatarGroup } from "../../display/avatar-group";
 import {
@@ -272,11 +273,15 @@ function ProjectLinks({
   return (
     <div className="flex flex-wrap gap-xs">
       {caseStudyHref ? (
-        <Button href={caseStudyHref} variant="outline">
+        <StudioButton href={caseStudyHref} variant="outline">
           Read case study
-        </Button>
+        </StudioButton>
       ) : null}
-      {projectHref ? <Button href={projectHref}>View project</Button> : null}
+      {projectHref ? (
+        <StudioButton href={projectHref} variant="default">
+          View project
+        </StudioButton>
+      ) : null}
     </div>
   );
 }

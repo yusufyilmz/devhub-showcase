@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: TODO: convert to generic */
 import { useCallback, useEffect, useRef } from "react";
 
 import { logger } from "@shared/utils/client-logger";

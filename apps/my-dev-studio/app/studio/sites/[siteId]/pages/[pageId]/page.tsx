@@ -2,6 +2,8 @@ import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-re
 import { readPageForgeBuilderPage } from "@/services/pageforge/read-builder-page";
 import { PageBuilder } from "@/views/pageforge/page-builder";
 
+import { loadPageDraftAction, savePageDraftAction } from "./actions";
+
 export default async function EditPage({
   params,
 }: {
@@ -13,8 +15,10 @@ export default async function EditPage({
     <PageBuilder
       assets={assets}
       initial={page}
+      loadAction={loadPageDraftAction.bind(null, siteId, pageId)}
       pageId={pageId}
       pages={pages}
+      saveAction={savePageDraftAction.bind(null, siteId, pageId)}
       settings={site.settings}
       siteId={siteId}
     />

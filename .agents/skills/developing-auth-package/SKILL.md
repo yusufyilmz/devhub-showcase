@@ -1,9 +1,6 @@
 ---
 name: developing-auth-package
-description: Change Supabase session helpers and Google sign-in in @shared/auth.
-  Use when editing requireConfirmedUser, createAuthHandlers, the browser or
-  server client, session middleware, origin checks, or Google profile consent
-  and People API scopes in packages/auth.
+description: Change Supabase session helpers and Google sign-in in @shared/auth. Use when editing requireConfirmedUser, createAuthHandlers, the browser or server client, session middleware, origin checks, or Google profile consent and People API scopes in packages/auth.
 ---
 
 # Developing the auth package

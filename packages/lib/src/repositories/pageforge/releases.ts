@@ -7,10 +7,14 @@ import {
   pageForgeSettingsSchema,
 } from "../../schemas/page/pageforge";
 import type { SupabaseDbClient } from "../../types";
+import { pageForgeCollectionProjectionSchema } from "./collections";
 import { PageForgePersistenceError } from "./drafts";
 
 const reviewSchema = z.object({
   active: pageForgeIdSchema.nullable(),
+  collections: z
+    .array(z.object({ published: z.number(), slug: z.string(), title: z.string() }))
+    .default([]),
   handle: z.string(),
   history: z.array(z.object({ createdAt: z.string(), id: pageForgeIdSchema, number: z.number() })),
   pages: z.array(
@@ -30,6 +34,7 @@ const reviewSchema = z.object({
 export type PageForgeReview = z.output<typeof reviewSchema>;
 
 const releaseSchema = z.object({
+  collections: z.array(pageForgeCollectionProjectionSchema).default([]),
   content: pageForgePageContentSchema,
   id: pageForgeIdSchema,
   path: z.string(),
@@ -81,7 +86,16 @@ export class PageForgeReleaseRepository {
     return assetsSchema.parse(data);
   }
 
-  async uploadAsset(siteId: string, label: string, encoded: string) {
+  async uploadAsset(siteId: string, label: string, encoded: string, requestId?: string) {
+    if (requestId) {
+      const { error } = await this.client.rpc("pageforge_allocate", {
+        input: { label, png: encoded, site: siteId },
+        operation: "image",
+        request_id: requestId,
+      });
+      if (error) throw new PageForgePersistenceError(error.code);
+      return;
+    }
     const { error } = await this.client.rpc("pageforge_upload_asset", {
       asset_label: label,
       png_base64: encoded,
@@ -133,6 +147,20 @@ export async function readPageForgePublicAsset(handle: string, assetId: string) 
   if (!client) return null;
   const { data, error } = await client.rpc("pageforge_read_public_asset", {
     target_asset: assetId,
+    target_handle: handle,
+  });
+  if (error) throw new PageForgePersistenceError(error.code);
+  return data;
+}
+
+export async function reportPageForgeRelease(
+  handle: string,
+  reason: "abuse" | "copyright" | "broken",
+) {
+  const client = discoveryClient();
+  if (!client) return false;
+  const { data, error } = await client.rpc("pageforge_report_release", {
+    report_reason: reason,
     target_handle: handle,
   });
   if (error) throw new PageForgePersistenceError(error.code);

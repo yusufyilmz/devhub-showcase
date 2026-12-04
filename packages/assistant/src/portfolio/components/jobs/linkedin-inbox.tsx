@@ -2,6 +2,7 @@ import { Button } from "@shared/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/cards";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
 
 import type { LinkedInAlerts, RunJobAction } from "./types";
@@ -64,9 +65,14 @@ export function LinkedInInbox({
             <CardTitle>{job.title || "LinkedIn job"}</CardTitle>
           </CardHeader>
           <CardContent className="grid min-w-0 gap-4">
-            <Button href={job.url} rel="noopener noreferrer" target="_blank" variant="outline">
+            <StudioButton
+              href={job.url}
+              rel="noopener noreferrer"
+              target="_blank"
+              variant="outline"
+            >
               View original listing
-            </Button>
+            </StudioButton>
             <form
               className="grid min-w-0 gap-4"
               onSubmit={(event) => {

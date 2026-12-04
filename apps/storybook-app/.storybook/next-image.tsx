@@ -7,5 +7,6 @@ export default function Image({
   src,
   ...props
 }: Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & { alt: string; src: ImageSource }) {
+  // biome-ignore lint/performance/noImgElement: this is the Storybook stand-in for next/image.
   return <img alt={alt} src={typeof src === "string" ? src : src.src} {...props} />;
 }

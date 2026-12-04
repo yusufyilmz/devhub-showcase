@@ -1,5 +1,5 @@
 /**
- * Enhanced ChatInput - With StyledTextField and ActionButton
+ * Enhanced ChatInput - With StyledTextField and StudioButton
  * Premium styling with glass morphism and smooth animations
  */
 
@@ -9,8 +9,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { Send } from "lucide-react";
 
-import { ActionButton } from "@shared/ui/action-button";
 import { StyledIconButton } from "@shared/ui/icon-button";
+import { StudioButton } from "@shared/ui/studio-button";
 import { StyledTextField } from "@shared/ui/text-field";
 
 const chatInputContainerVariants = cva(
@@ -145,16 +145,17 @@ export const ChatInput = React.forwardRef<HTMLInputElement, ChatInputProps>(
           </div>
           s{/* Send Button */}
           {showSendButton && (
-            <ActionButton
+            <StudioButton
               className="shrink-0 gap-2 px-6"
               colorScheme={sendButtonColor}
               disabled={!value.trim() || isOverLimit || undefined}
               onClick={handleSubmit}
               size="lg"
+              variant="default"
             >
               {sendButtonText}
               <Send className="h-4 w-4" />
-            </ActionButton>
+            </StudioButton>
           )}
         </div>
 

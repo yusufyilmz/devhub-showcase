@@ -28,6 +28,7 @@ export async function changeRelease(
     await repository.change(id, operation, input.data.token, input.data.request, restoreId);
   } catch (error) {
     if (!(error instanceof PageForgePersistenceError)) throw error;
+    if (error.code === "PFG02") redirect(`${releasePath(id)}?result=paused`);
     if (error.code === "P0002") notFound();
     const reason =
       error.code === "40001" ? "stale" : error.code === "23505" ? "reserved" : "blocked";

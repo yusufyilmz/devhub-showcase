@@ -4,12 +4,7 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
-    "./handlers": "./src/handlers/index.ts",
-    "./client": "./src/client.ts",
-    "./server": "./src/server.ts",
-    "./middleware": "./src/middleware.ts",
-    "./config": "./src/config/index.ts",
-    "./providers": "./src/providers/index.ts"
+    "./*": "./src/*/index.ts"
   },
   "main": "./src/index.ts",
   "scripts": {
@@ -41,6 +36,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

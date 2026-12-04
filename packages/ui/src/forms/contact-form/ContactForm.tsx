@@ -6,7 +6,7 @@ import { Mail } from "lucide-react";
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Input } from "../input";
 import { Label as LibraryLabel } from "../label/Label";
 import { Textarea } from "../textarea";
@@ -54,14 +54,15 @@ export function ContactForm({ email, language, preview = false }: ContactFormOpt
         />
       </div>
       <div className={contactFormStyles.footer}>
-        <Button
+        <StudioButton
           className={contactFormStyles.submit}
           disabled={preview}
           startIcon={<Mail />}
           type={preview ? "button" : "submit"}
+          variant="default"
         >
           {text.formOpenEmail}
-        </Button>
+        </StudioButton>
         <p className="text-xs leading-relaxed text-muted-foreground">{text.formEmailNotice}</p>
       </div>
     </>

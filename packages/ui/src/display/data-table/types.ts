@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Row } from "@tanstack/react-table";
 import type { z } from "zod";
 
+import type { DataTableFeatures } from "./features";
 import type { schema } from "./schema";
 
 export type DragHandleOptions = { id: number };
@@ -12,7 +13,7 @@ export interface DataTableProps {
   data: DataTableItem[];
 }
 export interface DraggableRowProps {
-  row: Row<DataTableItem>;
+  row: Row<DataTableFeatures, DataTableItem>;
 }
 export interface TableCellViewerProps {
   item: DataTableItem;

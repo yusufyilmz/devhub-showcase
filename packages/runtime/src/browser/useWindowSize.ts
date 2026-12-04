@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: window */
 import { useEffect, useState } from "react";
 
 export const useWindowSize = () => {

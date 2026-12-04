@@ -106,7 +106,7 @@ export const TrelloBoardHeader: FC<TrelloBoardHeaderProps> = ({
           <Flex gap="sm" wrap>
             <Button
               className={headerGhostButtonClass}
-              onClick={() => void trelloActions.fetchBoards()}
+              onClick={() => trelloActions.fetchBoards()}
               size="sm"
               title="Refresh boards"
               type="button"
@@ -116,7 +116,7 @@ export const TrelloBoardHeader: FC<TrelloBoardHeaderProps> = ({
             </Button>
             <Button
               className={headerGhostButtonClass}
-              onClick={() => void trelloActions.healthCheck()}
+              onClick={() => trelloActions.healthCheck()}
               size="sm"
               title="Health check"
               type="button"

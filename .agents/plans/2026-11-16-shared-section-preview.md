@@ -22,13 +22,13 @@
 
 ## Files and responsibilities
 
-| Area                                  | Current source                                                                                                                                                                                 | Target                                                                                                                 |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Section implementations and rendering | `packages/assistant/src/components/sections/`, including `renderers/`, `section-presentation/`, and the portable editor helpers                                                                | `packages/ui/src/sections/` with shallow `@shared/ui/sections` exports                                                 |
-| Available types and metadata          | `packages/config/src/sections/authorable-sections.ts`, `packages/config/src/sections/section-registry.ts`, UI registry                                                                         | Keep metadata ownership. Derive preview coverage from these sources and inventory view-only sections separately.       |
-| Homepage                              | `packages/assistant/src/components/sections/home-section/{library,library-picker,section-catalog,section-catalog-preview}.tsx`                                                                 | Home owns composition and uses shared previews. UI owns the live preview, examples, and portable catalog UI.           |
-| Creation                              | `apps/my-dev-studio/app/studio/portfolios/page.tsx`, `apps/my-dev-studio/features/management/create-portfolio.tsx`, `packages/assistant/src/components/studio/management/create-portfolio.tsx` | The checked baseline uses an inline form. Host it and the preview inside the shared Dialog on this create entry point. |
-| Editing                               | `apps/my-dev-studio/app/[username]/edit/page.tsx`, `packages/assistant/src/components/studio/workspace/profile-editor.tsx`, current `sections/studio/custom-sections-editor.tsx`               | Add the shared preview to Content / Custom sections. Keep the existing full draft preview and save flow.               |
+| Area | Current source | Target |
+| --- | --- | --- |
+| Section implementations and rendering | `packages/assistant/src/components/sections/`, including `renderers/`, `section-presentation/`, and the portable editor helpers | `packages/ui/src/sections/` with shallow `@shared/ui/sections` exports |
+| Available types and metadata | `packages/config/src/sections/authorable-sections.ts`, `packages/config/src/sections/section-registry.ts`, UI registry | Keep metadata ownership. Derive preview coverage from these sources and inventory view-only sections separately. |
+| Homepage | `packages/assistant/src/components/sections/home-section/{library,library-picker,section-catalog,section-catalog-preview}.tsx` | Home owns composition and uses shared previews. UI owns the live preview, examples, and portable catalog UI. |
+| Creation | `apps/my-dev-studio/app/studio/portfolios/page.tsx`, `apps/my-dev-studio/features/management/create-portfolio.tsx`, `packages/assistant/src/components/studio/management/create-portfolio.tsx` | The checked baseline uses an inline form. Host it and the preview inside the shared Dialog on this create entry point. |
+| Editing | `apps/my-dev-studio/app/[username]/edit/page.tsx`, `packages/assistant/src/components/studio/workspace/profile-editor.tsx`, current `sections/studio/custom-sections-editor.tsx` | Add the shared preview to Content / Custom sections. Keep the existing full draft preview and save flow. |
 
 ## Review focus
 

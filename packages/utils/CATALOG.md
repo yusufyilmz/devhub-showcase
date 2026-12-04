@@ -24,17 +24,17 @@ Logging and generic helpers for `@shared/utils`. Domain validation stays in `@sh
 
 ## Shared helper modules
 
-| Export                     | Source                         | Use                                                                 |
-| -------------------------- | ------------------------------ | ------------------------------------------------------------------- |
-| `@shared/utils`            | `src/index.ts`                 | Existing helpers plus camel-case conversion, API client and fetcher |
-| `@shared/utils/date`       | `src/date/index.ts`            | Date keys, shifting, week starts and labels                         |
-| `@shared/utils/cache`      | `src/cache/index.ts`           | Browser service-worker cache management                             |
-| `@shared/utils/errors`     | `src/errors/index.ts`          | Request errors and standard JSON error responses                    |
-| `@shared/utils/types`      | `src/types/api.ts`             | Generic API response type                                           |
-| `@shared/utils/axios`      | `src/http/axios.ts`            | Instrumented Axios client                                           |
-| `@shared/utils/api-client` | `src/http/api-client.ts`       | Configured JSON API client                                          |
-| `@shared/utils/fetcher`    | `src/http/fetcher.ts`          | JSON fetch helper                                                   |
-| `@shared/utils/converters` | `src/converters/camel-case.ts` | Camel-case conversion                                               |
+| Export | Source | Use |
+| --- | --- | --- |
+| `@shared/utils` | `src/index.ts` | Existing helpers plus camel-case conversion, API client and fetcher |
+| `@shared/utils/date` | `src/date/index.ts` | Date keys, shifting, week starts and labels |
+| `@shared/utils/cache` | `src/cache/index.ts` | Browser service-worker cache management |
+| `@shared/utils/errors` | `src/errors/index.ts` | Request errors and standard JSON error responses |
+| `@shared/utils/types` | `src/types/api.ts` | Generic API response type |
+| `@shared/utils/axios` | `src/http/axios.ts` | Instrumented Axios client |
+| `@shared/utils/api-client` | `src/http/api-client.ts` | Configured JSON API client |
+| `@shared/utils/fetcher` | `src/http/fetcher.ts` | JSON fetch helper |
+| `@shared/utils/converters` | `src/converters/camel-case.ts` | Camel-case conversion |
 
 Localized portfolio periods use `formatPortfolioPeriod` from `@shared/config`; utilities do not depend on services or config. Cache hooks use the React entry through the explicit cache module.
 

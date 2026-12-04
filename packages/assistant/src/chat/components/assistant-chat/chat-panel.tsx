@@ -1,7 +1,7 @@
 "use client";
 
-import { Button as LibraryButton } from "@shared/ui/button";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { ChatBubble } from "./chat-bubble";
 import { ChatInput } from "./chat-input";
@@ -61,9 +61,9 @@ export function ChatPanel({
         <h2 className="text-lg font-semibold" id={titleId}>
           {title}
         </h2>
-        <LibraryButton aria-label={closeLabel} onClick={onClose} type="button" variant="unstyled">
+        <StudioButton aria-label={closeLabel} onClick={onClose} type="button" variant="unstyled">
           {closeLabel}
-        </LibraryButton>
+        </StudioButton>
       </header>
       {notice && <p className="text-sm text-muted-foreground">{notice}</p>}
       <ChatList
@@ -115,9 +115,9 @@ export function ChatPanel({
         value={value}
       />
       {onClear && (
-        <LibraryButton disabled={busy} onClick={onClear} type="button" variant="unstyled">
+        <StudioButton disabled={busy} onClick={onClear} type="button" variant="unstyled">
           {clearLabel}
-        </LibraryButton>
+        </StudioButton>
       )}
     </div>
   );

@@ -38,16 +38,10 @@ import {
 import {
   type ColumnDef,
   type ColumnFiltersState,
-  flexRender,
-  getCoreRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
+  type ColumnVisibilityState,
+  FlexRender,
   type SortingState,
-  useReactTable,
-  type VisibilityState,
+  useTable,
 } from "@tanstack/react-table";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { toast } from "sonner";
@@ -94,6 +88,7 @@ import {
   ChartTooltipContent,
 } from "../chart/Chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../table/Table";
+import { type DataTableFeatures, dataTableFeatures } from "./features";
 import type { schema } from "./schema";
 import { dataTableInlineStyle1, dataTableStyles } from "./styles";
 import type {
@@ -125,7 +120,7 @@ function DragHandle({ id }: DragHandleOptions) {
   );
 }
 
-const columns: ColumnDef<z.infer<typeof schema>>[] = [
+const columns: ColumnDef<DataTableFeatures, z.infer<typeof schema>>[] = [
   {
     cell: ({ row }) => <DragHandle id={row.original.id} />,
     header: () => null,
@@ -149,7 +144,10 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
           aria-label="Select all"
           checked={
             table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && "indeterminate")
+            // v9: getIsSomePageRowsSelected() is "at least one", so exclude the all-selected case.
+            (table.getIsSomePageRowsSelected() &&
+              !table.getIsAllPageRowsSelected() &&
+              "indeterminate")
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         />
@@ -309,7 +307,7 @@ function DraggableRow({ row }: DraggableRowProps) {
     >
       {row.getVisibleCells().map((cell) => (
         <TableCell key={cell.id}>
-          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+          <FlexRender cell={cell} />
         </TableCell>
       ))}
     </TableRow>
@@ -319,7 +317,7 @@ function DraggableRow({ row }: DraggableRowProps) {
 export function DataTable({ data: initialData }: DataTableProps) {
   const [data, setData] = React.useState(() => initialData);
   const [rowSelection, setRowSelection] = React.useState({});
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
+  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({});
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState({
@@ -335,17 +333,12 @@ export function DataTable({ data: initialData }: DataTableProps) {
 
   const dataIds = React.useMemo<UniqueIdentifier[]>(() => data?.map(({ id }) => id) || [], [data]);
 
-  const table = useReactTable({
+  const table = useTable({
     columns,
     data,
     enableRowSelection: true,
-    getCoreRowModel: getCoreRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    features: dataTableFeatures,
     getRowId: (row) => row.id.toString(),
-    getSortedRowModel: getSortedRowModel(),
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onPaginationChange: setPagination,
@@ -448,9 +441,7 @@ export function DataTable({ data: initialData }: DataTableProps) {
                     {headerGroup.headers.map((header) => {
                       return (
                         <TableHead colSpan={header.colSpan} key={header.id}>
-                          {header.isPlaceholder
-                            ? null
-                            : flexRender(header.column.columnDef.header, header.getContext())}
+                          {header.isPlaceholder ? null : <FlexRender header={header} />}
                         </TableHead>
                       );
                     })}
@@ -489,10 +480,10 @@ export function DataTable({ data: initialData }: DataTableProps) {
                 onValueChange={(value) => {
                   table.setPageSize(Number(value));
                 }}
-                value={`${table.getState().pagination.pageSize}`}
+                value={`${table.state.pagination.pageSize}`}
               >
                 <SelectTrigger className={dataTableStyles.element43} id="rows-per-page" size="sm">
-                  <SelectValue placeholder={table.getState().pagination.pageSize} />
+                  <SelectValue placeholder={table.state.pagination.pageSize} />
                 </SelectTrigger>
                 <SelectContent side="top">
                   {[10, 20, 30, 40, 50].map((pageSize) => (
@@ -504,7 +495,7 @@ export function DataTable({ data: initialData }: DataTableProps) {
               </Select>
             </div>
             <div className={dataTableStyles.element44}>
-              Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+              Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
             </div>
             <div className={dataTableStyles.element45}>
               <Button

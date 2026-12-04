@@ -102,6 +102,7 @@ export const ChatAvatarGroup = React.forwardRef<HTMLDivElement, ChatAvatarGroupP
         {displayAvatars.map((avatar, index) => (
           <div
             className="ring-2 ring-background rounded-full"
+            // biome-ignore lint/suspicious/noArrayIndexKey: positional list; the item has no stable id.
             key={index}
             style={{ zIndex: displayAvatars.length - index }}
           >

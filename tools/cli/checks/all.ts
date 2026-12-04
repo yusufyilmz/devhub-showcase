@@ -14,7 +14,7 @@ import {
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const cacheFile = join(repoRoot, "node_modules/.cache/mezatonline/check-all.json");
 
-const log = createConsoleUI("check:all");
+const log = createConsoleUI("verify");
 
 const code = runCheckAll({
   cache: readCheckAllCache(cacheFile),

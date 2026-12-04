@@ -80,12 +80,3 @@ jobs:
         run: vercel deploy --prebuilt --prod
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      - name: Build and deploy Fitness OS on Vercel
-        if: steps.release.outputs.current == 'true' && inputs.application == 'fitness'
-        run: |
-          : "${VERCEL_TOKEN:?Set the VERCEL_TOKEN secret}"
-          : "${VERCEL_ORG_ID:?Set the VERCEL_ORG_ID secret}"
-          : "${VERCEL_PROJECT_ID:?Set the application project ID}"
-          vercel deploy --prod --yes
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

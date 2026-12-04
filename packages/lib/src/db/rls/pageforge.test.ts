@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
+
+import { createPgliteFromTemplate } from "@shared/test/support/pglite-template";
 
 const owner = "10000000-0000-4000-8000-000000000001";
 const other = "10000000-0000-4000-8000-000000000002";
@@ -69,7 +71,12 @@ describe("PageForge database boundary", () => {
   }
 
   beforeEach(async () => {
-    db = new PGlite();
+    db = await createPgliteFromTemplate("pageforge", seedDatabase);
+    await signIn(owner);
+  });
+
+  async function seedDatabase(template: PGlite) {
+    db = template;
     await db.exec(`
       create schema auth;
       create schema private;
@@ -106,7 +113,7 @@ describe("PageForge database boundary", () => {
       { ...settings, homePageId: page, navigation: [page, anotherPage] },
       site,
     ]);
-  });
+  }
 
   afterEach(async () => {
     await db.close();

@@ -14,10 +14,10 @@ import {
   cvReviewNotes,
 } from "@shared/lib/cv-import";
 import { type StudioRequest, useStudioRequest } from "@shared/runtime/studio";
-import { StudioButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Eyebrow } from "@shared/ui/typography";
 
 import { CvImportReview } from "./cv-import-review";
@@ -162,9 +162,8 @@ export function CvImportEditor({
                 setCandidate(null);
                 setMessage("Import cancelled. Your draft is unchanged.");
               }}
-              tone="secondary"
               type="button"
-              variant="outline"
+              variant="subtle"
             >
               Cancel import
             </StudioButton>

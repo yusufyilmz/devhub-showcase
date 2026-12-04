@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@shar
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
 import { Textarea } from "@shared/ui/textarea";
 
@@ -55,7 +56,7 @@ function ListingSource({ source }: { source: string }) {
   if (source === "linkedin") return <span>LinkedIn email alert</span>;
   if (source === "adzuna") {
     return (
-      <Button
+      <StudioButton
         className="min-h-[23px] min-w-[116px] justify-self-start"
         href="https://www.adzuna.co.uk/"
         rel="noopener noreferrer"
@@ -63,13 +64,18 @@ function ListingSource({ source }: { source: string }) {
         variant="link"
       >
         Adzuna
-      </Button>
+      </StudioButton>
     );
   }
   return (
-    <Button href="https://jooble.org/" rel="noopener noreferrer" target="_blank" variant="link">
+    <StudioButton
+      href="https://jooble.org/"
+      rel="noopener noreferrer"
+      target="_blank"
+      variant="link"
+    >
       Jooble
-    </Button>
+    </StudioButton>
   );
 }
 
@@ -202,9 +208,9 @@ function DraftEditor({
         <Button disabled={busy} type="submit">
           Save draft edits
         </Button>
-        <Button href={cvUrl} variant="outline">
+        <StudioButton href={cvUrl} variant="outline">
           Download saved tailored CV PDF
-        </Button>
+        </StudioButton>
       </div>
     </form>
   );
@@ -358,9 +364,9 @@ export function JobsDashboard({
           ))}
         </TabsContent>
         <TabsContent className="grid min-w-0 gap-4" value="applications">
-          <Button href={baseCvUrl} variant="outline">
+          <StudioButton href={baseCvUrl} variant="outline">
             Download my private CV PDF
-          </Button>
+          </StudioButton>
           <ApplicationList busy={busy} cvUrl={cvUrl} data={data} run={run} statuses={statuses} />
         </TabsContent>
         {data.linkedInAlerts && (

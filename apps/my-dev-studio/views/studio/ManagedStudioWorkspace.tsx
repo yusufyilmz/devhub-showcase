@@ -3,11 +3,19 @@
 import type { ComponentProps } from "react";
 
 import { ManagedWorkspace } from "@shared/assistant/management-ui";
+import { type PortfolioActions, PortfolioActionsProvider } from "@shared/ui/providers";
 
 import { PreviewContent } from "./PreviewContent";
 
-export function ManagedStudioWorkspace(
-  props: Omit<ComponentProps<typeof ManagedWorkspace>, "preview">,
-) {
-  return <ManagedWorkspace {...props} preview={PreviewContent} />;
+export function ManagedStudioWorkspace({
+  portfolioActions,
+  ...props
+}: Omit<ComponentProps<typeof ManagedWorkspace>, "preview"> & {
+  portfolioActions: PortfolioActions;
+}) {
+  return (
+    <PortfolioActionsProvider actions={portfolioActions}>
+      <ManagedWorkspace {...props} preview={PreviewContent} />
+    </PortfolioActionsProvider>
+  );
 }

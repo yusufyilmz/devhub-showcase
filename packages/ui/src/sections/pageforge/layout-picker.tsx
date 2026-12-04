@@ -2,7 +2,11 @@
 
 import { useId, useState } from "react";
 
-import { type PageForgePage, pageForgeLayoutMoves } from "@shared/lib/schemas/pageforge";
+import {
+  type PageForgePage,
+  pageForgeLayoutMoves,
+  pageForgeLayouts,
+} from "@shared/lib/schemas/pageforge";
 
 import { Button } from "../../buttons/button";
 import { Label } from "../../forms/label";
@@ -19,13 +23,13 @@ export function PageForgeLayoutPicker({
   onChange: (change: LayoutChange) => void;
 }) {
   const id = useId();
-  const [pending, setPending] = useState(false);
-  const affected = pageForgeLayoutMoves(document, "flow").length;
+  const [pending, setPending] = useState<Layout>();
+  const affected = pending ? pageForgeLayoutMoves(document, pending).length : 0;
 
   function choose(layout: Layout) {
     if (document.layout === layout) return;
-    if (layout === "flow" && affected > 0) {
-      setPending(true);
+    if (pageForgeLayoutMoves(document, layout).length) {
+      setPending(layout);
       return;
     }
     onChange({ layout, relocateAside: false, type: "layout" });
@@ -39,13 +43,16 @@ export function PageForgeLayoutPicker({
       <NativeSelect
         id={id}
         onChange={(event) => {
-          setPending(false);
-          choose(event.currentTarget.value === "flow" ? "flow" : "split-scroll");
+          setPending(undefined);
+          const layout = pageForgeLayouts.find((entry) => entry === event.currentTarget.value);
+          if (layout) choose(layout);
         }}
-        value={pending ? "flow" : document.layout}
+        value={pending ?? document.layout}
       >
         <option value="flow">Flow</option>
         <option value="split-scroll">Split Scroll</option>
+        <option value="cover">Cover</option>
+        <option value="gallery">Gallery</option>
       </NativeSelect>
       {pending && (
         <div className="grid gap-sm rounded-lg border border-border p-sm">
@@ -57,8 +64,8 @@ export function PageForgeLayoutPicker({
           <div className="flex flex-wrap gap-sm">
             <Button
               onClick={() => {
-                onChange({ layout: "flow", relocateAside: true, type: "layout" });
-                setPending(false);
+                onChange({ layout: pending, relocateAside: true, type: "layout" });
+                setPending(undefined);
                 window.document.getElementById(id)?.focus();
               }}
             >
@@ -66,7 +73,7 @@ export function PageForgeLayoutPicker({
             </Button>
             <Button
               onClick={() => {
-                setPending(false);
+                setPending(undefined);
                 window.document.getElementById(id)?.focus();
               }}
               variant="outline"

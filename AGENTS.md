@@ -12,23 +12,23 @@ Preserve existing staged and unstaged work. Apply only the requested changes; do
 
 Workspace members are `apps/*`, `packages/*`, and `tools/*`. The Next.js app package name is `my-dev-studio`. Shared packages use the `@shared/*` name. There is no `apps/web` package.
 
-| Location                 | Name                    | Responsibility                                                                |
-| ------------------------ | ----------------------- | ----------------------------------------------------------------------------- |
-| `apps/my-dev-studio`     | `my-dev-studio`         | Next.js routes, API handlers, and feature data access                         |
-| `apps/my-fitness-app`    | `my-fitness-app`        | Fitness OS app. Task rows share the Supabase project and Auth users           |
-| `apps/storybook-app`     | `storybook-app`         | Storybook. Stories load from `packages/**/src` and `apps/my-dev-studio/views` |
-| `packages/ui`            | `@shared/ui`            | Controls, sections, studio and portfolio surfaces, theme, and global CSS      |
-| `packages/config`        | `@shared/config`        | Profile types, themes, section metadata, and page copy including the home FAQ |
-| `packages/billing`       | `@shared/billing`       | Stripe billing adapters, entitlements and premium access                      |
-| `packages/calendar`      | `@shared/calendar`      | Shared agenda/calendar controls and Google integration                        |
-| `packages/env`           | `@shared/env`           | Shared T3/Zod environment schema and validation                               |
-| `packages/lib`           | `@shared/lib`           | Shared services, repositories, schemas, database clients and Redis cache      |
-| `packages/auth`          | `@shared/auth`          | Session helpers and Google sign-in                                            |
-| `packages/notifications` | `@shared/notifications` | Web push delivery and notification helpers                                    |
-| `packages/assistant`     | `@shared/assistant`     | Assistant/chat/companion, portfolio/studio compositions and CV rendering      |
-| `packages/runtime`       | `@shared/runtime`       | Shared runtime helpers, including notifications                               |
-| `packages/utils`         | `@shared/utils`         | Logging and other shared utilities                                            |
-| `packages/trello`        | `@shared/trello`        | Trello board UI                                                               |
+| Location | Name | Responsibility |
+| --- | --- | --- |
+| `apps/my-dev-studio` | `my-dev-studio` | Next.js routes, API handlers, and feature data access |
+| `apps/my-fitness-app` | `my-fitness-app` | Fitness OS app. Task rows share the Supabase project and Auth users |
+| `apps/storybook-app` | `storybook-app` | Storybook. Stories load from `packages/**/src` and `apps/my-dev-studio/views` |
+| `packages/ui` | `@shared/ui` | Controls, sections, studio and portfolio surfaces, theme, and global CSS |
+| `packages/config` | `@shared/config` | Profile types, themes, section metadata, and page copy including the home FAQ |
+| `packages/billing` | `@shared/billing` | Stripe billing adapters, entitlements and premium access |
+| `packages/calendar` | `@shared/calendar` | Shared agenda/calendar controls and Google integration |
+| `packages/env` | `@shared/env` | Shared T3/Zod environment schema and validation |
+| `packages/lib` | `@shared/lib` | Shared services, repositories, schemas, database clients and Redis cache |
+| `packages/auth` | `@shared/auth` | Session helpers and Google sign-in |
+| `packages/notifications` | `@shared/notifications` | Web push delivery and notification helpers |
+| `packages/assistant` | `@shared/assistant` | Assistant/chat/companion, portfolio/studio compositions and CV rendering |
+| `packages/runtime` | `@shared/runtime` | Shared runtime helpers, including notifications |
+| `packages/utils` | `@shared/utils` | Logging and other shared utilities |
+| `packages/trello` | `@shared/trello` | Trello board UI |
 
 Read [Studio app instructions](apps/my-dev-studio/AGENTS.md) or [Fitness app instructions](apps/my-fitness-app/AGENTS.md) when editing that app; both extend this root file.
 
@@ -63,14 +63,11 @@ If the catalog has no component that fits, add it in `packages/ui`. All workspac
 
 ## Keep feature descriptions current
 
-- Use [the feature inventory](docs/features.md) to verify what the homepage and README advertise. Describe configuration requirements for AI, scheduled discovery, browser push, LinkedIn email forwarding and Stripe test checkout.
-- Homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ uses `packages/config/src/copy/site-copy/faq.ts`. Keep it aligned with the visible feature cards and product documentation.
-- Portfolio setup and the companion are shared Studio compositions. Studio account preferences use `/api/account-preferences` and are separate from saved portfolio appearance.
-- Job Hunter UI lives in `packages/assistant/src/portfolio/components/jobs`. The app owns `/studio/jobs`, `/api/jobs` and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`. See the [Job Hunter guide](docs/testing/manual/job-hunter.md) and [LinkedIn alert guide](docs/testing/manual/linkedin-job-alerts.md).
+Check homepage and README claims against [the feature inventory](docs/features.md), including configuration requirements for AI, scheduled discovery, browser push, LinkedIn email forwarding and Stripe test checkout. Keep the homepage FAQ (`packages/config/src/copy/site-copy/faq.ts`) aligned with the visible feature cards. The inventory names where each feature's code lives.
 
 ## State and removed directories
 
-For placement, follow [docs/conventions.md](docs/conventions.md#where-code-goes) and the app-specific instructions above. Views receive data or request functions from routes or `services/`. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`. Do not recreate removed home, reviews, portfolio, platform, or chat feature folders.
+Views receive data or request functions from routes or `services/`. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`. Do not recreate removed home, reviews, portfolio, platform, or chat feature folders.
 
 ## AI lookup guide — find relevant references
 
@@ -84,54 +81,149 @@ pnpm --silent lookup docs "revision conflicts" --limit 2
 pnpm --silent lookup design "spacing" --limit 1
 ```
 
-Queries use lexical AND matching: use a few specific keywords. Follow `hasMore` with `--cursor`, or retrieve a result/locator with `lookup section '<id>' --max-tokens 4000`. A budget failure is not evidence that a reference is absent. Always read mandatory instructions and the relevant source contracts; catalog excerpts are discovery context. Use `--max-tokens` to bound the final output and `--package` to narrow catalog ownership. Catalog rows do not prove that an import works; verify declared symbols and source contracts. Catalogs are generated from [tools/cli/catalog/templates/package.md.hbs](tools/cli/catalog/templates/package.md.hbs). See the [AI quick start](.agents/README.md) and [full CLI usage](tools/cli/README.md#token-bounded-repository-lookup).
+Query rules, paging and budgets are in the [repository lookup skill](.agents/skills/repository-lookup/SKILL.md) and the [full CLI usage](tools/cli/README.md#token-bounded-repository-lookup). Lookup results are discovery context: a catalog row does not prove an import works, so verify the declared export and source.
+
+In Claude Code, a hook blocks whole-file reads of `CATALOG.md` and `DESIGN.md` over 8KB. Use the lookup commands above, or read with `offset` and `limit`.
 
 ## Skills and repository checks
 
 Canonical skills live in `.agents/skills`. Use [the repository skills guide](.agents/README.md) for authoring and discovery, `pnpm check:skills` for validation, and `pnpm cli:skills symlink --dry-run` to inspect optional editor links. An evidence marker is not proof that a test passed.
 
-### Repository authoring skills
-
-Use these repo-native skills when creating AI artifacts: [create-plan](.agents/skills/create-plan/SKILL.md) for plans under `.agents/plans` with verifiable task checkoffs; [create-skill](.agents/skills/create-skill/SKILL.md) for skills in `.agents/skills`; and [create-subagent](.agents/skills/create-subagent/SKILL.md) for scoped Claude Code subagents in `.claude/agents`. Subagents are **not** stored under `.agents/plans`. The create-plan helper records completion evidence but cannot independently prove a test passed. Do not check off a task without actual verification.
+`.agents` is the shared source for every coding agent: `skills/`, `agents/` (Claude Code subagent files), `hooks/` (shell scripts) and `plans/`. `.claude/skills`, `.claude/agents` and `.claude/hooks` are symlinks into it; edit the `.agents` copy. `.claude/settings.json` is Claude Code configuration and is the only file that wires hooks, so other agents (for example Codex or ChatGPT) read `AGENTS.md` and the skills but do not run these hooks. The hooks only enforce rules already written in this file.
 
 ### Process skills
 
-Read the matching process skill before its work. For audits and maintenance of `AGENTS.md` / `CLAUDE.md`, use [claude-md-improver](.agents/skills/claude-md-improver/SKILL.md). These repository procedures do not invoke upstream Superpowers.
+Read the matching process skill before its work. For audits and maintenance of `AGENTS.md` / `CLAUDE.md`, use the `claude-md-improver` skill from the `claude-md-management` plugin.
 
-- [Using repository skills](.agents/skills/using-superpowers/SKILL.md) at the start of repository work, before choosing another skill.
-- [Brainstorming](.agents/skills/brainstorming/SKILL.md) when a feature or behavior change is still open.
-- [Test-driven development](.agents/skills/test-driven-development/SKILL.md) before production code for a behavior change.
-- [Verification before completion](.agents/skills/verification-before-completion/SKILL.md) before claiming that work is complete, fixed, or passing.
-- [Repository lookup](.agents/skills/repository-lookup/SKILL.md) before opening a large catalog, doc, skill reference, or design note.
+General process skills come from the developer's user-level Superpowers install, not this repository: `using-superpowers` at the start of work, `brainstorming` while a feature or behavior change is still open, `test-driven-development` before production code for a behavior change, and `verification-before-completion` before claiming work is complete, fixed, or passing. Invoke them with the Skill tool. A Claude Code session-start hook (`.claude/settings.json`) reminds the agent to do this. This file and the repository skills win on any conflict (for example colocated tests, `.agents/plans`, and the checks under Testing).
 
-### Skill map by area
+## Skill map
 
-| Work area                                                | Start here                                                                                                                                  |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workspace, CI, packages without a dedicated skill        | [Development](.agents/skills/mydevstudio-development/SKILL.md)                                                                              |
-| Publication, privacy, billing, and ownership             | [Product rules](.agents/skills/mydevstudio-business/SKILL.md)                                                                               |
-| Shared UI, cards, themes, and CSS                        | [UI package](.agents/skills/developing-ui-package/SKILL.md) and [Card variant guide](DESIGN.md#card)                                        |
-| Portfolio renderers, settings, and previews              | [Portfolio sections](.agents/skills/mydevstudio-sections/SKILL.md)                                                                          |
-| MyDevStudio routes, screens, and services                | [Studio app](.agents/skills/developing-my-dev-studio-app/SKILL.md) and [app instructions](apps/my-dev-studio/AGENTS.md)                     |
-| Fitness OS                                               | [Fitness app instructions](apps/my-fitness-app/AGENTS.md) and [Development](.agents/skills/mydevstudio-development/SKILL.md)                |
-| Stories, fixtures, and previews                          | [Storybook](.agents/skills/developing-storybook-app/SKILL.md)                                                                               |
-| Profile documents, theme definitions, and localized copy | [Config package](.agents/skills/developing-config-package/SKILL.md)                                                                         |
-| Data access, schemas, and server logic                   | [Lib package](.agents/skills/developing-lib-package/SKILL.md)                                                                               |
-| Authentication and sessions                              | [Auth package](.agents/skills/developing-auth-package/SKILL.md)                                                                             |
-| Chat, companions, and the portfolio editor               | [Assistant package](.agents/skills/developing-assistant-package/SKILL.md)                                                                   |
-| CV formatting and PDF generation                         | [CV rendering](.agents/skills/developing-cv-package/SKILL.md)                                                                               |
-| Browser hooks, stores, and shared helpers                | [Runtime package](.agents/skills/developing-runtime-package/SKILL.md) and [Utils package](.agents/skills/developing-utils-package/SKILL.md) |
-| Trello integration                                       | [Trello package](.agents/skills/developing-trello-package/SKILL.md)                                                                         |
+This is the canonical skill map. Read only the skills relevant to the current task; do not load all skills at session startup. Repository skills take precedence over generic specialist guidance.
 
-Use these current paths when a skill refers to an older layout:
+1. Identify the affected apps and packages.
+2. Read the matching repository skills below.
+3. Check for relevant global specialist skills.
+4. Read [topic documentation](#topic-documentation) only when necessary.
+5. Apply the required [verification gates](#verification-gates).
 
-- `@shared/ui/sections` owns section renderers and section editors. The assistant package owns portfolio editor composition, chat, companions, and PDF generation.
-- MyDevStudio routes use `app/`, app screens use `views/`, and app service bindings use `services/`.
-- MyDevStudio `dev` and `build` use the Next.js Turbopack default. Run the workspace scripts so the app selects its configured port and bundler.
+### Process and authoring skills
+
+Plans live under `.agents/plans`; subagents live in `.agents/agents` (linked as `.claude/agents`), never under `.agents/plans`. The create-plan helper records completion evidence but cannot prove a test passed: do not check off a task without actual verification.
+
+| Work area | Repository skill |
+| --- | --- |
+| Repository discovery: before opening a large catalog, doc, skill reference, or design note | [Repository lookup](.agents/skills/repository-lookup/SKILL.md) |
+| Implementation planning | [Create plan](.agents/skills/create-plan/SKILL.md) |
+| Skill authoring | [Create skill](.agents/skills/create-skill/SKILL.md) |
+| Subagent authoring | [Create subagent](.agents/skills/create-subagent/SKILL.md) |
+
+### Package and app skills
+
+Read the skill for every package affected by the task. For shared card components, also read the [Card variant guide](DESIGN.md#card).
+
+| Work area | Repository skill |
+| --- | --- |
+| Workspace, dependencies and CI | [Development](.agents/skills/mydevstudio-development/SKILL.md) |
+| Product rules and billing | [Business rules](.agents/skills/mydevstudio-business/SKILL.md) |
+| PageForge sections and variants | [Sections](.agents/skills/mydevstudio-sections/SKILL.md) |
+| Shared UI, buttons, cards and themes | [UI package](.agents/skills/developing-ui-package/SKILL.md) |
+| Studio App Router and services | [Studio app](.agents/skills/developing-my-dev-studio-app/SKILL.md) |
+| Fitness OS | [Fitness instructions](apps/my-fitness-app/AGENTS.md) and the Development skill |
+| Storybook | [Storybook](.agents/skills/developing-storybook-app/SKILL.md) |
+| Configuration and localization | [Config package](.agents/skills/developing-config-package/SKILL.md) |
+| Services, repositories and database | [Lib package](.agents/skills/developing-lib-package/SKILL.md) |
+| Authentication | [Auth package](.agents/skills/developing-auth-package/SKILL.md) |
+| Chat, companions and editor | [Assistant package](.agents/skills/developing-assistant-package/SKILL.md) |
+| CV and PDF generation | [CV package](.agents/skills/developing-cv-package/SKILL.md) |
+| Browser hooks and runtime state | [Runtime package](.agents/skills/developing-runtime-package/SKILL.md) |
+| Shared utilities | [Utils package](.agents/skills/developing-utils-package/SKILL.md) |
+| Board and Trello UI | [Trello package](.agents/skills/developing-trello-package/SKILL.md) |
+
+Use these current ownership boundaries when older skills describe previous layouts:
+
+- `@shared/ui/sections` owns section renderers and editors; `@shared/assistant` owns portfolio editor composition, chat, companions, and CV/PDF generation.
+- Studio routes live under `app/`, screens under `views/`, and service bindings under `services/`.
+- Studio development and builds use the configured Next.js Turbopack workflow. Run workspace scripts rather than inventing alternative bundler commands.
+
+### Global specialist skills
+
+These may be installed at user level for Codex or Claude Code. Check availability before using one; **do not assume it exists in CI or on another developer's machine.** Never add fake repository paths to globally installed skills. Repository rules, package ownership, naming conventions, security requirements, and verification gates win when global guidance conflicts.
+
+| Work area                   | Global skills                      |
+| --------------------------- | ---------------------------------- |
+| React performance           | `vercel-react-best-practices`      |
+| Component architecture      | `vercel-composition-patterns`      |
+| Next.js App Router          | `next-best-practices`              |
+| UI/UX and templates         | `ui-ux-pro-max`, `frontend-design` |
+| Accessibility and UI review | `web-design-guidelines`            |
+| Animation and interactions  | `impeccable`, `animate`            |
+| Storybook testing           | `storybook`                        |
+| Vitest optimization         | `vitest`                           |
+| Browser and E2E testing     | `playwright-best-practices`        |
+| Supabase and PostgreSQL     | `supabase-postgres-best-practices` |
+| Turborepo and CI            | `turborepo`                        |
+| Web performance             | `performance`                      |
+
+## Agent workflow
+
+### Hard constraints
+
+- Work in the user-selected checkout. Preserve unrelated, staged, and unstaged changes.
+- Respect package boundaries; import through declared package exports and reuse existing shared UI.
+- Keep authentication, authorization, RLS, and ownership checks on the server.
+- Do not expose secrets, raw prompts, CV content, private user data, or sensitive request bodies.
+- Do not edit generated catalogs or build artifacts instead of their sources.
+- Do not relax TypeScript, lint, test, or security rules merely to make checks pass.
+- Do not modify production data, run production migrations, publish profiles, or change ownership without explicit authorization.
+- Never claim a test, build, review, or deployment passed without fresh execution evidence.
+
+Detailed requirements: [Architecture](docs/architecture.md), [Conventions](docs/conventions.md), [Security](SECURITY.md), and [Design system](DESIGN.md).
+
+### Verification gates
+
+Run the smallest useful checks while developing. Before opening a PR, run the full project gates required below and report failures, blocked checks, and skipped checks accurately.
+
+| Change type | Minimum targeted verification |
+| --- | --- |
+| Markdown, docs, or agent instructions | `pnpm check:docs`, `pnpm check:links --no-external`; also `pnpm check:skills` for skills |
+| TypeScript utilities and domain logic | Affected Vitest tests and `pnpm typecheck` |
+| React components and shared UI | Affected unit tests, typecheck, and relevant Storybook stories |
+| Next.js routes, Server Actions, or configuration | Route tests, typecheck, and affected app build |
+| Database, RLS, and migrations | Relevant PGlite tests and explicit authorization/ownership cases |
+| UI flows, navigation, and publication | Relevant Playwright tests with safe fixtures |
+| Package exports or workspace boundaries | `pnpm check:exports`, `pnpm check:architecture`, and affected typechecks |
+| Tooling, Turbo, dependencies, and CI | Relevant checks and affected builds; inspect workflow changes |
+| Full verification | `pnpm run verify` |
+
+**Before a PR:** run `pnpm check` and `pnpm test`; build affected apps when UI, routes, or runtime configuration may change. Do not silently skip failed or unavailable checks.
+
+Every new or changed user-facing feature also requires its manual guide and the [manual testing index](docs/testing/manual/index.md) to be updated. Follow the [verification workflow](.agents/skills/mydevstudio-development/references/workflow.md).
+
+### Topic documentation
+
+Read only the relevant topic docs for the task; do not load the entire documentation tree at startup. Use clickable local links so the repository's link checker can detect deleted or moved documents.
+
+| Topic | Documentation |
+| --- | --- |
+| Product features | [Features](docs/features.md) |
+| Architecture | [Architecture](docs/architecture.md) |
+| Development conventions | [Conventions](docs/conventions.md) |
+| Design system | [Design system](DESIGN.md) |
+| PageForge sections | [Section system](docs/dev-studio/section-system.md) |
+| PageForge migrations | [Section migration](docs/reference/pageforge-section-migration.md) |
+| Authentication, privacy, ownership | [Security](SECURITY.md) |
+| Testing and coverage | [Testing](docs/testing.md) |
+| Manual verification | [Manual testing index](docs/testing/manual/index.md) |
+| Deployment | [Deployment policy](docs/deployments.md) |
+| Monitoring | [Observability](docs/observability.md) |
+| Additional topic references | [Documentation index](docs/README.md) |
+
+Use `pnpm check:links --no-external` to validate these local Markdown paths. Markdown syntax itself does not fail a build when a target is removed; the link-checking command provides that enforcement.
 
 ## Dev environment
 
-Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packageManager` for pnpm (currently `12.25.1`; Node engine `>=24.15.0 <25`). Workflow files under `.github/workflows` still pin pnpm `12.25.1`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
+Use `.nvmrc` for Node (currently `v26.13.1`) and the root `package.json` `packageManager` for pnpm (currently `12.26.0`; Node engine `>=26`). Workflow files under `.github/workflows` pin pnpm separately; update them together with `packageManager`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
 
 - Studio dev server: `pnpm --filter my-dev-studio dev` (port 3001)
 - Fitness dev server: `pnpm --filter my-fitness-app dev` (port 3002)
@@ -144,31 +236,21 @@ Use `.nvmrc` for Node (currently `v24.15.0`) and the root `package.json` `packag
 
 Lint and format with Biome. Do not add ESLint. Do not relax Biome or TypeScript rules to get a green check. Do not hand-edit generated Next.js files.
 
-Use [features](docs/features.md), [architecture](docs/architecture.md), [conventions](docs/conventions.md), [testing](docs/testing.md), and [DESIGN.md](DESIGN.md). Before changing a public export, read the owning `packages/<package>/CATALOG.md`; CV rendering and assistant work both use [the assistant catalog](packages/assistant/CATALOG.md). Catalogs are generated, not hand-edited.
+Before changing a public export, read the owning `packages/<package>/CATALOG.md`; CV rendering and assistant work both use [the assistant catalog](packages/assistant/CATALOG.md). Catalogs are generated, not hand-edited.
 
 ## Environment configuration
 
-Each app owns a T3/Zod module: `apps/my-dev-studio/env.ts` and `apps/my-fitness-app/env.ts`. Import the matching module in app runtime code instead of reading `process.env` directly. Use relative imports unless the app's TypeScript configuration explicitly supports the alias.
-
-Add settings to the appropriate `server` or `client` schema and the app's `.env.example` together. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
-
-Copy examples into each app's `.env.local` for local credentials. Never overwrite existing local env files or copy real credentials into examples, logs, or documentation. Next.js loads env files; standalone scripts must load their environment explicitly.
-
-Optional integrations remain optional. Empty strings normalize to `undefined`; flags and numeric limits remain strings. Preserve feature availability checks and existing fallback values. Validation occurs when the module is imported; do not claim explicit build-time validation unless it is wired into the build configuration.
-
-Shared packages must not import either app's env module. Existing package-level env access and standalone tooling have separate lifecycles; migrate them deliberately through package-owned schemas or injected configuration. Tests that vary configuration should mock the app env boundary; keep schema validation tests against the real module. See [environment module verification](docs/testing/manual/environment-modules.md).
+Each app owns a T3/Zod module (`apps/my-dev-studio/env.ts`, `apps/my-fitness-app/env.ts`); import it instead of reading `process.env`. Add a setting to the `server` or `client` schema and the app's `.env.example` together; public settings also need a `process.env.NEXT_PUBLIC_*` entry in `experimental__runtimeEnv`. Never overwrite local `.env.local` files or copy real credentials anywhere. Shared packages must not import an app's env module. Full rules: [environment configuration](docs/conventions.md#environment-configuration).
 
 ## Storybook deployment
 
-Use `pnpm --filter storybook-app build-storybook`; the static output is `apps/storybook-app/storybook-static`. The separate [Pages workflow](.github/workflows/deploy-storybook.yml) builds and deploys on matching pushes to `main` or a manual run from `main`. Pages must use GitHub Actions as its publishing source. Keep deployed stories based on fictional fixtures; do not include production credentials or private data. When changing asset paths, verify both the Storybook manager and iframe under the repository subpath.
+Build with `pnpm --filter storybook-app build-storybook` (output `apps/storybook-app/storybook-static`). Deployed stories use fictional fixtures only. Pages workflow and asset-path rules: [Storybook on GitHub Pages](docs/deployments.md#storybook-on-github-pages).
 
 ## Data and security
 
-Keep authorization on the server. A client-supplied id, username, or profile field is not authority. Keep each owner's records isolated. A missing or private profile must not fall back to someone else's content. Respect revision conflicts.
+These extend the [hard constraints](#hard-constraints). A client-supplied id, username, or profile field is not authority. Keep each owner's records isolated. A missing or private profile must not fall back to someone else's content. Respect revision conflicts.
 
-Update types, validators, save and import boundaries, and rendering together when a persisted field changes. Keep compatibility for documents that omit the field.
-
-Do not publish profiles, transfer ownership, assign roles, run production migrations, or change production data as a side effect of code work. Do not commit credentials or private exports. Do not log CV content, prompts, tokens, or raw request bodies. See [SECURITY.md](SECURITY.md).
+Update types, validators, save and import boundaries, and rendering together when a persisted field changes. Keep compatibility for documents that omit the field. Do not commit credentials or private exports. See [SECURITY.md](SECURITY.md).
 
 ## Testing
 
@@ -178,7 +260,6 @@ Put each unit test next to the file it covers, with the same base name: `admin-l
 
 Unit tests start with `describe`. Keep `beforeEach`, `afterEach`, and `it` inside that suite. Helpers that are not tests stay at module scope.
 
-- Full local gate: `pnpm check` and `pnpm test`
 - App types: `pnpm --filter my-dev-studio typecheck` and `pnpm --filter my-fitness-app typecheck`
 - One file: `pnpm exec vitest run --project unit packages/ui/src/theme/ThemeProvider.test.tsx`
 - Studio browser tests: `pnpm test:e2e:studio`
@@ -195,7 +276,7 @@ Every new or changed feature **must** update a dedicated manual guide and the [m
 
 Keep the change focused. Review the diff for unrelated files and secrets. Update docs when a command, package boundary, or user-facing behavior changes.
 
-Run `pnpm check` and `pnpm test` before opening the PR. For app UI or route changes, also run `pnpm --filter my-dev-studio build` when the change can affect the production build. Say which checks actually ran.
+Run the PR gate under [Verification gates](#verification-gates) and say which checks actually ran.
 
 Shared backend modules must not import an app or its environment schema. App adapters bind shared factories to validated configuration, verified identity callbacks and cookie/response handling. Preserve owner filters, publication checks, origin checks, attempt limits and revision guards when extracting backend code. Do not add pure re-export shims in app features.
 
@@ -208,5 +289,24 @@ Turborepo configuration, task behavior, and CLI commands can vary between instal
 Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
-
 <!-- END:turborepo-agent-rules -->
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

@@ -1,12 +1,16 @@
+import type { PageForgeUsage } from "@shared/lib/repositories/pageforge";
 import type { PageForgeSettings } from "@shared/lib/schemas/pageforge";
-import { pageForgeStarter } from "@shared/lib/services/pageforge-templates";
+import { pageForgeStarters, pageForgeTemplateKey } from "@shared/lib/services/pageforge-templates";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
 
 import {
+  collectionsPath,
+  pageForgeAssistantPath,
   pagePath,
   previewPath,
   releasePath,
@@ -32,33 +36,51 @@ function FormError({ error }: { error?: string }) {
   const messages: Record<string, string> = {
     archive:
       "Select a valid replacement for Home and remove any links from other pages to the page you want to archive.",
+    capacity:
+      "Your plan limit has been reached. Existing drafts remain editable. Free a slot or change your plan.",
     duplicate: "That handle or page slug is already taken.",
     invalid: "Check the required fields, slug, language code, and page selections.",
+    paused: "PageForge changes are temporarily paused. Your saved drafts are still available.",
   };
   return error && Object.hasOwn(messages, error) ? <p role="alert">{messages[error]}</p> : null;
 }
 
 export function SitesView({
   sites,
+  usage,
   error,
   createSite,
 }: {
   sites: Site[];
+  usage: PageForgeUsage | null;
   error?: string;
   createSite: (form: FormData) => Promise<void>;
 }) {
   return (
     <main className={frame} id="admin-content" tabIndex={-1}>
       <h1 className="text-3xl font-semibold tracking-tight">Sites</h1>
-      <div>
-        <Button href={`${sitesPath}/templates`} variant="outline">
+      <div className="flex flex-wrap gap-sm">
+        <StudioButton href={`${sitesPath}/templates`} variant="outline">
           Browse site templates
-        </Button>
+        </StudioButton>
+        <StudioButton href={`${sitesPath}/import`} variant="outline">
+          Import a site
+        </StudioButton>
+        <StudioButton href={pageForgeAssistantPath} variant="outline">
+          Generate a site draft
+        </StudioButton>
       </div>
       <FormError error={error} />
+      {usage && (
+        <p>
+          {usage.sites.used} of {usage.sites.limit} site slots used ·{" "}
+          {usage.plan === "pro" ? "Premium" : "Free"} plan
+        </p>
+      )}
       <section className={panel}>
         <h2 className="text-xl font-semibold">Create a blank site</h2>
         <form action={createSite} className="grid max-w-md gap-md">
+          <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
           <Label className={field}>
             Site name
             <Input maxLength={120} name="title" required />
@@ -88,9 +110,9 @@ export function SitesView({
                   <h2 className="text-xl font-semibold">{settings.title}</h2>
                   <p className="text-muted-foreground">{handle}</p>
                 </div>
-                <Button href={sitePath(id)} variant="outline">
+                <StudioButton href={sitePath(id)} variant="outline">
                   Manage {settings.title}
-                </Button>
+                </StudioButton>
               </div>
             </li>
           ))}
@@ -123,15 +145,23 @@ function PageFields({ title, slug }: { title?: string; slug?: string }) {
 }
 
 export function SiteSettingsView({
+  archived,
+  restore,
   site,
+  usage,
   pages,
   error,
   save,
   manage,
   addTemplate,
   images,
+  customDomains,
 }: {
+  archived: Page[];
+  customDomains?: boolean;
+  restore: (id: string) => Promise<void>;
   site: Site;
+  usage: PageForgeUsage | null;
   pages: Page[];
   error?: string;
   save: (form: FormData) => Promise<void>;
@@ -143,16 +173,33 @@ export function SiteSettingsView({
   return (
     <main className={frame} id="admin-content" tabIndex={-1}>
       <div>
-        <Button href={sitesPath} variant="link">
+        <StudioButton href={sitesPath} variant="link">
           All sites
-        </Button>
+        </StudioButton>
         <h1 className="text-3xl font-semibold tracking-tight">{settings.title}</h1>
         <p className="text-muted-foreground">{handle}</p>
-        <Button href={releasePath(site.id)} variant="outline">
-          Review publication
-        </Button>
+        <div className="flex flex-wrap gap-sm">
+          <StudioButton href={releasePath(site.id)} variant="outline">
+            Review publication
+          </StudioButton>
+          <StudioButton href={collectionsPath(site.id)} variant="outline">
+            Collections
+          </StudioButton>
+          {customDomains && (
+            <StudioButton href={`${sitePath(site.id)}/domain`} variant="outline">
+              Custom domain
+            </StudioButton>
+          )}
+        </div>
       </div>
       <FormError error={error} />
+      {usage && (
+        <p>
+          {usage.pages.used} of {usage.pages.limit} page slots used · {usage.images.used} of{" "}
+          {usage.images.limit} images · {(usage.storage.used / 1_000_000).toFixed(1)} of{" "}
+          {usage.storage.limit / 1_000_000} MB stored
+        </p>
+      )}
       <section className={panel}>
         <h2 className="text-xl font-semibold">Site settings</h2>
         <form action={save} className="grid gap-md">
@@ -214,6 +261,7 @@ export function SiteSettingsView({
       <section className={panel}>
         <h2 className="text-xl font-semibold">Pages</h2>
         <form action={manage.bind(null, "create", undefined)} className="grid gap-sm">
+          <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
           <PageFields />
           <div>
             <Button type="submit">Create page</Button>
@@ -222,13 +270,18 @@ export function SiteSettingsView({
         <details>
           <summary className="cursor-pointer">Add a page from a template</summary>
           <form action={addTemplate} className="grid gap-sm pt-sm">
+            <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
             <Label className={field}>
               Page template
               <NativeSelect name="page">
-                {pageForgeStarter.pages.map((item) => (
-                  <option key={item.key} value={item.key}>
-                    {item.document.title}
-                  </option>
+                {pageForgeStarters.map((starter) => (
+                  <optgroup key={starter.id} label={starter.label}>
+                    {starter.pages.map((item) => (
+                      <option key={item.key} value={`${pageForgeTemplateKey(starter)}/${item.key}`}>
+                        {item.document.title}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </NativeSelect>
             </Label>
@@ -248,6 +301,38 @@ export function SiteSettingsView({
             <PageManagement key={page.id} manage={manage} page={page} pages={pages} site={site} />
           ))}
         </ul>
+      </section>
+      {archived.length > 0 && (
+        <section className={panel}>
+          <h2 className="text-xl font-semibold">Archived pages</h2>
+          <ul className="grid gap-xs">
+            {archived.map((page) => (
+              <li className="flex flex-wrap items-center justify-between" key={page.id}>
+                <span>{page.title}</span>
+                <form action={restore.bind(null, page.id)}>
+                  <Button type="submit" variant="outline">
+                    Restore {page.title}
+                  </Button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section className={panel}>
+        <h2 className="text-xl font-semibold">Export site</h2>
+        <StudioButton className="w-fit" href={`/api${sitePath(site.id)}/export`} variant="outline">
+          Download configuration
+        </StudioButton>
+        <form action={`/api${sitePath(site.id)}/export`} className="grid gap-sm" method="post">
+          <Label className="flex items-center gap-sm">
+            <input name="includeContent" required type="checkbox" value="yes" />
+            Include authored text and links in the download
+          </Label>
+          <Button className="w-fit" type="submit" variant="outline">
+            Download with content
+          </Button>
+        </form>
       </section>
       {images}
     </main>
@@ -278,12 +363,12 @@ function PageManagement({
           <p className="text-sm text-muted-foreground">{page.slug}</p>
         </div>
         <div className="flex flex-wrap gap-xs">
-          <Button href={pagePath(site.id, page.id)} variant="outline">
+          <StudioButton href={pagePath(site.id, page.id)} variant="outline">
             Edit {page.title}
-          </Button>
-          <Button href={previewPath(site.id, page.id)} variant="ghost">
+          </StudioButton>
+          <StudioButton href={previewPath(site.id, page.id)} variant="ghost">
             Preview {page.title}
-          </Button>
+          </StudioButton>
         </div>
       </div>
       <details>
@@ -298,6 +383,7 @@ function PageManagement({
       <details>
         <summary className="cursor-pointer">Duplicate</summary>
         <form action={manage.bind(null, "duplicate", page.id)} className="grid gap-sm pt-sm">
+          <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
           <PageFields title={`${page.title} copy`.slice(0, 120)} />
           <div>
             <Button type="submit">Duplicate page</Button>

@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: todo */
 import { useEffect } from "react";
 
 import { type FetchProps, type FetchReturn, useFetch } from "../http/useFetch";

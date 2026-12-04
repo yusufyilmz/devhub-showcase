@@ -13,7 +13,7 @@ import {
 } from "@shared/config";
 
 import { SelectField } from "../../forms";
-import { StudioRequestProvider } from "../../providers";
+import { type SectionLibrary, SectionLibraryProvider } from "../../providers";
 import {
   EducationEditor,
   ExperienceEditor,
@@ -84,13 +84,16 @@ export const SectionOrder: Story = { render: () => <DraftEditor Editor={SectionO
 export const SectionDisplay: Story = {
   render: () => <DraftEditor Editor={SectionSettingsEditor} />,
 };
-const templateRequest = async () => Response.json({ revision: 0, templates: [] });
+const emptyLibrary: SectionLibrary = {
+  load: async () => ({ ok: true, revision: 0, templates: [] }),
+  save: async ({ revision, templates }) => ({ ok: true, revision: revision + 1, templates }),
+};
 
 export const Templates: Story = {
   render: () => (
-    <StudioRequestProvider request={templateRequest}>
+    <SectionLibraryProvider library={emptyLibrary}>
       <DraftEditor Editor={SectionTemplatesEditor} />
-    </StudioRequestProvider>
+    </SectionLibraryProvider>
   ),
 };
 export const Skills: Story = { render: () => <DraftEditor Editor={SkillsEditor} /> };

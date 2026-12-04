@@ -33,6 +33,8 @@ export function applyAccountPreferenceCommand(message: string): string | undefin
       });
     return `Companion tips ${enabled ? "enabled" : "disabled"}.`;
   }
+
+  return undefined;
 }
 
 function applyCompanionLayout(command: string) {
@@ -51,4 +53,6 @@ function applyCompanionLayout(command: string) {
     companionStorage.writeLayout("studio", { ...current, size });
     return `Companion size set to ${size}px.`;
   }
+
+  return undefined;
 }

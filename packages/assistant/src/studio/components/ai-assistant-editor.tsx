@@ -15,10 +15,11 @@ import {
 } from "@shared/lib/profiles";
 import { chatStorage } from "@shared/runtime/storage";
 import { useStudioRequest } from "@shared/runtime/studio";
-import { Button, StudioButton } from "@shared/ui/button";
+import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea as LibraryTextarea } from "@shared/ui/textarea";
 
 import { StudioChatScreen } from "../../chat/components/index";
@@ -351,9 +352,8 @@ function AssistantWorkspace({
               setUndo(null);
               setStatus("AI changes undone in your draft.");
             }}
-            tone="secondary"
             type="button"
-            variant="outline"
+            variant="subtle"
           >
             Undo AI changes
           </StudioButton>
@@ -440,7 +440,7 @@ function ProposalReview({
       <StudioButton disabled={stale || selected.length === 0} onClick={apply} type="button">
         Apply selected changes to draft
       </StudioButton>{" "}
-      <StudioButton onClick={discard} tone="secondary" type="button" variant="outline">
+      <StudioButton onClick={discard} type="button" variant="subtle">
         Discard proposal
       </StudioButton>
     </section>

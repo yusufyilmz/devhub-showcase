@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 
 import { StudioHeading } from "@shared/assistant/portfolio";
-import { StudioButton } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { requirePortfolioAdmin } from "@/services/management/get-portfolios";
 import { CreatePortfolioDialog } from "@/views/porfolio/CreatePortfolioDialog";
+
+import { createManagedPortfolioAction } from "./actions";
 
 export default async function PortfolioManager({
   searchParams,
@@ -33,7 +35,7 @@ export default async function PortfolioManager({
     >
       <StudioHeading
         actions={
-          <StudioButton href="/studio" tone="secondary" variant="outline">
+          <StudioButton href="/studio" variant="subtle">
             My portfolio
           </StudioButton>
         }
@@ -41,7 +43,7 @@ export default async function PortfolioManager({
         eyebrow="Platform administration"
         title="Manage portfolios"
       />
-      <CreatePortfolioDialog />
+      <CreatePortfolioDialog createAction={createManagedPortfolioAction} />
       <section className="editor-card mb-[18px] rounded-[14px] border border-border bg-card p-7 max-[767px]:p-[18px]">
         <h2>Managed portfolios</h2>
         {error ? (

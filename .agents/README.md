@@ -4,7 +4,7 @@ Use lookup to select relevant context from catalogs, skills, documentation and d
 
 ## Quick start
 
-Use Node from `.nvmrc` (currently v24.15.0), pnpm from `package.json` (currently 12.25.1), and installed workspace dependencies. Run from the repository root:
+Use Node from `.nvmrc` (currently 26.13.1), pnpm from `package.json` (currently 12.26.0), and installed workspace dependencies. Run from the repository root:
 
 ```sh
 pnpm --silent lookup catalog "button" --package @shared/ui --limit 2
@@ -52,7 +52,6 @@ This repository ships three **self-contained** authoring skills, all in the cano
 - [create-plan](skills/create-plan/SKILL.md) writes implementation plans in `.agents/plans`, ends with uniquely identified checklist tasks, and records evidence when verified tasks are checked off.
 - [create-skill](skills/create-skill/SKILL.md) uses the existing `pnpm cli:skills scaffold` command to author skills with `SKILL.md`, `references/`, `workflows/` and optional scripts.
 - [create-subagent](skills/create-subagent/SKILL.md) generates scoped Claude Code subagents under `.claude/agents` with read-only tools by default; this is a separate runtime format from skills.
-- [claude-md-improver](skills/claude-md-improver/SKILL.md) audits `AGENTS.md`, `CLAUDE.md`, and scoped agent instructions against its [quality rubric](skills/claude-md-improver/references/quality-criteria.md).
 
 Example commands:
 
@@ -68,8 +67,5 @@ Read each SKILL.md for the full contract before invoking helpers. A script recor
 
 Process skills for day-to-day work live beside those authoring skills:
 
-- [using-superpowers](skills/using-superpowers/SKILL.md) selects the repository skill to follow.
-- [brainstorming](skills/brainstorming/SKILL.md) writes an approved design note under `.agents/plans` before a non-trivial change.
-- [test-driven-development](skills/test-driven-development/SKILL.md) requires a failing colocated test before production behavior changes.
-- [verification-before-completion](skills/verification-before-completion/SKILL.md) requires fresh command output before a success claim.
+- using-superpowers, brainstorming, test-driven-development and verification-before-completion are not stored here. They come from each developer's user-level Superpowers skills. See [AGENTS.md](../AGENTS.md#process-skills).
 - [repository-lookup](skills/repository-lookup/SKILL.md) searches with `pnpm lookup` under a small limit and budget, then reads only the source path in the result.

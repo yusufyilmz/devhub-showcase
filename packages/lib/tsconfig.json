@@ -1,5 +1,8 @@
 {
   "compilerOptions": {
+    "paths": {
+      "@shared/test/*": ["../../tools/test/*.ts"]
+    },
     "types": ["node"]
   },
   "exclude": ["node_modules", "dist"],

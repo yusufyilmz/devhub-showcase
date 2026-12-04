@@ -6,6 +6,7 @@ import { useContext, useState } from "react";
 import { getSocialWork } from "@shared/config";
 
 import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { workMediaStyles } from "./styles";
 import type { VideoPlayerOptions, WorkMediaOptions } from "./types";
@@ -25,6 +26,7 @@ function MediaContent(props: WorkMediaOptions) {
   return (
     <div className={workMediaStyles.element1}>
       {image && !imageFailed && (
+        // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
         <img
           alt={title}
           height={600}
@@ -47,7 +49,7 @@ function MediaContent(props: WorkMediaOptions) {
             Selected public work on {work.provider === "instagram" ? "Instagram" : "Pinterest"}.
             Open the original to view it; no account feed or tracking script is loaded here.
           </p>
-          <Button
+          <StudioButton
             className={workMediaStyles.action}
             href={`https://www.${work.provider}.com${work.id}`}
             rel="noopener noreferrer"
@@ -55,7 +57,7 @@ function MediaContent(props: WorkMediaOptions) {
             variant="outline"
           >
             Open original: {title} ↗
-          </Button>
+          </StudioButton>
         </>
       )}
     </div>
@@ -111,7 +113,7 @@ function VideoPlayer({
           </Button>
         </>
       )}
-      <Button
+      <StudioButton
         className={workMediaStyles.action}
         href={`https://www.youtube.com/watch?v=${video}`}
         rel="noopener noreferrer"
@@ -119,7 +121,7 @@ function VideoPlayer({
         variant="outline"
       >
         Open original: {title} ↗
-      </Button>
+      </StudioButton>
     </>
   );
 }

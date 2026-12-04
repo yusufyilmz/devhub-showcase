@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { Button as LibraryButton } from "../../buttons/button/Button";
+import { StudioButton } from "../../buttons/studio-button";
 import { listItemClassName, listItemStyles } from "./styles";
 import type { ListItemProps } from "./types";
 
@@ -13,14 +13,14 @@ export const ListItem: React.FC<ListItemProps> = ({
   return (
     <li className={listItemClassName(className)} {...props}>
       {onClick ? (
-        <LibraryButton
+        <StudioButton
           className={listItemStyles.element1}
           onClick={onClick}
           type="button"
           variant="unstyled"
         >
           {children}
-        </LibraryButton>
+        </StudioButton>
       ) : (
         children
       )}

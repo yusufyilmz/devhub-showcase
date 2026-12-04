@@ -4,7 +4,7 @@ import "./section-navigator.css";
 
 import { useEffect, useState } from "react";
 
-import { Button } from "../../buttons/button/Button";
+import { StudioButton } from "../../buttons/studio-button";
 import { currentPageSection, discoverPageSections } from "./sections";
 import { sectionNavigatorStyle, sectionNavigatorStyles as styles } from "./styles";
 import type { PageSection, SectionNavigatorProps } from "./types";
@@ -47,7 +47,7 @@ export function SectionNavigator({ sections, label = "Page sections" }: SectionN
   return (
     <nav aria-label={label} className={styles.root} style={sectionNavigatorStyle(items.length)}>
       {items.map((item) => (
-        <Button
+        <StudioButton
           aria-current={active === item.id ? "location" : undefined}
           aria-label={`Go to ${item.title}`}
           className={styles.link}
@@ -60,7 +60,7 @@ export function SectionNavigator({ sections, label = "Page sections" }: SectionN
             <strong>{item.title}</strong>
             {item.description && <span>{item.description}</span>}
           </span>
-        </Button>
+        </StudioButton>
       ))}
     </nav>
   );

@@ -32,6 +32,7 @@ Canonical source is `.agents/skills`. The repository links `.cursor/skills` and 
    ```
 
    If a folder exists, inspect and update it without overwriting. Do not hand-roll a second scaffolder.
+
 5. Write a precise `SKILL.md`: purpose, trigger, inputs, steps, output, constraints, how to verify. Put dense contracts in `references/` and lengthy procedures in `workflows/`. Add `scripts/` only when a repeatable mechanical operation benefits from deterministic code, tests, and no hidden network dependency.
 6. Audit repo paths, ownership, CLI commands, security, licensing and compatibility. Never claim a command or tool exists merely because another framework offers it.
 7. Run skill and Markdown validation, inspect results, revise confusing triggers, and report actual checks. No credentials or user private files in examples or fixtures.

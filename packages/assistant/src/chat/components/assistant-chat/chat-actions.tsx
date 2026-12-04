@@ -46,6 +46,7 @@ export const ChatMessageActions = React.forwardRef<HTMLDivElement, ChatMessageAc
         {...props}
       >
         {actions.map((action, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: actions are a fixed positional toolbar with no id.
           <Tooltip key={index}>
             <TooltipTrigger asChild>
               <Button
@@ -92,11 +93,13 @@ export const ChatMessageActionGroup = React.forwardRef<HTMLDivElement, ChatMessa
         {...props}
       >
         {groups.map((group, groupIndex) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: groups are a fixed positional toolbar with no id.
           <React.Fragment key={groupIndex}>
             {groupIndex > 0 && <div className="h-4 w-px bg-border" />}
 
             <div className="flex items-center gap-1">
               {group.map((action, actionIndex) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: actions in a group are a fixed positional toolbar with no id.
                 <Tooltip key={actionIndex}>
                   <TooltipTrigger asChild>
                     <Button

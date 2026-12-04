@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 
 import { safeLink } from "@shared/utils";
 
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import type { SectionProps } from "../types";
 
 export function PlanComparison({
@@ -66,14 +66,14 @@ export function PlanComparison({
                         </span>
                       )}
                       {safeLink(item.url) && (
-                        <Button
+                        <StudioButton
                           className="w-fit max-w-full whitespace-normal"
                           href={item.url}
                           size="sm"
                           variant="outline"
                         >
                           {item.title}
-                        </Button>
+                        </StudioButton>
                       )}
                     </div>
                   </th>

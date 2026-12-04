@@ -5,11 +5,11 @@ import { Plus, X } from "lucide-react";
 
 import { TaskService } from "@shared/lib/fitness";
 import type { Workspace } from "@shared/lib/types";
-import { Button as LibraryButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { NativeSelect as LibraryNativeSelect } from "@shared/ui/native-select";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { signOut } from "@/services/auth/browser-session";
 import { disableFitnessDevice } from "@/services/notifications/browser";
@@ -95,10 +95,9 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
               Rotation sequence
             </p>
             {rotation.map((id, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: These are editable rotation slots; the same diet can appear in multiple positions.
               <div
                 className="row [display:flex] [gap:10px] [align-items:center] rotation-step [margin-bottom:10px] [&_select]:[margin:0]"
-                key={index}
+                key={id}
               >
                 <span>{index + 1}</span>
                 <LibraryNativeSelect
@@ -116,7 +115,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
                     </option>
                   ))}
                 </LibraryNativeSelect>
-                <LibraryButton
+                <StudioButton
                   aria-label={`Remove rotation step ${index + 1}`}
                   className="icon-btn [display:inline-flex] [align-items:center] [justify-content:center] [min-width:34px] [min-height:34px] [padding:8px] [color:var(--muted)] [background:transparent] [border:0] [border-radius:6px] hover:[background:var(--surface-soft)] hover:[color:var(--accent)] [background:var(--surface-soft)]"
                   disabled={disabled || rotation.length === 1}
@@ -125,10 +124,10 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
                   variant="unstyled"
                 >
                   <X size={16} />
-                </LibraryButton>
+                </StudioButton>
               </div>
             ))}
-            <LibraryButton
+            <StudioButton
               className="text-btn [display:inline-flex] [gap:7px] [align-items:center] [justify-content:center] [min-height:32px] [padding:4px_0] [font-size:12px] [font-weight:550] [color:var(--ink)] [background:transparent] [border:0] max-[700px]:[font-size:11px] [color:var(--accent)]"
               disabled={disabled || diets.length === 0}
               onClick={() => {
@@ -140,7 +139,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
             >
               <Plus size={15} />
               Add rotation step
-            </LibraryButton>
+            </StudioButton>
             <div className="form-grid [display:grid] [grid-template-columns:1fr_1fr] [gap:15px]">
               <LibraryLabel unstyled>
                 Water target (ml)
@@ -182,14 +181,14 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
                 unstyled
               />
             </LibraryLabel>
-            <LibraryButton
+            <StudioButton
               className="primary [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] [color:var(--on-primary)] [background:var(--green)] [border:1px_solid_var(--green)] hover:[background:var(--accent)] [background:var(--accent)] [border-color:var(--accent)] [filter:brightness(1.1)] full [width:100%]"
               disabled={disabled}
               type="submit"
               variant="unstyled"
             >
               Save preferences
-            </LibraryButton>
+            </StudioButton>
           </form>
         </section>
       </Card>
@@ -205,7 +204,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
             Reminders for meal, supplement, water and workout tasks. Enable this device below for
             background delivery; open-app reminders also work while this page stays open.
           </p>
-          <LibraryButton
+          <StudioButton
             className="outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] [background:var(--surface)] [border:1px_solid_var(--line)] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]"
             disabled={disabled}
             onClick={() => {
@@ -221,7 +220,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
             variant="unstyled"
           >
             {workspace.settings.reminders ? "Disable" : "Enable"} reminders
-          </LibraryButton>
+          </StudioButton>
           <FitnessNotificationSettings disabled={disabled} />
           <h2 className="space-top [margin-top:30px]">Weight history</h2>
           <form
@@ -253,14 +252,14 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
                 unstyled
               />
             </LibraryLabel>
-            <LibraryButton
+            <StudioButton
               className="outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] [background:var(--surface)] [border:1px_solid_var(--line)] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]"
               disabled={disabled}
               type="submit"
               variant="unstyled"
             >
               Log weight
-            </LibraryButton>
+            </StudioButton>
           </form>
           {workspace.weights
             .slice()
@@ -273,7 +272,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
               >
                 <span>{w.date}</span>
                 <strong>{w.value} kg</strong>
-                <LibraryButton
+                <StudioButton
                   aria-label={`Remove weight ${w.date}`}
                   className="icon-btn [display:inline-flex] [align-items:center] [justify-content:center] [min-width:34px] [min-height:34px] [padding:8px] [color:var(--muted)] [background:transparent] [border:0] [border-radius:6px] hover:[background:var(--surface-soft)] hover:[color:var(--accent)] [background:var(--surface-soft)]"
                   disabled={disabled}
@@ -291,7 +290,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
                   variant="unstyled"
                 >
                   <X size={14} />
-                </LibraryButton>
+                </StudioButton>
               </div>
             ))}
         </section>
@@ -309,7 +308,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
               ? "This demo uses fictional activities. Sign in to track your own routine."
               : "Only your account can open, update, or export this workspace."}
           </p>
-          <LibraryButton
+          <StudioButton
             className="outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] [background:var(--surface)] [border:1px_solid_var(--line)] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]"
             onClick={() => {
               const url = URL.createObjectURL(
@@ -327,9 +326,9 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
             variant="unstyled"
           >
             Export backup
-          </LibraryButton>
+          </StudioButton>
           {!readOnly && (
-            <LibraryButton
+            <StudioButton
               className="text-btn [display:inline-flex] [gap:7px] [align-items:center] [justify-content:center] [min-height:32px] [padding:4px_0] [font-size:12px] [font-weight:550] [color:var(--ink)] [background:transparent] [border:0] max-[700px]:[font-size:11px] [color:var(--accent)] space-top [margin-top:30px]"
               onClick={async () => {
                 try {
@@ -344,7 +343,7 @@ export function SettingsView({ workspace, readOnly, busy, update, onError, date 
               variant="unstyled"
             >
               Sign out
-            </LibraryButton>
+            </StudioButton>
           )}
         </section>
       </Card>

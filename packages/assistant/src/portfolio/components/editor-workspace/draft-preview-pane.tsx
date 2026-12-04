@@ -9,6 +9,7 @@ import {
   projectPublicProfile,
 } from "@shared/config";
 import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import type { DraftPreviewPaneProps } from "./types";
 
@@ -56,9 +57,9 @@ export function DraftPreviewPane({
           </p>
           <CvContentPreview profile={profile} />
           {showSavedDownload && (
-            <Button href={downloadHref} variant="outline">
+            <StudioButton href={downloadHref} variant="outline">
               Download saved PDF
-            </Button>
+            </StudioButton>
           )}
         </>
       )}

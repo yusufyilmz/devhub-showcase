@@ -4,50 +4,50 @@ Source: yusufyilmz/pageforge-ai at 82ee192f7b9125bf42b899fb3e356c2be4983eb2, src
 
 Each folder has a renderer, a matching editor and index.tsx. Shared presenters implement the data-driven views; folders remain independently importable and discoverable. The registry is explicit and checked against the schema.
 
-| PageForge source           | Package folder                                                                            | Presentation |
-| -------------------------- | ----------------------------------------------------------------------------------------- | ------------ |
-| AboutHeroSection.tsx       | [src/about-hero-section](../../packages/ui/src/sections/about-hero-section)               | hero         |
-| AboutSection.tsx           | [src/about-section](../../packages/ui/src/sections/about-section)                         | about        |
-| AccordionSection.tsx       | [src/accordion-section](../../packages/ui/src/sections/accordion-section)                 | accordion    |
-| AwardsSection.tsx          | [src/awards-section](../../packages/ui/src/sections/awards-section)                       | awards       |
-| BlogPageSection.tsx        | [src/blog-page-section](../../packages/ui/src/sections/blog-page-section)                 | posts        |
-| CTASection.tsx             | [src/cta-section](../../packages/ui/src/sections/cta-section)                             | cards        |
-| CalendarLinkSection.tsx    | [src/calendar-link-section](../../packages/ui/src/sections/calendar-link-section)         | links        |
-| CareersSection.tsx         | [src/careers-section](../../packages/ui/src/sections/careers-section)                     | careers      |
-| ClientsSection.tsx         | [src/clients-section](../../packages/ui/src/sections/clients-section)                     | clients      |
-| ContactFormSection.tsx     | [src/contact-form-section](../../packages/ui/src/sections/contact-form-section)           | contact      |
-| ContactInfoSection.tsx     | [src/contact-info-section](../../packages/ui/src/sections/contact-info-section)           | links        |
-| FAQSection.tsx             | [src/faq-section](../../packages/ui/src/sections/faq-section)                             | accordion    |
-| FeaturesSection.tsx        | [src/features-section](../../packages/ui/src/sections/features-section)                   | cards        |
-| GalleryGridSection.tsx     | [src/gallery-grid-section](../../packages/ui/src/sections/gallery-grid-section)           | gallery      |
-| HeadingSection.tsx         | [src/heading-section](../../packages/ui/src/sections/heading-section)                     | heading      |
-| HeroSection.tsx            | [src/hero-section](../../packages/ui/src/sections/hero-section)                           | hero         |
-| HowToSection.tsx           | [src/how-to-section](../../packages/ui/src/sections/how-to-section)                       | steps        |
-| LegalTextSection.tsx       | [src/legal-text-section](../../packages/ui/src/sections/legal-text-section)               | text         |
-| MapSection.tsx             | [src/map-section](../../packages/ui/src/sections/map-section)                             | map          |
-| MenuSection.tsx            | [src/menu-section](../../packages/ui/src/sections/menu-section)                           | menu         |
-| NewsletterSection.tsx      | [src/newsletter-section](../../packages/ui/src/sections/newsletter-section)               | newsletter   |
-| PlansSection.tsx           | [src/plans-section](../../packages/ui/src/sections/plans-section)                         | pricing      |
-| PostsGridSection.tsx       | [src/posts-grid-section](../../packages/ui/src/sections/posts-grid-section)               | posts        |
-| PricingSection.tsx         | [src/pricing-section](../../packages/ui/src/sections/pricing-section)                     | pricing      |
-| ProfileSection.tsx         | [src/profile-section](../../packages/ui/src/sections/profile-section)                     | profile      |
-| ProjectsSection.tsx        | [src/projects-section](../../packages/ui/src/sections/projects-section)                   | projects     |
-| PropertySection.tsx        | [src/property-section](../../packages/ui/src/sections/property-section)                   | property     |
-| QuickstartSection.tsx      | [src/quickstart-section](../../packages/ui/src/sections/quickstart-section)               | steps        |
-| ShopItemsSection.tsx       | [src/shop-items-section](../../packages/ui/src/sections/shop-items-section)               | shop         |
-| ShowcaseSection.tsx        | [src/showcase-section](../../packages/ui/src/sections/showcase-section)                   | gallery      |
-| SocialLinksSection.tsx     | [src/social-links-section](../../packages/ui/src/sections/social-links-section)           | links        |
-| StatsSection.tsx           | [src/stats-section](../../packages/ui/src/sections/stats-section)                         | statistics   |
-| StudiesSection.tsx         | [src/studies-section](../../packages/ui/src/sections/studies-section)                     | timeline     |
-| TableOfContentsSection.tsx | [src/table-of-contents-section](../../packages/ui/src/sections/table-of-contents-section) | toc          |
-| TabsSection.tsx            | [src/tabs-section](../../packages/ui/src/sections/tabs-section)                           | tabs         |
-| TeamSection.tsx            | [src/team-section](../../packages/ui/src/sections/team-section)                           | team         |
-| TechnicalSkillsSection.tsx | [src/technical-skills-section](../../packages/ui/src/sections/technical-skills-section)   | skills       |
-| TestimonialsSection.tsx    | [src/testimonials-section](../../packages/ui/src/sections/testimonials-section)           | quotes       |
-| TextSection.tsx            | [src/text-section](../../packages/ui/src/sections/text-section)                           | text         |
-| TimelineSection.tsx        | [src/timeline-section](../../packages/ui/src/sections/timeline-section)                   | timeline     |
-| VideoSection.tsx           | [src/video-section](../../packages/ui/src/sections/video-section)                         | video        |
-| WorkExperienceSection.tsx  | [src/work-experience-section](../../packages/ui/src/sections/work-experience-section)     | timeline     |
+| PageForge source | Package folder | Presentation |
+| --- | --- | --- |
+| AboutHeroSection.tsx | [src/about-hero-section](../../packages/ui/src/sections/about-hero-section) | hero |
+| AboutSection.tsx | [src/about-section](../../packages/ui/src/sections/about-section) | about |
+| AccordionSection.tsx | [src/accordion-section](../../packages/ui/src/sections/accordion-section) | accordion |
+| AwardsSection.tsx | [src/awards-section](../../packages/ui/src/sections/awards-section) | awards |
+| BlogPageSection.tsx | [src/blog-page-section](../../packages/ui/src/sections/blog-page-section) | posts |
+| CTASection.tsx | [src/cta-section](../../packages/ui/src/sections/cta-section) | cards |
+| CalendarLinkSection.tsx | [src/calendar-link-section](../../packages/ui/src/sections/calendar-link-section) | links |
+| CareersSection.tsx | [src/careers-section](../../packages/ui/src/sections/careers-section) | careers |
+| ClientsSection.tsx | [src/clients-section](../../packages/ui/src/sections/clients-section) | clients |
+| ContactFormSection.tsx | [src/contact-form-section](../../packages/ui/src/sections/contact-form-section) | contact |
+| ContactInfoSection.tsx | [src/contact-info-section](../../packages/ui/src/sections/contact-info-section) | links |
+| FAQSection.tsx | [src/faq-section](../../packages/ui/src/sections/faq-section) | accordion |
+| FeaturesSection.tsx | [src/features-section](../../packages/ui/src/sections/features-section) | cards |
+| GalleryGridSection.tsx | [src/gallery-grid-section](../../packages/ui/src/sections/gallery-grid-section) | gallery |
+| HeadingSection.tsx | [src/heading-section](../../packages/ui/src/sections/heading-section) | heading |
+| HeroSection.tsx | [src/hero-section](../../packages/ui/src/sections/hero-section) | hero |
+| HowToSection.tsx | [src/how-to-section](../../packages/ui/src/sections/how-to-section) | steps |
+| LegalTextSection.tsx | [src/legal-text-section](../../packages/ui/src/sections/legal-text-section) | text |
+| MapSection.tsx | [src/map-section](../../packages/ui/src/sections/map-section) | map |
+| MenuSection.tsx | [src/menu-section](../../packages/ui/src/sections/menu-section) | menu |
+| NewsletterSection.tsx | [src/newsletter-section](../../packages/ui/src/sections/newsletter-section) | newsletter |
+| PlansSection.tsx | [src/plans-section](../../packages/ui/src/sections/plans-section) | pricing |
+| PostsGridSection.tsx | [src/posts-grid-section](../../packages/ui/src/sections/posts-grid-section) | posts |
+| PricingSection.tsx | [src/pricing-section](../../packages/ui/src/sections/pricing-section) | pricing |
+| ProfileSection.tsx | [src/profile-section](../../packages/ui/src/sections/profile-section) | profile |
+| ProjectsSection.tsx | [src/projects-section](../../packages/ui/src/sections/projects-section) | projects |
+| PropertySection.tsx | [src/property-section](../../packages/ui/src/sections/property-section) | property |
+| QuickstartSection.tsx | [src/quickstart-section](../../packages/ui/src/sections/quickstart-section) | steps |
+| ShopItemsSection.tsx | [src/shop-items-section](../../packages/ui/src/sections/shop-items-section) | shop |
+| ShowcaseSection.tsx | [src/showcase-section](../../packages/ui/src/sections/showcase-section) | gallery |
+| SocialLinksSection.tsx | [src/social-links-section](../../packages/ui/src/sections/social-links-section) | links |
+| StatsSection.tsx | [src/stats-section](../../packages/ui/src/sections/stats-section) | statistics |
+| StudiesSection.tsx | [src/studies-section](../../packages/ui/src/sections/studies-section) | timeline |
+| TableOfContentsSection.tsx | [src/table-of-contents-section](../../packages/ui/src/sections/table-of-contents-section) | toc |
+| TabsSection.tsx | [src/tabs-section](../../packages/ui/src/sections/tabs-section) | tabs |
+| TeamSection.tsx | [src/team-section](../../packages/ui/src/sections/team-section) | team |
+| TechnicalSkillsSection.tsx | [src/technical-skills-section](../../packages/ui/src/sections/technical-skills-section) | skills |
+| TestimonialsSection.tsx | [src/testimonials-section](../../packages/ui/src/sections/testimonials-section) | quotes |
+| TextSection.tsx | [src/text-section](../../packages/ui/src/sections/text-section) | text |
+| TimelineSection.tsx | [src/timeline-section](../../packages/ui/src/sections/timeline-section) | timeline |
+| VideoSection.tsx | [src/video-section](../../packages/ui/src/sections/video-section) | video |
+| WorkExperienceSection.tsx | [src/work-experience-section](../../packages/ui/src/sections/work-experience-section) | timeline |
 
 ## Supporting files
 

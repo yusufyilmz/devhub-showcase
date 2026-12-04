@@ -35,34 +35,34 @@ App package `my-dev-studio` in `apps/my-dev-studio`.
 
 ## API routes
 
-| Path                                           | Feature it should call                             |
-| ---------------------------------------------- | -------------------------------------------------- |
-| `app/api/admin/profile/route.ts`               | `features/admin` and `@shared/lib` profile service |
-| `app/api/admin/session/route.ts`               | `features/admin`                                   |
-| `app/api/admin/google/route.ts`                | Auth handlers                                      |
-| `app/api/admin/google-profile/route.ts`        | Google profile import                              |
-| `app/api/admin/cv/route.ts`                    | Portfolio CV response                              |
-| `app/api/admin/cv-import/route.ts`             | Cache limit, then assistant and lib review         |
-| `app/api/admin/assistant/route.ts`             | Cache limit, then edit model                       |
-| `app/api/admin/billing/route.ts`               | `features/billing`                                 |
-| `app/api/admin/managed/route.ts`               | `features/management`                              |
-| `app/api/admin/managed/[id]/route.ts`          | One managed portfolio                              |
-| `app/api/admin/managed/[id]/transfer/route.ts` | Explicit transfer                                  |
-| `app/api/admin/section-templates/route.ts`     | Section template library                           |
-| `app/api/billing/checkout/route.ts`            | Stripe checkout                                    |
-| `app/api/billing/portal/route.ts`              | Stripe portal                                      |
-| `app/api/billing/webhook/route.ts`             | Signed webhook                                     |
-| `app/api/billing/pricing/route.ts`             | Public pricing                                     |
+| Path | Feature it should call |
+| --- | --- |
+| `app/api/admin/profile/route.ts` | `features/admin` and `@shared/lib` profile service |
+| `app/api/admin/session/route.ts` | `features/admin` |
+| `app/api/admin/google/route.ts` | Auth handlers |
+| `app/api/admin/google-profile/route.ts` | Google profile import |
+| `app/api/admin/cv/route.ts` | Portfolio CV response |
+| `app/api/admin/cv-import/route.ts` | Cache limit, then assistant and lib review |
+| `app/api/admin/assistant/route.ts` | Cache limit, then edit model |
+| `app/api/admin/billing/route.ts` | `features/billing` |
+| `app/api/admin/managed/route.ts` | `features/management` |
+| `app/api/admin/managed/[id]/route.ts` | One managed portfolio |
+| `app/api/admin/managed/[id]/transfer/route.ts` | Explicit transfer |
+| `app/api/admin/section-templates/route.ts` | Section template library |
+| `app/api/billing/checkout/route.ts` | Stripe checkout |
+| `app/api/billing/portal/route.ts` | Stripe portal |
+| `app/api/billing/webhook/route.ts` | Signed webhook |
+| `app/api/billing/pricing/route.ts` | Public pricing |
 
 ## Features
 
-| Folder                | Representative files                                                                                        |
-| --------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `services/admin`      | `get-auth.ts`, `get-auth-handlers.ts`, `get-google-profile.ts`, `get-local-test-login.ts`, `get-billing.ts` |
-| `features/admin`      | `owner-edit-link.tsx`                                                                                       |
-| `services/management` | `get-portfolios.ts`, `get-api.ts`                                                                           |
-| `features/management` | `managed-workspace.tsx`                                                                                     |
-| `features/billing`    | `gateway.ts`, `handler.ts`, `client.ts`, `public-pricing.ts`, `premium-configuration.ts`, `errors.ts`       |
+| Folder | Representative files |
+| --- | --- |
+| `services/admin` | `get-auth.ts`, `get-auth-handlers.ts`, `get-google-profile.ts`, `get-local-test-login.ts`, `get-billing.ts` |
+| `features/admin` | `owner-edit-link.tsx` |
+| `services/management` | `get-portfolios.ts`, `get-api.ts` |
+| `features/management` | `managed-workspace.tsx` |
+| `features/billing` | `gateway.ts`, `handler.ts`, `client.ts`, `public-pricing.ts`, `premium-configuration.ts`, `errors.ts` |
 
 ## Scripts and support
 

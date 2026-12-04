@@ -6,6 +6,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "@shared/ui/button";
 import { ReviewSection } from "@shared/ui/sections";
+import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 import { noopAsync } from "@shared/utils";
 
@@ -72,9 +73,9 @@ export const ManagedPortfolios: Story = {
       >
         <StudioHeading
           actions={
-            <Button href="/studio" variant="outline">
+            <StudioButton href="/studio" variant="outline">
               My portfolio
-            </Button>
+            </StudioButton>
           }
           description="Create temporary portfolios, import content and manage publishing."
           eyebrow="Platform administration"

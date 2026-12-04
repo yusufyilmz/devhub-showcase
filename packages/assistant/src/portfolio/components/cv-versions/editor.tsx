@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createCvVariant } from "@shared/lib/profiles";
 import { Button } from "@shared/ui/button";
 import { SelectField } from "@shared/ui/forms";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { CvVersionFields } from "./fields";
 import { CvJobReview } from "./job-review";
@@ -148,9 +149,9 @@ export function CvVersionsEditor({
             />
           </fieldset>
           {!dirty && (
-            <Button href={downloadHref(variant.id)} variant="outline">
+            <StudioButton href={downloadHref(variant.id)} variant="outline">
               Download saved version
-            </Button>
+            </StudioButton>
           )}
         </>
       )}

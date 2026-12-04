@@ -2,7 +2,7 @@ name: Deploy Storybook
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
       - "apps/storybook-app/**"
       - "packages/**"
@@ -12,7 +12,7 @@ on:
       - "pnpm-workspace.yaml"
       - ".github/workflows/deploy-storybook.yml"
   pull_request:
-    types: [ opened, synchronize, reopened ]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:

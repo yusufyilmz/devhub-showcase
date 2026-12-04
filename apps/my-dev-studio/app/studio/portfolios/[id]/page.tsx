@@ -3,6 +3,14 @@ import { notFound } from "next/navigation";
 import { managedRepository } from "@/services/management/get-portfolios";
 import { ManagedStudioWorkspace } from "@/views/studio/ManagedStudioWorkspace";
 
+import {
+  changeManagedPublicationAction,
+  listManagedHistoryAction,
+  loadManagedPublicationAction,
+  readManagedRevisionAction,
+  transferManagedPortfolioAction,
+} from "../actions";
+
 export default async function ManagedEditor({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const admin = await managedRepository(id).catch(() => null);
@@ -20,7 +28,18 @@ export default async function ManagedEditor({ params }: { params: Promise<{ id: 
           before sharing it.
         </p>
       </div>
-      <ManagedStudioWorkspace id={id} initial={snapshot} />
+      <ManagedStudioWorkspace
+        id={id}
+        initial={snapshot}
+        portfolioActions={{
+          history: { list: listManagedHistoryAction, read: readManagedRevisionAction },
+          publication: {
+            change: changeManagedPublicationAction,
+            load: loadManagedPublicationAction,
+          },
+        }}
+        transferAction={transferManagedPortfolioAction.bind(null, id)}
+      />
     </>
   );
 }

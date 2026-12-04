@@ -10,9 +10,9 @@
     "./storybook": "./storybook/index.ts"
   },
   "scripts": {
-    "test": "vitest",
+    "test": "cd ../.. && vitest run --project unit tools/cli",
     "test:lookup": "vitest run --config lookup/vitest.config.ts",
-    "test:watch": "vitest --watch",
+    "test:watch": "cd ../.. && vitest --watch --project unit tools/cli",
     "typecheck": "tsc --noEmit",
     "typecheck:lookup": "tsc --project lookup/tsconfig.json --noEmit"
   },
@@ -31,6 +31,6 @@
     "yaml": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

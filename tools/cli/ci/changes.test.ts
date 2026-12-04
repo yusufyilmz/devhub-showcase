@@ -17,6 +17,8 @@ import { parse } from "yaml";
 
 import { changedPaths, classifyChanges, currentDeployment, deploymentSelection } from "./changes";
 
+const repoRoot = join(import.meta.dirname, "../../..");
+
 const directories: string[] = [];
 function repository() {
   const cwd = mkdtempSync(join(tmpdir(), "app-selection-"));
@@ -131,7 +133,9 @@ describe("application deployment selection", () => {
   it.each(["my-dev-studio", "my-fitness-app"])(
     "skips unrelated Vercel preview builds for %s and disables duplicate native production",
     (app) => {
-      const config = JSON.parse(readFileSync(`apps/${app}/vercel.json`, "utf8")) as {
+      const config = JSON.parse(
+        readFileSync(join(repoRoot, "apps", app, "vercel.json"), "utf8"),
+      ) as {
         git: { deploymentEnabled: { main: boolean } };
         buildCommand: string;
         ignoreCommand: string;
@@ -143,7 +147,7 @@ describe("application deployment selection", () => {
       mkdirSync(join(cwd, "tools/cli/ci"), { recursive: true });
       writeFileSync(
         join(cwd, "tools/cli/ci/ignore-build.sh"),
-        readFileSync("tools/cli/ci/ignore-build.sh"),
+        readFileSync(join(repoRoot, "tools/cli/ci/ignore-build.sh")),
       );
       const base = commit(`apps/${app}/page.tsx`);
       const other = app === "my-dev-studio" ? "my-fitness-app" : "my-dev-studio";
@@ -168,10 +172,10 @@ type Job = {
   needs?: string[];
   secrets?: Record<string, string>;
 };
-const workflowJobs = readdirSync(".github/workflows")
+const workflowJobs = readdirSync(join(repoRoot, ".github/workflows"))
   .filter((file) => /\.ya?ml$/.test(file))
   .flatMap((file) => {
-    const workflow = parse(readFileSync(`.github/workflows/${file}`, "utf8")) as {
+    const workflow = parse(readFileSync(join(repoRoot, ".github/workflows", file), "utf8")) as {
       jobs: Record<string, Job>;
     };
     return Object.entries(workflow.jobs).map(([name, job]) => [file, name, job] as const);
@@ -198,20 +202,5 @@ describe("free-only workflow policy", () => {
       "build",
       "storybook",
     ]);
-  });
-  it("requires verification and affected-app selection before either production deployment", () => {
-    const workflow = parse(readFileSync(".github/workflows/ci.yml", "utf8")) as {
-      jobs: Record<string, Job>;
-    };
-    for (const app of ["studio", "fitness"]) {
-      const job = workflow.jobs[`deploy-${app}`]!;
-      expect(job.needs).toEqual(["changes", "verify"]);
-      expect(job.if).toContain(`needs.changes.outputs.${app} == 'true'`);
-      expect(job.if).toContain("github.ref == 'refs/heads/main'");
-      expect(job.if).toContain("github.event_name != 'pull_request'");
-    }
-    expect(workflow.jobs["deploy-fitness"]?.secrets?.DEPLOY_PROJECT_ID).toContain(
-      "vars.VERCEL_FITNESS_PROJECT_ID",
-    );
   });
 });

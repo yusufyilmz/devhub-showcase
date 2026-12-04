@@ -47,6 +47,12 @@ Colocate `page.test.tsx`, `route.test.ts`, and `actions.test.ts` with the route 
 
 This app has no `lib` folder. There is no `apps/web` package. Do not add a new `features/` tree. The removed home, reviews, portfolio, platform, and chat feature folders stay removed. Their bindings live in `services/<domain>`.
 
+### Prefer Server Actions for app mutations
+
+Use a colocated `actions.ts` for form submissions and other mutations from the UI whenever the operation can use Next.js Server Actions. Pass the action to the view and keep authorization, validation, and persistence in the app service it calls. Retire the corresponding write handler and update its callers and tests when all consumers use the action.
+
+Load initial page data directly in Server Components. Where practical, return the updated data with the action result or revalidate the affected view to avoid a second browser request. Use Route Handlers when callers need a stable HTTP URL or request and response behavior such as webhooks, OAuth callbacks, scheduled jobs, streaming, cancellable processing, downloads, or independent client reads.
+
 ### `views/` — Studio-only screens
 
 `apps/my-dev-studio/views` holds page and view components that exist for MyDevStudio. Group them by domain, for example `views/home`, `views/published`, and `views/user`.
@@ -92,6 +98,27 @@ A package for one area, such as `@shared/calendar`, uses role folders directly u
 A package for many areas, such as `@shared/ui`, `@shared/lib`, and `@shared/assistant`, uses a folder per feature under `src` (`buttons/`, `jobs/`, `studio/`). Put `components/`, `services/`, `hooks/`, `utils/`, and `schemas/` inside the feature when that feature needs more than one role. Do not add a new top-level role folder to hold every feature.
 
 Keep a test next to the file it covers. Export through the package entry points. Do not import an app from a shared package.
+
+### Package entry points
+
+Use `src/index.ts` for the package root and an `index.ts` in each public module folder. For packages organized around these folder entry points, use this export map in `package.json`:
+
+```json
+{
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  }
+}
+```
+
+For example, export `googleAuthOrigin` from `packages/auth/src/oauth/index.ts` so consumers can import it through the public module path:
+
+```ts
+import { googleAuthOrigin } from "@shared/auth/oauth";
+```
+
+Use shallow module paths and export only the symbols callers need. Keep browser, server, and middleware entry points separate so browser imports do not pull in server modules.
 
 ### `packages/lib` — reusable services
 
@@ -162,6 +189,18 @@ A new saved property needs its type, validator, import/save handling, default an
 Choose records from authenticated authority on the server. Never trust payload owner IDs, usernames or editable identity metadata to grant access. Keep publication explicit. Respect revision conflicts instead of silently overwriting newer work.
 
 Database migrations are reviewed changes, not build side effects. Do not reintroduce Prisma or a second persistence path. Consult [SECURITY.md](../SECURITY.md) before changing ownership, publication, policies or transfer behavior.
+
+## Environment configuration
+
+Each app owns a T3/Zod module: `apps/my-dev-studio/env.ts` and `apps/my-fitness-app/env.ts`. Import the matching module in app runtime code instead of reading `process.env` directly. Use relative imports unless the app's TypeScript configuration explicitly supports the alias.
+
+Add settings to the appropriate `server` or `client` schema and the app's `.env.example` together. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
+
+Copy examples into each app's `.env.local` for local credentials. Never overwrite existing local env files or copy real credentials into examples, logs, or documentation. Next.js loads env files; standalone scripts must load their environment explicitly.
+
+Optional integrations remain optional. Empty strings normalize to `undefined`; flags and numeric limits remain strings. Preserve feature availability checks and existing fallback values. Validation occurs when the module is imported; do not claim explicit build-time validation unless it is wired into the build configuration.
+
+Shared packages must not import either app's env module. Existing package-level env access and standalone tooling have separate lifecycles; migrate them deliberately through package-owned schemas or injected configuration. Tests that vary configuration should mock the app env boundary; keep schema validation tests against the real module. See [environment module verification](testing/manual/environment-modules.md).
 
 ## Errors and observability
 

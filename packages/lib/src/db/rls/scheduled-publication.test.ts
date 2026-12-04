@@ -2,14 +2,17 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 
 import { profile } from "@shared/config";
+import { createPgliteFromTemplate } from "@shared/test/support/pglite-template";
 
 const owner = "11111111-1111-4111-8111-111111111111";
 const other = "22222222-2222-4222-8222-222222222222";
 async function database() {
-  const db = new PGlite();
+  return createPgliteFromTemplate("scheduled-publication", seedDatabase);
+}
+async function seedDatabase(db: PGlite) {
   await db.exec(`create schema auth; create schema private; create role anon; create role authenticated; create role service_role;
     grant usage on schema public,auth,private to authenticated,anon,service_role;
     create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
@@ -27,7 +30,6 @@ async function database() {
     "insert into public.portfolio_profiles(id,username,document,revision,is_public,owner_id) values('test','test-owner',$1,1,false,$2)",
     [profile, owner],
   );
-  return db;
 }
 async function signIn(db: PGlite, id = owner) {
   await db.exec(

@@ -2,7 +2,7 @@ import React from "react";
 
 import { cn } from "cn";
 
-import { Button as LibraryButton } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 export { ChatBubble, type ChatBubbleProps } from "../chat-bubble/index";
 
@@ -83,7 +83,7 @@ export const ChatBubbleReactions = React.forwardRef<HTMLDivElement, ChatBubbleRe
         {...props}
       >
         {reactions.map(({ emoji, count, active }) => (
-          <LibraryButton
+          <StudioButton
             className={cn(
               "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition-all duration-200",
               "hover:scale-110 hover:-translate-y-0.5",
@@ -99,7 +99,7 @@ export const ChatBubbleReactions = React.forwardRef<HTMLDivElement, ChatBubbleRe
             <span className={cn("font-medium", active ? "text-primary" : "text-muted-foreground")}>
               {count}
             </span>
-          </LibraryButton>
+          </StudioButton>
         ))}
       </div>
     );

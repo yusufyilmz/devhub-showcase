@@ -4,11 +4,12 @@ import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
 
-import { Button, Button as LibraryButton } from "@shared/ui/button";
+import { Button } from "@shared/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui/dialog";
 import { Flex, FlexCol } from "@shared/ui/flex";
 import { IconButton } from "@shared/ui/icon-button";
 import { Separator } from "@shared/ui/seperator";
+import { StudioButton } from "@shared/ui/studio-button";
 import { TextField } from "@shared/ui/text-field";
 import { Textarea } from "@shared/ui/textarea";
 import { Typography } from "@shared/ui/typography";
@@ -124,7 +125,7 @@ function CardDetailHeader({
                 value={editName}
               />
             ) : (
-              <LibraryButton
+              <StudioButton
                 className="hover:bg-muted/60 w-full rounded-md px-2 py-1.5 text-left transition-colors"
                 onClick={() => {
                   setEditName(card.name || "");
@@ -137,7 +138,7 @@ function CardDetailHeader({
                 <Heading className="text-2xl leading-snug" level={2} style={{ margin: 0 }}>
                   {card.name || "Untitled Card"}
                 </Heading>
-              </LibraryButton>
+              </StudioButton>
             )}
 
             <Typography className="mt-1 pl-2" color="muted" variant="caption">
@@ -244,7 +245,7 @@ function CardDescriptionSection({
           </Flex>
         </FlexCol>
       ) : (
-        <LibraryButton
+        <StudioButton
           className={cn(
             "border-border bg-muted/40 hover:border-primary/30 hover:bg-muted w-full rounded-lg border-2 border-transparent p-4 text-left transition-all",
             !card.desc && "flex min-h-20 items-center justify-center",
@@ -263,7 +264,7 @@ function CardDescriptionSection({
               Add a more detailed description...
             </Typography>
           )}
-        </LibraryButton>
+        </StudioButton>
       )}
     </section>
   );

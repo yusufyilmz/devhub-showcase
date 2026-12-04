@@ -2,7 +2,7 @@
 
 import { type FC, useEffect, useState } from "react";
 
-import { Button as LibraryButton } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";
 
@@ -137,7 +137,7 @@ export const TrelloArticleComments: FC<TrelloArticleCommentsProps> = ({
     return (
       <Stack gap="sm" style={{ padding: "16px" }}>
         <Typography color="destructive">Failed to load comments: {initError}</Typography>
-        <LibraryButton
+        <StudioButton
           onClick={() => window.location.reload()}
           style={{
             background: "white",
@@ -149,7 +149,7 @@ export const TrelloArticleComments: FC<TrelloArticleCommentsProps> = ({
           variant="unstyled"
         >
           Retry
-        </LibraryButton>
+        </StudioButton>
       </Stack>
     );
   }

@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, Menu, Plus, Sparkles } from "lucide-react";
 
 import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 
 import { ChatComposer } from "../chat-composer/ChatComposer";
@@ -98,9 +99,9 @@ export function StudioChatScreen({
           </div>
           <div className={studioChatScreenStyles.element4}>
             <div className={studioChatScreenStyles.element5}>
-              <Button href={workspaceHref} size="sm" variant="ghost">
+              <StudioButton href={workspaceHref} size="sm" variant="ghost">
                 {copy.workspaceLink}
-              </Button>
+              </StudioButton>
               <Button disabled={busy} onClick={onReset} size="sm" type="button" variant="outline">
                 <Plus aria-hidden="true" size={16} /> New chat
               </Button>
@@ -113,9 +114,9 @@ export function StudioChatScreen({
                 <Button disabled={busy} onClick={onReset} type="button" variant="ghost">
                   <Plus aria-hidden="true" size={16} /> New chat
                 </Button>
-                <Button href={workspaceHref} variant="ghost">
+                <StudioButton href={workspaceHref} variant="ghost">
                   {copy.workspaceLink}
-                </Button>
+                </StudioButton>
               </div>
             </details>
             {actions}

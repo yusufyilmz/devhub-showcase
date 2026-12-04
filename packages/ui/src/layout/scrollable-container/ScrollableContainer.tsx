@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "cn";
 
 import { IconButton } from "../../buttons/icon-button/IconButton";
-import { CARD_IDS } from "../../constants/cards";
+import { CARD_IDS } from "../../cards/constants";
 import { ArrowBackIcon, ArrowForwardIcon } from "../../display/icons/Icons";
 import { scrollableContainerStyles } from "./styles";
 import type { ScrollableContainerProps } from "./types";

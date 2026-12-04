@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { chatStorage, type VisitorMessage } from "@shared/runtime/storage";
-import { Button as LibraryButton } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { PublishedSources } from "../../../portfolio/components/index";
 import { ChatPanel } from "../assistant-chat/chat-panel";
@@ -19,14 +19,14 @@ export function PortfolioChat(props: PortfolioChatProps) {
   const [open, setOpen] = useState(false);
   return (
     <div className="fixed right-4 bottom-4 z-[100]">
-      <LibraryButton
+      <StudioButton
         className="max-w-[calc(100vw-2rem)] rounded-full border border-slate-500 bg-slate-900 px-4 py-3 text-slate-50 focus-visible:outline-3 focus-visible:outline-offset-[3px] focus-visible:outline-sky-400"
         onClick={() => setOpen(true)}
         type="button"
         variant="unstyled"
       >
         Ask about {props.name}
-      </LibraryButton>
+      </StudioButton>
       {open && (
         <ChatDialog
           key={`${props.identity}:${props.revision}`}

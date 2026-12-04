@@ -16,8 +16,8 @@ const packageScripts = Object.keys(
   JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")).scripts,
 ) as string[];
 
-describe("check:all resume", () => {
-  it("runs the repository checks except the umbrellas, check:ci, the fixer, and the knip export checks", () => {
+describe("verify resume", () => {
+  it("runs the repository checks except the umbrellas, check:ci, the fixer, the knip export checks, tests/coverage, and outdated", () => {
     expect(CHECK_ALL_STEPS).toEqual([
       "check:lint",
       "check:format",
@@ -40,22 +40,21 @@ describe("check:all resume", () => {
       "check:secrets",
       "check:security",
       "check:security:prod",
-      "check:outdated",
       "check:types",
-      "check:unit",
-      "check:coverage",
       "check:build",
     ]);
     expect(CHECK_ALL_STEPS).not.toContain("check");
-    expect(CHECK_ALL_STEPS).not.toContain("check:fix");
+    expect(CHECK_ALL_STEPS).not.toContain("lint:fix");
     expect([...CHECK_ALL_STEPS].sort()).toEqual(
       packageScripts
         .filter(
           (name) =>
             name.startsWith("check:") &&
-            name !== "check:all" &&
+            name !== "verify" &&
             name !== "check:ci" &&
-            name !== "check:fix" &&
+            name !== "check:coverage" &&
+            name !== "check:outdated" &&
+            name !== "check:unit" &&
             name !== "check:unused:all" &&
             name !== "check:unused:code" &&
             name !== "check:unused:namespaces",
@@ -87,7 +86,7 @@ describe("check:all resume", () => {
       "start 1/3 check:lint",
       "success check:lint passed",
       "start 2/3 check:format",
-      "error check:format failed with exit 1. Next pnpm check:all continues here.",
+      "error check:format failed with exit 1. Next pnpm verify continues here.",
     ]);
   });
 

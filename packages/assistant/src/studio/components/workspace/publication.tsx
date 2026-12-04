@@ -4,6 +4,7 @@ import { useCallback, useMemo } from "react";
 import type { PortfolioProfile } from "@shared/config";
 import { urls } from "@shared/config/urls";
 import { useStudioRequest } from "@shared/runtime/studio";
+import { usePortfolioActions } from "@shared/ui/providers";
 
 import { PublicationControls } from "../../../portfolio/components/index";
 
@@ -25,27 +26,28 @@ export function ProfilePublication({
   onChanged: (published: boolean) => void;
 }) {
   const request = useStudioRequest();
-  const endpoint = managed && id ? urls.studio.managedPublication(id) : urls.studio.publication();
+  const { publication } = usePortfolioActions();
+  const managedId = managed ? id : undefined;
+  const endpoint =
+    managed && id ? urls.studio.managedPublicationSchedule(id) : urls.studio.publicationSchedule();
   const load = useCallback(async () => {
-    const response = await request(endpoint);
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error);
+    const result = await publication.load(managedId);
+    if (!result.ok) throw new Error(result.error);
     return result;
-  }, [request, endpoint]);
+  }, [publication, managedId]);
   const change = useCallback(
     async (publish: boolean, revision: number, password?: string) => {
-      const response = await request(endpoint, {
-        body: JSON.stringify({ publish, revision, ...(password ? { password } : {}) }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
+      const result = await publication.change(managedId, {
+        publish,
+        revision,
+        ...(password ? { password } : {}),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+      if (!result.ok) throw new Error(result.error);
     },
-    [request, endpoint],
+    [publication, managedId],
   );
   const scheduling = useMemo(() => {
-    const scheduleEndpoint = `${endpoint}/schedule`;
+    const scheduleEndpoint = endpoint;
     async function operation(method: string, body?: unknown) {
       const response = await request(scheduleEndpoint, {
         method,

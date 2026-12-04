@@ -4,8 +4,9 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { Alert, AlertDescription } from "@shared/ui/alert";
-import { Button, Button as LibraryButton } from "@shared/ui/button";
+import { Button } from "@shared/ui/button";
 import { Flex, FlexCol } from "@shared/ui/flex";
+import { StudioButton } from "@shared/ui/studio-button";
 import { TextField } from "@shared/ui/text-field";
 import { Typography } from "@shared/ui/typography";
 
@@ -210,7 +211,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
         trelloActions.fetchBoardCards(board.id),
       ]);
     };
-    void loadBoardData();
+    loadBoardData();
   }, [board.id]);
 
   const handleAddList = async () => {
@@ -265,16 +266,16 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
                     autoFocus
                     className="min-w-[300px] text-2xl font-bold"
                     fullWidth
-                    onBlur={() => void handleUpdateTitle()}
+                    onBlur={() => handleUpdateTitle()}
                     onChange={(event) => setEditTitle(event.target.value)}
                     onKeyDown={(event) => {
-                      if (event.key === "Enter") void handleUpdateTitle();
+                      if (event.key === "Enter") handleUpdateTitle();
                       if (event.key === "Escape") handleCancelEditTitle();
                     }}
                     value={editTitle}
                   />
                 ) : (
-                  <LibraryButton
+                  <StudioButton
                     className={cn(
                       "rounded-md px-3 py-2 text-left transition-colors",
                       showActions && "hover:bg-white/10 cursor-pointer",
@@ -288,7 +289,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
                     <Heading className="m-0 text-2xl text-white" level={1}>
                       {board.name}
                     </Heading>
-                  </LibraryButton>
+                  </StudioButton>
                 )}
 
                 <BoardStats
@@ -350,7 +351,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
                   isAddingList={isAddingList}
                   loading={loading.creating}
                   newListName={newListName}
-                  onAdd={() => void handleAddList()}
+                  onAdd={() => handleAddList()}
                   onCancel={handleCancelAddList}
                   onNameChange={setNewListName}
                   onStartAdding={() => setIsAddingList(true)}

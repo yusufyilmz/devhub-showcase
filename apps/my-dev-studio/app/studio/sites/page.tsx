@@ -9,6 +9,10 @@ export default async function SitesPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const repository = await requirePageForgeBuilder();
-  const [sites, { error }] = await Promise.all([repository.listSites(), searchParams]);
-  return <SitesView createSite={createSite} error={error} sites={sites} />;
+  const [sites, usage, { error }] = await Promise.all([
+    repository.listSites(),
+    repository.usage(),
+    searchParams,
+  ]);
+  return <SitesView createSite={createSite} error={error} sites={sites} usage={usage} />;
 }

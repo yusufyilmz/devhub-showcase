@@ -14,9 +14,9 @@ import {
 import { TaskService } from "@shared/lib/fitness";
 import { quantityLabel } from "@shared/lib/meal";
 import type { Task, Workspace } from "@shared/lib/types";
-import { Button as LibraryButton } from "@shared/ui/button";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Eyebrow } from "@shared/ui/typography";
 
 const service = new TaskService();
@@ -112,7 +112,7 @@ function ExpandControl({
       <span className="leaf-dot [flex-shrink:0] [width:7px] [height:7px] [margin:7px_8px] [background:var(--accent)] [border-radius:100%]" />
     );
   return (
-    <LibraryButton
+    <StudioButton
       aria-expanded={expanded}
       aria-label={`${expanded ? "Collapse" : "Expand"} ${title}`}
       className="icon-btn [display:inline-flex] [align-items:center] [justify-content:center] [min-width:34px] [min-height:34px] [padding:8px] [color:var(--muted)] [background:transparent] [border:0] [border-radius:6px] hover:[background:var(--surface-soft)] hover:[color:var(--accent)] [background:var(--surface-soft)]"
@@ -121,7 +121,7 @@ function ExpandControl({
       variant="unstyled"
     >
       {expanded ? <ChevronDown size={17} /> : <ChevronRight size={17} />}
-    </LibraryButton>
+    </StudioButton>
   );
 }
 
@@ -231,7 +231,7 @@ function TaskActions({
         </span>
       ) : null}
       {canAdd ? (
-        <LibraryButton
+        <StudioButton
           aria-label={`Add subtask to ${task.title}`}
           className="icon-btn [display:inline-flex] [align-items:center] [justify-content:center] [min-width:34px] [min-height:34px] [padding:8px] [color:var(--muted)] [background:transparent] [border:0] [border-radius:6px] hover:[background:var(--surface-soft)] hover:[color:var(--accent)] [background:var(--surface-soft)]"
           disabled={readOnly || busy}
@@ -240,10 +240,10 @@ function TaskActions({
           variant="unstyled"
         >
           <Plus aria-hidden="true" size={16} />
-        </LibraryButton>
+        </StudioButton>
       ) : null}
       {task.scope !== "generated" && task.kind !== "day" ? (
-        <LibraryButton
+        <StudioButton
           aria-label={`Edit ${task.title}`}
           className="icon-btn [display:inline-flex] [align-items:center] [justify-content:center] [min-width:34px] [min-height:34px] [padding:8px] [color:var(--muted)] [background:transparent] [border:0] [border-radius:6px] hover:[background:var(--surface-soft)] hover:[color:var(--accent)] [background:var(--surface-soft)]"
           disabled={readOnly || busy}
@@ -252,10 +252,10 @@ function TaskActions({
           variant="unstyled"
         >
           <Pencil aria-hidden="true" size={15} />
-        </LibraryButton>
+        </StudioButton>
       ) : null}
       {task.scope !== "template" && task.kind !== "set" ? (
-        <LibraryButton
+        <StudioButton
           aria-label={`Complete ${task.title}`}
           className={`check ${status === "done" ? "checked" : ""}`}
           disabled={readOnly || busy}
@@ -264,7 +264,7 @@ function TaskActions({
           variant="unstyled"
         >
           <Check size={17} />
-        </LibraryButton>
+        </StudioButton>
       ) : null}
     </div>
   );
@@ -333,7 +333,7 @@ function SetLog({
               unstyled
             />
           </LibraryLabel>
-          <LibraryButton
+          <StudioButton
             aria-label={`Log ${task.title}`}
             className={`check ${task.status === "done" ? "checked" : ""}`}
             disabled={readOnly || busy}
@@ -341,7 +341,7 @@ function SetLog({
             variant="unstyled"
           >
             <Check size={17} />
-          </LibraryButton>
+          </StudioButton>
         </>
       )}
     </form>
@@ -361,7 +361,7 @@ function LeafActions({
 }) {
   return (
     <div className="leaf-actions [display:flex] [gap:14px] [padding:0_20px_12px_43px] [&_.text-btn]:[min-height:24px] [font-size:10px] max-[700px]:[padding-left:23px]">
-      <LibraryButton
+      <StudioButton
         className="text-btn [display:inline-flex] [gap:7px] [align-items:center] [justify-content:center] [min-height:32px] [padding:4px_0] [font-size:12px] [font-weight:550] [color:var(--ink)] [background:transparent] [border:0] max-[700px]:[font-size:11px] [color:var(--accent)]"
         disabled={readOnly || busy}
         onClick={() => onStatus(task, task.status === "skipped" ? "pending" : "skipped")}
@@ -370,9 +370,9 @@ function LeafActions({
       >
         <SkipForward size={13} />
         {task.status === "skipped" ? "Unskip" : "Skip"}
-      </LibraryButton>
+      </StudioButton>
       {task.status === "done" ? (
-        <LibraryButton
+        <StudioButton
           className="text-btn [display:inline-flex] [gap:7px] [align-items:center] [justify-content:center] [min-height:32px] [padding:4px_0] [font-size:12px] [font-weight:550] [color:var(--ink)] [background:transparent] [border:0] max-[700px]:[font-size:11px] [color:var(--accent)]"
           disabled={readOnly || busy}
           onClick={() => onStatus(task, "pending")}
@@ -381,7 +381,7 @@ function LeafActions({
         >
           <RotateCcw size={12} />
           Reopen
-        </LibraryButton>
+        </StudioButton>
       ) : null}
     </div>
   );

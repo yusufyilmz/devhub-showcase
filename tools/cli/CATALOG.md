@@ -15,24 +15,24 @@
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script             | Command                                       |
-| ------------------ | --------------------------------------------- |
-| `test`             | `vitest`                                      |
-| `test:lookup`      | `vitest run --config lookup/vitest.config.ts` |
-| `test:watch`       | `vitest --watch`                              |
-| `typecheck`        | `tsc --noEmit`                                |
-| `typecheck:lookup` | `tsc --project lookup/tsconfig.json --noEmit` |
+| Script             | Command                                               |
+| ------------------ | ----------------------------------------------------- |
+| `test`             | `cd ../.. && vitest run --project unit tools/cli`     |
+| `test:lookup`      | `vitest run --config lookup/vitest.config.ts`         |
+| `test:watch`       | `cd ../.. && vitest --watch --project unit tools/cli` |
+| `typecheck`        | `tsc --noEmit`                                        |
+| `typecheck:lookup` | `tsc --project lookup/tsconfig.json --noEmit`         |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
-| `@babel/parser`             | `^8.1.3`         | devDependencies |
+| `@babel/parser`             | `^8.1.5`         | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@turbo/gen`                | `2.11.13`        | devDependencies |
 | `commander`                 | `^15.1.0`        | devDependencies |
 | `js-tiktoken`               | `1.0.21`         | devDependencies |
 | `remark-gfm`                | `4.0.1`          | devDependencies |
 | `remark-parse`              | `11.0.0`         | devDependencies |
-| `tsdown`                    | `0.23.7`         | devDependencies |
+| `tsdown`                    | `0.23.8`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `unified`                   | `11.0.5`         | devDependencies |
 | `vitest`                    | `5.1.1`          | devDependencies |

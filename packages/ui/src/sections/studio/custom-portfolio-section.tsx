@@ -47,6 +47,7 @@ export function CustomPortfolioSection({
                   ? "testimonial-quote border-l-2 border-primary pl-4 italic"
                   : undefined
               }
+              // biome-ignore lint/suspicious/noArrayIndexKey: positional list; the item has no stable id.
               key={`${item.id}-${index}`}
               style={customPortfolioSectionInlineStyle1}
             >

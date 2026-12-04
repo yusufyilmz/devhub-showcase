@@ -10,10 +10,10 @@ import {
   type PublicPortfolioKnowledge,
 } from "@shared/lib/profiles";
 import { useStudioRequest } from "@shared/runtime/studio";
-import { StudioButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 
 export function AiProfileEditor({ readUrl = urls.studio.profile() }: { readUrl?: string }) {
   const request = useStudioRequest();
@@ -61,9 +61,8 @@ export function AiProfileEditor({ readUrl = urls.studio.profile() }: { readUrl?:
         </p>
         <StudioButton
           onClick={() => setRefresh((value) => value + 1)}
-          tone="secondary"
           type="button"
-          variant="outline"
+          variant="subtle"
         >
           Reload saved AI profile
         </StudioButton>

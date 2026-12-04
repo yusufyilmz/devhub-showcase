@@ -112,13 +112,11 @@ export function PageShell({
       style={themeStyle}
       suppressHydrationWarning
     >
-      <head>
+      <body className={bodyClassName}>
         <script>{themeScript}</script>
         {structuredData ? (
           <script type="application/ld+json">{safeJson(structuredData)}</script>
         ) : null}
-      </head>
-      <body className={bodyClassName}>
         <PageProviders
           accent={appearance.accent}
           defaultTheme={appearance.defaultTheme}

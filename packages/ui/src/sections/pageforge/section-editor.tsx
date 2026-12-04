@@ -10,6 +10,7 @@ import { Input } from "../../forms/input";
 import { Label } from "../../forms/label";
 import { NativeSelect } from "../../forms/native-select";
 import { Textarea } from "../../forms/textarea";
+import { PageForgeMenuEditor } from "./menu-editor";
 
 type Presentation = PageForgePlacement["presentation"];
 
@@ -121,6 +122,12 @@ export function PageForgeSectionEditor({
             </Label>
           )}
         </>
+      )}
+      {section.kind === "text" && section.menu && (
+        <PageForgeMenuEditor
+          menu={section.menu}
+          onChange={(menu) => update({ ...section, menu })}
+        />
       )}
       <Label className="grid gap-xs">
         Variant

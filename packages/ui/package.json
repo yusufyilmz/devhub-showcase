@@ -9,6 +9,7 @@
     "./auth-login.css": "./src/forms/login-form/auth-login.css",
     "./utils": "./src/utils/index.ts",
     "./components": "./src/components/index.ts",
+    "./radix": "./src/radix.ts",
     "./registry.json": "./src/registry/components.json",
     "./overlays": "./src/overlays/index.ts",
     "./navigation": "./src/navigation/index.ts",
@@ -40,6 +41,7 @@
     "./collapsible": "./src/layout/collapsible/index.ts",
     "./checkbox": "./src/forms/checkbox/index.ts",
     "./button": "./src/buttons/button/index.ts",
+    "./studio-button": "./src/buttons/studio-button/index.ts",
     "./table": "./src/display/table/index.ts",
     "./chart": "./src/display/chart/index.ts",
     "./popover": "./src/overlays/popover/index.ts",
@@ -141,8 +143,6 @@
     "./customizers": "./src/customizers/customizers/index.ts",
     "./theme-customizer": "./src/customizers/theme-customizer/index.ts",
     "./mouse-circle": "./src/customizers/mouse-circle/index.ts",
-    "./buttons": "./src/buttons/buttons/index.ts",
-    "./action-button": "./src/buttons/action-button/index.ts",
     "./hover-card": "./src/cards/hover-card/HoverCard.tsx",
     "./theme/studio": "./src/theme/studio/index.ts",
     "./google-import": "./src/google-import/index.ts"
@@ -214,6 +214,7 @@
     "lucide-react": "catalog:",
     "next": "catalog:",
     "next-themes": "catalog:",
+    "radix-ui": "^1.8.1",
     "react": "catalog:",
     "react-day-picker": "catalog:",
     "react-dom": "catalog:",
@@ -241,6 +242,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

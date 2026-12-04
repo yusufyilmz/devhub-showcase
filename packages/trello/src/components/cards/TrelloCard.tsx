@@ -3,8 +3,8 @@
 import type { CSSProperties } from "react";
 import { type DragEvent, type FC, useState } from "react";
 
-import { Button } from "@shared/ui/button";
 import { IconButton } from "@shared/ui/icon-button";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";
 
@@ -158,14 +158,14 @@ export const TrelloCard: FC<TrelloCardProps> = ({
               }}
             >
               {onOpen ? (
-                <Button
+                <StudioButton
                   className="w-full rounded-sm wrap-anywhere text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   onClick={onOpen}
                   type="button"
                   variant="unstyled"
                 >
                   {cardTitle}
-                </Button>
+                </StudioButton>
               ) : (
                 cardTitle
               )}

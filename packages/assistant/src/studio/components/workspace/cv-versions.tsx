@@ -3,12 +3,12 @@ import { useCallback } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
 import { urls } from "@shared/config/urls";
-import { cvLibrarySchema } from "@shared/lib/profiles";
+import type { CvVariant } from "@shared/lib/profiles";
 import { useStudioRequest } from "@shared/runtime/studio";
+import { useCvLibrary } from "@shared/ui/providers";
 
 import { CvVersionsEditor } from "../../../portfolio/components/index";
 
-type Library = { variants: ReturnType<typeof cvLibrarySchema.parse>; revision: number };
 const downloadHref = (id: string) => `${urls.studio.cvVariants()}/${encodeURIComponent(id)}/pdf`;
 export function PrivateCvVersions({
   profile,
@@ -18,25 +18,20 @@ export function PrivateCvVersions({
   sourceRevision: number;
 }) {
   const request = useStudioRequest();
-  const load = useCallback(async (): Promise<Library> => {
-    const response = await request(urls.studio.cvVariants());
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
-    return { revision: data.revision, variants: cvLibrarySchema.parse(data.variants) };
-  }, [request]);
+  const library = useCvLibrary();
+  const load = useCallback(async () => {
+    const result = await library.load();
+    if (!result.ok) throw new Error(result.error);
+    return { revision: result.revision, variants: result.variants };
+  }, [library]);
   const save = useCallback(
-    async (library: Library): Promise<Library> => {
-      const response = await request(urls.studio.cvVariants(), {
-        body: JSON.stringify(library),
-        headers: { "Content-Type": "application/json" },
-        method: "PUT",
-      });
-      const data = await response.json();
-      if (!response.ok)
-        throw new Error(data.error ?? "Could not save CV versions. Your local changes remain.");
-      return { revision: data.revision, variants: cvLibrarySchema.parse(data.variants) };
+    async (next: { revision: number; variants: CvVariant[] }) => {
+      const result = await library.save(next);
+      if (!result.ok)
+        throw new Error(result.error || "Could not save CV versions. Your local changes remain.");
+      return { revision: result.revision, variants: result.variants };
     },
-    [request],
+    [library],
   );
   const requestInterviewPrep = useCallback<
     NonNullable<React.ComponentProps<typeof CvVersionsEditor>["requestInterviewPrep"]>

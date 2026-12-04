@@ -11,7 +11,6 @@
     "build:studio": "turbo run build --filter=my-dev-studio",
     "build:tools": "turbo run build --filter='./tools/*'",
     "check": "pnpm check:links --no-external && pnpm check:catalogs && pnpm check:exports && pnpm check:lint && pnpm check:complexity && pnpm check:docs && pnpm check:skills && pnpm check:exports && pnpm check:types",
-    "check:all": "node tools/cli/checks/all.ts",
     "check:architecture": "depcruise --config .dependency-cruiser.cjs --output-type err apps packages tools",
     "check:assist": "biome check --formatter-enabled=false --linter-enabled=false .",
     "check:build": "turbo run build",
@@ -22,14 +21,13 @@
     "check:coverage": "vitest run --project unit --project pglite --coverage",
     "check:depcheck": "depcheck . --config .depcheckrc",
     "check:depcheck:workspaces": "node tools/cli/checks/depcheck-workspaces.ts",
-    "check:docs": "biome format **/*.md && markdownlint-cli2 **/*.md",
+    "check:docs": "biome format **/*.md && pnpm lint:docs",
     "check:duplicates": "jscpd",
     "check:exports": "node tools/cli/scripts/check-exports.mjs",
-    "check:fix": "biome check --write .",
     "check:format": "biome format .",
-    "check:links": "node tools/cli/links/cli.ts",
+    "check:links": "node tools/cli/links/cli.ts --no-external",
     "check:lint": "biome check .",
-    "check:outdated": "pnpm outdated -r",
+    "check:outdated": "pnpm outdated -r --prod --no-optional",
     "check:packages": "pnpm -r --filter './packages/*' --if-present run lint",
     "check:secrets": "gitleaks git --redact .",
     "check:security": "pnpm audit --audit-level high",
@@ -56,13 +54,14 @@
     "fix:docs": "pnpm exec markdownlint-cli2 --fix **/*.md && biome format --write **/*.md",
     "fix:skills": "node tools/cli/skills/cli.ts validate --fix",
     "format": "biome format --write .",
-    "format:docs": "biome format --write **/*.md",
+    "format:docs": "biome check **/*.md --write && markdownlint-cli2 --fix \"**/*.{md,mdx}\"",
     "generate:catalogs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/cli/scripts/generate-catalogs.mjs",
     "generate:ui-catalog": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/cli/scripts/generate-ui-catalog.mjs",
     "knip": "knip",
-    "lint": "biome lint .",
+    "lint": "biome check .",
     "lint:all": "biome check --reporter=concise .",
-    "lint:fix": "biome lint --write .",
+    "lint:docs": "markdownlint-cli2 \"**/*.{md,mdx}\"",
+    "lint:fix": "biome check --write .",
     "lint:fix:errors": "biome check --diagnostic-level=error --write .",
     "lint:fix:unsafe": "biome check --write --unsafe .",
     "lint:organize-imports": "biome check --write --reporter=concise --only=assist/source/organizeImports .",
@@ -90,8 +89,10 @@
     "supabase:studio": "open http://127.0.0.1:54323",
     "supabase:typegen": "supabase gen types --linked --lang typescript --schema public  > /tmp/devhub-database.types.ts",
     "test": "vitest run --project unit --project pglite",
+    "test:affected": "pnpm run test --changed",
     "test:agent-authoring": "node --test .agents/skills/create-plan/scripts/mark-task.test.mjs .agents/skills/create-subagent/scripts/scaffold-agent.test.mjs",
     "test:changed": "vitest run --project unit --project pglite --changed",
+    "test:cli": "pnpm --filter @shared/cli test",
     "test:coverage": "vitest run --project unit --project pglite --coverage",
     "test:db": "vitest run --project pglite",
     "test:e2e": "pnpm test:e2e:studio",
@@ -99,18 +100,26 @@
     "test:e2e:report": "pnpm --filter my-dev-studio exec playwright show-report",
     "test:e2e:studio": "pnpm --filter my-dev-studio test:e2e",
     "test:fitness": "pnpm --filter my-fitness-app test",
+    "test:storybook": "vitest run --project storybook",
     "test:studio": "vitest run --project unit --project pglite",
-    "test:tools": "vitest run --project unit tools",
+    "test:tools": "pnpm --filter @shared/tools test",
     "test:unit": "vitest run --project unit",
-    "test:watch": "vitest --watch",
+    "test:watch": "vitest --project unit",
     "typecheck": "tsc --noEmit && turbo run typecheck",
     "ui:add": "pnpm dlx shadcn@4.23.0 add --cwd packages/ui",
     "update:dependencies": "pnpm up --recursive",
-    "verify": "pnpm check:unused:all && pnpm check:architecture && pnpm check:depcheck:workspaces && pnpm check:security && pnpm check:secrets && pnpm check:ui-catalog && pnpm check:docs && pnpm check:format && pnpm check:circular && pnpm check:ci && pnpm check:fix && pnpm check:outdated && pnpm check:skills && pnpm check:unused:namespaces"
+    "verify": "node tools/cli/checks/all.ts"
   },
   "lint-staged": {
-    "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
-    "*.md": "markdownlint-cli2"
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc}": [
+      "biome check --write --files-ignore-unknown=true --no-errors-on-unmatched"
+    ],
+    "*.{yaml,yml}": [
+      "prettier --write"
+    ],
+    "*.{md,mdx}": [
+      "pnpm run format:docs"
+    ]
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
@@ -121,6 +130,7 @@
     "@shared/lib": "workspace:*",
     "@storybook/addon-vitest": "catalog:",
     "@testing-library/dom": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
@@ -139,6 +149,7 @@
     "lint-staged": "catalog:",
     "markdownlint-cli2": "catalog:",
     "markdownlint-cli2-formatter-pretty": "catalog:",
+    "prettier": "3.10.2",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tsdown": "catalog:",
@@ -147,8 +158,8 @@
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

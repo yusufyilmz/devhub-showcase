@@ -1,8 +1,6 @@
 ---
 name: developing-utils-package
-description: Change logging and generic helpers in @shared/utils. Use when
-  editing the server logger, browser logger, CLI logger, URL or date helpers,
-  i18n helpers, UUID helpers, or another generic utility in packages/utils.
+description: Change logging and generic helpers in @shared/utils. Use when editing the server logger, browser logger, CLI logger, URL or date helpers, i18n helpers, UUID helpers, or another generic utility in packages/utils.
 ---
 
 # Developing the utils package
@@ -13,11 +11,11 @@ Read [the file map](references/map.md) and [packages/utils/CATALOG.md](../../../
 
 ## Logging
 
-| Export                        | File                   | Where it runs                                       |
-| ----------------------------- | ---------------------- | --------------------------------------------------- |
-| `@shared/utils/logger`        | `src/logger/index.ts`  | Server. Pino, with `pino-pretty` outside production |
-| `@shared/utils/client-logger` | `src/logger/client.ts` | Browser                                             |
-| `@shared/utils/cli-logger`    | `src/logger/cli.ts`    | CLI scripts                                         |
+| Export | File | Where it runs |
+| --- | --- | --- |
+| `@shared/utils/logger` | `src/logger/index.ts` | Server. Pino, with `pino-pretty` outside production |
+| `@shared/utils/client-logger` | `src/logger/client.ts` | Browser |
+| `@shared/utils/cli-logger` | `src/logger/cli.ts` | CLI scripts |
 
 The server logger sets `application` from `APPLICATION_NAME`, `env` from `NODE_ENV`, and honors `LOG_LEVEL`. Development uses level `debug` and a pretty transport. Do not print environment values.
 

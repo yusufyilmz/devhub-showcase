@@ -14,11 +14,13 @@ export interface AuthHandlerOptions<Client extends AuthClient> {
   setupErrorMessage?: string;
   successPath?: string;
 }
+
 function appPath(path: string) {
   if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\"))
     throw new Error("Auth paths must be local application paths.");
   return path;
 }
+
 /** Routes are app configuration, never read from query parameters or forwarded hosts. */
 export function createAuthHandlers<Client extends AuthClient>(options: AuthHandlerOptions<Client>) {
   const login = appPath(options.loginPath ?? "/login");
@@ -63,6 +65,19 @@ export function createAuthHandlers<Client extends AuthClient>(options: AuthHandl
       throw reason;
     }
   };
+  const startGoogle = async (origin: string) => {
+    const client = await options.createClient();
+    const { data, error } = await client.auth.signInWithOAuth({
+      options: {
+        queryParams: { prompt: "select_account" },
+        redirectTo: new URL(callback, origin).href,
+        skipBrowserRedirect: true,
+      },
+      provider: "google",
+    });
+    if (error || !data.url) throw new Error("Could not start Google sign in");
+    return data.url;
+  };
   return {
     async callback(request: Request) {
       const url = new URL(request.url);
@@ -93,19 +108,10 @@ export function createAuthHandlers<Client extends AuthClient>(options: AuthHandl
       if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
       const origin = new URL(request.url).origin;
       try {
-        const client = await options.createClient();
-        const { data, error } = await client.auth.signInWithOAuth({
-          options: {
-            queryParams: { prompt: "select_account" },
-            redirectTo: `${origin}${callback}`,
-            skipBrowserRedirect: true,
-          },
-          provider: "google",
-        });
-        if (error || !data.url) throw new Error("Could not start Google sign in");
+        const url = await startGoogle(origin);
         // OAuth destination comes from the configured Supabase SDK, never a request parameter.
         const response = new Response(null, {
-          headers: { "Cache-Control": "no-store", Location: data.url },
+          headers: { "Cache-Control": "no-store", Location: url },
           status: 303,
         });
         return response;
@@ -154,5 +160,6 @@ export function createAuthHandlers<Client extends AuthClient>(options: AuthHandl
         return json({ error: "Could not sign out. Try again." }, 503);
       }
     },
+    startGoogle,
   };
 }

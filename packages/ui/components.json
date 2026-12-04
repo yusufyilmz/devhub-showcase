@@ -1,0 +1,9 @@
+{
+  "aliases": {
+    "components": "@shared/ui",
+    "hooks": "@shared/ui/hooks",
+    "lib": "@shared/ui/lib",
+    "ui": "@shared/ui/core",
+    "utils": "@shared/ui/lib/utils"
+  }
+}

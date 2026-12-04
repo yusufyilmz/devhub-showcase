@@ -4,7 +4,7 @@ Next.js app for the portfolio studio, package name `my-dev-studio`. Routes, meta
 
 ## Run
 
-From the repository root, with Node `>=24.15.0 <25` and pnpm 11:
+From the repository root, with Node `>=26` and pnpm 11:
 
 ```sh
 pnpm --filter my-dev-studio dev

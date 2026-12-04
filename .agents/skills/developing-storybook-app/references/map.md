@@ -2,17 +2,17 @@
 
 Package `storybook-app` in `apps/storybook-app`. Dev server port 6006.
 
-| Path                             | Role                                                           |
-| -------------------------------- | -------------------------------------------------------------- |
-| `.storybook/main.ts`             | Addons, framework, story globs, Next aliases                   |
-| `.storybook/preview.tsx`         | `globals.css`, `PageShell` decorator, a11y and docs parameters |
-| `.storybook/next-link.tsx`       | Stand-in for `next/link`                                       |
-| `.storybook/next-image.tsx`      | Stand-in for `next/image`                                      |
-| `.storybook/next-font-google.ts` | Stand-in for `next/font/google`                                |
-| `.storybook/next-navigation.ts`  | Stand-in for `next/navigation`                                 |
-| `vite.config.ts`                 | Vite app config, including `@tailwindcss/vite`                 |
-| `src/App.tsx`, `src/main.tsx`    | Vite shell. Not the component catalog                          |
-| `package.json`                   | `storybook`, `storybook:clean`, `build-storybook`              |
+| Path | Role |
+| --- | --- |
+| `.storybook/main.ts` | Addons, framework, story globs, Next aliases |
+| `.storybook/preview.tsx` | `globals.css`, `PageShell` decorator, a11y and docs parameters |
+| `.storybook/next-link.tsx` | Stand-in for `next/link` |
+| `.storybook/next-image.tsx` | Stand-in for `next/image` |
+| `.storybook/next-font-google.ts` | Stand-in for `next/font/google` |
+| `.storybook/next-navigation.ts` | Stand-in for `next/navigation` |
+| `vite.config.ts` | Vite app config, including `@tailwindcss/vite` |
+| `src/App.tsx`, `src/main.tsx` | Vite shell. Not the component catalog |
+| `package.json` | `storybook`, `storybook:clean`, `build-storybook` |
 
 ## Where stories live
 

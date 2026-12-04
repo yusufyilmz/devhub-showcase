@@ -3,6 +3,7 @@ import "./workflow.css";
 
 import { Button } from "@shared/ui/button";
 import { SelectField } from "@shared/ui/forms";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import type { AssistantFeedbackProps, AssistantToolsProps, PublishedSourcesProps } from "./types";
 export function AssistantTools({ profile, value, onChange, disabled }: AssistantToolsProps) {
@@ -139,9 +140,9 @@ export function AssistantFeedback({ feedback, onNavigate, editorHref }: Assistan
             </Button>
           ) : (
             editorHref && (
-              <Button href={editorHref} variant="outline">
+              <StudioButton href={editorHref} variant="outline">
                 Open editor to review {item.field}
-              </Button>
+              </StudioButton>
             )
           )}
         </article>
@@ -161,9 +162,9 @@ export function PublishedSources({ sources }: PublishedSourcesProps) {
       className="published-sources [display:flex] [flex-shrink:0] [gap:6px] [margin-bottom:12px] [overflow-x:auto] [&_.ui-button]:[flex-shrink:0] [font-size:12px]"
     >
       {allowed.map((source) => (
-        <Button href={source.href} key={source.href} variant="outline">
+        <StudioButton href={source.href} key={source.href} variant="outline">
           {source.label}
-        </Button>
+        </StudioButton>
       ))}
     </nav>
   );

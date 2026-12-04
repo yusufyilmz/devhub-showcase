@@ -1,7 +1,8 @@
 import { cn } from "cn";
 import { Compass, House } from "lucide-react";
 
-import { Button, buttonVariants } from "../../buttons/button/Button";
+import { buttonVariants } from "../../buttons/button/Button";
+import { StudioButton } from "../../buttons/studio-button";
 import { recoveryPageStyles } from "../../layout/page-variants/styles";
 import type { NotFoundProps } from "./types";
 
@@ -44,7 +45,7 @@ export function NotFound({
               {buttonText}
             </LinkComponent>
           ) : (
-            <Button
+            <StudioButton
               className={recoveryPageStyles.button}
               href={onReturnHome ? undefined : homeHref}
               onClick={onReturnHome}
@@ -52,7 +53,7 @@ export function NotFound({
               variant="outline"
             >
               {buttonText}
-            </Button>
+            </StudioButton>
           )}
         </div>
       </section>

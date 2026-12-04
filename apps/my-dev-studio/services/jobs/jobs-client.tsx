@@ -5,42 +5,42 @@ import { useRef, useState } from "react";
 import { JobsDashboard } from "@shared/assistant/portfolio";
 import { NotificationClient } from "@shared/notifications/client";
 
+import type { submitJobCommand } from "./job-command";
+import type { submitJobResearch } from "./job-research";
+import { needsJobRequestSignal } from "./request-signal";
+
 type Data = React.ComponentProps<typeof JobsDashboard>["data"];
 const endpoint = "/api/jobs";
 
+function jobError(body: { error?: string; fields?: unknown }) {
+  const fields = Array.isArray(body.fields)
+    ? body.fields
+        .flatMap((field: { message?: unknown; path?: unknown }) =>
+          typeof field?.path === "string" && typeof field.message === "string"
+            ? [`${field.path}: ${field.message}`]
+            : [],
+        )
+        .join(" ")
+    : "";
+  return new Error(fields || body.error || "Job Hunter is unavailable.");
+}
+
 async function read(response: Response) {
   const body = await response.json();
-  if (!response.ok) {
-    const fields = Array.isArray(body.fields)
-      ? body.fields
-          .flatMap((field: { message?: unknown; path?: unknown }) =>
-            typeof field?.path === "string" && typeof field.message === "string"
-              ? [`${field.path}: ${field.message}`]
-              : [],
-          )
-          .join(" ")
-      : "";
-    throw new Error(fields || body.error || "Job Hunter is unavailable.");
-  }
+  if (!response.ok) throw jobError(body);
   return body;
 }
 
-async function change(command: object) {
-  return read(
-    await fetch(endpoint, {
-      body: JSON.stringify(command),
-      headers: { "Content-Type": "application/json" },
-      method: "POST",
-    }),
-  );
-}
-
 export function JobsClient({
+  changeAction,
+  importAction,
   importEnabled = true,
   initial,
   initialTab,
   statuses,
 }: {
+  changeAction: (command: string) => ReturnType<typeof submitJobCommand>;
+  importAction: (report: string, preview: boolean) => ReturnType<typeof submitJobResearch>;
   importEnabled?: boolean;
   initial: Data;
   initialTab: React.ComponentProps<typeof JobsDashboard>["initialTab"];
@@ -70,14 +70,30 @@ export function JobsClient({
     }),
   );
 
-  async function action(task: () => Promise<string>) {
+  async function change(command: object) {
+    const body = JSON.stringify(command);
+    if (needsJobRequestSignal(command)) {
+      return read(
+        await fetch(endpoint, {
+          body,
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        }),
+      );
+    }
+    const result = await changeAction(body);
+    if ("error" in result) throw jobError(result);
+    return result;
+  }
+
+  async function action(task: () => Promise<string>, refresh = true) {
     if (lock.current) return false;
     lock.current = true;
     setBusy(true);
     setFeedback("");
     try {
       const message = await task();
-      setData(await read(await fetch(endpoint, { cache: "no-store" })));
+      if (refresh) setData(await read(await fetch(endpoint, { cache: "no-store" })));
       setFeedback(message);
       return true;
     } catch (error) {
@@ -126,15 +142,8 @@ export function JobsClient({
                   } catch {
                     throw new Error("Please enter valid JSON.");
                   }
-                  const response = await fetch(
-                    `/api/jobs/import-chatgpt${importPreview ? "" : "?preview=1"}`,
-                    {
-                      body: JSON.stringify(payload),
-                      headers: { "Content-Type": "application/json" },
-                      method: "POST",
-                    },
-                  );
-                  const result = await read(response);
+                  const result = await importAction(JSON.stringify(payload), !importPreview);
+                  if ("error" in result) throw jobError(result);
                   if (!importPreview) {
                     setImportPreview(result);
                     return `Preview ready: ${result.jobs.length} jobs, ${result.duplicates} duplicates.`;
@@ -142,7 +151,7 @@ export function JobsClient({
                   setImportJson("");
                   setImportPreview(null);
                   return `Imported ${result.imported} jobs, skipped ${result.duplicates} duplicates. Review in Discover.`;
-                });
+                }, Boolean(importPreview));
               }}
               type="button"
             >

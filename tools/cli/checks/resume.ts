@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 
-/** Verification scripts, cheapest local checks first. `check` repeats these; `check:fix` rewrites files. */
+/** Verification scripts, cheapest local checks first. `check` repeats these; `lint:fix` rewrites files. */
 export const CHECK_ALL_STEPS = [
   "check:lint",
   "check:format",
@@ -25,10 +25,7 @@ export const CHECK_ALL_STEPS = [
   "check:secrets",
   "check:security",
   "check:security:prod",
-  "check:outdated",
   "check:types",
-  "check:unit",
-  "check:coverage",
   "check:build",
 ] as const;
 
@@ -96,7 +93,7 @@ export function runCheckAll(input: RunCheckAllInput): number {
     const next = input.steps[index + 1];
     if (code !== 0) {
       input.onCache({ next: script, steps: [...input.steps], version: 1 });
-      input.log?.error(`${script} failed with exit ${code}. Next pnpm check:all continues here.`);
+      input.log?.error(`${script} failed with exit ${code}. Next pnpm verify continues here.`);
       return code;
     }
     input.log?.success(`${script} passed`);

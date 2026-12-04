@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
+
+import { createPgliteFromTemplate } from "@shared/test/support/pglite-template";
 
 import type { Database } from "../../db/client";
 import { database } from "../../db/client";
@@ -45,7 +47,12 @@ function postgresResultAdapter<T extends object>(target: T): T {
   });
 }
 async function fixture() {
-  const engine = new PGlite();
+  const engine = await createPgliteFromTemplate("notifications", seedDatabase);
+  const db = postgresResultAdapter(drizzle(engine, { schema })) as unknown as Database;
+  vi.mocked(database).mockReturnValue(db);
+  return { engine, repository: new WorkspaceRepository(db) };
+}
+async function seedDatabase(engine: PGlite) {
   await engine.exec(
     `create role authenticated; create role anon; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; grant usage on schema public,auth to authenticated,anon,service_role; insert into auth.users values ('${owner}'),('${other}');`,
   );
@@ -57,9 +64,6 @@ async function fixture() {
       readFileSync(new URL(`../../../../../supabase/migrations/${name}`, import.meta.url), "utf8"),
     );
   }
-  const db = postgresResultAdapter(drizzle(engine, { schema })) as unknown as Database;
-  vi.mocked(database).mockReturnValue(db);
-  return { engine, repository: new WorkspaceRepository(db) };
 }
 describe("notification persistence and privacy", () => {
   afterEach(() => vi.clearAllMocks());

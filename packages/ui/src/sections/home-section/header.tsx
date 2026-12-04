@@ -1,4 +1,4 @@
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { Brand, Header } from "../../navigation";
 import { ThemeToggle } from "../../theme";
 import type { HomeHeaderOptions } from "./types";
@@ -16,14 +16,14 @@ export function HomeHeader({ action, accountMenu }: HomeHeaderOptions) {
     <Header
       actions={
         <>
-          <Button
+          <StudioButton
             className={action.signedIn && accountMenu ? "@max-[760px]:hidden" : undefined}
             href={action.href}
             size="sm"
             variant="outline"
           >
             {action.signedIn ? "My studio" : "Sign in"} <span aria-hidden="true">↗</span>
-          </Button>
+          </StudioButton>
           {(!action.signedIn || !accountMenu) && (
             <div className="@max-[760px]:hidden">
               <ThemeToggle />

@@ -30,7 +30,7 @@ Skip it when the user already named the file to read or edit. Read that file. Sk
 
 ## After discovery
 
-A catalog excerpt does not prove an import. Confirm a public name with `pnpm --silent lookup symbol ExactName --package @shared/ui --limit 1 --max-tokens 1000`, then read the export and the source it points at. Before changing code, read the matching package skill named in `AGENTS.md` and the source you will edit.
+A budget failure is not evidence that a reference is absent. A catalog excerpt does not prove an import. Confirm a public name with `pnpm --silent lookup symbol ExactName --package @shared/ui --limit 1 --max-tokens 1000`, then read the export and the source it points at. Before changing code, read the matching package skill named in `AGENTS.md` and the source you will edit.
 
 Do not hand-edit a generated `CATALOG.md`. Regenerate with `pnpm generate:catalogs` only when the task is to refresh catalogs.
 

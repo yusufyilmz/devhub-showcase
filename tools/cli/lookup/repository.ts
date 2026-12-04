@@ -43,6 +43,7 @@ function exportTarget(value: unknown): string | undefined {
     const target = exportTarget(conditions[key]);
     if (target) return target;
   }
+  return undefined;
 }
 
 function localModule(reader: ArtifactReader, file: string, specifier: string): string | undefined {

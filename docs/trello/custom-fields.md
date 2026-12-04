@@ -56,7 +56,7 @@ export const ARTICLE_CUSTOM_FIELDS = {
   ARTICLE_LINK: "Article Link",
   ARTICLE_TITLE: "Article Title",
   CONVERTED_DATE: "Converted Date",
-  CONVERTED_FROM: "Converted From",
+  CONVERTED_FROM: "Converted From"
 } as const;
 ```
 
@@ -94,7 +94,7 @@ Hybrid approach supporting both custom fields and description parsing:
 export async function extractArticleMetadataFromCustomFields(
   customFieldsService: TrelloCustomFieldsService,
   cardId: string,
-  boardId: string,
+  boardId: string
 ): Promise<ArticleMetadata | null>;
 
 // ✅ HYBRID: Tries custom fields first, then description fallback
@@ -102,7 +102,7 @@ export async function extractArticleMetadataHybrid(
   customFieldsService: TrelloCustomFieldsService,
   cardId: string,
   boardId: string,
-  cardDescription?: string,
+  cardDescription?: string
 ): Promise<ArticleMetadata | null>;
 
 // ✅ DESCRIPTION-BASED: Description parsing (backwards compatibility)
@@ -123,9 +123,7 @@ CONVERTED_FROM: article
 CONVERTED_DATE: 2024-01-15T10:30:00.000Z
 -->
 
-🔗 Converted from Article: My Article Title
-📄 Original Article: [my-article-slug](http://localhost:5005/article/my-article-slug)
-...
+🔗 Converted from Article: My Article Title 📄 Original Article: [my-article-slug](http://localhost:5005/article/my-article-slug) ...
 ```
 
 ### **After (Custom Fields)**
@@ -133,10 +131,7 @@ CONVERTED_DATE: 2024-01-15T10:30:00.000Z
 **Clean Description:**
 
 ```markdown
-🔗 Converted from Article: My Article Title
-📄 Original Article: [my-article-slug](http://localhost:5005/article/my-article-slug)
-📝 Summary: Article summary here
-...
+🔗 Converted from Article: My Article Title 📄 Original Article: [my-article-slug](http://localhost:5005/article/my-article-slug) 📝 Summary: Article summary here ...
 ```
 
 **Structured Custom Fields:**
@@ -156,7 +151,7 @@ CONVERTED_DATE: 2024-01-15T10:30:00.000Z
 const newCard = await trelloActions.createCard(listId, {
   desc: cleanDescription, // No embedded metadata!
   name: cardTitle,
-  pos: "top",
+  pos: "top"
 });
 
 // 2. Set article metadata as custom fields
@@ -166,7 +161,7 @@ await customFieldsService.setArticleMetadata(newCard.id, boardId, {
   articleLink: article.link || "",
   articleTitle: article.title || "Untitled",
   convertedDate: new Date().toISOString(),
-  convertedFrom: "article",
+  convertedFrom: "article"
 });
 ```
 
@@ -179,7 +174,7 @@ const metadata = await extractArticleMetadataHybrid(
   customFieldsService,
   card.id,
   card.idBoard,
-  card.desc,
+  card.desc
 );
 ```
 
@@ -296,7 +291,7 @@ try {
 await createCustomField(boardId, {
   display: { cardFront: true }, // Show in Trello UI
   name: "Article Title",
-  type: "text",
+  type: "text"
 });
 ```
 
@@ -308,7 +303,7 @@ const EXTENDED_FIELDS = {
   ARTICLE_AUTHOR: "Article Author",
   ARTICLE_TAGS: "Article Tags",
   LAST_UPDATED: "Last Updated",
-  SYNC_STATUS: "Sync Status",
+  SYNC_STATUS: "Sync Status"
 };
 ```
 

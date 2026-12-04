@@ -1,13 +1,13 @@
+import { localTestLoginRequestAllowed } from "@shared/auth/login";
 import { createServerClient } from "@shared/lib/supabase";
 
 import { env } from "@/env";
 import { requireWorkspace } from "@/services/admin/get-auth";
-import { localTestLoginRequestAllowed } from "@/services/admin/get-local-test-login";
 
 /** This shortcut uses a real Supabase Auth session, never forged cookies. */
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store" };
-  if (!localTestLoginRequestAllowed(request)) {
+  if (!localTestLoginRequestAllowed(request, env)) {
     return Response.json({ error: "Local test login is unavailable." }, { headers, status: 404 });
   }
 

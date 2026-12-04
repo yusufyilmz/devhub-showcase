@@ -20,23 +20,23 @@ These flags do not scrub arbitrary text or images authored by the owner. Contact
 
 ## Additional owner UI steps
 
-| Step | Clickable URL                                            | Route path         | Action                                                       | Expected result                                                             |
-| ---- | -------------------------------------------------------- | ------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| 5    | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Field visibility and exclude website email.             | CV email remains independently enabled; nothing saves automatically.        |
-| 6    | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Exclude CV phone, then open PDF.                             | The existing Include phone checkbox agrees with the CV field choice.        |
-| 7    | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Revision history, choose an entry and Inspect revision. | Before/after data is reviewable; no draft mutation or save.                 |
-| 8    | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Restore the reviewed entry, then inspect Profile.            | Earlier data enters the local draft only; no automatic save or publication. |
+| Step | Clickable URL | Route path | Action | Expected result |
+| --- | --- | --- | --- | --- |
+| 5 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Field visibility and exclude website email. | CV email remains independently enabled; nothing saves automatically. |
+| 6 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Exclude CV phone, then open PDF. | The existing Include phone checkbox agrees with the CV field choice. |
+| 7 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Revision history, choose an entry and Inspect revision. | Before/after data is reviewable; no draft mutation or save. |
+| 8 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Restore the reviewed entry, then inspect Profile. | Earlier data enters the local draft only; no automatic save or publication. |
 
 ## Checkpoint checks
 
 Use a disposable account and PR preview hostname. Replace test-owner with the account's username. The links below identify routes; they do not prove production deployment.
 
-| Step | Clickable URL                                                             | Route path                        | Action                                                               | Expected result                                                    |
-| ---- | ------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 1    | [History](https://mydevstudio.vercel.app/api/profile-history)             | `/api/profile-history`            | Request while signed out.                                            | Access denied; no revision content.                                |
-| 2    | [Editor](https://mydevstudio.vercel.app/test-owner/edit)                  | `/test-owner/edit`                | In a disposable migrated environment, save several revisions.        | Private history rows are created; ordinary conflict checks remain. |
-| 3    | [History](https://mydevstudio.vercel.app/api/profile-history)             | `/api/profile-history`            | Request while signed in to the disposable account.                   | Only its current workspace's revision metadata is returned.        |
-| 4    | [Revision](https://mydevstudio.vercel.app/api/profile-history?revision=1) | `/api/profile-history?revision=1` | Inspect a listed revision; try missing/expired/incompatible records. | Compatible content only; safe 404/409 for unusable revisions.      |
+| Step | Clickable URL | Route path | Action | Expected result |
+| --- | --- | --- | --- | --- |
+| 1 | [History](https://mydevstudio.vercel.app/api/profile-history) | `/api/profile-history` | Request while signed out. | Access denied; no revision content. |
+| 2 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | In a disposable migrated environment, save several revisions. | Private history rows are created; ordinary conflict checks remain. |
+| 3 | [History](https://mydevstudio.vercel.app/api/profile-history) | `/api/profile-history` | Request while signed in to the disposable account. | Only its current workspace's revision metadata is returned. |
+| 4 | [Revision](https://mydevstudio.vercel.app/api/profile-history?revision=1) | `/api/profile-history?revision=1` | Inspect a listed revision; try missing/expired/incompatible records. | Compatible content only; safe 404/409 for unusable revisions. |
 
 Local PGlite tests verify owner/manager isolation, anonymous denial, direct-write denial, retention counts and expiry. Route tests verify workspace scoping and safe errors. Owner desktop/mobile fixture tests additionally cover independent contact choices and explicit restore with zero profile writes. Final group checks must also cover draft versus public pages/PDF/chat, explicit publication, stale publishing, restoration into draft only and excluded-field payloads.
 
@@ -52,17 +52,17 @@ Review the migration using local database tests, then verify both owner and mana
 
 Use a disposable account and replace the hostname with the PR preview. These production-shaped links identify paths; they do not claim deployment.
 
-| Step | Clickable URL                                                                    | Route path                        | Action                                                                                             | Expected result                                                                                        |
-| ---- | -------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| 9    | [Editor](https://mydevstudio.vercel.app/test-owner/edit)                         | `/test-owner/edit`                | Change name and website/CV contact visibility, then Save changes.                                  | Saved draft changes; the public website and CV keep their previous snapshots.                          |
-| 10   | [Editor](https://mydevstudio.vercel.app/test-owner/edit)                         | `/test-owner/edit`                | Open Preview, then Review publication and Confirm publication.                                     | Only permitted fields are published at the confirmed saved revision. Dirty drafts cannot be published. |
-| 11   | [Website](https://mydevstudio.vercel.app/test-owner)                             | `/test-owner`                     | Open signed out and inspect page payload/contact links.                                            | Excluded website fields, private projects and hidden records are absent from public data.              |
-| 12   | [CV](https://mydevstudio.vercel.app/test-owner/cv.pdf)                           | `/test-owner/cv.pdf`              | Download signed out.                                                                               | Uses independent CV field choices from the last published CV snapshot.                                 |
-| 13   | [Editor](https://mydevstudio.vercel.app/test-owner/edit)                         | `/test-owner/edit`                | Save a different username; check the existing share link before publishing again.                  | Old published URL keeps working; the new URL stays unavailable until confirmed publication.            |
-| 14   | [Publication](https://mydevstudio.vercel.app/api/publication)                    | `/api/publication`                | Submit a stale revision, forged identity/document or unauthenticated publication request.          | Conflict, validation or authorization error; no public snapshot changes.                               |
-| 15   | [Editor](https://mydevstudio.vercel.app/test-owner/edit)                         | `/test-owner/edit`                | Withdraw public website and CV, then revisit both signed out.                                      | Both public routes return 404; private saved work remains.                                             |
-| 16   | [Managed editor](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID)    | `/studio/portfolios/PROFILE_ID`   | As its current authorized manager, inspect history, restore to draft, save and explicitly publish. | History and publication are scoped to that managed record; restore never publishes automatically.      |
-| 17   | [Managed history](https://mydevstudio.vercel.app/api/managed/PROFILE_ID/history) | `/api/managed/PROFILE_ID/history` | After transfer or manager revocation, request the old managed history and publication endpoints.   | Access denied; no historical or draft records leak.                                                    |
+| Step | Clickable URL | Route path | Action | Expected result |
+| --- | --- | --- | --- | --- |
+| 9 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change name and website/CV contact visibility, then Save changes. | Saved draft changes; the public website and CV keep their previous snapshots. |
+| 10 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Preview, then Review publication and Confirm publication. | Only permitted fields are published at the confirmed saved revision. Dirty drafts cannot be published. |
+| 11 | [Website](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Open signed out and inspect page payload/contact links. | Excluded website fields, private projects and hidden records are absent from public data. |
+| 12 | [CV](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | Download signed out. | Uses independent CV field choices from the last published CV snapshot. |
+| 13 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save a different username; check the existing share link before publishing again. | Old published URL keeps working; the new URL stays unavailable until confirmed publication. |
+| 14 | [Publication](https://mydevstudio.vercel.app/api/publication) | `/api/publication` | Submit a stale revision, forged identity/document or unauthenticated publication request. | Conflict, validation or authorization error; no public snapshot changes. |
+| 15 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Withdraw public website and CV, then revisit both signed out. | Both public routes return 404; private saved work remains. |
+| 16 | [Managed editor](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | As its current authorized manager, inspect history, restore to draft, save and explicitly publish. | History and publication are scoped to that managed record; restore never publishes automatically. |
+| 17 | [Managed history](https://mydevstudio.vercel.app/api/managed/PROFILE_ID/history) | `/api/managed/PROFILE_ID/history` | After transfer or manager revocation, request the old managed history and publication endpoints. | Access denied; no historical or draft records leak. |
 
 ## Verification results
 

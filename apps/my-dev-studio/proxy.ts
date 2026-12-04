@@ -1,8 +1,45 @@
-import type { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 
+import { urls } from "@shared/config";
 import { updateSession } from "@shared/lib/supabase";
 
-export function proxy(request: NextRequest): Promise<NextResponse> {
+import { publicSitePath } from "@/services/pageforge/builder-paths";
+import {
+  customDomainsEnabled,
+  customPageForgePath,
+  customPageForgeResource,
+  isHostedPageForgeHost,
+  readPageForgeCustomHost,
+} from "@/services/pageforge/domain-routing";
+
+async function customHost(request: NextRequest, hostname: string) {
+  const domain = await readPageForgeCustomHost(hostname);
+  const path = request.nextUrl.pathname;
+  if (!domain) return new NextResponse(null, { status: 404 });
+  if (domain.active && customPageForgeResource(path, domain.handle)) return NextResponse.next();
+  if (!customPageForgePath(path) || (request.method !== "GET" && request.method !== "HEAD"))
+    return new NextResponse(null, { status: 404 });
+
+  const hostedPath = publicSitePath(domain.handle, path.slice(1).replace(/\/$/, ""));
+  if (!domain.active) {
+    const fallback = new URL(hostedPath, urls.studio.siteUrl());
+    fallback.search = request.nextUrl.search;
+    return NextResponse.redirect(fallback, 307);
+  }
+  const target = request.nextUrl.clone();
+  target.pathname = hostedPath;
+  return NextResponse.rewrite(target);
+}
+
+export async function proxy(request: NextRequest): Promise<NextResponse> {
+  if (customDomainsEnabled()) {
+    const authority = request.headers.get("host") ?? request.nextUrl.host;
+    if (!/^(?:[a-z0-9.-]+|\[[a-f0-9:.]+\])(?::[0-9]{1,5})?$/i.test(authority))
+      return new NextResponse(null, { status: 400 });
+    const hostname = URL.parse(`http://${authority}`)?.hostname.replace(/\.$/, "");
+    if (!hostname) return new NextResponse(null, { status: 400 });
+    if (!isHostedPageForgeHost(hostname)) return customHost(request, hostname);
+  }
   // Always overwrite incoming values; only the actual URL selects a profile.
   request.headers.set("x-profile-path", request.nextUrl.pathname);
   return updateSession(request);
@@ -10,13 +47,7 @@ export function proxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * Feel free to modify this pattern to include more paths.
-     */
+    /* Match application routes. Static assets can be shared across site hostnames. */
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

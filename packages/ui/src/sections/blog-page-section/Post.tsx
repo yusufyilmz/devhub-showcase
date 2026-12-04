@@ -3,15 +3,19 @@ import { ItemContent } from "../collection-view/CollectionView";
 import { ItemMedia } from "../item-media/ItemMedia";
 import type { PostOptions } from "./types";
 
-export function Post({ item, language }: PostOptions) {
+export function Post({ item, language, showTitle = true }: PostOptions & { showTitle?: boolean }) {
   return (
     <article className="mx-auto grid min-w-0 max-w-5xl gap-lg py-lg wrap-anywhere sm:gap-xl">
-      <header className="mx-auto grid w-full max-w-[68ch] gap-md border-b border-border/70 pb-lg">
-        <PostMetadata item={item} />
-        <h2 className="m-0 text-balance text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">
-          {item.title}
-        </h2>
-      </header>
+      {(showTitle || item.value || item.period) && (
+        <header className="mx-auto grid w-full max-w-[68ch] gap-md border-b border-border/70 pb-lg">
+          <PostMetadata item={item} />
+          {showTitle && (
+            <h2 className="m-0 text-balance text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">
+              {item.title}
+            </h2>
+          )}
+        </header>
+      )}
       <ItemMedia item={item} language={language} video={false} />
       <div className="mx-auto grid w-full min-w-0 max-w-[68ch] gap-md text-base leading-[1.8] text-foreground [&_a]:w-fit [&_a]:underline [&_a]:underline-offset-4 [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:ps-md">
         <ItemContent hideMedia hideMetadata item={item} language={language} />

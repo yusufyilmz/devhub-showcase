@@ -37,6 +37,7 @@ function Slider({
         <SliderPrimitive.Thumb
           className={sliderStyles.element1}
           data-slot="slider-thumb"
+          // biome-ignore lint/suspicious/noArrayIndexKey: positional list; the item has no stable id.
           key={index}
         />
       ))}

@@ -8,15 +8,36 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const unitWorkers = process.env.CI ? 2 : 4;
+
+const testSetup = path.join(dirname, "tools/test/support/vitest-setup.ts");
+
+const databaseTests = [
+  "apps/my-fitness-app/tests/persistence.test.ts",
+  "packages/billing/src/billing.test.ts",
+  "packages/billing/src/schemas/stripe.test.ts",
+  "packages/lib/src/db/rls/**/*.test.ts",
+  "packages/lib/src/repositories/notifications/index.test.ts",
+];
+
 function exportAliases(folder: string) {
   const metadata = JSON.parse(
     readFileSync(new URL(`./packages/${folder}/package.json`, import.meta.url), "utf8"),
-  ) as { name: string; exports: Record<string, string | { default?: string; import?: string }> };
+  ) as {
+    name: string;
+    exports: Record<string, string | { default?: string; import?: string }>;
+  };
+
   return Object.entries(metadata.exports).flatMap(([key, target]) => {
     const resolved = typeof target === "string" ? target : (target.import ?? target.default);
+
     if (!resolved) return [];
+
     const publicPath = key === "." ? metadata.name : `${metadata.name}/${key.slice(2)}`;
+
     const escaped = publicPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\*", "(.+)");
+
     return [
       {
         find: new RegExp(`^${escaped}$`),
@@ -28,23 +49,31 @@ function exportAliases(folder: string) {
   });
 }
 
-// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  // Fast JSX transformation using Oxc.
   oxc: {
     jsx: {
       runtime: "automatic",
     },
   },
+
   plugins: [
     {
       load(id) {
-        if (id.endsWith(".hbs"))
+        if (id.endsWith(".hbs")) {
           return `export default ${JSON.stringify(readFileSync(id, "utf8"))}`;
-        if (id.endsWith(".css")) return "";
+        }
+
+        if (id.endsWith(".css")) {
+          return "";
+        }
+
+        return null;
       },
       name: "cv-handlebars-source",
     },
   ],
+
   resolve: {
     alias: [
       {
@@ -67,6 +96,7 @@ export default defineConfig({
         find: "@/app",
         replacement: fileURLToPath(new URL("./apps/my-dev-studio/app", import.meta.url)),
       },
+
       ...[
         "assistant",
         "auth",
@@ -83,6 +113,7 @@ export default defineConfig({
     ],
     tsconfigPaths: true,
   },
+
   test: {
     coverage: {
       include: [
@@ -95,78 +126,81 @@ export default defineConfig({
       ],
       provider: "v8",
     },
+
     projects: [
+      // Fast, parallel unit tests.
       {
         extends: true,
+
         test: {
           environment: "node",
-          exclude: [
-            "**/.next/**",
-            "**/dist/**",
-            "**/node_modules/**",
-            "apps/my-fitness-app/tests/persistence.test.ts",
-            "packages/billing/src/billing.test.ts",
-            "packages/billing/src/schemas/stripe.test.ts",
-            "packages/lib/src/db/rls/**/*.test.ts",
-            "packages/lib/src/repositories/notifications/index.test.ts",
-          ],
+
+          exclude: ["**/.next/**", "**/dist/**", "**/node_modules/**", ...databaseTests],
           fileParallelism: true,
           hookTimeout: 30_000,
+
           include: [
             "packages/**/*.test.{ts,tsx}",
             "apps/**/*.test.{ts,tsx}",
             "tools/**/*.test.{ts,tsx}",
           ],
-          maxWorkers: "100%",
+          isolate: true,
+          maxWorkers: unitWorkers,
           name: "unit",
-          pool: "forks",
-          setupFiles: [path.join(dirname, "tools/test/support/vitest-setup.ts")],
+
+          pool: "threads",
+
+          setupFiles: [testSetup],
+
           testTimeout: 30_000,
         },
       },
+
+      // Serial database integration tests.
       {
         extends: true,
+
         test: {
           environment: "node",
           fileParallelism: false,
           hookTimeout: 30_000,
-          include: [
-            "apps/my-fitness-app/tests/persistence.test.ts",
-            "packages/billing/src/billing.test.ts",
-            "packages/billing/src/schemas/stripe.test.ts",
-            "packages/lib/src/db/rls/**/*.test.ts",
-            "packages/lib/src/repositories/notifications/index.test.ts",
-          ],
+
+          include: databaseTests,
           isolate: false,
           maxWorkers: 1,
           name: "pglite",
+
           pool: "forks",
+          // Its own group: maxWorkers differs from "unit", so it runs after the default group (0).
           sequence: { groupOrder: 1 },
-          setupFiles: [
-            path.join(dirname, "tools/test/support/vitest-setup.ts"),
-            path.join(dirname, "tools/test/support/pglite-setup.ts"),
-          ],
+
+          setupFiles: [testSetup],
+
           testTimeout: 30_000,
         },
       },
+
+      // Real Chromium browser tests for Storybook.
       {
         extends: true,
+
         plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
           storybookTest({
             configDir: path.join(dirname, "apps/storybook-app/.storybook"),
           }),
         ],
+
         test: {
           browser: {
             enabled: true,
             headless: true,
+
             instances: [
               {
                 browser: "chromium",
               },
             ],
+
             provider: playwright({}),
           },
           name: "storybook",

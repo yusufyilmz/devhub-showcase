@@ -1,12 +1,4 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "compilerOptions": {
-    "lib": ["es2025"],
-    "module": "preserve",
-    "moduleResolution": "bundler",
-    "noEmit": false,
-    "sourceMap": true,
-    "types": ["node"]
-  },
   "extends": "./base.json"
 }

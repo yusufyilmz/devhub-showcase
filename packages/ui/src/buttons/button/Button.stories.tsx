@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Loader2, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { Button } from "./Button";
-import { StudioButton } from "./StudioButton";
 
 const meta: Meta<typeof Button> = {
   args: {
@@ -96,23 +95,6 @@ export const Link: Story = {
 };
 
 /**
- * Add the `disabled` prop to a button to prevent interactions and add a
- * loading indicator, such as a spinner, to signify an in-progress action.
- */
-export const Loading: Story = {
-  args: {
-    ...Outline.args,
-    "aria-busy": true,
-    disabled: true,
-  },
-  render: (args) => (
-    <Button {...args} startIcon={<Loader2 className="motion-safe:animate-spin" />}>
-      Loading…
-    </Button>
-  ),
-};
-
-/**
  * Add an icon element to a button to enhance visual communication and
  * providing additional context for the action.
  */
@@ -121,7 +103,8 @@ export const WithIcon: Story = {
     ...Secondary.args,
   },
   render: (args) => (
-    <Button {...args} startIcon={<Mail />}>
+    <Button {...args}>
+      <Mail data-icon="inline-start" />
       Login with Email Button
     </Button>
   ),
@@ -166,18 +149,4 @@ export const Disabled: Story = {
   args: {
     disabled: true,
   },
-};
-
-export const Studio: Story = {
-  render: () => (
-    <div className="flex flex-wrap gap-sm">
-      <StudioButton type="button">Save changes</StudioButton>
-      <StudioButton href="#destination" tone="secondary">
-        Back to dashboard
-      </StudioButton>
-      <StudioButton disabled type="button">
-        Unavailable
-      </StudioButton>
-    </div>
-  ),
 };

@@ -13,6 +13,7 @@ import {
   selectPortfolioContent,
 } from "@shared/config";
 import { profileSchema } from "@shared/lib/profiles";
+import type { CvLibrary, PortfolioActions, SectionLibrary } from "@shared/ui/providers";
 import { ConfiguredSection, EducationEditor, SectionSettingsEditor } from "@shared/ui/sections";
 
 import { RegisteredSections } from "@/views/published/RegisteredSections";
@@ -25,6 +26,32 @@ function DraftSettings({ draft }: { draft: PortfolioProfile }) {
   const [value, setValue] = useState(draft);
   return <SectionSettingsEditor initialSection="projects" onChange={setValue} profile={value} />;
 }
+
+const sectionLibrary: SectionLibrary = {
+  load: async () => ({ ok: true, revision: 0, templates: [] }),
+  save: async ({ revision, templates }) => ({ ok: true, revision: revision + 1, templates }),
+};
+
+const cvLibrary: CvLibrary = {
+  load: async () => ({ ok: true, revision: 0, variants: [] }),
+  save: async ({ revision, variants }) => ({ ok: true, revision: revision + 1, variants }),
+};
+
+const portfolioActions: PortfolioActions = {
+  history: {
+    list: async () => ({
+      currentRevision: 0,
+      ok: true,
+      retention: { count: 20, days: 90 },
+      revisions: [],
+    }),
+    read: async () => ({ error: "Revision missing or expired.", ok: false }),
+  },
+  publication: {
+    change: async () => ({ isPublic: false, ok: true, revision: 1 }),
+    load: async () => ({ currentRevision: 0, ok: true, published: null, publishedCv: null }),
+  },
+};
 
 describe("SectionSettings", () => {
   beforeEach(() => {
@@ -264,7 +291,14 @@ describe("SectionSettings", () => {
       return { json: async () => saved, ok: true };
     });
     vi.stubGlobal("fetch", fetcher);
-    const editor = render(<ProfileEditor initial={initial} />);
+    const editor = render(
+      <ProfileEditor
+        cvLibrary={cvLibrary}
+        initial={initial}
+        portfolioActions={portfolioActions}
+        sectionLibrary={sectionLibrary}
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Section display" }));
     const picker = within(await screen.findByRole("group", { name: "Preview sections" }));
     fireEvent.click(picker.getByRole("button", { name: "Projects" }));
@@ -286,7 +320,14 @@ describe("SectionSettings", () => {
     });
     expect(saved.profile.sectionSettings?.about?.visible).toBe(false);
     editor.unmount();
-    render(<ProfileEditor initial={saved} />);
+    render(
+      <ProfileEditor
+        cvLibrary={cvLibrary}
+        initial={saved}
+        portfolioActions={portfolioActions}
+        sectionLibrary={sectionLibrary}
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Section display" }));
     fireEvent.click(
       within(await screen.findByRole("group", { name: "Preview sections" })).getByRole("button", {

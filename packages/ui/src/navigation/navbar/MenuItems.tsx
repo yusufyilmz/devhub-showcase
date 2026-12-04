@@ -1,6 +1,6 @@
 import { getPortfolioCopy } from "@shared/config";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { SheetClose } from "../../overlays/sheet";
 import type { MenuItemsOptions } from "./types";
 
@@ -24,9 +24,9 @@ export function MenuItems({
         .filter(([id]) => !hiddenLinks.includes(id ?? ""))
         .map(([id, title]) => {
           const link = (
-            <Button href={id} key={id} variant="text">
+            <StudioButton href={id} key={id} variant="text">
               {title}
-            </Button>
+            </StudioButton>
           );
           return closeOnSelect ? (
             <SheetClose asChild key={id}>

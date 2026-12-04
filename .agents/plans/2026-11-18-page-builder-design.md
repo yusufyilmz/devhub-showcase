@@ -12,22 +12,22 @@ The first deliverable is a better portfolio homepage builder. Additional About, 
 
 Reviewed the live reference pages in the browser and read representative source files, rather than relying on repository descriptions. Repository main snapshots inspected:
 
-| Repository      | Commit                                     | Relevant findings                                                                                                                                                  |
-| --------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| DevHub          | `3a5b2c17d922ac518dfed543376b88922096316a` | Latest GitHub main at review time. Local source inspection used `fb65f90b`, the Studio refactor included by the merged branch. Recheck main before implementation. |
-| PageForge AI    | `82ee192f7b9125bf42b899fb3e356c2be4983eb2` | Typed configuration, template factories, a fluent builder, section registry, and preview routes.                                                                   |
-| M Squared Home  | `8271de3e2a1f7a19bd7751802f0b22ee5279903f` | Full-height media introduction, a lead product followed by a smaller grid, categories, brand story, studio media, and closing CTA.                                 |
-| Yunus portfolio | `2671de84a961eb77f4389bc78e3bb8132d0e4dd6` | Full-height media introduction, work showcase, dedicated work/contact routes, and a short conversion path.                                                         |
+| Repository | Commit | Relevant findings |
+| --- | --- | --- |
+| DevHub | `3a5b2c17d922ac518dfed543376b88922096316a` | Latest GitHub main at review time. Local source inspection used `fb65f90b`, the Studio refactor included by the merged branch. Recheck main before implementation. |
+| PageForge AI | `82ee192f7b9125bf42b899fb3e356c2be4983eb2` | Typed configuration, template factories, a fluent builder, section registry, and preview routes. |
+| M Squared Home | `8271de3e2a1f7a19bd7751802f0b22ee5279903f` | Full-height media introduction, a lead product followed by a smaller grid, categories, brand story, studio media, and closing CTA. |
+| Yunus portfolio | `2671de84a961eb77f4389bc78e3bb8132d0e4dd6` | Full-height media introduction, work showcase, dedicated work/contact routes, and a short conversion path. |
 
 ### Once UI is the primary visual reference
 
-| Reference                                                   | Observed compositions                                                                                                                | Adaptation in DevHub                                                              |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| [About](https://docs.once-ui.com/blocks/about#About4)       | Simple rounded/sharp pages, media-led introduction, manifesto/founder story, contributor grid, and sticky supporting CTA.            | Distinct profile, visual story, manifesto, and story-with-aside presets.          |
-| [Blog](https://docs.once-ui.com/blocks/blog#Blog1)          | Post grid, magazine feature, topic sidebar with article rows, and featured article with supporting panels.                           | Editorial index, magazine, journal with sidebar, and article-detail compositions. |
-| [Careers](https://docs.once-ui.com/blocks/careers)          | Role lists, editorial hiring information, job detail layouts, and sticky team/interview information.                                 | Reusable split layouts for portfolios and real careers content.                   |
-| [Contact](https://docs.once-ui.com/blocks/contact#Contact1) | Minimal contact, details/form combinations, support routing, and people-led sales contact.                                           | Contact information, inquiry, and booking variants with honest action labels.     |
-| [Pricing](https://docs.once-ui.com/blocks/pricing#Pricing1) | Plans with FAQ/testimonial, comparison with callouts, service bundles, and a wide matrix with sticky headings/mobile plan selection. | Services pricing, bundle selection, and comparable plan tables.                   |
+| Reference | Observed compositions | Adaptation in DevHub |
+| --- | --- | --- |
+| [About](https://docs.once-ui.com/blocks/about#About4) | Simple rounded/sharp pages, media-led introduction, manifesto/founder story, contributor grid, and sticky supporting CTA. | Distinct profile, visual story, manifesto, and story-with-aside presets. |
+| [Blog](https://docs.once-ui.com/blocks/blog#Blog1) | Post grid, magazine feature, topic sidebar with article rows, and featured article with supporting panels. | Editorial index, magazine, journal with sidebar, and article-detail compositions. |
+| [Careers](https://docs.once-ui.com/blocks/careers) | Role lists, editorial hiring information, job detail layouts, and sticky team/interview information. | Reusable split layouts for portfolios and real careers content. |
+| [Contact](https://docs.once-ui.com/blocks/contact#Contact1) | Minimal contact, details/form combinations, support routing, and people-led sales contact. | Contact information, inquiry, and booking variants with honest action labels. |
+| [Pricing](https://docs.once-ui.com/blocks/pricing#Pricing1) | Plans with FAQ/testimonial, comparison with callouts, service bundles, and a wide matrix with sticky headings/mobile plan selection. | Services pricing, bundle selection, and comparable plan tables. |
 
 The live catalog currently has About1–7, Blog1–4 plus Post1, Careers1–4 plus Role1–3, Contact1–4, and Pricing1–4. Do not invent Careers5–7 or treat every catalog entry as the same kind of page. Use the actual referenced composition. Reference counts can change.
 
@@ -69,17 +69,17 @@ The first milestone must stand alone. A full CMS, stock/order management, paymen
 
 **Use the tokens already in the repository. Do not create a parallel scale or retune the global scale as part of this project.** Align every reusable section, editor, and variant to those tokens. Prefer token-backed Tailwind utilities; keep custom CSS only for a demonstrated layout, motion, or third-party constraint.
 
-| Responsibility                       | Standard mapping to existing tokens                                                                                |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Page horizontal gutter               | `--spacing-md` in narrow containers; `--spacing-xl` in wide containers                                             |
-| Section-to-section rhythm            | One `--spacing-3xl` gap in wide layouts; `--spacing-2xl` in narrow layouts                                         |
-| Heading group                        | Eyebrow/title gap `--spacing-s`; title/description gap `--spacing-sm`                                              |
-| Heading-to-content                   | `--spacing-lg` narrow; `--spacing-xl` wide                                                                         |
-| Collection gaps                      | `--spacing-md` narrow; `--spacing-lg` wide                                                                         |
-| Card padding                         | `--spacing-md` narrow; `--spacing-lg` wide                                                                         |
-| Body paragraphs and stacked metadata | `--spacing-sm` between paragraphs; `--spacing-s` within metadata                                                   |
-| Distinct background bands            | Own internal block padding of `--spacing-2xl` narrow / `--spacing-3xl` wide; adjacent bands have zero external gap |
-| Bordered section panels              | Existing radius tokens, one `border` with `border-border`; avoid automatically framing every section               |
+| Responsibility | Standard mapping to existing tokens |
+| --- | --- |
+| Page horizontal gutter | `--spacing-md` in narrow containers; `--spacing-xl` in wide containers |
+| Section-to-section rhythm | One `--spacing-3xl` gap in wide layouts; `--spacing-2xl` in narrow layouts |
+| Heading group | Eyebrow/title gap `--spacing-s`; title/description gap `--spacing-sm` |
+| Heading-to-content | `--spacing-lg` narrow; `--spacing-xl` wide |
+| Collection gaps | `--spacing-md` narrow; `--spacing-lg` wide |
+| Card padding | `--spacing-md` narrow; `--spacing-lg` wide |
+| Body paragraphs and stacked metadata | `--spacing-sm` between paragraphs; `--spacing-s` within metadata |
+| Distinct background bands | Own internal block padding of `--spacing-2xl` narrow / `--spacing-3xl` wide; adjacent bands have zero external gap |
+| Bordered section panels | Existing radius tokens, one `border` with `border-border`; avoid automatically framing every section |
 
 Use classes such as `gap-md`, `p-lg`, and `px-md` where emitted. For missing utility combinations use a static Tailwind token reference such as `py-(--spacing-2xl)`; never construct class names at runtime. No new numeric spacing values in individual section implementations.
 
@@ -93,14 +93,14 @@ Audit all section folders and all registered variants, including editors and nes
 
 Page purpose, layout, section variant, and theme are separate choices. A consultant can use a gallery; a writer can use a split introduction. Changing layout does not replace facts or change CV settings.
 
-| Layout ID      | Visible structure                                                                    | Scroll and narrow behavior                                                                                                                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `flow`         | Normal document, contained sections, optional full-bleed bands.                      | Document scroll; one column in narrow containers.                                                                                                                                                                 |
-| `split-sticky` | Introduction or supporting aside remains sticky beside the main story.               | Native document scroll. Sticky block becomes static if too tall or container is narrow.                                                                                                                           |
-| `split-scroll` | Viewport-height introduction beside an independently scrollable content pane.        | Explicit opt-in on wide desktop containers only. Accessible labelled scroll region, keyboard access, hash links, and focused element visibility. Falls back to document scroll when narrow, zoomed, or too short. |
-| `cover`        | Edge-to-edge media hero and one dominant CTA, optionally followed by story sections. | Use `min-height`, not a clipping fixed height. Can be a one-section landing page. Poster/plain fallback and visible video controls.                                                                               |
-| `editorial`    | Featured story, narrower reading column, supporting topic/author/contents rail.      | Aside stacks in reading order when narrow. Article text uses a readable maximum line length.                                                                                                                      |
-| `gallery`      | Featured visual project/product plus a responsive supporting collection.             | Images retain aspect ratio; optional masonry stays a section variant. No mandatory carousel.                                                                                                                      |
+| Layout ID | Visible structure | Scroll and narrow behavior |
+| --- | --- | --- |
+| `flow` | Normal document, contained sections, optional full-bleed bands. | Document scroll; one column in narrow containers. |
+| `split-sticky` | Introduction or supporting aside remains sticky beside the main story. | Native document scroll. Sticky block becomes static if too tall or container is narrow. |
+| `split-scroll` | Viewport-height introduction beside an independently scrollable content pane. | Explicit opt-in on wide desktop containers only. Accessible labelled scroll region, keyboard access, hash links, and focused element visibility. Falls back to document scroll when narrow, zoomed, or too short. |
+| `cover` | Edge-to-edge media hero and one dominant CTA, optionally followed by story sections. | Use `min-height`, not a clipping fixed height. Can be a one-section landing page. Poster/plain fallback and visible video controls. |
+| `editorial` | Featured story, narrower reading column, supporting topic/author/contents rail. | Aside stacks in reading order when narrow. Article text uses a readable maximum line length. |
+| `gallery` | Featured visual project/product plus a responsive supporting collection. | Images retain aspect ratio; optional masonry stays a section variant. No mandatory carousel. |
 
 The renderer receives resolved header/hero/main/aside/footer regions. Layout metadata declares supported regions and allowed sticky placement. Switching layouts retains content assigned to a region unavailable in the new layout by moving it to main in stable order; show that move in the draft change summary. Do not silently drop a region.
 

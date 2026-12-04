@@ -4,9 +4,9 @@ import "@shared/ui/examples.css";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { type PortfolioType, portfolioTypes } from "@shared/config";
-import { Button as LibraryButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { GalleryLightbox } from "@shared/ui/dialog";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { examplePath, type PortfolioExample } from "@/services/examples/data";
 
@@ -93,16 +93,16 @@ export function ExampleCarouselClient({
       </div>
       <div className="example-toolbar">
         <fieldset aria-label="Filter portfolio examples" className="example-filters">
-          <LibraryButton
+          <StudioButton
             aria-pressed={filter === "all"}
             onClick={() => choose("all")}
             type="button"
             variant="unstyled"
           >
             All layouts
-          </LibraryButton>
+          </StudioButton>
           {portfolioTypes.map((type) => (
-            <LibraryButton
+            <StudioButton
               aria-pressed={filter === type.id}
               key={type.id}
               onClick={() => choose(type.id)}
@@ -110,12 +110,12 @@ export function ExampleCarouselClient({
               variant="unstyled"
             >
               {type.name}
-            </LibraryButton>
+            </StudioButton>
           ))}
         </fieldset>
         <div className="example-controls">
           {count > 1 && (
-            <LibraryButton
+            <StudioButton
               aria-controls={id}
               aria-label={autoplayPaused ? "Play portfolio examples" : "Pause portfolio examples"}
               onClick={() => setAutoplayPaused((paused) => !paused)}
@@ -123,12 +123,12 @@ export function ExampleCarouselClient({
               variant="unstyled"
             >
               <span aria-hidden="true">{autoplayPaused ? "▶" : "Ⅱ"}</span>
-            </LibraryButton>
+            </StudioButton>
           )}
         </div>
       </div>
       <div className="example-stage">
-        <LibraryButton
+        <StudioButton
           aria-controls={id}
           aria-label="Previous portfolio examples"
           className="example-nav example-nav-previous"
@@ -138,8 +138,8 @@ export function ExampleCarouselClient({
           variant="unstyled"
         >
           <span aria-hidden="true">←</span>
-        </LibraryButton>
-        <LibraryButton
+        </StudioButton>
+        <StudioButton
           aria-controls={id}
           aria-label="Next portfolio examples"
           className="example-nav example-nav-next"
@@ -149,7 +149,7 @@ export function ExampleCarouselClient({
           variant="unstyled"
         >
           <span aria-hidden="true">→</span>
-        </LibraryButton>
+        </StudioButton>
         <ul
           aria-label="Portfolio examples carousel"
           className="example-track"

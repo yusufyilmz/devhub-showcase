@@ -1076,6 +1076,9 @@
   align-self: start;
   padding: 32px;
 }
+.home-plan h3 {
+  font-size: 1.6rem;
+}
 .home-feature-card .reveal-heading h3 {
   font-size: clamp(26px, 3vw, 36px);
 }
@@ -1133,6 +1136,15 @@
   color: var(--primary);
   letter-spacing: -0.07em;
 }
+.home-library-count > span {
+  font-size: 9px;
+  color: var(--muted-foreground);
+  letter-spacing: 0.12em;
+}
+.home-plan-price span {
+  font-size: 1rem;
+  font-weight: 400;
+}
 .home-library-count strong span {
   font-size: 14px;
   color: var(--foreground);
@@ -1143,11 +1155,6 @@
   margin-block: 16px 24px;
   font-size: 18px;
   line-height: 1.6;
-}
-.home-library-count > span {
-  font-size: 9px;
-  color: var(--muted-foreground);
-  letter-spacing: 0.12em;
 }
 .home-library-demo.ui-card {
   display: grid;
@@ -1317,9 +1324,6 @@
 .home-plan-pro {
   border-color: var(--primary);
 }
-.home-plan h3 {
-  font-size: 1.6rem;
-}
 .home-plan ul {
   flex: 1;
   padding-left: 1.3rem;
@@ -1328,10 +1332,6 @@
 .home-plan-price {
   font-size: 2rem;
   font-weight: 700;
-}
-.home-plan-price span {
-  font-size: 1rem;
-  font-weight: 400;
 }
 .home-plan-note {
   max-width: 80ch;

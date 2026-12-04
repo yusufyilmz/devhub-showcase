@@ -8,7 +8,7 @@ import {
   placementWidths,
 } from "@shared/config";
 
-export const pageForgeLayouts = ["flow", "split-scroll"] as const;
+export const pageForgeLayouts = ["flow", "split-scroll", "cover", "gallery"] as const;
 export const pageForgeSectionRegistry = {
   cta: ["button", "link"],
   hero: ["stacked", "centered"],
@@ -76,11 +76,29 @@ const pageV1 = z.strictObject({
   title,
 });
 
+const menuItem = z.strictObject({
+  dietary: z.string().max(120).optional(),
+  name: z.string().trim().min(1).max(120),
+  price: z.number().min(0).max(100_000).optional(),
+});
+const menu = z.strictObject({
+  categories: z
+    .array(
+      z.strictObject({
+        items: z.array(menuItem).max(30),
+        name: z.string().trim().min(1).max(120),
+      }),
+    )
+    .max(12),
+  currency: z.enum(["EUR", "GBP", "USD", "TRY"]),
+});
+
 const sectionV1 = z.discriminatedUnion("kind", [
   z.strictObject({
     body: z.string().max(12_000),
     heading: title.optional(),
     kind: z.literal("text"),
+    menu: menu.optional(),
     schemaVersion: z.literal(1),
   }),
   z.strictObject({
@@ -141,7 +159,18 @@ export const pageForgeSectionSchema = z.union([
       schemaVersion: z.literal(0),
       text: z.string().max(12_000),
     })
-    .transform(({ text, ...value }) => ({ ...value, body: text, schemaVersion: 1 as const })),
+    .transform(
+      ({
+        text,
+        ...value
+      }): {
+        kind: "text";
+        schemaVersion: 1;
+        heading?: string;
+        body: string;
+        menu?: z.output<typeof menu>;
+      } => ({ ...value, body: text, schemaVersion: 1 }),
+    ),
 ]);
 
 const sectionRecord = z.strictObject({ document: pageForgeSectionSchema, id: pageForgeIdSchema });

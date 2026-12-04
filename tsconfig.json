@@ -1,6 +1,8 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "allowImportingTsExtensions": true,
+    "allowJs": true,
     "paths": {
       "@/app/*": ["./apps/my-dev-studio/app/*"],
       "@/env": ["./apps/my-dev-studio/env.ts"],
@@ -17,12 +19,13 @@
       "@shared/lib/*": ["./packages/lib/src/*"],
       "@shared/notifications": ["./packages/notifications/src/index.ts"],
       "@shared/notifications/*": ["./packages/notifications/src/*"],
+      "@shared/test/*": ["./tools/test/*.ts"],
       "@shared/ui": ["./packages/ui/src/components/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },
-  "exclude": ["apps/my-fitness-app"],
-  "extends": "./tools/typescript-config/base.json",
+  "exclude": ["node_modules", "**/dist/**", "apps/my-fitness-app"],
+  "extends": "./tools/typescript-config/react-library.json",
   "include": [
     "packages/**/*.test.ts",
     "packages/**/*.test.tsx",
@@ -33,8 +36,6 @@
     "vitest.config.mts",
     "apps/my-dev-studio/e2e/**/*.ts",
     "apps/my-dev-studio/playwright.config.ts",
-    "apps/my-fitness-app/e2e/**/*.ts",
-    "apps/my-fitness-app/playwright.config.ts",
     "apps/my-dev-studio/next.config.test.mjs"
   ]
 }

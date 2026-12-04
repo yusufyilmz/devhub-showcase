@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { Spinner } from "../../feedback/spinner";
 import { NativeSelect } from "../../forms/native-select";
 import { iFramePreviewStyles } from "./styles";
@@ -35,9 +35,15 @@ function PreviewFrame({ url, scale }: Required<IFramePreviewProps>) {
             </option>
           ))}
         </NativeSelect>
-        <Button href={url} rel="noopener noreferrer" size="sm" target="_blank" variant="outline">
+        <StudioButton
+          href={url}
+          rel="noopener noreferrer"
+          size="sm"
+          target="_blank"
+          variant="outline"
+        >
           Open website preview
-        </Button>
+        </StudioButton>
       </div>
       <div aria-busy={status === "loading"} className={iFramePreviewStyles.viewport}>
         {status === "error" ? (

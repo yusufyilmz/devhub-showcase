@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
-import { StudioButton } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { useAccountStatus, useBillingRequest } from "../provider/billing-context";
 import { AccountOverview, type AccountStatus } from "./account-overview";
@@ -22,13 +22,7 @@ export function ChatSettings() {
         Assign Pro to your portfolio to use the private editing assistant. Visitor chat is a
         separate opt-in and uses only published portfolio information.
       </p>
-      <StudioButton
-        disabled={loading}
-        onClick={refresh}
-        tone="secondary"
-        type="button"
-        variant="outline"
-      >
+      <StudioButton disabled={loading} onClick={refresh} type="button" variant="subtle">
         Refresh status
       </StudioButton>
       {loading && <p role="status">Loading plan and usage…</p>}
@@ -72,9 +66,8 @@ function AssignmentControls({ data, refresh }: { data: AccountStatus; refresh: (
       <StudioButton
         disabled={busy || (!assigned && billing.plan !== "pro")}
         onClick={() => configure(assigned ? null : profile.id, false)}
-        tone="secondary"
         type="button"
-        variant="outline"
+        variant="subtle"
       >
         {assigned ? "Remove Pro assignment" : "Use Pro for my portfolio"}
       </StudioButton>
@@ -83,9 +76,8 @@ function AssignmentControls({ data, refresh }: { data: AccountStatus; refresh: (
         <StudioButton
           disabled={busy || (!enabled && billing.plan !== "pro")}
           onClick={() => configure(billing.plan === "pro" ? profile.id : null, !enabled)}
-          tone="secondary"
           type="button"
-          variant="outline"
+          variant="subtle"
         >
           {enabled ? "Disable portfolio AI chat" : "Enable portfolio AI chat"}
         </StudioButton>

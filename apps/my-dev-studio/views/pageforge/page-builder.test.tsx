@@ -14,6 +14,7 @@ describe("PageForge page builder", () => {
   });
 
   it("moves a section with focus recovery and keeps duplicated section content independent", async () => {
+    const saveAction = vi.fn().mockResolvedValue({ revision: 2 });
     render(
       <PageBuilder
         initial={{
@@ -22,8 +23,10 @@ describe("PageForge page builder", () => {
           sections: [],
           slug: "home",
         }}
+        loadAction={vi.fn()}
         pageId={pageId}
         pages={[{ id: pageId, title: "Home" }]}
+        saveAction={saveAction}
         settings={{
           homePageId: pageId,
           navigation: [pageId],
@@ -61,13 +64,11 @@ describe("PageForge page builder", () => {
         .map(({ textContent }) => textContent),
     ).toEqual(["Home", "Text", "Introduction", "Copy"]);
     expect(screen.getByRole("button", { name: "Phone" }).getAttribute("aria-pressed")).toBe("true");
-    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ revision: 2 }));
-    vi.stubGlobal("fetch", fetchMock);
     const inspector = screen.getByRole<HTMLInputElement>("textbox", { name: "Heading" });
     fireEvent.change(inspector, { target: { value: "Still in inspector" } });
     fireEvent.click(screen.getByRole("button", { name: "Save applied changes" }));
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Revision 2"));
     expect(inspector.value).toBe("Still in inspector");
-    expect(String(fetchMock.mock.calls[0]?.[1]?.body)).not.toContain("Still in inspector");
+    expect(String(saveAction.mock.calls[0]?.[0])).not.toContain("Still in inspector");
   });
 });

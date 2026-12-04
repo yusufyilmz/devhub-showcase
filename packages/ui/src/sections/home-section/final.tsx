@@ -1,4 +1,4 @@
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { CTABlock } from "../cta-section/CTABlock";
 import type { HomeCTASectionOptions } from "./types";
 
@@ -6,9 +6,13 @@ export function HomeCTASection({ action }: HomeCTASectionOptions) {
   return (
     <CTABlock
       actions={
-        <Button className="home-button home-button-primary" href={action.href}>
+        <StudioButton
+          className="home-button home-button-primary"
+          href={action.href}
+          variant="default"
+        >
           {action.label} <span aria-hidden="true">↗</span>
-        </Button>
+        </StudioButton>
       }
       description="Start with your story. Make the rest yours."
       eyebrow="YOUR WORK IS ALREADY THERE."

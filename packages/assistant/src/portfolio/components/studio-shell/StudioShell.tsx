@@ -3,9 +3,9 @@ import "@shared/ui/components.css";
 import type { ReactNode } from "react";
 
 import { Brand } from "@shared/ui/brand";
-import { Button } from "@shared/ui/button";
 import { Header, SkipLink } from "@shared/ui/header";
 import { HomeFooter } from "@shared/ui/home-section";
+import { StudioButton } from "@shared/ui/studio-button";
 
 export function StudioShell({
   children,
@@ -34,15 +34,15 @@ export function StudioShell({
               aria-label="Studio navigation"
               className="flex items-center gap-1 max-[767px]:col-span-full max-[767px]:row-start-2 [&_a]:h-auto [&_a]:min-h-[2.125rem] [&_a]:px-2.5 [&_a]:text-muted-foreground [&_a:hover]:bg-secondary [&_a:hover]:text-foreground"
             >
-              <Button href="/studio" variant="ghost">
+              <StudioButton href="/studio" variant="ghost">
                 Workspace
-              </Button>
-              <Button href="/#examples" variant="ghost">
+              </StudioButton>
+              <StudioButton href="/#examples" variant="ghost">
                 Examples
-              </Button>
-              <Button href="/#questions" variant="ghost">
+              </StudioButton>
+              <StudioButton href="/#questions" variant="ghost">
                 Help
-              </Button>
+              </StudioButton>
             </nav>
             {tools ? (
               <div className="ml-auto flex items-center gap-3 [&_.theme-toggle]:ml-1 [&>a]:grid [&>a]:size-10 [&>a]:shrink-0 [&>a]:place-items-center">

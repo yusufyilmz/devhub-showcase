@@ -6,13 +6,13 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 
 ## Accounts and editing
 
-| Guide                                             | Read it for                                           |
-| ------------------------------------------------- | ----------------------------------------------------- |
-| [Personal workspaces](multiuser-cvs.md)           | Profile setup, publication, and private downloads     |
-| [Google login](google-login.md)                   | Supabase Google sign-in and workspace access          |
-| [Google profile import](google-profile-import.md) | Optional import of a Google profile                   |
-| [Editor workflow](editor-workflow.md)             | Guided setup, tab-local recovery, and AI field review |
-| [Managed portfolios](managed-portfolios.md)       | Administrator portfolios and ownership transfer       |
+| Guide | Read it for |
+| --- | --- |
+| [Personal workspaces](multiuser-cvs.md) | Profile setup, publication, and private downloads |
+| [Google login](google-login.md) | Supabase Google sign-in and workspace access |
+| [Google profile import](google-profile-import.md) | Optional import of a Google profile |
+| [Editor workflow](editor-workflow.md) | Guided setup, tab-local recovery, and AI field review |
+| [Managed portfolios](managed-portfolios.md) | Administrator portfolios and ownership transfer |
 
 ## Sections and CV
 
@@ -25,16 +25,16 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 
 ## Premium, billing, and assistants
 
-| Guide                                                 | Read it for                                     |
-| ----------------------------------------------------- | ----------------------------------------------- |
-| [AI foundation](portfolio-ai-foundation.md)           | Public and owner knowledge, and chat boundaries |
-| [Premium access](premium-access.md)                   | Entitlements and usage reservations             |
-| [Premium status](premium-status.md)                   | Account status shown to the owner               |
-| [Plans and demo](pricing-and-demo.md)                 | Plan presentation and demo checks               |
-| [Stripe billing](stripe-billing.md)                   | Test checkout, portal, and webhooks             |
-| [Premium portfolio chat](premium-portfolio-chat.md)   | Owner-enabled public chat widget                |
-| [Private AI editor](private-ai-editor.md)             | Owner edit proposals and review                 |
-| [Studio Agent](studio-agent.md)                       | The signed-in studio agent                      |
-| [Assistant configuration](assistant-configuration.md) | Model settings and streaming                    |
-| [Assistant guidance](assistant-guidance.md)           | Focused assistant tools                         |
-| [Assistant rollout](assistant-rollout.md)             | What is available and what is still rolling out |
+| Guide | Read it for |
+| --- | --- |
+| [AI foundation](portfolio-ai-foundation.md) | Public and owner knowledge, and chat boundaries |
+| [Premium access](premium-access.md) | Entitlements and usage reservations |
+| [Premium status](premium-status.md) | Account status shown to the owner |
+| [Plans and demo](pricing-and-demo.md) | Plan presentation and demo checks |
+| [Stripe billing](stripe-billing.md) | Test checkout, portal, and webhooks |
+| [Premium portfolio chat](premium-portfolio-chat.md) | Owner-enabled public chat widget |
+| [Private AI editor](private-ai-editor.md) | Owner edit proposals and review |
+| [Studio Agent](studio-agent.md) | The signed-in studio agent |
+| [Assistant configuration](assistant-configuration.md) | Model settings and streaming |
+| [Assistant guidance](assistant-guidance.md) | Focused assistant tools |
+| [Assistant rollout](assistant-rollout.md) | What is available and what is still rolling out |

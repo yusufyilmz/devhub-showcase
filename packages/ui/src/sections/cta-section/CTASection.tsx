@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getPortfolioCopy, getSocialWork } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { ItemContent } from "../collection-view/CollectionView";
 import { SectionPresentation } from "../section-presentation";
 import type { SectionProps } from "../types";
@@ -33,19 +33,19 @@ export function CTASection(props: SectionProps) {
       actions={
         actions.length > 0 ? (
           actions.map((item, index) => (
-            <Button
+            <StudioButton
               endIcon={<ArrowUpRight />}
               href={item.url}
               key={item.id}
               variant={index === 0 ? "default" : "outline"}
             >
               {item.title}
-            </Button>
+            </StudioButton>
           ))
         ) : actionUrl && safeLink(actionUrl) ? (
-          <Button endIcon={<ArrowUpRight />} href={actionUrl}>
+          <StudioButton endIcon={<ArrowUpRight />} href={actionUrl} variant="default">
             {getPortfolioCopy(language).exploreWork}
-          </Button>
+          </StudioButton>
         ) : undefined
       }
       data-section-type="cta"

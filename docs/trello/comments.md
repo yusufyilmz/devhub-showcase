@@ -46,11 +46,7 @@ import { TrelloArticleComments } from "../integration/TrelloArticleComments";
 ### **Custom Configuration**
 
 ```tsx
-<TrelloArticleComments
-  articleId="custom-article-id"
-  articleUuid="custom-uuid-format"
-  card={card}
-/>;
+<TrelloArticleComments articleId="custom-article-id" articleUuid="custom-uuid-format" card={card} />
 ```
 
 ## 📊 **Features Inherited from Article System**
@@ -90,9 +86,9 @@ const articleData = {
         source: "trello",
         trelloBoardId: card.idBoard,
         trelloCardId: card.id,
-        trelloListId: card.idList,
-      },
-    },
+        trelloListId: card.idList
+      }
+    }
   },
   clientid: 5,
   link: `trello-card-${card.id}`,
@@ -103,8 +99,8 @@ const articleData = {
   uuid_persistent: effectiveArticleUuid,
   visibility: {
     allowComments: true,
-    public: false,
-  },
+    public: false
+  }
 };
 ```
 
@@ -117,7 +113,7 @@ await commentsActions.loadComments(effectiveArticleId);
 // Set up comment source
 commentsActions.setFlagSource({
   content_id: Number(effectiveArticleId.replace("trello-card-", "")),
-  uuid_persistent: effectiveArticleUuid,
+  uuid_persistent: effectiveArticleUuid
 });
 
 // Enable commenting
@@ -169,7 +165,7 @@ commentsActions.setTempAllowComment(true);
       {summaryComments.summary.cnt_flag} flags
     </Typography>
   )}
-</Flex>;
+</Flex>
 ```
 
 ### **Error Handling**

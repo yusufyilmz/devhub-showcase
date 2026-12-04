@@ -8,7 +8,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { authorableSections, getPortfolioCopy } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
 import { LocationMap } from "../../display";
 import { ContactForm } from "../../forms";
@@ -115,9 +115,14 @@ export function SpecialView({ section, type, language, preview }: SpecialViewOpt
       return <DashboardContent section={section} />;
     case "newsletter":
       return options.actionUrl && safeLink(options.actionUrl) ? (
-        <Button className="w-fit" endIcon={<ArrowUpRight />} href={options.actionUrl}>
+        <StudioButton
+          className="w-fit"
+          endIcon={<ArrowUpRight />}
+          href={options.actionUrl}
+          variant="default"
+        >
           {text.subscribe}
-        </Button>
+        </StudioButton>
       ) : null;
     case "heading":
       return null;

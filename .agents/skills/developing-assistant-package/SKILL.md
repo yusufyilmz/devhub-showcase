@@ -1,9 +1,6 @@
 ---
 name: developing-assistant-package
-description: Change portfolio chat, owner edit proposals, and CV import models
-  in @shared/assistant. Use when editing an assistant model, prompt, formatter,
-  classifier, processor, summarizer, or fixed assistant message in
-  packages/assistant.
+description: Change portfolio chat, owner edit proposals, and CV import models in @shared/assistant. Use when editing an assistant model, prompt, formatter, classifier, processor, summarizer, or fixed assistant message in packages/assistant.
 ---
 
 # Developing the assistant package
@@ -14,12 +11,12 @@ Read [the file map](references/map.md) and [packages/assistant/CATALOG.md](../..
 
 ## Models
 
-| Symbol                                       | Job                                           | Must not                                          |
-| -------------------------------------------- | --------------------------------------------- | ------------------------------------------------- |
-| `PortfolioChatModel`                         | Answer a visitor from published knowledge     | Read owner-only notes or another profile          |
-| `PortfolioEditModel`                         | Propose an owner draft                        | Persist the proposal or skip `ai-edit` validation |
-| `CvImportModel`                              | Extract fields from an uploaded CV for review | Write the profile or store the file in a log      |
-| `createCVModel`, `formatAllCV`, `formatters` | Prepare CV text for a model                   | Decide download permission                        |
+| Symbol | Job | Must not |
+| --- | --- | --- |
+| `PortfolioChatModel` | Answer a visitor from published knowledge | Read owner-only notes or another profile |
+| `PortfolioEditModel` | Propose an owner draft | Persist the proposal or skip `ai-edit` validation |
+| `CvImportModel` | Extract fields from an uploaded CV for review | Write the profile or store the file in a log |
+| `createCVModel`, `formatAllCV`, `formatters` | Prepare CV text for a model | Decide download permission |
 
 `MessageProcessor` classifies a chat reply. Fixed strings live in `src/chat/services/messages.ts`: greeting, failure, goodbye, out of topic, referral, and the related helpers. Change a fixed string there instead of duplicating it in the app.
 
@@ -29,15 +26,15 @@ Public chat context comes from `@shared/lib/profiles`. The public projection and
 
 Keep these in the app even if the model file is the file you are editing:
 
-| Concern                                | Owner                                                                                          |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Confirmed owner for edit and CV import | `features/admin` and `@shared/auth`                                                            |
-| Visitor chat access                    | `@shared/assistant/chat` and `@shared/assistant/premium-chat`; app adapters bind configuration |
-| Attempt limits                         | `@shared/lib/cache` `allowPortfolioChat`, `allowStudioAssistant`, `allowCvImport`              |
-| Proposal schema                        | `@shared/lib/profiles`                                                                         |
-| CV file size and type                  | `@shared/lib/cv-file`                                                                          |
-| Reviewed CV fields                     | `@shared/lib/cv-import`                                                                        |
-| Saving                                 | `ProfileService` in the app's save route                                                       |
+| Concern | Owner |
+| --- | --- |
+| Confirmed owner for edit and CV import | `features/admin` and `@shared/auth` |
+| Visitor chat access | `@shared/assistant/chat` and `@shared/assistant/premium-chat`; app adapters bind configuration |
+| Attempt limits | `@shared/lib/cache` `allowPortfolioChat`, `allowStudioAssistant`, `allowCvImport` |
+| Proposal schema | `@shared/lib/profiles` |
+| CV file size and type | `@shared/lib/cv-file` |
+| Reviewed CV fields | `@shared/lib/cv-import` |
+| Saving | `ProfileService` in the app's save route |
 
 A missing provider key, a limit refusal, or a provider error becomes the supported unavailable response in the route. Do not invent a successful profile update. Do not retry by writing a stale revision.
 

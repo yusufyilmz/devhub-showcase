@@ -2,7 +2,7 @@ name: PR Quality
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.25.1
+          version: 12.26.0
           cache: false
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -35,54 +35,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Biome
-        run: pnpm check:lint
-      - name: Biome format
-        run: pnpm check:format
-      - name: Biome assist
-        run: pnpm check:assist
-      - name: Biome CI
-        run: pnpm check:ci
-      - name: Catalogs
-        run: pnpm check:catalogs
-      - name: UI catalog
-        run: pnpm check:ui-catalog
-      - name: Package exports
-        run: pnpm check:exports
-      - name: Package lint
-        run: pnpm check:packages
-      - name: Docs
-        run: pnpm check:docs
-      - name: Links
-        run: pnpm check:links --no-external
-      - name: Skills
-        run: pnpm check:skills
-      - name: Architecture boundaries
-        run: pnpm check:architecture
-      - name: Circular dependencies
-        run: pnpm check:circular
-      - name: Cognitive complexity
-        run: pnpm check:complexity
-      - name: Duplicate code
-        run: pnpm check:duplicates
-      - name: Depcheck
-        run: pnpm check:depcheck
-      - name: Depcheck workspaces
-        run: pnpm check:depcheck:workspaces
-      - name: Unused files
-        run: pnpm check:unused:files
-      - name: Unused dependencies
-        run: pnpm check:unused:deps
-      - name: Unused exports
-        run: pnpm check:unused:code
-      - name: Unused namespaces
-        run: pnpm check:unused:namespaces
-      - name: TypeScript
-        run: pnpm check:types
-      - name: Unit tests
-        run: pnpm check:unit
-      - name: Vulnerability audit
-        run: pnpm check:security
+      - name: Check all checks
+        run: pnpm run verify
 
   secrets:
     name: Secret Scan

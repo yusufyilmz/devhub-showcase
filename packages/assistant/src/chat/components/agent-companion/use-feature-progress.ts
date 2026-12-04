@@ -25,7 +25,7 @@ export function useFeatureProgress(guide?: AgentGuide) {
     if (!href) return;
     const request = new AbortController();
     setError(false);
-    void requestProgress(href, { cache: "no-store", signal: request.signal })
+    requestProgress(href, { cache: "no-store", signal: request.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("Feature progress is unavailable");
         const next = (await response.json()) as Progress;
@@ -63,7 +63,7 @@ export function useFeatureProgress(guide?: AgentGuide) {
   // Observations come from saved data or a feature the user actually opened.
   const pending = observed?.filter((id) => !progress.completed.includes(id)).join(",") ?? "";
   useEffect(() => {
-    if (loaded && pending) void complete(pending.split(","));
+    if (loaded && pending) complete(pending.split(","));
   }, [complete, loaded, pending]);
 
   return {

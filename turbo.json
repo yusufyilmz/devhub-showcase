@@ -13,8 +13,10 @@
     "watchUsingTaskInputs": true
   },
   "global": {
-    "cacheMaxAge": "7d",
+    "cacheDir": ".turbo/cache",
+    "cacheMaxAge": "5d",
     "cacheMaxSize": "10GB",
+    "concurrency": "10",
     "env": ["CRON_SECRET"],
     "envMode": "strict",
     "inputs": ["pnpm-workspace.yaml", "tools/typescript-config/**"],
@@ -26,7 +28,7 @@
       "GITHUB_STEP_SUMMARY",
       "NODE_OPTIONS"
     ],
-    "ui": "tui"
+    "ui": "stream"
   },
   "tasks": {
     "build": {

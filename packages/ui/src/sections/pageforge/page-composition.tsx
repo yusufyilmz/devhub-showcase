@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
@@ -11,9 +11,13 @@ import type {
   PageForgeSettings,
 } from "@shared/lib/schemas/pageforge";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { SectionFrame } from "../section/section-frame";
+import { PageForgeGalleryPhoto } from "./gallery-photo";
+import { PageForgeMenuContent } from "./menu-content";
 import { PageForgeTheme } from "./page-theme";
+
+type GalleryPhotos = Parameters<typeof PageForgeGalleryPhoto>[0]["photos"];
 
 type ResolvePage = (pageId: string) => string | undefined;
 
@@ -25,6 +29,7 @@ export type PageForgePageCompositionProps = {
   navigationLabels: Readonly<Record<string, string>>;
   hrefForPage: ResolvePage;
   assetUrl?: ResolvePage;
+  children?: ReactNode;
 };
 
 const shellWidth = "mx-auto w-full max-w-6xl px-md @min-[40rem]:px-xl";
@@ -40,48 +45,66 @@ const sectionRenderers = {
   ) => {
     const href = destination.type === "page" ? hrefForPage(destination.pageId) : destination.url;
     return href ? (
-      <Button
+      <StudioButton
         className="h-auto max-w-full whitespace-normal wrap-break-word py-s"
         href={href}
         variant={variant === "link" ? "link" : "default"}
       >
         {label}
-      </Button>
+      </StudioButton>
     ) : null;
   },
-  hero: ({ body, image }: Extract<PageForgeSection, { kind: "hero" }>, assetUrl?: ResolvePage) => {
+  hero: (
+    { body, image }: Extract<PageForgeSection, { kind: "hero" }>,
+    assetUrl?: ResolvePage,
+    gallery?: { photos: GalleryPhotos; id: string },
+  ) => {
     const src = image && assetUrl?.(image.assetId);
+    const photo = gallery?.photos.find(({ id }) => id === gallery.id);
     return (
       <div className="grid gap-md">
         {body && <p className={cn(bodyText, "text-lg")}>{body}</p>}
-        {image && (
-          <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
-            {src && (
-              <Image
-                alt={image.alt}
-                className="object-cover"
-                fill
-                sizes="(min-width: 768px) 60vw, 100vw"
-                src={src}
-                unoptimized
-              />
-            )}
-          </div>
+        {gallery && photo ? (
+          <PageForgeGalleryPhoto photo={photo} photos={gallery.photos} />
+        ) : (
+          image && (
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
+              {src && (
+                <Image
+                  alt={image.alt}
+                  className="object-cover"
+                  fill
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  src={src}
+                  unoptimized
+                />
+              )}
+            </div>
+          )
         )}
       </div>
     );
   },
-  text: ({ body }: Extract<PageForgeSection, { kind: "text" }>) =>
-    body ? <p className={bodyText}>{body}</p> : null,
+  text: ({ body, menu }: Extract<PageForgeSection, { kind: "text" }>, language?: string) =>
+    body || menu ? (
+      <div className="grid gap-md">
+        {body && <p className={bodyText}>{body}</p>}
+        {menu && <PageForgeMenuContent language={language} menu={menu} />}
+      </div>
+    ) : null,
 };
 
 function PageForgeSectionView({
   assetUrl,
+  photos,
+  language,
   section,
   placement,
   hrefForPage,
 }: {
   assetUrl?: ResolvePage;
+  photos?: GalleryPhotos;
+  language?: string;
   section: PageForgeSection;
   placement: PageForgePlacement;
   hrefForPage: ResolvePage;
@@ -92,8 +115,8 @@ function PageForgeSectionView({
     section.kind === "cta"
       ? sectionRenderers.cta(section, variant, hrefForPage)
       : section.kind === "hero"
-        ? sectionRenderers.hero(section, assetUrl)
-        : sectionRenderers.text(section);
+        ? sectionRenderers.hero(section, assetUrl, photos && { id: placement.id, photos })
+        : sectionRenderers.text(section, language);
   if (!section.heading && !body) return null;
   return (
     <SectionFrame
@@ -120,6 +143,7 @@ function PageForgeSectionView({
 
 export function PageForgePageComposition({
   assetUrl,
+  children,
   settings,
   embedded,
   content,
@@ -139,13 +163,42 @@ export function PageForgePageComposition({
   });
   const home = settings.homePageId ? hrefForPage(settings.homePageId) : undefined;
 
+  const photos =
+    document.layout === "gallery"
+      ? document.placements.flatMap((placement) => {
+          const section = sectionById.get(placement.sectionId);
+          if (!placement.visible || section?.kind !== "hero" || !section.image) return [];
+          const src = assetUrl?.(section.image.assetId);
+          return src
+            ? [
+                {
+                  alt: section.image.alt,
+                  caption: section.body,
+                  id: placement.id,
+                  src,
+                  title: section.heading,
+                },
+              ]
+            : [];
+        })
+      : undefined;
+
   function renderRegion(region: PageRegionId) {
     const placements = document.placements.filter(
       (placement) => placement.visible && placement.region === region,
     );
     if (!placements.length) return null;
     return (
-      <div className="grid min-w-0 content-start gap-xl" data-pageforge-region={region}>
+      <div
+        className={cn(
+          "grid min-w-0 content-start gap-xl",
+          region === "main" && document.layout === "gallery" && "@min-[40rem]:grid-cols-2",
+          region === "hero" &&
+            document.layout === "cover" &&
+            "min-h-64 place-content-center rounded-xl bg-muted p-xl text-center",
+        )}
+        data-pageforge-region={region}
+      >
         {placements.map((placement) => {
           const section = sectionById.get(placement.sectionId);
           return (
@@ -154,6 +207,8 @@ export function PageForgePageComposition({
                 assetUrl={assetUrl}
                 hrefForPage={hrefForPage}
                 key={placement.id}
+                language={settings.language}
+                photos={photos}
                 placement={placement}
                 section={section}
               />
@@ -167,7 +222,7 @@ export function PageForgePageComposition({
   const aside = document.layout === "split-scroll" ? renderRegion("aside") : null;
   return (
     <PageForgeTheme
-      className="@container relative grid min-w-0 bg-background text-foreground"
+      className="@container relative grid min-w-0 bg-background text-foreground print:bg-white print:text-black"
       lang={settings.language}
       theme={settings.theme}
     >
@@ -180,7 +235,7 @@ export function PageForgePageComposition({
       >
         Skip to content
       </a>
-      <header className="border-b border-border">
+      <header className="border-b border-border print:hidden">
         <div
           className={cn(
             shellWidth,
@@ -240,10 +295,11 @@ export function PageForgePageComposition({
             </aside>
           )}
         </div>
+        {children}
         {renderRegion("footer")}
       </Content>
       {settings.footer && (
-        <footer className="border-t border-border">
+        <footer className="border-t border-border print:hidden">
           <p className={cn(shellWidth, "wrap-break-word py-lg text-sm text-muted-foreground")}>
             {settings.footer}
           </p>

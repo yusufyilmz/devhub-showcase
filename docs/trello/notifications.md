@@ -64,7 +64,7 @@ function TrelloBoardsWithCustomNotifications() {
     showSuccessNotification: true,
 
     // ✅ Custom messages
-    successMessage: "Your boards have been loaded! 🎉",
+    successMessage: "Your boards have been loaded! 🎉"
   });
 
   const handleCreateBoard = async () => {
@@ -99,7 +99,7 @@ function SilentBoardsLoader() {
     },
     showErrorNotification: false,
     // ✅ Disable all notifications
-    showSuccessNotification: false,
+    showSuccessNotification: false
   });
 
   return <div>Silent boards loading...</div>;
@@ -120,7 +120,7 @@ function TrelloDashboard() {
       analytics.track("boards_loaded", { count: boards.length });
     },
     showSuccessNotification: true,
-    successMessage: "✨ Dashboard updated successfully!",
+    successMessage: "✨ Dashboard updated successfully!"
   });
 
   const handleQuickCreateBoard = async () => {
@@ -179,7 +179,7 @@ function BoardManager() {
       setRetryCount(0); // Reset on success
     },
     showErrorNotification: true,
-    showSuccessNotification: true,
+    showSuccessNotification: true
   });
 
   return (
@@ -207,7 +207,7 @@ function ArticleToTrelloConverter({ article }: { article: CurrentArticle }) {
     autoFetch: true,
     errorMessage: "Could not connect to Trello",
     showSuccessNotification: true,
-    successMessage: "Trello boards loaded - ready to convert!",
+    successMessage: "Trello boards loaded - ready to convert!"
   });
 
   if (loading) {
@@ -293,7 +293,7 @@ function OldComponent() {
 function NewComponent() {
   const { boards, loading, refetch } = useTrelloBoards(trelloService, {
     errorMessage: "Failed to load boards",
-    showErrorNotification: true, // ✅ Automatic error notifications
+    showErrorNotification: true // ✅ Automatic error notifications
   });
 
   return (

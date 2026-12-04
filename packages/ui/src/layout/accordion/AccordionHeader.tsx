@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { accordionHeaderClassName, accordionHeaderClassName2 } from "./styles";
 import type { AccordionHeaderProps } from "./types";
 
@@ -12,7 +12,7 @@ export const AccordionHeader: React.FC<AccordionHeaderProps> = ({
   className,
 }) => {
   return (
-    <Button
+    <StudioButton
       aria-expanded={isOpen}
       aria-label="accordion header"
       className={accordionHeaderClassName(className)}
@@ -23,6 +23,6 @@ export const AccordionHeader: React.FC<AccordionHeaderProps> = ({
       <span className={accordionHeaderClassName2(isOpen ? "rotate-180 -translate-y-2" : "")}>
         {expandIcon}
       </span>
-    </Button>
+    </StudioButton>
   );
 };

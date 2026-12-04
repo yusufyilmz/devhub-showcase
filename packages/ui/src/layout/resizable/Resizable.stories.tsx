@@ -2,35 +2,32 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./Resizable";
 
-function Example({
-  width = 560,
-  direction = "horizontal",
-}: {
-  width?: number;
-  direction?: "horizontal" | "vertical";
-}) {
+export function ResizableHandleDemo() {
   return (
-    <div style={{ height: 272, maxWidth: width, padding: 24, width: "100%" }}>
-      <ResizablePanelGroup
-        className="rounded-lg border border-border/75 bg-card"
-        direction={direction}
-      >
-        <ResizablePanel>
-          <div className="p-md">Preview</div>
-        </ResizablePanel>
-        <ResizableHandle aria-label="Resize preview and editor" withHandle />
-        <ResizablePanel>
-          <div className="p-md">Editor</div>
-        </ResizablePanel>
-      </ResizablePanelGroup>
-    </div>
+    <ResizablePanelGroup
+      className="min-h-[200px] max-w-sm rounded-lg border"
+      orientation="horizontal"
+    >
+      <ResizablePanel defaultSize="25%">
+        <div className="flex h-full items-center justify-center p-6">
+          <span className="font-semibold">Sidebar</span>
+        </div>
+      </ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize="75%">
+        <div className="flex h-full items-center justify-center p-6">
+          <span className="font-semibold">Content</span>
+        </div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
   );
 }
+
 const meta = {
-  component: Example,
+  component: ResizableHandleDemo,
   tags: ["autodocs"],
   title: "UI/Layout/Resizable",
-} satisfies Meta<typeof Example>;
+} satisfies Meta<typeof ResizableHandleDemo>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
@@ -38,3 +35,31 @@ export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
 
 export const Vertical: Story = { args: { direction: "vertical" } };
+
+export function ResizableDemo() {
+  return (
+    <ResizablePanelGroup className="max-w-sm rounded-lg border" orientation="horizontal">
+      <ResizablePanel defaultSize="50%">
+        <div className="flex h-[200px] items-center justify-center p-6">
+          <span className="font-semibold">One</span>
+        </div>
+      </ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize="50%">
+        <ResizablePanelGroup orientation="vertical">
+          <ResizablePanel defaultSize="25%">
+            <div className="flex h-full items-center justify-center p-6">
+              <span className="font-semibold">Two</span>
+            </div>
+          </ResizablePanel>
+          <ResizableHandle withHandle />
+          <ResizablePanel defaultSize="75%">
+            <div className="flex h-full items-center justify-center p-6">
+              <span className="font-semibold">Three</span>
+            </div>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}

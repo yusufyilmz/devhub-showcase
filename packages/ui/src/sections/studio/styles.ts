@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { studioButtonClass } from "../../buttons";
+import { studioButtonClass } from "../../buttons/studio-button";
 
 export const configuredSectionStyles = {
   element1:
@@ -17,13 +17,13 @@ export const customSectionsEditorStyles = {
   element1: studioButtonClass.primary,
   element2: editorPanel,
   element3: editorActions,
-  element4: studioButtonClass.secondary,
+  element4: studioButtonClass.subtle,
   element5: "danger-button bg-transparent text-xs text-destructive shadow-none",
 } as const;
 
 export const sectionOrderEditorStyles = {
   element1: editorPanel,
-  element2: studioButtonClass.secondary,
+  element2: studioButtonClass.subtle,
 } as const;
 
 export const sectionSettingsEditorStyles = {
@@ -36,8 +36,8 @@ export const sectionSettingsEditorStyles = {
 export const sectionTemplatesEditorStyles = {
   element1: `${editorPanel} template-library grid grid-cols-[minmax(0,1fr)] gap-md [&_input[type=file]]:max-w-full`,
   element2: editorActions,
-  element3: studioButtonClass.secondary,
-  element4: studioButtonClass.secondary,
+  element3: studioButtonClass.subtle,
+  element4: studioButtonClass.subtle,
   element5:
     "template-library-list m-0 grid list-none gap-sm p-0 [&>li]:flex [&>li]:min-w-0 [&>li]:flex-wrap [&>li]:items-center [&>li]:gap-s [&>li]:rounded-lg [&>li]:border [&>li]:border-border/75 [&>li]:p-sm",
   element6: editorPanel,

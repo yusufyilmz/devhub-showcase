@@ -7,20 +7,19 @@ import {
   type SavedSectionTemplate,
   type SectionTemplateFile,
 } from "@shared/config";
-import { urls } from "@shared/config/urls";
 import { importPageForge, parseSectionFile } from "@shared/lib/pageforge-import";
 import {
   applySectionTemplate,
   createSectionTemplate,
   sectionTemplateFileSchema,
 } from "@shared/lib/section-templates";
-import { useStudioRequest } from "@shared/runtime/studio";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
 import { Field, SelectField } from "../../forms";
 import { Input as LibraryInput } from "../../forms/input";
 import { Label as LibraryLabel } from "../../forms/label";
+import { useSectionLibrary } from "../../providers/SectionLibraryProvider";
 import { CustomPortfolioSection } from "./custom-portfolio-section";
 import { sectionTemplatesEditorStyles } from "./styles";
 import type { SectionTemplatesEditorOptions } from "./types";
@@ -36,7 +35,7 @@ function download(document: SectionTemplateFile) {
   URL.revokeObjectURL(url);
 }
 export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEditorOptions) {
-  const request = useStudioRequest();
+  const { load, save } = useSectionLibrary();
   const [name, setName] = useState("My section template");
   const [includeContent, setIncludeContent] = useState(false);
   const [review, setReview] = useState<SectionTemplateFile | null>(null);
@@ -51,17 +50,18 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    request(urls.studio.sectionTemplates())
-      .then(async (response) => {
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error);
-        if (!cancelled) {
+    load()
+      .then((result) => {
+        if (cancelled) return;
+        if (!result.ok) showError(result.error);
+        else {
           setTemplates(result.templates);
           setRevision(result.revision);
         }
       })
       .catch((reason) => {
-        if (!cancelled) showError(reason.message);
+        if (!cancelled)
+          showError(reason instanceof Error ? reason.message : "Could not load templates");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -69,18 +69,13 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
     return () => {
       cancelled = true;
     };
-  }, [request]);
+  }, [load]);
   async function persist(next: SavedSectionTemplate[]) {
     setBusy(true);
     showError("");
     try {
-      const response = await request(urls.studio.sectionTemplates(), {
-        body: JSON.stringify({ revision, templates: next }),
-        headers: { "Content-Type": "application/json" },
-        method: "PUT",
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+      const result = await save({ revision, templates: next });
+      if (!result.ok) throw new Error(result.error);
       setTemplates(result.templates);
       setRevision(result.revision);
     } catch (reason) {
@@ -235,6 +230,7 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
                   <summary>Conversion notes ({warnings.length})</summary>
                   <ul>
                     {warnings.map((warning, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: warnings are plain strings and may repeat.
                       <li key={`${index}-${warning}`}>{warning}</li>
                     ))}
                   </ul>

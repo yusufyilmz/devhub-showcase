@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { getPortfolioCopy } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { WorkMedia } from "../../display";
 import { CollectionView } from "../collection-view/CollectionView";
 import { isSectionImage } from "../item-media/section-image";
@@ -19,7 +19,9 @@ export function HeroSection({ section, language }: SectionProps) {
     <HeroBlock
       actions={
         actionUrl && safeLink(actionUrl) ? (
-          <Button href={actionUrl}>{getPortfolioCopy(language).exploreWork} ↗</Button>
+          <StudioButton href={actionUrl} variant="default">
+            {getPortfolioCopy(language).exploreWork} ↗
+          </StudioButton>
         ) : undefined
       }
       className={cn(

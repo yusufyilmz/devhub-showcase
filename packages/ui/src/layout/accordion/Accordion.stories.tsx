@@ -62,21 +62,21 @@ export const Default: StoryObj<typeof Accordion> = {};
 export const NarrowCanvas = {
   ...Default,
   decorators: [
-    (Story: any) => (
+    (Story) => (
       <div style={{ maxWidth: 320, width: "100%" }}>
         <Story />
       </div>
     ),
   ],
-};
+} satisfies Meta<typeof Accordion>;
 
-export const WideCanvas = {
+export const WideCanvas: StoryObj<typeof Accordion> = {
   ...Default,
   decorators: [
-    (Story: any) => (
+    (Story) => (
       <div style={{ maxWidth: 960, width: "100%" }}>
         <Story />
       </div>
     ),
   ],
-};
+} satisfies Meta<typeof Accordion>;

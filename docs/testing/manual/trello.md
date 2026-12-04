@@ -8,13 +8,13 @@ Use the [shared setup and result rules](index.md#before-you-start). Replace the 
 
 **Manual result:** Live Trello verification pending.
 
-| Step | Clickable URL                                             | Route path           | Action                                                    | Expected result                                          | Actual result / evidence |
-| ---- | --------------------------------------------------------- | -------------------- | --------------------------------------------------------- | -------------------------------------------------------- | ------------------------ |
-| 1    | [Board directory](http://localhost:3001/studio/trello)    | `/studio/trello`     | Open **Trello boards** from the administrator menu.       | Open boards or an empty state appear.                    | Not run                  |
-| 2    | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Enter a whitespace-only name and select **Create board**. | The name error appears and focus returns to the field.   | Not run                  |
-| 3    | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Enter a name, choose **Empty board**, and submit.         | Confirmation and **Open in Trello** appear.              | Not run                  |
-| 4    | [Board directory](http://localhost:3001/studio/trello)    | `/studio/trello`     | Select **Back to boards**, refresh, and open the board.   | The board persists and is private with no starter lists. | Not run                  |
-| 5    | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Open while signed out or as a non-administrator.          | The form and connected account data are hidden.          | Not run                  |
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Board directory](http://localhost:3001/studio/trello) | `/studio/trello` | Open **Trello boards** from the administrator menu. | Open boards or an empty state appear. | Not run |
+| 2 | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Enter a whitespace-only name and select **Create board**. | The name error appears and focus returns to the field. | Not run |
+| 3 | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Enter a name, choose **Empty board**, and submit. | Confirmation and **Open in Trello** appear. | Not run |
+| 4 | [Board directory](http://localhost:3001/studio/trello) | `/studio/trello` | Select **Back to boards**, refresh, and open the board. | The board persists and is private with no starter lists. | Not run |
+| 5 | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Open while signed out or as a non-administrator. | The form and connected account data are hidden. | Not run |
 
 ## Working on a board in Studio
 

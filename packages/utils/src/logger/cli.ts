@@ -33,10 +33,8 @@ export const cli = {
   error: (text: string) =>
     withChalk((chalk) => {
       if (chalk) {
-        // biome-ignore lint/suspicious/noConsole: console is used for logging
         console.error(chalk.white.bgRed.bold(" ERROR "), chalk.red(text));
       } else {
-        // biome-ignore lint/suspicious/noConsole: console is used for logging
         console.error(`[ERROR] ${text}`);
       }
     }),
@@ -74,10 +72,8 @@ export const cli = {
   warn: (text: string) =>
     withChalk((chalk) => {
       if (chalk) {
-        // biome-ignore lint/suspicious/noConsole: console is used for logging
         console.warn(chalk.black.bgYellow.bold(" WARN "), chalk.yellow(text));
       } else {
-        // biome-ignore lint/suspicious/noConsole: console is used for logging
         console.warn(`[WARN] ${text}`);
       }
     }),

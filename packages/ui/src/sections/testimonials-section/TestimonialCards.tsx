@@ -40,6 +40,7 @@ export function TestimonialCards({ section }: Pick<SectionProps, "section">) {
             )}
             <figcaption className="mt-auto flex items-center gap-sm border-t border-border/70 pt-md">
               {isSectionImage(item.imageUrl) ? (
+                // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
                 <img
                   alt=""
                   className="size-9 shrink-0 rounded-full object-cover"

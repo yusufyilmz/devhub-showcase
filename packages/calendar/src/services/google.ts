@@ -50,6 +50,7 @@ function record(value: unknown): GoogleRecord | undefined {
   if (value && typeof value === "object" && !Array.isArray(value)) {
     return value as GoogleRecord;
   }
+  return undefined;
 }
 
 function string(value: unknown): string | undefined {
@@ -234,6 +235,7 @@ function safeGoogleHref(value: unknown, kind: CalendarItem["type"]): string | un
     return url.href;
   }
   if (kind === "task" && url.hostname === "tasks.google.com") return url.href;
+  return undefined;
 }
 
 function dateLabel(value: unknown): string | undefined {
@@ -241,6 +243,7 @@ function dateLabel(value: unknown): string | undefined {
   const instant = new Date(`${value}T00:00:00Z`);
   if (!Number.isNaN(instant.valueOf()) && instant.toISOString().slice(0, 10) === value)
     return value;
+  return undefined;
 }
 
 function dateFormatter(timeZone: string) {

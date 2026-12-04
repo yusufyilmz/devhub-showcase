@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ReviewState } from "@shared/lib/types";
 import { useNotification } from "@shared/runtime/notifications";
 
-import { StudioButton } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import type { ReviewButtonOptions } from "./types";
 
 export function ReviewButton({ handleReview, id, name, updatedAt }: ReviewButtonOptions) {
@@ -47,9 +47,8 @@ export function ReviewButton({ handleReview, id, name, updatedAt }: ReviewButton
           aria-label={`Reject testimonial from ${name}`}
           disabled={Boolean(saving)}
           onClick={() => decide(ReviewState.REJECTED)}
-          tone="secondary"
           type="button"
-          variant="outline"
+          variant="subtle"
         >
           {saving === ReviewState.REJECTED ? "Rejecting…" : "Reject"}
         </StudioButton>

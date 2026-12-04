@@ -150,7 +150,7 @@ import { Background } from '@shared/ui/components/v2'
 
 ```tsx
 import {
-  AnimatedBackground, 
+  AnimatedBackground,
   CardBackground,
   GradientBackground,
   PatternBackground,

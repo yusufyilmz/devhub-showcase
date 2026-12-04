@@ -1,4 +1,4 @@
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
 import { List, ListItem } from "../../display";
 import { Section } from "../section";
@@ -101,9 +101,13 @@ export function HomePricingSection({ action, children }: HomePricingSectionOptio
                   {card.planDetails ? children : null}
                   {card.description ? <p>{card.description}</p> : null}
                   {card.points ? <PricingPoints points={card.points} /> : null}
-                  <Button className={card.buttonClass} href={button.href} variant={card.variant}>
+                  <StudioButton
+                    className={card.buttonClass}
+                    href={button.href}
+                    variant={card.variant}
+                  >
                     {button.label}
-                  </Button>
+                  </StudioButton>
                   {card.note ? <p className={libraryStyles.element9}>{card.note}</p> : null}
                 </article>
               </Card>

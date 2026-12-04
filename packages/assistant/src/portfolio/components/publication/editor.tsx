@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { projectPublicProfile } from "@shared/config";
 import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 import { TextField } from "@shared/ui/text-field";
 
 import { ProposalComparison } from "../proposal-comparison";
@@ -75,14 +76,14 @@ export function PublicationControls({
       <h3>Public website and CV</h3>
       <p>{publicationMessage(status)}</p>
       {status?.published && (
-        <Button
+        <StudioButton
           href={`/${status.published.username}`}
           rel="noopener noreferrer"
           target="_blank"
           variant="outline"
         >
           Open published portfolio ↗
-        </Button>
+        </StudioButton>
       )}
       <p>
         Website and CV field selections are independent. A detail hidden on the website can still

@@ -7,10 +7,16 @@ import {
   getSectionRenderers,
   MAX_CUSTOM_SECTIONS,
   type PortfolioProfile,
+  type SavedSectionTemplate,
   type SectionTemplateFile,
 } from "@shared/config";
 
 import { customSectionSchema } from "./index";
+
+/** Outcome of a private template library load or save; failures carry a user-facing message. */
+export type SectionLibraryResult =
+  | { ok: true; revision: number; templates: SavedSectionTemplate[] }
+  | { ok: false; error: string };
 
 export const sectionTemplateFileSchema = z
   .object({

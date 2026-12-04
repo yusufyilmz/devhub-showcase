@@ -15,7 +15,8 @@
     "lint:fix": "biome lint --write .",
     "start": "next start --port=3001",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project desktop-chromium --project mobile-chromium",
+    "test:ui": "playwright test --project visual-chromium",
     "typecheck": "tsc --noEmit",
     "types:check": "pnpm typecheck"
   },
@@ -35,14 +36,12 @@
     "@supabase/supabase-js": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
-    "pdfmake": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sharp": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/test": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/postcss": "catalog:",
@@ -53,6 +52,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

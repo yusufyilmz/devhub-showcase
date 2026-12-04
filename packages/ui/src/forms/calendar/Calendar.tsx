@@ -88,7 +88,6 @@ function Calendar({
         range_middle: cn(calendarStyles.calendar19, defaultClassNames.range_middle),
         range_start: cn(calendarStyles.calendar20, defaultClassNames.range_start),
         root: cn(calendarStyles.calendar21, defaultClassNames.root),
-        table: "w-full border-collapse",
         today: cn(calendarStyles.calendar22, defaultClassNames.today),
         week: cn(calendarStyles.calendar23, defaultClassNames.week),
         week_number: cn(calendarStyles.calendar24, defaultClassNames.week_number),

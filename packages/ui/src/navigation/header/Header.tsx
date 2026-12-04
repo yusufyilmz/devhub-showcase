@@ -4,6 +4,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { Menu } from "lucide-react";
 
 import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,9 +35,9 @@ export function Header({
           {links.length > 0 && (
             <nav aria-label={navigationLabel} className={headerStyles.links}>
               {links.map(({ href, label }) => (
-                <Button href={href} key={href} size="sm" variant="ghost">
+                <StudioButton href={href} key={href} size="sm" variant="ghost">
                   {label}
-                </Button>
+                </StudioButton>
               ))}
             </nav>
           )}

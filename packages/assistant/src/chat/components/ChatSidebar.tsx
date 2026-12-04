@@ -124,6 +124,7 @@ export function ChatSidebar({
       {/* Chat List */}
       <FlexCol className={chatSidebarStyles.element13}>
         {sections.map((section, sectionIndex) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: chat sections are a fixed positional list with no id.
           <FlexCol className={chatSidebarStyles.element14} key={sectionIndex}>
             {section.title && (
               <Flex className={chatSidebarStyles.element15} padding="sm">

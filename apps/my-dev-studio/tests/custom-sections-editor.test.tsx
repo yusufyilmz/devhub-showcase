@@ -14,6 +14,7 @@ import {
   profile,
 } from "@shared/config";
 import { profileSchema } from "@shared/lib/profiles";
+import type { CvLibrary, PortfolioActions, SectionLibrary } from "@shared/ui/providers";
 import {
   CustomPortfolioSection,
   CustomSectionsEditor,
@@ -37,6 +38,32 @@ const section: CustomSection = {
   renderer: "list",
   title: "Awards",
   visible: true,
+};
+
+const sectionLibrary: SectionLibrary = {
+  load: async () => ({ ok: true, revision: 0, templates: [] }),
+  save: async ({ revision, templates }) => ({ ok: true, revision: revision + 1, templates }),
+};
+
+const cvLibrary: CvLibrary = {
+  load: async () => ({ ok: true, revision: 0, variants: [] }),
+  save: async ({ revision, variants }) => ({ ok: true, revision: revision + 1, variants }),
+};
+
+const portfolioActions: PortfolioActions = {
+  history: {
+    list: async () => ({
+      currentRevision: 0,
+      ok: true,
+      retention: { count: 20, days: 90 },
+      revisions: [],
+    }),
+    read: async () => ({ error: "Revision missing or expired.", ok: false }),
+  },
+  publication: {
+    change: async () => ({ isPublic: false, ok: true, revision: 1 }),
+    load: async () => ({ currentRevision: 0, ok: true, published: null, publishedCv: null }),
+  },
 };
 
 describe("CustomSections", () => {
@@ -240,7 +267,14 @@ describe("CustomSections", () => {
         return { json: async () => saved, ok: true };
       }),
     );
-    const editor = render(<ProfileEditor initial={initial} />);
+    const editor = render(
+      <ProfileEditor
+        cvLibrary={cvLibrary}
+        initial={initial}
+        portfolioActions={portfolioActions}
+        sectionLibrary={sectionLibrary}
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Custom sections" }));
     fireEvent.click(await screen.findByRole("button", { name: "Add custom section" }));
     fireEvent.change(screen.getByLabelText("Section name"), {
@@ -275,7 +309,14 @@ describe("CustomSections", () => {
     expect(saved.profile.sectionSequence?.[0]).toBe(saved.profile.customSections?.[0]?.id);
     expect(saved.profile.customSections?.[0]?.items[0]?.body).toBe("My story");
     editor.unmount();
-    render(<ProfileEditor initial={saved} />);
+    render(
+      <ProfileEditor
+        cvLibrary={cvLibrary}
+        initial={saved}
+        portfolioActions={portfolioActions}
+        sectionLibrary={sectionLibrary}
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Custom sections" }));
     expect(((await screen.findByLabelText("Section name")) as HTMLInputElement).value).toBe(
       "Awards copy",

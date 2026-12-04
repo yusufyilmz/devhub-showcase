@@ -14,13 +14,13 @@
 
 Warm and cold timings from the running dev server:
 
-| Request                                                        | Total      | Application code     | Notes                    |
-| -------------------------------------------------------------- | ---------- | -------------------- | ------------------------ |
-| `GET /` first compile                                          | 3.0s       | 2.2s                 | `proxy.ts` 397ms         |
-| `GET /` after the worker crash                                 | 3.7s       | 3.5s                 | `proxy.ts` 111ms         |
-| `GET /:username/edit` first compile                            | 5.4s       | included in the 5.4s | `proxy.ts` 143ms         |
-| `GET /:username/edit` after the crash                          | 9.0s       | 2.8s                 | `next.js` 6.1s recompile |
-| Later `/api/account-preferences` and `/api/companion-progress` | ~220–250ms | ~90–105ms            | Acceptable once compiled |
+| Request | Total | Application code | Notes |
+| --- | --- | --- | --- |
+| `GET /` first compile | 3.0s | 2.2s | `proxy.ts` 397ms |
+| `GET /` after the worker crash | 3.7s | 3.5s | `proxy.ts` 111ms |
+| `GET /:username/edit` first compile | 5.4s | included in the 5.4s | `proxy.ts` 143ms |
+| `GET /:username/edit` after the crash | 9.0s | 2.8s | `next.js` 6.1s recompile |
+| Later `/api/account-preferences` and `/api/companion-progress` | ~220–250ms | ~90–105ms | Acceptable once compiled |
 
 `proxy.ts` calls `updateSession`, which always calls `supabase.auth.getUser()`.
 

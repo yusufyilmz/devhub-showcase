@@ -4,7 +4,13 @@
     "allowJs": true,
     "incremental": true,
     "jsx": "preserve",
-    "plugins": [{ "name": "next" }]
+    "lib": ["DOM", "DOM.Iterable", "ES2025"],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
-  "extends": "./base.json"
+  "extends": "./base.json",
+  "files": ["./css.d.ts"]
 }

@@ -1,9 +1,6 @@
 ---
 name: developing-config-package
-description: Change profile types, themes, languages, CV layout choices, and
-  section metadata in @shared/config. Use when adding a persisted profile field,
-  theme, portfolio type, authorable section, section composition, or site copy
-  that describes the profile document in packages/config.
+description: Change profile types, themes, languages, CV layout choices, and section metadata in @shared/config. Use when adding a persisted profile field, theme, portfolio type, authorable section, section composition, or site copy that describes the profile document in packages/config.
 ---
 
 # Developing the config package
@@ -30,15 +27,15 @@ Portfolio language and theme are independent from CV language and PDF layout. `c
 
 ## Change section metadata
 
-| Module                                 | Role                                                                |
-| -------------------------------------- | ------------------------------------------------------------------- |
-| `src/sections/authorable-sections.ts`  | Families an owner can add, their sources, and `MAX_CUSTOM_SECTIONS` |
-| `src/sections/section-registry.ts`     | Built-in section order                                              |
-| `src/sections/section-compositions.ts` | Compositions over existing sources, not a second data store         |
-| `src/sections/custom-sections.ts`      | Custom section ids and views                                        |
-| `src/sections/section-source.ts`       | How a section reads profile fields                                  |
-| `src/sections/section-content.ts`      | Section content types                                               |
-| `src/sections/section-templates.ts`    | Saved and exported template shapes                                  |
+| Module | Role |
+| --- | --- |
+| `src/sections/authorable-sections.ts` | Families an owner can add, their sources, and `MAX_CUSTOM_SECTIONS` |
+| `src/sections/section-registry.ts` | Built-in section order |
+| `src/sections/section-compositions.ts` | Compositions over existing sources, not a second data store |
+| `src/sections/custom-sections.ts` | Custom section ids and views |
+| `src/sections/section-source.ts` | How a section reads profile fields |
+| `src/sections/section-content.ts` | Section content types |
+| `src/sections/section-templates.ts` | Saved and exported template shapes |
 
 Keep the six built-in ids in `sectionOrder`. `sectionSequence` interleaves built-in and custom ids and must contain each existing section once. A missing sequence falls back to the old built-in order, then custom creation order.
 
@@ -48,12 +45,12 @@ Register renderer metadata explicitly. Do not accept an arbitrary component path
 
 ## Themes, languages, and types
 
-| Export                                                   | Module                                | Use                               |
-| -------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-| `portfolioThemes`, `portfolioAccents`, `getThemePalette` | `src/portfolio/themes.ts`             | Palette and preview accent        |
-| `languages`, `getPortfolioCopy`, `formatPortfolioPeriod` | `src/portfolio/languages.ts`          | Portfolio and CV labels           |
-| `portfolioTypes`, `cvLayouts`                            | `src/portfolio/portfolio-types.ts`    | Layout and PDF format choices     |
-| `getPortfolioSections`, `portfolioSectionIds`            | `src/portfolio/portfolio-sections.ts` | Built-in section order and labels |
+| Export | Module | Use |
+| --- | --- | --- |
+| `portfolioThemes`, `portfolioAccents`, `getThemePalette` | `src/portfolio/themes.ts` | Palette and preview accent |
+| `languages`, `getPortfolioCopy`, `formatPortfolioPeriod` | `src/portfolio/languages.ts` | Portfolio and CV labels |
+| `portfolioTypes`, `cvLayouts` | `src/portfolio/portfolio-types.ts` | Layout and PDF format choices |
+| `getPortfolioSections`, `portfolioSectionIds` | `src/portfolio/portfolio-sections.ts` | Built-in section order and labels |
 
 Theme tokens that the browser applies still live in `@shared/ui`. This package describes the allowed theme ids and palettes. Adding a theme id requires both the config entry and the CSS variables.
 

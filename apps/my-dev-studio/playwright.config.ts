@@ -1,16 +1,54 @@
-import { env } from "@shared/env";
-import { generatePlaywrightConfig } from "@shared/test/playwright";
+import { defineConfig, devices } from "@playwright/test";
 
-export default generatePlaywrightConfig("http://localhost:3100", {
+import { env } from "@shared/env";
+
+// One Playwright config for both Studio browser suites:
+// - `uitests/e2e/`: behaviour tests, desktop + mobile projects (`pnpm test:e2e`).
+// - `uitests/visual/`: screenshot tests (`pnpm test:ui`).
+// Both suites share the fixture-backed Studio server on port 3100.
+const baseURL = "http://localhost:3100";
+
+export default defineConfig({
+  expect: {
+    toHaveScreenshot: {
+      animations: "disabled",
+      caret: "hide",
+      maxDiffPixelRatio: 0.01,
+    },
+  },
   forbidOnly: Boolean(env.CI),
   fullyParallel: true,
-  reporter: [["list"], ["html", { open: "never" }]],
+  projects: [
+    {
+      name: "desktop-chromium",
+      testDir: "uitests/e2e",
+      testMatch: "**/*.spec.{ts,tsx}",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "mobile-chromium",
+      testDir: "uitests/e2e",
+      testMatch: "**/*.spec.{ts,tsx}",
+      use: { ...devices["Pixel 7"] },
+    },
+    {
+      name: "visual-chromium",
+      testDir: "uitests/visual",
+      testMatch: "**/*.spec.{ts,tsx}",
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
+  reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   retries: env.CI ? 1 : 0,
-  testDir: "e2e",
-  testMatch: "**/*.spec.{ts,tsx}",
+  use: {
+    baseURL,
+    screenshot: "on",
+    trace: "on-first-retry",
+    video: "on-first-retry",
+  },
   webServer: [
     {
-      command: "node --import tsx e2e/fixture-server.mjs",
+      command: "node --import tsx uitests/e2e/fixture-server.mjs",
       reuseExistingServer: false,
       url: "http://127.0.0.1:3101/health",
     },
@@ -30,7 +68,7 @@ export default generatePlaywrightConfig("http://localhost:3100", {
       },
       reuseExistingServer: false,
       timeout: 120_000,
-      url: "http://localhost:3100",
+      url: baseURL,
     },
     {
       command: "pnpm --filter my-dev-studio start --hostname 127.0.0.1 --port 3102",

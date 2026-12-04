@@ -17,16 +17,23 @@ export function SiteLoginScreen({
   initialError,
   errorCode,
   brandActions,
+  authFailed = false,
+  googleEnabled = true,
+  signInWithGoogle,
   localTestLogin = false,
 }: {
   site: LoginSiteId;
   initialError?: string;
   errorCode?: string;
   brandActions?: ReactNode;
+  authFailed?: boolean;
+  googleEnabled?: boolean;
+  signInWithGoogle?: (formData: FormData) => Promise<void>;
   localTestLogin?: boolean;
 }) {
   const siteCopy = copy.loginSites[site];
-  const resolvedError = initialError ?? resolveLoginError(siteCopy.errors, errorCode);
+  const resolvedError =
+    initialError ?? resolveLoginError(siteCopy.errors, authFailed ? "google_failed" : errorCode);
 
   return (
     <LoginPanel
@@ -38,7 +45,7 @@ export function SiteLoginScreen({
       contentId={"contentId" in siteCopy ? siteCopy.contentId : undefined}
       description={siteCopy.description}
       eyebrow={siteCopy.eyebrow}
-      googleAction={urls.auth.google()}
+      googleAction={googleEnabled ? (signInWithGoogle ?? urls.auth.google()) : undefined}
       initialError={resolvedError}
       localTestLogin={localTestLogin}
       sessionEndpoint={urls.auth.session()}

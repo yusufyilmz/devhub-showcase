@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
     "lib": ["ES2025", "DOM"],
 
     /* Bundler mode */

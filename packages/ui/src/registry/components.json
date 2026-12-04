@@ -4,9 +4,9 @@
       "columns": ["Component", "Folder", "Use"],
       "entries": [
         {
-          "component": "`Button`",
+          "component": "`Button`, `StudioButton`, `ActionButton`",
           "folder": "`button`",
-          "use": "Primary, secondary, outline, ghost, text, link, and destructive actions"
+          "use": "Shared button variants, semantic colors, loading states, and Studio tones"
         },
         {
           "component": "`IconButton`, `IconButtonWithLink`",
@@ -15,8 +15,8 @@
         },
         {
           "component": "`AddProjectButton`, `DownloadCVButton`, `GoBackButton`, `HomeButton`, `ProjectButton`",
-          "folder": "`buttons`",
-          "use": "Named portfolio actions"
+          "folder": "`button`",
+          "use": "Portfolio and navigation presets"
         },
         {
           "component": "`Toggle`, `ToggleButton`, `ToggleGroup`",

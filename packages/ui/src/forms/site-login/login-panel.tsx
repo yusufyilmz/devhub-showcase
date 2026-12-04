@@ -3,6 +3,7 @@
 import "../login-form/auth-login.css";
 
 import { type ReactNode, useState } from "react";
+import { useFormStatus } from "react-dom";
 
 import { cn } from "cn";
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
@@ -39,6 +40,38 @@ function LoginVisualPreview() {
   );
 }
 
+function GoogleSignInButton({ busy }: { busy: boolean }) {
+  const { pending } = useFormStatus();
+  return (
+    <LibraryButton
+      className="min-h-11 w-full"
+      disabled={busy || pending}
+      type="submit"
+      variant="outline"
+    >
+      <svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20">
+        <path
+          d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.36Z"
+          fill="#4285F4"
+        />
+        <path
+          d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.12H3.04v2.59A10 10 0 0 0 12 22Z"
+          fill="#34A853"
+        />
+        <path
+          d="M6.39 13.92A6 6 0 0 1 6.08 12c0-.67.11-1.31.31-1.92V7.49H3.04A10 10 0 0 0 2 12c0 1.61.38 3.14 1.04 4.51l3.35-2.59Z"
+          fill="#FBBC05"
+        />
+        <path
+          d="M12 5.96c1.47 0 2.79.51 3.82 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.96 5.49l3.35 2.59C7.18 7.72 9.39 5.96 12 5.96Z"
+          fill="#EA4335"
+        />
+      </svg>
+      Continue with Google
+    </LibraryButton>
+  );
+}
+
 export function LoginPanel({
   initialError = "",
   googleAction,
@@ -57,7 +90,7 @@ export function LoginPanel({
   animateVisual = false,
 }: {
   initialError?: string;
-  googleAction: string;
+  googleAction?: string | ((formData: FormData) => Promise<void>);
   sessionEndpoint: string;
   successPath: string;
   title: ReactNode;
@@ -72,7 +105,8 @@ export function LoginPanel({
   localTestLogin?: boolean;
   animateVisual?: boolean;
 }) {
-  const [error, showError] = useState(initialError);
+  const [submitError, showError] = useState<string>();
+  const error = submitError ?? initialError;
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const panel = (
@@ -90,40 +124,24 @@ export function LoginPanel({
         </h1>
         <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">{description}</p>
       </div>
-      <form
-        action={googleAction}
-        className="google-login-form grid gap-sm"
-        method="post"
-        onSubmit={() => {
-          showError("");
-          setBusy(true);
-        }}
-      >
-        <LibraryButton className="min-h-11 w-full" disabled={busy} type="submit" variant="outline">
-          <svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20">
-            <path
-              d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.36Z"
-              fill="#4285F4"
-            />
-            <path
-              d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.12H3.04v2.59A10 10 0 0 0 12 22Z"
-              fill="#34A853"
-            />
-            <path
-              d="M6.39 13.92A6 6 0 0 1 6.08 12c0-.67.11-1.31.31-1.92V7.49H3.04A10 10 0 0 0 2 12c0 1.61.38 3.14 1.04 4.51l3.35-2.59Z"
-              fill="#FBBC05"
-            />
-            <path
-              d="M12 5.96c1.47 0 2.79.51 3.82 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.96 5.49l3.35 2.59C7.18 7.72 9.39 5.96 12 5.96Z"
-              fill="#EA4335"
-            />
-          </svg>
-          Continue with Google
-        </LibraryButton>
-        <span className="login-separator flex items-center gap-sm text-center text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border/75 after:h-px after:flex-1 after:bg-border/75">
-          or sign in with email
-        </span>
-      </form>
+      {googleAction && (
+        <form
+          action={googleAction}
+          className="google-login-form grid gap-sm"
+          method={typeof googleAction === "string" ? "post" : undefined}
+          onSubmit={() => {
+            if (typeof googleAction === "string") {
+              showError("");
+              setBusy(true);
+            }
+          }}
+        >
+          <GoogleSignInButton busy={busy} />
+          <span className="login-separator flex items-center gap-sm text-center text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border/75 after:h-px after:flex-1 after:bg-border/75">
+            or sign in with email
+          </span>
+        </form>
+      )}
       <form
         className="grid gap-sm"
         onSubmit={async (event) => {

@@ -2,22 +2,19 @@
 
 import { useState } from "react";
 
-import { urls } from "@shared/config/urls";
-import { useStudioRequest } from "@shared/runtime/studio";
-import { StudioButton } from "@shared/ui/button";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { StudioButton } from "@shared/ui/studio-button";
 
 export function TransferPortfolio({
-  id,
   onTransferred,
   revision,
+  transferAction,
 }: {
-  id: string;
   onTransferred: () => void;
   revision: number;
+  transferAction: (body: string) => Promise<{ ok: true } | { error: string }>;
 }) {
-  const request = useStudioRequest();
   const [email, setEmail] = useState("");
   const [error, showError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,13 +29,9 @@ export function TransferPortfolio({
     setBusy(true);
     showError("");
     try {
-      const response = await request(urls.studio.managedTransfer(id), {
-        body: JSON.stringify({ email, revision }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+      const body = JSON.stringify({ email, revision });
+      const result = await transferAction(body);
+      if ("error" in result) throw new Error(result.error);
       onTransferred();
     } catch (reason) {
       showError(reason instanceof Error ? reason.message : "Could not transfer.");
@@ -71,7 +64,7 @@ export function TransferPortfolio({
             value={email}
           />
         </LibraryLabel>
-        <StudioButton disabled={busy} tone="secondary" type="submit" variant="outline">
+        <StudioButton disabled={busy} type="submit" variant="subtle">
           {busy ? "Transferring…" : "Transfer portfolio"}
         </StudioButton>
       </form>

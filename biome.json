@@ -287,11 +287,6 @@
   },
   "markdown": {
     "analyzeEmbeds": false,
-    "formatter": {
-      "enabled": true,
-      "formatEmbeds": true,
-      "lineWidth": 100
-    },
     "linter": {
       "enabled": true
     },

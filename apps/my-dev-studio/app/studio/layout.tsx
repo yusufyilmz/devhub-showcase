@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 
 import { StudioShell } from "@shared/assistant/portfolio";
 import { StudioCompanion } from "@shared/assistant/studio-companion";
-import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 
 import { getAccountMenu } from "@/services/home/get-account-menu";
@@ -29,9 +29,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       tools={
         <div className="admin-tools flex items-center gap-3">
           {action.signedIn && isPageForgeEnabled() && (
-            <Button href={sitesPath} variant="ghost">
+            <StudioButton href={sitesPath} variant="ghost">
               Sites
-            </Button>
+            </StudioButton>
           )}
           <ThemeToggle />
           {await getAccountMenu({ action, protectDraft: path.endsWith("/edit") })}

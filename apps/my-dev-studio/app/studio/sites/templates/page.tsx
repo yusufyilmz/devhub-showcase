@@ -1,10 +1,15 @@
 import { pageForgePageContentSchema } from "@shared/lib/schemas/pageforge";
-import { pageForgeStarter } from "@shared/lib/services/pageforge-templates";
+import {
+  pageForgeStarter,
+  pageForgeStarters,
+  pageForgeTemplateKey,
+} from "@shared/lib/services/pageforge-templates";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
 import { PageForgePageComposition } from "@shared/ui/pageforge";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitesPath } from "@/services/pageforge/builder-paths";
@@ -14,11 +19,12 @@ import { applyStarter } from "../actions";
 export default async function PageForgeTemplates({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; starter?: string }>;
 }) {
   await requirePageForgeBuilder();
-  const { error } = await searchParams;
-  const { pages, id, version, label } = pageForgeStarter;
+  const { error, starter: selected } = await searchParams;
+  const starter = pageForgeStarters.find(({ id }) => id === selected) ?? pageForgeStarter;
+  const { pages, label } = starter;
   const navigationLabels = Object.fromEntries(pages.map((page) => [page.id, page.document.title]));
   return (
     <main
@@ -27,21 +33,36 @@ export default async function PageForgeTemplates({
       tabIndex={-1}
     >
       <div>
-        <Button href={sitesPath} variant="link">
+        <StudioButton href={sitesPath} variant="link">
           All sites
-        </Button>
+        </StudioButton>
         <h1 className="text-3xl font-semibold">{label}</h1>
       </div>
+      <nav aria-label="Site starters" className="flex flex-wrap gap-xs">
+        {pageForgeStarters.map((entry) => (
+          <StudioButton
+            aria-current={entry.id === starter.id ? "page" : undefined}
+            href={`${sitesPath}/templates?starter=${entry.id}`}
+            key={entry.id}
+            variant="outline"
+          >
+            {entry.label}
+          </StudioButton>
+        ))}
+      </nav>
       <form
         action={applyStarter}
         className="grid max-w-lg gap-sm rounded-xl border border-border bg-card p-lg"
       >
-        <Input name="template" type="hidden" value={`${id}@${version}`} />
+        <Input name="template" type="hidden" value={pageForgeTemplateKey(starter)} />
+        <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
         {error && (
           <p role="alert">
             {error === "duplicate"
               ? "Choose a different site handle."
-              : "Select a homepage from included pages and check your available site capacity."}
+              : error === "capacity"
+                ? "Your site limit has been reached. Existing drafts remain editable."
+                : "Select a homepage from included pages and check your available site capacity."}
           </p>
         )}
         <Label className="grid gap-xs">
@@ -63,7 +84,7 @@ export default async function PageForgeTemplates({
         </fieldset>
         <Label className="grid gap-xs">
           Homepage
-          <NativeSelect defaultValue="intro" name="home">
+          <NativeSelect defaultValue={pages[0]?.key} name="home">
             {pages.map((page) => (
               <option key={page.key} value={page.key}>
                 {page.document.title}
@@ -94,7 +115,7 @@ export default async function PageForgeTemplates({
             navigationLabels={navigationLabels}
             pageId={page.id}
             settings={{
-              homePageId: pages[0].id,
+              homePageId: pages[0]?.id ?? null,
               navigation: pages.map(({ id: pageId }) => pageId),
               schemaVersion: 1,
               theme: "system",

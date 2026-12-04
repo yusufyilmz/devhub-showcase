@@ -19,6 +19,7 @@
     "./meal": "./src/services/meal/index.ts",
     "./types": "./src/types/index.ts",
     "./services/pageforge-templates": "./src/services/pageforge/templates.ts",
+    "./services/pageforge-transfer": "./src/services/pageforge/transfer.ts",
     "./services/pageforge-edits": "./src/services/pageforge/page-edits.ts",
     "./schemas/pageforge": "./src/schemas/page/pageforge.ts",
     "./schemas": "./src/schemas/index.ts",
@@ -96,6 +97,8 @@
     "./section": "./src/schemas/section/index.ts",
     "./section-templates": "./src/schemas/section/templates.ts",
     "./repositories/pageforge-releases": "./src/repositories/pageforge/releases.ts",
+    "./repositories/pageforge-collections": "./src/repositories/pageforge/collections.ts",
+    "./repositories/pageforge-domains": "./src/repositories/pageforge/domains.ts",
     "./repositories/pageforge": "./src/repositories/pageforge/drafts.ts",
     "./services/pageforge": "./src/services/pageforge/save-page.ts",
     "./pageforge-import": "./src/services/portfolio/pageforge-import.ts",
@@ -147,6 +150,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24.15.0 <25"
+    "node": ">=26"
   }
 }

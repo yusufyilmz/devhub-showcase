@@ -34,13 +34,19 @@ describe("private job mutations", () => {
     expect((await POST(request("https://studio.test"))).status).toBe(403);
     expect(mocks.change).not.toHaveBeenCalled();
   });
-  it("passes the confirmed workspace and parsed command to the feature", async () => {
-    const response = await POST(request("https://studio.test"));
+  it("rejects routine writes on the HTTP route", async () => {
+    expect((await POST(request("https://studio.test"))).status).toBe(400);
+    expect(mocks.change).not.toHaveBeenCalled();
+  });
+  it("passes the confirmed workspace and parsed draft command to the feature", async () => {
+    const response = await POST(
+      request("https://studio.test", '{"action":"draft","id":"example"}'),
+    );
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(mocks.change).toHaveBeenCalledWith(
       { user: { id: "confirmed-user" } },
-      { action: "delete", id: "example" },
+      { action: "draft", id: "example" },
       expect.any(AbortSignal),
     );
   });

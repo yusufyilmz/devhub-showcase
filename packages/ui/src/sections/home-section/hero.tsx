@@ -1,4 +1,4 @@
-import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { Background } from "../../layout";
 import { HeroBlock } from "../hero-section/HeroBlock";
 import { PortfolioPreview } from "./portfolio-preview";
@@ -11,16 +11,16 @@ export function HomeHeroSection({ action, exampleHref }: HomeHeroSectionOptions)
       <HeroBlock
         actions={
           <>
-            <Button className={heroStyles.element6} href={action.href}>
+            <StudioButton className={heroStyles.element6} href={action.href} variant="default">
               {action.label} <span aria-hidden="true">↗</span>
-            </Button>
-            <Button
+            </StudioButton>
+            <StudioButton
               className={heroStyles.element7}
               href={exampleHref ?? "https://mydevstudio.vercel.app/yusufyilmz"}
               variant="link"
             >
               See a real portfolio <span aria-hidden="true">→</span>
-            </Button>
+            </StudioButton>
           </>
         }
         description="Build a portfolio and a downloadable CV from the same saved details. Start with your existing CV or build your draft one section at a time."

@@ -8,11 +8,11 @@ Use [shared setup and result rules](index.md#before-you-start). Replace the host
 
 **Manual result:** Not run. Record preview URL, commit/PR, tester/date, role and safe evidence when executing.
 
-| Step | Clickable URL                                                  | Route path         | Action                                                                      | Expected result                             | Actual result / evidence |
-| ---- | -------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------- | ------------------------------------------- | ------------------------ |
-| 1    | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Replace with the exact control and primary action.                          | State the observable result.                | Not run                  |
-| 2    | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reload or revisit the feature.                                              | State what persists and what stays private. | Not run                  |
-| 3    | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Exercise a safe failure/retry/conflict or unauthorized role where relevant. | State the safe result and recovery action.  | Not run                  |
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Replace with the exact control and primary action. | State the observable result. | Not run |
+| 2 | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reload or revisit the feature. | State what persists and what stays private. | Not run |
+| 3 | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Exercise a safe failure/retry/conflict or unauthorized role where relevant. | State the safe result and recovery action. | Not run |
 
 ## Related evidence and detail
 

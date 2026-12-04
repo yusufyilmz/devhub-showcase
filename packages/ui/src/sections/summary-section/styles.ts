@@ -1,4 +1,4 @@
-import { studioButtonClass } from "../../buttons";
+import { studioButtonClass } from "../../buttons/studio-button";
 import { eyebrowClass } from "../../display/typography";
 
 export const summarySectionStyles = {
@@ -14,7 +14,7 @@ export const summarySectionStyles = {
     "hero-intro [max-width:680px] [font-size:15px] [line-height:1.85] [color:var(--muted-foreground)] max-[767px]:[font-size:13px]",
   element8: "hero-actions [display:flex] [flex-wrap:wrap] [gap:12px] [margin:34px_0]",
   element9: studioButtonClass.primary,
-  element10: studioButtonClass.secondary,
+  element10: studioButtonClass.subtle,
   element11:
     "hero-details [display:flex] [flex-wrap:wrap] [gap:32px] [font-size:11px] [color:var(--muted-foreground)] [&_strong]:[font-weight:600] [&_strong]:[color:var(--foreground)] max-[767px]:[gap:12px_22px] [line-height:1.8]",
   element12:

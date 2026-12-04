@@ -9,6 +9,7 @@ import { Feedback } from "@shared/ui/feedback";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
+import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
 import { Typography } from "@shared/ui/typography";
 
@@ -262,9 +263,9 @@ export function TrelloBoardWorkspace({
             Edit board
           </Button>
           {href && (
-            <Button href={href} variant="ghost">
+            <StudioButton href={href} variant="ghost">
               Open in Trello
-            </Button>
+            </StudioButton>
           )}
         </div>
       </header>

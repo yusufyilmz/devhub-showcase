@@ -2,13 +2,13 @@
 
 The monorepo keeps reusable infrastructure separate from portfolio features:
 
-| Package        | Responsibility                                                                                           | Must not depend on                                        |
-| -------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `@shared/auth` | Supabase browser/server clients, verified identity, session refresh, Google/password/logout handlers     | Portfolio documents, repositories, UI, app routes         |
-| `@shared/ui`   | Cards, reveal cards, buttons, timeline, fields, collection editor, login panel, studio shell, shared CSS | Auth clients, database tables, portfolio content, Next.js |
-| `@shared/lib`  | Portfolio schemas, repositories, ownership and provisioning                                              | Application route implementations                         |
-| `@shared/ui`   | Existing portfolio sections and MUI theme adapter; compatibility exports for moved components            | Application route implementations                         |
-| `apps/web`     | Portfolio routes, page content and auth configuration                                                    | Other apps                                                |
+| Package | Responsibility | Must not depend on |
+| --- | --- | --- |
+| `@shared/auth` | Supabase browser/server clients, verified identity, session refresh, Google/password/logout handlers | Portfolio documents, repositories, UI, app routes |
+| `@shared/ui` | Cards, reveal cards, buttons, timeline, fields, collection editor, login panel, studio shell, shared CSS | Auth clients, database tables, portfolio content, Next.js |
+| `@shared/lib` | Portfolio schemas, repositories, ownership and provisioning | Application route implementations |
+| `@shared/ui` | Existing portfolio sections and MUI theme adapter; compatibility exports for moved components | Application route implementations |
+| `apps/web` | Portfolio routes, page content and auth configuration | Other apps |
 
 Authentication verifies identity. Application guards and database policies still authorize access. The portfolio's `requireWorkspace` and main-owner review moderation stay in the portfolio app. They are not part of generic sign in and must not be reused to authorize workouts.
 
@@ -32,7 +32,7 @@ export const auth = createAuthHandlers({
   callbackPath: "/auth/callback",
   createClient: () => createClient(), // Provide the fitness Database generic when available.
   loginPath: "/login",
-  successPath: "/dashboard",
+  successPath: "/dashboard"
 });
 ```
 

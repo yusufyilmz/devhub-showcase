@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@shared/ui/dialog";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import type { AgentFeature, AgentGuide } from "./types";
 
@@ -77,7 +78,7 @@ export function FeatureGuide({
   return (
     <Dialog onOpenChange={setOpen} open={open}>
       <DialogTrigger asChild>
-        <Button
+        <StudioButton
           aria-label="Open feature guide"
           className="agent-guide-toggle"
           title="Feature guide"
@@ -85,7 +86,7 @@ export function FeatureGuide({
           variant="unstyled"
         >
           <BookOpen aria-hidden="true" size={17} />
-        </Button>
+        </StudioButton>
       </DialogTrigger>
       <DialogContent className="agent-guide-dialog">
         <DialogHeader>
@@ -129,7 +130,7 @@ export function FeatureGuide({
                             <Button
                               aria-label={`Mark ${title} as used`}
                               disabled={!loaded}
-                              onClick={() => void onComplete(id)}
+                              onClick={() => onComplete(id)}
                               type="button"
                               variant="outline"
                             >

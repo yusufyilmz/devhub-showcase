@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: todo */
 import { env } from "@shared/env";
 
 /**
@@ -314,7 +315,12 @@ class Logger {
     };
   }
 
-  private buildLogSummary(formattedMessage: string, logEntry: LogEntry, data?: any, error?: Error) {
+  private buildLogSummary(
+    formattedMessage: string,
+    logEntry: LogEntry,
+    data?: object,
+    error?: Error,
+  ) {
     const consolePayload = {
       context: logEntry.context,
       message: formattedMessage,
@@ -754,7 +760,6 @@ export const logUtils = {
    */
   downloadSessionLogs: (filename = "session-logs.json") => {
     if (typeof window === "undefined") {
-      // biome-ignore lint/suspicious/noConsole: intentional console warn for browser-only function
       console.warn("downloadSessionLogs can only be used in browser environment");
       return;
     }

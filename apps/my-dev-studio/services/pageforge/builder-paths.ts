@@ -3,7 +3,6 @@ export const sitePath = (siteId: string) => `${sitesPath}/${siteId}`;
 export const pagePath = (siteId: string, pageId: string) => `${sitePath(siteId)}/pages/${pageId}`;
 export const previewPath = (siteId: string, pageId: string) =>
   `${pagePath(siteId, pageId)}/preview`;
-export const draftApiPath = (siteId: string, pageId: string) => `/api${pagePath(siteId, pageId)}`;
 
 export const releasePath = (siteId: string) => `${sitePath(siteId)}/release`;
 export const publicSitePath = (handle: string, path = "") =>
@@ -12,3 +11,22 @@ export const draftAssetPath = (siteId: string, id: string) =>
   `/api/studio/sites/${siteId}/assets/${id}`;
 export const publicAssetPath = (handle: string, id: string) =>
   `/api/pageforge/media/${handle}/${id}`;
+
+export function collectionsPath(
+  siteId: string,
+  collection?: string,
+  entry?: string,
+  result?: string,
+) {
+  const params = new URLSearchParams();
+  if (collection) params.set("collection", collection);
+  if (entry) params.set("entry", entry);
+  if (result) params.set("result", result);
+  return `${sitePath(siteId)}/collections${params.size ? `?${params}` : ""}`;
+}
+
+export const pageForgeAssistantPath = `${sitesPath}/assistant`;
+
+export function pageForgeSectionAssistantPath(siteId: string, pageId: string, placementId: string) {
+  return `${pageForgeAssistantPath}?${new URLSearchParams({ pageId, placementId, siteId })}`;
+}

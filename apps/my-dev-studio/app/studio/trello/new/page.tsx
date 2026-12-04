@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 
 import { StudioHeading } from "@shared/assistant/portfolio";
 import { TrelloBoardCreateForm } from "@shared/trello/pages";
-import { StudioButton } from "@shared/ui/button";
 import { Feedback } from "@shared/ui/feedback";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { requirePortfolioAdmin } from "@/services/management/get-portfolios";
 import { trelloConfig } from "@/services/trello/get-config";
@@ -34,7 +34,7 @@ export default async function CreateTrelloBoardPage() {
           title="Trello is not connected"
           variant="info"
         >
-          <StudioButton href="/studio/trello" tone="secondary" variant="outline">
+          <StudioButton href="/studio/trello" variant="subtle">
             Back to boards
           </StudioButton>
         </Feedback>

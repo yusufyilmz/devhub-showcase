@@ -1,9 +1,6 @@
 ---
 name: mydevstudio-sections
-description: Extend MyDevStudio portfolio sections, compositions, hero
-  backgrounds and social work showcases. Use for renderer registration, section
-  settings, custom sections, ordering, previews and earlier profile
-  compatibility.
+description: Extend MyDevStudio portfolio sections, compositions, hero backgrounds and social work showcases. Use for renderer registration, section settings, custom sections, ordering, previews and earlier profile compatibility.
 ---
 
 # MyDevStudio sections

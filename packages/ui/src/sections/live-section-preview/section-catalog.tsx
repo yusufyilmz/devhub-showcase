@@ -12,6 +12,7 @@ import {
 } from "@shared/config";
 
 import { Button } from "../../buttons";
+import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
 import { Badge } from "../../feedback/badge";
 import { Input, Label } from "../../forms";
@@ -135,7 +136,7 @@ export function SectionCatalog({
                 <div className="section-catalog-card-copy">
                   <span className="section-catalog-card-category">{category}</span>
                   <h4>
-                    <Button
+                    <StudioButton
                       aria-controls={selected === exampleId ? `${id}-preview` : undefined}
                       aria-pressed={selected === exampleId}
                       className="section-catalog-card-button"
@@ -148,7 +149,7 @@ export function SectionCatalog({
                       variant="unstyled"
                     >
                       {name}
-                    </Button>
+                    </StudioButton>
                   </h4>
                   <p>{description}</p>
                 </div>

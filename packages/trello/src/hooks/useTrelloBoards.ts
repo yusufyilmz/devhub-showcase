@@ -197,6 +197,7 @@ export const useTrelloBoards = (
       const interval = setInterval(refetch, refreshInterval);
       return () => clearInterval(interval);
     }
+    return undefined;
   }, [refreshInterval, refetch]);
 
   return {

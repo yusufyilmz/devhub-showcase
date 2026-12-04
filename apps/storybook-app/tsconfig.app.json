@@ -2,7 +2,6 @@
   "compilerOptions": {
     "allowArbitraryExtensions": true,
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
     "jsx": "react-jsx",
     "lib": ["es2025", "DOM"],
     "module": "esnext",

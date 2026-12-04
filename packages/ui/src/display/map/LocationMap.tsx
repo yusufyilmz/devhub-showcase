@@ -7,7 +7,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { Button } from "../../buttons/button";
+import { StudioButton } from "../../buttons/studio-button";
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { locationMapStyles } from "./styles";
 import type { LocationMapProps } from "./types";
@@ -51,27 +51,28 @@ function MapPreview({ latitude, longitude, title, language }: LocationMapProps) 
           <div className={locationMapStyles.placeholder}>
             <MapPin aria-hidden="true" className="size-7 text-primary" />
             <p className="font-medium">{title}</p>
-            <Button
+            <StudioButton
               aria-busy={status === "loading"}
               className="h-auto min-h-10 min-w-0 max-w-full whitespace-normal"
               disabled={passive || status === "loading"}
               onClick={() => setStatus("loading")}
               startIcon={<MapPin />}
               type="button"
+              variant="default"
             >
               {text.loadMap}
-            </Button>
+            </StudioButton>
           </div>
         )}
       </div>
-      <Button
+      <StudioButton
         className="h-auto min-h-10 min-w-0 max-w-full self-start justify-start whitespace-normal"
         endIcon={<ArrowUpRight />}
         href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`}
         variant="link"
       >
         {text.viewMap}
-      </Button>
+      </StudioButton>
     </div>
   );
 }

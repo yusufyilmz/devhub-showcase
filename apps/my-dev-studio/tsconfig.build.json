@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "incremental": true
+  },
+  "exclude": ["node_modules", "tests", "uitests", "**/*.test.ts", "**/*.test.tsx"],
+  "extends": "./tsconfig.json"
+}

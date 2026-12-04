@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it } from "vitest";
 
+import { PageForgeMenuContent } from "./menu-content";
 import * as composition from "./page-composition";
 
 const home = "10000000-0000-4000-8000-000000000001";
@@ -68,5 +69,25 @@ describe("PageForge page composition", () => {
     expect(markup).toContain("Meet the team");
     expect(markup).toContain("Contact us");
     expect(markup).not.toContain("Private draft text");
+  });
+
+  it("renders dietary labels and distinguishes zero from missing prices", () => {
+    const markup = renderToStaticMarkup(
+      <PageForgeMenuContent
+        language="en"
+        menu={{
+          categories: [
+            {
+              items: [{ dietary: "Vegan", name: "Olives", price: 0 }, { name: "Market fish" }],
+              name: "Specials",
+            },
+          ],
+          currency: "EUR",
+        }}
+      />,
+    );
+    expect(markup).toContain("€0.00");
+    expect(markup).toContain("Vegan");
+    expect(markup).toContain("Ask for price");
   });
 });

@@ -4,7 +4,7 @@ import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/config
 import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
 
-import { Button } from "../buttons/button/Button";
+import { StudioButton } from "../buttons/studio-button";
 import {
   appearanceLabel,
   appearancePreviewStyle,
@@ -44,7 +44,7 @@ function PreferenceField({ preference }: { preference: (typeof preferenceGroups)
       <legend>{appearanceLabel(preference)}</legend>
       <div className="appearance-options" data-options={preference}>
         {["", ...(themeOptions[preference] ?? [])].map((value, index) => (
-          <Button
+          <StudioButton
             aria-label={`${appearanceLabel(preference)}: ${value || "Page default"}`}
             aria-pressed={(preferences[preference] ?? "") === value}
             className="appearance-choice"
@@ -63,7 +63,7 @@ function PreferenceField({ preference }: { preference: (typeof preferenceGroups)
               {appearanceSample(preference, value)}
             </span>
             <span>{appearanceLabel(value || "Page default")}</span>
-          </Button>
+          </StudioButton>
         ))}
       </div>
     </fieldset>
@@ -84,7 +84,7 @@ export function AppearanceOptions() {
               <legend>Color mode</legend>
               <div className="appearance-options">
                 {(["light", "dark", "system"] as const).map((value) => (
-                  <Button
+                  <StudioButton
                     aria-label={`Mode: ${value}`}
                     aria-pressed={(mode ?? "system") === value}
                     className="appearance-choice"
@@ -104,7 +104,7 @@ export function AppearanceOptions() {
                       <i />
                     </span>
                     <span>{value}</span>
-                  </Button>
+                  </StudioButton>
                 ))}
               </div>
             </fieldset>

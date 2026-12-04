@@ -3,19 +3,22 @@
 import { useState } from "react";
 
 import { type PortfolioProfile, type PortfolioType, portfolioTypes } from "@shared/config";
-import { urls } from "@shared/config/urls";
 import { createEmptyProfile } from "@shared/lib/profiles";
-import { useStudioRequest } from "@shared/runtime/studio";
-import { StudioButton } from "@shared/ui/button";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { NativeSelect as LibraryNativeSelect } from "@shared/ui/native-select";
+import { StudioButton } from "@shared/ui/studio-button";
 
 function errorMessage(reason: unknown) {
   return reason instanceof Error ? reason.message : "Could not process the portfolio.";
 }
-export function CreatePortfolio({ onCreated }: { onCreated: (id: string) => void }) {
-  const request = useStudioRequest();
+export function CreatePortfolio({
+  createAction,
+  onCreated,
+}: {
+  createAction: (body: string) => Promise<{ id: string } | { error: string }>;
+  onCreated: (id: string) => void;
+}) {
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -55,13 +58,9 @@ export function CreatePortfolio({ onCreated }: { onCreated: (id: string) => void
         portfolioType: type,
         templateChosen: true,
       };
-      const response = await request(urls.studio.managed(), {
-        body: JSON.stringify({ profile, username }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+      const body = JSON.stringify({ profile, username });
+      const result = await createAction(body);
+      if ("error" in result) throw new Error(result.error);
       onCreated(result.id);
     } catch (reason) {
       showError(reason instanceof Error ? reason.message : "Could not create the portfolio.");
@@ -163,12 +162,7 @@ export function CreatePortfolio({ onCreated }: { onCreated: (id: string) => void
             {busy ? "Creating…" : "Create private portfolio"}
           </StudioButton>
           {imported && (
-            <StudioButton
-              onClick={() => setImported(null)}
-              tone="secondary"
-              type="button"
-              variant="outline"
-            >
+            <StudioButton onClick={() => setImported(null)} type="button" variant="subtle">
               Clear imported content
             </StudioButton>
           )}

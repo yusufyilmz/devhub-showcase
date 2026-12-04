@@ -30,11 +30,15 @@ New owners and existing owners using **Start from scratch** enter the same setup
 
 The signed-in [profile menu](testing/manual/profile-menu.md) provides account navigation. Studio appearance and companion preferences sync with the signed-in account once the preferences migration is applied. Saved portfolio appearance is controlled in the portfolio editor. The companion feature guide tracks progress for signed-in users. See [appearance](testing/manual/appearance.md) and the [companion guide](testing/manual/companion-feature-guide.md).
 
+Code: portfolio setup and the companion are shared Studio compositions in `@shared/assistant`. Studio account preferences use `/api/account-preferences` and are stored separately from saved portfolio appearance.
+
 ## Job Hunter and LinkedIn alerts
 
 Confirmed owners can use `/studio/jobs` to keep private saved searches, matches, alerts and application status. Configured provider discovery and CV matching can suggest jobs. Owners can prepare and edit a tailored CV summary and cover letter before applying on the original job site. Scheduled scans, AI matching and browser alerts require their documented configuration. See [Job Hunter](testing/manual/job-hunter.md).
 
 LinkedIn email alerts can be forwarded to a private inbox when the inbound relay is configured. Owners review imported links and choose what to keep. A reviewed job can be saved without a score. See [LinkedIn alert setup and verification](testing/manual/linkedin-job-alerts.md).
+
+Code: the Job Hunter UI lives in `packages/assistant/src/portfolio/components/jobs`. The Studio app owns `/studio/jobs`, `/api/jobs`, and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`.
 
 ## Personal workspaces and sharing
 
@@ -119,6 +123,8 @@ The platform homepage has separate branding, metadata and theme storage. Its sig
 The layout gallery offers fictional examples for each supported layout. Filters, previous/next controls and swipe have no autoplay and respect reduced motion. Illustrative portfolio/CV tabs are keyboard accessible and never save changes.
 
 Examples live at `/p/examples/{slug}`, with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/services/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
+
+Code: homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ copy is `packages/config/src/copy/site-copy/faq.ts`; keep it aligned with the visible feature cards and this inventory.
 
 ## Search and public branding
 

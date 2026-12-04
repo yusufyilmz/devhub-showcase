@@ -10,16 +10,17 @@ import { pageForgeSectionPresets as starters } from "@shared/lib/services/pagefo
 import { Button } from "@shared/ui/button";
 import { NativeSelect } from "@shared/ui/native-select";
 import { PageForgeLayoutPicker, PageForgePageComposition } from "@shared/ui/pageforge";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import {
-  draftApiPath,
   draftAssetPath,
+  pageForgeSectionAssistantPath,
   previewPath,
   sitePath,
 } from "@/services/pageforge/builder-paths";
 
 import { PageInspector } from "./page-inspector";
-import { usePageDraft } from "./use-page-draft";
+import { type LoadDraftAction, type SaveDraftAction, usePageDraft } from "./use-page-draft";
 
 function newIds() {
   return { placementId: crypto.randomUUID(), sectionId: crypto.randomUUID() };
@@ -28,19 +29,23 @@ function newIds() {
 export function PageBuilder({
   assets = [],
   initial,
+  loadAction,
   settings,
+  saveAction,
   siteId,
   pageId,
   pages,
 }: {
   assets?: PageForgeAsset[];
   initial: PageForgeDraft;
+  loadAction: LoadDraftAction;
+  saveAction: SaveDraftAction;
   settings: PageForgeSettings;
   siteId: string;
   pageId: string;
   pages: { id: string; title: string }[];
 }) {
-  const editor = usePageDraft(initial, draftApiPath(siteId, pageId));
+  const editor = usePageDraft(initial, loadAction, saveAction);
   const [selected, setSelected] = useState<string>(initial.document.placements[0]?.id ?? "");
   const [dirty, setDirty] = useState(false);
   const [phone, setPhone] = useState(false);
@@ -122,22 +127,30 @@ export function PageBuilder({
     >
       <div className="flex flex-wrap items-start justify-between gap-sm">
         <div>
-          <Button href={sitePath(siteId)} variant="link">
+          <StudioButton href={sitePath(siteId)} variant="link">
             Site settings
-          </Button>
+          </StudioButton>
           <h1 className="text-3xl font-semibold tracking-tight">
             Edit {editor.draft.document.title}
           </h1>
         </div>
         <div className="flex flex-wrap gap-sm">
-          <Button
+          {active && !editor.hasEdits && !dirty && !locked && (
+            <StudioButton
+              href={pageForgeSectionAssistantPath(siteId, pageId, active.id)}
+              variant="outline"
+            >
+              Revise selected section with AI
+            </StudioButton>
+          )}
+          <StudioButton
             href={previewPath(siteId, pageId)}
             rel="noopener"
             target="_blank"
             variant="outline"
           >
             Open saved preview
-          </Button>
+          </StudioButton>
           <Button
             disabled={editor.busy || editor.conflict || !editor.hasEdits}
             onClick={editor.save}

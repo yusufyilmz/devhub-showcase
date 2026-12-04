@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { TrelloBoardWorkspace } from "@shared/trello/pages";
-import { Button, StudioButton } from "@shared/ui/button";
 import { Feedback } from "@shared/ui/feedback";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { openBoard } from "@/services/trello/get-board-access";
 
@@ -31,9 +31,9 @@ export default async function TrelloWorkspacePage({
       id="admin-content"
     >
       <div>
-        <Button href="/studio/trello" size="sm" variant="ghost">
+        <StudioButton href="/studio/trello" size="sm" variant="ghost">
           ← All boards
-        </Button>
+        </StudioButton>
       </div>
       {access.ok &&
       lists?.success &&
@@ -53,7 +53,7 @@ export default async function TrelloWorkspacePage({
           title="Could not load this board"
           variant="danger"
         >
-          <StudioButton href={`/studio/trello/boards/${boardId}`} tone="secondary">
+          <StudioButton href={`/studio/trello/boards/${boardId}`} variant="subtle">
             Try again
           </StudioButton>
         </Feedback>

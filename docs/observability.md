@@ -14,9 +14,7 @@ Use the existing **Pino** logging as the free baseline. Adopt **Sentry Developer
 | Log level            | Both entry points honor `LOG_LEVEL`                            |
 | Application identity | Both use `APPLICATION_NAME`                                    |
 
-pnpm exec playwright install chromium
-| Distributed traces, dashboards and alerts | Proposed below; not active merely by merging this guide |
-| Automatic telemetry redaction | Not configured in the existing logger factories; callers must allowlist safe fields |
+pnpm exec playwright install chromium | Distributed traces, dashboards and alerts | Proposed below; not active merely by merging this guide | | Automatic telemetry redaction | Not configured in the existing logger factories; callers must allowlist safe fields |
 
 The two existing logger factories are not identical: `packages/log` includes environment and ISO timestamps, string levels and pretty development output; the lib logger retains Pino defaults. Do not assume one schema across both. Use the entry point already used by the affected package and normalize fields in a separately tested implementation when needed.
 

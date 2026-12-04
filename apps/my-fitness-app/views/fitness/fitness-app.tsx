@@ -6,6 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Skeleton } from "@shared/ui/skeleton";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { initializeFitnessNotifications } from "@/services/notifications/browser";
 import { DemoWorkspaceGateway, HttpWorkspaceGateway } from "@/services/task-workspace/gateway";
@@ -45,9 +46,9 @@ export function FitnessApp({ demo = false }: { demo?: boolean }) {
           <Button onClick={() => location.reload()} type="button">
             Retry
           </Button>
-          <Button href="/login" variant="outline">
+          <StudioButton href="/login" variant="outline">
             Sign in
-          </Button>
+          </StudioButton>
         </div>
       </main>
     );

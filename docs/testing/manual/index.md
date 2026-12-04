@@ -1,6 +1,6 @@
 # Manual feature testing
 
-Local tooling: [Local development, Turbopack, and test login](local-development.md).
+Local tooling: [Local development, Turbopack, and test login](local-development.md). OAuth: [Studio Google sign-in](local-development.md#studio-google-sign-in).
 
 Shared feature ownership: [Assistant, chat, companion and portfolio migration](assistant-package.md).
 
@@ -31,71 +31,78 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 
 ## Feature guides
 
-| Feature                                                            | Scope/status                                                                                                  | Manual steps                            |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| LinkedIn job-alert imports                                         | Local follow-up; live email relay verification pending                                                        | [Open guide](linkedin-job-alerts.md)    |
-| Profile menu                                                       | Signed-in workspace navigation                                                                                | [Open guide](profile-menu.md)           |
-| Shared environment validation                                      | Centralized app and package configuration                                                                     | [Open guide](shared-environment.md)     |
-| Job Hunter                                                         | Local MVP; provider and deployed verification pending                                                         | [Open guide](job-hunter.md)             |
-| ChatGPT job-research import                                        | Manual paste into Job Hunter; no ChatGPT webhook; report-history migration not applied to production          | [Open guide](chatgpt-job-import.md)     |
-| Trello boards                                                      | Optional administrator integration; live provider verification pending                                        | [Open guide](trello.md)                 |
-| My Calendar                                                        | Private Studio tasks and shared Fitness views; live Google verification pending                               | [Open guide](my-calendar.md)            |
-| Homepage registry, composer, current features and section browser  | Implemented                                                                                                   | [Open guide](home.md)                   |
-| Server-rendered fictional portfolios and images                    | Implemented; includes carousel autoplay                                                                       | [Open guide](examples.md)               |
-| Curated profession presets — task 12                               | Implemented                                                                                                   | [Open guide](curated-templates.md)      |
-| Appearance picker, fonts, tokens and stored preferences            | Implemented                                                                                                   | [Open guide](appearance.md)             |
-| Page section rail and hover previews                               | Implemented where the page has navigable sections                                                             | [Open guide](section-navigation.md)     |
-| Shared controls, feedback, forms and layout                        | Implemented; flat Once-style surfaces; local Storybook required                                               | [Open guide](shared-ui.md)              |
-| Studio editor header, section hierarchy and footer                 | Implemented; verify at desktop and phone widths                                                               | [Open guide](editor-presentation.md)    |
-| Engineer portfolio and featured introduction                       | Section spacing, language cards, résumé preview, experience folders, and the featured hero                    | [Open guide](featured-portfolio.md)     |
-| Assistant companions                                               | Animated launchers, chat input companions, request reactions, guest guidance and notices                      | [Open guide](agent-companion.md)        |
-| Portfolio referral reviews                                         | Owner-only moderation under the original portfolio username                                                   | [Guide](portfolio-reviews.md)           |
-| Companion feature guides                                           | Timed contextual tips, feature catalogs, and private completion progress                                      | [Guide](companion-feature-guide.md)     |
-| Full-page compositions and Storybook previews                      | Implemented for MyDevStudio screen families                                                                   | [Open guide](page-compositions.md)      |
-| PageForge draft contract, API and shared composition               | Foundation with disposable database and Storybook verification                                                | [Open guide](pageforge-foundation.md)   |
-| PageForge private Site Builder and Page Builder                    | Optional configured workspace with saved owner previews                                                       | [Open guide](pageforge-builder.md)      |
-| PageForge releases, starter templates, and image approval          | Optional configured private pilot with signed-out release routes                                              | [Open guide](pageforge-release.md)      |
-| Sign-in screen, owner workspace and access boundaries              | Implemented; live OAuth needs provider configuration                                                          | [Open guide](authentication.md)         |
-| Guided portfolio setup, CV import and section-by-section details   | Implemented                                                                                                   | [Open guide](onboarding.md)             |
-| Completion checklist — task 06                                     | Implemented                                                                                                   | [Open guide](completion.md)             |
-| Draft undo/redo and reorder focus — task 09                        | Implemented                                                                                                   | [Open guide](undo-redo.md)              |
-| Browser recovery, failed save and conflicts — task 08              | Implemented for the main editor                                                                               | [Open guide](draft-recovery.md)         |
-| Portfolio editor, collapsible sidebar and save status footer       | Implemented locally; deployed verification pending                                                            | [Open guide](editor-workspace.md)       |
-| Private responsive preview — task 11                               | Implemented                                                                                                   | [Open guide](responsive-preview.md)     |
-| Drag-and-drop portfolio layout                                     | Owner-only arrangement in the responsive draft preview                                                        | [Open guide](visual-portfolio-order.md) |
-| Built-in sections, item selection and order                        | Implemented                                                                                                   | [Open guide](built-in-sections.md)      |
-| Custom section catalog and rich compositions                       | Implemented                                                                                                   | [Open guide](custom-sections.md)        |
-| Storybook section and Studio previews                              | Implemented with fictional fixtures                                                                           | [Open guide](storybook-previews.md)     |
-| Shared UI styles, card layouts, hover previews and folders         | Storybook checks for cards, tag effects, and folder peeks and reset                                           | [Open guide](shared-ui-styles.md)       |
-| Shared homepage and portfolio block styles, plus section editors   | Local Storybook and fixture verification                                                                      | [Open guide](portfolio-blocks.md)       |
-| Shared live section previews                                       | Home, managed creation and portfolio editor                                                                   | [Open guide](live-section-preview.md)   |
-| Private section templates and reviewed JSON import/export          | Implemented; template storage must be migrated                                                                | [Open guide](section-templates.md)      |
-| Independent website and CV languages                               | Implemented; authored text is not automatically translated                                                    | [Open guide](language.md)               |
-| PDF settings and ATS layouts — task 27                             | Implemented; ATS compatibility is not guaranteed                                                              | [Open guide](cv-layouts.md)             |
-| Hero media, YouTube and curated social cards — task 30             | Implemented; remote providers can be blocked                                                                  | [Open guide](media.md)                  |
-| Consent and reviewed CV import                                     | Optional configured integration                                                                               | [Open guide](cv-import.md)              |
-| Optional Google profile import                                     | Optional configured integration                                                                               | [Open guide](google-import.md)          |
-| Saved private and published public AI knowledge                    | Implemented; inspection makes no model call                                                                   | [Open guide](ai-knowledge.md)           |
-| AI change review, apply and undo — task 17                         | Optional configured integration                                                                               | [Open guide](ai-review.md)              |
-| Focused writing alternatives — task 18                             | Optional configured integration                                                                               | [Open guide](ai-writing.md)             |
-| Portfolio feedback — task 20                                       | Optional configured integration                                                                               | [Open guide](ai-feedback.md)            |
-| Centered Studio and portfolio chat, provider failure and streaming | Implemented UI; provider access is optional                                                                   | [Open guide](studio-chat.md)            |
-| Fitness assistant, workouts and shopping                           | Optional provider and Redis setup                                                                             | [Open guide](fitness-assistants.md)     |
-| Assistant token budgeting and saved prompt composition             | Implemented; hosted verification pending                                                                      | [Open guide](assistant-token-budget.md) |
-| Full-page visitor chat, access and published sources — task 21     | Optional configured integration                                                                               | [Open guide](visitor-chat.md)           |
-| Sandbox billing, assignment, quota and readiness screens           | Sandbox integration; includes desktop and mobile appearance checks                                            | [Open guide](billing.md)                |
-| Managed temporary portfolios and transfer                          | Implemented with desktop and mobile layout checks; administrator setup required                               | [Open guide](managed-portfolios.md)     |
-| Private CV versions — task 25                                      | Implemented; private-CV-library migration required                                                            | [Open guide](cv-versions.md)            |
-| Reviewed job-specific CV drafts — task 26                          | Implemented; local keyword matching, no provider call                                                         | [Open guide](job-cv.md)                 |
-| Private saved revision history — task 10                           | Implemented; history migration required; includes heading hierarchy check                                     | [Open guide](revision-history.md)       |
-| Independent website/CV fields — task 28                            | Implemented; publication migration required for public payload checks                                         | [Open guide](output-fields.md)          |
-| Testimonial moderation in the profile editor                       | Original portfolio owner only; testimonial migration required                                                 | [Open guide](testimonial-reviews.md)    |
-| Separate draft save, review, publish and withdraw — task 07        | Implemented; publication snapshot migration required                                                          | [Open guide](publication.md)            |
-| Retained username redirects — task 14                              | Implemented in PR #87                                                                                         | [Open guide](username-redirects.md)     |
-| Public/unlisted discovery — partial task 15                        | Public/unlisted implemented in PR #87; protected flow locally verified, separate migration pending            | [Open guide](unlisted.md)               |
-| Published branding, metadata and private/missing responses         | Implemented                                                                                                   | [Open guide](seo.md)                    |
-| Fresh Next.js build and CI regression — task 04 support            | Build fix shipped in PR #84; production verification is separate                                              | [Open guide](ci-build.md)               |
-| Reviewed scheduled snapshots — task 16                             | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](scheduled-publication.md)  |
+| Feature | Scope/status | Manual steps |
+| --- | --- | --- |
+| LinkedIn job-alert imports | Local follow-up; live email relay verification pending | [Open guide](linkedin-job-alerts.md) |
+| Profile menu | Signed-in workspace navigation | [Open guide](profile-menu.md) |
+| Shared environment validation | Centralized app and package configuration | [Open guide](shared-environment.md) |
+| Job Hunter | Saved searches and application updates use Server Actions. Discovery and delivery use the scheduler. | [Open guide](job-hunter.md) |
+| ChatGPT job-research import | Manual paste into Job Hunter with Server Actions for preview and confirmation | [Open guide](chatgpt-job-import.md) |
+| Trello boards | Optional administrator integration; live provider verification pending | [Open guide](trello.md) |
+| My Calendar | Private Studio tasks and shared Fitness views; live Google verification pending | [Open guide](my-calendar.md) |
+| Homepage registry, composer, current features and section browser | Implemented | [Open guide](home.md) |
+| Server-rendered fictional portfolios and images | Implemented; includes carousel autoplay | [Open guide](examples.md) |
+| Curated profession presets — task 12 | Implemented | [Open guide](curated-templates.md) |
+| Appearance picker, fonts, tokens and stored preferences | Implemented | [Open guide](appearance.md) |
+| Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](section-navigation.md) |
+| Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](shared-ui.md) |
+| Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](shared-buttons.md) |
+| Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](editor-presentation.md) |
+| Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and the featured hero | [Open guide](featured-portfolio.md) |
+| Assistant companions | Animated launchers, chat input companions, request reactions, guest guidance and notices | [Open guide](agent-companion.md) |
+| Portfolio referral reviews | Owner-only moderation under the original portfolio username | [Guide](portfolio-reviews.md) |
+| Companion feature guides | Timed contextual tips, feature catalogs, and private completion progress | [Guide](companion-feature-guide.md) |
+| Full-page compositions and Storybook previews | Implemented for MyDevStudio screen families | [Open guide](page-compositions.md) |
+| PageForge draft contract and shared composition | Editor saves and conflict recovery through Server Actions | [Open guide](pageforge-foundation.md) |
+| PageForge private Site Builder and Page Builder | Optional configured workspace with saved owner previews | [Open guide](pageforge-builder.md) |
+| PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](pageforge-release.md) |
+| PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](pageforge-pilot.md) |
+| PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](pageforge-collections.md) |
+| PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](pageforge-transfer.md) |
+| PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](pageforge-assistant.md) |
+| PageForge custom domains | Premium domain ownership, public routing and hosted fallback | [Open guide](pageforge-domains.md) |
+| PageForge platform expansion | Pilot evidence, cost scenarios and independent acceptance criteria for integrations | [Open guide](pageforge-expansion.md) |
+| Sign-in screen, owner workspace and access boundaries | Implemented; live OAuth needs provider configuration | [Open guide](authentication.md) |
+| Guided portfolio setup, CV import and section-by-section details | Implemented | [Open guide](onboarding.md) |
+| Completion checklist — task 06 | Implemented | [Open guide](completion.md) |
+| Draft undo/redo and reorder focus — task 09 | Implemented | [Open guide](undo-redo.md) |
+| Browser recovery, failed save and conflicts — task 08 | Implemented for the main editor | [Open guide](draft-recovery.md) |
+| Portfolio editor, collapsible sidebar and save status footer | Implemented locally; deployed verification pending | [Open guide](editor-workspace.md) |
+| Private responsive preview — task 11 | Implemented | [Open guide](responsive-preview.md) |
+| Drag-and-drop portfolio layout | Owner-only arrangement in the responsive draft preview | [Open guide](visual-portfolio-order.md) |
+| Built-in sections, item selection and order | Implemented | [Open guide](built-in-sections.md) |
+| Custom section catalog and rich compositions | Implemented | [Open guide](custom-sections.md) |
+| Storybook section and Studio previews | Implemented with fictional fixtures | [Open guide](storybook-previews.md) |
+| Shared UI styles, card layouts, hover previews and folders | Storybook checks for cards, tag effects, and folder peeks and reset | [Open guide](shared-ui-styles.md) |
+| Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](portfolio-blocks.md) |
+| Shared live section previews | Home, managed creation and portfolio editor | [Open guide](live-section-preview.md) |
+| Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](section-templates.md) |
+| Independent website and CV languages | Implemented; authored text is not automatically translated | [Open guide](language.md) |
+| PDF settings and ATS layouts — task 27 | Implemented; ATS compatibility is not guaranteed | [Open guide](cv-layouts.md) |
+| Hero media, YouTube and curated social cards — task 30 | Implemented; remote providers can be blocked | [Open guide](media.md) |
+| Consent and reviewed CV import | Optional configured integration | [Open guide](cv-import.md) |
+| Optional Google profile import | Optional configured integration | [Open guide](google-import.md) |
+| Saved private and published public AI knowledge | Implemented; inspection makes no model call | [Open guide](ai-knowledge.md) |
+| AI change review, apply and undo — task 17 | Optional configured integration | [Open guide](ai-review.md) |
+| Focused writing alternatives — task 18 | Optional configured integration | [Open guide](ai-writing.md) |
+| Portfolio feedback — task 20 | Optional configured integration | [Open guide](ai-feedback.md) |
+| Centered Studio and portfolio chat, provider failure and streaming | Implemented UI; provider access is optional | [Open guide](studio-chat.md) |
+| Fitness assistant, workouts and shopping | Optional provider and Redis setup | [Open guide](fitness-assistants.md) |
+| Assistant token budgeting and saved prompt composition | Implemented; hosted verification pending | [Open guide](assistant-token-budget.md) |
+| Full-page visitor chat, access and published sources — task 21 | Optional configured integration | [Open guide](visitor-chat.md) |
+| Sandbox billing, assignment, quota and readiness screens | Sandbox integration; includes desktop and mobile appearance checks | [Open guide](billing.md) |
+| Managed temporary portfolios and transfer | Creation and transfer through Server Actions; administrator setup required | [Open guide](managed-portfolios.md) |
+| Private CV versions — task 25 | Implemented; private-CV-library migration required | [Open guide](cv-versions.md) |
+| Reviewed job-specific CV drafts — task 26 | Implemented; local keyword matching, no provider call | [Open guide](job-cv.md) |
+| Private saved revision history — task 10 | Implemented; history migration required; includes heading hierarchy check | [Open guide](revision-history.md) |
+| Independent website/CV fields — task 28 | Implemented; publication migration required for public payload checks | [Open guide](output-fields.md) |
+| Testimonial moderation in the profile editor | Original portfolio owner only; testimonial migration required | [Open guide](testimonial-reviews.md) |
+| Separate draft save, review, publish and withdraw — task 07 | Implemented; publication snapshot migration required | [Open guide](publication.md) |
+| Retained username redirects — task 14 | Implemented in PR #87 | [Open guide](username-redirects.md) |
+| Public/unlisted discovery — partial task 15 | Public/unlisted implemented in PR #87; protected flow locally verified, separate migration pending | [Open guide](unlisted.md) |
+| Published branding, metadata and private/missing responses | Implemented | [Open guide](seo.md) |
+| Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](ci-build.md) |
+| Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](scheduled-publication.md) |
 
 ## Password access
 

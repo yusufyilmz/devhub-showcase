@@ -288,7 +288,7 @@ const Step2 = () => (
 ```tsx
 const [filters, setFilters] = useState({
   category: '',
-  priceRange: '', 
+  priceRange: '',
   search: ''
 })
 

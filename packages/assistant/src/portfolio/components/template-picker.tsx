@@ -4,6 +4,7 @@ import { cn } from "cn";
 
 import { applyPortfolioTemplate, portfolioTemplates } from "@shared/config";
 import { Button } from "@shared/ui/button";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import type { TemplatePickerProps } from "./types";
 
@@ -51,14 +52,14 @@ export function TemplatePicker({ profile, onChange }: TemplatePickerProps) {
               >
                 Use {template.id} template
               </Button>
-              <Button
+              <StudioButton
                 href={`/p/examples/${template.example}`}
                 rel="noopener noreferrer"
                 target="_blank"
                 variant="ghost"
               >
                 Preview ↗
-              </Button>
+              </StudioButton>
             </div>
           </article>
         ))}

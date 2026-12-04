@@ -1,8 +1,8 @@
 import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { HomePage } from "@/views/home/HomePage";
 
@@ -18,9 +18,9 @@ const meta = {
         <Card className="px-lg" layout="plain" surface="portfolio">
           <h2>Explore a sample portfolio</h2>
           <p>See the work and experience sections in a fictional portfolio.</p>
-          <Button href="/?path=/story/pages-portfolio--designer" variant="outline">
+          <StudioButton href="/?path=/story/pages-portfolio--designer" variant="outline">
             Open sample portfolio
-          </Button>
+          </StudioButton>
         </Card>
       </section>
     ),

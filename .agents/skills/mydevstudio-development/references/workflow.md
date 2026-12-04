@@ -13,35 +13,35 @@ Use a narrower command to diagnose one failure. Rebuild before retesting product
 
 ## Command reference
 
-| Command                                         | Purpose                                                 |
-| ----------------------------------------------- | ------------------------------------------------------- |
-| `pnpm --filter my-dev-studio dev`               | Next.js dev server                                      |
-| `pnpm --filter storybook-app storybook`         | Storybook                                               |
-| `pnpm --filter storybook-app storybook:clean`   | Delete the Storybook optimizer cache                    |
-| `pnpm --filter storybook-app storybook:kill`    | Stop Storybook on port 6006                             |
-| `pnpm dev`                                      | Workspace development tasks through Turbo               |
-| `pnpm build`                                    | Build every workspace package and app                   |
-| `pnpm --filter my-dev-studio start`             | Start the built Next.js app                             |
-| `pnpm check`                                    | All required static checks                              |
-| `pnpm check:exports`                            | Confirm package.json export targets exist               |
-| `pnpm typecheck` / `pnpm check:types`           | Root TypeScript check and package type checks           |
-| `pnpm --filter my-dev-studio typecheck`         | App TypeScript check only                               |
-| `pnpm lint`                                     | Biome lint                                              |
-| `pnpm check:lint`                               | Biome combined check                                    |
-| `pnpm lint:fix`                                 | Write safe lint fixes                                   |
-| `pnpm format`                                   | Write formatting                                        |
-| `pnpm check:format`                             | Check formatting without writing                        |
-| `pnpm assist` / `pnpm check:assist`             | Biome import assistance                                 |
-| `pnpm check:complexity`                         | Complexity checks; warnings fail                        |
-| `pnpm exec vitest run --project unit`           | Unit Vitest project                                     |
-| `pnpm exec vitest run --project unit <file>`    | One test file                                           |
-| `pnpm test`                                     | Unit Vitest project once                                |
-| `pnpm test:watch`                               | Vitest watch                                            |
-| `pnpm test:coverage`                            | Vitest coverage                                         |
-| `pnpm test:e2e`                                 | Playwright                                              |
-| `pnpm test:e2e:report`                          | Playwright report                                       |
-| `pnpm create-package` / `pnpm create-component` | Existing Turbo generators                               |
-| `pnpm cv:generate`                              | CV generator; read `turbo/generators` before using it   |
-| `pnpm clean`                                    | Package cleanup; read the script before deleting output |
+| Command | Purpose |
+| --- | --- |
+| `pnpm --filter my-dev-studio dev` | Next.js dev server |
+| `pnpm --filter storybook-app storybook` | Storybook |
+| `pnpm --filter storybook-app storybook:clean` | Delete the Storybook optimizer cache |
+| `pnpm --filter storybook-app storybook:kill` | Stop Storybook on port 6006 |
+| `pnpm dev` | Workspace development tasks through Turbo |
+| `pnpm build` | Build every workspace package and app |
+| `pnpm --filter my-dev-studio start` | Start the built Next.js app |
+| `pnpm check` | All required static checks |
+| `pnpm check:exports` | Confirm package.json export targets exist |
+| `pnpm typecheck` / `pnpm check:types` | Root TypeScript check and package type checks |
+| `pnpm --filter my-dev-studio typecheck` | App TypeScript check only |
+| `pnpm lint` | Biome lint |
+| `pnpm check:lint` | Biome combined check |
+| `pnpm lint:fix` | Write safe lint fixes |
+| `pnpm format` | Write formatting |
+| `pnpm check:format` | Check formatting without writing |
+| `pnpm assist` / `pnpm check:assist` | Biome import assistance |
+| `pnpm check:complexity` | Complexity checks; warnings fail |
+| `pnpm exec vitest run --project unit` | Unit Vitest project |
+| `pnpm exec vitest run --project unit <file>` | One test file |
+| `pnpm test` | Unit Vitest project once |
+| `pnpm test:watch` | Vitest watch |
+| `pnpm test:coverage` | Vitest coverage |
+| `pnpm test:e2e` | Playwright |
+| `pnpm test:e2e:report` | Playwright report |
+| `pnpm create-package` / `pnpm create-component` | Existing Turbo generators |
+| `pnpm cv:generate` | CV generator; read `turbo/generators` before using it |
+| `pnpm clean` | Package cleanup; read the script before deleting output |
 
 The root `pnpm start` currently filters the removed `web` package. Use `pnpm --filter my-dev-studio start` until the root script is corrected. Inspect each package.json for its own `build`, `typecheck`, and lint scripts. Do not run fix or clean commands when the task is verification only. Do not commit generated PDFs, reports, or browser captures unless they are the deliverable.

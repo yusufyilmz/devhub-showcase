@@ -38,6 +38,7 @@ export function ItemContent({
     .split(/\n\s*\n/)
     .filter(Boolean)
     .map((paragraph, index) => (
+      // biome-ignore lint/suspicious/noArrayIndexKey: paragraphs are split from text in order; the text has no stable id.
       <p key={`${item.id}-${index}`} style={presenterInlineStyle1}>
         {paragraph}
       </p>
@@ -51,6 +52,7 @@ export function ItemContent({
       {item.details?.length ? (
         <ul>
           {item.details.map((detail, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: detail lines are a positional list with no id.
             <li key={`${item.id}-detail-${index}`}>{detail}</li>
           ))}
         </ul>

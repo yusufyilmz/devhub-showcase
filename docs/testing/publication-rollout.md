@@ -14,15 +14,15 @@ The user authorized applying the pending database migrations and configuring the
 
 Apply by migration name and dependency order. The connected migration tool records the execution timestamp, which can differ from the repository file's original timestamp. Do not rerun an applied file just because its local timestamp differs.
 
-| Repository migration                           | Production state  | Evidence                                                                                          |
-| ---------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------- |
-| `20261103110000_private_cv_variants.sql`       | Applied           | Recorded as `20261104090307_private_cv_variants`; anonymous table access denied.                  |
-| `20261103120000_private_profile_history.sql`   | Applied           | Five current saved revisions backfilled; anonymous reads and authenticated direct inserts denied. |
-| `20261103130000_publication_snapshots.sql`     | Applied, verified | Manual setup recorded the repository version; three website/CV snapshots exist.                   |
-| `20261103140000_retained_username_aliases.sql` | Applied, verified | Repository migration recorded in the live ledger.                                                 |
-| `20261103150000_unlisted_publications.sql`     | Applied, verified | Repository migration recorded in the live ledger.                                                 |
-| `20261104090000_scheduled_publication.sql`     | Applied, verified | Worker function is present; ordinary authenticated users cannot execute it.                       |
-| `20261104093457_enable_publication_cron.sql`   | Applied, verified | Named minute-level cron is active; the latest three recorded runs succeeded.                      |
+| Repository migration | Production state | Evidence |
+| --- | --- | --- |
+| `20261103110000_private_cv_variants.sql` | Applied | Recorded as `20261104090307_private_cv_variants`; anonymous table access denied. |
+| `20261103120000_private_profile_history.sql` | Applied | Five current saved revisions backfilled; anonymous reads and authenticated direct inserts denied. |
+| `20261103130000_publication_snapshots.sql` | Applied, verified | Manual setup recorded the repository version; three website/CV snapshots exist. |
+| `20261103140000_retained_username_aliases.sql` | Applied, verified | Repository migration recorded in the live ledger. |
+| `20261103150000_unlisted_publications.sql` | Applied, verified | Repository migration recorded in the live ledger. |
+| `20261104090000_scheduled_publication.sql` | Applied, verified | Worker function is present; ordinary authenticated users cannot execute it. |
+| `20261104093457_enable_publication_cron.sql` | Applied, verified | Named minute-level cron is active; the latest three recorded runs succeeded. |
 
 ## Manual fallback for expired connector confirmations
 

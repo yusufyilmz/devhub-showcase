@@ -15,6 +15,7 @@ export function GalleryCollection({
   const [index, setIndex] = useState<number | null>(null);
   const items = section.items.filter((item) => isSectionImage(item.imageUrl));
   const image = (item: (typeof items)[number]) => (
+    // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
     <img alt={item.title} loading="lazy" src={item.imageUrl} />
   );
   return (

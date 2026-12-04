@@ -1,6 +1,6 @@
 # Google sign in for CV workspaces
 
-The admin login now offers **Continue with Google** alongside email/password. It uses Supabase SSR cookies and PKCE. Google authenticates the identity; the server verifies the confirmed user and opens only that user’s CV workspace. First sign in creates a private profile owned by that UUID. The original site moderation guard remains separate. This requests basic identity only, with no Gmail mailbox access.
+The Studio login offers **Continue with Google** alongside email/password when Supabase is configured. The form calls a Server Action and the provider returns to `/auth/callback`. It uses Supabase SSR cookies and PKCE. Google authenticates the identity; the server verifies the confirmed user and opens only that user’s CV workspace. First sign in creates a private profile owned by that UUID. The original site moderation guard remains separate. This requests basic identity only, with no Gmail mailbox access.
 
 ## Activate the provider
 
@@ -28,7 +28,7 @@ Replace `https://your-app.example` and `YOUR_PROJECT_REF` with the actual deploy
 
 Every confirmed user receives a separate private CV automatically. Complete [the multiuser migrations](multiuser-cvs.md) first. Only the original site portfolio needs the manual owner assignment described there; new users never claim it through sign in.
 
-No new app dependency, service-role key or Google secret in Vercel is needed. The app continues using the existing public Supabase URL and publishable/anon key.
+The app uses the public Supabase URL and publishable or anon key. Optionally set `GOOGLE_AUTH_ORIGIN` to restrict the sign-in action to one application origin. Leave it empty to use the verified origin of the login request.
 
 ## Verify after deployment
 
@@ -38,20 +38,11 @@ References: [Supabase Google OAuth](https://supabase.com/docs/guides/auth/social
 
 ## Local testing without Google OAuth
 
-The MyDevStudio login page can show **Continue as local test user** when the app
-is running in development against **local Supabase**. This signs in through
-Supabase's normal email/password flow and still runs the standard confirmed-user
-workspace provisioning and ownership checks. It does not forge a session or
-make any existing portfolio accessible.
+The MyDevStudio login page can show **Continue as local test user** when the app is running in development against **local Supabase**. This signs in through Supabase's normal email/password flow and still runs the standard confirmed-user workspace provisioning and ownership checks. It does not forge a session or make any existing portfolio accessible.
 
-1. Start the local Supabase stack (`supabase start`) and run the local
-   database migrations required by MyDevStudio.
-2. In the local Supabase Studio Auth users screen (usually
-   `http://127.0.0.1:54323`), create a **confirmed**, disposable test user
-   with an email address and password.
-3. Run `pnpm dev:setup --supabase` from the repository root to create
-   `apps/my-dev-studio/.env.development.local` with the local public key.
-   Existing files are preserved; edit them manually when necessary. Set:
+1. Start the local Supabase stack (`supabase start`) and run the local database migrations required by MyDevStudio.
+2. In the local Supabase Studio Auth users screen (usually `http://127.0.0.1:54323`), create a **confirmed**, disposable test user with an email address and password.
+3. Run `pnpm dev:setup --supabase` from the repository root to create `apps/my-dev-studio/.env.development.local` with the local public key. Existing files are preserved; edit them manually when necessary. Set:
 
    ```dotenv
    NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
@@ -61,15 +52,7 @@ make any existing portfolio accessible.
    LOCAL_TEST_PASSWORD=<test user's password>
    ```
 
-4. Restart the Next.js development server, navigate to
-   `http://localhost:3001/login`, and select **Continue as local test user**.
-   It opens the normal studio with a disposable local user's workspace.
-5. Sign out normally when finished. Disable the shortcut by changing
-   `LOCAL_TEST_LOGIN=false` or stopping the local Supabase stack.
+4. Restart the Next.js development server, navigate to `http://localhost:3001/login`, and select **Continue as local test user**. It opens the normal studio with a disposable local user's workspace.
+5. Sign out normally when finished. Disable the shortcut by changing `LOCAL_TEST_LOGIN=false` or stopping the local Supabase stack.
 
-The shortcut is unavailable in production/test builds, when Supabase points
-to a hosted or non-loopback URL, or when the request is not from an exact
-same-origin loopback HTTP origin. It has no service-role dependency. Never add
-these credentials to Vercel, commit them, or copy a real user's credentials
-into this local-only setup. If you want to test the full real OAuth flow,
-continue using **Continue with Google**.
+The shortcut is unavailable in production/test builds, when Supabase points to a hosted or non-loopback URL, or when the request is not from an exact same-origin loopback HTTP origin. It has no service-role dependency. Never add these credentials to Vercel, commit them, or copy a real user's credentials into this local-only setup. If you want to test the full real OAuth flow, continue using **Continue with Google**.

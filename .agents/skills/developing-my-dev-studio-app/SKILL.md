@@ -1,9 +1,6 @@
 ---
 name: developing-my-dev-studio-app
-description: Develop the Next.js app in apps/my-dev-studio. Use when adding a
-  route, API handler, feature data-access module, page metadata, sitemap entry,
-  or app-only admin, billing, chat, home, management, platform, or portfolio
-  behavior.
+description: Develop the Next.js app in apps/my-dev-studio. Use when adding a route, API handler, feature data-access module, page metadata, sitemap entry, or app-only admin, billing, chat, home, management, platform, or portfolio behavior.
 ---
 
 # Developing the MyDevStudio app
@@ -22,26 +19,26 @@ Stop at the first yes.
 
 Feature folders:
 
-| Feature      | Owns                                                                                                                       |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `admin`      | `services/admin`: workspace auth, session handlers, Google profile import, billing POST. `features/admin`: owner edit link |
-| `billing`    | Stripe gateway, billing client, pricing, premium configuration, account status                                             |
-| `management` | `services/management`: managed portfolio access and API responses. `features/management`: managed workspace screen         |
+| Feature | Owns |
+| --- | --- |
+| `admin` | `services/admin`: workspace auth, session handlers, Google profile import, billing POST. `features/admin`: owner edit link |
+| `billing` | Stripe gateway, billing client, pricing, premium configuration, account status |
+| `management` | `services/management`: managed portfolio access and API responses. `features/management`: managed workspace screen |
 
 `services/admin/get-auth-handlers.ts` builds `@shared/auth` handlers with `/login`, `/studio`, and `/auth/callback`. `/admin` and `/admin/*` redirect to the matching `/studio` URL. `requireWorkspace` is the portfolio guard. It is not a generic login helper. Do not copy it into `@shared/auth`.
 
 ## Route rules
 
-| Family          | Examples                                                                       | Rule                                                                              |
-| --------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Public profile  | `app/[username]/page.tsx`, `app/[username]/cv.pdf/route.ts`                    | Published snapshot only. Unknown or private username is 404 with no other profile |
-| Studio          | `app/[username]/edit/page.tsx`, `app/studio/page.tsx`                          | Confirmed owner                                                                   |
-| Personal API    | `app/api/admin/profile/route.ts`, `app/api/admin/cv/route.ts`                  | Origin check on mutations, then `requireWorkspace`                                |
-| Managed         | `app/studio/portfolios`, `app/api/admin/managed`                               | Separate administrator flow. Transfer is explicit                                 |
-| Billing         | `app/api/billing/checkout`, `portal`, `webhook`, `pricing`                     | Gateway in `features/billing`                                                     |
-| Chat and import | `app/api/portfolio-chat`, `app/api/admin/assistant`, `app/api/admin/cv-import` | Access, then `@shared/lib/cache`, then the assistant model                        |
-| Compatibility   | `app/p/[id]`, `app/p/examples/[slug]`, `app/cv.pdf`                            | Keep the documented fallback. Do not use it for arbitrary usernames               |
-| Platform        | `app/page.tsx`, `app/sitemap.ts`, `app/robots.ts`                              | Home and metadata. Personal metadata belongs on the username route                |
+| Family | Examples | Rule |
+| --- | --- | --- |
+| Public profile | `app/[username]/page.tsx`, `app/[username]/cv.pdf/route.ts` | Published snapshot only. Unknown or private username is 404 with no other profile |
+| Studio | `app/[username]/edit/page.tsx`, `app/studio/page.tsx` | Confirmed owner |
+| Personal API | `app/api/admin/profile/route.ts`, `app/api/admin/cv/route.ts` | Origin check on mutations, then `requireWorkspace` |
+| Managed | `app/studio/portfolios`, `app/api/admin/managed` | Separate administrator flow. Transfer is explicit |
+| Billing | `app/api/billing/checkout`, `portal`, `webhook`, `pricing` | Gateway in `features/billing` |
+| Chat and import | `app/api/portfolio-chat`, `app/api/admin/assistant`, `app/api/admin/cv-import` | Access, then `@shared/lib/cache`, then the assistant model |
+| Compatibility | `app/p/[id]`, `app/p/examples/[slug]`, `app/cv.pdf` | Keep the documented fallback. Do not use it for arbitrary usernames |
+| Platform | `app/page.tsx`, `app/sitemap.ts`, `app/robots.ts` | Home and metadata. Personal metadata belongs on the username route |
 
 The profile save route reads the body as text, rejects a body over 250000 characters, parses JSON as `unknown`, and calls `ProfileService.save`. Keep the revision conflict response. Do not log the body.
 

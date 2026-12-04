@@ -5,8 +5,8 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 
 import { chatStorage } from "@shared/runtime/storage";
-import { Button } from "@shared/ui/button";
 import { Section } from "@shared/ui/layout";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { ChatComposer } from "../chat-composer/ChatComposer";
 import { studioChatSuggestions } from "../studio-chat-screen/copy";
@@ -42,7 +42,7 @@ export function HomeChatLauncher() {
           <fieldset className={chatLauncherStyles.suggestions}>
             <legend className="sr-only">Starter prompts</legend>
             {studioChatSuggestions.map((suggestion) => (
-              <Button
+              <StudioButton
                 aria-pressed={message === suggestion}
                 className={chatLauncherStyles.suggestion}
                 key={suggestion}
@@ -51,7 +51,7 @@ export function HomeChatLauncher() {
                 variant="unstyled"
               >
                 {suggestion}
-              </Button>
+              </StudioButton>
             ))}
           </fieldset>
           <p className={chatLauncherStyles.note}>

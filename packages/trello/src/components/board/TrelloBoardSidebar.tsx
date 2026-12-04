@@ -294,7 +294,7 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
                 fullWidth
                 onChange={(event) => setNewBoardName(event.target.value)}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter") void handleCreateBoard();
+                  if (event.key === "Enter") handleCreateBoard();
                   if (event.key === "Escape") handleCancelCreate();
                 }}
                 placeholder="Enter board name..."
@@ -304,7 +304,7 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
                 <Button
                   className="flex-1"
                   disabled={!newBoardName.trim() || loading.creating}
-                  onClick={() => void handleCreateBoard()}
+                  onClick={() => handleCreateBoard()}
                   size="sm"
                   type="button"
                 >

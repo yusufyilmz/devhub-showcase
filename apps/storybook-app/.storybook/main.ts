@@ -7,6 +7,7 @@ import { getMonorepoAliases } from "./monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
 const fixturesDir = fileURLToPath(new URL("../../../tools/test/fixtures", import.meta.url));
+const studioDir = fileURLToPath(new URL("../../my-dev-studio/", import.meta.url));
 const nextFontGoogle = `${storybookDir}next-font-google.ts`;
 const nextImage = `${storybookDir}next-image.tsx`;
 const nextLink = `${storybookDir}next-link.tsx`;
@@ -44,6 +45,9 @@ const config: StorybookConfig = {
       ...existing,
       ...getMonorepoAliases(),
       { find: "@fixtures", replacement: fixturesDir },
+      // Studio view stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).
+      { find: /^@\/views\//, replacement: `${studioDir}views/` },
+      { find: /^@\/services\//, replacement: `${studioDir}services/` },
       { find: "next/font/google", replacement: nextFontGoogle },
       { find: "next/image", replacement: nextImage },
       { find: "next/link", replacement: nextLink },

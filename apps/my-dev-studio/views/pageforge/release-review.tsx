@@ -1,11 +1,18 @@
 import type { PageForgeReview } from "@shared/lib/repositories/pageforge-releases";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
+import { StudioButton } from "@shared/ui/studio-button";
 
-import { previewPath, publicSitePath, sitePath } from "@/services/pageforge/builder-paths";
+import {
+  collectionsPath,
+  previewPath,
+  publicSitePath,
+  sitePath,
+} from "@/services/pageforge/builder-paths";
 
 const message = {
   blocked: "The release change was rejected. Check the homepage, images, and page availability.",
+  paused: "Publishing is temporarily paused. The current release stays available.",
   publish: "The reviewed draft is live.",
   reserved:
     "A page slug is reserved by an earlier release. Choose a different slug and review again.",
@@ -58,9 +65,9 @@ export function ReleaseReviewView({
       tabIndex={-1}
     >
       <div>
-        <Button href={sitePath(siteId)} variant="link">
+        <StudioButton href={sitePath(siteId)} variant="link">
           Site settings
-        </Button>
+        </StudioButton>
         <h1 className="text-3xl font-semibold">Review {review.settings.title}</h1>
         <p>{review.active ? "This site has a live release." : "This site is private."}</p>
       </div>
@@ -85,15 +92,30 @@ export function ReleaseReviewView({
         <ul className="grid gap-xs">
           {review.pages.map((page) => (
             <li className="flex flex-wrap items-center gap-xs" key={page.id}>
-              <Button href={previewPath(siteId, page.id)} variant="link">
+              <StudioButton href={previewPath(siteId, page.id)} variant="link">
                 {page.title}
-              </Button>
+              </StudioButton>
               <span>
                 Revision {page.revision} · {page.id === home?.id ? "Homepage" : `/${page.slug}`}
               </span>
             </li>
           ))}
         </ul>
+        {review.collections.length > 0 && (
+          <div>
+            <h3 className="font-semibold">Collections in this release</h3>
+            <ul>
+              {review.collections.map(({ slug, title, published }) => (
+                <li key={slug}>
+                  <StudioButton href={collectionsPath(siteId, slug)} variant="link">
+                    {title}
+                  </StudioButton>
+                  <span>{published} entries staged</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="flex flex-wrap gap-sm">
           <ReleaseForm action={change.bind(null, "publish", undefined)} token={review.token}>
             <Button disabled={!canPublish} type="submit">
@@ -102,9 +124,9 @@ export function ReleaseReviewView({
           </ReleaseForm>
           {review.active && (
             <>
-              <Button href={publicSitePath(review.handle)} variant="outline">
+              <StudioButton href={publicSitePath(review.handle)} variant="outline">
                 Visit live site
-              </Button>
+              </StudioButton>
               <ReleaseForm action={change.bind(null, "withdraw", undefined)} token={review.token}>
                 <Button type="submit" variant="destructive">
                   Withdraw live site
