@@ -10,6 +10,7 @@ vi.mock("@/services/home/get-home-links", () => ({
   getHomeSession: mocks.session,
 }));
 
+vi.mock("@/services/pageforge/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("@/services/jobs/get-config", () => ({ jobAlertConfig: () => null }));
 
 import Page from "./page";
@@ -35,14 +36,15 @@ describe("Turkish HomePage", () => {
 
   it("renders the homepage copy in Turkish and links the switcher back to English", async () => {
     render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Emeğin.");
-    for (const link of screen.getAllByRole("link", { name: /Portfolyonu oluştur/ }))
-      expect(link.getAttribute("href")).toBe("/login");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kendine");
+    for (const link of screen.getAllByRole("link", { name: /^Sayfa oluştur/ }))
+      expect(link.getAttribute("href")).toBe("/studio/sites/new");
+    expect(screen.getByRole("heading", { name: /Farklı fikirler/ })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Dili değiştir" }).textContent).toContain("English");
     expect(screen.getByRole("link", { name: "Dili değiştir" }).getAttribute("href")).toBe("/");
     expect(screen.getByRole("link", { name: "İçeriğe geç" }).getAttribute("href")).toBe(
       "#home-content",
     );
-    expect(screen.queryByText("Your work.")).toBeNull();
+    expect(screen.queryByText("Make something")).toBeNull();
   });
 });

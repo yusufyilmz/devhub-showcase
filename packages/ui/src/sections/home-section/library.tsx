@@ -4,12 +4,12 @@ import { format, getMessages, type Locale } from "@shared/i18n";
 import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
 import { LibraryPicker } from "../live-section-preview/library-picker";
-import { LiveSectionPreview } from "../live-section-preview/live-section-preview";
 import { sectionExamples } from "../live-section-preview/preview-examples";
 import { SectionCatalogPreview } from "../live-section-preview/section-catalog-preview";
 import { SectionGallery } from "../live-section-preview/section-gallery";
 import { Section } from "../section";
 import { type CardButton, cardButton } from "./card-buttons";
+import { SectionVariantPreview } from "./section-variants";
 import { libraryStyles, pricingStyles } from "./styles";
 import type { HomeLibrarySectionOptions } from "./types";
 
@@ -151,30 +151,32 @@ function libraryCards(locale: Locale): LibraryCard[] {
   ];
 }
 
-const featuredExamples = samples.map((section) => {
-  const exampleId = section.sectionType ?? "custom";
-  return {
-    content: <LiveSectionPreview embedded exampleId={exampleId} section={section} />,
-    description: section.title,
-    id: exampleId,
-    thumbnail: <SectionCatalogPreview type={exampleId} />,
-    title: authorableSections[exampleId].name,
-  };
-});
-
-const featuredIds = new Set<string>(featuredExamples.map(({ id }) => id));
-const libraryExamples = [
-  ...featuredExamples,
-  ...sectionExamples
-    .filter(({ id }) => !featuredIds.has(id))
-    .map(({ id, name, description }) => ({
-      content: <LiveSectionPreview embedded exampleId={id} />,
-      description,
-      id,
-      thumbnail: <SectionCatalogPreview type={id} />,
-      title: name,
-    })),
-];
+/** Featured fixtures first, then every other registered example, each with its layouts. */
+function libraryExamples(label: string) {
+  const featured = samples.map((section) => {
+    const exampleId = section.sectionType ?? "custom";
+    return {
+      content: <SectionVariantPreview exampleId={exampleId} label={label} section={section} />,
+      description: section.title,
+      id: exampleId,
+      thumbnail: <SectionCatalogPreview type={exampleId} />,
+      title: authorableSections[exampleId].name,
+    };
+  });
+  const featuredIds = new Set<string>(featured.map(({ id }) => id));
+  return [
+    ...featured,
+    ...sectionExamples
+      .filter(({ id }) => !featuredIds.has(id))
+      .map(({ id, name, description }) => ({
+        content: <SectionVariantPreview exampleId={id} label={label} />,
+        description,
+        id,
+        thumbnail: <SectionCatalogPreview type={id} />,
+        title: name,
+      })),
+  ];
+}
 
 export function HomeLibrarySection({ action, locale = "en" }: HomeLibrarySectionOptions) {
   const { homeLibrarySection } = getMessages(locale).home;
@@ -207,7 +209,7 @@ export function HomeLibrarySection({ action, locale = "en" }: HomeLibrarySection
             <span>{homeLibrarySection.sectionTypesSteps}</span>
           </div>
         </div>
-        <LibraryPicker items={libraryExamples} />
+        <LibraryPicker items={libraryExamples(getMessages(locale).home.homeLanding.variants)} />
         <div className="mt-md flex justify-center">
           <SectionGallery />
         </div>

@@ -118,9 +118,11 @@ See [AI foundation](/docs/dev-studio/portfolio-ai-foundation.md) for projections
 
 ## Homepage and fictional examples
 
-The platform homepage has separate branding, metadata and theme storage. Its signed-in action resolves the user's editor without creating a workspace during the homepage read. The main example link follows the main profile's readable username; the external published-example fallback does not expose private records.
+The platform homepage (`/` and `/tr`) has separate branding, metadata and theme storage and follows the V12 order: Aurora hero, five miniature website examples, assistant composer, six Studio feature cards, live theme preview, section explorer, FAQ and closing call to action. Its signed-in action resolves the user's editor without creating a workspace during the homepage read.
 
-The layout gallery offers fictional examples for each supported layout. Filters, previous/next controls and swipe have no autoplay and respect reduced motion. Illustrative portfolio/CV tabs are keyboard accessible and never save changes.
+With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/sites/new`; signed-out visitors sign in and return there. The restaurant, shop and services previews open their matching starter in `/studio/sites/templates`, the blog preview opens the template list, and the portfolio preview opens `/portfolios/examples/maya-chen`. Without PageForge the homepage keeps only the portfolio entry points. The miniature sites use fictional artwork from `apps/my-dev-studio/public/examples` and real portfolio themes, so they follow light and dark mode.
+
+The theme preview (Portfolio/CV tabs, eight themes, accents) and the section explorer share one demo theme and accent; the explorer renders registered sections with their supported layouts. These are local demos and never save changes.
 
 Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/services/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
 
@@ -154,7 +156,7 @@ Pro owners can generate validated changes from the AI assistant editor tab, revi
 
 ## Plans and demo testing
 
-The homepage compares Free and Pro with dynamic sandbox pricing and bounded AI allowances. The subscription page exposes the same test price, and the editor links to plan/usage settings. A guarded server-only helper can seed fictional content into a separate verified empty account for private feature testing. See [plans and demo checklist](/docs/dev-studio/pricing-and-demo.md).
+Plans and dynamic sandbox pricing with bounded AI allowances are shown in Studio billing (`/studio/billing`); the homepage FAQ explains Pro availability. The subscription page exposes the test price, and the editor links to plan/usage settings. A guarded server-only helper can seed fictional content into a separate verified empty account for private feature testing. See [plans and demo checklist](/docs/dev-studio/pricing-and-demo.md).
 
 ## Premium account status
 

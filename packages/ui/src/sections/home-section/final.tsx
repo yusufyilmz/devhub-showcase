@@ -4,17 +4,17 @@ import { StudioButton } from "../../buttons/studio-button";
 import { CTABlock } from "../cta-section/CTABlock";
 import type { HomeCTASectionOptions } from "./types";
 
-export function HomeCTASection({ action, locale = "en" }: HomeCTASectionOptions) {
-  const { homeCTASection } = getMessages(locale).home;
+export function HomeCTASection({ action, createHref, locale = "en" }: HomeCTASectionOptions) {
+  const { homeCTASection, homeFooter } = getMessages(locale).home;
   return (
     <CTABlock
       actions={
         <StudioButton
           className="home-button home-button-primary"
-          href={action.href}
+          href={createHref ?? action.href}
           variant="default"
         >
-          {action.label} <span aria-hidden="true">↗</span>
+          {createHref ? homeFooter.createWebsite : action.label} <span aria-hidden="true">↗</span>
         </StudioButton>
       }
       description={homeCTASection.description}

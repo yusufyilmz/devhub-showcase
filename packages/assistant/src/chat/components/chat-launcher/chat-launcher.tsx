@@ -12,7 +12,21 @@ import { ChatComposer } from "../chat-composer/ChatComposer";
 import { studioChatSuggestions } from "../studio-chat-screen/copy";
 import { chatLauncherStyles } from "./styles";
 
-export function HomeChatLauncher() {
+export type HomeChatLauncherCopy = {
+  eyebrow: string;
+  note: string;
+  placeholder: string;
+  title: string;
+};
+
+const defaultCopy: HomeChatLauncherCopy = {
+  eyebrow: "A little help, a lot of possibility",
+  note: "Shape your portfolio and CV with Studio. You review every change.",
+  placeholder: "What would you like to create?",
+  title: "Where would you like to start?",
+};
+
+export function HomeChatLauncher({ copy = defaultCopy }: { copy?: HomeChatLauncherCopy }) {
   const [message, setMessage] = useState("");
   function open() {
     if (message.trim()) chatStorage.setPending(message.trim());
@@ -26,16 +40,16 @@ export function HomeChatLauncher() {
             <Sparkles />
           </span>
           <div className={chatLauncherStyles.identity}>
-            <p className={chatLauncherStyles.eyebrow}>A little help, a lot of possibility</p>
+            <p className={chatLauncherStyles.eyebrow}>{copy.eyebrow}</p>
             <h2 className={chatLauncherStyles.title} id="home-chat-title">
-              Where would you like to start?
+              {copy.title}
             </h2>
           </div>
           <div className={chatLauncherStyles.composer}>
             <ChatComposer
               onChange={setMessage}
               onSubmit={open}
-              placeholder="What would you like to create?"
+              placeholder={copy.placeholder}
               value={message}
             />
           </div>
@@ -54,9 +68,7 @@ export function HomeChatLauncher() {
               </StudioButton>
             ))}
           </fieldset>
-          <p className={chatLauncherStyles.note}>
-            Shape your portfolio and CV with Studio. You review every change.
-          </p>
+          <p className={chatLauncherStyles.note}>{copy.note}</p>
         </div>
       </section>
     </Section>

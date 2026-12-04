@@ -1,31 +1,20 @@
 import { expect, test } from "@playwright/test";
 
-test("homepage examples arrive server-rendered, open inline, and show project images", async ({
+test("homepage website examples arrive server-rendered and open their samples", async ({
   page,
   request,
 }, info) => {
   const html = await (await request.get("/")).text();
-  expect(html).toContain("Avery Morgan");
-  expect(html).toContain("/examples/atlas-interface.svg");
-  expect(html).toContain("example-rendered-preview");
+  expect(html).toContain("olive kitchen");
+  expect(html).toContain("/examples/restaurant-dish.svg");
   await page.goto("/");
   await page
     .getByRole("heading", { name: "Where would you like to start?" })
     .scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("homepage-composer.png") });
-  await page
-    .getByRole("link", { exact: true, name: "Explore Avery Morgan's engineer example" })
-    .click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { exact: true, name: "Avery Morgan" })).toBeVisible();
-  await expect(dialog.locator("iframe")).toHaveCount(0);
-  const image = dialog.getByRole("img", { exact: true, name: "Beacon developer portal" });
-  await image.scrollIntoViewIfNeeded();
-  await expect(image).toBeVisible();
-  await expect
-    .poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth))
-    .toBeGreaterThan(0);
-  await page.screenshot({ path: info.outputPath("example-with-images.png") });
+  await page.locator("#examples").getByRole("link", { name: "Portfolio: yn." }).click();
+  await expect(page).toHaveURL("/portfolios/examples/maya-chen");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Maya");
 });
 
 test("section browser reveals more rows only after explicit activation", async ({ page }, info) => {

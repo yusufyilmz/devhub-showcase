@@ -9,7 +9,7 @@ const action = { href: "/login", label: "Create your portfolio", signedIn: false
 function Example({ width = 1120 }: { width?: number }) {
   return (
     <div style={{ maxWidth: width, width: "100%" }}>
-      <HomeHeroSection action={action} exampleHref="/portfolios/examples/designer" />
+      <HomeHeroSection action={action} createHref="/studio/sites/new" />
     </div>
   );
 }

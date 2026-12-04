@@ -3,26 +3,32 @@ import { getMessages } from "@shared/i18n";
 import { StudioButton } from "../../buttons/studio-button";
 import { Background } from "../../layout";
 import { HeroBlock } from "../hero-section/HeroBlock";
-import { PortfolioPreview } from "./portfolio-preview";
+import { HomeHeroSites } from "./site-preview";
 import { heroStyles } from "./styles";
 import type { HomeHeroSectionOptions } from "./types";
 
-export function HomeHeroSection({ action, exampleHref, locale = "en" }: HomeHeroSectionOptions) {
+export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroSectionOptions) {
   const { homeHeroSection } = getMessages(locale).home;
   return (
     <Background className="home-hero-background rounded-none" effect="aurora" variant="transparent">
       <HeroBlock
         actions={
           <>
-            <StudioButton className={heroStyles.element6} href={action.href} variant="default">
-              {action.label} <span aria-hidden="true">↗</span>
-            </StudioButton>
             <StudioButton
-              className={heroStyles.element7}
-              href={exampleHref ?? "https://mydevstudio.vercel.app/yusufyilmz"}
-              variant="link"
+              className={heroStyles.element6}
+              href={createHref ?? action.href}
+              variant="default"
             >
-              {homeHeroSection.seePortfolio} <span aria-hidden="true">→</span>
+              {createHref ? homeHeroSection.createPage : action.label}{" "}
+              <span aria-hidden="true">↗</span>
+            </StudioButton>
+            {createHref && action.signedIn && (
+              <StudioButton className="home-button" href={action.href} variant="outline">
+                {action.label}
+              </StudioButton>
+            )}
+            <StudioButton className={heroStyles.element7} href="#examples" variant="link">
+              {homeHeroSection.exploreExamples} <span aria-hidden="true">→</span>
             </StudioButton>
           </>
         }
@@ -54,7 +60,7 @@ export function HomeHeroSection({ action, exampleHref, locale = "en" }: HomeHero
           </>
         }
         variant="landing"
-        visual={<PortfolioPreview />}
+        visual={<HomeHeroSites locale={locale} />}
       />
     </Background>
   );

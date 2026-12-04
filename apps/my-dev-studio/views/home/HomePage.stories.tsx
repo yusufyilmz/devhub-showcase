@@ -1,30 +1,12 @@
 import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Card } from "@shared/ui/cards";
-import { StudioButton } from "@shared/ui/studio-button";
-
 import { HomePage } from "@/views/home/HomePage";
 
 const meta = {
   args: {
     action: { href: "/login", label: "Create your portfolio", signedIn: false },
-    exampleHref: "/?path=/story/pages-portfolio--designer",
-    examples: (
-      <section
-        className="home-container [width:min(var(--home-width,_1200px),_calc(100%_-_80px))] [margin-inline:auto] max-[1000px]:[width:calc(100%_-_52px)] max-[760px]:[width:calc(100%_-_40px)] max-[380px]:[width:calc(100%_-_32px)] py-lg"
-        id="examples"
-      >
-        <Card className="px-lg" layout="plain" surface="portfolio">
-          <h2>Explore a sample portfolio</h2>
-          <p>See the work and experience sections in a fictional portfolio.</p>
-          <StudioButton href="/?path=/story/pages-portfolio--designer" variant="outline">
-            Open sample portfolio
-          </StudioButton>
-        </Card>
-      </section>
-    ),
-    planDetails: <p>Optional monthly sandbox subscription.</p>,
+    createHref: "/studio/sites/new",
   },
   component: HomePage,
   decorators: [
@@ -42,6 +24,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Visitor: Story = {};
+export const PageForgeUnavailable: Story = { args: { createHref: undefined } };
+export const Turkish: Story = { args: { locale: "tr" } };
 export const SignedIn: Story = {
   args: { action: { href: "/studio", label: "Open your studio", signedIn: true } },
 };

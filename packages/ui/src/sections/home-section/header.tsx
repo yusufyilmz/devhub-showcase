@@ -1,3 +1,5 @@
+import { urls } from "@shared/config";
+import { env } from "@shared/env";
 import { getMessages } from "@shared/i18n";
 
 import { StudioButton } from "../../buttons/studio-button";
@@ -6,15 +8,20 @@ import { LanguageSwitch } from "../../navigation/language-switch";
 import { ThemeToggle } from "../../theme";
 import type { HomeHeaderOptions } from "./types";
 
-export function HomeHeader({ action, accountMenu, locale = "en", saveLocale }: HomeHeaderOptions) {
-  const { homeHeader } = getMessages(locale).home;
+export function HomeHeader({
+  action,
+  accountMenu,
+  createHref,
+  locale = "en",
+  saveLocale,
+}: HomeHeaderOptions) {
+  const { homeHeader, homeLanding } = getMessages(locale).home;
   const links = [
-    { href: "#examples", label: homeHeader.navExamples },
-    { href: "#features", label: homeHeader.navFeatures },
-    { href: "#how-it-works", label: homeHeader.navHowItWorks },
-    { href: "#pricing", label: homeHeader.navPlans },
+    { href: "#examples", label: homeLanding.nav.examples },
+    ...(createHref ? [{ href: createHref, label: homeLanding.nav.pageforge }] : []),
+    { href: urls.base.fitnessPublic, label: homeLanding.nav.fitness },
     { href: "#questions", label: homeHeader.navQuestions },
-  ] as const;
+  ];
   return (
     <Header
       actions={
@@ -34,7 +41,7 @@ export function HomeHeader({ action, accountMenu, locale = "en", saveLocale }: H
             locale={locale}
             saveLocale={saveLocale}
           />
-          {(!action.signedIn || !accountMenu) && (
+          {(!action.signedIn || !accountMenu || env.NODE_ENV === "development") && (
             <div className="@max-[760px]:hidden">
               <ThemeToggle
                 labels={{ dark: homeHeader.switchToDark, light: homeHeader.switchToLight }}

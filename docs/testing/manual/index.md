@@ -40,7 +40,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | ChatGPT job-research import | Manual paste into Job Hunter with Server Actions for preview and confirmation | [Open guide](chatgpt-job-import.md) |
 | Trello boards | Optional administrator integration; live provider verification pending | [Open guide](trello.md) |
 | My Calendar | Private Studio tasks and shared Fitness views; live Google verification pending | [Open guide](my-calendar.md) |
-| Homepage registry, composer, current features and section browser | Implemented | [Open guide](home.md) |
+| V12 homepage: PageForge entry, website examples, theme preview and section explorer | Implemented locally; preview pending | [Open guide](home.md) |
 | English and Turkish interface (homepage, `/tr`, language switch) | Foundation and homepage implemented; other screens pending | [Open guide](i18n.md) |
 | Server-rendered fictional portfolios and images | Implemented; includes carousel autoplay | [Open guide](examples.md) |
 | Curated profession presets — task 12 | Implemented | [Open guide](curated-templates.md) |

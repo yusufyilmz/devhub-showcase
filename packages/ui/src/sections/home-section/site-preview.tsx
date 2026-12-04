@@ -3,7 +3,7 @@ import "./sites.css";
 import Image from "next/image";
 
 import type { PortfolioAccentId, PortfolioTheme } from "@shared/config";
-import type { Messages } from "@shared/i18n";
+import { getMessages, type Locale, type Messages } from "@shared/i18n";
 
 import { PreviewThemeFrame } from "./preview-theme";
 
@@ -159,5 +159,19 @@ export function SitePreview({ card, className }: { card: SiteCard; className?: s
         <SiteBody card={card} kind={kind} />
       </div>
     </PreviewThemeFrame>
+  );
+}
+
+/** The hero visual: three sample sites stacked like browser windows. */
+export function HomeHeroSites({ locale = "en" }: { locale?: Locale }) {
+  const { cards } = getMessages(locale).home.homeLanding.websites;
+  const pick = (id: SiteKind) => cards.find((card) => card.id === id);
+  return (
+    <div aria-hidden="true" className="home-hero-sites">
+      {(["restaurant", "portfolio", "shop"] as const).map((id) => {
+        const card = pick(id);
+        return card ? <SitePreview card={card} key={id} /> : null;
+      })}
+    </div>
   );
 }

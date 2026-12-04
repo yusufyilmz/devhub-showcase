@@ -2,20 +2,23 @@ import type { CSSProperties, ReactNode } from "react";
 
 import type { Locale } from "@shared/i18n";
 
-export type HomeCTASectionOptions = { action: PageAction; locale?: Locale };
+export type HomeCTASectionOptions = { action: PageAction; createHref?: string; locale?: Locale };
 
-export type HomeFooterOptions = { action: PageAction; locale?: Locale };
+export type HomeFooterOptions = { action: PageAction; createHref?: string; locale?: Locale };
 
 export type HomeHeaderOptions = {
   action: PageAction;
   accountMenu?: ReactNode;
+  /** PageForge creation route; omitted when PageForge is unavailable. */
+  createHref?: string;
   locale?: Locale;
   saveLocale?: (locale: Locale) => Promise<unknown> | undefined;
 };
 
 export type HomeHeroSectionOptions = {
   action: PageAction;
-  exampleHref: string | null;
+  /** PageForge creation route; omitted when PageForge is unavailable. */
+  createHref?: string;
   locale?: Locale;
 };
 

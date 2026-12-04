@@ -53,7 +53,7 @@ export function HomeWebsitesSection({ hrefs, locale = "en" }: HomeWebsitesSectio
             );
             return (
               <Card asChild key={card.id} layout="plain" surface="portfolio">
-                <li className={index < 2 ? "md:col-span-3" : "md:col-span-2"}>
+                <li className={`flex flex-col ${index < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
                   {href ? (
                     <StudioButton
                       aria-label={`${card.label}: ${card.name}`}

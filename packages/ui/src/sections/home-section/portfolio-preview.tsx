@@ -16,6 +16,7 @@ import {
 
 import { Button } from "../../buttons";
 import { StudioButton } from "../../buttons/studio-button";
+import { usePreviewTheme } from "./preview-theme";
 import { portfolioPreviewInlineStyle1, portfolioPreviewStyles } from "./styles";
 
 const views = ["Portfolio", "CV"] as const;
@@ -39,8 +40,7 @@ function accentSwatchColor(id: PortfolioAccentId) {
 
 export function PortfolioPreview() {
   const [view, setView] = useState<(typeof views)[number]>("Portfolio");
-  const [accent, setAccent] = useState<PortfolioAccentId>("cyan");
-  const [theme, setTheme] = useState<PortfolioTheme>("studio");
+  const { accent, setAccent, setTheme, theme } = usePreviewTheme();
   const id = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   return (
