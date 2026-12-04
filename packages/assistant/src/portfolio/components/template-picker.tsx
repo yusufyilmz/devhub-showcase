@@ -53,7 +53,7 @@ export function TemplatePicker({ profile, onChange }: TemplatePickerProps) {
                 Use {template.id} template
               </Button>
               <StudioButton
-                href={`/p/examples/${template.example}`}
+                href={`/portfolios/examples/${template.example}`}
                 rel="noopener noreferrer"
                 target="_blank"
                 variant="ghost"

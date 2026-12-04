@@ -1,17 +1,22 @@
 import type { ReactNode } from "react";
 
+import type { Messages } from "@shared/i18n";
+
 import type { PageAction } from "./types";
 
 export type CardButton = "cv" | "pro" | "studio" | "templates";
 
+export type CardButtonLabels = Messages["home"]["homePricingSection"]["buttons"];
+
 export function cardButton(
   button: CardButton,
   action: PageAction,
+  labels: CardButtonLabels,
 ): { href: string; label: ReactNode } {
   if (button === "pro") {
     return {
       href: action.signedIn ? "/studio/billing" : "/login",
-      label: action.signedIn ? "Try Pro sandbox" : "Sign in to try Pro",
+      label: action.signedIn ? labels.trySandbox : labels.signInToTry,
     };
   }
 
@@ -20,14 +25,14 @@ export function cardButton(
       href: action.href,
       label: (
         <>
-          Start with your CV <span aria-hidden="true">↗</span>
+          {labels.startCv} <span aria-hidden="true">↗</span>
         </>
       ),
     };
   }
 
   if (button === "templates") {
-    return { href: action.href, label: "Explore your studio →" };
+    return { href: action.href, label: labels.explore };
   }
 
   return { href: action.href, label: action.label };

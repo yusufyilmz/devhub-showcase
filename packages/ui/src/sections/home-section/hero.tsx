@@ -1,3 +1,5 @@
+import { getMessages } from "@shared/i18n";
+
 import { StudioButton } from "../../buttons/studio-button";
 import { Background } from "../../layout";
 import { HeroBlock } from "../hero-section/HeroBlock";
@@ -5,7 +7,8 @@ import { PortfolioPreview } from "./portfolio-preview";
 import { heroStyles } from "./styles";
 import type { HomeHeroSectionOptions } from "./types";
 
-export function HomeHeroSection({ action, exampleHref }: HomeHeroSectionOptions) {
+export function HomeHeroSection({ action, exampleHref, locale = "en" }: HomeHeroSectionOptions) {
+  const { homeHeroSection } = getMessages(locale).home;
   return (
     <Background className="home-hero-background rounded-none" effect="aurora" variant="transparent">
       <HeroBlock
@@ -19,14 +22,14 @@ export function HomeHeroSection({ action, exampleHref }: HomeHeroSectionOptions)
               href={exampleHref ?? "https://mydevstudio.vercel.app/yusufyilmz"}
               variant="link"
             >
-              See a real portfolio <span aria-hidden="true">→</span>
+              {homeHeroSection.seePortfolio} <span aria-hidden="true">→</span>
             </StudioButton>
           </>
         }
-        description="Build a portfolio and a downloadable CV from the same saved details. Start with your existing CV or build your draft one section at a time."
+        description={homeHeroSection.description}
         eyebrow={
           <>
-            <span /> A LITTLE SPACE. A LOT OF YOU.
+            <span /> {homeHeroSection.eyebrow}
           </>
         }
         headingId="home-title"
@@ -34,20 +37,20 @@ export function HomeHeroSection({ action, exampleHref }: HomeHeroSectionOptions)
         notes={
           <>
             <span>
-              <i aria-hidden="true">✓</i> No code needed
+              <i aria-hidden="true">✓</i> {homeHeroSection.noCode}
             </span>
             <span>
-              <i aria-hidden="true">✓</i> Private until you publish
+              <i aria-hidden="true">✓</i> {homeHeroSection.privateUntilPublish}
             </span>
           </>
         }
         title={
           <>
-            Your work.
+            {homeHeroSection.titleLine1}
             <br />
-            Your story.
+            {homeHeroSection.titleLine2}
             <br />
-            <span>One place.</span>
+            <span>{homeHeroSection.titleLine3}</span>
           </>
         }
         variant="landing"

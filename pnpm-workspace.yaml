@@ -164,9 +164,9 @@ catalog:
 
 permissions:
   "@tanstack/react-table":
-    skills: [getting-started, migrate-v8-to-v9, table-state]
+    skills: [ getting-started, migrate-v8-to-v9, table-state ]
   compromise:
-    skills: [compromise, pos-tagging-fixes]
+    skills: [ compromise, pos-tagging-fixes ]
   tsdown:
     skills: true
 

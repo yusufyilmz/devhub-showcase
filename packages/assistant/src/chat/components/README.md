@@ -29,12 +29,12 @@ const messages = [
       avatar: "/avatar.jpg",
       id: "user1",
       name: "John Doe",
-      status: "online"
+      status: "online",
     },
     status: "read",
     timestamp: new Date(),
-    type: "text"
-  }
+    type: "text",
+  },
 ];
 
 function MyChat() {
@@ -53,7 +53,7 @@ function MyChat() {
   currentUser={{
     avatar: "/my-avatar.jpg",
     id: "me",
-    name: "You"
+    name: "You",
   }}
   fullHeight
   fullWidth
@@ -66,7 +66,7 @@ function MyChat() {
   size="lg"
   typingUsers={["Alice", "Bob"]}
   variant="card"
-/>
+/>;
 ```
 
 ## Props
@@ -181,7 +181,7 @@ function RealTimeChat() {
   shadow="none"
   size="sm"
   variant="ghost"
-/>
+/>;
 ```
 
 ### Card-style Chat
@@ -195,7 +195,7 @@ function RealTimeChat() {
   shadow="xl"
   size="lg"
   variant="card"
-/>
+/>;
 ```
 
 ## Accessibility

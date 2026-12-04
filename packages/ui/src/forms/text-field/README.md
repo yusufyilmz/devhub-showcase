@@ -44,19 +44,19 @@ import { SearchField, TextArea, TextField } from '@shared/ui/components/v2'
 
 ### TextField Props
 
-| Prop         | Type                                                                          | Default     | Description              |
-| ------------ | ----------------------------------------------------------------------------- | ----------- | ------------------------ |
-| `variant`    | `'default' \| 'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'default'` | Input variant            |
-| `size`       | `'sm' \| 'default' \| 'lg'`                                                   | `'default'` | Input size               |
-| `state`      | `'default' \| 'error' \| 'success' \| 'warning'`                              | `'default'` | Input state              |
-| `label`      | `string`                                                                      | -           | Input label              |
-| `helperText` | `string`                                                                      | -           | Helper text              |
-| `error`      | `string`                                                                      | -           | Error message            |
-| `success`    | `string`                                                                      | -           | Success message          |
-| `warning`    | `string`                                                                      | -           | Warning message          |
-| `required`   | `boolean`                                                                     | `false`     | Required field indicator |
-| `leftIcon`   | `ReactNode`                                                                   | -           | Left icon                |
-| `rightIcon`  | `ReactNode`                                                                   | -           | Right icon               |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'default'` | Input variant |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Input size |
+| `state` | `'default' \| 'error' \| 'success' \| 'warning'` | `'default'` | Input state |
+| `label` | `string` | - | Input label |
+| `helperText` | `string` | - | Helper text |
+| `error` | `string` | - | Error message |
+| `success` | `string` | - | Success message |
+| `warning` | `string` | - | Warning message |
+| `required` | `boolean` | `false` | Required field indicator |
+| `leftIcon` | `ReactNode` | - | Left icon |
+| `rightIcon` | `ReactNode` | - | Right icon |
 
 ### TextArea Props
 

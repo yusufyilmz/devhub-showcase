@@ -19,10 +19,10 @@ Session helpers and Google sign-in for `@shared/auth`. Import a specific entry p
 
 ## Generated package reference
 
-| Import | Source / condition | Declared symbols |
-| --- | --- | --- |
-| `@shared/auth` | `./src/index.ts` | `AuthAccessError`, `requireConfirmedUser`, `sameOrigin`, `type AuthClient` |
-| `@shared/auth/*` | `./src/*/index.ts` | — |
+| Import           | Source / condition | Declared symbols                                                           |
+| ---------------- | ------------------ | -------------------------------------------------------------------------- |
+| `@shared/auth`   | `./src/index.ts`   | `AuthAccessError`, `requireConfirmedUser`, `sameOrigin`, `type AuthClient` |
+| `@shared/auth/*` | `./src/*/index.ts` | —                                                                          |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 

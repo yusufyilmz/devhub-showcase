@@ -11,7 +11,7 @@ test("public discovery lists published profiles and excludes private workspaces"
   expect(xml).not.toMatch(/\/studio(?:\/|<)/);
   expect(xml).not.toMatch(/\/admin(?:\/|<)/);
   expect(xml).not.toContain("private-seo-portfolio");
-  expect(xml).not.toContain("/p/examples");
+  expect(xml).not.toContain("/portfolios/examples");
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain("Sitemap: http://localhost:3100/sitemap.xml");
   expect(await robots.text()).toContain("Disallow: /*/edit");

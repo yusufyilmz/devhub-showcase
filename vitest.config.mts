@@ -104,6 +104,7 @@ export default defineConfig({
         "calendar",
         "config",
         "env",
+        "i18n",
         "lib",
         "notifications",
         "runtime",

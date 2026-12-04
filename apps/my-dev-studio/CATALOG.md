@@ -8,24 +8,24 @@
 
 No public package export map or main entry is declared.
 
-| Script | Command |
-| --- | --- |
-| `build` | `next build` |
-| `clean` | `node -e "require('node:fs').rmSync('.next',{recursive:true,force:true})"` |
-| `demo:seed` | `node --env-file-if-exists=.env.local scripts/seed-demo.mjs` |
-| `dev` | `next dev --port=3001` |
-| `format` | `biome format --write .` |
-| `format:check` | `biome format .` |
-| `kill` | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:3001 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
-| `lint` | `biome lint .` |
-| `lint:check` | `biome lint .` |
-| `lint:fix` | `biome lint --write .` |
-| `start` | `next start --port=3001` |
-| `test` | `vitest run` |
-| `test:e2e` | `playwright test --project desktop-chromium --project mobile-chromium` |
-| `test:ui` | `playwright test --project visual-chromium` |
-| `typecheck` | `tsc --noEmit` |
-| `types:check` | `pnpm typecheck` |
+| Script         | Command                                                                                                                                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `build`        | `next build`                                                                                                                                                                                                                                                           |
+| `clean`        | `node -e "require('node:fs').rmSync('.next',{recursive:true,force:true})"`                                                                                                                                                                                             |
+| `demo:seed`    | `node --env-file-if-exists=.env.local scripts/seed-demo.mjs`                                                                                                                                                                                                           |
+| `dev`          | `next dev --port=3001`                                                                                                                                                                                                                                                 |
+| `format`       | `biome format --write .`                                                                                                                                                                                                                                               |
+| `format:check` | `biome format .`                                                                                                                                                                                                                                                       |
+| `kill`         | `node -e "const {execSync}=require('node:child_process'); let ids=''; try { ids=execSync('lsof -nP -tiTCP:3001 -sTCP:LISTEN',{encoding:'utf8'}).trim(); } catch {} for (const id of ids.split(/\s+/).filter(Boolean)) { try { process.kill(Number(id)); } catch {} }"` |
+| `lint`         | `biome lint .`                                                                                                                                                                                                                                                         |
+| `lint:check`   | `biome lint .`                                                                                                                                                                                                                                                         |
+| `lint:fix`     | `biome lint --write .`                                                                                                                                                                                                                                                 |
+| `start`        | `next start --port=3001`                                                                                                                                                                                                                                               |
+| `test`         | `vitest run`                                                                                                                                                                                                                                                           |
+| `test:e2e`     | `playwright test --project desktop-chromium --project mobile-chromium`                                                                                                                                                                                                 |
+| `test:ui`      | `playwright test --project visual-chromium`                                                                                                                                                                                                                            |
+| `typecheck`    | `next typegen && tsc --noEmit`                                                                                                                                                                                                                                         |
+| `types:check`  | `pnpm typecheck`                                                                                                                                                                                                                                                       |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
@@ -35,6 +35,7 @@ No public package export map or main entry is declared.
 | `@shared/calendar`          | `workspace:*`    | dependencies    |
 | `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/env`               | `workspace:*`    | dependencies    |
+| `@shared/i18n`              | `workspace:*`    | dependencies    |
 | `@shared/lib`               | `workspace:*`    | dependencies    |
 | `@shared/notifications`     | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |

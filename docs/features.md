@@ -8,21 +8,21 @@ This is the current product overview. It describes repository behavior, not a gu
 
 ## Availability
 
-| Capability                               | Status               | Dependency or boundary                                           |
-| ---------------------------------------- | -------------------- | ---------------------------------------------------------------- |
-| Platform homepage and fictional examples | Implemented          | Available without database credentials                           |
-| Personal portfolio and CV studio         | Implemented          | Confirmed identity and profile migrations                        |
-| Public username pages and PDFs           | Implemented          | Owner explicitly publishes the saved profile                     |
-| Layouts, themes and languages            | Implemented          | Independent saved preferences                                    |
-| Built-in and custom sections             | Implemented          | Validated profile document                                       |
-| Private templates and import/export      | Implemented          | Separate account-private template table                          |
-| Managed portfolios and transfer          | Implemented          | Administrator membership and database policies                   |
-| CV upload extraction                     | Optional integration | OpenAI, Redis, consent and review                                |
-| Saved AI profile inspector               | Implemented          | Authorized saved-profile read; no model call                     |
-| Public portfolio chat                    | Optional integration | Published portfolio, owner opt-in, active Pro, OpenAI and Redis  |
-| Multiuser premium chat and billing       | Sandbox implemented  | Reviewed migrations, Stripe test setup and webhook confirmation  |
-| Private AI editing assistant             | Optional integration | Assigned Pro, bounded usage and explicit review/apply/save       |
-| Hosted error monitoring                  | Planned              | Existing Pino logs; Sentry setup is documented but not installed |
+| Capability | Status | Dependency or boundary |
+| --- | --- | --- |
+| Platform homepage and fictional examples | Implemented | Available without database credentials |
+| Personal portfolio and CV studio | Implemented | Confirmed identity and profile migrations |
+| Public username pages and PDFs | Implemented | Owner explicitly publishes the saved profile |
+| Layouts, themes and languages | Implemented | Independent saved preferences |
+| Built-in and custom sections | Implemented | Validated profile document |
+| Private templates and import/export | Implemented | Separate account-private template table |
+| Managed portfolios and transfer | Implemented | Administrator membership and database policies |
+| CV upload extraction | Optional integration | OpenAI, Redis, consent and review |
+| Saved AI profile inspector | Implemented | Authorized saved-profile read; no model call |
+| Public portfolio chat | Optional integration | Published portfolio, owner opt-in, active Pro, OpenAI and Redis |
+| Multiuser premium chat and billing | Sandbox implemented | Reviewed migrations, Stripe test setup and webhook confirmation |
+| Private AI editing assistant | Optional integration | Assigned Pro, bounded usage and explicit review/apply/save |
+| Hosted error monitoring | Planned | Existing Pino logs; Sentry setup is documented but not installed |
 
 ## Guided setup and Studio preferences
 
@@ -52,15 +52,15 @@ See [personal workspace setup](/docs/dev-studio/multiuser-cvs.md) and [Google lo
 
 ## Layout, appearance and language
 
-| Setting            | Choices                                                           | Behavior                                                                                                                                                                                                                                                                                     |
-| ------------------ | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Portfolio layout   | Engineer, Designer, Consultant, Minimal, Trainer, Content creator | Engineer keeps the original career layout; Designer emphasizes a project gallery; Consultant places introduction beside career content on wide screens; Minimal uses a quieter column. Trainer highlights coaching and credentials, and Content creator highlights featured posts and series |
-| Theme              | Studio, Paper, Graphite, Bloom, Gloom, Ink, Dune, Harbor          | Ready palettes: cool studio, warm serif, neutral mono, lavender, dim plum, square serif, sun-warm sand, or sea navy                                                                                                                                                                          |
-| Accent             | Registered palette colors                                         | Shared accent choice; independent of layout                                                                                                                                                                                                                                                  |
-| Default color mode | Dark, Light, Match device                                         | Visitors can override color mode locally                                                                                                                                                                                                                                                     |
-| Portfolio language | English, Spanish, Turkish                                         | Website labels, actions, dates and HTML language                                                                                                                                                                                                                                             |
-| CV language        | English, Spanish, Turkish                                         | Independent PDF labels, dates, title and Content-Language header                                                                                                                                                                                                                             |
-| CV format          | Classic, Editorial, Compact, ATS-friendly, ATS-friendly compact   | Independent document layout; all use the same canonical profile                                                                                                                                                                                                                              |
+| Setting | Choices | Behavior |
+| --- | --- | --- |
+| Portfolio layout | Engineer, Designer, Consultant, Minimal, Trainer, Content creator | Engineer keeps the original career layout; Designer emphasizes a project gallery; Consultant places introduction beside career content on wide screens; Minimal uses a quieter column. Trainer highlights coaching and credentials, and Content creator highlights featured posts and series |
+| Theme | Studio, Paper, Graphite, Bloom, Gloom, Ink, Dune, Harbor | Ready palettes: cool studio, warm serif, neutral mono, lavender, dim plum, square serif, sun-warm sand, or sea navy |
+| Accent | Registered palette colors | Shared accent choice; independent of layout |
+| Default color mode | Dark, Light, Match device | Visitors can override color mode locally |
+| Portfolio language | English, Spanish, Turkish | Website labels, actions, dates and HTML language |
+| CV language | English, Spanish, Turkish | Independent PDF labels, dates, title and Content-Language header |
+| CV format | Classic, Editorial, Compact, ATS-friendly, ATS-friendly compact | Independent document layout; all use the same canonical profile |
 
 Themes work with all six layouts in light/dark mode. Appearance thumbnails and preview mode are local previews; changing preview mode does not silently change the saved default. The homepage and editor use platform styling rather than inheriting the portfolio theme. Visitor overrides remain scoped to profiles/examples.
 
@@ -124,7 +124,7 @@ The layout gallery offers fictional examples for each supported layout. Filters,
 
 Examples live at `/p/examples/{slug}`, with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/services/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
 
-Code: homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ copy is `packages/config/src/copy/site-copy/faq.ts`; keep it aligned with the visible feature cards and this inventory.
+Code: homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ copy is in the message catalogs `packages/i18n/src/messages/en/home.ts` and `packages/i18n/src/messages/tr/home.ts`; keep them aligned with the visible feature cards and this inventory.
 
 ## Search and public branding
 

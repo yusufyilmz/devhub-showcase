@@ -16,13 +16,13 @@ No React, Supabase, fitness scheduling, user identity or database access is requ
 
 ## Generated package reference
 
-| Import | Source / condition | Declared symbols |
-| --- | --- | --- |
-| `@shared/notifications` | `./src/index.ts` | `localNotificationUrl`, `notificationCapabilities`, `notificationSchema`, `stableNotificationId`, `type ConnectionState`, `type NotificationMessage` |
-| `@shared/notifications/client` | `./src/client.ts` | `NotificationClient`, `capturePwaInstall`, `requestWebNotificationPermission`, `type InstallPrompt`, `type PushRecord` |
-| `@shared/notifications/server` | `./src/server.ts` | `createPushSender`, `deliverQueuedNotifications`, `pushSubscriptionSchema`, `subscriptionFingerprint`, `type DeliveryQueue`, `type PushDelivery`, `type StoredSubscription`, `validatePushSubscription` |
-| `@shared/notifications/websocket` | `./src/websocket.ts` | `connectNotificationSocket` |
-| `@shared/notifications/worker` | `./src/worker.ts` | `notificationWorker` |
+| Import                            | Source / condition   | Declared symbols                                                                                                                                                                                        |
+| --------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@shared/notifications`           | `./src/index.ts`     | `localNotificationUrl`, `notificationCapabilities`, `notificationSchema`, `stableNotificationId`, `type ConnectionState`, `type NotificationMessage`                                                    |
+| `@shared/notifications/client`    | `./src/client.ts`    | `NotificationClient`, `capturePwaInstall`, `requestWebNotificationPermission`, `type InstallPrompt`, `type PushRecord`                                                                                  |
+| `@shared/notifications/server`    | `./src/server.ts`    | `createPushSender`, `deliverQueuedNotifications`, `pushSubscriptionSchema`, `subscriptionFingerprint`, `type DeliveryQueue`, `type PushDelivery`, `type StoredSubscription`, `validatePushSubscription` |
+| `@shared/notifications/websocket` | `./src/websocket.ts` | `connectNotificationSocket`                                                                                                                                                                             |
+| `@shared/notifications/worker`    | `./src/worker.ts`    | `notificationWorker`                                                                                                                                                                                    |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 

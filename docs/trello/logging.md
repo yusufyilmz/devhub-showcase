@@ -148,7 +148,7 @@ try {
 ```typescript
 const newBoard = await trelloActions.createBoard({
   desc: "Main project board",
-  name: "Project Alpha"
+  name: "Project Alpha",
 });
 // Automatically logs:
 // ℹ️ [TrelloStore] Board created successfully

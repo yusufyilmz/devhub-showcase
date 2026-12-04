@@ -8,6 +8,16 @@ import { useThemeStore } from "@shared/runtime/user";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
 
+const accountId = "11111111-1111-4111-8111-111111111111";
+const saved = {
+  accountId,
+  preferences: { "layout:studio": { x: 1, y: 0 }, mode: "dark", "theme:font": "serif" },
+};
+
+vi.mock("@/services/account/account-preferences-action", () => ({
+  readAccountPreferencesAction: vi.fn(async () => saved),
+}));
+
 describe("Studio account preference sync", () => {
   afterEach(() => {
     cleanup();
@@ -16,18 +26,18 @@ describe("Studio account preference sync", () => {
     localStorage.clear();
   });
 
+  it("applies server-rendered values immediately", async () => {
+    render(<AccountPreferences initial={saved} />);
+    expect(useThemeStore.getState().activeMode).toBe("dark");
+    expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
+    expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
+  });
+
   it("loads account values and saves only the fields changed by the user", async () => {
-    const accountId = "11111111-1111-4111-8111-111111111111";
     const patch = vi.fn();
     vi.stubGlobal("fetch", async (_url: string, options: RequestInit) => {
-      if (options.method === "PATCH") {
-        patch(JSON.parse(String(options.body)));
-        return Response.json({ saved: true });
-      }
-      return Response.json({
-        accountId,
-        preferences: { "layout:studio": { x: 1, y: 0 }, mode: "dark", "theme:font": "serif" },
-      });
+      patch(JSON.parse(String(options.body)));
+      return Response.json({ saved: true });
     });
     render(<AccountPreferences />);
     await waitFor(() => expect(useThemeStore.getState().activeMode).toBe("dark"));

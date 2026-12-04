@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
-import { urls } from "@shared/config/urls";
 import { MAX_CV_BYTES } from "@shared/lib/cv-file";
 import {
   applyCvDraft,
@@ -13,10 +12,10 @@ import {
   cvImportGroups,
   cvReviewNotes,
 } from "@shared/lib/cv-import";
-import { type StudioRequest, useStudioRequest } from "@shared/runtime/studio";
 import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 import { Eyebrow } from "@shared/ui/typography";
 
@@ -31,7 +30,7 @@ export function CvImportEditor({
   profile: PortfolioProfile;
   onChange: (profile: PortfolioProfile) => void;
 }) {
-  const request = useStudioRequest();
+  const { cvImport } = usePortfolioActions();
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
@@ -44,10 +43,10 @@ export function CvImportEditor({
   const pending = useRef<AbortController | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    request(urls.studio.cvImport(), { signal: controller.signal })
-      .then((response) => response.json())
+    cvImport
+      .status()
       .then((result) => {
-        if (!controller.signal.aborted) setEnabled(result.enabled === true);
+        if (!controller.signal.aborted) setEnabled(result.ok && result.enabled === true);
       })
       .catch(() => {
         if (!controller.signal.aborted) setEnabled(false);
@@ -56,7 +55,7 @@ export function CvImportEditor({
       controller.abort();
       pending.current?.abort();
     };
-  }, [request]);
+  }, [cvImport]);
   async function extract() {
     if (!file || !consent) return;
     showError("");
@@ -66,7 +65,7 @@ export function CvImportEditor({
     pending.current = controller;
     setBusy(true);
     try {
-      const extracted = await requestCvExtraction(request, file, controller.signal);
+      const extracted = await requestCvExtraction(cvImport.extract, file);
       setCandidate(createCvDraft(profile, extracted));
       setNotes(cvReviewNotes(extracted));
       setSelected(
@@ -214,18 +213,16 @@ export function CvImportEditor({
   );
 }
 
-async function requestCvExtraction(request: StudioRequest, file: File, signal: AbortSignal) {
+async function requestCvExtraction(
+  extract: (form: FormData) => Promise<CvImportExtractActionResult>,
+  file: File,
+) {
   if (!file.size || file.size > MAX_CV_BYTES) throw new Error("Choose a nonempty CV up to 3 MB.");
   const form = new FormData();
   form.set("cv", file);
-  const response = await request(urls.studio.cvImport(), {
-    body: form,
-    method: "POST",
-    signal,
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Could not process this CV.");
-  const extracted = cvExtractionSchema.parse(result);
+  const response = await extract(form);
+  if (!response.ok) throw new Error(response.error || "Could not process this CV.");
+  const extracted = cvExtractionSchema.parse(response.result);
   if (!extracted.isCv) throw new Error("Choose a readable professional CV.");
   return extracted;
 }

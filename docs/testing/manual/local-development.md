@@ -29,7 +29,7 @@ Studio's `dev` and `build` commands use Turbopack through the Next.js default. I
 | --- | --- | --- | --- | --- |
 | [Portfolio fixture](http://127.0.0.1:3112/yusufyilmz) | `/yusufyilmz` | Open and reload the Playwright portfolio fixture with the dev server. | The route returns `200` on both requests. The first request includes compilation. | An isolated Turbopack dev server returned `200` in 28.2s on the first request and 0.39s on reload. The logger reported no worker error. |
 | [CV PDF fixture](http://127.0.0.1:3112/yusufyilmz/cv.pdf) | `/yusufyilmz/cv.pdf` | Download the CV for the same fixture profile. | The response contains a valid PDF. | The Turbopack dev server returned `200` with a `%PDF-` signature. The dev probes used polling to work around restricted file watching. |
-| Local build | | Run `pnpm --filter my-dev-studio build`. | Next.js selects Turbopack and completes static page generation. | Next.js 16.4.6 completed the production build with the fixture environment. |
+| Local build | - | Run `pnpm --filter my-dev-studio build`. | Next.js selects Turbopack and completes static page generation. | Next.js 16.4.6 completed the production build with the fixture environment. |
 
 ## Fitness Studio Turbopack
 

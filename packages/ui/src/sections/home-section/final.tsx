@@ -1,8 +1,11 @@
+import { getMessages } from "@shared/i18n";
+
 import { StudioButton } from "../../buttons/studio-button";
 import { CTABlock } from "../cta-section/CTABlock";
 import type { HomeCTASectionOptions } from "./types";
 
-export function HomeCTASection({ action }: HomeCTASectionOptions) {
+export function HomeCTASection({ action, locale = "en" }: HomeCTASectionOptions) {
+  const { homeCTASection } = getMessages(locale).home;
   return (
     <CTABlock
       actions={
@@ -14,15 +17,16 @@ export function HomeCTASection({ action }: HomeCTASectionOptions) {
           {action.label} <span aria-hidden="true">↗</span>
         </StudioButton>
       }
-      description="Start with your story. Make the rest yours."
-      eyebrow="YOUR WORK IS ALREADY THERE."
+      description={homeCTASection.description}
+      eyebrow={homeCTASection.eyebrow}
       headingId="home-cta-title"
-      note="Your portfolio. Your pace."
+      note={homeCTASection.note}
       title={
         <>
-          Give it a place
+          {homeCTASection.title1}
           <br />
-          to live<span className="home-final-period">.</span>
+          {homeCTASection.title2}
+          <span className="home-final-period">.</span>
         </>
       }
       variant="landing"

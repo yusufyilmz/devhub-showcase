@@ -44,12 +44,13 @@ import { urls } from "@shared/config/urls";
 import type { ProfileSnapshot } from "@shared/lib/profile";
 import { createEmptyProfile, editCvPath } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
-import { type StudioRequest, useStudioRequest } from "@shared/runtime/studio";
 import { type StoredUser, useUserConfigStore, useUserStorageSync } from "@shared/runtime/user";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import type { ProfileActionResult, ProfileSaveInput } from "@shared/ui/providers";
+import { usePortfolioActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { AgentCompanion } from "../../../chat/components/agent-companion/index";
@@ -283,7 +284,7 @@ type ScratchBackup = {
 
 export function ProfileEditor({
   initial,
-  saveUrl = urls.studio.profile(),
+  managedId,
   downloadHref = urls.studio.cv(),
   managed = false,
   onSaved,
@@ -294,7 +295,7 @@ export function ProfileEditor({
   user,
 }: {
   initial: ProfileSnapshot;
-  saveUrl?: string;
+  managedId?: string;
   downloadHref?: string;
   managed?: boolean;
   onSaved?: (snapshot: ProfileSnapshot) => void;
@@ -326,7 +327,7 @@ export function ProfileEditor({
   const [assistantPrompt, setAssistantPrompt] = useState("");
   const [arrangeRequest, setArrangeRequest] = useState(0);
   const [tab, setTab] = useState<(typeof tabs)[number]>(initialTab);
-  const request = useStudioRequest();
+  const profileActions = usePortfolioActions().profile;
   const [message, setMessage] = useState("");
   const [error, showError] = useState("");
   const dirty = portfolioDirty(draft, saved, username);
@@ -342,7 +343,7 @@ export function ProfileEditor({
       setProfession(defaultProfession(value.profile, value.profession));
     },
     revision: saved.revision,
-    storageKey: recoveryKey(userId, initial.id, saveUrl),
+    storageKey: recoveryKey(userId, initial.id, managedId),
     value: { isPublic, profession, profile: draft, setupPosition, step, tab, username },
   });
   const recoveryNeedsAttention = needsRecoveryAttention(recovery);
@@ -363,11 +364,11 @@ export function ProfileEditor({
       draft: profile,
       isPublic,
       managed,
+      managedId,
       onSaved,
-      request,
       resetDraft,
       saved,
-      saveUrl,
+      saveProfile: profileActions.save,
       setBusy,
       setIsPublic,
       setMessage,
@@ -604,6 +605,7 @@ export function ProfileEditor({
             <EditorBody
               assistantPrompt={assistantPrompt}
               managed={managed}
+              managedId={managedId}
               onChange={setDraft}
               onNavigate={(next) => {
                 if (availableTabs.includes(next as typeof tab)) setTab(next as typeof tab);
@@ -632,7 +634,6 @@ export function ProfileEditor({
                   username={username}
                 />
               }
-              readUrl={saveUrl}
               reviews={reviews}
               snapshot={saved}
               tab={tab}
@@ -727,7 +728,7 @@ function EditorBody({
   tab,
   snapshot,
   managed,
-  readUrl,
+  managedId,
   profile,
   onChange,
 }: {
@@ -738,7 +739,7 @@ function EditorBody({
   reviews?: ReactNode;
   snapshot: ProfileSnapshot;
   managed: boolean;
-  readUrl: string;
+  managedId?: string;
   profile: PortfolioProfile;
   onChange: (profile: PortfolioProfile) => void;
 }) {
@@ -784,7 +785,7 @@ function EditorBody({
     );
   if (tab === "Import Google")
     return <GoogleImportEditor managed={managed} onChange={onChange} profile={profile} />;
-  if (tab === "AI profile") return <AiProfileEditor readUrl={readUrl} />;
+  if (tab === "AI profile") return <AiProfileEditor managedId={managedId} />;
   const Editor = editors[tab];
   const section = contentSectionKinds[tab as keyof typeof contentSectionKinds];
   return (
@@ -990,19 +991,13 @@ function setupAssistant(
 function initialSetup(profile: PortfolioProfile): SetupStep {
   return profile.templateChosen === false ? "template" : "done";
 }
-function recoveryKey(userId: string | undefined, profileId: string | undefined, saveUrl: string) {
-  return userId ? draftStorage.key(userId, profileId ?? saveUrl) : "";
+function recoveryKey(
+  userId: string | undefined,
+  profileId: string | undefined,
+  managedId: string | undefined,
+) {
+  return userId ? draftStorage.key(userId, profileId ?? `managed:${managedId ?? "self"}`) : "";
 }
-async function readSaveResponse(
-  response: Response,
-  conflict: () => void,
-): Promise<ProfileSnapshot> {
-  const result = await response.json();
-  if (response.status === 409) conflict();
-  if (!response.ok) throw new Error(result.error ?? "Could not save. Your changes are still here.");
-  return result;
-}
-
 function defaultProfession(profile: PortfolioProfile, profession?: PortfolioType): PortfolioType {
   return profession ?? profile.portfolioType ?? "engineer";
 }
@@ -1029,9 +1024,12 @@ async function savePortfolioEditor(input: {
   isPublic: boolean;
   managed: boolean;
   onSaved?: (snapshot: ProfileSnapshot) => void;
-  request: StudioRequest;
+  managedId?: string;
+  saveProfile: (
+    managedId: string | undefined,
+    input: ProfileSaveInput,
+  ) => Promise<ProfileActionResult>;
   resetDraft: (profile: PortfolioProfile) => void;
-  saveUrl: string;
   saved: ProfileSnapshot;
   setBusy: (busy: boolean) => void;
   setIsPublic: (value: boolean) => void;
@@ -1048,16 +1046,16 @@ async function savePortfolioEditor(input: {
   input.showError("");
   input.setMessage("");
   try {
-    const response = await input.request(input.saveUrl, {
-      body: JSON.stringify({
-        profile: clean(input.draft),
-        revision: input.saved.revision,
-        ...(input.username ? { username: input.username } : {}),
-      }),
-      headers: { "Content-Type": "application/json" },
-      method: "PUT",
+    const response = await input.saveProfile(input.managedId, {
+      profile: clean(input.draft),
+      revision: input.saved.revision,
+      ...(input.username ? { username: input.username } : {}),
     });
-    const result = await readSaveResponse(response, input.conflict);
+    if (!response.ok) {
+      if (response.status === 409) input.conflict();
+      throw new Error(response.error);
+    }
+    const result = response.snapshot;
     if (!input.managed && result.username && result.username !== input.saved.username)
       window.history.replaceState(null, "", editCvPath(result.username));
     input.setUsername(result.username ?? input.username);

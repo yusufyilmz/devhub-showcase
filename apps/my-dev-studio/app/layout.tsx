@@ -6,20 +6,31 @@ import { headers } from "next/headers";
 import { cache } from "react";
 
 import { StudioCompanion } from "@shared/assistant/studio-companion";
+import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
+import { LocaleProvider } from "@shared/i18n/react";
 import { PageShell } from "@shared/ui/page-shell";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
+import { readAccountPreferences } from "@/services/account/account-preferences-data";
 import { readWorkspaceSnapshot } from "@/services/admin/get-auth";
 import { getPublishedProfile } from "@/services/cv/get-published-profile";
+import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
 import { getPublicProfile, getUsernameProfile } from "@/services/portfolio/get-profile";
 import { getPagePresentation } from "@/services/site/get-presentation";
 import {
   getProfileStructuredData,
   isPlatformPage,
+  isPlatformPath,
   isStudioPath,
   platformMetadata,
 } from "@/services/site/get-site";
+import { hasPublicSite } from "@/views/pageforge/public-site";
+
+import {
+  assignBillingProfileAction,
+  readBillingSummaryAction,
+} from "./studio/billing/account-actions";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -49,22 +60,27 @@ const getActiveProfile = cache(async () => {
     }
   }
   const username = path.match(/^\/([a-z0-9-]+)\/?$/)?.[1];
-  if (username && !["admin", "reviews", "studio"].includes(username))
+  if (username && !["admin", "reviews", "studio", "tr"].includes(username))
     return getUsernameProfile(username);
   return getPublishedProfile();
 });
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const path = (await headers()).get("x-profile-path") ?? "/";
-  const pageForge = path.startsWith("/s/");
+  const handle = path.split("/")[1] ?? "";
+  const pageForge = !isPlatformPath(path) && handle !== "" && (await hasPublicSite(handle));
   const platform = await isPlatformPage();
+  const interfaceLocale =
+    platform || path.endsWith("/edit") ? await getInterfaceLocale(path) : "en";
   const snapshot = platform || pageForge ? null : await getActiveProfile();
+  const initialPreferences = await readAccountPreferences().catch(() => null);
   const showPublicCompanion =
-    path === "/login" || path.endsWith("/access") || path.startsWith("/p/examples/");
+    path === "/login" || path.endsWith("/access") || path.startsWith("/portfolios/examples/");
   const { profile, documentLanguage, appearance, portfolioTheme, example } = getPagePresentation(
     path,
     platform,
     snapshot,
+    interfaceLocale,
   );
   const publicPortfolio =
     !example &&
@@ -85,9 +101,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       portfolioTheme={portfolioTheme}
       structuredData={pageForge ? undefined : structuredData}
     >
-      {!pageForge && <AccountPreferences />}
-      {children}
-      {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
+      <LocaleProvider locale={interfaceLocale}>
+        {!pageForge && <AccountPreferences initial={initialPreferences} />}
+        <BillingProvider assign={assignBillingProfileAction} readSummary={readBillingSummaryAction}>
+          {children}
+        </BillingProvider>
+        {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
+      </LocaleProvider>
     </PageShell>
   );
 }

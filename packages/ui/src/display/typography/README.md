@@ -25,16 +25,16 @@ import { Typography } from '@shared/ui/components/v2'
 
 ### Typography Props
 
-| Prop         | Type                                                                                                                                                                                                                                    | Default         | Description            |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------------- |
-| `variant`    | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'body1' \| 'body2' \| 'caption' \| 'overline' \| 'subtitle1' \| 'subtitle2' \| 'code' \| 'lead' \| 'large' \| 'small' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'body1'`       | Typography variant     |
-| `align`      | `'left' \| 'center' \| 'right' \| 'justify'`                                                                                                                                                                                            | `'left'`        | Text alignment         |
-| `weight`     | `'thin' \| 'light' \| 'normal' \| 'medium' \| 'semibold' \| 'bold' \| 'extrabold' \| 'black'`                                                                                                                                           | `'normal'`      | Font weight            |
-| `transform`  | `'none' \| 'uppercase' \| 'lowercase' \| 'capitalize'`                                                                                                                                                                                  | `'none'`        | Text transform         |
-| `decoration` | `'none' \| 'underline' \| 'line-through' \| 'overline'`                                                                                                                                                                                 | `'none'`        | Text decoration        |
-| `color`      | `'default' \| 'muted' \| 'primary' \| 'secondary' \| 'accent' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'card' \| 'popover'`                                                                                              | `'default'`     | Text color             |
-| `truncate`   | `'none' \| 'truncate' \| 'truncate-2' \| 'truncate-3' \| 'truncate-4' \| 'truncate-5'`                                                                                                                                                  | `'none'`        | Text truncation        |
-| `as`         | `React.ElementType`                                                                                                                                                                                                                     | Auto-determined | HTML element to render |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'body1' \| 'body2' \| 'caption' \| 'overline' \| 'subtitle1' \| 'subtitle2' \| 'code' \| 'lead' \| 'large' \| 'small' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info'` | `'body1'` | Typography variant |
+| `align` | `'left' \| 'center' \| 'right' \| 'justify'` | `'left'` | Text alignment |
+| `weight` | `'thin' \| 'light' \| 'normal' \| 'medium' \| 'semibold' \| 'bold' \| 'extrabold' \| 'black'` | `'normal'` | Font weight |
+| `transform` | `'none' \| 'uppercase' \| 'lowercase' \| 'capitalize'` | `'none'` | Text transform |
+| `decoration` | `'none' \| 'underline' \| 'line-through' \| 'overline'` | `'none'` | Text decoration |
+| `color` | `'default' \| 'muted' \| 'primary' \| 'secondary' \| 'accent' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'card' \| 'popover'` | `'default'` | Text color |
+| `truncate` | `'none' \| 'truncate' \| 'truncate-2' \| 'truncate-3' \| 'truncate-4' \| 'truncate-5'` | `'none'` | Text truncation |
+| `as` | `React.ElementType` | Auto-determined | HTML element to render |
 
 ## Variants
 

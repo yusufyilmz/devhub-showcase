@@ -1,0 +1,48 @@
+// @vitest-environment jsdom
+
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({ action: vi.fn(), example: vi.fn(), session: vi.fn() }));
+vi.mock("@/services/home/get-home-links", () => ({
+  getHomeAction: mocks.action,
+  getHomeExample: mocks.example,
+  getHomeSession: mocks.session,
+}));
+
+vi.mock("@/services/jobs/get-config", () => ({ jobAlertConfig: () => null }));
+
+import Page from "./page";
+
+describe("Turkish HomePage", () => {
+  beforeEach(() => {
+    const guest = { href: "/login", label: "Create your portfolio", signedIn: false };
+    mocks.action.mockResolvedValue(guest);
+    mocks.example.mockResolvedValue("/yusufyilmz");
+    mocks.session.mockResolvedValue({ action: guest, client: null });
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+  });
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it("renders the homepage copy in Turkish and links the switcher back to English", async () => {
+    render(await Page());
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Emeğin.");
+    for (const link of screen.getAllByRole("link", { name: /Portfolyonu oluştur/ }))
+      expect(link.getAttribute("href")).toBe("/login");
+    expect(screen.getByRole("link", { name: "Dili değiştir" }).textContent).toContain("English");
+    expect(screen.getByRole("link", { name: "Dili değiştir" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "İçeriğe geç" }).getAttribute("href")).toBe(
+      "#home-content",
+    );
+    expect(screen.queryByText("Your work.")).toBeNull();
+  });
+});

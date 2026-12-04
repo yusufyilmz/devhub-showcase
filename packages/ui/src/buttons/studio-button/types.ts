@@ -21,6 +21,8 @@ export type StudioButtonProps = Omit<ComponentProps<"button">, "color"> &
     colorScheme?: ButtonColor;
     fullWidth?: boolean;
     loading?: boolean;
+    /** Text shown while loading; without it the children stay visible. */
+    loadingLabel?: ReactNode;
     startIcon?: ReactNode;
     endIcon?: ReactNode;
     href?: string;

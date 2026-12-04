@@ -3,9 +3,13 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { urls } from "@shared/config/urls";
-
 import { type BillingSummary, entitlementSummary } from "../index";
+import {
+  type BillingAssign,
+  BillingProvider,
+  type BillingSummaryRead,
+  type ProfileStatusRead,
+} from "../provider/billing-context";
 import { AccountOverview } from "./account-overview";
 import { ChatSettings } from "./chat-settings";
 
@@ -19,6 +23,11 @@ const billing: BillingSummary = {
   plan: "pro",
   usage: { portfolio_chat: 3, studio_assistant: 5 },
 };
+
+const profileOk: ProfileStatusRead = async () => ({
+  ok: true,
+  profile: { id: "alpha", isPublic: false },
+});
 
 describe("AccountOverview", () => {
   afterEach(() => {
@@ -49,16 +58,20 @@ describe("AccountOverview", () => {
   });
   it("refreshes usage without writes or AI calls and recovers from storage failure", async () => {
     let unavailable = true;
-    const fetchMock = vi.fn(async (url: RequestInfo | URL) => {
-      if (unavailable) return Response.json({}, { status: 503 });
-      return Response.json(
-        String(url).endsWith("/profile")
-          ? { id: "alpha", isPublic: false }
-          : { ...billing, aiConfigured: true },
-      );
-    });
-    vi.stubGlobal("fetch", fetchMock);
-    render(<ChatSettings />);
+    const readSummary: BillingSummaryRead = async () =>
+      unavailable
+        ? { error: "Unavailable", ok: false }
+        : { ok: true, summary: { ...billing, aiConfigured: true } };
+    const assign = vi.fn<BillingAssign>();
+    const readProfile: ProfileStatusRead = async () =>
+      unavailable
+        ? { error: "Unavailable", ok: false, status: 503 }
+        : { ok: true, profile: { id: "alpha", isPublic: false } };
+    render(
+      <BillingProvider assign={assign} readProfile={readProfile} readSummary={readSummary}>
+        <ChatSettings />
+      </BillingProvider>,
+    );
     await screen.findByRole("alert");
     expect(screen.queryByRole("button", { name: "Enable portfolio AI chat" })).toBeNull();
     unavailable = false;
@@ -71,24 +84,20 @@ describe("AccountOverview", () => {
         false,
       ),
     );
-    expect(
-      fetchMock.mock.calls.every(([url]) =>
-        [urls.billing.root(), urls.studio.profile()].includes(String(url)),
-      ),
-    ).toBe(true);
+    expect(assign).not.toHaveBeenCalled();
   });
   it("keeps refresh failures visible instead of leaving stale ready controls", async () => {
-    const fetchMock = vi.fn(async (url: RequestInfo | URL) =>
-      Response.json(
-        String(url).endsWith("/profile")
-          ? { id: "alpha", isPublic: true }
-          : { ...billing, aiConfigured: true },
-      ),
+    const readSummary = vi.fn<BillingSummaryRead>(async () => ({
+      ok: true,
+      summary: { ...billing, aiConfigured: true },
+    }));
+    render(
+      <BillingProvider readProfile={profileOk} readSummary={readSummary}>
+        <ChatSettings />
+      </BillingProvider>,
     );
-    vi.stubGlobal("fetch", fetchMock);
-    render(<ChatSettings />);
     await screen.findByText("Pro is active");
-    fetchMock.mockResolvedValue(Response.json({}, { status: 503 }));
+    readSummary.mockResolvedValue({ error: "Unavailable", ok: false });
     fireEvent.click(screen.getByRole("button", { name: "Refresh status" }));
     await screen.findByRole("alert");
     expect(screen.queryByText("Pro is active")).toBeNull();

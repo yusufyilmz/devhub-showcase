@@ -1,21 +1,30 @@
 import { z } from "zod";
 
+// Top-level paths the platform owns. A public handle cannot take any of them.
+// Single source for the Zod schema and the database constraint (see the migration
+// 20261204090000_reserved_handles.sql). The migration test fails if they drift.
 export const reservedUsernames = [
+  "account",
   "admin",
   "api",
-  "studio",
   "auth",
-  "p",
-  "reviews",
+  "cv",
+  "en",
+  "edit",
+  "fonts",
   "login",
   "logout",
-  "edit",
-  "settings",
   "new",
-  "account",
-  "cv",
+  "p",
+  "portfolios",
+  "reviews",
+  "s",
+  "settings",
+  "studio",
+  "tr",
   "www",
 ] as const;
+
 export const usernameSchema = z
   .string()
   .trim()

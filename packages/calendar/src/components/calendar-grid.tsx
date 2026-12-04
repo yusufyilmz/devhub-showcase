@@ -12,6 +12,8 @@ import {
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import { format, formatDate, plural } from "@shared/i18n";
+import { useLocale, useMessages } from "@shared/i18n/react";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { dateLabel, monday, shiftDate } from "@shared/utils/date";
@@ -32,7 +34,6 @@ export interface CalendarGridProps {
 }
 
 const dragType = "application/x-calendar-item";
-const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const hours = Array.from({ length: 24 }, (_, hour) => `${String(hour).padStart(2, "0")}:00`);
 const weekColumns = "grid grid-cols-[3.75rem_repeat(7,minmax(7rem,1fr))]";
 
@@ -89,6 +90,8 @@ export function CalendarGrid({
   canMove,
 }: CalendarGridProps) {
   const headingId = useId();
+  const locale = useLocale();
+  const { calendarGrid } = useMessages().calendar;
   const [mode, setMode] = useState<"month" | "week">("month");
   const [preview, setPreview] = useState<{ baseDate: string; day: string }>();
   const [hover, setHover] = useState<string>();
@@ -175,7 +178,7 @@ export function CalendarGrid({
   function renderDay(day: string, description?: string) {
     const label = dateLabel(day);
     const href = dayHref?.(day);
-    const action = onOpenDay || href ? "Open" : "Select";
+    const action = onOpenDay || href ? calendarGrid.open : calendarGrid.select;
     const dayProps = {
       "aria-current": day === today ? ("date" as const) : undefined,
       "aria-description": description,
@@ -217,7 +220,7 @@ export function CalendarGrid({
         </div>
         {onAddDay && (
           <Button
-            aria-label={`Add task for ${dateLabel(day)}`}
+            aria-label={format(calendarGrid.addTaskFor, { date: dateLabel(day) })}
             className="absolute end-1.5 top-1.5 z-10 hidden @min-[44rem]/calendar:inline-flex"
             onClick={() => onAddDay(day)}
             size="icon-xs"
@@ -259,7 +262,7 @@ export function CalendarGrid({
             id={headingId}
           >
             {mode === "month"
-              ? new Date(`${first}T12:00Z`).toLocaleDateString("en-GB", {
+              ? formatDate(locale, new Date(`${first}T12:00Z`), {
                   month: "long",
                   timeZone: "UTC",
                   year: "numeric",
@@ -268,7 +271,7 @@ export function CalendarGrid({
           </h2>
           <div className="flex flex-wrap items-center gap-2">
             <fieldset
-              aria-label="Calendar view"
+              aria-label={calendarGrid.view}
               className="flex min-w-0 gap-0.5 rounded-lg bg-muted p-0.5"
             >
               <Button
@@ -278,7 +281,7 @@ export function CalendarGrid({
                 type="button"
                 variant={mode === "month" ? "outline" : "ghost"}
               >
-                Month
+                {calendarGrid.month}
               </Button>
               <Button
                 aria-pressed={mode === "week"}
@@ -287,15 +290,15 @@ export function CalendarGrid({
                 type="button"
                 variant={mode === "week" ? "outline" : "ghost"}
               >
-                Week
+                {calendarGrid.week}
               </Button>
             </fieldset>
             <Button onClick={() => onDateChange(today)} size="sm" type="button" variant="outline">
-              Today
+              {calendarGrid.today}
             </Button>
-            <fieldset aria-label="Calendar navigation" className="flex min-w-0 gap-0.5">
+            <fieldset aria-label={calendarGrid.navigation} className="flex min-w-0 gap-0.5">
               <Button
-                aria-label={`Previous ${mode}`}
+                aria-label={format(calendarGrid.previous, { unit: calendarGrid.units[mode] })}
                 onClick={() => page(-1)}
                 size="icon-sm"
                 type="button"
@@ -304,7 +307,7 @@ export function CalendarGrid({
                 <ChevronLeft aria-hidden="true" />
               </Button>
               <Button
-                aria-label={`Next ${mode}`}
+                aria-label={format(calendarGrid.next, { unit: calendarGrid.units[mode] })}
                 onClick={() => page(1)}
                 size="icon-sm"
                 type="button"
@@ -317,18 +320,16 @@ export function CalendarGrid({
         </div>
         {onMove && (
           <p className="text-xs text-muted-foreground pointer-coarse:hidden">
-            {mode === "month"
-              ? "Drag an item to another day to reschedule it."
-              : "Drag an item to an hour or to the No time row."}
+            {mode === "month" ? calendarGrid.dragMonthHint : calendarGrid.dragWeekHint}
           </p>
         )}
         <section
-          aria-label={mode === "month" ? "Month calendar" : "Week calendar"}
+          aria-label={mode === "month" ? calendarGrid.monthCalendar : calendarGrid.weekCalendar}
           className="max-h-[72vh] overflow-auto rounded-lg border border-border focus-visible:outline-2 focus-visible:outline-ring"
         >
           {mode === "month" ? (
             <div className="grid grid-cols-7 bg-border">
-              {weekdays.map((weekday) => (
+              {calendarGrid.weekdays.map((weekday) => (
                 <span
                   className="sticky top-0 z-10 border-b border-border bg-muted py-2 text-center text-xs font-medium text-muted-foreground"
                   key={weekday}
@@ -340,7 +341,7 @@ export function CalendarGrid({
                 const items = itemsByDay.get(day);
                 const count = items?.length ?? 0;
                 const description = count
-                  ? `${count} ${count === 1 ? "item" : "items"}`
+                  ? plural(locale, count, calendarGrid.itemCount)
                   : undefined;
                 return (
                   <div
@@ -353,7 +354,10 @@ export function CalendarGrid({
                     {renderMonthDay(day, description)}
                     {count > 0 && (
                       <Button
-                        aria-label={`Show ${description} for ${dateLabel(day)}`}
+                        aria-label={format(calendarGrid.showItemsFor, {
+                          date: dateLabel(day),
+                          description: description ?? "",
+                        })}
                         aria-pressed={day === previewDay}
                         className="relative mx-auto flex max-w-full px-1 text-[10px] tabular-nums @min-[44rem]/calendar:hidden"
                         onClick={() => setPreview({ baseDate: date, day })}
@@ -375,7 +379,7 @@ export function CalendarGrid({
             <div className="min-w-[53rem] bg-card">
               <div className={`${weekColumns} sticky top-0 z-10 border-b border-border bg-muted`}>
                 <span className="sticky left-0 z-10 bg-muted px-2 py-3 text-xs font-medium text-muted-foreground">
-                  Time
+                  {calendarGrid.time}
                 </span>
                 {days.map((day) => (
                   <div
@@ -392,13 +396,13 @@ export function CalendarGrid({
                   key={hour ?? "untimed"}
                 >
                   <span className="sticky left-0 z-[1] bg-card px-2 py-2.5 text-[11px] tabular-nums text-muted-foreground">
-                    {hour ?? "No time"}
+                    {hour ?? calendarGrid.noTime}
                   </span>
                   {days.map((day) => (
                     <div
                       className="grid min-h-10 min-w-0 content-start gap-1 border-l border-border p-1 data-[drop-active=true]:bg-primary/15"
                       key={day}
-                      title={`${dateLabel(day)} ${hour ?? "No time"}`}
+                      title={`${dateLabel(day)} ${hour ?? calendarGrid.noTime}`}
                       {...dropZone(day, hour)}
                     >
                       {itemsByDay
@@ -416,7 +420,7 @@ export function CalendarGrid({
         </section>
         {mode === "month" && !!previewItems?.length && (
           <section
-            aria-label="Selected day items"
+            aria-label={calendarGrid.selectedDayItems}
             className="grid min-w-0 gap-2 @min-[44rem]/calendar:hidden"
           >
             <h3 className="text-xs font-semibold text-muted-foreground">{dateLabel(previewDay)}</h3>

@@ -45,16 +45,16 @@ import { Background } from '@shared/ui/components/v2'
 
 ### Background Props
 
-| Prop        | Type                                                                                                                                                        | Default     | Description         |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------- |
-| `variant`   | `'default' \| 'primary' \| 'secondary' \| 'accent' \| 'card' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'popover' \| 'transparent'` | `'default'` | Background variant  |
-| `pattern`   | `'none' \| 'dots' \| 'grid' \| 'diagonal' \| 'stripes' \| 'waves' \| 'noise'`                                                                               | `'none'`    | Background pattern  |
-| `gradient`  | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'rainbow' \| 'sunset' \| 'ocean' \| 'forest' \| 'fire' \| 'ice' \| 'earth' \| 'sky' \| 'cosmic'`         | `'none'`    | Gradient background |
-| `overlay`   | `'none' \| 'subtle' \| 'medium' \| 'strong' \| 'primary' \| 'accent' \| 'gradient'`                                                                         | `'none'`    | Overlay effect      |
-| `animation` | `'none' \| 'pulse' \| 'bounce' \| 'spin' \| 'ping' \| 'wiggle' \| 'float' \| 'glow'`                                                                        | `'none'`    | Animation effect    |
-| `blur`      | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'`                                                                                                  | `'none'`    | Backdrop blur       |
-| `radius`    | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'full'`                                                                                                 | `'md'`      | Border radius       |
-| `shadow`    | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'inner'`                                                                                        | `'none'`    | Box shadow          |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'primary' \| 'secondary' \| 'accent' \| 'card' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'popover' \| 'transparent'` | `'default'` | Background variant |
+| `pattern` | `'none' \| 'dots' \| 'grid' \| 'diagonal' \| 'stripes' \| 'waves' \| 'noise'` | `'none'` | Background pattern |
+| `gradient` | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'rainbow' \| 'sunset' \| 'ocean' \| 'forest' \| 'fire' \| 'ice' \| 'earth' \| 'sky' \| 'cosmic'` | `'none'` | Gradient background |
+| `overlay` | `'none' \| 'subtle' \| 'medium' \| 'strong' \| 'primary' \| 'accent' \| 'gradient'` | `'none'` | Overlay effect |
+| `animation` | `'none' \| 'pulse' \| 'bounce' \| 'spin' \| 'ping' \| 'wiggle' \| 'float' \| 'glow'` | `'none'` | Animation effect |
+| `blur` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'none'` | Backdrop blur |
+| `radius` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'full'` | `'md'` | Border radius |
+| `shadow` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| 'inner'` | `'none'` | Box shadow |
 
 ## Variants
 

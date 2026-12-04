@@ -1,5 +1,3 @@
-import { copy } from "@shared/config";
-
 import { RedisCacheClient } from "../../cache/redis-cache";
 
 export class RateLimiter {
@@ -27,7 +25,8 @@ export class RateLimiter {
     const newCount = await this.cacheClient.incr(key);
 
     if (newCount > this.limit) {
-      throw new Error(copy.notifications.errors.tooManyRequests);
+      // Callers map this code to a localized message.
+      throw new Error("rate_limited");
     }
   }
 }

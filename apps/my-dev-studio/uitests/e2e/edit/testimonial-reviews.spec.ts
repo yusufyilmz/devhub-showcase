@@ -8,7 +8,7 @@ test("the original owner can moderate testimonials on desktop and at a narrow wi
 }, info) => {
   // biome-ignore lint/suspicious/noSkippedTests: The single original-owner fixture is shared across projects. This test checks both widths.
   test.skip(info.project.name !== "desktop-chromium", "Both widths use the same review queue.");
-  await page.goto("/reviews");
+  await page.goto("/studio/reviews");
   await expect(page).toHaveURL(/\/login/);
 
   const id = "11111111-1111-4111-8111-111111111119";
@@ -29,7 +29,7 @@ test("the original owner can moderate testimonials on desktop and at a narrow wi
       value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
     },
   ]);
-  await page.goto("/reviews");
+  await page.goto("/studio/reviews");
   await expect(page).toHaveURL(/\/yusufyilmz\/edit\?tab=reviews$/);
   const queue = page.getByRole("region", { name: "Testimonial reviews" });
   await expect(queue.getByText("2 pending")).toBeVisible();

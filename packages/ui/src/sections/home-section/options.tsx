@@ -10,6 +10,7 @@ import {
   portfolioAccents,
   portfolioThemes,
 } from "@shared/config";
+import { getMessages, type Locale } from "@shared/i18n";
 
 import { Card } from "../../cards";
 import registry from "../../registry/components.json";
@@ -37,30 +38,25 @@ function themeSwatchStyle(id: string): CSSProperties | undefined {
   return { background: `rgb(${accent.light.replaceAll(" ", ", ")})`, color: "#f7f8fb" };
 }
 
-export function HomeOptionsSection() {
+export function HomeOptionsSection({ locale = "en" }: { locale?: Locale }) {
   const { attributes, presets } = registry.themes;
+  const { homeOptionsSection } = getMessages(locale).home;
   return (
     <Section asChild>
       <section aria-labelledby="options-title" className={optionsStyles.element1}>
         <div className={optionsStyles.element2}>
-          <p className={optionsStyles.element3}>YOUR WORK, YOUR WAY</p>
+          <p className={optionsStyles.element3}>{homeOptionsSection.eyebrow}</p>
           <h2 id="options-title">
-            One story.
+            {homeOptionsSection.title1}
             <br />
-            <span>Plenty of possibilities.</span>
+            <span>{homeOptionsSection.title2}</span>
           </h2>
-          <p>
-            Choose a layout for your work, then make the details your own. You can change your
-            choices in the editor anytime.
-          </p>
+          <p>{homeOptionsSection.description}</p>
         </div>
         <div className={optionsStyles.element4}>
           <Card layout="plain" surface="portfolio">
-            <h3>Your theme. Your character.</h3>
-            <p>
-              Start with a ready theme, then choose a palette color and switch between light and
-              dark.
-            </p>
+            <h3>{homeOptionsSection.themeTitle}</h3>
+            <p>{homeOptionsSection.themeDescription}</p>
             <ul className={optionsStyles.element5}>
               {presets.map((theme) => (
                 <li key={theme.id}>
@@ -78,8 +74,8 @@ export function HomeOptionsSection() {
                 </li>
               ))}
             </ul>
-            <h4 className="mt-6 text-sm font-semibold">Palette colors</h4>
-            <ul aria-label="Palette colors" className={optionsStyles.element5}>
+            <h4 className="mt-6 text-sm font-semibold">{homeOptionsSection.paletteColors}</h4>
+            <ul aria-label={homeOptionsSection.paletteColors} className={optionsStyles.element5}>
               {attributes.brand.map((color) => (
                 <li key={color}>
                   <span
@@ -95,11 +91,8 @@ export function HomeOptionsSection() {
             </ul>
           </Card>
           <Card layout="plain" surface="portfolio">
-            <h3>A CV that fits your story.</h3>
-            <p>
-              Your saved information becomes a PDF. Choose the format, page size, text size and
-              sections.
-            </p>
+            <h3>{homeOptionsSection.cvTitle}</h3>
+            <p>{homeOptionsSection.cvDescription}</p>
             <ul className={optionsStyles.element6}>
               {cvLayouts.map((layout) => (
                 <li key={layout.id}>
@@ -109,13 +102,9 @@ export function HomeOptionsSection() {
               ))}
             </ul>
             <div className={optionsStyles.element7}>
-              <span className={optionsStyles.element8}>EN / ES / TR</span>
-              <h3>Speak to your audience.</h3>
-              <p>
-                Set portfolio and CV languages separately: English, Español or Türkçe. Labels and
-                dates follow your selection. Your written content stays in the language you write
-                it.
-              </p>
+              <span className={optionsStyles.element8}>{homeOptionsSection.languageBadge}</span>
+              <h3>{homeOptionsSection.languageTitle}</h3>
+              <p>{homeOptionsSection.languageDescription}</p>
             </div>
           </Card>
         </div>

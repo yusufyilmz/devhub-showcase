@@ -2,11 +2,10 @@
 import { useCallback, useMemo } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
-import { urls } from "@shared/config/urls";
-import { useStudioRequest } from "@shared/runtime/studio";
 import { usePortfolioActions } from "@shared/ui/providers";
 
 import { PublicationControls } from "../../../portfolio/components/index";
+import type { PublicationScheduleRecord } from "../../../portfolio/components/publication/types";
 
 export function ProfilePublication({
   id,
@@ -25,11 +24,8 @@ export function ProfilePublication({
   disabled: boolean;
   onChanged: (published: boolean) => void;
 }) {
-  const request = useStudioRequest();
-  const { publication } = usePortfolioActions();
+  const { publication, schedule } = usePortfolioActions();
   const managedId = managed ? id : undefined;
-  const endpoint =
-    managed && id ? urls.studio.managedPublicationSchedule(id) : urls.studio.publicationSchedule();
   const load = useCallback(async () => {
     const result = await publication.load(managedId);
     if (!result.ok) throw new Error(result.error);
@@ -47,28 +43,26 @@ export function ProfilePublication({
     [publication, managedId],
   );
   const scheduling = useMemo(() => {
-    const scheduleEndpoint = endpoint;
-    async function operation(method: string, body?: unknown) {
-      const response = await request(scheduleEndpoint, {
-        method,
-        ...(body === undefined
-          ? {}
-          : { body: JSON.stringify(body), headers: { "Content-Type": "application/json" } }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+    async function run(input: Parameters<typeof schedule.change>[1]) {
+      const result = await schedule.change(managedId, input);
+      if (!result.ok) throw new Error(result.error);
       return result.result;
     }
     return {
       cancel: async (scheduleId: string) => {
-        await operation("DELETE", { scheduleId });
+        await run({ kind: "cancel", scheduleId });
       },
       create: async (runAt: string, timezone: string, revision: number) => {
-        await operation("POST", { revision, runAt, timezone });
+        await run({ kind: "create", revision, runAt, timezone });
       },
-      load: () => operation("GET"),
+      load: async () => {
+        const result = await schedule.load(managedId);
+        if (!result.ok) throw new Error(result.error);
+        // The shared scheduling service returns the Supabase RPC rows for this profile's schedules.
+        return result.result as PublicationScheduleRecord[];
+      },
     };
-  }, [endpoint, request]);
+  }, [managedId, schedule]);
   return (
     <PublicationControls
       change={change}

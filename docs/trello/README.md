@@ -458,7 +458,7 @@ const isValidEmail = (email: string) => {
 - [ ] Write test case  
 - [ ] Implement fix`,
     id: "card123",
-    name: "Fix login bug"
+    name: "Fix login bug",
   }}
   onClick={(card) => handleCardClick(card)}
   onDelete={(cardId) => handleCardDelete(cardId)}
@@ -496,9 +496,9 @@ function MyComponent() {
     (state) => ({
       boards: trelloSelectors.boards(state),
       loading: trelloSelectors.loading(state),
-      selectedBoard: trelloSelectors.selectedBoard(state)
+      selectedBoard: trelloSelectors.selectedBoard(state),
     }),
-    shallow
+    shallow,
   );
 
   // ✅ Use actions
@@ -506,7 +506,7 @@ function MyComponent() {
     const newBoard = await trelloActions.createBoard({
       defaultLists: true,
       desc: "Board description",
-      name: "New Board"
+      name: "New Board",
     });
     console.log("Created board:", newBoard);
   };
@@ -548,7 +548,7 @@ await trelloActions.fetchListCards(listId);
 await trelloActions.createCard({
   desc: "Description",
   idList: listId,
-  name: "New Card"
+  name: "New Card",
 });
 await trelloActions.updateCard(cardId, { name: "Updated Card" });
 await trelloActions.deleteCard(cardId);
@@ -730,7 +730,7 @@ import { trelloSelectors, useTrelloStore } from "./src/modules/trello/v2/stores/
 function CustomTrelloView() {
   const { boards } = useTrelloStore(
     (state) => ({ boards: trelloSelectors.boards(state) }),
-    shallow
+    shallow,
   );
 
   return (
@@ -894,14 +894,14 @@ interface ArticleToTrelloButtonProps {
 _Button variant with full text:_
 
 ```tsx
-<ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />
+<ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />;
 // Renders: [🗃️] Convert to Trello Task
 ```
 
 _Icon variant for compact spaces:_
 
 ```tsx
-<ArticleToTrelloButton article={currentArticle} size="small" variant="icon" />
+<ArticleToTrelloButton article={currentArticle} size="small" variant="icon" />;
 // Renders: [🗃️] (icon only)
 ```
 

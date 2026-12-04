@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { copy } from "@shared/config";
+import { useMessages } from "@shared/i18n/react";
 
 import { IconButton } from "../../buttons";
 import { InfoIcon, List, ListItem, Typography } from "../../display";
@@ -10,6 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../overlays";
 import { portfolioAboutSectionStyles } from "./styles";
 
 export const PortfolioAboutSection = () => {
+  const { portfolioAboutSection } = useMessages().sections;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const handlePopoverOpen = (event: React.MouseEvent<HTMLElement>) => {
@@ -29,7 +30,7 @@ export const PortfolioAboutSection = () => {
         <PopoverTrigger asChild>
           <IconButton
             aria-haspopup="true"
-            aria-label="About project"
+            aria-label={portfolioAboutSection.aboutProject}
             className={portfolioAboutSectionStyles.element2}
             onMouseEnter={handlePopoverOpen}
             onMouseLeave={handlePopoverClose}
@@ -39,18 +40,18 @@ export const PortfolioAboutSection = () => {
         </PopoverTrigger>
         <PopoverContent className={portfolioAboutSectionStyles.element3} id={id} side="bottom">
           <section className={portfolioAboutSectionStyles.element4} id="about-development">
-            <Typography variant="h5">{copy.aboutSection.title}</Typography>
-            <Typography variant="body1">{copy.aboutSection.description}</Typography>
+            <Typography variant="h5">{portfolioAboutSection.title}</Typography>
+            <Typography variant="body1">{portfolioAboutSection.description}</Typography>
             <List className={portfolioAboutSectionStyles.element5}>
-              {copy.aboutSection.technologies.map((tech) => (
-                <ListItem className={portfolioAboutSectionStyles.element6} key={tech.name}>
+              {portfolioAboutSection.technologies.map((tech) => (
+                <ListItem className={portfolioAboutSectionStyles.element6} key={tech.details}>
                   <Typography variant="body2">
                     <strong>{tech.name}:</strong> {tech.details}
                   </Typography>
                 </ListItem>
               ))}
             </List>
-            <Typography variant="body1">{copy.aboutSection.conclusion}</Typography>
+            <Typography variant="body1">{portfolioAboutSection.conclusion}</Typography>
           </section>
         </PopoverContent>
       </Popover>

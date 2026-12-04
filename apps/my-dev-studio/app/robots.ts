@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         "/api/",
         "/auth/",
         "/*/edit",
-        "/p/",
+        "/portfolios/",
         "/*/cv.pdf",
       ],
       userAgent: "*",

@@ -177,7 +177,7 @@ const effectiveArticleId =
 ### **ArticleLinkDisplay**
 
 ```tsx
-<ArticleLinkDisplay card={card} className="custom-styling" style={{ margin: "16px 0" }} />
+<ArticleLinkDisplay card={card} className="custom-styling" style={{ margin: "16px 0" }} />;
 ```
 
 ### **TrelloArticleComments**

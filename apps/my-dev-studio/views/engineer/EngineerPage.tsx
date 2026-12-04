@@ -2,12 +2,7 @@ import "./engineer-page.css";
 
 import type { ComponentProps, ReactNode } from "react";
 
-import {
-  copy,
-  getPortfolioCopy,
-  type PortfolioProfile,
-  type SectionRendererId,
-} from "@shared/config";
+import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/config";
 import type { PageResources } from "@shared/lib/types";
 import { Footer } from "@shared/ui/footer";
 import { Header } from "@shared/ui/header";
@@ -29,6 +24,17 @@ import {
 } from "@/views/published/RegisteredSections";
 
 export type { ArrangePortfolioSections };
+
+/** Section anchors for the scroll control; ids match the portfolio section ids. */
+const engineerSectionIds = [
+  "about-me",
+  "educations",
+  "experiences",
+  "projects",
+  "referrals",
+  "skills",
+  "summary",
+];
 
 export function EngineerPage({
   arrange,
@@ -90,9 +96,7 @@ export function EngineerPage({
       </main>
       {extras && (
         <>
-          <ScrollButton
-            sectionIds={Object.values(copy.navbar).map((item) => item.id.split("#")[1] ?? "")}
-          />
+          <ScrollButton sectionIds={engineerSectionIds} />
           {chat}
         </>
       )}

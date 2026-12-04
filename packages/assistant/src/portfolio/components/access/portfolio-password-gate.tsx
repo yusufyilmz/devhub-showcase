@@ -2,26 +2,23 @@
 
 import { PasswordGate } from "../index";
 
-export function PortfolioPasswordGate({ username }: { username: string }) {
+/** The app passes its unlock server action; this package does not call the network itself. */
+export type PortfolioUnlock = (
+  password: string,
+) => Promise<{ ok: true } | { ok: false; error: string }>;
+
+export function PortfolioPasswordGate({
+  unlock,
+  username,
+}: {
+  unlock: PortfolioUnlock;
+  username: string;
+}) {
   return (
     <PasswordGate
       unlock={async (password) => {
-        const response = await fetch(`/api/portfolio-access/${encodeURIComponent(username)}`, {
-          body: JSON.stringify({ password }),
-          headers: { "Content-Type": "application/json" },
-          method: "POST",
-        });
-        if (!response.ok) {
-          const result: unknown = await response.json();
-          const message =
-            result &&
-            typeof result === "object" &&
-            "error" in result &&
-            typeof result.error === "string"
-              ? result.error
-              : "Could not unlock this portfolio.";
-          throw new Error(message);
-        }
+        const result = await unlock(password);
+        if (!result.ok) throw new Error(result.error);
         window.location.replace(`/${encodeURIComponent(username)}`);
       }}
     />

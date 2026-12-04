@@ -25,7 +25,7 @@ test("carousel filters, navigates in both directions and opens a full demo", asy
     preview.getByRole("heading", { exact: true, level: 2, name: "Maya Chen" }),
   ).toBeVisible();
   await preview.getByRole("link", { name: "Open full page" }).click();
-  await expect(page).toHaveURL("/p/examples/maya-chen");
+  await expect(page).toHaveURL("/portfolios/examples/maya-chen");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Maya");
   await page.getByRole("link", { name: "All examples" }).click();
   await expect(page).toHaveURL("/#examples");

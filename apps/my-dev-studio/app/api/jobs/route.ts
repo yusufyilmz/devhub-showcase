@@ -1,19 +1,12 @@
-import { requireWorkspace, sameOrigin } from "@/services/admin/get-auth";
-import { loadJobs } from "@/services/jobs/get-workspace";
-import { jobCommandFailure, submitJobCommand } from "@/services/jobs/job-command";
+import { sameOrigin } from "@/services/admin/get-auth";
+import { submitJobCommand } from "@/services/jobs/job-command";
 
 const headers = { "Cache-Control": "private, no-store" };
 
 export const maxDuration = 60;
-export async function GET() {
-  try {
-    return Response.json(await loadJobs(await requireWorkspace()), { headers });
-  } catch (error) {
-    const { status, ...body } = jobCommandFailure(error);
-    return Response.json(body, { headers, status });
-  }
-}
 
+// POST stays a route only for commands that need request.signal (draft, reviewLinkedInJob).
+// Every other command and the reload go through app/studio/jobs/actions.ts.
 export async function POST(request: Request) {
   if (!sameOrigin(request))
     return Response.json({ error: "Invalid origin." }, { headers, status: 403 });

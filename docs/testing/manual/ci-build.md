@@ -16,7 +16,6 @@ Use the [shared setup and result rules](index.md#before-you-start). Replace `tes
 
 ## Related evidence and detail
 
-- [apps/my-dev-studio/app/api/profile/route.test.ts](../../../apps/my-dev-studio/app/api/profile/route.test.ts)
 - [.github/workflows/ci.yml](../../../.github/workflows/ci.yml)
 
 Return to the [manual testing index](index.md).

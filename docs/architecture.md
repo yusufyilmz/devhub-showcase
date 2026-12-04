@@ -8,17 +8,17 @@ MyDevStudio is a Next.js App Router application in a pnpm/Turborepo monorepo. Th
 
 ## Workspace ownership
 
-| Package or directory                 | Owns                                                                                   | Keep out                                        |
-| ------------------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `apps/my-dev-studio`                 | Routes in `app/`, Studio-only screens in `views/`, app service bindings in `services/` | Reusable UI, reusable services, generic helpers |
-| `apps/storybook-app`                 | Storybook for `@shared/ui`                                                             | Production routes                               |
-| `packages/config`                    | Profile types, themes, section metadata, page copy                                     | Credentials and private database access         |
-| `packages/lib`                       | Shared database access, repositories, services, domain models and validation schemas   | Route-specific presentation                     |
-| `packages/auth`                      | Shared browser/server authentication integration                                       | Portfolio content ownership decisions in UI     |
-| `packages/ui`                        | Shared controls, layouts, theme tokens and global CSS                                  | Auth, routes and private repositories           |
-| `packages/assistant`                 | Studio, portfolio and homepage compositions, PDF rendering, assistants and chat        | Ownership or publication authority              |
-| `packages/utils`, `packages/runtime` | Logging and shared browser stores                                                      | Secrets or private payloads in telemetry        |
-| `supabase/migrations`                | Schema and RLS change history                                                          | Implicit execution during app builds            |
+| Package or directory | Owns | Keep out |
+| --- | --- | --- |
+| `apps/my-dev-studio` | Routes in `app/`, Studio-only screens in `views/`, app service bindings in `services/` | Reusable UI, reusable services, generic helpers |
+| `apps/storybook-app` | Storybook for `@shared/ui` | Production routes |
+| `packages/config` | Profile types, themes, section metadata, page copy | Credentials and private database access |
+| `packages/lib` | Shared database access, repositories, services, domain models and validation schemas | Route-specific presentation |
+| `packages/auth` | Shared browser/server authentication integration | Portfolio content ownership decisions in UI |
+| `packages/ui` | Shared controls, layouts, theme tokens and global CSS | Auth, routes and private repositories |
+| `packages/assistant` | Studio, portfolio and homepage compositions, PDF rendering, assistants and chat | Ownership or publication authority |
+| `packages/utils`, `packages/runtime` | Logging and shared browser stores | Secrets or private payloads in telemetry |
+| `supabase/migrations` | Schema and RLS change history | Implicit execution during app builds |
 
 Inside `apps/my-dev-studio`, `app/` holds `page`, `route`, `actions`, and other Next.js page variants. `views/` holds screens used only by MyDevStudio. `services/<domain>` holds this app's service calls, combined service use, and server or API functions, including session, cookie, and environment binding. Reusable UI lives in `packages/ui`, reusable services in `packages/lib`, and generic helpers in `packages/utils`. The decision list and examples are in [conventions](conventions.md#where-code-goes).
 

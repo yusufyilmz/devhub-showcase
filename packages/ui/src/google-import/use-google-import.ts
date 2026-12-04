@@ -2,21 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { z } from "zod";
-
-import type { GoogleProfileCategory } from "@shared/auth/providers";
 import {
   type GoogleConsent,
+  type GoogleProfileCategory,
   loadGoogleConsent,
   requestGoogleProfileConsent,
 } from "@shared/auth/providers";
-import { urls } from "@shared/config/urls";
-import { type GoogleProfileReview, googleProfileReviewSchema } from "@shared/lib/profiles";
-import { type StudioRequest, useStudioRequest } from "@shared/runtime/studio";
+import type { GoogleProfileReview } from "@shared/lib/profiles";
 
-const setupSchema = z.object({ clientId: z.string().nullable(), enabled: z.boolean() });
+import { usePortfolioActions } from "../providers/PortfolioActionsProvider";
+
 export function useGoogleImport() {
-  const request = useStudioRequest();
+  const { importProfile, setup } = usePortfolioActions().google;
   const [clientId, setClientId] = useState<string | null>(null);
   const [checking, setChecking] = useState(true);
   const [oauth, setOauth] = useState<GoogleConsent | null>(null);
@@ -30,10 +27,10 @@ export function useGoogleImport() {
   useEffect(() => {
     mounted.current = true;
     const controller = new AbortController();
-    request(urls.studio.googleProfile(), { cache: "no-store", signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Unavailable");
-        return setupSchema.parse(await response.json());
+    setup()
+      .then((data) => {
+        if (!data.ok) throw new Error("Unavailable");
+        return data;
       })
       .then((data) => {
         if (!controller.signal.aborted) setClientId(data.enabled ? data.clientId : null);
@@ -51,7 +48,7 @@ export function useGoogleImport() {
       controller.abort();
       pending.current?.abort();
     };
-  }, [request]);
+  }, [setup]);
   async function prepare() {
     setPreparing(true);
     showError("");
@@ -96,7 +93,7 @@ export function useGoogleImport() {
           if (!active()) return;
           const controller = new AbortController();
           pending.current = controller;
-          readSelectedDetails(request, token, granted, controller.signal)
+          readSelectedDetails(importProfile, token, granted)
             .then((data) => {
               if (active()) setReview(data);
             })
@@ -131,17 +128,11 @@ export function useGoogleImport() {
 }
 
 async function readSelectedDetails(
-  request: StudioRequest,
+  importProfile: ReturnType<typeof usePortfolioActions>["google"]["importProfile"],
   token: string,
   categories: GoogleProfileCategory[],
-  signal: AbortSignal,
-) {
-  const response = await request(urls.studio.googleProfile(), {
-    body: JSON.stringify({ categories, token }),
-    headers: { "Content-Type": "application/json" },
-    method: "POST",
-    signal,
-  });
-  if (!response.ok) throw new Error("Unavailable");
-  return googleProfileReviewSchema.parse(await response.json());
+): Promise<GoogleProfileReview> {
+  const result = await importProfile({ categories, token });
+  if (!result.ok) throw new Error(result.error);
+  return result.review;
 }

@@ -3,6 +3,7 @@ export * from "./brand";
 export * from "./breadcrumb";
 export * from "./footer";
 export * from "./header";
+export * from "./language-switch";
 export * from "./nav";
 export * from "./navbar";
 export { MobileMenu } from "./navbar/MobileMenu";

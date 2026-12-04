@@ -2,8 +2,9 @@
 const nextConfig = {
   // TypeScript 7 provides the native CLI rather than the existing JavaScript API.
   experimental: {
-    // Server actions default to a 1MB body; the CV version library may be 2MB (services/cv-variants).
-    serverActions: { bodySizeLimit: "2mb" },
+    // Server actions default to a 1MB body. The largest action payload is a 3 MB CV upload
+    // (services/cv-import); the 64 KB multipart allowance keeps that request inside the limit.
+    serverActions: { bodySizeLimit: "4mb" },
     useTypeScriptCli: true,
   },
   reactStrictMode: true,
@@ -11,11 +12,21 @@ const nextConfig = {
     return [
       { destination: "/studio", permanent: false, source: "/admin" },
       { destination: "/studio/:path*", permanent: false, source: "/admin/:path*" },
+      { destination: "/portfolios/:path*", permanent: false, source: "/p/:path*" },
+      { destination: "/:handle", permanent: false, source: "/s/:handle" },
+      { destination: "/:handle/:path*", permanent: false, source: "/s/:handle/:path*" },
+      { destination: "/studio/reviews", permanent: false, source: "/reviews" },
+      {
+        destination: "/studio/sites/:siteId/domains",
+        permanent: false,
+        source: "/studio/sites/:siteId/domain",
+      },
     ];
   },
   serverExternalPackages: ["openai", "pino", "pdfmake", "sharp"],
   transpilePackages: [
     "@shared/env",
+    "@shared/i18n",
     "@shared/calendar",
     "@shared/ui",
     "@shared/auth",

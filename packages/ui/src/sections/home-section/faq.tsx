@@ -1,23 +1,24 @@
-import { copy } from "@shared/config";
+import { getMessages, type Locale } from "@shared/i18n";
 
 import { FAQBlock } from "../faq-section/FAQBlock";
 
-export function HomeFAQSection() {
+export function HomeFAQSection({ locale = "en" }: { locale?: Locale }) {
+  const { homeFAQSection } = getMessages(locale).home;
   return (
     <FAQBlock
-      eyebrow="A FEW THINGS TO KNOW"
+      eyebrow={homeFAQSection.eyebrow}
       headingId="questions-title"
       id="questions"
-      items={copy.faq.map(([question, answer]) => ({
+      items={homeFAQSection.items.map(({ answer, question }) => ({
         content: <p>{answer}</p>,
         id: question,
         title: question,
       }))}
       title={
         <>
-          Make yourself
+          {homeFAQSection.title1}
           <br />
-          <span>at home.</span>
+          <span>{homeFAQSection.title2}</span>
         </>
       }
       variant="landing"

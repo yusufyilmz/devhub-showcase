@@ -28,14 +28,14 @@ describe("Job Hunter action calls", () => {
 
   it("saves a job with the supplied action and refreshes the dashboard", async () => {
     const changeAction = vi.fn().mockResolvedValue({ ok: true });
-    const request = vi.fn().mockResolvedValue(Response.json(initial));
-    vi.stubGlobal("fetch", request);
+    const readAction = vi.fn().mockResolvedValue(initial);
     render(
       <JobsClient
         changeAction={changeAction}
         importAction={vi.fn()}
         initial={initial}
         initialTab="discover"
+        readAction={readAction}
         statuses={[]}
       />,
     );
@@ -45,7 +45,7 @@ describe("Job Hunter action calls", () => {
     expect(changeAction).toHaveBeenCalledExactlyOnceWith(
       JSON.stringify({ action: "state", id: "job", state: "saved" }),
     );
-    expect(request).toHaveBeenCalledExactlyOnceWith("/api/jobs", { cache: "no-store" });
+    expect(readAction).toHaveBeenCalledExactlyOnceWith();
   });
 
   it("previews and confirms research through the supplied action", async () => {
@@ -54,16 +54,14 @@ describe("Job Hunter action calls", () => {
       .fn()
       .mockResolvedValueOnce(preview)
       .mockResolvedValueOnce({ ...preview, imported: 1 });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockImplementation(() => Promise.resolve(Response.json(initial))),
-    );
+    const readAction = vi.fn().mockResolvedValue(initial);
     render(
       <JobsClient
         changeAction={vi.fn()}
         importAction={importAction}
         initial={initial}
         initialTab="discover"
+        readAction={readAction}
         statuses={[]}
       />,
     );
@@ -76,6 +74,6 @@ describe("Job Hunter action calls", () => {
       ["{}", true],
       ["{}", false],
     ]);
-    expect(fetch).toHaveBeenCalledExactlyOnceWith("/api/jobs", { cache: "no-store" });
+    expect(readAction).toHaveBeenCalledExactlyOnceWith();
   });
 });

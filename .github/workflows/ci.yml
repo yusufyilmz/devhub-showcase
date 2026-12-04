@@ -2,17 +2,17 @@ name: CI / CD
 
 on:
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
   push:
-    branches: [main]
+    branches: [ main ]
 
   workflow_dispatch:
     inputs:
       application:
         description: Application to deploy after verification
         type: choice
-        options: [all, studio, fitness]
+        options: [ all, studio, fitness ]
         default: all
 
 permissions:
@@ -261,7 +261,7 @@ jobs:
   verify:
     name: Verify
     # Code quality reports separately so it cannot block deployment.
-    needs: [unit, database, build, storybook]
+    needs: [ unit, database, build, storybook ]
     if: ${{ !cancelled() && github.event.repository.private == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -280,7 +280,7 @@ jobs:
 
   deploy-studio:
     name: Deploy Studio
-    needs: [changes, verify]
+    needs: [ changes, verify ]
 
     if: >-
       ${{ github.event.repository.private == false

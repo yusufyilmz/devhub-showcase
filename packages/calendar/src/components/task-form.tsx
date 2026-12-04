@@ -2,6 +2,7 @@
 
 import { type FormEvent, useId } from "react";
 
+import { useMessages } from "@shared/i18n/react";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
@@ -19,6 +20,7 @@ export interface TaskFormProps {
 
 export function TaskForm({ date, task, busy, onCancel, onSubmit }: TaskFormProps) {
   const id = useId();
+  const { taskForm } = useMessages().calendar;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,7 +45,7 @@ export function TaskForm({ date, task, busy, onCancel, onSubmit }: TaskFormProps
     >
       <fieldset className="grid min-w-0 gap-4" disabled={busy}>
         <div className="grid gap-2">
-          <Label htmlFor={`${id}-title`}>Title</Label>
+          <Label htmlFor={`${id}-title`}>{taskForm.title}</Label>
           <Input
             defaultValue={task?.title}
             id={`${id}-title`}
@@ -54,7 +56,7 @@ export function TaskForm({ date, task, busy, onCancel, onSubmit }: TaskFormProps
           />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor={`${id}-description`}>Description</Label>
+          <Label htmlFor={`${id}-description`}>{taskForm.description}</Label>
           <Textarea
             defaultValue={task?.description}
             id={`${id}-description`}
@@ -63,7 +65,11 @@ export function TaskForm({ date, task, busy, onCancel, onSubmit }: TaskFormProps
             rows={3}
           />
         </div>
-        <ScheduleFields date={task?.date ?? date} time={task?.time} timeLabel="Time (optional)" />
+        <ScheduleFields
+          date={task?.date ?? date}
+          time={task?.time}
+          timeLabel={taskForm.timeOptional}
+        />
         <div className="flex items-center gap-2">
           <Input
             className="size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
@@ -73,15 +79,15 @@ export function TaskForm({ date, task, busy, onCancel, onSubmit }: TaskFormProps
             type="checkbox"
             unstyled
           />
-          <Label htmlFor={`${id}-completed`}>Completed</Label>
+          <Label htmlFor={`${id}-completed`}>{taskForm.completed}</Label>
         </div>
       </fieldset>
       <div className="flex flex-wrap justify-end gap-2">
         <Button disabled={busy} onClick={onCancel} type="button" variant="outline">
-          Cancel
+          {taskForm.cancel}
         </Button>
         <Button disabled={busy} type="submit">
-          {busy ? "Saving…" : task ? "Save changes" : "Add task"}
+          {busy ? taskForm.saving : task ? taskForm.saveChanges : taskForm.addTask}
         </Button>
       </div>
     </form>
@@ -92,7 +98,7 @@ export function ScheduleFields({
   date,
   time,
   disabled,
-  timeLabel = "Time",
+  timeLabel,
 }: {
   date: string;
   time?: string;
@@ -100,10 +106,11 @@ export function ScheduleFields({
   timeLabel?: string;
 }) {
   const id = useId();
+  const { scheduleFields } = useMessages().calendar;
   return (
     <div className="grid min-w-0 gap-4 sm:grid-cols-2">
       <div className="grid min-w-0 gap-2">
-        <Label htmlFor={`${id}-date`}>Date</Label>
+        <Label htmlFor={`${id}-date`}>{scheduleFields.date}</Label>
         <Input
           defaultValue={date}
           disabled={disabled}
@@ -114,7 +121,7 @@ export function ScheduleFields({
         />
       </div>
       <div className="grid min-w-0 gap-2">
-        <Label htmlFor={`${id}-time`}>{timeLabel}</Label>
+        <Label htmlFor={`${id}-time`}>{timeLabel ?? scheduleFields.time}</Label>
         <Input defaultValue={time} disabled={disabled} id={`${id}-time`} name="time" type="time" />
       </div>
     </div>

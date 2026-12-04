@@ -36,7 +36,7 @@ Do not add a file that only re-exports a shared component. Do not recreate remov
 pnpm --filter my-dev-studio dev
 pnpm --filter my-dev-studio typecheck
 pnpm --filter my-dev-studio build
-pnpm exec vitest run --project unit apps/my-dev-studio/app/api/assistant/route.test.ts
+pnpm exec vitest run --project unit apps/my-dev-studio/services/assistant/studio-assistant.test.ts
 ```
 
 Colocate `route.test.ts` with `route.ts`. Browser tests live in `e2e/`. Use fixtures, not production Supabase, Stripe, OpenAI, or Redis.

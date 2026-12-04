@@ -36,7 +36,7 @@ test("protected publication gates pages, CV and generated assets and revokes old
     await expect(page.getByText(/Published revision/)).toBeVisible();
     const lockedPaths = [
       `/${username}/cv.pdf`,
-      `/p/${profileId}/cv.pdf`,
+      `/portfolios/${profileId}/cv.pdf`,
       `/${username}/icon.svg`,
       `/${username}/share.png`,
     ];

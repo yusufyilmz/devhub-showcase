@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
-import { urls } from "@shared/config/urls";
 import {
   type AiEditProposal,
   type AssistantTaskOptions,
@@ -14,11 +13,11 @@ import {
   applyAiEdit,
 } from "@shared/lib/profiles";
 import { chatStorage } from "@shared/runtime/storage";
-import { useStudioRequest } from "@shared/runtime/studio";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { useAssistantActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea as LibraryTextarea } from "@shared/ui/textarea";
 
@@ -118,7 +117,7 @@ function AssistantWorkspace({
   onNavigate,
   initialMessage = "",
 }: Props) {
-  const studioRequest = useStudioRequest();
+  const assistant = useAssistantActions();
   const [availability, setAvailability] = useState<{
     enabled: boolean;
     usage: number;
@@ -140,10 +139,12 @@ function AssistantWorkspace({
     const pending = chatStorage.takePending();
     if (pending) setMessage(pending.slice(0, 4000));
     const request = new AbortController();
-    studioRequest(urls.studio.assistant(), { signal: request.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Unavailable");
-        setAvailability(await response.json());
+    assistant
+      .status()
+      .then((result) => {
+        if (!result.ok) throw new Error(result.error);
+        if (!request.signal.aborted)
+          setAvailability({ enabled: result.enabled, limit: result.limit, usage: result.usage });
       })
       .catch(() => {
         if (!request.signal.aborted)
@@ -153,7 +154,7 @@ function AssistantWorkspace({
       request.abort();
       controller.current?.abort();
     };
-  }, [studioRequest]);
+  }, [assistant]);
   const current = JSON.stringify(profile);
   const stale = Boolean(review && (review.baseline !== current || review.revision !== revision));
   function recordTurn(role: "user" | "assistant", text: string) {
@@ -171,22 +172,16 @@ function AssistantWorkspace({
     const baseline = JSON.stringify(profile);
     recordTurn("user", message);
     try {
-      const response = await studioRequest(urls.studio.assistant(), {
-        body: JSON.stringify({
-          draft: profile,
-          message: message.trim() || "Review the selected assistant task.",
-          profileId,
-          requestId: crypto.randomUUID(),
-          revision,
-          task,
-        }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-        signal: controller.current.signal,
+      const response = await assistant.propose({
+        draft: profile,
+        message: message.trim() || "Review the selected assistant task.",
+        profileId,
+        requestId: crypto.randomUUID(),
+        revision,
+        task,
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      const proposal = proposalForRevision(data, revision);
+      if (!response.ok) throw new Error(response.error);
+      const proposal = proposalForRevision(response, revision);
       applyAiEdit(profile, proposal);
       setReview({ baseline, proposal, revision });
       recordTurn("assistant", proposal.summary);

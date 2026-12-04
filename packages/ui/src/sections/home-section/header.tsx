@@ -1,17 +1,20 @@
+import { getMessages } from "@shared/i18n";
+
 import { StudioButton } from "../../buttons/studio-button";
 import { Brand, Header } from "../../navigation";
+import { LanguageSwitch } from "../../navigation/language-switch";
 import { ThemeToggle } from "../../theme";
 import type { HomeHeaderOptions } from "./types";
 
-const links = [
-  { href: "#examples", label: "Examples" },
-  { href: "#features", label: "Why MyDevStudio" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#pricing", label: "Plans" },
-  { href: "#questions", label: "Questions" },
-] as const;
-
-export function HomeHeader({ action, accountMenu }: HomeHeaderOptions) {
+export function HomeHeader({ action, accountMenu, locale = "en", saveLocale }: HomeHeaderOptions) {
+  const { homeHeader } = getMessages(locale).home;
+  const links = [
+    { href: "#examples", label: homeHeader.navExamples },
+    { href: "#features", label: homeHeader.navFeatures },
+    { href: "#how-it-works", label: homeHeader.navHowItWorks },
+    { href: "#pricing", label: homeHeader.navPlans },
+    { href: "#questions", label: homeHeader.navQuestions },
+  ] as const;
   return (
     <Header
       actions={
@@ -22,11 +25,20 @@ export function HomeHeader({ action, accountMenu }: HomeHeaderOptions) {
             size="sm"
             variant="outline"
           >
-            {action.signedIn ? "My studio" : "Sign in"} <span aria-hidden="true">↗</span>
+            {action.signedIn ? homeHeader.myStudio : homeHeader.signIn}{" "}
+            <span aria-hidden="true">↗</span>
           </StudioButton>
+          <LanguageSwitch
+            hrefs={{ en: "/", tr: "/tr" }}
+            label={homeHeader.switchLanguage}
+            locale={locale}
+            saveLocale={saveLocale}
+          />
           {(!action.signedIn || !accountMenu) && (
             <div className="@max-[760px]:hidden">
-              <ThemeToggle />
+              <ThemeToggle
+                labels={{ dark: homeHeader.switchToDark, light: homeHeader.switchToLight }}
+              />
             </div>
           )}
           {accountMenu}

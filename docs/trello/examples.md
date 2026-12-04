@@ -65,7 +65,7 @@ export const ArticleSidebar = () => {
 ### **Button Variant (Recommended)**
 
 ```tsx
-<ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />
+<ArticleToTrelloButton article={currentArticle} size="medium" variant="button" />;
 ```
 
 **Renders:** `[🗃️ Convert to Trello Task]`
@@ -73,7 +73,7 @@ export const ArticleSidebar = () => {
 ### **Icon Variant (Compact)**
 
 ```tsx
-<ArticleToTrelloButton article={currentArticle} size="small" variant="icon" />
+<ArticleToTrelloButton article={currentArticle} size="small" variant="icon" />;
 ```
 
 **Renders:** `[🗃️]` (icon only with tooltip)
@@ -87,7 +87,7 @@ export const ArticleSidebar = () => {
   disabled={!currentArticle.title} // Disable if no title
   size="large"
   variant="button"
-/>
+/>;
 ```
 
 ## 📊 Article Data Mapping

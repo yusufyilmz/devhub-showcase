@@ -5,9 +5,17 @@ import { ManagedStudioWorkspace } from "@/views/studio/ManagedStudioWorkspace";
 
 import {
   changeManagedPublicationAction,
+  changeManagedPublicationScheduleAction,
   listManagedHistoryAction,
   loadManagedPublicationAction,
+  loadManagedPublicationScheduleAction,
+  managedCvImportExtractAction,
+  managedCvImportStatusAction,
+  managedGoogleProfileSetupAction,
+  managedImportGoogleProfileAction,
+  managedProfileKnowledgeAction,
   readManagedRevisionAction,
+  saveManagedProfileAction,
   transferManagedPortfolioAction,
 } from "../actions";
 
@@ -32,10 +40,20 @@ export default async function ManagedEditor({ params }: { params: Promise<{ id: 
         id={id}
         initial={snapshot}
         portfolioActions={{
+          cvImport: { extract: managedCvImportExtractAction, status: managedCvImportStatusAction },
+          google: {
+            importProfile: managedImportGoogleProfileAction,
+            setup: managedGoogleProfileSetupAction,
+          },
           history: { list: listManagedHistoryAction, read: readManagedRevisionAction },
+          profile: { knowledge: managedProfileKnowledgeAction, save: saveManagedProfileAction },
           publication: {
             change: changeManagedPublicationAction,
             load: loadManagedPublicationAction,
+          },
+          schedule: {
+            change: changeManagedPublicationScheduleAction,
+            load: loadManagedPublicationScheduleAction,
           },
         }}
         transferAction={transferManagedPortfolioAction.bind(null, id)}
