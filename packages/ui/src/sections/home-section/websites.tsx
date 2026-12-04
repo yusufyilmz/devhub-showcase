@@ -1,9 +1,8 @@
 import { getMessages, type Locale } from "@shared/i18n";
 
-import { StudioButton } from "../../buttons/studio-button";
-import { Card } from "../../cards";
 import { Section } from "../section";
-import { type SiteKind, SitePreview } from "./site-preview";
+import type { SiteKind } from "./site-preview";
+import { HomeWebsitesCarousel } from "./websites-carousel";
 
 export type HomeWebsitesSectionOptions = {
   /** Sample destination per site kind. A kind without one renders without a link. */
@@ -31,46 +30,18 @@ export function HomeWebsitesSection({ hrefs, locale = "en" }: HomeWebsitesSectio
           </div>
           <p>{websites.description}</p>
         </div>
-        <ul className="grid gap-lg md:grid-cols-6">
-          {websites.cards.map((card, index) => {
-            const kind = card.id as SiteKind;
-            const href = hrefs[kind];
-            const body = (
-              <>
-                <SitePreview card={card} />
-                <div className="home-site-caption">
-                  <span>
-                    {card.label} · 0{index + 1}
-                  </span>
-                  {href && (
-                    <b>
-                      {kind === "portfolio" ? websites.view : websites.template}{" "}
-                      <span aria-hidden="true">↗</span>
-                    </b>
-                  )}
-                </div>
-              </>
-            );
-            return (
-              <Card asChild key={card.id} layout="plain" surface="portfolio">
-                <li className={`flex flex-col ${index < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-                  {href ? (
-                    <StudioButton
-                      aria-label={`${card.label}: ${card.name}`}
-                      className="home-site-link"
-                      href={href}
-                      variant="unstyled"
-                    >
-                      {body}
-                    </StudioButton>
-                  ) : (
-                    body
-                  )}
-                </li>
-              </Card>
-            );
-          })}
-        </ul>
+        <HomeWebsitesCarousel
+          cards={websites.cards}
+          hrefs={hrefs}
+          labels={{
+            next: websites.next,
+            preview: websites.preview,
+            previous: websites.previous,
+            showSlide: websites.showSlide,
+            template: websites.template,
+            view: websites.view,
+          }}
+        />
       </section>
     </Section>
   );

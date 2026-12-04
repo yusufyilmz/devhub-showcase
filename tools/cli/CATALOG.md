@@ -17,7 +17,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 
 | Script             | Command                                               |
 | ------------------ | ----------------------------------------------------- |
-| `test`             | `cd ../.. && vitest run --project unit tools/cli`     |
+| `test`             | `vitest run`                                          |
 | `test:lookup`      | `vitest run --config lookup/vitest.config.ts`         |
 | `test:watch`       | `cd ../.. && vitest --watch --project unit tools/cli` |
 | `typecheck`        | `tsc --noEmit`                                        |

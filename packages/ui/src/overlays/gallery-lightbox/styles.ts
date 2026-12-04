@@ -1,5 +1,5 @@
 export const galleryLightboxStyles = {
-  close: "absolute end-md top-md",
+  close: "absolute end-4 top-4",
   controls: "flex flex-wrap items-center justify-center gap-xs",
   dialog: "min-w-0 border-border/75 sm:max-w-3xl [--gallery-preview-scale:0.5]",
   header: "flex min-w-0 flex-col gap-1 pe-10",

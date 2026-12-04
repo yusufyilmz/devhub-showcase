@@ -10,6 +10,22 @@
 }
 .home-hero-background {
   --aurora-accent: var(--primary);
+  /* Height of the sticky home header the hero slides under. */
+  --home-header-offset: 73px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* The hero fills the first screen: full viewport width and height, under the header. */
+  width: 100%;
+  min-height: 100vh;
+  padding-top: var(--home-header-offset);
+  margin-top: calc(-1 * var(--home-header-offset));
+}
+/* The header's compact row below its 760px container breakpoint. */
+@media (max-width: 759.98px) {
+  .home-hero-background {
+    --home-header-offset: 65px;
+  }
 }
 .home-hero {
   position: relative;
@@ -147,7 +163,7 @@
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--portfolio-radius, 12px);
-  box-shadow: 0 30px 90px color-mix(in srgb, var(--foreground) 30%, transparent);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 .home-preview-browser[data-portfolio-theme] {
   --background: rgb(var(--portfolio-bg-dark));

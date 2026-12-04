@@ -44,7 +44,7 @@ describe("HomePage", () => {
 
   it("shows the V12 sections in order and starts creation from Create page", async () => {
     const { container } = render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make something");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make a space");
     const ids = [...container.querySelectorAll("main section[id]")].map(({ id }) => id);
     const order = ["examples", "features", "themes", "section-library", "questions"];
     expect(ids.filter((id) => order.includes(id))).toEqual(order);
@@ -85,7 +85,7 @@ describe("HomePage", () => {
 
   it("carries the chosen demo theme into the section explorer", async () => {
     const { container } = render(await Page());
-    fireEvent.click(screen.getByRole("button", { name: "Preview the Paper theme" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Paper" }));
     const frames = [...container.querySelectorAll("#section-library [data-portfolio-theme]")];
     expect(frames.length).toBeGreaterThan(0);
     for (const frame of frames) expect(frame.getAttribute("data-portfolio-theme")).toBe("paper");

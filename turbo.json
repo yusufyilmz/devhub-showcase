@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turbo.build",
   "agentGuidance": true,
   "futureFlags": {
     "affectedUsingTaskInputs": true,
@@ -16,10 +16,10 @@
     "cacheDir": ".turbo/cache",
     "cacheMaxAge": "5d",
     "cacheMaxSize": "10GB",
-    "concurrency": "10",
+    "concurrency": "5",
     "env": ["CRON_SECRET"],
     "envMode": "strict",
-    "inputs": ["pnpm-workspace.yaml", "tools/typescript-config/**"],
+    "inputs": ["pnpm-workspace.yaml", "tools/typescript-config/**", "**/.env*.local"],
     "passThroughEnv": [
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
@@ -28,6 +28,10 @@
       "GITHUB_STEP_SUMMARY",
       "NODE_OPTIONS"
     ],
+    "remoteCache": {
+      "enabled": true,
+      "signature": true
+    },
     "ui": "stream"
   },
   "tasks": {
@@ -159,35 +163,6 @@
         "SUPABASE_SERVICE_ROLE_KEY"
       ]
     },
-    "my-fitness-app#build": {
-      "dependsOn": ["^build"],
-      "description": "Build the fitness Next.js app.",
-      "env": [
-        "APP_URL",
-        "CI",
-        "FITNESS_ADDITIONAL_ORIGIN",
-        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
-        "NEXT_PUBLIC_SUPABASE_URL",
-        "NODE_ENV"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "!**/*.md",
-        "!**/*.mdx",
-        "!**/*.test.ts",
-        "!**/*.test.tsx",
-        "!**/e2e/**",
-        "!**/playwright.config.ts"
-      ],
-      "outputLogs": "new-only",
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
-      "passThroughEnv": [
-        "SUPABASE_DB_URL",
-        "WEB_PUSH_PRIVATE_KEY",
-        "WEB_PUSH_PUBLIC_KEY",
-        "WEB_PUSH_SUBJECT"
-      ]
-    },
     "start": {
       "cache": false,
       "description": "Serve a production build.",
@@ -208,11 +183,16 @@
       "outputs": ["dist/**"]
     },
     "test": {
-      "cache": true,
+      "dependsOn": ["transit"],
       "description": "Run a package test script.",
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tools/test/**", "$TURBO_ROOT$/vitest.config.mts"],
+      "env": ["CI"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tools/test/**"],
       "outputLogs": "errors-only",
       "outputs": ["coverage/**"]
+    },
+    "transit": {
+      "dependsOn": ["^transit"],
+      "description": "Hash dependency sources so cached test runs invalidate when a workspace dependency changes."
     },
     "typecheck": {
       "dependsOn": ["^typecheck"],

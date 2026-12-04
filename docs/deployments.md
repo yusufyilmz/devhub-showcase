@@ -11,12 +11,9 @@ The public `yusufyilmz/devhub-showcase` repository owns production deployment fo
 | Changed path                                                           | Studio | Fitness OS |
 | ---------------------------------------------------------------------- | ------ | ---------- |
 | `apps/my-dev-studio/**`                                                | Deploy | Skip       |
-| `apps/my-fitness-app/**`                                               | Skip   | Deploy     |
 | `packages/**`                                                          | Deploy | Deploy     |
 | `tools/**`, shared workspace/build configuration, CI workflows/actions | Deploy | Deploy     |
 | Documentation only, unrelated Storybook app content                    | Skip   | Skip       |
-
-The actual Fitness folder is `apps/my-fitness-app`, not `my-fintess-app`. Root package/lock/workspace files, Turbo, TypeScript, Biome and shared environment or Node configuration can affect both apps and therefore deploy both.
 
 `tools/cli/ci/changes.ts` compares the complete push range, includes old paths for moves/deletions and uses the merge base for PR comparisons. Missing initial or force-push history conservatively selects both apps. The run summary records its selection. Manual runs on main offer all/studio/fitness; manual runs from another branch never deploy production.
 
@@ -31,13 +28,10 @@ Both apps disable Vercel-native **main** Git deployments in their `vercel.json` 
 | Application | Existing Vercel project | Root directory | Public URL |
 | --- | --- | --- | --- |
 | Studio | `devhub-showcase` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
-| Fitness OS | `yusuf-fitness-os` | `apps/my-fitness-app` | [Fitness OS](https://yusuf-fitness-os.vercel.app/) |
 
 The Fitness target is the same existing project used by the old private [yusuf-fitness-os repository](https://github.com/yusufyilmz/yusuf-fitness-os). Its project ID is `prj_cp0GZ3vAFURSFrA9uAa2v8793rfk`; the team is `team_CsUDyUnkEW9uWeCesk64Lq5D`. These identifiers are not credentials.
 
 The monorepo uses its existing `VERCEL_TOKEN`, `VERCEL_ORG_ID` and Studio `VERCEL_PROJECT_ID` secrets. A repository **variable**, `VERCEL_FITNESS_PROJECT_ID`, points to that existing Fitness project. The reusable workflow receives the selected ID as `DEPLOY_PROJECT_ID`, preventing an existing production environment's Studio-named `VERCEL_PROJECT_ID` secret from overriding the Fitness target. Tokens are scoped to production pull/build/deploy steps and never printed or passed in command-line arguments.
-
-Vercel's Fitness project must have root `apps/my-fitness-app`, Node 24 and source files outside the root enabled. Its install/build commands match that app's `vercel.json` and build only the selected app. Existing production variables, domains and database are retained; their values are not copied into GitHub or committed. Readiness inspection found the existing auth/owner/database variables. Optional notification credentials/worker setup remain a separate feature.
 
 After GitHub Verify succeeds, the Fitness OS job uploads the verified source to Vercel for the production build. Vercel provides the production database URI to that build. External builds receive a placeholder when pulling this Secret. Studio continues to build in GitHub Actions and deploy its prebuilt output.
 
@@ -83,7 +77,6 @@ Local selection previews do not deploy anything:
 
 ```sh
 node tools/cli/ci/changes.ts --paths apps/my-dev-studio/app/page.tsx
-node tools/cli/ci/changes.ts --paths apps/my-fitness-app/app/page.tsx
 node tools/cli/ci/changes.ts --paths packages/ui/src/example.tsx
 node tools/cli/ci/changes.ts --paths docs/example.md
 ```

@@ -19,7 +19,12 @@ const margin = 16;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const clampSize = (size: number) => clamp(Math.round(size), 48, 208);
 
-export function useCompanionDock(agent: string, floating: boolean) {
+export function useCompanionDock(
+  agent: string,
+  floating: boolean,
+  defaultSide: "left" | "right" = "left",
+) {
+  const restingX = defaultSide === "right" ? 1 : 0;
   const [layout, setLayout] = useState<Layout>();
   const [pending, setPending] = useState<Layout>();
   const container = useRef<HTMLDivElement>(null);
@@ -31,20 +36,20 @@ export function useCompanionDock(agent: string, floating: boolean) {
     const refresh = () =>
       setLayout(
         companionStorage.readLayout(agent) ?? {
-          x: companionStorage.readSide(agent) === "right" ? 1 : 0,
+          x: companionStorage.readSide(agent) === "right" ? 1 : restingX,
           y: 1,
         },
       );
     refresh();
     return accountPreferenceSession.subscribe(refresh);
-  }, [agent, floating]);
+  }, [agent, floating, restingX]);
 
   function save(next: Layout) {
     setLayout(next);
     companionStorage.writeLayout(agent, next);
   }
 
-  const current = pending ?? layout ?? { x: 0, y: 1 };
+  const current = pending ?? layout ?? { x: restingX, y: 1 };
   const side = current.x < 0.5 ? "left" : "right";
 
   function start(event: PointerEvent<HTMLElement>, resize = false) {

@@ -15,7 +15,7 @@ Workspace package: `@shared/lib` in `packages/lib`. Read [the catalog](../../../
 | Redis | `src/cache/` | `@shared/lib/cache` |
 | General rate limiter | `src/services/rate-limiter/index.ts` | `@shared/lib/rate-limiter` |
 
-Services are grouped by profile, portfolio, management, workspace, task, schedule, meal, notifications, companion, rate-limiter, Fitness and Studio. Repositories are grouped by profile, portfolio, management, workspace and notifications. RLS fixtures live in `src/db/rls/`.
+Services are grouped by profile, portfolio, management, workspace, task, schedule, meal, notifications, companion, rate-limiter, Fitness and Studio. Repositories are grouped by profile, portfolio, management, workspace and notifications.
 
 ## Redis limits
 

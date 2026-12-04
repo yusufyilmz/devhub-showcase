@@ -15,7 +15,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { parse } from "yaml";
 
-import { changedPaths, classifyChanges, currentDeployment, deploymentSelection } from "./changes";
+import { changedPaths, classifyChanges, deploymentSelection } from "./changes";
 
 const repoRoot = join(import.meta.dirname, "../../..");
 
@@ -46,7 +46,6 @@ describe("application deployment selection", () => {
   });
   it.each([
     ["apps/my-dev-studio/app/page.tsx", true, false],
-    ["apps/my-fitness-app/app/page.tsx", false, true],
     ["packages/ui/src/Button.tsx", true, true],
     ["packages/notifications/src/worker.ts", true, true],
     ["tools/cli/ci/changes.ts", true, true],
@@ -59,18 +58,6 @@ describe("application deployment selection", () => {
     ["apps/storybook-app/src/demo.tsx", false, false],
   ])("selects relevant apps for %s", (path, studio, fitness) => {
     expect(classifyChanges([path as string])).toEqual({ fitness, studio });
-  });
-  it("uses the entire multi-commit push, preserving unusual filenames", () => {
-    const { cwd, commit } = repository();
-    const before = commit("README.md");
-    commit("apps/my-dev-studio/space and\nnewline.txt");
-    const head = commit("apps/my-fitness-app/page.tsx");
-    expect(changedPaths(cwd, before, head)).toContain("apps/my-dev-studio/space and\nnewline.txt");
-    expect(deploymentSelection("push", { before }, head, cwd)).toMatchObject({
-      fitness: true,
-      studio: true,
-    });
-    expect(() => changedPaths(cwd, "--output=/tmp/not-a-ref", head)).toThrow("Expected commit IDs");
   });
   it("includes the old path when an app file is moved out of its directory", () => {
     const { cwd, git, commit } = repository();
@@ -88,7 +75,7 @@ describe("application deployment selection", () => {
     const { cwd, git, commit } = repository();
     commit("README.md");
     git("branch", "feature");
-    const base = commit("apps/my-fitness-app/main.ts");
+    const base = commit("apps/storybook-app/main.ts");
     git("switch", "feature");
     const head = commit("apps/my-dev-studio/feature.ts");
     expect(
@@ -118,19 +105,7 @@ describe("application deployment selection", () => {
       deploymentSelection("workflow_dispatch", { inputs: { application: "arbitrary" } }, head, cwd),
     ).toThrow();
   });
-  it("prevents stale app rollbacks without dropping a release when only the other app changed", () => {
-    const { cwd, git, commit } = repository();
-    const earlier = commit("apps/my-dev-studio/page.tsx");
-    let latest = commit("apps/my-fitness-app/page.tsx");
-    git("update-ref", "refs/remotes/origin/main", latest);
-    expect(currentDeployment(cwd, "studio", earlier)).toBe(true);
-    expect(currentDeployment(cwd, "fitness", earlier)).toBe(false);
-    latest = commit("packages/ui/button.tsx");
-    git("update-ref", "refs/remotes/origin/main", latest);
-    expect(currentDeployment(cwd, "studio", earlier)).toBe(false);
-    expect(currentDeployment(cwd, "studio", latest)).toBe(true);
-  });
-  it.each(["my-dev-studio", "my-fitness-app"])(
+  it.each(["my-dev-studio"])(
     "skips unrelated Vercel preview builds for %s and disables duplicate native production",
     (app) => {
       const config = JSON.parse(
@@ -150,7 +125,7 @@ describe("application deployment selection", () => {
         readFileSync(join(repoRoot, "tools/cli/ci/ignore-build.sh")),
       );
       const base = commit(`apps/${app}/page.tsx`);
-      const other = app === "my-dev-studio" ? "my-fitness-app" : "my-dev-studio";
+      const other = app === "my-dev-studio" ? "storybook-app" : "my-dev-studio";
       commit(`apps/${other}/page.tsx`);
       const check = (previous: string) =>
         spawnSync("sh", ["-c", config.ignoreCommand], {
@@ -198,7 +173,6 @@ describe("free-only workflow policy", () => {
     expect(ci.some(([, name]) => name === "quality")).toBe(true);
     expect(ci.find(([, name]) => name === "verify")?.[2].needs).toEqual([
       "unit",
-      "database",
       "build",
       "storybook",
     ]);

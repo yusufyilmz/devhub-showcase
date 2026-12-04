@@ -23,7 +23,6 @@ const verificationScripts = new Set([
   "test:changed",
   "test:cli",
   "test:coverage",
-  "test:db",
   "test:e2e",
   "test:e2e:fitness",
   "test:e2e:studio",

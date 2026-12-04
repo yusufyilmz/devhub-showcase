@@ -34,7 +34,7 @@ export function HomeChatLauncher({ copy = defaultCopy }: { copy?: HomeChatLaunch
   }
   return (
     <Section asChild>
-      <section aria-labelledby="home-chat-title" className={chatLauncherStyles.section}>
+      <section aria-labelledby="home-chat-title" className={chatLauncherStyles.section} id="start">
         <div className={chatLauncherStyles.panel}>
           <span aria-hidden="true" className={chatLauncherStyles.mark}>
             <Sparkles />

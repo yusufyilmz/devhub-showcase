@@ -100,7 +100,7 @@ export function GalleryLightbox({
               </Button>
               {active.href && (
                 <StudioButton href={active.href} variant="outline">
-                  Open full page ↗
+                  {active.actionLabel ?? "Open full page"} ↗
                 </StudioButton>
               )}
             </nav>

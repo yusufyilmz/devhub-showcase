@@ -5,7 +5,6 @@ The Next.js app is `apps/my-dev-studio` (`my-dev-studio`). Shared libraries use 
 | Location | Responsibility |
 | --- | --- |
 | `apps/my-dev-studio` | Next.js routes in `app/` and app screens in `views/` and bindings in `services/` |
-| `apps/my-fitness-app` | Fitness OS app. Its tables are in `supabase/migrations` and belong to `auth.users` |
 | `apps/storybook-app` | Storybook for `packages/ui` |
 | `packages/ui` | Controls, sections, studio and portfolio surfaces, theme, notifications, and global CSS |
 | `packages/config` | Profile types, themes, section registry and homepage copy |

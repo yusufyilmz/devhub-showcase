@@ -54,7 +54,7 @@ export function SectionVariantPreview({
           ))}
         </ToggleGroup>
       )}
-      <SharedPreviewThemeFrame className="p-md shadow-none">
+      <SharedPreviewThemeFrame className="home-section-frame p-md">
         <LiveSectionPreview
           embedded
           exampleId={exampleId}

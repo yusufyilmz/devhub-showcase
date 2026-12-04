@@ -47,7 +47,6 @@ pnpm check:exports
 pnpm exec vitest run --project unit packages/lib
 pnpm exec vitest run --project unit apps/my-dev-studio/app/api/cv-import/route.test.ts
 pnpm exec vitest run --project unit apps/my-dev-studio/app/api/assistant/route.test.ts
-pnpm exec vitest run --project unit apps/my-fitness-app/app/api/assistant/route.test.ts
 ```
 
 Choose affected API and domain tests; use stubbed providers and fictional accounts. Add colocated tests for changed thresholds, isolation, revision handling and failure behavior. Run both app builds when package boundaries can affect bundling. Report actual local checks separately from manual, provider and deployed verification. Update the catalog and applicable manual testing guide when behavior changes.

@@ -7,6 +7,8 @@ export type GalleryLightboxItem = {
   thumbnail: ReactNode;
   content: ReactNode;
   href?: string;
+  /** Label for the `href` link. Defaults to "Open full page". */
+  actionLabel?: string;
 };
 
 export type GalleryLightboxOptions = {

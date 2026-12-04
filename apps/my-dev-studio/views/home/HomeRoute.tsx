@@ -24,7 +24,7 @@ export async function renderHome(locale: Locale) {
         createHref={createHref}
         locale={locale}
       />
-      <StudioCompanion signedIn={action.signedIn} />
+      <StudioCompanion autoTips={false} defaultSide="right" signedIn={action.signedIn} />
     </>
   );
 }
@@ -34,6 +34,6 @@ function localizeAction(action: PageAction, locale: Locale): PageAction {
   const { homeHeroSection } = getMessages(locale).home;
   return {
     ...action,
-    label: action.signedIn ? homeHeroSection.openStudio : homeHeroSection.createPortfolio,
+    label: action.signedIn ? homeHeroSection.openStudio : homeHeroSection.createWebsite,
   };
 }

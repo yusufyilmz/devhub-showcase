@@ -4,7 +4,7 @@
 
 Read this before running the local gate, adding a unit or browser test, or deciding what a green CI run does and does not prove. Manual feature steps live in the [manual testing index](testing/manual/index.md).
 
-Run commands from the repository root using the Node/pnpm versions in [package.json](../package.json). The source of truth is the scripts, [Vitest configuration](../vitest.config.mts), [Fitness app Playwright configuration](/apps/my-fitness-app/playwright.config.ts) and [Dev studio Playwright configuration](/apps/my-dev-studio/playwright.config.ts) [CI workflow](../.github/workflows/ci.yml).
+Run commands from the repository root using the Node/pnpm versions in [package.json](../package.json). The source of truth is the scripts, [Vitest configuration](../vitest.config.mts), [Dev studio Playwright configuration](/apps/my-dev-studio/playwright.config.ts) [CI workflow](../.github/workflows/ci.yml).
 
 ## Manual feature catalog
 
@@ -28,7 +28,7 @@ CI installs Chromium with `--with-deps` on Linux. For an app-only production bui
 | Check | What it establishes |
 | --- | --- |
 | `pnpm check` | Biome checks, complexity limits and root/workspace types |
-| `pnpm test` | Studio Vitest project, then the `my-fitness-app` suite |
+| `pnpm test` | Turbo runs each workspace's `test` script (cached per package; see [Test performance rules](#test-performance-rules)). `pnpm test:all` runs every project in one Vitest process |
 | `pnpm test:coverage` | V8 coverage for configured portfolio services, date utilities and chat formatting |
 | `pnpm build` | Workspace type/build tasks and production Next.js compilation |
 | `pnpm test:e2e` | Desktop Chromium and Pixel 7 emulation against production output |
@@ -40,13 +40,12 @@ Coverage is a selected source subset, not a whole-repository percentage. A green
 [CI / CD](../.github/workflows/ci.yml) runs these independent jobs on pull requests and main:
 
 - **Code quality:** `pnpm check`, architecture, cycles and dependency audit. This job reports its own result independently of the deployment gate.
-- **Unit tests:** Vitest `unit` project only, without database setup.
-- **PGlite database tests:** Vitest `pglite` project with isolated in-process fixtures. No Supabase Docker setup is needed; these are not hosted Supabase/RLS verification.
+- **Unit tests:** `pnpm test` (Turbo, every workspace's `test` script). No database setup is needed.
 - **Production monorepo build:** `pnpm build` with a bounded Next.js incremental build cache.
 - **Storybook build:** `pnpm --filter storybook-app build-storybook`.
 - **Studio Playwright:** fixture server and Chromium, non-blocking per the existing browser-test policy. Studio builds before Playwright. Fitness browser tests do not run in CI; run `pnpm test:e2e:fitness` locally.
 
-The **Verify** check requires unit, PGlite, production build, and Storybook jobs to pass. Only verified, affected apps deploy from `main`. The [standalone browser workflow](../.github/workflows/e2e.yml) is manual-only, avoiding duplicate browser runs on main. The [PR quality workflow](../.github/workflows/quality-pr.yml) runs the extra checks that CI does not: format, catalogs, docs, duplicates, depcheck, unused code, and a secret scan. The [weekly health workflow](../.github/workflows/weekly.yml) repeats those health checks with coverage and the Studio browser suite. Both skip private repositories.
+The **Verify** check requires the unit, production build, and Storybook jobs to pass. Only verified, affected apps deploy from `main`. The [standalone browser workflow](../.github/workflows/e2e.yml) is manual-only, avoiding duplicate browser runs on main. The [PR quality workflow](../.github/workflows/quality-pr.yml) runs the extra checks that CI does not: format, catalogs, docs, duplicates, depcheck, unused code, and a secret scan. The [weekly health workflow](../.github/workflows/weekly.yml) repeats those health checks with coverage and the Studio browser suite. Both skip private repositories.
 
 The repository retains its public-only, zero-spend GitHub Actions policy: workflows skip on private repositories, jobs use standard Ubuntu runners, and no Actions artifacts are uploaded. Browser jobs restore incremental caches but do not save more copies. Browser failure details stay in Actions logs; local Playwright reports remain available when run manually.
 
@@ -95,14 +94,44 @@ Use existing fixtures and test helpers. Add regression coverage for behavior cha
 ## Focused runs
 
 ```sh
-pnpm exec vitest run --project unit apps/my-dev-studio/app/page.test.tsx
-pnpm exec vitest run packages/lib/src/db/rls/managed-rls.test.ts
+pnpm exec vitest run apps/my-dev-studio/app/page.test.tsx
 pnpm exec playwright test uitests/e2e/home --project=desktop-chromium
 pnpm test:watch
 pnpm test:e2e:ui
 ```
 
 Rebuild before testing changed application code with Playwright. Targeted tests help diagnosis; run the appropriate broader checks before claiming the change is verified.
+
+## Test performance rules
+
+These rules come from the 2026-12 Vitest speed work (plan: `.agents/plans/2026-12-04-vitest-performance-and-package-configs.md`). Follow them before changing test configuration, database setup or test scripts.
+
+**Measure before and after, and never trust a guessed cause.**
+
+- Record the baseline first: wall time (`/usr/bin/time -p`), CPU share, the Vitest phase split, and the exact pass/fail set. A change is only an improvement if the pass/fail set is unchanged.
+- Repeat the run before claiming a speedup or stability; one run is not evidence.
+- Do not assume a slow cause from a rule of thumb. Count first: a file with one `it(` cannot gain from sharing a database, and a 1.3s per-test cost only applies where a file has several tests. The 2026-12 assumption that 14 PGlite files rebuilt their database per test was wrong; only two multi-test files did.
+- Compare against `HEAD` the same way: restore the original file with `git show HEAD:<path>`, run the same command, then restore your version. Use a `trap` so the change is always put back, and check the file matches your copy afterwards.
+- Expect worker counts to peak, not rise forever. On 8 cores, 4 workers took 114.8s, 6 took 100.2s and 7 took 121.9s. Set the local value by measurement; CI keeps its own value.
+
+**Vitest project rules.**
+
+- Each package owns a `vitest.config.mts` that calls `defineNodeConfig` or `defineReactConfig` from `tools/test/vitest/`. The root config lists every package as a project for `pnpm test:all`. Keep `maxWorkers` identical across projects so they share one pool.
+- A file that reads migrations or fixtures relative to the current directory works from the repository root only. Use paths from `import.meta.url` before moving tests into per-package runs.
+- The shared DOM setup (`tools/test/support/vitest-setup.ts`) must only load DOM helpers when `window` exists, so node-environment tests do not pay for jsdom matchers.
+
+**Database tests.** The PGlite migration tests were removed on 2026-12-04 by decision, so no automated RLS or ownership test runs in CI. `tools/test/support/pglite-template.ts` is kept but unused. Reintroduce database tests only with a clear owner.
+
+**Shell and tooling pitfalls in this checkout.**
+
+- In this zsh session, bare `node` can fail with `_nvm_lazy_load` errors inside loops and background commands. Run Node through `pnpm exec node <script>` instead.
+- Pass several test files to Vitest as separate arguments (for example with a zsh array `"${F[@]}"`). A single unquoted string containing spaces is treated as one missing path, and Vitest reports `No test files found`, which looks like a broken setup.
+- The working tree can change while you work (other sessions stage, move or rewrite files). Check `git status` and the file you are about to change before comparing results or editing.
+- Treat a command that is interrupted or times out as unknown until you check its effect. Do not report its result.
+
+**Known failures, not caused by the speed work.** Until they are fixed, `apps/my-dev-studio/app/auth/callback/route.test.ts` and `apps/my-dev-studio/app/studio/page.test.tsx` fail because Next's `cookies()` is called outside a request scope. Home-page tests (`app/page.test.tsx`, `app/tr/page.test.tsx`, `section-variants.test.tsx`, `site-preview.test.tsx`) fail on `IntersectionObserver` from in-progress home work. Do not count these as regressions from a test-configuration change, but do say they fail in the report.
+
+**Reporting.** Quote the measured numbers and the exact command. Say "not run" for any check you did not run. A configuration change is verified only by a passing run, not by a clean diff or a typecheck alone.
 
 ## Browser environment
 

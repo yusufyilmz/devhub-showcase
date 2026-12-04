@@ -3,7 +3,6 @@
 This repository hosts two Next.js apps that share one Supabase project and the same signed-in users.
 
 - **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/mydevstudio-product-direction/references/product-model.md).
-- **My Fitness Studio** (`apps/my-fitness-app`) is a fitness workspace: plans and tasks, Today and Week views, a public demo, optional workout and shopping drafts, and browser reminders.
 
 [MyDevStudio](https://mydevstudio.vercel.app) · [My Fitness Studio](https://myfitnessstudio.vercel.app) · [Yusuf's portfolio](https://yusufdevhub.vercel.app) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -40,12 +39,9 @@ cd devhub-showcase
 pnpm install --frozen-lockfile
 pnpm dev:setup
 pnpm --filter my-dev-studio dev
-pnpm --filter my-fitness-app dev
 ```
 
 MyDevStudio serves <http://localhost:3001>. My Fitness Studio serves <http://localhost:3002>. `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
-
-Fitness uses its own ignored env file. Copy [apps/my-fitness-app/.env.example](apps/my-fitness-app/.env.example) to `apps/my-fitness-app/.env.local` and point it at the same Supabase project, including `http://localhost:3002/auth/callback` in that project's redirect URLs.
 
 For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `supabase start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual/local-development.md).
 
@@ -70,7 +66,6 @@ Run these from the repository root.
 | --- | --- |
 | `pnpm dev` | Start workspace development through Turborepo |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
-| `pnpm --filter my-fitness-app dev` | My Fitness Studio on port 3002 |
 | `pnpm check` | Link, catalog, export, lint, docs, skill, and type checks |
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
 | `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
@@ -93,7 +88,6 @@ Next.js App Router and React run in a pnpm/Turborepo workspace. TypeScript, Biom
 | Location | Responsibility |
 | --- | --- |
 | `apps/my-dev-studio` | Portfolio routes, server adapters, metadata, and composition |
-| `apps/my-fitness-app` | Fitness routes, task workspace, demo, and notification delivery |
 | `apps/storybook-app` | Storybook for shared UI |
 | `packages/config` | Profile types, portfolio themes, section metadata, and page copy |
 | `packages/i18n` | English and Turkish message catalogs and locale helpers |
@@ -163,7 +157,7 @@ The generator does not overwrite existing output. See [personal workspaces](/doc
 
 [CI / CD](.github/workflows/ci.yml) runs frozen installation, `pnpm check`, `pnpm test`, the Storybook build and `pnpm build` in the `Verify` job. [Browser tests](.github/workflows/e2e.yml) run separately only on pushes to the production branch, `main`. Their job is non-blocking and deployment does not depend on it. Browser reports are retained for seven days.
 
-Production deployment runs after verification on non-PR pushes to `main`. Two jobs deploy in parallel: MyDevStudio (`VERCEL_PROJECT_ID`) and My Fitness Studio (`VERCEL_FITNESS_PROJECT_ID`), both using `VERCEL_TOKEN` and `VERCEL_ORG_ID`. Each job pulls production configuration, builds, and deploys prebuilt output. Application variables belong in deployment configuration. See `apps/my-dev-studio/vercel.json` and `apps/my-fitness-app/vercel.json`.
+Production deployment runs after verification on non-PR pushes to `main`. Two jobs deploy in parallel: MyDevStudio (`VERCEL_PROJECT_ID`) and My Fitness Studio (`VERCEL_FITNESS_PROJECT_ID`), both using `VERCEL_TOKEN` and `VERCEL_ORG_ID`. Each job pulls production configuration, builds, and deploys prebuilt output. Application variables belong in deployment configuration. See `apps/my-dev-studio/vercel.json`
 
 Require `Verify` before merging. If GitHub Actions is the intended sole release path, check the project's automatic Git deployment settings separately. A successful build does not confirm a deployment, migration or external provider setup.
 

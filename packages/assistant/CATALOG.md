@@ -127,7 +127,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `lint`         | `biome lint .`                                                            |
 | `lint:check`   | `biome lint .`                                                            |
 | `lint:fix`     | `biome lint --write .`                                                    |
-| `test`         | `vitest`                                                                  |
+| `test`         | `vitest run`                                                              |
 | `typecheck`    | `tsc --noEmit`                                                            |
 | `types:check`  | `pnpm typecheck`                                                          |
 

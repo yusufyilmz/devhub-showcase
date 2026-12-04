@@ -17,7 +17,6 @@
 
 ## Automated checks
 
-- `pnpm exec vitest run --project pglite packages/lib/src/db/rls/pageforge.test.ts`
 - `pnpm exec vitest run --project unit apps/my-dev-studio/views/pageforge`
 - [Document, API and Storybook guide](pageforge-foundation.md)
 

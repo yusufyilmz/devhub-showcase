@@ -1,7 +1,5 @@
-// @vitest-environment jsdom
-
 import { cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getMessages } from "@shared/i18n";
 
@@ -9,6 +7,18 @@ import { SitePreview, siteLooks } from "./site-preview";
 import { HomeWebsitesSection } from "./websites";
 
 describe("SitePreview", () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(private readonly callback: IntersectionObserverCallback) {}
+        observe() {
+          this.callback([{ isIntersecting: true } as IntersectionObserverEntry], this as never);
+        }
+        disconnect() {}
+      },
+    );
+  });
   afterEach(cleanup);
 
   it("paints each sample site with its own portfolio theme and accent", () => {

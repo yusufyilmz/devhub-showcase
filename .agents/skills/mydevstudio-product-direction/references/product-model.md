@@ -10,7 +10,7 @@ Sources of truth, in order: the Notion ticket you are implementing, the [Product
 | --- | --- | --- |
 | **PageForge** | Website builder for people, businesses and organizations. Blank pages, templates, custom layouts, sections and optional app pages. **Portfolio Builder** is a PageForge use case, not a separate product. | `/studio/sites/{siteId}` to edit, `/{handle}` to publish |
 | **Studio** | The single signed-in workspace. Switch sites, edit drafts, preview, publish. Account settings and Billing sit in the account menu. | `/studio`, `/studio/account`, `/studio/billing` |
-| **MyFitness** | Personal, private daily agenda: workouts, meals, reminders, installable PWA. Also offered as an optional Fitness app page. | `apps/my-fitness-app`, `/{handle}/fitness` |
+| **MyFitness** | Personal, private daily agenda: workouts, meals, reminders, installable PWA. Also offered as an optional Fitness app page. | `/{handle}/fitness` |
 
 Who it serves: a portfolio/CV owner, a business publishing its own site (restaurant, shop, services), an account managing several sites, and a person using daily tools (Fitness, Assistant, Calendar, Board). Signed-out visitors see published content only.
 

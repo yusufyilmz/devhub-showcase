@@ -1474,6 +1474,9 @@ importers:
       '@shared/config':
         specifier: workspace:*
         version: link:../config
+      '@shared/env':
+        specifier: workspace:*
+        version: link:../env
       '@shared/i18n':
         specifier: workspace:*
         version: link:../i18n

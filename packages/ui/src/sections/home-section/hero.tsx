@@ -3,7 +3,7 @@ import { getMessages } from "@shared/i18n";
 import { StudioButton } from "../../buttons/studio-button";
 import { Background } from "../../layout";
 import { HeroBlock } from "../hero-section/HeroBlock";
-import { HomeHeroSites } from "./site-preview";
+import { HomeHeroOrbit } from "./hero-orbit";
 import { heroStyles } from "./styles";
 import type { HomeHeroSectionOptions } from "./types";
 
@@ -19,7 +19,7 @@ export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroS
               href={createHref ?? action.href}
               variant="default"
             >
-              {createHref ? homeHeroSection.createPage : action.label}{" "}
+              {createHref ? homeHeroSection.createWebsite : action.label}{" "}
               <span aria-hidden="true">↗</span>
             </StudioButton>
             {createHref && action.signedIn && (
@@ -32,6 +32,7 @@ export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroS
             </StudioButton>
           </>
         }
+        className="home-hero-backdrop"
         description={homeHeroSection.description}
         eyebrow={
           <>
@@ -54,13 +55,15 @@ export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroS
           <>
             {homeHeroSection.titleLine1}
             <br />
-            {homeHeroSection.titleLine2}
-            <br />
-            <span>{homeHeroSection.titleLine3}</span>
+            <span>
+              {homeHeroSection.titleLine2}
+              <br />
+              {homeHeroSection.titleLine3}
+            </span>
           </>
         }
         variant="landing"
-        visual={<HomeHeroSites locale={locale} />}
+        visual={<HomeHeroOrbit />}
       />
     </Background>
   );

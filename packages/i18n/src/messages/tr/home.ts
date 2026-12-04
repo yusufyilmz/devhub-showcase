@@ -21,8 +21,8 @@ export const homeTr: HomeMessages = {
     items: [
       {
         answer:
-          "Bir düzen seç, sonra CV'ni içe aktar ya da bilgilerini bölüm bölüm gir. Kurulum akışında web sitenizi ve CV'ni önizle, hazır olduğunda özel bir taslak kaydet.",
-        question: "İlk portfolyomu nasıl kurarım?",
+          "Web siteni oluştur'u seç ve ilk sayfana bir başlık ver. Özel bir taslak düzenleyicide açılır. Boş ya da bir şablonla başla, bölümler ekle, önizle ve hazır olduğunda yayınla. Portfolyo mu hazırlıyorsun? CV'nden de başlayabilirsin.",
+        question: "İlk web sitemi nasıl oluştururum?",
       },
       {
         answer:
@@ -66,12 +66,12 @@ export const homeTr: HomeMessages = {
       },
       {
         answer:
-          "Hayır. Portfolyon özel olarak başlar. Hazır olduğunda yayımla; istediğin zaman herkese açık paylaşımı yeniden kapatabilirsin.",
-        question: "Kaydolur kaydolmaz portfolyom herkese açık olur mu?",
+          "Hayır. Yeni sayfalar ve portfolyolar özel başlar. Hazır olduğunda yayınla ve gerektiğinde herkese açık paylaşımı yeniden kapat.",
+        question: "Kaydolur kaydolmaz sitem herkese açık olur mu?",
       },
       {
         answer:
-          "Kod gerekmez. Bilgilerini, projelerini, deneyimini ve becerilerini düzenleyicide ekle. Renklerini ve temanı seç, sonra değişikliklerini kaydet.",
+          "Kod gerekmez. İçeriğini bölüm bölüm ekle, bir tema ve renk seç, ardından değişikliklerini kaydet.",
         question: "Herhangi bir kod yazmam gerekiyor mu?",
       },
       {
@@ -81,8 +81,8 @@ export const homeTr: HomeMessages = {
       },
       {
         answer:
-          "Evet. Çalışmalarını güncellemek, tasarımı değiştirmek ya da hikâyene eklemeye devam etmek için stüdyona giriş yap. Kullanıcı adını da değiştirebilirsin; bu, herkese açık bağlantını değiştirir.",
-        question: "Yayımladıktan sonra güncelleyebilir miyim?",
+          "Evet. İçeriğini güncellemek, tasarımı değiştirmek ya da yeni şeyler eklemek için stüdyona giriş yap. Kullanıcı adını da değiştirebilirsin; bu, herkese açık bağlantını değiştirir.",
+        question: "Sitemi yayımladıktan sonra güncelleyebilir miyim?",
       },
     ],
     title1: "Kendini",
@@ -170,7 +170,7 @@ export const homeTr: HomeMessages = {
     commonQuestions: "Sık sorulan sorular",
     createWebsite: "Siteni oluştur",
     credit: "© {year} MyDevStudio",
-    description: "İşinle birlikte büyüyen bir portfolyo ve CV oluştur.",
+    description: "Sana benzeyen bir şey kur ve hepsini tek yerden yönet.",
     explore: "Keşfet",
     exploreHowItWorks: "Nasıl çalışır",
     explorePortfolioExamples: "Portfolyo örnekleri",
@@ -198,6 +198,7 @@ export const homeTr: HomeMessages = {
   homeHeroSection: {
     createPage: "Sayfa oluştur",
     createPortfolio: "Portfolyonu oluştur",
+    createWebsite: "Web siteni oluştur",
     description:
       "Portfolyondan restoran menüsüne, blogdan mağazaya: karakteri olan bir web sitesi tasarla, kendi tarzına göre şekillendir ve hazır olduğunda yayınla.",
     exploreExamples: "Örnekleri keşfet",
@@ -219,8 +220,10 @@ export const homeTr: HomeMessages = {
     },
     nav: {
       examples: "Örnekler",
-      fitness: "MyFitness",
-      pageforge: "PageForge",
+      sections: "Bölümler",
+      start: "Başla",
+      studio: "Stüdyo",
+      themes: "Temalar",
     },
     studio: {
       accent: "Farklı anlatım yolları.",
@@ -283,9 +286,20 @@ export const homeTr: HomeMessages = {
     },
     themes: {
       accent: "Senin karakterin.",
+      accentLabel: "Vurgu rengi",
       description:
         "Her temada aynı içerik. Temayı ve vurgu rengini değiştir, sonra portfolyo ile CV arasında geçiş yap.",
       eyebrow: "GÖRÜNÜMÜ CANLI DENE",
+      note: "Bu yalnızca bir örnektir. Değişiklikler yayımlanan sitene uygulanmaz.",
+      previewLabel: "Canlı tema önizlemesi",
+      styles: [
+        { description: "Koyu lacivert · net ve temiz", id: "studio" },
+        { description: "Sıcak editoryal · serif", id: "paper" },
+        { description: "Nötr · keskin kenarlar", id: "graphite" },
+        { description: "Yumuşak lavanta · eğlenceli", id: "bloom" },
+      ],
+      stylesHint: "Bir tema seç, vurgu rengini dene ve aynı içeriğin değişimini izle.",
+      stylesTitle: "Tema stilleri",
       title: "Senin teman.",
     },
     variants: "Bölüm düzeni",
@@ -404,9 +418,14 @@ export const homeTr: HomeMessages = {
           url: "studiomellow.site",
         },
       ],
+      close: "Kapat",
       description:
         "İyi bir site, arkasındaki kişiyi ya da işletmeyi yansıtır. Aynı yapı taşlarıyla hazırlanmış beş farklı yönü keşfet.",
       eyebrow: "KARAKTERİ OLAN SİTELER",
+      next: "Sonraki örnek",
+      preview: "Önizle",
+      previous: "Önceki örnek",
+      showSlide: "Örneği göster",
       template: "Şablonu aç",
       title: "Farklı fikirler.",
       view: "Örneği aç",

@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette, portfolioAccentIds, portfolioAccents } from "@shared/config";
+import { getThemePalette, portfolioAccents } from "@shared/config";
+
+const demoAccents = ["cyan", "yellow", "emerald", "magenta", "red", "indigo"] as const;
 
 test("landing styles retain their pre-migration desktop and mobile metrics", async ({ page }) => {
   await page.setViewportSize({ height: 900, width: 1280 });
@@ -55,7 +57,7 @@ test("the homepage shows six studio feature cards with expandable details", asyn
 test("homepage introduces PageForge and starts page creation", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("MyDevStudio | A home for your work");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make something");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make a space");
   await expect(page.getByRole("link", { name: "Explore examples" })).toHaveAttribute(
     "href",
     "#examples",
@@ -81,13 +83,14 @@ test("preview supports keyboard tabs and accent selection", async ({ page }) => 
   await expect(portfolio).toHaveAttribute("aria-selected", "true");
   await page.getByRole("button", { name: "Preview your CV" }).click();
   await expect(cv).toBeFocused();
-  await page.getByRole("button", { name: "Preview in violet" }).click();
+  const themes = page.locator("#themes");
+  await themes.getByRole("radio", { name: "magenta" }).click();
   await expect(page.locator("#preview [data-preview-accent]")).toHaveAttribute(
     "data-preview-accent",
-    "violet",
+    "magenta",
   );
-  await expect(page.getByRole("button", { name: "Preview in violet" })).toHaveAttribute(
-    "aria-pressed",
+  await expect(themes.getByRole("radio", { name: "magenta" })).toHaveAttribute(
+    "aria-checked",
     "true",
   );
 });
@@ -129,7 +132,7 @@ test("FAQs expand and the layout fits the viewport", async ({ page }) => {
 });
 test("without a database the homepage still renders its examples", async ({ page }) => {
   await page.goto("http://localhost:3102/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make something");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make a space");
   await expect(page.locator("#examples .home-site")).toHaveCount(5);
 });
 
@@ -160,8 +163,8 @@ test("portfolio preview stays straight and matches the active theme and accent",
     await expect(cvTab).toHaveCSS("color", rgb(palette.text));
     await expect(cvTab).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const previewCv = page.getByRole("button", { name: "Preview your CV" });
-    for (const accent of portfolioAccentIds) {
-      await page.getByRole("button", { name: `Preview in ${accent}` }).click();
+    for (const accent of demoAccents) {
+      await page.locator("#themes").getByRole("radio", { name: accent }).click();
       await expect(page.locator(".home-sample-intro h2 span")).toHaveCSS(
         "color",
         rgb(portfolioAccents[accent][mode]),

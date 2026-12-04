@@ -23,7 +23,6 @@ Use [shared setup and result rules](index.md#before-you-start). Replace the samp
 
 - [Desktop and mobile saved-search browser flow](../../../apps/my-dev-studio/uitests/e2e/studio/jobs/job-hunter.spec.ts)
 - [ChatGPT research paste, preview and review](chatgpt-job-import.md)
-- [Migration test in the unit suite](../../../packages/lib/src/db/rls/job-hunter.test.ts)
 
 - [Provider normalization, filtering, and deduplication](../../../packages/lib/src/services/jobs/discovery.test.ts)
 - [Cancellable job operations route](../../../apps/my-dev-studio/app/api/jobs/route.test.ts)

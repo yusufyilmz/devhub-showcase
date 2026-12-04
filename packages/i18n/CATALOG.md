@@ -15,6 +15,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 
 | Script      | Command        |
 | ----------- | -------------- |
+| `test`      | `vitest run`   |
 | `typecheck` | `tsc --noEmit` |
 
 | Dependency                  | Declared version | Kind            |

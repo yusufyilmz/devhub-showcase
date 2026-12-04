@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
@@ -29,7 +29,9 @@ describe("Examples", () => {
       expect(item.profile.email).toMatch(/@example.com$/);
       expect(item.profile.projects.every((project) => project.public)).toBe(true);
       for (const cover of Object.values(item.covers))
-        expect(existsSync(resolve(`apps/my-dev-studio/public/examples/${cover}`))).toBe(true);
+        expect(
+          existsSync(fileURLToPath(new URL(`../../public/examples/${cover}`, import.meta.url))),
+        ).toBe(true);
       expect(exampleViewProfile(item).cvUrl).toBe(`${examplePath(item.slug)}/cv.pdf`);
     }
   });

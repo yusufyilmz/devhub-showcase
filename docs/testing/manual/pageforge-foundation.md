@@ -18,5 +18,4 @@
 ## Contract and automated checks
 
 - Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui/src/sections/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
-- Run `pnpm exec vitest run --project pglite packages/lib/src/db/rls/pageforge.test.ts` for owner access, anonymous denial, foreign keys, uniqueness, atomic rollback and idempotency.
 - Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.

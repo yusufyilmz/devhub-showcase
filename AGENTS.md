@@ -1,6 +1,27 @@
 # Working on MyDevStudio
 
-`devhub-showcase` is a pnpm/Turborepo monorepo for MyDevStudio (portfolio and CV), Fitness OS, Storybook, and shared packages. These instructions apply repository-wide; app-specific `AGENTS.md` files add scoped rules. The root `CLAUDE.md` directs Claude to this file for applicable repository rules, so keep one shared source of instructions. Read files before editing and preserve unrelated work.
+`devhub-showcase` is a pnpm/Turborepo monorepo for MyDevStudio (pageforget, portfolio and CV), Storybook, and shared packages. These instructions apply repository-wide; app-specific `AGENTS.md` files add scoped rules. The root `CLAUDE.md` directs Claude to this file for applicable repository rules, so keep one shared source of instructions. Read files before editing and preserve unrelated work.
+
+## Quick commands
+
+| Task                          | Command                                                     |
+| ----------------------------- | ----------------------------------------------------------- |
+| Install                       | `pnpm install --frozen-lockfile`                            |
+| Studio dev server (port 3001) | `pnpm dev:studio`                                           |
+| Studio build                  | `pnpm build:studio`                                         |
+| Bounded lookup                | `pnpm lookup catalog "<query>" --limit 1 --max-tokens 1000` |
+| Unit tests (every workspace)  | `pnpm test` (Turbo, cached per package)                     |
+| Unit tests, one Vitest run    | `pnpm test:unit`                                            |
+| Tests for changed files       | `pnpm test:affected`                                        |
+| CLI or tools tests            | `pnpm test:cli`, `pnpm test:tools`                          |
+| Studio end-to-end tests       | `pnpm test:e2e` (not working currently)                     |
+| Typecheck                     | `pnpm typecheck`                                            |
+| Lint                          | `pnpm lint`                                                 |
+| Format                        | `pnpm format`                                               |
+| Docs and links                | `pnpm check:docs`, `pnpm check:links`                       |
+| Fix docs formatting           | `pnpm fix:docs`                                             |
+| Pre-PR checks                 | `pnpm check && pnpm test`                                   |
+| Full verification             | `pnpm verify`                                               |
 
 ## Confirm the checkout
 
@@ -10,7 +31,7 @@ Preserve existing staged and unstaged work. Apply only the requested changes; do
 
 ## Product direction
 
-MyDevStudio is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case), **Studio** (one signed-in workspace at `/studio`), optional app pages (Calendar first) and **MyFitness**. Work comes from the Notion board "Devhub showcase" as feature tickets (`PFG-0xx`) and V12 screen tickets. V12 mockups supply content and flow; the deployed site at <https://mydevstudio.vercel.app/> sets the visual quality bar. Read the [product direction skill](.agents/skills/mydevstudio-product-direction/SKILL.md) before any ticket or user-facing page.
+MyDevStudio is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case), **Studio** (one signed-in workspace at `/studio`), optional app pages (Calendar first). Work comes from the Notion board "Devhub showcase" as feature tickets (`PFG-0xx`) and V12 screen tickets. V12 mockups supply content and flow; the deployed site at <https://mydevstudio.vercel.app/> sets the visual quality bar. Read the [product direction skill](.agents/skills/mydevstudio-product-direction/SKILL.md) before any ticket or user-facing page.
 
 Every UI change follows the active theme (semantic tokens, never new hex values), extends an existing styled composition instead of writing bare markup, and is checked with screenshots against the live site in light, dark and one alternate theme.
 
@@ -21,7 +42,6 @@ Workspace members are `apps/*`, `packages/*`, and `tools/*`. The Next.js app pac
 | Location | Name | Responsibility |
 | --- | --- | --- |
 | `apps/my-dev-studio` | `my-dev-studio` | Next.js routes, API handlers, and feature data access |
-| `apps/my-fitness-app` | `my-fitness-app` | Fitness OS app. Task rows share the Supabase project and Auth users |
 | `apps/storybook-app` | `storybook-app` | Storybook. Stories load from `packages/**/src` and `apps/my-dev-studio/views` |
 | `packages/ui` | `@shared/ui` | Controls, sections, studio and portfolio surfaces, theme, and global CSS |
 | `packages/config` | `@shared/config` | Profile types, themes, section metadata, and page copy including the home FAQ |
@@ -37,7 +57,7 @@ Workspace members are `apps/*`, `packages/*`, and `tools/*`. The Next.js app pac
 | `packages/utils` | `@shared/utils` | Logging and other shared utilities |
 | `packages/trello` | `@shared/trello` | Trello board UI |
 
-Read [Studio app instructions](apps/my-dev-studio/AGENTS.md) or [Fitness app instructions](apps/my-fitness-app/AGENTS.md) when editing that app; both extend this root file.
+Read [Studio app instructions](apps/my-dev-studio/AGENTS.md) when editing that app; extend this root file.
 
 `apps/my-dev-studio` keeps routes, screens, and app bindings in separate folders. `app/` contains only `page`, `route`, `actions`, and other Next.js page variants. Studio-only screens live in `views/`. Calls that use or combine services, including API and server functions for this app, live in `services/<domain>`. Reusable UI belongs in `@shared/ui`, reusable services in `@shared/lib`, and generic helpers in `@shared/utils`. Placement details are in [docs/conventions.md](docs/conventions.md#where-code-goes). Package boundaries are in [docs/architecture.md](docs/architecture.md).
 
@@ -137,7 +157,6 @@ Read the skill for every package affected by the task. For shared card component
 | PageForge sections and variants | [Sections](.agents/skills/mydevstudio-sections/SKILL.md) |
 | Shared UI, buttons, cards and themes | [UI package](.agents/skills/developing-ui-package/SKILL.md) |
 | Studio App Router and services | [Studio app](.agents/skills/developing-my-dev-studio-app/SKILL.md) |
-| Fitness OS | [Fitness instructions](apps/my-fitness-app/AGENTS.md) and the Development skill |
 | Storybook | [Storybook](.agents/skills/developing-storybook-app/SKILL.md) |
 | Configuration and localization | [Config package](.agents/skills/developing-config-package/SKILL.md) |
 | Services, repositories and database | [Lib package](.agents/skills/developing-lib-package/SKILL.md) |
@@ -198,7 +217,7 @@ Run the smallest useful checks while developing. Before opening a PR, run the fu
 | TypeScript utilities and domain logic | Affected Vitest tests and `pnpm typecheck` |
 | React components and shared UI | Affected unit tests, typecheck, and relevant Storybook stories |
 | Next.js routes, Server Actions, or configuration | Route tests, typecheck, and affected app build |
-| Database, RLS, and migrations | Relevant PGlite tests and explicit authorization/ownership cases |
+| Database, RLS, and migrations | No automated PGlite tests remain; cover authorization/ownership by explicit review and say so |
 | UI flows, navigation, and publication | Relevant Playwright tests with safe fixtures |
 | Package exports or workspace boundaries | `pnpm check:exports`, `pnpm check:architecture`, and affected typechecks |
 | Tooling, Turbo, dependencies, and CI | Relevant checks and affected builds; inspect workflow changes |
@@ -234,8 +253,7 @@ Use `pnpm check:links --no-external` to validate these local Markdown paths. Mar
 Use `.nvmrc` for Node (currently `v26.13.1`) and the root `package.json` `packageManager` for pnpm (currently `12.26.0`; Node engine `>=26`). Workflow files under `.github/workflows` pin pnpm separately; update them together with `packageManager`. Check active versions before running commands. Install with `pnpm install --frozen-lockfile`. External dependencies use `catalog:`; internal packages use `workspace:*`. Change catalog versions, package manifests and the lockfile together.
 
 - Studio dev server: `pnpm --filter my-dev-studio dev` (port 3001)
-- Fitness dev server: `pnpm --filter my-fitness-app dev` (port 3002)
-- Targeted builds: `pnpm build:studio` and `pnpm build:fitness`
+- Targeted builds: `pnpm build:studio`
 - One package: `pnpm --filter <package-name> <script>`
 - Storybook: `pnpm --filter storybook-app storybook`
 - Clear the Storybook optimizer cache: `pnpm --filter storybook-app storybook:clean`
@@ -248,7 +266,7 @@ Before changing a public export, read the owning `packages/<package>/CATALOG.md`
 
 ## Environment configuration
 
-Each app owns a T3/Zod module (`apps/my-dev-studio/env.ts`, `apps/my-fitness-app/env.ts`); import it instead of reading `process.env`. Add a setting to the `server` or `client` schema and the app's `.env.example` together; public settings also need a `process.env.NEXT_PUBLIC_*` entry in `experimental__runtimeEnv`. Never overwrite local `.env.local` files or copy real credentials anywhere. Shared packages must not import an app's env module. Full rules: [environment configuration](docs/conventions.md#environment-configuration).
+Each app owns a T3/Zod module (`apps/my-dev-studio/env.ts`); import it instead of reading `process.env`. Add a setting to the `server` or `client` schema and the app's `.env.example` together; public settings also need a `process.env.NEXT_PUBLIC_*` entry in `experimental__runtimeEnv`. Never overwrite local `.env.local` files or copy real credentials anywhere. Shared packages must not import an app's env module. Full rules: [environment configuration](docs/conventions.md#environment-configuration).
 
 ## Storybook deployment
 
@@ -262,17 +280,16 @@ Update types, validators, save and import boundaries, and rendering together whe
 
 ## Testing
 
-CI is [`.github/workflows/ci.yml`](.github/workflows/ci.yml): required code, unit/PGlite, Storybook and production build checks feed the named `Verify` gate before affected Studio/Fitness deployments. Pull requests also run [`.github/workflows/quality-pr.yml`](.github/workflows/quality-pr.yml) (lint, format, catalogs, exports, docs, skills, architecture, unit tests, and audit). Inspect the workflow for the current job split and browser blocking policy; the standalone [browser workflow](.github/workflows/e2e.yml) is configured separately. See [testing](docs/testing.md) and [deployment policy](docs/deployments.md). PGlite tests and fixture-backed browser journeys do not prove hosted Supabase or provider behavior.
+CI is [`.github/workflows/ci.yml`](.github/workflows/ci.yml): required code, unit, Storybook and production build checks feed the named `Verify` gate before affected Studio deployments. Pull requests also run [`.github/workflows/quality-pr.yml`](.github/workflows/quality-pr.yml) (lint, format, catalogs, exports, docs, skills, architecture, unit tests, and audit). Inspect the workflow for the current job split and browser blocking policy; the standalone [browser workflow](.github/workflows/e2e.yml) is configured separately. See [testing](docs/testing.md) and [deployment policy](docs/deployments.md). Fixture-backed browser journeys do not prove hosted Supabase or provider behavior.
 
 Put each unit test next to the file it covers, with the same base name: `admin-login.tsx` and `admin-login.test.tsx` live in the same folder. A Storybook story for that component is `admin-login.stories.tsx` in that folder too. The same naming applies to modules (`user-profile.ts` and `user-profile.test.ts`) and route handlers (`route.ts` and `route.test.ts`).
 
 Unit tests start with `describe`. Keep `beforeEach`, `afterEach`, and `it` inside that suite. Helpers that are not tests stay at module scope.
 
-- App types: `pnpm --filter my-dev-studio typecheck` and `pnpm --filter my-fitness-app typecheck`
-- One file: `pnpm exec vitest run --project unit packages/ui/src/theme/ThemeProvider.test.tsx`
+- App types: `pnpm --filter my-dev-studio typecheck`
+- One file: `pnpm exec vitest run packages/ui/src/theme/ThemeProvider.test.tsx`
 - Studio browser tests: `pnpm test:e2e:studio`
-- Fitness browser tests: `pnpm test:e2e:fitness`
-- Install browser dependencies first with `pnpm exec playwright install chromium`. Browser suites live in `apps/my-dev-studio/e2e` and `apps/my-fitness-app/e2e`.
+- Install browser dependencies first with `pnpm exec playwright install chromium`. Browser suites live in `apps/my-dev-studio/e2e`.
 
 Browser tests use local fixtures, not production accounts. If a required check cannot run, say what blocked it. Do not invent test output.
 

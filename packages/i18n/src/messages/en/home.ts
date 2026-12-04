@@ -19,8 +19,8 @@ export const homeEn = {
     items: [
       {
         answer:
-          "Choose a layout, then import your CV or enter your details section by section. Preview your website and CV in the setup flow and save a private draft when you are ready.",
-        question: "How do I set up my first portfolio?",
+          "Choose Create your website and give your first page a title. A private draft opens in the editor. Start blank or from a template, add sections, preview it, and publish when you are ready. Building a portfolio? You can also start from your CV.",
+        question: "How do I create my first website?",
       },
       {
         answer:
@@ -64,12 +64,12 @@ export const homeEn = {
       },
       {
         answer:
-          "No. Your portfolio starts private. Publish it when you’re ready, and turn public sharing off again whenever you need to.",
-        question: "Is my portfolio public as soon as I sign up?",
+          "No. New pages and portfolios start private. Publish when you’re ready, and turn public sharing off again whenever you need to.",
+        question: "Is my site public as soon as I sign up?",
       },
       {
         answer:
-          "No code is needed. Add your details, projects, experience and skills in the editor. Choose your colors and theme, then save your changes.",
+          "No code is needed. Add your content section by section, choose a theme and colors, then save your changes.",
         question: "Do I need to write any code?",
       },
       {
@@ -79,8 +79,8 @@ export const homeEn = {
       },
       {
         answer:
-          "Yes. Sign in to your studio to update your work, change the design or keep adding to your story. You can also change your username, which changes your public link.",
-        question: "Can I update it after publishing?",
+          "Yes. Sign in to your studio to update your content, change the design or keep adding to it. You can also change your username, which changes your public link.",
+        question: "Can I update my site after publishing?",
       },
     ],
     title1: "Make yourself",
@@ -168,7 +168,7 @@ export const homeEn = {
     commonQuestions: "Common questions",
     createWebsite: "Create your website",
     credit: "© {year} MyDevStudio",
-    description: "Build a portfolio and CV that grow with your work.",
+    description: "Build something that feels like you, and manage it all in one place.",
     explore: "Explore",
     exploreHowItWorks: "How it works",
     explorePortfolioExamples: "Portfolio examples",
@@ -196,6 +196,7 @@ export const homeEn = {
   homeHeroSection: {
     createPage: "Create a page",
     createPortfolio: "Create your portfolio",
+    createWebsite: "Create your website",
     description:
       "A portfolio, a restaurant, a blog, a shop. Create a website with character, shape it your way, and publish when you’re ready.",
     exploreExamples: "Explore examples",
@@ -204,9 +205,9 @@ export const homeEn = {
     openStudio: "Open your studio",
     privateUntilPublish: "Private until you publish",
     seePortfolio: "See a real portfolio",
-    titleLine1: "Make something",
-    titleLine2: "unmistakably",
-    titleLine3: "yours.",
+    titleLine1: "Make a space",
+    titleLine2: "that feels",
+    titleLine3: "like you.",
   },
   homeLanding: {
     idea: {
@@ -217,8 +218,10 @@ export const homeEn = {
     },
     nav: {
       examples: "Examples",
-      fitness: "MyFitness",
-      pageforge: "PageForge",
+      sections: "Sections",
+      start: "Start",
+      studio: "Studio",
+      themes: "Themes",
     },
     studio: {
       accent: "Different ways to show it.",
@@ -282,9 +285,20 @@ export const homeEn = {
     },
     themes: {
       accent: "Your character.",
+      accentLabel: "Accent color",
       description:
         "The same content in every theme. Switch themes and accents, then flip between the portfolio and the CV.",
       eyebrow: "TRY THE LOOK LIVE",
+      note: "Interactive concept only. Theme changes here do not affect a published site.",
+      previewLabel: "Live theme preview",
+      styles: [
+        { description: "Deep navy · clean and crisp", id: "studio" },
+        { description: "Warm editorial · serif", id: "paper" },
+        { description: "Neutral · sharp edges", id: "graphite" },
+        { description: "Soft lavender · playful", id: "bloom" },
+      ],
+      stylesHint: "Choose a theme, test an accent and watch the same content transform.",
+      stylesTitle: "Theme styles",
       title: "Your theme.",
     },
     variants: "Section layout",
@@ -403,9 +417,14 @@ export const homeEn = {
           url: "studiomellow.site",
         },
       ],
+      close: "Close",
       description:
         "A good website should feel like the person or business behind it. Explore five distinct directions, all made with the same building blocks.",
       eyebrow: "WEBSITES WITH PERSONALITY",
+      next: "Next example",
+      preview: "Preview",
+      previous: "Previous example",
+      showSlide: "Show example",
       template: "Open template",
       title: "Different ideas.",
       view: "View example",

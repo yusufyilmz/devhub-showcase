@@ -1,4 +1,3 @@
-import { urls } from "@shared/config";
 import { env } from "@shared/env";
 import { getMessages } from "@shared/i18n";
 
@@ -8,18 +7,16 @@ import { LanguageSwitch } from "../../navigation/language-switch";
 import { ThemeToggle } from "../../theme";
 import type { HomeHeaderOptions } from "./types";
 
-export function HomeHeader({
-  action,
-  accountMenu,
-  createHref,
-  locale = "en",
-  saveLocale,
-}: HomeHeaderOptions) {
+export function HomeHeader({ action, accountMenu, locale = "en", saveLocale }: HomeHeaderOptions) {
   const { homeHeader, homeLanding } = getMessages(locale).home;
+  // One link per homepage section, in page order.
+  const { nav } = homeLanding;
   const links = [
-    { href: "#examples", label: homeLanding.nav.examples },
-    ...(createHref ? [{ href: createHref, label: homeLanding.nav.pageforge }] : []),
-    { href: urls.base.fitnessPublic, label: homeLanding.nav.fitness },
+    { href: "#examples", label: nav.examples },
+    { href: "#start", label: nav.start },
+    { href: "#features", label: nav.studio },
+    { href: "#themes", label: nav.themes },
+    { href: "#section-library", label: nav.sections },
     { href: "#questions", label: homeHeader.navQuestions },
   ];
   return (

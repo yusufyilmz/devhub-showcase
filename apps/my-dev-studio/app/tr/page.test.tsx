@@ -45,6 +45,6 @@ describe("Turkish HomePage", () => {
     expect(screen.getByRole("link", { name: "İçeriğe geç" }).getAttribute("href")).toBe(
       "#home-content",
     );
-    expect(screen.queryByText("Make something")).toBeNull();
+    expect(screen.queryByText("Make a space")).toBeNull();
   });
 });

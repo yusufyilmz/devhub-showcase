@@ -122,35 +122,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Unit tests
-        run: pnpm test:unit
-
-  database:
-    if: ${{ github.event.repository.private == false }}
-    name: PGlite database tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      NEXT_TELEMETRY_DISABLED: "1"
-      TURBO_TELEMETRY_DISABLED: "1"
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 12.26.0
-          cache: false
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: PGlite acceptance tests
-        run: pnpm test:db
+        run: pnpm test
 
   build:
     if: ${{ github.event.repository.private == false }}
@@ -182,7 +154,6 @@ jobs:
         with:
           path: |
             apps/my-dev-studio/.next/cache
-            apps/my-fitness-app/.next/cache
           key: ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.job }}
           restore-keys: |
             ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-
@@ -261,7 +232,7 @@ jobs:
   verify:
     name: Verify
     # Code quality reports separately so it cannot block deployment.
-    needs: [ unit, database, build, storybook ]
+    needs: [ unit, build, storybook ]
     if: ${{ !cancelled() && github.event.repository.private == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

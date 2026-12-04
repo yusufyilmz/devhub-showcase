@@ -16,7 +16,6 @@ const paths = [
   "packages/templates/package.json",
   "pnpm-workspace.yaml",
   "apps/my-dev-studio/playwright.config.ts",
-  "apps/my-fitness-app/playwright.config.ts",
   ".github/workflows/ci.yml",
 ];
 const missing = [

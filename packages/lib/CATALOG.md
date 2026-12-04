@@ -105,7 +105,7 @@ Each domain contains its implementation files and colocated tests. `index.ts` is
 | `@shared/lib/types` | `src/types/index.ts` | Shared domain, chat, database and resource models |
 | `@shared/lib/supabase` | `src/db/clients/index.ts` | Typed browser/server clients and auth middleware |
 
-Generated Supabase schema types live in `src/db/generated/database.types.ts`. Import them through `@shared/lib/types`. Database ownership/publication fixture tests are under `src/db/rls`. Typed auth clients reuse `@shared/auth` without importing an app.
+Generated Supabase schema types live in `src/db/generated/database.types.ts`. Import them through `@shared/lib/types`.  Typed auth clients reuse `@shared/auth` without importing an app.
 
 ## Redis cache and attempt limits
 
@@ -259,6 +259,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `lint`         | `biome lint .`                                                            |
 | `lint:check`   | `biome lint .`                                                            |
 | `lint:fix`     | `biome lint --write .`                                                    |
+| `test`         | `vitest run`                                                              |
 | `typecheck`    | `tsc --noEmit`                                                            |
 | `types:check`  | `pnpm typecheck`                                                          |
 
