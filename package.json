@@ -90,6 +90,7 @@
     "test:affected": "turbo run test --affected",
     "test:agent-authoring": "node --test .agents/skills/create-plan/scripts/mark-task.test.mjs .agents/skills/create-subagent/scripts/scaffold-agent.test.mjs",
     "test:all": "vitest run",
+    "test:changed": "turbo run test --changed=main",
     "test:cli": "pnpm --filter @shared/cli test",
     "test:coverage": "vitest run --project '!storybook' --coverage",
     "test:e2e": "pnpm test:e2e:studio",
