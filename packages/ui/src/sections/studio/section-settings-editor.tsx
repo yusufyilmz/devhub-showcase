@@ -18,8 +18,8 @@ import {
 import { Button } from "../../buttons";
 import { SegmentedControl } from "../../buttons/segmented-control";
 import { Card } from "../../cards";
-import { Input as LibraryInput } from "../../forms/input";
-import { Label as LibraryLabel } from "../../forms/label";
+import { Checkbox } from "../../components/checkbox";
+import { Label as LibraryLabel } from "../../components/label";
 import { LibraryPicker } from "../live-section-preview/library-picker";
 import { SectionPreviewSurface } from "../live-section-preview/live-section-preview";
 import { SectionCatalogPreview } from "../live-section-preview/section-catalog-preview";
@@ -143,22 +143,19 @@ function SectionSettingsPanel({
     if (!item) return null;
     const title = item.title.trim() || "Untitled item";
     return (
-      <LibraryLabel className="flex min-w-0 items-start gap-2 text-sm" unstyled>
-        <LibraryInput
+      <LibraryLabel className="flex min-w-0 items-start gap-2 text-sm">
+        <Checkbox
           aria-label={`Include ${title}`}
           checked={included(id)}
           className="mt-1 shrink-0 accent-primary"
-          onChange={(event) => {
+          onCheckedChange={(checked) => {
             const selected = settings.itemIds ?? allItems.map((entry) => entry.id);
             update(kind, {
               ...settings,
-              itemIds: event.target.checked
-                ? [...selected, id]
-                : selected.filter((entry) => entry !== id),
+              itemIds:
+                checked === true ? [...selected, id] : selected.filter((entry) => entry !== id),
             });
           }}
-          type="checkbox"
-          unstyled
         />
         {included(id) ? "Include" : title}
       </LibraryLabel>
@@ -168,12 +165,10 @@ function SectionSettingsPanel({
   return (
     <fieldset className="grid min-w-0 gap-4 border-0 p-0">
       <legend className="sr-only">{sectionRegistry[kind].name}</legend>
-      <LibraryLabel className="flex items-center gap-2 [&_input]:accent-primary" unstyled>
-        <LibraryInput
+      <LibraryLabel className="flex items-center gap-2 [&_input]:accent-primary">
+        <Checkbox
           checked={settings.visible ?? true}
-          onChange={(event) => update(kind, { ...settings, visible: event.target.checked })}
-          type="checkbox"
-          unstyled
+          onCheckedChange={(checked) => update(kind, { ...settings, visible: checked === true })}
         />{" "}
         Show section
       </LibraryLabel>
@@ -182,18 +177,16 @@ function SectionSettingsPanel({
           items.length > 0 && (
             <fieldset className="my-3 grid min-w-0 gap-2 border-0 p-0 text-sm">
               <legend className="sr-only">Included content</legend>
-              <LibraryLabel className="flex items-center gap-2" unstyled>
-                <LibraryInput
+              <LibraryLabel className="flex items-center gap-2">
+                <Checkbox
                   checked={settings.itemIds === undefined}
                   className="accent-primary"
-                  onChange={(event) =>
+                  onCheckedChange={(checked) =>
                     update(kind, {
                       ...settings,
-                      itemIds: event.target.checked ? undefined : [],
+                      itemIds: checked === true ? undefined : [],
                     })
                   }
-                  type="checkbox"
-                  unstyled
                 />
                 Auto-include all items
               </LibraryLabel>

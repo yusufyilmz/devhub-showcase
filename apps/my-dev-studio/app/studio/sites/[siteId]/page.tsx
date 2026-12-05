@@ -11,6 +11,7 @@ import { SiteSettingsView } from "@/views/pageforge/sites-view";
 import {
   addStarterPage,
   changeImageApproval,
+  claimSiteHandle,
   manageSitePage,
   restoreDraftPage,
   saveSiteSettings,
@@ -21,13 +22,13 @@ export default async function SitePage({
   searchParams,
 }: {
   params: Promise<{ siteId: string }>;
-  searchParams: Promise<{ error?: string; media?: string }>;
+  searchParams: Promise<{ error?: string; handle?: string; media?: string }>;
 }) {
   const repository = await requirePageForgeBuilder();
   const scope = pageForgeIdSchema.safeParse((await params).siteId);
   if (!scope.success) notFound();
   const id = scope.data;
-  const [site, pages, archived, usage, { error, media }] = await Promise.all([
+  const [site, pages, archived, usage, { error, handle, media }] = await Promise.all([
     repository.readSite(id),
     repository.listPages(id),
     repository.listPages(id, true),
@@ -40,8 +41,10 @@ export default async function SitePage({
     <SiteSettingsView
       addTemplate={addStarterPage.bind(null, id)}
       archived={archived}
+      claimHandle={claimSiteHandle.bind(null, id)}
       customDomains={customDomainsEnabled()}
       error={error}
+      handleSaved={handle === "saved"}
       images={
         <SiteImages
           assets={assets}

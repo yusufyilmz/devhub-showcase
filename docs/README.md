@@ -4,7 +4,7 @@
 
 Read this first when you do not yet know which guide matches the task. It points at the hub pages, feature guides, current Studio workflows, and reference notes.
 
-Start with the hub guides, then dig into feature or reference pages as needed. Product inventory lives in [features](features.md); package boundaries live in [architecture](architecture.md). Studio notes are indexed in [dev-studio](dev-studio/README.md). Fitness notes are indexed in [fitness-app](fitness-app/README.md).
+Start with the hub guides, then dig into feature or reference pages as needed. Product inventory lives in [features](features.md); package boundaries live in [architecture](architecture.md). Studio notes are indexed in [dev-studio](dev-studio/README.md).
 
 ## Hubs
 

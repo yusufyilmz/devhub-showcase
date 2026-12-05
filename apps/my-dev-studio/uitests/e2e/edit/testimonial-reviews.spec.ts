@@ -33,10 +33,8 @@ test("the original owner can moderate testimonials on desktop and at a narrow wi
   await expect(page).toHaveURL(/\/yusufyilmz\/edit\?tab=reviews$/);
   const queue = page.getByRole("region", { name: "Testimonial reviews" });
   await expect(queue.getByText("2 pending")).toBeVisible();
-  await queue.screenshot({ path: info.outputPath("reviews-desktop.png") });
 
   await page.setViewportSize({ height: 844, width: 390 });
-  await queue.screenshot({ path: info.outputPath("reviews-mobile.png") });
   const approve = queue.getByRole("button", { name: "Approve testimonial from Alex Example" });
   await page.route("**/yusufyilmz/edit?tab=reviews", (route) =>
     route.request().method() === "POST" ? route.abort() : route.continue(),

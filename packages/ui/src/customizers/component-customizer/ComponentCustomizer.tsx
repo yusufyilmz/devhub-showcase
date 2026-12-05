@@ -9,14 +9,18 @@ import { CodeXml, Settings2 } from "lucide-react";
 import { Button } from "../../buttons/button";
 import { IconButton } from "../../buttons/icon-button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
+import { Checkbox } from "../../components/checkbox";
+import { Input, Input as LibraryInput } from "../../components/input";
+import { Label, Label as LibraryLabel } from "../../components/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/select";
 import { CodeBlock } from "../../display/code";
 import { Typography } from "../../display/typography";
-import { Checkbox } from "../../forms/checkbox";
-import { Input } from "../../forms/input";
-import { Input as LibraryInput } from "../../forms/input/Input";
-import { Label } from "../../forms/label";
-import { Label as LibraryLabel } from "../../forms/label/Label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
 import { FlexBetween, FlexCenter, FlexCol, FlexRow } from "../../layout/flex";
 import { componentCustomizerStyles, customizerVariants } from "../customizers/styles";
 import type { ComponentCustomizerProps } from "../customizers/types";
@@ -64,8 +68,8 @@ export function ComponentCustomizer({
     switch (type) {
       case "boolean":
         return (
-          <LibraryLabel className={componentCustomizerStyles.element1} unstyled>
-            <LibraryInput type="hidden" unstyled value={value} />
+          <LibraryLabel className={componentCustomizerStyles.element1}>
+            <LibraryInput type="hidden" value={value} />
             <Checkbox
               checked={Boolean(value)}
               onCheckedChange={(checked) => handlePropChange(key, checked === true)}

@@ -1,8 +1,8 @@
 import { profile as fallback, getPortfolioCopy } from "@shared/config";
 
 import { IconButtonWithLink } from "../../buttons";
-import { EmailIcon, GitHubIcon, LinkedInIcon, PhoneIcon } from "../../display";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../overlays/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../components/tooltip";
+import { EmailIcon, GitHubIcon, LinkedInIcon, PhoneIcon } from "../../icons";
 import { socialLinksStyles } from "./styles";
 import type { SocialLinksOptions } from "./types";
 

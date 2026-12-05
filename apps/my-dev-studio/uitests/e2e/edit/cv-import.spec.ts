@@ -76,7 +76,6 @@ test("owner reviews a CV, cancels safely, applies edits and explicitly saves bef
   );
   await page.getByRole("textbox", { exact: true, name: "Full name" }).fill("Alex Reviewed");
   await page.getByLabel("Replace Projects", { exact: true }).uncheck();
-  await page.locator(".cv-import-panel").screenshot({ path: info.outputPath("cv-review.png") });
   await page.getByRole("button", { name: "Apply reviewed details to draft" }).click();
   await expect(page.getByText("Applied to your draft.", { exact: false })).toBeVisible();
   expect((await page.request.get(`/${device}-cv-importer`)).status()).toBe(404);

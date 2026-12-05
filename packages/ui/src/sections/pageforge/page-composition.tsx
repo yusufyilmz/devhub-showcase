@@ -3,7 +3,7 @@ import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
-import type { PageRegionId } from "@shared/config";
+import { getPortfolioCopy, type PageRegionId } from "@shared/config";
 import type {
   PageForgePageContent,
   PageForgePlacement,
@@ -12,8 +12,11 @@ import type {
 } from "@shared/lib/schemas/pageforge";
 
 import { StudioButton } from "../../buttons/studio-button";
+import { Footer } from "../../navigation/footer";
 import { SectionFrame } from "../section/section-frame";
+import { PageForgeGalleryContent } from "./gallery-content";
 import { PageForgeGalleryPhoto } from "./gallery-photo";
+import { centeredListVariants, PageForgeListContent } from "./list-content";
 import { PageForgeMenuContent } from "./menu-content";
 import { PageForgeTheme } from "./page-theme";
 
@@ -29,6 +32,8 @@ export type PageForgePageCompositionProps = {
   navigationLabels: Readonly<Record<string, string>>;
   hrefForPage: ResolvePage;
   assetUrl?: ResolvePage;
+  /** Show empty gallery tiles in Studio previews. Never set on published pages. */
+  mediaPlaceholders?: boolean;
   children?: ReactNode;
 };
 
@@ -85,6 +90,11 @@ const sectionRenderers = {
       </div>
     );
   },
+  list: (
+    section: Extract<PageForgeSection, { kind: "list" }>,
+    variant: string,
+    language?: string,
+  ) => <PageForgeListContent language={language} section={section} variant={variant} />,
   text: ({ body, menu }: Extract<PageForgeSection, { kind: "text" }>, language?: string) =>
     body || menu ? (
       <div className="grid gap-md">
@@ -94,8 +104,43 @@ const sectionRenderers = {
     ) : null,
 };
 
+function sectionBody(
+  section: PageForgeSection,
+  options: {
+    variant: string;
+    hrefForPage: ResolvePage;
+    assetUrl?: ResolvePage;
+    language?: string;
+    mediaPlaceholders?: boolean;
+    photos?: { photos: GalleryPhotos; id: string };
+  },
+) {
+  const { variant, hrefForPage, assetUrl, language, mediaPlaceholders, photos } = options;
+  switch (section.kind) {
+    case "cta":
+      return sectionRenderers.cta(section, variant, hrefForPage);
+    case "hero":
+      return sectionRenderers.hero(section, assetUrl, photos);
+    case "gallery":
+      return (
+        <PageForgeGalleryContent
+          assetUrl={assetUrl}
+          language={language}
+          placeholders={mediaPlaceholders}
+          section={section}
+          variant={variant}
+        />
+      );
+    case "list":
+      return sectionRenderers.list(section, variant, language);
+    default:
+      return sectionRenderers.text(section, language);
+  }
+}
+
 function PageForgeSectionView({
   assetUrl,
+  mediaPlaceholders,
   photos,
   language,
   section,
@@ -103,6 +148,7 @@ function PageForgeSectionView({
   hrefForPage,
 }: {
   assetUrl?: ResolvePage;
+  mediaPlaceholders?: boolean;
   photos?: GalleryPhotos;
   language?: string;
   section: PageForgeSection;
@@ -111,16 +157,22 @@ function PageForgeSectionView({
 }) {
   const headingId = useId();
   const { variant, width, surface } = placement.presentation;
-  const body =
-    section.kind === "cta"
-      ? sectionRenderers.cta(section, variant, hrefForPage)
-      : section.kind === "hero"
-        ? sectionRenderers.hero(section, assetUrl, photos && { id: placement.id, photos })
-        : sectionRenderers.text(section, language);
+  const body = sectionBody(section, {
+    assetUrl,
+    hrefForPage,
+    language,
+    mediaPlaceholders,
+    photos: photos && { id: placement.id, photos },
+    variant,
+  });
   if (!section.heading && !body) return null;
   return (
     <SectionFrame
-      className={cn(section.kind === "hero" && variant === "centered" && "text-center")}
+      className={cn(
+        ((section.kind === "hero" && variant === "centered") ||
+          (section.kind === "list" && centeredListVariants.has(variant))) &&
+          "text-center",
+      )}
       heading={
         section.heading && (
           <h2
@@ -143,6 +195,7 @@ function PageForgeSectionView({
 
 export function PageForgePageComposition({
   assetUrl,
+  mediaPlaceholders,
   children,
   settings,
   embedded,
@@ -162,6 +215,8 @@ export function PageForgePageComposition({
     return href && label ? [{ href, id, label }] : [];
   });
   const home = settings.homePageId ? hrefForPage(settings.homePageId) : undefined;
+  const language = settings.language?.split("-")[0]?.toLowerCase();
+  const footerCopy = getPortfolioCopy(language === "es" || language === "tr" ? language : "en");
 
   const photos =
     document.layout === "gallery"
@@ -208,6 +263,7 @@ export function PageForgePageComposition({
                 hrefForPage={hrefForPage}
                 key={placement.id}
                 language={settings.language}
+                mediaPlaceholders={mediaPlaceholders}
                 photos={photos}
                 placement={placement}
                 section={section}
@@ -251,7 +307,7 @@ export function PageForgePageComposition({
           )}
           {navigation.length > 0 && (
             <nav aria-label="Site">
-              <ul className="flex flex-wrap gap-x-lg gap-y-sm">
+              <ul className="flex flex-wrap gap-x-(--spacing-lg) gap-y-(--spacing-sm)">
                 {navigation.map(({ id, href, label }) => (
                   <li key={id}>
                     <a
@@ -299,11 +355,14 @@ export function PageForgePageComposition({
         {renderRegion("footer")}
       </Content>
       {settings.footer && (
-        <footer className="border-t border-border print:hidden">
-          <p className={cn(shellWidth, "wrap-break-word py-lg text-sm text-muted-foreground")}>
-            {settings.footer}
-          </p>
-        </footer>
+        <Footer
+          brand={home ? <a href={home}>{settings.title}</a> : settings.title}
+          className="print:hidden"
+          contentClassName={shellWidth}
+          description={settings.footer}
+          groups={navigation.length ? [{ links: navigation, title: footerCopy.footerLinks }] : []}
+          navigationLabel={footerCopy.footerNavigation}
+        />
       )}
     </PageForgeTheme>
   );

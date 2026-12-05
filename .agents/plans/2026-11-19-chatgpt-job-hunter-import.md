@@ -67,7 +67,7 @@ Keep `jobs` at most 5 per report in V1. Recruiter-message summaries remain in th
 
 ## Progress update (PR #174, 2026-11-19)
 
-**Completed checklist items are marked [x] only when the full wording is supported by code or documentation.** This is a progress record, not a release sign-off.
+**Completed checklist items are marked `[x]` only when the full wording is supported by code or documentation.** This is a progress record, not a release sign-off.
 
 **Implemented but not yet fully validated:** versioned JSON validation and URL normalization; user-scoped idempotent upserts; same-origin, authenticated import endpoint; preview-and-confirm UI; parser, API, service, and PGlite tests. Browser confirmation of the signed-in paste flow is still open.
 
@@ -96,7 +96,7 @@ Keep `jobs` at most 5 per report in V1. Recruiter-message summaries remain in th
 - [x] Implement Zod normalization and strictly typed import preview with field-specific errors. Evidence: `chatgptImportIssues`.
 - [x] Write failing persistence tests for same-user retry, different-user isolation, provider ID/URL dedupe, partial success and source attribution. Evidence: `apps/my-dev-studio/services/jobs/import-chatgpt.test.ts`.
 - [x] Run red tests; implement the minimal transaction / upsert using existing jobs repository patterns and ownership checks. Evidence: per-job upsert with `ignoreDuplicates`; a failed later match leaves the earlier job and the retry does not duplicate it. History is written only after the batch succeeds.
-- [x] Add migration and RLS test **only if** existing storage cannot represent import provenance or pending review safely; test authenticated owner vs another user and anonymous caller. Evidence: provenance fits existing tables; `20261121033000_chatgpt_job_import_reports.sql` stores report history. `packages/lib/src/db/rls/chatgpt-job-import.test.ts` passed.
+- [x] Add migration and RLS test **only if** existing storage cannot represent import provenance or pending review safely; test authenticated owner vs another user and anonymous caller. Evidence: provenance fits existing tables; `20261121033000_chatgpt_job_import_reports.sql` stores report history.
 - [ ] Run unit and SQL tests; commit: `feat(jobs): persist validated ChatGPT research imports`. Unit and PGlite checks passed. Commit is still open with the later tasks.
 
 ## Task 3: Add protected import endpoint (TDD)

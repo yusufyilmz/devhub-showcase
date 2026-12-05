@@ -5,9 +5,17 @@ import { useTransition } from "react";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
+import { Badge } from "../../components/badge";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "../../components/empty";
 import { List, ListItem } from "../../display";
-import { Badge } from "../../feedback/badge";
-import { EmptyState } from "../../forms";
+import { InboxIcon } from "../../icons";
 import { ReviewButton } from "./ReviewButton";
 import { reviewSectionStyles as styles } from "./styles";
 import type { ReviewSectionProps } from "./types";
@@ -36,29 +44,40 @@ export function ReviewSection({ reviews, handleReview }: ReviewSectionProps) {
       </header>
       {reviews === null ? (
         <div role="alert">
-          <EmptyState
-            className={styles.empty}
-            description="Refresh the queue to try loading your testimonials again."
-            height="auto"
-            title="Couldn’t load reviews"
-          >
-            <Button
-              disabled={refreshing}
-              onClick={() => refresh(() => router.refresh())}
-              type="button"
-              variant="outline"
-            >
-              {refreshing ? "Refreshing…" : "Refresh queue"}
-            </Button>
-          </EmptyState>
+          <Empty className={styles.empty}>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <InboxIcon aria-hidden="true" />
+              </EmptyMedia>
+              <EmptyTitle>Couldn’t load reviews</EmptyTitle>
+              <EmptyDescription>
+                Refresh the queue to try loading your testimonials again.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button
+                disabled={refreshing}
+                onClick={() => refresh(() => router.refresh())}
+                type="button"
+                variant="outline"
+              >
+                {refreshing ? "Refreshing…" : "Refresh queue"}
+              </Button>
+            </EmptyContent>
+          </Empty>
         </div>
       ) : reviews.length === 0 ? (
-        <EmptyState
-          className={styles.empty}
-          description="New testimonials will appear here when they’re ready for review."
-          height="auto"
-          title="You’re all caught up"
-        />
+        <Empty className={styles.empty}>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <InboxIcon aria-hidden="true" />
+            </EmptyMedia>
+            <EmptyTitle>You’re all caught up</EmptyTitle>
+            <EmptyDescription>
+              New testimonials will appear here when they’re ready for review.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
         <List className="grid list-none gap-4 p-0 lg:grid-cols-2">
           {reviews.map(({ id, createdAt, updatedAt, referral }) => {

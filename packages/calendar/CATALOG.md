@@ -23,6 +23,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `build`        | `tsdown`         |
 | `format:check` | `biome format .` |
 | `lint`         | `biome lint .`   |
+| `test`         | `vitest run`     |
 | `typecheck`    | `tsc --noEmit`   |
 | `types:check`  | `pnpm typecheck` |
 

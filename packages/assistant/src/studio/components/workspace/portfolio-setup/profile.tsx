@@ -4,7 +4,7 @@ import { Bot } from "lucide-react";
 
 import type { PortfolioProfile } from "@shared/config";
 import { Button } from "@shared/ui/button";
-import { Field } from "@shared/ui/forms";
+import { EditorField } from "@shared/ui/forms";
 
 export function SetupProfile({
   profile,
@@ -18,19 +18,19 @@ export function SetupProfile({
   const [showAssistant, setShowAssistant] = useState(false);
   return (
     <div className="grid gap-4">
-      <Field
+      <EditorField
         label="Full name"
         onChange={(name) => onChange({ ...profile, name })}
         required
         value={profile.name === "Your name" ? "" : profile.name}
       />
-      <Field
+      <EditorField
         label="Professional title"
         onChange={(title) => onChange({ ...profile, title })}
         required
         value={profile.title === "Add your professional title" ? "" : profile.title}
       />
-      <Field
+      <EditorField
         label="Short introduction (optional)"
         multiline
         onChange={(summary) => onChange({ ...profile, summary })}

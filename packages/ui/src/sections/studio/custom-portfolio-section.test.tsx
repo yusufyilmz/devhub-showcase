@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";

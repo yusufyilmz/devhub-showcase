@@ -13,9 +13,9 @@ import { applyGoogleProfile, type GoogleImportField } from "@shared/lib/profiles
 
 import { Button } from "../buttons";
 import { Card } from "../cards";
+import { Checkbox } from "../components/checkbox";
+import { Label as LibraryLabel } from "../components/label";
 import { Eyebrow } from "../display/typography/Eyebrow";
-import { Input as LibraryInput } from "../forms/input/Input";
-import { Label as LibraryLabel } from "../forms/label/Label";
 import { GoogleImportReview } from "./google-import-review";
 import { googleImportEditorStyles } from "./styles";
 import type { GoogleImportEditorOptions, GoogleImportWorkspaceOptions } from "./types";
@@ -83,34 +83,30 @@ function GoogleImportWorkspace({ profile, onChange }: GoogleImportWorkspaceOptio
           <legend>Details to request from Google</legend>
           <div className="google-import-categories [display:grid] [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_15rem),_1fr))] [gap:0.5rem]">
             {googleProfileCategories.map((category) => (
-              <LibraryLabel className={googleImportEditorStyles.option} key={category} unstyled>
-                <LibraryInput
+              <LibraryLabel className={googleImportEditorStyles.option} key={category}>
+                <Checkbox
                   checked={categories.includes(category)}
-                  onChange={(event) => {
+                  onCheckedChange={(checked) => {
                     state.setReview(null);
                     setSelected([]);
                     setCategories(
-                      event.target.checked
+                      checked === true
                         ? [...categories, category]
                         : categories.filter((item) => item !== category),
                     );
                   }}
-                  type="checkbox"
-                  unstyled
                 />{" "}
                 {googleProfilePermissions[category].label}
               </LibraryLabel>
             ))}
           </div>
-          <LibraryLabel className={googleImportEditorStyles.consent} unstyled>
-            <LibraryInput
+          <LibraryLabel className={googleImportEditorStyles.consent}>
+            <Checkbox
               checked={consent}
-              onChange={(event) => {
-                setConsent(event.target.checked);
-                if (event.target.checked && !state.oauth) state.prepare();
+              onCheckedChange={(checked) => {
+                setConsent(checked === true);
+                if (checked === true && !state.oauth) state.prepare();
               }}
-              type="checkbox"
-              unstyled
             />{" "}
             Let MyDevStudio read my selected Google profile details for review.
           </LibraryLabel>

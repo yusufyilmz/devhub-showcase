@@ -11,7 +11,7 @@ const meta = {
     saveLocale: fn(),
   },
   component: LanguageSwitch,
-  title: "Navigation/LanguageSwitch",
+  title: "UI/Navigation/Language Switch",
 } satisfies Meta<typeof LanguageSwitch>;
 
 export default meta;

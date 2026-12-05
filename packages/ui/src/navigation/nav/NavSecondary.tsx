@@ -6,7 +6,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "../sidebar/Sidebar";
+} from "../../components/sidebar";
 import type { NavSecondaryOptions } from "./types";
 
 export function NavSecondary({ items, ...props }: NavSecondaryOptions) {

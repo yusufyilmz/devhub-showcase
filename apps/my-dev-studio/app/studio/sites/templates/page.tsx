@@ -1,10 +1,12 @@
 import { pageForgePageContentSchema } from "@shared/lib/schemas/pageforge";
 import {
   pageForgeStarter,
+  pageForgeStarterCategories,
   pageForgeStarters,
   pageForgeTemplateKey,
 } from "@shared/lib/services/pageforge-templates";
 import { Button } from "@shared/ui/button";
+import { Checkbox } from "@shared/ui/checkbox";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
@@ -15,6 +17,13 @@ import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitesPath } from "@/services/pageforge/builder-paths";
 
 import { applyStarter } from "../actions";
+
+const starterGroups = [...pageForgeStarterCategories, "Basics" as const]
+  .map((category) => ({
+    category,
+    entries: pageForgeStarters.filter((entry) => (entry.category ?? "Basics") === category),
+  }))
+  .filter(({ entries }) => entries.length > 0);
 
 export default async function PageForgeTemplates({
   searchParams,
@@ -38,16 +47,25 @@ export default async function PageForgeTemplates({
         </StudioButton>
         <h1 className="text-3xl font-semibold">{label}</h1>
       </div>
-      <nav aria-label="Site starters" className="flex flex-wrap gap-xs">
-        {pageForgeStarters.map((entry) => (
-          <StudioButton
-            aria-current={entry.id === starter.id ? "page" : undefined}
-            href={`${sitesPath}/templates?starter=${entry.id}`}
-            key={entry.id}
-            variant="outline"
-          >
-            {entry.label}
-          </StudioButton>
+      <nav aria-label="Site starters" className="grid gap-md">
+        {starterGroups.map(({ category, entries }) => (
+          <div className="grid gap-xs" key={category}>
+            <h2 className="font-mono text-muted-foreground text-xs uppercase tracking-wider">
+              {category}
+            </h2>
+            <div className="flex flex-wrap gap-xs">
+              {entries.map((entry) => (
+                <StudioButton
+                  aria-current={entry.id === starter.id ? "page" : undefined}
+                  href={`${sitesPath}/templates?starter=${entry.id}`}
+                  key={entry.id}
+                  variant={entry.id === starter.id ? "default" : "outline"}
+                >
+                  {entry.label}
+                </StudioButton>
+              ))}
+            </div>
+          </div>
         ))}
       </nav>
       <form
@@ -77,7 +95,7 @@ export default async function PageForgeTemplates({
           <legend>Pages to include</legend>
           {pages.map((page) => (
             <Label className="flex items-center gap-xs" key={page.key}>
-              <Input defaultChecked name="page" type="checkbox" unstyled value={page.key} />
+              <Checkbox defaultChecked name="page" value={page.key} />
               {page.document.title}
             </Label>
           ))}
@@ -112,6 +130,7 @@ export default async function PageForgeTemplates({
               const found = pages.find(({ id: pageId }) => pageId === target);
               return found ? `#starter-${found.key}` : undefined;
             }}
+            mediaPlaceholders
             navigationLabels={navigationLabels}
             pageId={page.id}
             settings={{

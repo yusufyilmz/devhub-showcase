@@ -2,7 +2,7 @@
 
 import type { PortfolioProfile } from "@shared/config";
 import { Button } from "@shared/ui/button";
-import { Field, LinesField } from "@shared/ui/forms";
+import { EditorField, LinesField } from "@shared/ui/forms";
 
 import { profileFieldsStyles } from "./styles";
 import type { ProfileFieldsOptions, ProfileFieldsOptions2 } from "./types";
@@ -48,20 +48,20 @@ export function ProfileFields({ profile, onChange, onImprove }: ProfileFieldsOpt
       >
         <h3>Basic details</h3>
         <div className="editor-fields grid grid-cols-2 gap-6 max-[767px]:grid-cols-1 max-[767px]:gap-[18px]">
-          <Field
+          <EditorField
             label="Full name"
             onChange={(v) => update("name", v)}
             required
             value={profile.name}
           />
-          <Field
+          <EditorField
             label="Location"
             onChange={(v) => update("location", v)}
             required
             value={profile.location}
           />
           <div className="full-width col-span-full">
-            <Field
+            <EditorField
               label="Professional title"
               onChange={(v) => update("title", v)}
               required
@@ -76,7 +76,7 @@ export function ProfileFields({ profile, onChange, onImprove }: ProfileFieldsOpt
       >
         <h3>Introduction</h3>
         <div className="editor-fields grid grid-cols-2 gap-6 max-[767px]:grid-cols-1 max-[767px]:gap-[18px]">
-          <Field
+          <EditorField
             label="Short introduction"
             multiline
             onChange={(v) => update("summary", v)}
@@ -102,20 +102,20 @@ export function ProfileFields({ profile, onChange, onImprove }: ProfileFieldsOpt
       >
         <h3>Contact & links</h3>
         <div className="editor-fields grid grid-cols-2 gap-6 max-[767px]:grid-cols-1 max-[767px]:gap-[18px]">
-          <Field
+          <EditorField
             label="Public email"
             onChange={(v) => update("email", v)}
             required
             type="email"
             value={profile.email}
           />
-          <Field
+          <EditorField
             label="Phone"
             onChange={(v) => update("phone", v)}
             type="tel"
             value={profile.phone}
           />
-          <Field
+          <EditorField
             hint="Stored privately if set. Birthdate is excluded from public website and CV snapshots."
             label="Birthdate (optional)"
             onChange={(value) => {
@@ -124,25 +124,25 @@ export function ProfileFields({ profile, onChange, onImprove }: ProfileFieldsOpt
             type="date"
             value={profile.birthDate ?? ""}
           />
-          <Field
+          <EditorField
             label="Portfolio URL"
             onChange={(v) => update("website", v)}
             type="url"
             value={profile.website}
           />
-          <Field
+          <EditorField
             label="GitHub URL"
             onChange={(v) => update("github", v)}
             type="url"
             value={profile.github}
           />
-          <Field
+          <EditorField
             label="LinkedIn URL"
             onChange={(v) => update("linkedin", v)}
             type="url"
             value={profile.linkedin}
           />
-          <Field
+          <EditorField
             hint="Private source CV link. Public CV downloads use the last explicitly published CV snapshot."
             label="CV link"
             onChange={(v) => update("cvUrl", v)}

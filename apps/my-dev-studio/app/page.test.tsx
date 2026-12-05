@@ -3,97 +3,106 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { themeOptions } from "@shared/config/theme";
-
-const mocks = vi.hoisted(() => ({ action: vi.fn(), example: vi.fn(), session: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  action: vi.fn(),
+  enabled: vi.fn(),
+  example: vi.fn(),
+  session: vi.fn(),
+}));
 vi.mock("@/services/home/get-home-links", () => ({
   getHomeAction: mocks.action,
   getHomeExample: mocks.example,
   getHomeSession: mocks.session,
 }));
-
+vi.mock("@/services/pageforge/builder-access", () => ({ isPageForgeEnabled: mocks.enabled }));
 vi.mock("@/services/jobs/get-config", () => ({ jobAlertConfig: () => null }));
 
 import Page from "./page";
 
+const guest = { href: "/login", label: "Create your portfolio", signedIn: false };
+const hrefs = (name: RegExp) =>
+  screen.getAllByRole("link", { name }).map((link) => link.getAttribute("href"));
+const createPageLabel = /^Create (a page|your website)/;
+
+function openExamplePreview(name: RegExp) {
+  const examples = within(screen.getByRole("region", { name: /Different ideas/ }));
+  fireEvent.click(examples.getByRole("button", { name }));
+  return within(screen.getByRole("dialog"));
+}
+
 describe("HomePage", () => {
   beforeEach(() => {
+    mocks.enabled.mockReturnValue(true);
     mocks.action.mockResolvedValue(guest);
-    mocks.example.mockResolvedValue("/yusufyilmz");
+    mocks.example.mockResolvedValue(null);
     mocks.session.mockResolvedValue({ action: guest, client: null });
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        observe() {}
-        disconnect() {}
-      },
-    );
+    class LayoutObserver {
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", LayoutObserver);
+    vi.stubGlobal("ResizeObserver", LayoutObserver);
   });
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
   });
-  const guest = {
-    href: "/login",
-    label: "Create your portfolio",
-    signedIn: false,
-  };
-  it("introduces the platform and gives visitors working creation and public example links", async () => {
-    render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Your work.");
-    for (const link of screen.getAllByRole("link", {
-      name: /Create your portfolio/,
-    }))
-      expect(link.getAttribute("href")).toBe("/login");
-    expect(screen.getByRole("link", { name: /See a real portfolio/ }).getAttribute("href")).toBe(
-      "/yusufyilmz",
-    );
-    expect(screen.getByText("Illustrative preview")).toBeTruthy();
+
+  it("shows the V12 sections in order and links to the website creation route", async () => {
+    const { container } = render(await Page());
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make a space");
+    const ids = [...container.querySelectorAll("main section[id]")].map(({ id }) => id);
+    const order = ["examples", "features", "themes", "section-library", "questions"];
+    expect(ids.filter((id) => order.includes(id))).toEqual(order);
+    expect(new Set(hrefs(createPageLabel))).toEqual(new Set(["/studio/sites/new"]));
     expect(screen.getByRole("main").id).toBe("home-content");
-    expect(
-      screen.getByRole("link", { name: "Sign in to use Studio assistant" }).getAttribute("href"),
-    ).toBe("/login");
-    const palettes = screen.getByRole("list", { name: "Palette colors" });
-    expect(
-      within(palettes)
-        .getAllByRole("listitem")
-        .map((item) => item.querySelector("b")?.textContent),
-    ).toEqual(themeOptions.brand);
-  });
-  it("routes an authenticated owner to their own editor and uses the published example without a local profile", async () => {
-    mocks.action.mockResolvedValue({
-      href: "/alice/edit",
-      label: "Open your studio",
-      signedIn: true,
-    });
-    mocks.example.mockResolvedValue(null);
-    render(await Page());
-    expect(screen.getByRole("link", { name: /My studio/ }).getAttribute("href")).toBe(
-      "/alice/edit",
-    );
-    expect(screen.getByRole("link", { name: "Open Studio assistant" }).getAttribute("href")).toBe(
-      "/studio/chat",
-    );
-    for (const link of screen.getAllByRole("link", { name: /Open your studio/ }))
-      expect(link.getAttribute("href")).toBe("/alice/edit");
-    expect(screen.getByRole("link", { name: /See a real portfolio/ }).getAttribute("href")).toBe(
-      "https://mydevstudio.vercel.app/yusufyilmz",
-    );
   });
 
-  it("reveals answers and explains publishing and PDF contact visibility", async () => {
-    mocks.example.mockResolvedValue(null);
+  it("links each miniature site to its sample or matching starter", async () => {
     render(await Page());
-    const toggle = screen.getByRole("button", {
-      name: "Show details for Is my portfolio public as soon as I sign up?",
-    });
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    const answer = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
-    expect(answer?.getAttribute("aria-hidden")).toBe("false");
-    expect(answer?.textContent).toContain("Your portfolio starts private");
-    expect(screen.getByText(/Your portfolio starts private/)).toBeTruthy();
-    expect(screen.getByText(/PDF contact settings affect the PDF only/)).toBeTruthy();
+    for (const [label, href] of [
+      [/^Preview: Restaurant/, "/studio/sites/templates?starter=restaurant-menu"],
+      [/^Preview: Portfolio/, "/portfolios/examples/maya-chen"],
+      [/^Preview: Blog/, "/studio/sites/templates"],
+      [/^Preview: Shop/, "/studio/sites/templates?starter=showroom"],
+      [/^Preview: Services/, "/studio/sites/templates?starter=service-event"],
+    ] as const) {
+      const dialog = openExamplePreview(label);
+      expect(dialog.getByRole("link").getAttribute("href")).toBe(href);
+      fireEvent.click(dialog.getByRole("button", { name: "Close" }));
+    }
+  });
+
+  it("keeps Open Studio for a signed-in owner", async () => {
+    const owner = { href: "/alice/edit", label: "Open your studio", signedIn: true };
+    mocks.action.mockResolvedValue(owner);
+    mocks.session.mockResolvedValue({ action: owner, client: null });
+    render(await Page());
+    expect(hrefs(/Open your studio/)).toContain("/alice/edit");
+    expect(hrefs(createPageLabel)).toContain("/studio/sites/new");
+  });
+
+  it("shows only portfolio entry points when PageForge is unavailable", async () => {
+    mocks.enabled.mockReturnValue(false);
+    render(await Page());
+    expect(new Set(hrefs(/^Create your website/))).toEqual(new Set(["/login"]));
+    expect(
+      screen
+        .getAllByRole("link")
+        .some((link) => link.getAttribute("href")?.startsWith("/studio/sites")),
+    ).toBe(false);
+    const restaurant = openExamplePreview(/^Preview: Restaurant/);
+    expect(restaurant.queryByRole("link")).toBeNull();
+    fireEvent.click(restaurant.getByRole("button", { name: "Close" }));
+    const portfolio = openExamplePreview(/^Preview: Portfolio/);
+    expect(portfolio.getByRole("link").getAttribute("href")).toBe("/portfolios/examples/maya-chen");
+  });
+
+  it("carries the chosen demo theme into the section explorer", async () => {
+    const { container } = render(await Page());
+    fireEvent.click(screen.getByRole("radio", { name: "Paper" }));
+    const frames = [...container.querySelectorAll("#section-library [data-portfolio-theme]")];
+    expect(frames.length).toBeGreaterThan(0);
+    for (const frame of frames) expect(frame.getAttribute("data-portfolio-theme")).toBe("paper");
   });
 });

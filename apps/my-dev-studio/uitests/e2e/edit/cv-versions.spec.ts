@@ -80,5 +80,4 @@ test("private CV versions save and tailor evidence without publishing", async ({
   await expect(
     page.getByRole("combobox", { name: /Selected CV version/ }).locator("option"),
   ).toHaveCount(3);
-  await page.screenshot({ fullPage: true, path: info.outputPath("cv-versions.png") });
 });

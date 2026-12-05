@@ -35,7 +35,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "Assistant/Sections/Home Section/Library Picker",
+  title: "UI/Sections/Live Section Preview/Library Picker",
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

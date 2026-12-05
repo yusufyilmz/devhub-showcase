@@ -18,7 +18,7 @@ function Example() {
 
 const meta = {
   component: Example,
-  title: "Assistant/Sections/Studio/Sections Settings",
+  title: "UI/Sections/Studio/Sections Settings",
 } satisfies Meta<typeof Example>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {};

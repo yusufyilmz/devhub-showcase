@@ -1,30 +1,31 @@
-# Homepage, composer and section browser
+# Homepage (V12): PageForge entry, examples, theme preview and section explorer
 
-**Scope/status:** Implemented.
+**Scope/status:** Implemented locally (PFG-025, PFG-043, PFG-044). Preview verification pending.
 
-**Prerequisites:** Use the matching PR preview; sign out first.
+**Prerequisites:** Use the matching PR preview with `PAGEFORGE_BUILDER=true`; sign out first. For steps marked "PageForge off", use a preview without the flag.
 
-Use the [shared setup and result rules](index.md#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+Use the [shared setup and result rules](index.md#before-you-start). For app links replace `mydevstudio.vercel.app` with the matching preview; keep local URLs as written.
 
-**Local browser verification:** The updated feature grid passed in desktop and mobile Chrome with local fixtures. The preview steps below are pending. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+**Local browser verification (4 December 2026, local dev server, PageForge off):** desktop 1440×900 in light, dark and a pink palette, and Turkish at 375×812, showed every section, no horizontal overflow and no page errors. Preview steps below are pending. Automated checks are separate evidence.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Reload the homepage and inspect the hero, examples, section library and images at desktop and phone widths. | Readable heading/description hierarchy, visible artwork and no horizontal overflow. | Not run |
-| 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Enter a fictional request in the homepage composer and activate its send icon. | Opens the Studio chat flow; signed-out users follow the login flow rather than accessing private data. | Not run |
-| 3 | [Open](https://mydevstudio.vercel.app/#section-library) | `/#section-library` | Inspect the initial section-library rows, then activate its reveal control. | The initial list stays collapsed until explicit activation; more items appear only when requested. | Not run |
-| 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Use the example/layout filters and previous/next controls. | Filtering and navigation work without automatic carousel advancement. | Not run |
-| 5 | [Homepage preview](https://mydevstudio.vercel.app/#preview) | `/#preview` | Inspect Portfolio/CV tabs and Preview your CV in light and dark mode. Change the global accent to emerald and try every preview accent. Hover/focus each control, then select CV and return with Home. | Both labels remain readable. Inactive tabs are neutral, selected tabs use the soft surface, and the filled preview button uses contrasting text. Clicking and keyboard navigation still switch views. | Not run |
-| 6 | [Theme options story](http://127.0.0.1:6006/?path=/story/home-homeoptionssection--default) | `/?path=/story/home-homeoptionssection--default` | Open **More appearance options** at 390px. | The palette list shows the registered brands, and the details show accent, spacing, radius, and color mode values. | Chromium verified all 17 brands and the expanded options. |
-| 7 | [Section catalog story](http://127.0.0.1:6006/?path=/story/home-sectioncatalog--default) | `/?path=/story/home-sectioncatalog--default` | Search for **Dashboard** in **Find a section**. | The matching card shows the registry description. | Chromium verified the single result and its description. |
-| 8 | [Local homepage](http://localhost:3100/) | `/` | Click **Help organize my portfolio** in the chat section. | The prompt fills **Your message** and enables **Send message**. | Chromium verified both at 390px with local fixtures. |
-| 9 | [How it works](https://mydevstudio.vercel.app/#how-it-works) | `/#how-it-works` | Activate **How it works** in the footer on desktop and mobile. Open each card with its details button. | The link lands on **Open your studio** in the homepage feature grid. Each card reveals details with consistent text styling. The cards stack on mobile. | Not run |
-| 10 | [Homepage features](https://mydevstudio.vercel.app/#features) | `/#features` | At phone and desktop widths, open **Find and track jobs** and **Make the studio work for you**, then read the setup and job-tracking questions in the FAQ. | The cards explain guided setup, private applications, configured LinkedIn forwarding and synced Studio preferences. All cards remain readable and can be opened by keyboard. | Not run |
+| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect the page top to bottom at 1440, 768 and 375 px. | Order: hero, five website examples, composer, six feature cards, theme preview, section explorer, FAQ, closing CTA, footer. Aurora hero, framed previews and no horizontal overflow. | Local desktop and 375 px Turkish: as expected |
+| 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed out, activate **Create a page** in the hero. | Sign-in opens with `next=/studio/sites/new`; after sign-in the title form opens. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed in as `test-owner`, inspect the hero actions. | **Create a page** and **Open your studio** are both visible; Open your studio reaches the owner's workspace. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Open each of the five website examples. | Portfolio opens `/portfolios/examples/maya-chen`; restaurant, shop and services open their starter in Studio templates; blog opens the template list. Each preview shows navigation, content and artwork. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Switch light/dark and one palette in the Appearance dialog. | The five miniature sites switch between their light and dark theme variants; captions and platform chrome follow the palette. | Local light, dark and pink: as expected |
+| 6 | [Open](https://mydevstudio.vercel.app/#features) | `/#features` | Open each feature card by keyboard and pointer. | Each card has one visual cue, reveals details and shows its link where applicable. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/#themes) | `/#themes` | Switch Portfolio/CV, choose Paper and an accent, then scroll to the section explorer. | The whole preview changes theme and accent; the section explorer preview uses the same theme and accent. Nothing is saved. | Not run |
+| 8 | [Open](https://mydevstudio.vercel.app/#section-library) | `/#section-library` | Choose Timeline and Gallery Grid, then switch layouts. | The preview keeps its content and changes layout; only supported layouts are offered. | Not run |
+| 9 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Repeat steps 1 and 4 in Turkish at 375 px; use the English link. | Turkish labels wrap without overflow; the English switch opens `/`. | Local 375 px: labels wrap, no overflow |
+| 10 | PageForge-off preview | `/` | Inspect the hero, header and examples. | No Create a page or PageForge links; Create your portfolio leads to sign-in; only the portfolio example is linked. | Not run |
+| 11 | [Local homepage](http://localhost:3001/) | `/` and `/tr` | Inspect the hero at desktop and phone widths. Repeat with reduced motion enabled. | The center of the three rings is empty. The outer dots move with the ring and stay still with reduced motion. Tab navigation skips the decorative rings. | Chromium verified 1440, 768 and 375 px in English, including reduced motion. Turkish: Not run. |
+| 12 | [Local examples](http://localhost:3001/#examples) | `/#examples` | Inspect the example cards and open a preview. | The browser frames are at least 452 px tall on desktop and 384 px on phones. Captions and carousel controls remain visible, and the card opens a preview. | Chromium verified the frame heights and the Blog dialog at 1440, 768 and 375 px. |
 
 ## Related evidence and detail
 
-- [UI component registry](../../../packages/ui/src/registry/components.json) and [generated UI catalog](../../../packages/ui/CATALOG.md). Run `pnpm generate:catalogs` after editing registry metadata.
-- [e2e/home/home.spec.ts](../../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts)
-- [e2e/examples/examples.spec.ts](../../../apps/my-dev-studio/uitests/e2e/examples/examples.spec.ts)
+- [Product direction skill](../../../.agents/skills/mydevstudio-product-direction/SKILL.md) and the [UI catalog](../../../packages/ui/CATALOG.md).
+- [uitests/e2e/home/home.spec.ts](../../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts) and [uitests/e2e/home/examples.spec.ts](../../../apps/my-dev-studio/uitests/e2e/home/examples.spec.ts) (updated for V12; not run in this change).
 
 Return to the [manual testing index](index.md).

@@ -254,7 +254,7 @@ export function CalendarWorkspace({
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Label className="flex items-center gap-2 text-sm font-medium" unstyled>
+        <Label className="flex items-center gap-2 text-sm font-medium">
           Show
           <NativeSelect
             aria-label="Calendar source"

@@ -5,7 +5,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { type PortfolioType, portfolioTypes } from "@shared/config";
 import { Card } from "@shared/ui/cards";
-import { GalleryLightbox } from "@shared/ui/dialog";
+import { GalleryLightbox } from "@shared/ui/overlays";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { examplePath, type PortfolioExample } from "@/services/examples/data";

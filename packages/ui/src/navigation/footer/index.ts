@@ -1,2 +1,2 @@
-export { Footer } from "./Footer";
-export type { FooterLinkGroup, FooterOptions } from "./types";
+export { Footer, FooterPlatform } from "./Footer";
+export type { FooterLink, FooterLinkGroup, FooterOptions } from "./types";

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { discoveryClient } from "../../db/supabase";
 import {
+  pageForgeAuthoringSlugSchema,
   pageForgeIdSchema,
   pageForgeSettingsSchema,
   pageForgeSlugSchema,
@@ -58,6 +59,7 @@ export const pageForgeCollectionProjectionSchema = collection.extend({
   total: z.number().int().nonnegative(),
 });
 const publicCollection = pageForgeCollectionProjectionSchema.extend({
+  handle: pageForgeSlugSchema.optional(),
   settings: pageForgeSettingsSchema,
 });
 
@@ -105,7 +107,7 @@ export class PageForgeCollectionRepository {
     input: CollectionInput | EntryInput,
   ) {
     const { error } = await this.client.rpc("pageforge_write_collection", {
-      collection_slug: pageForgeSlugSchema.parse(slug),
+      collection_slug: pageForgeAuthoringSlugSchema.parse(slug),
       entry_slug: entry,
       expected_revision: revision,
       input,

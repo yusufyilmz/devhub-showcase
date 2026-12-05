@@ -9,4 +9,4 @@
 7. Parse social URLs by exact host and path. Build YouTube player URLs from validated video ids. Never embed an arbitrary user-provided iframe. Load the player only after the visitor asks for it. Keep Instagram and Pinterest cards linked to the original public work. Do not scrape, store access tokens, or import an account automatically.
 8. Test serialization, rejected input, earlier defaults, selected and hidden content, and the browser interaction. Check desktop and mobile layout. Preserve third-party notices when adapting code.
 
-Read `docs/features/section-templates.md` for the private template library and versioned import and export. Read `docs/reference/pageforge-section-migration.md` for source mappings. Preserve earlier sections that omit `sectionType`. Do not store saved templates inside the published profile document.
+Read `docs/dev-studio/section-templates.md` for the private template library and versioned import and export. Read `docs/reference/pageforge-section-migration.md` for source mappings. Preserve earlier sections that omit `sectionType`. Do not store saved templates inside the published profile document.

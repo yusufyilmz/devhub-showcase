@@ -458,3 +458,65 @@ export const SurfaceDetails: Story = {
     </div>
   ),
 };
+
+const heroEffectCopy = {
+  grain: "Film grain over a soft tint.",
+  grid: "Fine grid drifting diagonally, faded at the edges.",
+  mesh: "Slow drifting colour blobs in theme tones.",
+  orbs: "Two blurred glowing orbs floating across the surface.",
+  spotlight: "A soft light beam sweeping across the top.",
+  waves: "Layered waves along the bottom edge.",
+} as const;
+
+function HeroEffectStory({ effect }: { effect: keyof typeof heroEffectCopy }) {
+  return (
+    <Background
+      className="grid min-h-64 place-items-center border border-border/75 p-lg"
+      effect={effect}
+    >
+      <div className="text-center">
+        <h2 className="font-semibold text-3xl capitalize">{effect}</h2>
+        <p className="mt-2 text-muted-foreground">{heroEffectCopy[effect]}</p>
+      </div>
+    </Background>
+  );
+}
+
+export const HeroMesh: Story = { render: () => <HeroEffectStory effect="mesh" /> };
+export const HeroOrbs: Story = { render: () => <HeroEffectStory effect="orbs" /> };
+export const HeroGrid: Story = { render: () => <HeroEffectStory effect="grid" /> };
+export const HeroSpotlight: Story = { render: () => <HeroEffectStory effect="spotlight" /> };
+export const HeroWaves: Story = { render: () => <HeroEffectStory effect="waves" /> };
+export const HeroGrain: Story = { render: () => <HeroEffectStory effect="grain" /> };
+
+const imageBackgroundCopy = {
+  blobs: "One organic shape that breathes in and out.",
+  circuit: "Orthogonal traces with nodes, light travelling diagonally.",
+  constellation: "A fixed star field whose stars twinkle.",
+  rings: "Concentric rings breathing outward from the centre.",
+  topo: "Contour lines drifting sideways.",
+  triangles: "Nested triangle outlines turning slowly.",
+} as const;
+
+function ImageBackgroundStory({ image }: { image: keyof typeof imageBackgroundCopy }) {
+  return (
+    <Background
+      className="grid min-h-64 place-items-center border border-border/75 p-lg"
+      image={image}
+    >
+      <div className="text-center">
+        <h2 className="font-semibold text-3xl capitalize">{image}</h2>
+        <p className="mt-2 text-muted-foreground">{imageBackgroundCopy[image]}</p>
+      </div>
+    </Background>
+  );
+}
+
+export const ImageTopo: Story = { render: () => <ImageBackgroundStory image="topo" /> };
+export const ImageConstellation: Story = {
+  render: () => <ImageBackgroundStory image="constellation" />,
+};
+export const ImageTriangles: Story = { render: () => <ImageBackgroundStory image="triangles" /> };
+export const ImageCircuit: Story = { render: () => <ImageBackgroundStory image="circuit" /> };
+export const ImageRings: Story = { render: () => <ImageBackgroundStory image="rings" /> };
+export const ImageBlobs: Story = { render: () => <ImageBackgroundStory image="blobs" /> };

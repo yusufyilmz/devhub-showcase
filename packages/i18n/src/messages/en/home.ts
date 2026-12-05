@@ -8,19 +8,19 @@ export const homeEn = {
     projects: "Your projects",
   },
   homeCTASection: {
-    description: "Start with your story. Make the rest yours.",
-    eyebrow: "YOUR WORK IS ALREADY THERE.",
-    note: "Your portfolio. Your pace.",
-    title1: "Give it a place",
-    title2: "to live",
+    description: "Choose a starting point or create something entirely your own.",
+    eyebrow: "MAKE IT YOURS",
+    note: "Start with a title. Publish when you’re ready.",
+    title1: "Your next website",
+    title2: "starts here",
   },
   homeFAQSection: {
     eyebrow: "A FEW THINGS TO KNOW",
     items: [
       {
         answer:
-          "Choose a layout, then import your CV or enter your details section by section. Preview your website and CV in the setup flow and save a private draft when you are ready.",
-        question: "How do I set up my first portfolio?",
+          "Choose Create your website and give your first page a title. A private draft opens in the editor. Start blank or from a template, add sections, preview it, and publish when you are ready. Building a portfolio? You can also start from your CV.",
+        question: "How do I create my first website?",
       },
       {
         answer:
@@ -64,12 +64,12 @@ export const homeEn = {
       },
       {
         answer:
-          "No. Your portfolio starts private. Publish it when you’re ready, and turn public sharing off again whenever you need to.",
-        question: "Is my portfolio public as soon as I sign up?",
+          "No. New pages and portfolios start private. Publish when you’re ready, and turn public sharing off again whenever you need to.",
+        question: "Is my site public as soon as I sign up?",
       },
       {
         answer:
-          "No code is needed. Add your details, projects, experience and skills in the editor. Choose your colors and theme, then save your changes.",
+          "No code is needed. Add your content section by section, choose a theme and colors, then save your changes.",
         question: "Do I need to write any code?",
       },
       {
@@ -79,8 +79,8 @@ export const homeEn = {
       },
       {
         answer:
-          "Yes. Sign in to your studio to update your work, change the design or keep adding to your story. You can also change your username, which changes your public link.",
-        question: "Can I update it after publishing?",
+          "Yes. Sign in to your studio to update your content, change the design or keep adding to it. You can also change your username, which changes your public link.",
+        question: "Can I update my site after publishing?",
       },
     ],
     title1: "Make yourself",
@@ -166,18 +166,21 @@ export const homeEn = {
   },
   homeFooter: {
     commonQuestions: "Common questions",
+    createWebsite: "Create your website",
     credit: "© {year} MyDevStudio",
-    description: "Build a portfolio and CV that grow with your work.",
+    description: "Build something that feels like you, and manage it all in one place.",
     explore: "Explore",
     exploreHowItWorks: "How it works",
     explorePortfolioExamples: "Portfolio examples",
     exploreStudioFeatures: "Studio features",
     openStudio: "Open studio",
     plans: "Plans",
+    platformTagline: "Build your own website with MyDevStudio.",
     resources: "Resources",
     signIn: "Sign in",
     sourceOnGitHub: "Source on GitHub",
     studio: "Studio",
+    websiteExamples: "Website examples",
   },
   homeHeader: {
     myStudio: "My studio",
@@ -192,17 +195,264 @@ export const homeEn = {
     switchToLight: "Switch to light theme",
   },
   homeHeroSection: {
+    createPage: "Create a page",
     createPortfolio: "Create your portfolio",
+    createWebsite: "Create your website",
     description:
-      "Build a portfolio and a downloadable CV from the same saved details. Start with your existing CV or build your draft one section at a time.",
-    eyebrow: "A LITTLE SPACE. A LOT OF YOU.",
-    noCode: "No code needed",
+      "A portfolio, a restaurant, a blog, a shop. Create a website with character, shape it your way, and publish when you’re ready.",
+    exploreExamples: "Explore examples",
+    eyebrow: "YOUR IDEAS, YOUR CORNER OF THE WEB",
+    noCode: "Start with a title",
     openStudio: "Open your studio",
+    orbit: {
+      label: "Website previews",
+      pages: {
+        blog: {
+          detail: "The ideas behind the work.",
+          label: "Blog",
+          nav: "Stories · Archive",
+          title: "Notes from the studio",
+        },
+        fitness: {
+          detail: "Weekly activity",
+          label: "Fitness",
+          nav: "Today · Workouts",
+          title: "The training log",
+        },
+        portfolio: {
+          detail: "Design and digital projects",
+          label: "Portfolio",
+          nav: "Work · About",
+          title: "Selected work",
+        },
+        showroom: {
+          detail: "Ceramics and lighting",
+          label: "Showroom",
+          nav: "Collection · About",
+          title: "Objects for everyday living",
+        },
+      },
+    },
     privateUntilPublish: "Private until you publish",
     seePortfolio: "See a real portfolio",
-    titleLine1: "Your work.",
-    titleLine2: "Your story.",
-    titleLine3: "One place.",
+    titleLine1: "Make a space",
+    titleLine2: "that feels",
+    titleLine3: "like you.",
+  },
+  homeLanding: {
+    nav: {
+      examples: "Examples",
+      sections: "Sections",
+      start: "Start",
+      studio: "Studio",
+      themes: "Themes",
+    },
+    studio: {
+      accent: "Different ways to show it.",
+      agenda: ["07:30 · Mobility", "12:30 · Lunch", "18:00 · Strength"],
+      cards: [
+        {
+          brief: "Start blank or from a template. Build with sections, not a rigid page.",
+          details:
+            "Give it a title and a private draft opens in the editor. Add, reorder and style sections, then preview before you publish.",
+          id: "pageforge",
+          label: "PageForge",
+          title: "Create a site that feels like you.",
+        },
+        {
+          brief: "A portfolio and a downloadable CV from the same details.",
+          details:
+            "Portfolio Builder is a PageForge use case. Choose a layout and CV format; one update keeps both ready.",
+          id: "portfolio",
+          label: "Portfolio & CV",
+          title: "Your work. Your story.",
+        },
+        {
+          brief: "Switch themes, accents and light or dark without touching your content.",
+          details: "Try Studio, Paper, Graphite and Bloom in the live preview below.",
+          id: "themes",
+          label: "Themes",
+          title: "One page. Many personalities.",
+        },
+        {
+          brief: "Galleries, timelines, menus, pricing, FAQs and more.",
+          details:
+            "Every section has layouts to choose from. Explore them with real examples below.",
+          id: "sections",
+          label: "Sections",
+          title: "Shape every chapter.",
+        },
+        {
+          brief: "Workouts, meals and reminders in a private daily agenda.",
+          details:
+            "MyFitness stays private to you. Install it on your phone and keep your day in view.",
+          id: "fitness",
+          label: "MyFitness",
+          title: "Make room for your routine.",
+        },
+        {
+          brief: "Drafts stay private until you choose to publish.",
+          details:
+            "Preview as a visitor, choose which pages are public and publish when you are ready.",
+          id: "studio",
+          label: "Studio",
+          title: "Create privately. Publish confidently.",
+        },
+      ],
+      description:
+        "Pages, portfolios, themes, sections and your daily routine share one private workspace.",
+      draft: "Private draft",
+      eyebrow: "EVERYTHING IN ONE STUDIO",
+      sections: ["Hero", "Gallery", "Menu", "Pricing", "FAQ"],
+      title: "Different work.",
+      view: "Open",
+    },
+    themes: {
+      accent: "Your character.",
+      accentLabel: "Accent color",
+      description:
+        "The same content in every theme. Switch themes and accents, then flip between the portfolio and the CV.",
+      eyebrow: "TRY THE LOOK LIVE",
+      note: "Interactive concept only. Theme changes here do not affect a published site.",
+      previewLabel: "Live theme preview",
+      styles: [
+        { description: "Deep navy · clean and crisp", id: "studio" },
+        { description: "Warm editorial · serif", id: "paper" },
+        { description: "Neutral · sharp edges", id: "graphite" },
+        { description: "Soft lavender · playful", id: "bloom" },
+      ],
+      stylesHint: "Choose a theme, test an accent and watch the same content transform.",
+      stylesTitle: "Theme styles",
+      title: "Your theme.",
+    },
+    variants: "Section layout",
+    websites: {
+      accent: "Different worlds.",
+      cards: [
+        {
+          headline: "Stay a little longer.",
+          id: "restaurant",
+          intro: "Seasonal plates · open Tue–Sun",
+          items: [
+            {
+              meta: "€12",
+              name: "Burrata & figs",
+            },
+            {
+              meta: "€24",
+              name: "Wood-fired bream",
+            },
+            {
+              meta: "€8",
+              name: "Olive oil cake",
+            },
+          ],
+          label: "Restaurant",
+          name: "olive kitchen",
+          nav: ["Menu", "Story", "Book"],
+          url: "olivekitchen.site",
+        },
+        {
+          headline: "Ideas made real.",
+          id: "portfolio",
+          intro: "Product designer & frontend engineer",
+          items: [
+            {
+              meta: "Product design",
+              name: "Atlas",
+            },
+            {
+              meta: "Brand identity",
+              name: "Orbit",
+            },
+          ],
+          label: "Portfolio",
+          name: "yn.",
+          nav: ["Work", "About", "CV"],
+          url: "yn.site",
+        },
+        {
+          headline: "Ideas worth keeping.",
+          id: "blog",
+          intro: "Slow work, in practice",
+          items: [
+            {
+              meta: "6 min read",
+              name: "Notes from a quiet studio",
+            },
+            {
+              meta: "4 min read",
+              name: "Designing for one reader",
+            },
+            {
+              meta: "8 min read",
+              name: "A year of small releases",
+            },
+          ],
+          label: "Blog",
+          name: "fieldnotes.",
+          nav: ["Journal", "Ideas", "About"],
+          url: "fieldnotes.site",
+        },
+        {
+          headline: "Less blah. More ta-da!",
+          id: "shop",
+          intro: "Small-batch objects for slow homes",
+          items: [
+            {
+              meta: "€48",
+              name: "Stoneware vase",
+            },
+            {
+              meta: "€120",
+              name: "Linen lamp",
+            },
+            {
+              meta: "€22",
+              name: "Speckled mug",
+            },
+          ],
+          label: "Shop",
+          name: "WILD GROVE",
+          nav: ["Shop", "Objects", "Bag (2)"],
+          url: "wildgrove.site",
+        },
+        {
+          headline: "The unfamiliar feels inevitable.",
+          id: "services",
+          intro: "Book a call",
+          items: [
+            {
+              meta: "4–6 weeks",
+              name: "Brand strategy",
+            },
+            {
+              meta: "6–8 weeks",
+              name: "Identity systems",
+            },
+            {
+              meta: "From €6k",
+              name: "Launch websites",
+            },
+          ],
+          label: "Services",
+          name: "studio mellow.",
+          nav: ["Work", "Services", "Contact"],
+          url: "studiomellow.site",
+        },
+      ],
+      close: "Close",
+      description:
+        "A good website should feel like the person or business behind it. Explore five distinct directions, all made with the same building blocks.",
+      eyebrow: "WEBSITES WITH PERSONALITY",
+      next: "Next example",
+      preview: "Preview",
+      previous: "Previous example",
+      showSlide: "Show example",
+      template: "Open template",
+      title: "Different ideas.",
+      view: "View example",
+    },
   },
   homeLibrarySection: {
     cards: {

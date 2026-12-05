@@ -16,6 +16,10 @@ export type AgentCompanionProps = {
   guide?: AgentGuide;
   notice?: AgentNotice;
   placement?: "floating" | "inline" | "composer";
+  /** Side the floating companion rests on until the user moves it. */
+  defaultSide?: "left" | "right";
+  /** Show feature tips on its own. Off keeps tips for when the visitor opens the companion. */
+  autoTips?: boolean;
 } & (
   | { href: string; onOpen?: never }
   | { href?: never; onOpen: () => void }

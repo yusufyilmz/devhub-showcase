@@ -7,7 +7,7 @@ import { cn } from "cn";
 
 import { IconButton } from "../../buttons/icon-button/IconButton";
 import { CARD_IDS } from "../../cards/constants";
-import { ArrowBackIcon, ArrowForwardIcon } from "../../display/icons/Icons";
+import { ArrowBackIcon, ArrowForwardIcon } from "../../icons/Icons";
 import { scrollableContainerStyles } from "./styles";
 import type { ScrollableContainerProps } from "./types";
 

@@ -141,6 +141,62 @@ function floatingPosition(floating: boolean, dock: ReturnType<typeof useCompanio
   };
 }
 
+type GuideState = ReturnType<typeof useAgentGuide>;
+
+function CompanionControls({
+  dock,
+  floating,
+  guide,
+  guideOpen,
+  features,
+  progress,
+  setGuideOpen,
+  tips,
+}: {
+  dock: ReturnType<typeof useCompanionDock>;
+  floating: boolean;
+  guide: AgentGuide | undefined;
+  guideOpen: GuideState["guideOpen"];
+  features: GuideState["features"];
+  progress: GuideState["progress"];
+  setGuideOpen: GuideState["setGuideOpen"];
+  tips: GuideState["tips"];
+}) {
+  const opposite = dock.side === "left" ? "right" : "left";
+  return (
+    <div className="agent-companion-controls">
+      {floating && (
+        <StudioButton
+          aria-label={`Move companion to the ${opposite}`}
+          className="agent-dock-toggle"
+          onClick={() => dock.dock(opposite)}
+          title={`Move companion to the ${opposite}`}
+          type="button"
+          variant="unstyled"
+        >
+          <ArrowLeftRight aria-hidden="true" size={15} />
+        </StudioButton>
+      )}
+      {floating && <CompanionResize dock={dock} />}
+      {guide && (
+        <FeatureGuide
+          completed={progress.completed}
+          enabled={tips.enabled}
+          error={progress.error}
+          features={features}
+          guide={guide}
+          loaded={progress.loaded}
+          onComplete={progress.complete}
+          open={guideOpen}
+          retry={progress.retry}
+          setEnabled={tips.setEnabled}
+          setOpen={setGuideOpen}
+        />
+      )}
+    </div>
+  );
+}
+
 export function AgentCompanion({
   agent,
   activity = "idle",
@@ -151,15 +207,16 @@ export function AgentCompanion({
   notice,
   onOpen,
   placement = "floating",
+  defaultSide,
+  autoTips = true,
 }: AgentCompanionProps) {
   const [dismissedId, setDismissedId] = useState<string>();
   const floating = placement === "floating";
-  const dock = useCompanionDock(agent, floating);
-  const opposite = dock.side === "left" ? "right" : "left";
+  const dock = useCompanionDock(agent, floating, defaultSide);
   const visibleNotice = notice && notice.id !== dismissedId ? notice : undefined;
   const { bubble, features, guideOpen, progress, setGuideOpen, tips } = useAgentGuide(
     guide,
-    Boolean(visibleNotice),
+    Boolean(visibleNotice) || !autoTips,
   );
   const currentBubble = visibleNotice ?? tips.tip;
 
@@ -212,36 +269,16 @@ export function AgentCompanion({
           )}
         </StudioButton>
       )}
-      <div className="agent-companion-controls">
-        {floating && (
-          <StudioButton
-            aria-label={`Move companion to the ${opposite}`}
-            className="agent-dock-toggle"
-            onClick={() => dock.dock(opposite)}
-            title={`Move companion to the ${opposite}`}
-            type="button"
-            variant="unstyled"
-          >
-            <ArrowLeftRight aria-hidden="true" size={15} />
-          </StudioButton>
-        )}
-        {floating && <CompanionResize dock={dock} />}
-        {guide && (
-          <FeatureGuide
-            completed={progress.completed}
-            enabled={tips.enabled}
-            error={progress.error}
-            features={features}
-            guide={guide}
-            loaded={progress.loaded}
-            onComplete={progress.complete}
-            open={guideOpen}
-            retry={progress.retry}
-            setEnabled={tips.setEnabled}
-            setOpen={setGuideOpen}
-          />
-        )}
-      </div>
+      <CompanionControls
+        dock={dock}
+        features={features}
+        floating={floating}
+        guide={guide}
+        guideOpen={guideOpen}
+        progress={progress}
+        setGuideOpen={setGuideOpen}
+        tips={tips}
+      />
     </div>
   );
 }

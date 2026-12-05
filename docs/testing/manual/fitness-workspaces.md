@@ -25,8 +25,6 @@ See [notification setup](../../notifications.md) for scheduler and device prereq
 
 ## Branded address rollout
 
-Use the [extra hostname steps](../../fitness-app/workspace.md#extra-hostname) before hosted checks. The new hostname is pending. Keep the existing public address for bookmarks.
-
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 12 | [Existing state API](https://yusuf-fitness-os.vercel.app/api/state) | `/api/state` | After deploying the private workspace release, request the endpoint signed out. | HTTP 401 with no workspace snapshot before attaching the new host. | Hosted check pending. |

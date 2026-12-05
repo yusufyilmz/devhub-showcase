@@ -2,7 +2,6 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 
 import type { Language } from "@shared/config";
 
-import type { AvatarGroupOptions } from "../../display/avatar-group/types";
 import type { HoverCard, HoverCardContent } from "../hover-card/HoverCard";
 
 /** Content modes are exclusive. Reveal wins, then text, overlay, tools, project, and content. */
@@ -86,7 +85,7 @@ export type ContentOptions = {
 };
 
 export type ProjectOptions = {
-  avatars?: AvatarGroupOptions["avatars"];
+  avatars?: { src?: string; alt?: string; value?: string }[];
   caseStudyHref?: string;
   description?: string;
   images?: readonly { alt: string; src: string }[];

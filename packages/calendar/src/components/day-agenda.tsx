@@ -7,7 +7,8 @@ import { ArrowUpRight } from "lucide-react";
 import { format } from "@shared/i18n";
 import { useMessages } from "@shared/i18n/react";
 import { Badge } from "@shared/ui/badge";
-import { EmptyState } from "@shared/ui/empty-state";
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@shared/ui/empty";
+import { InboxIcon } from "@shared/ui/icons";
 import { dateLabel } from "@shared/utils/date";
 
 import type { CalendarItem } from "../schemas/calendar";
@@ -80,12 +81,14 @@ export function DayAgenda({ date, items, renderItem, emptyMessage }: DayAgendaPr
       className="grid min-w-0 gap-4 sm:gap-5"
     >
       {items.length === 0 && (
-        <EmptyState
-          className="rounded-lg border border-dashed border-border bg-muted/30 py-6 [&_p:empty]:hidden"
-          description=""
-          height="auto"
-          title={emptyMessage ?? dayAgenda.nothingScheduled}
-        />
+        <Empty className="rounded-lg border border-dashed border-border bg-muted/30 py-6">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <InboxIcon aria-hidden="true" />
+            </EmptyMedia>
+            <EmptyTitle>{emptyMessage ?? dayAgenda.nothingScheduled}</EmptyTitle>
+          </EmptyHeader>
+        </Empty>
       )}
       {Array.from(groups, ([hour, entries]) => (
         <div className="grid min-w-0 gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-3" key={hour}>

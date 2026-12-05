@@ -13,16 +13,16 @@ import {
   SquareTerminal,
 } from "lucide-react";
 
-import { NavMain } from "../nav/NavMain";
-import { NavProjects } from "../nav/NavProjects";
-import { NavUser } from "../nav/NavUser";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
-} from "../sidebar/Sidebar";
+} from "../../components/sidebar";
+import { NavMain } from "../nav/NavMain";
+import { NavProjects } from "../nav/NavProjects";
+import { NavUser } from "../nav/NavUser";
 import { TeamSwitcher } from "../team-switcher/TeamSwitcher";
 
 // This is sample data.

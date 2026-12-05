@@ -3,6 +3,9 @@ import "../studio-chat.css";
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Save } from "lucide-react";
+
+import { Button } from "@shared/ui/button";
 
 import type { StudioChatScreenOptions } from "../types";
 import { StudioChatScreen } from "./StudioChatScreen";
@@ -14,6 +17,14 @@ function Preview({ visitor }: Pick<StudioChatScreenOptions, "visitor">) {
   >([]);
   return (
     <StudioChatScreen
+      actions={
+        visitor ? undefined : (
+          <Button variant="outline">
+            <Save aria-hidden="true" />
+            <span className="max-sm:sr-only">Save draft</span>
+          </Button>
+        )
+      }
       busy={false}
       disabled={false}
       editorHref="/studio"

@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { createRef } from "react";
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";

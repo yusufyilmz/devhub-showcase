@@ -36,5 +36,8 @@ export const usernameSchema = z
     (value) => !reservedUsernames.includes(value as (typeof reservedUsernames)[number]),
     "This username is reserved",
   );
+/** New profiles start with a `cv-<uuid>` placeholder until the owner claims a public username. */
+export const isPlaceholderUsername = (username: string) =>
+  /^cv-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(username);
 export const cvPath = (username: string) => `/${encodeURIComponent(username)}`;
 export const editCvPath = (username: string) => `${cvPath(username)}/edit`;

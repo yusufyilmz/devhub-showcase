@@ -5,11 +5,11 @@ import React from "react";
 import { cn } from "cn";
 
 import { IconButton } from "../../buttons/icon-button";
+import { Input as LibraryInput } from "../../components/input";
+import { Label } from "../../components/label";
+import { Textarea as LibraryTextarea } from "../../components/textarea";
 import { Typography } from "../../display/typography";
 import { Flex, FlexCenter, FlexCol } from "../../layout/flex";
-import { Input as LibraryInput } from "../input/Input";
-import { Label } from "../label";
-import { Textarea as LibraryTextarea } from "../textarea/Textarea";
 import { helperTextVariants, textFieldStyles, textFieldVariants } from "./styles";
 import type {
   FieldLabelOptions,
@@ -103,7 +103,6 @@ export function TextField({
           )}
           id={inputId}
           required={required}
-          unstyled
           {...props}
         />
 
@@ -168,7 +167,6 @@ export function TextArea({
         )}
         id={inputId}
         required={required}
-        unstyled
         {...props}
       />
 

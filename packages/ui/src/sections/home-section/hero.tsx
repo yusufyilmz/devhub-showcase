@@ -3,29 +3,40 @@ import { getMessages } from "@shared/i18n";
 import { StudioButton } from "../../buttons/studio-button";
 import { Background } from "../../layout";
 import { HeroBlock } from "../hero-section/HeroBlock";
-import { PortfolioPreview } from "./portfolio-preview";
+import { HomeHeroOrbit } from "./hero-orbit";
 import { heroStyles } from "./styles";
 import type { HomeHeroSectionOptions } from "./types";
 
-export function HomeHeroSection({ action, exampleHref, locale = "en" }: HomeHeroSectionOptions) {
+export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroSectionOptions) {
   const { homeHeroSection } = getMessages(locale).home;
   return (
-    <Background className="home-hero-background rounded-none" effect="aurora" variant="transparent">
+    <Background
+      className="home-hero-background @container rounded-none"
+      effect="aurora"
+      variant="transparent"
+    >
       <HeroBlock
         actions={
           <>
-            <StudioButton className={heroStyles.element6} href={action.href} variant="default">
-              {action.label} <span aria-hidden="true">↗</span>
-            </StudioButton>
             <StudioButton
-              className={heroStyles.element7}
-              href={exampleHref ?? "https://mydevstudio.vercel.app/yusufyilmz"}
-              variant="link"
+              className={heroStyles.element6}
+              href={createHref ?? action.href}
+              variant="default"
             >
-              {homeHeroSection.seePortfolio} <span aria-hidden="true">→</span>
+              {createHref ? homeHeroSection.createWebsite : action.label}{" "}
+              <span aria-hidden="true">↗</span>
+            </StudioButton>
+            {createHref && action.signedIn && (
+              <StudioButton className="home-button" href={action.href} variant="outline">
+                {action.label}
+              </StudioButton>
+            )}
+            <StudioButton className={heroStyles.element7} href="#examples" variant="link">
+              {homeHeroSection.exploreExamples} <span aria-hidden="true">→</span>
             </StudioButton>
           </>
         }
+        className="home-hero-backdrop"
         description={homeHeroSection.description}
         eyebrow={
           <>
@@ -48,13 +59,15 @@ export function HomeHeroSection({ action, exampleHref, locale = "en" }: HomeHero
           <>
             {homeHeroSection.titleLine1}
             <br />
-            {homeHeroSection.titleLine2}
-            <br />
-            <span>{homeHeroSection.titleLine3}</span>
+            <span>
+              {homeHeroSection.titleLine2}
+              <br />
+              {homeHeroSection.titleLine3}
+            </span>
           </>
         }
         variant="landing"
-        visual={<PortfolioPreview />}
+        visual={<HomeHeroOrbit />}
       />
     </Background>
   );

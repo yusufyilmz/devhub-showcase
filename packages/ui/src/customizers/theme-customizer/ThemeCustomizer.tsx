@@ -17,12 +17,11 @@ import { useThemeStore } from "@shared/runtime/user";
 import { Button } from "../../buttons/button";
 import { StudioButton } from "../../buttons/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
+import { Alert } from "../../components/alert";
+import { Input, Input as LibraryInput } from "../../components/input";
+import { Label as LibraryLabel } from "../../components/label";
+import { NativeSelect as LibraryNativeSelect } from "../../components/native-select";
 import { Typography } from "../../display/typography";
-import { Alert } from "../../feedback/alert";
-import { Input } from "../../forms/input";
-import { Input as LibraryInput } from "../../forms/input/Input";
-import { Label as LibraryLabel } from "../../forms/label/Label";
-import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select";
 import { TextField } from "../../forms/text-field";
 import { FlexBetween, FlexCol, FlexRow } from "../../layout/flex";
 import { companionAccentValue } from "../../theme/styles";
@@ -88,14 +87,13 @@ export const scaleOptions: SelectOption[] = [
 
 const SelectField = ({ label, value, options, onChange }: ThemeCustomizerOptions) => (
   <div className={themeCustomizerStyles.element1}>
-    <LibraryLabel className={themeCustomizerStyles.element2} unstyled>
-      <LibraryInput type="hidden" unstyled value={value} />
+    <LibraryLabel className={themeCustomizerStyles.element2}>
+      <LibraryInput type="hidden" value={value} />
       {label}
     </LibraryLabel>
     <LibraryNativeSelect
       className={themeCustomizerStyles.element3}
       onChange={(e) => onChange(e.target.value)}
-      unstyled
       value={value}
     >
       {options.map((option) => (

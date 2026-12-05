@@ -12,7 +12,7 @@ const meta = {
   },
   component: SectionHeader,
   tags: ["autodocs"],
-  title: "UI/Layout/Section/Section Header",
+  title: "UI/Sections/Section/Section Header",
 } satisfies Meta<typeof SectionHeader>;
 export default meta;
 type Story = StoryObj<typeof meta>;

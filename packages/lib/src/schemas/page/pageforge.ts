@@ -8,36 +8,104 @@ import {
   placementWidths,
 } from "@shared/config";
 
+import { usernameSchema } from "../profile/username";
+
 export const pageForgeLayouts = ["flow", "split-scroll", "cover", "gallery"] as const;
 export const pageForgeSectionRegistry = {
   cta: ["button", "link"],
+  gallery: ["grid", "masonry", "featured"],
   hero: ["stacked", "centered"],
+  list: ["features", "pricing", "testimonials", "stats", "faq", "links", "logos", "steps"],
   text: ["prose"],
 } as const;
 
-const variants = ["prose", "stacked", "centered", "button", "link"] as const;
+const variants = [
+  "prose",
+  "stacked",
+  "centered",
+  "button",
+  "link",
+  ...pageForgeSectionRegistry.list,
+  ...pageForgeSectionRegistry.gallery,
+] as const;
+
+/** Generic glyph names; the renderer maps each to an icon. Platform names render as labels. */
+export const pageForgeListIcons = [
+  "instagram",
+  "tiktok",
+  "youtube",
+  "x",
+  "facebook",
+  "linkedin",
+  "github",
+  "whatsapp",
+  "telegram",
+  "spotify",
+  "onlyfans",
+  "patreon",
+  "email",
+  "website",
+  "phone",
+  "calendar",
+  "shop",
+  "location",
+  "podcast",
+  "tip",
+  "star",
+  "check",
+  "sparkles",
+  "zap",
+  "shield",
+  "heart",
+  "chart",
+  "clock",
+  "users",
+  "palette",
+  "code",
+  "camera",
+  "music",
+] as const;
+export const pageForgeListLimits = { body: 600, items: 24, meta: 120 } as const;
+export const pageForgeGalleryLimits = { alt: 240, caption: 300, images: 48 } as const;
 const routeKey = z
   .string()
   .trim()
   .toLowerCase()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-export const pageForgeHandleSchema = routeKey.pipe(z.string().min(3).max(50));
+export const pageForgeHandleSchema = usernameSchema;
 export const pageForgeSlugSchema = routeKey.pipe(z.string().min(1).max(64));
+export const reservedPagePaths = [
+  "en",
+  "tr",
+  "access",
+  "chat",
+  "cv.pdf",
+  "icon.svg",
+  "share.png",
+  "edit",
+  "homepage",
+  "review",
+  "studio",
+] as const;
+/** Use for authoring; readers also accept locale and compatibility path segments. */
+export const pageForgeAuthoringSlugSchema = pageForgeSlugSchema.refine(
+  (slug) => !reservedPagePaths.includes(slug as (typeof reservedPagePaths)[number]),
+  "This page path is reserved",
+);
 export const pageForgeIdSchema = z.uuid().transform((id) => id.toLowerCase());
 const title = z.string().trim().min(1).max(120);
 
+const httpsUrl = z
+  .url({ normalize: true, protocol: /^https$/ })
+  .max(2000)
+  .refine((value) => {
+    const url = URL.parse(value);
+    return url && !url.username && !url.password;
+  }, "Use an HTTPS URL without credentials");
+
 const linkSchema = z.discriminatedUnion("type", [
   z.strictObject({ pageId: pageForgeIdSchema, type: z.literal("page") }),
-  z.strictObject({
-    type: z.literal("external"),
-    url: z
-      .url({ normalize: true, protocol: /^https$/ })
-      .max(2000)
-      .refine((value) => {
-        const url = URL.parse(value);
-        return url && !url.username && !url.password;
-      }, "Use an HTTPS URL without credentials"),
-  }),
+  z.strictObject({ type: z.literal("external"), url: httpsUrl }),
 ]);
 
 const settingsV1 = z.strictObject({
@@ -52,6 +120,16 @@ const settingsV1 = z.strictObject({
   schemaVersion: z.literal(1),
   theme: z.enum(["system", "light", "dark"]),
   title,
+  translations: z
+    .array(
+      z.strictObject({
+        locale: z.enum(["en", "tr"]),
+        pageId: pageForgeIdSchema,
+        sourcePageId: pageForgeIdSchema,
+      }),
+    )
+    .max(50)
+    .optional(),
 });
 
 export const pageForgePlacementSchema = z.strictObject({
@@ -93,6 +171,21 @@ const menu = z.strictObject({
   currency: z.enum(["EUR", "GBP", "USD", "TRY"]),
 });
 
+const listItem = z.strictObject({
+  body: z.string().max(pageForgeListLimits.body).optional(),
+  highlight: z.boolean().optional(),
+  icon: z.enum(pageForgeListIcons).optional(),
+  meta: z.string().max(pageForgeListLimits.meta).optional(),
+  title,
+  url: httpsUrl.optional(),
+});
+
+const galleryImage = z.strictObject({
+  alt: z.string().max(pageForgeGalleryLimits.alt),
+  assetId: pageForgeIdSchema,
+  caption: z.string().max(pageForgeGalleryLimits.caption).optional(),
+});
+
 const sectionV1 = z.discriminatedUnion("kind", [
   z.strictObject({
     body: z.string().max(12_000),
@@ -113,6 +206,20 @@ const sectionV1 = z.discriminatedUnion("kind", [
     heading: title.optional(),
     kind: z.literal("cta"),
     label: title,
+    schemaVersion: z.literal(1),
+  }),
+  z.strictObject({
+    body: z.string().max(3000).optional(),
+    heading: title.optional(),
+    items: z.array(listItem).max(pageForgeListLimits.items),
+    kind: z.literal("list"),
+    schemaVersion: z.literal(1),
+  }),
+  z.strictObject({
+    body: z.string().max(3000).optional(),
+    heading: title.optional(),
+    images: z.array(galleryImage).max(pageForgeGalleryLimits.images),
+    kind: z.literal("gallery"),
     schemaVersion: z.literal(1),
   }),
 ]);
@@ -272,6 +379,10 @@ export type PageForgeSettings = z.output<typeof pageForgeSettingsSchema>;
 export type PageForgePage = z.output<typeof pageForgePageSchema>;
 export type PageForgePlacement = z.output<typeof pageForgePlacementSchema>;
 export type PageForgeSection = z.output<typeof pageForgeSectionSchema>;
+export type PageForgeListSection = Extract<PageForgeSection, { kind: "list" }>;
+export type PageForgeListItem = PageForgeListSection["items"][number];
+export type PageForgeGallerySection = Extract<PageForgeSection, { kind: "gallery" }>;
+export type PageForgeGalleryImage = PageForgeGallerySection["images"][number];
 export type PageForgePageContent = z.output<typeof pageForgePageContentSchema>;
 
 export function pageForgeLayoutMoves(page: PageForgePage, layout: PageForgePage["layout"]) {

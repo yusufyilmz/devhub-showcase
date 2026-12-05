@@ -11,7 +11,7 @@ import {
   selectPortfolioContent,
 } from "@shared/config";
 import { Card } from "@shared/ui/cards";
-import { Footer } from "@shared/ui/footer";
+import { Footer, FooterPlatform } from "@shared/ui/footer";
 import { Header, SkipLink } from "@shared/ui/header";
 import { HeroSurface } from "@shared/ui/layout";
 import { StudioButton } from "@shared/ui/studio-button";
@@ -38,6 +38,13 @@ export function PortfolioLayout({
     profile.sectionSettings?.projects?.visible === false
       ? []
       : profile.projects.filter((project) => project.public);
+  const sectionLinks = [
+    ...(projects.length > 0 ? [{ href: "#work", label: text.work }] : []),
+    ...(profile.sectionSettings?.about?.visible !== false
+      ? [{ href: "#about", label: text.about }]
+      : []),
+    { href: "#contact", label: text.contact },
+  ];
   return (
     <div
       className="folio group/folio mx-auto max-w-[1440px] px-14 text-foreground wrap-anywhere max-[900px]:px-7 max-[600px]:px-5 data-[portfolio-type=minimal]:max-w-[880px] [&_a]:text-inherit [&_a]:underline-offset-[5px] [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[5px] [&_a:focus-visible]:outline-primary [&_h1]:mt-0 [&_h1]:mb-[30px] [&_h1]:text-[clamp(54px,7vw,110px)] [&_h1]:leading-[0.98] [&_h1]:font-semibold [&_h1]:tracking-[-0.07em] [&_h1]:wrap-anywhere max-[600px]:[&_h1]:text-[54px] [&_h2]:wrap-anywhere [&_h3]:wrap-anywhere [&_p]:wrap-anywhere [&_h1_span]:text-primary data-[portfolio-type=consultant]:[&_h1]:text-[clamp(42px,5vw,74px)] data-[portfolio-type=minimal]:[&_h1]:font-[Georgia,serif] data-[portfolio-type=minimal]:[&_h1]:text-[clamp(42px,5vw,66px)] data-[portfolio-type=minimal]:[&_h1]:font-normal data-[portfolio-type=minimal]:[&_h1]:tracking-[-0.04em] data-[portfolio-type=creator]:[&_h1]:text-[clamp(52px,7vw,96px)]"
@@ -60,15 +67,12 @@ export function PortfolioLayout({
             {profile.name}
           </a>
         }
-        links={[
-          ...(projects.length > 0 ? [{ href: "#work", label: text.work }] : []),
-          ...(profile.sectionSettings?.about?.visible !== false
-            ? [{ href: "#about", label: text.about }]
-            : []),
-          { href: "#contact", label: text.contact },
-        ]}
+        contentClassName="w-full"
+        links={sectionLinks}
         menuLabel={text.menu}
         navigationLabel={text.sections}
+        profile={profile}
+        variant="user"
       />
       <main
         className="folio-main group-data-[portfolio-type=consultant]/folio:grid group-data-[portfolio-type=consultant]/folio:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] group-data-[portfolio-type=consultant]/folio:gap-[90px] group-data-[portfolio-type=consultant]/folio:pt-[70px] max-[900px]:group-data-[portfolio-type=consultant]/folio:grid-cols-1 max-[900px]:group-data-[portfolio-type=consultant]/folio:gap-0 max-[900px]:group-data-[portfolio-type=consultant]/folio:pt-0"
@@ -136,7 +140,13 @@ export function PortfolioLayout({
           </section>
         </div>
       </main>
-      <Footer brand={<span>{profile.name}</span>} credit={<a href="/">{text.madeWith} ↗</a>} />
+      <Footer
+        className="bg-transparent"
+        contentClassName="w-full"
+        explore={sectionLinks}
+        platform={<FooterPlatform locale={profile.portfolioLanguage === "tr" ? "tr" : "en"} />}
+        profile={profile}
+      />
     </div>
   );
 }

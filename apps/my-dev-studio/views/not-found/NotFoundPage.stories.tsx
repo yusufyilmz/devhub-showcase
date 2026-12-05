@@ -6,7 +6,7 @@ const meta = {
   component: NotFoundPage,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI/Layout/Not Found Page",
+  title: "Apps/My Dev Studio/Views/Not Found/Not Found Page",
 } satisfies Meta<typeof NotFoundPage>;
 
 export default meta;

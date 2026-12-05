@@ -13,11 +13,11 @@ import {
   applyAiEdit,
 } from "@shared/lib/profiles";
 import { chatStorage } from "@shared/runtime/storage";
+import { useAssistantActions } from "@shared/runtime/studio";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
-import { Input as LibraryInput } from "@shared/ui/input";
+import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { useAssistantActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea as LibraryTextarea } from "@shared/ui/textarea";
 
@@ -100,7 +100,7 @@ export function AiAssistantEditor(props: Props) {
   if (props.managed)
     return (
       <Card asChild layout="plain" surface="portfolio">
-        <section className="editor-card min-w-0 rounded-xl border border-border/75 bg-card p-md">
+        <section className="editor-card min-w-0 rounded-xl border-0! bg-card p-md">
           <h2>Private AI assistant</h2>
           <p>This assistant is available only in your own portfolio workspace.</p>
         </section>
@@ -249,7 +249,7 @@ function AssistantWorkspace({
         profileId={profileId}
         review={
           review ? (
-            <div className="studio-chat-review [padding:var(--spacing-md)] [background:var(--card)] [border:1px_solid_var(--border)] [border-radius:var(--radius-xl)] [&_>_section]:[display:grid] [gap:var(--spacing-sm)] [&_h3]:[font-size:var(--text-base)] [font-weight:600] [&_label]:[display:flex] [gap:var(--spacing-s)] [align-items:center] [&_details]:[padding-block:var(--spacing-s)] [&_pre]:[max-height:240px] [padding:var(--spacing-sm)] [overflow:auto] [font-size:var(--text-xs)] [white-space:pre-wrap] [background:var(--muted)] [border-radius:var(--radius-md)]">
+            <div className="studio-chat-review [padding:var(--spacing-md)] [background:var(--card)] [border:0] [border-radius:var(--radius-xl)] [&_>_section]:[display:grid] [gap:var(--spacing-sm)] [&_h3]:[font-size:var(--text-base)] [font-weight:600] [&_label]:[display:flex] [gap:var(--spacing-s)] [align-items:center] [&_details]:[padding-block:var(--spacing-s)] [&_pre]:[max-height:240px] [padding:var(--spacing-sm)] [overflow:auto] [font-size:var(--text-xs)] [white-space:pre-wrap] [background:var(--muted)] [border-radius:var(--radius-md)]">
               <ProposalReview
                 apply={apply}
                 discard={() => setReview(null)}
@@ -271,7 +271,7 @@ function AssistantWorkspace({
     );
   return (
     <Card asChild layout="plain" surface="portfolio">
-      <section className="editor-card min-w-0 rounded-xl border border-border/75 bg-card p-md">
+      <section className="editor-card min-w-0 rounded-xl border-0! bg-card p-md">
         <h2>Private AI assistant</h2>
         <p>
           Describe how to create or improve your portfolio. Your current draft, including private
@@ -305,16 +305,13 @@ function AssistantWorkspace({
           profile={profile}
           value={task}
         />
-        <LibraryLabel htmlFor="ai-studio-message" unstyled>
-          What would you like to change?
-        </LibraryLabel>
+        <LibraryLabel htmlFor="ai-studio-message">What would you like to change?</LibraryLabel>
         <LibraryTextarea
           disabled={busy}
           id="ai-studio-message"
           maxLength={4000}
           onChange={(event) => setMessage(event.target.value)}
           rows={4}
-          unstyled
           value={message}
         />
         <StudioButton
@@ -412,19 +409,17 @@ function ProposalReview({
       </Button>
       {review.proposal.changes.map((change) => (
         <div className="proposal-change border-b border-border/60 py-md" key={change.field}>
-          <LibraryLabel unstyled>
-            <LibraryInput
+          <LibraryLabel>
+            <Checkbox
               checked={selected.includes(change.field)}
               disabled={stale}
-              onChange={(event) =>
+              onCheckedChange={(checked) =>
                 setSelected(
-                  event.target.checked
+                  checked === true
                     ? [...selected, change.field]
                     : selected.filter((field) => field !== change.field),
                 )
               }
-              type="checkbox"
-              unstyled
             />
             {change.field}
           </LibraryLabel>

@@ -26,7 +26,7 @@ export default async function SiteDomainPage({
     searchParams,
     builder.usage(id),
   ]);
-  if (!site) notFound();
+  if (!site?.handle) notFound();
   const claim = await (await getPageForgeDomainRepository()).read(id);
   return (
     <DomainView

@@ -3,8 +3,8 @@
 import type { PortfolioProfile } from "@shared/config";
 import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/cv-import";
 import { profileSchema } from "@shared/lib/profiles";
-import { Field, LinesField } from "@shared/ui/forms";
-import { Input as LibraryInput } from "@shared/ui/input";
+import { Checkbox } from "@shared/ui/checkbox";
+import { EditorField, LinesField } from "@shared/ui/forms";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import {
   EducationEditor,
@@ -46,7 +46,7 @@ function PersonalReview({
   return (
     <div className="editor-fields grid grid-cols-2 gap-6 max-[767px]:grid-cols-1 max-[767px]:gap-[18px]">
       {personalFields.map(([key, label]) => (
-        <Field
+        <EditorField
           key={key}
           label={label}
           multiline={key === "summary"}
@@ -92,18 +92,16 @@ export function CvImportReview({
       </ul>
       <div className="cv-import-groups [display:flex] [flex-wrap:wrap] [gap:1rem] [&_label]:[display:flex] [gap:0.5rem] [align-items:center] [min-height:44px]">
         {cvImportGroups.map((group) => (
-          <LibraryLabel key={group} unstyled>
-            <LibraryInput
+          <LibraryLabel key={group}>
+            <Checkbox
               checked={selected.includes(group)}
-              onChange={(event) =>
+              onCheckedChange={(checked) =>
                 onSelect(
-                  event.target.checked
+                  checked === true
                     ? [...selected, group]
                     : selected.filter((item) => item !== group),
                 )
               }
-              type="checkbox"
-              unstyled
             />{" "}
             Replace {labels[group]}
           </LibraryLabel>

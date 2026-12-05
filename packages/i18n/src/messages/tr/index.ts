@@ -5,6 +5,7 @@ import { homeTr } from "./home";
 import { loginTr } from "./login";
 import { pagesTr } from "./pages";
 import { sectionsTr } from "./sections";
+import { studioTr } from "./studio";
 
 export const tr: Messages = {
   calendar: calendarTr,
@@ -13,4 +14,5 @@ export const tr: Messages = {
   login: loginTr,
   pages: pagesTr,
   sections: sectionsTr,
+  studio: studioTr,
 };

@@ -1,9 +1,11 @@
-// Placeholder for the new routing. Replace with the feature when it is built.
-export default function Page() {
-  return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-2xl font-semibold">Site settings</h1>
-      <p className="mt-2 text-[var(--muted-foreground)]">This page is coming soon.</p>
-    </main>
-  );
+import { notFound, redirect } from "next/navigation";
+
+import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+
+import { sitePath } from "@/services/pageforge/builder-paths";
+
+export default async function Page({ params }: { params: Promise<{ siteId: string }> }) {
+  const id = pageForgeIdSchema.safeParse((await params).siteId);
+  if (!id.success) notFound();
+  redirect(sitePath(id.data));
 }

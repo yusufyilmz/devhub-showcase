@@ -83,10 +83,10 @@ A persisted field also updates `packages/config/src/profile/profile.ts` and `pac
 
 | Concern | Owner |
 | --- | --- |
-| Which user is signed in | `apps/my-dev-studio/features/admin` and `@shared/auth` |
+| Which user is signed in | `apps/my-dev-studio/services/admin` and `@shared/auth` |
 | Whether a profile is public | `@shared/lib` published-profile path and the app route |
 | Save URL and revision conflict handling | App route calls `@shared/lib` `ProfileService` |
-| Stripe checkout | `features/billing` |
+| Stripe checkout | `@shared/billing` |
 | Rate limit | `@shared/lib/cache`, called from the app route |
 | Allowed theme ids | `@shared/config` `portfolioThemes` and `portfolioAccents` |
 

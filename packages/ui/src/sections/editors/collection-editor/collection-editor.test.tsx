@@ -1,11 +1,9 @@
-// @vitest-environment jsdom
-
 import { useState } from "react";
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Field } from "../../../forms";
+import { EditorField } from "../../../forms";
 import { CollectionEditor, moveItem } from "./collection-editor";
 
 function WorkoutEditor({ collapsible = false }: { collapsible?: boolean }) {
@@ -21,7 +19,7 @@ function WorkoutEditor({ collapsible = false }: { collapsible?: boolean }) {
       items={items}
       onChange={setItems}
       render={(item, change) => (
-        <Field
+        <EditorField
           label="Workout name"
           onChange={(name) => change({ ...item, name })}
           value={item.name}

@@ -10,7 +10,8 @@ import { dateLabel, monday } from "@shared/lib/types";
 import { Alert, AlertDescription, AlertTitle } from "@shared/ui/alert";
 import { Button as LibraryButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
-import { EmptyState } from "@shared/ui/empty-state";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@shared/ui/empty";
+import { InboxIcon } from "@shared/ui/icons";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { NativeSelect as LibraryNativeSelect } from "@shared/ui/native-select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
@@ -126,11 +127,17 @@ export function WeeklyPlanner({ workspace, date, readOnly, busy, update }: Props
         ))}
         <TabsContent value="choices">
           {plan.length === 0 ? (
-            <EmptyState
-              description="Add meals to your plan to choose ingredients here."
-              height="auto"
-              title="No meals this week"
-            />
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <InboxIcon aria-hidden="true" />
+                </EmptyMedia>
+                <EmptyTitle>No meals this week</EmptyTitle>
+                <EmptyDescription>
+                  Add meals to your plan to choose ingredients here.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           ) : (
             <div className="meal-grid [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:20px] max-[950px]:[gap:15px] max-[700px]:[grid-template-columns:1fr]">
               {plan.map((meal) => (

@@ -2,7 +2,7 @@
 
 import { type ReactNode, useId } from "react";
 
-import type { SectionOptions } from "@shared/config";
+import type { CustomSection, SectionOptions } from "@shared/config";
 
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { AboutMeSection } from "../about-me-section";
@@ -30,6 +30,8 @@ export type LiveSectionPreviewProps = Pick<SectionProps, "anchors" | "language">
   assetUrl?: (file: string) => string;
   embedded?: boolean;
   exampleLayout?: SectionOptions["layout"];
+  /** Renders the same content with another supported layout. */
+  renderer?: CustomSection["renderer"];
 };
 
 const viewOnly: Record<keyof typeof viewOnlySectionExamples, () => ReactNode> = {
@@ -67,6 +69,7 @@ export function LiveSectionPreview({
   assetUrl,
   embedded = false,
   exampleLayout,
+  renderer,
 }: LiveSectionPreviewProps) {
   const instanceId = useId();
   const descriptor = sectionExamples.find(({ id }) => id === exampleId);
@@ -74,12 +77,13 @@ export function LiveSectionPreview({
     !section && !isViewOnly(exampleId)
       ? createSectionExample(exampleId, "default", assetUrl)
       : undefined;
-  const renderedSection =
+  const baseSection =
     section ??
     (sample && {
       ...sample.section,
       options: { ...sample.section.options, layout: exampleLayout },
     });
+  const renderedSection = baseSection && renderer ? { ...baseSection, renderer } : baseSection;
   const previewAnchors = (anchors ?? sample?.anchors)?.map((anchor) => ({
     ...anchor,
     id: `${instanceId}-${anchor.id}`,

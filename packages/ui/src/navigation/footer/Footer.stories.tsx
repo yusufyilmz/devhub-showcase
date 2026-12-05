@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { profile } from "@shared/config";
 
-import { Footer } from "./Footer";
+import { Footer, FooterPlatform } from "./Footer";
 
 const fictional = {
   ...profile,
@@ -21,6 +21,23 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Spanish: Story = { args: { profile: { ...fictional, portfolioLanguage: "es" } } };
 export const Turkish: Story = { args: { profile: { ...fictional, portfolioLanguage: "tr" } } };
+export const Portfolio: Story = {
+  args: {
+    explore: [
+      { href: "#work", label: "Work" },
+      { href: "#about", label: "About me" },
+      { href: "#contact", label: "Contact" },
+    ],
+    platform: <FooterPlatform />,
+    profile: {
+      ...fictional,
+      footer: {
+        description: "Independent design and development.",
+        links: [{ href: "https://example.org/notes", id: "notes", label: "Project notes" }],
+      },
+    },
+  },
+};
 export const Platform: Story = {
   args: {
     brand: <a href="/">MyDevStudio</a>,

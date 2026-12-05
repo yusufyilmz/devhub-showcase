@@ -79,7 +79,7 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
   if (loading && boards.length === 0) {
     return (
       <Flex gap="none" horizontal="center" style={{ minHeight: "400px" }} vertical="center">
-        <Spinner size={32} />
+        <Spinner className="size-8" />
       </Flex>
     );
   }

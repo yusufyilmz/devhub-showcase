@@ -34,13 +34,13 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Feature | Scope/status | Manual steps |
 | --- | --- | --- |
 | LinkedIn job-alert imports | Local follow-up; live email relay verification pending | [Open guide](linkedin-job-alerts.md) |
-| Profile menu | Signed-in workspace navigation | [Open guide](profile-menu.md) |
+| Profile menu | Signed-in workspace navigation and menu appearance | [Open guide](profile-menu.md) |
 | Shared environment validation | Centralized app and package configuration | [Open guide](shared-environment.md) |
 | Job Hunter | Saved searches and application updates use Server Actions. Discovery and delivery use the scheduler. | [Open guide](job-hunter.md) |
 | ChatGPT job-research import | Manual paste into Job Hunter with Server Actions for preview and confirmation | [Open guide](chatgpt-job-import.md) |
 | Trello boards | Optional administrator integration; live provider verification pending | [Open guide](trello.md) |
 | My Calendar | Private Studio tasks and shared Fitness views; live Google verification pending | [Open guide](my-calendar.md) |
-| Homepage registry, composer, current features and section browser | Implemented | [Open guide](home.md) |
+| V12 homepage: PageForge entry, decorative hero orbit, website example carousel, theme preview and section explorer | Implemented locally; preview pending | [Open guide](home.md) |
 | English and Turkish interface (homepage, `/tr`, language switch) | Foundation and homepage implemented; other screens pending | [Open guide](i18n.md) |
 | Server-rendered fictional portfolios and images | Implemented; includes carousel autoplay | [Open guide](examples.md) |
 | Curated profession presets — task 12 | Implemented | [Open guide](curated-templates.md) |
@@ -49,6 +49,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](shared-ui.md) |
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](shared-buttons.md) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](editor-presentation.md) |
+| Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](shared-footer.md) |
 | Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and the featured hero | [Open guide](featured-portfolio.md) |
 | Assistant companions | Animated launchers, chat input companions, request reactions, guest guidance and notices | [Open guide](agent-companion.md) |
 | Portfolio referral reviews | Owner-only moderation under the original portfolio username | [Guide](portfolio-reviews.md) |
@@ -56,8 +57,10 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Full-page compositions and Storybook previews | Implemented for MyDevStudio screen families | [Open guide](page-compositions.md) |
 | PageForge draft contract and shared composition | Editor saves and conflict recovery through Server Actions | [Open guide](pageforge-foundation.md) |
 | PageForge private Site Builder and Page Builder | Optional configured workspace with saved owner previews | [Open guide](pageforge-builder.md) |
+| PageForge Studio routing and published languages | Site switching, title-only drafts, claims, translated URLs and collections | [Open guide](pageforge-studio-routing.md) |
 | PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](pageforge-release.md) |
 | PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](pageforge-pilot.md) |
+| PageForge block templates, list and gallery sections | Categorised starters, list blocks, and image galleries with in-editor upload, approval and lightbox | [Open guide](pageforge-block-templates.md) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](pageforge-collections.md) |
 | PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](pageforge-transfer.md) |
 | PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](pageforge-assistant.md) |

@@ -86,6 +86,29 @@ describe("PortfolioTypes", () => {
   });
 });
 
+describe("Portfolio footer", () => {
+  const footer = {
+    description: "Independent design and development.",
+    links: [{ href: "https://example.com/notes", id: "notes", label: "Notes" }],
+  };
+
+  it("round-trips optional footer content while accepting older profiles", () => {
+    expect(profileSchema.parse(profile).footer).toBeUndefined();
+    expect(profileSchema.parse({ ...profile, footer }).footer).toEqual(footer);
+  });
+
+  it("rejects unsafe links and duplicate footer item IDs", () => {
+    for (const links of [
+      [{ ...footer.links[0], href: "javascript:alert(1)" }],
+      [footer.links[0], { ...footer.links[0], href: "https://example.org" }],
+    ]) {
+      expect(profileSchema.safeParse({ ...profile, footer: { ...footer, links } }).success).toBe(
+        false,
+      );
+    }
+  });
+});
+
 describe("SectionOrder", () => {
   it("keeps each layout default when existing documents have no saved order", () => {
     for (const portfolioType of [

@@ -3,8 +3,7 @@
 
 import { useId } from "react";
 
-import { Input as LibraryInput } from "../input/Input";
-import { Label as LibraryLabel } from "../label/Label";
+import { Label as LibraryLabel } from "../../components/label";
 import { radioButtonClassName, radioButtonStyles } from "./styles";
 import type { RadioButtonOptions } from "./types";
 
@@ -18,12 +17,8 @@ export function RadioButton({
 }: RadioButtonOptions) {
   const id = useId();
   return (
-    <LibraryLabel
-      className={radioButtonClassName(disabled ? "opacity-50" : "")}
-      htmlFor={id}
-      unstyled
-    >
-      <LibraryInput
+    <LibraryLabel className={radioButtonClassName(disabled ? "opacity-50" : "")} htmlFor={id}>
+      <input
         checked={isChecked}
         className={radioButtonStyles.element1}
         disabled={disabled}
@@ -31,7 +26,6 @@ export function RadioButton({
         name={name}
         onChange={onToggle}
         type="radio"
-        unstyled
         value={value}
       />
       {label}

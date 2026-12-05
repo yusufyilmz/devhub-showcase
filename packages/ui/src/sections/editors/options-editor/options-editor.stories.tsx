@@ -20,7 +20,7 @@ const meta = {
     return <OptionsEditor {...args} onChange={setSection} section={section} />;
   },
   tags: ["autodocs"],
-  title: "Assistant/Editors/Options Editor",
+  title: "UI/Sections/Editors/Options Editor",
 } satisfies Meta<typeof OptionsEditor>;
 
 export default meta;

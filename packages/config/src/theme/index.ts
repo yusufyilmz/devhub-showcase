@@ -21,6 +21,11 @@ export const themeOptions = {
     "violet",
     "magenta",
     "pink",
+    "burgundy",
+    "graphite",
+    "copper",
+    "aurora",
+    "studio",
   ],
   companion: [
     "white",

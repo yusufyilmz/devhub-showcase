@@ -31,6 +31,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `build`     | `tsdown`                 |
 | `format`    | `biome format --write .` |
 | `lint`      | `biome lint .`           |
+| `test`      | `vitest run`             |
 | `typecheck` | `tsc --noEmit`           |
 
 | Dependency                  | Declared version | Kind            |

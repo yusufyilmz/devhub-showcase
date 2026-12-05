@@ -60,6 +60,7 @@ export type { ProfileSnapshot } from "./profile-snapshot";
 export {
   cvPath,
   editCvPath,
+  isPlaceholderUsername,
   reservedUsernames,
   usernameSchema,
 } from "./username";

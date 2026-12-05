@@ -15,7 +15,7 @@ const reviewSchema = z.object({
   collections: z
     .array(z.object({ published: z.number(), slug: z.string(), title: z.string() }))
     .default([]),
-  handle: z.string(),
+  handle: z.string().nullable(),
   history: z.array(z.object({ createdAt: z.string(), id: pageForgeIdSchema, number: z.number() })),
   pages: z.array(
     z.object({
@@ -34,11 +34,22 @@ const reviewSchema = z.object({
 export type PageForgeReview = z.output<typeof reviewSchema>;
 
 const releaseSchema = z.object({
+  alternates: z.record(z.string(), z.string()).default({}),
   collections: z.array(pageForgeCollectionProjectionSchema).default([]),
   content: pageForgePageContentSchema,
+  handle: z.string().optional(),
   id: pageForgeIdSchema,
+  locale: z.string().optional(),
   path: z.string(),
-  routes: z.array(z.object({ id: pageForgeIdSchema, path: z.string(), title: z.string() })),
+  routes: z.array(
+    z.object({
+      id: pageForgeIdSchema,
+      locale: z.string().optional(),
+      path: z.string(),
+      sourceId: pageForgeIdSchema.optional(),
+      title: z.string(),
+    }),
+  ),
   settings: pageForgeSettingsSchema,
 });
 const pathsSchema = z.array(z.object({ handle: z.string(), path: z.string() }));
@@ -86,22 +97,27 @@ export class PageForgeReleaseRepository {
     return assetsSchema.parse(data);
   }
 
-  async uploadAsset(siteId: string, label: string, encoded: string, requestId?: string) {
-    if (requestId) {
-      const { error } = await this.client.rpc("pageforge_allocate", {
-        input: { label, png: encoded, site: siteId },
-        operation: "image",
-        request_id: requestId,
-      });
-      if (error) throw new PageForgePersistenceError(error.code);
-      return;
-    }
-    const { error } = await this.client.rpc("pageforge_upload_asset", {
-      asset_label: label,
-      png_base64: encoded,
-      target_site: siteId,
-    });
+  /** Returns the new asset id when the database reports it. */
+  async uploadAsset(
+    siteId: string,
+    label: string,
+    encoded: string,
+    requestId?: string,
+  ): Promise<string | undefined> {
+    const { data, error } = requestId
+      ? await this.client.rpc("pageforge_allocate", {
+          input: { label, png: encoded, site: siteId },
+          operation: "image",
+          request_id: requestId,
+        })
+      : await this.client.rpc("pageforge_upload_asset", {
+          asset_label: label,
+          png_base64: encoded,
+          target_site: siteId,
+        });
     if (error) throw new PageForgePersistenceError(error.code);
+    const id = z.uuid().safeParse(data);
+    return id.success ? id.data.toLowerCase() : undefined;
   }
 
   async setAssetApproval(siteId: string, assetId: string, approved: boolean) {

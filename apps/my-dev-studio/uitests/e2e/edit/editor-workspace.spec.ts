@@ -1,30 +1,15 @@
-import { expect, test } from "@playwright/test";
-
 import { urls } from "@shared/config/urls";
 
 import { openEditor, selectEditorSection, showEditorPreview } from "../support/editor";
+import { expect, test } from "../support/fixture-owners";
 
 test("editor workspace keeps draft editing, preview and publication separate", async ({
   page,
   context,
+  seedOwner,
 }, info) => {
   const mobile = info.project.name.startsWith("mobile");
-  const id = `e2e2e2e2-e2e2-42e2-82e2-e2e2e2e2e2e${mobile ? 1 : 0}`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    "fixture",
-    Buffer.from(JSON.stringify({ exp, sub: id })).toString("base64url"),
-    "signature",
-  ].join(".");
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: "http://localhost:3100",
-      value: `base64-${Buffer.from(JSON.stringify({ access_token: token, expires_at: exp, expires_in: 3600, refresh_token: "fixture-refresh", token_type: "bearer", user: { email: "owner@example.test", id } })).toString("base64url")}`,
-    },
-  ]);
-  const username = `${mobile ? "mobile" : "desktop"}-workspace-owner`;
+  const { username } = await seedOwner("workspace");
   const endpoint = urls.studio.profile();
   let saves = 0;
   page.on("request", (request) => {
@@ -77,7 +62,6 @@ test("editor workspace keeps draft editing, preview and publication separate", a
   await expect(entry).toHaveAttribute("aria-expanded", "true");
   await selectEditorSection(page, "Profile");
   await expect(title).toHaveValue("Unsaved editor workspace title");
-  await page.screenshot({ path: info.outputPath("editor-section.png") });
   await page.getByRole("button", { name: "Done editing" }).click();
   await expect(workspace.getByRole("region", { name: "Edit Profile" })).toHaveCount(0);
   await expect(page.getByRole("button", { exact: true, name: "Edit" })).toBeFocused();
@@ -136,8 +120,6 @@ test("editor workspace keeps draft editing, preview and publication separate", a
   expect(saves).toBe(savesBeforeStartingOver);
   await title.fill("Unsaved editor workspace title");
   await showEditorPreview(page);
-  await page.screenshot({ path: info.outputPath("editor-workspace-viewport.png") });
-  await page.screenshot({ fullPage: true, path: info.outputPath("editor-workspace.png") });
   expect((await page.request.get(`/${username}`)).status()).toBe(404);
   await context.clearCookies();
   expect((await page.request.get(endpoint)).status()).toBe(403);
@@ -145,33 +127,10 @@ test("editor workspace keeps draft editing, preview and publication separate", a
 
 test("editor panels fit the viewport and keep the profile menu available", async ({
   page,
-  context,
+  seedOwner,
 }, info) => {
   const mobile = info.project.name.startsWith("mobile");
-  const id = `e2e2e2e2-e2e2-42e2-82e2-e2e2e2e2e2e${mobile ? 1 : 0}`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    "fixture",
-    Buffer.from(JSON.stringify({ exp, sub: id })).toString("base64url"),
-    "signature",
-  ].join(".");
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: info.project.use.baseURL ?? "http://localhost:3100",
-      value: `base64-${Buffer.from(
-        JSON.stringify({
-          access_token: token,
-          expires_at: exp,
-          expires_in: 3600,
-          refresh_token: "fixture-refresh",
-          token_type: "bearer",
-          user: { email: "owner@example.test", id },
-        }),
-      ).toString("base64url")}`,
-    },
-  ]);
+  const { username } = await seedOwner("workspace");
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   const root = page.locator("html");
@@ -182,7 +141,7 @@ test("editor panels fit the viewport and keep the profile menu available", async
   } else {
     await page.getByRole("link", { name: "My studio" }).click();
   }
-  await expect(page).toHaveURL(`/${mobile ? "mobile" : "desktop"}-workspace-owner/edit`);
+  await expect(page).toHaveURL(`/${username}/edit`);
   await expect(page.getByRole("navigation", { name: "Footer navigation" })).toHaveCount(0);
   const initialMode = await root.getAttribute("data-theme");
   const mode = initialMode === "dark" ? "light" : "dark";

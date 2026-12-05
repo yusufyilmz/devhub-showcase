@@ -19,6 +19,7 @@ import {
   sitePath,
 } from "@/services/pageforge/builder-paths";
 
+import type { ApproveImageAction } from "./gallery-images-editor";
 import { PageInspector } from "./page-inspector";
 import { type LoadDraftAction, type SaveDraftAction, usePageDraft } from "./use-page-draft";
 
@@ -27,6 +28,7 @@ function newIds() {
 }
 
 export function PageBuilder({
+  approveImage,
   assets = [],
   initial,
   loadAction,
@@ -36,6 +38,7 @@ export function PageBuilder({
   pageId,
   pages,
 }: {
+  approveImage?: ApproveImageAction;
   assets?: PageForgeAsset[];
   initial: PageForgeDraft;
   loadAction: LoadDraftAction;
@@ -264,13 +267,22 @@ export function PageBuilder({
                 className="min-w-24 flex-1"
                 onChange={(event) => {
                   const value = event.currentTarget.value;
-                  if (value === "text" || value === "hero" || value === "cta") setKind(value);
+                  if (
+                    value === "text" ||
+                    value === "hero" ||
+                    value === "cta" ||
+                    value === "list" ||
+                    value === "gallery"
+                  )
+                    setKind(value);
                 }}
                 value={kind}
               >
                 <option value="text">Text</option>
                 <option value="hero">Hero</option>
                 <option value="cta">Call to action</option>
+                <option value="list">List (features, pricing, links…)</option>
+                <option value="gallery">Image gallery</option>
               </NativeSelect>
               <Button onClick={add} ref={addButton} variant="outline">
                 Add section
@@ -279,6 +291,7 @@ export function PageBuilder({
           </fieldset>
           {active && section && (
             <PageInspector
+              approveImage={approveImage}
               assets={assets}
               disabled={locked}
               key={active.id}
@@ -289,6 +302,7 @@ export function PageBuilder({
               pages={pages.map(({ id, title }) => ({ id, label: title }))}
               placement={active}
               section={section}
+              siteId={siteId}
             />
           )}
         </div>
@@ -313,6 +327,7 @@ export function PageBuilder({
               content={editor.draft}
               embedded
               hrefForPage={hrefForPage}
+              mediaPlaceholders
               navigationLabels={labels}
               pageId={pageId}
               settings={settings}

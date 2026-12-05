@@ -2,4 +2,23 @@
 
 - [AGENTS.md](AGENTS.md) is authoritative. Read its applicable sections and any scoped `AGENTS.md` before editing, and its verification gates before running checks. Preserve unrelated work and keep security checks in place.
 - Start discovery with bounded repository lookup using `--limit 1 --max-tokens 1000`. Use `lookup symbol` to confirm declared exports. Give `bounded-code-explorer` a focused question and the relevant lookup results.
+- Before any Notion ticket or user-facing page, read the `mydevstudio-product-direction` skill (product model, live-site visual bar, theming, component map).
 - Open `/repo-architecture`, `/repo-development`, `/repo-ui`, `/repo-workflow`, or `/repo-pr` when you need that guide.
+- Commands: on macOS `sed -i` needs a suffix (`sed -i ''`). For multi-line edits, use the Edit tool or a short Python script.
+- Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
+- Typecheck: `cd packages/<pkg> && pnpm exec tsc --noEmit -p .`. Don't pipe it, or the exit code is lost.
+- Formatting: `pnpm exec biome check --write <paths>` rewrites files in place, so re-read any file you touched before editing it again.
+- New workspace dependency: run `pnpm install --offline` before typechecking.
+- Python subprocesses can't find `rg`. Walk the tree with `pathlib` instead.
+- Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. Provider components stay in `packages/ui/src/providers`.
+- Sections: each section type is a flat `packages/ui/src/sections/section-*.tsx` file. `section-special-view.tsx` picks the view.
+- PageForge sections (`hero`/`text`/`cta`/`list`/`gallery`): change the zod schema in `packages/lib/src/schemas/page/pageforge.ts` together with the SQL `site_sections_document_check`, the variant check in `save_site_page`, and the renderer in `packages/ui/src/sections/pageforge`. Starters are in `services/pageforge/block-templates.ts` and use the helpers in `starter-kit.ts`.
+- Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.
+- Next.js: never call `notFound()` in `apps/my-dev-studio/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.
+- Spacing classes are hand-written in `packages/ui/src/styles/tokens/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
+- Storybook's `next/image` stand-in ignores `fill` positioning. Add `absolute inset-0 size-full` to `fill` images.
+- `lucide-react` 1.x has no brand icons (Instagram, YouTube, GitHub…). Use a generic glyph next to the platform name.
+- Views in `apps/my-dev-studio/views` can't import from `app/` (there's no `@/app` alias). Bind server actions in the route `page.tsx` and pass them down as props.
+- Usernames: new portfolio profiles get a `cv-<uuid>` placeholder from a DB default. Check `isPlaceholderUsername()` before linking to a public URL.
+- Migrations: add files under `supabase/migrations`. Don't apply them to production without explicit approval (AGENTS.md).
+- Before debugging a red test, run `git status`. Uncommitted work in `packages/ui` (for example `google-import-review.tsx`) can break tests and typechecks.

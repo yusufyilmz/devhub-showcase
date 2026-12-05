@@ -4,9 +4,9 @@ import type React from "react";
 import { useEffect, useId, useState } from "react";
 
 import { Button } from "../../buttons";
-import { Label as LibraryLabel } from "../../forms/label";
+import { Label as LibraryLabel } from "../../components/label";
+import { Textarea } from "../../components/textarea";
 import { TextField } from "../../forms/text-field";
-import { Textarea } from "../../forms/textarea";
 import { projectFormStyles } from "./styles";
 import type { ProjectFormProps } from "./types";
 
@@ -50,7 +50,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         required
         value={formData.title}
       />
-      <LibraryLabel className={projectFormStyles.description} htmlFor={descriptionId} unstyled>
+      <LibraryLabel className={projectFormStyles.description} htmlFor={descriptionId}>
         Description
         <Textarea
           id={descriptionId}

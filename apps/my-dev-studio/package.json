@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "build:e2e": "node uitests/build-fixture-app.mjs",
     "clean": "node -e \"require('node:fs').rmSync('.next',{recursive:true,force:true})\"",
     "demo:seed": "node --env-file-if-exists=.env.local scripts/seed-demo.mjs",
     "dev": "next dev --port=3001",
@@ -16,7 +17,7 @@
     "start": "next start --port=3001",
     "test": "vitest run",
     "test:e2e": "playwright test --project desktop-chromium --project mobile-chromium",
-    "test:ui": "playwright test --project visual-chromium",
+    "test:ui": "playwright test --project visual-desktop --project visual-mobile",
     "typecheck": "next typegen && tsc --noEmit",
     "types:check": "pnpm typecheck"
   },

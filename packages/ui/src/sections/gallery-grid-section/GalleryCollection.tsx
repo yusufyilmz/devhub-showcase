@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "../../buttons";
-import { GalleryLightbox } from "../../overlays/dialog";
+import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
 import { isSectionImage } from "../item-media/section-image";
 import { galleryCollectionStyles } from "./styles";
 import type { GalleryCollectionOptions } from "./types";

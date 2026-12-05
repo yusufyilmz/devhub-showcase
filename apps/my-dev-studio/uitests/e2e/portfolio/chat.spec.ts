@@ -58,7 +58,6 @@ test("public portfolio chat opens a full page and keeps history in the tab", asy
   await expect(sources.getByRole("link").first()).toHaveAttribute("href", /^\/yusufyilmz#/);
   await expect(screen.getByRole("button", { name: "Send message" })).toBeInViewport({ ratio: 1 });
 
-  await page.screenshot({ path: info.outputPath("portfolio-chat-welcome.png") });
   await screen.getByRole("button", { name: question }).click();
   await expect(screen.getByRole("textbox")).toHaveValue(question);
   await screen.getByRole("button", { name: "Send message" }).click();

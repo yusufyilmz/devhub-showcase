@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { runInNewContext } from "node:vm";
 
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";

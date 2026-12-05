@@ -9,9 +9,9 @@ import { cn } from "cn";
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 
 import { Button as LibraryButton } from "../../buttons/button/Button";
-import { Alert, AlertDescription } from "../../feedback/alert";
-import { Input as LibraryInput } from "../input/Input";
-import { Label as LibraryLabel } from "../label/Label";
+import { Alert, AlertDescription } from "../../components/alert";
+import { Input as LibraryInput } from "../../components/input";
+import { Label as LibraryLabel } from "../../components/label";
 
 function LoginVisualPreview() {
   return (

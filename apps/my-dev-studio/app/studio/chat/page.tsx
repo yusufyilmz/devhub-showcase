@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { StudioChat } from "@shared/assistant/studio-chat";
+import { Background } from "@shared/ui/background";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { getAccountMenu } from "@/services/home/get-account-menu";
@@ -27,15 +28,17 @@ export default async function ChatPage() {
   const snapshot = await workspace.repository.read();
   if (!snapshot) redirect("/studio");
   return (
-    <StudioChat
-      accountMenu={await getAccountMenu({ protectDraft: true })}
-      assistantActions={{
-        interviewPrep: chatInterviewPrepAction,
-        propose: chatAssistantProposeAction,
-        status: chatAssistantStatusAction,
-      }}
-      initial={snapshot}
-      saveProfile={saveChatProfileAction}
-    />
+    <Background className="min-h-dvh" effect="aurora">
+      <StudioChat
+        accountMenu={await getAccountMenu({ protectDraft: true })}
+        assistantActions={{
+          interviewPrep: chatInterviewPrepAction,
+          propose: chatAssistantProposeAction,
+          status: chatAssistantStatusAction,
+        }}
+        initial={snapshot}
+        saveProfile={saveChatProfileAction}
+      />
+    </Background>
   );
 }

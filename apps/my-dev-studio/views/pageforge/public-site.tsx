@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
+import { isLocale, localeNames } from "@shared/i18n";
 import { PageForgeCollectionList, PageForgePageComposition } from "@shared/ui/pageforge";
+import { StudioButton } from "@shared/ui/studio-button";
 
 import { publicAssetPath, publicSitePath } from "@/services/pageforge/builder-paths";
 import { getPageForgeCustomOrigin, pageForgePublicUrl } from "@/services/pageforge/domain-routing";
+import { getPageForgeDraftRepository } from "@/services/pageforge/get-draft-repository";
 import { type CollectionQuery, getPublicCollection } from "@/services/pageforge/public-collection";
 import { getPublicRelease } from "@/services/pageforge/public-release";
 import { PublicCollectionView } from "@/views/pageforge/public-collection";
@@ -18,8 +21,8 @@ type Props = {
 async function load({ params, searchParams }: Props) {
   const { handle, path = [] } = await params;
   if (path.length > 2) notFound();
-  const requested = path[0] ?? "";
-  if (path.length < 2) {
+  const requested = path.join("/");
+  if (path.length < 2 || isLocale(path[0])) {
     const release = await getPublicRelease(handle, requested);
     if (release) {
       const origin = await getPageForgeCustomOrigin(release.handle);
@@ -30,7 +33,7 @@ async function load({ params, searchParams }: Props) {
     }
   }
   const { tag, page } = await searchParams;
-  const collection = await getPublicCollection(handle, requested, path[1], tag, page);
+  const collection = await getPublicCollection(handle, path[0] ?? "", path[1], tag, page);
   if (!collection) notFound();
   const collectionPath = collection.entry
     ? `${collection.slug}/${collection.entry.slug}`
@@ -58,12 +61,20 @@ export async function generatePublicSiteMetadata(props: Props): Promise<Metadata
       title: collection.entry?.title ?? collection.title,
     };
   }
-  const { release } = route;
+  const { release, origin } = route;
   const { document } = release.content;
   const title = document.seo?.title ?? document.title;
   const description = document.seo?.description ?? null;
   return {
-    alternates: { canonical: canonicalUrl },
+    alternates: {
+      canonical: canonicalUrl,
+      languages: Object.fromEntries(
+        Object.entries(release.alternates).map(([locale, path]) => [
+          locale,
+          pageForgePublicUrl(release.handle, path, origin),
+        ]),
+      ),
+    },
     description,
     keywords: null,
     openGraph: {
@@ -96,17 +107,29 @@ export default async function PublicSitePage(props: Props) {
     );
   }
   const { canonical, origin, release } = route;
+  const ownerSite = await getPageForgeDraftRepository()
+    .then((repository) => repository.listSites())
+    .then((sites) => sites.find((site) => site.handle === release.handle))
+    .catch(() => undefined);
   const printable = release.content.sections.some(
     ({ document }) => document.kind === "text" && document.menu,
   );
   const routes = new Map(release.routes.map((route) => [route.id, route.path]));
+  const translatedNav = new Map(
+    release.routes
+      .filter((route) => route.locale === release.locale && route.sourceId)
+      .map((route) => [route.sourceId, route]),
+  );
+  const switchLinks = Object.entries(release.alternates).filter(
+    ([locale, path]) => isLocale(locale) && path !== release.path,
+  );
   return (
     <>
       <PageForgePageComposition
         assetUrl={(id) => publicAssetPath(release.handle, id)}
         content={release.content}
         hrefForPage={(id) => {
-          const path = routes.get(id);
+          const path = translatedNav.get(id)?.path ?? routes.get(id);
           return path === undefined
             ? undefined
             : origin
@@ -114,18 +137,48 @@ export default async function PublicSitePage(props: Props) {
               : publicSitePath(release.handle, path);
         }}
         navigationLabels={Object.fromEntries(
-          release.routes.map((route) => [route.id, route.title]),
+          release.routes.map((route) => [
+            route.id,
+            translatedNav.get(route.id)?.title ?? route.title,
+          ]),
         )}
         pageId={release.id}
-        settings={release.settings}
+        settings={{ ...release.settings, language: release.locale ?? release.settings.language }}
       >
+        {ownerSite && (
+          <StudioButton
+            className="w-fit"
+            href={pageForgePublicUrl(release.handle, "studio")}
+            variant="outline"
+          >
+            Edit in Studio
+          </StudioButton>
+        )}
+        {switchLinks.length > 0 && (
+          <nav aria-label={release.locale === "tr" ? "Sayfa dili" : "Page language"}>
+            {switchLinks.map(
+              ([locale, path]) =>
+                isLocale(locale) && (
+                  <StudioButton
+                    href={pageForgePublicUrl(release.handle, path, origin)}
+                    key={locale}
+                    lang={locale}
+                    variant="link"
+                  >
+                    {localeNames[locale]}
+                  </StudioButton>
+                ),
+            )}
+          </nav>
+        )}
         {release.collections.map((collection) => (
           <PageForgeCollectionList
             collection={collection}
             embedded
             href={(path) => pageForgePublicUrl(release.handle, path, origin)}
             key={collection.slug}
-            language={release.settings.language}
+            language={release.locale ?? release.settings.language}
+            layout={release.content.document.layout}
           />
         ))}
       </PageForgePageComposition>

@@ -1,10 +1,10 @@
 "use client";
 
+import { cn } from "cn";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 import { Button } from "../../buttons/button";
 import { StudioButton } from "../../buttons/studio-button";
-import { Flex } from "../../layout/flex";
 import {
   Dialog,
   DialogClose,
@@ -12,8 +12,9 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "../dialog/Dialog";
-import { galleryLightboxStyles } from "./styles";
+} from "../../components/dialog";
+import { Flex } from "../../layout/flex";
+import { galleryLightboxSizes, galleryLightboxStyles } from "./styles";
 import type { GalleryLightboxOptions } from "./types";
 
 export function GalleryLightbox({
@@ -40,7 +41,8 @@ export function GalleryLightbox({
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       {active && (
         <DialogContent
-          className={galleryLightboxStyles.dialog}
+          className={cn(galleryLightboxStyles.dialog, size && galleryLightboxSizes[size])}
+          data-size={size}
           onKeyDown={(event) => {
             if (
               event.defaultPrevented ||
@@ -56,7 +58,6 @@ export function GalleryLightbox({
             }
           }}
           showCloseButton={false}
-          size={size}
         >
           <Flex className="min-w-0" direction="column" gap="lg">
             <header className={galleryLightboxStyles.header}>
@@ -100,7 +101,7 @@ export function GalleryLightbox({
               </Button>
               {active.href && (
                 <StudioButton href={active.href} variant="outline">
-                  Open full page ↗
+                  {active.actionLabel ?? "Open full page"} ↗
                 </StudioButton>
               )}
             </nav>

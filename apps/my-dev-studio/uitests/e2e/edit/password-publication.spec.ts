@@ -48,9 +48,6 @@ test("protected publication gates pages, CV and generated assets and revokes old
     const tab = await visitor.newPage();
     await tab.goto(`http://localhost:3100/${username}`);
     await expect(tab.getByRole("heading", { name: "This portfolio is protected" })).toBeVisible();
-    await tab
-      .locator(".portfolio-password-gate")
-      .screenshot({ path: `/tmp/password-gate-${n ? "mobile" : "desktop"}.png` });
     const anonymous = await visitor.request.get(
       `http://127.0.0.1:3101/rest/v1/portfolio_publications?id=eq.${profileId}`,
     );

@@ -3,16 +3,21 @@
 import type { ComponentProps } from "react";
 
 import { ProfileEditor } from "@shared/assistant/studio-workspace";
+import type {
+  AssistantActions,
+  CvLibrary,
+  PortfolioActions,
+  SectionLibrary,
+} from "@shared/runtime/studio";
 import {
-  type AssistantActions,
   AssistantActionsProvider,
-  type CvLibrary,
   CvLibraryProvider,
-  type PortfolioActions,
+  HeroImageUploadProvider,
   PortfolioActionsProvider,
-  type SectionLibrary,
   SectionLibraryProvider,
 } from "@shared/ui/providers";
+
+import { uploadHeroImage } from "@/services/hero-image/upload-hero-image";
 
 import { PreviewContent } from "./PreviewContent";
 
@@ -33,7 +38,9 @@ export function StudioProfileEditor({
       <AssistantActionsProvider actions={assistantActions}>
         <CvLibraryProvider library={cvLibrary}>
           <SectionLibraryProvider library={sectionLibrary}>
-            <ProfileEditor {...props} preview={PreviewContent} />
+            <HeroImageUploadProvider upload={uploadHeroImage}>
+              <ProfileEditor {...props} preview={PreviewContent} />
+            </HeroImageUploadProvider>
           </SectionLibraryProvider>
         </CvLibraryProvider>
       </AssistantActionsProvider>

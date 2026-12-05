@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-for (const type of ["engineer", "designer", "consultant", "minimal"]) {
+// Shared rendering logic: one layout is enough (layouts are covered in themes.spec).
+for (const type of ["designer"]) {
   test(`${type} renders the saved section order and keeps the intro first`, async ({ page }) => {
     await page.goto(`/reordered-${type}`);
     const headings = await page

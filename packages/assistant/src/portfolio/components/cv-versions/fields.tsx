@@ -2,7 +2,7 @@
 import { type CvLayout, cvLayouts, type Language } from "@shared/config";
 import { normalizeCvProfile } from "@shared/lib/profiles";
 import { Button } from "@shared/ui/button";
-import { Field, SelectField } from "@shared/ui/forms";
+import { EditorField, SelectField } from "@shared/ui/forms";
 
 import { FieldVisibilityEditor } from "../field-visibility";
 import type { CvVersionFieldsProps } from "./types";
@@ -12,13 +12,17 @@ export function CvVersionFields({ variant, onChange }: CvVersionFieldsProps) {
     onChange({ ...variant, profile: normalizeCvProfile({ ...profile, ...change }) });
   return (
     <section aria-label="CV version content" className="grid min-w-0 gap-s">
-      <Field
+      <EditorField
         label="Version name"
         onChange={(name) => onChange({ ...variant, name })}
         value={variant.name}
       />
-      <Field label="Version title" onChange={(title) => update({ title })} value={profile.title} />
-      <Field
+      <EditorField
+        label="Version title"
+        onChange={(title) => update({ title })}
+        value={profile.title}
+      />
+      <EditorField
         label="Version summary"
         onChange={(summary) => update({ summary })}
         value={profile.summary}

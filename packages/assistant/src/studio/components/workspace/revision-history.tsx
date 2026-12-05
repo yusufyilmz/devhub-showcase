@@ -2,7 +2,7 @@
 import { useCallback } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
-import { usePortfolioActions } from "@shared/ui/providers";
+import { usePortfolioActions } from "@shared/runtime/studio";
 
 import { RevisionHistory } from "../../../portfolio/components/index";
 export function OwnerRevisionHistory({

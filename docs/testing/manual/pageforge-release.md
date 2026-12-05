@@ -19,6 +19,5 @@ A browser check at 320 and 1440 pixels confirmed no horizontal overflow at the s
 
 ## Local checks
 
-- Run `pnpm exec vitest run --project pglite packages/lib/src/db/rls/pageforge-release.test.ts` for publication, snapshot isolation, stale reviews, replay, withdrawal, history, canonical aliases, assets and atomic template allocation.
 - Run `pnpm --filter my-dev-studio build` and `pnpm test:e2e:studio`. The PageForge browser test uses the same SQL migrations through a disposable PGlite fixture. No hosted provider calls are needed.
 - See [pilot capacity and rollout](pageforge-pilot.md) for Free and Premium limits, test-mode Stripe prerequisites and withdrawal operations.

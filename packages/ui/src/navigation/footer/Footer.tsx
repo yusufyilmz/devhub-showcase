@@ -1,84 +1,178 @@
-import "../chrome.css";
+import type { ReactNode } from "react";
 
 import { Slot } from "@radix-ui/react-slot";
+import { cn } from "cn";
+import { ArrowUpRight } from "lucide-react";
 
-import { profile as fallback, getNameInitials, getPortfolioCopy } from "@shared/config";
+import { profile as fallback, getPortfolioCopy, type PortfolioProfile } from "@shared/config";
+import { getMessages, type Locale } from "@shared/i18n";
 
+import { Brand, Wordmark } from "../brand";
 import { footerStyles } from "./styles";
-import type { FooterOptions } from "./types";
+import type { FooterLink, FooterLinkGroup, FooterOptions } from "./types";
 
+const isWebLink = (href: string) => /^https?:\/\//i.test(href);
+
+/** Slot 4 on user pages: the MyDevStudio brand with an invitation to build your own. */
+export function FooterPlatform({ locale = "en" }: { locale?: Locale }) {
+  const { homeFooter } = getMessages(locale).home;
+  return (
+    <>
+      <Brand />
+      <p className={footerStyles.description}>{homeFooter.platformTagline}</p>
+      <a className={footerStyles.action} href="/login">
+        {homeFooter.createWebsite}
+        <ArrowUpRight aria-hidden="true" size={14} />
+      </a>
+    </>
+  );
+}
+
+/** Contact column: visible profile contact fields, then the owner's own footer links. */
+function contactLinks(profile: PortfolioProfile): FooterLink[] {
+  const visible = (field: "email" | "website" | "linkedin" | "github") =>
+    Boolean(profile[field]?.trim()) && profile.websiteFields?.[field] !== false;
+  const links: FooterLink[] = [];
+  if (visible("email")) {
+    links.push({ href: `mailto:${profile.email}`, id: "profile-email", label: profile.email });
+  }
+  for (const [field, label] of [
+    ["website", getPortfolioCopy(profile.portfolioLanguage).website],
+    ["linkedin", "LinkedIn"],
+    ["github", "GitHub"],
+  ] as const) {
+    if (visible(field) && isWebLink(profile[field])) {
+      links.push({ external: true, href: profile[field], id: `profile-${field}`, label });
+    }
+  }
+  for (const link of profile.footer?.links ?? []) {
+    if (isWebLink(link.href) && link.label.trim()) links.push({ ...link, external: true });
+  }
+  return links;
+}
+
+/** What a user page shows when the caller passes only the owner's profile. */
+function profileDefaults(
+  profile: PortfolioProfile | undefined,
+  explore: readonly FooterLink[] | undefined,
+  hasPlatform: boolean,
+): {
+  action?: ReactNode;
+  brand?: ReactNode;
+  credit?: string;
+  description?: string;
+  groups: readonly FooterLinkGroup[];
+} {
+  if (!profile) return { groups: [] };
+  const text = getPortfolioCopy(profile.portfolioLanguage);
+  return {
+    action: hasPlatform ? undefined : (
+      <a className={footerStyles.action} href="/login">
+        {text.createCv}
+        <ArrowUpRight aria-hidden="true" size={14} />
+      </a>
+    ),
+    brand: <Wordmark name={profile.name} size="lg" />,
+    credit: `© ${new Date().getFullYear()} ${profile.name}`,
+    description: profile.footer?.description?.trim() || text.footer,
+    groups: [
+      { links: explore ?? [], title: text.explore },
+      { links: contactLinks(profile), title: text.contact },
+    ],
+  };
+}
+
+function FooterNavigation({
+  columns,
+  groups,
+  label,
+}: {
+  columns: keyof typeof footerStyles.navigationSpan;
+  groups: readonly FooterLinkGroup[];
+  label: string;
+}) {
+  return (
+    <nav
+      aria-label={label}
+      className={cn(footerStyles.navigation, footerStyles.navigationSpan[columns])}
+    >
+      {groups.map(({ title, links }) => (
+        <div className="min-w-0" key={title}>
+          <h2 className={footerStyles.groupTitle}>{title}</h2>
+          <ul className={footerStyles.linkList}>
+            {links.map(({ id, href, label: text, external }) => (
+              <li key={id ?? href}>
+                <a
+                  className={footerStyles.link}
+                  href={href}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  target={external ? "_blank" : undefined}
+                >
+                  {text}
+                  {external && <ArrowUpRight aria-hidden="true" className="shrink-0" size={13} />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+/**
+ * Shared site footer. Platform pages pass `brand` and `groups`; user pages pass `profile`
+ * (owner wordmark, footer text, Explore and Contact columns) and `platform` for the
+ * MyDevStudio block on the right.
+ */
 export function Footer({
-  profile = fallback,
-  asChild = false,
-  children,
   brand,
   description,
+  profile = brand == null && description == null ? fallback : undefined,
+  asChild = false,
+  children,
+  action,
   groups,
+  explore,
   credit,
-  navigationLabel = "Footer navigation",
+  navigationLabel,
+  platform,
+  className,
+  contentClassName,
 }: FooterOptions) {
-  if (asChild) return <Slot>{children}</Slot>;
-  if (brand && !groups?.length) {
-    return (
-      <footer className={footerStyles.compact}>
-        {brand}
-        {credit}
-      </footer>
-    );
-  }
-  if (brand) {
-    return (
-      <footer className={footerStyles.platform}>
-        <div className={footerStyles.inner}>
-          <div className={footerStyles.brand}>
-            {brand}
-            {description && <p>{description}</p>}
-          </div>
-          <nav aria-label={navigationLabel} className={footerStyles.navigation}>
-            {groups?.map(({ title, links }) => (
-              <div key={title}>
-                <h2>{title}</h2>
-                <ul>
-                  {links.map(({ href, label, external }) => (
-                    <li key={href}>
-                      <a
-                        href={href}
-                        rel={external ? "noopener noreferrer" : undefined}
-                        target={external ? "_blank" : undefined}
-                      >
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-          {credit && <p className={footerStyles.credit}>{credit}</p>}
-        </div>
-      </footer>
-    );
-  }
-  const text = getPortfolioCopy(profile.portfolioLanguage);
+  if (asChild) return <Slot className={className}>{children}</Slot>;
+
+  const defaults = profileDefaults(profile, explore, Boolean(platform));
+  const linkGroups = (groups ?? defaults.groups).filter((group) => group.links.length);
+  const footerBrand = brand ?? defaults.brand;
+  const footerDescription = description ?? defaults.description;
+  const footerAction = action ?? defaults.action;
+  const footerCredit = credit ?? defaults.credit;
+  const navLabel = navigationLabel ?? getPortfolioCopy(profile?.portfolioLanguage).footerNavigation;
+  // 12-column row: link columns take 2 each, the platform block 3, the brand the rest.
+  const columns = Math.min(linkGroups.length, 4) as 0 | 1 | 2 | 3 | 4;
+  const brandSpan = Math.max(4, 12 - columns * 2 - (platform ? 3 : 0));
+
   return (
-    <footer className={footerStyles.element1}>
-      <div>
-        <a className={footerStyles.element2} href="#summary">
-          {getNameInitials(profile.name)}
-          <span>.</span>
-        </a>
-        <p>{text.footer}</p>
-      </div>
-      <div>
-        {profile.github && (
-          <a href={profile.github} rel="noopener noreferrer" target="_blank">
-            GitHub ↗
-          </a>
-        )}
-        <a href="/login">{text.createCv}</a>
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
+    <footer className={cn(footerStyles.root, platform && footerStyles.dockSpace, className)}>
+      <div className={cn(footerStyles.inner, contentClassName)}>
+        <div className={footerStyles.main}>
+          <div
+            className={cn(
+              footerStyles.brand,
+              footerStyles.brandSpan[brandSpan as keyof typeof footerStyles.brandSpan],
+            )}
+          >
+            {footerBrand}
+            {footerDescription && <p className={footerStyles.description}>{footerDescription}</p>}
+            {footerAction}
+          </div>
+          {columns > 0 && (
+            <FooterNavigation columns={columns} groups={linkGroups} label={navLabel} />
+          )}
+          {platform && <div className={footerStyles.attribution}>{platform}</div>}
+        </div>
+        {footerCredit && <p className={footerStyles.credit}>{footerCredit}</p>}
       </div>
     </footer>
   );

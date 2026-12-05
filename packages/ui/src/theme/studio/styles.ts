@@ -16,7 +16,7 @@ export const themePickerStyles = {
   element1: "mb-7 min-w-0 border-0 p-0 [&_legend]:mb-3 [&_legend]:text-xl [&_legend]:font-semibold",
   element2: "grid grid-cols-2 gap-4 max-[600px]:grid-cols-1",
   element3:
-    "grid min-w-0 cursor-pointer grid-cols-[1.125rem_minmax(0,1fr)] items-center gap-sm rounded-xl border border-border/75 bg-card p-md hover:bg-muted/40 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring data-[selected=true]:border-primary/55 data-[selected=true]:bg-primary/5 [&_input]:size-[18px] [&_input]:accent-primary [&_strong]:text-sm [&>span:not(.theme-preview)]:col-span-full [&>span:not(.theme-preview)]:text-sm [&>span:not(.theme-preview)]:leading-relaxed [&>span:not(.theme-preview)]:text-muted-foreground",
+    "grid min-w-0 cursor-pointer grid-cols-[1.125rem_minmax(0,1fr)] items-center gap-sm rounded-xl border border-border/75 bg-card p-md hover:bg-muted/40 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring data-[selected=true]:border-primary/55 data-[selected=true]:bg-primary/5 [&_strong]:text-sm [&>span:not(.theme-preview)]:col-span-full [&>span:not(.theme-preview)]:text-sm [&>span:not(.theme-preview)]:leading-relaxed [&>span:not(.theme-preview)]:text-muted-foreground",
   element4:
     "theme-preview min-w-0 wrap-anywhere rounded-lg border border-border/75 bg-background p-md text-foreground col-span-full block min-h-32 [&_b]:mb-2.5 [&_b]:block [&_b]:font-[family-name:var(--portfolio-display)] [&_b]:text-[25px] [&_b]:leading-tight [&_b]:font-[var(--portfolio-heading-weight)] [&>i]:block [&>i]:h-1 [&>i]:w-[70%] [&>i]:bg-[color-mix(in_srgb,var(--muted-foreground)_35%,transparent)]",
   element5:

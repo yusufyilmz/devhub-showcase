@@ -20,6 +20,7 @@ export { ChatComposer } from "./chat-composer/ChatComposer";
 // Individual Chat Components
 export { HomeChatLauncher } from "./chat-launcher/chat-launcher";
 export { ChatSection } from "./chat-section/ChatSection";
+export { type ChatStarter, ChatWindow, type ChatWindowProps } from "./chat-window";
 export { PortfolioChat, type PortfolioChatProps } from "./portfolio-chat";
 export { PremiumWidget, PremiumWidgetView } from "./premium-chat";
 export { StudioChatScreen } from "./studio-chat-screen/StudioChatScreen";

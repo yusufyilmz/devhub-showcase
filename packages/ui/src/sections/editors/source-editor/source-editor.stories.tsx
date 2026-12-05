@@ -20,7 +20,7 @@ const meta = {
     return <SourceEditor {...args} onChange={setSection} section={section} />;
   },
   tags: ["autodocs"],
-  title: "Assistant/Editors/Source Editor",
+  title: "UI/Sections/Editors/Source Editor",
 } satisfies Meta<typeof SourceEditor>;
 
 export default meta;

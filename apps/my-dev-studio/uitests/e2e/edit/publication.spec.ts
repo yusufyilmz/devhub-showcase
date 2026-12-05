@@ -1,32 +1,14 @@
-import { expect, test } from "@playwright/test";
-
 import { openEditor, selectEditorSection } from "../support/editor";
+import { expect, test } from "../support/fixture-owners";
 import { confirmPublication } from "../support/publication";
 
 test("private saves, explicit snapshots, independent fields, rename and withdrawal", async ({
   page,
   context,
   browser,
-}, info) => {
-  const mobile = info.project.name.startsWith("mobile");
-  const index = mobile ? 1 : 0;
-  const id = `52525252-5252-4252-8252-52525252525${index}`;
-  const profileId = `51515151-5151-4151-8151-51515151515${index}`;
-  const username = `${mobile ? "mobile" : "desktop"}-publication-owner`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    "fixture",
-    Buffer.from(JSON.stringify({ exp, sub: id })).toString("base64url"),
-    "signature",
-  ].join(".");
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: "http://localhost:3100",
-      value: `base64-${Buffer.from(JSON.stringify({ access_token: token, expires_at: exp, expires_in: 3600, refresh_token: "fixture-refresh", token_type: "bearer", user: { email: `publication${index}@example.test`, id } })).toString("base64url")}`,
-    },
-  ]);
+  seedOwner,
+}) => {
+  const { email, profileId, username } = await seedOwner("publication");
   const visitor = await browser.newContext();
   const publicPage = await visitor.newPage();
   await page.goto(`/${username}/edit`);
@@ -67,7 +49,7 @@ test("private saves, explicit snapshots, independent fields, rename and withdraw
     )
   ).json();
   expect(web.document.email).toBe("");
-  expect(cv.document.email).toBe(`publication${index}@example.test`);
+  expect(cv.document.email).toBe(email);
   expect(cv.document.phone).toBe("");
   expect((await visitor.request.get(`http://localhost:3100/${username}/cv.pdf`)).status()).toBe(
     200,
@@ -144,6 +126,5 @@ test("private saves, explicit snapshots, independent fields, rename and withdraw
   ).toBe(404);
   // Stale-revision conflicts and non-manager denial are server-action results now; they are covered by
   // services/publication/publication.test.ts rather than by direct POSTs from this spec.
-  await page.screenshot({ fullPage: true, path: info.outputPath("publication-controls.png") });
   await visitor.close();
 });

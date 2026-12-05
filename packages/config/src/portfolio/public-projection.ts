@@ -43,6 +43,7 @@ function projectCv(profile: PortfolioProfile) {
   if (profile.cvSettings?.includeProjects === false) profile.projects = [];
   if (profile.cvSettings?.includeLanguages === false) profile.languages = [];
   profile.customSections = undefined;
+  profile.footer = undefined;
   profile.hero = undefined;
   profile.site = undefined;
   profile.sectionSequence = undefined;

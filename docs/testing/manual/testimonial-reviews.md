@@ -27,4 +27,3 @@ Preview verification pending.
 ## Related checks
 
 - [Browser scenario](../../../apps/my-dev-studio/uitests/e2e/edit/testimonial-reviews.spec.ts)
-- [Local database permissions and decision checks](../../../packages/lib/src/db/rls/portfolio-reviews.test.ts)

@@ -11,9 +11,10 @@ import {
   profile as exampleProfile,
   type PortfolioProfile,
 } from "@shared/config";
+import type { SectionLibrary } from "@shared/runtime/studio";
 
 import { SelectField } from "../../forms";
-import { type SectionLibrary, SectionLibraryProvider } from "../../providers";
+import { SectionLibraryProvider } from "../../providers";
 import {
   EducationEditor,
   ExperienceEditor,
@@ -61,7 +62,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  title: "Assistant/Sections/Studio/Section Editors",
+  title: "UI/Sections/Studio/Section Editors",
 } satisfies Meta<typeof SectionEditorExample>;
 
 export default meta;

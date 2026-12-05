@@ -1,63 +1,20 @@
 import { z } from "zod";
 
+import { type PageForgeSection, pageForgeSiteSchema } from "../../schemas/page/pageforge";
+import { pageForgeBlockStarters } from "./block-templates";
 import {
-  type PageForgePage,
-  type PageForgePlacement,
-  type PageForgeSection,
-  pageForgeSiteSchema,
-} from "../../schemas/page/pageforge";
+  copy,
+  fixtureId,
+  starterIds as ids,
+  intro,
+  link,
+  type Starter,
+  type StarterPage,
+  sample,
+  starterPage,
+} from "./starter-kit";
 
-const ids = {
-  about: "10000000-0000-4000-8000-000000000002",
-  home: "10000000-0000-4000-8000-000000000001",
-} as const;
-
-export const pageForgeSectionPresets = {
-  cta: {
-    id: "cta",
-    presentation: { surface: "plain", variant: "button", width: "contained" },
-    section: {
-      destination: { pageId: ids.home, type: "page" },
-      kind: "cta",
-      label: "Learn more",
-      schemaVersion: 1,
-    },
-    version: 1,
-  },
-  hero: {
-    id: "hero",
-    presentation: { surface: "plain", variant: "stacked", width: "contained" },
-    section: { heading: "Hero", kind: "hero", schemaVersion: 1 },
-    version: 1,
-  },
-  text: {
-    id: "text",
-    presentation: { surface: "plain", variant: "prose", width: "contained" },
-    section: { body: "", heading: "Text", kind: "text", schemaVersion: 1 },
-    version: 1,
-  },
-} as const satisfies Record<
-  string,
-  {
-    id: string;
-    version: number;
-    section: PageForgeSection;
-    presentation: PageForgePlacement["presentation"];
-  }
->;
-
-function sample(id: string, document: PageForgeSection, region: PageForgePlacement["region"]) {
-  return {
-    placement: {
-      id,
-      presentation: pageForgeSectionPresets[document.kind].presentation,
-      region,
-      sectionId: id,
-      visible: true,
-    },
-    section: { document, id },
-  };
-}
+export { pageForgeSectionPresets, pageForgeStarterCategories } from "./starter-kit";
 
 const hero = sample(
   "20000000-0000-4000-8000-000000000001",
@@ -117,72 +74,10 @@ export const pageForgeStarter = {
   version: 1,
 } satisfies Starter;
 
-type StarterPage = {
-  key: string;
-  id: string;
-  slug: string;
-  document: PageForgePage;
-  sections: { id: string; document: PageForgeSection }[];
-};
-
-type Starter = { id: string; version: number; label: string; pages: readonly StarterPage[] };
-
-function fixtureId(value: number) {
-  return `30000000-0000-4000-8000-${String(value).padStart(12, "0")}`;
-}
-
-function starterPage(
-  id: number,
-  key: string,
-  title: string,
-  layout: PageForgePage["layout"],
-  blocks: PageForgeSection[],
-): StarterPage {
-  const samples = blocks.map((block, index) =>
-    sample(
-      fixtureId(id * 100 + index),
-      block,
-      index === 0 && block.kind === "hero"
-        ? "hero"
-        : layout === "split-scroll" && index === blocks.length - 1
-          ? "aside"
-          : "main",
-    ),
-  );
-  return {
-    document: {
-      layout,
-      placements: samples.map(({ placement }) => placement),
-      schemaVersion: 1,
-      title,
-    },
-    id: fixtureId(id),
-    key,
-    sections: samples.map(({ section }) => section),
-    slug: key === "intro" ? "home" : key,
-  };
-}
-
-const intro = (heading: string, body: string): PageForgeSection => ({
-  body,
-  heading,
-  kind: "hero",
-  schemaVersion: 1,
-});
-const copy = (heading: string, body: string): PageForgeSection => ({
-  body,
-  heading,
-  kind: "text",
-  schemaVersion: 1,
-});
-const link = (
-  label: string,
-  destination: Extract<PageForgeSection, { kind: "cta" }>["destination"],
-): PageForgeSection => ({ destination, kind: "cta", label, schemaVersion: 1 });
-
 // Sample checkout and inquiry destinations use the existing HTTPS validator.
 export const pageForgePilotStarters: readonly Starter[] = [
   {
+    category: "Personal and creative",
     id: "portfolio",
     label: "Portfolio",
     pages: [
@@ -204,6 +99,7 @@ export const pageForgePilotStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Landing pages",
     id: "product-launch",
     label: "Product Launch",
     pages: [
@@ -218,6 +114,7 @@ export const pageForgePilotStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Personal and creative",
     id: "photo-gallery",
     label: "Photo Gallery",
     pages: [
@@ -234,6 +131,7 @@ export const pageForgePilotStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Business",
     id: "restaurant-menu",
     label: "Restaurant and QR Menu",
     pages: [
@@ -277,6 +175,7 @@ export const pageForgePilotStarters: readonly Starter[] = [
 
 const expansionStarters: readonly Starter[] = [
   {
+    category: "Business",
     id: "trainer",
     label: "Personal Trainer",
     pages: [
@@ -309,6 +208,7 @@ const expansionStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Personal and creative",
     id: "fan-page",
     label: "Fan Page",
     pages: [
@@ -336,6 +236,7 @@ const expansionStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Business",
     id: "showroom",
     label: "Showroom",
     pages: [
@@ -363,6 +264,7 @@ const expansionStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Business",
     id: "emlakci",
     label: "Emlakçı / Property Agency",
     pages: [
@@ -386,6 +288,7 @@ const expansionStarters: readonly Starter[] = [
     version: 1,
   },
   {
+    category: "Business",
     id: "service-event",
     label: "Service and Event",
     pages: [
@@ -414,6 +317,7 @@ const expansionStarters: readonly Starter[] = [
 ];
 
 export const pageForgeStarters: readonly Starter[] = [
+  ...pageForgeBlockStarters,
   ...pageForgePilotStarters,
   ...expansionStarters,
   pageForgeStarter,

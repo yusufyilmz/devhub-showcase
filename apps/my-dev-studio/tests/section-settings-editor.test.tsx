@@ -19,7 +19,7 @@ import type {
   ProfileActionResult,
   ProfileSaveInput,
   SectionLibrary,
-} from "@shared/ui/providers";
+} from "@shared/runtime/studio";
 import { ConfiguredSection, EducationEditor, SectionSettingsEditor } from "@shared/ui/sections";
 
 import { RegisteredSections } from "@/views/published/RegisteredSections";

@@ -84,3 +84,6 @@ test-results/
 .vitest/
 
 .playwright-mcp/
+
+# Personal Claude Code notes
+.claude.local.md

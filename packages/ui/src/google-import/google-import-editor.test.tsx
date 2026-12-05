@@ -1,14 +1,10 @@
-// @vitest-environment jsdom
-
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@shared/config";
+import type { PortfolioActions } from "@shared/runtime/studio";
 
-import {
-  type PortfolioActions,
-  PortfolioActionsProvider,
-} from "../providers/PortfolioActionsProvider";
+import { PortfolioActionsProvider } from "../providers";
 import { GoogleImportEditor } from "./google-import-editor";
 
 const mocks = vi.hoisted(() => ({
@@ -89,7 +85,9 @@ describe("GoogleImportUi", () => {
     render(withActions(<GoogleImportEditor onChange={change} profile={profile} />));
     expect(mocks.load).not.toHaveBeenCalled();
     expect(mocks.request).not.toHaveBeenCalled();
-    expect((screen.getByLabelText("Birthdate (optional)") as HTMLInputElement).checked).toBe(false);
+    expect(
+      screen.getByRole("checkbox", { checked: false, name: "Birthdate (optional)" }),
+    ).toBeTruthy();
     await consent();
     await screen.findByText("Review Google profile details");
     expect(change).not.toHaveBeenCalled();

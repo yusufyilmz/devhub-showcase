@@ -116,10 +116,23 @@ export const chatStyles = {
 } as const;
 
 export const chatComposerStyles = {
+  badge:
+    "inline-flex items-center gap-1.5 rounded-[7px] border border-primary/20 bg-primary/[0.08] px-2.5 py-[5px] text-[11px] font-bold text-[color-mix(in_srgb,var(--primary)_45%,var(--foreground))] [&_svg]:size-[15px] [&_svg]:text-primary",
   element1:
     "studio-chat-composer [display:flex] [gap:var(--spacing-xs)] [align-items:end] [padding:var(--spacing-xs)] [background:var(--card)] [border:1px_solid_var(--border)] [border-radius:var(--radius-2xl)] [box-shadow:var(--shadow-sm)] [&[data-has-controls='true']]:[display:grid] [&[data-has-controls='true']_textarea]:[grid-column:1_/_-1] [&[data-busy='true']_.studio-chat-send]:[color:var(--foreground)]",
   element2: "sr-only",
   element3: "studio-chat-send",
+  hint: "text-[11px] text-muted-foreground [@media(hover:none)]:hidden [&_kbd]:me-0.5 [&_kbd]:font-[inherit] [&_kbd]:font-bold [&_kbd]:text-foreground/80",
+  /** Chat-window composer: message on top, toolbar below, ring on focus. */
+  stacked:
+    "chat-window-composer grid gap-[9px] rounded-[17px] border border-border bg-[linear-gradient(160deg,var(--card),color-mix(in_srgb,var(--card)_82%,var(--background))_72%)] pt-[15px] pe-[13px] pb-3 ps-[17px] text-foreground shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_6%,transparent),0_9px_30px_color-mix(in_srgb,var(--foreground)_8%,transparent),0_0_30px_color-mix(in_srgb,var(--primary)_6%,transparent)] transition-[border-color,box-shadow] duration-150 focus-within:border-primary/35 motion-reduce:transition-none",
+  stackedInput:
+    "block min-h-[52px] max-h-[180px] w-full resize-none rounded-none border-0 bg-transparent px-[3px] py-px text-base leading-[1.6] shadow-none outline-none placeholder:text-muted-foreground outline-none! focus-visible:ring-0 focus-visible:outline-none! md:text-base dark:bg-transparent",
+  stackedSend:
+    "grid size-[39px] shrink-0 place-items-center rounded-[10px] border border-primary-foreground/20 bg-primary p-0 text-primary-foreground shadow-[0_2px_10px_color-mix(in_srgb,var(--primary)_20%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--primary-foreground)_20%,transparent)] transition-[background-color,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--primary)_80%,var(--primary-foreground))] disabled:bg-primary/55 disabled:opacity-100 disabled:shadow-none [@media(hover:none)]:size-11 motion-reduce:transition-none",
+  toolbar: "flex items-center justify-between gap-3",
+  toolbarEnd: "flex shrink-0 items-center gap-[13px]",
+  toolbarStart: "flex min-w-0 flex-wrap items-center gap-2",
 } as const;
 
 export const chatSidebarStyles = {
@@ -160,47 +173,27 @@ export const chatSidebarStyles = {
 } as const;
 
 export const studioChatScreenStyles = {
+  brandDivider: "hidden h-5 w-px shrink-0 bg-border min-[371px]:block",
   element1:
-    "studio-chat-screen [height:100dvh] [overflow:hidden] [color:var(--foreground)] [background:var(--background)]",
-  element2:
-    "studio-chat-identity [display:flex] [gap:var(--spacing-xs)] [align-items:center] [min-width:0]",
-  element3:
-    "studio-chat-brand [font-size:var(--text-xl)] [font-weight:650] [letter-spacing:-0.06em] [text-decoration:none] [&_span]:[color:var(--primary)]",
-  element4:
-    "studio-chat-topbar-actions [display:flex] [gap:var(--spacing-xs)] [align-items:center] [min-width:0]",
-  element5:
-    "studio-chat-desktop-actions [display:flex] [gap:var(--spacing-xs)] [align-items:center] [min-width:0] max-[767px]:[display:none]",
-  element6:
-    "studio-chat-workspace-menu max-[767px]:[position:absolute] [inset-inline-end:0] [z-index:3] [display:grid] [min-width:max-content] [padding:var(--spacing-xs)] [background:var(--card)] [border:1px_solid_var(--border)] [border-radius:var(--radius-lg)] [box-shadow:var(--shadow-md)]",
+    "studio-chat-screen h-dvh max-h-dvh w-full max-w-dvw overflow-hidden text-foreground bg-background",
   element7: "studio-chat-main [display:flex] [flex-direction:column] [min-width:0] [height:100%]",
-  element8:
-    "studio-chat-topbar [display:flex] [flex-wrap:wrap] [gap:var(--spacing-xs)] [align-items:center] [justify-content:space-between] [padding:var(--spacing-s)_var(--spacing-md)] [background:var(--background)] [border-bottom:1px_solid_var(--border)] max-[767px]:[padding:var(--spacing-s)]",
   element9:
-    "studio-chat-subtitle [overflow:hidden] [text-overflow:ellipsis] [font-size:var(--text-xs)] [color:var(--muted-foreground)] [white-space:nowrap] max-[767px]:[display:none]",
-  element10:
-    "studio-chat-mobile-nav [display:none] max-[767px]:[position:relative] [display:block] max-[767px]:[&_summary]:[display:flex] [gap:var(--spacing-xs)] [align-items:center] [min-height:36px] [padding-inline:var(--spacing-xs)] [font-size:var(--text-sm)] [cursor:pointer]",
-  element11:
-    "studio-chat-body [display:flex] [flex:1] [flex-direction:column] [gap:var(--spacing-md)] [justify-content:safe_center] [width:min(100%,_48rem)] [min-height:0] [padding:var(--spacing-md)] [margin-inline:auto] [overflow-y:auto] [&[data-started='true']]:[gap:var(--spacing-xs)] [&[data-started='true']_.studio-chat-compose-area]:[position:sticky]",
-  element12:
-    "studio-chat-thread [display:grid] [flex:1] [gap:var(--spacing-md)] [align-content:start] [min-height:0] [padding-block:var(--spacing-md)] [overflow-y:auto]",
-  element13:
-    "studio-chat-message [max-width:100%] [font-size:var(--text-base)] [line-height:1.8] [overflow-wrap:anywhere] [white-space:pre-wrap] [&[data-role='user']]:[justify-self:end]",
-  element14: "sr-only",
+    "studio-chat-subtitle hidden truncate text-[13px] font-semibold text-muted-foreground min-[371px]:inline",
+  /** Holds the chat window in the height left under the header; nothing here scrolls. */
+  element11: "studio-chat-body min-h-0 flex-1 overflow-hidden",
   element15: "studio-chat-progress [font-size:var(--text-sm)] [color:var(--muted-foreground)]",
-  element16:
-    "studio-chat-welcome [display:grid] [gap:var(--spacing-xs)] [justify-items:center] [text-align:center] [&_h1]:[font-size:clamp(1.65rem,_4.5vw,_2.5rem)] [font-weight:620] [line-height:1.15] [letter-spacing:-0.045em] [&_p]:[font-size:var(--text-sm)] [color:var(--muted-foreground)]",
-  element17:
-    "studio-chat-eyebrow [font-size:var(--text-xs)] [color:var(--muted-foreground)] [letter-spacing:0.12em]",
-  element18:
-    "studio-chat-compose-area [display:grid] [grid-template-columns:minmax(0,_1fr)] [gap:var(--spacing-sm)] [&_.studio-chat-composer]:[padding:var(--spacing-s)] [box-shadow:var(--shadow-md)] [&_.studio-chat-composer_textarea.ui-input]:[min-height:62px]",
   element19: "studio-chat-error [font-size:var(--text-sm)] [color:var(--destructive)]",
-  element20:
-    "studio-chat-suggestions [display:flex] [flex-wrap:wrap] [gap:var(--spacing-xs)] [justify-content:center] [&_button]:[height:auto] [&_button]:[min-height:36px] [&_button]:[font-size:var(--text-sm)] [&_button]:[white-space:normal] [&_button]:[border-radius:999px]",
-  element21:
-    "studio-chat-notice [font-size:var(--text-xs)] [line-height:1.7] [color:var(--muted-foreground)] [text-align:center] [&_a]:[text-decoration:underline]",
-  element22: "studio-chat-thread-title [font-size:var(--text-lg)] [letter-spacing:-0.02em]",
-  element23:
-    "studio-chat-welcome-icon [color:var(--primary)] [width:28px] [height:28px] [margin-bottom:var(--spacing-xs)]",
+  /**
+   * One look for the header's page actions (editor link, Save draft, New chat): the bordered
+   * header button from the design, with the icon in the accent. `actions` from callers are
+   * restyled through the group so a passed-in Button matches.
+   */
+  headerAction:
+    "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-foreground/10 bg-card/70 px-3.5 text-[13px] font-semibold whitespace-nowrap text-foreground no-underline transition-colors duration-150 hover:border-primary/40 hover:bg-primary/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none max-sm:w-9 max-sm:px-0 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-primary",
+  headerActionLabel: "max-sm:sr-only",
+  headerActions:
+    "flex items-center gap-2 [&>button]:h-9 [&>button]:rounded-[10px] [&>button]:border-foreground/10 [&>button]:bg-card/70 [&>button]:px-3.5 [&>button]:text-[13px] [&>button]:font-semibold [&>button]:shadow-none [&>button:hover]:border-primary/40 [&>button:hover]:bg-primary/[0.06] [&>button_svg]:text-primary max-sm:[&>button]:w-9 max-sm:[&>button]:px-0",
+  headerDivider: "mx-1 hidden h-5 w-px shrink-0 bg-foreground/10 sm:block",
 } as const;
 
 export const chatTypingIndicatorInlineStyle1: CSSProperties = { animationDelay: "0.1s" };

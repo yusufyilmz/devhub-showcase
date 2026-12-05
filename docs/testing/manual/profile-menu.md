@@ -13,6 +13,12 @@
 
 [Browser test coverage](../../../apps/my-dev-studio/uitests/e2e/studio/jobs/job-hunter.spec.ts)
 
+## Menu appearance
+
+Open the signed-in menu with the pointer and keyboard. Check the profile avatar, heading, rounded gradient panel, inset dividers, and highlighted rows in light mode, dark mode and an alternate palette. On a short or narrow screen, scroll the menu to reach **Sign out**.
+
+On localhost, the light menu was compared with the deployed dark menu on 5 December 2026. Panel width, corner radius, row height, inset dividers, and the keyboard highlight were verified in Chromium. A fixture-backed run checked 1440, 768 and 375 px in light, dark and pink appearances.
+
 ## Editor layout checks
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |

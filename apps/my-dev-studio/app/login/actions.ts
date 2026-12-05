@@ -1,16 +1,20 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { googleAuthOrigin } from "@shared/auth/oauth";
 
 import { env } from "@/env";
 import { authHandlers } from "@/services/admin/get-auth-handlers";
+import {
+  pageForgeCreationReturn,
+  pageForgeReturnCookie,
+} from "@/services/pageforge/creation-return";
 
 const failure = "/login?error=google_failed";
 
-export async function signInWithGoogle() {
+export async function signInWithGoogle(next?: string) {
   const request = await headers();
   const requestOrigin = request.get("origin");
   const host = request.get("x-forwarded-host") ?? request.get("host");
@@ -25,5 +29,18 @@ export async function signInWithGoogle() {
   }
 
   const provider = await authHandlers.startGoogle(origin).catch(() => failure);
+  const resume = pageForgeCreationReturn(next);
+  const jar = await cookies();
+  if (resume) {
+    jar.set(pageForgeReturnCookie, resume, {
+      httpOnly: true,
+      maxAge: 600,
+      path: "/",
+      sameSite: "lax",
+      secure: new URL(origin).protocol === "https:",
+    });
+  } else {
+    jar.delete(pageForgeReturnCookie);
+  }
   redirect(provider);
 }

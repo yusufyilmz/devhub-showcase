@@ -123,7 +123,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  title: "Assistant/Sections/Portfolio Sections",
+  title: "UI/Sections/Portfolio Sections",
 } satisfies Meta;
 
 export default meta;

@@ -1,6 +1,6 @@
 import { cache } from "react";
 
-import { cvPath, editCvPath } from "@shared/lib/profiles";
+import { cvPath, editCvPath, isPlaceholderUsername } from "@shared/lib/profiles";
 import { readPublicProfile } from "@shared/lib/published-profile";
 import { readOwnedProfileUsername } from "@shared/lib/repositories/profile";
 import { createServerClient } from "@shared/lib/supabase";
@@ -61,7 +61,9 @@ export const getHomeAction = cache(
 export const getHomeExample = cache(async () => {
   try {
     const snapshot = await readPublicProfile("main");
-    return snapshot?.username ? cvPath(snapshot.username) : null;
+    return snapshot?.username && !isPlaceholderUsername(snapshot.username)
+      ? cvPath(snapshot.username)
+      : null;
   } catch {
     return null;
   }

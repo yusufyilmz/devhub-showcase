@@ -1,52 +1,41 @@
 import { expect, test } from "@playwright/test";
 
-import { portfolioExamples } from "@/services/examples/data";
-
-test("carousel filters, navigates in both directions and opens a full demo", async ({ page }) => {
+test("five miniature sites link to their sample or matching starter", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#examples");
-  const gallery = page.locator("#examples");
-  await expect(gallery.locator(".example-card")).toHaveCount(portfolioExamples.length);
-  await gallery.screenshot({
-    path: test.info().outputPath("homepage-gallery.png"),
-  });
-  const track = gallery.locator(".example-track");
-  await gallery.getByRole("button", { name: "Next portfolio examples" }).click();
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  await gallery.getByRole("button", { name: "Previous portfolio examples" }).click();
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeLessThan(3);
-  await gallery.getByRole("button", { exact: true, name: "Designer" }).click();
-  await expect(gallery.locator(".example-card")).toHaveCount(
-    portfolioExamples.filter((item) => item.profile.portfolioType === "designer").length,
+  const examples = page.locator("#examples");
+  await expect(examples.locator(".home-site")).toHaveCount(5);
+  await expect(examples.getByRole("link")).toHaveCount(5);
+  expect(
+    await examples
+      .getByRole("link")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+  ).toEqual([
+    "/studio/sites/templates?starter=restaurant-menu",
+    "/portfolios/examples/maya-chen",
+    "/studio/sites/templates",
+    "/studio/sites/templates?starter=showroom",
+    "/studio/sites/templates?starter=service-event",
+  ]);
+  for (const image of await examples.locator("img").all())
+    await expect
+      .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
+    false,
   );
-  await gallery.getByRole("link", { name: /Explore Maya Chen/ }).click();
-  const preview = page.getByRole("dialog");
-  await expect(
-    preview.getByRole("heading", { exact: true, level: 2, name: "Maya Chen" }),
-  ).toBeVisible();
-  await preview.getByRole("link", { name: "Open full page" }).click();
-  await expect(page).toHaveURL("/portfolios/examples/maya-chen");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Maya");
-  await page.getByRole("link", { name: "All examples" }).click();
-  await expect(page).toHaveURL("/#examples");
 });
 
-test("carousel keeps responsive card widths and scopes typography to the caption", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("miniature sites follow the visitor's light and dark mode", async ({ page }) => {
   await page.goto("/#examples");
-  const track = page.locator(".example-track");
-  const card = track.locator(".example-card").first();
-  const link = card.getByRole("link").first();
-  const heading = card.getByRole("heading", { level: 3 });
-  for (const width of [390, 700, 701, 1200]) {
-    await page.setViewportSize({ height: 850, width });
-    await expect(card).toHaveCSS("flex-basis", width <= 700 ? "88%" : "calc(50% - 12px)");
-    await expect(heading).toHaveCSS("display", "flex");
-    await expect(heading).toHaveCSS("justify-content", "space-between");
-    await expect(card.locator(".example-card-copy p").first()).toHaveCSS("margin", "0px");
-    await link.focus();
-    await expect(card).toHaveCSS("outline-width", "2px");
-  }
+  const site = page.locator('#examples .home-site[data-site="restaurant"]');
+  const light = await site.evaluate((node) => getComputedStyle(node).backgroundColor);
+  await page.getByRole("button", { name: "Appearance controls" }).hover();
+  const mode = await page.locator("html").getAttribute("data-theme");
+  await page
+    .getByRole("button", { name: `Switch to ${mode === "dark" ? "light" : "dark"} theme` })
+    .click();
+  await expect
+    .poll(() => site.evaluate((node) => getComputedStyle(node).backgroundColor))
+    .not.toBe(light);
 });

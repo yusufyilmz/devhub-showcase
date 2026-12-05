@@ -2,6 +2,7 @@ import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-re
 import { readPageForgeBuilderPage } from "@/services/pageforge/read-builder-page";
 import { PageBuilder } from "@/views/pageforge/page-builder";
 
+import { setEditorImageApproval } from "../../../actions";
 import { loadPageDraftAction, savePageDraftAction } from "./actions";
 
 export default async function EditPage({
@@ -13,6 +14,7 @@ export default async function EditPage({
   const assets = await (await getPageForgeReleaseRepository()).listAssets(siteId);
   return (
     <PageBuilder
+      approveImage={setEditorImageApproval.bind(null, siteId)}
       assets={assets}
       initial={page}
       loadAction={loadPageDraftAction.bind(null, siteId, pageId)}

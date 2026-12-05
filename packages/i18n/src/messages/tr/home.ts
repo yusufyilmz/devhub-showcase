@@ -10,19 +10,19 @@ export const homeTr: HomeMessages = {
     projects: "Projelerin",
   },
   homeCTASection: {
-    description: "Hikâyenle başla. Gerisini kendin yap.",
-    eyebrow: "İŞİN ZATEN BURADA.",
-    note: "Senin portfolyon. Senin hızın.",
-    title1: "Ona yaşayacağı bir yer",
-    title2: "ver",
+    description: "Bir başlangıç noktası seç ya da tamamen sana özgü bir şey oluştur.",
+    eyebrow: "SENİN OLSUN",
+    note: "Bir başlıkla başla. Hazır olduğunda yayınla.",
+    title1: "Sıradaki web siten",
+    title2: "burada başlıyor",
   },
   homeFAQSection: {
     eyebrow: "BİLMEN GEREKENLER",
     items: [
       {
         answer:
-          "Bir düzen seç, sonra CV'ni içe aktar ya da bilgilerini bölüm bölüm gir. Kurulum akışında web sitenizi ve CV'ni önizle, hazır olduğunda özel bir taslak kaydet.",
-        question: "İlk portfolyomu nasıl kurarım?",
+          "Web siteni oluştur'u seç ve ilk sayfana bir başlık ver. Özel bir taslak düzenleyicide açılır. Boş ya da bir şablonla başla, bölümler ekle, önizle ve hazır olduğunda yayınla. Portfolyo mu hazırlıyorsun? CV'nden de başlayabilirsin.",
+        question: "İlk web sitemi nasıl oluştururum?",
       },
       {
         answer:
@@ -66,12 +66,12 @@ export const homeTr: HomeMessages = {
       },
       {
         answer:
-          "Hayır. Portfolyon özel olarak başlar. Hazır olduğunda yayımla; istediğin zaman herkese açık paylaşımı yeniden kapatabilirsin.",
-        question: "Kaydolur kaydolmaz portfolyom herkese açık olur mu?",
+          "Hayır. Yeni sayfalar ve portfolyolar özel başlar. Hazır olduğunda yayınla ve gerektiğinde herkese açık paylaşımı yeniden kapat.",
+        question: "Kaydolur kaydolmaz sitem herkese açık olur mu?",
       },
       {
         answer:
-          "Kod gerekmez. Bilgilerini, projelerini, deneyimini ve becerilerini düzenleyicide ekle. Renklerini ve temanı seç, sonra değişikliklerini kaydet.",
+          "Kod gerekmez. İçeriğini bölüm bölüm ekle, bir tema ve renk seç, ardından değişikliklerini kaydet.",
         question: "Herhangi bir kod yazmam gerekiyor mu?",
       },
       {
@@ -81,8 +81,8 @@ export const homeTr: HomeMessages = {
       },
       {
         answer:
-          "Evet. Çalışmalarını güncellemek, tasarımı değiştirmek ya da hikâyene eklemeye devam etmek için stüdyona giriş yap. Kullanıcı adını da değiştirebilirsin; bu, herkese açık bağlantını değiştirir.",
-        question: "Yayımladıktan sonra güncelleyebilir miyim?",
+          "Evet. İçeriğini güncellemek, tasarımı değiştirmek ya da yeni şeyler eklemek için stüdyona giriş yap. Kullanıcı adını da değiştirebilirsin; bu, herkese açık bağlantını değiştirir.",
+        question: "Sitemi yayımladıktan sonra güncelleyebilir miyim?",
       },
     ],
     title1: "Kendini",
@@ -168,18 +168,21 @@ export const homeTr: HomeMessages = {
   },
   homeFooter: {
     commonQuestions: "Sık sorulan sorular",
+    createWebsite: "Siteni oluştur",
     credit: "© {year} MyDevStudio",
-    description: "İşinle birlikte büyüyen bir portfolyo ve CV oluştur.",
+    description: "Sana benzeyen bir şey kur ve hepsini tek yerden yönet.",
     explore: "Keşfet",
     exploreHowItWorks: "Nasıl çalışır",
     explorePortfolioExamples: "Portfolyo örnekleri",
     exploreStudioFeatures: "Stüdyo özellikleri",
     openStudio: "Stüdyoyu aç",
     plans: "Planlar",
+    platformTagline: "MyDevStudio ile kendi siteni oluştur.",
     resources: "Kaynaklar",
     signIn: "Giriş yap",
     sourceOnGitHub: "GitHub'da kaynak kodu",
     studio: "Stüdyo",
+    websiteExamples: "Site örnekleri",
   },
   homeHeader: {
     myStudio: "Stüdyom",
@@ -194,17 +197,263 @@ export const homeTr: HomeMessages = {
     switchToLight: "Açık temaya geç",
   },
   homeHeroSection: {
+    createPage: "Sayfa oluştur",
     createPortfolio: "Portfolyonu oluştur",
+    createWebsite: "Web siteni oluştur",
     description:
-      "Aynı kayıtlı bilgilerden hem portfolyo hem indirilebilir bir CV oluştur. Mevcut CV'nle başla ya da taslağını bölüm bölüm oluştur.",
-    eyebrow: "BİRAZ YER. BİRÇOK SEN.",
-    noCode: "Kod gerekmez",
+      "Portfolyondan restoran menüsüne, blogdan mağazaya: karakteri olan bir web sitesi tasarla, kendi tarzına göre şekillendir ve hazır olduğunda yayınla.",
+    exploreExamples: "Örnekleri keşfet",
+    eyebrow: "BİR FİKİRDEN KENDİ WEB SİTENE",
+    noCode: "Bir başlıkla başla",
     openStudio: "Stüdyonu aç",
-    privateUntilPublish: "Yayımlayana kadar özel",
+    orbit: {
+      label: "Web sitesi önizlemeleri",
+      pages: {
+        blog: {
+          detail: "Çalışmaların ardındaki fikirler.",
+          label: "Blog",
+          nav: "Yazılar · Arşiv",
+          title: "Stüdyodan notlar",
+        },
+        fitness: {
+          detail: "Haftalık aktivite",
+          label: "Fitness",
+          nav: "Bugün · Egzersizler",
+          title: "Antrenman günlüğü",
+        },
+        portfolio: {
+          detail: "Tasarım ve dijital projeler",
+          label: "Portfolyo",
+          nav: "Projeler · Hakkında",
+          title: "Seçili çalışmalar",
+        },
+        showroom: {
+          detail: "Seramik ve aydınlatma",
+          label: "Sergi",
+          nav: "Koleksiyon · Hakkında",
+          title: "Gündelik yaşam için objeler",
+        },
+      },
+    },
+    privateUntilPublish: "Yayınlayana kadar özel",
     seePortfolio: "Gerçek bir portfolyo gör",
-    titleLine1: "Emeğin.",
-    titleLine2: "Hikâyen.",
-    titleLine3: "Tek bir yerde.",
+    titleLine1: "Kendine",
+    titleLine2: "özgü bir şey",
+    titleLine3: "yarat.",
+  },
+  homeLanding: {
+    nav: {
+      examples: "Örnekler",
+      sections: "Bölümler",
+      start: "Başla",
+      studio: "Stüdyo",
+      themes: "Temalar",
+    },
+    studio: {
+      accent: "Farklı anlatım yolları.",
+      agenda: ["07:30 · Esneme", "12:30 · Öğle yemeği", "18:00 · Kuvvet"],
+      cards: [
+        {
+          brief: "Boş başla ya da bir şablon seç. Katı bir sayfa yerine bölümlerle kur.",
+          details:
+            "Bir başlık ver, özel taslak düzenleyicide açılsın. Bölümleri ekle, sırala ve biçimlendir; yayınlamadan önce önizle.",
+          id: "pageforge",
+          label: "PageForge",
+          title: "Sana benzeyen bir site oluştur.",
+        },
+        {
+          brief: "Aynı bilgilerden bir portfolyo ve indirilebilir CV.",
+          details:
+            "Portfolyo Oluşturucu bir PageForge kullanımıdır. Bir düzen ve CV biçimi seç; tek güncelleme ikisini de hazır tutar.",
+          id: "portfolio",
+          label: "Portfolyo ve CV",
+          title: "İşlerin. Senin hikâyen.",
+        },
+        {
+          brief: "İçeriğine dokunmadan temayı, vurgu rengini ve açık/koyu modu değiştir.",
+          details: "Studio, Paper, Graphite ve Bloom temalarını aşağıdaki canlı önizlemede dene.",
+          id: "themes",
+          label: "Temalar",
+          title: "Bir sayfa. Birçok kişilik.",
+        },
+        {
+          brief: "Galeriler, zaman çizelgeleri, menüler, fiyatlar, SSS ve daha fazlası.",
+          details: "Her bölümün seçebileceğin düzenleri var. Aşağıda gerçek örneklerle keşfet.",
+          id: "sections",
+          label: "Bölümler",
+          title: "Her bölümü şekillendir.",
+        },
+        {
+          brief: "Antrenmanlar, öğünler ve hatırlatmalar özel bir günlük ajandada.",
+          details:
+            "MyFitness yalnızca sana özeldir. Telefonuna kur ve gününü hep gözünün önünde tut.",
+          id: "fitness",
+          label: "MyFitness",
+          title: "Rutinine yer aç.",
+        },
+        {
+          brief: "Taslaklar sen yayınlamaya karar verene kadar özel kalır.",
+          details:
+            "Ziyaretçi gözüyle önizle, hangi sayfaların herkese açık olacağını seç ve hazır olduğunda yayınla.",
+          id: "studio",
+          label: "Stüdyo",
+          title: "Özel tasarla. Güvenle yayınla.",
+        },
+      ],
+      description:
+        "Sayfalar, portfolyolar, temalar, bölümler ve günlük rutinin tek bir özel çalışma alanında.",
+      draft: "Özel taslak",
+      eyebrow: "HER ŞEY TEK STÜDYODA",
+      sections: ["Giriş", "Galeri", "Menü", "Fiyatlar", "SSS"],
+      title: "Farklı işler.",
+      view: "Aç",
+    },
+    themes: {
+      accent: "Senin karakterin.",
+      accentLabel: "Vurgu rengi",
+      description:
+        "Her temada aynı içerik. Temayı ve vurgu rengini değiştir, sonra portfolyo ile CV arasında geçiş yap.",
+      eyebrow: "GÖRÜNÜMÜ CANLI DENE",
+      note: "Bu yalnızca bir örnektir. Değişiklikler yayımlanan sitene uygulanmaz.",
+      previewLabel: "Canlı tema önizlemesi",
+      styles: [
+        { description: "Koyu lacivert · net ve temiz", id: "studio" },
+        { description: "Sıcak editoryal · serif", id: "paper" },
+        { description: "Nötr · keskin kenarlar", id: "graphite" },
+        { description: "Yumuşak lavanta · eğlenceli", id: "bloom" },
+      ],
+      stylesHint: "Bir tema seç, vurgu rengini dene ve aynı içeriğin değişimini izle.",
+      stylesTitle: "Tema stilleri",
+      title: "Senin teman.",
+    },
+    variants: "Bölüm düzeni",
+    websites: {
+      accent: "Farklı dünyalar.",
+      cards: [
+        {
+          headline: "Biraz daha kal.",
+          id: "restaurant",
+          intro: "Mevsim tabakları · Salı–Pazar açık",
+          items: [
+            {
+              meta: "€12",
+              name: "Burrata ve incir",
+            },
+            {
+              meta: "€24",
+              name: "Odun fırınında çipura",
+            },
+            {
+              meta: "€8",
+              name: "Zeytinyağlı kek",
+            },
+          ],
+          label: "Restoran",
+          name: "olive kitchen",
+          nav: ["Menü", "Hikâye", "Rezervasyon"],
+          url: "olivekitchen.site",
+        },
+        {
+          headline: "Fikirler gerçeğe dönüşüyor.",
+          id: "portfolio",
+          intro: "Ürün tasarımcısı ve frontend mühendisi",
+          items: [
+            {
+              meta: "Ürün tasarımı",
+              name: "Atlas",
+            },
+            {
+              meta: "Marka kimliği",
+              name: "Orbit",
+            },
+          ],
+          label: "Portfolyo",
+          name: "yn.",
+          nav: ["İşler", "Hakkımda", "CV"],
+          url: "yn.site",
+        },
+        {
+          headline: "Saklamaya değer fikirler.",
+          id: "blog",
+          intro: "Yavaş çalışmanın pratiği",
+          items: [
+            {
+              meta: "6 dk okuma",
+              name: "Sessiz bir atölyeden notlar",
+            },
+            {
+              meta: "4 dk okuma",
+              name: "Tek bir okur için tasarlamak",
+            },
+            {
+              meta: "8 dk okuma",
+              name: "Küçük sürümlerle bir yıl",
+            },
+          ],
+          label: "Blog",
+          name: "fieldnotes.",
+          nav: ["Günlük", "Fikirler", "Hakkımda"],
+          url: "fieldnotes.site",
+        },
+        {
+          headline: "Az laf, çok sürpriz!",
+          id: "shop",
+          intro: "Sakin evler için küçük üretim objeler",
+          items: [
+            {
+              meta: "€48",
+              name: "Taş vazo",
+            },
+            {
+              meta: "€120",
+              name: "Keten lamba",
+            },
+            {
+              meta: "€22",
+              name: "Benekli kupa",
+            },
+          ],
+          label: "Mağaza",
+          name: "WILD GROVE",
+          nav: ["Mağaza", "Objeler", "Sepet (2)"],
+          url: "wildgrove.site",
+        },
+        {
+          headline: "Alışılmadık olan kaçınılmaz görünür.",
+          id: "services",
+          intro: "Görüşme planla",
+          items: [
+            {
+              meta: "4–6 hafta",
+              name: "Marka stratejisi",
+            },
+            {
+              meta: "6–8 hafta",
+              name: "Kimlik sistemleri",
+            },
+            {
+              meta: "6 bin €'dan",
+              name: "Lansman siteleri",
+            },
+          ],
+          label: "Hizmetler",
+          name: "studio mellow.",
+          nav: ["İşler", "Hizmetler", "İletişim"],
+          url: "studiomellow.site",
+        },
+      ],
+      close: "Kapat",
+      description:
+        "İyi bir site, arkasındaki kişiyi ya da işletmeyi yansıtır. Aynı yapı taşlarıyla hazırlanmış beş farklı yönü keşfet.",
+      eyebrow: "KARAKTERİ OLAN SİTELER",
+      next: "Sonraki örnek",
+      preview: "Önizle",
+      previous: "Önceki örnek",
+      showSlide: "Örneği göster",
+      template: "Şablonu aç",
+      title: "Farklı fikirler.",
+      view: "Örneği aç",
+    },
   },
   homeLibrarySection: {
     cards: {

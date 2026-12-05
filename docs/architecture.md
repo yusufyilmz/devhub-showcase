@@ -156,17 +156,17 @@ Browser reports are uploaded for diagnosis. Database migrations and provider set
 
 ## Routes and trust boundaries
 
-| Route family                               | Responsibility                                |
-| ------------------------------------------ | --------------------------------------------- |
-| `/`                                        | Platform homepage                             |
-| `/{username}`, `/{username}/cv.pdf`        | Published profile and PDF                     |
-| `/{username}/edit`, `/studio`              | Authenticated personal studio and entry point |
-| `/api/admin/profile`, `/api/admin/cv`      | Authenticated personal save/download          |
-| `/studio/portfolios`, `/api/admin/managed` | Restricted managed-portfolio operations       |
-| `/api/admin/cv-import`                     | Authenticated, limited CV extraction          |
-| `/auth/callback`                           | Authentication callback                       |
-| `/p/{id}`, `/p/examples/{slug}`            | Compatibility routes and public examples      |
-| `/cv.pdf`                                  | Original main portfolio PDF                   |
+| Route family | Responsibility |
+| --- | --- |
+| `/` | Platform homepage |
+| `/{username}`, `/{username}/cv.pdf` | Published profile and PDF |
+| `/{username}/edit`, `/studio` | Authenticated personal studio and entry point |
+| `/api/admin/profile`, `/api/admin/cv` | Authenticated personal save/download |
+| `/studio/portfolios`, `/api/admin/managed` | Restricted managed-portfolio operations |
+| `/api/admin/cv-import` | Authenticated, limited CV extraction |
+| `/auth/callback` | Authentication callback |
+| `/portfolios/{id}`, `/portfolios/examples/{slug}` | Compatibility routes and public examples (`/p/*` redirects) |
+| `/cv.pdf` | Original main portfolio PDF |
 
 Consult the actual route files for individual methods and response contracts. Database ownership and publication checks remain necessary even if the UI hides an action.
 

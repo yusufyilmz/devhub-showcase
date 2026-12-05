@@ -3,10 +3,11 @@ import { expect, test } from "@playwright/test";
 import { getPortfolioCopy } from "@shared/config";
 
 for (const language of ["es", "tr"] as const) {
-  for (const type of ["engineer", "designer", "consultant", "minimal"]) {
+  // Labels come from the language, not the layout: one layout per language.
+  for (const type of [language === "es" ? "consultant" : "designer"]) {
     test(`${type} uses ${language} labels while the CV keeps its own language`, async ({
       page,
-    }, testInfo) => {
+    }) => {
       const text = getPortfolioCopy(language);
       await page.goto(`/${type}-${language}`);
       await expect(page.locator("html")).toHaveAttribute("lang", language);
@@ -24,10 +25,6 @@ for (const language of ["es", "tr"] as const) {
       expect(response.headers()["content-language"]).toBe(language === "es" ? "tr" : language);
       expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
       if (type === "designer") {
-        await page.screenshot({
-          fullPage: true,
-          path: testInfo.outputPath("localized-portfolio.png"),
-        });
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
         false,

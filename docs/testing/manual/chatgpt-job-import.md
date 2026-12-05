@@ -87,4 +87,3 @@ Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task ins
 
 - [Job Hunter manual verification](job-hunter.md)
 - [LinkedIn alert forwarding](linkedin-job-alerts.md)
-- [Implementation plan](../../../.agents/plans/2026-11-19-chatgpt-job-hunter-import.md)

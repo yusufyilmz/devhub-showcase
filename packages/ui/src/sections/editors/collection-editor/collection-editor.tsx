@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { Button } from "../../../buttons";
 import { Card } from "../../../cards";
-import { EmptyState } from "../../../forms";
+import { Empty, EmptyDescription } from "../../../components/empty";
 import { collectionEditorStyles } from "../styles";
 import type { CollectionEditorItem, CollectionEditorProps } from "../types";
 
@@ -48,7 +48,11 @@ export function CollectionEditor<T extends CollectionEditorItem>({
           + Add {title.toLowerCase()}
         </Button>
       </div>
-      {items.length === 0 && <EmptyState>Nothing here yet. Add your first item above.</EmptyState>}
+      {items.length === 0 && (
+        <Empty>
+          <EmptyDescription>Nothing here yet. Add your first item above.</EmptyDescription>
+        </Empty>
+      )}
       {items.map((item, index) => (
         <Card asChild interaction="static" key={item.id} layout="plain">
           <article

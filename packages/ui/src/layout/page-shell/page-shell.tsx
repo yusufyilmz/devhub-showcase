@@ -10,6 +10,12 @@ import { PageProviders } from "../../providers";
 import { getPublicThemeStyle } from "./page-theme";
 import type { EmbeddedDocumentOptions, PageShellOptions } from "./types";
 
+/**
+ * Light/dark mode is the viewer's choice, not the page's. Every page uses this default until the
+ * viewer picks a mode, so moving between pages never flips the mode.
+ */
+const viewerDefaultTheme = "light" as const;
+
 function EmbeddedDocument({
   appearance,
   bodyClassName,
@@ -59,7 +65,7 @@ function EmbeddedDocument({
     <div className={bodyClassName}>
       <PageProviders
         accent={appearance.accent}
-        defaultTheme={appearance.defaultTheme}
+        defaultTheme={viewerDefaultTheme}
         portfolioTheme={portfolioTheme}
         request={request}
       >
@@ -100,14 +106,14 @@ export function PageShell({
     );
   }
 
-  const themeScript = themeBootstrapScript(appearance.defaultTheme).replace(/</g, "\\u003c");
+  const themeScript = themeBootstrapScript(viewerDefaultTheme).replace(/</g, "\\u003c");
 
   return (
     <html
       data-accent={appearance.accent}
       data-platform="mydevstudio"
       data-portfolio-theme={portfolioTheme}
-      data-theme={appearance.defaultTheme === "light" ? "light" : "dark"}
+      data-theme={viewerDefaultTheme}
       lang={documentLanguage}
       style={themeStyle}
       suppressHydrationWarning
@@ -119,7 +125,7 @@ export function PageShell({
         ) : null}
         <PageProviders
           accent={appearance.accent}
-          defaultTheme={appearance.defaultTheme}
+          defaultTheme={viewerDefaultTheme}
           portfolioTheme={portfolioTheme}
           request={request}
         >

@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 
 import { format } from "@shared/i18n";
 import { useMessages } from "@shared/i18n/react";
-import { Input } from "@shared/ui/input";
+import { Checkbox } from "@shared/ui/checkbox";
 
 export interface EventRowProps {
   busy: boolean;
@@ -38,14 +38,12 @@ export function EventRow({
     <article
       className={`flex min-w-0 items-center rounded-md border border-border bg-background text-foreground ${compact ? "gap-1.5 px-1.5 py-1" : "gap-3 px-3 py-2.5"}`}
     >
-      <Input
+      <Checkbox
         aria-label={format(eventRow.completeTitle, { title })}
         checked={completed}
         className={`shrink-0 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed ${compact ? "size-4" : "size-6"}`}
         disabled={readOnly || busy}
-        onChange={onToggle}
-        type="checkbox"
-        unstyled
+        onCheckedChange={() => onToggle()}
       />
       <a
         className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

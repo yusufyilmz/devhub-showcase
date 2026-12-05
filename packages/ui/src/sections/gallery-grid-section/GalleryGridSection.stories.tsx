@@ -15,7 +15,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "Assistant/Sections/Gallery Grid Section",
+  title: "UI/Sections/Gallery Grid Section",
 } satisfies Meta<typeof GalleryGridSection>;
 export default meta;
 type Story = StoryObj<typeof meta>;

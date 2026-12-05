@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import type { PortfolioProfile } from "@shared/config";
 import { urls } from "@shared/config/urls";
 import type { CvVariant } from "@shared/lib/profiles";
-import { useAssistantActions, useCvLibrary } from "@shared/ui/providers";
+import { useAssistantActions, useCvLibrary } from "@shared/runtime/studio";
 
 import { CvVersionsEditor } from "../../../portfolio/components/index";
 

@@ -22,7 +22,13 @@ const transferFile = z.strictObject({
 const transferWarnings = [
   "Site images, uploaded assets, collection entries, and publication history stay with their original site.",
 ];
-const layoutVariants = { cta: "button", hero: "stacked", text: "prose" } as const;
+const layoutVariants = {
+  cta: "button",
+  gallery: "grid",
+  hero: "stacked",
+  list: "features",
+  text: "prose",
+} as const;
 
 function localIds() {
   let next = 1;
@@ -77,8 +83,23 @@ function portableSection(section: PageForgeSection, content: boolean): PageForge
       ? { body: section.body, heading: section.heading, kind, schemaVersion }
       : { heading: "Hero", kind, schemaVersion };
   }
+  // Site images belong to the source site and never travel in a transfer file.
+  if (kind === "gallery") {
+    return content
+      ? { body: section.body, heading: section.heading, images: [], kind, schemaVersion }
+      : { heading: "Gallery", images: [], kind, schemaVersion };
+  }
   if (content) return section;
   if (kind === "text") return { body: "", heading: "Text", kind, schemaVersion };
+  if (kind === "list") {
+    // Structure only: keep the item count and icons, drop copy and links.
+    return {
+      heading: "List",
+      items: section.items.map(({ icon }, index) => ({ icon, title: `Item ${index + 1}` })),
+      kind,
+      schemaVersion,
+    };
+  }
   return {
     destination:
       section.destination.type === "page"

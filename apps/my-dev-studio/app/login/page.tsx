@@ -7,6 +7,7 @@ import { ThemeToggle } from "@shared/ui/components";
 import { SiteLoginScreen } from "@shared/ui/site-login";
 
 import { env } from "@/env";
+import { pageForgeCreationReturn } from "@/services/pageforge/creation-return";
 
 import { signInWithGoogle } from "./actions";
 
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next } = await searchParams;
   const googleEnabled = supabaseConfigured() && (!env.GOOGLE_AUTH_ORIGIN || !!googleAuthOrigin());
 
   return (
@@ -29,7 +30,7 @@ export default async function LoginPage({
       errorCode={error}
       googleEnabled={googleEnabled}
       localTestLogin={localTestLoginEnabled()}
-      signInWithGoogle={signInWithGoogle}
+      signInWithGoogle={signInWithGoogle.bind(null, pageForgeCreationReturn(next))}
       site="my-dev-studio"
     />
   );

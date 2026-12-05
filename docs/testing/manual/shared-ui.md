@@ -69,7 +69,7 @@ On November 6, 2026, the production app and Storybook built locally. The Tooltip
 ## Related evidence and detail
 
 - [Homepage browser checks](../../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts)
-- [Tooltip keyboard story](../../../packages/ui/src/overlays/tooltip/Tooltip.stories.tsx)
+- [Tooltip keyboard test](../../../packages/ui/src/components/tooltip.test.tsx)
 - [packages/ui/src/cards/card/Card.stories.tsx](../../../packages/ui/src/cards/card/Card.stories.tsx)
 - [e2e/portfolio/section-library.spec.ts](../../../apps/my-dev-studio/uitests/e2e/portfolio/section-library.spec.ts)
 

@@ -36,7 +36,12 @@ export const getPublicCollection = cache(
         : 1;
     const data = await readPageForgeCollection(handle.data, slug.data, entry.data, tag, page);
     return (
-      data && { ...data, entry: entry.data ? data.entries[0] : undefined, handle: handle.data, tag }
+      data && {
+        ...data,
+        entry: entry.data ? data.entries[0] : undefined,
+        handle: data.handle ?? handle.data,
+        tag,
+      }
     );
   },
 );

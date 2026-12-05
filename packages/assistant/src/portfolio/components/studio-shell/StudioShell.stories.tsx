@@ -64,6 +64,7 @@ export const Editor: Story = {
     </StudioShell>
   ),
 };
+export const Turkish: Story = { args: { locale: "tr" } };
 export const ManagedPortfolios: Story = {
   args: {
     children: (

@@ -69,9 +69,6 @@ test("owner saves custom sections, reorders, duplicates and removes them, and vi
   await openEditor(page);
   await selectEditorSection(page, "Custom sections");
   await expect(page.getByLabel("Section name", { exact: true })).toHaveValue("Community work copy");
-  await page
-    .getByRole("group", { exact: true, name: "Community work copy" })
-    .screenshot({ path: info.outputPath("custom-editor.png") });
   await context.clearCookies();
   await page.goto(`/${device}-custom-owner`);
   const firstSection = page.locator("#main-content section").filter({
@@ -96,7 +93,4 @@ test("owner saves custom sections, reorders, duplicates and removes them, and vi
       .textContent(),
   ).toBe("Community work copy");
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
-  await firstSection.screenshot({
-    path: info.outputPath("custom-portfolio.png"),
-  });
 });

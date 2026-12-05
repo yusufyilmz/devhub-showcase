@@ -251,7 +251,22 @@
         {
           "export": "`@shared/ui/components`",
           "path": "`src/components/index.ts`",
-          "use": "Shared controls and portfolio section components"
+          "use": "shadcn-style primitives (Button, Card, Carousel, Dialog, Tabs, Table, etc.) and shared controls. Import one file as `@shared/ui/components/<name>`, e.g. `@shared/ui/components/carousel`"
+        },
+        {
+          "export": "`@shared/ui/icons`",
+          "path": "`src/icons/index.ts`",
+          "use": "Lucide icons re-exported with project aliases (e.g. `SettingsIcon`). Import icons from here, not from `lucide-react` directly"
+        },
+        {
+          "export": "`@shared/ui/radix`",
+          "path": "`src/radix.ts`",
+          "use": "Re-export of the `radix-ui` package for primitives that have no shared wrapper"
+        },
+        {
+          "export": "`@shared/ui/navigation`",
+          "path": "`src/navigation/index.ts`",
+          "use": "Header, footer, navbar, sidebar, page header and section navigator components"
         },
         {
           "export": "`@shared/ui/registry.json`",
@@ -1160,7 +1175,12 @@
         "indigo",
         "violet",
         "magenta",
-        "pink"
+        "pink",
+        "burgundy",
+        "graphite",
+        "copper",
+        "aurora",
+        "studio"
       ],
       "companion": [
         "white",

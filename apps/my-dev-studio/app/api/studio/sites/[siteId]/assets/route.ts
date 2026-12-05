@@ -17,8 +17,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ sit
   if (!id.success) return new Response(null, { status: 404 });
   const length = request.headers.get("content-length");
   if (!length || !/^\d+$/.test(length)) return new Response(null, { status: 411 });
-  const back = (result: string) =>
-    Response.redirect(new URL(`${sitePath(id.data)}?media=${result}#images`, request.url), 303);
+  // The page editor uploads with fetch and keeps its unsaved edits; forms get a redirect.
+  const wantsJson = request.headers.get("accept")?.includes("application/json") ?? false;
+  const back = (result: string, assetId?: string) =>
+    wantsJson
+      ? Response.json({ assetId, result }, { status: result === "uploaded" ? 201 : 422 })
+      : Response.redirect(new URL(`${sitePath(id.data)}?media=${result}#images`, request.url), 303);
   if (Number(length) > pageForgeImageLimit + 8192) return back("invalid");
   try {
     const repository = await getPageForgeReleaseRepository();
@@ -28,8 +32,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ sit
     const allocation = pageForgeIdSchema.safeParse(form.get("requestId"));
     if (!(file instanceof File) || !label.success || !allocation.success) return back("invalid");
     const rendition = await makePageForgeRendition(file);
-    await repository.uploadAsset(id.data, label.data, rendition, allocation.data);
-    return back("uploaded");
+    const assetId = await repository.uploadAsset(id.data, label.data, rendition, allocation.data);
+    return back("uploaded", assetId);
   } catch (error) {
     return uploadFailure(error, back);
   }

@@ -10,8 +10,12 @@ import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
 import { PageForgeSectionEditor } from "@shared/ui/pageforge";
 
+import { type ApproveImageAction, GalleryImagesEditor } from "./gallery-images-editor";
+
 export function PageInspector({
+  approveImage,
   assets,
+  siteId,
   section,
   placement,
   pages,
@@ -19,7 +23,9 @@ export function PageInspector({
   onDirtyChange,
   disabled,
 }: {
+  approveImage?: ApproveImageAction;
   assets: PageForgeAsset[];
+  siteId: string;
   section: PageForgeSection;
   placement: PageForgePlacement;
   pages: { id: string; label: string }[];
@@ -49,6 +55,15 @@ export function PageInspector({
       />
       {pending.section.kind === "hero" && (
         <HeroImageEditor assets={assets} section={pending.section} update={update} />
+      )}
+      {pending.section.kind === "gallery" && (
+        <GalleryImagesEditor
+          approveImage={approveImage}
+          assets={assets}
+          section={pending.section}
+          siteId={siteId}
+          update={update}
+        />
       )}
       <div className="flex flex-wrap gap-xs">
         <Button

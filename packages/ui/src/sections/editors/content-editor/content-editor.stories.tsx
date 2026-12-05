@@ -20,7 +20,7 @@ const meta = {
     return <SectionContentEditor {...args} onChange={setSection} section={section} />;
   },
   tags: ["autodocs"],
-  title: "Assistant/Editors/Content Editor",
+  title: "UI/Sections/Editors/Content Editor",
 } satisfies Meta<typeof SectionContentEditor>;
 
 export default meta;

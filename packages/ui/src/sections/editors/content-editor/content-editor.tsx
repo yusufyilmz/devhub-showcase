@@ -4,7 +4,7 @@ import "../editor-controls.css";
 
 import { authorableSections, type CustomSection, getSectionRenderers } from "@shared/config";
 
-import { Field, LinesField, SelectField } from "../../../forms";
+import { EditorField, LinesField, SelectField } from "../../../forms";
 import { CollectionEditor } from "../collection-editor";
 import { OptionsEditor } from "../options-editor";
 import { SourceEditor } from "../source-editor";
@@ -14,27 +14,27 @@ import type { ItemFieldsOptions, SectionContentEditorOptions } from "../types";
 function ItemFields({ item, onChange, view }: ItemFieldsOptions) {
   return (
     <>
-      <Field
+      <EditorField
         label="Item title"
         onChange={(title) => onChange({ ...item, title })}
         required
         value={item.title}
       />
-      <Field
+      <EditorField
         hint="Plain text. Separate paragraphs with a blank line."
         label="Item details"
         multiline
         onChange={(body) => onChange({ ...item, body })}
         value={item.body}
       />
-      <Field
+      <EditorField
         hint="Public HTTP or HTTPS URL. Shop and plan links open your external checkout or product page."
         label="Item link"
         onChange={(url) => onChange({ ...item, url })}
         type="url"
         value={item.url}
       />
-      <Field
+      <EditorField
         label="Cover image URL"
         onChange={(imageUrl) => onChange({ ...item, imageUrl })}
         type="url"
@@ -43,7 +43,7 @@ function ItemFields({ item, onChange, view }: ItemFieldsOptions) {
       {["dashboard", "pricing", "quotes", "shop", "menu", "property", "statistics"].includes(
         view,
       ) && (
-        <Field
+        <EditorField
           label={
             view === "quotes"
               ? "Role or attribution"
@@ -56,14 +56,14 @@ function ItemFields({ item, onChange, view }: ItemFieldsOptions) {
         />
       )}
       {["dashboard", "timeline", "posts", "awards", "careers"].includes(view) && (
-        <Field
+        <EditorField
           label="Date or period"
           onChange={(period) => onChange({ ...item, period })}
           value={item.period ?? ""}
         />
       )}
       {view === "video" && (
-        <Field
+        <EditorField
           hint="Optional WebVTT captions for direct MP4, WebM or Ogg video files."
           label="Video captions URL"
           onChange={(captionsUrl) => onChange({ ...item, captionsUrl })}
@@ -77,7 +77,7 @@ function ItemFields({ item, onChange, view }: ItemFieldsOptions) {
         value={item.details ?? []}
       />
       {view === "steps" && (
-        <Field
+        <EditorField
           label="Code example"
           multiline
           onChange={(code) => onChange({ ...item, code })}

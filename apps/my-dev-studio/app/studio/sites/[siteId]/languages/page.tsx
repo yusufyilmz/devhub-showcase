@@ -1,9 +1,38 @@
-// Placeholder for the new routing. Replace with the feature when it is built.
-export default function Page() {
+import { notFound } from "next/navigation";
+
+import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+
+import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
+import { SiteLanguages } from "@/views/pageforge/site-languages";
+
+import { saveSiteTranslations } from "../../actions";
+
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ siteId: string }>;
+  searchParams: Promise<{ error?: string; saved?: string }>;
+}) {
+  const id = pageForgeIdSchema.safeParse((await params).siteId);
+  if (!id.success) notFound();
+  const repository = await requirePageForgeBuilder();
+  const [site, pages, { error, saved }] = await Promise.all([
+    repository.readSite(id.data),
+    repository.listPages(id.data),
+    searchParams,
+  ]);
+  if (!site) notFound();
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-2xl font-semibold">Site languages</h1>
-      <p className="mt-2 text-[var(--muted-foreground)]">This page is coming soon.</p>
-    </main>
+    <SiteLanguages
+      action={saveSiteTranslations.bind(null, site.id)}
+      error={error}
+      locale={await getInterfaceLocale(`/studio/sites/${site.id}/languages`)}
+      pages={pages}
+      saved={saved}
+      settings={site.settings}
+      siteId={site.id}
+    />
   );
 }

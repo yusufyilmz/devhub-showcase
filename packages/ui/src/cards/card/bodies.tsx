@@ -10,18 +10,17 @@ import { getPortfolioCopy } from "@shared/config";
 
 import { Button } from "../../buttons/button";
 import { StudioButton } from "../../buttons/studio-button";
-import { Avatar, AvatarFallback } from "../../display/avatar";
-import { AvatarGroup } from "../../display/avatar-group";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../components/avatar";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "../../display/carousel";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../layout/collapsible";
-import { collapsibleMotionClassName } from "../../layout/collapsible/styles";
+} from "../../components/carousel";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../components/collapsible";
 import {
+  collapsibleMotionClassName,
   contentCardStyle,
   contentCardStyles,
   disclosureCardStyles,
@@ -226,7 +225,16 @@ export function ProjectBody({
           {options.description ? (
             <p className="text-sm leading-relaxed text-muted-foreground">{options.description}</p>
           ) : null}
-          {avatars.length > 0 ? <AvatarGroup avatars={avatars} /> : null}
+          {avatars.length > 0 ? (
+            <AvatarGroup>
+              {avatars.map((avatar) => (
+                <Avatar key={avatar.src ?? avatar.value}>
+                  {avatar.src ? <AvatarImage alt={avatar.alt ?? ""} src={avatar.src} /> : null}
+                  <AvatarFallback>{avatar.value ?? avatar.alt?.slice(0, 1)}</AvatarFallback>
+                </Avatar>
+              ))}
+            </AvatarGroup>
+          ) : null}
         </div>
         <ProjectLinks caseStudyHref={options.caseStudyHref} projectHref={options.projectHref} />
         {children}
@@ -424,7 +432,7 @@ function AuthorAvatar({ author, compact }: { author: ContentAuthor; compact: boo
       .join("")
       .toUpperCase();
     return (
-      <Avatar aria-hidden="true" size={compact ? "sm" : "md"}>
+      <Avatar aria-hidden="true" size={compact ? "sm" : "default"}>
         <AvatarFallback>{initials}</AvatarFallback>
       </Avatar>
     );

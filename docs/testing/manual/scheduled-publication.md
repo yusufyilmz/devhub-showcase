@@ -43,7 +43,6 @@ Ownership/management changes cancel pending jobs, even if the old identity is la
 
 ## Automated evidence
 
-- [Database authorization, immutable snapshot and rollback checks](../../../packages/lib/src/db/rls/scheduled-publication.test.ts)
 - [Worker authorization and safe failure checks](../../../apps/my-dev-studio/app/api/cron/publications/route.test.ts)
 - [Desktop/mobile review, DST, draft preservation, execution and cancellation](../../../apps/my-dev-studio/uitests/e2e/edit/scheduled-publication.spec.ts)
 

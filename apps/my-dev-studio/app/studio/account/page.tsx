@@ -1,9 +1,25 @@
-// Placeholder for the new routing. Replace with the feature when it is built.
-export default function Page() {
+import { redirect } from "next/navigation";
+
+import { getMessages } from "@shared/i18n";
+
+import { saveStudioLocaleAction } from "@/services/account/save-account-locale";
+import { getHomeAction } from "@/services/home/get-home-links";
+import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
+import { InterfaceLanguageForm } from "@/views/studio/interface-language-form";
+
+export default async function Page() {
+  if (!(await getHomeAction()).signedIn) redirect("/login");
+  const locale = await getInterfaceLocale("/studio/account");
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-2xl font-semibold">Account</h1>
-      <p className="mt-2 text-[var(--muted-foreground)]">This page is coming soon.</p>
+    <main
+      className="mx-auto grid w-full max-w-xl gap-lg px-md py-xl"
+      id="admin-content"
+      tabIndex={-1}
+    >
+      <h1 className="text-3xl font-semibold">{getMessages(locale).studio.account.title}</h1>
+      <div className="rounded-xl border border-border bg-card p-lg">
+        <InterfaceLanguageForm action={saveStudioLocaleAction} locale={locale} />
+      </div>
     </main>
   );
 }

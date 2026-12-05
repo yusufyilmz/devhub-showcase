@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { authorableSectionTypes } from "@shared/config";
 
-test("homepage showcases working section previews, templates and CV import", async ({
-  page,
-}, info) => {
+test("homepage showcases working section previews, templates and CV import", async ({ page }) => {
   await page.goto("/");
   const examples = page.getByRole("group", { name: "Section examples" });
   await examples.getByRole("button", { exact: true, name: "Timeline" }).click();
@@ -30,7 +28,6 @@ test("homepage showcases working section previews, templates and CV import", asy
   await expect(
     page.getByRole("heading", { name: "A starting point you can reuse." }),
   ).toBeVisible();
-  await page.locator("#section-library").screenshot({ path: info.outputPath("home-library.png") });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
     false,
   );

@@ -16,6 +16,7 @@ import {
 
 import { Button } from "../../buttons";
 import { StudioButton } from "../../buttons/studio-button";
+import { usePreviewTheme } from "./preview-theme";
 import { portfolioPreviewInlineStyle1, portfolioPreviewStyles } from "./styles";
 
 const views = ["Portfolio", "CV"] as const;
@@ -37,10 +38,17 @@ function accentSwatchColor(id: PortfolioAccentId) {
   return `rgb(${dark.replaceAll(" ", ", ")})`;
 }
 
-export function PortfolioPreview() {
+export function PortfolioPreview({
+  caption = "Your story, two ways",
+  controls = true,
+}: {
+  /** Toolbar label beside the Portfolio/CV tabs. */
+  caption?: string;
+  /** Show the built-in accent and theme swatches. Hide when a page supplies its own picker. */
+  controls?: boolean;
+} = {}) {
   const [view, setView] = useState<(typeof views)[number]>("Portfolio");
-  const [accent, setAccent] = useState<PortfolioAccentId>("cyan");
-  const [theme, setTheme] = useState<PortfolioTheme>("studio");
+  const { accent, setAccent, setTheme, theme } = usePreviewTheme();
   const id = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   return (
@@ -76,7 +84,7 @@ export function PortfolioPreview() {
             </StudioButton>
           ))}
         </div>
-        <span className={portfolioPreviewStyles.element4}>Your story, two ways</span>
+        <span className={portfolioPreviewStyles.element4}>{caption}</span>
       </div>
       <div
         className={portfolioPreviewStyles.element5}
@@ -211,44 +219,46 @@ export function PortfolioPreview() {
           )}
         </div>
       </div>
-      <div className={portfolioPreviewStyles.element26}>
-        <span>Try an accent</span>
-        <fieldset className={portfolioPreviewStyles.element27}>
-          <legend className={portfolioPreviewStyles.element28}>Preview accent color</legend>
-          {portfolioAccentIds.map((item) => (
-            <Button
-              aria-label={`Preview in ${item}`}
-              aria-pressed={accent === item}
-              className={portfolioPreviewStyles.element29}
-              key={item}
-              onClick={() => setAccent(item)}
-              style={portfolioPreviewInlineStyle1(accentSwatchColor(item))}
-              title={item}
-              type="button"
-            >
-              <span aria-hidden="true">{accent === item ? "✓" : ""}</span>
-            </Button>
-          ))}
-        </fieldset>
-        <fieldset className={portfolioPreviewStyles.element30}>
-          <legend className={portfolioPreviewStyles.element31}>Preview theme</legend>
-          {portfolioThemes.map((item) => (
-            <Button
-              aria-label={`Preview the ${item.name} theme`}
-              aria-pressed={theme === item.id}
-              className="home-accent"
-              key={item.id}
-              onClick={() => setTheme(item.id)}
-              style={themeSwatchColor(item.id)}
-              title={item.name}
-              type="button"
-            >
-              <span aria-hidden="true">{theme === item.id ? "✓" : ""}</span>
-            </Button>
-          ))}
-        </fieldset>
-        <span className={portfolioPreviewStyles.element32}>Illustrative preview</span>
-      </div>
+      {controls && (
+        <div className={portfolioPreviewStyles.element26}>
+          <span>Try an accent</span>
+          <fieldset className={portfolioPreviewStyles.element27}>
+            <legend className={portfolioPreviewStyles.element28}>Preview accent color</legend>
+            {portfolioAccentIds.map((item) => (
+              <Button
+                aria-label={`Preview in ${item}`}
+                aria-pressed={accent === item}
+                className={portfolioPreviewStyles.element29}
+                key={item}
+                onClick={() => setAccent(item)}
+                style={portfolioPreviewInlineStyle1(accentSwatchColor(item))}
+                title={item}
+                type="button"
+              >
+                <span aria-hidden="true">{accent === item ? "✓" : ""}</span>
+              </Button>
+            ))}
+          </fieldset>
+          <fieldset className={portfolioPreviewStyles.element30}>
+            <legend className={portfolioPreviewStyles.element31}>Preview theme</legend>
+            {portfolioThemes.map((item) => (
+              <Button
+                aria-label={`Preview the ${item.name} theme`}
+                aria-pressed={theme === item.id}
+                className="home-accent"
+                key={item.id}
+                onClick={() => setTheme(item.id)}
+                style={themeSwatchColor(item.id)}
+                title={item.name}
+                type="button"
+              >
+                <span aria-hidden="true">{theme === item.id ? "✓" : ""}</span>
+              </Button>
+            ))}
+          </fieldset>
+          <span className={portfolioPreviewStyles.element32}>Illustrative preview</span>
+        </div>
+      )}
     </div>
   );
 }

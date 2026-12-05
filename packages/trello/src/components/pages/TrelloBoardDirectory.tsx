@@ -1,7 +1,14 @@
 import { Badge } from "@shared/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@shared/ui/cards";
-import { EmptyState } from "@shared/ui/empty-state";
-import { DashboardIcon, ExternalLinkIcon } from "@shared/ui/icons";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@shared/ui/empty";
+import { DashboardIcon, ExternalLinkIcon, InboxIcon } from "@shared/ui/icons";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { trelloBoardHref } from "../../board-creation";
@@ -24,13 +31,18 @@ export function TrelloBoardDirectory({
 }) {
   if (!boards.length) {
     return (
-      <EmptyState
-        description="Create a board for your next project."
-        height="auto"
-        title="No open boards"
-      >
-        <StudioButton href={createHref}>Create board</StudioButton>
-      </EmptyState>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <InboxIcon aria-hidden="true" />
+          </EmptyMedia>
+          <EmptyTitle>No open boards</EmptyTitle>
+          <EmptyDescription>Create a board for your next project.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <StudioButton href={createHref}>Create board</StudioButton>
+        </EmptyContent>
+      </Empty>
     );
   }
 

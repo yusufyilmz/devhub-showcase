@@ -2,22 +2,30 @@
 
 import { portfolioThemes } from "@shared/config";
 
-import { Input as LibraryInput } from "../../forms/input/Input";
-import { Label as LibraryLabel } from "../../forms/label/Label";
+import { Label as LibraryLabel } from "../../components/label";
+import { RadioGroup, RadioGroupItem } from "../../components/radio-group";
 import { themePickerStyles, themePreviewStyle } from "./styles";
 import type { ThemePickerOptions } from "./types";
+
+const isPortfolioTheme = (id: string): id is ThemePickerOptions["value"] =>
+  portfolioThemes.some((theme) => theme.id === id);
 
 export function ThemePicker({ value, accent, mode, onChange }: ThemePickerOptions) {
   return (
     <fieldset className={themePickerStyles.element1}>
       <legend>Portfolio theme</legend>
-      <div className={themePickerStyles.element2}>
+      <RadioGroup
+        className={themePickerStyles.element2}
+        name="portfolio-theme"
+        onValueChange={(id) => isPortfolioTheme(id) && onChange(id)}
+        value={value}
+      >
         {portfolioThemes.map((theme) => (
           <LibraryLabel
             className={themePickerStyles.element3}
             data-selected={value === theme.id}
+            htmlFor={`portfolio-theme-${theme.id}`}
             key={theme.id}
-            unstyled
           >
             <span
               aria-hidden="true"
@@ -33,19 +41,12 @@ export function ThemePicker({ value, accent, mode, onChange }: ThemePickerOption
                 <i />
               </span>
             </span>
-            <LibraryInput
-              checked={value === theme.id}
-              name="portfolio-theme"
-              onChange={() => onChange(theme.id)}
-              type="radio"
-              unstyled
-              value={theme.id}
-            />
+            <RadioGroupItem id={`portfolio-theme-${theme.id}`} value={theme.id} />
             <strong>{theme.name}</strong>
             <span>{theme.description}</span>
           </LibraryLabel>
         ))}
-      </div>
+      </RadioGroup>
     </fieldset>
   );
 }

@@ -106,9 +106,6 @@ test("private draft preview resizes, changes layouts and preserves unsaved edits
   await page.getByText("Preview your draft", { exact: true }).click();
   await page.getByText("Preview your draft", { exact: true }).click();
   await expect(preview.locator('[data-portfolio-type="creator"]')).toBeVisible();
-  await page
-    .locator(".draft-preview")
-    .screenshot({ path: info.outputPath("responsive-draft.png") });
   expect(saves).toBe(0);
   expect((await (await page.request.get(profileApi)).json()).profile.title).toBe(original);
   await page.getByRole("button", { exact: true, name: "Arrange sections" }).click();

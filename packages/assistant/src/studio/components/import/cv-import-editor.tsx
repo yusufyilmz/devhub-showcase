@@ -12,10 +12,11 @@ import {
   cvImportGroups,
   cvReviewNotes,
 } from "@shared/lib/cv-import";
+import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/runtime/studio";
 import { Card } from "@shared/ui/cards";
+import { Checkbox } from "@shared/ui/checkbox";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 import { Eyebrow } from "@shared/ui/typography";
 
@@ -103,11 +104,7 @@ export function CvImportEditor({
             CV import is unavailable right now. You can still enter your details manually.
           </p>
         )}
-        <LibraryLabel
-          className="cv-upload-label text-sm font-semibold"
-          htmlFor="cv-upload"
-          unstyled
-        >
+        <LibraryLabel className="cv-upload-label text-sm font-semibold" htmlFor="cv-upload">
           Your CV file
         </LibraryLabel>
         <LibraryInput
@@ -122,22 +119,16 @@ export function CvImportEditor({
             setMessage("");
           }}
           type="file"
-          unstyled
         />
         <p className="text-sm leading-relaxed text-muted-foreground">
           PDF, DOCX or UTF-8 text, up to 3 MB. Scanned PDFs may need a clearer copy. Original files
           are not saved to your account.
         </p>
-        <LibraryLabel
-          className="editor-checkbox flex items-center gap-2.5 text-xs text-muted-foreground [&_input]:size-4 [&_input]:accent-primary"
-          unstyled
-        >
-          <LibraryInput
+        <LibraryLabel className="editor-checkbox flex items-center gap-2.5 text-xs text-muted-foreground [&_input]:size-4 [&_input]:accent-primary">
+          <Checkbox
             checked={consent}
             disabled={busy}
-            onChange={(event) => setConsent(event.target.checked)}
-            type="checkbox"
-            unstyled
+            onCheckedChange={(checked) => setConsent(checked === true)}
           />{" "}
           Send this CV to OpenAI to extract my portfolio details.
         </LibraryLabel>

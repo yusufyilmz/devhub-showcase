@@ -1,36 +1,39 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  snapshot: vi.fn(),
+const mocks = vi.hoisted(() => ({ action: vi.fn() }));
+vi.mock("@/services/home/get-home-links", () => ({
+  getHomeAction: mocks.action,
 }));
-vi.mock("@/services/admin/get-auth", () => ({
-  readWorkspaceSnapshot: mocks.snapshot,
+vi.mock("@/services/i18n/get-interface-locale", () => ({
+  getInterfaceLocale: async () => "en",
+}));
+vi.mock("@/services/pageforge/builder-access", () => ({
+  isPageForgeEnabled: () => false,
 }));
 
-import AdminPage from "./page";
+import StudioPage from "./page";
 
-describe("Admin", () => {
+describe("Studio entry", () => {
   beforeEach(() => vi.resetAllMocks());
 
-  it("sends the studio entry to the owner's editor", async () => {
-    mocks.snapshot.mockResolvedValue({ isPublic: false, revision: 1, username: "alice" });
-    await expect(AdminPage()).rejects.toMatchObject({
-      digest: expect.stringContaining(";/alice/edit;"),
+  it("shows the owner's portfolio editor as a workspace action", async () => {
+    mocks.action.mockResolvedValue({ href: "/alice/edit", signedIn: true });
+    expect((await StudioPage()).props).toMatchObject({
+      builderEnabled: false,
+      portfolioHref: "/alice/edit",
     });
-    expect(mocks.snapshot).toHaveBeenCalledOnce();
+    expect(mocks.action).toHaveBeenCalledOnce();
   });
 
   it("redirects unauthenticated visitors to login", async () => {
-    mocks.snapshot.mockRejectedValue(new Error("signed out"));
-    await expect(AdminPage()).rejects.toMatchObject({
+    mocks.action.mockResolvedValue({ href: "/login", signedIn: false });
+    await expect(StudioPage()).rejects.toMatchObject({
       digest: expect.stringContaining(";/login;"),
     });
   });
 
-  it("reports setup errors when the workspace has no profile", async () => {
-    mocks.snapshot.mockResolvedValue(null);
-    await expect(AdminPage()).rejects.toMatchObject({
-      digest: expect.stringContaining(";/login?error=setup;"),
-    });
+  it("opens the workspace for a signed-in account without an existing portfolio", async () => {
+    mocks.action.mockResolvedValue({ href: "/studio", signedIn: true });
+    expect((await StudioPage()).props.portfolioHref).toBeUndefined();
   });
 });
