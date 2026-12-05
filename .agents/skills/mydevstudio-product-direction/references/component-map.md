@@ -26,7 +26,7 @@ One `Card` covers most needs through props; do not hand-build boxes.
 About 60 section folders. Authorable types (`authorableSectionTypes`, currently 48) are what owners add in the editor; each has layouts from `getSectionRenderers(type)` (for example list, cards, gallery, masonry, carousel, accordion, tabs, timeline, steps, text).
 
 - Render a section with real fixtures: `LiveSectionPreview` (`live-section-preview/`), pick from many with `LibraryPicker`, browse all with `SectionGallery` / `SectionCatalogPreview`.
-- Shared section building blocks (`section/`): `Section`, `SectionHeader`, `SectionGrid`, `SectionCarousel`, `SectionAccordion`, `SectionTabs`, `SectionItemCard`. `SectionPresentation` applies the chosen layout.
+- Shared section building blocks (`section/`): `Section`, `SectionHeader`, `SectionGrid`, `SectionCarousel`, `SectionAccordion`, `SectionTabs`, `SectionItemCard`. Each `*Section.tsx` file owns its own markup.
 - Block families with a `landing` variant for marketing pages: `HeroBlock` (hero-section), `FAQBlock` (faq-section), `CTABlock` (cta-section), features, pricing, plans, stats, testimonials.
 - Marketing homepage blocks: `home-section/` (`HomeHeader`, `HomeHeroSection`, `HomeFeaturesSection`, `PortfolioPreview`, `HomeLibrarySection`, `HomeFAQSection`, `HomeCTASection`, `HomeFooter`).
 - PageForge published pages: `pageforge/` (`PageForgePageComposition`, `PageForgeTheme`, menu and collection content, layout picker, section editor). Starter fixtures live in `@shared/lib/services/pageforge-templates` (`pageForgePilotStarters`).

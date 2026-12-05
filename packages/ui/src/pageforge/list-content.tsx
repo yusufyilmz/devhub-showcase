@@ -40,14 +40,14 @@ import type {
   pageForgeSectionRegistry,
 } from "@shared/lib/schemas/pageforge";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../buttons/studio-button";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "../../components/accordion";
-import { Badge } from "../../components/badge";
+} from "../components/accordion";
+import { Badge } from "../components/badge";
 
 type Icon = NonNullable<PageForgeListItem["icon"]>;
 

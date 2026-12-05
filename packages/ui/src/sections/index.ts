@@ -149,7 +149,6 @@ export type {
   SectionSurfaceProps,
   SectionTabsOptions,
 } from "./section/types";
-export { SectionPresentation } from "./section-presentation";
 export { ServicesSection, ServicesSectionEditor } from "./services-section";
 export { ShopItemsSection, ShopItemsSectionEditor } from "./shop-items-section";
 export { ShowcaseSection, ShowcaseSectionEditor } from "./showcase-section";

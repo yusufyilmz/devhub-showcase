@@ -11,9 +11,9 @@ import type {
   PageForgeSettings,
 } from "@shared/lib/schemas/pageforge";
 
-import { StudioButton } from "../../buttons/studio-button";
-import { Footer } from "../../navigation/footer";
-import { SectionFrame } from "../section/section-frame";
+import { StudioButton } from "../buttons/studio-button";
+import { Footer } from "../navigation/footer";
+import { SectionFrame } from "../sections/section/section-frame";
 import { PageForgeGalleryContent } from "./gallery-content";
 import { PageForgeGalleryPhoto } from "./gallery-photo";
 import { centeredListVariants, PageForgeListContent } from "./list-content";

@@ -1,1 +1,1 @@
-export { MouseCircle } from "./MouseCircle";
+export { MouseCircle } from "../../effects/mouse-circle/MouseCircle";

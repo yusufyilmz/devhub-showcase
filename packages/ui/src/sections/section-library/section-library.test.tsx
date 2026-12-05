@@ -23,12 +23,12 @@ import {
   sectionTemplateFileSchema,
 } from "@shared/lib/section-templates";
 
-import { LocationMap } from "../display/map/LocationMap";
-import { sectionEditors } from "./editors";
-import { sectionRenderers } from "./renderers";
-import { CustomPortfolioSection } from "./studio/custom-portfolio-section";
+import { LocationMap } from "../../display/map/LocationMap";
+import { sectionEditors } from "../editors";
+import { sectionRenderers } from "../renderers";
+import { CustomPortfolioSection } from "../studio/custom-portfolio-section";
 
-const sectionsRoot = dirname(fileURLToPath(import.meta.url));
+const sectionsRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const pageforgeFixture = resolve(
   sectionsRoot,
   "../../../../tools/test/fixtures/pageforge-sections.json",

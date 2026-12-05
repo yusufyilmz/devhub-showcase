@@ -1,5 +1,5 @@
-import { LocationMap } from "../display";
-import type { SpecialViewOptions } from "./section-presentation-types";
+import { LocationMap } from "../../display";
+import type { SpecialViewOptions } from "../types";
 
 /** Map section: a location map when both coordinates are set. */
 export function SectionMapView({ section }: SpecialViewOptions) {

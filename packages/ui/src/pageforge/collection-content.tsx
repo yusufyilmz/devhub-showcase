@@ -2,11 +2,11 @@ import type { CustomSection } from "@shared/config";
 import type { PageForgeCollectionProjection } from "@shared/lib/repositories/pageforge-collections";
 import type { PageForgePage } from "@shared/lib/schemas/pageforge";
 
-import { BlogPageSection } from "../blog-page-section/BlogPageSection";
-import { Post } from "../blog-page-section/Post";
-import { PostsGridSection } from "../posts-grid-section/PostsGridSection";
-import { PropertySection } from "../property-section/PropertySection";
-import { ShopItemsSection } from "../shop-items-section/ShopItemsSection";
+import { BlogPageSection } from "../sections/blog-page-section/BlogPageSection";
+import { Post } from "../sections/blog-page-section/Post";
+import { PostsGridSection } from "../sections/posts-grid-section/PostsGridSection";
+import { PropertySection } from "../sections/property-section/PropertySection";
+import { ShopItemsSection } from "../sections/shop-items-section/ShopItemsSection";
 
 type Entry = PageForgeCollectionProjection["entries"][number];
 

@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@shared/config";
 
-import { Card } from "../cards";
-import { SummarySection } from "./summary-section";
+import { Card } from "../../cards";
+import { SummarySection } from "../summary-section";
 
 describe("PortfolioUi", () => {
   afterEach(() => {

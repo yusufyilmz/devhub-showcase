@@ -1,5 +1,5 @@
-import { ContactForm } from "../forms";
-import type { SpecialViewOptions } from "./section-presentation-types";
+import { ContactForm } from "../../forms";
+import type { SpecialViewOptions } from "../types";
 
 /** Contact section: a contact form that sends to the owner's email. */
 export function SectionContactView({ section, language, preview }: SpecialViewOptions) {

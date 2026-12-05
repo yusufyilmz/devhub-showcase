@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "../../buttons/button";
-import { Input } from "../../components/input";
-import { Label } from "../../components/label";
-import { NativeSelect } from "../../components/native-select";
+import { Button } from "../buttons/button";
+import { Input } from "../components/input";
+import { Label } from "../components/label";
+import { NativeSelect } from "../components/native-select";
 import type { PageForgeMenu } from "./menu-content";
 
 type Category = PageForgeMenu["categories"][number];

@@ -11,7 +11,7 @@
 - New workspace dependency: run `pnpm install --offline` before typechecking.
 - Python subprocesses can't find `rg`. Walk the tree with `pathlib` instead.
 - Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. Provider components stay in `packages/ui/src/providers`.
-- Sections: each section type is a flat `packages/ui/src/sections/section-*.tsx` file. `section-special-view.tsx` picks the view.
+- Sections: everything lives in folders under `packages/ui/src/sections`. Each `*Section.tsx` file renders its view directly.
 - PageForge sections (`hero`/`text`/`cta`/`list`/`gallery`): change the zod schema in `packages/lib/src/schemas/page/pageforge.ts` together with the SQL `site_sections_document_check`, the variant check in `save_site_page`, and the renderer in `packages/ui/src/sections/pageforge`. Starters are in `services/pageforge/block-templates.ts` and use the helpers in `starter-kit.ts`.
 - Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.
 - Next.js: never call `notFound()` in `apps/my-dev-studio/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.

@@ -17,13 +17,9 @@ import { StepList } from "../how-to-section/StepList";
 import { ItemMedia } from "../item-media/ItemMedia";
 import { isSectionImage } from "../item-media/section-image";
 import { PlanCards } from "../plans-section/PlanCards";
-import {
-  collectionViewClassName,
-  presenterInlineStyle1,
-  presenterStyles,
-} from "../section-presentation-styles";
-import type { CollectionViewOptions, ItemContentOptions } from "../section-presentation-types";
+import { collectionViewClassName, presenterInlineStyle1, presenterStyles } from "../styles";
 import { TestimonialCards } from "../testimonials-section/TestimonialCards";
+import type { CollectionViewOptions, ItemContentOptions } from "../types";
 
 export function ItemContent({
   item,

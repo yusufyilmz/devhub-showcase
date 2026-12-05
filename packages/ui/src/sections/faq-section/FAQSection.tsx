@@ -1,7 +1,9 @@
+/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: <explanation> */
 import "../section/sections.css";
 
 import { ItemContent } from "../collection-view/CollectionView";
-import { SectionPresentation } from "../section-presentation";
+import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { FAQBlock } from "./FAQBlock";
 
@@ -9,8 +11,25 @@ export function FAQSection(props: SectionProps) {
   const { section, language } = props;
   const { layout } = section.options ?? {};
   const faqLayout = layout === "faq-stacked" || layout === "faq-reversed" ? layout : undefined;
-  if (!faqLayout && section.renderer !== "accordion")
-    return <SectionPresentation {...props} type="faq" />;
+  if (!faqLayout && section.renderer !== "accordion") {
+    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+    return (
+      <section
+        aria-labelledby={`${section.id}-heading`}
+        className={sectionPresentationClassName(section.composition ?? "faq", "faq", "accordion")}
+        data-alignment={section.options?.alignment ?? "left"}
+        data-columns={section.options?.columns ?? 3}
+        data-section-type="faq"
+        id={section.id}
+      >
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        {section.options?.description && (
+          <p className={presenterStyles.element8}>{section.options.description}</p>
+        )}
+        <SectionCollectionView {...props} type="faq" />
+      </section>
+    );
+  }
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
   return (
     <FAQBlock

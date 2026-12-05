@@ -22,7 +22,7 @@
     "./sections": "./src/sections/index.ts",
     "./section-editors": "./src/sections/studio/editors.ts",
     "./home-section": "./src/sections/home-section/index.ts",
-    "./pageforge": "./src/sections/pageforge/index.ts",
+    "./pageforge": "./src/pageforge/index.ts",
     "./theme": "./src/theme/index.ts",
     "./providers": "./src/providers/index.ts",
     "./sidebar": "./src/components/sidebar.tsx",
@@ -143,7 +143,8 @@
     "./map": "./src/display/map/index.ts",
     "./customizers": "./src/customizers/customizers/index.ts",
     "./theme-customizer": "./src/customizers/theme-customizer/index.ts",
-    "./mouse-circle": "./src/customizers/mouse-circle/index.ts",
+    "./mouse-circle": "./src/effects/mouse-circle/index.ts",
+    "./appearance": "./src/effects/appearance/index.ts",
     "./hover-card": "./src/cards/hover-card/HoverCard.tsx",
     "./theme/studio": "./src/theme/studio/index.ts",
     "./google-import": "./src/google-import/index.ts"

@@ -6,10 +6,10 @@ import {
   pageForgeSectionRegistry,
 } from "@shared/lib/schemas/pageforge";
 
-import { Input } from "../../components/input";
-import { Label } from "../../components/label";
-import { NativeSelect } from "../../components/native-select";
-import { Textarea } from "../../components/textarea";
+import { Input } from "../components/input";
+import { Label } from "../components/label";
+import { NativeSelect } from "../components/native-select";
+import { Textarea } from "../components/textarea";
 import { PageForgeListEditor } from "./list-editor";
 import { PageForgeMenuEditor } from "./menu-editor";
 

@@ -1,13 +1,36 @@
+import "../section/sections.css";
+
 import { Mail } from "lucide-react";
 
 import { ContactForm } from "../../forms";
-import { SectionPresentation } from "../section-presentation";
+import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
+import { SectionContactView } from "./SectionContactView";
 
 export function ContactFormSection(props: SectionProps) {
   const { section, language, preview } = props;
   if (section.options?.layout !== "contact-split") {
-    return <SectionPresentation {...props} type="contact-form" />;
+    if (!section.visible) return null;
+    return (
+      <section
+        aria-labelledby={`${section.id}-heading`}
+        className={sectionPresentationClassName(
+          section.composition ?? "contact-form",
+          "contact-form",
+          "contact",
+        )}
+        data-alignment={section.options?.alignment ?? "left"}
+        data-columns={section.options?.columns ?? 3}
+        data-section-type="contact-form"
+        id={section.id}
+      >
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        {section.options?.description && (
+          <p className={presenterStyles.element8}>{section.options.description}</p>
+        )}
+        <SectionContactView {...props} type="contact-form" />
+      </section>
+    );
   }
   if (!section.visible) return null;
 

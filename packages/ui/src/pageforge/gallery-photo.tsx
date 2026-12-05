@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { Button } from "../../buttons/button";
-import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
+import { Button } from "../buttons/button";
+import { GalleryLightbox } from "../overlays/gallery-lightbox/GalleryLightbox";
 
 type Photo = { id: string; title: string; src: string; alt: string; caption?: string };
 

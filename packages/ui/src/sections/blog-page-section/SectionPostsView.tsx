@@ -1,5 +1,5 @@
-import { Posts } from "./blog-page-section/Posts";
-import type { SpecialViewOptions } from "./section-presentation-types";
+import type { SpecialViewOptions } from "../types";
+import { Posts } from "./Posts";
 
 /** Posts section: the published blog posts list. */
 export function SectionPostsView({ section, language }: SpecialViewOptions) {

@@ -1,14 +1,38 @@
+/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: <explanation> */
+import "../section/sections.css";
+
 import { cn } from "cn";
 
 import { Card } from "../../cards";
 import { ItemContent } from "../collection-view/CollectionView";
-import { SectionPresentation } from "../section-presentation";
+import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 
 export function FeaturesSection(props: SectionProps) {
   const { section, language } = props;
   if (section.options?.layout !== "features-bento") {
-    return <SectionPresentation {...props} type="features" />;
+    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+    return (
+      <section
+        aria-labelledby={`${section.id}-heading`}
+        className={sectionPresentationClassName(
+          section.composition ?? "features",
+          "features",
+          "cards",
+        )}
+        data-alignment={section.options?.alignment ?? "left"}
+        data-columns={section.options?.columns ?? 3}
+        data-section-type="features"
+        id={section.id}
+      >
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        {section.options?.description && (
+          <p className={presenterStyles.element8}>{section.options.description}</p>
+        )}
+        <SectionCollectionView {...props} type="features" />
+      </section>
+    );
   }
   if (!section.visible || (!section.items.length && !section.options.description)) return null;
 

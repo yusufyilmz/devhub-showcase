@@ -1,5 +1,5 @@
-import { DashboardContent } from "./dashboard-section/DashboardContent";
-import type { SpecialViewOptions } from "./section-presentation-types";
+import type { SpecialViewOptions } from "../types";
+import { DashboardContent } from "./DashboardContent";
 
 /** Dashboard section: metrics and charts from the section items. */
 export function SectionDashboardView({ section }: SpecialViewOptions) {

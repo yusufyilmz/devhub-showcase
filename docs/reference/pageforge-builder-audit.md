@@ -40,7 +40,7 @@ Page layout selects a shell and the allowed regions. Section variants control pr
 
 ## Section inventory for generic sites
 
-The classifications below cover all current authorable registry IDs. Every row uses the editor and renderer registries above. The [section library test](../../packages/ui/src/sections/section-library.test.tsx) builds editor and render fixtures for the whole registry. The [preview catalog fixtures](../../packages/ui/src/sections/live-section-preview/preview-examples.ts) and [upstream import fixture](../../tools/test/fixtures/pageforge-sections.json) provide starting data.
+The classifications below cover all current authorable registry IDs. Every row uses the editor and renderer registries above. The [section library test](../../packages/ui/src/sections/section-library/section-library.test.tsx) builds editor and render fixtures for the whole registry. The [preview catalog fixtures](../../packages/ui/src/sections/live-section-preview/preview-examples.ts) and [upstream import fixture](../../tools/test/fixtures/pageforge-sections.json) provide starting data.
 
 | Classification | Registered IDs | Generic site boundary and missing coverage |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Run the focused portfolio and schema checks from the repository root.
 
 ```sh
 pnpm exec vitest run --project unit \
-  packages/ui/src/sections/section-library.test.tsx \
+  packages/ui/src/sections/section-library/section-library.test.tsx \
   packages/ui/src/sections/live-section-preview/section-catalog.test.tsx \
   packages/lib/src/schemas/page/document.test.ts \
   packages/config/src/pages/public-projection.test.ts \

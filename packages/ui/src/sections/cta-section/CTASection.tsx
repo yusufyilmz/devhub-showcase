@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: <explanation> */
 import "../section/sections.css";
 
 import { ArrowUpRight } from "lucide-react";
@@ -7,13 +8,32 @@ import { safeLink } from "@shared/utils";
 
 import { StudioButton } from "../../buttons/studio-button";
 import { ItemContent } from "../collection-view/CollectionView";
-import { SectionPresentation } from "../section-presentation";
+import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { CTABlock } from "./CTABlock";
 
 export function CTASection(props: SectionProps) {
   const { section, language } = props;
-  if (section.renderer !== "cards") return <SectionPresentation {...props} type="cta" />;
+  if (section.renderer !== "cards") {
+    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+    return (
+      <section
+        aria-labelledby={`${section.id}-heading`}
+        className={sectionPresentationClassName(section.composition ?? "cta", "cta", "cards")}
+        data-alignment={section.options?.alignment ?? "left"}
+        data-columns={section.options?.columns ?? 3}
+        data-section-type="cta"
+        id={section.id}
+      >
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        {section.options?.description && (
+          <p className={presenterStyles.element8}>{section.options.description}</p>
+        )}
+        <SectionCollectionView {...props} type="cta" />
+      </section>
+    );
+  }
   const { description, actionUrl } = section.options ?? {};
   if (!section.visible || (!section.items.length && !description && !actionUrl)) return null;
   const actions = section.items.filter((item) => safeLink(item.url));

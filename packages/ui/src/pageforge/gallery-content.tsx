@@ -8,8 +8,8 @@ import { ImagePlus } from "lucide-react";
 
 import type { PageForgeGallerySection } from "@shared/lib/schemas/pageforge";
 
-import { StudioButton } from "../../buttons/studio-button";
-import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
+import { StudioButton } from "../buttons/studio-button";
+import { GalleryLightbox } from "../overlays/gallery-lightbox/GalleryLightbox";
 
 type ResolveAsset = (assetId: string) => string | undefined;
 

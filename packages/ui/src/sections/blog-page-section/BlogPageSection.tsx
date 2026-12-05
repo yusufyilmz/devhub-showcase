@@ -1,16 +1,40 @@
+/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: <explanation> */
+import "../section/sections.css";
+
 import { cn } from "cn";
 
-import { SectionPresentation } from "../section-presentation";
+import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { PostPreview } from "./PostPreview";
 import { Posts } from "./Posts";
+import { SectionPostsView } from "./SectionPostsView";
 
 export function BlogPageSection(props: SectionProps) {
   const { section, language } = props;
   const { alignment, description, layout } = section.options ?? {};
   const split = layout === "blog-featured";
   if (!split && section.renderer !== "cards") {
-    return <SectionPresentation {...props} type="blog-page" />;
+    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+    return (
+      <section
+        aria-labelledby={`${section.id}-heading`}
+        className={sectionPresentationClassName(
+          section.composition ?? "blog-page",
+          "blog-page",
+          "posts",
+        )}
+        data-alignment={section.options?.alignment ?? "left"}
+        data-columns={section.options?.columns ?? 3}
+        data-section-type="blog-page"
+        id={section.id}
+      >
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        {section.options?.description && (
+          <p className={presenterStyles.element8}>{section.options.description}</p>
+        )}
+        <SectionPostsView {...props} type="blog-page" />
+      </section>
+    );
   }
   if (!section.visible || (!section.items.length && !description)) return null;
 

@@ -7,12 +7,12 @@ import {
   pageForgeListLimits,
 } from "@shared/lib/schemas/pageforge";
 
-import { Button } from "../../buttons/button";
-import { Checkbox } from "../../components/checkbox";
-import { Input } from "../../components/input";
-import { Label } from "../../components/label";
-import { NativeSelect } from "../../components/native-select";
-import { Textarea } from "../../components/textarea";
+import { Button } from "../buttons/button";
+import { Checkbox } from "../components/checkbox";
+import { Input } from "../components/input";
+import { Label } from "../components/label";
+import { NativeSelect } from "../components/native-select";
+import { Textarea } from "../components/textarea";
 
 /** Field names change with the variant so owners know what each field shows. */
 const fieldLabels: Record<string, { meta: string; body: string; url: string }> = {

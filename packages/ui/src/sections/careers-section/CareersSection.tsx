@@ -1,15 +1,44 @@
+import "../section/sections.css";
+
+import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 
 import { ItemContent } from "../collection-view/CollectionView";
-import { SectionFrame } from "../section/section-frame";
+import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
 import { SectionHeading } from "../section/section-heading";
-import { SectionPresentation } from "../section-presentation";
 import type { SectionProps } from "../types";
 
 export function CareersSection(props: SectionProps) {
   const { section, language } = props;
   if (section.options?.layout !== "careers-openings") {
-    return <SectionPresentation {...props} type="careers" />;
+    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+    const alignment = section.options?.alignment ?? "left";
+    return (
+      <SectionFrame
+        className={cn(
+          "scroll-mt-24",
+          alignment === "center" && "text-center",
+          alignment === "right" && "text-end",
+        )}
+        context="composed"
+        heading={
+          <SectionHeading
+            description={section.options?.description}
+            id={`${section.id}-heading`}
+            level={2}
+            title={section.title}
+          />
+        }
+        id={section.id}
+        sectionType="careers"
+        width="contained"
+      >
+        <div className={sectionFrameProseClassName}>
+          <SectionCollectionView {...props} type="careers" />
+        </div>
+      </SectionFrame>
+    );
   }
   if (!section.visible || (!section.items.length && !section.options.description)) return null;
 

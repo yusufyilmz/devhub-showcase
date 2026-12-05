@@ -1,5 +1,5 @@
-import { CollectionView } from "./collection-view/CollectionView";
-import type { SpecialViewOptions } from "./section-presentation-types";
+import type { SpecialViewOptions } from "../types";
+import { CollectionView } from "./CollectionView";
 
 /** Default section view: the authored items rendered as a collection. */
 export function SectionCollectionView({ section, language, type }: SpecialViewOptions) {

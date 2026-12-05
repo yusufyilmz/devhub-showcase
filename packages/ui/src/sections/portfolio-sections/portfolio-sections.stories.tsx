@@ -9,18 +9,18 @@ import type {
   Skill,
 } from "@shared/lib/types";
 
-import { AboutMeSection } from "./about-me-section";
-import { PortfolioAboutSection } from "./about-section";
-import { JsonBlogPage, Post, Posts } from "./blog-page-section";
-import { CVSection } from "./cv-section";
-import { EducationsSection } from "./education-section";
-import { ExperienceSection } from "./experience-section";
-import { ProjectForm, ProjectList, ProjectsSection } from "./project-section";
-import { ReferralSection } from "./referral-section";
-import { ReviewSection } from "./review-section";
-import { SkillSection } from "./skills-section";
-import { SummarySection } from "./summary-section";
-import { TableOfContents } from "./table-of-contents-section";
+import { AboutMeSection } from "../about-me-section";
+import { PortfolioAboutSection } from "../about-section";
+import { JsonBlogPage, Post, Posts } from "../blog-page-section";
+import { CVSection } from "../cv-section";
+import { EducationsSection } from "../education-section";
+import { ExperienceSection } from "../experience-section";
+import { ProjectForm, ProjectList, ProjectsSection } from "../project-section";
+import { ReferralSection } from "../referral-section";
+import { ReviewSection } from "../review-section";
+import { SkillSection } from "../skills-section";
+import { SummarySection } from "../summary-section";
+import { TableOfContents } from "../table-of-contents-section";
 
 const timestamp = "2025-06-01T12:00:00Z";
 const company = {
