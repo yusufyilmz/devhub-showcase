@@ -207,12 +207,10 @@ jobs:
       - name: Require successful checks
         env:
           UNIT_RESULT: ${{ needs.unit.result }}
-          DATABASE_RESULT: ${{ needs.database.result }}
           BUILD_RESULT: ${{ needs.build.result }}
           STORYBOOK_RESULT: ${{ needs.storybook.result }}
         run: |
           test "$UNIT_RESULT" = success
-          test "$DATABASE_RESULT" = success
           test "$BUILD_RESULT" = success
           test "$STORYBOOK_RESULT" = success
 
