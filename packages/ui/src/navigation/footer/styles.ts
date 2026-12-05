@@ -1,19 +1,43 @@
-const linkFocus =
-  "[&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-ring";
-
 export const footerStyles = {
+  action:
+    "inline-flex min-h-8 max-w-full items-center gap-xs text-sm font-medium text-primary underline-offset-4 hover:underline [&>svg]:shrink-0",
+  /** Slot 4: the MyDevStudio block on user pages, right-aligned from tablet up. */
+  attribution:
+    "col-span-full grid min-w-0 content-start justify-items-start gap-xs border-t border-border/70 pt-lg @min-[48rem]:col-span-3 @min-[48rem]:justify-items-end @min-[48rem]:border-t-0 @min-[48rem]:pt-0 @min-[48rem]:text-end",
+  /** Slot 1: the page owner's brand, tagline and action. */
   brand:
-    "platform-footer-brand grid content-start justify-items-start gap-3 [&>p]:m-0 [&>p]:max-w-[28ch] [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground",
-  compact: `folio-footer flex flex-wrap items-center justify-between gap-md border-t border-border/70 py-lg text-xs text-muted-foreground ${linkFocus}`,
+    "col-span-full grid min-w-0 content-start justify-items-start gap-sm text-base font-semibold wrap-anywhere [&_a:not(.home-brand)]:underline-offset-4 [&_a:not(.home-brand):hover]:underline",
+  brandSpan: {
+    4: "@min-[48rem]:col-span-4",
+    5: "@min-[48rem]:col-span-5",
+    6: "@min-[48rem]:col-span-6",
+    7: "@min-[48rem]:col-span-7",
+    8: "@min-[48rem]:col-span-8",
+    9: "@min-[48rem]:col-span-9",
+    10: "@min-[48rem]:col-span-10",
+    11: "@min-[48rem]:col-span-11",
+    12: "@min-[48rem]:col-span-12",
+  },
   credit:
-    "platform-footer-credit col-span-full m-0 border-t border-border/60 pt-4 text-xs text-muted-foreground",
-  element1: `site-footer mx-auto flex max-w-[1200px] flex-col gap-lg border-t border-border/70 px-md pt-lg pb-[5.625rem] text-xs text-muted-foreground md:grid md:grid-cols-3 md:items-start md:gap-xl md:px-xl md:py-lg [&>div]:grid [&>div]:content-start [&>div]:justify-items-start [&>div]:gap-sm md:[&>div:nth-child(2)]:justify-items-center md:[&>div:nth-child(2)]:text-center md:[&>aside]:justify-items-end md:[&>aside]:text-right [&_a:hover]:text-foreground ${linkFocus}`,
-  element2:
-    "brand-mark text-[32px] leading-none font-[750] tracking-[-0.12em] text-foreground no-underline [&_span]:text-primary",
-  inner:
-    "platform-footer-inner mx-auto w-[min(1200px,calc(100%-clamp(2rem,8vw,5rem)))] grid gap-7 py-8 md:grid-cols-[minmax(12rem,1fr)_minmax(0,2fr)] md:gap-x-12 md:py-10",
-  innerSplit:
-    "platform-footer-inner mx-auto w-[min(1200px,calc(100%-clamp(2rem,8vw,5rem)))] grid gap-7 py-8 md:grid-cols-2 md:gap-x-12 md:py-10",
-  navigation: `platform-footer-nav grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 [&_ul]:list-none [&_ul]:p-0 [&_h2]:mb-sm [&_h2]:text-sm [&_h2]:font-semibold [&_h2]:text-foreground [&_ul]:grid [&_ul]:gap-xs [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1 [&_a]:text-sm [&_a]:wrap-anywhere [&_a]:text-muted-foreground [&_a:hover]:text-foreground [&_a:hover]:underline [&_a:hover]:underline-offset-4 ${linkFocus}`,
-  platform: `platform-footer border-t border-border/70 bg-card ${linkFocus}`,
+    "m-0 flex flex-wrap items-center justify-between gap-x-(--spacing-md) gap-y-(--spacing-xs) border-t border-border/70 py-md text-xs leading-relaxed text-muted-foreground",
+  description:
+    "m-0 max-w-[42ch] text-sm font-normal leading-relaxed whitespace-pre-line text-muted-foreground",
+  // Leave the last row clear of the fixed portfolio assistant and navigation on narrow screens.
+  dockSpace: "pb-[calc(10.5rem+env(safe-area-inset-bottom))] lg:pb-0",
+  groupTitle: "m-0 text-xs font-semibold tracking-[0.08em] uppercase wrap-anywhere text-foreground",
+  inner: "mx-auto w-[min(1200px,calc(100%-clamp(2rem,8vw,5rem)))]",
+  link: "inline-flex min-h-8 max-w-full items-center gap-xs text-sm wrap-anywhere text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline",
+  linkList: "m-0 mt-sm grid list-none gap-0 p-0",
+  main: "grid grid-cols-2 gap-x-(--spacing-lg) gap-y-(--spacing-xl) py-xl @min-[48rem]:grid-cols-12 @min-[48rem]:py-(--spacing-2xl)",
+  /** Slots 2 and 3: titled link columns, two per row on phones and 2 of 12 columns each above. */
+  navigation:
+    "col-span-full grid min-w-0 grid-cols-2 gap-x-(--spacing-lg) gap-y-(--spacing-xl) @min-[48rem]:gap-x-(--spacing-lg)",
+  navigationSpan: {
+    0: "",
+    1: "@min-[48rem]:col-span-2 @min-[48rem]:grid-cols-1",
+    2: "@min-[48rem]:col-span-4 @min-[48rem]:grid-cols-2",
+    3: "@min-[48rem]:col-span-6 @min-[48rem]:grid-cols-3",
+    4: "@min-[48rem]:col-span-8 @min-[48rem]:grid-cols-4",
+  },
+  root: "@container print:hidden border-t border-border/70 bg-card text-foreground [&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-ring",
 } as const;

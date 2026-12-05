@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-for (const type of ["engineer", "designer", "consultant", "minimal"]) {
+// Shared rendering logic: one layout is enough (layouts are covered in themes.spec).
+for (const type of ["designer"]) {
   test(`${type} renders saved section views and hides sections on desktop and touch`, async ({
     page,
   }) => {

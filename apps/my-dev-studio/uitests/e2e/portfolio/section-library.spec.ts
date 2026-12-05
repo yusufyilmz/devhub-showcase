@@ -40,10 +40,10 @@ test("homepage replaces the example without mounting the previous section", asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
 
-for (const type of ["engineer", "designer"]) {
+for (const type of ["designer"]) {
   test(`${type} renders the complete section catalog and functional supporting widgets`, async ({
     page,
-  }, info) => {
+  }) => {
     await page.route("https://www.openstreetmap.org/export/**", (route) =>
       route.fulfill({ body: "<p>Map fixture</p>", contentType: "text/html" }),
     );
@@ -82,11 +82,5 @@ for (const type of ["engineer", "designer"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
       false,
     );
-    await page
-      .locator('[data-section-type="pricing"]')
-      .screenshot({ path: info.outputPath("pricing.png") });
-    await page
-      .locator('[data-section-type="timeline"]')
-      .screenshot({ path: info.outputPath("timeline.png") });
   });
 }

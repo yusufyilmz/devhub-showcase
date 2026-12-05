@@ -123,6 +123,18 @@ export const profileSchema = z
           }),
       )
       .max(60),
+    footer: z
+      .object({
+        description: z.string().trim().max(300).optional(),
+        links: z
+          .array(z.object({ href: safeUrl, id, label: text(80) }))
+          .max(6)
+          .refine((links) => new Set(links.map((link) => link.id)).size === links.length, {
+            message: "Each footer link needs a unique ID",
+          })
+          .optional(),
+      })
+      .optional(),
     github: z.union([safeUrl, z.literal("")]),
     hero: z
       .object({

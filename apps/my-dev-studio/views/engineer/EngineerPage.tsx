@@ -17,6 +17,7 @@ import {
   SkillSection,
   SummarySection,
 } from "@shared/ui/sections";
+import { ThemeToggle } from "@shared/ui/theme";
 
 import {
   type ArrangePortfolioSections,
@@ -24,6 +25,9 @@ import {
 } from "@/views/published/RegisteredSections";
 
 export type { ArrangePortfolioSections };
+
+/** Same column as .portfolio-inner so the header and footer edges line up with the sections. */
+const sectionColumn = "w-full max-w-[1200px] px-[22px] md:px-10";
 
 /** Section anchors for the scroll control; ids match the portfolio section ids. */
 const engineerSectionIds = [
@@ -59,6 +63,14 @@ export function EngineerPage({
 }) {
   const { experiences, projects, skills, educations } = resources;
   const text = getPortfolioCopy(profile.portfolioLanguage);
+  const sectionLinks = [
+    { href: "#about-me", label: text.about, show: true },
+    { href: "#experiences", label: text.experience, show: experiences.length > 0 },
+    { href: "#projects", label: text.projects, show: projects.length > 0 },
+    { href: "#skills", label: text.skills, show: Object.keys(skills).length > 0 },
+  ]
+    .filter(({ show }) => show)
+    .map(({ href, label }) => ({ href, label }));
   const renderers: Partial<Record<SectionRendererId, ReactNode>> = {
     "about-card": <AboutMeSection profile={profile} />,
     "education-timeline": educations.length > 0 && (
@@ -76,7 +88,17 @@ export function EngineerPage({
   };
   return (
     <>
-      <Header profile={profile} />
+      <Header
+        actions={<ThemeToggle labels={{ dark: text.switchDark, light: text.switchLight }} />}
+        contentClassName={sectionColumn}
+        cta={{ href: "/login", label: text.createCv }}
+        homeHref="#summary"
+        links={sectionLinks}
+        menuLabel={text.menu}
+        navigationLabel={text.sections}
+        profile={profile}
+        variant="user"
+      />
       {ownerLink}
       <main
         className="portfolio-main [width:100%] [overflow:clip] [&[data-featured]_.section-heading_h2]:[font-weight:650]"
@@ -101,6 +123,8 @@ export function EngineerPage({
         </>
       )}
       <Footer
+        contentClassName={sectionColumn}
+        explore={sectionLinks}
         platform={<FooterPlatform locale={profile.portfolioLanguage === "tr" ? "tr" : "en"} />}
         profile={profile}
       />

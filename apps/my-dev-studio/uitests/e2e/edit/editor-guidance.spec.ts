@@ -55,5 +55,4 @@ test("checklist follows draft changes and history stays local until save", async
   await page.reload();
   await openEditor(page);
   await expect(summary).toHaveValue("A clear introduction.");
-  await page.screenshot({ fullPage: true, path: info.outputPath("editor-guidance.png") });
 });

@@ -4,48 +4,19 @@ import "../studio-chat.css";
 
 import { useEffect, useRef } from "react";
 
-import { cn } from "cn";
-import { ArrowUpRight, Menu, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, Plus, Sparkles, SquarePen } from "lucide-react";
 
+import { format } from "@shared/i18n";
+import { Brand } from "@shared/ui/brand";
 import { Button } from "@shared/ui/button";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Header } from "@shared/ui/header";
 import { ThemeToggle } from "@shared/ui/theme";
 
-import { ChatComposer } from "../chat-composer/ChatComposer";
+import { ChatWindow } from "../chat-window";
+import { chatWindowStyles } from "../chat-window/styles";
 import { studioChatScreenStyles } from "../styles";
 import type { StudioChatScreenOptions } from "../types";
-import { studioChatSuggestions } from "./copy";
-
-function screenCopy(visitor: StudioChatScreenOptions["visitor"]) {
-  if (visitor) {
-    return {
-      description: "Ask about published experience, projects and skills.",
-      eyebrow: "PORTFOLIO ASSISTANT",
-      heading: `What would you like to know about ${visitor.name}?`,
-      label: "Portfolio assistant",
-      maxLength: 2000,
-      name: visitor.name,
-      placeholder: "Ask about this portfolio…",
-      suggestions: [
-        "What projects are featured?",
-        "What experience is listed?",
-        "Which skills are highlighted?",
-      ],
-      working: "Preparing your answer…",
-      workspaceLink: "Back to portfolio",
-    };
-  }
-  return {
-    description: "A portfolio that sounds like you. A CV that goes with it.",
-    eyebrow: "YOUR STORY, NEXT CHAPTER",
-    heading: "What would you like to create?",
-    label: "Studio assistant",
-    name: "Portfolio & CV",
-    suggestions: studioChatSuggestions,
-    working: "Preparing your proposal…",
-    workspaceLink: "Portfolio editor ↗",
-  };
-}
+import { chatWindowCopy } from "./copy";
 
 function chatActivity({
   busy,
@@ -58,8 +29,59 @@ function chatActivity({
   return assistantReply ? "happy" : "idle";
 }
 
+function Conversation({
+  busy,
+  label,
+  messages,
+  review,
+  working,
+}: Pick<StudioChatScreenOptions, "busy" | "messages" | "review"> & {
+  label: string;
+  working: string;
+}) {
+  return (
+    <>
+      <h1 className={chatWindowStyles.conversationHeading}>{label}</h1>
+      <div
+        aria-busy={busy}
+        aria-label="Conversation"
+        aria-live="polite"
+        className={chatWindowStyles.thread}
+        role="log"
+      >
+        {messages.map((item) =>
+          item.role === "user" ? (
+            <p className={chatWindowStyles.userMessage} data-role="user" key={item.id}>
+              <span className="sr-only">You: </span>
+              {item.text}
+            </p>
+          ) : (
+            <article className={chatWindowStyles.message} data-role="assistant" key={item.id}>
+              <span aria-hidden="true" className={chatWindowStyles.assistantMark}>
+                <Sparkles size={17} strokeWidth={1.65} />
+              </span>
+              <div className="min-w-0">
+                <p className={chatWindowStyles.assistantLabel}>{label}</p>
+                <p className={chatWindowStyles.messageText}>{item.text}</p>
+              </div>
+            </article>
+          ),
+        )}
+        {busy && (
+          <p className={studioChatScreenStyles.element15} role="status">
+            {working}
+          </p>
+        )}
+        {review}
+      </div>
+    </>
+  );
+}
+
+/** Full-page assistant: the shared header over the shared chat window. */
 export function StudioChatScreen({
   accountMenu,
+  locale = "en",
   message,
   onMessageChange,
   onSubmit,
@@ -78,7 +100,7 @@ export function StudioChatScreen({
 }: StudioChatScreenOptions) {
   const started = messages.length > 0;
   const workspaceHref = visitor?.href ?? editorHref ?? "/";
-  const copy = screenCopy(visitor);
+  const copy = chatWindowCopy(locale, Boolean(visitor));
   const thread = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (messages.length === 0) return;
@@ -91,118 +113,100 @@ export function StudioChatScreen({
         aria-label={visitor ? "Portfolio assistant conversation" : "Studio assistant conversation"}
         className={studioChatScreenStyles.element7}
       >
-        <header className={studioChatScreenStyles.element8}>
-          <div className={studioChatScreenStyles.element2}>
-            <a className={studioChatScreenStyles.element3} href="/">
-              mydevstudio<span>.</span>
-            </a>
-            <span className={studioChatScreenStyles.element9}>{copy.name}</span>
-          </div>
-          <div className={studioChatScreenStyles.element4}>
-            <div className={studioChatScreenStyles.element5}>
-              <StudioButton href={workspaceHref} size="sm" variant="ghost">
-                {copy.workspaceLink}
-              </StudioButton>
-              <Button disabled={busy} onClick={onReset} size="sm" type="button" variant="outline">
-                <Plus aria-hidden="true" size={16} /> New chat
-              </Button>
-            </div>
-            <details className={studioChatScreenStyles.element10}>
-              <summary>
-                <Menu aria-hidden="true" size={16} /> Workspace
-              </summary>
-              <div className={studioChatScreenStyles.element6}>
-                <Button disabled={busy} onClick={onReset} type="button" variant="ghost">
-                  <Plus aria-hidden="true" size={16} /> New chat
-                </Button>
-                <StudioButton href={workspaceHref} variant="ghost">
-                  {copy.workspaceLink}
-                </StudioButton>
-              </div>
-            </details>
-            {actions}
-            <ThemeToggle />
-            {accountMenu}
-          </div>
-        </header>
-        <div className={studioChatScreenStyles.element11} data-started={started}>
-          {started ? (
+        <Header
+          actions={
             <>
-              <h1 className={studioChatScreenStyles.element22}>{copy.label}</h1>
-              <div
-                aria-busy={busy}
-                aria-label="Conversation"
-                aria-live="polite"
-                className={studioChatScreenStyles.element12}
-                ref={thread}
-                role="log"
-              >
-                {messages.map((item) => (
-                  <article
-                    className={studioChatScreenStyles.element13}
-                    data-role={item.role}
-                    key={item.id}
-                  >
-                    <span className={studioChatScreenStyles.element14}>
-                      {item.role === "user" ? "You" : copy.label}
-                    </span>
-                    <p>{item.text}</p>
-                  </article>
-                ))}
-                {busy && (
-                  <p className={studioChatScreenStyles.element15} role="status">
-                    {copy.working}
-                  </p>
-                )}
-                {review}
+              <div className={studioChatScreenStyles.headerActions}>
+                <a className={studioChatScreenStyles.headerAction} href={workspaceHref}>
+                  {visitor ? <ArrowLeft aria-hidden="true" /> : <SquarePen aria-hidden="true" />}
+                  <span className={studioChatScreenStyles.headerActionLabel}>
+                    {copy.workspaceLink}
+                  </span>
+                </a>
+                {actions}
+                <Button
+                  className={studioChatScreenStyles.headerAction}
+                  disabled={busy}
+                  onClick={onReset}
+                  type="button"
+                  variant="ghost"
+                >
+                  <Plus aria-hidden="true" />
+                  <span className={studioChatScreenStyles.headerActionLabel}>{copy.newChat}</span>
+                </Button>
               </div>
+              <span aria-hidden="true" className={studioChatScreenStyles.headerDivider} />
+              <ThemeToggle />
+              {accountMenu}
             </>
-          ) : (
-            <div className={studioChatScreenStyles.element16}>
-              <Sparkles aria-hidden="true" className={studioChatScreenStyles.element23} />
-              <span className={studioChatScreenStyles.element17}>{copy.eyebrow}</span>
-              <h1>{copy.heading}</h1>
-              <p>{copy.description}</p>
-            </div>
-          )}
-          <div className={cn(studioChatScreenStyles.element18, "[box-shadow:var(--shadow-none)]")}>
-            {error && (
-              <p className={studioChatScreenStyles.element19} role="alert">
-                {error}
-              </p>
-            )}
-            {status && <p role="status">{status}</p>}
-            <ChatComposer
-              busy={busy}
-              companion={{
+          }
+          brand={
+            <>
+              <Brand />
+              <span aria-hidden="true" className={studioChatScreenStyles.brandDivider} />
+              <span className={studioChatScreenStyles.element9}>{copy.label}</span>
+            </>
+          }
+          variant="platform"
+        />
+        <div className={studioChatScreenStyles.element11}>
+          <ChatWindow
+            composer={{
+              badge: (
+                <>
+                  <Sparkles aria-hidden="true" /> {copy.badge}
+                </>
+              ),
+              busy,
+              companion: {
                 activity: chatActivity({ busy, error, messages }),
                 agent: visitor ? "portfolio" : "studio",
-              }}
-              disabled={disabled}
-              maxLength={copy.maxLength}
-              onChange={onMessageChange}
-              onStop={onStop}
-              onSubmit={onSubmit}
-              placeholder={copy.placeholder}
-              value={message}
+              },
+              disabled,
+              hint: (
+                <>
+                  <kbd>Enter</kbd> {copy.enterToSend}
+                </>
+              ),
+              maxLength: visitor ? 2000 : undefined,
+              onChange: onMessageChange,
+              onStop,
+              onSubmit,
+              placeholder: started ? copy.placeholderStarted : copy.placeholder,
+              value: message,
+            }}
+            description={copy.description}
+            eyebrow={copy.eyebrow}
+            fit
+            footer={notice}
+            note={copy.note}
+            started={started}
+            starters={copy.starters}
+            startersLabel={copy.startersLabel}
+            status={
+              (error || status) && (
+                <>
+                  {error && (
+                    <p className={studioChatScreenStyles.element19} role="alert">
+                      {error}
+                    </p>
+                  )}
+                  {status && <p role="status">{status}</p>}
+                </>
+              )
+            }
+            threadRef={thread}
+            title={copy.title}
+            titleAccent={format(copy.titleAccent, { name: visitor?.name ?? "" })}
+          >
+            <Conversation
+              busy={busy}
+              label={copy.label}
+              messages={messages}
+              review={review}
+              working={copy.working}
             />
-            {!started && (
-              <div className={studioChatScreenStyles.element20}>
-                {copy.suggestions.map((suggestion) => (
-                  <Button
-                    key={suggestion}
-                    onClick={() => onMessageChange(suggestion)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    {suggestion} <ArrowUpRight aria-hidden="true" size={14} />
-                  </Button>
-                ))}
-              </div>
-            )}
-            <div className={studioChatScreenStyles.element21}>{notice}</div>
-          </div>
+          </ChatWindow>
         </div>
       </section>
     </main>

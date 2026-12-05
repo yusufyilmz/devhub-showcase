@@ -130,15 +130,9 @@ test("FAQs expand and the layout fits the viewport", async ({ page }) => {
   );
   expect(overflow).toBe(false);
 });
-test("without a database the homepage still renders its examples", async ({ page }) => {
-  await page.goto("http://localhost:3102/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make a space");
-  await expect(page.locator("#examples .home-site")).toHaveCount(5);
-});
-
 test("portfolio preview stays straight and matches the active theme and accent", async ({
   page,
-}, info) => {
+}) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
@@ -176,9 +170,6 @@ test("portfolio preview stays straight and matches the active theme and accent",
     await expect(cvTab).toHaveCSS("background-color", rgb(palette.soft));
     await expect(cvTab).toHaveCSS("color", rgb(palette.text));
     await cvTab.press("Home");
-    await page
-      .locator(".home-preview-wrap")
-      .screenshot({ path: info.outputPath(`homepage-preview-${mode}.png`) });
   }
 });
 

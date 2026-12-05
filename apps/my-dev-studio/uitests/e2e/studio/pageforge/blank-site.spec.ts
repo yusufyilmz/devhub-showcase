@@ -201,7 +201,9 @@ const expansion = [
   },
 ] as const;
 
-for (const starter of [...pilots, ...expansion]) {
+// Every starter is validated in services/pageforge/block-templates.test.ts; the
+// browser journey only needs one pilot and one expansion starter.
+for (const starter of [...pilots.slice(0, 1), ...expansion.slice(0, 1)]) {
   test(`owner applies and publishes the ${starter.key} starter`, async ({
     page,
     context,

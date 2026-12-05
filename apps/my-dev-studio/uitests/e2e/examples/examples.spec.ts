@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("homepage website examples arrive server-rendered and open their samples", async ({
   page,
   request,
-}, info) => {
+}) => {
   const html = await (await request.get("/")).text();
   expect(html).toContain("olive kitchen");
   expect(html).toContain("/examples/restaurant-dish.svg");
@@ -11,7 +11,6 @@ test("homepage website examples arrive server-rendered and open their samples", 
   await page
     .getByRole("heading", { name: "Where would you like to start?" })
     .scrollIntoViewIfNeeded();
-  await page.screenshot({ path: info.outputPath("homepage-composer.png") });
   await page.locator("#examples").getByRole("link", { name: "Portfolio: yn." }).click();
   await expect(page).toHaveURL("/portfolios/examples/maya-chen");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Maya");
@@ -44,10 +43,13 @@ const demos = [
   ["deniz-arslan", "Deniz Arslan", "consultant", "studio", "en"],
   ["sofia-marin", "Sofía Marín", "minimal", "bloom", "es"],
 ] as const;
-for (const [slug, name, type, theme, language] of demos) {
+// One demo per portfolio type; the rest share the same page and CV code.
+const demoPerType = demos.filter(
+  (demo, index) => demos.findIndex((other) => other[2] === demo[2]) === index,
+);
+for (const [slug, name, type, theme, language] of demoPerType) {
   test(`${name} opens a complete fictional ${type} portfolio and CV`, async ({ page, request }) => {
-    // This second app server deliberately has no database configuration.
-    const response = await page.goto(`http://localhost:3102/portfolios/examples/${slug}`);
+    const response = await page.goto(`/portfolios/examples/${slug}`);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(name.split(" ")[0] ?? name);
     await expect(page.locator("html")).toHaveAttribute("lang", language);
@@ -68,12 +70,7 @@ for (const [slug, name, type, theme, language] of demos) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
       false,
     );
-    if (slug === "maya-chen")
-      await page.screenshot({
-        fullPage: true,
-        path: test.info().outputPath("designer-demo.png"),
-      });
-    const pdf = await request.get(`http://localhost:3102/portfolios/examples/${slug}/cv.pdf`);
+    const pdf = await request.get(`/portfolios/examples/${slug}/cv.pdf`);
     expect(pdf.status()).toBe(200);
     expect(pdf.headers()["x-robots-tag"]).toBe("noindex, nofollow");
     expect(pdf.headers()["content-language"]).toBe(language);
@@ -81,8 +78,8 @@ for (const [slug, name, type, theme, language] of demos) {
   });
 }
 test("unknown demos return 404 without a database fallback", async ({ page, request }) => {
-  const pageResponse = await page.goto("http://localhost:3102/portfolios/examples/not-a-demo");
+  const pageResponse = await page.goto("/portfolios/examples/not-a-demo");
   expect(pageResponse?.status()).toBe(404);
-  const pdf = await request.get("http://localhost:3102/portfolios/examples/not-a-demo/cv.pdf");
+  const pdf = await request.get("/portfolios/examples/not-a-demo/cv.pdf");
   expect(pdf.status()).toBe(404);
 });

@@ -17,7 +17,7 @@ test("visitors reach login and cannot open an editor", async ({ page }) => {
 
 test("the desktop login illustration animates on load and respects reduced motion", async ({
   page,
-}, info) => {
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/login");
   const visual = page.locator(".login-visual");
@@ -33,10 +33,6 @@ test("the desktop login illustration animates on load and respects reduced motio
     await expect(portfolio).toHaveCSS("animation-name", "login-preview-portfolio");
     await expect(cv).toHaveCSS("animation-name", "login-preview-cv");
     await portfolio.evaluate((card) => Promise.all(card.getAnimations().map((a) => a.finished)));
-    await visual.screenshot({
-      animations: "disabled",
-      path: info.outputPath("login-illustration.png"),
-    });
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(portfolio).toHaveCSS("animation-name", "none");

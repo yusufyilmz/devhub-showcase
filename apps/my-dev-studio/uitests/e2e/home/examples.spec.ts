@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("five miniature sites link to their sample or matching starter", async ({ page }, info) => {
+test("five miniature sites link to their sample or matching starter", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#examples");
   const examples = page.locator("#examples");
@@ -21,7 +21,6 @@ test("five miniature sites link to their sample or matching starter", async ({ p
     await expect
       .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
-  await examples.screenshot({ path: info.outputPath("homepage-websites.png") });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
     false,
   );

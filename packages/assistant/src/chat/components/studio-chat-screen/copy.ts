@@ -1,5 +1,24 @@
-export const studioChatSuggestions = [
-  "Refine my professional summary",
-  "Make my project descriptions clearer",
-  "Help organize my portfolio",
-] as const;
+import { getMessages, type Locale } from "@shared/i18n";
+
+import type { ChatStarter, ChatStarterIcon } from "../chat-window/types";
+
+/** Icons stay in code; titles, details and prompts come from the `chat.chatWindow` catalog. */
+const starterIcons: readonly ChatStarterIcon[] = ["pen", "lines", "layout"];
+const visitorStarterIcons: readonly ChatStarterIcon[] = ["layout", "lines", "pen"];
+
+/** Chat window copy for the Studio assistant or a visitor's portfolio assistant. */
+export function chatWindowCopy(locale: Locale = "en", visitor = false) {
+  const { chatWindow } = getMessages(locale).chat;
+  const copy = visitor ? chatWindow.visitor : chatWindow.studio;
+  const icons = visitor ? visitorStarterIcons : starterIcons;
+  const starters: ChatStarter[] = copy.starters.map((starter, index) => ({
+    ...starter,
+    icon: icons[index] ?? "pen",
+  }));
+  return {
+    ...copy,
+    enterToSend: chatWindow.enterToSend,
+    newChat: chatWindow.newChat,
+    starters,
+  };
+}

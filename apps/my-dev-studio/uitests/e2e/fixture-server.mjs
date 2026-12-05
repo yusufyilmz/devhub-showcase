@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo */
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 
@@ -487,6 +488,64 @@ const rows = [
   ...libraryOwners,
   ...libraryExamples,
 ];
+// Fixed fake accounts. They stay for specs that still sign in by hard-coded ID;
+// new specs seed a fresh copy of a template instead (see `seedFixtureOwner`).
+const staticOwners = [
+  row,
+  ...starters,
+  ...customOwners,
+  ...cvImportOwners,
+  ...aiOwners,
+  ...guidanceOwners,
+  ...previewOwners,
+  ...pageForgeOwners,
+  ...workspaceOwners,
+  ...workflowOwners,
+  ...studioCreationOwners,
+  ...interfaceLanguageOwners,
+  ...handleNamespaceOwners,
+  ...publicationOwners,
+  ...scheduleOwners,
+  ...passwordOwners,
+  ...assistantToolOwners,
+  ...chatOwners,
+  ...billingOwners,
+  ...googleOwners,
+  ...libraryOwners,
+  ...mediaOwners,
+  ...managers,
+  ...recipients,
+];
+// Templates for `POST /__test/owners`. Each seed is a deep copy with a new
+// owner ID, profile ID and username, so a test (and each of its retries) owns
+// data no other test reads or writes. Keep names in sync with
+// `support/fixture-owners.ts`.
+const ownerTemplates = {
+  ai: aiOwners[0],
+  "assistant-tools": assistantToolOwners[0],
+  billing: billingOwners[0],
+  chat: chatOwners[0],
+  custom: customOwners[0],
+  "cv-importer": cvImportOwners[0],
+  google: googleOwners[0],
+  guidance: guidanceOwners[0],
+  handle: handleNamespaceOwners[0],
+  language: interfaceLanguageOwners[0],
+  library: libraryOwners[0],
+  manager: managers[0],
+  media: mediaOwners[0],
+  pageforge: pageForgeOwners[0],
+  preview: previewOwners[0],
+  protected: passwordOwners[0],
+  publication: publicationOwners[0],
+  recipient: recipients[0],
+  schedule: scheduleOwners[0],
+  starter: starters[0],
+  "studio-creation": studioCreationOwners[0],
+  workflow: workflowOwners[0],
+  workspace: workspaceOwners[0],
+};
+const seededOwners = new Map();
 const templateLibraries = new Map();
 const publications = new Map();
 const passwords = new Map();
@@ -516,7 +575,7 @@ rows.filter((entry) => entry.is_public).forEach(publishSnapshot);
 createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1:3101");
   response.setHeader("Content-Type", "application/json");
-  if (fixtureMaintenance(request, response, url)) return;
+  if (await fixtureMaintenance(request, response, url)) return;
   const owner = fixtureOwner(request);
   if (await personalWorkspaceFixture(request, response, url, owner)) return;
   if (request.method === "GET" && url.pathname === "/health") {
@@ -582,32 +641,7 @@ function fixtureOwner(request) {
   try {
     const token = request.headers.authorization?.split(" ")[1];
     const userId = JSON.parse(Buffer.from(token.split(".")[1], "base64url")).sub;
-    owner = [
-      row,
-      ...starters,
-      ...customOwners,
-      ...cvImportOwners,
-      ...aiOwners,
-      ...guidanceOwners,
-      ...previewOwners,
-      ...pageForgeOwners,
-      ...workspaceOwners,
-      ...workflowOwners,
-      ...studioCreationOwners,
-      ...interfaceLanguageOwners,
-      ...handleNamespaceOwners,
-      ...publicationOwners,
-      ...scheduleOwners,
-      ...passwordOwners,
-      ...assistantToolOwners,
-      ...chatOwners,
-      ...billingOwners,
-      ...googleOwners,
-      ...libraryOwners,
-      ...mediaOwners,
-      ...managers,
-      ...recipients,
-    ].find((entry) => entry.owner_id === userId);
+    owner = seededOwners.get(userId) ?? staticOwners.find((entry) => entry.owner_id === userId);
   } catch {
     /* Public fixture requests have no fake session. */
   }
@@ -701,7 +735,10 @@ async function transferRequest(request, response, owner) {
   const found = rows.find(
     (item) => item.id === input.profile_id && item.managed_by === owner?.owner_id,
   );
-  const target = recipients.find((item) => item.document.email === input.target_email);
+  const target = [...seededOwners.values(), ...recipients].find(
+    (item) =>
+      (item.recipient || recipients.includes(item)) && item.document.email === input.target_email,
+  );
   if (!owner?.manager || !found || !target || found.revision !== input.expected_revision) {
     response.writeHead(400).end(
       JSON.stringify({
@@ -918,7 +955,28 @@ async function scheduleRequest(request, response, owner, action) {
   response.end(JSON.stringify(id));
 }
 
-function fixtureMaintenance(request, response, url) {
+async function fixtureMaintenance(request, response, url) {
+  if (!url.pathname.startsWith("/__test/")) return false;
+  if (request.method === "POST" && url.pathname === "/__test/owners") {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const input = JSON.parse(Buffer.concat(chunks).toString() || "{}");
+    const seeded = seedFixtureOwner(input);
+    if (!seeded) {
+      response
+        .writeHead(400)
+        .end(JSON.stringify({ message: `Unknown template ${input.template}` }));
+      return true;
+    }
+    response.writeHead(201).end(JSON.stringify(seeded));
+    return true;
+  }
+  if (request.method === "DELETE" && url.pathname.startsWith("/__test/owners/")) {
+    removeSeededOwner(url.pathname.split("/").at(-1));
+    response.end("{}");
+    return true;
+  }
+  // Legacy: restores the shared desktop/mobile starter. Seed a `starter` instead.
   const resetIndex = ["desktop", "mobile"].indexOf(url.pathname.replace("/__test/reset/", ""));
   if (request.method === "POST" && resetIndex >= 0) {
     Object.assign(starters[resetIndex], structuredClone(initialStarters[resetIndex]));
@@ -927,14 +985,68 @@ function fixtureMaintenance(request, response, url) {
     response.end("{}");
     return true;
   }
+  // Moves the pending schedules of one profile to the past. Accepts a profile
+  // ID, a username, or the legacy `desktop`/`mobile` device name.
   if (request.method === "POST" && url.pathname.startsWith("/__test/schedules/due/")) {
-    const username = `${url.pathname.split("/").at(-1)}-schedule-owner`;
+    const key = decodeURIComponent(url.pathname.split("/").at(-1));
     for (const job of schedules.values())
-      if (job.snapshot.username === username) job.run_at = new Date(0).toISOString();
+      if ([key, `${key}-schedule-owner`].includes(job.snapshot.username) || job.snapshot.id === key)
+        job.run_at = new Date(0).toISOString();
     response.end("{}");
     return true;
   }
   return false;
+}
+
+function seedFixtureOwner({ template, email, username, document }) {
+  const source = Object.hasOwn(ownerTemplates, template) ? ownerTemplates[template] : undefined;
+  if (!source) return null;
+  const ownerId = randomUUID();
+  const suffix = ownerId.slice(0, 8);
+  const entry = { ...structuredClone(source), owner_id: ownerId };
+  const hasProfile = rows.includes(source);
+  if (hasProfile) {
+    // Billing accounts use one ID for both the account and the profile.
+    entry.id = source.id === source.owner_id ? ownerId : randomUUID();
+    entry.username = username ?? `${template}-${suffix}`;
+    entry.revision = source.revision;
+  }
+  if (template === "manager" || template === "recipient") {
+    // Transfers and admin checks look these accounts up by email.
+    entry.document.email = `${template}-${suffix}@example.test`;
+    if (template === "recipient") entry.recipient = true;
+  }
+  if (email) entry.document.email = email;
+  if (document) Object.assign(entry.document, document);
+  seededOwners.set(ownerId, entry);
+  if (hasProfile) {
+    rows.push(entry);
+    if (entry.is_public) publishSnapshot(entry);
+  }
+  return {
+    email: entry.document.email,
+    ownerId,
+    profileId: hasProfile ? entry.id : null,
+    template,
+    username: hasProfile ? entry.username : null,
+  };
+}
+
+// Drops a seeded account and every record keyed to its profiles, so a long
+// run does not keep growing the in-memory state. Fixed accounts are kept.
+function removeSeededOwner(ownerId) {
+  if (!seededOwners.delete(ownerId)) return;
+  templateLibraries.delete(ownerId);
+  for (let index = rows.length - 1; index >= 0; index--) {
+    const entry = rows[index];
+    if (entry.owner_id !== ownerId && entry.managed_by !== ownerId) continue;
+    rows.splice(index, 1);
+    publications.delete(entry.id);
+    publicCvs.delete(entry.id);
+    passwords.delete(entry.id);
+    for (const [alias, id] of usernameAliases) if (id === entry.id) usernameAliases.delete(alias);
+    for (const [id, job] of schedules) if (job.snapshot.id === entry.id) schedules.delete(id);
+  }
 }
 
 function executeFixtureSchedules() {

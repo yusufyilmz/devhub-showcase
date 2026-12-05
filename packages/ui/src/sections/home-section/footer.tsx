@@ -1,28 +1,28 @@
 import { ArrowUpRight } from "lucide-react";
 
+import { getPortfolioCopy } from "@shared/config";
 import { format, getMessages } from "@shared/i18n";
 
 import { Brand, Footer } from "../../navigation";
+import { footerStyles } from "../../navigation/footer/styles";
 import type { HomeFooterOptions } from "./types";
 
 export function HomeFooter({ action, createHref, locale = "en" }: HomeFooterOptions) {
   const { homeFooter } = getMessages(locale).home;
+  const home = locale === "tr" ? "/tr" : "/";
   return (
     <Footer
-      brand={<Brand />}
-      credit={format(homeFooter.credit, { year: new Date().getFullYear() })}
-      description={
-        createHref ? (
-          <>
-            {homeFooter.description}{" "}
-            <a href={createHref}>
-              {homeFooter.createWebsite} <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
-          </>
-        ) : (
-          homeFooter.description
+      action={
+        createHref && (
+          <a className={footerStyles.action} href={createHref}>
+            {homeFooter.createWebsite}
+            <ArrowUpRight aria-hidden="true" size={14} />
+          </a>
         )
       }
+      brand={<Brand />}
+      credit={format(homeFooter.credit, { year: new Date().getFullYear() })}
+      description={homeFooter.description}
       groups={[
         {
           links: [
@@ -36,28 +36,25 @@ export function HomeFooter({ action, createHref, locale = "en" }: HomeFooterOpti
         },
         {
           links: [
-            { href: "/#examples", label: homeFooter.websiteExamples },
-            { href: "/#features", label: homeFooter.exploreStudioFeatures },
-            { href: "/#section-library", label: homeFooter.exploreHowItWorks },
+            { href: `${home}#examples`, label: homeFooter.websiteExamples },
+            { href: `${home}#features`, label: homeFooter.exploreStudioFeatures },
+            { href: `${home}#section-library`, label: homeFooter.exploreHowItWorks },
           ],
           title: homeFooter.explore,
         },
         {
           links: [
-            { href: "/#questions", label: homeFooter.commonQuestions },
+            { href: `${home}#questions`, label: homeFooter.commonQuestions },
             {
               external: true,
               href: "https://github.com/yusufyilmz/devhub-showcase",
-              label: (
-                <>
-                  {homeFooter.sourceOnGitHub} <ArrowUpRight aria-hidden="true" size={14} />
-                </>
-              ),
+              label: homeFooter.sourceOnGitHub,
             },
           ],
           title: homeFooter.resources,
         },
       ]}
+      navigationLabel={getPortfolioCopy(locale).footerNavigation}
     />
   );
 }

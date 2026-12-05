@@ -67,7 +67,10 @@ describe("PageForge page composition", () => {
     expect(markup).toContain("<h1");
     expect(markup).toContain('href="/s/demo/about"');
     expect(markup).toContain("Meet the team");
-    expect(markup).toContain("Contact us");
+    const footer = markup.slice(markup.indexOf("<footer"));
+    expect(footer).toContain("Contact us");
+    expect(footer).toContain('aria-label="Footer navigation"');
+    expect(footer).toContain('href="/s/demo/about"');
     expect(markup).not.toContain("Private draft text");
   });
 

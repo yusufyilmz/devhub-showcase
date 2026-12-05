@@ -177,6 +177,7 @@ export const homeTr: HomeMessages = {
     exploreStudioFeatures: "Stüdyo özellikleri",
     openStudio: "Stüdyoyu aç",
     plans: "Planlar",
+    platformTagline: "MyDevStudio ile kendi siteni oluştur.",
     resources: "Kaynaklar",
     signIn: "Giriş yap",
     sourceOnGitHub: "GitHub'da kaynak kodu",
@@ -241,12 +242,6 @@ export const homeTr: HomeMessages = {
     titleLine3: "yarat.",
   },
   homeLanding: {
-    idea: {
-      eyebrow: "Küçük bir başlangıç, büyük fikirler",
-      note: "Sayfanı Stüdyo ile şekillendir. Her değişikliği sen onaylarsın.",
-      placeholder: "Ne oluşturmak istersin?",
-      title: "Nereden başlamak istersin?",
-    },
     nav: {
       examples: "Örnekler",
       sections: "Bölümler",

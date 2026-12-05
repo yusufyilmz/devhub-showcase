@@ -50,6 +50,7 @@
   },
   "breadcrumbs.filePath": "on",
   "breadcrumbs.symbolPath": "on",
+  "cSpell.words": ["wordmark"],
   "diffEditor.ignoreTrimWhitespace": false,
   "diffEditor.maxComputationTime": 0,
   "diffEditor.renderSideBySide": true,

@@ -2,6 +2,8 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 
+import { Save } from "lucide-react";
+
 import type { ProfileSnapshot } from "@shared/lib/profile";
 import { editCvPath } from "@shared/lib/profiles";
 import type {
@@ -72,7 +74,8 @@ export function StudioChat({
           accountMenu,
           actions: (
             <Button disabled={!dirty || saving} onClick={save} variant="outline">
-              {saving ? "Saving…" : "Save draft"}
+              <Save aria-hidden="true" />
+              <span className="max-sm:sr-only">{saving ? "Saving…" : "Save draft"}</span>
             </Button>
           ),
           editorHref: saved.username ? editCvPath(saved.username) : "/studio",

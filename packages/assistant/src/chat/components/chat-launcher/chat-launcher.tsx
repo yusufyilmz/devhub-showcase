@@ -4,30 +4,21 @@ import { useState } from "react";
 
 import { Sparkles } from "lucide-react";
 
+import type { Locale } from "@shared/i18n";
 import { chatStorage } from "@shared/runtime/storage";
 import { Section } from "@shared/ui/layout";
-import { StudioButton } from "@shared/ui/studio-button";
 
-import { ChatComposer } from "../chat-composer/ChatComposer";
-import { studioChatSuggestions } from "../studio-chat-screen/copy";
+import { ChatWindow } from "../chat-window";
+import { chatWindowCopy } from "../studio-chat-screen/copy";
 import { chatLauncherStyles } from "./styles";
 
-export type HomeChatLauncherCopy = {
-  eyebrow: string;
-  note: string;
-  placeholder: string;
-  title: string;
-};
-
-const defaultCopy: HomeChatLauncherCopy = {
-  eyebrow: "A little help, a lot of possibility",
-  note: "Shape your portfolio and CV with Studio. You review every change.",
-  placeholder: "What would you like to create?",
-  title: "Where would you like to start?",
-};
-
-export function HomeChatLauncher({ copy = defaultCopy }: { copy?: HomeChatLauncherCopy }) {
+/**
+ * Homepage entry to the Studio assistant: the same chat window as `/studio/chat`. Sending (or
+ * pressing Enter) carries the message over to the chat page.
+ */
+export function HomeChatLauncher({ locale = "en" }: { locale?: Locale }) {
   const [message, setMessage] = useState("");
+  const copy = chatWindowCopy(locale);
   function open() {
     if (message.trim()) chatStorage.setPending(message.trim());
     window.location.assign("/studio/chat");
@@ -35,41 +26,34 @@ export function HomeChatLauncher({ copy = defaultCopy }: { copy?: HomeChatLaunch
   return (
     <Section asChild>
       <section aria-labelledby="home-chat-title" className={chatLauncherStyles.section} id="start">
-        <div className={chatLauncherStyles.panel}>
-          <span aria-hidden="true" className={chatLauncherStyles.mark}>
-            <Sparkles />
-          </span>
-          <div className={chatLauncherStyles.identity}>
-            <p className={chatLauncherStyles.eyebrow}>{copy.eyebrow}</p>
-            <h2 className={chatLauncherStyles.title} id="home-chat-title">
-              {copy.title}
-            </h2>
-          </div>
-          <div className={chatLauncherStyles.composer}>
-            <ChatComposer
-              onChange={setMessage}
-              onSubmit={open}
-              placeholder={copy.placeholder}
-              value={message}
-            />
-          </div>
-          <fieldset className={chatLauncherStyles.suggestions}>
-            <legend className="sr-only">Starter prompts</legend>
-            {studioChatSuggestions.map((suggestion) => (
-              <StudioButton
-                aria-pressed={message === suggestion}
-                className={chatLauncherStyles.suggestion}
-                key={suggestion}
-                onClick={() => setMessage(suggestion)}
-                type="button"
-                variant="unstyled"
-              >
-                {suggestion}
-              </StudioButton>
-            ))}
-          </fieldset>
-          <p className={chatLauncherStyles.note}>{copy.note}</p>
-        </div>
+        <ChatWindow
+          className={chatLauncherStyles.window}
+          composer={{
+            badge: (
+              <>
+                <Sparkles aria-hidden="true" /> {copy.badge}
+              </>
+            ),
+            hint: (
+              <>
+                <kbd>Enter</kbd> {copy.enterToSend}
+              </>
+            ),
+            onChange: setMessage,
+            onSubmit: open,
+            placeholder: copy.placeholder,
+            value: message,
+          }}
+          description={copy.description}
+          eyebrow={copy.eyebrow}
+          headingId="home-chat-title"
+          headingLevel={2}
+          note={copy.note}
+          starters={copy.starters}
+          startersLabel={copy.startersLabel}
+          title={copy.title}
+          titleAccent={copy.titleAccent}
+        />
       </section>
     </Section>
   );

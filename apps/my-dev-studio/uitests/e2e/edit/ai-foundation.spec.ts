@@ -48,10 +48,6 @@ test("owner can inspect private and public knowledge from the latest saved revis
     false,
   );
   expect(JSON.stringify(knowledge)).not.toContain("Confidential project");
-  await page
-    .locator(".editor-card")
-    .filter({ has: page.getByRole("heading", { exact: true, name: "Your AI profile" }) })
-    .screenshot({ path: info.outputPath("ai-profile.png") });
   await context.clearCookies();
   expect((await page.request.get(urls.studio.profile())).status()).toBe(403);
   await page.goto(`/${device}-ai-owner`);

@@ -55,10 +55,6 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
     .toBe(userId);
   await expect(page.getByRole("group", { name: "What kind of work do you do?" })).toBeVisible();
   await page.getByRole("radio", { name: /Designer/ }).check();
-  await page.screenshot({
-    fullPage: true,
-    path: testInfo.outputPath("type-picker.png"),
-  });
   await page.getByRole("button", { name: "Continue to CV import" }).click();
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(page.getByRole("textbox", { exact: true, name: "Full name" })).toHaveValue(
@@ -104,10 +100,6 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
     "absolute",
   );
   await expect(page.locator("html")).not.toHaveAttribute("data-portfolio-theme");
-  await page.screenshot({
-    fullPage: true,
-    path: testInfo.outputPath("theme-picker.png"),
-  });
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.reload();
@@ -206,10 +198,6 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
         .evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.sortableId)),
     )
     .toEqual(["projects", "experience", "about", "skills", "education", "languages"]);
-  await page.screenshot({
-    fullPage: true,
-    path: testInfo.outputPath("section-order.png"),
-  });
   await page.getByRole("button", { name: "Reset to layout default" }).click();
   await expect
     .poll(() =>

@@ -52,3 +52,36 @@ export const Branded: Story = {
     </>
   ),
 };
+
+const links = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
+const platformActions = (
+  <>
+    <StudioButton href="#sign-in" size="sm" variant="outline">
+      Sign in
+    </StudioButton>
+    <ThemeToggle />
+  </>
+);
+
+export const PlatformStart: Story = {
+  args: { actions: platformActions, align: "start", links, variant: "platform" },
+};
+export const PlatformCenter: Story = {
+  args: { actions: platformActions, align: "center", links, variant: "platform" },
+};
+export const PlatformEnd: Story = {
+  args: { actions: platformActions, align: "end", links, variant: "platform" },
+};
+export const UserStart: Story = {
+  args: { actions: <ThemeToggle />, align: "start", links, variant: "user" },
+};
+export const UserCenter: Story = {
+  args: { actions: <ThemeToggle />, align: "center", links, variant: "user" },
+};
+export const UserEnd: Story = {
+  args: { actions: <ThemeToggle />, align: "end", links, variant: "user" },
+};

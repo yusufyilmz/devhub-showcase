@@ -4,7 +4,6 @@
   "private": true,
   "exports": {
     "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts",
     "./sections/*": "./src/sections/*/index.ts",
     "./radix": "./src/radix.ts",
     "./notification-preferences": "./src/forms/notification-preferences/index.tsx",

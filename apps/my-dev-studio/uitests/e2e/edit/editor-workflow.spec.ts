@@ -182,6 +182,5 @@ test("guided setup recovers unsaved work and reconciles a newer save from anothe
   await expect(page.getByRole("textbox", { exact: true, name: "Professional title" })).toHaveValue(
     "Newer saved revision",
   );
-  await page.screenshot({ fullPage: true, path: info.outputPath("guided-recovery.png") });
   await other.close();
 });

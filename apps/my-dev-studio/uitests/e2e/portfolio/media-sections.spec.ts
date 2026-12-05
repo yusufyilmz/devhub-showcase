@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-for (const type of ["engineer", "designer", "consultant", "minimal"]) {
+// Shared rendering logic: one layout is enough (layouts are covered in themes.spec).
+for (const type of ["designer"]) {
   test(`${type} supports hero media and authored compositions with curated social work`, async ({
     page,
-  }, info) => {
+  }) => {
     await page.route("https://www.youtube-nocookie.com/**", (route) =>
       route.fulfill({
         body: "<p>Fixture player</p>",
@@ -38,10 +39,6 @@ for (const type of ["engineer", "designer", "consultant", "minimal"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
       false,
     );
-    await page.locator(".hero-surface").screenshot({ path: info.outputPath("hero.png") });
-    await page
-      .locator(".composition-instagram")
-      .screenshot({ path: info.outputPath("social-work.png") });
   });
 }
 

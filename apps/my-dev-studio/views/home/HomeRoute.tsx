@@ -14,13 +14,12 @@ export async function renderHome(locale: Locale) {
   const action = localizeAction(await getHomeAction(), locale);
   // The new-site route sends signed-out visitors through sign-in and back.
   const createHref = isPageForgeEnabled() ? newSitePath : undefined;
-  const { idea } = getMessages(locale).home.homeLanding;
   return (
     <>
       <HomePage
         accountMenu={await getAccountMenu({ action })}
         action={action}
-        chatLauncher={<HomeChatLauncher copy={idea} />}
+        chatLauncher={<HomeChatLauncher locale={locale} />}
         createHref={createHref}
         locale={locale}
       />

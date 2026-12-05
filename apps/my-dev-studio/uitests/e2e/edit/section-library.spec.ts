@@ -118,17 +118,10 @@ test("owner creates a library section, saves a template, exports content, review
   await expect(
     page.getByRole("button", { exact: true, name: "Review Pricing preset" }),
   ).toBeVisible();
-  await page.screenshot({
-    fullPage: true,
-    path: info.outputPath("templates-editor.png"),
-  });
   await context.clearCookies();
   await page.goto(`/${device}-library-owner`);
   await expect(page.getByRole("columnheader", { name: /Independent plan/ })).toBeVisible();
   await expect(page.getByRole("heading", { exact: true, name: "Imported art" })).toBeVisible();
   await page.getByRole("tab", { exact: true, name: "Create" }).click();
   await expect(page.getByText("Build with care.", { exact: true })).toBeVisible();
-  await page
-    .locator('[data-section-type="gallery-grid"]')
-    .screenshot({ path: info.outputPath("imported-gallery.png") });
 });

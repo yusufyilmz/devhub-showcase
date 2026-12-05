@@ -34,6 +34,72 @@ export const chatEn = {
     },
     sendMessage: "Send message",
   },
+  chatWindow: {
+    enterToSend: "to send",
+    newChat: "New chat",
+    studio: {
+      badge: "Studio",
+      description: "A creative partner for your corner of the web.",
+      eyebrow: "Studio Assistant",
+      label: "Studio assistant",
+      note: "You review every change before it is saved.",
+      placeholder: "What would you like to create?",
+      placeholderStarted: "Continue the conversation…",
+      starters: [
+        {
+          detail: "Find the right words.",
+          prompt: "Help me refine my professional summary.",
+          title: "Refine my summary",
+        },
+        {
+          detail: "Make the work shine.",
+          prompt: "Help me make my project descriptions clearer.",
+          title: "Polish project copy",
+        },
+        {
+          detail: "Bring it all together.",
+          prompt: "Help me organize my portfolio.",
+          title: "Organize my portfolio",
+        },
+      ],
+      startersLabel: "Or try a starter",
+      title: "Where would you",
+      titleAccent: "like to start?",
+      working: "Preparing your proposal…",
+      workspaceLink: "Portfolio editor",
+    },
+    visitor: {
+      badge: "Assistant",
+      description: "Ask about published experience, projects and skills.",
+      eyebrow: "Portfolio Assistant",
+      label: "Portfolio assistant",
+      note: "Answers come only from the published portfolio.",
+      placeholder: "Ask about this portfolio…",
+      placeholderStarted: "Ask a follow-up…",
+      starters: [
+        {
+          detail: "See the featured work.",
+          prompt: "What projects are featured?",
+          title: "Featured projects",
+        },
+        {
+          detail: "Roles and highlights.",
+          prompt: "What experience is listed?",
+          title: "Experience",
+        },
+        {
+          detail: "Tools and strengths.",
+          prompt: "Which skills are highlighted?",
+          title: "Skills",
+        },
+      ],
+      startersLabel: "Or try a question",
+      title: "What would you like to know",
+      titleAccent: "about {name}?",
+      working: "Preparing your answer…",
+      workspaceLink: "Back to portfolio",
+    },
+  },
 };
 
 export type ChatMessages = typeof chatEn;

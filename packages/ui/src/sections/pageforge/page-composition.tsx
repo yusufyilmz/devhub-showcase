@@ -3,7 +3,7 @@ import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
-import type { PageRegionId } from "@shared/config";
+import { getPortfolioCopy, type PageRegionId } from "@shared/config";
 import type {
   PageForgePageContent,
   PageForgePlacement,
@@ -12,6 +12,7 @@ import type {
 } from "@shared/lib/schemas/pageforge";
 
 import { StudioButton } from "../../buttons/studio-button";
+import { Footer } from "../../navigation/footer";
 import { SectionFrame } from "../section/section-frame";
 import { PageForgeGalleryContent } from "./gallery-content";
 import { PageForgeGalleryPhoto } from "./gallery-photo";
@@ -214,6 +215,8 @@ export function PageForgePageComposition({
     return href && label ? [{ href, id, label }] : [];
   });
   const home = settings.homePageId ? hrefForPage(settings.homePageId) : undefined;
+  const language = settings.language?.split("-")[0]?.toLowerCase();
+  const footerCopy = getPortfolioCopy(language === "es" || language === "tr" ? language : "en");
 
   const photos =
     document.layout === "gallery"
@@ -352,11 +355,14 @@ export function PageForgePageComposition({
         {renderRegion("footer")}
       </Content>
       {settings.footer && (
-        <footer className="border-t border-border print:hidden">
-          <p className={cn(shellWidth, "wrap-break-word py-lg text-sm text-muted-foreground")}>
-            {settings.footer}
-          </p>
-        </footer>
+        <Footer
+          brand={home ? <a href={home}>{settings.title}</a> : settings.title}
+          className="print:hidden"
+          contentClassName={shellWidth}
+          description={settings.footer}
+          groups={navigation.length ? [{ links: navigation, title: footerCopy.footerLinks }] : []}
+          navigationLabel={footerCopy.footerNavigation}
+        />
       )}
     </PageForgeTheme>
   );

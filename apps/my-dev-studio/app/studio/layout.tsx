@@ -41,7 +41,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <StudioShell
       contentId="admin-content"
       locale={locale}
-      showFooter={!path.endsWith("/edit")}
       tools={
         <div className="admin-tools flex flex-wrap items-center justify-end gap-2">
           {canBuild && (

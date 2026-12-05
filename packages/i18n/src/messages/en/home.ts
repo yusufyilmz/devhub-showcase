@@ -175,6 +175,7 @@ export const homeEn = {
     exploreStudioFeatures: "Studio features",
     openStudio: "Open studio",
     plans: "Plans",
+    platformTagline: "Build your own website with MyDevStudio.",
     resources: "Resources",
     signIn: "Sign in",
     sourceOnGitHub: "Source on GitHub",
@@ -239,12 +240,6 @@ export const homeEn = {
     titleLine3: "like you.",
   },
   homeLanding: {
-    idea: {
-      eyebrow: "A little help, a lot of possibility",
-      note: "Shape your page with Studio. You review every change.",
-      placeholder: "What would you like to create?",
-      title: "Where would you like to start?",
-    },
     nav: {
       examples: "Examples",
       sections: "Sections",

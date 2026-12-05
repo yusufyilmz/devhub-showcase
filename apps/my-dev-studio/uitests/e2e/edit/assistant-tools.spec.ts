@@ -107,5 +107,4 @@ test("writing alternatives and section feedback require review and never autosav
     "Builds accessible interfaces.",
   );
   expect(saves).toBe(0);
-  await page.screenshot({ fullPage: true, path: info.outputPath("assistant-tools.png") });
 });

@@ -62,6 +62,10 @@ export interface PortfolioProfile {
   }[];
   email: string;
   experiences: ProfileExperience[];
+  footer?: {
+    description?: string;
+    links?: { href: string; id: string; label: string }[];
+  };
   github: string;
   hero?: {
     kind: "image" | "video";

@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 
 import type { VariantProps } from "class-variance-authority";
 
+import type { Locale } from "@shared/i18n";
+
 import type { AgentActivity, AgentCompanionProps } from "./agent-companion/types";
 import type { chatVariants } from "./styles";
 
@@ -129,6 +131,12 @@ export type ChatComposerOptions = {
     activity?: AgentActivity;
   };
   controls?: ReactNode;
+  /** `stacked` puts the message above a toolbar (badge, hint, send), as in the chat window. */
+  layout?: "inline" | "stacked";
+  /** Stacked layout: the chip at the start of the toolbar, e.g. the assistant's name. */
+  badge?: ReactNode;
+  /** Stacked layout: keyboard hint before the send button on pointer devices. */
+  hint?: ReactNode;
   maxLength?: number;
   value: string;
   onChange: (value: string) => void;
@@ -141,6 +149,8 @@ export type ChatComposerOptions = {
 
 export type StudioChatScreenOptions = {
   accountMenu?: ReactNode;
+  /** Language of the window copy and starters. Defaults to English. */
+  locale?: Locale;
   message: string;
   onMessageChange: (message: string) => void;
   onSubmit: () => void;

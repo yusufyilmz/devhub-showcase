@@ -49,6 +49,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](shared-ui.md) |
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](shared-buttons.md) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](editor-presentation.md) |
+| Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](shared-footer.md) |
 | Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and the featured hero | [Open guide](featured-portfolio.md) |
 | Assistant companions | Animated launchers, chat input companions, request reactions, guest guidance and notices | [Open guide](agent-companion.md) |
 | Portfolio referral reviews | Owner-only moderation under the original portfolio username | [Guide](portfolio-reviews.md) |

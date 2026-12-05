@@ -8,6 +8,7 @@ describe("publishable output projections", () => {
     const source = {
       ...profile,
       birthDate: "1990-01-01",
+      footer: { description: "Independent engineering" },
       projects: profile.projects.map((item, index) => ({ ...item, public: index !== 0 })),
       sectionSettings: { experience: { visible: false } },
       websiteFields: { email: false, location: false },
@@ -17,6 +18,8 @@ describe("publishable output projections", () => {
     expect(web.email).toBe("");
     expect(web.location).toBe("");
     expect(web.birthDate).toBeUndefined();
+    expect(web.footer).toEqual(source.footer);
+    expect(cv.footer).toBeUndefined();
     expect(web.experiences).toEqual([]);
     expect(web.projects.some((item) => item.id === source.projects[0]!.id)).toBe(false);
     expect(web.projects.every((item) => item.experienceId === null)).toBe(true);

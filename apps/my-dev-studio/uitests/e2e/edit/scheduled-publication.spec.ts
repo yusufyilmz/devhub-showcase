@@ -1,32 +1,14 @@
-import { expect, test } from "@playwright/test";
-
 import { openEditor, selectEditorSection } from "../support/editor";
+import { expect, makeSchedulesDue, test } from "../support/fixture-owners";
 
 test.use({ timezoneId: "Europe/Madrid" });
 test("reviewed scheduled snapshots survive later edits, execute once, and can be cancelled", async ({
   page,
-  context,
   browser,
-}, info) => {
-  const mobile = info.project.name.startsWith("mobile");
-  const n = mobile ? 1 : 0;
-  const id = `85858585-8585-4585-8585-85858585858${n}`;
-  const device = mobile ? "mobile" : "desktop";
-  const username = `${device}-schedule-owner`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    "fixture",
-    Buffer.from(JSON.stringify({ exp, sub: id })).toString("base64url"),
-    "signature",
-  ].join(".");
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: "http://localhost:3100",
-      value: `base64-${Buffer.from(JSON.stringify({ access_token: token, expires_at: exp, expires_in: 3600, refresh_token: "fixture-refresh", token_type: "bearer", user: { email: `schedule${n}@example.test`, id } })).toString("base64url")}`,
-    },
-  ]);
+  seedOwner,
+}) => {
+  const owner = await seedOwner("schedule");
+  const { username } = owner;
   const visitor = await browser.newContext();
   try {
     await page.goto(`/${username}/edit`);
@@ -40,9 +22,6 @@ test("reviewed scheduled snapshots survive later edits, execute once, and can be
     ).toBeDisabled();
     await date.fill("2027-01-01T12:00");
     await expect(page.locator(".publication-schedule")).toContainText("2027-01-01T11:00:00.000Z");
-    await page
-      .locator(".publication-schedule")
-      .screenshot({ path: `/tmp/scheduled-publication-${device}.png` });
     await page.getByRole("button", { name: "Confirm scheduled publication" }).click();
     await expect(page.locator(".publication-schedule")).toContainText("pending");
     expect((await visitor.request.get(`http://localhost:3100/${username}`)).status()).toBe(404);
@@ -55,7 +34,7 @@ test("reviewed scheduled snapshots survive later edits, execute once, and can be
     expect(
       (await visitor.request.get("http://localhost:3100/api/cron/publications")).status(),
     ).toBe(403);
-    await page.request.post(`http://127.0.0.1:3101/__test/schedules/due/${device}`);
+    await makeSchedulesDue(page.request, owner);
     const run = () =>
       page.request.get("/api/cron/publications", {
         headers: { Authorization: "Bearer fixture-only-scheduler-secret-32-characters" },
@@ -75,7 +54,7 @@ test("reviewed scheduled snapshots survive later edits, execute once, and can be
     await page.getByRole("button", { name: "Confirm scheduled publication" }).click();
     await page.getByRole("button", { name: "Cancel scheduled publication" }).click();
     await expect(page.locator(".publication-schedule")).toContainText("cancelled");
-    await page.request.post(`http://127.0.0.1:3101/__test/schedules/due/${device}`);
+    await makeSchedulesDue(page.request, owner);
     expect(await (await run()).json()).toEqual({ completed: 0 });
   } finally {
     await visitor.close();

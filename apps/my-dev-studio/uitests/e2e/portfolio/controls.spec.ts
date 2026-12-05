@@ -6,7 +6,7 @@ const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
 
 test("reveal controls stay readable on hover and activation pins the open card", async ({
   page,
-}, info) => {
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/studio-engineer");
   const toggle = page.locator(".reveal-toggle").first();
@@ -42,12 +42,6 @@ test("reveal controls stay readable on hover and activation pins the open card",
       return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
     });
     expect(contrast).toBeGreaterThanOrEqual(4.5);
-    await page
-      .locator(".reveal-card")
-      .first()
-      .screenshot({
-        path: info.outputPath(`reveal-control-${mode}.png`),
-      });
     await toggle.press("Escape");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
   }
@@ -78,7 +72,6 @@ test("portfolio icon controls use matching foreground and surface colors in both
       await expect(control).toHaveCSS("color", rgb(palette.text));
       await expect(control.locator("svg")).toHaveCSS("color", rgb(palette.text));
     }
-    await page.screenshot({ path: info.outputPath(`portfolio-controls-${mode}.png`) });
   }
   await page.getByRole("button", { exact: true, name: "Referral Chat" }).click();
   await expect(page.locator(".chat-panel")).toBeVisible();

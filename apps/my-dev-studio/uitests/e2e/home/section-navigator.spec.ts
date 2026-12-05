@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("section rail follows page content and jumps to a selected section", async ({
-  page,
-}, info) => {
+test("section rail follows page content and jumps to a selected section", async ({ page }) => {
   await page.goto("/");
   const navigation = page.getByRole("navigation", { exact: true, name: "Page sections" });
   await expect(navigation).toBeVisible();
@@ -13,6 +11,5 @@ test("section rail follows page content and jumps to a selected section", async 
   await expect(target.locator("strong")).toBeVisible();
   await target.click();
   await expect(target).toHaveAttribute("aria-current", "location");
-  await page.screenshot({ path: info.outputPath("section-navigator.png") });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

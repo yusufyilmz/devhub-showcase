@@ -24,7 +24,6 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   await page.getByRole("button", { exact: true, name: "Corners: pill" }).click();
   await page.getByRole("button", { exact: true, name: "Font: serif" }).click();
   await expect(page.locator("body")).toHaveCSS("font-family", /Georgia/);
-  await page.screenshot({ path: "/tmp/appearance-panel.png" });
   await expect(page.locator("html")).toHaveAttribute("data-spacing", "spacious");
   await expect(page.locator("html")).toHaveAttribute("data-accent", "pink");
   await expect

@@ -42,8 +42,7 @@ test("full-screen Studio chat reviews, applies and explicitly saves a proposal",
     if (request.url().endsWith(profileApi) && request.method() === "PUT") saves++;
   });
   await page.goto("/studio/chat");
-  await expect(page.getByRole("heading", { name: "What would you like to create?" })).toBeVisible();
-  await page.screenshot({ fullPage: true, path: info.outputPath("studio-chat-empty.png") });
+  await expect(page.getByRole("heading", { name: "Where would you like to start?" })).toBeVisible();
   await page.getByRole("textbox", { name: "Your message" }).fill("Shorten my title");
   await page.getByRole("button", { exact: true, name: "Send message" }).click();
   await expect(page.getByRole("heading", { name: "Review proposed changes" })).toBeVisible();

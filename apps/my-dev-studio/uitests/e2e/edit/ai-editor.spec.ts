@@ -57,10 +57,6 @@ test("owner reviews AI suggestions before changing a draft and can undo without 
   expect(saves).toBe(0);
   await page.getByText("Compare before and after", { exact: true }).click();
   await expect(page.locator(".ai-profile-json").last()).toContainText("Frontend engineer");
-  await page
-    .locator(".editor-card")
-    .filter({ has: page.getByRole("heading", { exact: true, name: "Private AI assistant" }) })
-    .screenshot({ path: info.outputPath("ai-edit-review.png") });
   await page.getByRole("button", { exact: true, name: "Accept all proposed changes" }).click();
   await page.getByRole("button", { exact: true, name: "Apply selected changes to draft" }).click();
   await expect(page.getByText(/Applied to your draft/)).toBeVisible();

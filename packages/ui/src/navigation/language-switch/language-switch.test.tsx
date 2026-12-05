@@ -3,6 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageSwitch } from "./language-switch";
 
+/** Radix opens menus on pointer down with the primary button. */
+const open = (trigger: HTMLElement) =>
+  fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
+
 describe("LanguageSwitch", () => {
   afterEach(() => {
     cleanup();
@@ -11,32 +15,34 @@ describe("LanguageSwitch", () => {
     vi.unstubAllGlobals();
   });
 
-  it("offers the other homepage and stores the choice in the locale cookie", () => {
-    vi.stubGlobal("fetch", vi.fn());
-    render(<LanguageSwitch hrefs={{ en: "/", tr: "/tr" }} label="Switch language" locale="en" />);
-    const link = screen.getByRole("link", { name: "Switch language" });
-    expect(link.getAttribute("href")).toBe("/tr");
-    expect(link.textContent).toBe("Türkçe");
+  it("shows the current language code and lists every homepage", () => {
+    render(<LanguageSwitch hrefs={{ en: "/", tr: "/tr" }} label="Switch language" locale="tr" />);
+    const trigger = screen.getByRole("button", { name: "Switch language" });
+    expect(trigger.textContent).toContain("tr");
 
-    fireEvent.click(link);
-    expect(document.cookie).toContain("mydevstudio-locale=tr");
-    expect(fetch).not.toHaveBeenCalled();
+    open(trigger);
+    expect(screen.getByRole("menuitem", { name: /English/ }).getAttribute("href")).toBe("/");
+    const current = screen.getByRole("menuitem", { name: /Türkçe/ });
+    expect(current.getAttribute("href")).toBe("/tr");
+    expect(current.getAttribute("aria-current")).toBe("true");
   });
 
-  it("hands the choice to the app-supplied save function without calling the network", async () => {
+  it("stores the choice in the locale cookie and hands it to the app's save function", () => {
     const saveLocale = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("fetch", vi.fn());
     render(
       <LanguageSwitch
         hrefs={{ en: "/", tr: "/tr" }}
         label="Switch language"
-        locale="tr"
+        locale="en"
         saveLocale={saveLocale}
       />,
     );
-    fireEvent.click(screen.getByRole("link", { name: "Switch language" }));
-    expect(screen.getByRole("link", { name: "Switch language" }).getAttribute("href")).toBe("/");
-    expect(saveLocale).toHaveBeenCalledWith("en");
+    open(screen.getByRole("button", { name: "Switch language" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Türkçe/ }));
+
+    expect(document.cookie).toContain("mydevstudio-locale=tr");
+    expect(saveLocale).toHaveBeenCalledWith("tr");
     expect(fetch).not.toHaveBeenCalled();
   });
 });

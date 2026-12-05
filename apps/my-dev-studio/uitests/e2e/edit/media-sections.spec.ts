@@ -67,5 +67,4 @@ test("owner saves a video hero and YouTube section and visitors with reduced mot
   ).toBe(true);
   await expect(page.locator(".composition-youtube")).toContainText("A new film");
   await expect(page.locator(".composition-youtube iframe")).toHaveCount(0);
-  await page.locator(".hero-surface").screenshot({ path: info.outputPath("video-poster.png") });
 });

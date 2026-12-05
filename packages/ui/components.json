@@ -2,9 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema.json",
   "aliases": {
     "components": "@shared/ui/components",
-    "lib": "@shared/ui/lib",
+    "lib": "@shared/ui/utils",
     "ui": "@shared/ui/components",
-    "utils": "@shared/ui/lib/utils",
+    "utils": "cn",
     "views": "@shared/ui/views"
   },
   "iconLibrary": "lucide",
