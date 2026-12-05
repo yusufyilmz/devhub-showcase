@@ -39,13 +39,13 @@ describe("Turkish HomePage", () => {
     for (const link of screen.getAllByRole("link", { name: /^(Sayfa oluştur|Web siteni oluştur)/ }))
       expect(link.getAttribute("href")).toBe("/studio/sites/new");
     expect(screen.getByRole("heading", { name: /Farklı fikirler/ })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "İçeriğe geç" }).getAttribute("href")).toBe(
+      "#home-content",
+    );
     const language = screen.getByRole("button", { name: "Dili değiştir" });
     expect(language.textContent?.toLowerCase()).toContain("tr");
     fireEvent.pointerDown(language, { button: 0, ctrlKey: false, pointerType: "mouse" });
     expect(screen.getByRole("menuitem", { name: /English/ }).getAttribute("href")).toBe("/");
-    expect(screen.getByRole("link", { name: "İçeriğe geç" }).getAttribute("href")).toBe(
-      "#home-content",
-    );
     expect(screen.queryByText("Make a space")).toBeNull();
   });
 });
