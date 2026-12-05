@@ -1,0 +1,7 @@
+{
+  "codeConnect": {
+    "include": ["packages/ui/code-connect/Card.figma.ts"],
+    "label": "React",
+    "language": "jsx"
+  }
+}
