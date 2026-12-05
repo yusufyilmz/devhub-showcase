@@ -84,6 +84,7 @@ export function EditorSidebar({
                       return (
                         <SidebarMenuItem key={item}>
                           <SidebarMenuButton
+                            aria-current={active === item ? "page" : undefined}
                             disabled={disabled}
                             isActive={active === item}
                             onClick={() => onNavigate(item)}
@@ -134,6 +135,7 @@ export function EditorSidebarToggle({
   return (
     <SidebarTrigger
       aria-controls={controlsId}
+      aria-expanded={expanded}
       aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
       className={className}
     />

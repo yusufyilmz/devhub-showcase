@@ -58,7 +58,7 @@ export function ProfileMenu({
           </DropdownMenuLabel>
           {visibleGroups.map((group, index) => (
             <Fragment key={group.id}>
-              {index > 0 ? <DropdownMenuSeparator /> : null}
+              {index > 0 ? <DropdownMenuSeparator className={profileMenuStyles.separator} /> : null}
               {group.label ? (
                 <DropdownMenuLabel className={profileMenuStyles.heading}>
                   {group.label}
@@ -68,7 +68,11 @@ export function ProfileMenu({
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <DropdownMenuItem asChild key={`${item.href}:${item.label}`}>
+                    <DropdownMenuItem
+                      asChild
+                      className={profileMenuStyles.item}
+                      key={`${item.href}:${item.label}`}
+                    >
                       <a href={item.href}>
                         {Icon ? <Icon aria-hidden="true" /> : null}
                         {item.label}
@@ -81,8 +85,11 @@ export function ProfileMenu({
           ))}
           {signOut ? (
             <>
-              {visibleGroups.length > 0 ? <DropdownMenuSeparator /> : null}
+              {visibleGroups.length > 0 ? (
+                <DropdownMenuSeparator className={profileMenuStyles.separator} />
+              ) : null}
               <DropdownMenuItem
+                className={profileMenuStyles.signOut}
                 disabled={signOut.busy}
                 onSelect={() => signOut.onSignOut()}
                 variant="destructive"

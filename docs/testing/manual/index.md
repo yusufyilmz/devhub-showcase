@@ -34,13 +34,13 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Feature | Scope/status | Manual steps |
 | --- | --- | --- |
 | LinkedIn job-alert imports | Local follow-up; live email relay verification pending | [Open guide](linkedin-job-alerts.md) |
-| Profile menu | Signed-in workspace navigation | [Open guide](profile-menu.md) |
+| Profile menu | Signed-in workspace navigation and menu appearance | [Open guide](profile-menu.md) |
 | Shared environment validation | Centralized app and package configuration | [Open guide](shared-environment.md) |
 | Job Hunter | Saved searches and application updates use Server Actions. Discovery and delivery use the scheduler. | [Open guide](job-hunter.md) |
 | ChatGPT job-research import | Manual paste into Job Hunter with Server Actions for preview and confirmation | [Open guide](chatgpt-job-import.md) |
 | Trello boards | Optional administrator integration; live provider verification pending | [Open guide](trello.md) |
 | My Calendar | Private Studio tasks and shared Fitness views; live Google verification pending | [Open guide](my-calendar.md) |
-| V12 homepage: PageForge entry, interactive hero orbit, website examples, theme preview and section explorer | Implemented locally; preview pending | [Open guide](home.md) |
+| V12 homepage: PageForge entry, decorative hero orbit, website example carousel, theme preview and section explorer | Implemented locally; preview pending | [Open guide](home.md) |
 | English and Turkish interface (homepage, `/tr`, language switch) | Foundation and homepage implemented; other screens pending | [Open guide](i18n.md) |
 | Server-rendered fictional portfolios and images | Implemented; includes carousel autoplay | [Open guide](examples.md) |
 | Curated profession presets — task 12 | Implemented | [Open guide](curated-templates.md) |

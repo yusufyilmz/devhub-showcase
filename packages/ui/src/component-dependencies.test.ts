@@ -74,9 +74,11 @@ describe("UI component dependency boundaries", () => {
       }),
     );
     const primitives = new Set([
-      join(root, "forms/input/Input.tsx"),
-      join(root, "forms/textarea/Textarea.tsx"),
-      join(root, "forms/native-select/native-select.tsx"),
+      join(root, "components/input.tsx"),
+      join(root, "components/native-select.tsx"),
+      join(root, "components/sidebar.tsx"),
+      join(root, "components/textarea.tsx"),
+      join(root, "forms/radio-button/RadioButton.tsx"),
     ]);
     const violations = [...packages, ...apps].filter(
       (file) =>

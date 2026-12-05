@@ -67,7 +67,7 @@ export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroS
           </>
         }
         variant="landing"
-        visual={<HomeHeroOrbit locale={locale} />}
+        visual={<HomeHeroOrbit />}
       />
     </Background>
   );

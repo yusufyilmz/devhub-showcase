@@ -22,6 +22,13 @@ import Page from "./page";
 const guest = { href: "/login", label: "Create your portfolio", signedIn: false };
 const hrefs = (name: RegExp) =>
   screen.getAllByRole("link", { name }).map((link) => link.getAttribute("href"));
+const createPageLabel = /^Create (a page|your website)/;
+
+function openExamplePreview(name: RegExp) {
+  const examples = within(screen.getByRole("region", { name: /Different ideas/ }));
+  fireEvent.click(examples.getByRole("button", { name }));
+  return within(screen.getByRole("dialog"));
+}
 
 describe("HomePage", () => {
   beforeEach(() => {
@@ -29,58 +36,66 @@ describe("HomePage", () => {
     mocks.action.mockResolvedValue(guest);
     mocks.example.mockResolvedValue(null);
     mocks.session.mockResolvedValue({ action: guest, client: null });
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        observe() {}
-        disconnect() {}
-      },
-    );
+    class LayoutObserver {
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", LayoutObserver);
+    vi.stubGlobal("ResizeObserver", LayoutObserver);
   });
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
   });
 
-  it("shows the V12 sections in order and starts creation from Create page", async () => {
+  it("shows the V12 sections in order and links to the website creation route", async () => {
     const { container } = render(await Page());
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make a space");
     const ids = [...container.querySelectorAll("main section[id]")].map(({ id }) => id);
     const order = ["examples", "features", "themes", "section-library", "questions"];
     expect(ids.filter((id) => order.includes(id))).toEqual(order);
-    expect(new Set(hrefs(/^Create a page/))).toEqual(new Set(["/studio/sites/new"]));
+    expect(new Set(hrefs(createPageLabel))).toEqual(new Set(["/studio/sites/new"]));
     expect(screen.getByRole("main").id).toBe("home-content");
   });
 
   it("links each miniature site to its sample or matching starter", async () => {
     render(await Page());
-    const examples = screen.getByRole("region", { name: /Different ideas/ });
-    const links = within(examples).getAllByRole("link");
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/studio/sites/templates?starter=restaurant-menu",
-      "/portfolios/examples/maya-chen",
-      "/studio/sites/templates",
-      "/studio/sites/templates?starter=showroom",
-      "/studio/sites/templates?starter=service-event",
-    ]);
+    for (const [label, href] of [
+      [/^Preview: Restaurant/, "/studio/sites/templates?starter=restaurant-menu"],
+      [/^Preview: Portfolio/, "/portfolios/examples/maya-chen"],
+      [/^Preview: Blog/, "/studio/sites/templates"],
+      [/^Preview: Shop/, "/studio/sites/templates?starter=showroom"],
+      [/^Preview: Services/, "/studio/sites/templates?starter=service-event"],
+    ] as const) {
+      const dialog = openExamplePreview(label);
+      expect(dialog.getByRole("link").getAttribute("href")).toBe(href);
+      fireEvent.click(dialog.getByRole("button", { name: "Close" }));
+    }
   });
 
   it("keeps Open Studio for a signed-in owner", async () => {
-    mocks.action.mockResolvedValue({ href: "/alice/edit", label: "x", signedIn: true });
+    const owner = { href: "/alice/edit", label: "Open your studio", signedIn: true };
+    mocks.action.mockResolvedValue(owner);
+    mocks.session.mockResolvedValue({ action: owner, client: null });
     render(await Page());
     expect(hrefs(/Open your studio/)).toContain("/alice/edit");
-    expect(hrefs(/^Create a page/)).toContain("/studio/sites/new");
+    expect(hrefs(createPageLabel)).toContain("/studio/sites/new");
   });
 
   it("shows only portfolio entry points when PageForge is unavailable", async () => {
     mocks.enabled.mockReturnValue(false);
     render(await Page());
+    expect(new Set(hrefs(/^Create your website/))).toEqual(new Set(["/login"]));
     expect(
-      screen.queryByRole("link", { name: /^Create a page|PageForge|Open template/ }),
-    ).toBeNull();
-    expect(new Set(hrefs(/Create your portfolio/))).toEqual(new Set(["/login"]));
-    const examples = screen.getByRole("region", { name: /Different ideas/ });
-    expect(within(examples).getAllByRole("link")).toHaveLength(1);
+      screen
+        .getAllByRole("link")
+        .some((link) => link.getAttribute("href")?.startsWith("/studio/sites")),
+    ).toBe(false);
+    const restaurant = openExamplePreview(/^Preview: Restaurant/);
+    expect(restaurant.queryByRole("link")).toBeNull();
+    fireEvent.click(restaurant.getByRole("button", { name: "Close" }));
+    const portfolio = openExamplePreview(/^Preview: Portfolio/);
+    expect(portfolio.getByRole("link").getAttribute("href")).toBe("/portfolios/examples/maya-chen");
   });
 
   it("carries the chosen demo theme into the section explorer", async () => {

@@ -1,21 +1,29 @@
 // @vitest-environment jsdom
+import type { PropsWithChildren } from "react";
+
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@shared/config";
 import { validateProfile } from "@shared/lib/profiles";
+import { type AssistantActions, AssistantActionsContext } from "@shared/runtime/studio";
 
 import { AiAssistantEditor } from "./ai-assistant-editor";
 
-const assistant = vi.hoisted(() => ({
-  interviewPrep: vi.fn(),
-  propose: vi.fn(),
-  status: vi.fn(),
-}));
-vi.mock("@shared/ui/providers", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/ui/providers")>()),
-  useAssistantActions: () => assistant,
-}));
+const assistant = {
+  interviewPrep: vi.fn<AssistantActions["interviewPrep"]>(),
+  propose: vi.fn<AssistantActions["propose"]>(),
+  status: vi.fn<AssistantActions["status"]>(),
+};
+
+function AssistantTestProvider({ children }: PropsWithChildren) {
+  return (
+    <AssistantActionsContext.Provider value={assistant}>
+      {children}
+    </AssistantActionsContext.Provider>
+  );
+}
+
 const draft = validateProfile(profile);
 const proposal = {
   changes: [
@@ -53,6 +61,7 @@ describe("AI field review", () => {
         profileId="owner"
         revision={4}
       />,
+      { wrapper: AssistantTestProvider },
     );
     await generate();
     const apply = screen.getByRole("button", { name: "Apply selected changes to draft" });
@@ -74,6 +83,7 @@ describe("AI field review", () => {
         profileId="owner"
         revision={4}
       />,
+      { wrapper: AssistantTestProvider },
     );
     await generate();
     fireEvent.click(screen.getByRole("button", { name: "Accept all proposed changes" }));
@@ -103,6 +113,7 @@ describe("AI field review", () => {
         profileId="owner"
         revision={4}
       />,
+      { wrapper: AssistantTestProvider },
     );
     fireEvent.change(screen.getByLabelText("What would you like to change?"), {
       target: { value: "Shorten the intro" },

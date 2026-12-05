@@ -8,6 +8,7 @@ import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@shared
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
 import { Checkbox } from "../../components/checkbox";
+import { Input } from "../../components/input";
 import { Label as LibraryLabel } from "../../components/label";
 import { EditorField, SelectField } from "../../forms";
 import { HeroSurface } from "../../layout";
@@ -67,7 +68,7 @@ export function HeroSettingsEditor({ profile, onChange }: HeroSettingsEditorOpti
               <>
                 <LibraryLabel>
                   Upload a photo
-                  <input
+                  <Input
                     accept={heroImageLimits.accept.join(",")}
                     disabled={uploading}
                     onChange={(event) => {

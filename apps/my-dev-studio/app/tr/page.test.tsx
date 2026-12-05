@@ -21,13 +21,12 @@ describe("Turkish HomePage", () => {
     mocks.action.mockResolvedValue(guest);
     mocks.example.mockResolvedValue("/yusufyilmz");
     mocks.session.mockResolvedValue({ action: guest, client: null });
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        observe() {}
-        disconnect() {}
-      },
-    );
+    class LayoutObserver {
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", LayoutObserver);
+    vi.stubGlobal("ResizeObserver", LayoutObserver);
   });
   afterEach(() => {
     cleanup();
@@ -37,7 +36,7 @@ describe("Turkish HomePage", () => {
   it("renders the homepage copy in Turkish and links the switcher back to English", async () => {
     render(await Page());
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kendine");
-    for (const link of screen.getAllByRole("link", { name: /^Sayfa oluştur/ }))
+    for (const link of screen.getAllByRole("link", { name: /^(Sayfa oluştur|Web siteni oluştur)/ }))
       expect(link.getAttribute("href")).toBe("/studio/sites/new");
     expect(screen.getByRole("heading", { name: /Farklı fikirler/ })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Dili değiştir" }).textContent).toContain("English");

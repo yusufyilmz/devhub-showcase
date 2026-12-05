@@ -2,7 +2,7 @@ import "./home.css";
 
 import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor, within } from "storybook/test";
+import { expect } from "storybook/test";
 
 import { HomeHeroSection } from "./hero";
 
@@ -32,22 +32,11 @@ export const Default: Story = {};
 export const Narrow: Story = { args: { width: 360 } };
 export const Wide: Story = { args: { width: 1440 } };
 
-export const PreviewSelection: Story = {
-  play: async ({ canvas, userEvent }) => {
-    const previews = canvas.getByRole("group", { name: "Website previews" });
-    const controls = within(previews);
-    const portfolio = controls.getByRole("button", { name: "Portfolio" });
-    const blog = controls.getByRole("button", { name: "Blog" });
-
-    await expect(portfolio).toHaveAttribute("aria-pressed", "true");
-    portfolio.focus();
-    await userEvent.tab();
-    await expect(blog).toHaveFocus();
-    await expect(blog).toHaveAttribute("aria-pressed", "true");
-    await expect(portfolio).toHaveAttribute("aria-pressed", "false");
-    await waitFor(() => {
-      expect(previews.querySelectorAll("[data-preview]")).toHaveLength(1);
-      expect(previews.querySelector("[data-preview]")).toHaveAttribute("data-preview", "blog");
-    });
+export const DecorativeOrbit: Story = {
+  play: async ({ canvasElement }) => {
+    const orbit = canvasElement.querySelector(".home-hero-orbit");
+    await expect(orbit).toHaveAttribute("aria-hidden", "true");
+    await expect(orbit?.querySelectorAll(".home-orbit")).toHaveLength(3);
+    await expect(orbit?.querySelectorAll("button, img, [data-preview]")).toHaveLength(0);
   },
 };

@@ -15,6 +15,9 @@ const client = {
     signOut: mocks.signOut,
   },
 };
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => undefined }),
+}));
 vi.mock("@shared/lib/supabase", () => ({
   createServerClient: async () => client,
 }));
