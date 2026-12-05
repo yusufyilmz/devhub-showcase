@@ -1,0 +1,8 @@
+Use the MyDevStudio design director skill at `.agents/skills/mydevstudio-design-director/SKILL.md`.
+Follow `.agents/plans/2026-12-05-figma-opus-review-plan.md`, `.agents/plans/2026-12-05-figma-library-reconciliation.md` and `.agents/plans/2026-12-05-figma-token-audit.md`.
+
+The Figma Sections page (node 287:7464) is already organized by family: 7 categories, 59 family containers, 87 section boards, 37 component sets and 177 variants. Treat physical relocation as complete. Review actual remaining open quality gaps rather than rebuilding the finished designs.
+
+Use Sonnet's approved compositions as the visual baseline. Verify existing native linked components and instances, variables, text styles, spacing/radius/typography/color modes, theme behavior and React/Storybook parity. Check at 1440, 768 when relevant and 375, including Copper and Turkish copy as needed. Verify accessibility and that each interaction is designated static Figma / working Figma prototype / verified running renderer. Record source links, node IDs and before/after screenshots. Make only targeted finishing changes and mark checkboxes only with evidence.
+
+Do not edit a family currently being changed by Sonnet, delete review history, or change global Header/Footer/Chat.

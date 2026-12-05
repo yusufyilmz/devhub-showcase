@@ -1,0 +1,6 @@
+Use the MyDevStudio design director skill at `.agents/skills/mydevstudio-design-director/SKILL.md`.
+Follow `.agents/plans/2026-12-05-figma-v12-pages-gpt-review.md` and the V12 master plan.
+
+Review only page designs marked ready by Sonnet. Check live implementation first; do not redesign completed headers, footers, or Studio Chat. Homepage redesign may compose already available components; do not create new homepage-specific components. Preserve Sonnet's distinctive composition. Confirm reusable linked component instances, correct semantic variable bindings (spacing, size, radius, fonts, colors, status, motion), text styles, Auto Layout, responsive 1440/768/375 behavior, relevant theme modes, accessibility, Turkish long-copy behavior, UI flows and correct public/private/publishing boundaries.
+
+Check every Figma page against React source and Storybook fixture. Classify behavior as static, Figma prototype, or running-renderer verified. Record exact Figma node IDs and before/after evidence and finish checkboxes only when verified. Work on different page families from Sonnet.

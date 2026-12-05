@@ -1,0 +1,8 @@
+Use the MyDevStudio design director skill at `.agents/skills/mydevstudio-design-director/SKILL.md`.
+Follow `.agents/plans/2026-12-05-figma-sonnet-creative-plan.md` and the current section reconciliation plan.
+
+First audit the live Figma Sections page (node 287:7464). The 87 section boards are already moved and reorganized into seven category groups and 59 family columns. Do not redo this migration, duplicate a family, or overwrite Opus reviews.
+
+Continue only genuinely unfinished design or refinement work. Treat Sonnet's strongest existing compositions as the benchmark. Reuse linked section masters, UI components, icons, cards, buttons, named text styles, and variables sourced from `packages/ui/src/styles/tokens`. Preserve original approved compositions and all node IDs. For each changed family check 1440, 768 where necessary, and 375; relevant Light/Dark/Copper themes and long Turkish copy. Record screenshots and exact Figma + code/Storybook references, then mark the checked work only after evidence. Hand off completed families to Opus.
+
+Do not create a second theme system. Do not introduce new shared components solely for homepage redesign. Coordinate access with Opus; never edit the same family concurrently.
