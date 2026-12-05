@@ -1,5 +1,6 @@
 import { cn } from "cn";
 
+import { sectionHeadingSizes } from "./styles";
 import type { SectionHeadingLevel, SectionHeadingProps } from "./types";
 
 const headingTags: Record<SectionHeadingLevel, "h1" | "h2" | "h3"> = {
@@ -14,6 +15,7 @@ export function SectionHeading({
   title,
   description,
   level,
+  variant = "standard",
   className,
 }: SectionHeadingProps) {
   const HeadingTag = headingTags[level];
@@ -25,7 +27,14 @@ export function SectionHeading({
         </p>
       ) : null}
       <div className="grid gap-sm">
-        <HeadingTag className="m-0 text-balance font-semibold tracking-tight" id={id}>
+        <HeadingTag
+          className={cn(
+            "m-0 text-balance font-semibold tracking-tight",
+            sectionHeadingSizes[variant],
+          )}
+          data-heading-variant={variant}
+          id={id}
+        >
           {title}
         </HeadingTag>
         {description ? (

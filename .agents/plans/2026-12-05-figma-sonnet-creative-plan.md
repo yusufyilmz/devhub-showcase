@@ -372,3 +372,37 @@ Sections only (no page shell; pages are implemented later). Built from the repo 
 - Board list `389:9596` (`TrelloBoardDirectory`): empty, loading, not-connected states not drawn.
 - Board `389:9915` (`TrelloBoardWorkspace`): drag states and empty board not drawn.
 - Card detail `389:10221` (card dialog content). Textarea and containers are frames; Copper and Turkish not drawn. Not reviewed by Opus.
+
+## Fixes after Opus review pass 5 (2026-12-05)
+
+Not runtime verified; the live Studio pages need sign-in. Pre-change copies are on Trash.
+
+### calendar (app section `389:8994`) — Sonnet handoff
+
+- Done: Month/Week toggle, Today, icon-only chevrons; drag hint (desktop); bordered 2px-accent entries with completed strike-through; phone count buttons and selected-day list; today bold/underlined; Google connected state; "Show" label; agenda add button in header, meta row above title, Edit task below the card.
+- Checked by screenshot: 1440 Light (before the last text/clipping fix), 1440 Dark (after), 375 Light (before the last fix).
+- Gaps: library has no 11px/xs text style, so entries use Geist Label; week view, task dialog, loading/error, other Google states, Copper/Turkish not drawn. Backup `406:4743`.
+- Status: SONNET READY FOR OPUS REVIEW
+
+### card detail (`389:10221`) — Sonnet handoff
+
+- Done: "New comment" label, library Textarea (`199:2244`) for description and comment, disabled "Post comment", invented timestamps removed.
+- Checked: 375 Light (before the Textarea swap), 1440 Dark (before description set to `filled`).
+- Gaps: loading/empty/error comment states, Copper/Turkish. Backup `406:10005`.
+- Status: SONNET READY FOR OPUS REVIEW
+
+### board list (`389:9596`) and board (`389:9915`) — follow-ups
+
+- Done: external-link icon on "Open in Trello"; empty state specimen with caption; phone board keeps "Open in Trello".
+- Gaps: library Button only has a leading icon (React has it trailing); hover states and TrelloCard/list components not done. Backups `406:10188`, `406:10327`.
+
+### shadows (decision D2), page `Sections` `287:7464`
+
+- 739 drop shadows linked: 14/32 and 16/36 and 12/28 → `shadow/xl`; 20/44, 24/56, 28/48, 32/80, 24/48 → `shadow/2xl`; 4/12 → `shadow/lg`.
+- Checked: Testimonials before/after; Pricing and CTA after only.
+- Left unlinked: shadows combined with inner shadows or focus halos (about 40 layers), 0/8/2, and the Figma-only style `shadow` (not removed). `MyDevStudio UI` page not swept. No version checkpoint (API unsupported).
+
+### Not done
+
+- Opus T1–T8 token renames; D1 serif; components for Skills A card, Languages A item, Custom row, Accordion row.
+- The 16 superseded boards were **not** moved to Trash: they are now paired inside `Family / …` containers on `Sections`.

@@ -54,11 +54,22 @@
   /* Text sizes - Tailwind will generate text-* utilities */
   --text-xs: calc(0.75rem * var(--text-scale));
   --text-sm: calc(0.875rem * var(--text-scale));
+  --text-body: calc(0.9375rem * var(--text-scale));
   --text-base: calc(1rem * var(--text-scale));
   --text-lg: calc(1.125rem * var(--text-scale));
+  --text-item: calc(1.1875rem * var(--text-scale));
   --text-xl: calc(1.25rem * var(--text-scale));
   --text-2xl: calc(1.5rem * var(--text-scale));
   --text-3xl: calc(1.875rem * var(--text-scale));
+
+  /* Section roles are independent of HTML heading level. Display is opt-in. */
+  --text-section: clamp(27px, 3vw, 42px);
+  --text-display-sm: clamp(32px, 4vw, 52px);
+  --text-display: clamp(36px, 4.5vw, 60px);
+  --text-display-lg: clamp(36px, 4.5vw, 64px);
+
+  /* Fixed Tailwind step; semantic spacing-xl continues to follow density. */
+  --spacing-10: calc(var(--spacing) * 10);
 
   /* Border radius - Tailwind will generate rounded-* utilities */
   --radius-xs: calc(0.125rem * var(--radius-scale));

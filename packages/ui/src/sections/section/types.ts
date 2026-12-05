@@ -90,6 +90,8 @@ export type SectionHeadingProps = {
   title: string;
   description?: string;
   level: SectionHeadingLevel;
+  /** Visual hierarchy is independent of the document heading level. */
+  variant?: "standard" | "display-sm" | "display" | "display-lg";
   className?: string;
 };
 

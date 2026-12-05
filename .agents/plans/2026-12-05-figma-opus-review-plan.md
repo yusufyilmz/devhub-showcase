@@ -619,3 +619,46 @@ Matches code: spacing names/values in all three modes (Compact/Comfortable/Spaci
 - Sections not changed yet (user: later). The 593 `Glow` ellipses remain until then.
 - Moved into the library: frame `13 · Masters / Background` `401:4743` (MyDevStudio UI page, below `08 · Masters`), variants renamed to code props `effect` (none|aurora) × `variant` (default|card|muted|transparent), resized to 720×360, labelled.
 - Code Connect: `packages/ui/src/layout/background/Background.figma.ts` (matches `figma.config.json` include; Biome clean). Publishing through the Figma MCP was refused (“code connections only in Organization/Enterprise libraries”); the existing Card mapping was published by the Figma GitHub integration (`figma[bot]`), so this one goes live when the file is committed and pushed. Not committed.
+
+## Opus review — pass 6 (Sections page `287:7464` after reorganisation, 2026-12-05)
+
+Scope: open quality gaps on completed families; no rebuilds, no Sonnet in-progress families (text, legal-text, TOC original, showcase, instagram, pinterest, clients, pricing, plans, shop-items, menu, contact-info, built-in education/experience/portfolio/reviews/skills, accordion, custom), no Header/Footer/Chat.
+
+### Batch audit (59 family containers, read-only)
+
+- Colour fills/strokes: bound everywhere (2–5 raw per family = container labels only), except Projects (112 raw, inside the superseded container `344:15670`).
+- Text styles: every Opus/Sonnet approved board is styled **except the 8 Plan 5 Opus boards** (409 text layers, 0 styles, 0 font variables) and the superseded Projects container. Built-in Skills (204 unstyled chips) is Sonnet in-progress → not touched.
+- Unbound spacing/radius remaining is mainly 999 pill radii (T5, waits for `radius/full`) and off-scale values (T6).
+
+### Fixes made (no visual change; Studies `344:13196` before/after screenshots identical)
+
+Boards: Careers `340:12737`, Dashboard `342:12367`, How To `343:12411`, Property `344:12465`, Social Links `344:12725`, Studies `344:13196`, Technical Skills `344:14156`, Work Experience `344:14704`.
+
+- 71 text layers (Geist Regular 16/150%) → text style `Code/Text/base`.
+- 338 remaining text layers: `fontFamily` bound to `font/body` (Geist) or `font/mono` (Geist Mono); 94 on-scale sizes bound to `text/xs…3xl`.
+- 8 more padding/gap values bound to `spacing/*` (bind-then-verify; 0 reverted).
+- Shadows on these boards: only focus specimens (ring + shadow) and Glow layer blurs — nothing to snap.
+
+### Still open (not changed)
+
+- 🟡 **Off-scale type on Plan 5 Opus boards** (315 layers): 11, 15, 17, 19, 22, 26, 28, 32–64 px. Code check: `sections/styles.ts` folio sections use `h2 clamp(27px,3vw,42px)`, `h3 19px`, `p/li/dd 15px` — so **15 and 19 are code values** without a Figma token, while **52/56/64 px titles exceed the code maximum (42 px at 1440)**. Decision for the user: add `text/[15]`/`[19]`/heading tokens to the Type collection (token owner), and either accept 52–64 px titles as art direction (React gap) or scale them to 42 px.
+- 🔴 **`MyDevStudio / StudioButton` `118:1103` uses Inter** (Medium/Semi Bold 14, no style, no font variable); code inherits `--font-body` (Geist). Visible inside Hero Opus `357:13393` and every StudioButton instance. Fix on the master (bind `font/body`, `text/sm`) — library owner; reflows button widths, so screenshot boards that use it afterwards.
+- 🟡 40 px padding ×32 on Plan 5 Opus boards (paddingRight/Bottom or wrap gaps) — no code token; snap with T6.
+- 🟡 Accordion Opus `376:9036`: two state annotations unstyled (documentation, acceptable).
+- Projects superseded container `344:15670` (156 unstyled, 112 raw): move to Trash once the user confirms `344:16607` is not needed.
+- Not verified this pass: 768 widths, Turkish copy, runtime React; StudioButton reflow.
+
+## Opus review — pass 7 (Sonnet "Fixes after Opus review pass 5")
+
+Structure on all four app sections: 0 raw paints, 0 unstyled shadows, built from library Button/Badge/NativeSelect/Input/Textarea/Separator. Only unstyled text is inside library Button/Badge/NativeSelect instances (master issue, see StudioButton finding in pass 6).
+
+| Section | Checked | Findings | Verdict |
+| --- | --- | --- | --- |
+| Calendar `389:8994` | screenshot 1440 L/D + 375; React `calendar-grid.tsx` | ✅ Month/Week toggle, Today, icon-only chevrons (named Previous/Next), 2 px accent entries, completed strike-through, phone count buttons + selected-day list. 🟡 entry type: React `time` = `text-[11px]` muted, title = `text-xs font-medium`, box `rounded-md` (6), `px-2 py-1.5`; Figma = 14 Medium for both, radius 8 → cells heavier than the app. `Code/Text/xs` (12) exists; bind title to `text/xs`, time to 11 px muted (no token — same gap as 15/19 px). Not drawn: week view, task dialog, loading/error (known). | **APPROVED** with 🟡 follow-up |
+| Card detail `389:10221` | screenshot 1440 L/D + 375; React `TrelloCardComments.tsx` | ✅ “New comment” Label, Textarea ×2, disabled “Post comment”, invented timestamps removed. 🟡 comment item: React `rounded-lg border border-border bg-muted/40 p-3`, author in `<strong>` (foreground, bold); Figma = no border, `muted` at 100 %, author `Label` in muted-foreground → add border, muted 40 %, author foreground semibold. Loading/empty/error states still to draw (known). | **APPROVED** with 🟡 follow-up |
+| Board list `389:9596` | screenshot | ✅ external-link icon, empty state (`No open boards`, inbox, Create board), phone layout. 🟡 the caption “State shown when there are no boards” sits inside the product card at heading size — make it an annotation outside the specimen. Icon leading vs React trailing (library Button gap, known). | **APPROVED** |
+| Board `389:9915` | screenshot | ✅ 375 keeps Open in Trello. 🟡 1440 L/D “Open in Trello” has no external-link icon while 375 and Board list do — make consistent. 🟡 header `from-primary/10 to-card` gradient barely visible at 1440 Light. Hover + TrelloCard/list components still open (known). | **APPROVED** |
+
+**Shadows on `Sections` (verified):** 877 drop-shadow layers; **815 linked** (`shadow/xl` 662, `shadow/2xl` 148, `shadow/lg` 5). Remaining 62: 35 combined with inner shadow, 7 focus halos, 5 `0/8/2 @70`, 1 `0/0/5 @25`, and **15 × `0 10 24 0 @14` not mentioned in the handoff** → link to `shadow/xl`. Spot-check Timeline Opus `352:13498` after the change: elevation still reads, no harsh edges. ✅ Open: `MyDevStudio UI` page not swept; delete the Figma-only `shadow` style once unused.
+
+**Still not done (carried):** T1–T8, D1, components for Skills A card / Languages A item / Custom row / Accordion row, StudioButton/Button/Badge masters in Inter (pass 6), 16 superseded boards now paired in families (acceptable as history if labelled).
