@@ -1,6 +1,7 @@
 ---
 name: repo-workflow
-description: Use when choosing MyDevStudio checks, investigating a failing build, or preparing a change for review.
+description: Use when choosing MyDevStudio checks, investigating a failing
+  build, or preparing a change for review.
 disable-model-invocation: true
 ---
 

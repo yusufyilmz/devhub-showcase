@@ -1,6 +1,8 @@
 ---
 name: repository-lookup
-description: Use before opening large catalogs, docs, skills, or design notes, or when asked to lower token use. Search with pnpm lookup under a small limit and budget, then read only the source path that result names.
+description: Use before opening large catalogs, docs, skills, or design notes,
+  or when asked to lower token use. Search with pnpm lookup under a small limit
+  and budget, then read only the source path that result names.
 ---
 
 # Keep repository context small

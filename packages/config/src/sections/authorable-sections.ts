@@ -153,6 +153,7 @@ const sectionLayouts = {
   ],
   plans: [{ id: "pricing-comparison", label: "Plan comparison" }],
   pricing: [{ id: "pricing-comparison", label: "Plan comparison" }],
+  services: [{ id: "services-editorial", label: "Editorial list" }],
 } as const;
 
 type SectionLayout = (typeof sectionLayouts)[keyof typeof sectionLayouts][number];

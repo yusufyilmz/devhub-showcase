@@ -1,6 +1,7 @@
 ---
 name: repo-development
-description: Use when implementing changes in MyDevStudio or choosing workspace scripts and coding conventions.
+description: Use when implementing changes in MyDevStudio or choosing workspace
+  scripts and coding conventions.
 disable-model-invocation: true
 ---
 

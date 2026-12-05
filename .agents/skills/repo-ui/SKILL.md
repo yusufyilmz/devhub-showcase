@@ -1,6 +1,7 @@
 ---
 name: repo-ui
-description: Use when changing or reviewing a MyDevStudio or shared UI component, theme, or layout.
+description: Use when changing or reviewing a MyDevStudio or shared UI
+  component, theme, or layout.
 disable-model-invocation: true
 ---
 

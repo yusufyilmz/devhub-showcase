@@ -1,4 +1,4 @@
-/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: <explanation> */
+/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo*/
 import "../section/sections.css";
 
 import { ArrowUpRight } from "lucide-react";

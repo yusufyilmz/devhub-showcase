@@ -1,6 +1,8 @@
 ---
 name: developing-utils-package
-description: Change logging and generic helpers in @shared/utils. Use when editing the server logger, browser logger, CLI logger, URL or date helpers, i18n helpers, UUID helpers, or another generic utility in packages/utils.
+description: Change logging and generic helpers in @shared/utils. Use when
+  editing the server logger, browser logger, CLI logger, URL or date helpers,
+  i18n helpers, UUID helpers, or another generic utility in packages/utils.
 ---
 
 # Developing the utils package

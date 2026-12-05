@@ -1,6 +1,7 @@
 ---
 name: repo-architecture
-description: Use when tracing ownership across MyDevStudio apps, shared packages, routes, services, or exports.
+description: Use when tracing ownership across MyDevStudio apps, shared
+  packages, routes, services, or exports.
 disable-model-invocation: true
 ---
 

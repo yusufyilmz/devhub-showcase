@@ -1,6 +1,9 @@
 ---
 name: create-subagent
-description: Create focused task-specific repository subagents with safe permissions and explicit handoff contracts. Use when asked to create a code reviewer, test writer, researcher, implementer or other delegated agent for MyDevStudio, or to improve an existing subagent definition.
+description: Create focused task-specific repository subagents with safe
+  permissions and explicit handoff contracts. Use when asked to create a code
+  reviewer, test writer, researcher, implementer or other delegated agent for
+  MyDevStudio, or to improve an existing subagent definition.
 ---
 
 # Create a scoped MyDevStudio subagent

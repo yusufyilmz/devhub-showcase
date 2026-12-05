@@ -1,6 +1,7 @@
 ---
 name: repo-pr
-description: Use when preparing a MyDevStudio change for a GitHub pull request or checking its CI requirements.
+description: Use when preparing a MyDevStudio change for a GitHub pull request
+  or checking its CI requirements.
 disable-model-invocation: true
 ---
 

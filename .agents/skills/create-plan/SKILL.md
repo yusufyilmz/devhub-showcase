@@ -1,6 +1,9 @@
 ---
 name: create-plan
-description: Create and maintain actionable, repository-grounded implementation plans under .agents/plans. Use when planning a feature, breaking a specification into testable tasks, executing an existing plan, or marking verified implementation tasks complete.
+description: Create and maintain actionable, repository-grounded implementation
+  plans under .agents/plans. Use when planning a feature, breaking a
+  specification into testable tasks, executing an existing plan, or marking
+  verified implementation tasks complete.
 ---
 
 # Create and execute a repository plan

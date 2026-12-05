@@ -1,6 +1,9 @@
 ---
 name: developing-assistant-package
-description: Change portfolio chat, owner edit proposals, and CV import models in @shared/assistant. Use when editing an assistant model, prompt, formatter, classifier, processor, summarizer, or fixed assistant message in packages/assistant.
+description: Change portfolio chat, owner edit proposals, and CV import models
+  in @shared/assistant. Use when editing an assistant model, prompt, formatter,
+  classifier, processor, summarizer, or fixed assistant message in
+  packages/assistant.
 ---
 
 # Developing the assistant package

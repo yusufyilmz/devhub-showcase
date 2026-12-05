@@ -62,12 +62,12 @@ Renderer lists come from `getSectionRenderers`. Layout lists come from `getSecti
 | video | video | cards, list, gallery, carousel, accordion, tabs | — | frame applied | story not opened |
 | work-experience | timeline | timeline, list, cards | — | aligned | default reviewed |
 | custom | list | list, cards, gallery, masonry, carousel, accordion, tabs, timeline, steps, text | — | not aligned | not reviewed |
-| services | cards | cards, list, gallery, carousel, accordion, tabs | — | not aligned | not reviewed |
+| services | cards | cards, list, gallery, carousel, accordion, tabs | services-editorial | not aligned | not reviewed |
 | youtube | video | cards, list, gallery, carousel, accordion, tabs | — | frame applied | story not opened |
 | instagram | gallery | gallery, masonry, carousel, cards | — | frame applied | story not opened |
 | pinterest | gallery | gallery, masonry, carousel, cards | — | frame applied | story not opened |
 
-Layout IDs: `about-editorial`, `blog-featured`, `careers-openings`, `contact-split`, `faq-stacked`, `faq-reversed`, `features-bento`, `hero-centered`, `hero-cover`, `pricing-comparison`.
+Layout IDs: `about-editorial`, `blog-featured`, `careers-openings`, `contact-split`, `faq-stacked`, `faq-reversed`, `features-bento`, `hero-centered`, `hero-cover`, `pricing-comparison`, `services-editorial`.
 
 ## Built-in portfolio renderers
 

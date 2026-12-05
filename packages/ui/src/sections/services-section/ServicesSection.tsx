@@ -3,10 +3,12 @@ import "../section/sections.css";
 import { SectionCollectionView } from "../collection-view/SectionCollectionView";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
+import { ServicesEditorial } from "./ServicesEditorial";
 
 export function ServicesSection(props: SectionProps) {
   const { section } = props;
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+  if (section.options?.layout === "services-editorial") return <ServicesEditorial {...props} />;
   return (
     <section
       aria-labelledby={`${section.id}-heading`}

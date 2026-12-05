@@ -1,6 +1,9 @@
 ---
 name: create-skill
-description: Design, create, refine and evaluate reusable repository-specific agent skills in .agents/skills. Use when a user asks to create a skill, adapt a workflow into a SKILL.md, improve skill triggering, or bundle references, workflows and optional scripts for MyDevStudio.
+description: Design, create, refine and evaluate reusable repository-specific
+  agent skills in .agents/skills. Use when a user asks to create a skill, adapt
+  a workflow into a SKILL.md, improve skill triggering, or bundle references,
+  workflows and optional scripts for MyDevStudio.
 ---
 
 # Create a MyDevStudio skill

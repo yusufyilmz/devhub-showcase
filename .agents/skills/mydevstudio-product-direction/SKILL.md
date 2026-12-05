@@ -1,6 +1,9 @@
 ---
 name: mydevstudio-product-direction
-description: "Use before implementing or reviewing a MyDevStudio Notion ticket, V12 screen or any user-facing page: product model (PageForge, Studio, app pages, MyFitness), the live-site visual quality bar, theme rules and evidence workflow."
+description: "Use before implementing or reviewing a MyDevStudio Notion ticket,
+  V12 screen or any user-facing page: product model (PageForge, Studio, app
+  pages, MyFitness), the live-site visual quality bar, theme rules and evidence
+  workflow."
 ---
 
 # MyDevStudio product direction

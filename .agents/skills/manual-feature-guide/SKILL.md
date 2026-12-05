@@ -1,6 +1,8 @@
 ---
 name: manual-feature-guide
-description: "Use when a feature or behavior change needs its manual testing guide, the manual testing index entry and the Notion How to test section. Run with /manual-feature-guide."
+description: "Use when a feature or behavior change needs its manual testing
+  guide, the manual testing index entry and the Notion How to test section. Run
+  with /manual-feature-guide."
 disable-model-invocation: true
 ---
 
