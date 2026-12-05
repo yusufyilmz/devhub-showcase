@@ -9,8 +9,7 @@ import {
   requestGoogleProfileConsent,
 } from "@shared/auth/providers";
 import type { GoogleProfileReview } from "@shared/lib/profiles";
-
-import { usePortfolioActions } from "../providers/PortfolioActionsProvider";
+import { usePortfolioActions } from "@shared/runtime/studio";
 
 export function useGoogleImport() {
   const { importProfile, setup } = usePortfolioActions().google;

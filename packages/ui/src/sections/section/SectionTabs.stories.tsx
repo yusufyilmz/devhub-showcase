@@ -15,7 +15,7 @@ const meta = {
   args: { items, label: "Selected work" },
   component: SectionTabs,
   tags: ["autodocs"],
-  title: "UI/Layout/Section/Section Tabs",
+  title: "UI/Sections/Section/Section Tabs",
 } satisfies Meta<typeof SectionTabs>;
 export default meta;
 type Story = StoryObj<typeof meta>;

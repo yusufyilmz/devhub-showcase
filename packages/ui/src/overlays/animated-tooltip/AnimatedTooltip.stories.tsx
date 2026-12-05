@@ -15,5 +15,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const TracksPointer: Story = { args: { followCursor: true, variant: "gradient" } };
-export const RightPlacement: Story = { args: { offset: 16, placement: "right", variant: "dark" } };
+export const TracksPointer: Story = { args: { followCursor: true } };
+export const RightPlacement: Story = { args: { offset: 16, placement: "right" } };

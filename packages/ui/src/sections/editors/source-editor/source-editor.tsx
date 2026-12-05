@@ -4,9 +4,9 @@ import "../editor-controls.css";
 
 import { authorableSections, type SectionSourceField } from "@shared/config";
 
+import { Checkbox } from "../../../components/checkbox";
+import { Label as LibraryLabel } from "../../../components/label";
 import { SelectField } from "../../../forms";
-import { Input as LibraryInput } from "../../../forms/input";
-import { Label as LibraryLabel } from "../../../forms/label";
 import { editorPanelStyles } from "../styles";
 import type { SourceEditorOptions } from "../types";
 
@@ -40,43 +40,40 @@ export function SourceEditor({ section, type, onChange, sourceItems }: SourceEdi
       </SelectField>
       {source && (
         <>
-          <LibraryLabel className={editorPanelStyles.choice} unstyled>
-            <LibraryInput
+          <LibraryLabel className={editorPanelStyles.choice}>
+            <Checkbox
               checked={!source.itemIds}
               className={editorPanelStyles.checkbox}
-              onChange={(event) =>
+              onCheckedChange={(checked) =>
                 onChange({
                   ...section,
                   source: {
                     ...source,
-                    itemIds: event.target.checked ? undefined : [],
+                    itemIds: checked === true ? undefined : [],
                   },
                 })
               }
-              type="checkbox"
-              unstyled
             />
             <span className="min-w-0">All current and future items</span>
           </LibraryLabel>
           {choices.map((item) => (
-            <LibraryLabel className={editorPanelStyles.choice} key={item.id} unstyled>
-              <LibraryInput
+            <LibraryLabel className={editorPanelStyles.choice} key={item.id}>
+              <Checkbox
                 checked={source.itemIds?.includes(item.id) ?? true}
                 className={editorPanelStyles.checkbox}
-                onChange={(event) => {
+                onCheckedChange={(checked) => {
                   const selected = source.itemIds ?? choices.map(({ id }) => id);
                   onChange({
                     ...section,
                     source: {
                       ...source,
-                      itemIds: event.target.checked
-                        ? [...selected, item.id]
-                        : selected.filter((id) => id !== item.id),
+                      itemIds:
+                        checked === true
+                          ? [...selected, item.id]
+                          : selected.filter((id) => id !== item.id),
                     },
                   });
                 }}
-                type="checkbox"
-                unstyled
               />
               <span className="min-w-0">{item.title}</span>
             </LibraryLabel>

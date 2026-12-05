@@ -40,7 +40,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | ChatGPT job-research import | Manual paste into Job Hunter with Server Actions for preview and confirmation | [Open guide](chatgpt-job-import.md) |
 | Trello boards | Optional administrator integration; live provider verification pending | [Open guide](trello.md) |
 | My Calendar | Private Studio tasks and shared Fitness views; live Google verification pending | [Open guide](my-calendar.md) |
-| V12 homepage: PageForge entry, website examples, theme preview and section explorer | Implemented locally; preview pending | [Open guide](home.md) |
+| V12 homepage: PageForge entry, interactive hero orbit, website examples, theme preview and section explorer | Implemented locally; preview pending | [Open guide](home.md) |
 | English and Turkish interface (homepage, `/tr`, language switch) | Foundation and homepage implemented; other screens pending | [Open guide](i18n.md) |
 | Server-rendered fictional portfolios and images | Implemented; includes carousel autoplay | [Open guide](examples.md) |
 | Curated profession presets — task 12 | Implemented | [Open guide](curated-templates.md) |
@@ -59,6 +59,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | PageForge Studio routing and published languages | Site switching, title-only drafts, claims, translated URLs and collections | [Open guide](pageforge-studio-routing.md) |
 | PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](pageforge-release.md) |
 | PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](pageforge-pilot.md) |
+| PageForge block templates, list and gallery sections | Categorised starters, list blocks, and image galleries with in-editor upload, approval and lightbox | [Open guide](pageforge-block-templates.md) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](pageforge-collections.md) |
 | PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](pageforge-transfer.md) |
 | PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](pageforge-assistant.md) |

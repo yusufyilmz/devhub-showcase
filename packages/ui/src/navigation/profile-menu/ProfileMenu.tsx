@@ -3,7 +3,6 @@
 import { Fragment } from "react";
 
 import { IconButton } from "../../buttons/icon-button/IconButton";
-import { LogOutIcon } from "../../display/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +11,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../overlays/dropdown-menu/DropdownMenu";
+} from "../../components/dropdown-menu";
+import { LogOutIcon } from "../../icons";
 import { profileMenuStyles } from "./styles";
 import type { ProfileMenuProps } from "./types";
 

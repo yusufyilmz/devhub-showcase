@@ -2,7 +2,7 @@ import "../editor-controls.css";
 
 import { authorableSections, getSectionLayouts, type SectionOptions } from "@shared/config";
 
-import { Field, SelectField } from "../../../forms";
+import { EditorField, SelectField } from "../../../forms";
 import { editorPanelStyles, optionsEditorStyles } from "../styles";
 import type { OptionsEditorOptions } from "../types";
 
@@ -18,7 +18,7 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
         Set the description and presentation for this section.
       </p>
       <div className={optionsEditorStyles.element1}>
-        <Field
+        <EditorField
           label="Section description"
           multiline
           onChange={(description) => change({ description })}
@@ -36,7 +36,7 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
         </SelectField>
         <SectionColumnsField onChange={change} options={options} />
         {view === "hero" && (
-          <Field
+          <EditorField
             label="Hero image URL"
             onChange={(mediaUrl) => change({ mediaUrl })}
             type="url"
@@ -44,7 +44,7 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
           />
         )}
         {view === "contact" && (
-          <Field
+          <EditorField
             hint="The contact form opens the visitor’s email app. No message is sent by this website."
             label="Recipient email"
             onChange={(email) => change({ email })}
@@ -54,7 +54,7 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
           />
         )}
         {["hero", "cta"].includes(type) && (
-          <Field
+          <EditorField
             hint="A public URL for the optional call-to-action button."
             label="Action URL"
             onChange={(actionUrl) => change({ actionUrl })}
@@ -63,7 +63,7 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
           />
         )}
         {view === "newsletter" && (
-          <Field
+          <EditorField
             hint="Your existing newsletter subscription page. No mailing list is created here."
             label="Subscription page URL"
             onChange={(actionUrl) => change({ actionUrl })}
@@ -74,13 +74,13 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
         )}
         {view === "map" && (
           <>
-            <Field
+            <EditorField
               label="Latitude"
               onChange={(value) => change({ latitude: value === "" ? undefined : Number(value) })}
               type="number"
               value={options.latitude?.toString() ?? ""}
             />
-            <Field
+            <EditorField
               label="Longitude"
               onChange={(value) => change({ longitude: value === "" ? undefined : Number(value) })}
               type="number"

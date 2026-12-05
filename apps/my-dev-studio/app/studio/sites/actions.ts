@@ -281,6 +281,26 @@ export async function changeImageApproval(
   redirect(`${sitePath(id)}#images`);
 }
 
+/** Approve or revoke a site image from the page editor without leaving it. */
+export async function setEditorImageApproval(
+  siteId: string,
+  assetId: string,
+  approved: boolean,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  await requirePageForgeBuilder();
+  const repository = await getPageForgeReleaseRepository();
+  try {
+    await repository.setAssetApproval(
+      pageForgeIdSchema.parse(siteId),
+      pageForgeIdSchema.parse(assetId),
+      approved,
+    );
+    return { ok: true };
+  } catch (error) {
+    return { error: reason(error), ok: false };
+  }
+}
+
 export async function restoreDraftPage(siteId: string, pageId: string) {
   const repository = await requirePageForgeBuilder();
   try {

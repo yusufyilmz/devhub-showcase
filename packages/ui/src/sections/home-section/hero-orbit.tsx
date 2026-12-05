@@ -1,14 +1,14 @@
-/** The V12 hero backdrop: glow, three slow orbit rings and the MyDevStudio mark. Decorative only. */
-export function HomeHeroOrbit() {
+import "./sites.css";
+
+import type { Locale } from "@shared/i18n";
+
+import { LivingWebsiteCanvas } from "../../icons/living-website-canvas";
+
+export function HomeHeroOrbit({ locale = "en" }: { locale?: Locale }) {
   return (
-    <div aria-hidden="true" className="home-hero-orbit">
-      <div className="home-hero-orbit-light" />
-      <div className="home-orbit home-orbit-a" />
-      <div className="home-orbit home-orbit-b" />
-      <div className="home-orbit home-orbit-c" />
-      <div className="home-orbit-mark">
-        M<span>✳</span>
-      </div>
+    <div className="home-hero-orbit pointer-events-none relative isolate mx-auto w-[calc(100%-0.5rem)] max-w-[400px] @min-[67rem]:max-w-[510px]">
+      <div aria-hidden="true" className="home-hero-orbit-light" />
+      <LivingWebsiteCanvas locale={locale} />
     </div>
   );
 }

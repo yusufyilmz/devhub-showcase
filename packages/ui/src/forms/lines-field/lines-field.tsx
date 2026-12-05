@@ -1,11 +1,11 @@
 "use client";
 
-import { Field } from "../field";
+import { EditorField } from "../editor-field";
 import type { LinesFieldOptions } from "../types";
 
 export function LinesField({ label, value, onChange, hint }: LinesFieldOptions) {
   return (
-    <Field
+    <EditorField
       hint={hint ?? "One item per line."}
       label={label}
       multiline

@@ -4,6 +4,7 @@ import { type FormEvent, useId } from "react";
 
 import { useMessages } from "@shared/i18n/react";
 import { Button } from "@shared/ui/button";
+import { Checkbox } from "@shared/ui/checkbox";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { Textarea } from "@shared/ui/textarea";
@@ -71,13 +72,11 @@ export function TaskForm({ date, task, busy, onCancel, onSubmit }: TaskFormProps
           timeLabel={taskForm.timeOptional}
         />
         <div className="flex items-center gap-2">
-          <Input
+          <Checkbox
             className="size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
             defaultChecked={task?.completed}
             id={`${id}-completed`}
             name="completed"
-            type="checkbox"
-            unstyled
           />
           <Label htmlFor={`${id}-completed`}>{taskForm.completed}</Label>
         </div>

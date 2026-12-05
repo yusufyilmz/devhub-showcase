@@ -50,19 +50,14 @@ import type { z } from "zod";
 import { useIsMobile } from "@shared/runtime/browser";
 
 import { Button } from "../../buttons/button/Button";
-import { Badge } from "../../feedback/badge/Badge";
-import { Checkbox } from "../../forms/checkbox/Checkbox";
-import { Input } from "../../forms/input/Input";
-import { Label } from "../../forms/label/Label";
+import { Badge } from "../../components/badge";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../forms/select/Select";
-import { Separator } from "../../layout/seperator/Seperator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../layout/tabs/Tabs";
+  type ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "../../components/chart";
+import { Checkbox } from "../../components/checkbox";
 import {
   Drawer,
   DrawerClose,
@@ -72,7 +67,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "../../overlays/drawer/Drawer";
+} from "../../components/drawer";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -80,14 +75,26 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../overlays/dropdown-menu/DropdownMenu";
+} from "../../components/dropdown-menu";
+import { Input } from "../../components/input";
+import { Label } from "../../components/label";
 import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "../chart/Chart";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../table/Table";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/select";
+import { Separator } from "../../components/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../../components/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/tabs";
 import { type DataTableFeatures, dataTableFeatures } from "./features";
 import type { schema } from "./schema";
 import { dataTableInlineStyle1, dataTableStyles } from "./styles";

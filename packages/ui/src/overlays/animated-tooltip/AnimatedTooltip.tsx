@@ -1,24 +1,38 @@
 "use client";
 
-import { type PointerEvent, useState } from "react";
+import { Fragment, isValidElement, type PointerEvent, useState } from "react";
 
+import { cn } from "cn";
 import { useReducedMotion } from "framer-motion";
 
-import { TooltipHint } from "../tooltip/Tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../components/tooltip";
 import type { AnimatedTooltipProps } from "./types";
 
 export function AnimatedTooltip({
   content,
   children,
+  className,
+  contentClassName,
+  delay,
+  disabled = false,
   followCursor = false,
   placement = "top",
   offset = 8,
   arrow = true,
-  ...props
 }: AnimatedTooltipProps) {
   const [alignOffset, setAlignOffset] = useState<number | null>(null);
   const reducedMotion = useReducedMotion();
   const trackPointer = followCursor && !reducedMotion;
+
+  if (
+    disabled ||
+    content === null ||
+    content === undefined ||
+    content === false ||
+    content === ""
+  ) {
+    return <>{children}</>;
+  }
 
   function handlePointerMove(event: PointerEvent<HTMLButtonElement>) {
     if (event.pointerType === "touch") return;
@@ -34,24 +48,35 @@ export function AnimatedTooltip({
   }
 
   return (
-    <TooltipHint
-      align={trackPointer && alignOffset !== null ? "start" : "center"}
-      alignOffset={trackPointer ? (alignOffset ?? 0) : 0}
-      arrow={arrow && !trackPointer}
-      placement={placement}
-      sideOffset={offset}
-      title={content}
-      triggerProps={
-        trackPointer
-          ? {
-              onPointerLeave: () => setAlignOffset(null),
-              onPointerMove: handlePointerMove,
-            }
-          : undefined
-      }
-      {...props}
-    >
-      {children}
-    </TooltipHint>
+    <TooltipProvider>
+      <Tooltip delayDuration={delay}>
+        <TooltipTrigger
+          asChild
+          className={className}
+          {...(trackPointer
+            ? { onPointerLeave: () => setAlignOffset(null), onPointerMove: handlePointerMove }
+            : {})}
+        >
+          {isValidElement(children) && children.type !== Fragment ? (
+            children
+          ) : (
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: Text-only triggers need a focus target for the hint.
+            <span tabIndex={0}>{children}</span>
+          )}
+        </TooltipTrigger>
+        <TooltipContent
+          align={trackPointer && alignOffset !== null ? "start" : "center"}
+          alignOffset={trackPointer ? (alignOffset ?? 0) : 0}
+          className={cn(
+            !(arrow && !trackPointer) && "[&>span:last-child]:hidden",
+            contentClassName,
+          )}
+          side={placement}
+          sideOffset={offset}
+        >
+          {content}
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }

@@ -29,7 +29,7 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Assistant/Portfolio/Engineer Page",
+  title: "Apps/My Dev Studio/Views/Engineer/Engineer Page",
 } satisfies Meta<typeof EngineerPage>;
 
 export default meta;

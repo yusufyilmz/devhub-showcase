@@ -64,7 +64,11 @@ export const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
     return (
       <Card
         appearance={variant === "system" ? "subtle" : "default"}
-        className={cn(chatBubbleVariants({ size, variant }), "rounded-2xl px-4 py-3", className)}
+        className={cn(
+          chatBubbleVariants({ size, variant }),
+          "rounded-2xl border-0! px-4 py-3",
+          className,
+        )}
         data-slot="chat-bubble-enhanced"
         hoverScale={1.01}
         hoverTranslateY={-1}

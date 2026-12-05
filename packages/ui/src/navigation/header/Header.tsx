@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "../../overlays/dropdown-menu";
+} from "../../components/dropdown-menu";
 import { Navbar } from "../navbar/Navbar";
 import { headerStyles } from "./styles";
 import type { HeaderOptions } from "./types";

@@ -50,17 +50,13 @@ export function TransferPortfolio({
         className="mt-6 grid min-w-0 gap-4 border-0 p-0 [&_input]:max-w-full [&_select]:max-w-full"
         onSubmit={transfer}
       >
-        <LibraryLabel
-          className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80"
-          unstyled
-        >
+        <LibraryLabel className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80">
           Owner account email
           <LibraryInput
             disabled={busy}
             onChange={(event) => setEmail(event.target.value)}
             required
             type="email"
-            unstyled
             value={email}
           />
         </LibraryLabel>

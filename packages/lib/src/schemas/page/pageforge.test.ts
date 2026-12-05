@@ -150,3 +150,92 @@ describe("PageForge documents", () => {
     expect(schemas.pageForgeSiteSchema.safeParse(input).success).toBe(false);
   });
 });
+
+describe("PageForge list sections", () => {
+  const list = {
+    heading: "Plans",
+    items: [
+      { highlight: true, icon: "check", meta: "€9", title: "Pro", url: "https://example.com/" },
+    ],
+    kind: "list",
+    schemaVersion: 1,
+  };
+
+  it("accepts structured items and rejects unsafe or unknown values", () => {
+    expect(schemas.pageForgeSectionSchema.safeParse(list).success).toBe(true);
+    const item = list.items[0];
+    for (const bad of [
+      { ...item, url: "http://example.com/" },
+      { ...item, url: "https://user:pass@example.com/" },
+      { ...item, icon: "rocket" },
+      { ...item, title: " " },
+      { ...item, extra: true },
+    ]) {
+      expect(schemas.pageForgeSectionSchema.safeParse({ ...list, items: [bad] }).success).toBe(
+        false,
+      );
+    }
+    expect(
+      schemas.pageForgeSectionSchema.safeParse({
+        ...list,
+        items: Array.from({ length: 25 }, (_value, index) => ({ title: `Item ${index}` })),
+      }).success,
+    ).toBe(false);
+  });
+
+  it("only allows list variants on list placements", () => {
+    const content = (variant: string) => ({
+      document: {
+        layout: "flow",
+        placements: [{ ...placement, presentation: { ...placement.presentation, variant } }],
+        schemaVersion: 1,
+        title: "Home",
+      },
+      sections: [{ document: list, id: sectionId }],
+    });
+    expect(schemas.pageForgePageContentSchema.safeParse(content("pricing")).success).toBe(true);
+    expect(schemas.pageForgePageContentSchema.safeParse(content("prose")).success).toBe(false);
+  });
+});
+
+describe("PageForge gallery sections", () => {
+  const gallery = {
+    heading: "Work",
+    images: [{ alt: "Harbour", assetId: "40000000-0000-4000-8000-000000000001", caption: "Dawn" }],
+    kind: "gallery",
+    schemaVersion: 1,
+  };
+
+  it("accepts site image references and rejects URLs, extra fields and oversize galleries", () => {
+    expect(schemas.pageForgeSectionSchema.safeParse(gallery).success).toBe(true);
+    const image = gallery.images[0];
+    for (const bad of [
+      { ...image, assetId: "https://example.com/photo.png" },
+      { ...image, src: "https://example.com/photo.png" },
+      { ...image, caption: "x".repeat(301) },
+      { ...image, alt: "x".repeat(241) },
+    ]) {
+      expect(schemas.pageForgeSectionSchema.safeParse({ ...gallery, images: [bad] }).success).toBe(
+        false,
+      );
+    }
+    expect(
+      schemas.pageForgeSectionSchema.safeParse({ ...gallery, images: new Array(49).fill(image) })
+        .success,
+    ).toBe(false);
+  });
+
+  it("only allows gallery variants on gallery placements", () => {
+    const content = (variant: string) => ({
+      document: {
+        layout: "flow",
+        placements: [{ ...placement, presentation: { ...placement.presentation, variant } }],
+        schemaVersion: 1,
+        title: "Home",
+      },
+      sections: [{ document: gallery, id: sectionId }],
+    });
+    expect(schemas.pageForgePageContentSchema.safeParse(content("masonry")).success).toBe(true);
+    expect(schemas.pageForgePageContentSchema.safeParse(content("features")).success).toBe(false);
+  });
+});

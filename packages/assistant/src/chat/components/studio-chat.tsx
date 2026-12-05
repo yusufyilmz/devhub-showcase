@@ -4,13 +4,13 @@ import { type ReactNode, useEffect, useState } from "react";
 
 import type { ProfileSnapshot } from "@shared/lib/profile";
 import { editCvPath } from "@shared/lib/profiles";
+import type {
+  AssistantActions,
+  ProfileActionResult,
+  ProfileSaveInput,
+} from "@shared/runtime/studio";
 import { Button } from "@shared/ui/button";
-import {
-  type AssistantActions,
-  AssistantActionsProvider,
-  type ProfileActionResult,
-  type ProfileSaveInput,
-} from "@shared/ui/providers";
+import { AssistantActionsProvider } from "@shared/ui/providers";
 
 import { AiAssistantEditor } from "../../studio/components/index";
 

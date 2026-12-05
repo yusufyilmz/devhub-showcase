@@ -30,6 +30,7 @@ No public package export map or main entry is declared.
 | ---------------------------- | ---------------- | --------------- |
 | `@shared/billing`            | `workspace:*`    | dependencies    |
 | `@shared/ui`                 | `workspace:*`    | dependencies    |
+| `@tailwindcss/postcss`       | `4.3.5`          | dependencies    |
 | `react`                      | `19.3.1`         | dependencies    |
 | `react-dom`                  | `19.3.1`         | dependencies    |
 | `tailwindcss`                | `4.3.5`          | dependencies    |

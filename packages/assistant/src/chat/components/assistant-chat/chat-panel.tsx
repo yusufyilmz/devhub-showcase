@@ -101,7 +101,7 @@ export function ChatPanel({
       </ChatList>
       {busy && <p role="status">{busyLabel}</p>}
       {error && <p role="alert">{error}</p>}
-      <LibraryLabel className="sr-only" htmlFor={inputId} unstyled>
+      <LibraryLabel className="sr-only" htmlFor={inputId}>
         {inputLabel}
       </LibraryLabel>
       <ChatInput

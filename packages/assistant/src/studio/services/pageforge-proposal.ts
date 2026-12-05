@@ -12,7 +12,12 @@ import {
 
 import { AssistantService } from "../../chat/services/provider";
 
-const kinds = Object.keys(pageForgeSectionRegistry) as (keyof typeof pageForgeSectionRegistry)[];
+// The model proposes copy-only blocks; structured lists are authored in the editor.
+const kinds = [
+  "hero",
+  "text",
+  "cta",
+] as const satisfies readonly (keyof typeof pageForgeSectionRegistry)[];
 const metadata = {
   missingFacts: z.array(z.string().max(240)).max(12),
   summary: z.string().min(1).max(500),

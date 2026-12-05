@@ -47,10 +47,25 @@ const geistMono = localFont({
 // Personal metadata belongs only to the published username route.
 export const metadata: Metadata = platformMetadata;
 
+// notFound() cannot run in the root layout. A missing profile becomes null here, and the page
+// route that owns the URL decides whether to render a 404.
+async function orNullIfNotFound<T>(load: () => Promise<T>): Promise<T | null> {
+  try {
+    return await load();
+  } catch (error) {
+    // Next 16 tags notFound() as "NEXT_HTTP_ERROR_FALLBACK;404"; older versions used "NEXT_NOT_FOUND".
+    if (typeof error === "object" && error !== null && "digest" in error) {
+      if (error.digest === "NEXT_HTTP_ERROR_FALLBACK;404" || error.digest === "NEXT_NOT_FOUND")
+        return null;
+    }
+    throw error;
+  }
+}
+
 const getActiveProfile = cache(async () => {
   const path = (await headers()).get("x-profile-path") ?? "/";
   const match = path.match(/^\/p\/([^/]+)(?:\/|$)/);
-  if (match?.[1]) return getPublicProfile(match[1]);
+  if (match?.[1]) return orNullIfNotFound(() => getPublicProfile(match[1] as string));
   if (/^\/[^/]+\/edit$/.test(path)) {
     try {
       return await readWorkspaceSnapshot();
@@ -61,8 +76,8 @@ const getActiveProfile = cache(async () => {
   }
   const username = path.match(/^\/([a-z0-9-]+)\/?$/)?.[1];
   if (username && !["admin", "reviews", "studio", "tr"].includes(username))
-    return getUsernameProfile(username);
-  return getPublishedProfile();
+    return orNullIfNotFound(() => getUsernameProfile(username));
+  return orNullIfNotFound(() => getPublishedProfile());
 });
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

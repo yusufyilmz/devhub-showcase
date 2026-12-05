@@ -4,11 +4,10 @@ import { cn } from "cn";
 import { ChevronDown, TrendingDown, TrendingUp } from "lucide-react";
 
 import { Button } from "../../buttons/button";
-import { Badge } from "../../feedback/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../layout/collapsible";
-import { collapsibleMotionClassName } from "../../layout/collapsible/styles";
+import { Badge } from "../../components/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../components/collapsible";
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "../card/Card";
-import { disclosureCardStyles } from "../styles";
+import { collapsibleMotionClassName, disclosureCardStyles } from "../styles";
 import { CardBase } from "./CardBase";
 import type { CardGroupProps, ExpandableItem, FocusItem, MetricItem } from "./types";
 

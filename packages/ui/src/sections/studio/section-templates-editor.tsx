@@ -13,13 +13,14 @@ import {
   createSectionTemplate,
   sectionTemplateFileSchema,
 } from "@shared/lib/section-templates";
+import { useSectionLibrary } from "@shared/runtime/studio";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
-import { Field, SelectField } from "../../forms";
-import { Input as LibraryInput } from "../../forms/input";
-import { Label as LibraryLabel } from "../../forms/label";
-import { useSectionLibrary } from "../../providers/SectionLibraryProvider";
+import { Checkbox } from "../../components/checkbox";
+import { Input as LibraryInput } from "../../components/input";
+import { Label as LibraryLabel } from "../../components/label";
+import { EditorField, SelectField } from "../../forms";
 import { CustomPortfolioSection } from "./custom-portfolio-section";
 import { sectionTemplatesEditorStyles } from "./styles";
 import type { SectionTemplatesEditorOptions } from "./types";
@@ -119,13 +120,11 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
           ownership are never imported. Configuration exports omit content, media, contact details
           and profile bindings by default.
         </p>
-        <Field label="Template name" onChange={setName} value={name} />
-        <LibraryLabel unstyled>
-          <LibraryInput
+        <EditorField label="Template name" onChange={setName} value={name} />
+        <LibraryLabel>
+          <Checkbox
             checked={includeContent}
-            onChange={(event) => setIncludeContent(event.target.checked)}
-            type="checkbox"
-            unstyled
+            onCheckedChange={(checked) => setIncludeContent(checked === true)}
           />{" "}
           Include authored content, media and bindings
         </LibraryLabel>
@@ -181,14 +180,14 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
             </li>
           ))}
         </ul>
-        <Field
+        <EditorField
           hint="Optional original website URL to resolve relative image and link paths. Native templates do not need it."
           label="PageForge source asset base URL"
           onChange={setAssetBase}
           type="url"
           value={assetBase}
         />
-        <LibraryLabel unstyled>
+        <LibraryLabel>
           Import sections JSON
           <LibraryInput
             accept=".json,application/json"
@@ -206,10 +205,9 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
               }
             }}
             type="file"
-            unstyled
           />
         </LibraryLabel>
-        <Field label="Paste sections JSON" multiline onChange={setJson} value={json} />
+        <EditorField label="Paste sections JSON" multiline onChange={setJson} value={json} />
         <Button disabled={!json.trim()} onClick={() => inspect(json)} type="button">
           Review import
         </Button>

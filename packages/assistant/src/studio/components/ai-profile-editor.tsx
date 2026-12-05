@@ -8,10 +8,10 @@ import {
   type OwnerPortfolioKnowledge,
   type PublicPortfolioKnowledge,
 } from "@shared/lib/profiles";
+import { usePortfolioActions } from "@shared/runtime/studio";
 import { Card } from "@shared/ui/cards";
-import { Input as LibraryInput } from "@shared/ui/input";
+import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { usePortfolioActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 
 export function AiProfileEditor({ managedId }: { managedId?: string }) {
@@ -67,15 +67,10 @@ export function AiProfileEditor({ managedId }: { managedId?: string }) {
         >
           Reload saved AI profile
         </StudioButton>
-        <LibraryLabel
-          className="editor-checkbox flex items-center gap-2.5 text-xs text-muted-foreground [&_input]:size-4 [&_input]:accent-primary"
-          unstyled
-        >
-          <LibraryInput
+        <LibraryLabel className="editor-checkbox flex items-center gap-2.5 text-xs text-muted-foreground [&_input]:size-4 [&_input]:accent-primary">
+          <Checkbox
             checked={privateView}
-            onChange={(event) => setPrivateView(event.target.checked)}
-            type="checkbox"
-            unstyled
+            onCheckedChange={(checked) => setPrivateView(checked === true)}
           />{" "}
           Show private owner knowledge
         </LibraryLabel>

@@ -13,3 +13,10 @@ export const galleryLightboxStyles = {
   thumbnailTitle:
     "absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-background via-background/90 to-transparent px-1.5 pt-2 pb-1 text-xs text-foreground",
 } as const;
+
+/** Dialog width per lightbox size; matches the former shared dialog sizes. */
+export const galleryLightboxSizes = {
+  lg: "sm:max-w-4xl",
+  md: "sm:max-w-lg",
+  sm: "sm:max-w-sm",
+} as const;

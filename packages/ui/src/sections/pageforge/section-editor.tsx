@@ -6,10 +6,11 @@ import {
   pageForgeSectionRegistry,
 } from "@shared/lib/schemas/pageforge";
 
-import { Input } from "../../forms/input";
-import { Label } from "../../forms/label";
-import { NativeSelect } from "../../forms/native-select";
-import { Textarea } from "../../forms/textarea";
+import { Input } from "../../components/input";
+import { Label } from "../../components/label";
+import { NativeSelect } from "../../components/native-select";
+import { Textarea } from "../../components/textarea";
+import { PageForgeListEditor } from "./list-editor";
 import { PageForgeMenuEditor } from "./menu-editor";
 
 type Presentation = PageForgePlacement["presentation"];
@@ -122,6 +123,13 @@ export function PageForgeSectionEditor({
             </Label>
           )}
         </>
+      )}
+      {section.kind === "list" && (
+        <PageForgeListEditor
+          onChange={(next) => update(next)}
+          section={section}
+          variant={presentation.variant}
+        />
       )}
       {section.kind === "text" && section.menu && (
         <PageForgeMenuEditor

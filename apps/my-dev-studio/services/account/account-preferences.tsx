@@ -90,7 +90,13 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       applying = true;
       try {
         accountPreferenceSession.load(data.preferences);
-        useThemeStore.setState(themeValues(data.preferences));
+        // Merge, don't replace: a choice saved only on this browser must survive a page change.
+        const saved = themeValues(data.preferences);
+        const current = useThemeStore.getState();
+        useThemeStore.setState({
+          activeMode: saved.activeMode ?? current.activeMode,
+          themePreferences: { ...current.themePreferences, ...saved.themePreferences },
+        });
       } finally {
         applying = false;
       }

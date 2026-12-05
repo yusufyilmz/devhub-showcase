@@ -3,18 +3,22 @@
 import { useState } from "react";
 
 import { getPortfolioCopy, type PortfolioProfile } from "@shared/config";
+import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@shared/runtime/studio";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
-import { Field, SelectField } from "../../forms";
-import { Input as LibraryInput } from "../../forms/input";
-import { Label as LibraryLabel } from "../../forms/label";
+import { Checkbox } from "../../components/checkbox";
+import { Label as LibraryLabel } from "../../components/label";
+import { EditorField, SelectField } from "../../forms";
 import { HeroSurface } from "../../layout";
 import { heroSettingsEditorInlineStyle1, heroSettingsEditorStyles } from "./styles";
 import type { HeroSettingsEditorOptions } from "./types";
 
 export function HeroSettingsEditor({ profile, onChange }: HeroSettingsEditorOptions) {
   const [preview, setPreview] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const upload = useHeroImageUpload();
   const text = getPortfolioCopy(profile.portfolioLanguage);
   const hero = profile.hero;
   const update = (patch: Partial<NonNullable<PortfolioProfile["hero"]>>) =>
@@ -42,12 +46,10 @@ export function HeroSettingsEditor({ profile, onChange }: HeroSettingsEditorOpti
           Use an image or a muted video behind your introduction. Video respects reduced motion and
           includes a pause control. Use media you have permission to publish.
         </p>
-        <LibraryLabel unstyled>
-          <LibraryInput
+        <LibraryLabel>
+          <Checkbox
             checked={Boolean(hero)}
-            onChange={(event) => (event.target.checked ? update({}) : clear())}
-            type="checkbox"
-            unstyled
+            onCheckedChange={(checked) => (checked === true ? update({}) : clear())}
           />{" "}
           Use hero background
         </LibraryLabel>
@@ -61,7 +63,44 @@ export function HeroSettingsEditor({ profile, onChange }: HeroSettingsEditorOpti
               <option value="image">Image</option>
               <option value="video">Video</option>
             </SelectField>
-            <Field
+            {upload && (
+              <>
+                <LibraryLabel>
+                  Upload a photo
+                  <input
+                    accept={heroImageLimits.accept.join(",")}
+                    disabled={uploading}
+                    onChange={(event) => {
+                      const file = event.currentTarget.files?.[0];
+                      event.currentTarget.value = "";
+                      if (!file) return;
+                      if (!isAllowedHeroImage(file)) {
+                        setUploadError("Use a PNG, JPEG or WebP under 2 MB.");
+                        return;
+                      }
+                      setUploading(true);
+                      setUploadError(null);
+                      upload(file)
+                        .then((url) => update({ kind: "image", url }))
+                        .catch((error: unknown) =>
+                          setUploadError(
+                            error instanceof Error ? error.message : "Upload failed. Try again.",
+                          ),
+                        )
+                        .finally(() => setUploading(false));
+                    }}
+                    type="file"
+                  />
+                </LibraryLabel>
+                <p role="status">
+                  {uploading
+                    ? "Uploading photo…"
+                    : "PNG, JPEG or WebP up to 2 MB. Uploaded photos are public once the portfolio is published."}
+                </p>
+                {uploadError && <p role="alert">{uploadError}</p>}
+              </>
+            )}
+            <EditorField
               hint="A direct HTTP or HTTPS image or video file URL, not a social post URL."
               label="Background media URL"
               onChange={(url) => update({ url })}
@@ -70,7 +109,7 @@ export function HeroSettingsEditor({ profile, onChange }: HeroSettingsEditorOpti
               value={hero.url}
             />
             {hero.kind === "video" && (
-              <Field
+              <EditorField
                 hint="Optional still image shown while the video is paused or unavailable."
                 label="Video poster URL"
                 onChange={(poster) => update({ poster })}

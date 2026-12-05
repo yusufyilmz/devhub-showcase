@@ -8,5 +8,14 @@ export interface BackgroundProps
   extends React.ComponentProps<"div">,
     VariantProps<typeof backgroundVariants> {
   children?: React.ReactNode;
-  effect?: "aurora";
+  effect?: "aurora" | "mesh" | "orbs" | "grid" | "spotlight" | "waves" | "grain";
+  image?: BackgroundImage;
 }
+
+export type BackgroundImage =
+  | "topo"
+  | "constellation"
+  | "triangles"
+  | "circuit"
+  | "rings"
+  | "blobs";

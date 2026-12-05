@@ -17,7 +17,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "../overlays/dialog/Dialog";
+} from "../components/dialog";
 import { AppearanceOptions } from "./AppearanceOptions";
 import type { ThemeToggleOptions } from "./types";
 

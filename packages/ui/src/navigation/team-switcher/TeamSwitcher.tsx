@@ -14,8 +14,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "../../overlays/dropdown-menu/DropdownMenu";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "../sidebar/Sidebar";
+} from "../../components/dropdown-menu";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "../../components/sidebar";
 import { teamSwitcherStyles } from "./styles";
 import type { TeamSwitcherOptions } from "./types";
 

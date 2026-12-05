@@ -34,7 +34,7 @@ const meta = {
     );
   },
   tags: ["autodocs"],
-  title: "Assistant/Editors/Sortable List",
+  title: "UI/Sections/Editors/Sortable List",
 } satisfies Meta<typeof SortableList>;
 
 export default meta;

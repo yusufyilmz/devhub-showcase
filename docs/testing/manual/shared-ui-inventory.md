@@ -157,7 +157,7 @@ The section folders under [packages/ui/src/sections](../../../packages/ui/src/se
 | [display/code](../../../packages/ui/src/display/code) | `@shared/ui/code` | UI/Display/Code | Pending |
 | [display/data-table](../../../packages/ui/src/display/data-table) | `@shared/ui/data-table` | UI/Display/Data Table | Pending |
 | [display/folder-stack](../../../packages/ui/src/display/folder-stack) | `@shared/ui/folder-stack` | UI/Display/Folder Stack | Pending |
-| [display/icons](../../../packages/ui/src/display/icons) | `@shared/ui/icons` | UI/Display/Icons | Pending |
+| [icons](../../../packages/ui/src/icons) | `@shared/ui/icons` | UI/Icons | Pending |
 | [display/iframe-preview](../../../packages/ui/src/display/iframe-preview) | `@shared/ui/iframe-preview` | UI/Display/Iframe Preview | Pending |
 | [display/inline-code](../../../packages/ui/src/display/inline-code) | `@shared/ui/inline-code` | UI/Display/Inline Code | Pending |
 | [display/kbd](../../../packages/ui/src/display/kbd) | `@shared/ui/kbd` | UI/Display/Kbd | Pending |

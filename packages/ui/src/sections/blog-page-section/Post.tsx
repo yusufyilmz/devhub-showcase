@@ -1,4 +1,4 @@
-import { Badge } from "../../feedback/badge";
+import { Badge } from "../../components/badge";
 import { ItemContent } from "../collection-view/CollectionView";
 import { ItemMedia } from "../item-media/ItemMedia";
 import type { PostOptions } from "./types";

@@ -4,7 +4,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 
 import { IconButton } from "../../buttons/icon-button/IconButton";
-import { ArrowDownwardIcon } from "../../display/icons/Icons";
+import { ArrowDownwardIcon } from "../../icons/Icons";
 import { scrollButtonStyles } from "./styles";
 import type { ScrollButtonProps } from "./types";
 

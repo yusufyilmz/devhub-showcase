@@ -203,6 +203,35 @@ export const homeEn = {
     eyebrow: "YOUR IDEAS, YOUR CORNER OF THE WEB",
     noCode: "Start with a title",
     openStudio: "Open your studio",
+    orbit: {
+      label: "Website previews",
+      pages: {
+        blog: {
+          detail: "The ideas behind the work.",
+          label: "Blog",
+          nav: "Stories · Archive",
+          title: "Notes from the studio",
+        },
+        fitness: {
+          detail: "Weekly activity",
+          label: "Fitness",
+          nav: "Today · Workouts",
+          title: "The training log",
+        },
+        portfolio: {
+          detail: "Design and digital projects",
+          label: "Portfolio",
+          nav: "Work · About",
+          title: "Selected work",
+        },
+        showroom: {
+          detail: "Ceramics and lighting",
+          label: "Showroom",
+          nav: "Collection · About",
+          title: "Objects for everyday living",
+        },
+      },
+    },
     privateUntilPublish: "Private until you publish",
     seePortfolio: "See a real portfolio",
     titleLine1: "Make a space",

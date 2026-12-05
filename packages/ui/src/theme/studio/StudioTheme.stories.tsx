@@ -32,7 +32,7 @@ function Example() {
 
 const meta = {
   component: Example,
-  title: "UI/Theme/Studio Theme",
+  title: "UI/Theme/Studio/Studio Theme",
 } satisfies Meta<typeof Example>;
 
 export default meta;

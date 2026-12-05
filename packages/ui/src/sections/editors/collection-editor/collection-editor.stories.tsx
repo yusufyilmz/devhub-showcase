@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Field } from "../../../forms";
+import { EditorField } from "../../../forms";
 
 const sampleItems = [
   { id: "intro", title: "Introduction" },
@@ -32,7 +32,7 @@ function Example({
         maxItems={maxItems}
         onChange={setItems}
         render={(item, change) => (
-          <Field
+          <EditorField
             label="Title"
             onChange={(title) => change({ ...item, title })}
             value={item.title}
@@ -49,7 +49,7 @@ const meta = {
   component: Example,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "Assistant/Editors/Collection Editor",
+  title: "UI/Sections/Editors/Collection Editor",
 } satisfies Meta<typeof Example>;
 
 export default meta;

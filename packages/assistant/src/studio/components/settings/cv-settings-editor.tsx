@@ -2,8 +2,8 @@
 
 import { type CvLayout, cvLayouts, type PortfolioProfile } from "@shared/config";
 import { Card } from "@shared/ui/cards";
+import { Checkbox } from "@shared/ui/checkbox";
 import { SelectField } from "@shared/ui/forms";
-import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 
 const defaults: NonNullable<PortfolioProfile["cvSettings"]> = {
@@ -75,9 +75,8 @@ export function CvSettingsEditor({
           <LibraryLabel
             className="editor-checkbox flex min-w-0 items-start gap-xs rounded-lg border border-border/60 p-sm text-sm [&_input]:mt-0.5 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-primary"
             key={key}
-            unstyled
           >
-            <LibraryInput
+            <Checkbox
               checked={
                 key === "showEmail"
                   ? settings[key] && profile.cvFields?.email !== false
@@ -85,9 +84,7 @@ export function CvSettingsEditor({
                     ? settings[key] && profile.cvFields?.phone !== false
                     : settings[key]
               }
-              onChange={(event) => update({ [key]: event.target.checked })}
-              type="checkbox"
-              unstyled
+              onCheckedChange={(checked) => update({ [key]: checked === true })}
             />{" "}
             {label}
           </LibraryLabel>

@@ -29,7 +29,9 @@
     "types:check": "pnpm typecheck"
   },
   "dependencies": {
+    "@shared/auth": "workspace:*",
     "@shared/config": "workspace:*",
+    "@shared/lib": "workspace:*",
     "@shared/utils": "workspace:*",
     "react": "catalog:",
     "zustand": "catalog:"

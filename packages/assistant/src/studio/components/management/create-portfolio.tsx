@@ -80,16 +80,12 @@ export function CreatePortfolio({
           disabled={busy}
         >
           <legend className="sr-only">New managed portfolio</legend>
-          <LibraryLabel
-            className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80"
-            unstyled
-          >
+          <LibraryLabel className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80">
             Import portfolio JSON
             <LibraryInput
               accept=".json,application/json"
               onChange={(event) => readImport(event.target.files?.[0])}
               type="file"
-              unstyled
             />
           </LibraryLabel>
           {imported && (
@@ -97,23 +93,16 @@ export function CreatePortfolio({
               Imported {imported.name}. Existing project images and links will be preserved.
             </p>
           )}
-          <LibraryLabel
-            className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80"
-            unstyled
-          >
+          <LibraryLabel className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80">
             Name
             <LibraryInput
               maxLength={200}
               onChange={(event) => setName(event.target.value)}
               required
-              unstyled
               value={name}
             />
           </LibraryLabel>
-          <LibraryLabel
-            className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80"
-            unstyled
-          >
+          <LibraryLabel className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80">
             Username
             <LibraryInput
               maxLength={50}
@@ -121,30 +110,21 @@ export function CreatePortfolio({
               onChange={(event) => setUsername(event.target.value.toLowerCase())}
               pattern="[a-z0-9]+(-[a-z0-9]+)*"
               required
-              unstyled
               value={username}
             />
           </LibraryLabel>
-          <LibraryLabel
-            className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80"
-            unstyled
-          >
+          <LibraryLabel className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80">
             Contact email
             <LibraryInput
               onChange={(event) => setEmail(event.target.value)}
               type="email"
-              unstyled
               value={email}
             />
           </LibraryLabel>
-          <LibraryLabel
-            className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80"
-            unstyled
-          >
+          <LibraryLabel className="editor-field flex min-w-0 flex-col gap-[9px] text-xs text-muted-foreground [&_small]:text-[10px] [&_small]:leading-normal [&_small]:opacity-80">
             Portfolio layout
             <LibraryNativeSelect
               onChange={(event) => setType(event.target.value as PortfolioType)}
-              unstyled
               value={type}
             >
               {portfolioTypes.map((item) => (

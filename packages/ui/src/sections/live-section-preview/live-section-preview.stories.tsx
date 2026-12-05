@@ -20,7 +20,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  title: "Assistant/Sections/Live Section Preview",
+  title: "UI/Sections/Live Section Preview",
 } satisfies Meta<typeof LiveSectionPreview>;
 
 export default meta;

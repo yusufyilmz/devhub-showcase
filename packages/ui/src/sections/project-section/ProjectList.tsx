@@ -2,7 +2,8 @@
 
 import type React from "react";
 
-import { ExternalLinkIcon, Typography } from "../../display";
+import { Typography } from "../../display";
+import { ExternalLinkIcon } from "../../icons";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../layout";
 import { projectListStyles } from "./styles";
 import type { ProjectListProps } from "./types";

@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../overlays/dropdown-menu/DropdownMenu";
+} from "../../components/dropdown-menu";
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -17,7 +17,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "../sidebar/Sidebar";
+} from "../../components/sidebar";
 import { navProjectsStyles } from "./styles";
 import type { NavProjectsOptions } from "./types";
 

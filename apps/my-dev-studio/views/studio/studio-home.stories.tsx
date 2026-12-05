@@ -5,7 +5,7 @@ import { StudioHome } from "./studio-home";
 const meta = {
   args: { builderEnabled: true, sites: [] },
   component: StudioHome,
-  title: "Studio/Home",
+  title: "Apps/My Dev Studio/Views/Studio/Studio Home",
 } satisfies Meta<typeof StudioHome>;
 
 export default meta;

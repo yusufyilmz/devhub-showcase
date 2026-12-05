@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import { Folder } from "lucide-react";
 
-import { SidebarProvider } from "../sidebar/Sidebar";
+import { SidebarProvider } from "../../components/sidebar";
 import { NavDocuments } from "./NavDocuments";
 import { NavMain } from "./NavMain";
 import { NavProjects } from "./NavProjects";

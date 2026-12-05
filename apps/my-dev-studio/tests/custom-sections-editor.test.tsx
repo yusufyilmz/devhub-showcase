@@ -20,7 +20,7 @@ import type {
   ProfileActionResult,
   ProfileSaveInput,
   SectionLibrary,
-} from "@shared/ui/providers";
+} from "@shared/runtime/studio";
 import {
   CustomPortfolioSection,
   CustomSectionsEditor,

@@ -313,12 +313,11 @@ function FitnessComposer({
 }) {
   const disabled = pending || busy;
   const picker = (
-    <Label unstyled>
+    <Label>
       <span className="sr-only">Assistant</span>
       <NativeSelect
         disabled={disabled}
         onChange={(event) => onMode(event.target.value as Mode)}
-        unstyled
         value={mode}
       >
         {modes.map(({ id, label }) => (
@@ -501,12 +500,11 @@ function PromptContext({
 }) {
   return (
     <>
-      <Label unstyled>
+      <Label>
         <span className="sr-only">Source plan</span>
         <NativeSelect
           disabled={disabled}
           onChange={(event) => onPlan(event.target.value)}
-          unstyled
           value={plan?.id ?? ""}
         >
           {plans.map((item) => (
@@ -517,14 +515,13 @@ function PromptContext({
         </NativeSelect>
       </Label>
       {needsTarget && targets.length > 0 && (
-        <Label unstyled>
+        <Label>
           <span className="sr-only">
             {mode === "NOTIFICATIONS" ? "Reminder task" : "Target task"}
           </span>
           <NativeSelect
             disabled={disabled}
             onChange={(event) => onTask(event.target.value)}
-            unstyled
             value={task?.id ?? ""}
           >
             {targets.map((item) => (

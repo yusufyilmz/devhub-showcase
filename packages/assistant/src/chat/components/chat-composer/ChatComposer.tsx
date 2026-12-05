@@ -58,7 +58,7 @@ export function ChatComposer({
           if (!busy && !disabled && value.trim()) onSubmit();
         }}
       >
-        <LibraryLabel className={chatComposerStyles.element2} htmlFor={id} unstyled>
+        <LibraryLabel className={chatComposerStyles.element2} htmlFor={id}>
           Your message
         </LibraryLabel>
         <Textarea

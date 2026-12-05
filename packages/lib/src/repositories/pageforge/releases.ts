@@ -97,22 +97,27 @@ export class PageForgeReleaseRepository {
     return assetsSchema.parse(data);
   }
 
-  async uploadAsset(siteId: string, label: string, encoded: string, requestId?: string) {
-    if (requestId) {
-      const { error } = await this.client.rpc("pageforge_allocate", {
-        input: { label, png: encoded, site: siteId },
-        operation: "image",
-        request_id: requestId,
-      });
-      if (error) throw new PageForgePersistenceError(error.code);
-      return;
-    }
-    const { error } = await this.client.rpc("pageforge_upload_asset", {
-      asset_label: label,
-      png_base64: encoded,
-      target_site: siteId,
-    });
+  /** Returns the new asset id when the database reports it. */
+  async uploadAsset(
+    siteId: string,
+    label: string,
+    encoded: string,
+    requestId?: string,
+  ): Promise<string | undefined> {
+    const { data, error } = requestId
+      ? await this.client.rpc("pageforge_allocate", {
+          input: { label, png: encoded, site: siteId },
+          operation: "image",
+          request_id: requestId,
+        })
+      : await this.client.rpc("pageforge_upload_asset", {
+          asset_label: label,
+          png_base64: encoded,
+          target_site: siteId,
+        });
     if (error) throw new PageForgePersistenceError(error.code);
+    const id = z.uuid().safeParse(data);
+    return id.success ? id.data.toLowerCase() : undefined;
   }
 
   async setAssetApproval(siteId: string, assetId: string, approved: boolean) {

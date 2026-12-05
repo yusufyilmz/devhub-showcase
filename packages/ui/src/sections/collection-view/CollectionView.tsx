@@ -21,8 +21,8 @@ import {
   collectionViewClassName,
   presenterInlineStyle1,
   presenterStyles,
-} from "../section-presentation/styles";
-import type { CollectionViewOptions, ItemContentOptions } from "../section-presentation/types";
+} from "../section-presentation-styles";
+import type { CollectionViewOptions, ItemContentOptions } from "../section-presentation-types";
 import { TestimonialCards } from "../testimonials-section/TestimonialCards";
 
 export function ItemContent({

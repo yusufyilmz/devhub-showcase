@@ -234,7 +234,7 @@ const meta = {
   component: SpacingContract,
   globals: { brand: "sand", mode: "light", spacing: "comfortable" },
   parameters: { pageCanvas: true },
-  title: "UI/Layout/Section/Spacing Contract",
+  title: "UI/Sections/Section/Spacing Contract",
 } satisfies Meta<typeof SpacingContract>;
 
 export default meta;

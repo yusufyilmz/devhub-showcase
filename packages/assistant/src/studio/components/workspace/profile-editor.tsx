@@ -44,13 +44,16 @@ import { urls } from "@shared/config/urls";
 import type { ProfileSnapshot } from "@shared/lib/profile";
 import { createEmptyProfile, editCvPath } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
+import {
+  type ProfileActionResult,
+  type ProfileSaveInput,
+  usePortfolioActions,
+} from "@shared/runtime/studio";
 import { type StoredUser, useUserConfigStore, useUserStorageSync } from "@shared/runtime/user";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import type { ProfileActionResult, ProfileSaveInput } from "@shared/ui/providers";
-import { usePortfolioActions } from "@shared/ui/providers";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { AgentCompanion } from "../../../chat/components/agent-companion/index";
@@ -816,9 +819,7 @@ function SharingSettings({
   return (
     <Card asChild layout="plain" surface="portfolio">
       <div className="editor-card mb-[18px] rounded-[14px] border border-border bg-card p-7 max-[767px]:p-[18px] studio-sharing my-6 flex flex-wrap items-center gap-4 [&_label]:flex [&_label]:items-center [&_label]:gap-2.5 [&_input]:w-auto [&_p]:w-full [&_p]:text-[13px] [&_p]:text-muted-foreground">
-        <LibraryLabel htmlFor="cv-username" unstyled>
-          Username
-        </LibraryLabel>
+        <LibraryLabel htmlFor="cv-username">Username</LibraryLabel>
         <Input
           disabled={busy}
           id="cv-username"

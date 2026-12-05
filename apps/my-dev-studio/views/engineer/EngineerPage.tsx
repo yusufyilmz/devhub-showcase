@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/config";
 import type { PageResources } from "@shared/lib/types";
-import { Footer } from "@shared/ui/footer";
+import { Footer, FooterPlatform } from "@shared/ui/footer";
 import { Header } from "@shared/ui/header";
 import { HeroSurface } from "@shared/ui/layout";
 import { ScrollButton } from "@shared/ui/scroll-button";
@@ -100,7 +100,10 @@ export function EngineerPage({
           {chat}
         </>
       )}
-      <Footer profile={profile} />
+      <Footer
+        platform={<FooterPlatform locale={profile.portfolioLanguage === "tr" ? "tr" : "en"} />}
+        profile={profile}
+      />
     </>
   );
 }

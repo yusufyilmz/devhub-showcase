@@ -205,6 +205,35 @@ export const homeTr: HomeMessages = {
     eyebrow: "BİR FİKİRDEN KENDİ WEB SİTENE",
     noCode: "Bir başlıkla başla",
     openStudio: "Stüdyonu aç",
+    orbit: {
+      label: "Web sitesi önizlemeleri",
+      pages: {
+        blog: {
+          detail: "Çalışmaların ardındaki fikirler.",
+          label: "Blog",
+          nav: "Yazılar · Arşiv",
+          title: "Stüdyodan notlar",
+        },
+        fitness: {
+          detail: "Haftalık aktivite",
+          label: "Fitness",
+          nav: "Bugün · Egzersizler",
+          title: "Antrenman günlüğü",
+        },
+        portfolio: {
+          detail: "Tasarım ve dijital projeler",
+          label: "Portfolyo",
+          nav: "Projeler · Hakkında",
+          title: "Seçili çalışmalar",
+        },
+        showroom: {
+          detail: "Seramik ve aydınlatma",
+          label: "Sergi",
+          nav: "Koleksiyon · Hakkında",
+          title: "Gündelik yaşam için objeler",
+        },
+      },
+    },
     privateUntilPublish: "Yayınlayana kadar özel",
     seePortfolio: "Gerçek bir portfolyo gör",
     titleLine1: "Kendine",

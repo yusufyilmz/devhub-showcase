@@ -17,7 +17,7 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Assistant/Sections/Home Page",
+  title: "Apps/My Dev Studio/Views/Home/Home Page",
 } satisfies Meta<typeof HomePage>;
 
 export default meta;

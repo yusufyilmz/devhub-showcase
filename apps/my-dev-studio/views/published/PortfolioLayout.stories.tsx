@@ -15,7 +15,7 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Assistant/Portfolio/Published Page/Portfolio Layout",
+  title: "Apps/My Dev Studio/Views/Published/Portfolio Layout",
 } satisfies Meta<typeof PortfolioLayout>;
 
 export default meta;

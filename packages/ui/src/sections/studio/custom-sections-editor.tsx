@@ -18,7 +18,8 @@ import {
 } from "@shared/config";
 
 import { Button } from "../../buttons";
-import { Field, Input, Label, SelectField } from "../../forms";
+import { Checkbox } from "../../components/checkbox";
+import { EditorField, Label, SelectField } from "../../forms";
 import { EditSection } from "../editors/editors";
 import { LiveSectionPreview } from "../live-section-preview/live-section-preview";
 import { SectionCatalog } from "../live-section-preview/section-catalog";
@@ -286,7 +287,7 @@ function SectionEditor({
   return (
     <fieldset className={customSectionsEditorStyles.element2}>
       <legend>{section.title || "New section"}</legend>
-      <Field
+      <EditorField
         label="Section name"
         onChange={(title) => onChange({ ...section, title })}
         required
@@ -313,12 +314,10 @@ function SectionEditor({
           </option>
         ))}
       </SelectField>
-      <Label unstyled>
-        <Input
+      <Label>
+        <Checkbox
           checked={section.visible}
-          onChange={(event) => onChange({ ...section, visible: event.target.checked })}
-          type="checkbox"
-          unstyled
+          onCheckedChange={(checked) => onChange({ ...section, visible: checked === true })}
         />{" "}
         Show custom section
       </Label>

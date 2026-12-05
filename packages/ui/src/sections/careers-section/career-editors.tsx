@@ -1,8 +1,8 @@
 "use client";
 
-import { Field, LinesField, SelectField } from "../../forms";
-import { Input as LibraryInput } from "../../forms/input";
-import { Label as LibraryLabel } from "../../forms/label";
+import { Checkbox } from "../../components/checkbox";
+import { Label as LibraryLabel } from "../../components/label";
+import { EditorField, LinesField, SelectField } from "../../forms";
 import { CollectionEditor } from "../editors/collection-editor";
 import { educationPlaceholders } from "./education-placeholders";
 import { careerEditorsStyles } from "./styles";
@@ -41,29 +41,29 @@ export function ExperienceEditor({ profile, onChange }: Props) {
       }
       render={(item, change) => (
         <>
-          <Field
+          <EditorField
             label="Company"
             onChange={(company) => change({ ...item, company })}
             value={item.company}
           />
-          <Field
+          <EditorField
             label="Company URL"
             onChange={(companyUrl) => change({ ...item, companyUrl })}
             type="url"
             value={item.companyUrl}
           />
-          <Field
+          <EditorField
             label="Role"
             onChange={(position) => change({ ...item, position })}
             value={item.position}
           />
-          <Field
+          <EditorField
             label="Start date"
             onChange={(start) => change({ ...item, start })}
             type="date"
             value={item.start}
           />
-          <Field
+          <EditorField
             hint="Leave blank for your current role."
             label="End date"
             onChange={(end) => change({ ...item, end: end || null })}
@@ -102,12 +102,12 @@ export function ProjectsEditor({ profile, onChange }: Props) {
       onChange={(projects) => onChange({ ...profile, projects })}
       render={(item, change) => (
         <>
-          <Field
+          <EditorField
             label="Project name"
             onChange={(name) => change({ ...item, name })}
             value={item.name}
           />
-          <Field
+          <EditorField
             label="Company or client"
             onChange={(company) => change({ ...item, company })}
             value={item.company}
@@ -124,26 +124,26 @@ export function ProjectsEditor({ profile, onChange }: Props) {
               </option>
             ))}
           </SelectField>
-          <Field
+          <EditorField
             label="Live URL"
             onChange={(url) => change({ ...item, url: url || null })}
             type="url"
             value={item.url ?? ""}
           />
-          <Field
+          <EditorField
             hint="Optional public image URL for the Designer layout. Use an image you have permission to share."
             label="Project cover image URL"
             onChange={(coverImage) => change({ ...item, coverImage: coverImage || null })}
             type="url"
             value={item.coverImage ?? ""}
           />
-          <Field
+          <EditorField
             label="Source code URL"
             onChange={(sourceUrl) => change({ ...item, sourceUrl: sourceUrl || null })}
             type="url"
             value={item.sourceUrl ?? ""}
           />
-          <Field
+          <EditorField
             label="Description"
             multiline
             onChange={(description) => change({ ...item, description })}
@@ -154,12 +154,10 @@ export function ProjectsEditor({ profile, onChange }: Props) {
             onChange={(skills) => change({ ...item, skills })}
             value={item.skills}
           />
-          <LibraryLabel className={careerEditorsStyles.element1} unstyled>
-            <LibraryInput
+          <LibraryLabel className={careerEditorsStyles.element1}>
+            <Checkbox
               checked={item.public}
-              onChange={(event) => change({ ...item, public: event.target.checked })}
-              type="checkbox"
-              unstyled
+              onCheckedChange={(checked) => change({ ...item, public: checked === true })}
             />
             Show in the public projects section
           </LibraryLabel>
@@ -188,38 +186,38 @@ export function EducationEditor({ profile, onChange }: Props) {
       onChange={(education) => onChange({ ...profile, education })}
       render={(item, change) => (
         <>
-          <Field
+          <EditorField
             label="Institution"
             onChange={(institution) => change({ ...item, institution })}
             placeholder={educationPlaceholders.institution}
             value={item.institution}
           />
-          <Field
+          <EditorField
             label="Institution URL"
             onChange={(url) => change({ ...item, url })}
             placeholder={educationPlaceholders.url}
             type="url"
             value={item.url === "https://" ? "" : item.url}
           />
-          <Field
+          <EditorField
             label="Degree"
             onChange={(degree) => change({ ...item, degree })}
             placeholder={educationPlaceholders.degree}
             value={item.degree}
           />
-          <Field
+          <EditorField
             label="Field of study"
             onChange={(field) => change({ ...item, field })}
             placeholder={educationPlaceholders.field}
             value={item.field}
           />
-          <Field
+          <EditorField
             label="Start date"
             onChange={(start) => change({ ...item, start })}
             type="date"
             value={item.start}
           />
-          <Field
+          <EditorField
             label="End date"
             onChange={(end) => change({ ...item, end })}
             type="date"
@@ -240,12 +238,12 @@ export function LanguagesEditor({ profile, onChange }: Props) {
       onChange={(languages) => onChange({ ...profile, languages })}
       render={(item, change) => (
         <>
-          <Field
+          <EditorField
             label="Language"
             onChange={(language) => change({ ...item, language })}
             value={item.language}
           />
-          <Field
+          <EditorField
             label="Proficiency"
             onChange={(proficiency) => change({ ...item, proficiency })}
             value={item.proficiency}

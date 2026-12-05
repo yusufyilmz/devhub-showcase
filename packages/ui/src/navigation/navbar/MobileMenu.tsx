@@ -4,7 +4,6 @@ import { getPortfolioCopy } from "@shared/config";
 
 import { IconButton } from "../../buttons/icon-button/IconButton";
 import { StudioButton } from "../../buttons/studio-button";
-import { MenuIcon } from "../../display/icons/Icons";
 import {
   Sheet,
   SheetClose,
@@ -12,7 +11,8 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "../../overlays/sheet";
+} from "../../components/sheet";
+import { MenuIcon } from "../../icons/Icons";
 import { MenuItems } from "./MenuItems";
 import type { MobileMenuOptions } from "./types";
 

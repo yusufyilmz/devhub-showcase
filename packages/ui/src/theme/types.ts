@@ -21,6 +21,11 @@ export const BRANDS = [
   "violet",
   "magenta",
   "pink",
+  "burgundy",
+  "graphite",
+  "copper",
+  "aurora",
+  "studio",
 ] as const;
 export type Brand = (typeof BRANDS)[number];
 

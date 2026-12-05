@@ -1,4 +1,5 @@
 import "./background.css";
+import "./image-backgrounds.css";
 
 import { cn } from "cn";
 
@@ -8,6 +9,7 @@ import type { BackgroundProps } from "./types";
 export function Background({
   className,
   effect,
+  image,
   variant,
   pattern,
   gradient,
@@ -25,7 +27,6 @@ export function Background({
         backgroundVariants({
           animation,
           blur,
-          className,
           gradient,
           overlay,
           pattern,
@@ -33,8 +34,10 @@ export function Background({
           shadow,
           variant,
         }),
+        className,
       )}
       data-effect={effect}
+      data-image={image}
       data-slot="background"
       {...props}
     >

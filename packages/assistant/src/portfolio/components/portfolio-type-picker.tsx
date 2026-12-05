@@ -3,11 +3,14 @@
 import { cn } from "cn";
 
 import { portfolioTypes } from "@shared/config";
-import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { RadioGroup, RadioGroupItem } from "@shared/ui/radio-group";
 
 import { portfolioTypePickerStyles } from "./styles";
 import type { PortfolioTypePickerOptions } from "./types";
+
+const isPortfolioType = (id: string): id is PortfolioTypePickerOptions["value"] =>
+  portfolioTypes.some((type) => type.id === id);
 
 export function PortfolioTypePicker({
   value,
@@ -20,22 +23,19 @@ export function PortfolioTypePicker({
     <fieldset className={cn(portfolioTypePickerStyles.element1, className)}>
       <legend>{legend}</legend>
       <p>{description}</p>
-      <div className={portfolioTypePickerStyles.element2}>
+      <RadioGroup
+        className={portfolioTypePickerStyles.element2}
+        name="portfolio-type"
+        onValueChange={(id) => isPortfolioType(id) && onChange(id)}
+        value={value}
+      >
         {portfolioTypes.map((type) => (
           <LibraryLabel
             className={portfolioTypePickerStyles.element3}
             data-selected={value === type.id}
             key={type.id}
-            unstyled
           >
-            <LibraryInput
-              checked={value === type.id}
-              name="portfolio-type"
-              onChange={() => onChange(type.id)}
-              type="radio"
-              unstyled
-              value={type.id}
-            />
+            <RadioGroupItem value={type.id} />
             <span
               aria-hidden="true"
               className={portfolioTypePickerStyles.element4}
@@ -54,7 +54,7 @@ export function PortfolioTypePicker({
             <small>{type.audience}</small>
           </LibraryLabel>
         ))}
-      </div>
+      </RadioGroup>
     </fieldset>
   );
 }

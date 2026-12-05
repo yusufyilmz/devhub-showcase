@@ -1,7 +1,7 @@
 "use client";
 import { type ContactField, contactFields, type PortfolioProfile } from "@shared/config";
+import { Checkbox } from "@shared/ui/checkbox";
 import { SelectField } from "@shared/ui/forms";
-import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 
 import { fieldVisibilityStyles } from "./styles";
@@ -83,12 +83,10 @@ export function FieldVisibilityEditor({
             {surface === "website" ? "Website contact details" : "CV contact details"}
           </legend>
           {contactFields.map((key) => (
-            <Label className={fieldVisibilityStyles.checkbox} key={key} unstyled>
-              <Input
+            <Label className={fieldVisibilityStyles.checkbox} key={key}>
+              <Checkbox
                 checked={visible(profile, surface, key)}
-                onChange={(event) => update(surface, key, event.target.checked)}
-                type="checkbox"
-                unstyled
+                onCheckedChange={(checked) => update(surface, key, checked === true)}
               />
               Include {key} on {surface}
             </Label>

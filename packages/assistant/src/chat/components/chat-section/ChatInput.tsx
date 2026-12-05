@@ -56,7 +56,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         onKeyUp={handleKeyUp}
         placeholder={chatSectionInput.placeholders[chatFinished ? "end" : type]}
         type="text"
-        unstyled
         value={input}
       />
       <IconButton

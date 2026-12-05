@@ -364,21 +364,14 @@
   border-radius: calc(var(--radius) - 2px);
 }
 
-/* V12 hero backdrop. Colors derive from the active theme; motion stops for reduced motion. */
-/* The landing hero becomes one column; the orbit sits behind the copy on the right. */
+/* The concentric rings scale together. The outer ring carries the preview controls. */
 .home-hero.home-hero-backdrop {
   grid-template-columns: minmax(0, 1fr);
 }
-.home-hero-backdrop .home-hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 860px;
-}
-.home-hero-orbit {
-  position: absolute;
-  inset: 0 -4% 0 auto;
-  width: min(56%, 640px);
-  pointer-events: none;
+@container (min-width: 67rem) {
+  .home-hero.home-hero-backdrop {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  }
 }
 .home-hero-orbit-light {
   position: absolute;
@@ -393,79 +386,33 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 420px;
-  height: 420px;
-  margin: -210px 0 0 -210px;
+  width: 82.35%;
+  aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
   border-radius: 50%;
   box-shadow:
     0 0 70px color-mix(in srgb, var(--primary) 8%, transparent),
     inset 0 0 50px color-mix(in srgb, var(--primary) 5%, transparent);
-  transform: rotate(-25deg);
+  translate: -50% -50%;
   animation: home-orbit-spin 38s linear infinite;
 }
-.home-orbit::after {
-  position: absolute;
-  top: 11%;
-  left: 17%;
-  width: 9px;
-  height: 9px;
-  content: "";
-  background: color-mix(in srgb, var(--primary) 55%, var(--background));
-  border-radius: 50%;
-  box-shadow: 0 0 18px var(--primary);
-}
 .home-orbit-b {
-  width: 330px;
-  height: 330px;
-  margin: -165px 0 0 -165px;
+  width: 64.7%;
   border-color: color-mix(in srgb, var(--primary) 28%, transparent);
-  transform: rotate(46deg);
   animation: home-orbit-spin 50s linear infinite reverse;
 }
 .home-orbit-c {
-  width: 510px;
-  height: 510px;
-  margin: -255px 0 0 -255px;
+  width: 100%;
   border-color: color-mix(in srgb, var(--primary) 13%, transparent);
-  transform: rotate(115deg);
+  transform: rotate(45deg);
   animation-duration: 65s;
 }
-.home-orbit-mark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  font-size: 88px;
-  font-weight: 800;
-  line-height: 1;
-  color: color-mix(in srgb, var(--foreground) 82%, var(--primary));
-  letter-spacing: -0.13em;
-  text-shadow: 0 0 55px color-mix(in srgb, var(--primary) 30%, transparent);
-  opacity: 0.82;
-  transform: translate(-50%, -50%);
-}
-.home-orbit-mark span {
-  position: absolute;
-  top: 0;
-  right: -20px;
-  font-size: 29px;
-  color: var(--primary);
+.home-orbit-controls:is(:hover, :focus-within) .home-orbit-c {
+  animation-play-state: paused;
 }
 @keyframes home-orbit-spin {
   to {
     rotate: 360deg;
-  }
-}
-@media (max-width: 760px) {
-  .home-hero-orbit {
-    inset: 10% -45% auto auto;
-    width: 340px;
-    height: 340px;
-    opacity: 0.4;
-  }
-  .home-orbit-mark,
-  .home-hero-orbit-light {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -536,7 +483,14 @@
   overflow: auto;
 }
 .home-site-large {
+  width: 100%;
   min-height: 420px;
+}
+/* The portfolio mock sits flush with the stage: no top, left or right frame border. */
+.home-site-large[data-site="portfolio"] {
+  border-top-width: 0;
+  border-right-width: 0;
+  border-left-width: 0;
 }
 .home-site-large .home-site-page {
   font-size: 12px;

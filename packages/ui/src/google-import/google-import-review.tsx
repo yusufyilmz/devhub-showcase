@@ -2,9 +2,9 @@
 import { applyGoogleProfile, type GoogleImportField } from "@shared/lib/profiles";
 
 import { Button } from "../buttons";
-import { Field } from "../forms";
-import { Input as LibraryInput } from "../forms/input/Input";
-import { Label as LibraryLabel } from "../forms/label/Label";
+import { Checkbox } from "../components/checkbox";
+import { Label as LibraryLabel } from "../components/label";
+import { EditorField } from "../forms";
 import { googleImportReviewStyles } from "./styles";
 import type { GoogleImportReviewOptions } from "./types";
 
@@ -62,23 +62,21 @@ export function GoogleImportReview({
       )}
       {review.suggestions.map((suggestion, index) => (
         <div key={suggestion.field}>
-          <LibraryLabel unstyled>
-            <LibraryInput
+          <LibraryLabel>
+            <Checkbox
               checked={selected.includes(suggestion.field)}
-              onChange={(event) =>
+              onCheckedChange={(checked) =>
                 onSelect(
-                  event.target.checked
+                  checked === true
                     ? [...selected, suggestion.field]
                     : selected.filter((field) => field !== suggestion.field),
                 )
               }
-              type="checkbox"
-              unstyled
             />{" "}
             Replace {labels[suggestion.field]}
           </LibraryLabel>
           <p>Current: {profile[suggestion.field] || "Not set"}</p>
-          <Field
+          <EditorField
             label={`Google ${labels[suggestion.field]}`}
             onChange={(value) =>
               onChange({

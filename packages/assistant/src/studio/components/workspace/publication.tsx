@@ -2,7 +2,7 @@
 import { useCallback, useMemo } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
-import { usePortfolioActions } from "@shared/ui/providers";
+import { usePortfolioActions } from "@shared/runtime/studio";
 
 import { PublicationControls } from "../../../portfolio/components/index";
 import type { PublicationScheduleRecord } from "../../../portfolio/components/publication/types";

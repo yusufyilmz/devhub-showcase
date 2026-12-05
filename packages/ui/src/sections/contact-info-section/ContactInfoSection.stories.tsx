@@ -15,7 +15,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "Assistant/Sections/Contact Info Section",
+  title: "UI/Sections/Contact Info Section",
 } satisfies Meta<typeof ContactInfoSection>;
 export default meta;
 type Story = StoryObj<typeof meta>;

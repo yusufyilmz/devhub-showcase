@@ -3,7 +3,7 @@ import type * as React from "react";
 import type { Icon } from "@tabler/icons-react";
 import type { LucideIcon } from "lucide-react";
 
-import type { SidebarGroup } from "../sidebar/Sidebar";
+import type { SidebarGroup } from "../../components/sidebar";
 
 export type NavMainOptions = {
   items: {

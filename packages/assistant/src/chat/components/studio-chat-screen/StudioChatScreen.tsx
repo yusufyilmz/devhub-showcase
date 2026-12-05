@@ -4,6 +4,7 @@ import "../studio-chat.css";
 
 import { useEffect, useRef } from "react";
 
+import { cn } from "cn";
 import { ArrowUpRight, Menu, Plus, Sparkles } from "lucide-react";
 
 import { Button } from "@shared/ui/button";
@@ -164,7 +165,7 @@ export function StudioChatScreen({
               <p>{copy.description}</p>
             </div>
           )}
-          <div className={studioChatScreenStyles.element18}>
+          <div className={cn(studioChatScreenStyles.element18, "[box-shadow:var(--shadow-none)]")}>
             {error && (
               <p className={studioChatScreenStyles.element19} role="alert">
                 {error}

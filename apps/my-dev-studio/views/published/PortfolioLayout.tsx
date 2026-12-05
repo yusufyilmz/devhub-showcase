@@ -11,7 +11,7 @@ import {
   selectPortfolioContent,
 } from "@shared/config";
 import { Card } from "@shared/ui/cards";
-import { Footer } from "@shared/ui/footer";
+import { Footer, FooterPlatform } from "@shared/ui/footer";
 import { Header, SkipLink } from "@shared/ui/header";
 import { HeroSurface } from "@shared/ui/layout";
 import { StudioButton } from "@shared/ui/studio-button";
@@ -136,7 +136,11 @@ export function PortfolioLayout({
           </section>
         </div>
       </main>
-      <Footer brand={<span>{profile.name}</span>} credit={<a href="/">{text.madeWith} ↗</a>} />
+      <Footer
+        brand={<span>{profile.name}</span>}
+        credit={<a href="/">{text.madeWith} ↗</a>}
+        platform={<FooterPlatform locale={profile.portfolioLanguage === "tr" ? "tr" : "en"} />}
+      />
     </div>
   );
 }

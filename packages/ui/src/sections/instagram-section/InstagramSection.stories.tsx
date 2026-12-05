@@ -15,7 +15,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "Assistant/Sections/Instagram Section",
+  title: "UI/Sections/Instagram Section",
 } satisfies Meta<typeof InstagramSection>;
 export default meta;
 type Story = StoryObj<typeof meta>;

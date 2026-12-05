@@ -16,4 +16,6 @@ export type FooterOptions = {
   groups?: readonly FooterLinkGroup[];
   credit?: ReactNode;
   navigationLabel?: string;
+  /** Right-hand MyDevStudio block, shown on user pages next to the page owner's brand. */
+  platform?: ReactNode;
 };

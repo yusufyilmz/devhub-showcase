@@ -123,7 +123,7 @@ export function NotificationNow({
         This notification appears on this device now. Keep the message suitable for your lock
         screen.
       </p>
-      <Label unstyled>
+      <Label>
         Notification message
         <Input
           disabled={sending}
@@ -132,7 +132,6 @@ export function NotificationNow({
             setMessage(event.target.value);
             setStatus("");
           }}
-          unstyled
           value={message}
         />
       </Label>

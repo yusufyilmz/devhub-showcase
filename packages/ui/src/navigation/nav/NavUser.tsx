@@ -4,7 +4,7 @@ import { BadgeCheck, Bell, ChevronsUpDown, CreditCard, LogOut, Sparkles } from "
 
 import { getNameInitials } from "@shared/config";
 
-import { Avatar, AvatarFallback, AvatarImage } from "../../display/avatar/Avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "../../components/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +13,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../overlays/dropdown-menu/DropdownMenu";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "../sidebar/Sidebar";
+} from "../../components/dropdown-menu";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "../../components/sidebar";
 import { navUserStyles } from "./styles";
 import type { NavUserOptions } from "./types";
 

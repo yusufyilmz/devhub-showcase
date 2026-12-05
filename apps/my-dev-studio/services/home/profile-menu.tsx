@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
 import { useMessages } from "@shared/i18n/react";
-import { cvPath } from "@shared/lib/profiles";
+import { cvPath, isPlaceholderUsername } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
 import { useStudioRequest } from "@shared/runtime/studio";
 import { useUserConfigStore } from "@shared/runtime/user";
@@ -69,7 +69,7 @@ export function ProfileMenu({
   const portfolio: ProfileMenuGroup = {
     id: "portfolio",
     items: [
-      ...(username
+      ...(username && !isPlaceholderUsername(username)
         ? [{ href: cvPath(username), icon: FoldersIcon, label: labels.myPortfolio }]
         : []),
       { href: studioHref, icon: EditIcon, label: labels.editProfile },
@@ -113,7 +113,7 @@ export function ProfileMenu({
         },
         pendingLabel: labels.signingOut,
       }}
-      subtitle={username ? `@${username}` : undefined}
+      subtitle={username && !isPlaceholderUsername(username) ? `@${username}` : undefined}
       title={labels.profile}
     />
   );

@@ -4,9 +4,9 @@ import { useState } from "react";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
+import { Input as LibraryInput } from "../../components/input";
+import { Label as LibraryLabel } from "../../components/label";
 import { LinesField } from "../../forms";
-import { Input as LibraryInput } from "../../forms/input";
-import { Label as LibraryLabel } from "../../forms/label";
 import { skillsEditorStyles } from "./styles";
 import type { SkillGroupOptions, SkillsEditorOptions } from "./types";
 
@@ -16,7 +16,7 @@ function SkillGroup({ name, skills, rename, change, remove }: SkillGroupOptions)
     <Card asChild layout="plain" surface="portfolio">
       <article className={skillsEditorStyles.element1}>
         <div className={skillsEditorStyles.element2}>
-          <LibraryLabel className={skillsEditorStyles.element3} unstyled>
+          <LibraryLabel className={skillsEditorStyles.element3}>
             Group name
             <LibraryInput
               onBlur={() => {
@@ -24,7 +24,6 @@ function SkillGroup({ name, skills, rename, change, remove }: SkillGroupOptions)
                 setLabel(name);
               }}
               onChange={(event) => setLabel(event.target.value)}
-              unstyled
               value={label}
             />
           </LibraryLabel>

@@ -7,7 +7,12 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "../../buttons/button";
 import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
-import { Carousel, type CarouselApi, CarouselContent, CarouselItem } from "../../display/carousel";
+import {
+  Carousel,
+  type CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "../../components/carousel";
 import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
 import { type SiteCard, type SiteKind, SitePreview } from "./site-preview";
 
