@@ -28,12 +28,19 @@ const headingCode =
 
 function renderSectionHeading(heading: typeof instance, title: string) {
   const level = heading.getEnum("level", { "1": 1, "2": 2, "3": 3 }) ?? 2;
+  const variant =
+    heading.getEnum("variant", {
+      display: "display",
+      "display-lg": "display-lg",
+      "display-sm": "display-sm",
+      standard: "standard",
+    }) ?? "standard";
   const eyebrow = heading.getBoolean("Show eyebrow") ? heading.getString("eyebrow") : undefined;
   const description = heading.getBoolean("Show description")
     ? heading.getString("description")
     : undefined;
   const id = `section-heading-${heading.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-  return figma.code`<SectionHeading${renderProp("id", id)}${renderProp("level", level)}${renderProp("title", title)}${renderProp("eyebrow", eyebrow)}${renderProp("description", description)} />`;
+  return figma.code`<SectionHeading${renderProp("id", id)}${renderProp("level", level)}${renderProp("variant", variant)}${renderProp("title", title)}${renderProp("eyebrow", eyebrow)}${renderProp("description", description)} />`;
 }
 
 const example = content?.type === "INSTANCE" ? content.findText("Example children") : undefined;

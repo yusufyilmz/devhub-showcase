@@ -182,3 +182,24 @@ Create a premium, distinctive page with linked components, purposeful depth, rea
 Finish one 1440 specimen before expanding variants. Capture screenshots and the Figma node link,
 label original and proposal clearly, and mark the page ready for GPT review. Do not edit GPT review frames.
 ```
+
+## Sonnet log (2026-12-05)
+
+Rules from the user: pages and templates only; use linked instances; do not edit, detach or rename section masters; preserve implemented header, footer and Studio Chat. **React parity and final Code Connect verification: PENDING.**
+
+Ownership to avoid collisions: Sonnet creates frames only on Figma page `pages` (`103:314`) named `V12 / <P#> / <screen-id> / …`. Library components and `Sections` masters are read-only for this program.
+
+### Plan 0 findings (partial)
+
+- Mockup used: `~/Downloads/MyDevStudio-Mockups-V12.html` (identical to the `V12 2` copy).
+- Whole-section masters available: Services `262:6256`, FAQ `421:4919`, Pricing `421:5000`, Gallery Grid `421:5031`.
+- No Figma header master. Page `header and footer` holds footer code layers with no current preview.
+- Services master shows two items only.
+
+### home — in progress (not ready for review)
+
+- Frames: 1440 `422:4815`, 375 `422:5151`. Baseline: live `https://mydevstudio.vercel.app/` (light).
+- Instances: CTABlock, SectionHeading, Project card `318:8692`, Card, FAQ master.
+- Labelled slots, not redrawn: HomeHeader, assistant composer, theme lab and section library, HomeFooter, Studio Chat.
+- Change from live: FAQ is a split section with 3 questions instead of one long column. Live has 14; where the rest go is undecided.
+- Open: hero has no product visual and is weaker than live; library artwork stands in for site previews; services-item and FAQ copy shortened; 768, Dark, Copper, Turkish (`home-tr`) not done.

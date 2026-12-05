@@ -33,6 +33,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 
 | Feature | Scope/status | Manual steps |
 | --- | --- | --- |
+| Design system typography and Figma reconciliation | Local code and native Figma evidence; runtime browser checks blocked | [Open guide](design-system-consistency.md) |
 | LinkedIn job-alert imports | Local follow-up; live email relay verification pending | [Open guide](linkedin-job-alerts.md) |
 | Profile menu | Signed-in workspace navigation and menu appearance | [Open guide](profile-menu.md) |
 | Shared environment validation | Centralized app and package configuration | [Open guide](shared-environment.md) |

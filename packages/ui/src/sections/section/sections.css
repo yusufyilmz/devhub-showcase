@@ -48,7 +48,7 @@
 .section-item-period {
   font-size: 0.85rem;
 }
-.library-section h3 {
+.library-section h3:not([data-heading-variant]) {
   margin-bottom: 0.75rem;
   font-size: calc(1.1875rem * var(--text-scale, 1));
 }

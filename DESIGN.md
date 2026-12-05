@@ -332,7 +332,11 @@ Component type is Inter, loaded as `--font-heading`, `--font-body`, `--font-labe
 | `{typography.eyebrow}` | 11px | 500 | 1.6 | 0.15em | Section labels, uppercase |
 | `{typography.code}` | 14px | 400 | 1.5 | 0 | Inline code on `{colors.muted}` surface |
 
-The type scale is multiplied by `--text-scale` (default 1): 12, 14, 16, 18, 20, 24, and 30px. Published hero titles are the exception. They use `clamp(52px, 7vw, 96px)`, weight 650, and tracking `-0.07em`.
+The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 19, 20, 24, and 30px. Section body copy uses `text-body` (`--text-body`, 15px); item titles use `text-item` (`--text-item`, 19px). Both follow the existing Small/Base/Large scale.
+
+`SectionHeading` separates semantic `level` (1/2/3) from visual `variant`. The default `standard` uses `text-section`, capped at 42px (`clamp(27px, 3vw, 42px)`). Approved editorial display headings are opt-in: `display-sm` caps at 52px, `display` at 60px, and `display-lg` at 64px. These viewport clamps do not multiply by the body text scale. Preserve intermediate approved Figma display sizes as art direction; they are not standard section headings or a claim that every composition ships in React. Published hero titles retain their own `clamp(52px, 7vw, 96px)`, weight 650, and tracking `-0.07em`.
+
+The shared Figma masters are [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332) and [StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103). StudioButton labels use Geist with linked `Code/Button/Medium` or `Code/Button/SemiBold` styles and `font/sans` + `text/sm` bindings. Portfolio display font overrides remain separate.
 
 ## Spacing
 
@@ -350,6 +354,8 @@ Comfortable is the default. The appearance controls offer Compact, Comfortable, 
 | `{spacing.3xl}` | 48px    | 64px        | 72px     |
 
 Saved Relaxed, Cozy, Wide, and Extra preferences resolve to Spacious.
+
+Fixed 40px spacing uses Tailwind's existing ten-unit step (`spacing/10` in Figma, `--spacing-10 = 10 × --spacing` in code). It remains 40px across density modes. Use `spacing/xl` for density-aware 24/32/40px spacing; do not bind a fixed Comfortable 40px padding to its 32px default. Invariant pill rounding uses the existing `--radius-full: 9999px`, mapped to `radius/full` in every Figma radius mode.
 
 Published sections use a wider rhythm: 40px page padding, 82px section padding, and a 64px gap between the sticky heading column and the content. The content column starts at 1200px max width. The nav is 78px tall inside a 1280px bar.
 
