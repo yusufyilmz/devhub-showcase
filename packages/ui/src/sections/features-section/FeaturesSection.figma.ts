@@ -1,0 +1,74 @@
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=435-8347
+// source=packages/ui/src/sections/features-section/FeaturesSection.tsx
+// component=FeaturesSection
+
+import figma from "figma";
+
+const instance = figma.selectedInstance;
+
+// Example data comes from the matching repository section fixture.
+const fixture = {
+  items: [
+    {
+      body: "Narrow the archive by topic, year, and organization.",
+      id: "features-1",
+      imageUrl: "/examples/atlas-interface.svg",
+      title: "Filter reports",
+      url: "",
+    },
+    {
+      body: "Group related reports into reading lists.",
+      id: "features-2",
+      title: "Save collections",
+      url: "",
+    },
+    {
+      body: "Send collaborators a link that keeps your filters.",
+      id: "features-3",
+      title: "Share a view",
+      url: "",
+    },
+  ],
+  options: {
+    columns: 3,
+    description: "Three ways to find and share research.",
+    layout: "features-bento",
+  },
+  renderer: "cards",
+  sectionType: "features",
+  title: "What Atlas can do",
+  visible: true,
+};
+
+const items = [
+  {
+    ...fixture.items[0],
+    body: instance.getString("Item 1 body"),
+    title: instance.getString("Item 1 title"),
+  },
+  {
+    ...fixture.items[1],
+    body: instance.getString("Item 2 body"),
+    title: instance.getString("Item 2 title"),
+  },
+  {
+    ...fixture.items[2],
+    body: instance.getString("Item 3 body"),
+    title: instance.getString("Item 3 title"),
+  },
+];
+
+const section = {
+  ...fixture,
+  id: `custom-features-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+  items,
+  options: { ...fixture.options, description: instance.getString("Section description") },
+  title: instance.getString("Section title"),
+};
+
+export default {
+  example: figma.code`<FeaturesSection section={${JSON.stringify(section, null, 2)}} />`,
+  id: "mydevstudio-features-section",
+  imports: ['import { FeaturesSection } from "@shared/ui/sections";'],
+  metadata: { nestable: true },
+};

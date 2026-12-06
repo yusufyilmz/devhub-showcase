@@ -9,6 +9,7 @@ import type { HomeFooterOptions } from "./types";
 
 export function HomeFooter({ action, createHref, locale = "en" }: HomeFooterOptions) {
   const { homeFooter } = getMessages(locale).home;
+  const legal = getMessages(locale).legal;
   const home = locale === "tr" ? "/tr" : "/";
   return (
     <Footer
@@ -45,6 +46,8 @@ export function HomeFooter({ action, createHref, locale = "en" }: HomeFooterOpti
         {
           links: [
             { href: `${home}#questions`, label: homeFooter.commonQuestions },
+            { href: "/auth/privacy", label: legal.privacy.title },
+            { href: "/auth/terms", label: legal.terms.title },
             {
               external: true,
               href: "https://github.com/yusufyilmz/devhub-showcase",

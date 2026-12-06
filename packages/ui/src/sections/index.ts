@@ -1,3 +1,4 @@
+export { SortableList } from "../editors/sortable-list";
 export { AboutHeroSection, AboutHeroSectionEditor } from "./about-hero-section";
 export { AboutMeSection } from "./about-me-section";
 export {
@@ -44,7 +45,6 @@ export {
 export { CustomSection, CustomSectionEditor } from "./custom-section";
 export { CVSection } from "./cv-section";
 export { DashboardSection, DashboardSectionEditor } from "./dashboard-section";
-export { SortableList } from "./editors/sortable-list";
 export { EducationsSection } from "./education-section";
 export { EducationItem } from "./education-section/EducationItem";
 export { ExperienceSection } from "./experience-section";

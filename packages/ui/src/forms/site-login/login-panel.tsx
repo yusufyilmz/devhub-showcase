@@ -9,9 +9,9 @@ import { cn } from "cn";
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 
 import { Button as LibraryButton } from "../../buttons/button/Button";
-import { Alert, AlertDescription } from "../../components/alert";
-import { Input as LibraryInput } from "../../components/input";
-import { Label as LibraryLabel } from "../../components/label";
+import { Alert, AlertDescription } from "../../core/alert";
+import { Input as LibraryInput } from "../../core/input";
+import { Label as LibraryLabel } from "../../core/label";
 
 function LoginVisualPreview() {
   return (
@@ -88,6 +88,7 @@ export function LoginPanel({
   brandActions,
   localTestLogin = false,
   animateVisual = false,
+  notice,
 }: {
   initialError?: string;
   googleAction?: string | ((formData: FormData) => Promise<void>);
@@ -104,6 +105,7 @@ export function LoginPanel({
   brandActions?: ReactNode;
   localTestLogin?: boolean;
   animateVisual?: boolean;
+  notice?: ReactNode;
 }) {
   const [submitError, showError] = useState<string>();
   const error = submitError ?? initialError;
@@ -237,6 +239,7 @@ export function LoginPanel({
           </p>
         </div>
       )}
+      {notice}
       <a
         className="w-fit rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         href={backHref}

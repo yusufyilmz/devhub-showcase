@@ -1,6 +1,6 @@
-import { Badge } from "../../components/badge";
-import { ItemContent } from "../collection-view/CollectionView";
-import { ItemMedia } from "../item-media/ItemMedia";
+import { Badge } from "../../core/badge";
+import { ItemContent } from "../../display/collection-view/ItemContent";
+import { ItemMedia } from "../../display/media/ItemMedia";
 import type { PostOptions } from "./types";
 
 export function Post({ item, language, showTitle = true }: PostOptions & { showTitle?: boolean }) {

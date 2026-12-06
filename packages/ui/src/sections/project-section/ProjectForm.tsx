@@ -4,8 +4,8 @@ import type React from "react";
 import { useEffect, useId, useState } from "react";
 
 import { Button } from "../../buttons";
-import { Label as LibraryLabel } from "../../components/label";
-import { Textarea } from "../../components/textarea";
+import { Label as LibraryLabel } from "../../core/label";
+import { Textarea } from "../../core/textarea";
 import { TextField } from "../../forms/text-field";
 import { projectFormStyles } from "./styles";
 import type { ProjectFormProps } from "./types";

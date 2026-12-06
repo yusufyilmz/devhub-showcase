@@ -8,11 +8,11 @@ import {
 } from "@shared/lib/schemas/pageforge";
 
 import { Button } from "../buttons/button";
-import { Checkbox } from "../components/checkbox";
-import { Input } from "../components/input";
-import { Label } from "../components/label";
-import { NativeSelect } from "../components/native-select";
-import { Textarea } from "../components/textarea";
+import { Checkbox } from "../core/checkbox";
+import { Input } from "../core/input";
+import { Label } from "../core/label";
+import { NativeSelect } from "../core/native-select";
+import { Textarea } from "../core/textarea";
 
 /** Field names change with the variant so owners know what each field shows. */
 const fieldLabels: Record<string, { meta: string; body: string; url: string }> = {

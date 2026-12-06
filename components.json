@@ -4,7 +4,7 @@
     "components": "@/components",
     "hooks": "@/hooks",
     "lib": "@shared/ui/lib",
-    "ui": "@shared/ui/components",
+    "ui": "@shared/ui/core",
     "utils": "@shared/ui/lib/utils"
   },
   "iconLibrary": "lucide",

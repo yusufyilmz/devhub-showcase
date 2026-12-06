@@ -4,7 +4,7 @@ import { safeLink } from "@shared/utils";
 
 import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
-import { ItemMedia } from "../item-media/ItemMedia";
+import { ItemMedia } from "../../display/media/ItemMedia";
 import type { SectionProps } from "../types";
 
 export function PlanCards({ language, section }: Pick<SectionProps, "language" | "section">) {

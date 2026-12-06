@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "../../components/dropdown-menu";
+} from "../../core/dropdown-menu";
 import { Brand, Wordmark } from "../brand";
 import { HeaderNav } from "./header-nav";
 import { headerStyles } from "./styles";

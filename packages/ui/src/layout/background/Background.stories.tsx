@@ -4,10 +4,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../buttons/button";
 import { Typography } from "../../display/typography";
+import { SectionFrame } from "../../sections/section/section-frame";
+import { SectionHeading } from "../../sections/section/section-heading";
 import { FlexCol } from "../flex";
 import {
   Background,
   CardBackground,
+  GlowBackground,
   GradientBackground,
   PatternBackground,
   PrimaryBackground,
@@ -440,6 +443,49 @@ export const Aurora: Story = {
   ),
 };
 
+/** GlowBackground on each surface it supports. Check Dark and Copper with the toolbar. */
+export const GlowVariants: Story = {
+  render: () => (
+    <div className="grid gap-md p-lg md:grid-cols-2">
+      {(["transparent", "default", "card", "muted"] as const).map((variant) => (
+        <GlowBackground
+          className="grid min-h-48 place-items-center border border-border/75 p-lg"
+          key={variant}
+          variant={variant}
+        >
+          <p className="font-medium">{variant}</p>
+        </GlowBackground>
+      ))}
+    </div>
+  ),
+};
+
+/** SectionFrame opt-in: `backgroundEffect="glow"`. The default stays `none`. */
+export const SectionFrameGlow: Story = {
+  render: () => (
+    <div className="grid gap-xl p-lg">
+      {(["plain", "card"] as const).map((surface) => (
+        <SectionFrame
+          backgroundEffect="glow"
+          heading={
+            <SectionHeading
+              description="An opt-in aurora behind one section."
+              id={`glow-${surface}`}
+              level={2}
+              title={`Glow on ${surface}`}
+            />
+          }
+          id={`frame-${surface}`}
+          key={surface}
+          surface={surface}
+        >
+          <p className="text-muted-foreground">Content stays above the decorative layer.</p>
+        </SectionFrame>
+      ))}
+    </div>
+  ),
+};
+
 export const SurfaceDetails: Story = {
   render: () => (
     <div className="grid max-w-lg gap-md p-lg">
@@ -520,3 +566,61 @@ export const ImageTriangles: Story = { render: () => <ImageBackgroundStory image
 export const ImageCircuit: Story = { render: () => <ImageBackgroundStory image="circuit" /> };
 export const ImageRings: Story = { render: () => <ImageBackgroundStory image="rings" /> };
 export const ImageBlobs: Story = { render: () => <ImageBackgroundStory image="blobs" /> };
+
+export const LayerGallery: Story = {
+  render: () => (
+    <div className="grid gap-md p-lg sm:grid-cols-2">
+      <Background
+        className="flex min-h-40 items-end border border-border p-md"
+        gradient={{ x: 25, y: 0 }}
+        variant="card"
+      >
+        <Typography variant="h6">Gradient</Typography>
+      </Background>
+      <Background
+        className="flex min-h-40 items-end border border-border p-md"
+        dots={{ radius: 1.5, size: 18 }}
+        variant="card"
+      >
+        <Typography variant="h6">Dots</Typography>
+      </Background>
+      <Background
+        className="flex min-h-40 items-end border border-border p-md"
+        grid={{ height: 24, width: 36 }}
+        variant="card"
+      >
+        <Typography variant="h6">Grid</Typography>
+      </Background>
+      <Background
+        className="flex min-h-40 items-end border border-border p-md"
+        lines={{ angle: 35, size: 14 }}
+        variant="card"
+      >
+        <Typography variant="h6">Lines</Typography>
+      </Background>
+    </div>
+  ),
+};
+
+export const LayeredSpotlight: Story = {
+  render: () => (
+    <div className="p-lg">
+      <Background
+        className="grid min-h-80 place-items-center border border-border p-lg text-center"
+        dots={{ opacity: 0.65, radius: 1.5, size: 24 }}
+        gradient={{ height: 95, width: 75, x: 50, y: 20 }}
+        grid={{ height: 72, opacity: 0.5, width: 72 }}
+        lines={{ angle: 35, opacity: 0.35, size: 18 }}
+        mask={{ cursor: true, radius: 80, x: 50, y: 30 }}
+        variant="card"
+      >
+        <FlexCol align="center" gap="sm">
+          <Typography variant="h2">Layered spotlight</Typography>
+          <Typography className="text-muted-foreground" variant="body2">
+            Move your pointer to reveal the pattern.
+          </Typography>
+        </FlexCol>
+      </Background>
+    </div>
+  ),
+};

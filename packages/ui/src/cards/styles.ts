@@ -280,12 +280,7 @@ export const revealCardStyles = {
   element2:
     "reveal-preview [display:grid] [grid-template-rows:1fr] [margin-top:14px] [opacity:1] [transition:grid-template-rows_var(--reveal-duration,_580ms)_cubic-bezier(0.22,_1,_0.36,_1),_margin-top_var(--reveal-duration,_580ms)_ease,_opacity_var(--reveal-fade-duration,_380ms)_ease] [&_>_p]:[min-height:0] motion-reduce:[transition:none]",
   element3: "reveal-brief line-clamp-2 text-sm leading-relaxed text-muted-foreground",
-  element4:
-    "reveal-toggle focus-visible:[&_.reveal-hint-desktop]:[display:none] focus-visible:[&_.reveal-hint-touch]:[display:none] focus-visible:[&_.reveal-hint-keyboard]:[display:inline] mt-4 min-h-9 gap-2 px-3 text-xs text-foreground",
-  element5: "reveal-hint-desktop [@media(hover:_none),_(pointer:_coarse)]:[display:none]",
-  element6:
-    "reveal-hint-touch [display:none] [@media(hover:_none),_(pointer:_coarse)]:[display:inline]",
-  element7: "reveal-hint-keyboard [display:none]",
+  element4: "reveal-toggle ms-auto mt-4 flex text-foreground",
   element8:
     "reveal-chevron text-base leading-none motion-safe:transition-transform group-aria-expanded/button:rotate-90",
   element9:

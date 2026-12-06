@@ -94,12 +94,12 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
   plop.setGenerator("create-component", {
     actions: [
       {
-        path: "packages/ui/src/components/{{kebabCase name}}.tsx",
+        path: "packages/ui/src/core/{{kebabCase name}}.tsx",
         templateFile: "templates/component/component.hbs",
         type: "add",
       },
       {
-        path: "packages/ui/src/components/index.ts",
+        path: "packages/ui/src/core/index.ts",
         template: "export * from './{{kebabCase name}}'",
         type: "append",
       },

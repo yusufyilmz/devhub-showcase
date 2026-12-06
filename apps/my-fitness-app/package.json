@@ -12,16 +12,12 @@
     "@shared/notifications": "workspace:*",
     "@shared/runtime": "workspace:*",
     "@shared/ui": "workspace:*",
-    "drizzle-orm": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
-    "postgres": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "catalog:",
-    "@shared/test": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",

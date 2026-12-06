@@ -110,4 +110,34 @@ describe("SectionFrame", () => {
     expect(screen.getByRole("heading", { name: "Start a project" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Start a project" })).toBeNull();
   });
+
+  it("adds no glow layer by default", () => {
+    const { container } = render(<SectionFrame id="plain">Body</SectionFrame>);
+    const section = container.querySelector("section");
+    expect(section?.getAttribute("data-section-effect")).toBeNull();
+    expect(container.querySelector('[data-slot="background"]')).toBeNull();
+  });
+
+  it("renders an opt-in decorative glow behind the content", () => {
+    const { container } = render(
+      <SectionFrame
+        backgroundEffect="glow"
+        heading={<SectionHeading id="glow-title" level={2} title="Glow" />}
+        id="glow"
+        surface="card"
+      >
+        Body
+      </SectionFrame>,
+    );
+    const section = container.querySelector("section");
+    expect(section?.getAttribute("data-section-effect")).toBe("glow");
+    expect(section?.getAttribute("aria-labelledby")).toBe("glow-title");
+    expect(container.querySelectorAll("section")).toHaveLength(1);
+    const glow = section?.querySelector('[data-slot="background"]');
+    expect(glow?.getAttribute("data-effect")).toBe("aurora");
+    expect(glow?.getAttribute("aria-hidden")).toBe("true");
+    expect(glow?.className).toContain("pointer-events-none");
+    expect(screen.getByRole("heading", { level: 2, name: "Glow" })).toBeTruthy();
+    expect(section?.querySelector(".section-content")?.textContent).toBe("Body");
+  });
 });

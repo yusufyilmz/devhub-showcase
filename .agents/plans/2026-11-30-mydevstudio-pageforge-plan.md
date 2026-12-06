@@ -149,7 +149,7 @@ Use one render path for the section picker, owner preview and public release. Su
 | Validation and persistence | Proposed `packages/lib/src/{schemas,repositories,services}/site/`, with shallow exports and migrations under `supabase/migrations/`. Reuse the existing repository conventions, typed clients and projection patterns. Keep generated database types and grants current. |
 | Shared renderer and editor controls | Existing section folders and `packages/ui/src/sections/section/` own reusable section rendering. Put reusable page renderer, canvas controls and pickers within `packages/ui` with shallow exports. App-specific data and navigation arrive through props. |
 | Billing and AI | `packages/billing` owns subscription plan resolution, Stripe and capacity policy definitions. Shared site services enforce allocation in the same storage transaction as the write. `packages/assistant` owns proposals and explicit review workflows. |
-| Verification and guides | Add feature manual guides under `docs/testing/manual/` and update its index. Keep automated journeys under `apps/my-dev-studio/e2e/`, database checks in the existing PGlite layout and stories beside reusable UI. Regenerate catalogs when exports change. |
+| Verification and guides | Add feature sections and contents entries in `docs/testing/manual-testing.md`. Keep automated journeys under `apps/my-dev-studio/e2e/`, database checks in the existing PGlite layout and stories beside reusable UI. Regenerate catalogs when exports change. |
 
 ### Routes and publishing
 
@@ -229,7 +229,7 @@ Subsequent pull requests should expand the section picker, add starter families 
 | Styling and accessibility | `pnpm --filter storybook-app build-storybook`, keyboard walkthroughs, visual stories and automated accessibility checks on key templates | Preview and live output share composition. Phone and desktop behavior, motion settings, focus and empty content pass. |
 | App and browsers | `pnpm check`, `pnpm --filter my-dev-studio build`, `pnpm test:e2e:studio` and a deployed preview smoke run | The full signed-in editor and signed-out publication journeys pass. Legacy portfolio/CV, account, and app routing continue to work. |
 | Integrations and rollout | Disposable preview accounts, Stripe test mode, hosted storage checks, release and withdrawal probes | Verified end-to-end provider state, public asset treatment, cache cleanup and a measured rollback. |
-| Docs and review | Dedicated `docs/testing/manual/site-builder.md`, relevant follow-on guides, manual index, feature inventory, homepage FAQ and product copy once available | Exact owner and visitor routes, prerequisites, expected results, test accounts and observed outcomes. Update an existing Notion task's How to test only when work is tied to that task. |
+| Docs and review | Dedicated `docs/testing/manual-testing.md#pageforge-builder`, relevant follow-on guides, manual index, feature inventory, homepage FAQ and product copy once available | Exact owner and visitor routes, prerequisites, expected results, test accounts and observed outcomes. Update an existing Notion task's How to test only when work is tied to that task. |
 
 All feature and implementation checks in this plan are **Not run**. Source inspection informed the design. During implementation, run the targeted regression first, record its result, implement and retest. Use `pnpm generate:catalogs` and `pnpm check:catalogs` when package exports or components change. Record local, preview and provider evidence separately.
 

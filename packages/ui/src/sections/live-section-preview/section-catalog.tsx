@@ -14,7 +14,7 @@ import {
 import { Button } from "../../buttons";
 import { StudioButton } from "../../buttons/studio-button";
 import { Card } from "../../cards";
-import { Badge } from "../../components/badge";
+import { Badge } from "../../core/badge";
 import { Input, Label } from "../../forms";
 import { LiveSectionPreview, type LiveSectionPreviewProps } from "./live-section-preview";
 import { type SectionExampleId, sectionExamples } from "./preview-examples";

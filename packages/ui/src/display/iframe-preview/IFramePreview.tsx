@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 import { StudioButton } from "../../buttons/studio-button";
-import { NativeSelect } from "../../components/native-select";
-import { Spinner } from "../../components/spinner";
+import { NativeSelect } from "../../core/native-select";
+import { Spinner } from "../../core/spinner";
 import { iFramePreviewStyles } from "./styles";
 import type { IFramePreviewProps } from "./types";
 

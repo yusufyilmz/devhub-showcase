@@ -75,7 +75,7 @@ Fitness components receive authenticated `request` and device `notify` callbacks
 
 PDF data, definition, rendering, ATS content and section ordering are separate colocated modules and tests. Fonts are in memory and local/remote asset access is disabled. CV projection, private versions and public snapshots retain separate visibility rules. The former `@shared/templates` package has been removed; import these entry points directly.
 
-App-specific factory bindings are colocated with pages/routes under `apps/my-dev-studio/app`. Private sibling files hold shared request/session bindings. The former studio, home, reviews, portfolio, platform and chat feature directories are removed; reusable logic lives in this package or `@shared/lib`. See [migration verification](../../docs/testing/manual/assistant-package.md).
+App-specific factory bindings are colocated with pages/routes under `apps/my-dev-studio/app`. Private sibling files hold shared request/session bindings. The former studio, home, reviews, portfolio, platform and chat feature directories are removed; reusable logic lives in this package or `@shared/lib`. See [migration verification](../../docs/testing/manual-testing.md#assistant-package).
 
 ## Generated package reference
 

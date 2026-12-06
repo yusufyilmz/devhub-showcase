@@ -7,9 +7,9 @@ import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@shared
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
-import { Checkbox } from "../../components/checkbox";
-import { Input } from "../../components/input";
-import { Label as LibraryLabel } from "../../components/label";
+import { Checkbox } from "../../core/checkbox";
+import { Input } from "../../core/input";
+import { Label as LibraryLabel } from "../../core/label";
 import { EditorField, SelectField } from "../../forms";
 import { HeroSurface } from "../../layout";
 import { heroSettingsEditorInlineStyle1, heroSettingsEditorStyles } from "./styles";

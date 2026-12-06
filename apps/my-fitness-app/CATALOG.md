@@ -21,14 +21,10 @@ No package scripts are declared.
 | `@shared/notifications`     | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
-| `drizzle-orm`               | `0.45.4`         | dependencies    |
 | `lucide-react`              | `^1.86.0`        | dependencies    |
 | `next`                      | `16.4.6`         | dependencies    |
-| `postgres`                  | `4.2.0`          | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |
-| `@electric-sql/pglite`      | `0.6.0`          | devDependencies |
-| `@shared/test`              | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@tailwindcss/postcss`      | `4.3.5`          | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |

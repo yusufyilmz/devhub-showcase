@@ -16,7 +16,7 @@ This audit maps the existing portfolio section system to the proposed manual Sit
 
 ## How reuse works
 
-The registry has 48 authorable section types, each paired with a renderer and editor. The existing path is the [authorable type and variant registry](../../packages/config/src/sections/authorable-sections.ts), [section editors](../../packages/ui/src/sections/editors/editors.tsx), [Zod section schema](../../packages/lib/src/schemas/section/index.ts) and [renderer dispatch](../../packages/ui/src/sections/renderers/renderers.tsx). The UI exposes shared sections via `@shared/ui/sections` and portfolio editor controls via `@shared/ui/section-editors`. The lib exposes the converter as `@shared/lib/pageforge-import` and the section template contract as `@shared/lib/section-templates`. See the [UI exports](../../packages/ui/package.json) and [lib exports](../../packages/lib/package.json).
+The registry has 48 authorable section types, each paired with a renderer and editor. The existing path is the [authorable type and variant registry](../../packages/config/src/sections/authorable-sections.ts), [section editors](../../packages/ui/src/editors/editors.tsx), [Zod section schema](../../packages/lib/src/schemas/section/index.ts) and [renderer dispatch](../../packages/ui/src/sections/renderers/renderers.tsx). The UI exposes shared sections via `@shared/ui/sections` and portfolio editor controls via `@shared/ui/section-editors`. The lib exposes the converter as `@shared/lib/pageforge-import` and the section template contract as `@shared/lib/section-templates`. See the [UI exports](../../packages/ui/package.json) and [lib exports](../../packages/lib/package.json).
 
 ### Representative trace
 
@@ -40,7 +40,7 @@ Page layout selects a shell and the allowed regions. Section variants control pr
 
 ## Section inventory for generic sites
 
-The classifications below cover all current authorable registry IDs. Every row uses the editor and renderer registries above. The [section library test](../../packages/ui/src/sections/section-library/section-library.test.tsx) builds editor and render fixtures for the whole registry. The [preview catalog fixtures](../../packages/ui/src/sections/live-section-preview/preview-examples.ts) and [upstream import fixture](../../tools/test/fixtures/pageforge-sections.json) provide starting data.
+The classifications below cover all current authorable registry IDs. Every row uses the editor and renderer registries above. The [section library test](../../packages/ui/src/sections/section/section-library.test.tsx) builds editor and render fixtures for the whole registry. The [preview catalog fixtures](../../packages/ui/src/sections/live-section-preview/preview-examples.ts) and [upstream import fixture](../../tools/test/fixtures/pageforge-sections.json) provide starting data.
 
 | Classification | Registered IDs | Generic site boundary and missing coverage |
 | --- | --- | --- |

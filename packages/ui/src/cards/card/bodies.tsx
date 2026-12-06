@@ -10,15 +10,15 @@ import { getPortfolioCopy } from "@shared/config";
 
 import { Button } from "../../buttons/button";
 import { StudioButton } from "../../buttons/studio-button";
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../components/avatar";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../core/avatar";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "../../components/carousel";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../components/collapsible";
+} from "../../core/carousel";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../core/collapsible";
 import {
   collapsibleMotionClassName,
   contentCardStyle,
@@ -99,18 +99,10 @@ export function RevealBody({
         onClick={reveal.onToggleClick}
         onPointerCancel={reveal.onTogglePointerCancel}
         onPointerDown={reveal.onTogglePointerDown}
+        size="icon-lg"
         type="button"
         variant="ghost"
       >
-        <span className={revealCardStyles.element5}>
-          {expanded ? labels.fullDetails : labels.hoverDetails}
-        </span>
-        <span className={revealCardStyles.element6}>
-          {expanded ? labels.tapClose : labels.tapDetails}
-        </span>
-        <span className={revealCardStyles.element7}>
-          {expanded ? labels.fullDetails : labels.keyboardDetails}
-        </span>
         <span aria-hidden="true" className={revealCardStyles.element8}>
           ↗
         </span>

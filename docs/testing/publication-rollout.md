@@ -45,7 +45,7 @@ Read-only Vercel metadata now confirms `SUPABASE_SERVICE_ROLE_KEY` exists for Pr
 - Publication/alias/unlisted/scheduling/cron setup is verified as above.
 - The user approved the separate password migration after code checks passed, but its connector confirmation expired without execution. Run the one-time [password setup script](../../supabase/rollout/password-setup.sql) in the same verified project SQL Editor; it records the source version and reports grants. Do not rerun the publication setup.
 - Do not create or publish a real user's scheduled revision solely as a test.
-- After credentials and a reviewed deployment, follow the [scheduled publication manual guide](manual/scheduled-publication.md) using disposable content.
+- After credentials and a reviewed deployment, follow the [scheduled publication manual guide](manual-testing.md#scheduled-publication) using disposable content.
 
 ## Existing advisor findings
 

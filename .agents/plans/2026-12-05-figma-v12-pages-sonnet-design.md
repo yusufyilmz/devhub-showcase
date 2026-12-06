@@ -203,3 +203,80 @@ Ownership to avoid collisions: Sonnet creates frames only on Figma page `pages` 
 - Labelled slots, not redrawn: HomeHeader, assistant composer, theme lab and section library, HomeFooter, Studio Chat.
 - Change from live: FAQ is a split section with 3 questions instead of one long column. Live has 14; where the rest go is undecided.
 - Open: hero has no product visual and is weaker than live; library artwork stands in for site previews; services-item and FAQ copy shortened; 768, Dark, Copper, Turkish (`home-tr`) not done.
+
+### P1 progress (2026-12-05, second pass) — none ready for review yet
+
+| Screen | 1440 | 375 | Notes |
+| --- | --- | --- | --- |
+| home | `422:4815` | `422:5151` | Hero now has an editor preview built from instances, on the Background library component. |
+| home-tr | `424:978` | `424:1038` | Copy from `packages/i18n` Turkish messages where it exists, otherwise written by Sonnet. Slot labels and artwork text stay English. |
+| examples | `424:1573` | `424:1863` | Filter chips, six project cards. |
+
+- `examples` has no app route (`/portfolios/examples/[slug]` only). The index page, filters, and Blog/Shop/Services examples come from the mockup and are not implemented.
+- Library issue (not edited): `SectionHeading` can keep default text after its text properties are set; page instances were overridden on the text layers.
+- Verify with in-file `node.screenshot()`; the server screenshot tool returned stale renders.
+- Not done: 768, Dark, Copper; `login`, `private`.
+
+### P1 progress (2026-12-05, third pass)
+
+| Screen | 1440 | 375 | Notes |
+| --- | --- | --- | --- |
+| login | `426:1705` | `426:1768` | Follows the live page (Google plus email and password), not the Google-only mockup. Local theme toggle, error and disabled states not drawn. |
+| private | `426:1821` | `426:1852` | Mockup copy. Not matched to the app's NotFound view, which offers Go home and Go back. |
+
+All five P1 screens now have 1440 and 375 first drafts. None is checked off: 768, Dark, Copper, states and in-journey review are open. Aurora on these pages is the `MyDevStudio / Background` component. React parity and Code Connect: PENDING.
+
+### P2 first drafts (2026-12-05) — 14/14 drawn at 1440 and 375, none checked off
+
+site-home `430:6221`/`430:6400`; about `432:2021`/`432:2125`; about-tr `432:2228`/`432:2330`; pricing `432:2433`/`432:2497`; menu `432:2563`/`432:2658`; product `432:2757`/`432:2834`; collection `432:2911`/`432:3066`; collection-item `432:3210`/`432:3302`; portfolio `432:3390`/`432:3574`; blog-home `432:3747`/`432:3954`; ecommerce-home `432:4163`/`432:4411`; services-home `432:4661`/`432:4800`; cv `432:4933`/`432:4973`; visitor-chat `432:5013`/`432:5070`.
+
+- Brand looks use `Palette Pilot` modes on the page frame (Copper restaurant, Sand editorial/pantry, Emerald shop, Violet services, Slate CV).
+- All imagery is library artwork standing in for photographs. Published header and footer are labelled slots.
+- Copy follows the mockup; some of it is shortened and some added for headings. Menu, pricing, chat and CV are built from Card, TextArea and text, not section masters.
+- Screenshot-checked: about 11 screens at one size; the rest not viewed. 768, Dark, states, serif brands not done. React parity and Code Connect: PENDING.
+
+### Direction and full draft set (2026-12-05)
+
+- All 64 screen IDs now have 1440 and 375 drafts on `pages` `103:314`, one horizontal row per batch (user request). None is checked off.
+- Approved direction (user): the thing being worked on is the page. Sites shown as windows in their own palette, two-tone status headline, a numbered "needs you" queue, soft illustrations, no card grids. Reference `460:5726` / `460:5906` (studio). The earlier card dashboard was rejected.
+- Applied to: studio, sites, site-studio, editor, preview, visibility, release (`463:*`) and all 21 P5 app pages (`464:*`, row at y≈15680).
+- Still in the plain first-draft style: create, create-apps, template, layout, sections, handle, settings, translations, domains, collections, template-library, import, pageforge-ai, portfolio-editor, cv-editor, homepage-choice, billing, login, private.
+- Superseded drafts are on the Trash page.
+- Windows, illustrations, lists and boards are page-local frames; buttons, badges, chips, inputs, switches, checkboxes and Background are library instances. Section masters untouched.
+- App-page content is sample content. Product rules followed from this plan (private by default, curated public calendar, snapshot publish); not verified against React.
+- Open: 768, Dark, Copper/Turkish variants, most states, per-screen visual review (only a sample was viewed). React parity and Code Connect: PENDING.
+
+### Canvas layout and user-requested edits (2026-12-05)
+
+- `pages` `103:314` is now one row per screen (all variants, all authors, side by side) with a row label. **Place any new variant at the end of its screen's row.** Positions changed for other agents' frames too; their content did not.
+- `site-fitness / GPT Work original` `444:4798` is the keeper (user likes it). Edited on request only: desktop date strip `453:5440` and phone date controls `453:5192` (backups `469:11045`, `469:11089` on Trash). Dark, 768 and Turkish variants still have the old strip. Sonnet will not redraw site-fitness.
+- Fitness states shown as a phone storyboard `469:11713`, built from clones of the originals; the original states board `446:5109` is unchanged.
+- Studio Chat: original `466:10136` unchanged; Sonnet light desktop `469:11354`, phone dark `469:11471`, phone light `469:11588` (hand-converted copies, not library components).
+
+### home — revised after user review (2026-12-05)
+
+User direction: keep the live hero orbit and fill its empty centre; no preview card in the hero; keep live "Different work" masonry; keep "Different ideas" from the Sonnet version with final touches; keep the live FAQ with numbered, shadowed items; keep and lightly improve "Your next website starts here"; the three plain product cards were rejected; consider mezatonline-style image category cards.
+
+- New: 1440 `478:10146`, 375 `478:10235` (`home / Sonnet revised`). Alternative "Different work" as image cards: `479:10942`. Earlier versions kept until the user approves.
+- Instances: SectionHeading, StudioButton, Project card, Chip, Badge, FAQ item `356:13324` (13 questions), CTABlock, Background. Orbit, masonry cards and orbit echo on the CTA are page-local frames.
+- Imagery: the user rejected the unrelated stand-in photos. All images are now captures of the live product (2026-12-05): the five homepage site previews in "Different ideas" (featured + 2x2), a "yn." monogram in the hero centre, and in the image-card alternative the services preview, example portfolio `maya-chen`, theme lab, section library, assistant composer and public MyFitness demo. No mezatonline photo is used. Captures are static images in Figma; in code these are live components.
+- Observed while capturing, not verified in a normal browser: `myfitnessstudio.vercel.app/preview` at 1440x900 rendered the daily agenda row collapsed into vertical text, oversized Previous/Next and near-invisible figures.
+- Removed on user request from Opus's home frames (moved to Trash): hero editor preview, 1440 `464:8782` and 375 `464:9102`.
+- FAQ: only the open answer is full copy; hidden answers are shortened in Figma. Use `packages/i18n` for build.
+- React gaps: orbit centre and satellite labels are new (`HomeHeroOrbit` renders rings and dots only); CTA orbit echo is new.
+- Not done: Turkish version of the revision, 768, Dark; header, footer, assistant composer, theme lab and section library remain labelled slots.
+
+### home "Different worlds" — user-chosen design (2026-12-05)
+
+- User preferred the section in Opus review `464:8794`: featured card fixed on top, the cards below sliding slowly as a carousel. Cloned into Sonnet revised 1440 `478:10146` (section `497:15091`) and 375 `478:10235` (`497:15384`); Opus's frames unchanged. Replaces the live-preview capture version (Trash).
+- Carousel masters (page-local, not library): desktop `497:13522`, phone `497:15053`; 5 variants, After delay 2.5 s, Smart Animate 1.6 s, loops; arrows wired. Playback NOT run or verified.
+- Artwork for Shop and Services built from `apps/my-dev-studio/public/examples/*.svg`: `497:11991`, `497:12004`.
+- Open: restaurant card still shows the Atlas app graphic (`restaurant-dish.svg` is available); build needs pause on hover/focus and reduced-motion.
+- A `home / GPT proposal` pair also exists in the same row (`494:10894`, `494:11134`).
+
+### Studio screens alignment (2026-12-05, user review of `463:5999` / `463:6017`)
+
+- Rule: site windows shown side by side share one frame (1px `border`, `shadow/lg`, equal height; `shadow/xl` is reserved for overlays, see the elevation rule in the Opus review plan). State is shown by badges, not by a thicker border.
+- Side lists are panels in the same chrome as the windows and align with them top and bottom ("Needs you", "Next release", "In this release"). Added content (summary counts, pre-publish checklist) is sample data.
+- Applied to studio, sites, site-studio, release, visibility. Backups `BEFORE alignment · …` on Trash.
+- Also applied (same day) to editor, preview and the P5 app pages: side-by-side columns become matching panels or windows of equal height; task and calendar columns share one border and height, the current one marked by fill and label colour. `site-fitness` left out (GPT's version is the keeper).

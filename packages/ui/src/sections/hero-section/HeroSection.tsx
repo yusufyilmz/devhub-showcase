@@ -2,52 +2,78 @@ import "../section/sections.css";
 
 import { cn } from "cn";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy, type SectionOptions } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
 import { StudioButton } from "../../buttons/studio-button";
 import { WorkMedia } from "../../display";
-import { CollectionView } from "../collection-view/CollectionView";
-import { isSectionImage } from "../item-media/section-image";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { isSectionImage } from "../../display/media/iis-section-image";
 import type { SectionProps } from "../types";
 import { HeroBlock } from "./HeroBlock";
 
-export function HeroSection({ section, language }: SectionProps) {
+export function HeroSection({ section, language, preview }: SectionProps) {
   if (!section.visible) return null;
-  const { actionUrl, alignment, description, layout, mediaUrl } = section.options ?? {};
+  const { actionUrl, alignment, background, description, layout, mediaUrl } = section.options ?? {};
+  const cinematic = layout === "hero-cinematic";
+  const centered = cinematic || layout === "hero-centered";
+  const copy = getPortfolioCopy(language);
   return (
     <HeroBlock
-      actions={
-        actionUrl && safeLink(actionUrl) ? (
-          <StudioButton href={actionUrl} variant="default">
-            {getPortfolioCopy(language).exploreWork} ↗
-          </StudioButton>
-        ) : undefined
-      }
+      actions={heroAction(actionUrl, copy.exploreWork)}
+      background={cinematic ? heroBackground(background, preview, copy) : undefined}
       className={cn(
-        "section-hero-block py-lg sm:py-xl",
-        layout !== "hero-centered" &&
-          "[&[data-alignment='center']_>_div:first-child]:[justify-items:center] [&[data-alignment='right']_>_div:first-child]:[justify-items:end]",
+        "section-hero-block",
+        !cinematic && "py-lg sm:py-xl",
+        !centered && ALIGNMENT_CLASS_NAME,
       )}
-      data-alignment={layout === "hero-centered" ? "center" : (alignment ?? "left")}
+      data-alignment={centered ? "center" : (alignment ?? "left")}
       data-section-layout={layout}
       data-section-type="hero"
       description={description}
       headingId={`${section.id}-heading`}
       id={section.id}
-      layout={layout === "hero-centered" || layout === "hero-cover" ? layout : undefined}
+      layout={centered || layout === "hero-cover" ? layout : undefined}
       title={section.title}
       visual={
-        isSectionImage(mediaUrl) ? (
+        !cinematic && isSectionImage(mediaUrl) ? (
           <WorkMedia imageUrl={mediaUrl} title={section.title} />
         ) : undefined
       }
     >
       {section.items.length > 0 && (
         <div className="min-w-0 md:col-span-full">
-          <CollectionView language={language} section={section} type="hero" />
+          <ItemCollections language={language} section={section} />
         </div>
       )}
     </HeroBlock>
   );
+}
+
+const ALIGNMENT_CLASS_NAME =
+  "[&[data-alignment='center']_>_div:first-child]:[justify-items:center] [&[data-alignment='right']_>_div:first-child]:[justify-items:end]";
+
+function heroAction(actionUrl: string | undefined, label: string) {
+  if (!actionUrl || !safeLink(actionUrl)) return undefined;
+  return (
+    <StudioButton href={actionUrl} variant="default">
+      {label} ↗
+    </StudioButton>
+  );
+}
+
+function heroBackground(
+  background: SectionOptions["background"],
+  preview: SectionProps["preview"],
+  copy: ReturnType<typeof getPortfolioCopy>,
+) {
+  return {
+    autoPlay: !preview,
+    labels: { pause: copy.pauseBackgroundMotion, play: copy.playBackgroundMotion },
+    media: background && {
+      ...background,
+      overlay: background.overlay ?? "soft",
+      position: background.position ?? "center",
+    },
+  };
 }

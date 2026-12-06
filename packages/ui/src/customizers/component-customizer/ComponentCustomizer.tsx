@@ -9,16 +9,10 @@ import { CodeXml, Settings2 } from "lucide-react";
 import { Button } from "../../buttons/button";
 import { IconButton } from "../../buttons/icon-button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
-import { Checkbox } from "../../components/checkbox";
-import { Input, Input as LibraryInput } from "../../components/input";
-import { Label, Label as LibraryLabel } from "../../components/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/select";
+import { Checkbox } from "../../core/checkbox";
+import { Input, Input as LibraryInput } from "../../core/input";
+import { Label, Label as LibraryLabel } from "../../core/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../core/select";
 import { CodeBlock } from "../../display/code";
 import { Typography } from "../../display/typography";
 import { FlexBetween, FlexCenter, FlexCol, FlexRow } from "../../layout/flex";

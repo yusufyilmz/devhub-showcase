@@ -41,13 +41,8 @@ import type {
 } from "@shared/lib/schemas/pageforge";
 
 import { StudioButton } from "../buttons/studio-button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "../components/accordion";
-import { Badge } from "../components/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../core/accordion";
+import { Badge } from "../core/badge";
 
 type Icon = NonNullable<PageForgeListItem["icon"]>;
 

@@ -65,7 +65,7 @@ import { LoginPanel } from "@shared/ui/login";
 
 The login panel takes copy, form endpoints and destinations as props. It has no portfolio API paths. `CollectionEditor` is controlled, generic over items with an ID, and delegates persistence to the consuming app. Tests exercise it with workout data. Portfolio career/PDF editors remain application features.
 
-Cards, buttons and timeline remain available through the older `@shared/ui/components` imports as compatibility reexports; they have one implementation in `@shared/ui`. Existing hover, keyboard, touch and reduced-motion behavior is retained.
+Cards, buttons and timeline remain available through the older `@shared/ui/core` imports as compatibility reexports; they have one implementation in `@shared/ui`. Existing hover, keyboard, touch and reduced-motion behavior is retained.
 
 ## Validation and adding an app
 

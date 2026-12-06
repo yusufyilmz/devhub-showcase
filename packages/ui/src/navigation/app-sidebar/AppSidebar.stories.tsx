@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../components/sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../core/sidebar";
 import { AppSidebar } from "./AppSidebar";
 
 const providerStyles = {

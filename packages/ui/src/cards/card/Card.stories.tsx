@@ -1,5 +1,6 @@
 import { cardStoryImages } from "@fixtures/card-story-images";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { Button } from "../../buttons/button";
 import {
@@ -73,6 +74,14 @@ export const Reveal: Story = {
       heading: <h3>Case study</h3>,
       title: "Case study",
     },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole("button", { name: "Show details for Case study" });
+    await expect(toggle).toHaveTextContent(/^↗$/);
+    await userEvent.hover(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await userEvent.unhover(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
   },
 };
 

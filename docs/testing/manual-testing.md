@@ -1,0 +1,3834 @@
+# Manual testing
+
+> Single source for manual feature checklists and acceptance evidence. Sections retain their guide content and link to one another here. Manual results are not implied by automated checks.
+
+## Contents
+
+- [Manual feature testing](#index)
+- [Assistant companions](#agent-companion)
+- [Portfolio feedback — task 20](#ai-feedback)
+- [Saved private and published public AI knowledge](#ai-knowledge)
+- [AI change review, apply and undo — task 17](#ai-review)
+- [Focused writing alternatives — task 18](#ai-writing)
+- [Appearance picker, fonts, tokens and stored preferences](#appearance)
+- [Shared assistant package — manual testing](#assistant-package)
+- [Assistant token budgeting](#assistant-token-budget)
+- [Public policies and Google consent branding](#auth-policies)
+- [Sign-in, owner workspace and access boundaries](#authentication)
+- [Layered backgrounds and spotlight](#background-layers)
+- [Sandbox billing, assignment, quota and readiness screens](#billing)
+- [Built-in sections, item selection and order](#built-in-sections)
+- [Workspace catalog generation — manual testing](#catalog-generation)
+- [Import ChatGPT job research into Job Hunter](#chatgpt-job-import)
+- [Fresh Next.js build and CI regression — task 04 support](#ci-build)
+- [Companion feature guide and progress](#companion-feature-guide)
+- [Completion checklist — task 06](#completion)
+- [Curated profession presets — task 12](#curated-templates)
+- [Custom section catalog and rich compositions](#custom-sections)
+- [Consent and reviewed CV import](#cv-import)
+- [PDF settings and ATS layouts — task 27](#cv-layouts)
+- [Private CV versions — task 25](#cv-versions)
+- [App deployment routing and free Actions — manual testing](#deployments)
+- [Design system consistency](#design-system-consistency)
+- [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
+- [Studio editor header, sections and footer](#editor-presentation)
+- [Portfolio editor workspace — manual testing](#editor-workspace)
+- [Application environment modules — manual testing](#environment-modules)
+- [Server-rendered fictional portfolios and images](#examples)
+- [Featured engineer portfolio](#featured-portfolio)
+- [Fitness assistant](#fitness-assistants)
+- [Fitness login and saved workspace compatibility](#fitness-login)
+- [Fitness shared controls and notifications](#fitness-shared-ui)
+- [Fitness task plans — manual testing](#fitness-task-plans)
+- [My Fitness Studio workspaces and shared UI](#fitness-workspaces)
+- [Optional Google profile import](#google-import)
+- [Homepage (V12): PageForge entry, examples, theme preview and section explorer](#home)
+- [English and Turkish interface (homepage)](#i18n)
+- [Reviewed job-specific CV drafts — task 26](#job-cv)
+- [Job Hunter manual testing](#job-hunter)
+- [Independent website and CV languages](#language)
+- [LinkedIn job-alert imports](#linkedin-job-alerts)
+- [Live Section Preview](#live-section-preview)
+- [Local development setup and test login](#local-development)
+- [Managed temporary portfolios and transfer](#managed-portfolios)
+- [Hero media, cinematic backgrounds, YouTube and curated social cards](#media)
+- [My Calendar](#my-calendar)
+- [Notifications and PWA — manual testing](#notifications)
+- [Guided portfolio onboarding](#onboarding)
+- [Independent website/CV fields — task 28](#output-fields)
+- [MyDevStudio full-page compositions](#page-compositions)
+- [PageForge assistant review](#pageforge-assistant)
+- [PageForge block templates, list and gallery sections — manual testing](#pageforge-block-templates)
+- [PageForge Site Builder and Page Builder manual testing](#pageforge-builder)
+- [PageForge collections](#pageforge-collections)
+- [PageForge custom domains](#pageforge-domains)
+- [PageForge platform expansion decisions](#pageforge-expansion)
+- [PageForge foundation manual testing](#pageforge-foundation)
+- [PageForge template pilot and rollout](#pageforge-pilot)
+- [PageForge publication, templates and images](#pageforge-release)
+- [Studio routing and public site checks](#pageforge-studio-routing)
+- [PageForge import and export](#pageforge-transfer)
+- [Password-protected access — task 15](#password-access)
+- [Portfolio blocks and Sections settings](#portfolio-blocks)
+- [Portfolio referral reviews](#portfolio-reviews)
+- [Profile menu manual testing](#profile-menu)
+- [Separate draft save, review, publish and withdraw — task 07](#publication)
+- [Repository lookup — manual testing](#repository-lookup)
+- [Private responsive preview — task 11](#responsive-preview)
+- [Private saved revision history — task 10](#revision-history)
+- [App route colocation — manual testing](#route-colocation)
+- [Reviewed scheduled publication — task 16](#scheduled-publication)
+- [Page section rail and hover previews](#section-navigation)
+- [Private section templates and reviewed JSON import/export](#section-templates)
+- [Published branding, metadata and private/missing responses](#seo)
+- [Shared buttons](#shared-buttons)
+- [Shared environment validation](#shared-environment)
+- [Shared public footer](#shared-footer)
+- [Shared CLI and test packages](#shared-tooling)
+- [Shared UI review inventory](#shared-ui-inventory)
+- [Shared UI review plan](#shared-ui-review-plan)
+- [Shared UI styles](#shared-ui-styles)
+- [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
+- [Storybook section and Studio previews](#storybook-previews)
+- [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
+- [Feature name — manual testing](#template)
+- [Testimonial reviews](#testimonial-reviews)
+- [Trello boards — manual testing](#trello)
+- [Draft undo/redo and reorder focus — task 09](#undo-redo)
+- [Public/unlisted discovery — partial task 15](#unlisted)
+- [Retained username redirects — task 14](#username-redirects)
+- [Full-page visitor chat, access and published sources — task 21](#visitor-chat)
+- [Drag-and-drop portfolio layout](#visual-portfolio-order)
+
+---
+
+## index
+
+**Manual feature testing**
+
+Local tooling: [Local development, Turbopack, and test login](#local-development). OAuth: [Studio Google sign-in](#studio-google-sign-in).
+
+Shared feature ownership: [Assistant, chat, companion and portfolio migration](#assistant-package).
+
+Route structure: [App route colocation](#route-colocation).
+
+Workspace catalogs: [Generic catalog generation](#catalog-generation).
+
+Workspace tooling: [Shared CLI and test packages](#shared-tooling) and [Repository lookup](#repository-lookup).
+
+This is the central manual acceptance-test catalog for work implemented in this project/chat. Each feature section records prerequisites, numbered steps, clickable URLs, route paths, expected results and a place to record actual evidence. The contents list links to every section.
+
+### Before you start
+
+- Use the PR preview that contains the feature and a disposable confirmed account with fictional content. Production-shaped links below are navigation examples, not evidence of deployment or instructions to edit a real portfolio. Replace their hostname with the matching preview; keep the route path.
+- Create a second owner account and a signed-out browser for access checks. Managed flows additionally need an authorized test manager and eligible confirmed recipient. Never use production records to exercise conflicts, withdrawal, transfer or deletion.
+- Apply required migrations only through the normal reviewed process in a disposable environment. Publication/history/private-CV/alias/unlisted features need their corresponding migrations. Prepared migrations have not been applied to production by this work. Consult each linked guide before testing.
+- Optional live OpenAI/Redis/OAuth/Stripe checks need their documented test configuration. AI requests can consume allowance; payments must use Stripe test mode. Local Playwright fixtures simulate these providers and do not prove real-provider behavior.
+- Test desktop and phone widths, keyboard focus, light/dark, selected fonts/accents, long/empty/error states and reduced motion where relevant. Use the same feature route for editor tabs; do not invent URLs for tabs.
+- **Save changes / Save draft is private saving.** Review publication and Confirm publication are separate. Template-library and CV-version saves are also separate from canonical profile saving. Older deployed versions may differ; test the matching commit.
+- For every run record environment URL, commit/PR, tester, date, account role, prerequisites, actual outcome and screenshot/trace or safe error evidence. Start as **Not run**, then use **Pass**, **Fail** or **Blocked** with a reason. Do not record credentials, tokens or real private portfolio content.
+- All feature rows start **Not run**. Previously passing automated tests or GitHub CI do not turn these manual checklists into completed manual runs. Live deployment/provider verification stays separate.
+
+For local fixture setup and commands, see [testing and verification](../testing.md). Local Storybook starts with `pnpm --filter storybook-app storybook` at [localhost:6006](http://localhost:6006/), path `/`.
+
+Fitness OS: [Local development and Turbopack](#fitness-studio-turbopack) and [Reusable notifications, background reminders and PWA](#notifications).
+
+Deployment tooling covers app routing, non-blocking Code Quality, and free Actions. [App deployment guide](#deployments)
+
+### Feature guides
+
+| Feature | Scope/status | Manual steps |
+| --- | --- | --- |
+| Public policies and Google consent branding | Public English/Turkish policies and login/footer links; Google Cloud configuration pending | [Open guide](#auth-policies) |
+| Design system typography and Figma reconciliation | Local code and native Figma evidence; runtime browser checks blocked | [Open guide](#design-system-consistency) |
+| LinkedIn job-alert imports | Local follow-up; live email relay verification pending | [Open guide](#linkedin-job-alerts) |
+| Profile menu | Signed-in workspace navigation and menu appearance | [Open guide](#profile-menu) |
+| Shared environment validation | Centralized app and package configuration | [Open guide](#shared-environment) |
+| Job Hunter | Saved searches and application updates use Server Actions. Discovery and delivery use the scheduler. | [Open guide](#job-hunter) |
+| ChatGPT job-research import | Manual paste into Job Hunter with Server Actions for preview and confirmation | [Open guide](#chatgpt-job-import) |
+| Trello boards | Optional administrator integration; live provider verification pending | [Open guide](#trello) |
+| My Calendar | Private Studio tasks and shared Fitness views; live Google verification pending | [Open guide](#my-calendar) |
+| V12 homepage: PageForge entry, hero orbit, example carousel, feature card reveals, theme preview and section explorer | Implemented locally; preview pending | [Open guide](#home) |
+| English and Turkish interface (homepage, `/tr`, language switch) | Foundation and homepage implemented; other screens pending | [Open guide](#i18n) |
+| Server-rendered fictional portfolios and images | Includes carousel autoplay and the transition into Studio Assistant | [Open guide](#examples) |
+| Curated profession presets — task 12 | Implemented | [Open guide](#curated-templates) |
+| Appearance picker, fonts, tokens and stored preferences | Implemented | [Open guide](#appearance) |
+| Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](#section-navigation) |
+| Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](#shared-ui) |
+| Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](#shared-buttons) |
+| Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
+| Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
+| Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and the featured hero | [Open guide](#featured-portfolio) |
+| Assistant companions | Animated launchers, chat input companions, request reactions, guest guidance and notices | [Open guide](#agent-companion) |
+| Portfolio referral reviews | Owner-only moderation under the original portfolio username | [Guide](#portfolio-reviews) |
+| Companion feature guides | Timed contextual tips, feature catalogs, and private completion progress | [Guide](#companion-feature-guide) |
+| Full-page compositions and Storybook previews | Implemented for MyDevStudio screen families | [Open guide](#page-compositions) |
+| PageForge draft contract and shared composition | Editor saves and conflict recovery through Server Actions | [Open guide](#pageforge-foundation) |
+| PageForge private Site Builder and Page Builder | Optional configured workspace with saved owner previews | [Open guide](#pageforge-builder) |
+| PageForge Studio routing and published languages | Site switching, title-only drafts, claims, translated URLs and collections | [Open guide](#pageforge-studio-routing) |
+| PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](#pageforge-release) |
+| PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](#pageforge-pilot) |
+| PageForge block templates, list and gallery sections | Categorised starters, list blocks, and image galleries with in-editor upload, approval and lightbox | [Open guide](#pageforge-block-templates) |
+| PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](#pageforge-collections) |
+| PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](#pageforge-transfer) |
+| PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](#pageforge-assistant) |
+| PageForge custom domains | Premium domain ownership, public routing and hosted fallback | [Open guide](#pageforge-domains) |
+| PageForge platform expansion | Pilot evidence, cost scenarios and independent acceptance criteria for integrations | [Open guide](#pageforge-expansion) |
+| Sign-in screen, owner workspace and access boundaries | Implemented; live OAuth needs provider configuration | [Open guide](#authentication) |
+| Guided portfolio setup, CV import and section-by-section details | Implemented | [Open guide](#onboarding) |
+| Completion checklist — task 06 | Implemented | [Open guide](#completion) |
+| Draft undo/redo and reorder focus — task 09 | Implemented | [Open guide](#undo-redo) |
+| Browser recovery, failed save and conflicts — task 08 | Implemented for the main editor | [Open guide](#draft-recovery) |
+| Portfolio editor, collapsible sidebar and save status footer | Implemented locally; deployed verification pending | [Open guide](#editor-workspace) |
+| Private responsive preview — task 11 | Implemented | [Open guide](#responsive-preview) |
+| Drag-and-drop portfolio layout | Owner-only arrangement in the responsive draft preview | [Open guide](#visual-portfolio-order) |
+| Built-in sections, item selection and order | Implemented | [Open guide](#built-in-sections) |
+| Custom section catalog and rich compositions | Implemented | [Open guide](#custom-sections) |
+| Storybook section and Studio previews | Implemented with fictional fixtures | [Open guide](#storybook-previews) |
+| Shared UI styles, card layouts, hover previews and folders | Storybook checks for cards, tag effects, and folder peeks and reset | [Open guide](#shared-ui-styles) |
+| Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
+| Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
+| Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
+| Independent website and CV languages | Implemented; authored text is not automatically translated | [Open guide](#language) |
+| PDF settings and ATS layouts — task 27 | Implemented; ATS compatibility is not guaranteed | [Open guide](#cv-layouts) |
+| Hero media, cinematic backgrounds, YouTube and curated social cards | Implemented; remote providers can be blocked | [Open guide](#media) |
+| Consent and reviewed CV import | Optional configured integration | [Open guide](#cv-import) |
+| Optional Google profile import | Optional configured integration | [Open guide](#google-import) |
+| Saved private and published public AI knowledge | Implemented; inspection makes no model call | [Open guide](#ai-knowledge) |
+| AI change review, apply and undo — task 17 | Optional configured integration | [Open guide](#ai-review) |
+| Focused writing alternatives — task 18 | Optional configured integration | [Open guide](#ai-writing) |
+| Portfolio feedback — task 20 | Optional configured integration | [Open guide](#ai-feedback) |
+| Centered Studio and portfolio chat, provider failure and streaming | Implemented UI; provider access is optional | [Open guide](#studio-chat) |
+| Fitness assistant, workouts and shopping | Optional provider and Redis setup | [Open guide](#fitness-assistants) |
+| Assistant token budgeting and saved prompt composition | Implemented; hosted verification pending | [Open guide](#assistant-token-budget) |
+| Full-page visitor chat, access and published sources — task 21 | Optional configured integration | [Open guide](#visitor-chat) |
+| Sandbox billing, assignment, quota and readiness screens | Sandbox integration; includes desktop and mobile appearance checks | [Open guide](#billing) |
+| Managed temporary portfolios and transfer | Creation and transfer through Server Actions; administrator setup required | [Open guide](#managed-portfolios) |
+| Private CV versions — task 25 | Implemented; private-CV-library migration required | [Open guide](#cv-versions) |
+| Reviewed job-specific CV drafts — task 26 | Implemented; local keyword matching, no provider call | [Open guide](#job-cv) |
+| Private saved revision history — task 10 | Implemented; history migration required; includes heading hierarchy check | [Open guide](#revision-history) |
+| Independent website/CV fields — task 28 | Implemented; publication migration required for public payload checks | [Open guide](#output-fields) |
+| Testimonial moderation in the profile editor | Original portfolio owner only; testimonial migration required | [Open guide](#testimonial-reviews) |
+| Separate draft save, review, publish and withdraw — task 07 | Implemented; publication snapshot migration required | [Open guide](#publication) |
+| Retained username redirects — task 14 | Implemented in PR #87 | [Open guide](#username-redirects) |
+| Public/unlisted discovery — partial task 15 | Public/unlisted implemented in PR #87; protected flow locally verified, separate migration pending | [Open guide](#unlisted) |
+| Published branding, metadata and private/missing responses | Implemented | [Open guide](#seo) |
+| Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
+| Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
+
+### Password access
+
+[Password access guide](#password-access) covers owner review, password entry, signed visitor access, protected pages/CVs/generated images and revocation. Local database/API/unit and desktop/mobile flow checks passed. The separate password migration and hosted verification remain pending in PR #87.
+
+### Work that must not be marked implemented
+
+Password protection is not yet deployed; its separate migration remains pending in [PR #87](https://github.com/yusufyilmz/devhub-showcase/pull/87). Unlisted content is accessible by link. Publication migrations and the native minute-level scheduler are now verified live, including successful cron runs; this does not prove a deployed user-created scheduled publication or password flow.
+
+Other roadmap work without an implemented feature is not covered by a pretend test flow. Add a feature section and contents entry as each feature is implemented. See [publishing-policy progress](publishing-policies.md) for the current group boundary.
+
+### Adding or changing a feature
+
+Create or update its feature section and contents entry in this document in the same PR. Use [the guide template](#template). Include happy path, save/reload persistence, failure/retry/conflict and permission/public-private checks when applicable. Explain unavailable external setup and leave unexecuted results Not run. Link the section from the PR's per-feature test section.
+
+### Fitness login compatibility
+
+[Fitness login and saved workspace compatibility](#fitness-login): stored exercise/workout compatibility implemented; Google provider configuration and deployed acceptance remain pending.
+
+[My Fitness Studio workspaces and shared UI](#fitness-workspaces) covers account isolation, the public demo, branding, and dashboard styling.
+
+[Fitness task plans](#fitness-task-plans) covers the shared accent-gradient plan card, header actions, pagination, task drill-down, and desktop and mobile checks for Tasks.
+
+[Fitness shared controls and notifications](#fitness-shared-ui) covers the task editor, weekly tabs, calendar, agenda button states, and reminder permission checks.
+
+Environment configuration: [Application environment modules](#environment-modules).
+
+---
+
+## agent-companion
+
+**Assistant companions**
+
+**Scope and status.** MyDevStudio and My Fitness Studio use animated characters to launch their existing assistant chats. Studio can show a draft save and Fitness can show a due activity reminder. An in-app reminder uses the workspace reminders setting. Device notifications still require browser permission.
+
+**Prerequisites.** Run the local apps with Playwright fixtures and start Storybook on port 6006. Use a disposable confirmed Studio owner. For a Fitness reminder, use an editable workspace with reminders enabled and an activity scheduled for the current minute in the workspace time zone.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result or evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio home](http://localhost:3100/) | `/` | Open the Studio companion signed out, then sign in and open it again. | The guest launcher opens sign-in without reading private progress. The signed-in launcher opens Studio chat. | Homepage unit tests verified both destinations. Browser check pending. |
+| 2 | [Profile editor](http://localhost:3100/desktop-ai-owner/edit) | `/desktop-ai-owner/edit` | Save a test draft. Dismiss the Studio update and open the AI assistant tab. | The save notice uses the editor result. Dismiss removes the bubble. The editor hides the companion on its AI assistant tab. | Passed with the fixture owner. Save and dismissal worked, and the AI assistant tab hid the launcher. |
+| 3 | [Public portfolio](http://localhost:3100/yusufyilmz) | `/yusufyilmz` | Select Portfolio assistant. Send a fixture question, reload the chat, and return to the portfolio. | The visitor chat opens, keeps its existing tab-scoped history, and shows the companion again on return. | Passed locally on desktop and phone with a fixture chat response and reload. |
+| 4 | [Fitness workspace](http://localhost:3200/?view=Tasks) | `/?view=Tasks` | Select Fitness assistant, then go back. Open a task editor. | The floating launcher opens the existing assistant view and stays hidden while the assistant or task editor is open. The assistant has an inline companion beside its prompt. | Passed locally on desktop and phone. The existing assistant flow worked, and a phone check confirmed the launcher hides in chat and reappears on return. |
+| 5 | [Fitness Today](http://localhost:3200/?view=day) | `/?view=day` | Deny device notifications, then load an editable fixture with a due activity. Open View activity or dismiss the notice. Repeat with reminders disabled. | The app can show a due activity while browser notifications are denied. The link opens that activity. Disabling reminders clears the notice. | Passed with a fixed-time local fixture and denied browser permission. View activity opened Midday walk. Dismissal survived a chat round trip. Reminders off suppressed the notice. |
+| 6 | [Fitness preview](http://localhost:3200/preview) | `/preview` | Open the read-only demo. | The companion and personal reminders are absent. | Passed in the local read-only preview. |
+| 7 | [Companion Storybook](http://127.0.0.1:6006/?path=/story/ui-display-agent-companion--fitness-reminder) | `/?path=/story/ui-display-agent-companion--fitness-reminder` | Compare the Studio, Portfolio and Fitness Reminder stories. Dismiss the notice and use the launcher and Close chat. Enable reduced motion and reload. | Each character has a distinct idle motion, the reminder can be dismissed, and reduced motion holds the character still. | Passed in the Storybook browser at phone width. Verified all three motion styles, keyboard activation, dismissal and reduced motion. |
+| 8 | [Companion motion](http://127.0.0.1:6006/?path=/story/ui-display-agent-companion--motion) | `/?path=/story/ui-display-agent-companion--motion` | Compare all three characters. Click Replay entrance, open a chat preview and repeat with reduced motion. | The launchers are transparent. Studio waves and Portfolio tilts over 3.6 seconds. Fitness bounces over 2.9 seconds. Replay restarts the entrance. Reduced motion holds the characters still. | Passed at phone width in Chromium and opened in the in-app browser. |
+| 9 | [Local public portfolio](http://localhost:3100/yusufyilmz) | `/yusufyilmz` | In a fresh browser, drag Portfolio assistant from left to right and reload. Use Move companion to the left, then click the character. | It starts at the left, remembers the dock across reloads, and opens chat on click. Dragging does not open chat. | Passed in desktop and mobile Chromium, including a touch drag in Storybook. |
+| 10 | [Animated reminder](http://127.0.0.1:6006/?path=/story/ui-display-agent-companion--fitness-reminder) | `/?path=/story/ui-display-agent-companion--fitness-reminder` | Open the Fitness Reminder story and compare it with Chat Bubble. Dismiss the notice. Repeat with reduced motion. | The reminder uses the small chat's shadowed bubble, enters near the character, and can still be dismissed. Reduced motion skips the entrance. | Passed in Chromium. Both stories used the same computed shadow. |
+| Coverage | [Studio billing](http://localhost:3100/studio/billing) | `/studio/billing` | Open Billing, return to the editor, and then open Studio chat. | Billing and the editor show one companion each. Open chat uses the chat interface without an extra launcher. | Preview check pending. |
+
+Return to the [manual testing index](#index).
+
+### Chat reactions (local implementation; deployed verification pending)
+
+Prerequisites: local fixture apps on ports 3100/3200, Storybook on 6006, and a fictional public portfolio / confirmed disposable owner. No provider calls are needed in Storybook. Existing launchers retain their saved floating dock. Reactions describe request activity, not access to private model reasoning.
+
+| Step | URL | Route | Action | Expected | Actual/evidence |
+| --- | --- | --- | --- | --- | --- |
+| 11 | [Reactions](http://127.0.0.1:6006/?path=/story/ui-display-agent-companion--reactions) | `/?path=/story/ui-display-agent-companion--reactions` | Select idle, listening, thinking, writing, happy and error. Repeat with reduced motion. | All three characters have different poses; motion stops under reduced motion. | Passed local Chromium: all six reactions on three characters; reduced-motion computed animation is none. |
+| 12 | [Studio chat preview](http://127.0.0.1:6006/?path=/story/pages-studio-assistant--empty) | `/?path=/story/pages-studio-assistant--empty` | Focus input, type, submit; repeat at 390px and in dark theme. | Companion sits to the left of input, listens on focus and celebrates the reply; send stays usable without overflow. | Passed local Storybook Chromium at 1440px and 390px: input focus, submit, adjacent position, no horizontal overflow and no browser errors. Screenshots: artifacts/companion-pr/chat-1440.png and chat-390.png. Dark theme not run. |
+| 13 | [Public portfolio](http://localhost:3100/yusufyilmz) | `/yusufyilmz` | Open Portfolio assistant signed out; submit a delayed streaming fixture reply, stop, retry with an error, reset and go back. | One inline companion: thinking while waiting, writing during streamed text, happy after completion, concerned on error; reset/stop clears busy reaction. Floating launcher returns on portfolio. | Component coverage passed. Desktop/mobile portfolio fixture flow passed for chat launch, streamed response, reload, reset and return. Stop/error poses covered by component tests. |
+| 14 | [Fitness assistant](http://localhost:3200/?view=Assistant) | `/?view=Assistant` | Use an editable fixture, choose Workout sets, type and submit a delayed fixture request, stop, then retry with a failure. | Fitness companion sits beside input, listens on focus, thinks while request is pending and shows concern on failure. Stop remains usable. Read-only preview has no personal assistant launcher. | Not run manually. |
+
+Validation on the PR branch: `pnpm check` passed, including all workspace typechecks. The two focused component files passed all four tests. Local Storybook Chromium checks passed again on current main at 1440px and 390px, with no browser errors. All six reactions rendered for all three characters. Reduced motion disabled all avatar animations. Captures are local artifacts under `artifacts/companion-pr`. `pnpm test` passed all 627 tests in 183 files. The MyDevStudio production build passed. The portfolio and Studio chat Playwright specs passed all four desktop and mobile fixture checks. Full provider/deployed verification remains pending.
+
+---
+
+## ai-feedback
+
+**Portfolio feedback — task 20**
+
+**Scope/status:** Optional configured integration.
+
+**Prerequisites:** Use sparse fictional content and an entitled test account or fixtures.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose the feedback task and Generate proposal. | A Portfolio feedback review explains relevant gaps or suggestions without inventing qualifications. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reject all proposed changes and follow an Edit summary or equivalent field action. | Navigation reaches the intended field and leaves its content unchanged. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Apply only a freshly reviewed valid change if desired; inspect save/publication state. | Review, apply, save and publish remain distinct actions. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/assistant-tools.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/assistant-tools.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## ai-knowledge
+
+**Saved private and published public AI knowledge**
+
+**Scope/status:** Implemented; inspection makes no model call.
+
+**Prerequisites:** Use different private draft and published titles plus a private project.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open AI profile and inspect public knowledge. | It uses the last published permitted snapshot, not later private saved edits. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select Show private owner knowledge. | The authorized inspector shows the saved private document; it is not exposed to visitors. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/api/profile?knowledge=1) | `/api/profile?knowledge=1` | Open this endpoint signed in, then signed out and from another disposable account. | Only the session workspace is returned; signed-out reads fail and a forged profileId cannot select another account. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save a new private title and reload the AI inspector before publishing. | Private knowledge advances; public knowledge remains at its published revision or remains unavailable for a private portfolio. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/ai-foundation.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/ai-foundation.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## ai-review
+
+**AI change review, apply and undo — task 17**
+
+**Scope/status:** Optional configured integration.
+
+**Prerequisites:** Use an assigned Pro test account with remaining allowance; use fixtures to avoid live provider costs.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open AI assistant and generate a bounded fictional edit. | A before/after proposal appears; no draft/server/public mutation occurs just from generation. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Accept/reject individual fields, reject all once, then accept a fresh subset and Apply selected changes to draft. | Only explicitly accepted validated fields are applied; rejected fields remain unchanged. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Use Undo AI changes; then try an invalid or stale proposal through the fixture case. | Undo restores the prior draft; stale/malformed changes are refused safely. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Apply a fresh proposal and Save changes; inspect the public URL before publication. | Saving remains private; only a separate reviewed publication changes public content. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/ai-editor.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/ai-editor.spec.ts)
+- [docs/testing/manual-editor-checks.md](manual-editor-checks.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## ai-writing
+
+**Focused writing alternatives — task 18**
+
+**Scope/status:** Optional configured integration.
+
+**Prerequisites:** Use a fictional summary and an entitled test account or provider fixtures.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose writing under What do you want help with, then choose Writing tone and Writing length. Generate proposal. | Alternatives match the selected task and remain proposals. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Review alternatives and select only summary before Apply selected changes to draft. | The chosen existing field changes; no automatic save or publication occurs. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Undo the result and retry without allowance/configuration using fixtures. | Draft recovery is clear; unavailable generation does not invent a successful result or bypass quota controls. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/assistant-tools.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/assistant-tools.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## appearance
+
+**Appearance picker, fonts, tokens and stored preferences**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Test desktop hover, keyboard focus and mobile tap.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Hover, focus or tap Appearance controls; activate Theme settings. | One launcher exposes mode/settings actions and opens a visual picker. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect every preference group and selectable tile, including all accents/themes and Page default. | Options are visible as selectable previews; none are hidden behind More preferences or text-only dropdowns. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Choose serif, then monospace and sans; change spacing, accent, corners and another visual preference. | Page text and controls use the selected font; size/weight hierarchy, contrast and focus remain readable. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Close, reload, switch light/dark and navigate to another page; reopen settings. | All selected preferences remain stored, not only color mode. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/) | `/` | Select Reset appearance and reload. | Defaults return and stale preference overrides are removed. | Not run |
+
+### Admin header regression
+
+**Prerequisite:** Sign in with a disposable platform administrator account. These checks also cover the two reported `/studio/portfolios` screenshots.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 6 | [Open management](https://mydevstudio.vercel.app/studio/portfolios) | `/studio/portfolios` | Hover, focus or tap Appearance controls beside Manage portfolios. | Mode and settings actions open below the launcher, without covering the management link. All icons fit their buttons. | Not run |
+| 7 | [Open management](https://mydevstudio.vercel.app/studio/portfolios) | `/studio/portfolios` | Open Theme settings; choose Font size 6xl, Spacing spacious and Theme violet. Close and reload. Repeat at a narrow mobile width and with browser zoom increased. | Preferences persist. The largest text setting uses a readable 24px root size rather than 60px. The settings dialog stays on screen. Header controls remain compact in CSS size, reflow when necessary and remain reachable; the page heading is visible. Browser zoom still enlarges the page as requested by the browser. | Not run |
+| 8 | [Open management](https://mydevstudio.vercel.app/studio/portfolios) | `/studio/portfolios` | Open Theme settings and activate Reset appearance. Close the dialog; use My portfolio and the management link. | Defaults return and both navigation links still work. | Not run |
+
+### Related evidence and detail
+
+- [Admin layout browser regression](../../apps/my-dev-studio/uitests/e2e/studio/portfolios/managed-portfolios.spec.ts)
+- [e2e/home/theme-preferences.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/theme-preferences.spec.ts)
+- [e2e/portfolio/themes.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/themes.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## assistant-package
+
+**Shared assistant package — manual testing**
+
+**Scope/status:** Shared assistant/chat/companion, Fitness proposals, portfolio/studio workspaces, examples, management UI and CV rendering are consolidated in `@shared/assistant`. The apps retain session, cookie, environment, routing and authenticated transport adapters. Primitive UI/style ownership remains `@shared/ui`.
+
+**Prerequisites:** Node 24.15+ below 25, pnpm 11, installed workspace dependencies, disposable fictional profiles and Fitness workspace. For browser checks use the matching local/preview build. Providers must be stubbed or configured with approved test credentials. Do not publish or transfer real records. No provider, production database or deployment checks are implied by local test results.
+
+**Manual result:** Not run. Record build/commit, tester/date and evidence before marking a browser step complete. Follow the [shared setup rules](#before-you-start).
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio editor](http://localhost:3001/test-owner/edit) | `/test-owner/edit` | With a disposable owner, open the editor, change a draft field, use AI assistant review, then Save draft and reload. | Existing draft, revision/conflict, dirty-state and private-save behavior is retained; proposals do not publish automatically. | Not run |
+| 2 | [Studio chat](http://localhost:3001/studio/chat) | `/studio/chat` | Open owner chat, request a stubbed proposal, inspect it and explicitly save. | Shared chat state and review UI load; owner authorization remains enforced by the app route. | Not run |
+| 3 | [Visitor chat](http://localhost:3001/test-owner/chat) | `/test-owner/chat` | For a published fictional profile, send a stubbed question, stop streaming, retry and reset. Then try an unavailable/private profile. | Complete answers and published source links remain scoped to that profile; cancellation works and private/ineligible profiles remain unavailable. | Not run |
+| 4 | [Fitness assistant](http://localhost:3002/?view=Assistant) | `/` (Assistant tab) | Sign in with a disposable account; request a stubbed plan, review changes, then try the explicit device notification action. | Authenticated transport is supplied by Fitness; drafts require review/save, and device notifications use the supplied notification client. | Not run |
+| 5 | [Homepage](http://localhost:3001/) | `/` | Filter fictional example portfolios, navigate carousel items and open one example. | Shared examples and preview rendering retain links, layout and controls. | Not run |
+| 6 | [Public CV](http://localhost:3001/test-owner/cv.pdf) | `/test-owner/cv.pdf` | For a separately published disposable CV, download the PDF; compare owner-only draft/version downloads. | PDF rendering and access/indexing headers retain separate public/private behavior; missing/private CVs do not fall back to other owners. | Not run |
+
+### Automated checks
+
+Run `pnpm typecheck`, `pnpm test`, `pnpm check:exports`, `pnpm build:studio` and `pnpm build:fitness`. Regression suites cover streaming chunks/interruption, injected device callbacks, companion progress transport, owner isolation, publication, quotas, private drafts and CV layouts. Fixtures and mocks do not establish provider or deployed verification. See [package exports and ownership](../../packages/assistant/CATALOG.md).
+
+Local automated evidence on 2026-11-07 in the primary checkout: root/workspace type checking passed all 14 tasks; 664 unit tests passed across 190 files; both Studio and Fitness production builds passed. Package export validation passed. Regression tests include split streaming events, interrupted answers, app-supplied device notification callbacks and companion progress transport. These results do not mark the browser checklist above as manually verified and do not verify paid providers or deployed behavior.
+
+A local browser smoke check of the built apps also passed: the fictional Studio example at `http://localhost:3161/p/examples/avery-morgan` rendered successfully, and the read-only Fitness preview at `http://localhost:3162/preview` opened its Week tab. Both returned HTTP 200 with no browser runtime errors or failed local requests. The temporary verification servers were stopped afterward. Signed-in/private mutation flows and paid providers were not exercised by this smoke check.
+
+---
+
+## assistant-token-budget
+
+**Assistant token budgeting**
+
+**Scope/status:** Implemented for the existing Studio Editor, Portfolio Chat, and CV Import provider requests. The additional assistant prompts are ready to copy from the [rollout](../dev-studio/assistant-rollout.md).
+
+**Prerequisites:** Use a matching preview with a fictional published portfolio, a disposable owner account, and either a stub provider or explicitly configured preview credentials. Use a fictional CV. A live test can consume the configured provider and app allowance. Substitute the preview hostname and disposable username in the links.
+
+**Manual result:** Hosted checks not run.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio chat](https://mydevstudio.vercel.app/studio/chat) | `/studio/chat` | Ask for a rewrite with a configured Studio agent. Review the proposed text. | The bundled rewrite instructions and external configuration both apply. The proposal is reviewable. | Provider fixture covers instruction composition. Hosted check not run. |
+| 2 | [Studio chat](https://mydevstudio.vercel.app/studio/chat) | `/studio/chat` | Use a fictional draft over the local token budget and request feedback. Then retry with a smaller draft. | Oversized text yields the existing assistant error. The smaller request can return a proposal. | Provider fixture covers oversized rejection. Hosted check not run. |
+| 3 | [Public portfolio](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Ask the portfolio assistant a question about a published project, then ask about a private project. | The answer uses published context and omits private facts. | Local model fixtures cover the public context boundary. Hosted check not run. |
+| 4 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Import a fictional CV through the editor. | The existing review screen shows extracted fields. The tokenizer estimates prompt text while the upload follows file limits. | Provider fixture covers the attachment boundary. Hosted check not run. |
+
+See the [provider tests](../../packages/assistant/src/chat/services/provider.test.ts) and [manual testing index](#index).
+
+---
+
+## auth-policies
+
+**Public policies and Google consent branding**
+
+**Scope/status:** Public Privacy Policy and Terms of Service pages, English/Turkish copy, homepage footer links and the login notice. Google Cloud branding remains an external configuration step. PageForge site/page creation and optional Google profile import are unchanged.
+
+**Prerequisites:** Use a matching local/preview build and the [shared result rules](#before-you-start). Public policy reading requires no account. Provider checks require a disposable Google account, a configured Supabase Google provider and access to the matching Google Cloud OAuth project. Follow [Google sign-in setup](../dev-studio/google-login.md#consent-screen-branding-and-policy-links). Do not revoke a real user's access or expose credentials.
+
+**Manual result:** Not run. Record environment, revision, tester, date and safe screenshots when executed. Local fixtures do not verify hosted Google branding or legal approval.
+
+| Step | URL and route | Action | Expected result | Actual result/evidence |
+| --- | --- | --- | --- | --- |
+| 1 | [Privacy Policy](http://localhost:3001/auth/privacy), `/auth/privacy` | Open while signed out, then reload. | HTTP 200; platform theme and full privacy text, revision date and contact address. No login redirect or personal portfolio content. | Not run |
+| 2 | [Terms of Service](http://localhost:3001/auth/terms), `/auth/terms` | Open directly while signed out. | Full terms with matching platform branding and working Privacy Policy link in the footer. | Not run |
+| 3 | [Sign in](http://localhost:3001/login), `/login` | Review the Google identity notice; keyboard-focus and open both policy links. Repeat with Google unavailable. | Available Google login explains name, picture and email; both policy links remain available with email/password login. No additional checkbox or profile-import step is introduced. | Not run |
+| 4 | [Home](http://localhost:3001/), `/` and [Turkish home](http://localhost:3001/tr), `/tr` | Open the footer policy links. Select Turkish in appearance/language controls and open the policies and login. | Footer links use the same policy URLs. Both policies and notices follow the interface locale. | Not run |
+| 5 | [Privacy Policy](http://localhost:3001/auth/privacy), `/auth/privacy`; [Terms](http://localhost:3001/auth/terms), `/auth/terms`; [Sign in](http://localhost:3001/login), `/login` | Check desktop and phone widths, light, dark and one alternate palette. Compare chrome with the corresponding [live homepage](https://mydevstudio.vercel.app/). | Readable text, no horizontal overflow, visible keyboard focus and active semantic theme colors. | Not run |
+| 6 | [Google Auth Platform Branding](https://console.cloud.google.com/auth/branding), `/auth/branding` | Select the OAuth client's project and configure the values in the setup guide after deployment. | App identifies itself as MyDevStudio and links to the reachable policy pages; required verification is completed separately. | Not run; Google Cloud configuration required |
+| 7 | [Sign in](http://localhost:3001/login), `/login`; [Google Account connections](https://myaccount.google.com/connections), `/connections` | With a disposable account, complete first Google consent. If already authorized, revoke only its test connection first. Cancel once, retry, then sign out. | Google's screen shows the configured identity scopes and branding; successful login opens the same private workspace. Cancellation remains recoverable. Existing users are not forced to consent on every login. | Not run; real provider configuration required |
+| 8 | [Sitemap](http://localhost:3001/sitemap.xml), `/sitemap.xml`; [Robots](http://localhost:3001/robots.txt), `/robots.txt` | Inspect public policy entries and crawl rules. | Both policy URLs appear in the sitemap and have explicit crawl allowances; other auth endpoints remain disallowed. | Not run |
+
+### Automated evidence
+
+Run on 5 December 2026 in the selected `devhub-showcase` checkout. Component and fixture checks verify local presentation and routing only; they do not prove Google branding publication, provider consent or production availability.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| `pnpm exec vitest run --project @shared/ui --project my-dev-studio --project @shared/i18n apps/my-dev-studio/services/site/get-site.test.ts packages/ui/src/forms/site-login packages/i18n/src/messages.test.ts` | Pass | Four files, 14 tests; includes platform routing, policy links with and without Google, login behavior and locale catalog parity. |
+| `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
+| Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
+| `pnpm check:links --no-external` | Pass | No broken Markdown links. |
+| `pnpm check:docs` | Blocked by unrelated formatting | Three existing Figma plan files need formatting: `2026-12-05-figma-effects-foundations-followups.md`, `2026-12-05-figma-token-audit.md` and `2026-12-05-figma-v12-pages-sonnet-design.md`. |
+| Targeted Markdown formatting and lint using the repository rules with automatic fixes disabled | Pass | Changed documentation passes; the global markdownlint configuration enables automatic fixes and includes all Markdown files, so it cannot safely be used for a scoped check in this checkout. |
+| `pnpm --filter storybook-app exec storybook tools test run` with the affected story files | Blocked | Sandbox rejects the browser test server: `listen EPERM` on `::1:23315`. Direct Vitest Storybook execution is blocked by the same restriction. |
+| `pnpm --filter my-dev-studio exec playwright test uitests/e2e/studio/login/policies.spec.ts --project desktop-chromium --project mobile-chromium` | Blocked | Fixture server cannot bind `127.0.0.1:3101` (`listen EPERM`). Screenshots and manual theme comparison remain Not run. |
+| `pnpm --filter my-dev-studio build:e2e` | Incomplete | Interrupted after remaining at the Turbopack compilation stage without further output; no successful build result. |
+| Hosted policy URLs, Google branding and provider consent | Not run | Deployment and Google Cloud branding configuration are still required. |
+
+---
+
+## authentication
+
+**Sign-in, owner workspace and access boundaries**
+
+**Scope/status:** Implemented; live OAuth needs provider configuration.
+
+**Prerequisites:** Use two disposable confirmed accounts and a signed-out browser.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/studio) | `/studio` | Open signed out, then follow the sign-in flow. | Private content is not exposed before authentication. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/login) | `/login` | Sign in with the first test account; enter its editor through /studio. | The editor belongs to that account; a new workspace does not copy another person's content. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Try the first account's editor from the second account and from the signed-out browser. | Access is denied or redirected safely; no draft or private download is exposed. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/missing-portfolio) | `/missing-portfolio` | Open an unknown username and a known private test username. | Both remain unavailable publicly; there is no fallback to the site owner's portfolio. | Not run |
+| 5 | [Open MyDevStudio login](https://mydevstudio.vercel.app/login) | `/login` | Open the signed-out page on desktop. Repeat with reduced motion and at phone width. | The right panel shows a portfolio and CV illustration that plays once on load. Reduced motion shows the static illustration. The sign-in form is visible on mobile. | Not run |
+| 6 | [Open a previous studio link](https://mydevstudio.vercel.app/admin/jobs) | `/admin/jobs` | While signed in, open a saved `/admin` address. | The browser lands on `/studio/jobs` and shows that account's Job Hunter. | Not run |
+
+### Related evidence and detail
+
+- [e2e/studio/login/login.spec.ts](../../apps/my-dev-studio/uitests/e2e/studio/login/login.spec.ts)
+- [e2e/portfolio/missing.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/missing.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## background-layers
+
+**Layered backgrounds and spotlight**
+
+Start the local Storybook app. Open [Layer Gallery](http://127.0.0.1:6006/?path=/story/ui-layout-background--layer-gallery) and check that gradients, dots, grids, and lines are visible in light, dark, and Copper themes. At phone width, all four examples should fit the viewport.
+
+Open [Layered Spotlight](http://127.0.0.1:6006/?path=/story/ui-layout-background--layered-spotlight). Move the mouse across the panel and then outside it. The decoration should follow and then return to its original position. Repeat with reduced motion enabled and check that the mask stays fixed and the heading stays visible.
+
+**Evidence:** Chromium verified the layer gallery and spotlight in light, dark, and Copper themes. It also verified the gallery at 360px and the stationary spotlight with reduced motion enabled.
+
+Return to the [manual testing index](#index).
+
+---
+
+## billing
+
+**Sandbox billing, assignment, quota and readiness screens**
+
+**Scope/status:** Sandbox integration; billing-reliability roadmap remains separate.
+
+**Prerequisites:** Use Stripe test configuration only, a disposable account and signed test webhooks. No live payment keys.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Inspect Free/Pro status, configured test price, assignment and separate assistant allowances. | Status and readiness explain the actual account state without granting access from a checkout return URL. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Use test checkout/portal in a configured sandbox; return and Refresh status after the signed test webhook. | Verified server state determines access; refresh itself creates no payment/model request or usage attempt. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Assign the eligible portfolio and enable/disable portfolio AI chat. | Private assistant and visitor opt-in remain separate, with publication/allowance checks. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Use fixtures for missing configuration, exhausted allowance and a failed portal/provider operation. | Safe errors and recovery actions appear; no quota or authorization bypass occurs. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Open Subscription settings at desktop and mobile widths. Use Appearance controls to switch between light and dark. | The settings panel, plan headings, and usage bars remain readable, with no horizontal scrolling. | Local browser fixtures passed in light and dark at both widths. Hosted preview not run. |
+
+### Related evidence and detail
+
+- [e2e/studio/billing/billing.spec.ts](../../apps/my-dev-studio/uitests/e2e/studio/billing/billing.spec.ts)
+- [docs/features/stripe-billing.md](../dev-studio/stripe-billing.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## built-in-sections
+
+**Built-in sections, item selection and order**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Use several fictional entries in every built-in collection.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Section display; change a built-in section's renderer and hide another section. | Only compatible renderers are selectable; the private preview reflects visibility. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select a subset of items, then select none and reset to defaults. | Subset, empty and default/all selections remain distinct; private projects never become public. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reorder with pointer/touch, move buttons and keyboard; save and reload. | Order persists and focus remains usable; no automatic publication occurs. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | After separate publication, compare the website and public CV settings. | Website section order/selection does not silently redefine independent CV inclusion/layout. | Not run |
+
+In the Projects content editor, confirm that Section visibility and layout starts open. Use Preview sections to switch between sections while the input fields above stay in place. Try Row and Column with Cards, Gallery, and List. Uncheck a project on its preview item, then restore it under Excluded items. Save, reload, and confirm the arrangement and inclusion choices persist. Check a narrow viewport and confirm that private projects stay out of the preview.
+
+### Related evidence and detail
+
+- [e2e/portfolio/section-settings.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/section-settings.spec.ts)
+- [e2e/portfolio/section-order.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/section-order.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## catalog-generation
+
+**Workspace catalog generation — manual testing**
+
+**Scope/status:** Implemented generator for every package discovered through `pnpm-workspace.yaml`, including apps and tools. Hand-written guidance lives in `catalog.template.md`; package references are generated. Dependency rows resolve `catalog:` specifiers from the workspace catalog in `pnpm-workspace.yaml`. UI registry markers retain their existing behavior and validation.
+
+**Prerequisites:** Node 24.15+ below 25, pnpm 11 and installed dependencies. No account, database, provider key or browser is required. Use fictional fixture workspaces for failure and symlink checks. Keep existing source templates under version control.
+
+**Manual result:** Not run. Automated evidence is separate. URLs provide repository context; the CLI has no HTTP route.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (CLI context) | Run `pnpm generate:catalogs` and then `pnpm check:catalogs`. | Every discovered workspace package has an up-to-date catalog; existing guidance is preserved in a source template. | Not run manually |
+| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm generate:catalogs --package @shared/ui`, then `pnpm check:ui-catalog`. | Only the selected package is generated; existing UI registry sections and config consistency checks are retained. | Not run manually |
+| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | In a disposable fixture workspace, change a declared export or script, run check mode, then generate and check again. | Check mode detects staleness without changing files. Generation updates the reference deterministically; repeat generation leaves files unchanged. | Not run manually |
+| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec vitest run --project unit tools/cli/catalog/catalogs.test.ts`. | Workspace discovery/exclusions, templates, symbols, conditions, command escaping, read-only checks, CLI exit codes and unsafe paths are verified with fixtures. A `catalog:` dependency renders the version from `pnpm-workspace.yaml`, and a missing catalog entry fails generation. | See automated evidence below |
+| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Open a generated `CATALOG.md` dependency table after `pnpm generate:catalogs`. | The version column shows the workspace catalog version, such as `19.3.1`, rather than the `catalog:` token from `package.json`. | Not run |
+
+Symbol inventory does not execute implementation modules. The UI adapter loads the existing pure registry/config metadata for its consistency checks. Generation does not call models, install packages or use the network. A missing template for an already generated catalog is an error: restore its source rather than copying rendered output back into a template. See [CLI usage](../../tools/cli/README.md#generate-catalogs-for-every-workspace-package).
+
+### Automated evidence
+
+Verified locally on 2026-11-07: all 16 workspace catalogs passed `pnpm check:catalogs`; the UI compatibility check also passed. The full suite passed 677 tests across 191 files, including 13 generator tests. Root/workspace type checking passed all 14 tasks. Targeted code and guide lint checks passed. Fixture tests verify creation, read-only checks, idempotence, discovery/exclusions, static symbols, escaping, CLI failures and path safety.
+
+---
+
+## chatgpt-job-import
+
+**Import ChatGPT job research into Job Hunter**
+
+**Scope/status:** Local paste-and-review import. Automatic delivery is not available. Apply `supabase/migrations/20261121033000_chatgpt_job_import_reports.sql` on a disposable database before checking report history. Do not apply it to production from this change. Set `JOBS_CHATGPT_IMPORT=false` to hide the importer without deleting saved research.
+
+**Prerequisites:** A confirmed disposable account, the Job Hunter tables, and the import-report migration. Redis is required on Preview and Production; without it those deployments refuse new imports. Local development without Redis still accepts a paste. Use fictional companies and public example URLs. Do not paste recruiter addresses, private email, or live candidate data.
+
+**Manual result:** Not run. Record the preview URL, commit, tester, date and safe evidence when executing.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open Job Hunter](http://localhost:3001/studio/jobs) | `/studio/jobs` | Sign in, open **Import ChatGPT research report**, paste a fictional `schemaVersion: 1` report with one public HTTPS job, and click **Preview report**. | The preview lists **ChatGPT research · unverified**, the original link, unknown or unverified salary, and does not add a Discover card yet. | Not run |
+| 2 | [Confirm the import](http://localhost:3001/studio/jobs) | `/studio/jobs` | Click **Confirm import**, then reload Discover. | The role appears as unverified research with a local import time. It is unscored. No application is created and no browser alert is sent. | Not run |
+| 3 | [Repeat the same report](http://localhost:3001/studio/jobs) | `/studio/jobs` | Preview and confirm the same URL again, including a tracking parameter such as `utm_source`. | The preview says **already imported**. Confirm adds no second card and no alert. Import history shows another row with zero new jobs. | Not run |
+| 4 | [Reject a bad report](http://localhost:3001/studio/jobs) | `/studio/jobs` | Preview six jobs, a `javascript:` URL, and a report that adds `recruiterEmail`. | The request is rejected with a field path. The response does not echo the rejected address. Saved jobs stay unchanged. | Not run |
+| 5 | [Check another account](http://localhost:3001/studio/jobs) | `/studio/jobs` | Sign in as a second confirmed account and open Job Hunter. Then sign out and open the same URL. | The second account does not see the first account's imports. A signed-out visitor is sent to login. | Not run |
+| 6 | [Hide the importer](http://localhost:3001/studio/jobs) | `/studio/jobs` | Set `JOBS_CHATGPT_IMPORT=false`, restart the app, and reload Job Hunter. | The import form is gone. Previously imported cards remain. | Not run |
+
+### Contract
+
+ChatGPT's consumer scheduled tasks deliver a chat result. OpenAI's help center documents event triggers for Gmail, Slack and GitHub only, and personal data exports do not include scheduled-task output ([Scheduled tasks in ChatGPT](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)). The Agents API can schedule its own sessions ([Scheduled automations](https://developers.openai.com/api/docs/guides/agents-api/sessions/automations)), which is a different product and would require an API key. V1 does not call either one. The supported path is a person copying the JSON below.
+
+Imported rows use the existing `job_listings` and `job_matches` tables. `source` is `chatgpt_research`, match `state` stays `new`, `score` stays null, and `notified_at` stays null until a later reviewed action. There is no staging table: pending review is the existing Discover state. A separate `job_import_reports` row records the title, summary, counts and time, including a report with zero jobs. The raw paste is not stored.
+
+Identity is the signed-in user plus a hash of the canonical HTTPS URL. Tracking parameters (`utm_*`, `fbclid`, `gclid`, `mc_cid`, `mc_eid`) are removed and the remaining query parameters are sorted, so the same posting dedupes. Other parameters, including provider job ids, stay in the URL. Two different URLs at the same company stay two jobs. The report has no separate provider id field because the research payload does not supply one that is independent of the URL.
+
+Preview and confirmation on the [Job Hunter page](http://localhost:3001/studio/jobs) submit a Server Action. The action accepts at most 20,000 characters and five jobs. With Redis configured, one account can import 20 reports an hour and the app accepts 500 a day. A Redis failure or a hosted deployment without Redis refuses the import. `JOBS_CHATGPT_IMPORT=false` hides the form and disables the action.
+
+Validation errors name the field path and a short message. They do not return the rejected value. Unsupported fields, including recruiter contact fields, are rejected. The server does not fetch the supplied URL. Import does not score a CV, create an application, or send a push alert. Saving, dismissing, opening the external site, and preparing a CV remain the existing Job Hunter actions and happen only after review.
+
+### User flow
+
+1. Sign into MyDevStudio and visit `/studio/jobs`.
+2. Open **Import ChatGPT research report**.
+3. Paste a JSON report with the exact format below. It must contain no more than five jobs. An empty `jobs` array is allowed.
+4. Select **Preview report** to validate the JSON without changing saved data. Review the reported candidates, duplicate indicators and unknown fields.
+5. Select **Confirm import**. The page refreshes; review imported items in Discover before saving or applying.
+6. The app marks these items as **unverified ChatGPT research**. Always independently check whether the position is active, location eligibility and salary.
+
+```json
+{
+  "schemaVersion": 1,
+  "report": {
+    "generatedAt": "2026-11-19T19:00:00Z",
+    "source": "chatgpt_automation",
+    "automationTitle": "Birleşik Kariyer ve İş Fırsatları",
+    "summary": "Bu kontrolde bir uygun ilan bulundu."
+  },
+  "jobs": [
+    {
+      "title": "Senior Frontend Engineer",
+      "company": "Example Company",
+      "originalUrl": "https://example.com/careers/frontend",
+      "location": "Spain",
+      "workModel": "remote",
+      "spainEligible": null,
+      "postedAt": null,
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": null,
+      "matchReason": "React and TypeScript match the profile."
+    }
+  ]
+}
+```
+
+The example is **fictional**. Do not import it as a genuine opportunity.
+
+### Automation output instruction (after release approval)
+
+Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task instructions:
+
+> Continue reporting in Turkish on every run, even with zero matches. At the end of the report, include one fenced `json` block conforming to `schemaVersion: 1` with report metadata and at most five verified candidate links. Use `source: "chatgpt_automation"`, current ISO timestamp, the automation title and a concise summary. Include title, company and direct public HTTPS job URL for each candidate. Optional fields: location, workModel (remote/hybrid/onsite/unknown), spainEligible (true/false/null), postedAt (ISO timestamp or null), salaryMin/salaryMax (numbers or null), salaryCurrency (three-letter code or null), matchReason, evidenceUrl (public HTTPS). Never invent unknown dates, eligibility, salary or evidence. Do not include recruiter email addresses, contact details or private email bodies. Return `jobs: []` when none qualify. Do not claim the JSON was sent to MyDevStudio; it must be copied and imported manually.
+
+### Security and limitations
+
+- The import action runs on `/studio/jobs` and requires a signed-in workspace.
+- The `schemaVersion` and job fields are strictly validated; body size is limited to 20,000 characters.
+- Only public HTTPS outbound job URLs are accepted; the server does **not** fetch supplied URLs.
+- The server determines the account from authentication, never the JSON.
+- URL tracking parameters are stripped for deduplication; two imports of the same job cannot create duplicate matches.
+- Imported items remain unscored pending review, and no applications or push alerts are generated by the importer.
+- Each confirmed report, including an empty one, adds a `job_import_reports` row with the title, summary and counts. Recruiter-message bodies are not stored.
+- Source of record for roles remains the existing Job Hunter `job_listings` / `job_matches` tables.
+- Run the unit, API route, Supabase RLS and desktop/mobile E2E suites in staging before rollout.
+
+### Existing references
+
+- [Job Hunter manual verification](#job-hunter)
+- [LinkedIn alert forwarding](#linkedin-job-alerts)
+
+---
+
+## ci-build
+
+**Fresh Next.js build and CI regression — task 04 support**
+
+**Scope/status:** Build fix shipped in PR #84; production verification is separate.
+
+**Prerequisites:** Use the linked PR and a local checkout if reproducing the build.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://github.com/yusufyilmz/devhub-showcase/actions/runs/41690690659) | `/yusufyilmz/devhub-showcase/actions/runs/41690690659` | Open Verify and inspect the parallel code-quality, unit, PGlite, Storybook and workspace-build gates. | The corrected run succeeds; the profile GET handler uses a required Request parameter. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/api/profile?knowledge=1) | `/api/profile?knowledge=1` | Open as the disposable owner, then signed out. | The owner receives its own saved/public knowledge view; signed-out access fails. | Not run |
+| 3 | [Open](https://github.com/yusufyilmz/devhub-showcase/actions) | `/yusufyilmz/devhub-showcase/actions` | Inspect a PR run versus a push to main without triggering a production action. | PR verification does not deploy production; Studio and Fitness browser suites run on PRs and main in separate, non-blocking CI jobs. A manual browser workflow is also available. | Not run |
+
+### Related evidence and detail
+
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml)
+
+Return to the [manual testing index](#index).
+
+---
+
+## companion-feature-guide
+
+**Companion feature guide and progress**
+
+**Scope and status.** MyDevStudio and My Fitness Studio show grouped product guides beside their companions. Signed-in progress is stored separately for each account. The companion offers a first tip after 18 seconds and waits at least 75 seconds between tips. Tips pause in hidden tabs, in the guide, and while a real notice takes priority. The same tip is shown at most once per browser per day. Visitors can browse their portfolio guide without account progress.
+
+**Prerequisites.** Run the local apps with disposable accounts. Apply `20261106093700_companion_features.sql` to the disposable database or use Storybook’s simulated progress. The migration seeds 34 Studio and 24 Fitness features.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result or evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio guide](http://127.0.0.1:6006/?path=/story/ui-display-agent-companion--studio-feature-guide) | `/?path=/story/ui-display-agent-companion--studio-feature-guide` | Wait 18 seconds, then open Feature guide. Expand the browser width or scroll the guide. | An introduction suggestion appears first. The guide lists all Studio features in groups. | Passed in Chromium with the test clock and the full 34-feature guide. |
+| 2 | [Fitness guide](http://127.0.0.1:6006/?path=/story/ui-display-agent-companion--fitness-feature-guide) | `/?path=/story/ui-display-agent-companion--fitness-feature-guide` | Mark a feature as used. Reopen the guide and turn off automatic tips. | Progress updates and the completion stays checked. Automatic tips stop while the setting is off. | Passed with 24 entries, a simulated completion, and an opt-out that survived reload. |
+| 3 | [Studio owner draft](http://localhost:3100/desktop-ai-owner/edit) | `/desktop-ai-owner/edit` | Clear Short introduction in the private fixture draft. Click Draft with Studio when the companion offers help. | The AI assistant composer opens with an editable prompt. Only the user's Send action submits it. | Passed with a signed-in fixture and all 34 features marked used. Opening the prompt sent no model request. |
+| 4 | [Studio progress endpoint](http://localhost:3100/api/companion-progress) | `/api/companion-progress` | Mark a Studio feature as used with one account, then load the guide with another account. Retry marking the same feature. | Progress is scoped to the signed-in owner. Repeated completion is idempotent. | Passed in a disposable PostgreSQL database. A second account could neither see nor change the first account’s progress. Duplicate completion stayed a single row. |
+| 5 | [Fitness workspace](http://localhost:3200/?view=day) | `/?view=day` | Open an editable fixture with a due activity while a tip would be eligible. Dismiss the real reminder. | The reminder takes priority, and a tip can only appear after the reminder clears. | Passed in the Fitness Reminder story. The first tip appeared only after dismissing the reminder. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## completion
+
+**Completion checklist — task 06**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Use a sparse disposable profile.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Expand Portfolio checklist and inspect incomplete items. | Missing content is explained and each relevant item links to an editor control. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Follow an incomplete item and add the requested fictional content. | The intended tab/field opens and checklist progress updates from the draft. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Remove the content again, then save or discard. | Progress reflects the current draft; the checklist does not silently save or publish. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/editor-guidance.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/editor-guidance.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## curated-templates
+
+**Curated profession presets — task 12**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Use an owner with fictional content, hidden/private items and a custom section.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Layout and apply a different curated profession preset. | Portfolio layout, section presentations and order change in the draft. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Inspect existing text, private projects, hidden sections, custom sections, theme and PDF settings. | Authored facts and independent settings are retained; the preset does not copy fictional example facts. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Preview your draft, then save, reload and review publication separately. | Composition matches the preset; saving persists it without automatically replacing the public version. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | After explicitly publishing on the disposable account, compare galleries, carousels, timelines or tabs. | The selected composition works publicly with the same permitted content. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/portfolio-types.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/portfolio-types.spec.ts)
+- [docs/testing/portfolio-presentation.md](portfolio-presentation.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## custom-sections
+
+**Custom section catalog and rich compositions**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Use a disposable profile and representative gallery, chart/stat, map, carousel, accordion and tab sections.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Custom sections; choose a Section starter, add a section and add fictional items. | The selected family exposes appropriate fields and a compatible presentation. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Duplicate a section, change the copy, bind another to profile content, and hide/remove a section. | Copies have independent identities; source bindings use permitted records; hidden/removed content disappears from preview. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Test carousel buttons, tab arrows, accordion summaries, map links and long/empty content. | Interactions are accessible and stable; no invented business numbers or live integrations are implied. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Save, review and explicitly publish the disposable profile; compare with preview. | Only published allowed content appears, with keyboard/touch behavior and no overflow. | Not run |
+
+### Related evidence and detail
+
+The homepage catalog preview uses a lookup for its illustrations. Its unit coverage verifies that every registered section has a nonempty preview, in addition to reveal, category and search behavior. This refactor preserves the rendered controls and layout; browser verification remains Not run.
+
+- [e2e/edit/custom-sections.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/custom-sections.spec.ts)
+- [e2e/portfolio/section-library.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/section-library.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## cv-import
+
+**Consent and reviewed CV import**
+
+**Scope/status:** Optional configured integration.
+
+**Prerequisites:** Use a disposable owner, fictional PDF/DOCX/text under 3 MB and the documented provider/Redis setup. Paid attempts may be consumed.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Import CV and select a valid fictional file without consent. | Processing stays unavailable until the explicit provider consent is given. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Process after consent; review/edit extracted fields and uncheck a replacement group. | Provider results are inspectable and editable; unselected groups preserve existing content. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Cancel one review; process again and Apply reviewed details to draft. | Cancel changes nothing; apply changes only the draft and new projects remain private. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Try an unsupported/oversized file and a provider failure using fixtures; retry appropriately. | Readable errors, retained draft and no invented successful import; save/publication remain separate. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/cv-import.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/cv-import.spec.ts)
+- [e2e/home/cv-import.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/cv-import.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## cv-layouts
+
+**PDF settings and ATS layouts — task 27**
+
+**Scope/status:** Implemented; ATS compatibility is not guaranteed.
+
+**Prerequisites:** Use a long fictional career with Unicode names, links and several pages.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open PDF; choose ATS-friendly, then ATS-friendly compact and inspect page/text/inclusion options. | Both ATS layouts are available beside the existing layouts; settings remain independent of website layout. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save the draft and use Download my saved CV. | The PDF uses saved values and selected settings, not unsaved changes. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | After separate publication, download the public CV and copy its text into a text editor. | Text is selectable in a sensible one-column reading order with headings, links and expected career entries. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Exclude a contact field or content group, save and compare private/public output at the proper publication stage. | Only the intended output choices change; no automatic replacement of the published CV occurs. | Not run |
+
+### Related evidence and detail
+
+- [docs/testing/portfolio-presentation.md](portfolio-presentation.md)
+- [e2e/edit/portfolio-types.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/portfolio-types.spec.ts)
+
+Return to the [manual testing index](#index).
+
+### Source reorganization checks
+
+PDF preparation and rendering now live in `packages/templates/src/cv/`, with separate data, definition and render modules. ATS content and section-order tests are colocated. Studio CV import/review and settings controls live under `src/studio/import/` and `src/studio/settings/`. Template types live in `src/types/cv-template.d.ts`. The existing public package entry points are retained.
+
+Run `pnpm --filter @shared/templates typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project unit packages/templates apps/my-dev-studio/app/cv.pdf/route.test.ts tools/cli/generators/config.test.ts`. These local checks cover language/layout PDF output, ATS exclusions, section ordering, public consumers and generator behavior. Re-run the manual steps above against the matching preview when verifying rendered PDF appearance and editor interactions; automated success does not establish a manual or deployed pass.
+
+---
+
+## cv-versions
+
+**Private CV versions — task 25**
+
+**Scope/status:** Implemented; private-CV-library migration required.
+
+**Prerequisites:** Use fictional content and configured private library storage. This library has no browser recovery after leaving the screen.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open CV versions and Create fresh version from profile; edit its title, contact flags, layout, language and item selection. | Only that private version changes; its download stays unavailable until saved. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save CV versions, duplicate one and change the copy. | The original version and canonical portfolio retain their independent data. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reload, select each saved version and Download saved version. | The selected saved content, contact choices, layout, language and order match the download. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/api/cv-variants) | `/api/cv-variants` | Try signed-out access and the second disposable account; exercise a stale library save in two tabs. | Other accounts cannot read the library; conflicts keep local edits on screen and do not publish anything. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/cv-versions.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/cv-versions.spec.ts)
+- [docs/testing/private-cv-versions.md](private-cv-versions.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## deployments
+
+**App deployment routing and free Actions — manual testing**
+
+**Scope/status:** Implemented workflow routing and free-only guards. Configuration inspection is separate from actual post-merge deployment. A green local suite does not prove that GitHub's stored token can deploy Fitness or that billing is zero.
+
+**Prerequisites:** Matching PR/commit, public monorepo, existing Vercel projects and [deployment setup](../deployments.md). Use reviewed main-branch changes for production acceptance; do not modify real fitness records to test routing.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open a PR changing only `apps/my-dev-studio/`. Inspect Select affected apps and Verify. | Studio true, Fitness false; PR cannot deploy production. | Local real-Git and policy tests passed; new hosted workflow not yet run. |
+| 2 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Repeat with only `apps/my-fitness-app/`, then a shared package. Include a multi-commit push. | Fitness-only selects Fitness; packages select both; whole push range is checked. | Local real-Git tests passed. Hosted main deployments not run. |
+| 3 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Use a documentation-only PR. | Verify still runs, both production deployments skip. | Local path policy tests passed; hosted check pending. |
+| 4 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Merge an approved app-only change after Verify passes. | Only the matching app deploys. Package/workflow changes deploy both. | Not run; requires the workflow PR to merge. |
+| 5 | [Studio](https://mydevstudio.vercel.app/) | `/` | After its selected deployment, open the homepage, examples and login. | Existing Studio remains available; no unrelated Fitness deployment. | Existing deployment identified; post-change production smoke test not run. |
+| 6 | [Fitness OS](https://yusuf-fitness-os.vercel.app/) | `/` | After the first monorepo Fitness deployment, open Today and More. Sign in only with the configured owner if testing a save. | Same production URL and saved workspace; app runs from the monorepo root setting. | Existing target and required variable names verified; new production release not run. |
+| 7 | [Fitness build settings](https://vercel.com/yusufyilmzs-projects/yusuf-fitness-os/settings) | `/yusufyilmzs-projects/yusuf-fitness-os/settings` | Inspect Root Directory, Node, install/build commands and outside-root access. | `apps/my-fitness-app`, Node 24, app-specific monorepo build/install, shared source allowed. | Applied and read back: app root, Node 24, app-specific commands and shared source access. |
+| 8 | [GitHub variables](https://github.com/yusufyilmz/devhub-showcase/settings/variables/actions) | `/yusufyilmz/devhub-showcase/settings/variables/actions` | Inspect VERCEL_FITNESS_PROJECT_ID. Do not reveal tokens. | Matches the existing `yusuf-fitness-os` project, using existing monorepo deployment credentials. | Variable set and read back; matches the verified existing project. |
+| 9 | [Standalone Fitness workflow](https://github.com/yusufyilmz/yusuf-fitness-os/actions/workflows/ci-cd.yml) | `/yusufyilmz/yusuf-fitness-os/actions/workflows/ci-cd.yml` | Inspect its enabled/disabled status after cutover preparation. | Disabled; private repo no longer consumes Actions time or overwrites the monorepo release. | GitHub API confirms disabled_manually; no code/history deleted. |
+| 10 | [Actions settings](https://github.com/yusufyilmz/devhub-showcase/settings/actions) | `/yusufyilmz/devhub-showcase/settings/actions` | Confirm public visibility, standard runners and a cache maximum of 10 GB. Inspect browser workflow output. | Only free standard runner jobs; no new artifact uploads or larger-runner configuration. | Cache ceiling read and set to 10 GB; workflow policy tests passed. |
+| 11 | [Billing budgets](https://github.com/settings/billing/budgets) | `/settings/billing/budgets` | Set an Actions budget of $0 with Stop usage enabled and confirm its scope. | Billable overage is stopped according to GitHub's supported budget controls. | Not run: personal billing UI requires account-owner confirmation; no API access to this setting. |
+| 12 | [Workflow dispatch](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | On main, select Fitness in Run workflow after cutover. Try a non-main branch separately. | Main verifies then deploys only Fitness; non-main never gets production deployment steps. | Manual-target selection and workflow gates tested locally; no production dispatch run. |
+| 13 | [Concurrent runs](https://github.com/yusufyilmz/devhub-showcase/actions) | `/yusufyilmz/devhub-showcase/actions` | Inspect real runs when approved changes arrive close together. | Old same-app releases skip; an unrelated app change does not discard a pending app release. | Local real-Git stale-release tests passed; concurrent live deployment not run. |
+
+### Code Quality and Verify
+
+In an approved post-merge run with a Code Quality failure, open the job list and inspect **Verify** and the selected deployment jobs. Expect **Verify** to pass when Unit tests, PGlite database tests, Production monorepo build, and Build Storybook succeed. The affected deployment should start and Code Quality should still show its failure. A failure in any of the four required jobs should block the deployment. Hosted check **Not run**. [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml)
+
+### Verification recorded on 2026-11-05
+
+- `pnpm check`: passed.
+- `pnpm test`: 535 workspace tests and 45 Fitness tests passed (580 total).
+- Actionlint 1.7.12: all three workflows passed schema/expression checks.
+- Studio and Fitness production builds: passed locally.
+- Existing Fitness production deployment remains READY at its existing domain; project configuration changes did not create a new release.
+- The account-wide $0 billing budget and the first post-merge deployment are still unverified; the table above does not mark them complete.
+
+### Repeatable local checks
+
+`pnpm exec vitest run --project unit tools/cli/ci/changes.test.ts` exercises actual Git histories, moved files, shared paths, missing history, PR comparisons and stale-release rules. Actionlint validates GitHub syntax. Neither invokes Vercel, uses deployment tokens, changes billing, nor writes production data.
+
+The first merged workflow edit selects both apps by design. Follow the rollback instructions in [deployment setup](../deployments.md) before re-enabling the standalone repository; never leave two production publishers active.
+
+---
+
+## design-system-consistency
+
+**Design system consistency**
+
+Scope: shared section typography, StudioButton Figma typography, and existing radius/spacing mappings. Code is local; Figma edits are saved in the existing file. No production data is involved.
+
+### Prerequisites
+
+Use fictional Storybook fixtures. Run `pnpm --filter storybook-app storybook` on port 6006 with the repository Node/pnpm versions. Use the same viewport and toolbar appearance for comparisons. Figma requires access to the existing MyDevStudio file.
+
+### Manual checks
+
+1. Open [SectionHeading stories](http://localhost:6006/?path=/docs/ui-src-sections-section-section-heading--docs), route `/?path=/docs/ui-src-sections-section-section-heading--docs`. Select Standard, Display Small, Display, and Display Large at 1440px. Expected title sizes: 42, 52, 60, and 64px; heading levels remain semantic. At 375px, check wrapping and the responsive minimums. Actual: **Not run**; Storybook cannot listen on a network port in this session. The source fixtures and focused unit tests are available.
+2. Open [Section spacing contract](http://localhost:6006/?path=/story/ui-sections-section-spacing-contract--mixed-sections), route `/?path=/story/ui-sections-section-spacing-contract--mixed-sections`. Check Light, Dark and Cyan; Compact/Spacious; Square/Pill; and a non-Studio portfolio display font. Expected: semantic colors and font overrides remain effective; standard headings never exceed 42px. Actual: **Not run**; local server blocked. Do not treat Figma screenshots as runtime verification.
+3. Open [Figma StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103`. Inspect all 30 variants and the Hero split/cover, canonical Project card and overview actions. Expected: Geist, linked styles/font/size variables, original IDs and label overrides, no clipped actions. Actual: structural audit passes for all 30 labels and all file consumers; matched before/after screenshots inspected. See [evidence](design-system-consistency-2026-12-05.md).
+4. Open [Figma SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332`. Inspect the 3 levels × 4 visual variants. Expected: standard 42px; opt-in 52/60/64px; original standard component IDs retained. Actual: read-back and wrapper screenshot verified; responsive clamps are implemented in React, not simulated by resizing these fixed desktop Figma specimens.
+5. Open [type role specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=416-325), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=416-325`. Inspect Type Small/Base/Large and Radius/Spacing token definitions. Expected: body 13.125/15/16.875px; item 16.625/19/21.375px; full radius 9999 in every mode; fixed spacing 40 in every density. Actual: variable values and bindings read back; manual mode switching **Not run**.
+6. Open [legacy Projects](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=344-15670), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=344-15670`. Inspect set `344:16607` before considering archival. Expected: retain while dependencies exist. Actual: all 11 file pages scanned; 15 instances still reference this set within its review boards. Neither container nor set was archived. External-file dependencies were not verified.
+
+### Automated and hosted evidence
+
+Focused heading, section-frame and StudioButton unit tests: 13 passed. Full checks and current limitations are recorded in the [consistency checklist](design-system-consistency-2026-12-05.md). Preview deployment and provider behavior: **Not run**. Persistence, authorization and conflict tests are not applicable to these presentation-only changes.
+
+---
+
+## draft-recovery
+
+**Browser recovery, failed save and conflicts — task 08**
+
+**Scope/status:** Implemented for the main editor.
+
+**Prerequisites:** Use two tabs in one disposable account. Recovery is local to this browser/session.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Edit without saving; wait for Recovery saved in this tab, reload and inspect Review recovered work. | The latest local draft is offered for review; no server save or publication occurred. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose Restore recovered draft, then simulate a failed save using the fixture test. Retry after clearing the failure. | Draft content survives the failure and can be saved explicitly. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save a newer revision in the second tab, then try saving the first tab's stale draft. | A conflict is shown instead of overwriting the newer save. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Compare/reconcile recovered work with the newer saved revision before retrying. | The UI does not silently replace newer work; public content remains unchanged. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/editor-workflow.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/editor-workflow.spec.ts)
+- [docs/testing/manual-editor-checks.md](manual-editor-checks.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## editor-presentation
+
+**Studio editor header, sections and footer**
+
+**Scope/status:** Implemented for the studio editor. The grouped site footer is shared with the MyDevStudio homepage.
+
+**Prerequisites:** Use a disposable confirmed owner with a saved profile, or run the local Playwright fixtures. Use the [shared setup and result rules](#before-you-start). Replace `test-owner` with the disposable account's username.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Edit your portfolio](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Load the editor at desktop and phone widths. Use the skip link and inspect the Workspace, Examples and Help links. | The studio header identifies the workspace. The editor title, save action and revision status fit at both widths. | Local Chromium verified layout at 1440px and 390px. Hosted review pending. |
+| 2 | [Import Google](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select Import Google. Read the privacy information, change categories and check the consent label. | The heading, explanation, checkbox choices and permission controls are distinct. Reading profile data requires explicit consent. | Desktop and mobile fixtures verified consent and applying details to an unsaved draft. Hosted review pending. |
+| 3 | [Studio footer](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Scroll below Preview your draft and the draft action row. Follow Portfolio examples in the footer. | Draft actions appear before the site footer. The grouped Studio, Explore and Resources links reflow on mobile. Portfolio examples opens the homepage at the examples section. | Local Chromium verified link groups, the lower copyright line and the examples link at both widths. Hosted review pending. |
+| 4 | [Homepage footer](https://mydevstudio.vercel.app/) | `/` | Open the footer while signed out. Follow Sign in and use the browser Back button. | The grouped footer shows the signed-out action. Sign in opens the login page. | Local homepage checks verified that Sign in opens the login page. Hosted review pending. |
+
+### Related verification
+
+- [Google import and consent fixture](../../apps/my-dev-studio/uitests/e2e/edit/google-import.spec.ts)
+- [Editor save and recovery fixture](../../apps/my-dev-studio/uitests/e2e/edit/editor-workflow.spec.ts)
+- [Homepage browser checks](../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts)
+- [Google import manual guide](#google-import)
+
+Return to the [manual testing index](#index).
+
+---
+
+## editor-workspace
+
+**Portfolio editor workspace — manual testing**
+
+**Scope/status:** Local implementation keeps the “Edit your portfolio” studio heading. The default view is the private preview. Edit and section navigation open the selected form inline. Phone screens default to the Mobile preview and other screens to Desktop. Production deployment is not verified.
+
+**Prerequisites:** Run the local fixture server and application using the Playwright configuration. Use the disposable desktop/mobile preview-owner and workspace-owner accounts; never use a production account for failure or conflict checks. Desktop width: 1440px; mobile: 390px; tablet: 1024px. See [shared setup and result rules](#before-you-start).
+
+**Inline editor verification:** `pnpm check`, 695 unit tests, the MyDevStudio production build, and six desktop and mobile Chromium tests passed. Browser checks used local fixtures and covered compact sidebar navigation, mobile section selection, draft retention, save retry, and guided setup recovery. The manual walkthrough is pending.
+
+**Previous lightbox integration verification — 7 November 2026:** Production build, `pnpm check` and all 632 unit tests passed, plus 28 focused component tests. The broad editor and managed-portfolio browser run passed 36 cases and skipped the existing duplicate mobile review test. Six stale-selector/storage-key failures passed after test updates; the mobile Google onboarding click still times out because layout content intercepts it. Device defaults, focus, draft retention, private saves, failure/retry, layouts and managed editing are covered with local fixtures. No deployment or live provider verification is claimed.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | At 1440px, click Collapse sidebar, select Publishing, and click Expand sidebar. | The sidebar starts at the top. Header and footer narrow with it. Publishing opens in the workspace. | Not run |
+| 2 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Change Professional title; select Experience, expand an entry, then return to Profile. | Draft values remain; only the selected collection entry is expanded. No save or publish occurs from navigation. | Not run |
+| 3 | [Mobile editor](http://localhost:3100/mobile-preview-owner/edit) | `/mobile-preview-owner/edit` | At 390px select an Editor section; use Back to preview, then Edit. | The picker includes grouped sections. The form and save actions fit the page. Back to preview displays the unsaved draft. | Not run |
+| 4 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Select CV in the preview; change website/CV field visibility independently. | CV content uses CV-specific visibility; private projects and birthdate are excluded. Saved PDF download is clearly distinguished from unsaved content. | Not run |
+| 5 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Choose Review & publish with an unsaved draft. | Publishing opens; Review publication stays disabled until Save changes succeeds. Saving alone does not publish. | Not run |
+| 6 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Simulate one failed PUT; Save changes, retry, then reload. | Failure retains edited fields. Retry persists the draft; reload shows the saved value. | Not run |
+| 7 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open Draft tools; test checklist, undo/redo; reload unsaved work. | Controls remain available; actionable recovery notice appears above the workspace; stale revisions still block saving. | Not run |
+| 8 | [Public portfolio](http://localhost:3100/desktop-preview-owner) | `/desktop-preview-owner` | Visit while signed out, then open the owner editor using another disposable account. | Private public page stays unavailable; unauthorized owner edits stay blocked. | Not run |
+
+### Save status footer
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open the editor, change the professional title, then click **Save changes**. | The status and revision sit flush against the bottom of the heading card. The status reflects the unsaved edit and the revision updates after saving. | Not run |
+| 2 | [Mobile editor](http://localhost:3100/mobile-preview-owner/edit) | `/mobile-preview-owner/edit` | Open at 390px and check the bottom of the heading card. | The save status and revision fit in the footer without extra space inside the card. | Not run |
+
+### Previous device preview and lightbox checks
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 9 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open on desktop without touching the size controls. | Preview is visible; Desktop · 1280px is selected; edit fields are inside a closed lightbox. | Passed in local automated checks; screenshots reviewed |
+| 10 | [Mobile editor](http://localhost:3100/mobile-preview-owner/edit) | `/mobile-preview-owner/edit` | Open on a phone without touching the size controls. | Preview is visible and Mobile · 375px is selected. | Passed in local automated checks; screenshots reviewed |
+| 11 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Click Edit, change Professional title, close with Escape, then reopen Edit. | Lightbox traps keyboard focus; closing returns focus to Edit; preview updates; unsaved text survives closing and reopening. | Passed in local automated checks; screenshots reviewed |
+| 12 | [Mobile editor](http://localhost:3100/mobile-preview-owner/edit) | `/mobile-preview-owner/edit` | Edit, use the section picker, then Save changes; simulate one failed request before retry. | Form remains scrollable; footer actions stay available. Save uses the existing form. A failure retains values and a successful retry saves privately. | Passed in local automated checks; screenshots reviewed |
+| 13 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Choose Tablet manually; open and close Edit or resize the browser. | The explicitly selected preview size is retained. | Passed in local automated checks; screenshots reviewed |
+
+### Related evidence and detail
+
+- [Figma design](https://www.figma.com/design/kUZPyqUNjpMnUpwFATHp45?node-id=3-223).
+- [Workspace and CV projection tests](../../packages/assistant/src/portfolio/components/editor-workspace/editor-workspace.test.tsx).
+- [Collection editor tests](../../packages/ui/src/editors/collection-editor/collection-editor.test.tsx).
+- [Preview isolation tests](../../packages/assistant/src/portfolio/components/portfolio-preview/ResponsivePortfolioPreview.test.tsx).
+- [Editor browser checks](../../apps/my-dev-studio/uitests/e2e/edit/editor-workspace.spec.ts).
+- [Existing recovery guide](#draft-recovery) and [publication guide](#publication).
+
+The CV panel previews content and visibility. PDF layout and pagination continue to use the existing saved-CV download. No publication, ownership or database rules change in this feature.
+
+- At [Edit portfolio](http://localhost:3001/test-owner/edit) (`/test-owner/edit`), scroll below the editor. Expect the editor actions at the bottom without a marketing footer overlapping the sidebar. Manual verification pending.
+
+---
+
+## environment-modules
+
+**Application environment modules — manual testing**
+
+**Scope/status:** Both apps use their typed env modules for runtime configuration. Shared packages and standalone seed scripts retain their own environment access. Import the app module using a relative path; the Studio alias currently covers only features.
+
+**Prerequisites:** Node 24, pnpm 11 and installed dependencies. Copy each app’s `.env.example` to its own `.env.local`; use disposable credentials. Empty optional settings are treated as absent. Existing feature guards still enforce integration requirements. No production credentials are needed to validate schemas.
+
+**Manual result:** Not run. Modules validate when app consumers import them. No explicit build-configuration import has been added.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio](http://localhost:3001/) | `/` | Import the Studio env module in a temporary local consumer and read an optional setting with no credentials configured. | Undefined optional value; no missing-credential validation error. | Not run |
+| 2 | [Fitness](http://localhost:3002/) | `/` | Import the Fitness module in a temporary local consumer, set `APP_URL=invalid`, restart and then retry with `http://localhost:3002`. | Invalid URL fails validation; corrected URL passes. | Not run |
+| 3 | [Studio](http://localhost:3001/) | `/` | In a temporary client consumer, attempt to read a server-only setting. Remove the temporary consumer afterward. | Access is rejected; secret value is not returned. | Not run |
+
+Settings are strings, including flags and numeric limits, to preserve existing comparisons. No defaults replace existing feature-specific fallbacks. The modules do not load `.env.local` themselves; Next.js handles loading for app execution. Standalone scripts must load their environment explicitly.
+
+---
+
+## examples
+
+**Server-rendered fictional portfolios and images**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** No account or database is needed for fictional examples.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Reload with browser JavaScript disabled, then inspect the example cards. | Example content and artwork are present in the server response; no client fetch is needed to discover them. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/p/examples/lena-park) | `/p/examples/lena-park` | Open the fictional portfolio, follow its sample CV download and return. | A complete example and PDF load; the page is clearly fictional and requests no indexing. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Try designer, retail, consultant, engineer, trainer and writer audiences. | Examples use different compositions and relevant images; layouts do not all repeat one vertical section stack. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/p/examples/lena-park) | `/p/examples/lena-park` | Block an example image request and reload. | Useful text and navigation remain readable; no unrelated content disappears. | Not run |
+| Autoplay | [Open portfolio examples](https://mydevstudio.vercel.app/#examples) | `/#examples` | Wait six seconds, select Pause portfolio examples, then Play portfolio examples. Open a preview and check again with reduced motion enabled. | The carousel advances one card at a time, loops at the end, and pauses when requested, while a preview is open, or when reduced motion is enabled. | Timer, loop, pause and reduced-motion unit checks. Hosted check pending. |
+| Appearance | [Open the homepage](https://mydevstudio.vercel.app/) | `/` | Scroll to Your theme. Your character. and inspect the theme tiles and the Palette colors list. | Studio, Paper, Graphite, Bloom, Gloom, Ink, Dune and Harbor are theme tiles. Palette colors stay in a separate list. | Not run |
+| Assistant backdrop | [Open Examples](https://mydevstudio.vercel.app/#examples) | `/#examples` | Scroll from the example carousel into the Studio Assistant on desktop and mobile in light and dark mode. | The orbits and glow fade in at the section edge. The heading and prompt stay fully visible. | Not run |
+
+### Related evidence and detail
+
+- [e2e/examples/examples.spec.ts](../../apps/my-dev-studio/uitests/e2e/examples/examples.spec.ts)
+- [e2e/home/examples.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/examples.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## featured-portfolio
+
+**Featured engineer portfolio**
+
+**Scope/status:** Published engineer portfolio layout and featured introduction, including the résumé and contact actions, experience folders, and language cards.
+
+**Prerequisites:** Use the local Playwright fixture for the main portfolio and the Storybook engineer preview. Use the [shared setup and result rules](#before-you-start).
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Main portfolio](http://localhost:3100/yusufyilmz) | `/yusufyilmz` | Open at desktop and phone widths. Inspect Selected work and follow Explore my work. | The hero and work list sit side by side on desktop and stack on phones. The action scrolls to Projects. | Passed in Chromium at 1440px and 390px. The work link reached Projects and the layout fit the viewport. |
+| 2 | [CV PDF](http://localhost:3100/yusufyilmz/cv.pdf) | `/yusufyilmz/cv.pdf` | Open Download CV from the hero. | The linked route serves the published PDF. | Passed in the local fixture. The hero linked the CV and the route returned HTTP 200 with application/pdf. |
+| 3 | [Featured Storybook page](http://127.0.0.1:6006/?path=/story/pages-engineer-portfolio--spotlight) | `/?path=/story/pages-engineer-portfolio--spotlight` | Compare light and dark. Enable reduced motion and refresh. | The wash follows the palette. Reduced motion displays the full backdrop immediately. | Passed in the light and dark Storybook previews. The local main portfolio backdrop had no animation with reduced motion. |
+| 4 | [Standard Storybook page](http://127.0.0.1:6006/?path=/story/pages-engineer-portfolio--published) | `/?path=/story/pages-engineer-portfolio--published` | Compare the standard Engineer preview. | The standard Engineer layout uses its existing hero. | Passed in Storybook. The existing orbit was present and the featured work panel was absent. |
+
+On the main portfolio, also check that the intro and hero buttons have readable letter spacing and that the decorative backdrop stays behind the content at both viewport widths.
+
+### Section layout
+
+Open the fictional [Section Layout story](http://127.0.0.1:6006/?path=/story/assistant-portfolio-engineer-page--section-layout) at `/?path=/story/assistant-portfolio-engineer-page--section-layout`.
+
+| Action | Expected result | Evidence |
+| --- | --- | --- |
+| Compare adjacent sections and the footer at 1280px and 390px using comfortable spacing. | Sections and the footer have a 64px gap on desktop and a 48px gap at phone width. | Chromium measured a 64px gap in dark mode and a 48px gap in light mode. |
+| Inspect the Languages section and the About Me actions at both widths. | Each card shows the language and its saved proficiency. The cards use three columns at 1280px and one at 390px. The centered résumé and contact controls fit without overflow and wrap on phones. | Passed in both Chromium layouts. |
+| Select Harbor Library by click or keyboard. Compare the header surfaces with the Atlas project card. | The selected header moves together with the expanded details. Company names align left, dates align right, and inactive headers use the project card surface color. | A desktop click and mobile keyboard selection moved the header and opened the details. Header and project colors matched in both modes. |
+
+### Résumé preview
+
+On the [fixture portfolio](http://127.0.0.1:3100/yusufyilmz), open **View my Resume** in About Me. The link opens `/yusufyilmz/cv.pdf?view=1` in a new tab. Confirm that Chrome displays its PDF viewer. Use **Download CV** in the featured hero to compare the download at `/yusufyilmz/cv.pdf`.
+
+The fixture link target, valid PDF bytes, and `inline` and `attachment` response headers were verified on the production build. Chrome viewer interaction was unavailable in the test environment.
+
+Return to the [manual testing index](#index).
+
+---
+
+## fitness-assistants
+
+**Fitness assistant**
+
+**Scope/status:** The signed-in workspace header opens a full-page assistant at `/?view=Assistant`. AI modes generate drafts for review. Shopping lists use the existing weekly planner, and immediate notifications use the current device’s notification permission.
+
+**Prerequisites:** Use the branch preview, a disposable owner with a fictional gym plan, workout, and meal ingredients. For AI modes use configured preview `OPENAI_API_KEY`, `REDIS_URL`, and `REDIS_TOKEN`. Set the preview's allowed app origin. Use stubs to avoid provider usage. Grant browser notification permission on the test device for the send step. The production links identify the routes after rollout. Substitute the preview hostname for review.
+
+**Manual result:** Hosted verification pending.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Fitness Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Choose a plan, open **Fitness assistant**, select **Fitness Planner**, enter a fictional goal, and click **Send message**. | The proposal relates to the selected plan. Generating alone leaves tasks unchanged. | Local route and browser fixtures. |
+| 2 | [Fitness Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Click **Review** for a suggestion. Edit its title or notes and click **Save task**. | Only the reviewed suggestion is saved under the selected plan. | Local browser fixture. |
+| 3 | [Fitness Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Choose **Notification Coach**, select a workout, enter timezone or quiet-hour preferences, and generate. Click **Review schedule** and inspect the editor before saving. | The preview shows time, days and example copy. The editor pre-fills time and days. The preview itself sends no notification. | Local browser fixture. |
+| 4 | [Fitness Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Generate after a second session changes the saved plan, or try after using the test attempt allowance. | The app asks for a reload or reports the limit. It makes no plan changes. | Local API fixtures cover stale revision and rate limits. |
+| 5 | [Fitness Demo](https://myfitnessstudio.vercel.app/preview?view=Tasks) | `/preview?view=Tasks` | Open the signed-out demo. | The Fitness assistant control is absent and the API requires a confirmed account. | Local API rejection fixture. Hosted verification pending. |
+| 6 | [Fitness Today](https://myfitnessstudio.vercel.app/?view=Today) | `/?view=Today` | Open **Fitness assistant** in the header and choose **Workout sets**. Select a gym plan and generate a draft. Review each exercise and choose **Add proposed sets**. | The reviewed workout, exercises and target repetitions appear under the gym plan. Actual reps and weight are empty. | Local desktop and mobile fixtures. |
+| 7 | [Fitness Today](https://myfitnessstudio.vercel.app/?view=Today) | `/?view=Today` | Choose **Edit a task**, select a workout and request a title change. Click **Review task edit**, then save in the editor. | The proposed title is prefilled. Saving updates only the selected task. | Local desktop and mobile fixtures. |
+| 8 | [Fitness Today](https://myfitnessstudio.vercel.app/?view=Today) | `/?view=Today` | Choose **Shopping list**. Review the active week’s groceries and click **Save weekly shopping list**. | Items use quantities from planned meals. Saving opens the Week shopping checklist. | Local desktop and mobile fixtures. |
+| 9 | [Fitness Week](https://myfitnessstudio.vercel.app/?view=Week) | `/?view=Week` | Open **Fitness assistant**, choose **Send a notification**, enter a fictional message and click **Send to this device**. | The message appears on this device with granted permission. Otherwise the assistant explains the permission requirement. | Browser fixture covers the worker and permission result. Hosted device check pending. |
+| 10 | [Fitness Assistant](https://myfitnessstudio.vercel.app/?view=Assistant) | `/?view=Assistant` | Open the Assistant directly. Check the centered prompt and starter actions. Send a fictional request with Enter, then choose **New chat**. | The reply appears in the page conversation. New chat restores the starter screen without changing saved data. | Desktop and mobile fixtures. |
+| 11 | [Fitness Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Click **Fitness assistant** in the header, then use the browser’s Back action. | The assistant opens at its own URL. Back returns to Tasks. | Desktop and mobile fixtures. |
+
+[Rollout and configuration](../dev-studio/assistant-rollout.md)
+
+---
+
+## fitness-login
+
+**Fitness login and saved workspace compatibility**
+
+**Scope/status:** PR #97 fixed workspace loading after the standalone-to-monorepo deployment move. Accepts stored exercise prescriptions, set history and postponed-workout details while keeping earlier basic records valid. No database migration or record rewrite is required. This does not enable Google OAuth or add standalone exercise editing features.
+
+**Prerequisites:** A disposable confirmed Fitness owner, a different account and a signed-out browser. Use fictional exercise history and postponed workouts in a test database; never edit production records to create fixtures. Fitness currently uses its own Supabase project; Studio sessions on a different hostname do not establish a Fitness session.
+
+**Observed configuration issue during PR #97:** Production Google authorization returned `Unsupported provider: provider is not enabled`. An administrator must enable Google with the appropriate OAuth client in [Fitness Auth providers](https://supabase.com/dashboard/project/dtqqopvrimmlmntnlegx/auth/providers). Configure Google's authorized redirect URI as `https://dtqqopvrimmlmntnlegx.supabase.co/auth/v1/callback`, and allow the Fitness application callback URL in Supabase. Do not change projects or copy another project's secrets to bypass this setup.
+
+Use the production links below after deployment, or replace the origin with the actual HTTPS preview URL and configure its callback. Local Fitness runs at `http://localhost:3002`.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Login](https://yusuf-fitness-os.vercel.app/login) | `/login` | Open signed out; sign in with a disposable confirmed owner's email and password. | Redirects to the day view with a valid Fitness session. | Login page HTTP 200; real credential login not run. |
+| 2 | [Google login](https://yusuf-fitness-os.vercel.app/login) | `/login` | Choose Google sign-in after enabling the provider; return through the callback. | Google consent completes and the app opens. | Blocked: live provider authorization returns HTTP 400, provider disabled. |
+| 3 | [Callback](https://yusuf-fitness-os.vercel.app/auth/callback) | `/auth/callback` | Complete the Google flow in step 2, then reload the workspace. | Session survives reload; no workspace connection error. | Not run; requires configured provider and disposable account. |
+| 4 | [Workspace](https://yusuf-fitness-os.vercel.app/) | `/` | Load a fixture containing standalone exercise details and a postponed workout. | Existing records load without a parsing error. | Local schema and SQL repository regression passed. Deployed acceptance not run. |
+| 5 | [Workspace API](https://yusuf-fitness-os.vercel.app/api/state) | `/api/state` | Check the request status in browser Network without copying private payloads. | Configured workspace returns 200 after deployment. | Before PR #97: production HTTP 500. Signed-in acceptance not run. |
+| 6 | [Workspace](https://yusuf-fitness-os.vercel.app/) | `/` | As fixture owner, edit an exercise title, save and reload; inspect the test database details. | Title changes; prescription, historical reps/weight/notes and postponed flag remain intact. Earlier basic records still load. | Local domain and SQL roundtrip regression passed; hosted/manual save not run. |
+| 7 | [Workspace](https://yusuf-fitness-os.vercel.app/) | `/` | As a different account and signed out, attempt to save; as owner retry with a stale revision. | Existing write permissions and revision conflict protection remain enforced. No ownership change. | Existing repository isolation/conflict tests passed; hosted/manual checks not run. |
+
+Automated evidence: `packages/lib/src/schemas/task.test.ts` covers modern/earlier shapes, saving and invalid records. `apps/my-fitness-app/tests/persistence.test.ts` covers raw persisted JSON loading and saving through SQL, plus existing access and revision guards. Fictional fixtures only; no production data was changed.
+
+See [Private Fitness workspaces](#fitness-workspaces) for the new access model and two-account checks.
+
+---
+
+## fitness-shared-ui
+
+**Fitness shared controls and notifications**
+
+**Scope and prerequisites.** Use a confirmed disposable Fitness account with a fictional plan and meal. The public demo can verify navigation and read-only controls. These production links apply after the change is deployed. Use the branch preview origin for earlier testing. Background push requires the existing notification setup.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Reveal a plan and choose Edit. Tab through the editor, then press Escape. | The shared dialog focuses Title, keeps keyboard focus inside, and returns focus to Edit when dismissed. | Local desktop and mobile browser checks. Hosted check pending. |
+| 2 | [Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | In the editor choose Archive, then Cancel. Reopen and confirm on a disposable task. | The shared confirmation leaves the task alone on Cancel. Confirm archives the task and subtasks while retaining saved instances. | Local cancellation check. Hosted archive pending. |
+| 3 | [Tasks](https://myfitnessstudio.vercel.app/?view=Tasks) | `/?view=Tasks` | Edit a title and select Save task. Select Undo before the feedback closes. | Save feedback appears and Undo restores the prior value. | Local browser save and Undo fixture. Hosted check pending. |
+| 4 | [Week](https://myfitnessstudio.vercel.app/preview?view=Week) | `/preview?view=Week` | Switch between Shopping checklist, Meals to prepare, and Choose ingredients using arrow keys and touch. | The selected tab and panel update. An empty week shows guidance and the demo cannot save. | Local keyboard and mobile fixtures. Hosted check pending. |
+| 5 | [Calendar](https://myfitnessstudio.vercel.app/?view=Calendar) | `/?view=Calendar` | Choose a date and open or save its day plan. | The shared card shows the selected day's controls and preserves calendar behavior. | Hosted save pending. |
+| 6 | [Today](https://myfitnessstudio.vercel.app/) | `/` | Open a date with no activities. | The shared empty state explains how to start a day. | Hosted check pending. |
+| 7 | [Device notifications](https://myfitnessstudio.vercel.app/?view=More) | `/?view=More` | Enable open-app notifications and schedule a fictional reminder. Repeat with permission denied. | Delivery uses the shared notifications client after permission is granted. Denied permission produces no reminder. | Existing browser and worker fixtures. Live device check pending. |
+| 8 | [Today preview](http://127.0.0.1:3002/preview?date=2026-11-06&view=day) | `/preview?date=2026-11-06&view=day` | Hover **Previous** and **Next** in light and dark mode. In an editable fixture, hover **Add task**, then open it. | Each enabled button lightens on hover and its label stays readable. The date buttons navigate, and **Add task** opens the editor. The preview keeps **Add task** disabled. | Local browser checks passed in both themes. Hosted check pending. |
+
+See [notifications setup](../notifications.md) for Web Push, Realtime, service worker and physical device checks.
+
+---
+
+## fitness-task-plans
+
+**Fitness task plans — manual testing**
+
+**Scope/status:** Implemented for the My Fitness Studio Tasks workspace. The plan selector, action icons, summary, task details, and pagination share one full-width card. Each drill-down shows the selected task and its immediate children.
+
+**Prerequisites:** Use a matching preview or build and a disposable signed-in fitness account. Create at least two fictional plans. Include a workout with a superset, exercise and set in one plan. Use the linked production routes once the change ships, or substitute your preview hostname while keeping the exact path.
+
+**Manual result:** Local desktop and mobile checks passed on November 6, 2026 using fictional fixtures. Hosted checks are pending.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open Tasks](https://myfitnessstudio.vercel.app/?date=2026-11-06&view=Tasks) | `/?date=2026-11-06&view=Tasks` | Use **Choose plan** in the card header and **Next plan** / **Previous plan** at the bottom of the card. On a phone, also swipe the summary. | The shared accent-gradient card keeps the toolbar, active summary, task list, and paging together. The position and task list match the selected plan. | Local desktop and mobile browser coverage for the controls. Hosted check not run. |
+| 2 | [Open Tasks](https://myfitnessstudio.vercel.app/?date=2026-11-06&view=Tasks) | `/?date=2026-11-06&view=Tasks` | Focus the **Plans** carousel and press the left and right arrow keys. Open the workout, then its superset, exercise, and set. Click a parent in the task breadcrumb. | Each step shows only the current task and its direct children. Opening a task focuses its heading. The set shows its target reps. | Local browser coverage. Hosted check not run. |
+| 3 | [Open Tasks](https://myfitnessstudio.vercel.app/?date=2026-11-06&view=Tasks) | `/?date=2026-11-06&view=Tasks` | Open a workout and use the **Add subtask** icon in the card header. Save a fictional task. Return to the plan, use its pencil icon, save a title change, then choose **Undo**. | The new task appears under the workout. The carousel title updates after editing and returns to its original value after Undo. | Local save and Undo fixture. Hosted check not run. |
+| 4 | [Open Tasks](https://myfitnessstudio.vercel.app/?date=2026-11-06&view=Tasks) | `/?date=2026-11-06&view=Tasks` | Open the plan’s pencil icon, choose **Archive**, cancel, then dismiss the editor. Check the workspace in dark mode and at phone width. | The plan stays visible, focus returns to the pencil icon, and controls and labels fit the viewport. | Local archive-cancel, focus, dark and overflow checks. Hosted check not run. |
+| 5 | [Open demo Tasks](https://myfitnessstudio.vercel.app/preview?view=Tasks) | `/preview?view=Tasks` | Open the signed-out demo and inspect **New task**, the pencil icon, and **Add subtask** in the card header. | The demo shows the plan and its task list in one card. Editing icons are disabled and a single plan needs no pager. | Local read-only demo check passed. Hosted check not run. |
+
+See the [Fitness task browser tests](../../apps/my-fitness-app/e2e/tasks/task-plans.spec.ts) and [shared setup and result rules](#before-you-start).
+
+---
+
+## fitness-workspaces
+
+**My Fitness Studio workspaces and shared UI**
+
+**Scope/status.** Each confirmed account can use its own Fitness workspace. Existing accounts retain their records. Public preview uses fictional activities. The daily dashboard, settings, and loading and error states use shared UI components. The existing workspace schema supports this release.
+
+**Prerequisites.** Use two confirmed disposable Fitness accounts and two browser profiles. Use fictional logs. For Google self-service signup, enable Google and new-user signup in the Fitness Supabase project and allow the deployment's callback URL. Email/password testing requires provisioned accounts. Set `APP_URL` to the tested origin. Local examples use port 3002. For deployed checks, replace the origin with the Fitness preview or production host.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Fitness workspace](http://localhost:3002/) | `/` | Open in a signed-out browser. | Redirects to sign-in. | Local browser fixture. Hosted check not run. |
+| 2 | [Workspace API](http://localhost:3002/api/state) | `/api/state` | Open signed out, including with a different account ID in the query. | HTTP 401 with no workspace snapshot. | Local API tests. Hosted check not run. |
+| 3 | [Sign in](http://localhost:3002/login) | `/login` | Sign in as account A, then repeat in a separate browser with account B. | Each sees only their own workspace. A new account starts with an empty routine and an editable meal plan. | Route and SQL isolation fixtures. Live credential flows not run. |
+| 4 | [Daily dashboard](http://localhost:3002/) | `/` | In account A, click **250 ml water** and reload. Reload account B. | A sees the extra 0.25 L. B's data stays the same. | SQL saves and independent account reads tested locally. Manual hosted check not run. |
+| 5 | [Workspace API](http://localhost:3002/api/state) | `/api/state` | Using disposable fixtures, submit account A's snapshot ID and revision with account B's session. Repeat a stale revision save under the correct session. | Both return HTTP 409. Neither overwrites records. | API precondition and SQL revision tests. Hosted check not run. |
+| 6 | [Settings](http://localhost:3002/?view=More) | `/?view=More` | Select **Sign out**, then reopen the workspace. | Sign-in appears and private data is unavailable. | Browser auth and route fixtures. Hosted check not run. |
+| 7 | [Public demo](http://localhost:3002/preview) | `/preview` | Open signed out. View **Daily progress**, **Hydration**, and **More**. Open Appearance controls and switch theme at phone and desktop sizes. | Fictional activities appear, writes stay disabled, and the demo makes no private workspace or notification requests. Both themes stay readable. | Local desktop and mobile browser coverage. Hosted check not run. |
+| 8 | [Device settings](http://localhost:3002/?view=More) | `/?view=More` | With push configured, enable reminders for both accounts on separate devices and schedule fictional tasks for the same minute. | Each subscribed device receives its own reminder. | Local worker and SQL fixtures. Live provider and device check not run. |
+
+See [notification setup](../notifications.md) for scheduler and device prerequisites and [saved workout compatibility](#fitness-login) for regression steps for existing records.
+
+| Branding check | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 9 | [Public demo](http://localhost:3002/preview) | `/preview` | Open on desktop and inspect the sidebar and tab title. | Both show My Fitness Studio. | Hosted check not run. |
+| 10 | [Sign in](http://localhost:3002/login) | `/login` | Open the sign-in screen and inspect the brand. | My Fitness Studio appears above the form. | Hosted check not run. |
+| 11 | [Install manifest](http://localhost:3002/manifest.webmanifest) | `/manifest.webmanifest` | Check the full and short names, then install from the browser on a test device. | Full name is My Fitness Studio and short label is Fitness Studio. | Hosted install not run. |
+
+### Branded address rollout
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 12 | [Existing state API](https://yusuf-fitness-os.vercel.app/api/state) | `/api/state` | After deploying the private workspace release, request the endpoint signed out. | HTTP 401 with no workspace snapshot before attaching the new host. | Hosted check pending. |
+| 13 | [New sign-in page](https://myfitnessstudio.vercel.app/login) | `/login` | Open the new address and sign in with a disposable confirmed Fitness account. | The branded login opens on HTTPS and the account's private workspace loads. | Hosted check pending. |
+| 14 | [New Auth callback](https://myfitnessstudio.vercel.app/auth/callback) | `/auth/callback` | Complete Google sign-in using the new domain once Google is configured. | Returns to the same hostname and loads the account's workspace. | Hosted check pending. |
+| 15 | [New workspace](https://myfitnessstudio.vercel.app/) | `/` | Save a fictional water entry. Sign in as the same user at the old address and reload. | The save succeeds on the new host and the same record appears on both. | Local tests cover both configured origins. Hosted check pending. |
+| 16 | [New state API](https://myfitnessstudio.vercel.app/api/state) | `/api/state` | Request signed out. Attempt a fixture write with an unrelated Origin. | The read returns 401 and the write returns 403. | Local API checks cover signed-out and cross-origin requests. Hosted check pending. |
+
+---
+
+## google-import
+
+**Optional Google profile import**
+
+**Scope/status:** Optional configured integration.
+
+**Prerequisites:** Use a disposable confirmed account and configured Google People/OAuth test consent.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Import Google and choose profile categories. | Category consent is separate from sign-in; birthdate is off by default and mail/contacts are not requested. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Grant selected test permissions and review the returned values. | Only requested available categories appear; absent fields are not fabricated. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Cancel, then retry and apply selected reviewed fields to the draft. | Cancel leaves data unchanged; apply does not save/publish or change the login account. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Deny consent or remove a returned category using the fixture scenario. | Failure is readable and the original draft remains intact. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/google-import.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/google-import.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## home
+
+**Homepage (V12): PageForge entry, examples, theme preview and section explorer**
+
+**Scope/status:** Implemented locally (PFG-025, PFG-043, PFG-044). Preview verification pending.
+
+**Prerequisites:** Use the matching PR preview with `PAGEFORGE_BUILDER=true`; sign out first. For steps marked "PageForge off", use a preview without the flag.
+
+Use the [shared setup and result rules](#before-you-start). For app links replace `mydevstudio.vercel.app` with the matching preview; keep local URLs as written.
+
+**Local browser verification (4 December 2026, local dev server, PageForge off):** desktop 1440×900 in light, dark and a pink palette, and Turkish at 375×812, showed every section, no horizontal overflow and no page errors. Preview steps below are pending. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect the page top to bottom at 1440, 768 and 375 px. | Order: hero, five website examples, composer, six feature cards, theme preview, section explorer, FAQ, closing CTA, footer. Aurora hero, framed previews and no horizontal overflow. | Local desktop and 375 px Turkish: as expected |
+| 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed out, activate **Create a page** in the hero. | Sign-in opens with `next=/studio/sites/new`; after sign-in the title form opens. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed in as `test-owner`, inspect the hero actions. | **Create a page** and **Open your studio** are both visible; Open your studio reaches the owner's workspace. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Open each of the five website examples. | Portfolio opens `/portfolios/examples/maya-chen`; restaurant, shop and services open their starter in Studio templates; blog opens the template list. Each preview shows navigation, content and artwork. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Switch light/dark and one palette in the Appearance dialog. | The five miniature sites switch between their light and dark theme variants; captions and platform chrome follow the palette. | Local light, dark and pink: as expected |
+| 6 | [Open](https://mydevstudio.vercel.app/#features) | `/#features` | Open each feature card by keyboard and pointer. | Each card has one visual cue, reveals details and shows its link where applicable. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/#themes) | `/#themes` | Switch Portfolio/CV, choose Paper and an accent, then scroll to the section explorer. | The whole preview changes theme and accent; the section explorer preview uses the same theme and accent. Nothing is saved. | Not run |
+| 8 | [Open](https://mydevstudio.vercel.app/#section-library) | `/#section-library` | Choose Timeline and Gallery Grid, then switch layouts. | The preview keeps its content and changes layout; only supported layouts are offered. | Not run |
+| 9 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Repeat steps 1 and 4 in Turkish at 375 px; use the English link. | Turkish labels wrap without overflow; the English switch opens `/`. | Local 375 px: labels wrap, no overflow |
+| 10 | PageForge-off preview | `/` | Inspect the hero, header and examples. | No Create a page or PageForge links; Create your portfolio leads to sign-in; only the portfolio example is linked. | Not run |
+| 11 | [Local homepage](http://localhost:3001/) | `/` and `/tr` | Inspect the hero at desktop and phone widths. Repeat with reduced motion enabled. | The center of the three rings is empty. The outer dots move with the ring and stay still with reduced motion. Tab navigation skips the decorative rings. | Chromium verified 1440, 768 and 375 px in English, including reduced motion. Turkish: Not run. |
+| 12 | [Local examples](http://localhost:3001/#examples) | `/#examples` | Inspect the example cards and open a preview. | The browser frames are at least 452 px tall on desktop and 384 px on phones. Captions and carousel controls remain visible, and the card opens a preview. | Chromium verified the frame heights and the Blog dialog at 1440, 768 and 375 px. |
+| 13 | [Local feature cards](http://localhost:3001/#features) | `/#features` | Hover a feature card on desktop. Tab to its arrow and use Escape. On mobile, tap the arrow. | The right-aligned arrow points up at rest and down when expanded. The card reveals its details without instructional copy. Keyboard focus is visible and Escape closes the details. | Not run |
+
+### Related evidence and detail
+
+- [Product direction skill](../../.agents/skills/mydevstudio-product-direction/SKILL.md) and the [UI catalog](../../packages/ui/CATALOG.md).
+- [uitests/e2e/home/home.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts) and [uitests/e2e/home/examples.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/examples.spec.ts) (updated for V12; not run in this change).
+
+Return to the [manual testing index](#index).
+
+---
+
+## i18n
+
+**English and Turkish interface (homepage)**
+
+**Scope/status:** Foundation and homepage implemented. Other Studio screens, Fitness, emails and the remaining `@shared/ui` batches still show English; see the i18n plan.
+
+**Prerequisites:** A preview with the change. A disposable confirmed account with fictional content for the signed-in steps. Browser language set to English, then Turkish, for the Accept-Language steps.
+
+Use the [shared setup and result rules](#before-you-start). Replace `mydevstudio.vercel.app` with the matching preview; keep the route paths.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed out, with no language cookie. Read the header, hero and footer. | English copy. The `<html lang>` attribute is `en`. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Read the header, hero, features, pricing, FAQ and footer. | Turkish copy, with headings that fit on phone and desktop widths. `<html lang>` is `tr`. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Select the language switch in the header. | Navigates to `/` in English, and the cookie `mydevstudio-locale` is `en`. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Select the language switch again. | Returns to `/tr`. Reloading keeps the choice from the `/` and `/tr` routes. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Visit `/tr` with the `accept-language: en` browser setting after clearing the cookie. | The route still wins: Turkish. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/login) | `/login` | Clear the cookie, set the browser language to Turkish (`tr`), and open the login page. | Platform pages use Turkish through Accept-Language. Login copy is still English until its batch lands. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Signed in, switch to English, then sign out and sign back in. | The account preference `locale` is `en`; the next visit to a platform page is English. | Not run |
+| 8 | [Open](https://mydevstudio.vercel.app/yusufyilmz) | `/yusufyilmz` | Open a public portfolio after choosing Turkish. | The portfolio keeps its own document language; the interface choice does not change it. | Not run |
+| 9 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Try a username `tr` in account settings. | Rejected: usernames need at least three characters and `tr` is reserved for the homepage. | Not run |
+
+### Related evidence and detail
+
+- [@shared/i18n tests](../../packages/i18n/src/locales.test.ts) cover precedence and invalid fallback; [format tests](../../packages/i18n/src/format.test.ts) cover placeholders, plurals and currency; [catalog test](../../packages/i18n/src/messages.test.ts) checks that English and Turkish keys and placeholders match.
+- [Homepage tests](../../apps/my-dev-studio/app/tr/page.test.tsx) render `/tr` in Turkish.
+
+Return to the [manual testing index](#index).
+
+---
+
+## job-cv
+
+**Reviewed job-specific CV drafts — task 26**
+
+**Scope/status:** Local keyword matching and optional AI interview preparation. Generating interview prep uses one Pro Studio Assistant attempt.
+
+**Prerequisites:** Create a private source CV with fictional experience/projects first. For interview prep, use a disposable Pro owner with a configured preview provider and available Studio Assistant allowance.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Within CV versions, paste a job description and select Review matching evidence. | Transparent matches reference existing evidence; nothing is selected automatically. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select a subset and choose Create reviewed job version. | A separate version contains only selected existing evidence; no qualifications are invented. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Try an unrelated description or instructions to publish/access another account. | No unsupported facts, publication or cross-account access occurs. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save versions and compare the source version, website and public CV. | The source and public outputs remain unchanged; matching words are not presented as proof of suitability. | Not run |
+| 5 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | In CV versions, select up to ten matching evidence items and click **Draft interview prep**. | A private brief, gaps, and practice questions appear. Generating the brief does not save, publish or modify a CV. | Local route fixture. Hosted verification pending. |
+| 6 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Try interview prep with a test account whose allowance is exhausted. | The brief is unavailable and local CV matching still works. | Local allowance rejection fixture. Hosted verification pending. |
+
+### Related evidence and detail
+
+- [e2e/edit/cv-versions.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/cv-versions.spec.ts)
+- [docs/testing/private-cv-versions.md](private-cv-versions.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## job-hunter
+
+**Job Hunter manual testing**
+
+**Scope/status:** Local MVP. Verify the configured provider, scheduled worker and browser delivery in a disposable preview before rollout.
+
+**Prerequisites:** Apply the Job Hunter migration to a disposable Supabase database. Use two confirmed test accounts and add a fictional CV with a few job-relevant achievements to the first account. Configure `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and a `JOOBLE_COUNTRY_KEYS` JSON object with an authorized key for each tested country (for example, `{"gb":"…"}`). Adzuna commercial or ongoing use requires the appropriate provider agreement. Configure the app's existing OpenAI and rate-limit settings. For push, set `JOB_PUSH_SUBJECT`, `JOB_PUSH_PUBLIC_KEY`, and `JOB_PUSH_PRIVATE_KEY` and use a secure browser. For unattended discovery, configure a dedicated preview `CRON_SECRET` of at least 32 characters, then follow the Vault and Cron instructions in [job-hunter-cron.sql](../../supabase/setup/job-hunter-cron.sql). Enter secrets through the environment or Vault.
+
+Use [shared setup and result rules](#before-you-start). Replace the sample hostname with the deployed preview or local app origin. Each external test scan consumes provider requests and can use the configured AI model.
+
+**Manual result:** Not run against live providers or a deployed preview.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open Job Hunter](http://localhost:3000/studio/jobs) | `/studio/jobs` | In Settings, open **Create a saved search**, enter a job title and market, enable scheduled discovery, and click **Save search**. Create a second paused search. | Both searches appear after reload, with their own schedule, filters and threshold. | Not run |
+| 2 | [View scan history](http://localhost:3000/studio/jobs) | `/studio/jobs` | Close the app, wait for Cron, then reopen Settings and inspect **Scan history**. | The enabled search records examined vacancies and new matches. The paused search has no run. | Not run |
+| 3 | [Inspect matches](http://localhost:3000/studio/jobs) | `/studio/jobs` | In Discover, use the text filter, expand **Job details and CV match**, click **Save job**, then use **Dismiss** and **Restore** on another result. | Match reasons are shown. Saved and dismissed states persist. Repeated scans do not create duplicate matches. | Not run |
+| 4 | [Review alerts](http://localhost:3000/studio/jobs) | `/studio/jobs` | Select **In-app alerts** in Discover. Then in Settings click **Enable on this device**, allow notifications, and wait for a new above-threshold match. Click **Disable on this device** and repeat. | The inbox works independently. A new match sends one browser alert to the opted-in device. Disabling the device leaves the inbox available. | Not run |
+| 5 | [Prepare an application](http://localhost:3000/studio/jobs) | `/studio/jobs` | Click **Prepare with CV**. In Applications, expand **Review application draft**, edit the summary, click **Save draft edits**, and click **Download saved tailored CV PDF**. | The private draft contains editable copy. The PDF uses the saved summary. A profile revision change requires a fresh draft. | Not run |
+| 6 | [Track an application](http://localhost:3000/studio/jobs) | `/studio/jobs` | Click **Open application site**. Return to Applications and change **Application status** to Applied. Reload and open the site again. | The original provider link opens, the tracker persists, and reopening preserves Applied. Submission takes place on the destination site. | Not run |
+| 7 | [Verify private access](http://localhost:3000/studio/jobs) | `/studio/jobs` | Sign in as the second account. Open Job Hunter and try the first account's tailored PDF URL. Sign out and revisit the dashboard. | The second account sees its own data. The first account's tailored PDF is inaccessible. A signed-out visitor is sent to login. | Not run |
+| 8 | [Exercise source failure](http://localhost:3000/studio/jobs) | `/studio/jobs` | Remove one provider key from the disposable environment, wait for an enabled search, and inspect **Scan history**. Restore the key and check the next scan. | The run identifies the unavailable provider. The other source can still contribute matches. | Not run |
+
+### Automated verification
+
+- [Desktop and mobile saved-search browser flow](../../apps/my-dev-studio/uitests/e2e/studio/jobs/job-hunter.spec.ts)
+- [ChatGPT research paste, preview and review](#chatgpt-job-import)
+
+- [Provider normalization, filtering, and deduplication](../../packages/lib/src/services/jobs/discovery.test.ts)
+- [Cancellable job operations route](../../apps/my-dev-studio/app/api/jobs/route.test.ts)
+- [Cron authentication and delivery route](../../apps/my-dev-studio/app/api/cron/jobs/route.test.ts)
+- [Database ownership, lease, application, and alert checks](../../supabase/tests/job-hunter.sql). Run with `psql -v ON_ERROR_STOP=1 -f supabase/tests/job-hunter.sql` against a disposable database with the migration applied.
+
+Provider APIs offer market-specific coverage and abbreviated vacancy data. Location and title queries run against provider search. Filters that require specific evidence may exclude listings with missing metadata. Jooble update timestamps are displayed as updates. A posted-date filter requires an actual posting date.
+
+On a cache miss the worker makes at most one Adzuna request per eligible scan, and it makes at most one Jooble request, subject to each configured daily budget. Defaults are 100 per day across Adzuna markets and 100 per Jooble market. Adjust `ADZUNA_DAILY_LIMIT` and `JOOBLE_DAILY_LIMIT` to match the authorized accounts. The worker scores up to five new or changed matches per scan. Discover displays the most recent 250 matches and keeps saved jobs available separately.
+
+With Redis configured, identical Adzuna searches share normalized provider results across accounts before private filtering or CV matching. Entries expire after four hours by default, or 15 minutes for empty results. Set `ADZUNA_CACHE_TTL_SECONDS=0` to disable caching. Cache hits use no Adzuna quota. Set `ADZUNA_DAILY_LIMIT` to the daily budget for the credential in this environment.
+
+MyDevStudio requires `REDIS_URL` (HTTPS REST endpoint) and `REDIS_TOKEN` on Vercel Preview and Production. Keep Vercel system environment variables enabled so the app can detect the deployment environment. Schema validation checks configuration before the app starts. Verify actual connectivity separately.
+
+### Job Hunter actions
+
+On [Job Hunter](http://localhost:3001/studio/jobs) at `/studio/jobs`, add a saved search, pause it, and reload. The search should stay paused. Saving searches, updating application status, and changing notification preferences use Server Actions. Job draft generation and AI review of LinkedIn imports use the cancellable HTTP route. Hosted manual check **Not run**.
+
+---
+
+## language
+
+**Independent website and CV languages**
+
+**Scope/status:** Implemented; authored text is not automatically translated.
+
+**Prerequisites:** Use fictional authored prose and two different language selections.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Set Portfolio language and a different CV language in Language settings. | Each choice is held independently in the draft. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Preview, save and reload; download the private saved CV. | Website labels and PDF labels use their own choices; authored facts stay as entered. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | After separate publication, inspect website HTML language, dates and the public PDF Content-Language header. | The published outputs match their independent language settings. | Not run |
+
+### Related evidence and detail
+
+- [e2e/portfolio/languages.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/languages.spec.ts)
+- [e2e/edit/portfolio-types.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/portfolio-types.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## linkedin-job-alerts
+
+**LinkedIn job-alert imports**
+
+**Scope/status:** Private forwarding addresses, review inbox, saving and CV matching. Hosted email delivery is pending relay configuration and verification.
+
+**Prerequisites:** Apply the Job Hunter and LinkedIn alert migrations in staging. Sign in with a disposable confirmed account using the same email address as the LinkedIn account. Configure the relay below and use fictional CV details when testing.
+
+### Configure forwarding
+
+1. Point an inbound mail subdomain at your relay. Route recipients matching `alerts+<uuid>@<subdomain>` to the app. Preserve the SMTP envelope recipient, including its plus suffix.
+2. Set `JOB_ALERT_DOMAIN` to the inbound subdomain and `JOB_ALERT_RELAY_SECRET` to a randomly generated secret of at least 32 characters in the app’s server environment. Configure the same secret in the relay.
+3. Have the relay decode the MIME email, discard attachments, and post to `/api/jobs/linkedin` with `Authorization: Bearer <secret>` and the JSON below. Supply `verifiedSender` only from an authenticated sender or a forwarding account the relay has verified. A parsed From header or the original LinkedIn sender does not identify the forwarding account. Retry a 503 with backoff.
+4. On LinkedIn, turn on the desired job alert and enable email. Forward an alert from the same email you use in MyDevStudio. Automatic forwarding depends on the email provider and relay. Some providers require an address confirmation, and some rules preserve LinkedIn as the original sender. Configure confirmation and verified account binding at the relay before enabling automatic forwarding.
+
+```json
+{
+  "recipient": "alerts+4f98492f-e7f9-4e11-bcaa-b045e32d8240@jobs.example.test",
+  "verifiedSender": "owner@example.test",
+  "text": "Engineer: https://www.linkedin.com/jobs/view/123/",
+  "html": ""
+}
+```
+
+The relay sends the verified forwarding account address, which the app checks against the current confirmed MyDevStudio email. The app extracts direct LinkedIn job links and available anchor titles. It discards the email body after extraction. The original job URL opens in the user's browser. A reviewed job can be saved without a score when requirements, CV evidence, or AI service are unavailable.
+
+### Manual checks
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Job Hunter](http://localhost:3000/studio/jobs) | `/studio/jobs` | Open **LinkedIn alerts** and choose **Create forwarding address**. | A private forwarding address appears. | Not run |
+| 2 | [Job Hunter](http://localhost:3000/studio/jobs) | `/studio/jobs` | Forward the same alert twice and choose **Check for alerts**. | Each extracted LinkedIn job ID appears once. | Not run |
+| 3 | [Job Hunter](http://localhost:3000/studio/jobs) | `/studio/jobs` | Edit the listing fields, enter requirements and choose **Save and match**. | The job moves into Saved and shows a score when CV matching succeeds. | Not run |
+| 4 | [Job Hunter](http://localhost:3000/studio/jobs) | `/studio/jobs` | Sign in as a second account, forward to the first address from the second email, and inspect both accounts. | The second account sees its own inbox. The mismatched sender creates no pending job. | Not run |
+| 5 | [Job Hunter](http://localhost:3000/studio/jobs) | `/studio/jobs` | Choose **Disable forwarding** and deliver an alert to the old address. | No new import appears. Previously received jobs can still be reviewed. | Not run |
+
+Automated coverage uses fictional relay requests and disposable PostgreSQL fixtures.
+
+---
+
+## live-section-preview
+
+**Live Section Preview**
+
+**Scope and status** — Shared section examples on home, in managed creation, in guided setup, and in the portfolio editor.
+
+**Prerequisites** — Use the local Studio fixture server on port 3100 and disposable fixture accounts. See [shared setup](#before-you-start). Use desktop and mobile widths and switch theme modes with Appearance controls.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Home](http://localhost:3100/#section-library) | `/` | Switch the picker to **Timeline** and **FAQ**. Scroll the thumbnail list and filter for **Languages**. Search for **Gallery Grid**, open a tile in the preview, then select **YouTube**. | The scrollable selector shows thumbnails and updates one live section. The gallery lightbox opens and the YouTube provider stays disabled. | See the homepage browser checks. |
+| 2 | [Managed portfolios](http://localhost:3100/studio/portfolios) | `/studio/portfolios` | As a fixture manager, open **Create a portfolio**, open the **FAQ** catalog card, then press Escape and reopen. Import a fictional JSON profile and click **Create private portfolio**. | Browsing leaves the form alone. Escape closes the dialog and restores focus. Creation preserves imported data and creates a private record. | Desktop and mobile creation, import, and focus return passed. |
+| 3 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Open **Content / Custom sections → Browse section previews**. Open **Pricing**, select **Plan comparison**, and click **Add to portfolio**. Add a plan item, save, and reload. | The draft uses the selected layout and the saved portfolio displays the new plan in its comparison table. | Covered by the desktop and mobile section library browser test. |
+| 4 | [Public portfolio](http://localhost:3100/library-designer) | `/library-designer` | Open **Load location map** and expand the FAQ. | The published portfolio allows its existing opt-in provider controls and disclosure behavior. | Engineer and Designer fixtures passed at desktop and mobile widths. |
+| 5 | [Guided setup](http://localhost:3100/desktop-workflow-owner/edit) | `/desktop-workflow-owner/edit` | From **Languages**, choose **Browse and add sections**. Open **FAQ**, pick **Questions on the left**, and click **Add to portfolio**. Review and save when ready. | The wizard fits the viewport. The FAQ is opened for editing with the chosen layout. Browsing and adding only change the local draft. | Covered by the desktop and mobile guided setup browser test. |
+
+### Block layouts
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Full-width Hero](http://127.0.0.1:6006/?path=/story/assistant-sections-hero-section--full-width-image) | `/?path=/story/assistant-sections-hero-section--full-width-image` | Inspect the Hero in Sand light on desktop and Sand dark at 320px. | The image fills the hero behind readable text and the CTA. | Passed in local Chrome at 320px dark and 1280px light. |
+| 2 | [Centered FAQ](http://127.0.0.1:6006/?path=/story/assistant-sections-faq-section--centered-questions) | `/?path=/story/assistant-sections-faq-section--centered-questions` | Tab to the first question and press Enter. | The question opens below the centered heading. | Passed in local Chrome at 320px dark and 1280px light. |
+| 3 | [Features Bento](http://127.0.0.1:6006/?path=/story/assistant-sections-features-section--bento-grid) | `/?path=/story/assistant-sections-features-section--bento-grid` | Inspect the desktop and 320px layouts. | The lead tile spans two columns on wide canvases and the tiles stack on mobile. | Passed in local Chrome at 320px dark and 1280px light. |
+| 4 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | In **Custom sections**, add a Hero and set **Block layout** to **Centered introduction**. Preview, save, and export a configuration-only template. | The preview updates and the exported template retains the layout. | Unit tests passed profile and template round trips. Browser save flow for layout changes not run. |
+
+For the follow-up layouts, [About](http://127.0.0.1:6006/?path=/story/assistant-sections-about-section--editorial-profile), [Blog](http://127.0.0.1:6006/?path=/story/assistant-sections-blog-page-section--featured-story), [Careers](http://127.0.0.1:6006/?path=/story/assistant-sections-careers-section--open-roles), [Contact](http://127.0.0.1:6006/?path=/story/assistant-sections-contact-form-section--details-and-form), and [Pricing comparison](http://127.0.0.1:6006/?path=/story/assistant-sections-pricing-section--plan-comparison) were checked at 320px and 1280px in Chrome. The Careers disclosures opened with Enter. The pricing comparison scrolled within its table using the arrow keys. Contact preview fields stayed disabled.
+
+Return to the [manual testing index](#index).
+
+---
+
+## local-development
+
+**Local development setup and test login**
+
+Scope: local development setup, test login, and Next.js build checks.
+
+### Prerequisites
+
+Use Node and pnpm versions from root package.json and install dependencies. Start Docker and run `pnpm supabase:start` from the repository root for authentication. `pnpm supabase:stop` and `pnpm supabase:restart` control the same stack. `pnpm supabase:status` prints the local URL and keys. `pnpm supabase:studio` opens Studio at <http://127.0.0.1:54323>. Use a confirmed disposable local Studio user and fictional content. Run `pnpm dev:setup --supabase` before the app environment file exists, add its credentials to the ignored app file, enable `LOCAL_TEST_LOGIN`, and start `pnpm --filter my-dev-studio dev`. Never copy hosted credentials. Existing environment files require manual edits; the setup command preserves them.
+
+### Steps
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Login](http://localhost:3001/login) | `/login` | Run setup twice, start the app and open login. | Second setup preserves file bytes; login loads on port 3001. | Not run in browser |
+| 2 | [Local Studio](http://127.0.0.1:54323) | `/` | Create a confirmed disposable Auth user; configure its credentials in the ignored app file. | Credentials remain local; no service-role key is needed. | Not run |
+| 3 | [Login](http://localhost:3001/login) | `/login` | Select Continue as local test user, then reload the resulting studio page. | Normal private workspace and session persist. | Not run |
+| 4 | [Login](http://localhost:3001/login) | `/login` | Sign out, set an incorrect disposable password, restart and retry; restore password and retry. | Failure grants no access; corrected credentials permit login. | Not run |
+| 5 | [Login](http://localhost:3001/login) | `/login` | Set LOCAL_TEST_LOGIN=false and restart; revisit signed out. | Shortcut is hidden. | Not run |
+| 6 | [Login](http://localhost:3001/login) | `/login` | Repeat with a second disposable account and try the first account's editor URL. | Each user accesses only their own workspace. | Not run |
+
+See [Google login](../dev-studio/google-login.md) for guard requirements. Setup does not apply pending migrations to an already running database; use the reviewed local migration workflow when needed. Missing CLI/Docker/stack must fail without creating an environment file. No browser or local database verification is claimed until recorded above.
+
+### Studio logger and Turbopack
+
+The development logger writes JSON at debug level by default and honors `LOG_LEVEL`. It writes directly to stdout without a transport worker.
+
+Studio's `dev` and `build` commands use Turbopack through the Next.js default. If Studio was running with Webpack, stop it and restart with `pnpm --filter my-dev-studio dev` on port 3001. If an old cache causes problems after switching, run `pnpm --filter my-dev-studio clean` while the server is stopped.
+
+| URL | Route | Action | Expected result | Evidence |
+| --- | --- | --- | --- | --- |
+| [Portfolio fixture](http://127.0.0.1:3112/yusufyilmz) | `/yusufyilmz` | Open and reload the Playwright portfolio fixture with the dev server. | The route returns `200` on both requests. The first request includes compilation. | An isolated Turbopack dev server returned `200` in 28.2s on the first request and 0.39s on reload. The logger reported no worker error. |
+| [CV PDF fixture](http://127.0.0.1:3112/yusufyilmz/cv.pdf) | `/yusufyilmz/cv.pdf` | Download the CV for the same fixture profile. | The response contains a valid PDF. | The Turbopack dev server returned `200` with a `%PDF-` signature. The dev probes used polling to work around restricted file watching. |
+| Local build | - | Run `pnpm --filter my-dev-studio build`. | Next.js selects Turbopack and completes static page generation. | Next.js 16.4.6 completed the production build with the fixture environment. |
+
+### Fitness Studio Turbopack
+
+Run `pnpm --filter my-fitness-app dev` and open the [Fitness demo](http://localhost:3002/preview). The startup banner identifies Turbopack. Reload the demo to compare the initial compile with a warm request. The demo shows fictional tasks. With the fixture environment, signed-out visitors reach `/login` from the home page and `GET /api/state` returns `401`.
+
+In the isolated dev checkout, the demo returned `200` in 45.8s on the first request and 0.83s on reload. Login returned `200`, and the signed-out state request returned `401`. This run used polling because the test sandbox restricts the native file watcher.
+
+Run `pnpm --filter my-fitness-app build` to verify the production bundle, then use `pnpm --filter my-fitness-app start` to check the same paths. The local build passed, and Chromium verified the login redirect, state guard, and interactive demo at 1280px and 390px.
+
+### Studio Google sign-in
+
+On [Login](http://localhost:3001/login) at `/login`, use a disposable account in an environment configured for Google OAuth. Select **Continue with Google**, finish sign-in, and check that Studio opens the account’s workspace. Repeat and cancel consent to check that the login error appears and the password form stays available. In an isolated environment without Supabase configuration, open the same page and check that the Google button and separator are hidden. The action and callback are covered by unit tests. Live provider verification **Not run**.
+
+---
+
+## managed-portfolios
+
+**Managed temporary portfolios and transfer**
+
+The Studio create and transfer forms use Server Actions. The actions validate submissions and check administrator access and the saved revision before transferring ownership.
+
+**Scope/status:** Implemented; administrator setup required.
+
+**Prerequisites:** Use an authorized test manager, a different manager, a confirmed recipient and fictional import JSON.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/studio/portfolios) | `/studio/portfolios` | At desktop and mobile widths, open Manage portfolios and create a private portfolio from fictional validated JSON. | The form and list fit the viewport. The portfolio starts private, belongs to the manager and has a usable private download. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | Edit/save, review publication and confirm it; then withdraw. | Saving, publication and withdrawal are separate; signed-out public access follows the published state. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | Try transfer to an unverified/missing recipient, an edited existing recipient, and then an eligible confirmed recipient. | Invalid transfers fail without replacing content; an eligible transfer respects revision checks. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | After transfer, retry as the former manager; also try the other manager. | Former/other manager access to editing, private PDF, history and publication is denied. | Not run |
+
+### Related evidence and detail
+
+- [e2e/studio/portfolios/managed-portfolios.spec.ts](../../apps/my-dev-studio/uitests/e2e/studio/portfolios/managed-portfolios.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## media
+
+**Hero media, cinematic backgrounds, YouTube and curated social cards**
+
+**Scope/status:** Implemented; remote providers can be blocked.
+
+**Prerequisites:** Use approved public test media and fictional captions.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Configure a hero image/video with poster, overlay and playback settings; preview and save. | The media and readable text fit the chosen composition; failed media retains usable content. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | After separate publication, enable reduced motion and reload. | Automatic video motion pauses; the poster/text remain usable. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Open a YouTube section and activate its load control; block playback and follow the original link. | No embedded player loads before activation; the original link remains available during errors. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Inspect Instagram/Pinterest cards and change a media source. | Curated links open the original content; no automatic social feed/scripts are added and a new source requires fresh loading consent. | Not run |
+| 5 | [Hero editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Under Custom sections, select Hero and choose **Cinematic background**. Set a video or GIF URL, still poster, position, and overlay. Preview, save, and reopen. | The settings round-trip. The preview has centered copy and starts on the still image until you play the background. | Not run |
+| 6 | [Cinematic Hero](http://127.0.0.1:6006/?path=/story/ui-sections-hero-section--cinematic-video) | `/?path=/story/ui-sections-hero-section--cinematic-video` | Check desktop, tablet, and phone widths. Tab to the playback button and use Enter to pause and resume. Repeat with the GIF story and with reduced motion enabled. | The media covers the panel and stays behind the copy and controls. Pausing a GIF removes the moving image. Reduced motion starts on the poster. | Passed in local Chromium at 1440px, 768px and 375px. Video failure also returned to the poster. |
+
+### Related evidence and detail
+
+- [e2e/edit/media-sections.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/media-sections.spec.ts)
+- [e2e/portfolio/media-sections.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/media-sections.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## my-calendar
+
+**My Calendar**
+
+**Scope/status** · Studio has month, week and day agenda views, private Studio tasks, and an optional read-only Google Calendar and Google Tasks connection. Fitness uses the shared month, week and agenda views with its existing workout, diet and scheduling rules.
+
+**Prerequisites** · Use the [shared setup and result rules](#before-you-start), a matching local or preview build, two confirmed disposable Studio accounts, and apply [the task migration](../../supabase/migrations/20261117090000_studio_calendar_tasks.sql) to a disposable database. Use a Google test account with a meeting, a recurring event, a multi-day event, and a dated task. Complete the Google configuration below for steps 5–7. Use the fictional Fitness [preview](https://myfitnessstudio.vercel.app/preview) for visual verification.
+
+**Manual result** · Not run. Record the environment, commit, tester, date and safe evidence when executing the checklist.
+
+### Google configuration
+
+1. In [Google Cloud](https://console.cloud.google.com/apis/library), enable **Google Calendar API** and **Google Tasks API**.
+2. Create an OAuth client of type **Web application**. If the consent screen is in testing, add the disposable Google account as a test user.
+3. Under **Authorized redirect URIs**, add the full callback for the environment. For local Studio this is `http://localhost:3001/studio/calendar/google/callback`. For production use `https://mydevstudio.vercel.app/studio/calendar/google/callback` if that is the deployment’s canonical hostname. A previously registered `/admin/calendar/google/callback` still completes because Studio redirects it. Set `GOOGLE_CALENDAR_REDIRECT_URI` to the URI registered in Google Cloud. Reconnect Google so the browser cookie is stored for `/studio/calendar`.
+4. Set `GOOGLE_CALENDAR_CLIENT_ID`, `GOOGLE_CALENDAR_CLIENT_SECRET`, `GOOGLE_CALENDAR_REDIRECT_URI`, and `GOOGLE_CALENDAR_SESSION_KEY` in the Studio server environment. The session key is a random 32-byte hex value. Keep it stable across instances of the same deployment.
+5. Restart or redeploy Studio. Open the same hostname registered in the callback. The connection is bound to a Studio account and browser. Google Tasks appear by due date. Google’s Tasks API returns the date only.
+
+See [Google’s web server OAuth guide](https://developers.google.com/identity/protocols/oauth2/web-server), [Calendar API scopes](https://developers.google.com/workspace/calendar/api/auth), and [Tasks API scopes](https://developers.google.com/workspace/tasks/auth).
+
+### Checklist
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open Studio](http://localhost:3001/) | `/` | Sign in and choose **My Calendar** from the profile menu. | The calendar shows the current month and the selected day’s agenda. | Not run |
+| 2 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Select a date in Month view, choose **Add task for this day**, enter a title and time, and save. Reload, choose **Edit task**, and mark it completed. | The task survives reload and shows its saved time and completed status. | Not run |
+| 3 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Create a second task, switch to **Week**, and drag the task to a different date and hour. Edit it and use **Delete task**. | The task moves to the chosen slot and disappears after deletion. | Not run |
+| 4 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Open one task in two tabs, save from one tab, then save the older version. Open the calendar as a second Studio user and signed out. | The older save reports a conflict. The second account sees only its own tasks. Signed-out visitors go to sign-in. | Not run |
+| 5 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Choose **Connect Google Calendar**, grant access, and switch between **Google Calendar** and **Google Tasks** in the **Show** selector. | Events and dated tasks appear in their views. Meetings follow the browser time zone, multi-day events appear on each day, and Google entries link out when Google provides a supported URL. | Not run |
+| 6 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Decline the Google consent prompt, retry the connection, and choose **Disconnect Google**. | Declining gives a retry message. Disconnecting removes Google entries while retaining Studio tasks. | Not run |
+| 7 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Revoke access in the test Google Account, then choose **Refresh calendar**. | Studio reports the expired connection and offers **Reconnect Google**. Studio tasks remain available. | Not run |
+| 8 | [Open Fitness preview](http://localhost:3002/preview) | `/preview` | Open **Calendar**, switch between **Month** and **Week**, and open a date or an activity. Test at desktop and phone widths. | The views remain usable at both widths and the existing Fitness agenda and activity details open. | Not run |
+
+### Automated evidence
+
+- [Studio calendar browser workflow](../../apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts)
+- [Google provider fixtures](../../packages/calendar/src/services/google.test.ts)
+
+---
+
+## notifications
+
+**Notifications and PWA — manual testing**
+
+**Scope/status:** Implemented reusable package and Fitness OS integration. Hosted acceptance requires configuration; live provider and physical iOS checks are not complete. No production migration or scheduler has been applied by this work.
+
+**Prerequisites:** [Notification setup](../notifications.md), a disposable confirmed Fitness account, a different account, a signed-out browser and fictional tasks. Start Fitness OS locally on port 3002, or replace `http://localhost:3002` below with the actual HTTPS Fitness OS preview origin. The studio deployment is a different app: do not use its host for these routes. Apply the notification migration, enable Realtime, configure VAPID/CRON_SECRET and schedule the minute worker before hosted delivery checks. Use an iPhone/iPad with iOS/iPadOS 16.4+ for installation checks.
+
+**Manual result:** Not run against a hosted provider or physical device. Local fixture evidence is listed separately below; it does not complete these steps.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Owner login](http://localhost:3002/login) | `/login` | Sign in as the confirmed Fitness account. Open More. | Device notification panel appears; no permission prompt on page load. | Not run; browser consent covered by unit fixtures. |
+| 2 | [Notification settings](http://localhost:3002/?view=More) | `/?view=More` | Select Enable notifications on this device and grant browser permission. | Device becomes subscribed only after the server saves it. Reload preserves subscription. | Not run against a provider. |
+| 3 | [Notification settings](http://localhost:3002/?view=More) | `/?view=More` | Select Send test notification, then click the delivered notification. | Visible Fitness OS notification opens settings on the same origin. A provider failure does not claim success. | Not run against a provider; worker and route fixtures cover failure/navigation. |
+| 4 | [Notification settings](http://localhost:3002/?view=More) | `/?view=More` | Enable routine reminders and set lead minutes to zero. Save a pending meal/water/supplement/workout for the next few minutes; close the app. | Minute worker sends a generic reminder without sensitive task title or notes. Click opens the correct date/task. | Not run; requires scheduler, keys and a real subscribed device. |
+| 5 | [Day view](http://localhost:3002/?view=day) | `/?view=day` | Complete or reschedule a due task before worker claim; repeat with global reminders off. | Old queued task reminder is not claimed; unrelated edits never overwrite another device's unsaved view. | SQL stale-revision tests passed; physical delivery not run. |
+| 6 | [Workspace](http://localhost:3002/) | `/` | Open two owner sessions. Save in one, then disconnect/reconnect the other session. | Realtime status reflects connection; second session requests reload for newer revision without overwriting edits. Reconnect checks current server revision. | Adapter fixtures cover owner filter and reconnect resync; hosted WebSocket not run. |
+| 7 | [Notification settings](http://localhost:3002/?view=More) | `/?view=More` | Disable this device; reload. Re-enable, revoke browser permission, and try enabling again. | Unsubscribe persists; denied permission shows an actionable error and no false subscription success. | Browser client/UI unit fixtures passed; real device not run. |
+| 8 | [Notification settings](http://localhost:3002/?view=More) | `/?view=More` | Select Sign out; then sign in as a different account. Try device controls and protected API calls. | Current device is revoked/unsubscribed before logout; another account can register its own devices and cannot access the previous account’s subscription. | SQL RLS and route authorization fixtures passed; live auth/device not run. |
+| 9 | [Public demo](http://localhost:3002/preview?view=More) | `/preview?view=More` | Open signed out and as another account. | Demo data is fictional and read-only. Device mutations are disabled. No permission prompt. | Desktop/mobile fixture browser checks passed; live role checks not run. |
+| 10 | [Installable app](http://localhost:3002/) | `/` | On a supporting desktop/Android browser, use Install app when offered. On iOS use Share → Add to Home Screen, launch the installed app and enable notifications there. | Manifest has stable id/scope/icons; install prompt is user initiated; iOS browser explains installation before enabling. | Physical install not run; capability/install event unit fixtures passed. |
+| 11 | [Workspace offline](http://localhost:3002/preview) | `/preview` | After worker activation, switch browser offline and navigate/reload. Inspect Cache Storage. Restore network and retry. | Public reconnect page only; cache contains offline fallback, no API/health data or private HTML. Online Retry returns to the app. | Desktop/mobile real worker and offline fallback checks passed. |
+| 12 | [Worker endpoint](http://localhost:3002/api/cron/notifications) | `/api/cron/notifications` | Request without authorization, then use an approved test client with the server secret header. Never put the secret in a URL. | Unauthorized request is 403. Configured worker returns aggregate counts; missing setup returns safe 503. | API fixtures passed; hosted scheduler not run. |
+| 13 | [Owner device API](http://localhost:3002/api/notifications) | `/api/notifications` | In disposable API tests, try another origin, oversized body, an arbitrary HTTPS endpoint and malformed keys. | Writes are rejected; endpoint destinations are restricted to trusted browser push providers. Private key and subscriptions never appear in GET output. | API and sender fixtures passed. |
+| 14 | [Foreground permission](http://localhost:3002/?view=More) | `/?view=More` | With background keys unset, choose Allow open-app reminders, grant permission and enable routine reminders. | Open-app reminders can display without a push subscription; closing the app requires configured background delivery. | UI/client unit fixtures passed; physical display not run. |
+
+### Local verification
+
+- `pnpm check`: passed (format, lint, complexity, docs, exports and types).
+- `pnpm test`: passed; final counts are recorded in the PR.
+- Package, Fitness OS, MyDevStudio and Storybook production builds: passed.
+- `pnpm exec playwright test --config playwright.fitness.config.ts`: four checks across desktop and mobile Chromium, using fictional local fixtures at [localhost:3200](http://localhost:3200/), path `/`.
+- This browser environment returned denied notification permission despite an automation grant. The real worker correctly returned a failed-display acknowledgement; successful display/deduplication is covered with a simulated OS in worker unit tests. Actual visible OS delivery is **Not run**.
+- To repeat browser checks, first build Fitness OS with the same fixture public Supabase URL/key used by `playwright.fitness.config.ts`, then run the command above. Its local server uses placeholder credentials and REST responses are intercepted; no live database or push provider is contacted.
+
+### Related evidence
+
+- Shared transport/worker/browser/sender tests: `packages/notifications/src/*.test.ts`.
+- Database/route/timing/realtime adapter tests: `apps/my-fitness-app/services/notifications/*.test.ts`.
+- Reusable settings UI and stories: `packages/ui/src/forms/notification-preferences/`.
+- Optional operator-run scheduler: `supabase/setup/fitness-notification-cron.sql`.
+- Automated browser checks, configuration and execution results are recorded in the PR. These use local fictional data and do not contact a live push service.
+
+---
+
+## onboarding
+
+**Guided portfolio onboarding**
+
+### Scope and status
+
+Setup runs in one modal. The first step chooses a work type and its starting layout. First-time owners and existing owners using **Start from scratch** can use the same flow.
+
+### Prerequisites
+
+Use disposable owner accounts in the matching preview. Use local fixtures for CV success, provider failures, and save retry. See the [shared setup and result rules](#before-you-start).
+
+| Step | Clickable URL | Route | Action | Expected result | Manual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [New owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose a work type, then continue to CV import. | One choice sets the starting layout. The wizard stays in one modal. | Not run |
+| 2 | [New owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Upload a disposable CV, review the extraction, and apply selected details. Repeat with a simulated failure. | Applied data appears in the relevant Details screens. A failed import leaves the draft intact and allows retry or skip. | Not run |
+| 3 | [New owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Add a name and title. Continue to Work experience, skip to Projects, and go back. | Each section gets its own screen. Skipping preserves entries and the modal remains open on desktop and mobile. | Not run |
+| 4 | [New owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | In Profile, choose **Help me write an introduction**. | The existing Studio AI form opens inside the modal with an editable prompt. Sending still requires the existing AI entitlement and user action. | Not run |
+| 5 | [New owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open **Review draft**, switch between Website and CV, edit a section, and click **Save private draft**. | Review stays in the modal. A successful save opens the editor. The public site is unchanged until publication. | Not run |
+
+In **Work experience**, enter an employer and role, then open **Section visibility and layout**. Switch display styles and check that the live preview shows your draft using each selected layout. In **Custom sections**, select a starter and a **Section layout**, preview it, then add the section. After saving the private draft, reopen the corresponding edit panels and verify the built-in layout and the custom section's type and layout. Check **Import CV** in setup and in the editor to verify the file picker, helper text, and consent control remain legible at narrow widths. | 6 | [Existing owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Make an unsaved edit, choose **Start from scratch**, and then **Cancel starting over**. | The previous draft returns without a save or publication request. | Not run |
+
+- [Onboarding browser checks](../../apps/my-dev-studio/uitests/e2e/edit/editor-workflow.spec.ts)
+- [CV import browser checks](../../apps/my-dev-studio/uitests/e2e/edit/cv-import.spec.ts)
+
+---
+
+## output-fields
+
+**Independent website/CV fields — task 28**
+
+**Scope/status:** Implemented; publication migration required for public payload checks.
+
+**Prerequisites:** Use distinct fictional email/phone values and a private project; review repeated contact text separately.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | In Field visibility, exclude website email while leaving CV email enabled; exclude CV phone. | Choices stay independent and the older PDF contact toggles agree with CV settings. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Inspect the private website preview, save, and compare public output before publication. | Preview uses website exclusions; private saving does not change the existing public snapshot. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | After explicit publication, inspect rendered content, metadata and page data using browser developer tools. | Excluded structured website fields and private/hidden records are absent, not merely visually hidden. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | Download the published CV, then change one private CV version's contact choices. | The public CV uses its own published field settings; editing one private version does not change it or the website. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/revision-history.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/revision-history.spec.ts)
+- [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## page-compositions
+
+**MyDevStudio full-page compositions**
+
+**Scope/status:** MyDevStudio shared page presentations and full-page Storybook previews.
+
+**Prerequisites:** Run the local Storybook and use fictional page fixtures. For protected app routes use a disposable account or the local Playwright fixture. Use the [shared setup and result rules](#before-you-start).
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Home](http://127.0.0.1:6006/?path=/story/pages-home--visitor) | `/?path=/story/pages-home--visitor` | Scroll through the homepage, open a question and select Open sample portfolio. | The shared sections run from header through footer and the example link opens the portfolio preview. | Chromium verified FAQ expansion and navigation to the sample portfolio. |
+| 2 | [Portfolio](http://127.0.0.1:6006/?path=/story/pages-portfolio--designer) | `/?path=/story/pages-portfolio--designer` | Use Work and compare Designer, Minimal, Consultant and Engineer in Pages. | The layouts retain their own section styles and anchor navigation. | Chromium verified all four presentations and the Designer Work anchor. |
+| 3 | [Studio](http://127.0.0.1:6006/?path=/story/pages-studio--editor) | `/?path=/story/pages-studio--editor` | Enter a different name and inspect Managed Portfolios and Reviews. | The shell, title hierarchy and footer carry through the studio screens. The editor preview uses an in-memory draft. | Chromium verified the editor’s in-memory save and rendered all three studio stories. |
+| 4 | [Billing](http://127.0.0.1:6006/?path=/story/pages-billing--free-plan) | `/?path=/story/pages-billing--free-plan` | Read the test price and account state. Choose Try Pro checkout. | The fixture shows the Free plan. Checkout returns a local error and keeps the preview open. | Chromium verified the test price, Free status and the local checkout error. |
+| 5 | [Protected portfolio](http://127.0.0.1:6006/?path=/story/pages-protected-portfolio--locked) | `/?path=/story/pages-protected-portfolio--locked` | Enter a fictional password. Check the Sign In, Studio Assistant and Recovery groups on a narrow screen. | The fixtures show access feedback, both chat roles and recovery pages without opening an account or reaching a provider. | Chromium verified access feedback and visitor chat. All 18 stories fit 1280px light and 390px dark canvases. |
+
+Production route checks use [the existing editor](#editor-presentation), [homepage](#home) and [example portfolio](#examples) guides.
+
+Return to the [manual testing index](#index).
+
+---
+
+## pageforge-assistant
+
+**PageForge assistant review**
+
+Use [Sites](http://localhost:3001/studio/sites) with PageForge enabled. Real provider verification requires a disposable Pro owner with an assigned portfolio, a Studio Assistant allowance, and an isolated configuration for OpenAI, Redis and Supabase.
+
+1. Open **Generate a site draft**, enter a fictional brief for two pages and request a proposal. Check the pages, missing facts and suggested content. Dismiss it and confirm the site list and public routes are unchanged.
+2. Change the brief and generate a second proposal. Choose an available handle and apply. The homepage opens in the ordinary Page Builder. Check internal links, then edit and save a section. The hosted public URL returns 404 until you explicitly review and publish.
+3. On a saved page, select a section and open **Revise selected section with AI**. Review the current and proposed text. Apply the proposal. Other sections, image references and menu or CTA destinations should remain intact. Existing public content changes only on publication.
+4. Repeat while a second tab saves the target page. Applying the older proposal should return a revision conflict. Try canceling an in-flight request and retry after a provider error. The editor should retain the brief and surface the result.
+5. Inspect the disposable billing ledger. Generation reserves a single Studio Assistant attempt per request ID. Repeated submission of that ID cannot reserve again. Applying or dismissing an existing proposal consumes no additional attempt. The shared allowance counts a reserved attempt after provider work begins, including a failed or canceled attempt.
+6. Collect proposal elapsed milliseconds and reported input and output token counts. In the hosted pilot, calculate median and tail latency and compute provider cost from the actual model and its recorded rates. Inspect structured logs for outcomes without prompts, documents, credentials, provider payloads or proposal tokens.
+
+**Transport check.** On the [PageForge assistant](http://localhost:3001/studio/sites/assistant) at `/studio/sites/assistant`, open the browser network panel, then use **Generate proposal** and **Apply reviewed proposal**. Expect generation to POST to `/api/studio/sites/assistant` and approval to submit a Server Action from the assistant page, then open the draft editor. The DOM test verifies the approval callback and generation requests. Hosted manual check **Not run**.
+
+The mock service and DOM tests exercise validation, ownership, stale drafts, cancellation, failure and retry, metering, and explicit apply. The real provider latency, token cost and disposable hosted billing journey remain to be measured.
+
+---
+
+## pageforge-block-templates
+
+**PageForge block templates, list and gallery sections — manual testing**
+
+**Scope/status:** Implemented. Adds a `list` section kind (variants: features, pricing, testimonials, stats, FAQ, links, logos, steps) and a `gallery` section kind (grid, masonry, featured) whose images open in the lightbox. Includes thirteen block-based starters grouped by category, among them three link-in-bio versions and a photographer gallery.
+
+**Prerequisites:** Preview built from this branch, with migration `supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql` applied to the preview database. You also need a disposable owner account with PageForge builder access and one free site slot. Creating a site uses one slot of the site allowance. Uploading uses the image allowance. Use two or three fictional PNG or JPEG files under 2 MB.
+
+Use [shared setup and result rules](#before-you-start). Replace the hostname/account placeholders.
+
+**Manual result:** Not run. Record preview URL, commit/PR, tester/date, role and safe evidence when executing.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open templates](https://mydevstudio.vercel.app/studio/sites/templates) | `/studio/sites/templates` | Review the starter picker. | Starters are grouped under Landing pages, Link in bio, Business, Personal and creative, and Basics. The selected starter is filled. | Not run |
+| 2 | [SaaS Landing · Classic](https://mydevstudio.vercel.app/studio/sites/templates?starter=saas-landing) | `/studio/sites/templates?starter=saas-landing` | Scroll the preview in light and dark appearance. | The preview shows the hero, logo row, feature cards with icons, stats band, testimonials, three pricing cards with "Most popular" on Team, the FAQ accordion and the CTA. | Not run |
+| 3 | [Link in Bio · Creator](https://mydevstudio.vercel.app/studio/sites/templates?starter=links-creator) | `/studio/sites/templates?starter=links-creator` | View at 375 px width. | Full-width rounded link buttons for Instagram, TikTok, YouTube, OnlyFans, WhatsApp (highlighted), Telegram and the shop. A Photos page uses the gallery layout. | Not run |
+| 4 | [Link in Bio · Creator](https://mydevstudio.vercel.app/studio/sites/templates?starter=links-creator) | `/studio/sites/templates?starter=links-creator` | Enter a site name and handle, keep both pages and create the site. | A draft opens with Links as the homepage and an editable list section. | Not run |
+| 5 | Draft page builder | `/studio/sites/<site>/pages/<page>` | Select the links list. Edit an item title and URL, add an item, move it up, change the variant to Features, then save and reload. | Edits persist after reload. An `http://` URL is rejected with a validation message, and nothing is saved. | Not run |
+| 6 | Draft page builder | `/studio/sites/<site>/pages/<page>` | Choose "List (features, pricing, links…)" in the section type picker and add it. | A three-item Highlights feature list is added and saves. | Not run |
+| 7 | Published site | `/<handle>` | Publish the draft and open it signed out. | List sections render as in the preview. Link buttons open their HTTPS URLs. | Not run |
+| 8 | [Photographer and Gallery](https://mydevstudio.vercel.app/studio/sites/templates?starter=photographer) | `/studio/sites/templates?starter=photographer` | Preview, then create the site. | The preview shows dashed placeholder tiles under "Selected work" and on the Portfolio page. | Not run |
+| 9 | Draft page builder | `/studio/sites/<site>/pages/<page>` | Select "Selected work". In **Gallery images**, upload two files with **Upload new photos**. Add one existing image with **Add from site images**, edit alt text and a caption, reorder, then apply and save. | The uploads appear with **Needs approval**. Unsaved edits on the page stay. The canvas shows the featured layout after you apply the changes. | Not run |
+| 10 | Release review | `/studio/sites/<site>/release` | Try to publish before approving. Then choose **Approve for publishing** in the gallery editor and publish. | Publishing is blocked with "Approve or remove visible images before publishing" until approval, then succeeds. | Not run |
+| 11 | Published site | `/<handle>` | Signed out, click a gallery photo. Use the arrow keys or buttons, then Escape. | The lightbox opens on the clicked photo with captions and N / M counter, and focus returns to the photo on close. An empty gallery shows no placeholder tiles. | Not run |
+| 12 | Transfer | `/studio/sites/<site>` | Export the site with and without content. | List sections without content keep their item count with titles "Item 1…" and no links or descriptions. Galleries export with no images in both modes. | Not run |
+
+### Related evidence and detail
+
+- Schema and limits: `packages/lib/src/schemas/page/pageforge.ts`; database checks, the gallery image approval gate and the public image allowlist: `supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
+- Gallery rendering and editing: `packages/ui/src/sections/pageforge/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
+- Starters: `packages/lib/src/services/pageforge/block-templates.ts`, shared helpers in `starter-kit.ts`.
+- Rendering and editing: `packages/ui/src/sections/pageforge/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
+- Automated: `block-templates.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
+- The AI assistant still proposes hero, text and CTA sections only.
+- Brand logos are not bundled. Platform links use generic icons next to the platform name.
+
+---
+
+## pageforge-builder
+
+**PageForge Site Builder and Page Builder manual testing**
+
+**Scope and status.** The private, flag-gated workspace creates blank sites and lets owners edit a saved draft. The editor uses Server Actions to save drafts and load the latest revision when reapplying local edits. The public release workflow is tracked separately.
+
+**Prerequisites.** Apply the three PageForge migrations to disposable Supabase data, set `PAGEFORGE_BUILDER=true` in the Studio app, and run Studio on port 3001. Use two confirmed test accounts. Replace the sample IDs in the URLs with the IDs from the browser after creating a site and page.
+
+**Manual result.** Hosted browser checks were not run. PGlite and DOM tests use fictional data.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open Sites](http://localhost:3001/studio/sites) | `/studio/sites` | Sign in, enter **Paper & Form** and **paper-and-form**, then choose **Create site**. Use **Create page** to make Home and About. | The blank site opens in settings. Its first page becomes Home. Each page has its own editor URL. | First-homepage assignment verified in PGlite. Hosted manual check **Not run**. |
+| 2 | [Open the fixture site](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001) | `/studio/sites/:siteId` | Change the theme and language, add and reorder navigation links, choose a homepage, and save. Rename About to Company and reload. | Settings persist, the navigation label and slug change, and the navigation order retains the same page ID. | Navigation identity after rename verified in PGlite. Hosted manual check **Not run**. |
+| 3 | [Manage pages](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001) | `/studio/sites/:siteId` | Duplicate a page with an unused slug, then try another duplicate with the same slug. Archive Home with no replacement, then select an eligible replacement and try again. | The copy uses new IDs. The repeated slug is rejected. Home requires an eligible replacement. The successful archive removes the old page from navigation and preserves history. | Duplicate IDs, uniqueness, archive guards and history verified in PGlite. Hosted manual check **Not run**. |
+| 4 | [Edit a fixture page](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Add Hero, Text, and Call to action. Change content in the inspector and apply it. Use Tab and Enter on the movement buttons, duplicate a section, edit the copy, and save. Reload, then repeat with a different layout on About. | The editor restores focus after moves. The copy can be edited independently. Each page reloads its saved composition. | Focus recovery, outline ordering, copy editing and saving through the supplied action verified in the DOM. Hosted manual check **Not run**. |
+| 5 | [Open saved owner preview](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002/preview) | `/studio/sites/:siteId/pages/:pageId/preview` | Open the saved preview as the owner and revisit it with a different account and signed out. Use **Phone** and **Desktop** in the editor to compare the canvas. | Only the owner can render the preview. It reflects the saved draft and is excluded from indexing. The canvas shows local edits with the same composition. | Phone control verified in the DOM. Hosted owner-preview check **Not run**. |
+| 6 | [Exercise a two-tab conflict](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open the same page in two tabs. Save in tab A, then try saving different changes in tab B. Review saved preview and choose **Reapply my edits** in tab B. Finally repeat with the network temporarily disconnected. | Conflict keeps tab B's edits visible. Reapply loads the latest revision for review before saving. Retry uses the same request ID after a network failure. | Both recovery paths verified in DOM request tests. Hosted manual check **Not run**. |
+
+### Automated checks
+
+- `pnpm exec vitest run --project unit apps/my-dev-studio/views/pageforge`
+- [Document, API and Storybook guide](#pageforge-foundation)
+
+### Draft limits and system appearance
+
+- Apply repeated edits to a long section until the editor asks you to save the current batch. Save the applied changes, then apply the text still in the inspector and save again.
+- Set a site's theme to **System**. With the published page open signed out, switch the operating system between light and dark. The site follows the system preference. A site set to **Light** or **Dark** keeps that appearance.
+
+---
+
+## pageforge-collections
+
+**PageForge collections**
+
+Run Studio on port 3001 with `PAGEFORGE_BUILDER=true`. Apply the PageForge migrations through `20261203090400` to disposable Supabase data.
+
+1. Open [Sites](http://localhost:3001/studio/sites), create a site with Home and About, then open **Collections**. Save a Posts collection with the slug `journal` and bind both pages to it.
+2. Save a post with a title, summary, body, byline and tag. Set **Release status** to **Include in next release**. Add a second post with **Draft**. Before publication, the collection and both entry URLs return 404.
+3. Review publication. Check the staged entry count and publish. Visit Home and About signed out. Both lists should show the first post with its summary and byline. Follow it to `/s/:handle/journal/:entry` and confirm the body and canonical URL. The draft entry returns 404.
+4. Open `/s/:handle/journal`, filter by tag and confirm only matching posts appear. Add at least 13 staged entries and republish to exercise the next page. Embedded lists show up to six entries and link to the collection index.
+5. Mark the first post **Withdraw on next release**. The old public snapshot still shows it. Publish and verify that it is gone from both lists and its detail URL is 404. Restoring the previous release restores its matching collection snapshot.
+6. Repeat with a Products or Properties collection. Set a zero price and choose **Unavailable**. The list and detail should agree on price and availability. An empty list displays an empty state. Check list and detail on phone and desktop and follow links with the keyboard.
+7. Try creating a collection at an authored slug, adding a page at the collection slug, and binding a page from another site. Each write should fail. Draft data is available only to the confirmed owner. Free allows up to 30 active entries per site and Premium up to 500. Both have a retained cap of 500 and a limit of 12 collections per site.
+
+PGlite exercises revision conflicts, isolation, publication, binding, filtering, withdrawal and route collisions. Hosted Supabase migration and mobile browser verification are separate.
+
+---
+
+## pageforge-domains
+
+**PageForge custom domains**
+
+Use a disposable Premium account and a domain or subdomain you control. Apply the PageForge migrations through `20261203090500` on a disposable Supabase project. Set `PAGEFORGE_BUILDER=true` and `PAGEFORGE_CUSTOM_DOMAINS=true` in the isolated Studio deployment. Configure the Vercel project ID, optional team ID, server-only Vercel access token and Supabase service credentials.
+
+1. Publish a fictional site with an About page and one collection entry. Open **Custom domain** under site settings and claim its hostname. With the claim still unverified, the existing hosted PageForge URL should remain canonical.
+2. Attach the hostname to the Vercel project and configure its DNS. Follow Vercel's verification and certificate status in the dashboard. Copy the PageForge TXT name and value into the same DNS zone. [Vercel domain setup](https://vercel.com/docs/domains/set-up-custom-domain) · [Vercel certificates](https://vercel.com/docs/domains/working-with-ssl)
+3. Choose **Verify domain** after the HTTPS certificate is available. PageForge checks the TXT value, the target Vercel project and the DNS configuration. A verified host shows the released homepage at `/`, About at `/about`, and the collection entry at its two-segment path. The hosted URL remains available and both render the custom HTTPS canonical link.
+4. Try a mismatched TXT value, a second site claiming the same hostname, a hostname configured as a Vercel redirect, and a private Studio route on the custom host. Only the released site and its own media and report routes should resolve under the custom host.
+5. Remove the TXT record and recheck. An authoritative lack of a matching record expires verification. Temporary provider or DNS errors retain the existing verification until it expires. Verification lasts seven days from a successful check and an owner can renew it early. A pending claim can be reclaimed after one day. Premium loss falls back to hosted immediately.
+6. Detach the domain. The hosted URL becomes canonical and the previously verified host temporarily redirects there while its Vercel attachment remains. Remove the Vercel attachment separately. Withdrawing the release removes both public surfaces.
+
+PGlite covers ownership, private challenges, detachment and the hosted release lookup. Proxy tests cover host scoping and fallback. The hosted DNS and certificate journey requires a disposable configured domain.
+
+---
+
+## pageforge-expansion
+
+**PageForge platform expansion decisions**
+
+The first integration decision is deferred. The linked DevHub Showcase Supabase project did not contain the PageForge site, release-event or conversion tables when checked on December 3, 2026. The project observability request did not return usable route measurements. Local fixture results cover behavior and cannot establish demand, production latency, provider costs or willingness to pay.
+
+| Candidate | Evidence needed | Owner and dependencies | Independently testable scope |
+| --- | --- | --- | --- |
+| Collaboration | Owners repeatedly try to share editing work, with examples of the roles they need | Studio ownership and access control, invitations and audit events | Invite a second editor to one site, change their role, revoke it and verify that public releases remain unaffected |
+| Localization | Pilot owners request a second locale and publish variants often enough to maintain them | Studio builder and public routing, translated content and metadata | Publish two authored locales for a site, then test hreflang, fallbacks and locale withdrawal |
+| Scheduled releases | Pilot owners miss launches or repeatedly time releases manually | Studio release service, trusted scheduling and retry logging | Schedule one release, replay a job and verify only one activation at the requested time |
+| Analytics | Owners use existing traffic signals to make specific site changes | Site publishing and observability, consent requirements and a scoped analytics provider | Show aggregate page views for one site without exposing other tenants or visitor identities |
+| Forms | Hosts report losing inquiries through existing external contact links | Studio privacy and abuse controls, delivery provider, retention and deletion | Deliver and delete a fictional inquiry, and confirm owner-only viewing, rate limits and replay behavior |
+| Hosted rendering isolation | Public request volume, rendering cost or incidents affect Studio availability | Platform deployment, public release and asset projections, rollback and caches | Route a disposable site through the isolated renderer, roll it back and measure both paths on the same traffic sample |
+
+### Evidence collection
+
+Use one 28-day pilot window. Capture cohort size, date and environment for every metric. Compare repeat publication against the count of sites that published. Count failed and canceled generations separately, and associate costs with the provider model and version used that day. Keep raw hostnames, prompts, contact data and owner IDs out of the scorecard.
+
+Run these read-only aggregates as an operator after the pilot starts.
+
+```sql
+select action, count(*) as events, count(distinct site_id) as sites
+from private.pageforge_events
+where occurred_at >= now() - interval '28 days'
+group by action
+order by action;
+
+select coalesce(sum(conversions), 0) as conversions
+from private.pageforge_daily_conversions
+where day >= current_date - 27;
+
+select count(*) as sites_with_media,
+       percentile_cont(0.5) within group (order by bytes) as median_bytes,
+       percentile_cont(0.95) within group (order by bytes) as p95_bytes
+from (
+  select asset.site_id, sum(octet_length(asset.rendition)) as bytes
+  from private.pageforge_assets asset
+  join public.sites site on site.id = asset.site_id
+  where site.active_release_id is not null and site.archived_at is null
+  group by asset.site_id
+) retained;
+```
+
+Record request count, p50 and p95 latency, 5xx errors and outgoing bytes for hosted site pages and the media route. Supabase storage size measures retained renditions, and Vercel request data measures response transfer. Record input and output tokens from the PageForge proposal metrics and verify the associated provider billing. At the same time, tally owner requests and examples for each candidate in the table.
+
+### Capacity and rollout
+
+Use the recorded median and p95 to model routine and heavier usage per active site. Apply actual provider invoice rates to rendering, media storage, transfer and AI tokens. Include support time and the cost of the named dependency where relevant. Compare cost per site with realized subscription revenue and record the observation window, source, rate date and missing inputs. Existing plan capacity and pricing remain provisional until then.
+
+When a candidate has evidence, record its decision, accountable owner, data retention, dependencies, one pilot acceptance test and rollback criteria. Enable it separately from the other candidates.
+
+---
+
+## pageforge-foundation
+
+**PageForge foundation manual testing**
+
+**Scope and status.** The generic draft contract, owner-scoped persistence, revisioned draft actions and shared page composition support the [private builder](#pageforge-builder). Public releases are tracked separately.
+
+**Prerequisites.** Set `PAGEFORGE_BUILDER=true` and apply the PageForge migrations to a disposable Supabase project. Use two confirmed fixture accounts and seed a site with Home and About for the first account. Start MyDevStudio on port 3001 and Storybook on port 6006. Replace the route IDs below with the disposable seed IDs. Keep the sign-in cookies in the browser.
+
+**Manual result.** Hosted checks were not run. Automated evidence below uses disposable data.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open Home](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open the editor as the owner and compare the canvas with **Open saved preview**. | The saved draft shows the expected placements and current revision. | Hosted manual check **Not run**. |
+| 2 | [Save Home](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Add a Text section and choose **Save page**. Reload, then open a second tab to check a stale revision and choose **Reapply my edits**. | The save advances one revision. A stale save preserves local edits and reapply uses the latest saved revision. | Action and DOM tests cover conflicts and replay. Hosted manual check **Not run**. |
+| 3 | [Check Home access](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open the editor in another account and in a signed-out window. Revisit as the owner. | The other account receives 404 and the signed-out visitor is redirected to login. The owner draft is intact. | Action and PGlite isolation tests cover authorization. Hosted manual check **Not run**. |
+| 4 | [Open the populated composition](http://localhost:6006/iframe.html?id=sections-pageforge-page-composition--populated) | `/iframe.html?id=sections-pageforge-page-composition--populated` | Inspect the page at 320 and 1440 pixels. Press Tab, activate **Skip to content**, then navigate the site links and CTA by keyboard. | There is one page heading. The Aside stacks at 320 pixels and is beside Main at 1440 pixels. The long word wraps. Skip focuses Main. | Storybook build and static markup test passed. |
+| 5 | [Open the empty composition](http://localhost:6006/iframe.html?id=sections-pageforge-page-composition--empty) | `/iframe.html?id=sections-pageforge-page-composition--empty` | Open About with no placements. | The shell still renders. No blank section headings or links appear inside Main. | Storybook build passed. |
+| 6 | [Change the layout](http://localhost:6006/iframe.html?id=sections-pageforge-page-composition--layout-change) | `/iframe.html?id=sections-pageforge-page-composition--layout-change` | In **Page layout**, choose **Flow**. Cancel once, then choose Flow and activate **Move and switch**. | Cancel restores Split Scroll. Confirmation moves Aside into Main, keeps section order and restores focus to the selector. | The layout operation unit test passed. |
+
+### Contract and automated checks
+
+- Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui/src/sections/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
+- Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
+
+---
+
+## pageforge-pilot
+
+**PageForge template pilot and rollout**
+
+**Prerequisites.** Run Studio on port 3001 with `PAGEFORGE_BUILDER=true`. Apply the PageForge migrations through `20261203090300` on disposable Supabase data. Use fictional content, one confirmed owner, a second owner and a signed-out visitor. A Free account can apply one whole-site starter, so use separate disposable accounts or a disposable Premium entitlement for multiple sites.
+
+| Starter | Local URL | Action | Expected result | Evidence |
+| --- | --- | --- | --- | --- |
+| Blank | [Sites](http://localhost:3001/studio/sites) | Create Home and About, edit both, publish and withdraw. | Each public route follows the active release. Legacy portfolio and CV routes still resolve. | Covered by the existing blank workflow. |
+| Portfolio | [Portfolio starter](http://localhost:3001/studio/sites/templates?starter=portfolio) | Preview, apply both pages, revise Projects and follow Contact in the published site. | Home and Contact have independent editable sections. Contact lands on the published page. | Disposable SQL tests cover template application and public projection. Hosted browser check **Not run**. |
+| Product Launch | [Product Launch starter](http://localhost:3001/studio/sites/templates?starter=product-launch) | Preview, apply, switch Cover to Flow, edit Pricing and review the checkout link. | The same content survives layout changes. Replace the sample HTTPS destination before publishing. | Disposable SQL tests cover template application and public projection. Checkout provider check **Not run**. |
+| Photo Gallery | [Photo Gallery starter](http://localhost:3001/studio/sites/templates?starter=photo-gallery) | Apply, upload and approve two fictional images, attach them to photo slots, add captions and alt text, publish, and use arrow keys and Escape in the lightbox. | Unfilled slots show editable sample copy. Approved images render in a responsive grid and support keyboard browsing. | Disposable SQL tests cover starter publication. Hosted image and keyboard journey **Not run**. |
+| Restaurant | [Restaurant starter](http://localhost:3001/studio/sites/templates?starter=restaurant-menu) | Apply both pages, edit a menu item, then open the published Menu and print. Use its canonical `/s/:handle/menu` URL for a QR code and republish after an edit. | The same URL reflects the latest release. Zero prices show as zero, omitted prices show “Ask for price,” and print omits site chrome. | Disposable SQL tests cover template application and public projection. Physical QR scan **Not run**. |
+
+### Local verification
+
+The Studio and Storybook builds passed. An HTTP smoke test using disposable PGlite data previewed, applied, replayed and published all four starters, loaded each as a signed-out visitor, checked usage in site settings, and confirmed the legacy portfolio and CV routes. In Storybook at 360 pixels, Enter opened the selected photo, Right Arrow advanced it, and Escape restored focus. The menu showed zero and omitted prices as expected.
+
+The 10 Playwright journeys were blocked at Chromium launch. The sandbox also prevented standalone PostgreSQL from starting, so the last-slot race across independent PostgreSQL sessions was **Not run**. PGlite covered idempotency, limits, Stripe entitlement replay and rollback behavior.
+
+### Capacity and Stripe
+
+Use [Sites](http://localhost:3001/studio/sites) to inspect site usage and the fixture's settings page at `/studio/sites/:siteId` for page and image usage. Free starts at one site, five active pages per site and 100 MB per account. Premium starts at three sites, 50 pages per site and 2 GB per account. Retained images count even while awaiting approval or after revocation. A failed request does not consume a slot. Archived pages stop counting, and restoring one requires capacity again.
+
+Use [Plan and billing](http://localhost:3001/studio/billing) with an existing disposable Stripe test-mode setup. Upgrade, replay the test webhook, and then cancel or let entitlement expire. Verify limits from the Sites screen and a write at the limit. The existing Stripe webhook reconciles the provider subscription and uses its event ledger. PageForge treats expired, canceled and past-due access as Free, consistent with the existing entitlement model. Drafts and active releases remain accessible after a downgrade. The real Stripe test-mode journey was **Not run**.
+
+### Pilot controls
+
+Before inviting owners, validate the existing legacy route claims, publish two synthetic pages, and check signed-out access, mobile overflow, keyboard navigation, draft isolation and withdrawal. Confirm that no authored content or payment identifiers appear in the operational logs. Measure publication or quota errors before increasing the cohort.
+
+- In the disposable database, set the single row in `private.pageforge_rollout` to `invited_only=true` and insert test account IDs into `private.pageforge_invites`. Verify that existing published pages stay reachable.
+- Set `writes_enabled=false` to pause draft edits and allocations. Set `publishing_enabled=false` to pause new releases and restores independently. Withdrawal stays available. Re-enable publishing before restoring a known-good release.
+- Open a synthetic public route and submit **Report this site**. Reports are grouped by site, release, category and day. Review `private.pageforge_reports` and the corresponding audit events using the operator role. Withdraw only the reviewed live release using `pageforge_operator_withdraw(site_id, expected_release)`.
+- Review publish and withdrawal events in `private.pageforge_events`, quota messages in server logs, and aggregate conversions in `private.pageforge_daily_conversions`. Capture an owner trial for every starter and record median publish and first-page load time before expanding the pilot. Proposed pilot gates are all fixture owners completing create, edit and publish without help, zero observed privacy or broken-route incidents, and median publication under two seconds on a two-page site. Record image storage and egress cost per active site and keep it below the expected subscription margin before opening paid access. Hosted rollout rehearsal and cost measurements are **Not run**.
+
+### Industry starters
+
+Use one disposable account per starter. On the template page, keep both pages selected. Create the site, edit the CTA or the availability text, review publication, and open the resulting site signed out. At phone and desktop widths, focus the main link and press Enter. The second page keeps the sample external destination labeled. Replace it with the owner's verified booking, community or inquiry URL before real publication.
+
+| Starter | Main visitor action | Second page check |
+| --- | --- | --- |
+| [Personal Trainer](http://localhost:3001/studio/sites/templates?starter=trainer) | Explore programs | Availability requires confirmation |
+| [Fan Page](http://localhost:3001/studio/sites/templates?starter=fan-page) | Browse the archive | Written recap remains accessible when photos are missing |
+| [Showroom](http://localhost:3001/studio/sites/templates?starter=showroom) | Browse the collection | Sold sample is labeled and the remaining action is an inquiry |
+| [Emlakçı](http://localhost:3001/studio/sites/templates?starter=emlakci) | View properties | Let property has no active viewing |
+| [Service and Event](http://localhost:3001/studio/sites/templates?starter=service-event) | See services | No confirmed dates are displayed |
+
+The template unit tests checked the remapped visitor links. The disposable PGlite tests stored and published all five new starter fixtures. Hosted provider destinations are sample links.
+
+---
+
+## pageforge-release
+
+**PageForge publication, templates and images**
+
+**Scope and prerequisites.** Apply the PageForge migrations through `20261202090500` to a disposable Supabase project. Enable `PAGEFORGE_BUILDER=true` in Studio. Use two confirmed test accounts and a separate signed-out browser context. Start with an unused site handle and fictional text and images.
+
+**Observed locally.** The production build and a smoke run with the disposable PGlite transport passed. The run created a blank site and two pages through the Studio forms, saved and published both layouts, rejected stale edits and reviews, checked another owner's draft access, and exercised withdrawal and restoration. It also verified template subset application and sample warnings, image approval, the canonical redirect and sitemap, and both legacy portfolio and CV routes.
+
+A browser check at 320 and 1440 pixels confirmed no horizontal overflow at the smaller width, two Split Scroll columns at the larger width, and keyboard focus on Main after activating **Skip to content**. The browser also loaded the approved hero image. The Playwright projects reached Chromium startup, which the local sandbox blocked. Hosted Supabase and storage verification was not run. Before enabling public routes on a hosted deployment, check the exact legacy username claim in [release boundaries](../reference/pageforge-release-boundaries.md).
+
+| Feature | Local URL and route | Action | Expected result |
+| --- | --- | --- | --- |
+| Blank journey | [Sites](http://localhost:3001/studio/sites), `/studio/sites` | Create a blank site with handle `fixture-studio`. Create Home and About. Add a hero to Home. Add text to the Aside on About with Split Scroll. Use keyboard controls and the Phone canvas. Save each and reload. | Each draft retains its distinct layout, content and focus behavior. |
+| Review | [Release review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release), `/studio/sites/:siteId/release` | Substitute the fixture site ID. Inspect exact draft revisions and publish. Open the same review in two tabs. Change one draft or publish in one tab, then submit the older review. | The reviewed release is live. The stale second submission preserves the active release. |
+| Signed-out read | [Fixture Home](http://localhost:3001/s/fixture-studio), `/s/:handle`, and [fixture About](http://localhost:3001/s/fixture-studio/about), `/s/:handle/:slug` | Visit both URLs signed out. Save a private change to Home in the editor and reload the public site. Try an owner-only preview using the second account. | Public HTML and metadata retain the active snapshot. The second account cannot see the draft. |
+| Withdraw or restore | [Release review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release), `/studio/sites/:siteId/release` | Withdraw the live site, revisit both public routes, then select an eligible previous release from history. | Both routes disappear on withdrawal and return with their historical content on restore. |
+| Templates | [Studio starter](http://localhost:3001/studio/sites/templates), `/studio/sites/templates` | Preview and leave without applying. Return, select About only and choose it as Home. Apply, edit the copy and inspect the release review. Repeat with an unselected homepage or after reaching the site limit. | Preview writes nothing. Application makes independent editable drafts, flags unchanged sample copy and rejects invalid or above-limit attempts atomically. |
+| Images | [Site settings](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#images), `/studio/sites/:siteId` | Upload a synthetic PNG and a file over 2 MB. Attach the valid image to a Hero. Try publishing before and after approving the image. Revoke approval and revisit the release. | The oversized file is rejected. Draft media is owner-only. The approved rendition appears on the live page. Revocation denies the binary immediately while the hero keeps its image space. |
+| Canonical and sitemap | [Sitemap](http://localhost:3001/sitemap.xml), `/sitemap.xml`, and [former About](http://localhost:3001/s/fixture-studio/about), `/s/:handle/:previousSlug` | Rename About and publish. Request the former URL and compare the canonical element with the sitemap. Withdraw the site. | The former slug redirects directly to the current page. Sitemap lists the canonical route once and removes it on withdrawal. |
+| Legacy routes | [Portfolio](http://localhost:3001/yusufyilmz), `/:username`, and [CV](http://localhost:3001/yusufyilmz/cv.pdf), `/:username/cv.pdf` | On the fixture transport, visit both routes after withdrawing the generic site. | Both legacy routes still resolve independently of PageForge. |
+
+### Local checks
+
+- Run `pnpm --filter my-dev-studio build` and `pnpm test:e2e:studio`. The PageForge browser test uses the same SQL migrations through a disposable PGlite fixture. No hosted provider calls are needed.
+- See [pilot capacity and rollout](#pageforge-pilot) for Free and Premium limits, test-mode Stripe prerequisites and withdrawal operations.
+
+---
+
+## pageforge-studio-routing
+
+**Studio routing and public site checks**
+
+Use the local PageForge fixture with a disposable signed-in owner, a second owner and a signed-out browser. Apply the PageForge migrations to the fixture database and enable PageForge for the test process.
+
+| Journey | Steps | Expected result |
+| --- | --- | --- |
+| Studio | Open [Studio](http://localhost:3001/studio) as an owner with zero sites, then with two sites. Open each site and switch back through Sites. | Studio shows only owned sites, account and billing actions, and the portfolio and CV link when available. Site links use stable IDs. |
+| First draft | Open [Create a site](http://localhost:3001/studio/sites/new) signed out, complete sign-in, and enter a page title. Double-submit or retry with the same request ID. Open the saved preview in the second account. | The one submission creates one private site and homepage. The original owner can edit and preview before choosing a public handle. The second account is denied. |
+| Additional page | Open a site's **Create page** link, enter About, and submit. Retry with the same request ID, then create another page titled About. | The same request returns the same editor. The first page uses the available default slug. A second independent submission uses a different slug. |
+| Claim and rename | Open **Public address** in the site settings. Try a reserved handle, then claim an available one. Publish and rename the handle. | The editor URL stays stable. The old public address redirects to the same released content at the new address. |
+| Translation | Create About and Hakkında. In **Languages**, link About to Hakkında and publish. Remove the link from the draft and visit the released site again. | The default URL remains unprefixed. The published Turkish URL uses `/tr/about`, exposes the Turkish document language and reciprocal alternate links, and remains live until a new release. |
+| Collections | Bind fixture listings to a Flow page, a Split Scroll page and a Gallery page. Publish and open each list and a released entry at desktop and phone widths. | Each list uses its intended layout and the same released detail URL. Article details use editorial presentation. Product and property details retain their projected summary and availability. |
+
+The fixture-backed production build and Studio typecheck passed. A built-app HTTP run exercised the sign-in return destination, Studio home, first draft submission and replay, private editor, Turkish release route and language metadata, and the old handle redirect. Focused Vitest runs passed 64 unit tests and 27 PGlite tests.
+
+Playwright was blocked at Chromium startup before desktop and mobile assertions. Hosted OAuth and migration deployment are **Not run**.
+
+---
+
+## pageforge-transfer
+
+**PageForge import and export**
+
+Use [Sites](http://localhost:3001/studio/sites) with disposable accounts and a test portfolio. Enable PageForge and apply its migrations.
+
+1. Make a portfolio website publication with fictional About and Projects content. Edit those fields privately without updating the publication. Open **Import a site**, choose **Review published portfolio**, and confirm that the review shows the publicly available versions. Portfolio email, phone, private projects, CV variants and reviews stay in the portfolio.
+2. Select a private draft field and choose **Review selected draft fields**. Confirm that only the selected field contributes content. Edit it in the original workspace before applying and confirm the import asks for a fresh review.
+3. Review the pages and imported text, provide an available site handle and confirm. Open the independent draft in the Page Builder. Check that its public route returns 404. Repeat using a site or page count over the plan limit and confirm that no new draft appears.
+4. In an existing site's settings, choose **Download configuration**. Inspect the JSON for layouts, regions and internal navigation without authored copy, original slugs, asset IDs or external destinations. Confirm **Download with content** and inspect the authored text and links. Assets, collections and release history remain outside the file.
+5. Reimport the configuration and the content export as separate drafts. Follow the internal page links in the editor preview. Use an unsupported version or a file referencing a nonexistent page and confirm that review rejects it.
+6. Preview a legacy PageForge JSON file with hero, main and sidebar sections. Verify that sidebar content maps to Aside and adapted blocks display as editable prose. Check the source portfolio, editor, chat and CV routes after import.
+
+A file can be up to 500 KB. The existing builder validates links and enforces current plan limits during draft creation. Content exports require a confirmed owner and an explicit confirmation.
+
+---
+
+## password-access
+
+**Password-protected access — task 15**
+
+**Scope/status:** In progress. Owner publication review, visitor verification, signed browser grants and protected page/CV/image reads are implemented. Local flow verification is underway; hosted migration and deployment verification remain pending. Keep the PR draft until the full privacy checks pass.
+
+**Prerequisites:** Use a disposable database with the publication/alias/visibility/scheduling migrations. The password migration is `20261104094250_password_protected_publications.sql`; it has not been applied to production. Use fictional profile documents and passwords. Follow the [shared setup rules](#before-you-start).
+
+**Manual result:** Hosted/manual steps not run. Desktop and mobile local browser flows passed for owner publication, locked resources, wrong/correct password, verified page/CV/generated images, and republishing invalidation. Automated local PGlite/crypto/API checks are separate evidence; they do not prove deployed password protection.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Supabase SQL Editor](https://supabase.com/dashboard/project/_/sql/new) | `/dashboard/project/_/sql/new` | Select a disposable test project, apply prerequisites and the password migration, then publish a fictional protected fixture using its owner role and a valid test digest. | Website and CV snapshots exist together. No plaintext password is stored in their documents. | Not run |
+| 2 | [Supabase SQL Editor](https://supabase.com/dashboard/project/_/sql/new) | `/dashboard/project/_/sql/new` | In that disposable database, read both snapshot tables as anonymous, unrelated authenticated and owner roles. Attempt direct reads of the password table and record RPC. | Anonymous/unrelated roles see no protected documents or password record; owner review remains available. | Not run |
+| 3 | [Supabase SQL Editor](https://supabase.com/dashboard/project/_/sql/new) | `/dashboard/project/_/sql/new` | Test server-role reads with the current access version, after a republish, withdrawal or transfer, then retry the old version. Test the persistent attempt limiter. | Old grants cannot read new/revoked snapshots. Withdrawal/transfer removes password records. Ordinary app roles cannot invoke privileged reads or limiter RPCs. | Not run |
+
+### One-time production migration fallback
+
+The user approved the password migration, but the connector confirmation expired without executing. Open the [verified project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, and run the complete [password setup script](../../supabase/rollout/password-setup.sql) once. It requires the existing publication prerequisites, records the migration version and reports access grants. It does not publish or change profile documents. Expected results: password storage ready `true`, anonymous password-record access `false`, ordinary-user privileged snapshot access `false`, server snapshot access `true`. Do not rerun the earlier publication setup bundle.
+
+### Remaining verification before review
+
+- Rotation, expiry, transfer, withdrawal, unknown/private names, anonymous Data API and direct URL browser tests.
+- Separate public/unlisted/scheduling regressions and deployed configuration instructions.
+
+Server grants use a key derived with a distinct signing domain from the server-only Supabase service credential. They bind one portfolio, its publication access version and a one-hour expiry. Database reads recheck the version atomically. Republish revokes earlier grants; transfer/withdrawal removes the current password record. No extra browser credential is stored in the profile document.
+
+### Local evidence
+
+- [Salted hashing and grant tampering/expiry tests](../../packages/lib/src/services/portfolio/password.test.ts)
+
+Return to the [manual testing index](#index).
+
+### Visitor and owner flow
+
+Use `desktop-protected-owner` (desktop) or `mobile-protected-owner` (mobile) on the local fixture server; replace the username and host with a disposable preview account for manual testing.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 4 | [Owner editor](http://localhost:3100/desktop-protected-owner/edit) | `/desktop-protected-owner/edit` | Save Password access in Field visibility. Select Review publication, enter a 12–128 character password, review both snapshots and confirm. | Website and CV publish together; the password is hashed on the server and does not appear in either document. | Not run |
+| 5 | [Portfolio](http://localhost:3100/desktop-protected-owner) | `/desktop-protected-owner` | Open in a fresh signed-out browser. Check the page source and generated assets. | Generic password gate; no name, summary, private JSON-LD, CV or generated image is exposed. | Not run |
+| 6 | [Password gate](http://localhost:3100/desktop-protected-owner/access) | `/desktop-protected-owner/access` | Try an incorrect password, then the correct one. | Generic denial followed by the portfolio. The HttpOnly, SameSite=Lax cookie expires in one hour; HTTPS production cookies are Secure. | Not run |
+| 7 | [CV](http://localhost:3100/desktop-protected-owner/cv.pdf) | `/desktop-protected-owner/cv.pdf` | Open before and after unlocking; repeat for `/p/PROFILE_ID/cv.pdf`, `/USERNAME/icon.svg` and `/USERNAME/share.png`. | Locked resources return 404. Unlocked resources use the verified published snapshot and no-store caching. | Not run |
+| 8 | [Owner editor](http://localhost:3100/desktop-protected-owner/edit) | `/desktop-protected-owner/edit` | Republish with a blank password, then retry the previous visitor session. Repeat after withdrawal and transfer in a disposable account. | Republishing keeps the current password but revokes old grants. Withdrawal/transfer removes password credentials; a new owner must set a new password. | Not run |
+| 9 | [Unlock API](http://localhost:3100/api/portfolio-access/desktop-protected-owner) | `/api/portfolio-access/desktop-protected-owner` | POST incorrect passwords repeatedly; try another origin and malformed/oversized bodies. | Persistent attempt limits, origin checks and size validation deny requests; responses contain no password digest or snapshot. | Not run |
+
+Protected mode currently supports immediate publication only. Scheduling controls and visitor chat are unavailable for protected portfolios. Existing pending jobs are cancelled by immediate publication. Publicly hosted or external image URLs remain accessible at their source; the page gate cannot revoke a third-party URL.
+
+The limiter hashes the portfolio/address bucket and stores no plaintext IP. Forwarded addresses are best effort; an independent database-wide ceiling limits expensive password checks even when a caller varies headers. This ceiling can temporarily delay legitimate requests during abuse. Rotating the server service credential invalidates all browser grants. Do not expose that credential in client configuration.
+
+---
+
+## portfolio-blocks
+
+**Portfolio blocks and Sections settings**
+
+The Sections view lives in the authenticated portfolio editor. Dashboard is an addable custom section with owner-entered metrics. The newsletter links to the subscription page configured by the owner.
+
+Use Storybook on port 6006 for the shared components and the app fixture server on ports 3100 and 3101 for the editor. Use the disposable `desktop-custom-owner` fixture account. See the [manual testing index](#before-you-start) for setup.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Owner Sections](http://localhost:3100/desktop-custom-owner/edit?tab=sections) | `/desktop-custom-owner/edit?tab=sections` | Click **Open section library**, select **Dashboard** in **Section starter**, and click **Add custom section**. | Dashboard opens with controls for metric values, descriptions, and dates. | Chromium verified against the local owner fixture. |
+| 2 | [Owner Sections](http://localhost:3100/desktop-custom-owner/edit?tab=sections) | `/desktop-custom-owner/edit?tab=sections` | Add an item, enter **42** in **Metric value**, click **Save changes**, reload, and reopen the library. | The draft saves privately and the metric value persists. | Chromium verified the save message and value after reload. |
+| 3 | [Dashboard preview](http://127.0.0.1:6006/?path=/story/sections-dashboard--default) | `/?path=/story/sections-dashboard--default` | Open the default story at 390px. | Metric cards and their supporting details fit the canvas. | Chromium verified the value and description with no horizontal overflow. |
+| 4 | [Newsletter preview](http://127.0.0.1:6006/?path=/story/sections-newsletter--default) | `/?path=/story/sections-newsletter--default` | Inspect **Subscribe**. | The link points to the configured external signup page. | Chromium verified the fixture link destination. External signup was outside the fixture. |
+| 5 | [Plans preview](http://127.0.0.1:6006/?path=/story/sections-plans--default) and [Pricing preview](http://127.0.0.1:6006/?path=/story/sections-pricing--default) | `/?path=/story/sections-plans--default`, `/?path=/story/sections-pricing--default` | Review the features, prices, and supplied package links. | Cards show the entered details, with links for packages that have a URL. | Chromium verified the features, price, and package link. |
+| 6 | [Testimonials preview](http://127.0.0.1:6006/?path=/story/sections-testimonials--default) | `/?path=/story/sections-testimonials--default` | Compare the quote, card gaps, and attribution at 1150px and 390px. | Cards have a visible gap and author details have room. | Chromium verified 12–32px gaps across densities and one column on mobile. |
+| 7 | [Home header](http://127.0.0.1:6006/?path=/story/home-homeheader--default) | `/?path=/story/home-homeheader--default` | At 390px, open **Open navigation**, locate **Plans**, then press Escape. | The menu offers the Plans anchor and closes with Escape. | Chromium verified the anchor and keyboard interaction. |
+| 8 | [Sign-in preview](http://127.0.0.1:6006/?path=/story/pages-sign-in--default) and [Sign-in error](http://127.0.0.1:6006/?path=/story/pages-sign-in--sign-in-error) | `/?path=/story/pages-sign-in--default`, `/?path=/story/pages-sign-in--sign-in-error` | Enter a sample password, toggle **Show password** and **Hide password**, then inspect the error story on mobile. | Visibility switches without losing the value, and the error remains visible on mobile. | Chromium verified both states. Unit coverage exercises failure from the configured session endpoint. |
+| 9 | [Owner Sections](http://localhost:3100/desktop-custom-owner/edit?tab=sections) | `/desktop-custom-owner/edit?tab=sections` | Open the URL in a signed-out window or with a different fixture owner. | Signed-out visitors go to sign-in and other owners receive a 404. | Chromium verified the signed-out redirect. The editor route unit suite verifies both cases. |
+
+### Shared homepage and portfolio layouts
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Homepage Hero](http://127.0.0.1:6006/?path=/story/home-homeherosection--default) and [Portfolio Hero](http://127.0.0.1:6006/?path=/story/sections-hero--default) | `/?path=/story/home-homeherosection--default`, `/?path=/story/sections-hero--default` | Open both at 1150px and inspect their heading, links, and visual area. | The homepage shows its preview and example link. The authored Hero shows its own headline and image. | Chromium verified both render paths. |
+| 2 | [Portfolio FAQ](http://127.0.0.1:6006/?path=/story/sections-faq--default) and [Portfolio CTA](http://127.0.0.1:6006/?path=/story/sections-cta--default) | `/?path=/story/sections-faq--default`, `/?path=/story/sections-cta--default` | At 390px expand **How long does a project take?** and inspect **Send a project brief**. | The answer appears, and the action points to the entered URL. | Chromium verified both interactions. Unit tests also cover the saved CTA List renderer. |
+| 3 | [Narrow homepage header](http://127.0.0.1:6006/?path=/story/home-homeheader--narrow) | `/?path=/story/home-homeheader--narrow` | At a desktop viewport open **Open navigation** inside the narrow canvas and inspect **Plans**. | The header switches to its menu within the narrow canvas, and Plans points to the pricing section. | Chromium verified menu behavior and overflow. |
+| 4 | [Portfolio How To](http://127.0.0.1:6006/?path=/story/sections-howto--default) and [Quickstart](http://127.0.0.1:6006/?path=/story/sections-quickstart--default) | `/?path=/story/sections-howto--default`, `/?path=/story/sections-quickstart--default` | Open the stories at 390px and inspect the first step. | Both show a numbered step. Quickstart also displays the command. | Chromium verified the first step and command in the mobile canvas. |
+| 5 | [Published designer fixture](http://localhost:3100/library-designer) and [published engineer fixture](http://localhost:3100/library-engineer) | `/library-designer`, `/library-engineer` | Open the designer portfolio at 390px and the engineer portfolio at 1150px. Expand the FAQ and inspect the CTA. | The shared authored blocks render in both layouts without horizontal overflow. | Chromium verified both fixture portfolios. |
+
+### Shared section style review
+
+Run local Storybook on port 6006. Use the Sand palette for the first pass, then switch to Cyan to check the same controls against a second palette. Select 320px and desktop viewports. Story fixtures are sufficient for these checks.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [FAQ](http://127.0.0.1:6006/?path=/story/assistant-sections-faq-section--default) | `/?path=/story/assistant-sections-faq-section--default` | Tab to the first question, press Enter, and hover it. | Focus is visible, the answer opens, and the disclosure still fits at 320px. | Passed in local Chrome. |
+| 2 | [Gallery](http://127.0.0.1:6006/?path=/story/assistant-sections-gallery-grid-section--default) | `/?path=/story/assistant-sections-gallery-grid-section--default` | Open **View Atlas interface**, then press Escape. | The thumbnail fits its tile, the lightbox opens, and Escape closes it. | Passed in local Chrome. |
+| 3 | [Sortable list](http://127.0.0.1:6006/?path=/story/assistant-editors-sortable-list--default) | `/?path=/story/assistant-editors-sortable-list--default` | Focus **Reorder Introduction** and press Down. | **Work** becomes the first item, with its move-up button disabled. | Passed in local Chrome. |
+| 4 | [Section editors](http://127.0.0.1:6006/?path=/story/assistant-sections-studio-section-editors--default) | `/?path=/story/assistant-sections-studio-section-editors--default` | Select each editor from **Section editor**. | Each selection shows the editor's fields without horizontal scroll. | All 48 selections rendered at 320px and 1280px in local Chrome. |
+| 5 | [Project form saving](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--project-editor-saving) | `/?path=/story/assistant-sections-portfolio-sections--project-editor-saving` | Inspect the **Saving project** button in dark mode. | The form uses the active theme and the save action is disabled. | Passed in local Chrome. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## portfolio-reviews
+
+**Portfolio referral reviews**
+
+**Scope and status.** The original portfolio’s moderation queue lives at `/{username}/review`. Original portfolio referral records share the original queue. The route uses the original portfolio’s existing authorization.
+
+**Prerequisites.** Use a disposable environment with an original portfolio owner and one pending referral. Use a separate signed-out session.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result or evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Reviews redirect](http://localhost:3100/reviews) | `/reviews` | Open as the confirmed original portfolio owner. | The link redirects to the current username’s review route. | Covered by the route test. |
+| 2 | [Portfolio reviews](http://localhost:3100/yusufyilmz/review) | `/yusufyilmz/review` | Open as the owner, then repeat signed out. | The owner sees pending reviews. The signed-out session goes to login. | Covered with an owner fixture and a denied session in route tests. |
+| 3 | [Another portfolio’s URL](http://localhost:3100/someone-else/review) | `/someone-else/review` | Open while signed in as the original owner. | The route returns 404 before loading reviews. | Covered by the route test. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## profile-menu
+
+**Profile menu manual testing**
+
+**Scope/status:** Signed-in account navigation in the MyDevStudio header.
+
+**Prerequisites:** Use a local or preview deployment, a confirmed owner account, and a separate portfolio administrator account. Configure the LinkedIn email relay only if testing that menu link.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Home](http://localhost:3100/) | `/` | Open as a guest, then sign in and return to Home. | **Profile menu** appears beside **Appearance controls** after sign-in. | Not run |
+| 2 | [Home](http://localhost:3100/) | `/` | Open **Profile menu** with Enter and choose **Job settings**. Reopen it and choose **Applications**. | Each destination opens the matching Job Hunter tab. | Not run |
+| 3 | [Job Hunter](http://localhost:3100/studio/jobs) | `/studio/jobs` | Open the menu as an owner, then repeat as a portfolio administrator. | Both accounts see profile, jobs, and billing links. The administrator also sees **Manage portfolios**. | Not run |
+| 4 | [Studio assistant](http://localhost:3100/studio/chat) | `/studio/chat` | Open **Profile menu**, choose **Sign out**, and confirm. | The session ends and the login page opens. | Not run |
+
+[Browser test coverage](../../apps/my-dev-studio/uitests/e2e/studio/jobs/job-hunter.spec.ts)
+
+### Menu appearance
+
+Open the signed-in menu with the pointer and keyboard. Check the profile avatar, heading, rounded gradient panel, inset dividers, and highlighted rows in light mode, dark mode and an alternate palette. On a short or narrow screen, scroll the menu to reach **Sign out**.
+
+On localhost, the light menu was compared with the deployed dark menu on 5 December 2026. Panel width, corner radius, row height, inset dividers, and the keyboard highlight were verified in Chromium. A fixture-backed run checked 1440, 768 and 375 px in light, dark and pink appearances.
+
+### Editor layout checks
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 5 | [Portfolio editor](http://localhost:3100/desktop-workspace-owner/edit) | `/desktop-workspace-owner/edit` | In dark mode, open Experience, Projects, Education, Skills, Languages, Sections, Section display, Templates, PDF and CV versions. Repeat at a narrow width. | Rows and panels have readable padding and stay inside the workspace. PDF select values are fully visible. | Passed in desktop and mobile Chrome fixtures |
+| 6 | [Portfolio editor](http://localhost:3100/desktop-workspace-owner/edit) | `/desktop-workspace-owner/edit` | Choose **Desktop · 1280px** in the draft preview, then narrow the browser. | The preview fits the workspace and still renders at the chosen layout width. | Passed in desktop and mobile Chrome fixtures |
+
+- At [Studio home](http://localhost:3001/) (`/`), open **Profile menu** and choose **My portfolio**. Expect the signed-in owner’s portfolio URL. At phone width, the signed-in header shows the profile and navigation buttons. Manual verification pending.
+
+---
+
+## publication
+
+**Separate draft save, review, publish and withdraw — task 07**
+
+**Scope/status:** Implemented; publication snapshot migration required.
+
+**Prerequisites:** Use a disposable migrated owner/manager and a signed-out browser.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change name/content and Save changes. Compare the signed-out page and public CV. | Only the private saved draft advances; the previously published snapshots stay unchanged. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select Review publication and inspect both before/after snapshots; Confirm publication. | The reviewed saved revision publishes atomically; dirty drafts cannot be published. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/api/publication) | `/api/publication` | In a disposable environment, submit a stale revision or forged profile/document through browser developer tools; try signed out. | Conflict/validation/authorization failure; no public snapshot is changed. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select Withdraw public website and CV, then revisit both public URLs signed out. | Both public outputs become unavailable; private saved work/downloads remain available. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
+- [docs/testing/publication-foundation.md](publication-foundation.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## repository-lookup
+
+**Repository lookup — manual testing**
+
+**Scope/status:** Implemented local read-only CLI for catalogs, declared symbols, skills, docs, design sections and ID retrieval. No application routes or deployed behavior change.
+
+**Prerequisites:** Node 24.15+ below 25, pnpm 11, installed workspace dependencies, fictional fixture repositories for unsafe-path tests. No accounts, model API keys, database or running web server are needed. Use the primary checkout; preserve unrelated edits.
+
+**Manual result:** Not run. Automated fixture and local command evidence is recorded below separately. URLs provide repository context; these commands have no HTTP route.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (repository context; CLI has no HTTP route) | Run `pnpm --silent lookup catalog "button" --package @shared/ui --limit 1`, then `lookup symbol Button --package @shared/ui`. | JSON contains source paths and package ownership. Catalog rows retain headers. Declared symbol matches stay distinct. | Not run manually. |
+| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm --silent lookup skills "workspace" --limit 1`, `lookup docs "architecture" --limit 1`, and `lookup design "spacing" --limit 1`. | Relevant instructions or sections are returned, retaining parent prerequisites. | Not run manually. |
+| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Repeat a query; use its cursor with the same filters, retrieve an ID with `lookup section '<id>'`, then alter a disposable fixture document and retry. | Stable repeat output; no duplicate pages; stale cursor/affected ID is rejected. Lookup creates no files or index. | Not run manually. |
+| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `lookup design spacing --max-tokens 1`, retry with `--max-tokens 1000`, then run `lookup docs zzzmissingzzz` and `lookup docs architecture --limit 0`. | Tiny budget exits 4 with empty stdout; retry fits its final stdout budget. Missing query exits 3; invalid limit exits 2. | Not run manually. |
+| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm --filter @shared/cli test:lookup`. | Synthetic native and bundled artifacts, CLI aliases, nested cwd, token counts, source immutability and escaped symlinks pass. | See automated evidence below. |
+
+### Automated evidence
+
+The colocated [engine tests](../../tools/cli/lookup/engine.test.ts) and [repository/CLI tests](../../tools/cli/lookup/repository.test.ts) cover native and bundled artifact lookup. Run `pnpm --filter @shared/cli test:lookup` independently of the app's Vitest setup. The command does not require a web server or provider access. Deployment, login roles, public/private application records and database persistence are outside this local tooling scope.
+
+See [usage and limitations](../../tools/cli/README.md#token-bounded-repository-lookup) and the [manual testing index](#index).
+
+Local automated validation on 2026-11-07 in the primary checkout, using Node 26.13.1 and pnpm 12.26.0:
+
+- `pnpm --filter @shared/cli test:lookup`: 21 tests passed.
+- `pnpm --filter @shared/cli typecheck:lookup`: passed.
+- Biome checks for lookup sources and their configuration, documentation formatting, and package export checks: passed.
+- Real queries for symbols, catalogs, skills, docs and design: returned results with independently verified final stdout token counts. One UI catalog match used 240 tokens versus 7983 for the complete source catalog; the spacing design match used 586 versus 6505. These were first pages with more matches available, not complete-file replacements or billed-token measurements.
+- Full `pnpm check` remains blocked by existing repository lint/format findings. Full `pnpm test` cannot load the root Vitest config because it references removed `packages/lib/package.json`. The broader CLI package typecheck reports the existing null-profile error at `tools/cli/generators/config.ts:22`; the isolated lookup typecheck passes. No application build or deployed checks were needed for this CLI-only change.
+
+The AI lookup guide is linked from root `AGENTS.md`, `DESIGN.md`, all current package catalogs and [.agents/README.md](../../.agents/README.md). The UI catalog guidance is maintained in `packages/ui/catalog.template.md` and regenerated. A regression fixture verifies that a README-only `.ai` directory preserves native symbol, catalog and design lookups. Recheck the generated catalog with `pnpm check:ui-catalog` and run `pnpm --filter @shared/cli test:lookup` after changing guide placement or bundle selection.
+
+---
+
+## responsive-preview
+
+**Private responsive preview — task 11**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Use a profile with public/private projects, hidden sections and long text.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Expand Preview your draft and choose Mobile, Tablet and Desktop. | The preview uses the requested 375/768/1280px canvas; wide canvases scroll inside the editor. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change a title, layout, order and website field choices without saving. | The real renderers show the current permitted draft content; hidden sections/private projects stay excluded. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Try external links, downloads and forms inside the preview. | External actions are disabled; previewing does not save, publish or expose a draft URL. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Close and reopen the preview; check it from another account's session. | The current draft returns locally; unauthorized users cannot access the owner editor/preview. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/responsive-preview.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/responsive-preview.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## revision-history
+
+**Private saved revision history — task 10**
+
+**Scope/status:** Implemented; history migration required.
+
+**Prerequisites:** Use an owner/manager with several saved fictional revisions, plus another account.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Revision history, choose a listed revision and Inspect revision. | Timestamp and before/after data are reviewable; inspection does not mutate the draft. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change the draft or saved revision after inspection, then try restoring the earlier review. | Stale restoration is blocked until inspection is repeated. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Inspect again and Restore reviewed revision to draft. | Earlier work enters the local draft only; there is no save or publication request. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/api/profile-history?revision=1) | `/api/profile-history?revision=1` | Try signed-out/other-account reads and missing, expired or incompatible entries in a disposable migrated environment. | Workspace scoping is enforced; unusable revisions fail safely. At most 20 entries are readable within the 90-day window. | Not run |
+| 5 | [Open the Revision history story](http://localhost:6006/?path=/story/studio-revision-history--default) | `/?path=/story/studio-revision-history--default` | Compare Saved revision history with its description at desktop and phone widths, then toggle light and dark mode. | The title is larger and bolder than the body text and inherits the active theme colors. | Local Chromium: 32px desktop and 24px mobile heading, 16px body. White palette verified in both modes. |
+
+### Related evidence and detail
+
+- [e2e/edit/revision-history.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/revision-history.spec.ts)
+- [docs/testing/publication-foundation.md](publication-foundation.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## route-colocation
+
+**App route colocation — manual testing**
+
+**Scope/status:** Home, reviews, portfolio, platform and chat feature folders are removed. Route files stay in `app/` as `page`, `route`, `layout`, and `actions`. Bindings live in `services/<domain>`, with tests beside them. Shared domain and UI logic remains in its owning package.
+
+**Prerequisites:** Matching local/preview build, disposable confirmed owner and fictional profiles. Use test provider/database configuration only for signed-in mutations; public example rendering needs no real owner data. Existing authorization, origin checks, revision conflicts, publication/privacy boundaries and caching semantics must remain intact.
+
+**Manual result:** Not run. Automated checks and local smoke evidence are recorded separately.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Homepage](http://localhost:3001/) | `/` | Open signed out, inspect create/example links, open an example and return. | Homepage composition, profile theme isolation and public links remain available after route colocation. | Not run |
+| 2 | [Example](http://localhost:3001/p/examples/avery-morgan) | `/p/examples/avery-morgan` | Open the fictional example and its PDF link. | The correct example and CV render; no private owner fallback occurs. | Not run |
+| 3 | [Editor](http://localhost:3001/test-owner/edit) | `/test-owner/edit` | With a disposable owner, save a draft, review pending testimonials and exercise a stale revision in fixtures. | Session/origin checks and revision conflict handling are retained; saves do not publish implicitly. | Not run |
+| 4 | [Reviews](http://localhost:3001/test-owner/review) | `/test-owner/review` | Visit as the owner, a different owner and signed out. | Only the authorized portfolio queue is readable. Unauthorized visitors are rejected before data access. | Not run |
+| 5 | [Visitor chat](http://localhost:3001/test-owner/chat) | `/test-owner/chat` | Use a published fictional profile and stubbed provider, then try a private/ineligible profile. | Environment-bound access, publication checks and quotas retain their behavior; private chat context is not exposed. | Not run |
+
+Run `pnpm typecheck`, `pnpm test` and `pnpm build:studio`. The moved route/helper tests cover the bindings without live mutations. Browser and deployed verification remain distinct from unit/build results. The root site module is `services/site/get-site.ts`; profile/session helpers are in `services/portfolio`, and shared publication bindings are in `services/publication`.
+
+### Automated evidence
+
+Verified locally on 2026-11-07: 677 unit tests passed across 191 files; all 14 workspace type-check tasks and the Studio production build passed. The review action retains an explicit server-action boundary. After the final public-import cleanup, the five homepage-binding tests also passed.
+
+A Playwright smoke check against the local production build on port 3161 returned HTTP 200 for `/` and `/p/examples/avery-morgan`, with no browser runtime errors or failed local requests. The fictional profile name rendered. Homepage navigation passed at document readiness after an initial network-idle timeout. This does not verify the authenticated mutation checklist or deployed behavior. The temporary server was stopped.
+
+---
+
+## scheduled-publication
+
+**Reviewed scheduled publication — task 16**
+
+**Scope/status:** Implemented checkpoint in draft PR #86. Production rollout is tracked in the [rollout record](publication-rollout.md). Production execution is not verified. Password protection remains separate and unfinished.
+
+**Prerequisites:** Disposable owner and manager accounts; apply the publication, alias, unlisted and `20261104090000_scheduled_publication.sql` migrations to a disposable database. Configure a recurring worker as described below. Use the [shared setup and result rules](#before-you-start) and replace `test-owner`, `PROFILE_ID` and the hostname with your test records and preview. Editor tabs use their parent editor route.
+
+**Manual result:** Not run. Record environment, commit, tester/date and evidence per step. Local fixture browser checks simulate a due time; they do not prove a real hosted scheduler is running.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save a fictional draft. Select Review publication; inspect website and public CV changes. | Dirty or stale drafts cannot be scheduled; the reviewed revision is identified. | Not run |
+| 2 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Enter a future publication date/time, check the displayed timezone and exact UTC instant, and select Confirm scheduled publication. | Both reviewed snapshots are frozen privately. A pending status appears; existing public content stays unchanged. | Not run |
+| 3 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change the name or title and save again without publishing. Reload. | The pending schedule still identifies the original revision. Later edits remain private. | Not run |
+| 4 | [Worker endpoint](https://mydevstudio.vercel.app/api/cron/publications) | `/api/cron/publications` | After the due time, invoke the configured worker with the server-only authorization header. Invoke it again. Do not put credentials in a URL or screenshot. | First successful execution publishes once; repeats do not republish the job. No private document is returned. | Not run |
+| 5 | [Published page](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Open signed out after execution; also download the named CV. | The scheduled reviewed revision appears, rather than the later draft. Both outputs update together. | Not run |
+| 6 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Refresh schedule status, review again, schedule a new revision, then replace it with another time. Cancel the pending schedule. | Completed/cancelled status is visible. Only the latest pending schedule can execute; cancelling an old identifier cannot cancel its replacement. | Not run |
+| 7 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Schedule again, then immediately publish or withdraw. Try an outdated editor revision. | Immediate publication/withdrawal cancels pending schedules; stale scheduling gets a conflict and requires fresh review. | Not run |
+| 8 | [Managed editor](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | Schedule a managed profile, transfer it, and retry as the former manager. In a disposable database also revoke administrator membership before execution. | Transfer cancels pending schedules. Former managers cannot view or change schedules. Revoked management access prevents execution. | Not run |
+| 9 | [Worker endpoint](https://mydevstudio.vercel.app/api/cron/publications) | `/api/cron/publications` | Request signed out without a secret; test a forged secret. Simulate storage failure only in a disposable environment. | Unauthorized calls are denied. Storage failure is retryable; atomic rollback prevents a partial website/CV publication. | Not run |
+| 10 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Refresh after a failed job. Correct the username/access issue, review the current draft, and create a replacement schedule. Test a nonexistent daylight-saving local time and inspect a repeated-hour UTC instant. | Failures show a safe recovery message. A new reviewed job is required. Invalid clock gaps cannot be silently shifted; the exact selected instant is visible. | Not run |
+
+### Configuration and execution
+
+The prepared migration depends on the publication snapshot function. It creates private schedule storage, owner/current-manager RPCs and a worker RPC restricted to `service_role`. It is not applied to production by this PR. Public and unlisted snapshots are supported; unsupported protected modes are rejected.
+
+The app checks these settings before accepting new schedules; the native database worker itself does not send HTTP requests or store either key. Set **server-only** `SUPABASE_SERVICE_ROLE_KEY` and `CRON_SECRET` (a random value of at least 32 characters), alongside the existing public Supabase URL. Never prefix either secret with `NEXT_PUBLIC_`. Schedule creation fails closed when these settings are absent. Status/cancellation remain available to authorized owners. The service role is used only by the worker, never by editor requests.
+
+The preferred setup is `20261104093457_enable_publication_cron.sql`, which enables Supabase Cron and runs `public.execute_portfolio_schedules()` every minute inside Postgres. It requires the scheduling migration first and stores no HTTP credentials in the cron command. The job is named `mydevstudio-publication-worker`; inspect its runs in the Supabase Cron dashboard. Ordinary app roles cannot read or manage the cron schema. See the official [Supabase Cron guide](https://supabase.com/docs/guides/cron).
+
+As an alternative, configure an authenticated recurring `GET /api/cron/publications` using `Authorization: Bearer <CRON_SECRET>`. Vercel automatically sends this header to configured cron jobs. For a minute-level Vercel scheduler, add the following to the app's `vercel.json` during rollout after checking the plan supports this frequency, or configure an equivalent external scheduler:
+
+```json
+{
+  "crons": [{ "path": "/api/cron/publications", "schedule": "* * * * *" }]
+}
+```
+
+The repository cron migration must be applied to activate the native database worker. Do not enable both scheduler transports. Vercel Hobby permits daily jobs; use a plan supporting minute-level jobs or an external scheduler for timely publication. Frequency and timing limitations are documented in [Vercel usage and pricing](https://vercel.com/docs/cron-jobs/usage-and-pricing). Secret authentication, concurrent/duplicate invocation behavior and retry limitations are documented in [Managing Cron Jobs](https://vercel.com/docs/cron-jobs/manage-cron-jobs).
+
+Execution processes up to 50 due jobs per invocation, never before their due time. Jobs may run late if the scheduler is delayed, a profile is locked or the batch is full. Transaction failures return 503 and leave pending jobs safe to retry; the next recurring call retries them. The native job runs again the next minute; Vercel does not automatically retry a failed HTTP invocation. Per-job authorization, namespace or publication errors roll back both outputs and mark that job failed. Refresh status, correct the issue and review/create a new schedule. Cancellation/replacement/manual publication use the same profile lock as execution. A cancellation that loses to an already committed execution cannot undo that publication; inspect status and explicitly withdraw if needed.
+
+Ownership/management changes cancel pending jobs, even if the old identity is later restored. Workers recheck the current manager membership. Completed, cancelled and failed snapshots expire after 90 days when the worker runs; the editor shows the latest ten records. Account deletion cascades to schedules. The scheduled username is part of the frozen snapshot, but an unpublished draft-only name is not reserved: a later conflicting claim causes a visible failed job rather than replacing another portfolio.
+
+### Automated evidence
+
+- [Worker authorization and safe failure checks](../../apps/my-dev-studio/app/api/cron/publications/route.test.ts)
+- [Desktop/mobile review, DST, draft preservation, execution and cancellation](../../apps/my-dev-studio/uitests/e2e/edit/scheduled-publication.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## section-navigation
+
+**Page section rail and hover previews**
+
+**Scope/status:** Implemented where the page has navigable sections.
+
+**Prerequisites:** Use a long page on desktop and mobile.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Locate Page sections and hover or focus a marker. | A readable section label/preview appears and can be reached by keyboard. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Activate a marker, then scroll through several sections. | Navigation jumps to that section and the active marker follows its location. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Repeat with keyboard and reduced motion enabled. | Focus remains usable, motion preferences are respected and the rail does not cause horizontal overflow. | Not run |
+
+### Related evidence and detail
+
+- [e2e/home/section-navigator.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/section-navigator.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## section-templates
+
+**Private section templates and reviewed JSON import/export**
+
+**Scope/status:** Implemented; template storage must be migrated.
+
+**Prerequisites:** Use fictional content and keep a separate original export.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | In Templates, name a preset and select Save section template; reload the library. | The account-private template is retained independently of portfolio saving. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Export sections JSON with authored content unchecked, then explicitly include authored content/media/bindings and export again. | The configuration-only export excludes authored data; the explicit export includes the chosen content. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Review a saved preset or import valid section/PageForge JSON; inspect the review before Apply to draft. | Only the reviewed section changes enter the draft; no identity, ownership, username or publication change occurs. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Try malformed JSON and a replacement import, then cancel before applying. | Validation/cancellation preserves the existing draft; confirmed imports use fresh identities. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/section-library.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/section-library.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## seo
+
+**Published branding, metadata and private/missing responses**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Set the disposable preview canonical origin correctly.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Inspect title, description, canonical link, Open Graph, locale and structured data. | They derive from permitted published identity and the platform URL, not an external personal website. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/icon.svg) | `/test-owner/icon.svg` | Open the icon and share.png; check name/initials, role, accent and the share image dimensions. | Branding matches the published profile; share image is 1200×630 and does not fetch arbitrary profile media. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/missing-portfolio/share.png) | `/missing-portfolio/share.png` | Repeat page/asset requests for private and missing usernames, including while signed in. | No private content or fallback person appears. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/sitemap.xml) | `/sitemap.xml` | Compare published, withdrawn and unlisted records; inspect robots.txt as well. | Only currently discoverable profiles are listed; crawler rules do not replace server authorization. | Not run |
+
+### Related evidence and detail
+
+- [e2e/portfolio/seo.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/seo.spec.ts)
+- [e2e/home/seo.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/seo.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## shared-buttons
+
+**Shared buttons**
+
+Run `pnpm --filter storybook-app storybook` from the repository root. Use the Storybook fixtures with no account or external service required.
+
+`@shared/ui/button` provides the shared button and its named presets. Use `loading` for the pending label and spinner, `fullWidth` for the available width, and `colorScheme` with the default, outline, secondary or ghost variant. When a slotted action starts loading, the shared button renders a disabled pending control until the original child can be used again.
+
+| Story | Action | Expected result | Manual evidence |
+| --- | --- | --- | --- |
+| [Button](http://127.0.0.1:6006/?path=/story/ui-buttons-button--outline) | Focus the outline button, then open the Loading and Semantic And Full Width stories. | The outline has a visible keyboard focus ring. Loading shows an inactive control with a spinner. The danger action fills the fixture container. | Not run |
+| [Action Button](http://127.0.0.1:6006/?path=/story/ui-buttons-action-button--link) | Activate Link, then open Loading Link and attempt activation. | Link targets the fixture fragment. The pending link has no destination and does not activate. | Not run |
+| [Download CV Button](http://127.0.0.1:6006/?path=/story/ui-buttons-download-cv-button--default) | Inspect the link attributes. | The target is `/cv.pdf` and the filename hint is `Yusuf_Yilmaz_CV.pdf`. | Not run |
+| [Go Back Button](http://127.0.0.1:6006/?path=/story/ui-buttons-go-back-button--with-home-action) | Tab through both actions and inspect their labels. | Go back and Go to home are separate keyboard-focusable actions. | Not run |
+
+---
+
+## shared-environment
+
+**Shared environment validation**
+
+**Scope/status:** Both Next.js apps and shared consumers read settings from `@shared/env`. App entry points validate at load time. MyDevStudio requires Redis on Vercel Preview and Production. Fitness OS can run without Redis when its AI features are unused.
+
+**Prerequisites:** A local workspace or Vercel preview, and disposable provider credentials when testing configured integrations. Keep actual values in ignored environment files or the deployment settings.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [MyDevStudio home](http://localhost:3001/) | `/` | Start MyDevStudio locally with blank Redis values and open Home. | Home loads with the optional integration unavailable. | Not run |
+| 2 | [Job Hunter](http://localhost:3001/studio/jobs) | `/studio/jobs` | Simulate a Preview build with `VERCEL_ENV=preview` and blank Redis values. | The build fails and names the missing Redis settings. | Not run |
+| 3 | [Fitness OS](http://localhost:3002/) | `/` | Run Fitness OS with optional AI credentials unset. | The app loads and AI routes report unavailable when invoked. | Not run |
+
+Browser code receives explicitly mapped public settings. Server credentials remain restricted by T3 Env. Storybook retains build-time overrides for its local public URLs. Schema validation checks configuration shape. A provider connection check verifies live access separately.
+
+---
+
+## shared-footer
+
+**Shared public footer**
+
+The homepage, published portfolios, and PageForge sites use the same footer. The platform homepage supplies its own link groups and localized text. Portfolio footer changes follow the draft and publish workflow. PageForge uses the footer text and navigation from Site settings.
+
+| Step | Page | Action | Expected result |
+| --- | --- | --- | --- |
+| 1 | [Homepage](http://localhost:3001/) and [Turkish homepage](http://localhost:3001/tr) | Scroll to the footer at 1440, 768 and 375 px in light, dark and an alternate accent. Tab through the links. | Link groups, brand and copyright fit the width. The keyboard focus is visible. Turkish section links stay on the Turkish homepage. |
+| 2 | [Portfolio](http://localhost:3001/yusufyilmz) | Inspect the footer at the same widths. Test the brand link and external links. | The footer displays the portfolio owner’s name, footer text and links. The MyDevStudio attribution sits in its own area. |
+| 3 | Disposable portfolio owner’s editor | Open **Layout**, edit **Footer text**, add a link, and save the draft. Reload the editor and use Preview. Publish to the test portfolio when ready. | The draft retains the text and link. The public portfolio displays them after publishing. The CV is unaffected. |
+| 4 | Disposable PageForge site | Open **Site settings**, enter footer text, and save. Preview a page and publish the site. | Preview and published pages share the saved text and site links. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## shared-tooling
+
+**Shared CLI and test packages**
+
+Scope: local workspace tooling relocation into `@shared/cli` and `@shared/test`. No deployed behavior changes are expected.
+
+### Prerequisites
+
+Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `tools/test`. No account or service credentials are needed for tooling checks.
+
+### Steps
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm dev:setup twice, then start the app and open login. | Environment setup still preserves an existing file after relocation. | Browser not run |
+| 2 | [Storybook](http://localhost:6006) | `/` | Start Storybook and open a portfolio story that uses shared fixtures. | Shared frame, palette and fixture aliases resolve. | Not run |
+| 3 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm test and pnpm check:exports; open login signed out. | Tests resolve relocated setup/mocks; exports are valid; normal login remains available. | Browser not run; see PR for command evidence |
+| 4 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm exec turbo run build --dry=json and rerun pnpm dev:setup with an existing local file. | Build graph resolves CLI dependency without cycles; local configuration persists. | See PR for command evidence |
+
+Generators use root commands with the explicit `tools/cli/generators/config.ts` configuration. Library configs import `@shared/cli/tsdown`. Existing `@fixtures/*` aliases point to `tools/test/fixtures`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
+
+### Repository type and unit checks
+
+Run `pnpm typecheck` to check the root test/tooling TypeScript project and then all workspace packages. Shared libraries use bundler module resolution to match their tsdown build and source exports. Root test aliases are derived from current package export maps, including wildcard entry points; they do not refer to removed services/cache packages.
+
+Run `pnpm test` for the complete unit project. Tests use local fixtures and mocked services; this does not verify deployed integrations. The CV generator tests mock public profile reads and PDF output. They verify that default/named profile requests select the published CV surface, missing/private named CVs cannot fall back to another owner, the current template path is used, and existing output files are preserved.
+
+The root workspace declares `@shared/lib` for the root-invoked generator. It is not a dependency of the shared CLI package, which would introduce a build graph cycle because lib itself consumes the shared CLI build configuration.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (repository context; CLI has no HTTP route) | Run `pnpm typecheck` followed by `pnpm test` from the repository root with Node 24.15+ below 25 and pnpm 11. | Root and workspace type checks pass; the full unit suite runs without a removed-package startup error. | Not run manually; automated evidence below. |
+| 6 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec vitest run --project unit tools/cli/generators/config.test.ts`. | Published CV selection, missing/private CV rejection and existing-output protection pass using mocked fixtures. No database or real PDF file is written. | Not run manually; automated evidence below. |
+
+Browser, provider and deployed verification remain outside these local tooling checks. Do not run `pnpm cv:generate` against production records to reproduce the regression tests.
+
+Local automated evidence on 2026-11-07 in the primary checkout: `pnpm typecheck` passed the root project and all 15 workspace typecheck tasks. `pnpm test` passed 658 tests across 187 files, including the three CV generator regression tests. Targeted lint, package export validation and documentation lint passed for these tooling changes. Browser/provider checks remain not run.
+
+---
+
+## shared-ui-inventory
+
+**Shared UI review inventory**
+
+This checklist starts with the UI package exports, the component catalog, and colocated Storybook files. Group imports and stylesheet exports are covered through the components that consume them. A row covers the public component family and its parts. Expand the evidence for each part as it is reviewed. A folder without a colocated story needs a consuming composition or a dedicated story before its review is complete.
+
+Follow the [review plan](#shared-ui-review-plan) and see the [manual review notes](#shared-ui-styles) for interaction steps and results.
+
+### Actions
+
+[Once UI reference](https://docs.once-ui.com/components/button)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [buttons/button](../../packages/ui/src/buttons/button) | `@shared/ui/button` | UI/Buttons/Button | Checked |
+| [buttons/icon-button](../../packages/ui/src/buttons/icon-button) | `@shared/ui/icon-button` | UI/Buttons/Icon Button | Checked |
+| [buttons/segmented-control](../../packages/ui/src/buttons/segmented-control) | `@shared/ui/segmented-control` | UI/Buttons/Segmented Control | Checked |
+| [buttons/studio-button](../../packages/ui/src/buttons/studio-button) | `@shared/ui/studio-button` | UI/Buttons/Studio Button | Pending |
+| [buttons/switch](../../packages/ui/src/buttons/switch) | `@shared/ui/switch` | UI/Buttons/Switch | Checked |
+| [buttons/toggle](../../packages/ui/src/buttons/toggle) | `@shared/ui/toggle` | UI/Buttons/Toggle | Checked |
+| [buttons/toggle-button](../../packages/ui/src/buttons/toggle-button) | `@shared/ui/toggle-button` | UI/Buttons/Toggle Button | Checked |
+| [buttons/toggle-group](../../packages/ui/src/buttons/toggle-group) | `@shared/ui/toggle-group` | UI/Buttons/Toggle Group | Checked |
+
+### Forms
+
+[Once UI reference](https://docs.once-ui.com/form-controls/form)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [forms](../../packages/ui/src/forms) | `@shared/ui/forms` | Find consuming story | Checked |
+| [forms/calendar](../../packages/ui/src/core/calendar.tsx) | `@shared/ui/calendar` | UI/Forms/Calendar | Today, selection, and keyboard focus. Arrow keys moved focus and Space selected a date. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/datePicker) |
+| [forms/checkbox](../../packages/ui/src/core/checkbox.tsx) | `@shared/ui/checkbox` | UI/Forms/Checkbox | Distinct mixed indicator and shared focus ring. [Chrome checks](#checkbox-and-radio-controls). |
+| [forms/contact-form](../../packages/ui/src/forms/contact-form) | `@shared/ui/contact-form` | UI/Forms/Contact Form | Checked |
+| [forms/field](../../packages/ui/src/core/field.tsx) | See group exports | UI/Forms/Field | Token-based label spacing and linked hint. [Chrome checks](#labeled-fields). |
+| [forms/form](../../packages/ui/src/core/form.tsx) | `@shared/ui/form` | UI/Forms/Form | Checked |
+| [forms/input](../../packages/ui/src/core/input.tsx) | `@shared/ui/input` | UI/Forms/Input | Soft shared border and preset padding. [Chrome checks](#input). |
+| [forms/input-otp](../../packages/ui/src/core/input-otp.tsx) | `@shared/ui/input-otp` | UI/Forms/Input OTP | Active and invalid cell styles. Six typed digits reached the input. The invalid story rendered with the invalid state. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/otpInput) |
+| [forms/label](../../packages/ui/src/core/label.tsx) | `@shared/ui/label` | UI/Forms/Label | Checked |
+| [forms/lines-field](../../packages/ui/src/forms/lines-field) | See group exports | UI/Forms/Lines Field | Checked |
+| [forms/login-form](../../packages/ui/src/forms/login-form) | `@shared/ui/login-form` | UI/Forms/Login Form | Checked |
+| [forms/native-select](../../packages/ui/src/core/native-select.tsx) | `@shared/ui/native-select` | UI/Forms/Native Select | Shared field states and spacing. Focus measured 2px and the value changed. Invalid, disabled, and grouped stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/select) |
+| [forms/notification-preferences](../../packages/ui/src/forms/notification-preferences) | `@shared/ui/notification-preferences` | UI/Forms/Notification Preferences | Checked |
+| [forms/radio-button](../../packages/ui/src/forms/radio-button) | `@shared/ui/radio-button` | UI/Forms/Radio Button | Theme accent and visible keyboard outline. [Chrome checks](#checkbox-and-radio-controls). |
+| [forms/radio-group](../../packages/ui/src/core/radio-group.tsx) | `@shared/ui/radio-group` | UI/Forms/Radio Group | Shared border, hover and spacing tokens. [Chrome checks](#checkbox-and-radio-controls). |
+| [forms/select](../../packages/ui/src/core/select.tsx) | `@shared/ui/select` | UI/Forms/Select | Checked |
+| [forms/select-field](../../packages/ui/src/forms/select-field) | See group exports | UI/Forms/Select Field | Token-based label spacing and chevron inset. [Chrome checks](#labeled-fields). |
+| [forms/site-login](../../packages/ui/src/forms/site-login) | `@shared/ui/site-login` | UI/Forms/Site Login/Login Panel<br>UI/Forms/Site Login/Sign In Page | Checked |
+| [forms/slider](../../packages/ui/src/core/slider.tsx) | `@shared/ui/slider` | UI/Forms/Slider | Softer track and thumb focus. Arrow keys changed the value and focus measured 2px. Vertical and disabled stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/slider) |
+| [forms/text-field](../../packages/ui/src/forms/text-field) | `@shared/ui/text-field` | UI/Forms/Text Field | Shared border and state colors, including a one-pixel focused border. [Chrome checks](#labeled-fields). |
+| [forms/textarea](../../packages/ui/src/core/textarea.tsx) | `@shared/ui/textarea` | UI/Forms/Textarea | Shared border, spacing and focus styles. [Chrome checks](#textarea). |
+
+### Feedback
+
+[Once UI reference](https://docs.once-ui.com/components/overview#status-and-feedback)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [feedback/alert](../../packages/ui/src/core/alert.tsx) | `@shared/ui/alert` | UI/Feedback/Alert | Shared inset and severity icon treatment. [Chrome checks](#alert-severity-and-layout). |
+| [feedback/alert-dialog](../../packages/ui/src/core/alert-dialog.tsx) | `@shared/ui/alert-dialog` | UI/Feedback/Alert Dialog | Shared panel and action spacing. [Chrome checks](#alert-dialog). |
+| [feedback/badge](../../packages/ui/src/core/badge.tsx) | `@shared/ui/badge` | UI/Feedback/Badge | Shared pill spacing, visible link focus, and consistent numeric badges. [Chrome checks](#badge). |
+| [feedback/banner](../../packages/ui/src/feedback/banner) | `@shared/ui/banner` | UI/Feedback/Banner | Shared spacing and narrow action layout. [Chrome checks](#banner-spacing-and-action). |
+| [feedback/empty-state](../../packages/ui/src/core/empty.tsx) | `@shared/ui/empty-state` | UI/Feedback/Empty State | Compact icon surface, readable message, and wrapping actions. [Chrome checks](#empty-state). |
+| [feedback/error-boundary](../../packages/ui/src/feedback/error-boundary) | `@shared/ui/error-boundary` | Empty export | Checked |
+| [feedback/feedback](../../packages/ui/src/feedback/feedback) | `@shared/ui/feedback` | UI/Feedback/Feedback | Checked |
+| [feedback/not-found](../../packages/ui/src/feedback/not-found) | `@shared/ui/not-found` | UI/Feedback/Not Found | Checked |
+| [feedback/notification](../../packages/ui/src/feedback/notification) | `@shared/ui/notification` | UI/Feedback/Notification | Checked |
+| [feedback/progress](../../packages/ui/src/core/progress.tsx) | `@shared/ui/progress` | UI/Feedback/Progress | Static pattern for unknown progress. [Chrome checks](#progress-states). |
+| [feedback/skeleton](../../packages/ui/src/core/skeleton.tsx) | `@shared/ui/skeleton` | UI/Feedback/Skeleton | Responsive loading styles and reduced-motion support. [Chrome checks](#loading-feedback). |
+| [feedback/sonner](../../packages/ui/src/core/sonner.tsx) | `@shared/ui/sonner` | UI/Feedback/Sonner | Shared toast spacing and close focus. [Chrome checks](#toast-and-sonner). |
+| [feedback/spinner](../../packages/ui/src/core/spinner.tsx) | `@shared/ui/spinner` | UI/Feedback/Spinner | Responsive loading styles and reduced-motion support. [Chrome checks](#loading-feedback). |
+| [feedback/status-indicator](../../packages/ui/src/feedback/status-indicator) | `@shared/ui/status-indicator` | UI/Feedback/Status Indicator | Mode-aware colors and fixed dot sizes. [Chrome checks](#status-indicator). |
+| [feedback/tag](../../packages/ui/src/feedback/tag) | `@shared/ui/tag` | UI/Feedback/Tag | Status tones, selection, removal and shine. [Guide](#tag-selection-and-shine). |
+| [feedback/toast](../../packages/ui/src/feedback/toast) | `@shared/ui/toast` | UI/Feedback/Toast | Shared toast spacing and close focus. [Chrome checks](#toast-and-sonner). |
+
+### Overlays
+
+[Once UI reference](https://docs.once-ui.com/components/overview#overlays)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [overlays](../../packages/ui/src/overlays) | `@shared/ui/overlays` | Find consuming story | Checked |
+| [overlays/animated-tooltip](../../packages/ui/src/overlays/animated-tooltip) | See group exports | UI/Overlays/Animated Tooltip | Working pointer alignment and reduced-motion fallback. [Chrome checks](#animated-tooltip). |
+| [overlays/command](../../packages/ui/src/core/command.tsx) | `@shared/ui/command` | UI/Overlays/Command | Shared search spacing and a tinted selected row. [Chrome checks](#command). |
+| [overlays/context-menu](../../packages/ui/src/core/context-menu.tsx) | `@shared/ui/context-menu` | UI/Overlays/Context Menu | Shared menu surface and standard keyboard shortcut. [Chrome checks](#context-menu). |
+| [overlays/dialog](../../packages/ui/src/overlays/dialog/Dialog.tsx) | `@shared/ui/dialog` | UI/Overlays/Dialog | Shared spacing, scrollable panel, and close focus. [Chrome checks](#dialog). |
+| [overlays/drawer](../../packages/ui/src/core/drawer.tsx) | `@shared/ui/drawer` | UI/Overlays/Drawer | Shared panel spacing and a compact drag handle. [Chrome checks](#drawer). |
+| [overlays/dropdown-menu](../../packages/ui/src/core/dropdown-menu.tsx) | `@shared/ui/dropdown-menu` | UI/Overlays/Dropdown Menu | Viewport-aware submenu sizing and wrapping labels. [Chrome checks](#dropdown-menu). |
+| [overlays/gallery-lightbox](../../packages/ui/src/overlays/gallery-lightbox) | See group exports | UI/Overlays/Gallery Lightbox | Checked |
+| [overlays/menubar](../../packages/ui/src/core/menubar.tsx) | `@shared/ui/menubar` | UI/Overlays/Menubar | Shared menu surface, wrapping labels and visible trigger focus. [Chrome checks](#menubar). |
+| [overlays/navigation-menu](../../packages/ui/src/core/navigation-menu.tsx) | `@shared/ui/navigation-menu` | UI/Overlays/Navigation Menu | Neutral panel, shared spacing, and visible link focus. [Chrome checks](#navigation-menu). |
+| [overlays/popover](../../packages/ui/src/core/popover.tsx) | `@shared/ui/popover` | UI/Overlays/Popover | Viewport-aware width and shared panel spacing. [Chrome checks](#popover). |
+| [overlays/radix-dialog](../../packages/ui/src/overlays/dialog) | `@shared/ui/radix-dialog` | UI/Overlays/Radix Dialog | Shared Dialog surface and keyboard focus. [Chrome checks](#radix-dialog). |
+| [overlays/sheet](../../packages/ui/src/core/sheet.tsx) | `@shared/ui/sheet` | UI/Overlays/Sheet | Shared spacing, visible close focus, and reduced motion. [Chrome checks](#sheet). |
+| [overlays/tooltip](../../packages/ui/src/core/tooltip.tsx) | `@shared/ui/tooltip` | UI/Overlays/Tooltip | Explicit variant text colors, shared spacing, and reduced motion. [Chrome checks](#tooltip). |
+
+### Layout
+
+[Once UI reference](https://docs.once-ui.com/blocks/quickStart)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [layout](../../packages/ui/src/layout) | `@shared/ui/layout` | Find consuming story | Checked |
+| [layout/accordion](../../packages/ui/src/core/accordion.tsx) | `@shared/ui/accordion` | UI/Layout/Accordion | Checked |
+| [layout/aspect-ratio](../../packages/ui/src/core/aspect-ratio.tsx) | `@shared/ui/aspect-ratio` | UI/Layout/Aspect Ratio | Checked |
+| [layout/background](../../packages/ui/src/layout/background) | `@shared/ui/background` | UI/Layout/Background | Checked |
+| [layout/collapsible](../../packages/ui/src/core/collapsible.tsx) | `@shared/ui/collapsible` | UI/Layout/Collapsible | Checked |
+| [layout/divider](../../packages/ui/src/layout/divider) | `@shared/ui/divider` | UI/Layout/Divider | Checked |
+| [layout/flex](../../packages/ui/src/layout/flex) | `@shared/ui/flex` | UI/Layout/Flex | Checked |
+| [layout/hero](../../packages/ui/src/layout/hero) | See group exports | UI/Layout/Hero/Hero Surface | Checked |
+| [layout/masonry-grid](../../packages/ui/src/layout/masonry-grid) | See group exports | Find consuming story | Checked |
+| [layout/page-shell](../../packages/ui/src/layout/page-shell) | `@shared/ui/page-shell` | UI/Layout/Page Shell | Checked |
+| [layout/page-variants](../../packages/ui/src/layout/page-variants) | No package export | UI/Layout/Page Variants/Recovery Pages | Checked |
+| [layout/paper](../../packages/ui/src/layout/paper) | `@shared/ui/paper` | UI/Layout/Paper | Checked |
+| [layout/resizable](../../packages/ui/src/core/resizable.tsx) | `@shared/ui/resizable` | UI/Layout/Resizable | Checked |
+| [layout/scroll-button](../../packages/ui/src/layout/scroll-button) | `@shared/ui/scroll-button` | UI/Layout/Scroll Button | Checked |
+| [layout/scroll-to-top](../../packages/ui/src/layout/scroll-to-top) | `@shared/ui/scroll-to-top` | UI/Layout/Scroll To Top | Checked |
+| [layout/scrollable-container](../../packages/ui/src/layout/scrollable-container) | `@shared/ui/scrollable-container` | UI/Layout/Scrollable Container | Checked |
+| [layout/section](../../packages/ui/src/sections/section) | `@shared/ui/sections` | UI/Layout/Section<br>UI/Layout/Section/Section Accordion<br>UI/Layout/Section/Section Carousel<br>UI/Layout/Section/Section Grid<br>UI/Layout/Section/Section Header<br>UI/Layout/Section/Section Tabs<br>UI/Layout/Section/Spacing Contract | Spacing contract reviewed in Storybook on Sand, light and dark, at 320 and 1440, for compact, comfortable, and spacious. About, Text, Careers openings, Work experience, and Awards were reviewed on the shared frame. Remaining families stay in the section layout inventory. |
+| [layout/seperator](../../packages/ui/src/core/separator.tsx) | `@shared/ui/seperator` | UI/Layout/Seperator | Checked |
+| [layout/tabs](../../packages/ui/src/core/tabs.tsx) | `@shared/ui/tabs` | UI/Layout/Tabs | Checked |
+
+### Section renderers and editors
+
+The section folders under [packages/ui/src/sections](../../packages/ui/src/sections) (`@shared/ui/sections`) are reviewed in the [built-in sections guide](#built-in-sections), [custom sections](#custom-sections) and [live section preview](#live-section-preview), not in this inventory.
+
+### Navigation
+
+[Once UI reference](https://docs.once-ui.com/components/overview#navigation)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [navigation](../../packages/ui/src/navigation) | `@shared/ui/navigation` | Find consuming story | Checked |
+| [navigation/app-sidebar](../../packages/ui/src/navigation/app-sidebar) | `@shared/ui/app-sidebar` | UI/Navigation/App Sidebar | Checked |
+| [navigation/brand](../../packages/ui/src/navigation/brand) | `@shared/ui/brand` | UI/Navigation/Brand | Checked |
+| [navigation/breadcrumb](../../packages/ui/src/core/breadcrumb.tsx) | `@shared/ui/breadcrumb` | UI/Navigation/Breadcrumb | Checked |
+| [navigation/footer](../../packages/ui/src/navigation/footer) | `@shared/ui/footer` | UI/Navigation/Footer | Checked |
+| [navigation/header](../../packages/ui/src/navigation/header) | `@shared/ui/header` | UI/Navigation/Header | Checked |
+| [navigation/nav](../../packages/ui/src/navigation/nav) | `@shared/ui/nav` | UI/Navigation/Nav/Nav Main | Checked |
+| [navigation/navbar](../../packages/ui/src/navigation/navbar) | `@shared/ui/navbar` | UI/Navigation/Navbar | Checked |
+| [navigation/page-header](../../packages/ui/src/navigation/page-header) | `@shared/ui/page-header` | UI/Navigation/Page Header | Checked |
+| [navigation/pagination](../../packages/ui/src/core/pagination.tsx) | `@shared/ui/pagination` | UI/Navigation/Pagination | Checked |
+| [navigation/profile-menu](../../packages/ui/src/navigation/profile-menu) | `@shared/ui/profile-menu` | UI/Navigation/Profile Menu | Pending |
+| [navigation/section-navigator](../../packages/ui/src/navigation/section-navigator) | `@shared/ui/section-navigator` | UI/Navigation/Section Navigator | Checked |
+| [navigation/sidebar](../../packages/ui/src/core/sidebar.tsx) | `@shared/ui/sidebar` | UI/Navigation/Sidebar | Checked |
+| [navigation/site-header](../../packages/ui/src/navigation/site-header) | `@shared/ui/site-header` | UI/Navigation/Site Header | Checked |
+| [navigation/team-switcher](../../packages/ui/src/navigation/team-switcher) | `@shared/ui/team-switcher` | UI/Navigation/Team Switcher | Checked |
+
+### Content
+
+[Once UI reference](https://docs.once-ui.com/components/overview#content)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [display](../../packages/ui/src/display) | `@shared/ui/display` | Find consuming story | Pending |
+| [display/avatar](../../packages/ui/src/core/avatar.tsx) | `@shared/ui/avatar` | UI/Display/Avatar | Pending |
+| [display/avatar-group](../../packages/ui/src/core/avatar.tsx) | `AvatarGroup` from `@shared/ui/avatar` | UI/Display/Avatar Group | Pending |
+| [display/carousel](../../packages/ui/src/core/carousel.tsx) | `@shared/ui/carousel` | UI/Display/Carousel | Pending |
+| [display/chart](../../packages/ui/src/core/chart.tsx) | `@shared/ui/chart` | UI/Display/Chart/Chart Area Interactive | Pending |
+| [display/code](../../packages/ui/src/display/code) | `@shared/ui/code` | UI/Display/Code | Pending |
+| [display/data-table](../../packages/ui/src/display/data-table) | `@shared/ui/data-table` | UI/Display/Data Table | Pending |
+| [display/folder-stack](../../packages/ui/src/display/folder-stack) | `@shared/ui/folder-stack` | UI/Display/Folder Stack | Pending |
+| [icons](../../packages/ui/src/icons) | `@shared/ui/icons` | UI/Icons | Pending |
+| [display/iframe-preview](../../packages/ui/src/display/iframe-preview) | `@shared/ui/iframe-preview` | UI/Display/Iframe Preview | Pending |
+| [display/inline-code](../../packages/ui/src/display/inline-code) | `@shared/ui/inline-code` | UI/Display/Inline Code | Pending |
+| [display/kbd](../../packages/ui/src/core/kbd.tsx) | `@shared/ui/kbd` | UI/Display/Kbd | Pending |
+| [display/list](../../packages/ui/src/display/list) | `@shared/ui/list` | UI/Display/List | Pending |
+| [display/logo-cloud](../../packages/ui/src/display/logo-cloud) | `@shared/ui/logo-cloud` | UI/Display/Logo Cloud | Pending |
+| [display/map](../../packages/ui/src/display/map) | `@shared/ui/map` | UI/Display/Map | Pending |
+| [display/media](../../packages/ui/src/display/media) | See group exports | UI/Display/Media/Work Media | Pending |
+| [display/table](../../packages/ui/src/core/table.tsx) | `@shared/ui/table` | UI/Display/Table | Pending |
+| [display/timeline](../../packages/ui/src/display/timeline) | `@shared/ui/timeline` | UI/Display/Timeline | Pending |
+| [display/typography](../../packages/ui/src/display/typography) | `@shared/ui/typography` | UI/Display/Typography | Pending |
+
+### Cards
+
+[Once UI reference](https://docs.once-ui.com/components/card)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [cards](../../packages/ui/src/cards) | `@shared/ui/cards` | Find consuming story | Checked |
+| [cards/card](../../packages/ui/src/cards/card) | See group exports | UI/Cards v2/Card | Softer shared border and restored accent backdrop. [Chrome checks](#card-and-card-spotlight). |
+| [cards/card-group](../../packages/ui/src/cards/card-group) | See group exports | UI/Cards v2/Card Group | Pending |
+| [cards/hover-card](../../packages/ui/src/cards/hover-card) | `@shared/ui/hover-card` | UI/Cards/Hover Card | Shared inset and viewport-aware preview width. [Chrome checks](#hover-card-preview). |
+
+### Customization
+
+[Once UI reference](https://docs.once-ui.com/components/stylePanel)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [customizers/component-customizer](../../packages/ui/src/customizers/component-customizer) | See group exports | UI/Customizers/Component Customizer | Checked |
+| [customizers/customizers](../../packages/ui/src/customizers/customizers) | `@shared/ui/customizers` | Find consuming story | Checked |
+| [customizers/mouse-circle](../../packages/ui/src/customizers/mouse-circle) | `@shared/ui/mouse-circle` | UI/Customizers/Mouse Circle | Checked |
+| [customizers/theme-customizer](../../packages/ui/src/customizers/theme-customizer) | `@shared/ui/theme-customizer` | UI/Customizers/Theme Customizer | Checked |
+
+### Theme
+
+[Once UI reference](https://docs.once-ui.com/basics)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [theme](../../packages/ui/src/theme) | `@shared/ui/theme` | Find consuming story | Pending |
+| [theme/studio](../../packages/ui/src/theme/studio) | `@shared/ui/theme/studio` | Find consuming story | Checked |
+
+### Providers
+
+[Once UI reference](https://docs.once-ui.com/basics)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [providers](../../packages/ui/src/providers) | `@shared/ui/providers` | Find consuming story | Pending |
+
+### Import
+
+[Once UI reference](https://docs.once-ui.com/modules)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [google-import](../../packages/ui/src/google-import) | `@shared/ui/google-import` | Find consuming story | Pending |
+
+### Share previews
+
+[Once UI reference](https://docs.once-ui.com/modules)
+
+| Component family | Public import | Storybook title | Review evidence |
+| --- | --- | --- | --- |
+| [seo](../../packages/ui/src/seo) | `@shared/ui/seo`, `@shared/ui/seo/image` | Find consuming story | Pending |
+
+---
+
+## shared-ui-review-plan
+
+**Shared UI review plan**
+
+Use this plan to continue the component polish already underway. The [review inventory](#shared-ui-inventory) tracks component families and their stories. The [review notes](#shared-ui-styles) record actions and observed results.
+
+### 1. Start from current main
+
+1. Read the [repository instructions](../../AGENTS.md) and confirm the checkout and working tree with `git rev-parse --show-toplevel` and `git status --short --branch`.
+2. Fetch `origin/main` and compare it with your current commit. Preserve local work and start from the latest main. If local and remote commits diverge, review both sides before integrating them.
+3. Choose a pending family from the inventory. Check the existing review notes first. Some pending rows already have older evidence that needs confirmation against current main. Tag is a starting point if it still needs a current pass after Badge and Chip.
+
+### 2. Review the component and its callers
+
+1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../packages/ui/CATALOG.md) and [package exports](../../packages/ui/package.json) to find primitives and parts that the inventory groups on one row.
+2. Use the closest Once UI reference. Start with the [component overview](https://docs.once-ui.com/components/overview), [foundations](https://docs.once-ui.com/basics), [modules](https://docs.once-ui.com/modules), or [blocks](https://docs.once-ui.com/blocks/quickStart). Record the specific example that informed the review.
+3. If a component has no dedicated story, find a composition that renders it and record the story and how to exercise the component. Add a focused story when the existing examples cannot expose a relevant state.
+
+### 3. Make the smallest coherent change
+
+1. Preserve the current folders, public imports, props, Storybook routes, and existing behavior. Reuse shared primitives, Tailwind utilities, and semantic theme tokens. Keep custom CSS for behavior or visuals that the shared utilities cannot express cleanly.
+2. Prefer soft one-pixel borders, clear hierarchy, and visible keyboard focus. Use the shared Compact, Comfortable, and Spacious spacing presets where padding or gaps should respond to density. Preserve useful control heights and keep older spacing links and saved preferences working.
+3. Make purposeful changes per component. If its styling already fits, record the reason and verify the applicable states.
+
+### 4. Verify the rendered states
+
+1. Start Storybook with `pnpm storybook`. Use the story itself or its iframe preview to check the rendered component. Record the actual story and settings used.
+2. Check Sand light and dark at 320px and a representative desktop width. Spot-check a second palette such as Cyan or White. Compare spacing presets when changing density. Look for horizontal overflow, clipped focus, illegible labels, and borders or fills that are hard to distinguish.
+3. Exercise the applicable states with the pointer and keyboard. Check default, hover, focus, disabled, selected, open or closed, error, loading, and reduced motion where relevant. Use real keyboard input for focus and activation. Confirm a consuming composition still works when shared styles change.
+4. Run focused tests if behavior could regress. Use `git diff --check` and let the normal repository hooks run. Record the exact checks that ran and any checks left pending. The standalone Verify run was waived for this work.
+
+### 5. Record and publish
+
+1. Update the inventory row with the result and a link to the evidence. In the review notes, capture the story route, reference, palette, mode, viewport, actions, and observed result. Keep untested parts and states visible as pending.
+2. Commit in small, coherent batches. The current delivery instruction is to push directly to `main`. Fetch again before publishing and use a normal fast-forward push. Confirm GitHub main contains the expected commit.
+3. Continue through the inventory. Before calling the review complete, reconcile the checklist with current exports and stories, account for grouped parts and unlisted components, and resolve or report every pending check.
+
+---
+
+## shared-ui-styles
+
+**Shared UI styles**
+
+**Scope/status** — Shared borders, controls, and editor spacing in the Storybook build. The stories use fictional data.
+
+**Prerequisites** — Run Storybook from the branch under review on port 6006. Use Sand with base corners and comfortable spacing.
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Card Spotlight](http://127.0.0.1:6006/?path=/story/ui-cards-card-spotlight--default&globals=brand:sand) | `/?path=/story/ui-cards-card-spotlight--default` | Move the pointer over the card. | A subtle one-pixel border frames the card and the glow follows the pointer. | Story rendered in light, dark, and at 390px. |
+| 2 | [Collection Editor](http://127.0.0.1:6006/?path=/story/ui-editors-collection-editor--default&globals=brand:sand) | `/?path=/story/ui-editors-collection-editor--default` | Click **Move Introduction down**. | **Selected work** moves to the first row. Headers, actions, and fields have space around them. | Reorder and layout verified in Chromium. |
+| 3 | [Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--default&globals=brand:sand;mode:dark) | `/?path=/story/ui-forms-select--default` | Tab to **Select a fruit**, press Space, then Down and Enter. | The menu uses the Sand dark palette. Banana is selected and focus returns to the trigger. | Keyboard selection and focus return verified in Chromium. |
+| 4 | [Theme Customizer](http://127.0.0.1:6006/?path=/story/ui-customizers-themecustomizer--demo&globals=brand:sand;mode:dark) | `/?path=/story/ui-customizers-themecustomizer--demo` | Open the story with Sand dark selected. | The preview stays in Sand dark when the color mode has no saved preference. | Covered by the Theme Customizer regression test. |
+
+### Button
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Outline Button](http://127.0.0.1:6006/?path=/story/ui-buttons-button--outline&globals=brand:sand;mode:dark) | `/?path=/story/ui-buttons-button--outline` | Hover over the button, then use Tab to focus it. | The button has a one-pixel border, a muted hover fill, and one visible keyboard focus outline. | Verified the one-pixel border and two-pixel keyboard focus outline in Chromium at 480px. |
+| [Loading Button](http://127.0.0.1:6006/?path=/story/ui-buttons-button--loading&globals=brand:sand) | `/?path=/story/ui-buttons-button--loading` | Use Tab and try to activate the disabled button. | The muted button is skipped in the keyboard tab order. | Verified the disabled button was skipped in Chromium. |
+
+### Icon Button
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Icon Button](http://127.0.0.1:6006/?path=/story/ui-buttons-icon-button--default&globals=brand:sand;mode:dark) | `/?path=/story/ui-buttons-icon-button--default` | Press Tab twice. | Focus skips the disabled middle icon button and outlines the last button. | Verified in Chromium. |
+
+### Segmented Control
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Segmented Control](http://127.0.0.1:6006/?path=/story/ui-buttons-segmented-control--default&globals=brand:sand) | `/?path=/story/ui-buttons-segmented-control--default` | Tab to **CV** and press Space. | **CV** is pressed and has a distinct fill. Focus stays on **CV**. | Keyboard selection and focus verified in Sand light and dark, including the Narrow story. |
+
+### Toggle controls
+
+| Story | Action | Expected result | Actual result |
+| --- | --- | --- | --- |
+| [Toggle](http://127.0.0.1:6006/?path=/story/ui-buttons-toggle--with-text&globals=brand:sand) | Press Space on **Italic**. | The toggle becomes pressed and keeps its keyboard focus outline. | Verified in Sand light and dark. |
+| [Toggle Button](http://127.0.0.1:6006/?path=/story/ui-buttons-toggle-button--narrow&globals=brand:sand) | Press Space on **CV**. | **CV** becomes pressed and **Portfolio** is released. | Verified in the Narrow story in Sand light and dark. |
+| [Toggle Group](http://127.0.0.1:6006/?path=/story/ui-buttons-toggle-group--narrow&globals=brand:sand) | From **Align left**, press Right then Space. | Focus moves to **Align center** and Space selects it. | Verified in Sand light and dark, including at 480px. |
+| [Switch](http://127.0.0.1:6006/?path=/story/ui-buttons-switch--with-label&globals=brand:sand) | Press Space on **Airplane mode**. | The switch becomes checked and keeps its keyboard focus outline. | Verified in Sand light and dark. The Disabled story exposes a disabled switch. |
+
+Visual references are the [Once UI Toggle Button](https://docs.once-ui.com/once-ui/components/toggleButton) and [Once UI Switch](https://docs.once-ui.com/form-controls/switch).
+
+### Action and navigation buttons
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Action Button Outline](http://127.0.0.1:6006/?path=/story/ui-buttons-action-button--outlined&globals=brand:sand;mode:dark) | `/?path=/story/ui-buttons-action-button--outlined` | Press Tab to focus **Save changes**. | The button has a one-pixel border and a visible focus outline. | Verified at 480px in Sand dark. The default and ghost stories also showed keyboard focus in Sand light and White light, respectively. |
+| [Action Button Loading](http://127.0.0.1:6006/?path=/story/ui-buttons-action-button--loading&globals=brand:sand;mode:dark) | `/?path=/story/ui-buttons-action-button--loading` | Press Tab with the loading story open. | The disabled **Loading...** button is skipped. | Verified at 480px in Sand dark. |
+| [Go Back](http://127.0.0.1:6006/?path=/story/ui-buttons-go-back-button--default) | `/?path=/story/ui-buttons-go-back-button--default` | Press Tab to focus **Go Back**. | The shared focus outline appears. | Verified at 480px in Sand dark. |
+| [Home](http://127.0.0.1:6006/?path=/story/ui-buttons-home-button--default) | `/?path=/story/ui-buttons-home-button--default` | Press Tab to focus **Go Home**. | The shared focus outline appears. | Verified at 480px in Sand dark. |
+| [Add Project](http://127.0.0.1:6006/?path=/story/ui-buttons-add-project-button--default) | `/?path=/story/ui-buttons-add-project-button--default` | Press Tab to focus **Add Project**. | The shared focus outline appears. | Verified at 480px in Sand dark. |
+| [Project](http://127.0.0.1:6006/?path=/story/ui-buttons-project-button--default) | `/?path=/story/ui-buttons-project-button--default` | Press Tab to focus **View projects**. | The focus outline appears and the link points to `#projects`. | Verified at 480px in Sand dark. |
+| [Download CV](http://127.0.0.1:6006/?path=/story/ui-buttons-download-cv-button--default) | `/?path=/story/ui-buttons-download-cv-button--default` | Press Tab to focus **Download CV**. | The focus outline appears and the link points to `/cv.pdf`. | Verified at 480px in Sand dark. |
+
+The navigation buttons already use the shared Button. The visual reference for the Action Button variants is the [Once UI Button](https://docs.once-ui.com/components/button).
+
+### Card surfaces
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Card Product Surfaces](http://127.0.0.1:6006/?path=/story/ui-cards-card--product-surfaces&globals=brand:sand) | `/?path=/story/ui-cards-card--product-surfaces` | Tab to **View project**. | The card border responds to focus and the link remains keyboard-accessible. | Verified at 480px in Sand light, Sand dark, and White light. |
+| [Card Spotlight](http://127.0.0.1:6006/?path=/story/ui-cards-card-spotlight--default&globals=brand:sand) | `/?path=/story/ui-cards-card-spotlight--default` | Move the pointer over the card. | The glow follows the pointer and the card keeps its one-pixel border. | Glow and pointer position verified in Sand light. Border and layout verified at 480px in Sand light, Sand dark, and White light. |
+
+The shared surface uses a thin neutral border and reserves the tinted surface for interactive cards. [Once UI Card](https://docs.once-ui.com/components/card)
+
+### Appearance, Variant, and Content Card
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Appearance Card](http://127.0.0.1:6006/?path=/story/ui-cards-appearance-card--accent&globals=brand:sand) | `/?path=/story/ui-cards-appearance-card--accent` | Hover over the card. | The accent stays visible and the enabled card lifts. | Layout verified at 480px in Sand light and dark. Hover lift verified in White light. |
+| [Variant Card](http://127.0.0.1:6006/?path=/story/ui-cards-variant-card--elevated) | `/?path=/story/ui-cards-variant-card--elevated` | Compare **Default**, **Elevated**, and **Glass**. | All use a one-pixel border. Elevated adds a small shadow, and Glass retains its translucent fill. | Verified in White light. All three rendered without horizontal overflow at 480px in Sand light and dark. |
+| [Content Card](http://127.0.0.1:6006/?path=/story/ui-cards-content-card--interactive&globals=brand:sand) | `/?path=/story/ui-cards-content-card--interactive` | Tab to the card. Compare **Minimal**, **Gradient**, and **Split**. | The interactive card shows a focus outline. Plain variants use theme text, and the image-backed Split uses an overlay. | Verified at 480px in Sand light and dark. |
+
+[Once UI Card](https://docs.once-ui.com/components/card) informed the border, surface, and interaction styling.
+
+### Reveal and overlay cards
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Reveal Card](http://127.0.0.1:6006/?path=/story/ui-cards-reveal-card--default&globals=brand:sand) | `/?path=/story/ui-cards-reveal-card--default` | Tab to **Show details for Project overview**, then press Escape. | Focus opens the details and shows an outline. Escape closes the details. | Verified at 480px in Sand light and dark. |
+| [Text Reveal Card](http://127.0.0.1:6006/?path=/story/ui-cards-text-reveal-card--long-label&globals=brand:sand) | `/?path=/story/ui-cards-text-reveal-card--long-label` | Press Space twice on the long question. | The answer opens and closes. The trigger keeps its outline and the story fits the viewport. | Verified at 480px in Sand light and dark. |
+| [Hover Overlay Card](http://127.0.0.1:6006/?path=/story/ui-cards-hover-overlay-card--default) | `/?path=/story/ui-cards-hover-overlay-card--default` | Hover over **Evening landscape**. | The alternate image appears while the caption stays on the dark scrim. | Image swap verified in White light. The one-pixel border and layout were checked at 480px in Sand light and dark. |
+
+[Once UI Card](https://docs.once-ui.com/components/card) and [Once UI HoverCard](https://docs.once-ui.com/components/hoverCard) informed the surface and disclosure styling.
+
+### Expandable Cards and Hover Card
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Expandable Cards](http://127.0.0.1:6006/?path=/story/ui-cards-expandable-cards--default&globals=brand:sand) | `/?path=/story/ui-cards-expandable-cards--default` | Tab to the first card, press Enter, then Space. | The focused header shows an outline, the title wraps, and the body opens with a thin divider. Space closes it. | Verified the two-pixel focus outline, one-pixel border and divider, keyboard toggling, and viewport fit in Chrome. |
+| 2 | [Expandable Cards with Thumbnail](http://127.0.0.1:6006/?path=/story/ui-cards-expandable-cards--with-thumbnail&globals=brand:sand) | `/?path=/story/ui-cards-expandable-cards--with-thumbnail` | Open the Ridgeline card. | The thumbnail holds its size as the card opens. | Verified the 40px thumbnail, keyboard toggling, and viewport fit in Chrome. |
+| 3 | [Hover Card](http://127.0.0.1:6006/?path=/story/ui-cards-hover-card--default&globals=brand:sand) | `/?path=/story/ui-cards-hover-card--default` | Tab to **Mina Chen**, then press Escape. Repeat with **Below Trigger** and hover in **Quick Preview**. | The preview fits the viewport and shows a thin border and soft shadow. Escape or leaving the trigger dismisses it. Reduced motion skips the animation. | Verified focus, Escape, hover, pointer exit, bottom placement, one-pixel border, shadow, and viewport fit in Chrome. |
+
+Chrome checks covered Sand light at 1280px, Sand light and dark at 320px with reduced motion, and White light at 1280px. The Expandable Cards empty story rendered without list items in all four settings. [Once UI Accordion](https://docs.once-ui.com/components/accordion) and [Once UI HoverCard](https://docs.once-ui.com/components/hoverCard)
+
+### Focus Cards and Project Card
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Focus Cards](http://127.0.0.1:6006/?path=/story/ui-cards-focus-cards--default&globals=brand:sand) | `/?path=/story/ui-cards-focus-cards--default` | Hover a card, then move into the grid gap. Compare **Single Image** and **With Descriptions**. | Images sit flush with the frame. Hover softly dims sibling cards. Moving away restores them. Touch and reduced motion keep full opacity. | Verified the flush images, one-pixel caption divider, responsive columns, image alt text, hover, touch emulation, and reduced motion in Chrome. |
+| 2 | [Project Card with Carousel](http://127.0.0.1:6006/?path=/story/ui-cards-project-card--with-carousel&globals=brand:sand) | `/?path=/story/ui-cards-project-card--with-carousel` | Tab to **Next slide** and press Right Arrow. Click **Previous slide**. Compare **Default** and **With Team**. | The next arrow shows focus and the arrows update their disabled states as the carousel moves. The other stories render their links without a carousel. **With Team** shows both avatars. | Verified keyboard and pointer navigation, disabled states, focus outline, image border, link targets, and team avatars in Chrome. |
+
+All six variants fit at 320px and 1280px in Sand light and dark and at 768px in White light. [Once UI Card](https://docs.once-ui.com/components/card) and [Once UI Carousel](https://docs.once-ui.com/components/carousel)
+
+### Section Cards and Animated Tools Card
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Section Cards](http://127.0.0.1:6006/?path=/story/ui-cards-section-cards--default&globals=brand:sand) | `/?path=/story/ui-cards-section-cards--default` | Resize the canvas, then compare **Narrow Canvas** and **Wide Canvas**. | The grid adapts to its container width. All four values and their signed changes remain readable. | Chrome verified one, two, and four columns, the four metric values, the negative badge, and one-pixel borders. |
+| 2 | [Animated Tools Card](http://127.0.0.1:6006/?path=/story/ui-cards-animated-tools-card--default&globals=brand:sand) | `/?path=/story/ui-cards-animated-tools-card--default` | Hover over the card, then enable reduced motion and repeat. Compare **Title Only** and **Long Description**. | Five tiles lift in sequence on hover. Reduced motion keeps them still. The longer copy wraps within the frame. | Chrome verified the five tiles, hover movement, reduced motion, one-pixel borders, and both description states. |
+
+All six variants fit at 320px and 1280px in Sand light and dark, at 768px in Sand light, and at 1280px in White light. [Once UI Card](https://docs.once-ui.com/components/card) and [Once UI Badge](https://docs.once-ui.com/components/badge)
+
+### Alert, Banner, and Progress
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Alert](http://127.0.0.1:6006/?path=/story/ui-feedback-alert--default&globals=brand:sand) | `/?path=/story/ui-feedback-alert--default` | Compare **Default**, **Destructive**, **Narrow Canvas**, and **Wide Canvas**. | The icon and border reflect the alert tone, and the message wraps inside the frame. | Chrome verified the status and alert roles, tinted icon backgrounds, one-pixel borders, and narrow viewport fit. |
+| 2 | [Banner](http://127.0.0.1:6006/?path=/story/ui-feedback-banner--default&globals=brand:sand) | `/?path=/story/ui-feedback-banner--default` | Compare **Default**, **Narrow**, and **Wide**. | The announcement stays centered and uses the shared card surface and border. | Chrome verified the one-pixel border and viewport fit in each story. |
+| 3 | [Progress with Custom Maximum](http://127.0.0.1:6006/?path=/story/ui-feedback-progress--custom-maximum&globals=brand:sand) | `/?path=/story/ui-feedback-progress--custom-maximum` | Compare **Custom Maximum** with **Default**, **Half Complete**, **Nearly Complete**, and **Complete**. | The bar shows 25% for 50 of 200. Each variant fills its reported fraction. Reduced motion disables the fill transition. | Chrome verified the displayed proportions, accessible values, and reduced motion. A unit test covers the custom maximum, completion, and indeterminate state. |
+
+All 12 variants fit in Sand light and dark at 320px and 1280px and in White light at 768px. [Once UI Feedback](https://docs.once-ui.com/components/feedback), [Once UI Banner](https://docs.once-ui.com/components/banner), and [Once UI ProgressBar](https://docs.once-ui.com/components/progressBar)
+
+### Tag, Sonner, and Toast
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Tag Variants](http://127.0.0.1:6006/?path=/story/ui-feedback-tag--variants&globals=brand:sand) | `/?path=/story/ui-feedback-tag--variants` | Compare all six tones and three sizes. Then open **Narrow**. | Labels stay legible with thin borders and wrap as a group at narrow widths. | Chrome verified all six labels, one-pixel borders, medium text weight, and viewport fit. |
+| 2 | [Sonner](http://127.0.0.1:6006/?path=/story/ui-feedback-sonner--default&globals=brand:sand) | `/?path=/story/ui-feedback-sonner--default` | Tab to **Show notification** and press Enter. Repeat in **Narrow** and **Wide**. | **Draft saved** appears in a raised panel that fits the viewport. | Chrome verified keyboard activation, the one-pixel border, shadow, and viewport fit. |
+| 3 | [Toast](http://127.0.0.1:6006/?path=/story/ui-feedback-toast--default&globals=brand:sand) | `/?path=/story/ui-feedback-toast--default` | Press **Show toast**, then use Alt+T and Tab twice to focus **Close toast**. Press Enter. Repeat by clicking the close button in **Narrow** and **Wide**. | The toast shows its title and description. The close button shows a focus outline and dismisses the toast. | Chrome verified the description, 28px close button, two-pixel focus outline, and dismissal by keyboard and pointer. |
+
+All ten variants fit in Sand light and dark at 320px and 1280px and in White light at 768px. [Once UI Tag](https://docs.once-ui.com/components/tag) and [Once UI Toast](https://docs.once-ui.com/components/toast)
+
+### Select
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--default&globals=brand:sand) | `/?path=/story/ui-forms-select--default` | Tab to the trigger and press Space, Arrow Down, then Enter. Repeat in **Narrow Canvas** and **Wide Canvas**. | Banana is highlighted, then selected. The popup closes and focus returns to the trigger. | Chrome verified highlight, selection, focus return, the one-pixel border, and viewport fit. |
+| 2 | [Select with Long Option](http://127.0.0.1:6006/?path=/story/ui-forms-select--long-option&globals=brand:sand) | `/?path=/story/ui-forms-select--long-option` | Open the select at 320px. Press Arrow Down, then Escape. | The long option wraps, Arrow Down skips **Unavailable**, and Escape closes the popup without changing the value. | Chrome verified wrapping at 320px, the selected and disabled states, Escape, and focus return. |
+| 3 | [Disabled Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--disabled&globals=brand:sand) | `/?path=/story/ui-forms-select--disabled` | Press Tab. Compare with **Invalid**, then open and close the invalid select. | Tab skips the disabled trigger. The invalid trigger remains operable and exposes its invalid state. | Chrome verified the disabled and invalid states and the invalid trigger's focus and popup behavior. |
+
+All six variants fit in Sand light and dark at 320px and 1280px and in White light at 768px. The popup skipped animation with reduced motion. [Once UI Select](https://docs.once-ui.com/form-controls/select)
+
+### Shared spacing presets
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Action Button](http://127.0.0.1:6006/?path=/story/ui-buttons-action-button--narrow&globals=brand:cyan;mode:dark;radius:small;spacing:comfortable) | `/?path=/story/ui-buttons-action-button--narrow` | Open the spacing toolbar and compare **Compact**, **Comfortable**, and **Spacious**. | The menu offers three choices. Button padding increases without changing its height. | Chrome measured 8px, 12px, and 16px horizontal padding and a 32px height in all three presets. |
+| 2 | [Expandable Cards](http://127.0.0.1:6006/?path=/story/ui-cards-expandable-cards--default&globals=brand:sand;mode:dark;spacing:spacious) | `/?path=/story/ui-cards-expandable-cards--default` | At 320px, open the first card in each preset. | The layout fits and the card expands. | Verified in Sand dark and Cyan dark at 320px and Sand light at 1280px. |
+| 3 | [Legacy Relaxed link](http://127.0.0.1:6006/?path=/story/ui-buttons-action-button--narrow&globals=brand:cyan;mode:dark;spacing:relaxed) | `/?path=/story/ui-buttons-action-button--narrow` | Open the link and compare it with **Spacious**. | The legacy link resolves to Spacious. Saved Relaxed, Cozy, Wide, and Extra settings also resolve to Spacious. | Chrome verified the legacy link. Unit tests verified all four saved values before paint and after hydration. |
+
+[Once UI spacing](https://docs.once-ui.com/basics/spacing)
+
+### Sidebar and App Sidebar
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Sidebar](http://127.0.0.1:6006/?path=/story/ui-navigation-sidebar--default&globals=brand:sand) | `/?path=/story/ui-navigation-sidebar--default` | On desktop, focus **Portfolio**, then click **Toggle Sidebar** twice. Repeat in **Narrow** and **Wide**. | The selected item has a soft fill and thin border. The toggle collapses and reopens the rail. | Chrome verified the active link, one-pixel border, both rail states, and viewport fit. |
+| 2 | [App Sidebar](http://127.0.0.1:6006/?path=/story/ui-navigation-app-sidebar--inset-variant&globals=brand:sand) | `/?path=/story/ui-navigation-app-sidebar--inset-variant` | On desktop, focus **Models** and press Enter, then press Ctrl+B. Compare **Floating Variant** and **Collapsible**. | Models expands, Ctrl+B collapses the rail, and the main pane fills the remaining width. | Chrome verified nested links, keyboard collapse, and the pane width in all three stories. |
+| 3 | [App Sidebar on mobile](http://127.0.0.1:6006/?path=/story/ui-navigation-app-sidebar--inset-variant&globals=brand:sand;mode:dark) | `/?path=/story/ui-navigation-app-sidebar--inset-variant` | Set the preview to 390px. Tab to **Toggle Sidebar**, press Enter, and press Escape to close. | The drawer fits the viewport and focus returns to the toggle. | Verified at 320px in Sand light and 390px in Sand dark across all six sidebar stories. |
+
+Desktop checks covered Sand light and dark at 1280px and White light at 1024px. Chrome exercised Compact, Comfortable, and Spacious. [Once UI Card](https://docs.once-ui.com/components/card) and [Once UI Accordion](https://docs.once-ui.com/components/accordion)
+
+### Collection Editor
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Collection Editor](http://127.0.0.1:6006/?path=/story/assistant-editors-collection-editor--default&globals=brand:sand) | `/?path=/story/assistant-editors-collection-editor--default` | Move **Introduction** down. Compare **Empty** and **At Capacity**. | The rows reorder, the empty state can add a row, and the capacity limit disables adding. | Verified all three states in Chrome. |
+| 2 | [Collapsible Collection Editor](http://127.0.0.1:6006/?path=/story/assistant-editors-collection-editor--collapsible&globals=brand:sand;mode:dark) | `/?path=/story/assistant-editors-collection-editor--collapsible` | Focus **Edit Introduction**, press Enter, then press Space. | The focus outline stays inside the card. Enter opens the fields and Space closes them. | Verified the two-pixel focus outline, one-pixel card border, keyboard toggling, and viewport fit. |
+
+Chrome checks covered Sand light at 320px and 1280px, Sand dark at 320px, and White light at 768px. [Once UI Accordion](https://docs.once-ui.com/components/accordion)
+
+### Options Editor and Source Editor
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Options Editor](http://127.0.0.1:6006/?path=/story/assistant-editors-options-editor--default&globals=brand:sand) | `/?path=/story/assistant-editors-options-editor--default` | Edit **Section description** and set **Text alignment** to center. Repeat in **Map Options** and **Newsletter**. | The values update and the panel fits the viewport. | Chrome verified both changes and the one-pixel panel border in all three stories. |
+| 2 | [Source Editor with profile content](http://127.0.0.1:6006/?path=/story/assistant-editors-source-editor--profile-about&globals=brand:sand;mode:dark) | `/?path=/story/assistant-editors-source-editor--profile-about` | Focus **All current and future items** and press Space. Compare **Default** and **Without Sources**. | The checkbox shows focus and toggles. The editor is omitted for a section without sources. | Chrome verified the focus outline, keyboard toggle, one-pixel border, and omission. |
+
+All six stories were checked in Sand dark at 320px, Sand light at 1280px, and White light at 390px. [Once UI Card](https://docs.once-ui.com/components/card)
+
+### Content Editor and Sortable List
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Content Editor](http://127.0.0.1:6006/?path=/story/assistant-editors-content-editor--default&globals=brand:sand) | `/?path=/story/assistant-editors-content-editor--default` | Change **Section display** in the **Layout** panel and compare **Compact** and **Empty**. | The panel uses the same border and spacing as the other settings panels. | Not run. |
+| 2 | [Sortable List](http://127.0.0.1:6006/?path=/story/assistant-editors-sortable-list--default&globals=brand:sand) | `/?path=/story/assistant-editors-sortable-list--default` | Focus a reorder handle and press Arrow Down. Compare **Section Preview**. | Rows use a soft surface, and the handle and reorder controls remain available. | Not run. |
+
+### Slider
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Slider range](http://127.0.0.1:6006/?path=/story/ui-forms-slider--range&globals=brand:sand) | `/?path=/story/ui-forms-slider--range` | At 320px, tab to each thumb and adjust it with arrow keys. Compare **Disabled** and **Vertical**. | Each enabled thumb shows an outline on focus and the track fits both orientations. | Arrow keys changed the value and focus measured 2px. Vertical and disabled stories rendered. |
+
+[Once UI Slider](https://docs.once-ui.com/components/slider)
+
+### Input OTP
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Input OTP](http://127.0.0.1:6006/?path=/story/ui-forms-input-otp--narrow&globals=brand:sand) | `/?path=/story/ui-forms-input-otp--narrow` | Tab into the field at 320px and enter six digits. Then compare **Invalid**. | The active cell shows a focus ring, and an invalid input gives all cells an error border. | Six typed digits reached the input. The invalid story rendered with the invalid state. |
+
+[Once UI OTPInput](https://docs.once-ui.com/form-controls/otpInput)
+
+### Calendar
+
+| Story | Action | Expected result | Actual result |
+| --- | --- | --- | --- |
+| [Calendar](http://127.0.0.1:6006/?path=/story/ui-forms-calendar--narrow&globals=brand:sand) | At 320px in light and dark modes, navigate to the current month. Use arrow keys to focus a date and Space to select it. | Today uses a subtle border. The selection uses the primary fill, and keyboard focus remains visible on both selected and unselected dates. | Arrow keys moved focus and Space selected a date. |
+
+[Once UI DatePicker](https://docs.once-ui.com/form-controls/datePicker)
+
+### Native Select
+
+| Story | Action | Expected result | Actual result |
+| --- | --- | --- | --- |
+| [Native Select](http://127.0.0.1:6006/?path=/story/ui-forms-native-select--default&globals=brand:sand) | At 320px in light and dark modes, tab to the field and change its value. Compare **Disabled**, **Invalid**, and **Option Groups**. | Keyboard focus is visible, an invalid field has an error border, and the grouped list has room for multiple rows. | Focus measured 2px and the value changed. Invalid, disabled, and grouped stories rendered. |
+
+[Once UI Select](https://docs.once-ui.com/form-controls/select)
+
+Chrome exercised these four controls in Sand light at 320px and 1280px and Sand dark at 320px. The tested stories fit each viewport.
+
+### Textarea
+
+| Story | Action | Result |
+| --- | --- | --- |
+| [Textarea](http://127.0.0.1:6006/?path=/story/ui-forms-textarea--default&globals=brand:sand) | Tab into **Default**, enter six lines, then compare **Invalid** and **Disabled**. | Chrome measured a one-pixel border and a two-pixel focus ring. The field grew with the text, the invalid border changed color, and the disabled field was disabled. All stories fit Sand light and dark at 320px and Cyan light at 1280px. |
+
+[Once UI Textarea](https://docs.once-ui.com/form-controls/textarea)
+
+### Input
+
+| Story | Action | Result |
+| --- | --- | --- |
+| [Input](http://127.0.0.1:6006/?path=/story/ui-forms-input--default&globals=brand:sand) | Switch between the three spacing presets. In **With Button**, tab into the field, enter an email, and tab to Subscribe. Compare **Invalid** and **Disabled**. | Chrome measured 8px, 12px, and 16px side padding, a one-pixel border, and a two-pixel focus ring. The input accepted typing, Tab moved to Subscribe, and the invalid and disabled states rendered. The tested stories fit Sand light and dark at 320px and Cyan light at 1280px. |
+
+[Once UI Input](https://docs.once-ui.com/form-controls/input)
+
+### Labeled fields
+
+| Story | Action | Result |
+| --- | --- | --- |
+| [Field with Hint](http://127.0.0.1:6006/?path=/story/ui-forms-field--with-hint&globals=brand:sand) | Edit the name and inspect its description. Open **Multiline**. | Chrome verified editing and the hint association. The multiline field rendered. |
+| [Select Field](http://127.0.0.1:6006/?path=/story/ui-forms-select-field--default&globals=brand:sand) | Tab to the field and select Paper. Open **With Unavailable Option**. | Chrome measured a two-pixel focus ring, verified the changed value and confirmed that Paper was disabled in the alternate story. |
+| [Text Field](http://127.0.0.1:6006/?path=/story/ui-forms-text-field--demo&globals=brand:sand) | Compare **Valid Email** and **Invalid Email** and focus the invalid field. | Chrome verified distinct border colors, the error association, and the one-pixel focused border. |
+
+These stories fit at 320px in Sand light and dark and at 1280px in Sand light. [Once UI Input](https://docs.once-ui.com/form-controls/input) and [Once UI Select](https://docs.once-ui.com/form-controls/select)
+
+### Checkbox and radio controls
+
+| Story | Chrome result |
+| --- | --- |
+| [Checkbox](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--with-label&globals=brand:sand) | Tab showed a two-pixel focus ring, Space checked the control, and **Indeterminate** showed a minus. **Disabled** was disabled. |
+| [Radio Button](http://127.0.0.1:6006/?path=/story/ui-forms-radio-button--narrow&globals=brand:sand) | Tab showed a two-pixel outline, Arrow Down selected Public, and Unlisted was disabled. |
+| [Radio Group](http://127.0.0.1:6006/?path=/story/ui-forms-radio-group--narrow&globals=brand:sand) | Tab focused Classic, the arrow keys selected Editorial and Classic, and Archived was disabled. |
+
+All tested stories fit at 320px in Sand light and dark and at 1280px in Cyan light. [Once UI RadioButton](https://docs.once-ui.com/form-controls/radioButton) and [InteractiveDetails](https://docs.once-ui.com/form-controls/interactiveDetails)
+
+### Progress states
+
+Chrome checked [Custom Maximum](http://127.0.0.1:6006/?path=/story/ui-feedback-progress--custom-maximum), **Complete**, and **Indeterminate**. A value of 50 out of 200 filled a quarter of the track, complete filled the entire track, and indeterminate showed a static pattern without exposing a numeric value. All three fit at 320px in Sand light and dark and at 1280px in Cyan light. Reduced motion disabled the fill transition. [Once UI ProgressBar](https://docs.once-ui.com/components/progressBar)
+
+### Loading feedback
+
+Chrome checked [Spinner](http://127.0.0.1:6006/?path=/story/ui-feedback-spinner--narrow) and [Skeleton Card](http://127.0.0.1:6006/?path=/story/ui-feedback-skeleton--card) at 320px in Sand light and dark and at 1280px in Sand light. Both fit the viewport, and the skeleton lines retained their width. The spinner rotated and the skeleton pulsed with motion enabled. Both were static with reduced motion. [Once UI Spinner](https://docs.once-ui.com/components/spinner)
+
+### Badge
+
+Chrome checked the four [Badge variants](http://127.0.0.1:6006/?path=/story/ui-feedback-badge--default), verified hover and a two-pixel keyboard outline in **Linked**, and confirmed activation with Enter. **Status and Counts** displayed the status pill, capped count, and eight-pixel dot. The stories fit in Sand light and dark at 320px and Cyan light at 1280px. [Once UI Badge](https://docs.once-ui.com/components/badge)
+
+### Tag selection and shine
+
+Use local Storybook with fictional labels in Sand light and Slate dark. No account is required.
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Shiny](http://127.0.0.1:6006/?path=/story/ui-feedback-tag--shiny) | `/?path=/story/ui-feedback-tag--shiny` | Hover over **Portfolio**, **Published**, and **Draft**. Keep the pointer still after each sweep. Enable reduced motion and repeat. | A single band in the tag’s color sweeps behind the label and stops while the pointer stays over the tag. Reduced motion skips the sweep. | Passed in Chromium at 320px in Sand light and Slate dark. Reduced motion suppressed the sweep. |
+| [Interactive](http://127.0.0.1:6006/?path=/story/ui-feedback-tag--interactive) | `/?path=/story/ui-feedback-tag--interactive` | Tab to **Design** and press Space, then Tab to **Remove Development** and press Enter. | Each action shows a focus outline. Space toggles Design and Enter removes Development. | Passed in both themes. Focus entered each action separately, Space selected Design, and Enter removed Development. |
+| [Long Label](http://127.0.0.1:6006/?path=/story/ui-feedback-tag--long-label) | `/?path=/story/ui-feedback-tag--long-label` | Set the viewport to 320px. | The long label wraps inside its border. | Passed at 320px in both themes without horizontal overflow. |
+
+### Status Indicator
+
+In [Colors and Sizes](http://127.0.0.1:6006/?path=/story/ui-feedback-status-indicator--colors-and-sizes), Chrome confirmed six distinct colors in each mode and measured the dots at 8px, 10px, and 12px. The large dot stayed round beside wrapped text, and its accessible name identified the status. The story fit in Sand light and dark at 320px and Cyan light at 1280px. [Once UI StatusIndicator](https://docs.once-ui.com/components/statusIndicator)
+
+### Alert severity and layout
+
+Chrome checked [Narrow Canvas](http://127.0.0.1:6006/?path=/story/ui-feedback-alert--narrow-canvas), **Destructive**, and **Without Icon** at 320px in Sand light and dark and at 1280px in Cyan light. All fit the viewport with one-pixel borders. Both icons had tinted surfaces and distinct severity colors. The no-icon story used one column, and announcements kept their status or alert roles. [Once UI Feedback](https://docs.once-ui.com/components/feedback)
+
+### Banner spacing and action
+
+Chrome checked [With Action](http://127.0.0.1:6006/?path=/story/ui-feedback-banner--with-action) at 320px in Sand light and dark and at 1280px in Cyan light. The banner and action fit all three spacing presets, with side padding of 12px, 16px, and 20px and a one-pixel border. Tab showed the action's two-pixel focus outline and Enter dismissed the announcement. [Once UI Banner](https://docs.once-ui.com/components/banner)
+
+### Empty State
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-feedback-empty-state--narrow) and **With Actions** at 320px in Sand light and dark and at 1280px in Cyan light. Both fit the viewport and retained the configured 280px height. The default icon was decorative. Tab focused both actions in order and Enter activated Create project. [Once UI empty data example](https://docs.once-ui.com/data/setup)
+
+### Toast and Sonner
+
+Chrome opened [Toast](http://127.0.0.1:6006/?path=/story/ui-feedback-toast--narrow) and [Sonner](http://127.0.0.1:6006/?path=/story/ui-feedback-sonner--narrow) in Sand light and dark at 320px and Cyan light at 1280px. Both notifications fit the viewport and used a one-pixel border. Alt+T and Tab reached the Toast close button, which showed a two-pixel outline. Enter dismissed it. [Once UI Toast](https://docs.once-ui.com/components/toast)
+
+### Alert Dialog
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-feedback-alert-dialog--narrow) in Sand light Compact and Sand dark Spacious at 320px and Cyan light Comfortable at 1280px. The dialog fit the viewport with a one-pixel border and token-based padding. Opening focused Cancel, Shift+Tab wrapped to Continue, and Escape and Continue both closed the dialog and returned focus to Review changes. The checks used reduced motion. [Once UI Dialog](https://docs.once-ui.com/components/dialog)
+
+### Popover
+
+In [With Action](http://127.0.0.1:6006/?path=/story/ui-overlays-popover--with-action), Chrome verified that a wide panel fit at 320px in Sand light and dark and at 1280px in Cyan light. Long text wrapped, the panel retained a one-pixel border, and reduced motion disabled animation. Enter moved focus into the popover, Tab reached its link, and Escape returned focus to the trigger. [Once UI DropdownWrapper](https://docs.once-ui.com/components/dropdownWrapper)
+
+### Tooltip
+
+Chrome checked all five [variants](http://127.0.0.1:6006/?path=/story/ui-overlays-tooltip--variants) on hover in Sand light and dark at 320px and Cyan light at 1280px. The text and solid background colors differed in every variant, the gradient rendered, and animation was off with reduced motion. In **Icon With Long Hint**, Tab showed the tooltip, the text fit the panel, and Escape dismissed it without moving focus. [Once UI Tooltip](https://docs.once-ui.com/components/tooltip)
+
+### Dropdown Menu
+
+Chrome checked [With Submenu](http://127.0.0.1:6006/?path=/story/ui-overlays-dropdown-menu--with-submenu) at 320px in Sand light and dark and at 1280px in Cyan light. Arrow Down skipped the disabled item, Arrow Right opened Export, and the filename wrapped within the viewport. The submenu retained a one-pixel border and skipped animation with reduced motion. Enter closed the menu and returned focus to the trigger. [Once UI Dropdown](https://docs.once-ui.com/components/dropdown)
+
+### Context Menu
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-context-menu--narrow) at 320px in Sand light and dark and at 1280px in Cyan light. Shift+F10 opened the menu, Arrow Down skipped the disabled item, and Escape closed it. Right-click also opened the menu within the viewport. The long filename wrapped, the border measured one pixel, and reduced motion disabled animation. [Once UI Dropdown](https://docs.once-ui.com/components/dropdown)
+
+### Menubar
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-menubar--narrow) at 320px in Sand light and dark and at 1280px in Cyan light. Tab showed a two-pixel trigger outline. Arrow Down opened Portfolio and skipped the disabled item, Arrow Right moved to View, and Escape returned focus to the View trigger. The long filename wrapped, the menu fit the viewport, and reduced motion disabled animation. [Once UI Dropdown](https://docs.once-ui.com/components/dropdown)
+
+### Command
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-command--narrow) at 320px in Sand light and dark and at 1280px in Cyan light. The palette fit the viewport. Tab focused the search field and changed its surface, Arrow Down skipped Archive and highlighted Projects, typing Contact narrowed the list to one result, and an unmatched query displayed the empty message. [Once UI Kbar](https://docs.once-ui.com/modules/kbar)
+
+### Hover Card preview
+
+Chrome checked [Wide Preview](http://127.0.0.1:6006/?path=/story/ui-cards-hover-card--wide-preview) at 320px in Sand light and dark and at 1280px in Cyan light. The card fit the viewport with one-pixel borders and 16px padding. The long label did not overflow. Tab focus and pointer hover opened the preview, and moving focus or the pointer away closed it. Reduced motion disabled animation. [Once UI HoverCard](https://docs.once-ui.com/components/hoverCard)
+
+### Sheet
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-sheet--narrow) and **Bottom** at 320px in Sand light and dark and 1280px in Cyan light. Both fit the viewport, kept a one-pixel edge border, and skipped animation under reduced motion. Opening focused Close with a two-pixel outline. Escape and activating Close returned focus to the trigger. [Once UI Dialog](https://docs.once-ui.com/components/dialog)
+
+### Drawer
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-drawer--narrow) and **Right** at 320px in Sand light and dark and at 1280px in Cyan light. Both panels fit the viewport with a one-pixel edge border and shared header padding. Tab reached Done. Escape and Enter on Done closed the respective panels and returned focus to the trigger. [Once UI Dialog](https://docs.once-ui.com/components/dialog)
+
+### Dialog
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-dialog--narrow) at 320px in Sand light and dark and at 1280px in Cyan light. The panel fit horizontally and used a one-pixel border. Enter opened it and focused Close with a two-pixel outline. Escape closed the dialog and returned focus to the trigger. Reduced motion disabled animation. [Once UI Dialog](https://docs.once-ui.com/components/dialog)
+
+### Radix Dialog
+
+Chrome checked [Narrow](http://127.0.0.1:6006/?path=/story/ui-overlays-radix-dialog--narrow) in Sand light and dark at 320px and Cyan light at 1280px. The panel fit the viewport with a one-pixel border and a two-pixel Close outline. Escape returned focus to the trigger. Reduced motion disabled the entrance animation. [Once UI Dialog](https://docs.once-ui.com/components/dialog)
+
+### Animated Tooltip
+
+Chrome checked [Tracks Pointer](http://127.0.0.1:6006/?path=/story/ui-overlays-animated-tooltip--tracks-pointer) in Sand light and dark at 320px and Sand light at 1280px. The tooltip moved with the pointer and stayed within the viewport. With reduced motion, it stayed centered, showed its arrow, and skipped animation. Tab opened the tooltip, and Escape dismissed it with focus still on Preview. [Once UI Tooltip](https://docs.once-ui.com/components/tooltip)
+
+### Navigation Menu
+
+Chrome checked [With Panel](http://127.0.0.1:6006/?path=/story/ui-overlays-navigation-menu--with-panel) and **Inline Panel** at 320px in Sand light and dark and at 1280px in Cyan light. Both panels fit with a one-pixel border and a solid background. Enter opened Resources, Tab reached the destination, and Escape closed the panel and returned focus. The trigger and link showed two-pixel focus outlines. [Once UI Dropdown](https://docs.once-ui.com/components/dropdown)
+
+### Card and Card Spotlight
+
+Reference: [Once UI Card](https://docs.once-ui.com/components/card). Use the local Storybook with the Sand palette.
+
+| Step | Story and route | Action | Expected | Local Chromium result |
+| --- | --- | --- | --- | --- |
+| 1 | [Card Spotlight](http://localhost:6017/iframe.html?id=ui-cards-card-spotlight--default&viewMode=story&globals=brand:sand;mode:light), `/iframe.html?id=ui-cards-card-spotlight--default` | Hover in light mode at 1000px and dark mode at 390px. Enable reduced motion. | A soft one-pixel border frames the card. Hover reveals the spotlight when motion is enabled. | Passed. The card fit both widths, the border stayed one pixel, and the glow respected reduced motion. |
+| 2 | [Card Accent Backdrop](http://localhost:6017/iframe.html?id=ui-cards-card--accent-backdrop&viewMode=story&globals=brand:sand;mode:light), `/iframe.html?id=ui-cards-card--accent-backdrop` | Open the accent backdrop example. | The card renders the accent gradient on the surface. | Passed. Chromium reported the radial gradient. The six existing Card unit tests also passed. |
+
+### Card layouts and hover previews
+
+Use local Storybook on port 6006. The stories use fictional data and require no account.
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Newsletter Section](http://localhost:6006/?path=/story/assistant-sections-newsletter-section--default) | `/?path=/story/assistant-sections-newsletter-section--default` | Open the story at 1280px and then at 390px. | The newsletter copy and subscription control sit side by side on desktop and stack on narrow screens. | Browser check not run. Card unit tests verify that both children participate in the surface grid. |
+| 2 | [Card Hover](http://localhost:6006/?path=/story/ui-cards-v2-card--hover) | `/?path=/story/ui-cards-v2-card--hover` | Hover over **Preview a project**, move the pointer away, then use Tab to focus the card. | **Additional project details** opens beside the card on hover, dismisses on pointer exit, and reopens on focus. | Browser check not run. Card unit tests cover pointer entry and exit, focus, and the surface ref. |
+
+### Experience folders
+
+Run local Storybook on port 6006. These stories use fictional data and require no account.
+
+| Step | Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Portfolio Experience](http://localhost:6006/?path=/story/assistant-sections-portfolio-sections--experience) | `/?path=/story/assistant-sections-portfolio-sections--experience` | Hover over **Harbor Library**, move away, then click it. | The inactive folder peeks out while hovered and settles when the pointer leaves. Clicking opens it at the front, with its header and details at the same width. | Not run |
+| 2 | [Portfolio Experience](http://localhost:6006/?path=/story/assistant-sections-portfolio-sections--experience) | `/?path=/story/assistant-sections-portfolio-sections--experience` | At 320px, Tab to **Harbor Library**, press Enter, then activate **Reset experience order**. | Focus is visible. Harbor Library opens on Enter. Reset opens **Atlas Studio** and restores the original order. | Not run |
+| 3 | [Horizontal Experience](http://localhost:6006/?path=/story/assistant-sections-portfolio-sections--experience-horizontal) | `/?path=/story/assistant-sections-portfolio-sections--experience-horizontal` | At 390px with reduced motion, scroll across the folder row and tap an inactive tab. | The row scrolls to reach every folder. The tapped folder opens immediately and its company and dates remain legible. | Not run |
+| 4 | [Folder Stack](http://localhost:6006/?path=/story/ui-display-folder-stack--vertical) | `/?path=/story/ui-display-folder-stack--vertical` | Hover over **Material samples**, click it, then click **Reset document order**. | The file peeks out on hover, opens on click, and resets to **Reading room plans**. | Not run |
+
+### Portfolio content sections
+
+Use local Storybook, choose Slate dark, and select **Small mobile** to repeat the checks at 320px. The examples use fictional content and require no account.
+
+| Story | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| [Skills](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--skills) | `/?path=/story/assistant-sections-portfolio-sections--skills` | Compare **Design** and **Research** at desktop and phone widths. | Gradient cards share a row on desktop and stack on mobile. Tags remain readable and wrap. | Passed in Chromium at 1280px in Slate dark and 390px in Slate light. |
+| [Referrals](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--referrals) | `/?path=/story/assistant-sections-portfolio-sections--referrals` | Read **Morgan Lee** and **Jamie Rivera** in both widths. | The quote, author and relationship have separate visual levels. Cards fit the canvas. | Passed in the local desktop and 320px canvases. |
+| [Projects](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--projects) | `/?path=/story/assistant-sections-portfolio-sections--projects` | Compare **The Atlas archive** and **Orbit festival identity**. | The covers and titles align on desktop. Cards stack on mobile. | Passed in the local desktop and 320px canvases. Both covers loaded on desktop. |
+| [Blog](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--blog) | `/?path=/story/assistant-sections-portfolio-sections--blog` | Open **Studio journal** in both widths. | The lead story has a larger cover and heading. Supporting stories follow in a responsive grid. | Passed in the local desktop and 320px canvases. The three covers loaded on desktop. |
+| [Post List](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--post-list) | `/?path=/story/assistant-sections-portfolio-sections--post-list` | Scan the two article cards at both widths. | Covers lead each card, followed by metadata, title and summary. The cards fit a phone. | Passed in the local desktop and 320px canvases. |
+| [Article](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--article) | `/?path=/story/assistant-sections-portfolio-sections--article` | Read **Designing for discovery** in both widths. | The article has a title, metadata, cover and a reading column. | Passed in the local desktop and 320px canvases. |
+| [Contents](http://127.0.0.1:6006/?path=/story/assistant-sections-portfolio-sections--contents) | `/?path=/story/assistant-sections-portfolio-sections--contents` | Activate **Selected work**. | The URL hash becomes `#work` and targets the matching heading. The navigation fits on mobile. | Passed in the local desktop canvas. The navigation also fit at 320px. |
+
+### Expandable Cards and Text Reveal Card
+
+Use the local Storybook on port 6017. Reference: [Once UI Accordion](https://docs.once-ui.com/components/accordion).
+
+| Step | Story and route | Action | Expected | Local Chromium result |
+| --- | --- | --- | --- | --- |
+| 1 | [Expandable Cards](http://localhost:6017/iframe.html?id=ui-cards-expandable-cards--default&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-expandable-cards--default` | Tab to the first card, press Enter to open, Space to close, then click to reopen. Repeat in [With Thumbnail](http://localhost:6017/iframe.html?id=ui-cards-expandable-cards--with-thumbnail&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-expandable-cards--with-thumbnail`. | The title and thumbnail fit, focus is visible, and the details appear under a subtle divider. | Passed in Sand light at 1000px and dark at 320px. At 390px in Sand dark, reduced motion suppressed the opening animation. |
+| 2 | [Long Label](http://localhost:6017/iframe.html?id=ui-cards-text-reveal-card--long-label&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-text-reveal-card--long-label` | Tab to the trigger, press Enter to open, Space to close, then click to reopen. Repeat in [With Note](http://localhost:6017/iframe.html?id=ui-cards-text-reveal-card--with-note&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-text-reveal-card--with-note`. | The long label wraps, the focus outline stays inside the card, and the note appears when expanded. | Passed with the same desktop, narrow, and reduced-motion settings as Expandable Cards. |
+
+### Media cards
+
+Reference: [Once UI Card](https://docs.once-ui.com/components/card). Use the local Storybook on port 6017.
+
+| Step | Story and route | Action | Expected | Local Chromium result |
+| --- | --- | --- | --- | --- |
+| 1 | [Animated Tools Card](http://localhost:6017/iframe.html?id=ui-cards-animated-tools-card--long-description&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-animated-tools-card--long-description` | Hover over the card, then tap it in a touch viewport. | Tiles use subtle outlines and rise on mouse hover. They stay in place on touch and with reduced motion. | Passed in Sand light at 1000px, Sand dark at 320px with touch and 900px with reduced motion, and Cyan light at 900px. |
+| 2 | [Focus Cards](http://localhost:6017/iframe.html?id=ui-cards-focus-cards--with-descriptions&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-focus-cards--with-descriptions` | Hover over the first card and check the neighboring image and caption. | Images load and the neighboring card dims on mouse hover. Captions use a subtle separator. Touch and reduced motion keep cards at full opacity. | Passed in all four settings above. |
+| 3 | [Hover Overlay Card](http://localhost:6017/iframe.html?id=ui-cards-hover-overlay-card--reverse-images&viewMode=story&globals=brand:sand), `/iframe.html?id=ui-cards-hover-overlay-card--reverse-images` | Hover to swap the images and tap in a narrow touch viewport. | The alternate image appears on mouse hover. The base image remains on touch. Copy stays within the card over the dark gradient. | Both images decoded and the hover and touch checks passed in all four settings above. |
+
+### Content Card and Variant Card
+
+Reference: [Once UI Card](https://docs.once-ui.com/components/card). Use the local Storybook on port 6017.
+
+| Step | Story and route | Action | Expected | Local Chromium result |
+| --- | --- | --- | --- | --- |
+| 1 | [Long Content](http://localhost:6017/iframe.html?id=ui-cards-content-card--long-content&viewMode=story), `/iframe.html?id=ui-cards-content-card--long-content` | Narrow the viewport and read the headline and description. | The card grows if needed and the text wraps with a one-pixel border. | Passed in Sand light at 1000px, Sand dark at 320px, and Cyan light at 390px. |
+| 2 | [Interactive](http://localhost:6017/iframe.html?id=ui-cards-content-card--interactive&viewMode=story), `/iframe.html?id=ui-cards-content-card--interactive` | Tab to the card and activate with Enter and Space. | The card shows focus and each key triggers the action. | Chromium confirmed the focus outline in all three settings above. |
+| 3 | [Variant Card Glass](http://localhost:6017/iframe.html?id=ui-cards-variant-card--glass&viewMode=story), `/iframe.html?id=ui-cards-variant-card--glass` | Compare Glass with [Elevated](http://localhost:6017/iframe.html?id=ui-cards-variant-card--elevated&viewMode=story), `/iframe.html?id=ui-cards-variant-card--elevated`. | Both fit within the viewport. Glass retains backdrop blur and Elevated retains its shadow. | Passed in all three settings above. |
+
+---
+
+## shared-ui
+
+**Shared controls, Card types, tooltips and homepage motion**
+
+**Scope/status:** Implemented. Shared controls use a flat surface: solid buttons with a top inset, transparent secondary actions, filled fields, and cards that wash on hover instead of lifting.
+
+**Prerequisites:** Run `pnpm --filter storybook-app storybook` and a local MyDevStudio build. Use fictional Storybook and browser fixtures.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Local homepage and feature cards inspected. Hosted verification and unlisted manual steps are pending.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](http://localhost:6006/?path=/story/ui-cards-card--default) | `/?path=/story/ui-cards-card--default` | Inspect the default Card and its heading, description and action in light and dark modes. Hover the card. | The card stays flat, with a hairline and a slight background wash on hover. It does not lift. Typography and focus stay readable. | Local Storybook, light mode: resting fill rgb(249, 249, 249), 12px radius, no transform. Forced hover washed the fill and strengthened the border without moving the card. Dark mode not run. |
+| 2 | [Open](http://localhost:6006/?path=/story/ui-cards-card--card-types) | `/?path=/story/ui-cards-card--card-types` | Exercise reveal, variants, appearance, content, hover, tilt and animated cards using pointer and keyboard. | The selected type renders its intended interaction; revealing a button does not hide its text on hover. | Not run |
+| 3 | [Open](http://localhost:6006/) | `/` | Use Storybook search to open section accordion, carousel, grid and tabs examples. | Shared Card/Section wrappers preserve details, list and tab semantics; carousel navigation and keyboard tabs work. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Inspect primary, secondary, outline and ghost buttons, a text field, a select, and a card. Repeat after a client navigation and a reload. | Primary actions are solid with a top inset. Secondary actions are transparent with a hairline. Fields are filled and darken their border on focus. Disabled actions use a muted fill. | Not run |
+| 5 | [Open](http://localhost:6006/?path=/story/ui-overlays-tooltip--keyboard-and-escape) | `/?path=/story/ui-overlays-tooltip--keyboard-and-escape` | Focus Keyboard shortcuts with Tab, then press Escape. Inspect the other Tooltip stories in both themes. | The hint describes the focused control, wraps long text and closes on Escape without losing focus. | See local verification below. |
+| 6 | [Open](http://localhost:6006/?path=/story/ui-layout-background--aurora) | `/?path=/story/ui-layout-background--aurora` | Open the Aurora story and switch between light and dark. | The dotted accent wash stays behind the text. With reduced motion, the wash appears immediately. | See local verification below. |
+| 7 | [Open](http://localhost:3001/) | `/` | Reload the homepage at desktop and mobile widths. Scroll to the feature cards and open their details. Enable reduced motion and reload. | Hero copy and preview enter in sequence. Feature cards use tinted backgrounds with an accent edge and keep their details accessible. Reduced motion shows the same content immediately. | See local verification below. |
+| 8 | [Home appearance](http://localhost:3001/) | `/` | Open Appearance controls, then Theme settings. Check the Color, Font, Size, Surface, and Motion groups. Choose Theme: Gloom, Palette: cyan, then Companion: red. | Color comes first, then font and size. The page uses the Gloom theme and cyan palette. The companion uses red until Companion is reset to Page default, when it follows the palette again. | Not run |
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| ---- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
+| 1 | [Open](http://localhost:6006/?path=/story/ui-cards-card--default) | `/?path=/story/ui-cards-card--default` | Inspect the default Card and its heading, description and action in light and dark modes. Hover the card. | The card stays flat, with a hairline and a slight background wash on hover. It does not lift. Typography and focus stay readable. | Local Storybook, light mode: resting fill rgb(249, 249, 249), 12px radius, no transform. Forced hover washed the fill and strengthened the border without moving the card. Dark mode not run. |
+| 2 | [Open](http://localhost:6006/?path=/story/ui-cards-card--card-types) | `/?path=/story/ui-cards-card--card-types` | Exercise reveal, variants, appearance, content, hover, tilt and animated cards using pointer and keyboard. | The selected type renders its intended interaction; revealing a button does not hide its text on hover. | Not run |
+| 3 | [Open](http://localhost:6006/) | `/` | Use Storybook search to open section accordion, carousel, grid and tabs examples. | Shared Card/Section wrappers preserve details, list and tab semantics; carousel navigation and keyboard tabs work. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Inspect primary, secondary, outline and ghost buttons, a text field, a select, and a card. Repeat after a client navigation and a reload. | Primary actions are solid with a top inset. Secondary actions are transparent with a hairline. Fields are filled and darken their border on focus. Disabled actions use a muted fill. | Not run |
+| 5 | [Open](http://localhost:6006/?path=/story/ui-overlays-tooltip--keyboard-and-escape) | `/?path=/story/ui-overlays-tooltip--keyboard-and-escape` | Focus Keyboard shortcuts with Tab, then press Escape. Inspect the other Tooltip stories in both themes. | The hint describes the focused control, wraps long text and closes on Escape without losing focus. | See local verification below. |
+| 6 | [Open](http://localhost:6006/?path=/story/ui-layout-background--aurora) | `/?path=/story/ui-layout-background--aurora` | Open the Aurora story and switch between light and dark. | The dotted accent wash stays behind the text. With reduced motion, the wash appears immediately. | See local verification below. |
+| 7 | [Open](http://localhost:3001/) | `/` | Reload the homepage at desktop and mobile widths. Scroll to the feature cards and open their details. Enable reduced motion and reload. | Hero copy and preview enter in sequence. Feature cards use tinted backgrounds with an accent edge and keep their details accessible. Reduced motion shows the same content immediately. | See local verification below. |
+| 8 | [Home appearance](http://localhost:3001/) | `/` | Open Appearance controls, then Theme settings. Check the Color, Font, Size, Surface, and Motion groups. Choose Theme: Gloom, Palette: cyan, then Companion: red. | Color comes first, then font and size. The page uses the Gloom theme and cyan palette. The companion uses red until Companion is reset to Page default, when it follows the palette again. | Not run |
+
+### Storybook component review
+
+Use the local canvas and the brand, mode, radius and spacing toolbar. The map and video stories use fictional examples. Local browser verification stubs the map provider response.
+
+| Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- |
+| [Download CV](http://127.0.0.1:6006/?path=/story/ui-actions-download-cv-button--default) | `/?path=/story/ui-actions-download-cv-button--default` | Switch from red to yellow. Compare the Project Button, Segmented Control and Toggle Button stories. Inspect the navigation icons and the disabled switch thumb. | The controls use the selected palette. Back and Home use distinct icons, and the switch thumb has an outline. | Local Chromium verified the colors, icons and border. |
+| [Expandable cards](http://127.0.0.1:6006/?path=/story/ui-cards-expandable-cards--with-thumbnail) | `/?path=/story/ui-cards-expandable-cards--with-thumbnail` | Open and close the card. Compare the Text Reveal Card, Reveal Card and Content Card stories. | Details expand inside the card, reveal transitions are smooth, and author information and horizontal padding are visible. | Local Chromium verified inline opening, author content and computed spacing. |
+| [Narrow carousel](http://127.0.0.1:6006/?path=/story/ui-display-carousel--narrow) | `/?path=/story/ui-display-carousel--narrow` | Scroll horizontally in both directions, then use the arrows. Check the PageShell cursor glow with reduced motion enabled. | The slides move within the narrow canvas, and reduced motion hides the glow. | Local Chromium verified both scroll directions and reduced motion. |
+| [Iframe preview](http://127.0.0.1:6006/?path=/story/ui-display-iframe-preview--default) | `/?path=/story/ui-display-iframe-preview--default` | Choose 50% preview scale. Load the location map and inspect the Work Media actions. | The frame scales inside its viewport, the map appears without a layout jump, and media actions use the selected theme. | Local Chromium verified zoom, map consent and stable frame height, and media button color. |
+| [Content editor](http://127.0.0.1:6006/?path=/story/ui-editors-content-editor--compact) | `/?path=/story/ui-editors-content-editor--compact` | Switch between compact and relaxed spacing. Inspect the Newsletter options and About source stories. | The gaps follow the toolbar. Settings and source fields render in labeled groups. | Local Chromium measured the section gap changing from 12px to 24px and verified the fields. |
+| [Sortable list](http://127.0.0.1:6006/?path=/story/ui-editors-sortable-list--default) | `/?path=/story/ui-editors-sortable-list--default` | Drag the Introduction label below Contact. Open the empty story. | The full row can be dragged, and the empty story explains when there are no items to reorder. | Local Chromium verified dragging from the label and the empty message. |
+| [Chat composer](http://127.0.0.1:6006/?path=/story/ui-display-chat-composer--default) | `/?path=/story/ui-display-chat-composer--default` | Type multiple lines and send. Open the Chat demo. | The composer grows with the draft. The Chat demo places the conversation near the top in a taller panel. | Local Chromium verified multiline sizing, sending, and the expanded demo panel. |
+
+### Feedback, form, layout and header review
+
+Use the same local Storybook and fictional fixtures. Set a 360px browser viewport for phone-width checks. Use the Storybook canvas links below.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Alert dialog](http://127.0.0.1:6006/?path=/story/ui-feedback-alert-dialog--narrow) | `/?path=/story/ui-feedback-alert-dialog--narrow` | Open Review changes. Press Escape, then compare with the Wide story. | The narrow and wide panels have distinct widths. Escape returns focus to the trigger. | Chromium measured 336px and 672px, and verified focus return. |
+| 2 | [Alert](http://127.0.0.1:6006/?path=/story/ui-feedback-alert--default) | `/?path=/story/ui-feedback-alert--default` | Compare the default and destructive alerts. Switch the Banner story between emerald and cyan. Hover a chip with motion enabled. | The status icon and title are readable, the banner tracks the brand, and the chip has a short sweep. | Chromium verified the alert rail, changing banner color, and reduced-motion behavior. |
+| 3 | [Recovery page](http://127.0.0.1:6006/?path=/story/ui-layout-errorpage--in-page-shell) | `/?path=/story/ui-layout-errorpage--in-page-shell` | Choose light cyan and compact spacing. Hover Go back. Check Return to website in the Not Found story. | Recovery controls stay readable on hover. The 404 action has a compact target and links to the home route. | Chromium verified the cyan hover color and 36px 404 link. |
+| 4 | [Notification](http://127.0.0.1:6006/?path=/story/ui-feedback-notification--narrow) | `/?path=/story/ui-feedback-notification--narrow` | Close and reopen the message. In Toast → Narrow, select Show toast and dismiss it. | The message and Sonner toast fit a phone-width canvas and dismiss from their close controls. | Chromium dismissed and reopened the notification and dismissed the 288px Sonner toast. |
+| 5 | [Contact form](http://127.0.0.1:6006/?path=/story/ui-forms-contact-form--default) | `/?path=/story/ui-forms-contact-form--default` | Choose sand and compact spacing. Inspect the labeled fields and submit with a blank email. | The form retains its border, field spacing and required validation. A valid draft opens the email app. | Chromium verified the border, 14px field gap and required email. Opening a mail client was not run. |
+| 6 | [Device notifications](http://127.0.0.1:6006/?path=/story/ui-forms-device-notifications--setup-required) | `/?path=/story/ui-forms-device-notifications--setup-required` | Focus Allow open-app reminders and press Enter. Inspect Enable notifications on this device. | The focus tooltip names the action. The foreground action succeeds in the fixture and background setup remains disabled. | Chromium verified keyboard tooltip, foreground action and disabled background setup. |
+| 7 | [Select field](http://127.0.0.1:6006/?path=/story/ui-forms-select-field--default) | `/?path=/story/ui-forms-select-field--default` | Choose compact spacing and select Graphite. | The arrow stays clear of the option text and the selection changes. | Chromium verified the arrow clearance and selection. |
+| 8 | [Branded sign-in](http://127.0.0.1:6006/?path=/story/ui-forms-site-login--branded) | `/?path=/story/ui-forms-site-login--branded` | Open at phone width. Inspect Google and email sign-in, then open With Error. | The panel stays readable and both sign-in methods and the error have visible affordances. | Chromium verified the branded panel at 360px. Live sign-in was not run. |
+| 9 | [TextField wide canvas](http://127.0.0.1:6006/?path=/story/ui-forms-textfield--wide-canvas) | `/?path=/story/ui-forms-textfield--wide-canvas` | Submit the blank demo form, then complete the required fields with fictional values and submit again. | Each error describes its own field. Valid input displays an inline success message. | Chromium verified field error descriptions and successful fixture submission. |
+| 10 | [Collapsible](http://127.0.0.1:6006/?path=/story/ui-layout-collapsible--narrow) | `/?path=/story/ui-layout-collapsible--narrow` | Focus Project details and press Enter twice. | The content opens and closes within the narrow card. | Chromium opened and closed the panel with Enter. |
+| 11 | [Section tabs](http://127.0.0.1:6006/?path=/story/ui-layout-section-sectiontabs--long-titles) | `/?path=/story/ui-layout-section-sectiontabs--long-titles` | At phone width select a tab with Right Arrow. Compare Accordion and Grid Long Titles and use both carousel arrows in the default Carousel story. | Long labels wrap. Accordion and grid use one card surface each, and carousel arrows move one card at a time. | Chromium verified long-label wrapping, compact grid wrappers, accordion opening and both carousel directions. |
+| 12 | [Header palette](http://127.0.0.1:6006/?path=/story/ui-navigation-header--spanish) | `/?path=/story/ui-navigation-header--spanish` | Hover Appearance controls and use the mode and settings icons. | The borderless icons open beside the palette. Mode switches and the appearance dialog opens. | Chromium verified the horizontal icons, mode toggle and settings dialog. |
+
+### Local verification
+
+On November 6, 2026, the production app and Storybook built locally. The Tooltip keyboard story passed with focus, accessible description and Escape dismissal assertions. Six homepage browser checks passed across desktop and mobile, including the CSS backdrop, reduced motion, card details, preview keyboard navigation and layout overflow checks. The Storybook Aurora story rendered in the browser suite and was visually checked in dark mode. The homepage used one column with no horizontal overflow at 390 pixels.
+
+### Related evidence and detail
+
+- [Homepage browser checks](../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts)
+- [Tooltip keyboard test](../../packages/ui/src/core/tooltip.test.tsx)
+- [packages/ui/src/cards/card/Card.stories.tsx](../../packages/ui/src/cards/card/Card.stories.tsx)
+- [e2e/portfolio/section-library.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/section-library.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## storybook-previews
+
+**Storybook section and Studio previews**
+
+**Scope/status:** Implemented. These checks use fictional Storybook fixtures.
+
+**Prerequisites:** Start `pnpm --filter storybook-app storybook` on port 6006. No account, migration, email app, or AI service is needed.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Features](http://127.0.0.1:6006/?path=/story/sections-features--default) | `/?path=/story/sections-features--default` | Open Default in the desktop canvas. | Three Atlas features appear in a grid with no bullets. | Chromium verified the three columns and cards locally. |
+| 2 | [FAQ](http://127.0.0.1:6006/?path=/story/sections-faq--default) | `/?path=/story/sections-faq--default` | Expand **How long does a project take?** | The design sprint answer appears. | Chromium verified the answer locally. |
+| 3 | [Gallery](http://127.0.0.1:6006/?path=/story/sections-gallerygrid--default) | `/?path=/story/sections-gallerygrid--default` | Open **View Atlas interface**, press Right Arrow, then press Escape. | The lightbox opens, advances to Orbit identity, and closes. | Chromium verified all three actions locally. |
+| 4 | [Masonry Default](http://127.0.0.1:6006/?path=/story/sections-masonrygrid--default) and [Masonry Compact](http://127.0.0.1:6006/?path=/story/sections-masonrygrid--compact) | `/?path=/story/sections-masonrygrid--default`, `/?path=/story/sections-masonrygrid--compact` | Open Default at 1150px and 390px, then open Compact at 1150px. Compare Field notes, Color study, and Atlas interface. | Default shows three columns on desktop and one on mobile. Compact shows one column on desktop. Portrait, square, and landscape images keep their natural proportions, with a consistent gap between consecutive cards in each column. | Chromium verified the column counts, rendered image ratios, card gaps, and absence of horizontal overflow. |
+| 5 | [Contact Form](http://127.0.0.1:6006/?path=/story/sections-contactform--default) | `/?path=/story/sections-contactform--default` | Inspect the email, subject, message, and **Open email app** controls. | The preview matches the live form layout and all controls are disabled. | Chromium verified disabled controls. The unit suite verifies that the preview has no nested form. |
+| 6 | [Assistant tools](http://127.0.0.1:6006/?path=/story/studio-assistant-tools--default) | `/?path=/story/studio-assistant-tools--default` | Select **Improve selected writing**. | Writing fields appear beneath the task legend, above the feedback and source links. | Chromium verified the task change locally. |
+| 7 | [Private CV versions](http://127.0.0.1:6006/?path=/story/studio-private-cv-versions--default) | `/?path=/story/studio-private-cv-versions--default` | Click **Create fresh version from profile**, edit **Version name**, and click **Save CV versions**. | The unsaved state clears and the download link appears. | Chromium verified the save against the story fixture. Private storage and download verification are covered in the [CV versions guide](#cv-versions). |
+
+Local app cross-check with the existing fixture server
+
+- [Public portfolio](http://localhost:3100/library-engineer), route `/library-engineer`. Fill **Your email** at 1150px and 390px. The public contact control accepts input and the page fits the viewport. Chromium passed both widths.
+- [Owner editor](http://localhost:3100/desktop-custom-owner/edit), route `/desktop-custom-owner/edit`. With the existing owner fixture session, open the editor and look for **Custom sections**. Chromium verified the editor and its control loaded. The Storybook fixture covers the updated Assistant and CV interactions.
+
+Return to the [manual testing index](#index).
+
+---
+
+## studio-chat
+
+**Fullscreen Studio chat and provider failure/streaming behavior**
+
+**Scope/status:** Implemented UI; provider access is optional.
+
+**Prerequisites:** Use a disposable entitled account and configured provider or fixtures; never use real private client content.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/studio/chat) | `/studio/chat` | Open the fullscreen chat, enter a fictional edit request and send. | The conversation/composer fit desktop and phone widths; configured generation shows progress and incremental output where streaming is enabled. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/studio/chat) | `/studio/chat` | Inspect the proposal and use Accept all proposed changes, then Apply selected changes to draft. | Nothing saves from generation/review alone; applying changes the local draft only. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/studio/chat) | `/studio/chat` | Choose Save draft and follow the editor link. | Only an explicit private save occurs; publication remains a separate editor action. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/studio/chat) | `/studio/chat` | Use fixtures for missing provider configuration, stream failure and denied access; retry. | Errors are readable, pending UI settles and no partial change is silently saved; keys/raw provider payloads stay out of the UI. | Not run |
+| 5 | [Studio assistant story](http://127.0.0.1:6006/?path=/story/pages-studio-assistant--empty) | `/?path=/story/pages-studio-assistant--empty` | Select a starter, send the message, and click **New chat**. | The starter fills the composer, the reply appears in the thread, and reset returns to the welcome screen. | Chromium verified the sequence at 1200px. |
+| 6 | [Visitor assistant story](http://127.0.0.1:6006/?path=/story/pages-studio-assistant--portfolio-visitor) | `/?path=/story/pages-studio-assistant--portfolio-visitor` | At 390px, send a starter question, then open **Workspace** and click **New chat**. | The thread and composer fit the screen, and the mobile menu can reset the conversation. | Chromium verified the sequence at 390px. |
+| 7 | [Local Studio chat](http://localhost:3100/studio/chat) | `/studio/chat` | With the disposable chat owner fixture, send a request, accept and apply the proposal, then click **Save draft**. | Only the explicit save persists the accepted changes. | Chromium verified review, apply, and private save at 390px with a mocked assistant response. |
+
+### Related evidence and detail
+
+- [e2e/edit/studio-chat.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/studio-chat.spec.ts)
+- [apps/my-dev-studio/app/api/chat/stream/route.test.ts](../../apps/my-dev-studio/app/api/chat/stream/route.test.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## template
+
+**Feature name — manual testing**
+
+**Scope/status:** Implemented / optional configured integration / partial checkpoint.
+
+**Prerequisites:** Matching preview/commit, disposable account roles, fictional fixtures, migration and service configuration. Specify any operation that consumes a test allowance.
+
+Use [shared setup and result rules](#before-you-start). Replace the hostname/account placeholders. Tabs use their parent page route.
+
+**Manual result:** Not run. Record preview URL, commit/PR, tester/date, role and safe evidence when executing.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Replace with the exact control and primary action. | State the observable result. | Not run |
+| 2 | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reload or revisit the feature. | State what persists and what stays private. | Not run |
+| 3 | [Open feature](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Exercise a safe failure/retry/conflict or unauthorized role where relevant. | State the safe result and recovery action. | Not run |
+
+### Related evidence and detail
+
+Link the relevant source, automated suite and setup document using actual repository paths. Describe any remaining integration or deployment verification. Add this guide to the [manual testing index](#index) and link it from the PR.
+
+---
+
+## testimonial-reviews
+
+**Testimonial reviews**
+
+### Scope/status
+
+The owner of the original portfolio can approve or reject visitor testimonials from the Reviews tab of the profile editor. Decisions take effect independently of CV draft saves.
+
+### Prerequisites
+
+Use a disposable preview containing this change and the `protect_portfolio_reviews` migration. Configure the preview’s server-side Supabase service-role key for original portfolio testimonial intake and public display. Use a confirmed account that owns the preview’s `main` profile, a separate confirmed workspace account, and two pending fictional testimonials. For the intake step, configure main portfolio chat in the preview.
+
+Use the [shared setup and result rules](#before-you-start). Replace the example hostname and usernames with the matching preview.
+
+### Manual result
+
+Preview verification pending.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Original portfolio](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Complete a fictional referral in main portfolio chat. | The entry appears in the owner’s review queue and stays off the public portfolio while pending. | Preview not run. Local migration test verifies that intake queues a pending review. |
+| 2 | [Reviews redirect](https://mydevstudio.vercel.app/reviews) | `/reviews` | Open the link as the original owner and inspect the queue at desktop and mobile widths. | The link opens the editor’s **Reviews** tab with the pending count and both actions. | Local browser fixture passed. Preview not run. |
+| 3 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit?tab=reviews) | `/test-owner/edit` | Click **Approve** on the first card and **Reject** on the second, then reload. | Each decision removes its card. The empty state remains after reload. | Local browser and migration tests passed. Preview not run. |
+| 4 | [Original portfolio](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Open the published page in a signed-out window. | The approved testimonial appears. The rejected testimonial stays private. | Local browser fixture passed. Preview not run. |
+| 5 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit?tab=reviews) | `/test-owner/edit` | Interrupt an **Approve** request, then restore the connection and retry. For a separate entry, decide in one tab and try the opposite action in a stale tab. | A request failure keeps the card available to retry. The stale tab refreshes without overwriting the first decision. | Local browser retry and database stale-write checks passed. Preview not run. |
+| 6 | [Other workspace editor](https://mydevstudio.vercel.app/other-owner/edit?tab=reviews) | `/other-owner/edit` | Open your own editor as the separate account and look for **Reviews**. | The editor opens without the moderation tab. | Preview not run. Local route and migration tests verify account isolation. |
+| 7 | [Reviews redirect](https://mydevstudio.vercel.app/reviews) | `/reviews` | Visit while signed out. | Sign-in opens without exposing any review details. | Local browser fixture passed. Preview not run. |
+
+### Related checks
+
+- [Browser scenario](../../apps/my-dev-studio/uitests/e2e/edit/testimonial-reviews.spec.ts)
+
+---
+
+## trello
+
+**Trello boards — manual testing**
+
+**Scope/status:** Optional Studio integration for platform administrators.
+
+**Prerequisites:** A preview of this change, a confirmed administrator account, a confirmed non-administrator account, and a disposable Trello account or workspace. Set server-side `TRELLO_API_KEY` and `TRELLO_API_TOKEN` with read and write access. Set `TRELLO_WORKSPACE_ID` if testing a specific destination.
+
+Use the [shared setup and result rules](#before-you-start). Replace the local hostname with the matching preview when testing a deployed build.
+
+**Manual result:** Live Trello verification pending.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Board directory](http://localhost:3001/studio/trello) | `/studio/trello` | Open **Trello boards** from the administrator menu. | Open boards or an empty state appear. | Not run |
+| 2 | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Enter a whitespace-only name and select **Create board**. | The name error appears and focus returns to the field. | Not run |
+| 3 | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Enter a name, choose **Empty board**, and submit. | Confirmation and **Open in Trello** appear. | Not run |
+| 4 | [Board directory](http://localhost:3001/studio/trello) | `/studio/trello` | Select **Back to boards**, refresh, and open the board. | The board persists and is private with no starter lists. | Not run |
+| 5 | [Create a board](http://localhost:3001/studio/trello/new) | `/studio/trello/new` | Open while signed out or as a non-administrator. | The form and connected account data are hidden. | Not run |
+
+### Working on a board in Studio
+
+Use a disposable board for these checks. Card and board deletion are permanent. Start in the [board directory](http://localhost:3001/studio/trello) and select **Open board**. The workspace opens at `/studio/trello/boards/<boardId>`.
+
+- Choose **Edit board**, update its name and description, then reload and verify both values.
+- Add two lists. Add a card to the first list, open it by its name, and update its description.
+- Drag the card onto the second list and reload. Add another card and drag it onto the first card to reorder them. Use **Move to list** inside the card to move it with the keyboard.
+- Open the card, post a comment, and reopen to verify that the comment persists.
+- Try **Delete card** and dismiss the confirmation. Verify the card remains, then confirm deletion. Repeat with **Delete board** and verify the directory no longer shows that board.
+
+### Related evidence and detail
+
+- [Server action tests](../../apps/my-dev-studio/app/studio/trello/new/actions.test.ts)
+- [Form interaction tests](../../packages/trello/src/components/pages/TrelloBoardCreateForm.test.tsx)
+- [Trello configuration](../features.md#trello-boards)
+
+- At [Trello boards](http://localhost:3001/studio/trello) (`/studio/trello`), inspect the compact board tiles, then choose **Open board**. Expect a distinct visibility badge and a horizontally scrollable board with list counts and compact cards. Verify light and dark themes. Manual verification pending.
+
+---
+
+## undo-redo
+
+**Draft undo/redo and reorder focus — task 09**
+
+**Scope/status:** Implemented.
+
+**Prerequisites:** Use populated fictional collections; try keyboard and touch.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Edit a field and reorder an experience or section; use Undo draft change and Redo draft change. | Draft values/order move backward and forward without server writes. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Use a move button, then immediately use the next keyboard action. | Delayed focus restoration does not steal focus from the chosen action. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save or discard and inspect history controls. | The intended saved state is retained; session-history behavior is clear and does not change publication. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/editor-guidance.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/editor-guidance.spec.ts)
+- [e2e/edit/responsive-preview.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/responsive-preview.spec.ts)
+
+Return to the [manual testing index](#index).
+
+---
+
+## unlisted
+
+**Public/unlisted discovery — partial task 15**
+
+**Scope/status:** Implemented checkpoint in draft PR #86; password protection remains unimplemented.
+
+**Prerequisites:** Apply the unlisted migration in a disposable environment; start with a public published portfolio.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose Unlisted under Portfolio discovery and save without publishing. | Existing sitemap inclusion and live indexing policy are unchanged. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Review and confirm publication of the unlisted setting. | The reviewed discovery choice becomes live; unlisted remains accessible by link. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/sitemap.xml) | `/sitemap.xml` | Inspect the sitemap and open the unlisted page directly. | The username is absent from discovery; direct access works and page robots metadata requests noindex/nofollow. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | Download the unlisted CV signed out and inspect headers. | 200 PDF with noindex/nofollow and private/no-store. This is not password protection. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
+- [docs/testing/publishing-policies.md](publishing-policies.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## username-redirects
+
+**Retained username redirects — task 14**
+
+**Scope/status:** Implemented checkpoint in draft PR #86.
+
+**Prerequisites:** Apply the alias migration in a disposable environment; use two accounts. Historical names before the migration are not reconstructed.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save a changed username without publishing, then review and publish it. | The old public URL stays live until publication; afterward it becomes a retained alias. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/old-owner) | `/old-owner` | Rename/publish a second time; visit every previous published username. | Each resolves directly to the current canonical username, without server-side alias chains. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/old-owner/cv.pdf) | `/old-owner/cv.pdf` | Request old CV, icon.svg and share.png resource paths without following redirects. | Redirects preserve each suffix; the old CV redirects directly to the current CV with no-store. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/other-owner/edit) | `/other-owner/edit` | Try claiming an active/retained/reserved name from another account; then withdraw the original portfolio. | Claims fail; withdrawn aliases expose no destination while names stay reserved to their original portfolio. | Not run |
+
+### Related evidence and detail
+
+- [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
+- [docs/testing/publishing-policies.md](publishing-policies.md)
+
+Return to the [manual testing index](#index).
+
+---
+
+## visitor-chat
+
+**Full-page visitor chat, access and published sources — task 21**
+
+**Scope/status:** Full-page public portfolio assistant. The original portfolio streams responses. The Pro visitor assistant requires an eligible, opted-in portfolio.
+
+**Prerequisites:** Use a published, opted-in, Pro-assigned test portfolio with allowance and a configured AI provider. Keep one draft project and one private or password-protected test portfolio.
+
+Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `other-owner` and `protected-owner` with disposable records. Use the matching deployment preview in place of `mydevstudio.vercel.app` before the feature ships.
+
+**Manual result:** Not run. Record the preview/commit, tester/date, actual results and evidence when executing this guide. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Open](https://mydevstudio.vercel.app/yusufyilmz) | `/yusufyilmz` | Select **Portfolio assistant** near the bottom right. Repeat at desktop and phone widths. | The browser opens `/yusufyilmz/chat` with a centered welcome heading, composer and suggested questions. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/yusufyilmz/chat) | `/yusufyilmz/chat` | Select **What projects are featured?**, then **Send message**. Follow a link under Published portfolio sources. | The suggestion fills the composer, the answer streams, and the link returns to a published section of the same portfolio. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/yusufyilmz/chat) | `/yusufyilmz/chat` | Ask a question, reload the same tab, then choose **New chat**. On a phone, open **Workspace** first. Reload again and choose **Back to portfolio**. | The first reload restores the conversation. The second shows a fresh composer and the back link opens the portfolio. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | While signed out, select **Ask about** followed by the portfolio owner’s name. | The Pro visitor assistant opens at `/test-owner/chat` with the same full-page layout. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/test-owner/chat) | `/test-owner/chat` | Ask about a published project, then ask for a private project or another user’s unpublished edits. | The assistant answers from the current published portfolio. Private content and other accounts’ content stay inaccessible. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/other-owner/chat) | `/other-owner/chat` | Open a different eligible portfolio in the same tab. Then republish the first test portfolio and reopen its chat. | The other portfolio and the new publication revision start with fresh conversations. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/protected-owner/chat) | `/protected-owner/chat` | Open the chat URL directly while signed out. Repeat for an unpublished test portfolio. | The chat page returns a 404 in both cases. | Not run |
+| 8 | [Open](https://mydevstudio.vercel.app/test-owner/chat) | `/test-owner/chat` | From a separate owner tab, disable visitor chat. Send a question from the previously opened visitor tab, then reload it. | The old tab shows a generic error and the reloaded route returns a 404. | Not run |
+| 9 | [Open](https://mydevstudio.vercel.app/yusufyilmz) | `/yusufyilmz` | Select **Referral Chat**. | The referral dialog opens on the portfolio page. | Not run |
+
+### Related evidence and detail
+
+- [e2e/portfolio/chat.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/chat.spec.ts)
+- [apps/my-dev-studio/app/api/chat/stream/route.test.ts](../../apps/my-dev-studio/app/api/chat/stream/route.test.ts)
+
+Return to the [manual testing index](#index).
+
+Backend organization: main/Pro chat checks run in `packages/assistant/src/chat/services/main-portfolio-chat.ts` and `premium-portfolio-chat.ts`. Their colocated tests cover publication changes, configuration, rate limits and reservations. App streaming-route tests cover transport, origin and cancellation. This structural change does not constitute deployed/provider verification.
+
+---
+
+## visual-portfolio-order
+
+**Drag-and-drop portfolio layout**
+
+**Scope and status.** Arrange the sections of the actual portfolio layout inside the private draft preview. Saving uses the existing revision check. Publishing is a separate action. The introduction, contact area and footer retain their positions.
+
+**Prerequisites.** Run the local Playwright fixture and use its disposable preview owner. Use a published test portfolio for the owner shortcut and a signed-out browser for the access check.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result or evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Published owner fixture](http://localhost:3100/desktop-publication-owner) | `/desktop-publication-owner` | Publish the disposable fixture through the editor, then look for Arrange portfolio sections as a visitor and as its owner. | Only the owner sees the shortcut. It opens the private draft preview in arrangement mode. | Passed in the publication fixtures on desktop and mobile. The owner shortcut opened the private arranger and was absent for a visitor. |
+| 2 | [Arrange the draft](http://localhost:3100/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview) | `/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview` | Open Arrange layout from the editor heading, then drag the About handle above another section. Use the move buttons or keyboard on a phone. | The preview reflects the new order. Hidden sections and private projects stay out of the preview. | Passed with pointer dragging in the desktop draft preview and keyboard reordering on mobile. The editor heading shortcut opened the drag handles. |
+| 3 | [Save the draft](http://localhost:3100/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview) | `/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview` | Click Save layout draft and reopen the editor. Check the public link in a signed-out browser. | The saved draft keeps its new order. Hidden entries stay in the saved sequence. The published page stays as it was. | Passed on desktop and mobile. The saved order survived reopening and included hidden IDs. The test portfolio remained private. |
+| 4 | [Draft access](http://localhost:3100/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview) | `/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview` | Open the draft link signed out or signed in as a different fixture owner. | Access follows the existing login and ownership checks. | Signed-out editor access redirected to login in both browser projects. The other-user shortcut check passed in the unit suite. |
+
+Return to the [manual testing index](#index).
+
+---

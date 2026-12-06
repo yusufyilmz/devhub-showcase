@@ -4,8 +4,8 @@ import { cn } from "cn";
 
 import { Button } from "../../buttons/button/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
-import { Input } from "../../components/input";
-import { Label } from "../../components/label";
+import { Input } from "../../core/input";
+import { Label } from "../../core/label";
 
 const textLink =
   "rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";

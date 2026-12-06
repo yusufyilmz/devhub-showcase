@@ -75,7 +75,7 @@ import { Flex } from '@shared/ui/flex'
 Pre-configured horizontal flex container.
 
 ```tsx
-import { FlexRow } from "@shared/ui/components/v2";
+import { FlexRow } from "@shared/ui/core/v2";
 
 <FlexRow align="center" gap="md">
   <div>Left</div>
@@ -88,7 +88,7 @@ import { FlexRow } from "@shared/ui/components/v2";
 Pre-configured vertical flex container.
 
 ```tsx
-import { FlexCol } from "@shared/ui/components/v2";
+import { FlexCol } from "@shared/ui/core/v2";
 
 <FlexCol align="stretch" gap="lg">
   <div>Top</div>
@@ -101,7 +101,7 @@ import { FlexCol } from "@shared/ui/components/v2";
 Pre-configured centered flex container.
 
 ```tsx
-import { FlexCenter } from "@shared/ui/components/v2";
+import { FlexCenter } from "@shared/ui/core/v2";
 
 <FlexCenter gap="md">
   <div>Centered content</div>
@@ -113,7 +113,7 @@ import { FlexCenter } from "@shared/ui/components/v2";
 Pre-configured space-between flex container.
 
 ```tsx
-import { FlexBetween } from "@shared/ui/components/v2";
+import { FlexBetween } from "@shared/ui/core/v2";
 
 <FlexBetween>
   <div>Left</div>
@@ -126,7 +126,7 @@ import { FlexBetween } from "@shared/ui/components/v2";
 Pre-configured wrapping flex container.
 
 ```tsx
-import { FlexWrap } from "@shared/ui/components/v2";
+import { FlexWrap } from "@shared/ui/core/v2";
 
 <FlexWrap gap="sm">
   <div>Item 1</div>

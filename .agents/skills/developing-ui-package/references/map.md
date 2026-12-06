@@ -8,7 +8,7 @@ Package `@shared/ui` in `packages/ui`. Controls, sections, studio and portfolio 
 
 | Export | Source |
 | --- | --- |
-| `@shared/ui/components` | `src/components/index.ts` |
+| `@shared/ui/core` | `src/core/index.ts` |
 | `@shared/ui/<control>` | Matching folder, for example `src/buttons/button` |
 | `@shared/ui/buttons`, `./forms`, `./feedback`, `./overlays`, `./layout`, `./navigation`, `./display`, `./cards`, `./customizers` | That group's `index.ts` |
 | `@shared/ui/theme` | `src/theme/index.ts` |
@@ -29,7 +29,7 @@ The root `tsconfig.json` also aliases `@shared/ui/editor` to `src/editors/index.
 | Path | Owns |
 | --- | --- |
 | `src/buttons`, `src/forms`, `src/feedback`, `src/overlays`, `src/layout`, `src/navigation`, `src/display`, `src/cards`, `src/customizers` | One control family per kebab-case folder |
-| `src/components/index.ts` | Public barrel of those groups, plus sections and theme |
+| `src/core/index.ts` | Public barrel of those groups, plus sections and theme |
 | `src/theme` | `ThemeProvider`, `ThemeToggle`, studio appearance editor |
 | `src/providers` | Notification, page, studio request, and portfolio chat providers |
 | `src/sections/<name>` | Section view, local parts, and usually the editor |

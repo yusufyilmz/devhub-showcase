@@ -1,6 +1,7 @@
 import "../section/sections.css";
 
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { PlanCards } from "../plans-section/PlanCards";
 import { PlanComparison } from "../plans-section/PlanComparison";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
@@ -27,7 +28,11 @@ export function PricingSection(props: SectionProps) {
       {section.options?.description && (
         <p className={presenterStyles.element8}>{section.options.description}</p>
       )}
-      <SectionCollectionView {...props} type="pricing" />
+      {section.renderer === "cards" ? (
+        <PlanCards language={props.language} section={section} />
+      ) : (
+        <ItemCollections {...props} />
+      )}
     </section>
   );
 }

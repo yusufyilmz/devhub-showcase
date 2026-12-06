@@ -2,7 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../components/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../core/collapsible";
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -12,7 +12,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "../../components/sidebar";
+} from "../../core/sidebar";
 import { navMainStyles } from "./styles";
 import type { NavMainOptions } from "./types";
 

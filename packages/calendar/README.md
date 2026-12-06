@@ -8,4 +8,4 @@ MyDevStudio and Fitness share the month and week calendar, daily agenda, and sch
 - Import `CalendarItem`, `calendarRange`, and task validation from `@shared/calendar`. Dates use `YYYY-MM-DD`, and times use local `HH:mm`. An omitted time represents an all-day or untimed item.
 - Import the OAuth and provider functions from `@shared/calendar/google` in server code. The host app supplies its Google configuration and stores refresh credentials privately. The provider returns normalized events, dated tasks, and any partial-load warnings.
 
-See [My Calendar setup and verification](../../docs/testing/manual/my-calendar.md).
+See [My Calendar setup and verification](../../docs/testing/manual-testing.md#my-calendar).

@@ -98,10 +98,6 @@ export function Caption({ className, ...props }: Omit<TypographyProps, "variant"
   return <Typography className={className} variant="caption" {...props} />;
 }
 
-export function Code({ className, ...props }: Omit<TypographyProps, "variant">) {
-  return <Typography className={className} variant="code" {...props} />;
-}
-
 export function Lead({ className, ...props }: Omit<TypographyProps, "variant">) {
   return <Typography className={className} variant="lead" {...props} />;
 }

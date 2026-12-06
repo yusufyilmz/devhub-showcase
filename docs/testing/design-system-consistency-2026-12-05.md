@@ -14,7 +14,7 @@ This review record supplements those checklists. Direct writes beneath `.agents`
 - [x] Full radius mapped to the existing code value 9999px in every Radius mode. 474 eligible section pill nodes bound; 999→9999 has the same rendered capsule geometry for these bounded shapes. Asymmetric artwork and non-pill radii were preserved.
 - [x] Fixed 40px spacing mapped to the existing Tailwind ten-unit step. 152 containers bound across Sections (147) and shared UI (5). `spacing/xl` remains density-aware 24/32/40px. No density mode was changed to force a numeric match.
 - [x] Projects `344:15670` and set `344:16607` audited across all 11 file pages. The set still has 15 live instances in the old review's 1440/768/375 boards. Its 20 variants also contain 20 nested instances referencing existing icon master `4:4871`; those outgoing dependencies are retained. Both retained in their original family; no archive/delete/swap. Canonical card `318:8692` retained. External-file dependencies are not verified; local references already prevent confirming unused status.
-- [x] Dedicated [manual guide](manual/design-system-consistency.md) and [manual testing index](manual/index.md) updated.
+- [x] Dedicated [manual guide](manual-testing.md#design-system-consistency) and [manual testing index](manual-testing.md#index) updated.
 - [ ] Runtime Storybook screenshots and real browser interactions: blocked by local port restrictions; localhost:3001 also returned connection refused. Not a visual parity sign-off for every consuming screen.
 - [ ] Existing `.agents` checklist writeback: blocked by filesystem permissions; use this evidence record to update the historical findings.
 

@@ -17,9 +17,9 @@ import { useSectionLibrary } from "@shared/runtime/studio";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
-import { Checkbox } from "../../components/checkbox";
-import { Input as LibraryInput } from "../../components/input";
-import { Label as LibraryLabel } from "../../components/label";
+import { Checkbox } from "../../core/checkbox";
+import { Input as LibraryInput } from "../../core/input";
+import { Label as LibraryLabel } from "../../core/label";
 import { EditorField, SelectField } from "../../forms";
 import { CustomPortfolioSection } from "./custom-portfolio-section";
 import { sectionTemplatesEditorStyles } from "./styles";

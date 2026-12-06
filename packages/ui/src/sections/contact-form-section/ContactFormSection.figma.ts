@@ -1,0 +1,36 @@
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=435-7470
+// source=packages/ui/src/sections/contact-form-section/ContactFormSection.tsx
+// component=ContactFormSection
+
+import figma from "figma";
+
+const instance = figma.selectedInstance;
+
+// Example data comes from the matching repository section fixture.
+const fixture = {
+  items: [],
+  options: {
+    columns: 3,
+    description: "Share a brief outline of what you’re working on.",
+    email: "hello@example.com",
+    layout: "contact-split",
+  },
+  renderer: "list",
+  sectionType: "contact-form",
+  title: "Tell me about your project",
+  visible: true,
+};
+
+const section = {
+  ...fixture,
+  id: `custom-contact-form-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+  options: { ...fixture.options, description: instance.getString("Section description") },
+  title: instance.getString("Section title"),
+};
+
+export default {
+  example: figma.code`<ContactFormSection section={${JSON.stringify(section, null, 2)}} />`,
+  id: "mydevstudio-contact-form-section",
+  imports: ['import { ContactFormSection } from "@shared/ui/sections";'],
+  metadata: { nestable: true },
+};

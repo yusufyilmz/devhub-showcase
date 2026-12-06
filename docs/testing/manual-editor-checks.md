@@ -2,7 +2,7 @@
 
 Use this guide to review the changes in roadmap tasks 05, 08 and 17 and to test portfolio sections. Each step includes its expected result. Record what actually happened in the PR; these instructions alone are not evidence of a completed manual run.
 
-Current per-feature guides and result recording are in the [manual testing index](manual/index.md). Private saving and publication are separate actions in the current editor.
+Current per-feature guides and result recording are in the [manual testing index](manual-testing.md#index). Private saving and publication are separate actions in the current editor.
 
 ## Links and route paths
 

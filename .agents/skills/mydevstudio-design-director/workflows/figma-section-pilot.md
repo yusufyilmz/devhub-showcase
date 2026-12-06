@@ -1,30 +1,11 @@
 # Native Figma section pilot
 
-Use [the quality loop](design-quality-loop.md), [the mandatory ten-step workflow](ten-step-figma-workflow.md), and (for previously started work) [section reconciliation](section-reconciliation.md), plus this source-driven coverage matrix. Work on one section family at a time; **Timeline** is the intended next pilot when requested. Preserve the completed **Services** reference unchanged.
+Use this source-driven coverage matrix for a new section or substantial section redesign in `design` mode. Existing small improvements use [polish mode](execution-modes.md#polish-bounded-improvement). Reconcile previously started work using [section reconciliation](section-reconciliation.md). Preserve the completed Services reference.
 
-## Phase 0 — Establish the source and safeguards
-
-1. Verify native Figma MCP connectivity, edit authorization and tool/credit implications. Load official skills before mutations; do not trigger Figma AI/Make or image generation without authorization.
-2. Inspect the target section's current renderer, layout/mode list, props/schema, supported content and actual Storybook fixtures. Do not guess its layouts from the Services family.
-3. Inspect the finished [Services review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=263-6086) and [Services master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=262-6256): note hierarchy, native properties, true Card/Button instances, variables and specimen organization. Preserve nodes in place.
-4. Record source changes since historical checkout `d145d187`; the original Services pilot's historical source is _context_, not proof of the current code.
-
-## Phase 1 — Concept
-
-1. Name the content task and key scanning/interaction requirement.
-2. Explore **two different composition ideas in text**, then select one consistent with the site's design identity.
-3. Define the exact requested layout/mode inventory; the number need not equal Services' six.
-
-## Phase 2 — Build one representative native specimen
-
-1. Audit existing Figma variables, text styles and components. Reuse shared instances, fonts, colors and motion semantics.
-2. Create the first composition at **1440 px** if appropriate, with real Storybook fixture content and useful metadata; capture visual evidence before multiplying variants.
-3. Verify that every important text override and optional link is real and that nested Card/Button instances remain bound to masters.
-4. Keep library construction separate from the review specimens, in the file's existing organization. No flattened compositions.
-
-## Phase 3 — Expand and stress-test
-
-Use Services' historical matrix as a **default**, adapting it to the new section's actual needs:
+1. Verify native tools, permissions and credit implications. Follow the [baseline and dependency gate](execution-modes.md#baseline-and-dependency-gate). Inspect the current renderer, layout/mode list, props/schema, supported content and actual Storybook fixtures. Historical commit `d145d187` is context, not proof.
+2. Inspect applicable art-direction and craft examples from the [library map](../references/figma-library-map.md), particularly [Services review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=263-6086) and [Services master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=262-6256); preserve them. Do not assume their six layouts or historical 700px collapse apply elsewhere.
+3. Use [the ten-step workflow](ten-step-figma-workflow.md) to choose a concept for new work or lock an approved composition, reuse native styles/variables/components, and build one representative specimen. Verify actual overrides and nested master links. Apply [premium finishing](premium-finishing-pass.md) before scaling.
+4. Extend only the requested layouts and relevant states. Use this default section matrix when applicable, adapting to real renderer/container widths:
 
 | Viewport | Mode / content | Primary concern |
 | --- | --- | --- |
@@ -33,22 +14,6 @@ Use Services' historical matrix as a **default**, adapting it to the new section
 | 375 px | Page Default Light | Stacking, focus/touch target and clipping |
 | 375 px | Copper Light, long Turkish copy, authored link | Localization, alternate palette, variable and property bindings |
 
-Include empty/description-only/error/interaction specimens only when meaningful to the source component and scope. Check current renderer breakpoint semantics instead of claiming the Services historical **700 px** collapse applies to Timeline. Where browser verification is available, test keyboard, tab selection, disclosure, carousel scrolling and reduced motion in the React renderer; Figma alone doesn't prove those behaviors.
+Include missing media, optional links, empty/partial/error or interactive states only when source-supported or explicitly proposed. Test runtime keyboard, disclosure, carousel, scrolling and reduced-motion behavior in React/Storybook only when accessible; Figma does not prove behavior.
 
-## Phase 4 — Critique, repair, handoff
-
-Apply [the creative and structural review tracks](../references/design-review-rubric.md), inspect each final variant at actual scale, fix red blockers, and run a post-fix check. Report:
-
-- Native review frame and master links with real node IDs
-- Current source path, exported renderer, fixtures/stories and supported layouts
-- What was created versus reused, properties, variables, component identities
-- Actual widths, themes, locales, content/states and behavior checks
-- Figma versus React discrepancies, and what was not verified
-- Code Connect status: verified, pending or out of scope
-- Confirmation Services was left intact
-
-Stop when this single family's accepted scope passes. Don't use remaining credits on expanding the rest of the library automatically.
-
-## Required visual completion gate
-
-Before certifying a native section pilot, run [the premium finishing pass](premium-finishing-pass.md). If an earlier design has been favorably reviewed, preserve its composition and compare matched before/after screenshots. Check backgrounds, shadows/elevation, typography, state treatments and meaningful motion even when the implementation uses already-linked primitives. **Do not declare completion based on variant count or parity alone**; a visually weaker new version remains `FIX`.
+1. Use [the rubric](../references/design-review-rubric.md) to inspect visual non-regression and native construction separately. Report real node URLs, current source symbol/story, states and actual dimensions/themes, created/reused assets and dependencies, verified overrides/bindings, source drift, Code Connect status and remaining gaps. No automatic expansion to another family.

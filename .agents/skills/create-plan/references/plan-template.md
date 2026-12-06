@@ -50,7 +50,7 @@ Identify existing tests, APIs, tables, configuration and permissions that were r
 | Repository checks | `pnpm check` | Pass | Not run |
 | Unit suite | `pnpm test` | Pass | Not run |
 | Browser (when applicable) | `pnpm test:e2e:studio` | Pass | Not run |
-| Manual guide (when applicable) | `docs/testing/manual/<feature>.md` | Reviewed | Not run |
+| Manual guide (when applicable) | `docs/testing/manual-testing.md#<feature-section>` | Reviewed | Not run |
 
 Do not mark verification as passed from source inspection. Distinguish CI, local, fixture, staging and production evidence.
 

@@ -1,8 +1,9 @@
 import "../section/sections.css";
 
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
+import { TestimonialCards } from "./TestimonialCards";
 
 export function TestimonialsSection(props: SectionProps) {
   const { section } = props;
@@ -24,7 +25,11 @@ export function TestimonialsSection(props: SectionProps) {
       {section.options?.description && (
         <p className={presenterStyles.element8}>{section.options.description}</p>
       )}
-      <SectionCollectionView {...props} type="testimonials" />
+      {section.renderer === "cards" ? (
+        <TestimonialCards section={section} />
+      ) : (
+        <ItemCollections {...props} quote />
+      )}
     </section>
   );
 }

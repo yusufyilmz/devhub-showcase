@@ -20,7 +20,7 @@
       "@shared/notifications": ["./packages/notifications/src/index.ts"],
       "@shared/notifications/*": ["./packages/notifications/src/*"],
       "@shared/test/*": ["./tools/test/*.ts"],
-      "@shared/ui": ["./packages/ui/src/components/index.ts"]
+      "@shared/ui": ["./packages/ui/src/core/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },

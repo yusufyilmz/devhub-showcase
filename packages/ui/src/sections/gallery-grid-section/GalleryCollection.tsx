@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 import { Button } from "../../buttons";
+import { isSectionImage } from "../../display/media/iis-section-image";
 import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
-import { isSectionImage } from "../item-media/section-image";
 import { galleryCollectionStyles } from "./styles";
 import type { GalleryCollectionOptions } from "./types";
 

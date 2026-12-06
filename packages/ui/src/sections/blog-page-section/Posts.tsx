@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { CollectionView } from "../collection-view/CollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import type { SectionProps } from "../types";
 import { PostPreview } from "./PostPreview";
 
@@ -8,7 +8,7 @@ export function Posts(props: SectionProps) {
   const { section, language } = props;
   if (!section.visible || !section.items.length) return null;
   if (section.renderer !== "cards" && section.renderer !== "gallery") {
-    return <CollectionView {...props} type="posts-grid" />;
+    return <ItemCollections {...props} />;
   }
 
   const columns = Math.min(section.options?.columns ?? 2, section.items.length);

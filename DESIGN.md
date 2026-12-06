@@ -285,6 +285,8 @@ Users repaint the product through the Appearance dialog (`AppearanceOptions`). T
 | `data-portfolio-theme` + `--portfolio-*` vars | 8 themes: studio, paper, graphite, bloom, gloom, ink, dune, harbor | `packages/config/src/portfolio/themes.ts`, `platform-rgb.css`, `portfolio/presets.css` |
 | `data-spacing`, `data-radius`, `data-border`, `data-shadow`, `data-font`, `data-weight`, `data-tracking`, `data-scale`, motion | presets in `themeOptions` | `tokens/appearance.css` |
 
+The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/primitives.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
+
 On platform pages (`data-platform="mydevstudio"`), `portfolio/semantic-bridge.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
 
 Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/views`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
@@ -379,12 +381,16 @@ Published section cards use 14px. Studio buttons use 9px. Those are fixed radii,
 
 Controls sit on the page as flat surfaces. A card or dialog is separated by its border, not by a drop shadow. Solid buttons and the selected segmented option use a 1px top inset highlight.
 
-| Token | Value                                                                |
-| ----- | -------------------------------------------------------------------- |
-| `xs`  | `0 1px 2px rgb(0 0 0 / 0.05)`                                        |
-| `sm`  | `0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)`        |
-| `md`  | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`   |
-| `lg`  | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` |
+One recipe serves both `shadow-*` utilities (`tokens/tailwind.css`) and direct `var(--shadow-*)` users (`tokens/primitives.css`). Opacity scales with `--shadow-level`, set by `data-shadow`: `none` 0, `soft` 1 (default), `medium` 2, `strong` 3. Figma effect styles `shadow/xs…2xl` show level 1. Choose by role: cards `sm` or none, hover and popovers `md`, lead panels `lg` at most, `xl`/`2xl` only for dialogs, the floating chat and tooltips.
+
+| Token | Value at level 1                |
+| ----- | ------------------------------- |
+| `xs`  | `0 0.5px 1px rgb(0 0 0 / 0.05)` |
+| `sm`  | `0 1px 2px rgb(0 0 0 / 0.05)`   |
+| `md`  | `0 2px 4px rgb(0 0 0 / 0.08)`   |
+| `lg`  | `0 5px 10px rgb(0 0 0 / 0.12)`  |
+| `xl`  | `0 8px 16px rgb(0 0 0 / 0.16)`  |
+| `2xl` | `0 16px 32px rgb(0 0 0 / 0.2)`  |
 
 Fields have no inner shadow. In light mode they are `{colors.canvas}` with a border mixed toward `{colors.ink}`. In dark mode the fill is a 6% foreground wash. Dialogs and menus are flat panels with `{rounded.xl}` and a hairline. Published cards keep `0 6px 26px rgb(0 0 0 / 0.05)`. The sticky header is not elevated with a shadow. It uses an 88% background and an 18px backdrop blur.
 
@@ -398,7 +404,7 @@ The recipes below are the pieces that define the look, in the same sense as Airb
 
 ### Button
 
-`packages/ui/src/components/button`
+`packages/ui/src/core/button`
 
 **`button-primary`** — Background `{colors.primary}`, text `{colors.on-primary}`, a 1px top inset highlight, `{typography.button}`, radius `{rounded.lg}`, height 32px, horizontal padding 10px. Hover mixes the background to 90% opacity. This is the default action.
 
@@ -418,13 +424,13 @@ Sizes: `xs` 24px, `sm` 28px, default 32px, `lg` 36px. Icon-only sizes match thos
 
 ### Icon button
 
-`packages/ui/src/components/icon-button`
+`packages/ui/src/core/icon-button`
 
 40px square at the default size, 36px small, 44px large. Radius `{rounded.lg}`. Variants match the button set: solid default, transparent secondary, border-on-hover outline, text-only ghost, and a solid destructive fill. The published theme toggle is the circular exception: 40px, full pill, surface fill, hairline border, accent border on hover.
 
 ### Badge
 
-`packages/ui/src/components/badge`
+`packages/ui/src/core/badge`
 
 `{typography.caption}`, medium weight, full pill, padding 2px 8px. Default is a quiet foreground wash with a hairline. Secondary is a 12% primary wash. Outline is transparent with a hairline. Destructive is a 12% destructive wash with destructive text. The published status dot is separate: 6px, accent fill, and a 4px accent ring at 9% opacity.
 
@@ -439,7 +445,7 @@ Background `{colors.card}`, text `{colors.ink}`, 1px border, radius `{rounded.xl
 | `variant` | Surface | Use |
 | --- | --- | --- |
 | `default` | Solid card fill without a shadow | Ordinary content and repeated panels |
-| `elevated` | Solid fill with a large shadow | A lead panel that needs more depth |
+| `elevated` | Solid fill with a small shadow (`shadow-sm`) | A lead panel that needs more depth |
 | `glass` | Translucent fill with backdrop blur | Cards over visible media or decorative backgrounds |
 | `gradient` | Theme primary and accent tones over the card fill | A highlighted group, such as portfolio skills |
 | `subtle` | Muted fill with a softer border | Secondary or nested content |
@@ -450,25 +456,25 @@ Compare the [Card Variants story](http://127.0.0.1:6006/?path=/story/ui-cards-v2
 
 ### Input and textarea
 
-`packages/ui/src/components/input` and `packages/ui/src/components/textarea`
+`packages/ui/src/core/input` and `packages/ui/src/core/textarea`
 
 Height 40px for a single-line field. Full width, radius `{rounded.lg}`, 1px soft hairline, `{colors.canvas}` fill, 12px horizontal padding. Type is 14px. Placeholder is muted. Focus raises the hairline to 32% ink and draws a 2px ring at 45% `{colors.ring}`. An invalid field uses `{colors.destructive}` for the border and ring. Disabled fields use the muted fill. Dark mode fills the field with 6% foreground. The textarea keeps the same chrome with a 96px minimum height.
 
 ### Dialog
 
-`packages/ui/src/components/dialog`
+`packages/ui/src/core/dialog`
 
 Centered overlay at 40% black. The panel is `{colors.canvas}`, radius `{rounded.xl}`, a hairline, padding `{spacing.md}`, no drop shadow, max width 32rem. It fades and scales in over 200ms. The title is 18px semibold. The close control sits 16px from the top and right. Description text is 14px muted. Menus and popovers use the same flat panel.
 
 ### Typography component
 
-`packages/ui/src/components/typography`
+`packages/ui/src/core/typography`
 
 Use the named variants instead of setting size by hand. `h1`–`h6` map to the table above. `body1` is `{typography.body}`. `body2` and `small` are 14px. `caption` and `overline` are 12px. Overline is uppercase with wide tracking. `code` sits on `{colors.muted}` with `{rounded.sm}` and 6px horizontal padding. Color options are `default`, `muted`, `primary`, `destructive`, `success`, `warning`, and `info`.
 
 ### Layout
 
-`packages/ui/src/components/flex`
+`packages/ui/src/core/flex`
 
 `Flex` is the layout primitive. Direction, gap, and alignment use the spacing scale (`xs` through `3xl`). `FlexRow`, `FlexCol`, and `FlexStack` are the row, column, and stacked column. Gap defaults to `{spacing.md}` when a stack does not set one. Published pages still use the two-column section grid: 250px sticky heading and a fluid content column.
 

@@ -398,6 +398,7 @@ Not runtime verified; the live Studio pages need sign-in. Pre-change copies are 
 
 ### shadows (decision D2), page `Sections` `287:7464`
 
+- ⚠️ Superseded: this mapping chose styles by blur size. Follow the elevation rule in `2026-12-05-figma-opus-review-plan.md` (cards `shadow/sm`, at most `shadow/lg`; `xl`/`2xl` only for overlays). All `shadow/xl` uses were replaced with `shadow/lg` on 2026-12-05.
 - 739 drop shadows linked: 14/32 and 16/36 and 12/28 → `shadow/xl`; 20/44, 24/56, 28/48, 32/80, 24/48 → `shadow/2xl`; 4/12 → `shadow/lg`.
 - Checked: Testimonials before/after; Pricing and CTA after only.
 - Left unlinked: shadows combined with inner shadows or focus halos (about 40 layers), 0/8/2, and the Figma-only style `shadow` (not removed). `MyDevStudio UI` page not swept. No version checkpoint (API unsupported).

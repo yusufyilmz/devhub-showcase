@@ -1,6 +1,6 @@
 # MyDevStudio Figma Library — Reconciliation & Completion Plan
 
-**Status:** Ready for agent execution\
+**Status:** Shared UI integration audit in progress. Native design and Code Connect changes are gated by Section 18.\
 **Strategy:** Audit → Reuse → Improve → Complete → Verify\
 **Execution skill:** `mydevstudio-design-director`\
 **Figma file:** [https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio)\
@@ -538,6 +538,51 @@ The [comparative review and finishing gate](../skills/mydevstudio-design-directo
 | 6 | Summary | [331:13359](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=331-13359) | [331:13295](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=331-13295) |
 | 6 | Languages preview | [331:13565](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=331-13565) | [331:13543](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=331-13543) |
 
+## 18. Shared UI integration and coverage gate (2026-12-06)
+
+**Goal:** Give every eligible visual export in `packages/ui/src` a traceable design disposition and connect verified reusable Figma designs to their current public imports.
+
+**Status:** Phase 1 structural inventory started. Phase 2 is gated on completion and review of the audit. Phase 3 is gated per design family.
+
+**Evidence:** [Shared UI coverage audit](2026-12-06-figma-ui-coverage-audit.md) and [source-to-design evidence ledger](2026-12-06-figma-ui-coverage-audit.json).
+
+### Phase 1 — Inventory, compare and review
+
+1. Freeze the reviewed working-tree snapshot, including existing staged, unstaged and untracked mappings. Enumerate source-owned visual declarations from the current source, resolve public barrels and wildcard entry points from `packages/ui/package.json`, and list internal visual exports, technical exclusions and vendor re-exports separately.
+2. Read the live Figma UI, Sections, Pages, Templates, Components, Primitives and Icons pages. Record the page, actual node type, exact ID, variant/property definitions and linked master IDs where available. Treat archived content as historical evidence. Retain the original footer references. Only count source ownership corroborated by the source and Figma evidence.
+3. For each family, compare the effective variant and size options, state behavior, slots, breakpoint/layout behavior and defaults. Capture the precise source ranges and Figma IDs used for the check. Open a focused finding for each material gap, duplicate or unproven match. Track renderer behavior, visual review and Code Connect publication independently.
+4. Review the documented inventory and triage with the user. Resolve product decisions and approve the order of native work before starting Phase 2. Continue independent evidence gathering while waiting for an unrelated decision.
+
+### Phase 2 — Native design completion
+
+- **P2.1: Core shared UI.** Start with verified gaps in buttons, inputs, radio/select controls, overlays, navigation and feedback. Inspect the current master and its consuming instances before choosing a change. Reuse the existing semantic variable collections, named typography and nested masters. Verify variants, default and optional property behavior, focus, disabled/validation states and keyboard or reduced-motion implications where the source exposes them.
+- **P2.2: Sections.** Use current renderer branches, registry options and Storybook fixtures. Preserve the active Services pilot and existing approved IDs. Compare relevant 1440, 768 and 375 px layouts, Light/Dark, an alternate palette, and long Turkish copy where applicable. Log exact master, variant, instance and specimen IDs together with screenshot links and any runtime checks.
+- **P2.3: Layout and feature components.** Reconcile remaining source layouts plus the footer, including its breakpoints and platform/profile variations. Keep the existing footer and code-backed references until the native replacement compares correctly at relevant desktop and mobile widths and existing consumers are verified. Preserve approved page and template compositions and their IDs.
+- **P2.4: Review.** Read back every edited master and its dependents. Record the applicable property/variant combinations, instance links, variable/style bindings, responsive evidence and independent review. Escalate only material product decisions or permissions. Preserve a blocked family while independent work proceeds.
+
+### Phase 3 — Code Connect and verification
+
+- For each verified design family use the current manifest and source to confirm imports. Follow [Button.figma.ts](../../packages/ui/src/buttons/button/Button.figma.ts) and [figma.config.json](../../figma.config.json). Create or update colocated parserless `.figma.ts` templates with exact Figma targets, unique IDs, correct emitted JSX and dynamic child/slot rendering. Record why a design-only property is omitted from code.
+- Record the resolved Code Connect CLI version. Parse each changed template and then the configured set using `figma connect parse --config figma.config.json --dry-run --exit-on-unreadable-files` with that CLI. Verify the generated JSX with actual package imports and props. Run targeted package checks for any resulting code changes and record command exit status and output. Use the [official CLI reference](https://developers.figma.com/docs/code-connect/cli-reference/) for supported flags.
+- Publishing a Figma library or Code Connect connection, enabling a GitHub integration, pushing, staging, committing, or deploying requires explicit authorization. A project with existing Dev Mode snippets can be inspected read-only if permitted. Keep local parse, Dev Mode display and production rollout as separate evidence.
+
+### Integration verification
+
+| Gate | Required evidence | Status |
+| --- | --- | --- |
+| Source census | Checkout hash, working-tree source digest, exact declarations, public entry points and mapping templates | See audit ledger |
+| Live Figma read-back | Exact page and node IDs, types, active vs archived ancestry, properties and reported retrieval errors | See audit ledger |
+| Full contract review | One disposition for every visual declaration and reviewed source/Figma states and responsive behavior per applicable family | In progress |
+| Audit review and design authorization | Recorded review and triage, with ambiguous legacy assets resolved or held | Pending |
+| Native design acceptance | Component/variant IDs, bindings, nested instances and comparative visual evidence | Gated on audit review |
+| Code Connect | CLI parse, emitted JSX/type validation, applicable package checks and isolated diff | Gated per verified design |
+| Documentation | Targeted Markdown checks, local link check and source catalog check | See audit checks |
+| External changes | Explicit user authorization and read-back for each approved external action | Pending |
+
+### Scope and rollback
+
+Current source, semantic token definitions and actual Figma structure govern the integration. Page-only visual work stays in the corresponding page plan. File-level providers, portals, routing, and pure vendor passthroughs receive source dispositions without native design tasks. Escalate cases where promotion would change approved styling or shares an active master with unrelated work. Prefer additive changes and retained references until dependent instances and mappings pass review.
+
 ## Execution checklist
 
 - [x] **W.1** Reconciled original Plan 4 and 6 against the active registries and Figma inventory.
@@ -545,3 +590,23 @@ The [comparative review and finishing gate](../skills/mydevstudio-design-directo
 - [x] **W.3** Reviewed the compositions and confirmed reusable masters and text properties by Figma node read-back.
 - [ ] **W.4** Finish renderer coverage and verify source fidelity for every alternate layout, locale and state.
 - [ ] **W.5** Verify Figma interaction playback and approve the visual direction before moving proposals into the shipped library.
+
+- [x] **P1.1** Verify the checkout, document existing work and enumerate source-owned visual declarations, public imports and technical exclusions.
+- [x] **P1.2** Read live Figma structure for the scoped and auxiliary pages and verify each existing mapping target and code import.
+- [ ] **P1.3** Resolve remaining candidates and review each family's props, variants, states and responsive behavior with documented evidence.
+- [ ] **P1.4** Run the audit consistency checks and capture the documentation and catalog check outcomes.
+- [ ] **P1.5** Review the audit and settle the native design queue with the user before Phase 2.
+- [ ] **P2.1** Complete and verify missing core reusable UI, preserving approved masters and dependencies.
+- [ ] **P2.2** Complete and verify current section renderer and state coverage.
+- [ ] **P2.3** Complete and verify remaining layout and feature masters, including native footer replacement criteria.
+- [ ] **P2.4** Review the changed masters and linked consumers against the audit acceptance evidence.
+- [ ] **P3.1** Author or correct colocated templates only for verified designs and actual public imports.
+- [ ] **P3.2** Parse templates, type-check emitted JSX and run applicable project checks.
+- [ ] **P3.3** Record any separately authorized publish, staging, commit, push or deployment work and verify the resulting state.
+
+## Completion evidence
+
+| Task | Verified evidence |
+| --- | --- |
+| P1.1 | Read the repository and app guidance, create-plan workflow and existing Figma plans. Verified the selected main checkout at a3209b27149d. Parsed 712 implementation modules and indexed 721 unique visual declarations in the evidence ledger. |
+| P1.2 | Live Figma read-back of the scoped and auxiliary pages, 70 active mapping nodes, 82 resolved public import references and 70 unique parsed template IDs. Read live React mapping output for Button, Card and Services. Exact IDs and property evidence are in the audit ledger. |

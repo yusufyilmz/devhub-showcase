@@ -1,5 +1,5 @@
-import { Separator } from "../../components/separator";
-import { SidebarTrigger } from "../../components/sidebar";
+import { Separator } from "../../core/separator";
+import { SidebarTrigger } from "../../core/sidebar";
 import { siteHeaderStyles } from "./styles";
 import type { SiteHeaderProps } from "./types";
 

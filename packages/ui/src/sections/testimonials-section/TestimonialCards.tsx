@@ -5,7 +5,7 @@ import { Quote } from "lucide-react";
 import { safeLink } from "@shared/utils";
 
 import { Card } from "../../cards";
-import { isSectionImage } from "../item-media/section-image";
+import { isSectionImage } from "../../display/media/iis-section-image";
 import type { SectionProps } from "../types";
 
 export function TestimonialCards({ section }: Pick<SectionProps, "section">) {

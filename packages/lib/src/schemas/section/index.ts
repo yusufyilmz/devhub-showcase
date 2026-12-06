@@ -73,6 +73,17 @@ export const portfolioEntryIdSchema = z.union([
 const optionalSectionUrl = z
   .union([z.url().refine((url) => /^https?:\/\//i.test(url)), z.literal("")])
   .optional();
+const optionalBackgroundUrl = z.union([
+  z
+    .url()
+    .max(2048)
+    .refine((value) => {
+      if (!/^https?:\/\//i.test(value)) return false;
+      const url = URL.parse(value);
+      return Boolean(url && !url.username && !url.password && !value.includes("\\"));
+    }, "Use a public HTTP or HTTPS media URL"),
+  z.literal(""),
+]);
 const customSectionBase = z
   .object({
     composition: z.enum(sectionCompositionIds).optional(),
@@ -108,6 +119,16 @@ const customSectionBase = z
       .object({
         actionUrl: optionalSectionUrl,
         alignment: z.enum(["left", "center", "right"]).optional(),
+        background: z
+          .object({
+            kind: z.enum(["video", "gif"]),
+            overlay: z.enum(["soft", "strong"]).optional(),
+            position: z.enum(["center", "top", "bottom"]).optional(),
+            poster: optionalBackgroundUrl.optional(),
+            url: optionalBackgroundUrl,
+          })
+          .strict()
+          .optional(),
         columns: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
         description: z.string().max(6000).optional(),
         email: z.union([z.email(), z.literal("")]).optional(),
@@ -150,6 +171,13 @@ export const customSectionSchema = customSectionBase.superRefine((section, ctx) 
       code: "custom",
       message: "Choose a layout for this section type",
       path: ["options", "layout"],
+    });
+  }
+  if (section.options?.background && section.sectionType !== "hero") {
+    ctx.addIssue({
+      code: "custom",
+      message: "Motion backgrounds are available for Hero sections",
+      path: ["options", "background"],
     });
   }
   if (!["youtube", "instagram", "pinterest"].includes(section.composition ?? "")) return;

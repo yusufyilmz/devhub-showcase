@@ -1,8 +1,8 @@
 /** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo*/
 import "../section/sections.css";
 
-import { ItemContent } from "../collection-view/CollectionView";
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { ItemContent } from "../../display/collection-view/ItemContent";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { FAQBlock } from "./FAQBlock";
@@ -26,7 +26,7 @@ export function FAQSection(props: SectionProps) {
         {section.options?.description && (
           <p className={presenterStyles.element8}>{section.options.description}</p>
         )}
-        <SectionCollectionView {...props} type="faq" />
+        <ItemCollections {...props} />
       </section>
     );
   }

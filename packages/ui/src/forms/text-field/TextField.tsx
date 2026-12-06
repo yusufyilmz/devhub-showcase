@@ -5,9 +5,9 @@ import React from "react";
 import { cn } from "cn";
 
 import { IconButton } from "../../buttons/icon-button";
-import { Input as LibraryInput } from "../../components/input";
-import { Label } from "../../components/label";
-import { Textarea as LibraryTextarea } from "../../components/textarea";
+import { Input as LibraryInput } from "../../core/input";
+import { Label } from "../../core/label";
+import { Textarea as LibraryTextarea } from "../../core/textarea";
 import { Typography } from "../../display/typography";
 import { Flex, FlexCenter, FlexCol } from "../../layout/flex";
 import { helperTextVariants, textFieldStyles, textFieldVariants } from "./styles";

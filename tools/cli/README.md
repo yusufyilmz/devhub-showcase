@@ -3,14 +3,14 @@
 Private workspace package `@shared/cli`, alongside `@shared/typescript-config`.
 
 - `ci/`: tested app selection, stale-release detection and workflow cost policy. See [deployment setup](../../docs/deployments.md).
-- `lookup/`: search repository catalogs and design notes with `pnpm lookup`. See the [lookup guide](../../docs/testing/manual/repository-lookup.md).
+- `lookup/`: search repository catalogs and design notes with `pnpm lookup`. See the [lookup guide](../../docs/testing/manual-testing.md#repository-lookup).
 - `scripts/`: repository maintenance and local environment setup. Run root package commands so scripts that use the current directory operate at the repository root.
 - `generators/`: Turbo generator definitions and templates. Root generator commands pass this configuration explicitly.
 - `tsdown/`: shared library build defaults exported as `@shared/cli/tsdown`.
 - `storybook/`: rewrites CSF `meta.title` values from story file paths. Run `pnpm cli:storybook`.
 - `links/`: checks Markdown links. Run `pnpm check:links`.
 
-Run `pnpm dev:setup` or `pnpm dev:setup --supabase` from the repository root. The setup script preserves existing app environment files. See [local development checks](../../docs/testing/manual/local-development.md).
+Run `pnpm dev:setup` or `pnpm dev:setup --supabase` from the repository root. The setup script preserves existing app environment files. See [local development checks](../../docs/testing/manual-testing.md#local-development).
 
 ## tsdown
 
@@ -54,7 +54,7 @@ Results are never cut in the middle. Follow `hasMore` with `--cursor '<cursor>'`
 
 Exit codes: 0 match (including multiple symbol owners), 1 command syntax error, 2 invalid argument/artifact/cursor, 3 no match, 4 insufficient budget. Lookup does not write indexes, install artifacts, invoke models or use the network. Files escaping the selected project through symlinks are rejected.
 
-See [repository lookup verification](../../docs/testing/manual/repository-lookup.md).
+See [repository lookup verification](../../docs/testing/manual-testing.md#repository-lookup).
 
 ## Storybook titles
 
@@ -123,4 +123,4 @@ Add `catalog.template.md` only when a package needs hand-written explanations. S
 
 `--package <name>` selects an exact workspace package; `--root <path>` selects a different workspace. Exit codes are 0 for success, 1 for stale catalogs in check mode and 2 for invalid arguments/configuration. `generate:ui-catalog` and `check:ui-catalog` remain aliases selecting `@shared/ui`. The root `pnpm check` now checks all catalogs.
 
-Lookup catalog searches include generated catalogs under apps, packages and tools. See [catalog generation verification](../../docs/testing/manual/catalog-generation.md).
+Lookup catalog searches include generated catalogs under apps, packages and tools. See [catalog generation verification](../../docs/testing/manual-testing.md#catalog-generation).

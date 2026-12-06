@@ -33,6 +33,7 @@ export function SiteLoginScreen({
   localTestLogin?: boolean;
 }) {
   const siteText = useMessages().login.siteLoginScreen[site];
+  const legal = useMessages().legal;
   const settings = loginSiteSettings[site];
   const resolvedError =
     initialError ?? resolveLoginError(siteText.errors, authFailed ? "google_failed" : errorCode);
@@ -50,6 +51,30 @@ export function SiteLoginScreen({
       googleAction={googleEnabled ? (signInWithGoogle ?? urls.auth.google()) : undefined}
       initialError={resolvedError}
       localTestLogin={localTestLogin}
+      notice={
+        site === "my-dev-studio" ? (
+          <div className="grid gap-xs text-xs leading-relaxed text-muted-foreground">
+            {googleEnabled && <p>{legal.googleNotice}</p>}
+            <p>
+              {legal.notice}{" "}
+              <a
+                className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                href="/auth/privacy"
+              >
+                {legal.privacy.title}
+              </a>{" "}
+              {legal.and}{" "}
+              <a
+                className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                href="/auth/terms"
+              >
+                {legal.terms.title}
+              </a>
+              .
+            </p>
+          </div>
+        ) : undefined
+      }
       sessionEndpoint={urls.auth.session()}
       submitLabel={siteText.submitLabel}
       successPath={settings.successPath}

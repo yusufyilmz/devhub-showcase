@@ -2,8 +2,8 @@
 
 import { ChevronDown } from "lucide-react";
 
-import { Label as LibraryLabel } from "../../components/label";
-import { NativeSelect as LibraryNativeSelect } from "../../components/native-select";
+import { Label as LibraryLabel } from "../../core/label";
+import { NativeSelect as LibraryNativeSelect } from "../../core/native-select";
 import { selectFieldStyles } from "../styles";
 import type { EmptyStateOptions, SelectFieldOptions } from "../types";
 

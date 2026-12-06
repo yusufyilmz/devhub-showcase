@@ -29,7 +29,7 @@ The folder name and `name` should match, using lowercase kebab-case. Write the d
 - Use `packages/ui` for portable primitives, `packages/assistant` for assistant and studio compositions, and `packages/lib` for portable domain services.
 - Do not hand-edit generated package catalogs or invent deep package exports.
 - Keep auth, tenant identity and secrets server-side. No production changes, automatic merging or external tool actions without the user's authorization.
-- For changing app behavior, include colocated tests and a manual guide with an entry in `docs/testing/manual/index.md`.
+- For changing app behavior, include colocated tests and a manual guide with an entry in `docs/testing/manual-testing.md#index`.
 - Reuse existing repo validation, not a duplicate global toolchain.
 
 ## Quality evaluation

@@ -11,7 +11,7 @@
 
 1. Use the [plan template](../references/plan-template.md). Name it `.agents/plans/YYYY-MM-DD-topic.md`.
 2. Limit each implementation action to a small reviewable step. Include path, test, expected failure, implementation, retest and exit criterion.
-3. Prefer existing packages and exports. For new UI/API features, include a manual test guide under `docs/testing/manual/` and its index entry.
+3. Prefer existing packages and exports. For new UI/API features, add a manual testing section and contents entry in `docs/testing/manual-testing.md`.
 4. Put exact commands in the plan; use the root `package.json` for current commands rather than hardcoding obsolete versions.
 5. Order dependencies: contracts → failing tests → implementation → broader validation → rollout. Include owner isolation, secrets, app boundaries and compatibility when appropriate.
 6. Put the sole machine-checkable checklist at **the end**. Assign non-repeating task IDs, e.g. P1.1, P1.2, P2.1. Avoid vague tasks like “finish everything”.

@@ -2,7 +2,7 @@ import "../section/sections.css";
 
 import { cn } from "cn";
 
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
 import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
@@ -32,7 +32,7 @@ export function TextSection(props: SectionProps) {
       width="reading"
     >
       <div className={sectionFrameProseClassName}>
-        <SectionCollectionView {...props} type="text" />
+        <ItemCollections {...props} />
       </div>
     </SectionFrame>
   );

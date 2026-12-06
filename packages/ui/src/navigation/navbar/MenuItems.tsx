@@ -1,7 +1,7 @@
 import { getPortfolioCopy } from "@shared/config";
 
 import { StudioButton } from "../../buttons/studio-button";
-import { SheetClose } from "../../components/sheet";
+import { SheetClose } from "../../core/sheet";
 import type { MenuItemsOptions } from "./types";
 
 export function MenuItems({

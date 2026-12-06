@@ -9,7 +9,9 @@ export type HeroMedia = {
 };
 
 export type HeroSurfaceOptions = {
-  media?: HeroMedia;
+  media?: HeroMedia | (Omit<HeroMedia, "kind"> & { kind: "gif" });
   children: ReactNode;
   labels?: { play: string; pause: string };
+  variant?: "cinematic";
+  autoPlay?: boolean;
 };

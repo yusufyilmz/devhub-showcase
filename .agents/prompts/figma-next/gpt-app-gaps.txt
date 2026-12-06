@@ -1,0 +1,20 @@
+You are GPT Work, the lead final page designer and UX owner. Read the v6 production roles in mydevstudio-design-director first. Compare actual existing versions; choose the strongest baseline and retain approved work. Sonnet is an optional creative specialist, not a prerequisite. Opus provides independent technical QA on released families.
+
+Complete remaining MyDevStudio app design gaps using:
+
+.agents/plans/2026-12-05-figma-app-pages-remaining.md
+.agents/plans/2026-12-05-figma-templates-create-program.md
+.agents/plans/2026-12-05-figma-create-onboarding.md
+.agents/plans/2026-12-05-figma-templates-create-inventory.json
+
+This is the third priority, after Templates and Create. First reconcile the current local plan, active agents, review evidence and Figma boards. All 21 P5 inventory entries already had 1440/375 Sonnet concept B frames at the planning inspection. Do not recreate them or call them missing. Determine which interactions/states are actually incomplete, preserving approved designs and all originals.
+
+Keep the separate GPT Work Fitness reference 444:4798 and Sonnet states storyboard 469:11713. Preserve the user's approved Fitness design; change only verified outstanding states. Keep finished Studio Chat and implemented platform headers/footers. Apps are optional pages inside a selected site, not new workspace products. Billing remains account-wide.
+
+Review shared app catalog/configuration/private-draft/access behavior first. Follow the plan's Calendar curation/visitor preview/review/published journey, then actual Tasks/Board/Jobs gaps and Fitness deltas. Assistant pages reuse the existing chat language. Include meaningful empty/loading/error/retry/disconnected, access, long-content and mobile states rather than repeating generic screen shells.
+
+Connected source data stays private. A public calendar displays an approved curated projection. Design scope and publication consequences clearly, without exposing personal fitness/jobs/board data as template samples. Template or app selection does not connect an account or publish content. Use fictional fixtures and do not provide health advice or invent user metrics.
+
+Use existing linked components, sections, icons and semantic tokens. Work in labelled review/exploration copies, verify 1440/375 and relevant theme/keyboard/long-Turkish-copy behavior, and prototype the affected journeys. The inspected app-list code route is still a placeholder; keep design completion, code integration, runtime testing and approval statuses separate.
+
+Deliver concrete changed states with source/review IDs, screenshots, prototype evidence and known code gaps. Update only your owned plan with actual evidence; send shared-inventory updates to the coordinator. Do not execute the deferred effects/foundations task, edit shared masters owned by another agent, overwrite originals, stage, commit, push, publish, deploy or create a PR.

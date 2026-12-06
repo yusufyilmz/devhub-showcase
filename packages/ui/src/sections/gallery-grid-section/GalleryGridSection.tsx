@@ -2,10 +2,12 @@ import "../section/sections.css";
 
 import { cn } from "cn";
 
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { isSectionImage } from "../../display/media/iis-section-image";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
 import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
+import { GalleryCollection } from "./GalleryCollection";
 
 export function GalleryGridSection(props: SectionProps) {
   const { section } = props;
@@ -32,7 +34,13 @@ export function GalleryGridSection(props: SectionProps) {
       width="contained"
     >
       <div className={sectionFrameProseClassName}>
-        <SectionCollectionView {...props} type="gallery-grid" />
+        {section.renderer === "gallery" &&
+        section.items.length > 0 &&
+        section.items.every((item) => isSectionImage(item.imageUrl)) ? (
+          <GalleryCollection section={section} />
+        ) : (
+          <ItemCollections {...props} />
+        )}
       </div>
     </SectionFrame>
   );

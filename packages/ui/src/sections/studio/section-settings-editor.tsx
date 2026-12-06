@@ -18,8 +18,8 @@ import {
 import { Button } from "../../buttons";
 import { SegmentedControl } from "../../buttons/segmented-control";
 import { Card } from "../../cards";
-import { Checkbox } from "../../components/checkbox";
-import { Label as LibraryLabel } from "../../components/label";
+import { Checkbox } from "../../core/checkbox";
+import { Label as LibraryLabel } from "../../core/label";
 import { LibraryPicker } from "../live-section-preview/library-picker";
 import { SectionPreviewSurface } from "../live-section-preview/live-section-preview";
 import { SectionCatalogPreview } from "../live-section-preview/section-catalog-preview";

@@ -1,0 +1,13 @@
+title = "devhub-showcase"
+
+[extend]
+useDefault = true
+
+# Figma file keys and file hashes in agent plans are identifiers, not secrets.
+[[allowlists]]
+description = "Figma file keys and content hashes in .agents"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^\.agents/bundle-manifest\.json$''',
+  '''^\.agents/plans/.*\.json$''',
+]

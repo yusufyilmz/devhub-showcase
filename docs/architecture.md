@@ -82,7 +82,7 @@ No shared package imports `apps/my-dev-studio`. Authentication establishes ident
 
 The Studio account preferences route binds a verified account to appearance and companion settings. Published portfolio appearance stays in the saved profile and follows the publication flow.
 
-The private Job Hunter page and API bind the signed-in workspace to job searches, matches and application records. Listing normalization and LinkedIn email parsing live in `packages/lib/src/services/jobs`. The scheduled worker and inbound email relay use dedicated routes and server configuration. Follow the [Job Hunter](testing/manual/job-hunter.md) and [LinkedIn alerts](testing/manual/linkedin-job-alerts.md) guides for prerequisites and verification.
+The private Job Hunter page and API bind the signed-in workspace to job searches, matches and application records. Listing normalization and LinkedIn email parsing live in `packages/lib/src/services/jobs`. The scheduled worker and inbound email relay use dedicated routes and server configuration. Follow the [Job Hunter](testing/manual-testing.md#job-hunter) and [LinkedIn alerts](testing/manual-testing.md#linkedin-job-alerts) guides for prerequisites and verification.
 
 ## Profile save flow
 

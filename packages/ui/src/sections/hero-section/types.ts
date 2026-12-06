@@ -2,6 +2,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import type { PortfolioProfile } from "@shared/config";
 
+import type { HeroSurfaceOptions } from "../../layout/hero/types";
+
 export type HeroBlockProps = Omit<ComponentProps<"section">, "title"> & {
   title: ReactNode;
   headingId: string;
@@ -12,7 +14,8 @@ export type HeroBlockProps = Omit<ComponentProps<"section">, "title"> & {
   notes?: ReactNode;
   visual?: ReactNode;
   variant?: "standard" | "landing";
-  layout?: "hero-centered" | "hero-cover";
+  layout?: "hero-centered" | "hero-cover" | "hero-cinematic";
+  background?: Pick<HeroSurfaceOptions, "media" | "labels" | "autoPlay">;
 };
 
 export type HeroSettingsEditorOptions = {

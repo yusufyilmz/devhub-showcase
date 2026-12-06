@@ -6,11 +6,14 @@ ignores:
   - "@playwright/test"
   - "@shared/assistant"
   - "@shared/cli"
+  - "figma"
+  - "figma"
   - "@shared/config"
   - "@shared/lib"
   - "@shared/lib"
   - "./apps/my-fitness-app/*"
   - "apps/my-fitness-app/*"
+  - "my-fitness-app"
   - "@storybook/addon-a11y"
   - "@storybook/addon-vitest"
   - "@tailwindcss/postcss"
@@ -35,6 +38,7 @@ ignores:
   - remark-parse
   - shadcn
   - tailwindcss
+
   - tsdown
   - tsx
   - tw-animate-css

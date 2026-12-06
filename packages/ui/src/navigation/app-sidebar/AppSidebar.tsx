@@ -19,7 +19,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
-} from "../../components/sidebar";
+} from "../../core/sidebar";
 import { NavMain } from "../nav/NavMain";
 import { NavProjects } from "../nav/NavProjects";
 import { NavUser } from "../nav/NavUser";

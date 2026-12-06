@@ -256,7 +256,7 @@ Sonnet's plan (`2026-12-05-figma-sonnet-creative-plan.md`) has **no S10 handoff 
 ### property — Opus review
 
 - Sonnet original and screenshot: `325:9596`, set `Proposals / Listing` `325:9638` — untouched.
-- React component / Storybook fixture: `property-section/PropertySection.tsx` (legacy h2 + description) → `SectionCollectionView` renderer `cards` → `ItemContent`: media, `value` at 2rem/650, body; title h3; link only when `item.url`. Fixture “Workshop space”, 1 item (form artwork, “45 m²”), `columns: 1`.
+- React component / Storybook fixture: `property-section/PropertySection.tsx` (legacy h2 + description) → `CollectionView` renderer `cards` → `ItemContent`: media, `value` at 2rem/650, body; title h3; link only when `item.url`. Fixture “Workshop space”, 1 item (form artwork, “45 m²”), `columns: 1`.
 - Existing Figma native master and review: Opus copy `OPUS / REVIEW / Property` `344:12465`, refined set `344:12498`.
 - Visual score and concrete issues (O2): editorial photo-left split and the large value match the shipped emphasis — preserved. 🔴 Hover on a non-link card; 🔴 “STUDIO SPACE” kind chip and “FLOOR AREA” fact label have no schema field (invented data); 🟡 no text props; 11 px mono labels legible but at the floor.
 - Responsive and theme checks: 1440 Light, 1440 Dark, 375 Light — no clipping; artwork is fixed-colour media (bright on Dark, intentional). Copper/Turkish not tested.
@@ -270,7 +270,7 @@ Sonnet's plan (`2026-12-05-figma-sonnet-creative-plan.md`) has **no S10 handoff 
 ### social-links — Opus review
 
 - Sonnet original and screenshot: `325:9697`, set `Proposals / Link row` `325:9735` — untouched.
-- React component / Storybook fixture: `social-links-section/SocialLinksSection.tsx` (legacy h2 + description) → `SectionCollectionView` renderer `cards` → `ItemContent` inline “Title ↗” link when `item.url` is safe. (`SocialLinks.tsx` icon buttons belong to the built-in profile header, not this registry family.) Fixture “Find me online”, 2 links.
+- React component / Storybook fixture: `social-links-section/SocialLinksSection.tsx` (legacy h2 + description) → `CollectionView` renderer `cards` → `ItemContent` inline “Title ↗” link when `item.url` is safe. (`SocialLinks.tsx` icon buttons belong to the built-in profile header, not this registry family.) Fixture “Find me online”, 2 links.
 - Existing Figma native master and review: Opus copy `OPUS / REVIEW / Social Links` `344:12725`, refined set `344:12770`.
 - Visual score and concrete issues (O2): split composition, monogram, arrow chip and hover state are strong and correct for links — preserved. 🔴 no Focus state on keyboard-reachable links; 🔴 URLs rendered uppercase (“EXAMPLE.COM/PORTFOLIO”) at 11 px — misrepresents case-sensitive paths; 🟡 “↗” glyph text; 🟡 no text props.
 - Responsive and theme checks: 1440 Light, 1440 Dark, 375 Light — no clipping. Copper/Turkish not tested.
@@ -284,7 +284,7 @@ Sonnet's plan (`2026-12-05-figma-sonnet-creative-plan.md`) has **no S10 handoff 
 ### studies — Opus review
 
 - Sonnet original and screenshot: `325:9827`, set `Proposals / Study entry` `325:9853` — untouched.
-- React component / Storybook fixture: `studies-section/StudiesSection.tsx` → SectionFrame + SectionHeading + `SectionCollectionView` (renderers `timeline` default / `list` / `cards`); static; returns null when empty. Fixture “Education”, 2 entries (period, title, body).
+- React component / Storybook fixture: `studies-section/StudiesSection.tsx` → SectionFrame + SectionHeading + `CollectionView` (renderers `timeline` default / `list` / `cards`); static; returns null when empty. Fixture “Education”, 2 entries (period, title, body).
 - Existing Figma native master and review: Opus copy `OPUS / REVIEW / Studies` `344:13196`, refined set `344:13235`.
 - Visual score and concrete issues (O2): period-gutter ledger with 32 px primary years is confident and scannable — preserved. 🔴 Hover on static entries; 🟡 no text props; 🟡 replaces the shipped timeline rail (proposal).
 - Responsive and theme checks: 1440 Light, 1440 Dark, 375 Light — no clipping. Copper/Turkish not tested.
@@ -298,7 +298,7 @@ Sonnet's plan (`2026-12-05-figma-sonnet-creative-plan.md`) has **no S10 handoff 
 ### technical-skills — Opus review
 
 - Sonnet original and screenshot: `325:9921` (set inside) — untouched.
-- React component / Storybook fixture: `technical-skills-section/TechnicalSkillsSection.tsx` (legacy h2 + description) → `SectionCollectionView` renderer `cards` → title + body; static. Fixture “Tools and skills”, 3 items, no URLs.
+- React component / Storybook fixture: `technical-skills-section/TechnicalSkillsSection.tsx` (legacy h2 + description) → `CollectionView` renderer `cards` → title + body; static. Fixture “Tools and skills”, 3 items, no URLs.
 - Existing Figma native master and review: Opus copy `OPUS / REVIEW / Technical Skills` `344:14156`, refined set `344:14198`.
 - Visual score and concrete issues (O2): clean premium tile grid, good dark adaptation — preserved. 🔴 Hover on static tiles; 🟡 monogram marks “TS / A11y / DV” are not data (hand-authored); 🟡 no text props.
 - Responsive and theme checks: 1440 Light, 1440 Dark, 375 Light — no clipping. Copper/Turkish not tested.
@@ -312,7 +312,7 @@ Sonnet's plan (`2026-12-05-figma-sonnet-creative-plan.md`) has **no S10 handoff 
 ### work-experience — Opus review
 
 - Sonnet original and screenshot: `325:10020`, set `Proposals / Role entry` `325:10062` — untouched.
-- React component / Storybook fixture: `work-experience-section/WorkExperienceSection.tsx` → SectionFrame + `SectionCollectionView` (timeline rail default; list/cards). Fixture “Work experience”: titles “Design lead · Atlas Lab”, “Product designer · Civic Works”; period; body.
+- React component / Storybook fixture: `work-experience-section/WorkExperienceSection.tsx` → SectionFrame + `CollectionView` (timeline rail default; list/cards). Fixture “Work experience”: titles “Design lead · Atlas Lab”, “Product designer · Civic Works”; period; body.
 - Existing Figma native master and review: Opus copy `OPUS / REVIEW / Work Experience` `344:14704`, refined set `344:14749`.
 - Visual score and concrete issues (O2): rail + elevated cards is the closest Plan 5 match to the shipped renderer, with an excellent finish — preserved. 🔴 rail broken: each entry drew its own segment, so the line stopped at every 20 px gap and dangled after the last marker; 🔴 Hover on static entries (filled marker implies a “current” state the data lacks); 🟡 Employer split from the title is not a schema field; 🟡 no text props.
 - Responsive and theme checks: 1440 Light, 1440 Dark, 375 Light — no clipping. Copper/Turkish not tested.
@@ -537,7 +537,7 @@ Batch audit: 0 raw paints, 0 broken instances, 0 unstyled text across all seven 
 | stats | `361:13971` | statistics: value, title, body | ruled figure rows, first value in primary; Copper TR long labels fit | — | APPROVED (original) |
 | testimonials | `361:14085` | `TestimonialCards`: quote, name, role | staggered light/inverse quote cards, initials avatars; mobile stacks cleanly | — | APPROVED (original) |
 | custom | `361:14214` | `list` default; ten renderers (list, cards, gallery, masonry, carousel, accordion, tabs, timeline, steps, text) | list layout is clean in all themes. Sonnet gap “only list designed”: **not a blocker** — every other renderer is the shared view already approved for its own family (cards → Features/CTA, gallery/masonry/carousel → Gallery Grid, accordion → Accordion, tabs → Tabs, timeline → Timeline, steps → How To/Quickstart, text → Text). 🟡 hand-built rows, no instances | — | APPROVED (original); component follow-up below |
-| projects | `361:14288` | `SectionCollectionView type=projects` → `ItemContent`: media, value, period, body, link **“{title} ↗” only when `item.url` is safe and non-social** | uses canonical card `318:8692` (15 instances, Artwork swap, Featured + Compact); 🟡 fixture items have no category/url, so the “Editorial” badge and “View project” link can't be shown for them — the card had no way to hide either | Canonical card `318:8692`: added booleans `Show category#376:0` and `Show link#376:10` (default true, 18 layers wired, 9 variants) + description of the React rule. Existing instances unchanged | APPROVED (original); React gap logged |
+| projects | `361:14288` | `CollectionView type=projects` → `ItemContent`: media, value, period, body, link **“{title} ↗” only when `item.url` is safe and non-social** | uses canonical card `318:8692` (15 instances, Artwork swap, Featured + Compact); 🟡 fixture items have no category/url, so the “Editorial” badge and “View project” link can't be shown for them — the card had no way to hide either | Canonical card `318:8692`: added booleans `Show category#376:0` and `Show link#376:10` (default true, 18 layers wired, 9 variants) + description of the React rule. Existing instances unchanged | APPROVED (original); React gap logged |
 
 **React gaps (code follow-up, not Figma):** project card category badge needs a data source (profile project `technologies`/category) or stays hidden; project link label is `{title} ↗` in React vs “View project” in the proposal — decide which wins before implementation.
 
@@ -599,6 +599,8 @@ Matches code: spacing names/values in all three modes (Compact/Comfortable/Spaci
 **Status:** Calendar and Card detail returned; Board list and Board approved with follow-ups; CTA approved; token rule has six red items (T1–T6).
 
 **D2 resolved (user, 2026-12-05): use the existing code shadows.** Figma `shadow/xs…2xl` already equal `tailwind.css` at `--shadow-level: 1` (default, `data-shadow="soft"`). Snap custom shadows: `16/36/−14 @16%` ×172 → `shadow/xl`; `14/32/−14 @14%` ×70 → `shadow/xl`; `20/44/−16 @18%`, `24/56/−18 @24%`, `28/48/−14 @32%` → `shadow/2xl`; `4/12/−4 @10%` → `shadow/lg`; `2/4/0 @6%` → `shadow/md`; `1/2/0 @5%`, `1/3/0 @10%` → `shadow/sm`. `0/8/2 @70%` (×5) is not elevation — check whether it is a focus halo and leave it on the focus spec. Remove the Figma-only style `shadow` (0 4 6 @9%, no `--shadow` in code). Screenshot before/after on Pricing, Testimonials, CTA and Board list; if cards lose their lift, raise one step (xl → 2xl), never back to a custom value.
+
+**Elevation rule (corrected 2026-12-05, supersedes the size-matched snap above):** pick a shadow by role, not by blur size. Cards and repeated panels: `shadow/sm` (code `Card variant="elevated"` = `shadow-sm`) or none, separated by their border (DESIGN.md › Elevation). Hover and popovers/menus: `shadow/md`. Lead or floating panels and side-by-side site windows: `shadow/lg` at most. `shadow/xl` and `shadow/2xl` only for true overlays: dialogs, the floating Studio Chat and its launcher, and chart tooltips (the only code uses). The earlier mapping of `16/36/−14` and `14/32/−14` to `shadow/xl`, and of the larger shadows to `shadow/2xl`, was wrong. The user had every `shadow/xl` replaced with `shadow/lg`; the 220 `shadow/2xl` uses still need a by-role review.
 
 **Shadow level, how the code actually resolves it (checked 2026-12-05).**
 
@@ -662,3 +664,37 @@ Structure on all four app sections: 0 raw paints, 0 unstyled shadows, built from
 **Shadows on `Sections` (verified):** 877 drop-shadow layers; **815 linked** (`shadow/xl` 662, `shadow/2xl` 148, `shadow/lg` 5). Remaining 62: 35 combined with inner shadow, 7 focus halos, 5 `0/8/2 @70`, 1 `0/0/5 @25`, and **15 × `0 10 24 0 @14` not mentioned in the handoff** → link to `shadow/xl`. Spot-check Timeline Opus `352:13498` after the change: elevation still reads, no harsh edges. ✅ Open: `MyDevStudio UI` page not swept; delete the Figma-only `shadow` style once unused.
 
 **Still not done (carried):** T1–T8, D1, components for Skills A card / Languages A item / Custom row / Accordion row, StudioButton/Button/Badge masters in Inter (pass 6), 16 superseded boards now paired in families (acceptable as history if labelled).
+
+---
+
+## Pass 8 — remaining section and component work (handoff §12, 2026-12-06)
+
+Owner: Opus (handoff supersedes earlier ownership). All changes are on page `Sections` `287:7464` unless noted. Screenshots were checked after each change: Light, Dark, Copper TR where the board has them.
+
+| Item | Result | Nodes |
+| --- | --- | --- |
+| Skills A category card | ✅ New component `MyDevStudio / Sections / Skills A / Category card` (Title prop, up to 14 Tag instances; unused tags hidden). 18 hand-built frames replaced in place; Light/Dark/Copper TR unchanged visually. | `599:44771`, board `367:14262` |
+| Languages A item | ✅ New component `… / Languages A / Item` (Language, Level props). 15 frames replaced. | `599:46184`, board `367:14741` |
+| Custom list row | ✅ New component `… / Custom / List row` (Title, Body props). 10 frames replaced; padding kept per viewport. | `599:46375`, board `361:14214` |
+| Accordion chapter row | ✅ New set `… / Accordion / Chapter row`: Size (Desktop/Phone) × Open × State (Default/Hover/Focus) = 12 variants; Number, Title, Body props; hover = muted fill, focus = 2px primary ring (Opus spec `376:15389`). 10 chapters + 2 state specimens on the approved Opus board replaced. Sonnet original `361:13685` left as history. | `604:6716`, board `376:9036` |
+| Trello card + list column | ✅ New `MyDevStudio / Apps / Trello / Card` (Title, Description, Show description) and `… / List column` (List title, count badge, 3 cards, Add card). 12 columns in Board 1440 L/D + 375 replaced. | `618:26591`, `618:26616`, board `389:9915` |
+| Calendar entry type | ✅ 15 entries: title `Code/Text/xs` Geist Medium (foreground), time `Code/Text/xs` muted, radius `radius/md`, padding `spacing/s` × 6px (no 6px token — React `py-1.5`). | `389:8994` |
+| Calendar week view, task dialog, loading, error | ✅ New board `APP / Calendar / States`: week view (Time column, No time row, hourly rows, today marked), Edit task dialog 1440 and Add task + save failure 375 (library Dialog with Body/Actions slots, Label/Input/Textarea/Checkbox/Button), Loading + Google not connected, Load error + Google expired (Alert). Copy from `calendar-workspace.tsx`, `task-form.tsx`, `calendar.ts`. | `604:44050` (`604:44554`, `612:6863`, `612:7011`, `612:7158`, `612:7376`) |
+| Card detail comments | ✅ Comment items: border, `muted` 40%, author Geist Bold foreground, body `Code/Text/sm` (React `TrelloBoardWorkspace`). New board `APP / Card detail / Comment states`: Loading comments…, No comments yet. (composer kept), Could not load comments. + Reload comments. | `389:10221`, `618:7058` |
+| Board list caption | ✅ Moved out of the product card as a mono annotation above it (3 frames). | `389:9596` |
+| Board "Open in Trello" | ✅ external-link icon on 1440 Light/Dark (matches 375 and Board list). | `389:9915` |
+| Superseded Projects | ✅ Container `344:15670` (incl. set `344:16607`, all 15 uses inside it) moved to Trash, renamed `SUPERSEDED · …`. Canonical card `318:8692` unchanged. | Trash `371:14881` |
+| Map | N/A — user decision: real `LocationMap` component, no mockup. | — |
+| Alternate renderer layouts (custom) | Not a blocker — each renderer is the approved view of its own family (pass 4). | — |
+| Timeline | Approved Opus copy `352:13498` stays the creative direction; masters `306:7770` stay the structure reference. No change. | — |
+
+**Fix found while verifying:** paints bound with a placeholder colour kept that colour in other theme modes (Calendar Dark entries, Card detail Dark comments). 32 paints were re-bound from their resolved value, and Dark was re-checked.
+
+**Still open (foundations, deferred per handoff §13):**
+
+- T1–T8 and D1.
+- StudioButton, Button and Dialog masters still render in Inter, which shows in the new dialogs.
+- No 6px or 11px tokens.
+- Trello card hover/drag state not drawn (React uses keyboard/menu move, see the app plan).
+
+**T1–T8 status (2026-12-06):** T1, T2, T3, T5, T6, T7 and T8 are done, and T4 was done earlier. D1 is decided (Georgia in code; Figma uses Source Serif 4 as a stand-in because Georgia is not installed). Details are in the §13 execution log of `2026-12-05-figma-effects-foundations-followups.md`.

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 import { Button } from "../../buttons/button";
 import { StudioButton } from "../../buttons/studio-button";
+import { Flex } from "../../layout/flex";
 import {
   Dialog,
   DialogClose,
@@ -12,8 +13,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "../../components/dialog";
-import { Flex } from "../../layout/flex";
+} from "../dialog";
 import { galleryLightboxSizes, galleryLightboxStyles } from "./styles";
 import type { GalleryLightboxOptions } from "./types";
 
