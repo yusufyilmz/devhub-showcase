@@ -20,6 +20,7 @@ Use the [coverage audit](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.
 ## Figma files and evidence
 
 - [MyDevStudio Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio), with [UI](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794), [Sections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=287-7464), [Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=103-314), and the [Templates page observed in the December 6 audit](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=527-314).
+- [shadcn Foundation Code Connect](shadcn-code-connect.md) for the approved React templates and the remaining Foundation inventory.
 - [December 5 library layout snapshot](figma-library-layout.md) for the reported in-place reorganization and original master locations.
 - [December 5 planning sources](../references/figma-next/2026-12-05-source-evidence.md) and [page-version review](../references/figma-next/2026-12-05-page-version-review.md) for earlier observations and design decisions.
 - [December 5 planning bundle validation](figma-bundle-validation.md) for archive provenance and installer behavior. Work from the plans already in this checkout. Archived installers target their original bundle layouts.
