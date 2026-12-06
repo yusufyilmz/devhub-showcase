@@ -1,0 +1,7 @@
+{
+  "codeConnect": {
+    "include": ["packages/ui/code-connect/shadcn/*.figma.ts"],
+    "label": "React",
+    "language": "jsx"
+  }
+}
