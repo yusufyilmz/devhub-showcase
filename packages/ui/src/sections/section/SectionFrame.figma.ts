@@ -12,6 +12,7 @@ const width = instance.getEnum("width", {
   reading: "reading",
 });
 const { renderProp } = figma.helpers.react;
+const backgroundEffect = instance.getBoolean("Glow") ? "glow" : undefined;
 const heading = instance.getBoolean("Show heading")
   ? instance.getInstanceSwap("heading")
   : undefined;
@@ -52,7 +53,7 @@ const children =
       : null;
 
 export default {
-  example: figma.code`<SectionFrame${renderProp("surface", surface)}${renderProp("width", width)}${
+  example: figma.code`<SectionFrame${renderProp("surface", surface)}${renderProp("width", width)}${renderProp("backgroundEffect", backgroundEffect)}${
     headingCode ? figma.code` heading={${headingCode}}` : null
   }>
   ${children}

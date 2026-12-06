@@ -165,7 +165,7 @@ Shared packages do not import `apps/my-dev-studio` or that app's env module. The
 - Reference external dependencies with `catalog:` and pin versions in `pnpm-workspace.yaml`.
 - Reference internal packages with `workspace:*` and maintain explicit export maps.
 - Change the catalog, affected manifests and generated lockfile together.
-- Use Biome for formatting, lint and import assistance. Do not add competing formatter/linter configuration or weaken complexity limits.
+- Use Biome for formatting, lint and import assistance. Do not add competing formatter/linter configuration or weaken complexity limits max: 15 line.
 - Never hand-edit generated Next.js files or commit build output, reports, credentials or private exports.
 
 ## TypeScript and modules
@@ -200,7 +200,7 @@ Copy examples into each app's `.env.local` for local credentials. Never overwrit
 
 Optional integrations remain optional. Empty strings normalize to `undefined`; flags and numeric limits remain strings. Preserve feature availability checks and existing fallback values. Validation occurs when the module is imported; do not claim explicit build-time validation unless it is wired into the build configuration.
 
-Shared packages must not import either app's env module. Existing package-level env access and standalone tooling have separate lifecycles; migrate them deliberately through package-owned schemas or injected configuration. Tests that vary configuration should mock the app env boundary; keep schema validation tests against the real module. See [environment module verification](testing/manual/environment-modules.md).
+Shared packages must not import either app's env module. Existing package-level env access and standalone tooling have separate lifecycles; migrate them deliberately through package-owned schemas or injected configuration. Tests that vary configuration should mock the app env boundary; keep schema validation tests against the real module. See [environment module verification](testing/manual-testing.md#environment-modules).
 
 ## Errors and observability
 

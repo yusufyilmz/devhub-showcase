@@ -5,7 +5,7 @@ import { urls } from "@shared/config";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      allow: "/",
+      allow: ["/", "/auth/privacy$", "/auth/terms$"],
       disallow: [
         "/studio$",
         "/studio/",

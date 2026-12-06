@@ -32,7 +32,7 @@ export type Brand = (typeof BRANDS)[number];
 export const BORDER_STYLES = ["none", "thin", "base", "thick", "moderate"] as const;
 export type BorderStyle = (typeof BORDER_STYLES)[number];
 
-export const SHADOW_STYLES = ["none", "soft", "subtle", "medium", "strong", "deep"] as const;
+export const SHADOW_STYLES = ["none", "soft", "medium", "strong"] as const;
 export type ShadowStyle = (typeof SHADOW_STYLES)[number];
 
 export const SPACING_STYLES = [

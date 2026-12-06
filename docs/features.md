@@ -26,17 +26,19 @@ This is the current product overview. It describes repository behavior, not a gu
 
 ## Guided setup and Studio preferences
 
-New owners and existing owners using **Start from scratch** enter the same setup modal. Choose a work type, which sets the starting layout, and optionally import a CV. Add or revise details on separate section screens, review the Website and CV previews, and save a private draft. See [guided setup](testing/manual/onboarding.md).
+The public [Privacy Policy](https://mydevstudio.vercel.app/auth/privacy) and [Terms of Service](https://mydevstudio.vercel.app/auth/terms) are linked from sign-in and the homepage footer. Google sign-in explains the basic identity fields it receives; additional profile import remains a separate optional step. Google's own consent-screen branding requires [Google Cloud configuration](dev-studio/google-login.md#consent-screen-branding-and-policy-links). See the [policy testing guide](testing/manual-testing.md#auth-policies).
 
-The signed-in [profile menu](testing/manual/profile-menu.md) provides account navigation. Studio appearance and companion preferences sync with the signed-in account once the preferences migration is applied. Saved portfolio appearance is controlled in the portfolio editor. The companion feature guide tracks progress for signed-in users. See [appearance](testing/manual/appearance.md) and the [companion guide](testing/manual/companion-feature-guide.md).
+New owners and existing owners using **Start from scratch** enter the same setup modal. Choose a work type, which sets the starting layout, and optionally import a CV. Add or revise details on separate section screens, review the Website and CV previews, and save a private draft. See [guided setup](testing/manual-testing.md#onboarding).
+
+The signed-in [profile menu](testing/manual-testing.md#profile-menu) provides account navigation. Studio appearance and companion preferences sync with the signed-in account once the preferences migration is applied. Saved portfolio appearance is controlled in the portfolio editor. The companion feature guide tracks progress for signed-in users. See [appearance](testing/manual-testing.md#appearance) and the [companion guide](testing/manual-testing.md#companion-feature-guide).
 
 Code: portfolio setup and the companion are shared Studio compositions in `@shared/assistant`. Studio account preferences use `/api/account-preferences` and are stored separately from saved portfolio appearance.
 
 ## Job Hunter and LinkedIn alerts
 
-Confirmed owners can use `/studio/jobs` to keep private saved searches, matches, alerts and application status. Configured provider discovery and CV matching can suggest jobs. Owners can prepare and edit a tailored CV summary and cover letter before applying on the original job site. Scheduled scans, AI matching and browser alerts require their documented configuration. See [Job Hunter](testing/manual/job-hunter.md).
+Confirmed owners can use `/studio/jobs` to keep private saved searches, matches, alerts and application status. Configured provider discovery and CV matching can suggest jobs. Owners can prepare and edit a tailored CV summary and cover letter before applying on the original job site. Scheduled scans, AI matching and browser alerts require their documented configuration. See [Job Hunter](testing/manual-testing.md#job-hunter).
 
-LinkedIn email alerts can be forwarded to a private inbox when the inbound relay is configured. Owners review imported links and choose what to keep. A reviewed job can be saved without a score. See [LinkedIn alert setup and verification](testing/manual/linkedin-job-alerts.md).
+LinkedIn email alerts can be forwarded to a private inbox when the inbound relay is configured. Owners review imported links and choose what to keep. A reviewed job can be saved without a score. See [LinkedIn alert setup and verification](testing/manual-testing.md#linkedin-job-alerts).
 
 Code: the Job Hunter UI lives in `packages/assistant/src/portfolio/components/jobs`. The Studio app owns `/studio/jobs`, `/api/jobs`, and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`.
 

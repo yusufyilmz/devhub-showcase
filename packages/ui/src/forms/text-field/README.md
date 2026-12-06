@@ -14,7 +14,7 @@ A comprehensive form input system that respects the theme and provides advanced 
 ## Basic Usage
 
 ```tsx
-import { SearchField, TextArea, TextField } from '@shared/ui/components/v2'
+import { SearchField, TextArea, TextField } from '@shared/ui/core/v2'
 
 // Basic text input
 <TextField placeholder="Enter your name" />

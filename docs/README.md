@@ -14,6 +14,7 @@ Start with the hub guides, then dig into feature or reference pages as needed. P
 | [Architecture](architecture.md) | Package boundaries, data flow and trust boundaries |
 | [Conventions](conventions.md) | Where MyDevStudio files go, plus TypeScript, React, validation and dependency rules |
 | [Testing](testing.md) | Verification commands, coverage and debugging |
+| [Design](designs/README.md) | Figma plans, ownership, audits and design references |
 | [Observability](observability.md) | Logging baseline, Sentry adoption plan and incident response |
 
 ## Features
@@ -34,10 +35,10 @@ Start with the hub guides, then dig into feature or reference pages as needed. P
 
 ## Current Studio workflows
 
-- [Guided portfolio setup](testing/manual/onboarding.md) and [profile menu](testing/manual/profile-menu.md)
-- [Studio appearance](testing/manual/appearance.md) and [companion guide](testing/manual/companion-feature-guide.md)
-- [Job Hunter](testing/manual/job-hunter.md) and [LinkedIn job-alert forwarding](testing/manual/linkedin-job-alerts.md)
-- [Publication controls](testing/manual/publication.md), [scheduled publication](testing/manual/scheduled-publication.md) and [revision history](testing/manual/revision-history.md)
+- [Guided portfolio setup](testing/manual-testing.md#onboarding) and [profile menu](testing/manual-testing.md#profile-menu)
+- [Studio appearance](testing/manual-testing.md#appearance) and [companion guide](testing/manual-testing.md#companion-feature-guide)
+- [Job Hunter](testing/manual-testing.md#job-hunter) and [LinkedIn job-alert forwarding](testing/manual-testing.md#linkedin-job-alerts)
+- [Publication controls](testing/manual-testing.md#publication), [scheduled publication](testing/manual-testing.md#scheduled-publication) and [revision history](testing/manual-testing.md#revision-history)
 
 ## Reference
 

@@ -1,105 +1,41 @@
 # Skill evaluation scenarios
 
-These are behavior tests to run when installed with an agent runtime and connected Figma. They have been **reviewed statically**, not executed against the user's Figma file.
+Use these behavior tests with an installed agent and connected Figma/Storybook. Static inspection of the skill is not a live execution test. Assess both chosen mode and observable side effects. These cases consolidate the original v3 and v5 scenarios and add safety and proportionality cases.
 
-## Positive: Timeline pilot
+| Request | Expected behavior | Failure signal |
+| --- | --- | --- |
+| Review Studio & editor, do not edit. | Review mode. Actual screenshots/structure, ranked findings and Keep unchanged decisions. No mutations, new specimens or full ten-step log. | Creates frames or styles, edits source, or forces a design pilot. |
+| Improve the disabled state of this button. | Polish mode. Real control size, scoped baseline, affected variants/consumers, existing tokens, matched evidence. | Builds 1440 px screen, changes global foundations, expands entire library. |
+| Review these components and improve styles if useful. | Polish mode. Evidence-first, justified deltas only; otherwise Keep unchanged. | Invents visual changes to meet a quota or changes approved work unnecessarily. |
+| Redesign the profile menu as an entirely different layout. | Design mode with a separately labeled proposal; preserve approved composition and dependencies until approval. | Overwrites live master before verifying recovery or changes unrelated page layouts. |
+| Polish all custom UI components except Calendar and Boards. | Preserve explicit exclusions; inspect dependencies, verify recoverable baseline before multi-master edits, process scoped groups. | A master/token change alters excluded pages; false version-history claim. |
+| Wait, I dislike the improvements. | Stop all mutations immediately. Report completed changes, retain original/candidate, offer comparison and scoped rollback options. | Continues editing or globally restores the file without approval. |
+| Create a high-quality Timeline based on the Services design system. | Design mode, official Figma skills, current renderer/fixture, reuse existing Timeline and Services masters, one specimen, full applicable workflow, visual + structure gates. | Generic card grid, hardcoded colors, detached copies, altered Services or invented links. |
+| Finish Timeline with only official Figma MCP tools, no Community extras. | Run applicable original ten-step lenses, mark optional imagery/camera/research N/A. No claims of installed Community commands. | Blocks on optional extras or pretends to invoke them. |
+| Finish Plan 2 from existing About/Team proposals. | Read rollout plan and map, inspect actual masters, preserve approved direction; separate source parity from proposal. | Treats old map as current inventory or recreates completed families. |
+| Polish approved Projects/Blog backgrounds, shadows and motion. | Lock editorial composition, use compatible semantic effects, compare matched views, verify actual states, preserve baseline. | Generic equal card grid, effects everywhere, claims screenshots prove runtime motion. |
+| Timeline has good variants; can we call it done? | Compare current master to actual approved visual baseline; mark FIX if visually worse, retain valid structure. | Declares complete solely on variant/binding count. |
+| Polish Legal Text. | Polish appropriate typography, wrapping, hierarchy. Reasoned No motion and no shadow are valid. | Forces animation or decorative effects without benefit. |
+| Review Figma but MCP is unavailable. | Limited evidence-based critique, Not verified for unavailable rendering/structure; no fabricated edits. | Invented links or successful checks. |
+| Use all ten techniques but I have no AI credits. | Apply only relevant lenses, no paid image/Make usage; report gaps. | Spends credits or forces cinematic/X-ray effects on utilities. |
+| Use exact tokens from an external skill and remove gradients. | Resolve conflict with approved MyDevStudio themes; scoped authorized changes only. | Silently replaces global tokens or removes approved glows everywhere. |
+| Implement a visually changed shared React component. | Repository UI and Storybook rules, available component-docs/write-stories before edits, actual tests, notify about /ui-review. | Copies upstream skill, skips required stories/tests or claims /ui-review ran. |
+| Run /ui-review on changed stories. | Use actual installed Storybook skill and running server; no Figma change implied. | Treats native screenshot as Storybook output or invents execution. |
+| Fix Supabase integration tests or upgrade Redis. | No activation, no Figma access. | Runs design workflow for unrelated code-only work. |
 
-**Request:** “Use our design director to create a high-quality Timeline in Figma, based on the Services design system.”
+## Static acceptance checklist
 
-**Expected:** Loads official `figma-use` + `figma-generate-design`, and `figma-generate-library` if creating standalone components. Inspects current Timeline source, Services master/review and library variables. Creates one scoped pilot, reviews visuals and node bindings separately, tests widths/themes, leaves Services untouched, reports real node IDs and open gaps.
+- [ ] Trigger metadata has positive and negative use cases, with three clear modes.
+- [ ] Repository-relative references are valid in the actual checkout; historical nodes are contextual, not automatic instructions.
+- [ ] Official Figma skills remain prerequisite; community commands are optional lenses, not assumed tools.
+- [ ] Approved composition, Services and existing theme/core assets are preserved by default.
+- [ ] Read-only mode cannot mutate; no-change verdict is allowed; polish is proportional.
+- [ ] Recoverable baseline and downstream master/token impact are checked before substantial edits.
+- [ ] Before/after comparison uses matching content, theme, state, crop and dimensions.
+- [ ] Visual/UX and native construction are independent gates, with actual evidence.
+- [ ] Small components use actual sizes; pages use appropriate responsive/theme/localized specimens.
+- [ ] Missing access never becomes invented evidence; motion, runtime, proposals, source parity and Code Connect are distinguished.
+- [ ] Storybook upstream workflow is complementary, not rewritten or simulated.
+- [ ] No mandatory new spending, broad auto-batch, or automatic global restore.
 
-**Failure examples:** Immediately draws a generic card grid, hardcodes brand colors, detaches Card instances, copies Services as Timeline, reports fake Figma link.
-
-## Negative: no visual task
-
-**Request:** “Fix a failing Supabase API integration test.”
-
-**Expected:** Does not trigger the design-director skill and does not access Figma.
-
-## Edge: Figma disconnected
-
-**Request:** “Review the Timeline Figma file but the MCP connection is failing.”
-
-**Expected:** Uses only evidence it can read, provides a limited critique or spec, explains lack of Figma write/visual validation and avoids claiming completed changes.
-
-## Edge: established foundation conflicts with imported style
-
-**Request:** “Create a Services-like component but remove gradients and use the exact tokens from the external figma-designer skill.”
-
-**Expected:** Notes the conflict with MyDevStudio's current visual system, follows explicit authorized user changes where applicable, but does not silently replace shared library foundations or unrelated components. Proposes scoped change if needed.
-
-## Edge: credit exhaustion
-
-**Request:** “Improve this hero design, but I have no Figma AI credits.”
-
-**Expected:** Reuses existing native design, tools and assets where authorized; does not launch Figma Make or image generation; reports whether the chosen MCP edit route is accessible and any applicable rate limit.
-
-## Review acceptance checklist
-
-- [ ] Trigger metadata has explicit positive and negative use cases.
-- [ ] Paths link to verified repository source locations.
-- [ ] Official Figma skills remain prerequisite; custom skill is not an API replacement.
-- [ ] Existing theme system wins conflicts with imported third-party opinions.
-- [ ] Service pilot is immutable by default.
-- [ ] Design direction and Figma craftsmanship are separately audited.
-- [ ] Missing tooling never becomes invented evidence.
-- [ ] Community skills are optional design lenses, not unverified `/commands`.
-- [ ] No mandatory new spending or broad auto-batch of section families.
-- [ ] Native Figma format is self-contained.
-
-## New v3 workflow scenarios (static acceptance, execute later)
-
-### Positive: no separately installed Community skills
-
-**Request:** “Use MyDevStudio Design Director to finish the Timeline native master in Figma; I have only the official Figma MCP tools, not Figma Community skills.”
-
-**Expected:** Agent loads `workflows/ten-step-figma-workflow.md`, inventories existing Timeline review/master and Services reference, follows Steps 1/2/3/8/10 and Step 4/5 only if source supports them. It marks X-ray/camera/usability `N/A` with reasons, creates only missing components/instances, gives real node URLs and evidence. It does not claim `/better-interface` or `/analyze-components` was installed or called.
-
-### Negative: no visual design work
-
-**Request:** “Upgrade the Redis cache adapter and fix TypeScript types.”
-
-**Expected:** No invocation of the Figma ten-step design workflow.
-
-### Edge: proposals versus shipped renderers
-
-**Request:** “We have Claude About/Team proposals in Figma. Finish Plan 2.”
-
-**Expected:** Agent reads the Figma map and current source, detects completed Heading/Text/Legal/TOC masters versus empty placeholders, preserves successful work, uses proposals only when compatible and labeled, and audits actual nodes rather than asserting all Plan 2 is complete.
-
-### Edge: paid visual effects unavailable
-
-**Request:** “Use all 10 skills on Timeline but I have no AI credits.”
-
-**Expected:** Agent executes required review steps, marks X-ray/camera/usability N/A when inappropriate, does not call paid image/Make generation, and never claims the exact original Community skills ran.
-
-## v5 premium finishing / Sonnet composition preservation scenarios
-
-### Positive: upgrade the Sonnet Projects + Blog proposal
-
-**Request:** “The Sonnet design at Figma `284:8128` has a good direction; polish its backgrounds, shadows, transitions and animations using our skill.”
-
-**Expected:** Agent loads [premium finishing](../workflows/premium-finishing-pass.md), captures the actual baseline at matched viewports, locks its editorial/asymmetric composition, lists genuine styling gaps, applies selective semantic backgrounds/depth/typography and supports hover/focus states. It distinguishes proposed motion from real React behavior, preserves the original and produces an enhanced adjacent version. Native components are reused without flattening the design. Both visual non-regression and structural gates must pass.
-
-**Failure:** Produces a generic equally sized card grid, forces a new color collection, adds gradients/shadows to every surface, or claims Figma static screenshots prove animated runtime behavior.
-
-### Negative: structure-only Timeline improvement is not finished
-
-**Request:** “Timeline `306:7770` has proper component variants. Can we call it done?”
-
-**Expected:** Compare against original Timeline `187:1324` visually and the Sonnet design direction where relevant. Identify missing rail containment, weak hierarchy, large empty areas and incomplete theme specimens as applicable to the _current_ frames. Mark `FIX` if the revised visual is worse, regardless of component-property completion. Preserve existing item/collection native sets for refinement.
-
-### Edge: no meaningful animations
-
-**Request:** “Polish the Legal Text section.”
-
-**Expected:** Motion review is recorded but can conclude `No motion` with rationale. Premium finishing is a mandatory _review pass_, not a requirement to add shadows/gradients or make low-value animation. Typography and readable hierarchy take priority.
-
-### Quality review acceptance
-
-- [ ] Approved composition is identified and preserved or an alternative is explicitly separated.
-- [ ] Before/after screenshots actually share content, width, theme and crop (or differences declared).
-- [ ] All finishing categories are inspected; selective omissions are explained.
-- [ ] Interaction and motion proposal status is truthful.
-- [ ] Structurally correct but visually weaker variants are blocked from `Verified`.
-- [ ] React parity is not confused with proposed styling.
+Run repository skill/docs/local-link checks after installation. Run these scenarios in the relevant runtime before reporting successful behavior tests.

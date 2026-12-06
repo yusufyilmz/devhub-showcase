@@ -1,51 +1,53 @@
-# MyDevStudio Design Director — installation and usage
+# MyDevStudio Design Director
 
-This folder is the **complete Claude Code/Codex skill**. Its original MyDevStudio ten-step procedures are inspired by Figma Community techniques, but they are **not copies** of the original third-party skills or a replacement for official Figma MCP capabilities.
+The canonical skill belongs in `.agents/skills/mydevstudio-design-director/`. It is a project-specific design workflow for Claude Code/Codex. It complements the official Figma MCP and Storybook skills; it does not install or impersonate them.
 
-## Install or update in the devhub-showcase repository
+## Install or review the updated bundle
 
-Download `mydevstudio-design-director-v5.zip` and run the following command **from your repository root**:
+The ZIP contains a single `mydevstudio-design-director/` folder. Extract to a temporary directory, compare against your local skill, and merge intentionally so uncommitted changes are not overwritten. Do not duplicate the skill under `.claude/skills` or `.cursor/skills` if those are already linked to `.agents/skills`.
 
-```bash
+```sh
 cd /Users/yusufyilmaz/code/freelance/projects/devhub-showcase
-unzip -o ~/Downloads/mydevstudio-design-director-v5.zip -d .
+tmp_dir=$(mktemp -d)
+unzip ~/Downloads/skill.zip -d "$tmp_dir"
+diff -ru .agents/skills/mydevstudio-design-director "$tmp_dir/mydevstudio-design-director" || true
 ```
 
-The archive contains just one top-level directory, `.agents/`. Nothing will be placed in the repository root except the already-existing `.agents/` hierarchy. Files go to `.agents/skills/mydevstudio-design-director/`. Existing matching files in that skill directory will be updated; unrelated project files will not be touched. If you have local changes to this skill, back it up before extracting. **On macOS, `.agents` is a hidden directory**, so use the terminal or `Cmd + Shift + .` in Finder to see it.
+After reviewing the diff, merge the approved files into the canonical directory. The archive is skill-only; it does not contain project plans, source code, credentials or other skills.
 
-The repository's `.claude/skills` symlink already points to `.agents/skills`, so do **not** make a second copy under `.claude`.
+## Choose an execution mode
+
+| Mode | Example |
+| --- | --- |
+| Review | Review these Figma components, no edits. |
+| Polish | Review Studio & editor and improve styles only where useful. |
+| Design | Create a new reusable Board template or redesign an approved screen as a separate proposal. |
+
+The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
 
 ## Files
 
-- [SKILL.md](SKILL.md) — entry point, triggering and mandatory workflow routing.
-- [Ten-step workflow](workflows/ten-step-figma-workflow.md) — operational design steps.
-- [Premium finishing pass](workflows/premium-finishing-pass.md) — **mandatory composition-preserving style, interaction, motion and non-regression gate**, built from review feedback.
-- [Section reconciliation](workflows/section-reconciliation.md) — continue already-started Figma families without recreating successful work.
-- [Claude start prompt](workflows/start.md) — ready-to-paste first task; **optional** because the skill already routes relevant work.
-- [Evaluation scenarios](references/evaluation.md) — acceptance criteria for validating agent quality; not a runtime dependency.
-- [Figma native-agent edition](references/figma-native-agent.md) — optional standalone text for Figma's own AI agent, **not required for Claude Code**.
-- [Figma craftsmanship](references/figma-craftsmanship.md), [library map](references/figma-library-map.md), and [review rubric](references/design-review-rubric.md) — reusable instructions and evidence standards.
+- [SKILL.md](SKILL.md): entry point and rules.
+- [Execution modes](workflows/execution-modes.md): scope, safety, coverage and evidence.
+- [Ten-step workflow](workflows/ten-step-figma-workflow.md): full creation/reconciliation procedure.
+- [Premium finishing](workflows/premium-finishing-pass.md): composition lock and non-regression.
+- [Section reconciliation](workflows/section-reconciliation.md): preserve and continue existing section families.
+- [Quality loop](workflows/design-quality-loop.md) and [section pilot](workflows/figma-section-pilot.md): targeted supporting procedures.
+- [Storybook integration](references/storybook-integration.md): official skills and runtime evidence; do not fork `/ui-review`.
+- [Figma craftsmanship](references/figma-craftsmanship.md), [library map](references/figma-library-map.md), [review rubric](references/design-review-rubric.md): reusable standards and project references.
+- [Evaluation scenarios](references/evaluation.md): behavior tests, not evidence that they ran.
+- [Native-agent edition](references/figma-native-agent.md): optional text for the Figma-native agent.
+- [Start prompt](workflows/start.md): optional section-rollout request.
 
-## Validate
+## Validate in the repository
 
-```bash
+```sh
 pnpm cli:skills validate
 pnpm check:skills
 pnpm check:docs
+pnpm check:links --no-external
 ```
 
-These commands must run in your own repository checkout. This archive was statically checked for internal Markdown links, zip integrity, and intended placement; actual Figma or Claude execution must be verified separately.
+These checks must run in the actual checkout; they do not prove visual quality or agent behavior. Test representative [evaluation scenarios](references/evaluation.md) against the connected Figma/Storybook runtime before declaring the workflow proven.
 
-## First task
-
-Ask Claude Code to use `mydevstudio-design-director`, follow [the reconciliation workflow](workflows/section-reconciliation.md) first, and then [the ten-step workflow](workflows/ten-step-figma-workflow.md). Inspect the completed Services pilot and existing section masters before beginning Timeline or any incomplete family. **Preserve the Sonnet composition direction and complete the finishing touches rather than replacing it with a plain structurally perfect design.** Don't spend AI/Make/image credits without approval.
-
-## Continuation plan
-
-For the active section-library rollout, use the [Figma library reconciliation and completion plan](../../plans/2026-12-05-figma-library-reconciliation.md). The current starting point is the native [Timeline masters node 306:7770](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=306-7770), not a new Services or Timeline scratch design.
-
-## v5 change from v4
-
-The main change is **composition lock → premium finishing → native component integration → side-by-side non-regression check**. It is now forbidden to mark a newer section `Verified` merely because its variants, bindings, and source parity pass when the screenshot visibly regresses against an approved earlier design. Sonnet Projects/Blog and About/Team are the preferred _creative_ direction; Timeline's earlier review is its family-specific visual reference. No extra Figma Community skill installs are required for these adapted procedures.
-
-This ZIP is intentionally **skill-only**: it updates `.agents/skills/mydevstudio-design-director/` and does not overwrite your ongoing `.agents/plans/2026-12-05-figma-library-reconciliation.md` or other repo files.
+For ongoing library rollout, use the [current reconciliation plan](../../plans/2026-12-05-figma-library-reconciliation.md) and the [library map](references/figma-library-map.md). Do not restart old pilots or assume a historical node has not changed.

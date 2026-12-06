@@ -88,4 +88,7 @@ test-results/
 # Personal Claude Code notes
 .claude.local.md
 
-/references/figma-v12/
+docs/references/figma-v12/
+
+debug-storybook.log
+.agents/handoffs/

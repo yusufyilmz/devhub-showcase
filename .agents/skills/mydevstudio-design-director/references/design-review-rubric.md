@@ -1,52 +1,45 @@
 # MyDevStudio design quality gate
 
-Score the _same artifact twice_: first as a critical product designer, then as a Figma library reviewer. A screenshot cannot prove bindings; node inspection cannot prove attractiveness. Mark criteria **Not verified** when evidence is unavailable. Use red/yellow/green as qualitative labels, not a fake numeric quality score.
+Assess the same artifact twice: as a product designer and as a Figma library reviewer. A screenshot cannot prove bindings; node inspection cannot prove attractiveness. Mark criteria Not verified where evidence is unavailable. Use red/yellow/green as qualitative labels, not a fake numeric score. Use [execution modes](../workflows/execution-modes.md) for scope and proportional coverage.
 
-## Track 1 — Creative and UX quality
-
-| Criterion | Green: convincing proof | Red: blocker |
-| --- | --- | --- |
-| **Concept and product fit** | Visual concept arises from user goal/content and fits MyDevStudio's premium visual identity | Generic interchangeable AI layout; the concept distracts from task |
-| **Hierarchy and legibility** | One clear focal point; headings, metadata, actions and supporting copy scan quickly at actual viewport | Critical copy clipped, unreadable, missing or too low contrast |
-| **Composition and rhythm** | Balanced whitespace, alignment, density, intentional asymmetry; feels designed, not randomly decorated | Chaotic structure, repetitive filler cards, overlapping content |
-| **Content realism and flexibility** | Uses real fixtures; optional links/long Turkish copy/empty content are handled | Invented functionality, misleading placeholder copy, broken overrides |
-| **Responsive and interactive UX** | Appropriate small-screen solution; visible focus/state; meaningful motion and reduced-motion behavior where tested | Unreachable controls, overflowing layout, inaccessible interactions |
-| **Visual differentiation** | Recognizably MyDevStudio, with one memorable restrained detail specific to this content family | Flat generic dashboard or decorative effects obscuring functionality |
-| **Baseline visual fidelity** | Original approved composition remains at least as appealing at matched viewport/content/theme; new concept is separately labeled | New version clearly loses approved hierarchy, layout balance or visual identity merely to make reuse easier |
-| **Premium finishing** | Backgrounds, depth/shadow, gradient/overlay, borders, typography, and interaction treatments were reviewed and selectively applied; deliberate no-effect choices explained | Unstyled/plain specimen is declared finished with no surface/depth/interaction review, or blanket effects obscure content |
-| **Motion decision** | Specific purposeful motion or explicitly justified no-motion; prototypes and runtime verification distinguished | Fake animation verification, inaccessible flashing/motion, decorative movement obscuring action |
-
-## Track 2 — Native Figma craft and engineering handoff
+## Creative and UX quality
 
 | Criterion | Green: convincing proof | Red: blocker |
 | --- | --- | --- |
-| **Native editability** | Text is real text; design isn't a flattened image; content is overrideable | Requested editable asset delivered as raster/screenshot |
-| **Token and theme bindings** | Semantic variables/styles bound; light, dark and alternate mode specimens tested | Hardcoded unrelated palette or unbound controls that break themes |
-| **Component integrity** | Shared Card/Button and other dependencies are true instances; properties/variants work | Visual copies/detached assets claimed to be reused instances |
-| **Layout resilience** | Auto Layout/constraints support actual required widths and copy lengths | Broken or overlapping frames at required widths |
-| **State and variant accuracy** | Source-supported modes, hover/focus/disabled/loading/empty/error cases represented as applicable | Missing requested renderer layout or essential state |
-| **Traceability** | Real node URLs, component/fixture mappings, known deviations and verification reported | Invented URLs, unverified Code Connect, edits to preserved Services master |
+| Concept and product fit | Content-driven, recognizable MyDevStudio identity appropriate for the surface | Generic interchangeable layout or concept that distracts from task |
+| Hierarchy and legibility | Clear focal point, readable metadata, actions and supporting copy at actual size | Critical content clipped, hidden, unreadable or inaccessible |
+| Composition and rhythm | Balanced whitespace, alignment, density, intentional asymmetry where useful | Chaotic structure, filler cards, overlapping content |
+| Content realism and flexibility | Real fixtures, optional links, long/localized copy and empty content handled as applicable | Invented functionality, misleading placeholders, broken overrides |
+| Responsive and interactive UX | Appropriate small-screen solution, visible state/focus, useful touch targets | Unreachable controls, overflowing layout, inaccessible interactions |
+| Visual differentiation | Recognizable and restrained, suitable to the UI's purpose | Decoration obscures functionality or an unstyled wireframe is called complete |
+| Baseline visual fidelity | Approved composition preserved or improved in matched views; alternatives labeled | Approved hierarchy, balance or identity lost merely to simplify structure |
+| Premium finishing | Relevant backgrounds, depth, typography and states deliberately evaluated; effects omitted where unnecessary | Missing essential surface hierarchy or blanket effects obscure content |
+| Motion decision | Purposeful movement or justified no-motion; prototype and runtime claims separate | Fake animation verification or distracting/inaccessible motion |
+
+## Native Figma craft and engineering handoff
+
+| Criterion | Green: convincing proof | Red: blocker |
+| --- | --- | --- |
+| Native editability | Real editable text, layout, properties and assets | Editable request delivered as screenshot |
+| Token and theme bindings | Semantic styles/variables, relevant modes inspected | Unrelated hardcoded palette or broken theme roles |
+| Component integrity | Actual shared instances, meaningful props/variants, existing identities retained | Detached copies claimed to be reusable instances |
+| Dependency safety | Scoped changes, affected consumers checked, approved consumers protected, rollback path where needed | Unapproved global master/token change or irreversible replacement |
+| Layout resilience | Auto Layout/constraints support actual sizes and copy lengths | Broken or overlapping frames at required widths |
+| State and variant accuracy | Necessary source-supported states represented truthfully | Missing essential state or invented shipped behavior |
+| Traceability | Actual node links, source/fixture mapping where relevant, verification gaps reported | Invented URLs, unverified Code Connect, edits to preserved references |
 
 ## Decision rules
 
-1. Any **red** in the agreed scope blocks claiming the pilot is complete. Name the issue and repair it, or report as unresolved.
-2. A **yellow** is an improvement: prioritize issues with highest impact on meaning, accessibility, composition or maintenance; do not endlessly repaint an otherwise passing design.
-3. A **green** requires evidence: inspected frame at named width, node structure, source fixture or actual interaction test. Write **Not verified** if no evidence.
-4. Apply the [premium finishing and non-regression procedure](../workflows/premium-finishing-pass.md). Compare matched screenshots against the **approved earlier composition**, not only against the finished Services pilot. The Sonnet Projects/Blog and About/Team proposals are art-direction references; the earlier Timeline review is the Timeline-specific baseline. Respect the separate source-parity track.
-5. Use the finished Services pilot for comparison of **craft, component reuse and responsive rigor**, not for copying its exact Cards/Gallery layouts.
-6. Visual QA should be done against real frames at the required sizes; compare rendered React only when accessible. Figma's static specimens do not prove keyboard, carousel or disclosure behavior.
-7. Score each track independently; do not let an impressive visual conceal broken Figma structure or let a perfect token audit excuse an unattractive design.
+- **Red:** blocking defect in agreed scope; repair if authorized or report unresolved. **Yellow:** concrete improvement with impact; do not endlessly repaint. **Green:** verified strength. **Not verified:** no evidence. Separate personal taste from observed issues.
+- **Keep unchanged** is valid when the existing design is clear, polished and appropriate. Never invent work to meet a change quota. A simple control does not need decorative differentiation.
+- For visual changes compare matched baseline and after screenshots using [premium finishing](../workflows/premium-finishing-pass.md). Preserve earlier approved composition and source parity separately. Do not equate structure with visual quality.
+- Use Services for craftsmanship and responsive rigor, not as the only visual template. Select art-direction references from [library map](figma-library-map.md) appropriate to the content.
+- Static Figma does not prove runtime keyboard, carousel, disclosure or motion behavior. Use real React/Storybook evidence when in scope.
 
 ## Adversarial review prompts
 
-- Could this design belong to any generic SaaS? What specifically communicates this section's content?
-- If all glows/gradients/motion were disabled, would the hierarchy still work?
-- Can the user find the key information or action in three seconds?
-- What happens with the longest realistic heading, optional link and empty data?
-- Is this actually a reusable component instance bound to the design system, or just a visual copy?
-- Does the mobile variant preserve content and controls rather than merely shrinking them?
-- Did you **verify** this claim, or infer it from a screenshot?
+Could the design belong to any generic SaaS? Does hierarchy work with effects off? Can a user find the key action quickly? Does the longest relevant text fit? Is this a real linked component and are its properties usable? Does mobile preserve information and controls? Will changing the master affect approved designs? Did you verify or infer? Would the user prefer the new version to the approved one?
 
-## Non-regression gate (hard stop)
+## Non-regression hard stop
 
-A section with excellent variable bindings but visually poorer composition than the approved earlier frame is **not complete**. Mark Visual `FIX`, preserve both versions, identify the exact degradation (e.g. Timeline rail at the edge, tiny metadata, loss of contained hierarchy, huge dead space, mobile compression), and improve before proceeding. No improvement is established without a matched before/after visual inspection.
+A structurally better but visually poorer design is not complete. Mark Visual FIX, stop propagation, preserve baseline and candidate, identify the exact degradation (rail position, tiny metadata, loss of contained hierarchy, dead space, mobile compression), and recover only scoped changes when safe. Do not globally restore a file or claim improvement without matched evidence.

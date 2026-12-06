@@ -14,13 +14,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "../../components/dropdown-menu";
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "../../components/sidebar";
+} from "../../core/dropdown-menu";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "../../core/sidebar";
 import { teamSwitcherStyles } from "./styles";
 import type { TeamSwitcherOptions } from "./types";
 

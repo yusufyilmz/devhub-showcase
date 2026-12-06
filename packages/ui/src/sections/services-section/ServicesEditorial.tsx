@@ -1,7 +1,7 @@
 import { cn } from "cn";
 
 import { Card } from "../../cards";
-import { ItemContent } from "../collection-view/CollectionView";
+import { ItemContent } from "../../display/collection-view/ItemContent";
 import type { SectionProps } from "../types";
 
 /** The "services-editorial" layout: heading beside a numbered stack of service cards. */

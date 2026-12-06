@@ -21,7 +21,7 @@
 | `MyDevStudio · Type` | **14** | `Base`, `Small`, `Large` | `text/*` font size, `font/{sans,mono}` families, `weight/*` font weights |
 | `MyDevStudio · Motion & Border` | **8** | `Default` | Durations/easing as documentation and prototype guidance; strokes as widths |
 | `MyDevStudio · Font` | **1** | `Sans`, `Serif`, `Mono` | `font/body` semantic font-family switch |
-| **Total** | **118** | | **54 existing local text styles** also audited; use named styles, not only raw font properties |
+| **Total** | **118** | - | **54 existing local text styles** also audited; use named styles, not only raw font properties |
 
 ### Layout — exact spacing values in pixels
 

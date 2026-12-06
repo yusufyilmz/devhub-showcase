@@ -9,7 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "../../components/dropdown-menu";
+} from "../../core/dropdown-menu";
 
 type LanguageSwitchProps = {
   /** The interface locale on this page. */

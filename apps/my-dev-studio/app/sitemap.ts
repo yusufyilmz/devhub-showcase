@@ -16,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   return [
     { url: urls.studio.siteUrl().toString() },
+    { url: new URL("/auth/privacy", urls.studio.siteUrl()).href },
+    { url: new URL("/auth/terms", urls.studio.siteUrl()).href },
     ...sites.map(({ handle, path }) => ({
       url: new URL(publicSitePath(handle, path), urls.studio.siteUrl()).href,
     })),

@@ -1,9 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
   "aliases": {
-    "components": "@shared/ui/components",
+    "components": "@shared/ui/core",
     "lib": "@shared/ui/utils",
-    "ui": "@shared/ui/components",
+    "ui": "@shared/ui/core",
     "utils": "cn",
     "views": "@shared/ui/views"
   },

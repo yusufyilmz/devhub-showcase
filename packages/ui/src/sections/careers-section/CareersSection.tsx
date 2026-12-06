@@ -3,8 +3,8 @@ import "../section/sections.css";
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 
-import { ItemContent } from "../collection-view/CollectionView";
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { ItemContent } from "../../display/collection-view/ItemContent";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
 import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
@@ -35,7 +35,7 @@ export function CareersSection(props: SectionProps) {
         width="contained"
       >
         <div className={sectionFrameProseClassName}>
-          <SectionCollectionView {...props} type="careers" />
+          <ItemCollections {...props} />
         </div>
       </SectionFrame>
     );

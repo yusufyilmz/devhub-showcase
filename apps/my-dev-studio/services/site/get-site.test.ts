@@ -7,6 +7,8 @@ describe("platform route classification", () => {
     for (const path of [
       "/",
       "/login",
+      "/auth/privacy",
+      "/auth/terms",
       "/studio",
       "/studio/jobs",
       "/studio/billing",

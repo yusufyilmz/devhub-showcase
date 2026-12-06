@@ -11,7 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "../../components/sheet";
+} from "../../core/sheet";
 import { MenuIcon } from "../../icons/Icons";
 import { MenuItems } from "./MenuItems";
 import type { MobileMenuOptions } from "./types";

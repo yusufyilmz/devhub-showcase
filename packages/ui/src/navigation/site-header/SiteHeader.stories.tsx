@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../buttons/button";
-import { Sidebar, SidebarContent, SidebarInset, SidebarProvider } from "../../components/sidebar";
+import { Sidebar, SidebarContent, SidebarInset, SidebarProvider } from "../../core/sidebar";
 import { SiteHeader } from "./SiteHeader";
 
 const meta = {

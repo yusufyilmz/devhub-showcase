@@ -3,7 +3,7 @@
 
 import { useId } from "react";
 
-import { Label as LibraryLabel } from "../../components/label";
+import { Label as LibraryLabel } from "../../core/label";
 import { radioButtonClassName, radioButtonStyles } from "./styles";
 import type { RadioButtonOptions } from "./types";
 

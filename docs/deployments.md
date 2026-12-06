@@ -81,4 +81,4 @@ node tools/cli/ci/changes.ts --paths packages/ui/src/example.tsx
 node tools/cli/ci/changes.ts --paths docs/example.md
 ```
 
-See the [manual acceptance guide](testing/manual/deployments.md) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.
+See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

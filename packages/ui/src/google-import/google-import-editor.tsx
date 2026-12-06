@@ -13,8 +13,8 @@ import { applyGoogleProfile, type GoogleImportField } from "@shared/lib/profiles
 
 import { Button } from "../buttons";
 import { Card } from "../cards";
-import { Checkbox } from "../components/checkbox";
-import { Label as LibraryLabel } from "../components/label";
+import { Checkbox } from "../core/checkbox";
+import { Label as LibraryLabel } from "../core/label";
 import { Eyebrow } from "../display/typography/Eyebrow";
 import { GoogleImportReview } from "./google-import-review";
 import { googleImportEditorStyles } from "./styles";

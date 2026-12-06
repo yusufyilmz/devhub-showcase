@@ -15,7 +15,7 @@ A comprehensive background component that respects the theme system and provides
 ## Basic Usage
 
 ```tsx
-import { Background } from '@shared/ui/components/v2'
+import { Background } from '@shared/ui/background'
 
 // Basic background
 <Background variant="card">
@@ -25,7 +25,7 @@ import { Background } from '@shared/ui/components/v2'
 // With pattern
 <Background
   variant="default"
-  pattern="dots"
+  dots={{ size: 20 }}
   gradient="sunset"
 >
   Content
@@ -41,6 +41,35 @@ import { Background } from '@shared/ui/components/v2'
 </Background>
 ```
 
+## Layered effects
+
+Pass an options object to enable each decorative layer. Stack the layers on any surface variant. The order from back to front is gradient, grid, lines, then dots.
+
+```tsx
+<Background
+  className="min-h-64 p-lg"
+  variant="card"
+  gradient={{ x: 40, y: 10, colorStart: "var(--primary)", opacity: 0.35 }}
+  grid={{ width: 36, height: 24, opacity: 0.5 }}
+  dots={{ size: 18, radius: 1.5 }}
+  mask={{ x: 40, y: 20, radius: 75 }}
+>
+  Content
+</Background>;
+```
+
+| Prop | Options | Default appearance |
+| --- | --- | --- |
+| `gradient` | `type`, `colorStart`, `colorEnd`, radial `x`/`y`/`width`/`height`, linear `angle` | Centered radial wash that fades to transparent |
+| `dots` | `color`, `size` (spacing), `radius` | 1px dots every 16px |
+| `grid` | `color`, `width`, `height`, `thickness` | 32px square cells with 1px lines |
+| `lines` | `color`, `size` (spacing), `thickness`, `angle` | 1px lines every 16px at 135° |
+| `mask` | `x`, `y`, `radius`, `cursor` | Centered fade with a 70% radius |
+
+Each layer also accepts `display: false` and an `opacity` from 0 to 1. Pattern measurements use pixels for numbers and accept CSS lengths such as `"1.5rem"`. Gradient and mask measurements use percentages for numbers and accept CSS lengths or percentages. Angles use degrees. Color options accept CSS colors and theme variables such as `var(--primary)`.
+
+The mask applies to these decorative layers. Set `cursor: true` to follow the mouse over the background. The mask uses its configured position when the mouse leaves, on touch screens, or when reduced motion is enabled.
+
 ## Props
 
 ### Background Props
@@ -49,7 +78,7 @@ import { Background } from '@shared/ui/components/v2'
 | --- | --- | --- | --- |
 | `variant` | `'default' \| 'primary' \| 'secondary' \| 'accent' \| 'card' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'popover' \| 'transparent'` | `'default'` | Background variant |
 | `pattern` | `'none' \| 'dots' \| 'grid' \| 'diagonal' \| 'stripes' \| 'waves' \| 'noise'` | `'none'` | Background pattern |
-| `gradient` | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'rainbow' \| 'sunset' \| 'ocean' \| 'forest' \| 'fire' \| 'ice' \| 'earth' \| 'sky' \| 'cosmic'` | `'none'` | Gradient background |
+| `gradient` | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'rainbow' \| 'sunset' \| 'ocean' \| 'forest' \| 'fire' \| 'ice' \| 'earth' \| 'sky' \| 'cosmic'` or a gradient options object | `'none'` | Gradient background |
 | `overlay` | `'none' \| 'subtle' \| 'medium' \| 'strong' \| 'primary' \| 'accent' \| 'gradient'` | `'none'` | Overlay effect |
 | `animation` | `'none' \| 'pulse' \| 'bounce' \| 'spin' \| 'ping' \| 'wiggle' \| 'float' \| 'glow'` | `'none'` | Animation effect |
 | `blur` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'none'` | Backdrop blur |
@@ -155,7 +184,7 @@ import {
   GradientBackground,
   PatternBackground,
   PrimaryBackground
-} from '@shared/ui/components/v2'
+} from '@shared/ui/background'
 
 <PrimaryBackground>Primary content</PrimaryBackground>
 <CardBackground>Card content</CardBackground>

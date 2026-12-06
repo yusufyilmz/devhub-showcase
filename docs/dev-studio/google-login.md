@@ -7,7 +7,7 @@ The Studio login offers **Continue with Google** alongside email/password when S
 Replace `https://your-app.example` and `YOUR_PROJECT_REF` with the actual deployment origin and Supabase project reference. These are placeholders, not values to paste into production.
 
 1. In [Google Auth Platform](https://console.cloud.google.com/auth/overview), select your project, configure branding/audience, and create an OAuth client of type **Web application**. Use `openid`, email and profile scopes. If the consent app is in testing mode, add your owner Google account as a test user.
-2. Add `https://your-app.example` as an authorized JavaScript origin. Add `http://localhost:3000` for local development if needed.
+2. Add `https://your-app.example` as an authorized JavaScript origin. Add `http://localhost:3001` for local development if needed.
 3. Add this **Google authorized redirect URI**:
 
    ```text
@@ -18,11 +18,31 @@ Replace `https://your-app.example` and `YOUR_PROJECT_REF` with the actual deploy
 5. In your Supabase project's URL Configuration, set the production Site URL and allow these application callback URLs:
 
    ```text
-   https://yusufdevhub.vercel.app/auth/callback
-   http://localhost:3000/auth/callback
+   https://mydevstudio.vercel.app/auth/callback
+   http://localhost:3001/auth/callback
    ```
 
    Add exact callback URLs for any other domain you actually use, such as `https://devhub-showcase.vercel.app/auth/callback`. Both the Google application origin and Supabase redirect allow list must cover that domain. Avoid broad production wildcards.
+
+## Consent screen branding and policy links
+
+The provider consent screen is hosted by Google. Login-page text cannot configure its app name, logo or policy links. In [Google Auth Platform → Branding](https://console.cloud.google.com/auth/branding), select the Google Cloud project whose OAuth client is configured in Supabase and enter:
+
+| Field                 | MyDevStudio value                                                  |
+| --------------------- | ------------------------------------------------------------------ |
+| App name              | `MyDevStudio`                                                      |
+| Application home page | `https://mydevstudio.vercel.app/`                                  |
+| Privacy policy        | `https://mydevstudio.vercel.app/auth/privacy`                      |
+| Terms of service      | `https://mydevstudio.vercel.app/auth/terms`                        |
+| User support email    | The maintainer's monitored support email shown on the policy pages |
+
+Use the actual canonical deployment domain if it differs. Deploy the pages through the normal reviewed process before registering these links. Confirm they load while signed out. The homepage footer and login page link to the same public policies. The policy pages describe the platform's practices; they are separate from legal sections users add to their own PageForge sites.
+
+Configure the corresponding authorized domains and follow Google's branding verification requirements for the app's audience and publishing status. Use MyDevStudio's own branding and policies, not those of Mezatonline, Fitness AI Connector or another OAuth project. If an unrelated name appears, check the selected Google Cloud project and the OAuth client registered with Supabase.
+
+Basic login requests identity only. Google provides name, profile picture and email for account identification. Additional Google profile import and Calendar/Tasks connections retain their separate permission steps. No page-creation or import flow is changed by the policy links. Previously authorized users may not see Google's consent screen again; the app retains the account picker and does not force repeated consent. To verify first consent, use a disposable Google account or revoke only that test account's connection at [Google Account connections](https://myaccount.google.com/connections), then sign in again.
+
+See [Google's OAuth branding documentation](https://support.google.com/cloud/answer/15549049) and the [manual policy and consent guide](../testing/manual-testing.md#auth-policies). Live Google branding configuration and provider verification must be recorded separately from local UI tests.
 
 ## Workspaces and the original site owner
 

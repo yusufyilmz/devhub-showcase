@@ -22,6 +22,21 @@ describe("SiteLoginScreen", () => {
     expect(screen.getByRole("button", { name: /Continue as local test user/i })).toBeTruthy();
   });
 
+  it.each([true, false])(
+    "keeps public policies available with Google enabled: %s",
+    (googleEnabled) => {
+      render(<SiteLoginScreen googleEnabled={googleEnabled} site="my-dev-studio" />);
+      expect(screen.getByRole("link", { name: "Privacy Policy" }).getAttribute("href")).toBe(
+        "/auth/privacy",
+      );
+      expect(screen.getByRole("link", { name: "Terms of Service" }).getAttribute("href")).toBe(
+        "/auth/terms",
+      );
+      expect(screen.queryByRole("checkbox")).toBeNull();
+      expect(screen.queryByText(/Google sign-in shares your name/) !== null).toBe(googleEnabled);
+    },
+  );
+
   it("hides Google and the separator when the provider is unavailable", () => {
     render(<SiteLoginScreen googleEnabled={false} site="my-dev-studio" />);
     expect(screen.queryByRole("button", { name: "Continue with Google" })).toBeNull();

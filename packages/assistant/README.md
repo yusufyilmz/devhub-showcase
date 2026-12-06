@@ -15,4 +15,4 @@ Server workflows and client components have distinct exports: `@shared/assistant
 
 Apps supply verified sessions, cookies, origin checks, environment settings, server actions and authenticated transport. Fitness UI receives request/notification callbacks; proposals remain drafts until explicitly reviewed and saved. Shared code must never import either app. Primitive controls and global styles remain in `@shared/ui`.
 
-Run `pnpm typecheck`, `pnpm test` and `pnpm check:exports`. See the [manual migration guide](../../docs/testing/manual/assistant-package.md) for local and preview checks. Tests use fictional fixtures and stubbed providers; provider credentials and private owner context never belong in browser code or logs.
+Run `pnpm typecheck`, `pnpm test` and `pnpm check:exports`. See the [manual migration guide](../../docs/testing/manual-testing.md#assistant-package) for local and preview checks. Tests use fictional fixtures and stubbed providers; provider credentials and private owner context never belong in browser code or logs.

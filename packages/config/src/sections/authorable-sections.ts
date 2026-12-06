@@ -150,6 +150,7 @@ const sectionLayouts = {
   hero: [
     { id: "hero-centered", label: "Centered introduction" },
     { id: "hero-cover", label: "Full-width image" },
+    { id: "hero-cinematic", label: "Cinematic background" },
   ],
   plans: [{ id: "pricing-comparison", label: "Plan comparison" }],
   pricing: [{ id: "pricing-comparison", label: "Plan comparison" }],
@@ -168,6 +169,13 @@ export function getSectionLayouts(type: AuthorableSectionType): readonly Section
 }
 
 export type SectionOptions = {
+  background?: {
+    kind: "video" | "gif";
+    url: string;
+    poster?: string;
+    position?: "center" | "top" | "bottom";
+    overlay?: "soft" | "strong";
+  };
   description?: string;
   layout?: SectionLayout["id"];
   alignment?: "left" | "center" | "right";

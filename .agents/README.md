@@ -39,7 +39,7 @@ Exit codes: 0 match (including multiple symbol owners), 1 command syntax error, 
 
 This repository uses `packages/*/CATALOG.md`, `.agents/skills`, `docs/`, root `DESIGN.md`, and package export maps. A generated `.ai` folder is not a catalog or skill source. `.ai/manifest.json`, when a project actually ships one, supplies bundled symbols only.
 
-Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../tools/cli/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual/repository-lookup.md) for checks.
+Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../tools/cli/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual-testing.md#repository-lookup) for checks.
 
 ## Keep catalogs current
 

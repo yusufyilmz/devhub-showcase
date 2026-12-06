@@ -4,8 +4,8 @@ import "../section/sections.css";
 import { cn } from "cn";
 
 import { Card } from "../../cards";
-import { ItemContent } from "../collection-view/CollectionView";
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { ItemContent } from "../../display/collection-view/ItemContent";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 
@@ -30,7 +30,7 @@ export function FeaturesSection(props: SectionProps) {
         {section.options?.description && (
           <p className={presenterStyles.element8}>{section.options.description}</p>
         )}
-        <SectionCollectionView {...props} type="features" />
+        <ItemCollections {...props} />
       </section>
     );
   }

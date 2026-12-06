@@ -6,7 +6,7 @@ export const themePreferenceAliases: Record<string, Record<string, string>> = {
   animation: { base: "smooth", elastic: "bouncy" },
   border: { moderate: "base" },
   radius: { circle: "pill", moderate: "base", none: "square" },
-  shadow: { deep: "strong" },
+  shadow: { deep: "strong", subtle: "soft" },
   spacing: { cozy: "spacious", extra: "spacious", relaxed: "spacious", wide: "spacious" },
   transition: { elastic: "bouncy" },
 };
@@ -19,10 +19,8 @@ export function cleanThemePreferences(value: unknown): ThemePreferences {
         ([key, entry]) =>
           [
             key,
-            key === "spacing" &&
-            typeof entry === "string" &&
-            Object.hasOwn(themePreferenceAliases.spacing ?? {}, entry)
-              ? themePreferenceAliases.spacing?.[entry]
+            typeof entry === "string" && Object.hasOwn(themePreferenceAliases[key] ?? {}, entry)
+              ? themePreferenceAliases[key]?.[entry]
               : entry,
           ] as const,
       )

@@ -1,8 +1,0 @@
-Use the MyDevStudio design director skill at `.agents/skills/mydevstudio-design-director/SKILL.md`.
-Follow `.agents/plans/2026-12-05-figma-v12-pages-sonnet-design.md`, the master plan and 64-screen inventory.
-
-First audit the live page and existing Figma assets. Source of truth priority: live React implementation, approved native Figma components/sections, then V12 HTML mockup as a UX reference. Classify each screen KEEP, POLISH ONLY, or DESIGN NEEDED. Reuse existing Figma semantic tokens, text styles, 10–15 themes, buttons, icons, cards, sections, and linked instances before creating anything. Homepage may be redesigned with existing components only; preserve completed global headers/footers and studio chat, and preserve the behavior/privacy/publishing requirements from V12.
-
-Create complete screens in the dedicated Pages Figma page and reusable starter compositions in Templates (create the Templates page only if absent). Keep optional Calendar, Tasks, Board, Fitness, Assistant and Jobs as pages inside user sites; Billing stays account-only. Design at 1440, 768 where layout changes, and 375 for mobile; test light/dark/Copper and long Turkish copy when relevant. Record actual node IDs, screenshots, Storybook/React source, static/prototype/runtime behavior, and checklist evidence.
-
-Avoid overlap with Opus review work and respect the approved section-library structure.

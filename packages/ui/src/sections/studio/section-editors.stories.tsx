@@ -13,6 +13,7 @@ import {
 } from "@shared/config";
 import type { SectionLibrary } from "@shared/runtime/studio";
 
+import { EditSection } from "../../editors/editors";
 import { SelectField } from "../../forms";
 import { SectionLibraryProvider } from "../../providers";
 import {
@@ -21,7 +22,6 @@ import {
   LanguagesEditor,
   ProjectsEditor,
 } from "../careers-section";
-import { EditSection } from "../editors/editors";
 import { HeroSettingsEditor } from "../hero-section";
 import { SkillsEditor } from "../skills-section/skills-editor";
 import { CustomSectionsEditor } from "./custom-sections-editor";

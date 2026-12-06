@@ -1,5 +1,6 @@
 import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
 
 import { HomeFooter } from "./footer";
 
@@ -25,6 +26,18 @@ const meta = {
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
+      "href",
+      "/auth/privacy",
+    );
+    await expect(canvas.getByRole("link", { name: "Terms of Service" })).toHaveAttribute(
+      "href",
+      "/auth/terms",
+    );
+  },
+};
 export const Narrow: Story = { args: { width: 360 } };
 export const Wide: Story = { args: { width: 1440 } };

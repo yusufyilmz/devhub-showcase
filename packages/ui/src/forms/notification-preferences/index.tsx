@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { StudioButton } from "../../buttons/studio-button";
-import { Alert, AlertDescription } from "../../components/alert";
+import { Alert, AlertDescription } from "../../core/alert";
 import type { NotificationPreferencesProps } from "./types";
 
 export type { NotificationPreferencesProps } from "./types";

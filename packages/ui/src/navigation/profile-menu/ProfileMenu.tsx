@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../components/dropdown-menu";
+} from "../../core/dropdown-menu";
 import { LogOutIcon } from "../../icons";
 import { profileMenuStyles } from "./styles";
 import type { ProfileMenuProps } from "./types";

@@ -1,6 +1,6 @@
 import "../section/sections.css";
 
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 
@@ -24,7 +24,7 @@ export function TechnicalSkillsSection(props: SectionProps) {
       {section.options?.description && (
         <p className={presenterStyles.element8}>{section.options.description}</p>
       )}
-      <SectionCollectionView {...props} type="technical-skills" />
+      <ItemCollections {...props} />
     </section>
   );
 }

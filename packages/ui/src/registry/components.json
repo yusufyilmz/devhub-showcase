@@ -249,9 +249,9 @@
       "columns": ["Export", "Path", "Use"],
       "entries": [
         {
-          "export": "`@shared/ui/components`",
+          "export": "`@shared/ui/core`",
           "path": "`src/components/index.ts`",
-          "use": "shadcn-style primitives (Button, Card, Carousel, Dialog, Tabs, Table, etc.) and shared controls. Import one file as `@shared/ui/components/<name>`, e.g. `@shared/ui/components/carousel`"
+          "use": "shadcn-style primitives (Button, Card, Carousel, Dialog, Tabs, Table, etc.) and shared controls. Import one file as `@shared/ui/core/<name>`, e.g. `@shared/ui/core/carousel`"
         },
         {
           "export": "`@shared/ui/icons`",
@@ -1211,7 +1211,7 @@
       "portfolio-theme": ["studio", "paper", "graphite", "bloom", "gloom", "ink", "dune", "harbor"],
       "radius": ["none", "square", "small", "base", "moderate", "rounded", "pill", "circle"],
       "scale": ["small", "base", "large", "90", "95", "100", "105", "110", "120"],
-      "shadow": ["none", "soft", "subtle", "medium", "strong", "deep"],
+      "shadow": ["none", "soft", "medium", "strong"],
       "spacing": ["compact", "comfortable", "spacious"],
       "theme": ["light", "dark", "system"],
       "tracking": ["tight", "wide"],

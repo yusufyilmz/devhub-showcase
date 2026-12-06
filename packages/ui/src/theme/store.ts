@@ -43,7 +43,7 @@ export const initialState: ThemeConfig = {
   perspective: "normal" as PerspectiveStyle,
   radius: "moderate" as RadiusStyle,
   scale: "100" as ScaleStyle,
-  shadow: "subtle" as ShadowStyle,
+  shadow: "soft" as ShadowStyle,
   spacing: "comfortable" as SpacingStyle,
   theme: "system" as ThemeMode,
   tracking: "tight" as TrackingStyle,

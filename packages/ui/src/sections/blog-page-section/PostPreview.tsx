@@ -5,9 +5,9 @@ import { getSocialWork } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
 import { Card } from "../../cards";
-import { ItemContent } from "../collection-view/CollectionView";
-import { ItemMedia } from "../item-media/ItemMedia";
-import { isSectionImage } from "../item-media/section-image";
+import { ItemContent } from "../../display/collection-view/ItemContent";
+import { ItemMedia } from "../../display/media/ItemMedia";
+import { isSectionImage } from "../../display/media/iis-section-image";
 import { PostMetadata } from "./Post";
 import type { PostOptions } from "./types";
 

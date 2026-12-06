@@ -21,8 +21,6 @@ export type ItemContentOptions = {
   language?: SectionProps["language"];
 };
 
-export type CollectionViewOptions = SectionProps & { type: AuthorableSectionType };
-
 export type SpecialViewOptions = SectionProps & { type: AuthorableSectionType };
 
 export type SectionProps = {

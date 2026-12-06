@@ -123,7 +123,7 @@ The PATCH uses `keepalive`. Options: keep the route (current plan), or use `navi
 
 ### Step 5: Clean up and document
 
-Update `docs/dev-studio/section-templates.md` and any other doc that names a removed endpoint (grep `api/` in `docs/`). Regenerate catalogs with `pnpm generate:catalogs` and verify with `pnpm check:catalogs` whenever a shared package export changes. Update the manual testing guide for the Studio flows that changed (`docs/testing/manual/index.md` entry and the feature guide), following the manual review contract.
+Update `docs/dev-studio/section-templates.md` and any other doc that names a removed endpoint (grep `api/` in `docs/`). Regenerate catalogs with `pnpm generate:catalogs` and verify with `pnpm check:catalogs` whenever a shared package export changes. Update the manual testing guide for the Studio flows that changed (`docs/testing/manual-testing.md#index` entry and the feature guide), following the manual review contract.
 
 ## Verification matrix
 
@@ -137,7 +137,7 @@ Update `docs/dev-studio/section-templates.md` and any other doc that names a rem
 | Biome | `pnpm check:lint` on changed files | Pass | Passed on the pilot files. |
 | Full gate | `pnpm check` and `pnpm test` | Pass | Not run. |
 | Browser | `pnpm test:e2e:studio` (needs `pnpm exec playwright install chromium`) | Pass | Not run. Requires fixture environment. |
-| Manual guide | `docs/testing/manual/<feature>.md` | Reviewed | Not run. |
+| Manual guide | `docs/testing/manual-testing.md#<feature-section>` | Reviewed | Not run. |
 
 Do not mark verification as passed from source inspection. Distinguish CI, local, fixture and production evidence.
 
@@ -190,8 +190,8 @@ Do not mark verification as passed from source inspection. Distinguish CI, local
 - [~] **P3.3** Schedule routes converted 2026-12-04: `packages/lib/src/services/portfolio/schedule.ts` now exposes `runSchedule` (result objects; the Response wrapper is removed), `services/publication/publication-schedule.ts` (7 tests), `publication` provider group `schedule`, and bindings on both pages. Both route folders deleted. The old route test (`get-schedule-handlers.test.ts`) was removed, and its cases are covered by the new tests except origin and method checks, which Next handles for server actions. Assistant routes were converted afterwards (see the next entry).
 - [x] **P4.1** Keep-list routes confirmed unchanged: `git diff` on billing, cron, jobs/linkedin, chat, auth, portfolio-access, companion-progress and account-preferences folders is empty (2026-12-04).
 - [ ] **P4.2** `account-preferences` decision recorded with the owner (keep route, beacon, or accepted risk). No code change before this decision.
-- [~] **P5.1** Docs updated (`docs/dev-studio/section-templates.md` and any other doc naming a removed endpoint); `pnpm check:catalogs` passes. 2026-12-04: `section-templates.md` names no endpoint, so no change. Still naming removed endpoints, not edited: `docs/testing/private-cv-versions.md` (`/api/cv-variants` GET/PUT), `docs/testing/publication-foundation.md` (`/api/profile-history`, `/api/publication`, `/api/managed/PROFILE_ID/history`), `docs/testing/manual/publication.md`, `docs/testing/manual/cv-versions.md`, `docs/testing/manual/revision-history.md`. These need the Studio UI path for each manual step, which is a judgement call. `urls.studio.cvVariants` stays, because the kept PDF route uses it.
-- [ ] **P5.2** Manual guide and `docs/testing/manual/index.md` updated for the changed Studio flows; steps not executed remain **Not run**.
+- [~] **P5.1** Docs updated (`docs/dev-studio/section-templates.md` and any other doc naming a removed endpoint); `pnpm check:catalogs` passes. 2026-12-04: `section-templates.md` names no endpoint, so no change. Still naming removed endpoints, not edited: `docs/testing/private-cv-versions.md` (`/api/cv-variants` GET/PUT), `docs/testing/publication-foundation.md` (`/api/profile-history`, `/api/publication`, `/api/managed/PROFILE_ID/history`), `docs/testing/manual-testing.md#publication`, `docs/testing/manual-testing.md#cv-versions`, `docs/testing/manual-testing.md#revision-history`. These need the Studio UI path for each manual step, which is a judgement call. `urls.studio.cvVariants` stays, because the kept PDF route uses it.
+- [ ] **P5.2** Manual guide and `docs/testing/manual-testing.md#index` updated for the changed Studio flows; steps not executed remain **Not run**.
 - [ ] **P5.3** Full gate run and results recorded: `pnpm check`, `pnpm test`, and `pnpm test:e2e:studio` with actual output, or the blocker recorded.
 - [ ] **P5.4** Diff reviewed for unrelated changes and secrets; PR opened only on user request.
 

@@ -46,7 +46,7 @@ Paths marked new are proposed. Verify paths on freshly fetched main before codin
 | App composition | New `apps/my-dev-studio/views/page-builder/page-builder-workspace.tsx`; existing `views/published/{PortfolioLayout,registered-sections}.tsx` and public route |
 | Create/edit integration | Existing `packages/assistant/src/components/studio/workspace/{profile-editor,portfolio-setup,preview-content}.tsx` and `portfolio-setup/stage-content.tsx` |
 | Assistant | Existing `packages/assistant/src/models/{portfolio-edit-model,studio-agent-prompt}.ts`; new `models/page-proposal.ts`; existing task validation and request binding |
-| Guides and inventory | New `docs/reference/section-layout-inventory.md`, `docs/testing/manual/page-builder.md`; existing `docs/testing/manual/shared-ui-inventory.md`, manual index, section-system and section-template docs |
+| Guides and inventory | New `docs/reference/section-layout-inventory.md`, `docs/testing/manual-testing.md#pageforge-builder`; existing `docs/testing/manual-testing.md#shared-ui-inventory`, manual index, section-system and section-template docs |
 
 ## Execution and verification loop
 

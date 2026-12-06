@@ -5,7 +5,7 @@ import { Fragment, isValidElement, type PointerEvent, useState } from "react";
 import { cn } from "cn";
 import { useReducedMotion } from "framer-motion";
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../components/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../core/tooltip";
 import type { AnimatedTooltipProps } from "./types";
 
 export function AnimatedTooltip({

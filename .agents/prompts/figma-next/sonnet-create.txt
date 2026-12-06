@@ -1,0 +1,1 @@
+This former Sonnet-first phase prompt is superseded by v6. GPT Work owns this phase: use prompts/figma-next/gpt-create.txt in GPT Work. Sonnet receives only a specific creative exploration brief using prompts/figma-next/sonnet-master.txt. Preserve all existing designs and progress; no mandatory duplicate page versions.

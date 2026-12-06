@@ -5,7 +5,7 @@ import { useTransition } from "react";
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
-import { Badge } from "../../components/badge";
+import { Badge } from "../../core/badge";
 import {
   Empty,
   EmptyContent,
@@ -13,7 +13,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "../../components/empty";
+} from "../../core/empty";
 import { List, ListItem } from "../../display";
 import { InboxIcon } from "../../icons";
 import { ReviewButton } from "./ReviewButton";

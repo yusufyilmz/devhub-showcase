@@ -4,11 +4,11 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Card } from "../../cards";
 import { FlexCol } from "../../layout/flex";
+import { Code } from "../code";
 import {
   Body1,
   Body2,
   Caption,
-  Code,
   Heading1,
   Heading2,
   Heading3,

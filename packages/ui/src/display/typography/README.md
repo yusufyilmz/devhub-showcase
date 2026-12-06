@@ -13,7 +13,7 @@ A comprehensive typography system that respects the theme and provides semantic 
 ## Basic Usage
 
 ```tsx
-import { Typography } from '@shared/ui/components/v2'
+import { Typography } from '@shared/ui/core/v2'
 
 // Basic typography
 <Typography  variant="h1">Main Heading</Typography>
@@ -74,7 +74,7 @@ import { Typography } from '@shared/ui/components/v2'
 ### Heading Components
 
 ```tsx
-import { Heading1, Heading2, Heading3, Heading4, Heading5, Heading6 } from '@shared/ui/components/v2'
+import { Heading1, Heading2, Heading3, Heading4, Heading5, Heading6 } from '@shared/ui/core/v2'
 
 <Heading1>Main Title</Heading1>
 <Heading2>Section Title</Heading2>
@@ -84,7 +84,7 @@ import { Heading1, Heading2, Heading3, Heading4, Heading5, Heading6 } from '@sha
 ### Body Components
 
 ```tsx
-import { Body1, Body2, Caption, Code, Lead, Muted } from '@shared/ui/components/v2'
+import { Body1, Body2, Caption, Code, Lead, Muted } from '@shared/ui/core/v2'
 
 <Body1>Primary content</Body1>
 <Body2>Secondary content</Body2>

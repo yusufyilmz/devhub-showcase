@@ -68,6 +68,8 @@ export type SectionSurfaceProps = PropsWithChildren<{
 export type SectionFrameContext = "standalone" | "composed";
 export type SectionFrameSurface = "plain" | "muted" | "card";
 export type SectionFrameWidth = "contained" | "reading" | "bleed";
+/** Decorative background. `glow` paints the theme aurora (live home hero) behind the content. */
+export type SectionFrameBackgroundEffect = "none" | "glow";
 export type SectionHeadingLevel = 1 | 2 | 3;
 
 export type SectionFrameProps = PropsWithChildren<{
@@ -76,6 +78,8 @@ export type SectionFrameProps = PropsWithChildren<{
   context?: SectionFrameContext;
   surface?: SectionFrameSurface;
   width?: SectionFrameWidth;
+  /** Opt-in only; defaults to `none` so existing sections keep their appearance. */
+  backgroundEffect?: SectionFrameBackgroundEffect;
   className?: string;
   /** Associates the section when its heading is rendered inside the children. */
   labelledBy?: string;

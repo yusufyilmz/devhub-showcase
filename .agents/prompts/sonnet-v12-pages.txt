@@ -1,0 +1,1 @@
+Superseded for production pages by v6: give GPT Work prompts/figma-next/gpt-master.txt, Opus prompts/figma-next/opus-master.txt, and Sonnet prompts/figma-next/sonnet-master.txt only for assigned creative alternatives. The original V12 page design plan is retained as a detailed brief and progress record. Do not recreate existing page versions.

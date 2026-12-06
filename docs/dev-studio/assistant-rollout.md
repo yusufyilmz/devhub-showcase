@@ -9,7 +9,7 @@ Build around the existing `@shared/assistant` provider. Each assistant has one j
 - **Job Match** appears as **Draft interview prep** after the owner selects evidence in Private CV versions. It uses the existing Pro Studio Assistant allowance and optional `OPENAI_JOB_AGENT_ID` and `OPENAI_JOB_MODEL`. The brief is separate from the source CV and the tailored version.
 - **Work Brief and Email Draft** are ready for manual trials with pasted context. Copy the prompts below. Use fictional data for the first trial.
 
-Hosted provider setup is pending. See the [Fitness walkthrough](../testing/manual/fitness-assistants.md) and [job-specific CV walkthrough](../testing/manual/job-cv.md).
+Hosted provider setup is pending. See the [Fitness walkthrough](../testing/manual-testing.md#fitness-assistants) and [job-specific CV walkthrough](../testing/manual-testing.md#job-cv).
 
 ## Order of work
 

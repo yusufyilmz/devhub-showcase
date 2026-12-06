@@ -23,7 +23,6 @@
   "dependencies": {
     "@shared/billing": "workspace:*",
     "@shared/ui": "workspace:*",
-    "@tailwindcss/postcss": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tailwindcss": "catalog:"

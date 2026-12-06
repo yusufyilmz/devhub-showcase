@@ -3,6 +3,7 @@ import "./image-backgrounds.css";
 
 import { cn } from "cn";
 
+import { BackgroundLayers } from "./BackgroundLayers";
 import { backgroundVariants } from "./styles";
 import type { BackgroundProps } from "./types";
 
@@ -13,6 +14,10 @@ export function Background({
   variant,
   pattern,
   gradient,
+  dots,
+  grid,
+  lines,
+  mask,
   overlay,
   animation,
   blur,
@@ -27,7 +32,7 @@ export function Background({
         backgroundVariants({
           animation,
           blur,
-          gradient,
+          gradient: typeof gradient === "string" ? gradient : undefined,
           overlay,
           pattern,
           radius,
@@ -41,6 +46,13 @@ export function Background({
       data-slot="background"
       {...props}
     >
+      <BackgroundLayers
+        dots={dots}
+        gradient={typeof gradient === "object" ? (gradient ?? undefined) : undefined}
+        grid={grid}
+        lines={lines}
+        mask={mask}
+      />
       {children}
     </div>
   );
@@ -90,6 +102,20 @@ export function PatternBackground({
 }: Omit<BackgroundProps, "pattern">) {
   return (
     <Background className={className} pattern="dots" {...props}>
+      {children}
+    </Background>
+  );
+}
+
+/** Theme-coloured aurora wash and dot grid (live home hero). Transparent unless a variant is given. */
+export function GlowBackground({
+  className,
+  children,
+  variant = "transparent",
+  ...props
+}: Omit<BackgroundProps, "effect">) {
+  return (
+    <Background className={className} effect="aurora" variant={variant} {...props}>
       {children}
     </Background>
   );

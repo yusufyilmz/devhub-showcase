@@ -4,8 +4,8 @@ import { cn } from "cn";
 import { ChevronDown, TrendingDown, TrendingUp } from "lucide-react";
 
 import { Button } from "../../buttons/button";
-import { Badge } from "../../components/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../components/collapsible";
+import { Badge } from "../../core/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../core/collapsible";
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "../card/Card";
 import { collapsibleMotionClassName, disclosureCardStyles } from "../styles";
 import { CardBase } from "./CardBase";

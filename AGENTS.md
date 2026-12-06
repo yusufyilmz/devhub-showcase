@@ -225,7 +225,7 @@ Run the smallest useful checks while developing. Before opening a PR, run the fu
 
 **Before a PR:** run `pnpm check` and `pnpm test`; build affected apps when UI, routes, or runtime configuration may change. Do not silently skip failed or unavailable checks.
 
-Every new or changed user-facing feature also requires its manual guide and the [manual testing index](docs/testing/manual/index.md) to be updated. Follow the [verification workflow](.agents/skills/mydevstudio-development/references/workflow.md).
+Every new or changed user-facing feature also requires its feature section and contents entry in the [manual testing document](docs/testing/manual-testing.md#index). Follow the [verification workflow](.agents/skills/mydevstudio-development/references/workflow.md).
 
 ### Topic documentation
 
@@ -241,7 +241,7 @@ Read only the relevant topic docs for the task; do not load the entire documenta
 | PageForge migrations | [Section migration](docs/reference/pageforge-section-migration.md) |
 | Authentication, privacy, ownership | [Security](SECURITY.md) |
 | Testing and coverage | [Testing](docs/testing.md) |
-| Manual verification | [Manual testing index](docs/testing/manual/index.md) |
+| Manual verification | [Manual testing guide](docs/testing/manual-testing.md#index) |
 | Deployment | [Deployment policy](docs/deployments.md) |
 | Monitoring | [Observability](docs/observability.md) |
 | Additional topic references | [Documentation index](docs/README.md) |
@@ -295,7 +295,7 @@ Browser tests use local fixtures, not production accounts. If a required check c
 
 ### Required manual feature documentation
 
-Every new or changed feature **must** update a dedicated manual guide and the [manual testing index](docs/testing/manual/index.md) in its PR. For Notion roadmap tasks, also update the task's **How to test** section. Follow [the manual review contract](.agents/skills/mydevstudio-development/references/manual-feature-review.md), using disposable accounts and explicit prerequisites, links, routes, expected results and actual evidence. Unexecuted steps stay **Not run**.
+Every new or changed feature **must** update its section and contents entry in the [manual testing document](docs/testing/manual-testing.md#index) in its PR. For Notion roadmap tasks, also update the task's **How to test** section. Follow [the manual review contract](.agents/skills/mydevstudio-development/references/manual-feature-review.md), using disposable accounts and explicit prerequisites, links, routes, expected results and actual evidence. Unexecuted steps stay **Not run**.
 
 ## Pull requests
 
@@ -307,7 +307,7 @@ Shared backend modules must not import an app or its environment schema. App ada
 
 <!-- BEGIN:turborepo-agent-rules -->
 
-### This is NOT the Turborepo you know
+## This is NOT the Turborepo you know
 
 Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve the `turbo` package from this file's directory or relevant workspace; in monorepos, it may not be visible from the repository root. For example, run `node -p "require.resolve('turbo/package.json')"` from a workspace that depends on `turbo`.
 

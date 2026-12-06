@@ -4,9 +4,9 @@ import { useId } from "react";
 
 import { cn } from "cn";
 
-import { Field, FieldDescription, FieldLabel } from "../../components/field";
-import { Input } from "../../components/input";
-import { Textarea } from "../../components/textarea";
+import { Field, FieldDescription, FieldLabel } from "../../core/field";
+import { Input } from "../../core/input";
+import { Textarea } from "../../core/textarea";
 import type { FieldOptions } from "../types";
 
 /** Labeled text input or textarea that reports the plain string value. */

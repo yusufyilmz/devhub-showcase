@@ -122,10 +122,6 @@ export declare function Caption({
   className,
   ...props
 }: Omit<TypographyProps, "variant">): React.JSX.Element;
-export declare function Code({
-  className,
-  ...props
-}: Omit<TypographyProps, "variant">): React.JSX.Element;
 export declare function Lead({
   className,
   ...props

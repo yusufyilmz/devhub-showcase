@@ -42,6 +42,8 @@ export const isPlatformPath = (path: string) =>
   path === "/" ||
   path === "/tr" ||
   path === "/login" ||
+  path === "/auth/privacy" ||
+  path === "/auth/terms" ||
   isStudioPath(path) ||
   path === "/studio/reviews" ||
   /^\/[a-z0-9-]+\/(?:access|chat)$/.test(path) ||

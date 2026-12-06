@@ -8,7 +8,7 @@ export function OrbitBackdrop() {
   const outline = `${id}-outline`;
   const node = `${id}-node`;
   return (
-    <div aria-hidden="true" className={chatWindowStyles.backdrop}>
+    <div aria-hidden="true" className={chatWindowStyles.backdrop} data-chat-backdrop="">
       <svg className={chatWindowStyles.orbits} fill="none" viewBox="0 0 1000 328">
         <defs>
           <linearGradient

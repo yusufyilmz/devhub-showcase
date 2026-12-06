@@ -27,7 +27,7 @@ My Fitness Studio, for a confirmed account:
 - Optional Fitness assistant drafts for plans, sets, task edits, and the weekly shopping list. Generating a draft does not change saved tasks until the owner reviews and saves it.
 - Optional browser reminders. Delivery needs the documented web-push keys.
 
-The bundled public content works without service credentials. Authentication, persistence, managed portfolios, fitness data, and AI integrations require their respective setup. See the feature guides below; historical deployment notes are not proof of current production configuration.
+The bundled public content works without service credentials. Authentication, persistence, managed portfolios, fitness data, and AI integrations require their respective setup. See the [manual testing guide](docs/testing/manual-testing.md) for click-by-click checks; historical deployment notes are not proof of current production configuration.
 
 ## Start locally
 
@@ -43,7 +43,7 @@ pnpm --filter my-dev-studio dev
 
 MyDevStudio serves <http://localhost:3001>. My Fitness Studio serves <http://localhost:3002>. `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
 
-For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `supabase start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual/local-development.md).
+For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `supabase start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
 
 | Configuration | Purpose |
 | --- | --- |
@@ -58,7 +58,7 @@ Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Red
 
 ## Everyday commands
 
-Shared workspace tooling lives in [`tools/cli`](tools/cli/README.md) (`@shared/cli`) and [`tools/test`](tools/test/README.md) (`@shared/test`), alongside the TypeScript configuration package. CLI tooling owns repository scripts, Turbo generators and tsdown defaults. Test tooling owns reusable fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual/shared-tooling.md).
+Shared workspace tooling lives in [`tools/cli`](tools/cli/README.md) (`@shared/cli`) and [`tools/test`](tools/test/README.md) (`@shared/test`), alongside the TypeScript configuration package. CLI tooling owns repository scripts, Turbo generators and tsdown defaults. Test tooling owns reusable fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
 
 Run these from the repository root.
 
@@ -108,7 +108,7 @@ Supabase is the persistence integration for both apps. Prisma is not used. Insta
 
 ## Documentation
 
-See [docs/README.md](docs/README.md) for the full index, including [guided setup](docs/testing/manual/onboarding.md), [Job Hunter](docs/testing/manual/job-hunter.md), and [LinkedIn alert forwarding](docs/testing/manual/linkedin-job-alerts.md). Fitness guides start at [login compatibility](docs/testing/manual/fitness-login.md), [workspaces](docs/testing/manual/fitness-workspaces.md), [task plans](docs/testing/manual/fitness-task-plans.md), and the [assistant](docs/testing/manual/fitness-assistants.md).
+See [docs/README.md](docs/README.md) for the full index, including [guided setup](docs/testing/manual-testing.md#onboarding), [Job Hunter](docs/testing/manual-testing.md#job-hunter), and [LinkedIn alert forwarding](docs/testing/manual-testing.md#linkedin-job-alerts). Fitness guides start at [login compatibility](docs/testing/manual-testing.md#fitness-login), [workspaces](docs/testing/manual-testing.md#fitness-workspaces), [task plans](docs/testing/manual-testing.md#fitness-task-plans), and the [assistant](docs/testing/manual-testing.md#fitness-assistants).
 
 ### Hubs
 
@@ -131,7 +131,7 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 | [Managed portfolios](docs/dev-studio/managed-portfolios.md), [CV import](docs/dev-studio/cv-import.md) | Administration, transfer and extraction |
 | [Section system](docs/dev-studio/section-system.md), [section templates](docs/dev-studio/section-templates.md) | Section editing and composition |
 | [Premium access](docs/dev-studio/premium-access.md), [premium chat](docs/dev-studio/premium-portfolio-chat.md), [Stripe billing](docs/dev-studio/stripe-billing.md) | Entitlements, chat and test billing |
-| [Fitness login](docs/testing/manual/fitness-login.md), [workspaces](docs/testing/manual/fitness-workspaces.md), [task plans](docs/testing/manual/fitness-task-plans.md), [assistant](docs/testing/manual/fitness-assistants.md) | Plans, demo, reminders, and reviewed drafts |
+| [Fitness login](docs/testing/manual-testing.md#fitness-login), [workspaces](docs/testing/manual-testing.md#fitness-workspaces), [task plans](docs/testing/manual-testing.md#fitness-task-plans), [assistant](docs/testing/manual-testing.md#fitness-assistants) | Plans, demo, reminders, and reviewed drafts |
 
 ### Reference
 

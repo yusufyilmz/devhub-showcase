@@ -2,8 +2,8 @@ import "../section/sections.css";
 
 import { cn } from "cn";
 
+import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { HeroSurface } from "../../layout";
-import { SectionCollectionView } from "../collection-view/SectionCollectionView";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
 import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
@@ -33,7 +33,7 @@ export function AboutHeroSection(props: SectionProps) {
       width="contained"
     >
       <div className={sectionFrameProseClassName}>
-        <SectionCollectionView {...props} type="about-hero" />
+        <ItemCollections {...props} />
       </div>
     </SectionFrame>
   );

@@ -30,8 +30,8 @@
 - `packages/lib/src/services/jobs/`: discovery, matching and normalization logic; inspect exact module names first.
 - `apps/my-dev-studio/app/api/jobs/linkedin/`: existing LinkedIn forwarding ingestion route, if present.
 - `supabase/migrations/`: inspect newest migrations and actual job table schema before creating the next migration.
-- `docs/testing/manual/job-hunter.md`: current local MVP workflow and configuration.
-- `docs/testing/manual/linkedin-job-alerts.md`: existing email forwarding design; hosted relay still pending verification.
+- `docs/testing/manual-testing.md#job-hunter`: current local MVP workflow and configuration.
+- `docs/testing/manual-testing.md#linkedin-job-alerts`: existing email forwarding design; hosted relay still pending verification.
 - `apps/my-dev-studio/e2e/studio/jobs/job-hunter.spec.ts`: UI regression coverage.
 - `packages/lib/src/services/jobs/discovery.test.ts`, `apps/my-dev-studio/app/api/jobs/route.test.ts`, `supabase/tests/job-hunter.sql`: regression tests.
 
@@ -77,14 +77,14 @@ Keep `jobs` at most 5 per report in V1. Recruiter-message summaries remain in th
 
 ## Task 1: Validate feasibility and lock the import spec
 
-**Files:** `docs/testing/manual/job-hunter.md`, `docs/testing/manual/linkedin-job-alerts.md`, current `packages/lib/src/services/jobs` models, and this plan.
+**Files:** `docs/testing/manual-testing.md#job-hunter`, `docs/testing/manual-testing.md#linkedin-job-alerts`, current `packages/lib/src/services/jobs` models, and this plan.
 
 - [x] Read current job domain types, DB tables, RLS policies, API operations and UI state enums; note exact names before implementation.
-- [x] Verify whether scheduled ChatGPT task output has a supported machine-readable export or push connector. Record the evidence and supported auth model; do not assume a webhook exists. Evidence: docs/testing/manual/chatgpt-job-import.md cites OpenAI help and the Agents API; no consumer webhook is used.
+- [x] Verify whether scheduled ChatGPT task output has a supported machine-readable export or push connector. Record the evidence and supported auth model; do not assume a webhook exists. Evidence: docs/testing/manual-testing.md#chatgpt-job-import cites OpenAI help and the Agents API; no consumer webhook is used.
 - [x] Specify user flow: open Job Hunter → import ChatGPT report → preview validation errors and candidate jobs → confirm import → review and save.
 - [x] Choose either existing raw/discovered listing representation or a separate pending-import staging table based on the current schema; document why, and preserve per-user ownership. Evidence: existing listing/match rows plus `job_import_reports`; no staging table.
 - [x] Establish canonical deduplication: normalized original-provider job ID where available, otherwise validated canonical URL + owner; do not collapse distinct roles at the same company. Evidence: `chatgpt-import.test.ts` keeps two URLs at one company and sorts identity query parameters.
-- [x] Record the final request/response schema, rate/size limits, duplicate policy, PII policy, and failure UX in a brief design note alongside the code. Evidence: contract section in docs/testing/manual/chatgpt-job-import.md.
+- [x] Record the final request/response schema, rate/size limits, duplicate policy, PII policy, and failure UX in a brief design note alongside the code. Evidence: contract section in docs/testing/manual-testing.md#chatgpt-job-import.
 - [ ] Commit: `docs(jobs): lock ChatGPT report import contract`.
 
 ## Task 2: Implement validation and idempotent persistence (TDD)
@@ -120,7 +120,7 @@ Keep `jobs` at most 5 per report in V1. Recruiter-message summaries remain in th
 
 ## Task 5: Provide an automation-safe export and notifications policy
 
-**Files:** `docs/testing/manual/job-hunter.md`, new `docs/testing/manual/chatgpt-job-import.md`, existing notification tests/services only if behavior changes.
+**Files:** `docs/testing/manual-testing.md#job-hunter`, new `docs/testing/manual-testing.md#chatgpt-job-import`, existing notification tests/services only if behavior changes.
 
 - [x] Document a copyable, human-reviewed JSON instruction to append to the ChatGPT job-search automation: valid `schemaVersion: 1` object, ≤5 roles, no fabricated values, no private recruiter message bodies, zero results allowed.
 - [x] Do not silently alter the live ChatGPT automation until the app import schema is implemented, tested and the user approves the change.

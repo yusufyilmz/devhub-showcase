@@ -56,7 +56,7 @@ export const themeOptions = {
   "portfolio-theme": ["studio", "paper", "graphite", "bloom", "gloom", "ink", "dune", "harbor"],
   radius: ["none", "square", "small", "base", "moderate", "rounded", "pill", "circle"],
   scale: ["small", "base", "large", "90", "95", "100", "105", "110", "120"],
-  shadow: ["none", "soft", "subtle", "medium", "strong", "deep"],
+  shadow: ["none", "soft", "medium", "strong"],
   spacing: ["compact", "comfortable", "spacious"],
   theme: ["light", "dark", "system"],
   tracking: ["tight", "wide"],

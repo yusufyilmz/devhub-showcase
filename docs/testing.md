@@ -2,15 +2,15 @@
 
 ## When to read
 
-Read this before running the local gate, adding a unit or browser test, or deciding what a green CI run does and does not prove. Manual feature steps live in the [manual testing index](testing/manual/index.md).
+Read this before running the local gate, adding a unit or browser test, or deciding what a green CI run does and does not prove. Manual feature steps live in the [single manual testing guide](testing/manual-testing.md#index).
 
 Run commands from the repository root using the Node/pnpm versions in [package.json](../package.json). The source of truth is the scripts, [Vitest configuration](../vitest.config.mts), [Dev studio Playwright configuration](/apps/my-dev-studio/playwright.config.ts) [CI workflow](../.github/workflows/ci.yml).
 
 ## Manual feature catalog
 
-Start with the [manual testing index](testing/manual/index.md): it contains a dedicated guide for each implemented feature, with prerequisites, numbered actions, clickable links, route paths, expected results and an actual-result/evidence column. Use the [guide template](testing/manual/template.md) for new features. Every feature PR must update its guide and index entry; see [the repository requirement](../AGENTS.md#required-manual-feature-documentation).
+Start with the [manual testing guide](testing/manual-testing.md#index): its contents and feature sections capture prerequisites, numbered actions, clickable links, route paths, expected results and actual-result/evidence. Use its [guide template section](testing/manual-testing.md#template) for new features. Every feature PR must update the relevant section and contents entry; see [the repository requirement](../AGENTS.md#required-manual-feature-documentation).
 
-The older focused walkthroughs remain linked for deeper cases. For current save/publication behavior, follow the catalog: private saving and confirmed publication are separate actions. Manual runs start Not run; automated evidence does not mark a manual step complete.
+Focused walkthroughs are grouped into feature sections in the consolidated guide. For current save/publication behavior, follow the catalog: private saving and confirmed publication are separate actions. Manual runs start Not run; automated evidence does not mark a manual step complete.
 
 ## Standard checks
 

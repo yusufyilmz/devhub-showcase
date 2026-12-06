@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Square } from "lucide-react";
 
-import { SidebarProvider } from "../../components/sidebar";
+import { SidebarProvider } from "../../core/sidebar";
 import { TeamSwitcher } from "./TeamSwitcher";
 
 function Example({ width = 560 }: { width?: number }) {

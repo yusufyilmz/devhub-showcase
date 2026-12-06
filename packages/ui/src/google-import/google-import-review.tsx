@@ -2,8 +2,8 @@
 import { applyGoogleProfile, type GoogleImportField } from "@shared/lib/profiles";
 
 import { Button } from "../buttons";
-import { Checkbox } from "../components/checkbox";
-import { Label as LibraryLabel } from "../components/label";
+import { Checkbox } from "../core/checkbox";
+import { Label as LibraryLabel } from "../core/label";
 import { EditorField } from "../forms";
 import { googleImportReviewStyles } from "./styles";
 import type { GoogleImportReviewOptions } from "./types";

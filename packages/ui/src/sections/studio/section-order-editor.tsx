@@ -4,7 +4,7 @@ import { getPortfolioEntries, type PortfolioEntryId, portfolioSectionLabels } fr
 
 import { Button } from "../../buttons";
 import { Card } from "../../cards";
-import { SortableList } from "../editors/sortable-list";
+import { SortableList } from "../../editors/sortable-list";
 import { sectionOrderEditorStyles } from "./styles";
 import type { SectionOrderEditorOptions } from "./types";
 

@@ -177,3 +177,180 @@ public/private, draft/release and interaction states. Make only targeted finishi
 Capture before/after screenshots and note whether interactions are static, prototyped or verified in React.
 Approve only if both design quality and technical correctness pass; otherwise return actionable feedback.
 ```
+
+## Opus review log (2026-12-05)
+
+Scope: completed Sonnet drafts only (P1, P2). Sonnet is active on P3/P4 "concept B" (`460:*`, `463:*`) and P5 — not touched. Refinements are copies named `V12 / <P> / <screen> / Opus review / <width>` at x ≥ 32000 on page `pages` (`103:314`); Sonnet originals unchanged. Live site not opened (Playwright browser held by another session) → parity checked against React source + `packages/i18n` copy. Checkboxes above stay open: 768, Dark, brand themes and runtime states are not drawn by Sonnet yet.
+
+Batch structure audit, all 38 P1/P2 frames: **0 raw paints, 0 unstyled text, 0 unstyled shadows, 0 unbound gaps outside instances**. Remaining unstyled text/raw fills are inside library masters (StudioButton/Button/Badge use Inter — see Opus review plan pass 6; artwork media).
+
+| Screen | Sonnet | Opus review | Findings → fix | Still open |
+| --- | --- | --- | --- | --- |
+| home | `422:4815` / `422:5151` | `464:8770` / `464:9090` | 🔴 sections after hero flush to 12 px and full-bleed; live `.home-container` = `min(1200px, 100% − 80px)` → 1200 container on Hero, Different worlds, Products, FAQ (instance padding override), Closing call. 🟡 copy drift vs `en/home.ts` → hero eyebrow/description, ✓ notes (“Start with a title”, “Private until you publish”), “Explore examples” = link + arrow-right (was outline), FAQ eyebrow “A FEW THINGS TO KNOW”, CTA `landing` + eyebrow “MAKE IT YOURS”, two-line title with period, note. 375: CTA kept `standard` (landing variant clips at 375). | 768, Dark/Copper; live FAQ has 14 questions (3 shown); `CTABlock` landing has no 375 layout (library) |
+| home-tr | `424:978` / `424:1038` | `464:9398` / `464:9696` | same fixes with `tr/home.ts` strings (eyebrow “BİR FİKİRDEN KENDİ WEB SİTENE”, notes, “Örnekleri keşfet” link, “BİLMEN GEREKENLER”, “SENİN OLSUN”, CTA note). Long Turkish FAQ questions wrap cleanly at 1440 and 375. | artwork text stays English (library) |
+| examples | `424:1573` / `424:1863` | `465:7486` / `465:7775` | 🔴 64 px gutters → 1200 container. 🟡 orphan last card + Orbit/Form repeated in the same column → Wild Grove = Atlas, Studio Mellow = `Featured` layout with Form Study (grid now opens and closes full-width); Featured action relabelled “Start from this”. | only 4 artworks exist (library gap); no app route for the index (mockup) |
+| login | `426:1705` / `426:1768` | `468:7904` / `468:7982` | 🔴 hierarchy inverted vs `login-panel.tsx`: Google = outline, “Open studio →” = primary with arrow (both 46 px, `min-h-11`). 🟡 eyebrow uppercase; separator = rule · text · rule; password show/hide `icon/eye` (muted-foreground); back link = text variant + arrow-left (“← Back to portfolio”). | no Google mark in Icons (brand icons unavailable); brand bar + ThemeToggle, aside “Pick up where you left off.”, error/loading/disabled states not drawn; composition differs from React (split card) — kept as Sonnet direction, React gap |
+| private | `426:1821` / `426:1852` | `468:8046` / `468:8083` | 🟡 React `NotFound` recovery card has icon tile + label + home icon → lock tile (`primary` 10 %, `radius/lg`), “PRIVATE PAGE” (`Code/Mono/xs`), `icon/home` on primary, `icon/log-in` on Owner sign in. | “Owner sign in” is V12-only (React offers Go home / Go back); copy differs from `pages.notFoundPage` |
+
+### P2 · Published site examples (Opus copies at y 21000, same x as each Sonnet original)
+
+Shared fixes applied to every P2 copy:
+
+- **Designer notes removed from visitor copy** (“Image/Photo placeholder”, “… photograph needed.”, “· sample”, “A sample range for the design example.”, “Sample inquiry for the design example.”, “Cover artwork”): hidden or replaced with real copy. Frame names still say photos are needed.
+- **Paired StudioButtons equal height** (outline/secondary 32 px next to a 46 px primary) on site-home, collection-item, portfolio, services-home, cv.
+- **Bottom rhythm:** last content section `paddingBottom` bound to the hero's spacing variable (`spacing/3xl` at 1440, `spacing/2xl` at 375) — was 12–48 px, tight on the footer.
+- Back links get `icon/arrow-left`; Download CV/PDF get `icon/download`.
+
+| Screen | Sonnet 1440 / 375 | Opus 1440 / 375 | Page-specific fixes | Verdict |
+| --- | --- | --- | --- | --- |
+| site-home (Copper) | `430:6221` / `430:6400` | `469:8012` / `469:8156` | hero artwork Orbit → Form Study (purple/lime clashed with Copper) | APPROVED (Opus copy) |
+| about | `432:2021` / `432:2125` | `469:8300` / `469:8391` | hero artwork → Form Study; Cards section padding bound to hero rhythm (375 was 12 px) | APPROVED (Opus copy) |
+| about-tr | `432:2228` / `432:2330` | `469:8483` / `469:8574` | same as about | APPROVED (Opus copy) |
+| pricing | `432:2433` / `432:2497` | `469:8666` / `469:8726` | equal-height tiers; chef's pick = `primary` 1.5 px border, “€38 per person · Chef's pick” (Card `gradient` variant renders silver under Copper → not used) | APPROVED (Opus copy); real renderer is the Pricing section master `421:5000` — not used here |
+| menu | `432:2563` / `432:2658` | `469:8788` / `469:8883` | section headings `display` → `display-sm` at 1440 so H1 leads | APPROVED (Opus copy) |
+| product (Sand) | `432:2757` / `432:2834` | `469:8982` / `469:9048` | reading column left-aligned to the heading (was floating at x 360); gap `spacing/xl` | APPROVED (Opus copy) |
+| collection | `432:2911` / `432:3066` | `469:9114` / `469:9234` | shared fixes only | APPROVED (Opus copy) |
+| collection-item | `432:3210` / `432:3302` | `469:9354` / `469:9427` | back link icon; buttons equal | APPROVED (Opus copy) |
+| portfolio | `432:3390` / `432:3574` | `469:9500` / `469:9641` | download icon; buttons equal | APPROVED (Opus copy) |
+| blog-home | `432:3747` / `432:3954` | `469:9782` / `469:9954` | 🔴 artwork clipped in narrow cards (“SIGNAL”, “Atlas”, “form.” cut) → Project card `Compact` layout (scales media); filter chips moved under the section heading; cover note → “Issue 07 · Cover story” | APPROVED (Opus copy) |
+| ecommerce-home (Emerald) | `432:4163` / `432:4411` | `469:10128` / `469:10333` | chips moved into the product section; hero title break “Less blah. / More ta-da!” (was “ta-/da!”); sample notes removed | APPROVED (Opus copy) |
+| services-home (Violet) | `432:4661` / `432:4800` | `469:10540` / `469:10652` | inquiry note → “Tell us what you're working on.” 🔴 contrast is a **code token** issue (below) | APPROVED with token blocker |
+| cv (Slate) | `432:4933` / `432:4973` | `469:10765` / `469:10797` | back + download icons | APPROVED with token blocker |
+| visitor-chat | `432:5013` / `432:5070` | — | 🔴 chat redrawn from Card/TextArea; rule = preserve the implemented Studio/portfolio chat (`packages/assistant` chat window). Use the existing chat design or a labelled slot. No Opus copy. | **RETURNED to Sonnet** |
+
+Final integrity check on all 36 Opus copies: 0 text overflow, 0 raw paints, 0 unstyled text outside instances, instances intact (no detaches).
+
+Not verified on P1/P2: 768, Dark, other brand modes, runtime states, live site side-by-side (browser busy), Code Connect (pages use mapped instances only; no new mappings).
+
+## Opus technical review of GPT P1/P2 proposals (2026-12-05, preliminary)
+
+Authorized by the user as a preliminary technical review. These proposals are candidates, not approved final designs. GPT's composition, copy and UX are kept. Review copies are named `V12 / <P> / <screen> / Opus review of GPT / <w>` on `pages` (103:314), at x 6405 (1440) and 7965 (375), on the same row as the GPT original.
+
+**Batch audit, all 36 GPT frames:** 0 raw paints, 0 unstyled text, 0 unlinked shadows, 0 text overflow, 0 text under 12px, Geist and Geist Mono only. Every component is a linked instance. 653 instance text properties match the rendered text. The 120px desktop container padding on home, home-tr and examples (8 + 8 + 4 values) has no spacing token; this is the known container gap.
+
+**Contrast (each text fill and background resolved through its variable):** Studio, Copper and Sand pass. Emerald (ecommerce-home) fails with button text 3.01:1 and secondary text 4.44:1. Violet (services-home) fails with 3.00 and 4.41. Slate (cv) fails with 3.01, and secondary text on the CV sheet is 4.20. Figma matches `palettes.css`; the follow-up is in the effects/foundations plan. The decorative CTA "↗" (1.18) is exempt.
+
+| Screen | GPT 1440 / 375 | Opus review copy | Technical result | Status |
+| --- | --- | --- | --- | --- |
+| home | `494:10894` / `494:11134` | — | Clean. Restaurant example uses Atlas artwork (only 4 artworks, foundation follow-up). | ✅ technical pass |
+| home-tr | `494:11369` / `494:11644` | — | Clean. Hero mock uses Card `gradient`, which ignores palette modes (foundation follow-up). English home has no matching hero mock; the locale difference is a GPT decision. | ✅ pass, dependency |
+| examples | `494:10410` / `494:10655` | — | Clean. Atlas is used for both restaurant and shop, and "form." for both pantry and services (artwork follow-up). | ✅ pass, dependency |
+| login | `489:10330` / `489:10381` | `534:16945` / `534:17003` | Fixed: Privacy and Terms were two stacked text buttons, and at 375 both carried the back-arrow icon. Replaced with the muted `Code/Text/xs` legal notice that staged `site-login-screen.tsx` renders (Google consent line, plus "Before continuing, review our Privacy Policy and Terms of Service." with underlined links; copy from `legal.ts`). The title "Sign in to your studio." differs from React ("Welcome to your portfolio studio."); GPT owns copy. | ✅ fixed on copy |
+| private | `494:14176` / `494:14801` | `534:17062` / `534:17098` | Fixed: "Owner sign in" (outline) was 32px next to the 46px primary, now 46px. React `NotFound` has no owner sign-in action (code gap already logged). | ✅ fixed on copy |
+| site-home, about, about-tr, pricing, menu, product, collection, collection-item, portfolio, blog-home | `494:14834`…`494:16670` | — | Clean structure and contrast. Artwork is unrelated to the site subject (artwork follow-up). The pricing "Get in touch" / "See sample dishes" mismatch is already returned to GPT in the page-version review. | ✅ technical pass |
+| ecommerce-home | `498:15864` / `498:16063` | — | Structure clean. Emerald contrast fails in code. | 🟡 code dependency |
+| services-home | `498:16264` / `498:16376` | — | Structure clean. Violet contrast fails in code. | 🟡 code dependency |
+| cv | `498:16489` / `498:16526` | — | Structure clean. Slate contrast fails in code. | 🟡 code dependency |
+
+**Shared master defect found (not edited, sent to the library owner):** in `MyDevStudio / SectionHeading` set `117:332`, the 9 display-sm, display and display-lg variants have Eyebrow, Title and Description text that isn't wired to the `eyebrow`/`title`/`description` properties. Only `variant=standard` is wired. Every GPT page heading uses a display variant, so the instance properties keep the master defaults (for example, login's `title` property is "Welcome to your portfolio studio." while the canvas shows "Sign in to your studio."), and Code Connect would emit stale text.
+
+**Not verified:**
+
+- 768 frames (none drawn).
+- Dark mode.
+- Runtime states (error, loading, submitting).
+- Live-site side-by-side.
+- Keyboard order (static frames).
+
+User selection and runtime verification are still open. Review readiness is not approval.
+
+## Final disposition of the 64 V12 screens (handoff §14 and §16, 2026-12-06)
+
+**How this was checked:**
+
+- **Batch audit of every preferred frame on `pages` `103:314`:** linked instances, hard-coded paints, text without a style, raw effects, `shadow/xl` and `2xl` use, text under 12 px, Inter use, and horizontal overflow.
+- **Screenshots** of the P1/P2 proposals (earlier pass), Make it yours (Private dining off and on), editor arrival, "Review what goes public", shared app states and calendar states.
+- **Text searches** across all 60 P5 frames for wording that would expose data, and a check that Tasks checkboxes agree with their completed styling.
+
+**Approval status:** "User approval" is **not confirmed** for any screen. The handoff preferences are recommendations, not approval.
+
+**Statuses:**
+
+- Design: Complete, Needs refinement, or Blocked.
+- Technical: Verified (audit plus screenshot), Partial (audit only, or open dependency), or Not verified.
+
+**Rule for preview artwork:** hard-coded colours and text without a style inside the embedded customer-site previews (`Preview stage`, `Preview window`, `Live preview`, `Canvas`, `Site preview`) are allowed standalone artwork with independent branding. The Studio interface around them is clean on every Lead frame. Their tiny text (under 12 px) is a scaled thumbnail, not interface text.
+
+### P1 Marketing and access (5)
+
+| Screen | Preferred 1440 / 375 | Previous reference | Design | Technical | Remaining work |
+| --- | --- | --- | --- | --- | --- |
+| home | Sonnet revised `478:10146` / `478:10235` | GPT `494:10894`, Opus `464:8770` | Complete; use GPT's "Turn your idea into a site." messaging where it fits | Verified (0 issues; 1 raw effect = hero glow artwork) | carousel playback not verified |
+| home-tr | GPT `494:11369` / `494:11644` | Opus `464:9398` | Complete | Verified | hero mock uses Card `gradient` (foundation) |
+| examples | GPT `494:10410` / `494:10655` | Opus `465:7486` | Needs refinement: real template previews instead of Atlas/Orbit/Signal/Form (§8) | Verified | artwork dependency |
+| login | Opus review of GPT `534:16945` / `534:17003` | GPT `489:10330` | Complete | Verified | the title copy differs from React |
+| private | Opus review of GPT `534:17065` / `534:17098` | GPT `494:14176` | Complete | Verified | React `NotFound` has no owner sign-in |
+
+### P2 Published websites (14)
+
+| Screen | Preferred 1440 / 375 | Design | Technical | Remaining work |
+| --- | --- | --- | --- | --- |
+| site-home, about, about-tr, menu, product, collection, collection-item, portfolio, blog-home | GPT `494:14834`/`14967`, `494:15100`/`15174`, `494:15249`/`15323`, `494:15520`/`15615`, `494:15714`/`15775`, `494:15836`/`15956`, `494:16076`/`16146`, `494:16216`/`16360`, `494:16504`/`16670` | Complete | Verified | the artwork doesn't match the site subject (only 4 artworks) |
+| pricing | GPT `494:15398` / `494:15458` | Needs refinement: "Get in touch" vs "See sample dishes" CTA mismatch | Verified | align CTA with copy |
+| ecommerce-home | GPT `498:15864` / `498:16063` | Complete; keep the sample-shop disclosure | Partial: Emerald contrast fails in code | `palettes.css` |
+| services-home | GPT `498:16264` / `498:16376` | Complete | Partial: Violet contrast fails in code | `palettes.css` |
+| cv | GPT `498:16489` / `498:16526` | Complete | Partial: Slate contrast fails in code | `palettes.css` |
+| visitor-chat | Sonnet original `432:5013` / `432:5070` | **Blocked**: it redraws the chat. No chat component exists in the library; it needs a capture of the implemented `packages/assistant` chat window | Not verified | capture the real chat, don't redraw |
+
+### P3 Studio and creation (9)
+
+| Screen | Preferred 1440 / 375 | Design | Technical | Notes |
+| --- | --- | --- | --- | --- |
+| create | Lead `545:16994` / `546:17049` (+ AI helper `553:17492`) | Complete | Verified: interface clean, previews are artwork | one view; the AI step is optional |
+| create-apps | Lead `548:17094` / `548:17410` | Complete | Verified | — |
+| template | Lead `549:19743` / `549:21651` | Complete | Verified | the previews are artwork, not linked sections (§8.3) |
+| layout (Make it yours) | Lead `549:22645` / `549:23004` (+ recovery `553:17724`, add to existing site `583:22716`/`583:22857`, Private dining on `562:19682`/`562:19941`) | Complete | Verified: an excluded page leaves the navigation and the count (2 vs 3 pages); Home is locked "always included" | handoff §9 issue already fixed |
+| sections | Lead `552:17253` / `552:17670` | Complete (mobile layout options made full width 2026-12-05) | Verified | optional, outside the required path |
+| handle | Lead publish address `552:18081` / `552:18369` (+ states `553:17858`) | Complete | Verified | the address is chosen at publishing |
+| studio, sites, site-studio | Sonnet concept B `460:5726`/`460:5906`, `463:5722`/`463:5861`, `463:5996`/`463:6185` | Complete (user-reviewed alignment) | Verified (0 issues) | — |
+
+### P4 Editing and publishing (14)
+
+| Screen | Preferred | Design | Technical | Notes |
+| --- | --- | --- | --- | --- |
+| editor | concept B `463:6376` + arrival `555:17571`/`555:17975` + mobile panels `564:18334`/`18497`/`18660`/`583:23950` + states `555:19801` | Complete (the mobile editor uses Preview/Sections/Edit panels plus a keyboard state) | Verified | — |
+| preview, visibility | concept B `463:6570`/`6654`, `463:6738`/`6808` | Complete | Verified | reconciled by the "Review what goes public" board |
+| release | Lead `583:24141`/`583:24225`, live `555:18371`/`555:18642`, states `555:19936` | Complete: visibility separate from menu placement, the claimed address reused, the excluded items listed | Verified | success shown only after confirmation (static) |
+| settings, translations, domains, collections, import, pageforge-ai, cv-editor, homepage-choice | Lead `555:18909`/`19273`, `555:21879`/`21983`, `555:19603`/`19703`, `555:22087`/`22242`, `555:22397`/`22663`, `555:22929`/`22988`, `555:20669`/`20803`, `555:20937`/`21409` | Complete | Verified: interface clean, raw values only in previews | — |
+| portfolio-editor | Lead `555:20009`/`555:20339` + phone panels `583:23110`/`23394`/`23672` | Complete | Verified | — |
+| template-library | Templates page Lead `553:38609` / `553:42790` | Complete (library, details, preview, add page, saved) | Verified: interface clean | the flagship compositions aren't linked to sections (§8.3) |
+
+### P5 App pages (21)
+
+| Family | Preferred | Design | Technical | Notes |
+| --- | --- | --- | --- | --- |
+| Shared (app-library, app-settings, app-draft, access) | concept B `464:5826`/`6005`, `464:6184`/`6233`, `464:8086`/`8137`, `464:8444`/`8479` + shared states `555:23047` | Complete | Verified: the privacy wording is correct ("Publishing an app page exposes only content you explicitly approve…"); offline doesn't promise sync | — |
+| Tasks (tasks, tasks-week) | concept B `464:6276`/`6364`, `464:6448`/`6512` + states `583:24528` | Complete | Verified: 0 checkbox/completed mismatches | — |
+| Fitness (6) | GPT Work original `444:4798` (approved) + concept B week, workout, meal, reminders, demo `464:6740`…`464:7337` + states `583:24724` | Complete (protected) | Partial: not re-audited, approved direction | — |
+| Calendar (5) | concept B `464:7380`…`464:8023` + states `583:24426` + no selection `569:18450`/`18512` | Complete: curated events, Europe/Madrid, snapshot | Verified | the shared Calendar section now has week, dialog and states (§12) |
+| Boards (boards, board) | concept B `464:8188`/`8264`, `464:8340`/`8392` + move-card states `570:18502`…`570:18588` + sources `583:24628` | Complete: keyboard/menu move | Verified | the shared Board section now uses Trello Card/List column components (§12) |
+| Assistant | concept B `464:8514`/`8586` + states `583:24864` | Complete; reuses the chat | Partial | — |
+| Jobs | concept B `464:8658`/`8714` + public listings `571:18546`/`18579` + states `583:24794` | Complete: "applications and notes are never public" | Verified | no auto-apply promised |
+
+### P6 Account (1)
+
+| Screen | Preferred | Design | Technical | Notes |
+| --- | --- | --- | --- | --- |
+| billing | Sonnet original `436:6091` / `436:6149` | Complete | Verified (0 issues) | no newer version |
+
+**Not verified anywhere (honest gaps):**
+
+- 768 frames (only drawn where noted).
+- 320 and 390 widths.
+- Dark and alternate palettes on Studio screens: they are Light only. Site palettes were checked on P2.
+- Prototype playback.
+- Running React behaviour.
+- The live-site side by side.
+
+**Totals:**
+
+| Status | Count | Screens |
+| --- | --- | --- |
+| Design complete | 61 | the rest |
+| Needs refinement | 2 | examples, pricing |
+| Blocked | 1 | visitor-chat |
+| Technical verified | 53 | the rest |
+| Technical partial | 10 | ecommerce-home, services-home and cv (contrast in code), 6 Fitness screens, Assistant |
+| Technical not verified | 1 | visitor-chat |
+
+Template previews are tracked under §8, not as a screen status.

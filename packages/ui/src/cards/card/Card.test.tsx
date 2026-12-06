@@ -62,6 +62,7 @@ describe("Card v2", () => {
       </Card>,
     );
     const toggle = screen.getByRole("button", { name: "Show details for Project" });
+    expect(toggle.textContent).toBe("↗");
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     fireEvent.focus(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");

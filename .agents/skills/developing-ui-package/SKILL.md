@@ -33,7 +33,7 @@ A component receives data, labels, and callbacks as props. It does not choose an
 
 1. Read the closest folder in the matching group: `src/buttons`, `src/forms`, `src/feedback`, `src/overlays`, `src/layout`, `src/navigation`, `src/display`, `src/cards`, or `src/customizers`. Match its file names, variants, and export style.
 2. Put the control in a kebab-case folder inside that group. Add an explicit `exports` entry in `packages/ui/package.json`. `@shared/ui/button` resolves to `src/buttons/button/index.ts`. There is no wildcard export.
-3. Export it from that folder's `index.ts` and from the group `index.ts`. `src/components/index.ts` is the `@shared/ui/components` barrel.
+3. Export it from that folder's `index.ts` and from the group `index.ts`. `src/core/index.ts` is the `@shared/ui/core` barrel.
 4. Add a row to `packages/ui/CATALOG.md` in the matching group: Actions, Forms, Feedback, Overlays, Layout and surfaces, Navigation and chrome, Content, or Studio tools.
 5. Colocate `Component.stories.tsx`. Storybook already loads `packages/ui/src/**/*.stories.*`. Do not copy the component into `apps/storybook-app`.
 6. Colocate `Component.test.tsx` when behavior matters: keyboard operation, open and close, disabled state, or a variant that changes meaning. Start the file with `describe`. Keep `it` inside that suite.

@@ -18,9 +18,9 @@ import {
 } from "@shared/config";
 
 import { Button } from "../../buttons";
-import { Checkbox } from "../../components/checkbox";
+import { Checkbox } from "../../core/checkbox";
+import { EditSection } from "../../editors/editors";
 import { EditorField, Label, SelectField } from "../../forms";
-import { EditSection } from "../editors/editors";
 import { LiveSectionPreview } from "../live-section-preview/live-section-preview";
 import { SectionCatalog } from "../live-section-preview/section-catalog";
 import { customSectionsEditorStyles } from "./styles";

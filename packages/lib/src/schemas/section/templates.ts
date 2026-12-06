@@ -45,6 +45,8 @@ export const sectionTemplateFileSchema = z
           section.options?.latitude === undefined &&
           section.options?.longitude === undefined &&
           !section.options?.mediaUrl &&
+          !section.options?.background?.url &&
+          !section.options?.background?.poster &&
           !section.options?.posterUrl,
       ),
     "Configuration-only templates must omit authored content and profile bindings",
@@ -67,6 +69,12 @@ export function createSectionTemplate(
       options: section.options
         ? {
             alignment: section.options.alignment,
+            background: section.options.background && {
+              kind: section.options.background.kind,
+              overlay: section.options.background.overlay,
+              position: section.options.background.position,
+              url: "",
+            },
             columns: section.options.columns,
             layout: section.options.layout,
           }

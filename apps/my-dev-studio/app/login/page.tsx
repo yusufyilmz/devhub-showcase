@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { supabaseConfigured } from "@shared/auth/config";
 import { localTestLoginEnabled } from "@shared/auth/login";
 import { googleAuthOrigin } from "@shared/auth/oauth";
-import { ThemeToggle } from "@shared/ui/components";
+import { ThemeToggle } from "@shared/ui/core";
 import { SiteLoginScreen } from "@shared/ui/site-login";
 
 import { env } from "@/env";
