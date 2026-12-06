@@ -51,6 +51,10 @@
     "dev": "turbo run dev",
     "dev:setup": "node tools/cli/scripts/setup-development.mjs",
     "dev:studio": "turbo --filter my-dev-studio dev",
+    "figma:shadcn:check": "figma connect publish --dry-run --config figma.shadcn.config.json --skip-update-check --exit-on-unreadable-files",
+    "figma:shadcn:parse": "figma connect parse --config figma.shadcn.config.json --skip-update-check --exit-on-unreadable-files",
+    "figma:shadcn:preview": "figma connect preview --config figma.shadcn.config.json --skip-update-check --exit-on-unreadable-files",
+    "figma:shadcn:publish": "figma connect publish --config figma.shadcn.config.json --skip-update-check --exit-on-unreadable-files",
     "fix:docs": "pnpm format:docs && pnpm lint:docs:fix",
     "fix:skills": "node tools/cli/skills/cli.ts validate --fix",
     "format": "biome format --write .",
@@ -124,6 +128,7 @@
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@electric-sql/pglite": "catalog:",
+    "@figma/code-connect": "catalog:",
     "@playwright/test": "catalog:",
     "@shared/assistant": "workspace:*",
     "@shared/config": "workspace:*",
