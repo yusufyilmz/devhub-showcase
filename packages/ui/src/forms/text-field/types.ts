@@ -2,7 +2,7 @@ import type React from "react";
 
 import type { VariantProps } from "class-variance-authority";
 
-import type { Input } from "../../core/input";
+import type { Input } from "../input/input";
 import type { textFieldVariants } from "./styles";
 
 export interface StyledTextFieldProps extends Omit<React.ComponentProps<typeof Input>, "variant"> {

@@ -3,7 +3,7 @@ import type * as React from "react";
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
 
-import { type Button, buttonVariants } from "../buttons/button";
+import { type Button, buttonVariants } from "../actions/button";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (

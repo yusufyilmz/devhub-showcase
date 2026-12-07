@@ -6,12 +6,12 @@ import { ArrowUpRight } from "lucide-react";
 import { getPortfolioCopy, getSocialWork } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { CTABlock } from "../../actions/cta-block/CTABlock";
+import { StudioButton } from "../../actions/studio-button";
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { ItemContent } from "../../display/collection-view/ItemContent";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
-import { CTABlock } from "./CTABlock";
 
 export function CTASection(props: SectionProps) {
   const { section, language } = props;

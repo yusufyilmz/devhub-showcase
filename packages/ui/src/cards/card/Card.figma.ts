@@ -8,8 +8,10 @@ const instance = figma.selectedInstance;
 const variant = instance.getEnum("variant", {
   default: "default",
   elevated: "elevated",
+  ghost: "ghost",
   glass: "glass",
   gradient: "gradient",
+  outline: "outline",
   subtle: "subtle",
 });
 const layout = instance.getEnum("layout", { plain: "plain", stack: "stack" });

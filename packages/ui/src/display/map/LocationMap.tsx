@@ -7,7 +7,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { locationMapStyles } from "./styles";
 import type { LocationMapProps } from "./types";

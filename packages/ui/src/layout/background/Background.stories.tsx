@@ -1,8 +1,9 @@
 import type React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { Typography } from "../../display/typography";
 import { SectionFrame } from "../../sections/section/section-frame";
 import { SectionHeading } from "../../sections/section/section-heading";
@@ -622,5 +623,31 @@ export const LayeredSpotlight: Story = {
         </FlexCol>
       </Background>
     </div>
+  ),
+};
+
+export const ComposedDecoration: Story = {
+  play: async ({ canvas, canvasElement }) => {
+    const effect = canvasElement.querySelector('[data-background-effect="aurora"]');
+    const image = canvasElement.querySelector('[data-background-image="topo"]');
+    const pattern = canvasElement.querySelector('[data-background-pattern="dots"]');
+    const overlay = canvasElement.querySelector('[data-background-overlay="medium"]');
+
+    for (const layer of [effect, image, pattern, overlay]) {
+      await expect(layer).toHaveAttribute("aria-hidden", "true");
+    }
+    await expect(canvas.getByRole("heading", { name: "Layered background" })).toBeVisible();
+  },
+  render: () => (
+    <Background
+      className="grid min-h-64 place-items-center border border-border p-lg"
+      effect="aurora"
+      image="topo"
+      overlay="medium"
+      pattern="dots"
+      variant="card"
+    >
+      <Typography variant="h2">Layered background</Typography>
+    </Background>
   ),
 };

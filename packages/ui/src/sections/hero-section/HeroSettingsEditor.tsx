@@ -5,13 +5,13 @@ import { useState } from "react";
 import { getPortfolioCopy, type PortfolioProfile } from "@shared/config";
 import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@shared/runtime/studio";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
-import { Checkbox } from "../../core/checkbox";
-import { Input } from "../../core/input";
-import { Label as LibraryLabel } from "../../core/label";
 import { EditorField, SelectField } from "../../forms";
-import { HeroSurface } from "../../layout";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Input } from "../../forms/input/input";
+import { Label as LibraryLabel } from "../../forms/label/label";
+import { HeroSurface } from "../../layout/hero/hero-surface";
 import { heroSettingsEditorInlineStyle1, heroSettingsEditorStyles } from "./styles";
 import type { HeroSettingsEditorOptions } from "./types";
 

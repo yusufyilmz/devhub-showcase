@@ -3,10 +3,10 @@
 import type React from "react";
 import { useEffect, useId, useState } from "react";
 
-import { Button } from "../../buttons";
-import { Label as LibraryLabel } from "../../core/label";
-import { Textarea } from "../../core/textarea";
+import { Button } from "../../actions";
+import { Label as LibraryLabel } from "../../forms/label/label";
 import { TextField } from "../../forms/text-field";
+import { Textarea } from "../../forms/textarea/textarea";
 import { projectFormStyles } from "./styles";
 import type { ProjectFormProps } from "./types";
 

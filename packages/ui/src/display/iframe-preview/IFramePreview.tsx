@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { StudioButton } from "../../buttons/studio-button";
-import { NativeSelect } from "../../core/native-select";
+import { StudioButton } from "../../actions/studio-button";
 import { Spinner } from "../../core/spinner";
+import { NativeSelect } from "../../forms/native-select/native-select";
 import { iFramePreviewStyles } from "./styles";
 import type { IFramePreviewProps } from "./types";
 

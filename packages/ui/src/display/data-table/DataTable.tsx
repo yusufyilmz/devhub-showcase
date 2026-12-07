@@ -49,7 +49,7 @@ import type { z } from "zod";
 
 import { useIsMobile } from "@shared/runtime/browser";
 
-import { Button } from "../../buttons/button/Button";
+import { Button } from "../../actions/button/Button";
 import { Badge } from "../../core/badge";
 import {
   type ChartConfig,
@@ -57,7 +57,6 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "../../core/chart";
-import { Checkbox } from "../../core/checkbox";
 import {
   Drawer,
   DrawerClose,
@@ -76,12 +75,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../../core/dropdown-menu";
-import { Input } from "../../core/input";
-import { Label } from "../../core/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../core/select";
-import { Separator } from "../../core/separator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../core/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../core/tabs";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Input } from "../../forms/input/input";
+import { Label } from "../../forms/label/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../forms/select/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../forms/tabs/tabs";
+import { Separator } from "../../layout/separator/separator";
 import { type DataTableFeatures, dataTableFeatures } from "./features";
 import type { schema } from "./schema";
 import { dataTableInlineStyle1, dataTableStyles } from "./styles";

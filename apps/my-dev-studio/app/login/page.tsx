@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { supabaseConfigured } from "@shared/auth/config";
 import { localTestLoginEnabled } from "@shared/auth/login";
 import { googleAuthOrigin } from "@shared/auth/oauth";
-import { ThemeToggle } from "@shared/ui/core";
 import { SiteLoginScreen } from "@shared/ui/site-login";
+import { ThemeToggle } from "@shared/ui/theme";
 
 import { env } from "@/env";
 import { pageForgeCreationReturn } from "@/services/pageforge/creation-return";

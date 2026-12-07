@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { Card } from "../../cards";
 import { Typography } from "../../display/typography";
 import { FlexCol, FlexRow } from "../../layout/flex";
@@ -379,6 +379,29 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {};
+
+export const FieldStates: Story = {
+  render: () => (
+    <div className="grid max-w-5xl gap-md sm:grid-cols-3">
+      <TextField
+        helperText="Choose a unique project name."
+        label="Project name"
+        placeholder="Enter a name"
+      />
+      <TextField
+        defaultValue="Untitled project"
+        error="Choose a unique project name."
+        label="Project name with error"
+      />
+      <TextField
+        disabled
+        helperText="Choose a unique project name."
+        label="Project name unavailable"
+        placeholder="Enter a name"
+      />
+    </div>
+  ),
+};
 
 export const NarrowCanvas: StoryObj<typeof meta> = {
   ...Demo,

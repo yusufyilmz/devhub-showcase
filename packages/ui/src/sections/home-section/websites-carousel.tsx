@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { Button } from "../../buttons/button";
-import { StudioButton } from "../../buttons/studio-button";
+import { Button } from "../../actions/button";
+import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
 import { Carousel, type CarouselApi, CarouselContent, CarouselItem } from "../../core/carousel";
 import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";

@@ -6,15 +6,21 @@ import React, { useState } from "react";
 import { cn } from "cn";
 import { CodeXml, Settings2 } from "lucide-react";
 
-import { Button } from "../../buttons/button";
-import { IconButton } from "../../buttons/icon-button";
+import { Button } from "../../actions/button";
+import { IconButton } from "../../actions/icon-button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
-import { Checkbox } from "../../core/checkbox";
-import { Input, Input as LibraryInput } from "../../core/input";
-import { Label, Label as LibraryLabel } from "../../core/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../core/select";
 import { CodeBlock } from "../../display/code";
 import { Typography } from "../../display/typography";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Input, Input as LibraryInput } from "../../forms/input/input";
+import { Label, Label as LibraryLabel } from "../../forms/label/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../forms/select/select";
 import { FlexBetween, FlexCenter, FlexCol, FlexRow } from "../../layout/flex";
 import { componentCustomizerStyles, customizerVariants } from "../customizers/styles";
 import type { ComponentCustomizerProps } from "../customizers/types";

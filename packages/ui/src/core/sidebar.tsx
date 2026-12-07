@@ -9,9 +9,9 @@ import { Slot } from "radix-ui";
 
 import { useIsMobile } from "@shared/runtime/browser";
 
-import { Button } from "../buttons/button";
-import { Input } from "./input";
-import { Separator } from "./separator";
+import { Button } from "../actions/button";
+import { Input } from "../forms/input/input";
+import { Separator } from "../layout/separator/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./sheet";
 import { Skeleton } from "./skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";

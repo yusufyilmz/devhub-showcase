@@ -4,7 +4,7 @@ import "../editor-controls.css";
 
 import { useState } from "react";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { Empty, EmptyDescription } from "../../core/empty";
 import { collectionEditorStyles } from "../styles";

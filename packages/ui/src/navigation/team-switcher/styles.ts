@@ -10,12 +10,11 @@ export const teamSwitcherStyles = {
   element8: "w-[max(14rem,var(--radix-dropdown-menu-trigger-width,14rem))] rounded-lg",
   element9: "text-muted-foreground text-xs",
   element10:
-    "min-h-10 gap-xs pr-sm data-[state=checked]:bg-primary/10 data-[state=checked]:font-medium",
-  element11: "flex size-6 shrink-0 items-center justify-center rounded-md border border-border/70",
+    "min-h-10 gap-(--spacing-s) pl-2 pr-sm data-[state=checked]:bg-accent data-[state=checked]:font-medium [&>span:first-child]:hidden",
+  element11: "flex size-6 shrink-0 items-center justify-center",
   element12: "size-3.5 shrink-0",
   element13: "gap-2 p-2",
-  element14:
-    "flex size-6 shrink-0 items-center justify-center rounded-md border border-border/70 bg-transparent",
+  element14: "flex size-6 shrink-0 items-center justify-center",
   element15: "size-4",
   element16: "text-muted-foreground font-medium",
 } as const;

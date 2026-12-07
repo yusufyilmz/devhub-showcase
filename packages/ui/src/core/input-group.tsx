@@ -6,9 +6,9 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-import { Button } from "../buttons/button";
-import { Input } from "./input";
-import { Textarea } from "./textarea";
+import { Button } from "../actions/button";
+import { Input } from "../forms/input/input";
+import { Textarea } from "../forms/textarea/textarea";
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -124,7 +124,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   );
 }
 
-function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
+function InputGroupInput({ className, ...props }: Omit<React.ComponentProps<"input">, "size">) {
   return (
     <Input
       className={cn(

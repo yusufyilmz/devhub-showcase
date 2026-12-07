@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
 
-import { IconButton } from "../../buttons/icon-button/IconButton";
+import { IconButton } from "../../actions/icon-button/IconButton";
 import { CARD_IDS } from "../../cards/constants";
 import { ArrowBackIcon, ArrowForwardIcon } from "../../icons/Icons";
 import { scrollableContainerStyles } from "./styles";

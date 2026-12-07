@@ -104,7 +104,7 @@ For each change, add or extend the colocated test first, run it to capture the m
 
 ### P3.3 · Documentation and integration review
 
-- Update [manual testing](../../docs/testing/manual-testing.md#index) and its index with fixture routes, Storybook links, controls, expected results and actual evidence. Document new public patterns in [DESIGN.md](../../DESIGN.md). Update the [UI package export map](../../packages/ui/package.json), public barrels and [UI registry](../../packages/ui/src/registry/components.json) as applicable, then regenerate the [UI catalog](../../packages/ui/CATALOG.md) from source.
+- Update [manual testing](../../docs/testing/manual-testing.md#index) and its index with fixture routes, Storybook links, controls, expected results and actual evidence. Document new public patterns in [DESIGN.md](../../DESIGN.md). Update the [UI package export map](../../packages/ui/package.json), public barrels and [UI registry](../../packages/ui/src/registry.json) as applicable, then regenerate the [UI catalog](../../packages/ui/CATALOG.md) from source.
 - Review affected stories against existing defaults, check UI/package boundaries, and verify changed files only. Preserve current theme and localization behavior. Document local and design verification separately. Add links to accepted evidence in the owning design plan during execution.
 
 ## Verification matrix

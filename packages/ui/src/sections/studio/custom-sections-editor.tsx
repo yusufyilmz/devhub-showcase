@@ -17,10 +17,10 @@ import {
   type SectionOptions,
 } from "@shared/config";
 
-import { Button } from "../../buttons";
-import { Checkbox } from "../../core/checkbox";
+import { Button } from "../../actions";
 import { EditSection } from "../../editors/editors";
 import { EditorField, Label, SelectField } from "../../forms";
+import { Checkbox } from "../../forms/checkbox/checkbox";
 import { LiveSectionPreview } from "../live-section-preview/live-section-preview";
 import { SectionCatalog } from "../live-section-preview/section-catalog";
 import { customSectionsEditorStyles } from "./styles";

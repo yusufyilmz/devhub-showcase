@@ -4,7 +4,7 @@ import "./sortable-list.css";
 
 import { type PointerEvent, useEffect, useId, useRef, useState } from "react";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { sortableListStyles } from "../styles";
 import type { Drag, Item, SortableListOptions } from "../types";
 

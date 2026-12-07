@@ -77,8 +77,10 @@ const appearanceFills: Record<CardAppearance, string> = {
 const variantFills: Record<CardVariant, string> = {
   default: "bg-card shadow-none",
   elevated: "bg-card shadow-lg",
+  ghost: "border-transparent bg-transparent shadow-none inset-shadow-none",
   glass: "border-border/40 bg-card/30 shadow-lg backdrop-blur-xl",
   gradient: "bg-gradient-to-br from-primary/35 via-card to-accent/40",
+  outline: "border-border bg-transparent shadow-none inset-shadow-none",
   subtle: "border-border/50 bg-muted shadow-none",
 };
 

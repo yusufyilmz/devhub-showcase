@@ -8,8 +8,8 @@ import { Braces, ChevronDown, Database, Layers, Terminal, Workflow } from "lucid
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { Button } from "../../buttons/button";
-import { StudioButton } from "../../buttons/studio-button";
+import { Button } from "../../actions/button";
+import { StudioButton } from "../../actions/studio-button";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../core/avatar";
 import {
   Carousel,

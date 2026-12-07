@@ -120,6 +120,16 @@ function FooterNavigation({
   );
 }
 
+function FooterLegal({ credit, settings }: { credit?: ReactNode; settings?: ReactNode }) {
+  if (!credit && !settings) return null;
+  return (
+    <div className={footerStyles.credit}>
+      {credit ? <p className="m-0">{credit}</p> : <span />}
+      {settings ? <div className={footerStyles.settings}>{settings}</div> : null}
+    </div>
+  );
+}
+
 /**
  * Shared site footer. Platform pages pass `brand` and `groups`; user pages pass `profile`
  * (owner wordmark, footer text, Explore and Contact columns) and `platform` for the
@@ -135,6 +145,7 @@ export function Footer({
   groups,
   explore,
   credit,
+  settings,
   navigationLabel,
   platform,
   className,
@@ -172,7 +183,7 @@ export function Footer({
           )}
           {platform && <div className={footerStyles.attribution}>{platform}</div>}
         </div>
-        {footerCredit && <p className={footerStyles.credit}>{footerCredit}</p>}
+        <FooterLegal credit={footerCredit} settings={settings} />
       </div>
     </footer>
   );

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./HoverCard";
 
 function Preview({ side = "top" }: { side?: "top" | "bottom" }) {
@@ -19,9 +19,10 @@ function Preview({ side = "top" }: { side?: "top" | "bottom" }) {
 const meta = {
   args: { children: <Preview /> },
   component: HoverCard,
+  id: "ui-cards-hover-card",
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI/Cards/Hover Card",
+  title: "UI/Overlays/Hover Card",
 } satisfies Meta<typeof HoverCard>;
 
 export default meta;

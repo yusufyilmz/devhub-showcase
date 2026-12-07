@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
 import { LiveSectionPreview, type LiveSectionPreviewProps } from "./live-section-preview";
 import { sectionExamples } from "./preview-examples";

@@ -4,9 +4,9 @@ import "../editor-controls.css";
 
 import { authorableSections, type SectionSourceField } from "@shared/config";
 
-import { Checkbox } from "../../core/checkbox";
-import { Label as LibraryLabel } from "../../core/label";
 import { SelectField } from "../../forms";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Label as LibraryLabel } from "../../forms/label/label";
 import { editorPanelStyles } from "../styles";
 import type { SourceEditorOptions } from "../types";
 

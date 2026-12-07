@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import type { ColorMode, PortfolioProfile } from "@shared/config";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { SelectField } from "../../forms";
 import { HeroSettingsEditor } from "../../sections/hero-section/HeroSettingsEditor";

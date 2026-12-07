@@ -154,7 +154,7 @@
     ".gitignore": ".gitattributes, .gitleaks.toml",
     ".npmrc": ".nprc, .nvmrc, .node-version, mise.toml",
     "*.ts": "${capture}.test.ts, ${capture}.*.test.ts, ${capture}.helpers.*, ${capture}.spec.*, ${capture}.context.*, ${capture}.stories.*, ${capture}.utils.*, ${capture}.figma.*, ${capture}.provider.*",
-    "*.tsx": "${capture}.test.tsx, ${capture}.*.test.tsx, ${capture}.helpers.*, ${capture}.spec.*, ${capture}.context.*, ${capture}.stories.*, ${capture}.utils.*, ${capture}.figma.*, ${capture}.provider.*",
+    "*.tsx": "${capture}.test.tsx, ${capture}.figma.ts, ${capture}.shadcn.figma.ts,, ${capture}.*.test.tsx, ${capture}.helpers.*, ${capture}.spec.*, ${capture}.context.*, ${capture}.stories.*, ${capture}.utils.*, ${capture}.figma.*, ${capture}.provider.*",
     "AGENTS.md": "CLAUDE.md, AGENTS.*.md",
     "biome.json": "biome.jsonc, knip.json, unimportedrc.json, jscpd.json, .lychee.toml, .biomeignore, storybook-readme.config.json, .prettierrc, .prettierignore, .editorconfig, .markdownlint*, .markdown-link-check.json",
     "cortex.yaml": "Makefile, apply-local-dev-env.mjs",

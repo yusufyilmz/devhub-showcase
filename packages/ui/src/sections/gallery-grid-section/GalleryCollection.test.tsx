@@ -36,6 +36,6 @@ describe("GalleryCollection", () => {
     fireEvent.click(screen.getByRole("button", { name: "View Atelier" }));
     const dialog = await screen.findByRole("dialog");
     expect(dialog.textContent).toContain("Atelier");
-    expect(dialog.textContent).toContain("2 / 2");
+    expect(dialog.textContent).toContain("02 / 02");
   });
 });

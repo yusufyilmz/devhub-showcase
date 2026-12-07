@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
-import { Input as LibraryInput } from "../../core/input";
-import { Label as LibraryLabel } from "../../core/label";
 import { LinesField } from "../../forms";
+import { Input as LibraryInput } from "../../forms/input/input";
+import { Label as LibraryLabel } from "../../forms/label/label";
 import { skillsEditorStyles } from "./styles";
 import type { SkillGroupOptions, SkillsEditorOptions } from "./types";
 

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { cardStoryImages } from "@fixtures/card-story-images";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { GalleryLightbox } from "./GalleryLightbox";
 
 const items = [

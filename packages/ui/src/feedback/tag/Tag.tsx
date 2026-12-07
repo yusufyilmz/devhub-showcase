@@ -6,7 +6,7 @@ import "./tag.css";
 import { cn } from "cn";
 import { X } from "lucide-react";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { sizes, tagStyles, variants } from "./styles";
 import type { TagProps } from "./types";
 

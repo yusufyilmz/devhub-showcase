@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { getThemePalette, type PortfolioTheme, portfolioThemes } from "@shared/config";
 import { getMessages, type Locale, type Messages } from "@shared/i18n";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
 import { MasonryGrid } from "../../layout";
 import { Section } from "../section";

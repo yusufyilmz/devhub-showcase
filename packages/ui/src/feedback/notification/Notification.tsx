@@ -2,7 +2,7 @@
 
 import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { notificationStyles } from "./styles";
 import type { SnackbarNotificationProps } from "./types";
 

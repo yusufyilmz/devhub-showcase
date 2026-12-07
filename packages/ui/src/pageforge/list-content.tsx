@@ -40,7 +40,7 @@ import type {
   pageForgeSectionRegistry,
 } from "@shared/lib/schemas/pageforge";
 
-import { StudioButton } from "../buttons/studio-button";
+import { StudioButton } from "../actions/studio-button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../core/accordion";
 import { Badge } from "../core/badge";
 

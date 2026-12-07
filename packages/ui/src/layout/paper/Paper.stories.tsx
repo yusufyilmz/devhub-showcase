@@ -21,6 +21,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
+export const StaticSurface: Story = {
+  args: {
+    className: "m-0",
+    enableFade: false,
+    enableHover: false,
+    showAccent: false,
+    spacing: "compact",
+  },
+};
 export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
 

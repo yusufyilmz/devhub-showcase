@@ -3,9 +3,8 @@
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
-import { Button } from "../../buttons/button";
-import { StudioButton } from "../../buttons/studio-button";
-import { Flex } from "../../layout/flex";
+import { Button } from "../../actions/button";
+import { StudioButton } from "../../actions/studio-button";
 import {
   Dialog,
   DialogClose,
@@ -23,10 +22,14 @@ export function GalleryLightbox({
   onIndexChange,
   trigger,
   size,
+  label = "Gallery preview",
 }: Pick<GalleryLightboxOptions, "items" | "index" | "onIndexChange" | "trigger"> & {
+  /** Optional toolbar label; also the fallback description. */
+  label?: string;
   size?: "sm" | "md" | "lg";
 }) {
   const active = index === null ? undefined : items[index];
+  const position = `${String((index ?? 0) + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
   const move = (direction: number) => {
     if (index !== null) onIndexChange(Math.max(0, Math.min(items.length - 1, index + direction)));
   };
@@ -59,70 +62,65 @@ export function GalleryLightbox({
           }}
           showCloseButton={false}
         >
-          <Flex className="min-w-0" direction="column" gap="lg">
-            <header className={galleryLightboxStyles.header}>
-              <DialogTitle>{active.title}</DialogTitle>
-              <DialogDescription>{active.description || "Gallery preview"}</DialogDescription>
+          <div className={galleryLightboxStyles.layout}>
+            <div className={galleryLightboxStyles.toolbar}>
+              <p className={galleryLightboxStyles.label}>{label}</p>
               <DialogClose asChild>
-                <Button
-                  aria-label="Close"
-                  className={galleryLightboxStyles.close}
-                  size="icon"
-                  variant="ghost"
-                >
+                <Button aria-label="Close" className="rounded-full" size="icon" variant="outline">
                   <X aria-hidden="true" />
                 </Button>
               </DialogClose>
-            </header>
+            </div>
             <div className={galleryLightboxStyles.stage} key={active.id}>
               {active.content}
             </div>
-            <nav aria-label="Gallery navigation" className={galleryLightboxStyles.controls}>
-              <Button
-                aria-label="Previous item"
-                disabled={index === 0}
-                onClick={() => move(-1)}
-                size="icon"
-                variant="outline"
-              >
-                <ArrowLeft aria-hidden="true" />
-              </Button>
-              <span aria-live="polite" className="px-xs text-sm text-muted-foreground tabular-nums">
-                {(index ?? 0) + 1} / {items.length}
-              </span>
-              <Button
-                aria-label="Next item"
-                disabled={index === items.length - 1}
-                onClick={() => move(1)}
-                size="icon"
-                variant="outline"
-              >
-                <ArrowRight aria-hidden="true" />
-              </Button>
+            <div className={galleryLightboxStyles.caption}>
+              <div className={galleryLightboxStyles.captionText}>
+                <DialogTitle className={galleryLightboxStyles.title}>{active.title}</DialogTitle>
+                <DialogDescription className={active.description ? undefined : "sr-only"}>
+                  {active.description || label}
+                </DialogDescription>
+              </div>
               {active.href && (
                 <StudioButton href={active.href} variant="outline">
                   {active.actionLabel ?? "Open full page"} ↗
                 </StudioButton>
               )}
-            </nav>
-            <nav aria-label="Gallery thumbnails" className={galleryLightboxStyles.thumbnails}>
-              {items.map((item, itemIndex) => (
+              {items.length > 1 && (
+                <span
+                  aria-live="polite"
+                  className={cn(galleryLightboxStyles.counter, "max-sm:hidden")}
+                >
+                  {position}
+                </span>
+              )}
+            </div>
+            {items.length > 1 && (
+              <nav aria-label="Gallery navigation" className={galleryLightboxStyles.nav}>
                 <Button
-                  aria-label={`Show ${item.title}`}
-                  aria-pressed={itemIndex === index}
-                  className={galleryLightboxStyles.thumbnail}
-                  key={item.id}
-                  onClick={() => onIndexChange(itemIndex)}
+                  aria-label="Previous item"
+                  className={galleryLightboxStyles.navButton}
+                  disabled={index === 0}
+                  onClick={() => move(-1)}
+                  size="icon"
                   variant="outline"
                 >
-                  <span aria-hidden="true" className={galleryLightboxStyles.thumbnailArt}>
-                    {item.thumbnail}
-                  </span>
-                  <span className={galleryLightboxStyles.thumbnailTitle}>{item.title}</span>
+                  <ArrowLeft aria-hidden="true" />
                 </Button>
-              ))}
-            </nav>
-          </Flex>
+                <span className={cn(galleryLightboxStyles.counter, "sm:hidden")}>{position}</span>
+                <Button
+                  aria-label="Next item"
+                  className={galleryLightboxStyles.navButton}
+                  disabled={index === items.length - 1}
+                  onClick={() => move(1)}
+                  size="icon"
+                  variant="outline"
+                >
+                  <ArrowRight aria-hidden="true" />
+                </Button>
+              </nav>
+            )}
+          </div>
         </DialogContent>
       )}
     </Dialog>

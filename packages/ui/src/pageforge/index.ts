@@ -1,4 +1,11 @@
 export { PageForgeCollectionDetail, PageForgeCollectionList } from "./collection-content";
+export * from "./gallery-content";
+export * from "./gallery-photo";
 export { PageForgeLayoutPicker } from "./layout-picker";
+export * from "./list-content";
+export * from "./list-editor";
+export * from "./menu-content";
+export * from "./menu-editor";
 export { PageForgePageComposition, type PageForgePageCompositionProps } from "./page-composition";
+export * from "./page-theme";
 export { PageForgeSectionEditor } from "./section-editor";

@@ -11,8 +11,8 @@ import {
   type SectionOptions,
 } from "@shared/config";
 
-import { Button } from "../../buttons";
-import { StudioButton } from "../../buttons/studio-button";
+import { Button } from "../../actions";
+import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
 import { Badge } from "../../core/badge";
 import { Input, Label } from "../../forms";

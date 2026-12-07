@@ -8,7 +8,7 @@ import { safeLink } from "@shared/utils";
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { presenterStyles } from "../../sections/styles";
 import type { ItemMediaOptions } from "../../sections/types";
-import { WorkMedia } from "..";
+import { WorkMedia } from "./WorkMedia";
 
 export function ItemMedia({ item, video, language }: ItemMediaOptions) {
   const text = getPortfolioCopy(language);

@@ -1,4 +1,4 @@
-import { studioButtonClass } from "../../buttons/studio-button";
+import { studioButtonClass } from "../../actions/studio-button";
 import { eyebrowClass } from "../../display/typography";
 
 export const summarySectionStyles = {

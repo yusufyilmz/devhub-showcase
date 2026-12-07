@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { Card } from "../../cards";
 import type { SectionItemCardOptions } from "./types";
 

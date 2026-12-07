@@ -20,10 +20,13 @@ describe("GalleryLightbox", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Next item" }));
     expect(change).toHaveBeenCalledWith(1);
-    fireEvent.click(screen.getByRole("button", { name: "Show Second" }));
-    expect(change).toHaveBeenCalledWith(1);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(change).toHaveBeenCalledWith(null);
+  });
+  it("hides navigation and the counter for a single item", () => {
+    render(<GalleryLightbox index={0} items={items.slice(0, 1)} onIndexChange={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: "Next item" })).toBeNull();
+    expect(screen.queryByText("01 / 01")).toBeNull();
   });
   it("does not mount preview content when closed", () => {
     render(<GalleryLightbox index={null} items={items} onIndexChange={vi.fn()} />);

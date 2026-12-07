@@ -4,7 +4,7 @@ import "./section-navigator.css";
 
 import { useEffect, useState } from "react";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { currentPageSection, discoverPageSections } from "./sections";
 import { sectionNavigatorStyle, sectionNavigatorStyles as styles } from "./styles";
 import type { PageSection, SectionNavigatorProps } from "./types";

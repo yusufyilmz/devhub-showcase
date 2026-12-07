@@ -12,8 +12,8 @@ import {
 } from "@shared/config";
 import { getMessages, type Locale } from "@shared/i18n";
 
+import registry from "../../../registry.json";
 import { Card } from "../../cards";
-import registry from "../../registry/components.json";
 import { Section } from "../section";
 import { homeOptionsSectionClassName, optionsStyles } from "./styles";
 

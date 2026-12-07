@@ -86,7 +86,7 @@ Always build interface from `packages/ui`. Check [packages/ui/CATALOG.md](packag
 
 Build screens from `@shared/ui` controls. A screen used only by MyDevStudio lives in `apps/my-dev-studio/views`. Homepage blocks live in `packages/ui/src/sections/home-section`, import as `@shared/ui/home-section`, and compose the shared controls. The Studio homepage screen is `apps/my-dev-studio/views/home/HomePage.tsx`.
 
-If the catalog has no component that fits, add it in `packages/ui`. All workspace `CATALOG.md` files are generated. Edit the package's `catalog.template.md` for authored guidance, or `package.json`/source exports for the generated reference, then run `pnpm generate:catalogs`. UI registry sections still use `packages/ui/src/registry/components.json`. Do not hand-edit generated catalogs; verify with `pnpm check:catalogs`. Use `--package @shared/ui` to select one package.
+If the catalog has no component that fits, add it in `packages/ui`. All workspace `CATALOG.md` files are generated. Edit the package's `catalog.template.md` for authored guidance, or `package.json`/source exports for the generated reference, then run `pnpm generate:catalogs`. UI registry sections still use `packages/ui/src/registry.json`. Do not hand-edit generated catalogs; verify with `pnpm check:catalogs`. Use `--package @shared/ui` to select one package.
 
 ## Keep feature descriptions current
 

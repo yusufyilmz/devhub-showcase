@@ -1,7 +1,7 @@
 import { getMessages } from "@shared/i18n";
 
-import { StudioButton } from "../../buttons/studio-button";
-import { CTABlock } from "../cta-section/CTABlock";
+import { CTABlock } from "../../actions/cta-block/CTABlock";
+import { StudioButton } from "../../actions/studio-button";
 import type { HomeCTASectionOptions } from "./types";
 
 export function HomeCTASection({ action, createHref, locale = "en" }: HomeCTASectionOptions) {

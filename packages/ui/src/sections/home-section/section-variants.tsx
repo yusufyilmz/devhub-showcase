@@ -9,7 +9,7 @@ import {
   getSectionRenderers,
 } from "@shared/config";
 
-import { ToggleGroup, ToggleGroupItem } from "../../buttons/toggle-group";
+import { ToggleGroup, ToggleGroupItem } from "../../actions/toggle-group";
 import {
   LiveSectionPreview,
   type LiveSectionPreviewProps,

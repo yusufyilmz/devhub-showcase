@@ -15,11 +15,11 @@ import {
   sectionRendererViews,
 } from "@shared/config";
 
-import { Button } from "../../buttons";
-import { SegmentedControl } from "../../buttons/segmented-control";
+import { Button } from "../../actions";
+import { SegmentedControl } from "../../actions/segmented-control";
 import { Card } from "../../cards";
-import { Checkbox } from "../../core/checkbox";
-import { Label as LibraryLabel } from "../../core/label";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Label as LibraryLabel } from "../../forms/label/label";
 import { LibraryPicker } from "../live-section-preview/library-picker";
 import { SectionPreviewSurface } from "../live-section-preview/live-section-preview";
 import { SectionCatalogPreview } from "../live-section-preview/section-catalog-preview";

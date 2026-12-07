@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { SnackbarNotification } from "./Notification";
 import type { SnackbarNotificationProps } from "./types";
 

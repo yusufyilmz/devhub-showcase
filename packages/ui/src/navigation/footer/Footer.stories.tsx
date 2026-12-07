@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { profile } from "@shared/config";
 
+import { ThemeModeSwitch } from "../../theme/ThemeModeSwitch";
+import { Brand } from "../brand";
+import { LanguageSelector } from "../language-switch/LanguageSelector";
 import { Footer, FooterPlatform } from "./Footer";
 
 const fictional = {
@@ -52,4 +55,48 @@ export const Platform: Story = {
 };
 export const Compact: Story = {
   args: { brand: <a href="/">MyDevStudio</a>, credit: "© MyDevStudio" },
+};
+export const WithSettings: Story = {
+  args: {
+    brand: <Brand />,
+    credit: "© 2026 MyDevStudio",
+    description: "Build something that feels like you, and manage it all in one place.",
+    groups: [
+      {
+        links: [
+          { href: "/login", label: "Sign in" },
+          { href: "/plans", label: "Plans" },
+        ],
+        title: "Studio",
+      },
+      {
+        links: [
+          { href: "/#examples", label: "Website examples" },
+          { href: "/#features", label: "Studio features" },
+          { href: "/#how", label: "How it works" },
+        ],
+        title: "Explore",
+      },
+      {
+        links: [
+          { href: "/#questions", label: "Common questions" },
+          { external: true, href: "https://github.com", label: "Source on GitHub" },
+        ],
+        title: "Resources",
+      },
+    ],
+    settings: (
+      <>
+        <ThemeModeSwitch />
+        <LanguageSelector
+          label="Language"
+          options={[
+            { label: "English", value: "en" },
+            { label: "Türkçe", value: "tr" },
+          ]}
+          value="en"
+        />
+      </>
+    ),
+  },
 };

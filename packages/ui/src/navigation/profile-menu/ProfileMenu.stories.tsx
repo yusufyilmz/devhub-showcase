@@ -18,7 +18,7 @@ const groups = [
   },
 ];
 
-function Example({ width = 560 }: { width?: number }) {
+function Example({ layout, width = 560 }: { layout?: "compact" | "full"; width?: number }) {
   return (
     <div
       style={{
@@ -32,6 +32,7 @@ function Example({ width = 560 }: { width?: number }) {
       <ProfileMenu
         groups={groups}
         initials="AY"
+        layout={layout}
         signOut={{ onSignOut: () => undefined }}
         subtitle="@ada"
         title="My profile"
@@ -51,3 +52,4 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
+export const FullTrigger: Story = { args: { layout: "full" } };

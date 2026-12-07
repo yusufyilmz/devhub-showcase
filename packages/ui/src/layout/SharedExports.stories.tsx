@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../buttons";
+import { Button } from "../actions";
 import { Card, CardContent, CardHeader, CardTitle } from "../cards";
 import { Input, Label } from "../forms";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "../navigation";

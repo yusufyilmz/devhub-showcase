@@ -12,7 +12,7 @@ import {
   Volume2,
 } from "lucide-react";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { Alert, AlertDescription } from "../../core/alert";
 import type { NotificationPreferencesProps } from "./types";
 

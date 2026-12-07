@@ -5,7 +5,7 @@ import {
   type Entitlement,
   entitlementSummary,
   premiumFeatureStatus,
-} from "..";
+} from "./premium-status";
 
 const start = Date.parse("2026-10-01T00:00:00Z");
 const end = Date.parse("2026-11-01T00:00:00Z");

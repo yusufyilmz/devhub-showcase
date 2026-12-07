@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./Dialog";
 
 function Example({ width = 560 }: { width?: number }) {

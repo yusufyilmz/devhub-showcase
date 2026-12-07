@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { Badge } from "../../core/badge";
 import {

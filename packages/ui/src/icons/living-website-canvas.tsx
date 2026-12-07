@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { getMessages, type Locale } from "@shared/i18n";
 
-import { StudioButton } from "../buttons/studio-button";
+import { StudioButton } from "../actions/studio-button";
 import { Card } from "../cards";
 
 const pages = [

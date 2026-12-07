@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 
 import { safeLink } from "@shared/utils";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import type { SectionProps } from "../types";
 
 export function PlanComparison({

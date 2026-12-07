@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
-import { MasonryGrid } from "..";
+import { MasonryGrid } from "./MasonryGrid";
 
 const meta = {
   component: MasonryGrid,

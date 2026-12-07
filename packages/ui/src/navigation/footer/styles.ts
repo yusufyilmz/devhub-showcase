@@ -40,4 +40,5 @@ export const footerStyles = {
     4: "@min-[48rem]:col-span-8 @min-[48rem]:grid-cols-4",
   },
   root: "@container print:hidden border-t border-border/70 bg-card text-foreground [&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-ring",
+  settings: "flex flex-wrap items-center gap-(--spacing-md)",
 } as const;

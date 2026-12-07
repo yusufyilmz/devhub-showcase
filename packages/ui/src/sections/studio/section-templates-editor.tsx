@@ -15,12 +15,12 @@ import {
 } from "@shared/lib/section-templates";
 import { useSectionLibrary } from "@shared/runtime/studio";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
-import { Checkbox } from "../../core/checkbox";
-import { Input as LibraryInput } from "../../core/input";
-import { Label as LibraryLabel } from "../../core/label";
 import { EditorField, SelectField } from "../../forms";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Input as LibraryInput } from "../../forms/input/input";
+import { Label as LibraryLabel } from "../../forms/label/label";
 import { CustomPortfolioSection } from "./custom-portfolio-section";
 import { sectionTemplatesEditorStyles } from "./styles";
 import type { SectionTemplatesEditorOptions } from "./types";

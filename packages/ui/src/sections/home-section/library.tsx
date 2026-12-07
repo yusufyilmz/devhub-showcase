@@ -1,7 +1,7 @@
 import { authorableSections, authorableSectionTypes, type CustomSection } from "@shared/config";
 import { format, getMessages, type Locale } from "@shared/i18n";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
 import { LibraryPicker } from "../live-section-preview/library-picker";
 import { sectionExamples } from "../live-section-preview/preview-examples";

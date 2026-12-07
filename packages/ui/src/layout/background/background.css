@@ -1,9 +1,5 @@
-[data-slot="background"][data-effect="aurora"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="aurora"]::before,
-[data-slot="background"][data-effect="aurora"]::after {
+[data-background-effect="aurora"]::before,
+[data-background-effect="aurora"]::after {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -11,7 +7,7 @@
   content: "";
 }
 
-[data-slot="background"][data-effect="aurora"]::before {
+[data-background-effect="aurora"]::before {
   --wash-accent: var(--aurora-accent, var(--primary));
   background:
     radial-gradient(
@@ -26,7 +22,7 @@
     );
 }
 
-[data-slot="background"][data-effect="aurora"]::after {
+[data-background-effect="aurora"]::after {
   background-image: radial-gradient(
     circle,
     color-mix(in srgb, var(--aurora-accent, var(--primary)) 23%, transparent) 0.75px,
@@ -37,7 +33,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="aurora"]::before {
+  [data-background-effect="aurora"]::before {
     animation: background-wash-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
@@ -60,15 +56,11 @@
 }
 
 /* ---------- Hero effects ----------
- * Every effect paints through ::before / ::after at z-index -1 so the children stay on top.
+ * An isolated decorative layer owns each effect’s pseudo-elements below the content.
  * Colours come from theme tokens. Motion only runs when reduced motion is not requested. */
 
 /* mesh: slow drifting colour blobs */
-[data-slot="background"][data-effect="mesh"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="mesh"]::before {
+[data-background-effect="mesh"]::before {
   position: absolute;
   inset: -20%;
   z-index: -1;
@@ -93,7 +85,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="mesh"]::before {
+  [data-background-effect="mesh"]::before {
     animation: background-mesh-drift 18s ease-in-out infinite alternate;
   }
 }
@@ -109,12 +101,8 @@
 }
 
 /* orbs: two blurred glowing spheres floating across the surface */
-[data-slot="background"][data-effect="orbs"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="orbs"]::before,
-[data-slot="background"][data-effect="orbs"]::after {
+[data-background-effect="orbs"]::before,
+[data-background-effect="orbs"]::after {
   position: absolute;
   z-index: -1;
   width: 45%;
@@ -125,24 +113,24 @@
   filter: blur(48px);
 }
 
-[data-slot="background"][data-effect="orbs"]::before {
+[data-background-effect="orbs"]::before {
   top: -15%;
   left: -10%;
   background: color-mix(in srgb, var(--primary) 45%, transparent);
 }
 
-[data-slot="background"][data-effect="orbs"]::after {
+[data-background-effect="orbs"]::after {
   right: -12%;
   bottom: -20%;
   background: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="orbs"]::before {
+  [data-background-effect="orbs"]::before {
     animation: background-orb-float 14s ease-in-out infinite alternate;
   }
 
-  [data-slot="background"][data-effect="orbs"]::after {
+  [data-background-effect="orbs"]::after {
     animation: background-orb-float 17s ease-in-out infinite alternate-reverse;
   }
 }
@@ -158,11 +146,7 @@
 }
 
 /* grid: fine lines that drift diagonally, faded toward the edges */
-[data-slot="background"][data-effect="grid"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="grid"]::before {
+[data-background-effect="grid"]::before {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -180,7 +164,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="grid"]::before {
+  [data-background-effect="grid"]::before {
     animation: background-grid-drift 12s linear infinite;
   }
 }
@@ -196,11 +180,7 @@
 }
 
 /* spotlight: a soft light beam sweeping across the top edge */
-[data-slot="background"][data-effect="spotlight"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="spotlight"]::before {
+[data-background-effect="spotlight"]::before {
   position: absolute;
   top: -40%;
   left: -30%;
@@ -217,7 +197,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="spotlight"]::before {
+  [data-background-effect="spotlight"]::before {
     animation: background-spot-sweep 9s ease-in-out infinite alternate;
   }
 }
@@ -233,12 +213,8 @@
 }
 
 /* waves: layered wave band along the bottom, drawn from an SVG mask */
-[data-slot="background"][data-effect="waves"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="waves"]::before,
-[data-slot="background"][data-effect="waves"]::after {
+[data-background-effect="waves"]::before,
+[data-background-effect="waves"]::after {
   position: absolute;
   inset: auto 0 0 0;
   z-index: -1;
@@ -251,7 +227,7 @@
   mask-size: 200% 100%;
 }
 
-[data-slot="background"][data-effect="waves"]::after {
+[data-background-effect="waves"]::after {
   bottom: 12%;
   height: 40%;
   background-color: color-mix(in srgb, var(--accent) 26%, transparent);
@@ -259,11 +235,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="waves"]::before {
+  [data-background-effect="waves"]::before {
     animation: background-wave-scroll 10s linear infinite;
   }
 
-  [data-slot="background"][data-effect="waves"]::after {
+  [data-background-effect="waves"]::after {
     animation: background-wave-scroll 14s linear infinite reverse;
   }
 }
@@ -279,11 +255,7 @@
 }
 
 /* grain: a static film-grain texture over a soft tint, with a subtle jitter */
-[data-slot="background"][data-effect="grain"] {
-  isolation: isolate;
-}
-
-[data-slot="background"][data-effect="grain"]::before {
+[data-background-effect="grain"]::before {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -296,7 +268,7 @@
   );
 }
 
-[data-slot="background"][data-effect="grain"]::after {
+[data-background-effect="grain"]::after {
   position: absolute;
   inset: -50%;
   z-index: -1;
@@ -307,7 +279,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="background"][data-effect="grain"]::after {
+  [data-background-effect="grain"]::after {
     animation: background-grain-jitter 0.8s steps(4) infinite;
   }
 }
@@ -334,22 +306,41 @@
   }
 }
 
-/* Configurable layers sit above the surface and below its content. */
-[data-slot="background"]:has(> [data-background-layers]) {
+/* The decorative layers paint in DOM order over the surface and below the content. */
+[data-slot="background"]:has(
+  > :is(
+      [data-background-effect],
+      [data-background-image],
+      [data-background-pattern],
+      [data-background-layers],
+      [data-background-overlay]
+    )
+) {
   isolation: isolate;
 }
 
+[data-background-effect],
+[data-background-image],
+[data-background-pattern],
 [data-background-layers],
-[data-background-layer] {
+[data-background-layer],
+[data-background-overlay] {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-[data-background-layers] {
+[data-background-effect],
+[data-background-image],
+[data-background-pattern],
+[data-background-layers],
+[data-background-overlay] {
   z-index: -1;
-  overflow: hidden;
   border-radius: inherit;
+}
+
+[data-background-layers] {
+  overflow: hidden;
 }
 
 [data-background-mask] {

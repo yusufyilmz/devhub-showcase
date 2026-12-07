@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { ChevronDown, TrendingDown, TrendingUp } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { Badge } from "../../core/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../core/collapsible";
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "../card/Card";

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { cn } from "cn";
 
-import { Button } from "../../buttons/button/Button";
+import { Button } from "../../actions/button/Button";
 import { Badge } from "../../core/badge";
 import { Typography } from "../../display/typography/Typography";
 import { Flex, FlexRow } from "../../layout/flex/Flex";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { isSectionImage } from "../../display/media/iis-section-image";
 import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
 import { galleryCollectionStyles } from "./styles";

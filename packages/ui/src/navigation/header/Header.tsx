@@ -4,7 +4,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "cn";
 import { ArrowUpRight, Menu } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import {
   DropdownMenu,
   DropdownMenuContent,

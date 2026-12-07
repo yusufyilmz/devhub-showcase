@@ -1,4 +1,4 @@
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { cVSectionStyles } from "./styles";
 
 type CVSectionProps = {

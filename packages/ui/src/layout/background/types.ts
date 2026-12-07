@@ -2,7 +2,7 @@ import type * as React from "react";
 
 import type { VariantProps } from "class-variance-authority";
 
-import type { backgroundVariants } from "./styles";
+import type { backgroundOverlays, backgroundPatterns, backgroundVariants } from "./styles";
 
 type BackgroundLength = number | string;
 
@@ -63,6 +63,8 @@ export interface BackgroundProps
   image?: BackgroundImage;
   lines?: LinesLayer;
   mask?: BackgroundMask;
+  overlay?: keyof typeof backgroundOverlays | null;
+  pattern?: keyof typeof backgroundPatterns | null;
 }
 
 export type BackgroundImage =

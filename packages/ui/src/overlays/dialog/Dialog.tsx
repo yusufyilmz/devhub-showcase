@@ -6,7 +6,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { radixDialogStyles } from "./styles";
 import type { DialogContentOptions } from "./types";
 

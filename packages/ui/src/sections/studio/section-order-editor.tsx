@@ -2,7 +2,7 @@
 
 import { getPortfolioEntries, type PortfolioEntryId, portfolioSectionLabels } from "@shared/config";
 
-import { Button } from "../../buttons";
+import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { SortableList } from "../../editors/sortable-list";
 import { sectionOrderEditorStyles } from "./styles";

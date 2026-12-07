@@ -1,0 +1,18 @@
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=803-15010
+// source=packages/ui/src/planning/schedule/Schedule.tsx
+// component=Agenda
+
+import figma from "figma";
+
+const instance = figma.selectedInstance;
+const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
+const empty = instance.getEnum("state", { empty: true, populated: false });
+const entries = empty ? "[]" : "entries";
+const { renderProp } = figma.helpers.react;
+const props = figma.code`${renderProp("layout", layout)}`;
+
+export default {
+  example: figma.code`<Agenda${props} entries={${entries}} />`,
+  id: "mydevstudio-agenda",
+  imports: ['import { Agenda } from "@shared/ui/planning";'],
+};

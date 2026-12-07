@@ -86,6 +86,7 @@
 - [Shared public footer](#shared-footer)
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
+- [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
@@ -2757,6 +2758,15 @@ Local automated evidence on 2026-11-07 in the primary checkout: `pnpm typecheck`
 
 ---
 
+## figma-ui-library-reconciliation
+
+Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http://127.0.0.1:6021`. Use the default theme, dark mode and one alternate palette. Check narrow and wide canvases.
+
+- **Actions.** Tab to the scroll controls and the toggle group. Check arrow-key selection, disabled selection, reduced-motion scrolling, and the touch hit area. Compare standard and landing CTA appearances.
+- **Cards.** Open Catalog Item Card, Metric Card, and the Card variant matrix. Check selected and unavailable catalog items, portrait and landscape previews, trend direction, compact metrics, and ghost and outline surfaces.
+- **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
+- **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
+
 ## shared-ui-inventory
 
 **Shared UI review inventory**
@@ -2771,14 +2781,14 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [buttons/button](../../packages/ui/src/buttons/button) | `@shared/ui/button` | UI/Buttons/Button | Checked |
-| [buttons/icon-button](../../packages/ui/src/buttons/icon-button) | `@shared/ui/icon-button` | UI/Buttons/Icon Button | Checked |
-| [buttons/segmented-control](../../packages/ui/src/buttons/segmented-control) | `@shared/ui/segmented-control` | UI/Buttons/Segmented Control | Checked |
-| [buttons/studio-button](../../packages/ui/src/buttons/studio-button) | `@shared/ui/studio-button` | UI/Buttons/Studio Button | Pending |
-| [buttons/switch](../../packages/ui/src/buttons/switch) | `@shared/ui/switch` | UI/Buttons/Switch | Checked |
-| [buttons/toggle](../../packages/ui/src/buttons/toggle) | `@shared/ui/toggle` | UI/Buttons/Toggle | Checked |
-| [buttons/toggle-button](../../packages/ui/src/buttons/toggle-button) | `@shared/ui/toggle-button` | UI/Buttons/Toggle Button | Checked |
-| [buttons/toggle-group](../../packages/ui/src/buttons/toggle-group) | `@shared/ui/toggle-group` | UI/Buttons/Toggle Group | Checked |
+| [buttons/button](../../packages/ui/src/actions/button) | `@shared/ui/button` | UI/Buttons/Button | Checked |
+| [buttons/icon-button](../../packages/ui/src/actions/icon-button) | `@shared/ui/icon-button` | UI/Buttons/Icon Button | Checked |
+| [buttons/segmented-control](../../packages/ui/src/actions/segmented-control) | `@shared/ui/segmented-control` | UI/Buttons/Segmented Control | Checked |
+| [buttons/studio-button](../../packages/ui/src/actions/studio-button) | `@shared/ui/studio-button` | UI/Buttons/Studio Button | Pending |
+| [buttons/switch](../../packages/ui/src/actions/switch) | `@shared/ui/switch` | UI/Buttons/Switch | Checked |
+| [buttons/toggle](../../packages/ui/src/actions/toggle) | `@shared/ui/toggle` | UI/Buttons/Toggle | Checked |
+| [buttons/toggle-button](../../packages/ui/src/actions/toggle-button) | `@shared/ui/toggle-button` | UI/Buttons/Toggle Button | Checked |
+| [buttons/toggle-group](../../packages/ui/src/actions/toggle-group) | `@shared/ui/toggle-group` | UI/Buttons/Toggle Group | Checked |
 
 ### Forms
 
@@ -2787,26 +2797,26 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
 | [forms](../../packages/ui/src/forms) | `@shared/ui/forms` | Find consuming story | Checked |
-| [forms/calendar](../../packages/ui/src/core/calendar.tsx) | `@shared/ui/calendar` | UI/Forms/Calendar | Today, selection, and keyboard focus. Arrow keys moved focus and Space selected a date. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/datePicker) |
-| [forms/checkbox](../../packages/ui/src/core/checkbox.tsx) | `@shared/ui/checkbox` | UI/Forms/Checkbox | Distinct mixed indicator and shared focus ring. [Chrome checks](#checkbox-and-radio-controls). |
+| [forms/calendar](../../packages/ui/src/forms/calendar) | `@shared/ui/calendar` | UI/Forms/Calendar | Today, selection, and keyboard focus. Arrow keys moved focus and Space selected a date. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/datePicker) |
+| [forms/checkbox](../../packages/ui/src/forms/checkbox) | `@shared/ui/checkbox` | UI/Forms/Checkbox | Distinct mixed indicator and shared focus ring. [Chrome checks](#checkbox-and-radio-controls). |
 | [forms/contact-form](../../packages/ui/src/forms/contact-form) | `@shared/ui/contact-form` | UI/Forms/Contact Form | Checked |
 | [forms/field](../../packages/ui/src/core/field.tsx) | See group exports | UI/Forms/Field | Token-based label spacing and linked hint. [Chrome checks](#labeled-fields). |
-| [forms/form](../../packages/ui/src/core/form.tsx) | `@shared/ui/form` | UI/Forms/Form | Checked |
-| [forms/input](../../packages/ui/src/core/input.tsx) | `@shared/ui/input` | UI/Forms/Input | Soft shared border and preset padding. [Chrome checks](#input). |
-| [forms/input-otp](../../packages/ui/src/core/input-otp.tsx) | `@shared/ui/input-otp` | UI/Forms/Input OTP | Active and invalid cell styles. Six typed digits reached the input. The invalid story rendered with the invalid state. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/otpInput) |
-| [forms/label](../../packages/ui/src/core/label.tsx) | `@shared/ui/label` | UI/Forms/Label | Checked |
+| [forms/form](../../packages/ui/src/forms/form) | `@shared/ui/form` | UI/Forms/Form | Checked |
+| [forms/input](../../packages/ui/src/forms/input) | `@shared/ui/input` | UI/Forms/Input | Soft shared border and preset padding. [Chrome checks](#input). |
+| [forms/input-otp](../../packages/ui/src/forms/input-otp) | `@shared/ui/input-otp` | UI/Forms/Input OTP | Active and invalid cell styles. Six typed digits reached the input. The invalid story rendered with the invalid state. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/otpInput) |
+| [forms/label](../../packages/ui/src/forms/label) | `@shared/ui/label` | UI/Forms/Label | Checked |
 | [forms/lines-field](../../packages/ui/src/forms/lines-field) | See group exports | UI/Forms/Lines Field | Checked |
 | [forms/login-form](../../packages/ui/src/forms/login-form) | `@shared/ui/login-form` | UI/Forms/Login Form | Checked |
-| [forms/native-select](../../packages/ui/src/core/native-select.tsx) | `@shared/ui/native-select` | UI/Forms/Native Select | Shared field states and spacing. Focus measured 2px and the value changed. Invalid, disabled, and grouped stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/select) |
+| [forms/native-select](../../packages/ui/src/forms/native-select) | `@shared/ui/native-select` | UI/Forms/Native Select | Shared field states and spacing. Focus measured 2px and the value changed. Invalid, disabled, and grouped stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/select) |
 | [forms/notification-preferences](../../packages/ui/src/forms/notification-preferences) | `@shared/ui/notification-preferences` | UI/Forms/Notification Preferences | Checked |
 | [forms/radio-button](../../packages/ui/src/forms/radio-button) | `@shared/ui/radio-button` | UI/Forms/Radio Button | Theme accent and visible keyboard outline. [Chrome checks](#checkbox-and-radio-controls). |
-| [forms/radio-group](../../packages/ui/src/core/radio-group.tsx) | `@shared/ui/radio-group` | UI/Forms/Radio Group | Shared border, hover and spacing tokens. [Chrome checks](#checkbox-and-radio-controls). |
-| [forms/select](../../packages/ui/src/core/select.tsx) | `@shared/ui/select` | UI/Forms/Select | Checked |
+| [forms/radio-group](../../packages/ui/src/forms/radio-group) | `@shared/ui/radio-group` | UI/Forms/Radio Group | Shared border, hover and spacing tokens. [Chrome checks](#checkbox-and-radio-controls). |
+| [forms/select](../../packages/ui/src/forms/select) | `@shared/ui/select` | UI/Forms/Select | Checked |
 | [forms/select-field](../../packages/ui/src/forms/select-field) | See group exports | UI/Forms/Select Field | Token-based label spacing and chevron inset. [Chrome checks](#labeled-fields). |
 | [forms/site-login](../../packages/ui/src/forms/site-login) | `@shared/ui/site-login` | UI/Forms/Site Login/Login Panel<br>UI/Forms/Site Login/Sign In Page | Checked |
-| [forms/slider](../../packages/ui/src/core/slider.tsx) | `@shared/ui/slider` | UI/Forms/Slider | Softer track and thumb focus. Arrow keys changed the value and focus measured 2px. Vertical and disabled stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/slider) |
+| [forms/slider](../../packages/ui/src/forms/slider) | `@shared/ui/slider` | UI/Forms/Slider | Softer track and thumb focus. Arrow keys changed the value and focus measured 2px. Vertical and disabled stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/slider) |
 | [forms/text-field](../../packages/ui/src/forms/text-field) | `@shared/ui/text-field` | UI/Forms/Text Field | Shared border and state colors, including a one-pixel focused border. [Chrome checks](#labeled-fields). |
-| [forms/textarea](../../packages/ui/src/core/textarea.tsx) | `@shared/ui/textarea` | UI/Forms/Textarea | Shared border, spacing and focus styles. [Chrome checks](#textarea). |
+| [forms/textarea](../../packages/ui/src/forms/textarea) | `@shared/ui/textarea` | UI/Forms/Textarea | Shared border, spacing and focus styles. [Chrome checks](#textarea). |
 
 ### Feedback
 
@@ -2845,8 +2855,8 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 | [overlays/drawer](../../packages/ui/src/core/drawer.tsx) | `@shared/ui/drawer` | UI/Overlays/Drawer | Shared panel spacing and a compact drag handle. [Chrome checks](#drawer). |
 | [overlays/dropdown-menu](../../packages/ui/src/core/dropdown-menu.tsx) | `@shared/ui/dropdown-menu` | UI/Overlays/Dropdown Menu | Viewport-aware submenu sizing and wrapping labels. [Chrome checks](#dropdown-menu). |
 | [overlays/gallery-lightbox](../../packages/ui/src/overlays/gallery-lightbox) | See group exports | UI/Overlays/Gallery Lightbox | Checked |
-| [overlays/menubar](../../packages/ui/src/core/menubar.tsx) | `@shared/ui/menubar` | UI/Overlays/Menubar | Shared menu surface, wrapping labels and visible trigger focus. [Chrome checks](#menubar). |
-| [overlays/navigation-menu](../../packages/ui/src/core/navigation-menu.tsx) | `@shared/ui/navigation-menu` | UI/Overlays/Navigation Menu | Neutral panel, shared spacing, and visible link focus. [Chrome checks](#navigation-menu). |
+| [overlays/menubar](../../packages/ui/src/navigation/menubar/menubar.tsx) | `@shared/ui/menubar` | UI/Overlays/Menubar | Shared menu surface, wrapping labels and visible trigger focus. [Chrome checks](#menubar). |
+| [overlays/navigation-menu](../../packages/ui/src/navigation/navigation-menu/navigation-menu.tsx) | `@shared/ui/navigation-menu` | UI/Overlays/Navigation Menu | Neutral panel, shared spacing, and visible link focus. [Chrome checks](#navigation-menu). |
 | [overlays/popover](../../packages/ui/src/core/popover.tsx) | `@shared/ui/popover` | UI/Overlays/Popover | Viewport-aware width and shared panel spacing. [Chrome checks](#popover). |
 | [overlays/radix-dialog](../../packages/ui/src/overlays/dialog) | `@shared/ui/radix-dialog` | UI/Overlays/Radix Dialog | Shared Dialog surface and keyboard focus. [Chrome checks](#radix-dialog). |
 | [overlays/sheet](../../packages/ui/src/core/sheet.tsx) | `@shared/ui/sheet` | UI/Overlays/Sheet | Shared spacing, visible close focus, and reduced motion. [Chrome checks](#sheet). |
@@ -2860,7 +2870,7 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 | --- | --- | --- | --- |
 | [layout](../../packages/ui/src/layout) | `@shared/ui/layout` | Find consuming story | Checked |
 | [layout/accordion](../../packages/ui/src/core/accordion.tsx) | `@shared/ui/accordion` | UI/Layout/Accordion | Checked |
-| [layout/aspect-ratio](../../packages/ui/src/core/aspect-ratio.tsx) | `@shared/ui/aspect-ratio` | UI/Layout/Aspect Ratio | Checked |
+| [layout/aspect-ratio](../../packages/ui/src/layout/aspect-ratio) | `@shared/ui/aspect-ratio` | UI/Layout/Aspect Ratio | Checked |
 | [layout/background](../../packages/ui/src/layout/background) | `@shared/ui/background` | UI/Layout/Background | Checked |
 | [layout/collapsible](../../packages/ui/src/core/collapsible.tsx) | `@shared/ui/collapsible` | UI/Layout/Collapsible | Checked |
 | [layout/divider](../../packages/ui/src/layout/divider) | `@shared/ui/divider` | UI/Layout/Divider | Checked |
@@ -2870,13 +2880,13 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 | [layout/page-shell](../../packages/ui/src/layout/page-shell) | `@shared/ui/page-shell` | UI/Layout/Page Shell | Checked |
 | [layout/page-variants](../../packages/ui/src/layout/page-variants) | No package export | UI/Layout/Page Variants/Recovery Pages | Checked |
 | [layout/paper](../../packages/ui/src/layout/paper) | `@shared/ui/paper` | UI/Layout/Paper | Checked |
-| [layout/resizable](../../packages/ui/src/core/resizable.tsx) | `@shared/ui/resizable` | UI/Layout/Resizable | Checked |
-| [layout/scroll-button](../../packages/ui/src/layout/scroll-button) | `@shared/ui/scroll-button` | UI/Layout/Scroll Button | Checked |
-| [layout/scroll-to-top](../../packages/ui/src/layout/scroll-to-top) | `@shared/ui/scroll-to-top` | UI/Layout/Scroll To Top | Checked |
+| [layout/resizable](../../packages/ui/src/layout/resizable) | `@shared/ui/resizable` | UI/Layout/Resizable | Checked |
+| [actions/scroll-button](../../packages/ui/src/actions/scroll-button) | `@shared/ui/scroll-button` | UI/Layout/Scroll Button | Checked |
+| [actions/scroll-to-top](../../packages/ui/src/actions/scroll-to-top) | `@shared/ui/scroll-to-top` | UI/Layout/Scroll To Top | Checked |
 | [layout/scrollable-container](../../packages/ui/src/layout/scrollable-container) | `@shared/ui/scrollable-container` | UI/Layout/Scrollable Container | Checked |
 | [layout/section](../../packages/ui/src/sections/section) | `@shared/ui/sections` | UI/Layout/Section<br>UI/Layout/Section/Section Accordion<br>UI/Layout/Section/Section Carousel<br>UI/Layout/Section/Section Grid<br>UI/Layout/Section/Section Header<br>UI/Layout/Section/Section Tabs<br>UI/Layout/Section/Spacing Contract | Spacing contract reviewed in Storybook on Sand, light and dark, at 320 and 1440, for compact, comfortable, and spacious. About, Text, Careers openings, Work experience, and Awards were reviewed on the shared frame. Remaining families stay in the section layout inventory. |
-| [layout/seperator](../../packages/ui/src/core/separator.tsx) | `@shared/ui/seperator` | UI/Layout/Seperator | Checked |
-| [layout/tabs](../../packages/ui/src/core/tabs.tsx) | `@shared/ui/tabs` | UI/Layout/Tabs | Checked |
+| [layout/seperator](../../packages/ui/src/layout/separator) | `@shared/ui/seperator` | UI/Layout/Seperator | Checked |
+| [layout/tabs](../../packages/ui/src/forms/tabs) | `@shared/ui/tabs` | UI/Layout/Tabs | Checked |
 
 ### Section renderers and editors
 
@@ -2896,7 +2906,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 | [navigation/header](../../packages/ui/src/navigation/header) | `@shared/ui/header` | UI/Navigation/Header | Checked |
 | [navigation/nav](../../packages/ui/src/navigation/nav) | `@shared/ui/nav` | UI/Navigation/Nav/Nav Main | Checked |
 | [navigation/navbar](../../packages/ui/src/navigation/navbar) | `@shared/ui/navbar` | UI/Navigation/Navbar | Checked |
-| [navigation/page-header](../../packages/ui/src/navigation/page-header) | `@shared/ui/page-header` | UI/Navigation/Page Header | Checked |
+| [layout/page-header](../../packages/ui/src/layout/page-header) | `@shared/ui/page-header` | UI/Layout/Page Header | Checked |
 | [navigation/pagination](../../packages/ui/src/core/pagination.tsx) | `@shared/ui/pagination` | UI/Navigation/Pagination | Checked |
 | [navigation/profile-menu](../../packages/ui/src/navigation/profile-menu) | `@shared/ui/profile-menu` | UI/Navigation/Profile Menu | Pending |
 | [navigation/section-navigator](../../packages/ui/src/navigation/section-navigator) | `@shared/ui/section-navigator` | UI/Navigation/Section Navigator | Checked |
@@ -2922,7 +2932,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 | [display/iframe-preview](../../packages/ui/src/display/iframe-preview) | `@shared/ui/iframe-preview` | UI/Display/Iframe Preview | Pending |
 | [display/inline-code](../../packages/ui/src/display/inline-code) | `@shared/ui/inline-code` | UI/Display/Inline Code | Pending |
 | [display/kbd](../../packages/ui/src/core/kbd.tsx) | `@shared/ui/kbd` | UI/Display/Kbd | Pending |
-| [display/list](../../packages/ui/src/display/list) | `@shared/ui/list` | UI/Display/List | Pending |
+| [display/list](../../packages/ui/src/layout/list) | `@shared/ui/list` | UI/Display/List | Pending |
 | [display/logo-cloud](../../packages/ui/src/display/logo-cloud) | `@shared/ui/logo-cloud` | UI/Display/Logo Cloud | Pending |
 | [display/map](../../packages/ui/src/display/map) | `@shared/ui/map` | UI/Display/Map | Pending |
 | [display/media](../../packages/ui/src/display/media) | See group exports | UI/Display/Media/Work Media | Pending |
@@ -2939,7 +2949,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 | [cards](../../packages/ui/src/cards) | `@shared/ui/cards` | Find consuming story | Checked |
 | [cards/card](../../packages/ui/src/cards/card) | See group exports | UI/Cards v2/Card | Softer shared border and restored accent backdrop. [Chrome checks](#card-and-card-spotlight). |
 | [cards/card-group](../../packages/ui/src/cards/card-group) | See group exports | UI/Cards v2/Card Group | Pending |
-| [cards/hover-card](../../packages/ui/src/cards/hover-card) | `@shared/ui/hover-card` | UI/Cards/Hover Card | Shared inset and viewport-aware preview width. [Chrome checks](#hover-card-preview). |
+| [overlays/hover-card](../../packages/ui/src/overlays/hover-card) | `@shared/ui/hover-card` | UI/Overlays/Hover Card | Shared inset and viewport-aware preview width. [Chrome checks](#hover-card-preview). |
 
 ### Customization
 

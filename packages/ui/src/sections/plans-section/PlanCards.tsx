@@ -2,7 +2,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 
 import { safeLink } from "@shared/utils";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
 import { ItemMedia } from "../../display/media/ItemMedia";
 import type { SectionProps } from "../types";

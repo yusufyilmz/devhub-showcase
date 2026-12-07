@@ -2,10 +2,10 @@ import { useId } from "react";
 
 import { cn } from "cn";
 
-import { Button } from "../../buttons/button/Button";
+import { Button } from "../../actions/button/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
-import { Input } from "../../core/input";
-import { Label } from "../../core/label";
+import { Input } from "../input/input";
+import { Label } from "../label/label";
 
 const textLink =
   "rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";

@@ -1,6 +1,6 @@
 import { getMessages, type Locale } from "@shared/i18n";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
 import { List, ListItem } from "../../display";
 import { Section } from "../section";

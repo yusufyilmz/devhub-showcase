@@ -22,7 +22,7 @@ describe("PageForge gallery content", () => {
     expect(screen.getByText("Dawn")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Open photo: Market stall" }));
     expect(screen.getByRole("dialog")).toBeTruthy();
-    expect(screen.getByText("2 / 2")).toBeTruthy();
+    expect(screen.getAllByText("02 / 02").length).toBeGreaterThan(0);
   });
 
   it("skips images without a resolvable URL", () => {

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { studioButtonClass } from "../../buttons/studio-button";
+import { studioButtonClass } from "../../actions/studio-button";
 
 export const heroSettingsEditorStyles = {
   element1:

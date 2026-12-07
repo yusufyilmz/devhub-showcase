@@ -4,7 +4,8 @@ export type GalleryLightboxItem = {
   id: string;
   title: string;
   description?: string;
-  thumbnail: ReactNode;
+  /** Unused by the lightbox; kept for existing gallery callers. */
+  thumbnail?: ReactNode;
   content: ReactNode;
   href?: string;
   /** Label for the `href` link. Defaults to "Open full page". */

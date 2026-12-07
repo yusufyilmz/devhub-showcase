@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
 
-import { Button as LibraryButton } from "../../buttons/button/Button";
+import { Button as LibraryButton } from "../../actions/button/Button";
 import { heroSurfaceStyles } from "./styles";
 import type { HeroSurfaceOptions } from "./types";
 

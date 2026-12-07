@@ -2,7 +2,7 @@ import { cardStoryImages } from "@fixtures/card-story-images";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import {
   Card,
   CardAction,
@@ -29,7 +29,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const appearances: CardAppearance[] = ["default", "header", "muted", "subtle", "none"];
-const variants: CardVariant[] = ["default", "elevated", "glass", "gradient", "subtle"];
+const variants: CardVariant[] = [
+  "default",
+  "elevated",
+  "glass",
+  "gradient",
+  "subtle",
+  "ghost",
+  "outline",
+];
 
 export const Default: Story = {};
 

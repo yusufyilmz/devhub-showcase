@@ -25,6 +25,8 @@ export type ProfileMenuSignOut = {
 };
 
 export type ProfileMenuProps = {
+  /** `compact` is an avatar-only trigger; `full` shows the name, subtitle and a chevron. */
+  layout?: "compact" | "full";
   failure?: string;
   groups: readonly ProfileMenuGroup[];
   initials: string;

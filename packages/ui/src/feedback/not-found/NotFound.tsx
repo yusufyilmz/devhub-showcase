@@ -1,8 +1,8 @@
 import { cn } from "cn";
 import { Compass, House } from "lucide-react";
 
-import { buttonVariants } from "../../buttons/button/Button";
-import { StudioButton } from "../../buttons/studio-button";
+import { buttonVariants } from "../../actions/button/Button";
+import { StudioButton } from "../../actions/studio-button";
 import { recoveryPageStyles } from "../../layout/page-variants/styles";
 import type { NotFoundProps } from "./types";
 

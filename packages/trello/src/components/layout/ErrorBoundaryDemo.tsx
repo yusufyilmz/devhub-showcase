@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { Button, Typography } from "@shared/ui/core";
+import { Button } from "@shared/ui/button";
+import { Typography } from "@shared/ui/typography";
 
 import { TrelloErrorBoundary } from "./TrelloErrorBoundary";
 

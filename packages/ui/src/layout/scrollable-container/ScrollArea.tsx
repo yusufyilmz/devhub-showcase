@@ -10,8 +10,9 @@ import { scrollAreaStyles } from "./styles";
 function ScrollArea({
   className,
   children,
+  density = "default",
   ...props
-}: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {
+}: React.ComponentProps<typeof ScrollAreaPrimitive.Root> & { density?: "default" | "compact" }) {
   return (
     <ScrollAreaPrimitive.Root
       className={cn(scrollAreaStyles.scrollArea, className)}
@@ -24,7 +25,13 @@ function ScrollArea({
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
-      <ScrollBar />
+      <ScrollBar
+        className={
+          density === "compact"
+            ? "w-1 border-0 p-0 [&_[data-slot=scroll-area-thumb]]:bg-muted-foreground"
+            : undefined
+        }
+      />
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   );

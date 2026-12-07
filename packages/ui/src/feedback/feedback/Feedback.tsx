@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { variants } from "./styles";
 import type { FeedbackOptions } from "./types";
 

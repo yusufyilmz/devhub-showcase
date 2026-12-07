@@ -56,8 +56,8 @@ import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { StudioButton } from "@shared/ui/studio-button";
 
+import { studioEditorGuide } from "../../../chat/components/agent-companion/guides";
 import { AgentCompanion } from "../../../chat/components/agent-companion/index";
-import { studioEditorGuide } from "../../../companion/components/guides";
 import { EditorGuidance } from "../../../portfolio/components/editor-guidance";
 import { DraftPreviewPane } from "../../../portfolio/components/editor-workspace/draft-preview-pane";
 import { EditorWorkspace } from "../../../portfolio/components/editor-workspace/editor-workspace";

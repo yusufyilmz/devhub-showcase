@@ -2,8 +2,8 @@
 
 import { portfolioThemes } from "@shared/config";
 
-import { Label as LibraryLabel } from "../../core/label";
-import { RadioGroup, RadioGroupItem } from "../../core/radio-group";
+import { Label as LibraryLabel } from "../../forms/label/label";
+import { RadioGroup, RadioGroupItem } from "../../forms/radio-group/radio-group";
 import { themePickerStyles, themePreviewStyle } from "./styles";
 import type { ThemePickerOptions } from "./types";
 

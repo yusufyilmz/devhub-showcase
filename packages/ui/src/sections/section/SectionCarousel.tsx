@@ -6,7 +6,7 @@ import { useId, useRef } from "react";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { Button } from "../../buttons/button";
+import { Button } from "../../actions/button";
 import { Section } from "./Section";
 import { SectionItemCard } from "./SectionItemCard";
 import { sectionElementsStyles } from "./styles";

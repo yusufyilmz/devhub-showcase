@@ -5,8 +5,8 @@ import { useContext, useState } from "react";
 
 import { getSocialWork } from "@shared/config";
 
-import { Button } from "../../buttons/button";
-import { StudioButton } from "../../buttons/studio-button";
+import { Button } from "../../actions/button";
+import { StudioButton } from "../../actions/studio-button";
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { workMediaStyles } from "./styles";
 import type { VideoPlayerOptions, WorkMediaOptions } from "./types";

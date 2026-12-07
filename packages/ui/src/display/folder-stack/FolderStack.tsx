@@ -7,8 +7,8 @@ import { useId, useState } from "react";
 
 import { RotateCcw } from "lucide-react";
 
-import { IconButton } from "../../buttons/icon-button";
-import { StudioButton } from "../../buttons/studio-button";
+import { IconButton } from "../../actions/icon-button";
+import { StudioButton } from "../../actions/studio-button";
 import type { FolderStackDirection, FolderStackEntry, FolderStackProps } from "./types";
 
 export function FolderStack({

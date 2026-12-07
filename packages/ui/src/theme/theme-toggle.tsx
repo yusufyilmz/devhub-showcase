@@ -9,8 +9,8 @@ import { Moon, Palette, Sun, SwatchBook } from "lucide-react";
 
 import { useThemeStore } from "@shared/runtime/user";
 
-import { IconButton } from "../buttons";
-import { Button as LibraryButton } from "../buttons/button/Button";
+import { IconButton } from "../actions";
+import { Button as LibraryButton } from "../actions/button/Button";
 import {
   Dialog,
   DialogContent,

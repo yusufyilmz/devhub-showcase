@@ -14,14 +14,14 @@ import {
 import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
 
-import { Button } from "../../buttons/button";
-import { StudioButton } from "../../buttons/studio-button";
+import { Button } from "../../actions/button";
+import { StudioButton } from "../../actions/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
 import { Alert } from "../../core/alert";
-import { Input, Input as LibraryInput } from "../../core/input";
-import { Label as LibraryLabel } from "../../core/label";
-import { NativeSelect as LibraryNativeSelect } from "../../core/native-select";
 import { Typography } from "../../display/typography";
+import { Input, Input as LibraryInput } from "../../forms/input/input";
+import { Label as LibraryLabel } from "../../forms/label/label";
+import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select/native-select";
 import { TextField } from "../../forms/text-field";
 import { FlexBetween, FlexCol, FlexRow } from "../../layout/flex";
 import { companionAccentValue } from "../../theme/styles";

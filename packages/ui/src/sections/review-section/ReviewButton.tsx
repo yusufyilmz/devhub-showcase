@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ReviewState } from "@shared/lib/types";
 import { useNotification } from "@shared/runtime/notifications";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import type { ReviewButtonOptions } from "./types";
 
 export function ReviewButton({ handleReview, id, name, updatedAt }: ReviewButtonOptions) {

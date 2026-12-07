@@ -4,7 +4,7 @@ import "./image-backgrounds.css";
 import { cn } from "cn";
 
 import { BackgroundLayers } from "./BackgroundLayers";
-import { backgroundVariants } from "./styles";
+import { backgroundOverlays, backgroundPatterns, backgroundVariants } from "./styles";
 import type { BackgroundProps } from "./types";
 
 export function Background({
@@ -26,6 +26,9 @@ export function Background({
   children,
   ...props
 }: BackgroundProps) {
+  const patternClass = pattern && backgroundPatterns[pattern];
+  const overlayClass = overlay && backgroundOverlays[overlay];
+
   return (
     <div
       className={cn(
@@ -33,8 +36,6 @@ export function Background({
           animation,
           blur,
           gradient: typeof gradient === "string" ? gradient : undefined,
-          overlay,
-          pattern,
           radius,
           shadow,
           variant,
@@ -46,6 +47,11 @@ export function Background({
       data-slot="background"
       {...props}
     >
+      {effect && <div aria-hidden="true" data-background-effect={effect} />}
+      {image && <div aria-hidden="true" data-background-image={image} />}
+      {patternClass && (
+        <div aria-hidden="true" className={patternClass} data-background-pattern={pattern} />
+      )}
       <BackgroundLayers
         dots={dots}
         gradient={typeof gradient === "object" ? (gradient ?? undefined) : undefined}
@@ -53,6 +59,9 @@ export function Background({
         lines={lines}
         mask={mask}
       />
+      {overlayClass && (
+        <div aria-hidden="true" className={overlayClass} data-background-overlay={overlay} />
+      )}
       {children}
     </div>
   );

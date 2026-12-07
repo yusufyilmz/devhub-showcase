@@ -1,6 +1,6 @@
 import { profile as fallback, getPortfolioCopy } from "@shared/config";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { Typography } from "../../display";
 import { PdfIcon } from "../../icons";
 import { Section } from "../../layout";

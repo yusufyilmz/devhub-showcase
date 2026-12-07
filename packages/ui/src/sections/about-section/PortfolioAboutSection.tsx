@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { useMessages } from "@shared/i18n/react";
 
-import { IconButton } from "../../buttons";
+import { IconButton } from "../../actions";
 import { List, ListItem, Typography } from "../../display";
 import { InfoIcon } from "../../icons";
 import { Popover, PopoverContent, PopoverTrigger } from "../../overlays";

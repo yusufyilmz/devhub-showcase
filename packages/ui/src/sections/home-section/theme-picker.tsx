@@ -12,7 +12,7 @@ import {
 } from "@shared/config";
 import { getMessages, type Locale } from "@shared/i18n";
 
-import { ToggleGroup, ToggleGroupItem } from "../../buttons/toggle-group";
+import { ToggleGroup, ToggleGroupItem } from "../../actions/toggle-group";
 import { usePreviewTheme } from "./preview-theme";
 
 /** Accents offered in the demo; values come from the shared accent table. */

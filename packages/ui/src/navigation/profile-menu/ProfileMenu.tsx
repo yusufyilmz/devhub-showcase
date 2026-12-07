@@ -2,7 +2,10 @@
 
 import { Fragment } from "react";
 
-import { IconButton } from "../../buttons/icon-button/IconButton";
+import { ChevronDown } from "lucide-react";
+
+import { IconButton } from "../../actions/icon-button/IconButton";
+import { StudioButton } from "../../actions/studio-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +23,7 @@ export function ProfileMenu({
   failure,
   groups,
   initials,
+  layout = "compact",
   menuLabel = "Profile menu",
   signOut,
   subtitle,
@@ -31,15 +35,35 @@ export function ProfileMenu({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <IconButton
-            aria-label={menuLabel}
-            className={profileMenuStyles.trigger}
-            variant="outline"
-          >
-            <span aria-hidden="true" className={profileMenuStyles.avatar}>
-              {initials}
-            </span>
-          </IconButton>
+          {layout === "full" ? (
+            <StudioButton
+              aria-label={menuLabel}
+              className={profileMenuStyles.triggerFull}
+              type="button"
+              variant="unstyled"
+            >
+              <span aria-hidden="true" className={profileMenuStyles.avatar}>
+                {initials}
+              </span>
+              <span className={profileMenuStyles.triggerText}>
+                <span className="text-sm font-medium text-foreground">{title}</span>
+                {subtitle ? (
+                  <span className="text-xs text-muted-foreground">{subtitle}</span>
+                ) : null}
+              </span>
+              <ChevronDown aria-hidden="true" className="size-4 text-foreground" />
+            </StudioButton>
+          ) : (
+            <IconButton
+              aria-label={menuLabel}
+              className={profileMenuStyles.trigger}
+              variant="outline"
+            >
+              <span aria-hidden="true" className={profileMenuStyles.avatar}>
+                {initials}
+              </span>
+            </IconButton>
+          )}
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"

@@ -7,8 +7,6 @@ export const backgroundVariants = cva(
       animation: "none",
       blur: "none",
       gradient: "none",
-      overlay: "none",
-      pattern: "none",
       radius: "md",
       shadow: "none",
       variant: "default",
@@ -48,28 +46,6 @@ export const backgroundVariants = cva(
         sky: "bg-linear-to-br from-sky-400 via-blue-500 to-indigo-600",
         sunset: "bg-linear-to-br from-orange-400 via-pink-500 to-purple-600",
       },
-      overlay: {
-        accent: "before:absolute before:inset-0 before:bg-accent/10 before:pointer-events-none",
-        gradient:
-          "before:absolute before:inset-0 before:bg-linear-to-br before:from-black/10 before:to-transparent before:pointer-events-none",
-        medium: "before:absolute before:inset-0 before:bg-black/10 before:pointer-events-none",
-        none: "",
-        primary: "before:absolute before:inset-0 before:bg-primary/10 before:pointer-events-none",
-        strong: "before:absolute before:inset-0 before:bg-black/20 before:pointer-events-none",
-        subtle: "before:absolute before:inset-0 before:bg-black/5 before:pointer-events-none",
-      },
-      pattern: {
-        diagonal:
-          "bg-[linear-gradient(45deg,_var(--pattern-ink)_25%,_transparent_25%),_linear-gradient(-45deg,_var(--pattern-ink)_25%,_transparent_25%),_linear-gradient(45deg,_transparent_75%,_var(--pattern-ink)_75%),_linear-gradient(-45deg,_transparent_75%,_var(--pattern-ink)_75%)] bg-[length:20px_20px] bg-[position:0_0,0_10px,10px_-10px,-10px_0px]",
-        dots: "bg-[radial-gradient(circle_at_1px_1px,_var(--pattern-ink)_1px,_transparent_0)] bg-[length:20px_20px]",
-        grid: "bg-[linear-gradient(var(--pattern-ink)_1px,_transparent_1px),_linear-gradient(90deg,_var(--pattern-ink)_1px,_transparent_1px)] bg-[length:20px_20px]",
-        noise:
-          "bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMC4xIi8+PC9zdmc+')]",
-        none: "",
-        stripes:
-          "bg-[repeating-linear-gradient(45deg,_var(--pattern-ink),_var(--pattern-ink)_10px,_transparent_10px,_transparent_20px)]",
-        waves: "bg-[radial-gradient(ellipse_at_center,_var(--pattern-ink)_0%,_transparent_70%)]",
-      },
       radius: {
         "2xl": "rounded-[var(--radius-2xl)]",
         full: "rounded-[var(--radius-full)]",
@@ -106,3 +82,26 @@ export const backgroundVariants = cva(
     },
   },
 );
+
+export const backgroundOverlays = {
+  accent: "bg-accent/10",
+  gradient: "bg-linear-to-br from-black/10 to-transparent",
+  medium: "bg-black/10",
+  none: "",
+  primary: "bg-primary/10",
+  strong: "bg-black/20",
+  subtle: "bg-black/5",
+} as const;
+
+export const backgroundPatterns = {
+  diagonal:
+    "bg-[linear-gradient(45deg,_var(--pattern-ink)_25%,_transparent_25%),_linear-gradient(-45deg,_var(--pattern-ink)_25%,_transparent_25%),_linear-gradient(45deg,_transparent_75%,_var(--pattern-ink)_75%),_linear-gradient(-45deg,_transparent_75%,_var(--pattern-ink)_75%)] bg-[length:20px_20px] bg-[position:0_0,0_10px,10px_-10px,-10px_0px]",
+  dots: "bg-[radial-gradient(circle_at_1px_1px,_var(--pattern-ink)_1px,_transparent_0)] bg-[length:20px_20px]",
+  grid: "bg-[linear-gradient(var(--pattern-ink)_1px,_transparent_1px),_linear-gradient(90deg,_var(--pattern-ink)_1px,_transparent_1px)] bg-[length:20px_20px]",
+  noise:
+    "bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMC4xIi8+PC9zdmc+')]",
+  none: "",
+  stripes:
+    "bg-[repeating-linear-gradient(45deg,_var(--pattern-ink),_var(--pattern-ink)_10px,_transparent_10px,_transparent_20px)]",
+  waves: "bg-[radial-gradient(ellipse_at_center,_var(--pattern-ink)_0%,_transparent_70%)]",
+} as const;

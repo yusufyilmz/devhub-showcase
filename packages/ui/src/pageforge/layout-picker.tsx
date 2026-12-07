@@ -8,9 +8,9 @@ import {
   pageForgeLayouts,
 } from "@shared/lib/schemas/pageforge";
 
-import { Button } from "../buttons/button";
-import { Label } from "../core/label";
-import { NativeSelect } from "../core/native-select";
+import { Button } from "../actions/button";
+import { Label } from "../forms/label/label";
+import { NativeSelect } from "../forms/native-select/native-select";
 
 type Layout = PageForgePage["layout"];
 type LayoutChange = { type: "layout"; layout: Layout; relocateAside: boolean };

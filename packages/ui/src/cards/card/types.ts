@@ -9,7 +9,14 @@ export type CardMode = "children" | "content" | "overlay" | "project" | "reveal"
 
 export type CardAppearance = "default" | "header" | "muted" | "none" | "subtle";
 
-export type CardVariant = "default" | "elevated" | "glass" | "gradient" | "subtle";
+export type CardVariant =
+  | "default"
+  | "elevated"
+  | "ghost"
+  | "glass"
+  | "gradient"
+  | "outline"
+  | "subtle";
 
 export type CardPattern = "dots" | "grid";
 

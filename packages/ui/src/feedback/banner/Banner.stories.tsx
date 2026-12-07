@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Info } from "lucide-react";
 
-import { Button } from "../../buttons/button/Button";
+import { Button } from "../../actions/button/Button";
 import { Banner } from "./Banner";
 
 function Example({ width = 560 }: { width?: number }) {

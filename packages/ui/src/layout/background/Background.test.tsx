@@ -37,4 +37,31 @@ describe("Background", () => {
     expect(container.firstElementChild?.classList.contains("from-orange-400")).toBe(true);
     expect(container.querySelector("[data-background-layers]")).toBeNull();
   });
+
+  it("keeps the effect, image, pattern, and overlay as independent decoration", () => {
+    const { getByRole, getByTestId } = render(
+      <Background
+        data-testid="surface"
+        effect="aurora"
+        gradient="primary"
+        image="topo"
+        overlay="medium"
+        pattern="dots"
+      >
+        <button type="button">Continue</button>
+      </Background>,
+    );
+
+    const surface = getByTestId("surface");
+    const decoration = Array.from(surface.querySelectorAll(":scope > [aria-hidden=true]"));
+    expect(
+      decoration.map((layer) =>
+        ["effect", "image", "pattern", "overlay"]
+          .map((kind) => layer.getAttribute(`data-background-${kind}`))
+          .find(Boolean),
+      ),
+    ).toEqual(["aurora", "topo", "dots", "medium"]);
+    expect(surface.classList.contains("from-primary")).toBe(true);
+    expect(surface.lastElementChild).toBe(getByRole("button", { name: "Continue" }));
+  });
 });

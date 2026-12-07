@@ -1,3 +1,4 @@
+export * from "../cards/hover-card/HoverCard";
 export type {
   AccentConfig,
   CardAppearance,
@@ -27,3 +28,7 @@ export {
 } from "./card";
 export type { CardGroupProps, ExpandableItem, FocusItem, MetricItem } from "./card-group";
 export { CardGroup } from "./card-group";
+export type { CatalogItemAction, CatalogItemCardProps } from "./catalog-item-card";
+export { CatalogItemCard } from "./catalog-item-card";
+export type { MetricCardProps } from "./metric-card";
+export { MetricCard } from "./metric-card";

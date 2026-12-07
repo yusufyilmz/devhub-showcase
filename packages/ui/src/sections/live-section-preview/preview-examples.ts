@@ -11,7 +11,7 @@ import type {
   Skill,
 } from "@shared/lib/types";
 
-import registry from "../../registry/components.json";
+import registry from "../../../registry.json";
 
 export const viewOnlySectionExamples = {
   "about-me": {

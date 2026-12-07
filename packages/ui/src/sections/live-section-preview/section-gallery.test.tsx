@@ -18,10 +18,8 @@ it("opens the section gallery and mounts only the active preview", async () => {
     within(dialog).getByRole("region", { name: `${first?.name} section example` }),
   ).toBeTruthy();
   expect(
-    within(dialog)
-      .getByRole("navigation", { name: "Gallery thumbnails" })
-      .querySelectorAll("button"),
-  ).toHaveLength(sectionExamples.length);
+    within(dialog).getAllByText(`01 / ${String(sectionExamples.length).padStart(2, "0")}`).length,
+  ).toBeGreaterThan(0);
 
   fireEvent.keyDown(dialog, { key: "ArrowRight" });
   expect(

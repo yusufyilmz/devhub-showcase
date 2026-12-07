@@ -8,10 +8,10 @@ import { useFormStatus } from "react-dom";
 import { cn } from "cn";
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 
-import { Button as LibraryButton } from "../../buttons/button/Button";
+import { Button as LibraryButton } from "../../actions/button/Button";
 import { Alert, AlertDescription } from "../../core/alert";
-import { Input as LibraryInput } from "../../core/input";
-import { Label as LibraryLabel } from "../../core/label";
+import { Input as LibraryInput } from "../input/input";
+import { Label as LibraryLabel } from "../label/label";
 
 function LoginVisualPreview() {
   return (

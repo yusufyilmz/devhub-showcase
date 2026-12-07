@@ -2,10 +2,10 @@ import { forwardRef } from "react";
 
 import { cn } from "cn";
 
-import { Input } from "../../core/input";
-import { Label } from "../../core/label";
 import { Typography } from "../../display/typography";
 import { FlexCol } from "../../layout/flex/Flex";
+import { Input } from "../input/input";
+import { Label } from "../label/label";
 import { styledTextFieldStyles } from "./styles";
 import type { StyledTextFieldProps } from "./types";
 

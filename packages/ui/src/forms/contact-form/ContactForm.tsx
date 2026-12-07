@@ -6,10 +6,10 @@ import { Mail } from "lucide-react";
 
 import { getPortfolioCopy } from "@shared/config";
 
-import { StudioButton } from "../../buttons/studio-button";
-import { Input } from "../../core/input";
-import { Label as LibraryLabel } from "../../core/label";
-import { Textarea } from "../../core/textarea";
+import { StudioButton } from "../../actions/studio-button";
+import { Input } from "../input/input";
+import { Label as LibraryLabel } from "../label/label";
+import { Textarea } from "../textarea/textarea";
 import { contactFormStyles } from "./styles";
 import type { ContactFormOptions } from "./types";
 

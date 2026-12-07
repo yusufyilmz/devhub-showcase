@@ -1,9 +1,9 @@
 "use client";
 
-import { Checkbox } from "../../core/checkbox";
-import { Label as LibraryLabel } from "../../core/label";
 import { CollectionEditor } from "../../editors/collection-editor";
 import { EditorField, LinesField, SelectField } from "../../forms";
+import { Checkbox } from "../../forms/checkbox/checkbox";
+import { Label as LibraryLabel } from "../../forms/label/label";
 import { educationPlaceholders } from "./education-placeholders";
 import { careerEditorsStyles } from "./styles";
 import type { Props } from "./types";

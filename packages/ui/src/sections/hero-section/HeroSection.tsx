@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { getPortfolioCopy, type SectionOptions } from "@shared/config";
 import { safeLink } from "@shared/utils";
 
-import { StudioButton } from "../../buttons/studio-button";
+import { StudioButton } from "../../actions/studio-button";
 import { WorkMedia } from "../../display";
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { isSectionImage } from "../../display/media/iis-section-image";

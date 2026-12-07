@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const textFieldVariants = cva(
-  "ui-input flex w-full min-w-0 rounded-lg border border-border bg-background px-md py-sm text-foreground shadow-none placeholder:text-muted-foreground motion-safe:transition-colors focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground dark:bg-foreground/5 dark:disabled:bg-muted",
+  "ui-input flex w-full min-w-0 rounded-md border border-border bg-background px-md py-sm text-foreground shadow-none placeholder:text-muted-foreground motion-safe:transition-colors focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground dark:bg-foreground/5 dark:disabled:bg-muted",
   {
     defaultVariants: {
       size: "default",
@@ -10,7 +10,7 @@ export const textFieldVariants = cva(
     },
     variants: {
       size: {
-        default: "h-(--spacing-xl) px-md text-sm",
+        default: "h-9 px-sm text-sm",
         lg: "h-(--spacing-2xl) px-lg text-base",
         sm: "h-(--spacing-lg) px-sm text-xs",
       },
@@ -47,7 +47,7 @@ export const labelVariants = cva(
   },
 );
 
-export const helperTextVariants = cva("text-xs leading-normal", {
+export const helperTextVariants = cva("text-[0.8125rem] leading-[1.125rem]", {
   defaultVariants: {
     state: "default",
   },
@@ -103,8 +103,8 @@ export const textFieldStyles = {
   textArea5: "resize-y",
   textArea6: "resize-none",
   textField: "w-full",
-  textField2: "pl-[calc(var(--spacing-md)+var(--spacing-sm)+1rem)]",
-  textField3: "pr-[calc(var(--spacing-md)+var(--spacing-sm)+1rem)]",
+  textField2: "pl-[calc(var(--spacing-sm)*2+1rem)]",
+  textField3: "pr-[calc(var(--spacing-sm)*2+1rem)]",
   textField4: "w-full",
   textField5: "h-full",
 } as const;

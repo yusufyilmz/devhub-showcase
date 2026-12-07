@@ -14,8 +14,8 @@ import {
   portfolioThemes,
 } from "@shared/config";
 
-import { Button } from "../../buttons";
-import { StudioButton } from "../../buttons/studio-button";
+import { Button } from "../../actions";
+import { StudioButton } from "../../actions/studio-button";
 import { usePreviewTheme } from "./preview-theme";
 import { portfolioPreviewInlineStyle1, portfolioPreviewStyles } from "./styles";
 
