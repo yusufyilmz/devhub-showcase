@@ -1,9 +1,28 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ArrowRight, Plus } from "lucide-react";
+import { expect } from "storybook/test";
 
 import { StudioButton } from "./StudioButton";
 
 const meta = {
   args: { children: "Save changes" },
+  argTypes: {
+    variant: {
+      control: "select",
+      options: [
+        "primary",
+        "subtle",
+        "default",
+        "secondary",
+        "outline",
+        "destructive",
+        "ghost",
+        "link",
+        "text",
+        "unstyled",
+      ],
+    },
+  },
   component: StudioButton,
   tags: ["autodocs"],
   title: "UI/Buttons/Studio Button",
@@ -18,11 +37,30 @@ export const Ghost: Story = { args: { variant: "ghost" } };
 export const Text: Story = { args: { variant: "text" } };
 export const DangerOutline: Story = { args: { colorScheme: "danger", variant: "secondary" } };
 export const Loading: Story = { args: { loading: true } };
+export const WithIcons: Story = {
+  render: (args) => (
+    <StudioButton {...args} endIcon={<ArrowRight />} startIcon={<Plus />}>
+      Continue
+    </StudioButton>
+  ),
+};
 export const StableLoadingWidth: Story = {
+  play: async ({ canvas }) => {
+    const readyButton = canvas.getByRole("button", { name: "Continue" });
+    const loadingButton = canvas.getByRole("button", { name: "Working…" });
+    const spinner = loadingButton.querySelector("svg");
+    await expect(loadingButton).toBeDisabled();
+    await expect(loadingButton).toHaveAttribute("aria-busy", "true");
+    await expect(spinner?.getBoundingClientRect().height).toBe(16);
+    await expect(loadingButton.getBoundingClientRect().width).toBe(
+      readyButton.getBoundingClientRect().width,
+    );
+    await expect(loadingButton.getBoundingClientRect().height).toBe(46);
+  },
   render: () => (
     <div className="flex flex-wrap gap-md">
-      <StudioButton className="min-w-36">Continue</StudioButton>
-      <StudioButton className="min-w-36" loading loadingLabel="Working…">
+      <StudioButton className="w-36">Continue</StudioButton>
+      <StudioButton className="w-36" loading loadingLabel="Working…">
         Continue
       </StudioButton>
     </div>

@@ -1,34 +1,75 @@
 # Design documentation
 
-Start with the [MyDevStudio design system](../../DESIGN.md) and the [Design Director start workflow](../../.agents/skills/mydevstudio-design-director/workflows/start.md). Use the execution checklists in the linked plans and record evidence in the owning plan.
+Start with the [MyDevStudio design system](../../DESIGN.md), [repository instructions](../../AGENTS.md) and [Design Director workflow](../../.agents/skills/mydevstudio-design-director/workflows/start.md). Use the current repository and approved native Figma designs as the source of truth. Older design proposals and review records are historical evidence, not independent execution queues.
 
-## Current work
+## Active master plans
 
-The [December 6 lead handoff](../../.agents/plans/2026-12-05-figma-lead-handoff.md) assigns Claude Sonnet design and technical review for the page program. Use that handoff for ownership and selected candidates. The earlier GPT Work, Sonnet, and Opus prompts are references from previous assignments.
+| Workstream | Plan | Responsibility |
+| --- | --- | --- |
+| Figma design review | [Final Figma review](../../.agents/plans/2026-12-07-figma-final-review-plan.md) | Review Sections, Pages, App Pages, Template Pages and Template App Pages against the shared UI library; approve and verify scoped improvements. |
+| Shared UI implementation | [Figma library, React and Code Connect](../../.agents/plans/2026-12-07-figma-library-react-code-connect.md) | Reconcile shared components and section renderers with approved designs; verify tokens, exports, Storybook, interactions and Code Connect mappings. |
 
-| Workstream | Where to start |
+These are the two canonical design execution queues. Record progress, decisions, dependencies, blockers and verification evidence in the owning plan. Coordinate shared dependencies rather than maintaining duplicate checklists.
+
+## Figma library
+
+[Open MyDevStudio in Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio).
+
+| Area | Figma page | Review scope |
+| --- | --- | --- |
+| UI | [MyDevStudio UI](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794) | Shared component, typography, token and interaction baseline, including Chat and companions. See the [library layout](figma-library-layout.md). |
+| Sections | [MyDevStudio Sections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=287-7464) | Reusable section families, layouts, responsive states and functional compositions. |
+| Pages | [MyDevStudio Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=103-314) | Platform and site pages, including creation, editing and publishing flows. |
+| App Pages | [MyDevStudio App Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=741-57941) | Application and Studio screens, navigation, settings and workflow states. |
+| Templates | [MyDevStudio Template Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=527-314) | Website starters, inner pages and template preview fidelity. |
+| Template apps | [MyDevStudio Template App Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=753-10874) | Composable functional pages and owner/public data boundaries. |
+
+Confirm live page names, master IDs and approved variants before editing. The December 7 UI and Sections reorganization is the review baseline, not evidence that every renderer, theme or interaction has been verified. See the [library layout and audit limits](figma-library-layout.md).
+
+## Review and implementation order
+
+1. Confirm the shared UI baseline, source revision, existing component masters and semantic variables.
+2. Review Sections first; resolve shared dependencies and classify extracted layouts as supported or proposed.
+3. Review Pages, App Pages, Template Pages and Template App Pages in nonoverlapping agent workstreams.
+4. Consolidate findings and approve scoped improvements. Preserve successful compositions, native master IDs, editable properties and linked instances.
+5. Reconcile approved designs with React, run relevant Storybook and repository checks, and validate Code Connect mappings. Resolve the [Foundation mapping configuration gap](shadcn-code-connect.md#configuration-gap) before claiming full mapping coverage or publishing. Publish only with explicit authorization.
+
+Use the [Design Director execution modes](../../.agents/skills/mydevstudio-design-director/workflows/execution-modes.md): start with read-only review, then polish approved defects or design approved missing compositions. Keep one owner per family or page, with independent quality review where needed. Report visual approval, native structure, renderer parity, runtime verification and Code Connect publication separately.
+
+The template programme prioritizes complete template previews and starters, then Create, then verified editor and app gaps. Guided Create retains a title-only shortcut, two guided setup views before the private draft editor, and optional AI. Verify the current implementation of handle-free drafts, publishing, page visibility and template application before representing them as supported. Never expose private connected records through a public template or page preview.
+
+## Supporting implementation plans
+
+The following plans retain feature-specific requirements or unfinished engineering work. Consult them when relevant; do not restart their historical Figma review queues.
+
+| Area | Reference |
 | --- | --- |
-| Templates, Create, editor and app pages | [Program](../../.agents/plans/2026-12-05-figma-templates-create-program.md), [Templates](../../.agents/plans/2026-12-05-figma-template-experience.md), [Create](../../.agents/plans/2026-12-05-figma-create-onboarding.md), [Editor](../../.agents/plans/2026-12-05-figma-editor-experience.md), [App states](../../.agents/plans/2026-12-05-figma-app-pages-remaining.md) |
-| V12 screen references | [Master plan](../../.agents/plans/2026-12-05-figma-v12-pages-master-plan.md), [creative briefs](../../.agents/plans/2026-12-05-figma-v12-pages-sonnet-design.md), [technical review](../../.agents/plans/2026-12-05-figma-v12-pages-gpt-review.md), [original 64-screen inventory](../../.agents/plans/2026-12-05-figma-v12-screen-inventory.json), [supplemental inventory](../../.agents/plans/2026-12-05-figma-templates-create-inventory.json) |
-| Sections and shared UI | [Reconciliation and integration](../../.agents/plans/2026-12-05-figma-library-reconciliation.md), [creative plan](../../.agents/plans/2026-12-05-figma-sonnet-creative-plan.md), [technical review plan](../../.agents/plans/2026-12-05-figma-opus-review-plan.md), [December 6 UI coverage audit](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.md) |
-| Deferred foundations | [Effects and Foundations](../../.agents/plans/2026-12-05-figma-effects-foundations-followups.md), [token audit](../../.agents/plans/2026-12-05-figma-token-audit.md), [shadow reconciliation](../../.agents/plans/2026-12-05-shadow-tokens-code-reconciliation.md) |
+| Create and onboarding | [Create flow](../../.agents/plans/2026-12-05-figma-create-onboarding.md) |
+| Editor and publishing | [Editor experience](../../.agents/plans/2026-12-05-figma-editor-experience.md) |
+| App states and permissions | [Remaining app-page work](../../.agents/plans/2026-12-05-figma-app-pages-remaining.md) |
+| Foundations | [Effects and foundation follow-ups](../../.agents/plans/2026-12-05-figma-effects-foundations-followups.md) |
+| Shadow implementation | [Shadow token reconciliation](../../.agents/plans/2026-12-05-shadow-tokens-code-reconciliation.md) |
+| Cross-project shared UI | [Mezatonline shared UI gaps](../../.agents/plans/2026-12-06-mezatonline-shared-ui-gaps.md) |
 
-The page program prioritizes complete template previews and starters, then Create, then verified editor and app gaps. Guided Create has two setup views before the private draft editor, with a title-only shortcut and optional AI. The plans track the backend dependencies for handle-free drafts and publishing. Consult the page inventory before revisiting existing app boards. [Program decisions](../../.agents/plans/2026-12-05-figma-templates-create-program.md#decisions-for-this-program).
+Retain unfinished implementation plans until their remaining tasks and evidence have been transferred to the appropriate active plan. Keep historical ownership and candidate selections as evidence, not permanent model-specific assignments.
 
-Use the [coverage audit](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.md) and [lead handoff](../../.agents/plans/2026-12-05-figma-lead-handoff.md) before touching a shared master or template mapping. Keep one owner per family and coordinate with the audit and Hero owners. Record design review, user approval, renderer parity, Code Connect publication, and runtime verification independently.
+## Inventories and historical evidence
 
-## Figma files and evidence
+- [UI coverage audit inventory](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.json): refresh the shared ledger in place; preserve its historical provenance.
+- [V12 screen inventory](../../.agents/plans/2026-12-05-figma-v12-screen-inventory.json) and [template/Create inventory](../../.agents/plans/2026-12-05-figma-templates-create-inventory.json): reference IDs and earlier screen coverage.
+- [shadcn Foundation Code Connect](shadcn-code-connect.md): current mapping file locations, configuration gap, verification procedure and historical Foundation candidates.
+- [Library layout snapshot](figma-library-layout.md): December 7 category map and scoped audit results, with the original December 5 reorganization retained as history.
+- [Planning source evidence](../references/figma-next/2026-12-05-source-evidence.md) and [page-version review](../references/figma-next/2026-12-05-page-version-review.md): earlier observations and decisions.
+- [Bundle validation](figma-bundle-validation.md): archive provenance and installer behavior. Do not rerun archived installers against the current layout.
 
-- [MyDevStudio Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio), with [UI](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794), [Sections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=287-7464), [Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=103-314), and the [Templates page observed in the December 6 audit](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=527-314).
-- [shadcn Foundation Code Connect](shadcn-code-connect.md) for the approved React templates and the remaining Foundation inventory.
-- [December 5 library layout snapshot](figma-library-layout.md) for the reported in-place reorganization and original master locations.
-- [December 5 planning sources](../references/figma-next/2026-12-05-source-evidence.md) and [page-version review](../references/figma-next/2026-12-05-page-version-review.md) for earlier observations and design decisions.
-- [December 5 planning bundle validation](figma-bundle-validation.md) for archive provenance and installer behavior. Work from the plans already in this checkout. Archived installers target their original bundle layouts.
+Superseded plans remain available at their historical [December 7 repository baseline](https://github.com/yusufyilmz/devhub-showcase/tree/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans). Use that history for previous creative proposals, audit tables and completed-task evidence. Preserve any local-only work before deleting old files, and replace references to retired documents with canonical plan links or pinned historical links.
 
 ## Reference tools
 
-The optional V12 HTML mockup lives at `docs/references/figma-v12/MyDevStudio-Mockups-V12.html` when supplied separately. Open it locally and append `?screen=site-calendar-draft` to jump to a screen. Pull editable assets from the existing Figma libraries.
+The optional V12 HTML mockup lives at `docs/references/figma-v12/MyDevStudio-Mockups-V12.html` when supplied separately. Open it locally and append `?screen=site-calendar-draft` to jump to a screen. Use it for content and flow intent, not as the current component specification.
 
-The older [section design](../../.agents/prompts/sonnet-sections.txt), [section review](../../.agents/prompts/opus-sections.txt), [V12 page design](../../.agents/prompts/sonnet-v12-pages.txt), and [V12 page review](../../.agents/prompts/opus-v12-pages.txt) prompts retain reference briefs. Use the current handoff for assignments. The [Effects and Foundations brief](../../.agents/prompts/effects-foundations.txt) remains deferred.
+Historical prompts are not agent assignments. The earlier [section design](../../.agents/prompts/sonnet-sections.txt), [section review](../../.agents/prompts/opus-sections.txt), [V12 page design](../../.agents/prompts/sonnet-v12-pages.txt), [V12 page review](../../.agents/prompts/opus-v12-pages.txt) and [Effects and Foundations](../../.agents/prompts/effects-foundations.txt) prompts are historical reference briefs. Use the active master plans for new assignments.
 
-Follow the repository [verification gates](../../AGENTS.md#verification-gates) for the change at hand. For code changes, consult the relevant renderer and Storybook stories and verify the affected behavior.
+## Verification
+
+Follow the [repository verification gates](../../AGENTS.md#verification-gates) for each change. For documentation changes, run `pnpm check:links` and `pnpm check:docs`. For shared UI and visible behavior changes, follow the current Storybook workflow and applicable runtime checks. Record actual commands, results, design evidence and unverified checks in the owning plan. A native Figma component, static screenshot or local mapping does not prove runtime parity or publication.

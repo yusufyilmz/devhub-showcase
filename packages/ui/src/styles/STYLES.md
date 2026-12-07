@@ -1,6 +1,6 @@
 # `@shared/ui` styles
 
-**Canonical overview:** [DESIGN.md — Stylesheet architecture](../../DESIGN.md#stylesheet-architecture) at the repo root.
+**Canonical overview:** [DESIGN.md — Stylesheet architecture](../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy) at the repo root.
 
 This folder keeps the shared token and foundation layers:
 

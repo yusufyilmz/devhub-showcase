@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Mail } from "lucide-react";
+import { ArrowRight, Mail, Plus } from "lucide-react";
+import { expect } from "storybook/test";
 
 import { Button } from "./Button";
 
@@ -19,8 +20,7 @@ const meta: Meta<typeof Button> = {
     },
     size: {
       control: "select",
-      if: { arg: "variant", neq: "link" },
-      options: ["default", "sm", "lg", "icon"],
+      options: ["default", "xs", "sm", "lg", "icon-xs", "icon-sm", "icon", "icon-lg"],
     },
     variant: {
       control: "select",
@@ -110,6 +110,15 @@ export const WithIcon: Story = {
   ),
 };
 
+export const WithTrailingIcon: Story = {
+  render: (args) => (
+    <Button {...args}>
+      Continue
+      <ArrowRight aria-hidden="true" data-icon="inline-end" />
+    </Button>
+  ),
+};
+
 /**
  * Use the `sm` size for a smaller button, suitable for interfaces needing
  * compact elements without sacrificing usability.
@@ -134,11 +143,23 @@ export const Large: Story = {
  * Use the "icon" size for a button with only an icon.
  */
 export const Icon: Story = {
-  args: {
-    ...Secondary.args,
-    children: <Mail />,
-    size: "icon",
-    title: "Mail",
+  args: { "aria-label": "Add", size: "icon" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Add" })).toHaveFocus();
+  },
+  render: (args) => (
+    <Button {...args}>
+      <Plus aria-hidden="true" />
+    </Button>
+  ),
+};
+
+export const DisabledIcon: Story = {
+  ...Icon,
+  args: { ...Icon.args, disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Add" })).toBeDisabled();
   },
 };
 

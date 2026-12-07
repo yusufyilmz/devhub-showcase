@@ -41,7 +41,7 @@ function StudioButtonContent({
   preset?: StudioButtonPreset;
 }) {
   const leadingIcon = loading ? (
-    <LoaderCircle className="motion-safe:animate-spin" />
+    <LoaderCircle className="motion-safe:animate-spin" size={16} />
   ) : (
     (startIcon ?? preset?.startIcon)
   );

@@ -1,6 +1,6 @@
 # MyDevStudio Figma Library — Reconciliation & Completion Plan
 
-**Status:** Shared UI integration audit in progress. Native design and Code Connect changes are gated by Section 18.\
+**Status:** Superseded. Read-only historical record. Execute the [unified Figma library, React reconciliation and Code Connect plan](2026-12-07-figma-library-react-code-connect.md).\
 **Strategy:** Audit → Reuse → Improve → Complete → Verify\
 **Execution skill:** `mydevstudio-design-director`\
 **Figma file:** [https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio)\

@@ -65,17 +65,17 @@ A persisted field also updates `packages/config/src/profile/profile.ts` and `pac
 
 ## Styles
 
-| File                              | Role                                               |
-| --------------------------------- | -------------------------------------------------- |
-| `src/styles/tokens/`              | Appearance, base, palettes, primitives, typography |
-| `src/styles/foundation/`          | Theme aliases, platform RGB, product tokens        |
-| `src/styles/foundation.css`       | Tailwind, tokens, surfaces, `@source` globs        |
-| `src/styles/app.css`              | Foundation plus the portfolio bundle               |
-| `src/cards/surfaces.css`          | Surface styles and reduced motion                  |
-| `src/layout/section/sections.css` | Section frame                                      |
-| `src/layout/portfolio/`           | Portfolio skin, layouts, presets, semantic bridge  |
-| `src/navigation/chrome.css`       | Site header, nav, and footer chrome                |
-| `postcss.config.js`               | Shared PostCSS config                              |
+| File                                | Role                                               |
+| ----------------------------------- | -------------------------------------------------- |
+| `src/styles/tokens/`                | Appearance, base, palettes, primitives, typography |
+| `src/styles/foundation/`            | Theme aliases, platform RGB, product tokens        |
+| `src/styles/foundation.css`         | Tailwind, tokens, surfaces, `@source` globs        |
+| `src/styles/app.css`                | Foundation plus the portfolio bundle               |
+| `src/cards/surfaces.css`            | Surface styles and reduced motion                  |
+| `src/sections/section/sections.css` | Section frame                                      |
+| `src/styles/portfolio/`             | Portfolio skin, layouts, presets, semantic bridge  |
+| `src/navigation/chrome.css`         | Site header, nav, and footer chrome                |
+| `postcss.config.js`                 | Shared PostCSS config                              |
 
 `apps/my-dev-studio/app/layout.tsx` imports `@shared/ui/globals.css`. `apps/storybook-app/.storybook/preview.tsx` imports `@shared/ui/foundation.css`.
 

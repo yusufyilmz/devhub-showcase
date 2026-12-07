@@ -1,6 +1,6 @@
 # Theming: tokens and user customization
 
-Everything a user sees must be paintable by the user's appearance choices. That works only when components read **semantic tokens**. This file maps the pipeline so a new component plugs into it instead of around it. Token sources live in `packages/ui/src/styles` (see [STYLES.md](../../../../packages/ui/src/styles/STYLES.md) and [DESIGN.md](../../../../DESIGN.md#stylesheet-architecture)).
+Everything a user sees must be paintable by the user's appearance choices. That works only when components read **semantic tokens**. This file maps the pipeline so a new component plugs into it instead of around it. Token sources live in `packages/ui/src/styles` (see [STYLES.md](../../../../packages/ui/src/styles/STYLES.md) and [DESIGN.md](../../../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy)).
 
 ## The pipeline
 

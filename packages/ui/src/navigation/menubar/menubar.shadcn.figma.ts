@@ -27,6 +27,6 @@ export default {
   `,
   id: "shadcn-foundation-menubar",
   imports: [
-    'import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from "@shared/ui/navigation/menubar";',
+    'import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from "@shared/ui/menubar";',
   ],
 };

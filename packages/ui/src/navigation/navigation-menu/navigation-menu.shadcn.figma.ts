@@ -37,6 +37,6 @@ export default {
   `,
   id: "shadcn-foundation-navigation-menu",
   imports: [
-    'import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@shared/ui/navigation/navigation-menu";',
+    'import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@shared/ui/navigation-menu";',
   ],
 };

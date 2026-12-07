@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=118-856
-// source=packages/ui/src/buttons/button/Button.tsx
+// source=packages/ui/src/actions/button/Button.tsx
 // component=Button
 
 import figma from "figma";

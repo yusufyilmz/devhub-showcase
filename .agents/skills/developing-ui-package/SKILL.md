@@ -11,7 +11,7 @@ description: Develop controls, sections, studio and portfolio surfaces, theme,
 
 `packages/ui` is `@shared/ui`. It owns primitive controls, the theme and notification providers, portfolio sections and editors, studio and portfolio surfaces, and global CSS. Profile facts live in `@shared/config` and `@shared/lib`. Routes, fetching, and authorization live in `apps/my-dev-studio`. Session decisions live in `@shared/auth`.
 
-Read [the file map](references/map.md) and [packages/ui/CATALOG.md](../../../packages/ui/CATALOG.md) before adding a public export. Visual recipes are in the root [DESIGN.md](../../../DESIGN.md). For a section, also read [mydevstudio-sections](../mydevstudio-sections/SKILL.md) and `docs/dev-studio/section-system.md`. For owner, publish, and privacy behavior, read [mydevstudio-business](../mydevstudio-business/SKILL.md). Workspace commands are in [mydevstudio-development](../mydevstudio-development/SKILL.md).
+Read [the file map](references/map.md) and [packages/ui/CATALOG.md](../../../packages/ui/CATALOG.md) before adding a public export. Visual recipes, component contracts, current paths and Figma governance are in the root [DESIGN.md](../../../DESIGN.md) (12 numbered sections; design navigation index: `docs/designs/README.md`). Approved Figma masters set appearance; React sets behavior. Update DESIGN.md when a component's size, variant or path changes. For a section, also read [mydevstudio-sections](../mydevstudio-sections/SKILL.md) and `docs/dev-studio/section-system.md`. For owner, publish, and privacy behavior, read [mydevstudio-business](../mydevstudio-business/SKILL.md). Workspace commands are in [mydevstudio-development](../mydevstudio-development/SKILL.md).
 
 Before building or restyling a user-facing surface, read the [product direction skill](../mydevstudio-product-direction/SKILL.md), especially [theming](../mydevstudio-product-direction/references/theming.md): components read semantic tokens only, and new surfaces extend existing styled compositions.
 
@@ -90,7 +90,7 @@ Hero text must stay readable over image and video. Video needs a pause control a
 
 ## Stylesheets
 
-`src/styles` keeps tokens and the foundation layer. See [DESIGN.md — Stylesheet architecture](../../../DESIGN.md#stylesheet-architecture) and `src/styles/STYLES.md` (pointer only). The app root layout imports `@shared/ui/globals.css` (the same file as `app.css`). Storybook preview imports `@shared/ui/foundation.css`. Do not add a second global entry in `apps/my-dev-studio` or `apps/storybook-app`.
+`src/styles` keeps tokens and the foundation layer. See [DESIGN.md §02 Stylesheet architecture](../../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy) and `src/styles/STYLES.md` (pointer only). The app root layout imports `@shared/ui/globals.css` (the same file as `app.css`). Storybook preview imports `@shared/ui/foundation.css`. Do not add a second global entry in `apps/my-dev-studio` or `apps/storybook-app`.
 
 | Export | File | Use |
 | --- | --- | --- |
@@ -100,19 +100,19 @@ Hero text must stay readable over image and video. Video needs a pause control a
 | `@shared/ui/styles.css` | `styles/foundation.css` | Same file as `foundation.css` |
 | `@shared/ui/shadcn.css` | `styles/tokens/index.css` | Token aggregator |
 | `@shared/ui/theme.css` | `styles/foundation/theme-aliases.css` | Theme aliases |
-| `@shared/ui/themes.css` | `layout/portfolio/presets.css` | Portfolio theme presets |
-| `@shared/ui/components.css` | `layout/portfolio/portfolio.css` | Studio and portfolio control skin |
-| `@shared/ui/sections.css` | `layout/section/sections.css` | Section frame |
-| `@shared/ui/portfolios.css` | `layout/portfolio/layouts.css` | Published portfolio layouts |
+| `@shared/ui/themes.css` | `styles/portfolio/presets.css` | Portfolio theme presets |
+| `@shared/ui/components.css` | `styles/portfolio/portfolio.css` | Studio and portfolio control skin |
+| `@shared/ui/sections.css` | `sections/section/sections.css` | Section frame |
+| `@shared/ui/portfolios.css` | `styles/portfolio/layouts.css` | Published portfolio layouts |
 | `@shared/ui/layout.css` | `navigation/chrome.css` | Site header, nav, and footer chrome |
 | `@shared/ui/surfaces.css` | `cards/surfaces.css` | Shared control surfaces |
 | `@shared/ui/postcss.config` | `postcss.config.js` | Shared PostCSS config |
 
-Put a new brand token in `src/styles/tokens`. Put other CSS next to the component that imports it. Shared portfolio skins live in `src/layout/portfolio`. Section frame rules live in `src/layout/section/sections.css`. Chat rules live beside the chat component in `packages/assistant`.
+Put a new brand token in `src/styles/tokens`. Put other CSS next to the component that imports it. Shared portfolio skins live in `src/styles/portfolio`. Section frame rules live in `src/sections/section/sections.css`. Chat rules live in `src/chat`.
 
 Adding a theme id requires the id and palette in `@shared/config` `portfolioThemes` and `portfolioAccents`, and the CSS variables in this package. Add a preview swatch only when the studio already shows one for the other accents. CV accent hex values are chosen in `@shared/assistant/cv` `createCvData`. Update that file when the accent set changes.
 
-`layout/portfolio/portfolio.css` and `cards/surfaces.css` already shorten animation under `prefers-reduced-motion`. Keep those blocks. New animation needs a reduced-motion path. Do not add `!important` for ordinary layout. Portfolio layout collapses at 767px. Match that breakpoint for a new portfolio rule, and check a desktop width and a 767px width after a layout change.
+`styles/portfolio/portfolio.css` and `cards/surfaces.css` already shorten animation under `prefers-reduced-motion`. Keep those blocks. New animation needs a reduced-motion path. Do not add `!important` for ordinary layout. Portfolio layout collapses at 767px. Match that breakpoint for a new portfolio rule, and check a desktop width and a 767px width after a layout change.
 
 `foundation.css` `@source` globs must include `apps/my-dev-studio/app`, `apps/my-dev-studio/features`, `apps/storybook-app`, and `packages/ui/src`. Do not recreate `apps/web`.
 
