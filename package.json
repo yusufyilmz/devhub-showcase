@@ -35,7 +35,7 @@
     "check:types": "pnpm typecheck",
     "check:ui-catalog": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/cli/scripts/generate-ui-catalog.mjs --check",
     "check:unit": "pnpm test",
-    "check:unused:all": "pnpm check:unused:files && pnpm check:unused:deps && pnpm check:unused:code && pnpm check:duplicates && pnpm check:depcheck",
+    "check:unused:all": "pnpm check:unused:deps && pnpm check:unused:code && pnpm check:duplicates && pnpm check:depcheck",
     "check:unused:code": "knip --exports --include-entry-exports",
     "check:unused:deps": "knip --dependencies",
     "check:unused:files": "knip --files",

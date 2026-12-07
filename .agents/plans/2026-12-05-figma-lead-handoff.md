@@ -4,8 +4,9 @@
 
 ## Current execution evidence
 
-- [Program ownership and preferred candidates](2026-12-05-figma-templates-create-program.md#current-figma-evidence)
-- [Template page sets and source dependencies](2026-12-05-figma-template-experience.md#current-figma-evidence)
+- [Current Figma final review queue](2026-12-07-figma-final-review-plan.md)
+- [Historical program ownership and preferred candidates](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-templates-create-program.md#current-figma-evidence)
+- [Template page sets and source dependencies](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-template-experience.md#current-figma-evidence)
 - [Create and onboarding](2026-12-05-figma-create-onboarding.md#current-figma-evidence)
 - [Editor and publishing](2026-12-05-figma-editor-experience.md#current-figma-evidence)
 - [App states and privacy](2026-12-05-figma-app-pages-remaining.md#current-figma-evidence)

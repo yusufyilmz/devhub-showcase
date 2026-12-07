@@ -1,6 +1,6 @@
 # MyDevStudio — final Figma review and reconciliation
 
-**Date:** 2026-12-07. **Status:** Ready for agent review; no new approvals or runtime verification implied.
+**Date:** 2026-12-07. **Status:** Initial read-only review recorded. Proposed polish and design work await user selection. Authenticated browser and remaining visual acceptance are open.
 
 **Goal:** Bring the five product-design pages into agreement with the final shared UI library, preserve the approved visual identity, and produce one actionable, evidence-backed review of every section, page, app page, website template and app template.
 
@@ -8,7 +8,7 @@
 
 **Repository baseline:** [`main` at `5cfa8f6532de65c9e20d56d117a791d250241da4`](https://github.com/yusufyilmz/devhub-showcase/commit/5cfa8f6532de65c9e20d56d117a791d250241da4). The remote versions of all 14 superseded documents were read during consolidation. The local checkout and any uncommitted changes were not accessible. Reconfirm current repository and Figma state when starting.
 
-**Figma:** [MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio). The December 7 Sections expansion is the starting point, not an instruction to rebuild it. The final live Figma audit stopped at the MCP rate limit; outstanding visual checks remain open.
+**Figma:** [MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio). The December 7 Sections expansion is the starting point, not an instruction to rebuild it. The consolidation-era audit stopped at the tool rate limit. The current live review and remaining checks are recorded in [the evidence ledger](2026-12-07-figma-final-review-evidence.md).
 
 ## 1. Scope and canonical destinations
 
@@ -16,12 +16,12 @@
 | --- | --- | --- |
 | A | [MyDevStudio Sections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=287-7464) | Reconcile existing and extracted sections with the final UI masters; verify authorability, variants and responsive states. |
 | B | [MyDevStudio Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=103-314) | Review public platform/customer pages and the Studio creation, editing and publishing journeys. |
-| C | MyDevStudio App Pages | Review application and Studio management screens, reusable app shells, navigation, settings, states and complete workflows. |
+| C | [MyDevStudio App Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=741-57941) | Review the physically placed template discovery, details, preview, Add a page, Saved and state specimens. Review Studio/account workflows on Pages and site-app management contexts on Template App Pages. |
 | D | [MyDevStudio Template Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=527-314) | Review website starters, actual page compositions, inner pages and preview/catalog fidelity. |
-| E | MyDevStudio Template App Pages | Review composable app-page starters, private/public variants, and reusable functional sections. |
+| E | [MyDevStudio Template App Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=753-10874) | Review composable app-page starters, private/public variants, and reusable functional sections. |
 | Reference only | [MyDevStudio UI](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=116-794) | Final shared component and semantic variable baseline; no unapproved master changes. |
 
-Resolve current page names and IDs from the live Figma root at kickoff. The older `Pages` and `Templates` links are historical stable pointers; verify they still identify the corresponding active pages after reorganization. The exact current App Pages and Template App Pages IDs were not reverified during consolidation. Do not invent IDs, create duplicate destination pages, or assume a V12 screen has remained on its old page.
+The current Figma root confirmed the five page IDs above. App Pages is the physical destination for template discovery and supporting specimens. Template App Pages contains all 21 P5 boards, including site-app management states. Keep the 43 other V12 boards on Pages and cross-link contextual specimens.
 
 The five workstreams are **physical Figma page scopes**, not five independent product registries. A screen represented in multiple places has one canonical design and linked contextual specimens. Record the canonical page/node, references and responsible owner. Review each active top-level frame and component family; archive/history/vendor nodes are not active deliverables unless explicitly selected.
 
@@ -61,6 +61,16 @@ One coordinator maintains this document, the inventory and the checklist. Assign
 Use one row per family or screen ID in the plan's completion evidence; expand only when findings require detail. Include: workstream, canonical Figma node/link, source or registry ID, selected composition, linked UI masters, actual variants/states, inspected width/theme, screenshot or tool evidence, design verdict, native structure verdict, source/runtime status, priority, owner, next action. Use `Keep`, `Improve`, `Proposed`, `Blocked`; technical/runtime status is separate (`Verified`, `Partial`, `Not verified`, `Not applicable`). Never mark an entire family complete from its mere presence, a previous checkbox, or a single structural read.
 
 ## 4. A — Sections review
+
+### Full visual pass
+
+All 108 active boards in 15 live Sections categories were rendered and reviewed in Figma. The outcome was 68 Keep, 38 Improve and two blocked for desktop visual acceptance. Skills and Languages were reviewed at 768/375 and do not have a 1440 specimen in their active sets. The [Sections evidence](2026-12-07-figma-final-review-evidence.md#a--sections) records each board's verdict, actual widths and states, priority findings, source boundary and focused links.
+
+An independent native scan identified 171 inner frames with the explicit Light mode across 56 active boards. Experience and YouTube reproduced the reset in matched Dark/Cyan renders. Fixes need separate approval and scoped consumer verification. Full interaction, unmatched theme variants and runtime remain separate gates.
+
+### Approved Sections polish
+
+The requested batch covers theme inheritance, the named contrast failures, responsive actions, Pricing labels and the New/Edit Task fields. See the [implementation evidence](2026-12-07-figma-final-review-evidence.md#approved-sections-polish) for applied changes, scoped consumer checks and outstanding work.
 
 ### Current baseline and protected work
 
@@ -261,18 +271,37 @@ This plan replaces the _active review queues_ in the 14 specified files. Histori
 | Baseline (historical) | Sections `287:7464` | December 7 structural audit: 15 categories, 119 families, 402 components, 1,429 linked instances; no broken/archived refs or audited geometry overlaps. Fresh review still required. | Coordinator |
 | Known blocker | Theme review `1026:57462` | Dark/Cyan rendered legacy Experience and YouTube with Light surfaces; follow-up stopped at tool limit. | A; re-inspect mode locks |
 | Planning evidence | Remote `5cfa8f6` | All 14 source plans fetched; current UI manifest and section/template sources inspected. Local working tree and new Figma review not run. | Coordinator; install and migrate links |
+| P0.2 | Pinned source plans and retained links | Compared all 14 pinned originals against the checkout. Two local files match, 12 were already absent. Routed active queues and historical links without deletions. | Coordinator |
+| P0.3 | Five canonical Figma IDs | Assigned three non-overlapping source review lanes plus one Figma coordinator. Kept the scoped Sections archive and recorded the baseline and approval conditions. | Coordinator |
+| P2.1 | Evidence ledger F1–F12 | Deduplicated five workstreams and assigned source, UI foundation and Code Connect dependencies to their owning scopes. | Coordinator |
+| P2.3 | Review-only disposition | Recorded bounded proposals, current-state evidence and their acceptance criteria. No approved polish batch was active. | Coordinator |
+| P3.3 | Evidence ledger and remaining gates | Recorded 241 individual dispositions, 64 legacy screen mappings, tested specimens, source contracts and remaining acceptance checks. | Coordinator |
+| P3.4 | Repository documentation | pnpm check:docs, pnpm check:links --no-external, and a targeted local link check over all ten changed Markdown files passed on Node 26.13.1. | Coordinator |
+| A visual pass | Sections 287:7464 and per-board ledger | Rendered all 108 active rows across 15 categories. 68 Keep, 38 Improve and two desktop acceptance blockers. Recorded the matched three-mode sample and exact native Light override scope. | Sections reviewers |
+| A1.3 | Work and Interactive boards | Rendered all 22 boards including the eight tablet variants. Recorded responsive, Timeline, Tabs, FAQ, Custom and source renderer outcomes. | Sections reviewers |
+| A1.4 | Boards through Assistant | Rendered all 33 boards in categories 08–14, including examples of loading, empty, error, focused and completed states. Recorded design-only functional proposals and existing source boundaries separately. | Sections reviewers |
 
 Append evidence as work completes. The checklist below is the only active task checklist for this review. Mark tasks through the repository helper only after actual acceptance evidence is recorded. Keep worktree changes uncommitted unless user requests otherwise.
+
+### Live read-only review
+
+The [per-item evidence ledger](2026-12-07-figma-final-review-evidence.md) records 241 canvas rows, 64 mapped V12 IDs and 47 rendered or played specimens. The five canvases were inspected separately from the shared UI page. The current checkout was `main` at `c45d90c0bb7b8980bf8f9cdbcf0879ba42551304`. The Figma connector exposed live nodes without a saved revision ID. Figma remained in review mode.
+
+The leading findings are the explicit Light overrides inside Experience and YouTube, insufficient Cyan Daily Tasks text contrast, the failing title-only Create prototype link, the empty Visitor Chat composition, template page-set and thumbnail drift, and the difference between PageForge app proposals and standalone runtime capabilities. The ledger contains exact nodes, scope, owners, requested approval and acceptance for each proposed change.
+
+The released homepage example preview and the Turkish route played in a browser. The phone template prototype reached the private editor and first-address review. The title-only and simulated-release paths have open issues. Source reviewers recorded 96 passing focused tests. Authenticated Create browser tests stopped at the fixture sign-in redirect, and a fresh isolated fixture build timed out during compilation.
+
+Of 14 prior plans, 12 were already absent from this checkout. The two still present match their pinned copies. The pinned references retain all 14 originals. Current retained plans now link to the final queue and historical references as appropriate. Prior bundle checksums and historical test records retain their original provenance.
 
 ## Execution checklist
 
 - [ ] **P0.1** Confirm selected checkout, current Git/Figma revisions, five page IDs, current shared UI masters, scope locks, approved baselines and available tools; record inventory.
-- [ ] **P0.2** Migrate old-plan local-only evidence and inbound references; verify retained engineering plan boundaries before any authorized deletions.
-- [ ] **P0.3** Assign non-overlapping review owners, define canonical IDs and capture recoverable baselines where polish may follow.
+- [x] **P0.2** Migrate old-plan local-only evidence and inbound references; verify retained engineering plan boundaries before any authorized deletions.
+- [x] **P0.3** Assign non-overlapping review owners, define canonical IDs and capture recoverable baselines where polish may follow.
 - [ ] **A1.1** Reconcile Foundations, Services, Identity/Text and Portfolio families, protected layouts and editable properties.
 - [ ] **A1.2** Review Media/Editorial and Offers/Conversion: consent, external links, forms, Pricing, CTA/Calendar Link property-safe reuse and responsive states.
-- [ ] **A1.3** Review Work/Structured Data and Interactive families: eight tablet variants, Timeline, Tabs, FAQ, Custom and renderer coverage.
-- [ ] **A1.4** Review Boards/Scheduling, Commerce, Education, Tasks, Fitness, Jobs and Assistant families; classify proposed versus supported sections and layout variants.
+- [x] **A1.3** Review Work/Structured Data and Interactive families: eight tablet variants, Timeline, Tabs, FAQ, Custom and renderer coverage.
+- [x] **A1.4** Review Boards/Scheduling, Commerce, Education, Tasks, Fitness, Jobs and Assistant families; classify proposed versus supported sections and layout variants.
 - [ ] **A1.5** Verify native reference/property integrity, SectionFrame grid, rollback archive, FolderStack alternative and Light/Dark/Cyan review (including legacy Experience/YouTube theme locks).
 - [ ] **B1.1** Map and review P1/P2 screens, current extra public pages, approved platform shell, real example thumbnails and visitor chat integration.
 - [ ] **B1.2** Review P3 Create flow and optional choices, selected site/template, private draft, retry and first-publication address.
@@ -284,11 +313,11 @@ Append evidence as work completes. The checklist below is the only active task c
 - [ ] **D1.3** Review library/details/preview/Create picker/Add page/Saved surfaces with real thumbnails, navigation and safe sample/owner boundaries.
 - [ ] **E1.1** Review Tasks, Fitness, Workout, Nutrition, Reminders and public demo template pages; link functional sections and inspect completeness/states.
 - [ ] **E1.2** Review Calendar, Boards, Jobs and Assistant app templates; verify design-level private/public boundaries, connected-source states and composability.
-- [ ] **P2.1** Deduplicate the five workstream findings; record current source/registry, foundation and Code Connect dependencies without executing unrelated engineering tasks.
+- [x] **P2.1** Deduplicate the five workstream findings; record current source/registry, foundation and Code Connect dependencies without executing unrelated engineering tasks.
 - [ ] **P2.2** Obtain user approval of any proposed polish scope; record Keep decisions and preserve original/approved designs.
-- [ ] **P2.3** If approved, complete scoped corrections with before/after, instance/property and dependent-consumer verification; otherwise record the review-only disposition and do not mutate.
+- [x] **P2.3** If approved, complete scoped corrections with before/after, instance/property and dependent-consumer verification; otherwise record the review-only disposition and do not mutate.
 - [ ] **P3.1** Independently verify responsive/theme/localization, accessibility, state and navigation matrix; record actual screenshot, prototype and runtime evidence separately.
 - [ ] **P3.2** Re-audit all five active pages for geometry, duplicate/broken/archived references, correct master usage and canonical placement; review remaining exceptions.
-- [ ] **P3.3** Record final counts, individual decisions, remaining blockers and source/runtime/Code Connect handoff; ensure no unverified capability is labeled shipped.
-- [ ] **P3.4** Run applicable local Markdown/link checks after installing the plan and any approved reference migration; record exact commands/results.
+- [x] **P3.3** Record final counts, individual decisions, remaining blockers and source/runtime/Code Connect handoff; ensure no unverified capability is labeled shipped.
+- [x] **P3.4** Run applicable local Markdown/link checks after installing the plan and any approved reference migration; record exact commands/results.
 - [ ] **P3.5** Present final findings and Figma links to the user for approval; obtain explicit decision before publication, implementation, broader redesign or release.

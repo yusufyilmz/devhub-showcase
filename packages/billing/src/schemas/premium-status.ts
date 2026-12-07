@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { PremiumFeature } from "../index";
+import type { PremiumFeature } from "./entitlement";
 
 const counts = z.object({
   portfolio_chat: z.number().int().nonnegative(),

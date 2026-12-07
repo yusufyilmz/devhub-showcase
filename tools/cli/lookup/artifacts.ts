@@ -5,7 +5,7 @@ import { SKILL_DISCOVERY_TARGETS } from "./artifact-paths.ts";
 import { importPath, parseCatalog } from "./catalog.ts";
 import { catalogAudience } from "./catalog-sections.ts";
 import { digest, type MarkdownNode, markdown, object, slug, text, versions } from "./markdown.ts";
-import { discoverMarkdown, repositorySymbols } from "./repository.ts";
+import { discoverJson, discoverMarkdown, repositorySymbols } from "./repository.ts";
 import { LookupError, type LookupRecord } from "./types.ts";
 
 /** Reads only the selected project's artifacts, never the tools bundle or module root. */
@@ -180,6 +180,64 @@ export class ArtifactReader {
       .flatMap((file) =>
         kind === "catalog" ? this.catalogRecords(file) : this.sections(file, kind),
       );
+  }
+  /** Large JSON ledgers in `.agents/plans`: one record per row or entry, never the whole file. */
+  ledgers(): LookupRecord[] {
+    return discoverJson(this.root, ".agents/plans").flatMap((file) => this.ledgerRecords(file));
+  }
+  private ledgerRecords(file: string): LookupRecord[] {
+    const content = this.read(file);
+    const data: unknown = JSON.parse(content);
+    const base = path.posix.basename(file, ".json");
+    const fileDigest = digest(content);
+    const records: LookupRecord[] = [];
+    const seen = new Map<string, number>();
+    const add = (location: string, value: unknown) => {
+      const count = seen.get(location) ?? 0;
+      seen.set(location, count + 1);
+      records.push({
+        artifact: file,
+        content: JSON.stringify(value),
+        heading: `${base}: ${location}`,
+        id: `ledger:${digest(JSON.stringify([file, fileDigest, location, count])).slice(0, 24)}`,
+        versions: {},
+      });
+    };
+    const label = (row: unknown, index: number): string => {
+      if (Array.isArray(row)) {
+        const words = row.filter((entry) => typeof entry === "string").slice(0, 2);
+        return words.length ? words.join(" ") : String(index);
+      }
+      if (object(row)) {
+        for (const name of ["family", "id", "title", "name", "file", "path", "route"]) {
+          if (typeof row[name] === "string") return row[name] as string;
+        }
+      }
+      return String(index);
+    };
+    const expand = (location: string, value: unknown, depth: number) => {
+      if (
+        Array.isArray(value) &&
+        value.length > 1 &&
+        value.some((row) => typeof row === "object")
+      ) {
+        for (const [index, row] of value.entries()) add(`${location}[${label(row, index)}]`, row);
+      } else if (object(value) && depth < 2 && Object.keys(value).length > 1) {
+        for (const [name, child] of Object.entries(value))
+          expand(`${location}.${name}`, child, depth + 1);
+      } else add(location, value);
+    };
+    if (!object(data)) {
+      add("document", data);
+      return records;
+    }
+    const scalars: Record<string, unknown> = {};
+    for (const [name, value] of Object.entries(data)) {
+      if (value === null || typeof value !== "object") scalars[name] = value;
+      else expand(name, value, 0);
+    }
+    if (Object.keys(scalars).length) add("summary", scalars);
+    return records;
   }
   private catalogRecords(file: string): LookupRecord[] {
     const content = this.read(file);

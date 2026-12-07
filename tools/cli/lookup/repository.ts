@@ -35,6 +35,24 @@ export function discoverMarkdown(root: string, directory: string): string[] {
   return result.sort();
 }
 
+export function discoverJson(root: string, directory: string): string[] {
+  const result: string[] = [];
+  function walk(relative: string) {
+    const absolute = path.join(root, relative);
+    if (!fs.existsSync(absolute)) return;
+    if (fs.lstatSync(absolute).isSymbolicLink()) {
+      throw new LookupError("unsafe_path", `Symlinked artifact directory: ${relative}`);
+    }
+    for (const entry of fs.readdirSync(absolute, { withFileTypes: true })) {
+      const file = `${relative}/${entry.name}`;
+      if (entry.isDirectory() && !SKIP_DIR_NAMES.has(entry.name)) walk(file);
+      else if (/\.json$/i.test(entry.name)) result.push(file);
+    }
+  }
+  walk(directory);
+  return result.sort();
+}
+
 function exportTarget(value: unknown): string | undefined {
   if (typeof value === "string") return value;
   if (!value || typeof value !== "object" || Array.isArray(value)) return;

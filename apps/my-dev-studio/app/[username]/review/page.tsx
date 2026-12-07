@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { StudioHeading } from "@shared/assistant/portfolio";
 import { ReviewService } from "@shared/lib/studio";
+import { StudioHeading } from "@shared/ui/portfolio";
 import { ReviewSection } from "@shared/ui/sections";
 import { logger } from "@shared/utils/logger";
 

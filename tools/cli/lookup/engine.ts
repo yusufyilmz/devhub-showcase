@@ -83,12 +83,14 @@ function inventory(reader: ArtifactReader, kind: Exclude<LookupKind, "section">)
       return reader.capabilities();
     case "design":
       return reader.design();
+    case "ledger":
+      return reader.ledgers();
     default:
       return reader.documents(kind);
   }
 }
 function section(reader: ArtifactReader, query: string, options: LookupOptions): LookupRecord[] {
-  if (!/^(design|capability|symbol|docs|skills|catalog):[a-f0-9]{24}$/.test(query))
+  if (!/^(design|capability|symbol|docs|skills|catalog|ledger):[a-f0-9]{24}$/.test(query))
     throw new LookupError(
       "invalid_section",
       "Use an id from a current lookup result, never a file path",
@@ -200,6 +202,10 @@ export function getArtifactSection(id: string, options?: LookupOptions): LookupO
 
 export function searchDocs(query: string, options?: LookupOptions): LookupOutput {
   return lookup("docs", query, options);
+}
+
+export function searchLedgers(query: string, options?: LookupOptions): LookupOutput {
+  return lookup("ledger", query, options);
 }
 
 export function searchSkills(query: string, options?: LookupOptions): LookupOutput {

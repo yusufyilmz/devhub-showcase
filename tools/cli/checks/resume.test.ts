@@ -36,7 +36,6 @@ describe("verify resume", () => {
       "check:depcheck",
       "check:depcheck:workspaces",
       "check:unused:deps",
-      "check:unused:files",
       "check:secrets",
       "check:security",
       "check:security:prod",

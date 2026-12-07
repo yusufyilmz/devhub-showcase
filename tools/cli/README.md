@@ -29,6 +29,7 @@ pnpm --silent lookup catalog "button" --package @shared/ui --limit 2
 pnpm --silent lookup symbol Button --package @shared/ui
 pnpm --silent lookup skills "workspace" --limit 2
 pnpm --silent lookup docs "revision conflicts" --limit 2
+pnpm --silent lookup ledger "actions/button" --limit 2 --max-tokens 1500
 pnpm --silent lookup design "spacing" --limit 1 --max-tokens 1000
 pnpm --silent lookup section '<id from results or locator>' --max-tokens 4000
 pnpm --filter @shared/cli test:lookup

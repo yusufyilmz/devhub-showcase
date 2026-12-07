@@ -7,11 +7,11 @@ Each product area is a folder under `src`. Screens live in `components/`, provid
 ## Root exports from `src/index.ts`
 
 - Message helpers from `src/chat/services/messages.ts`
-- `CvImportModel` from `src/cv/services/cv-import-model.ts`
-- `createCVModel` from `src/cv/services/cv-model.ts`
+- `CvImportModel` from `src/cv/cv-import-model.ts`
+- `createCVModel` from `src/cv/cv-model.ts`
 - `PortfolioChatModel` from `src/chat/services/portfolio-chat-model.ts`
 - `PortfolioEditModel` from `src/studio/services/portfolio-edit-model.ts`
-- `formatAllCV` and `formatters` from `src/cv/services/formatter`
+- `formatAllCV` and `formatters` from `src/cv/formatter`
 - Job workflows from `src/jobs/services/job-assistant.ts`
 - `MessageProcessor` from `src/chat/services/processor`
 
@@ -34,14 +34,14 @@ Each product area is a folder under `src`. Screens live in `components/`, provid
 
 ## CV
 
-| Path                                 | Use                                 |
-| ------------------------------------ | ----------------------------------- |
-| `src/cv/components`                  | PDF data, definition, and rendering |
-| `src/cv/services/cv-import-model.ts` | Reviewed extraction                 |
-| `src/cv/services/cv-model.ts`        | CV text prepared for a model        |
-| `src/cv/services/formatter`          | CV formatting for a model           |
-| `src/cv/services/cv-response.ts`     | CV download response factory        |
-| `src/cv/schemas/cv.ts`               | CV types for the assistant          |
+| Path                        | Use                                 |
+| --------------------------- | ----------------------------------- |
+| `src/cv/components`         | PDF data, definition, and rendering |
+| `src/cv/cv-import-model.ts` | Reviewed extraction                 |
+| `src/cv/cv-model.ts`        | CV text prepared for a model        |
+| `src/cv/formatter`          | CV formatting for a model           |
+| `src/cv/cv-response.ts`     | CV download response factory        |
+| `src/cv/schemas/cv.ts`      | CV types for the assistant          |
 
 ## Studio and portfolio
 

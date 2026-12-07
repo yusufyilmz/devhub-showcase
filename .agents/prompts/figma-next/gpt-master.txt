@@ -7,7 +7,7 @@ Use .agents/skills/mydevstudio-design-director/SKILL.md and its full references 
 .agents/plans/2026-12-05-figma-create-onboarding.md
 .agents/plans/2026-12-05-figma-app-pages-remaining.md
 .agents/plans/2026-12-05-figma-editor-experience.md
-.agents/plans/2026-12-05-figma-templates-create-inventory.json
+.agents/plans/2026-12-05-figma-templates-create-inventory.json (50 KB JSON: search with `pnpm --silent lookup ledger "<query>"` or jq per docs/designs/figma-ledgers.md; do not read whole)
 
 Consult original V12 master/creative/inventory and section plans for cross-reference and current progress. Do not restart finished work. Target Figma: https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio
 

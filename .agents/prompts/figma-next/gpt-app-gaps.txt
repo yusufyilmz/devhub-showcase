@@ -5,7 +5,7 @@ Complete remaining MyDevStudio app design gaps using:
 .agents/plans/2026-12-05-figma-app-pages-remaining.md
 .agents/plans/2026-12-05-figma-templates-create-program.md
 .agents/plans/2026-12-05-figma-create-onboarding.md
-.agents/plans/2026-12-05-figma-templates-create-inventory.json
+.agents/plans/2026-12-05-figma-templates-create-inventory.json (50 KB JSON: search with `pnpm --silent lookup ledger "<query>"` or jq per docs/designs/figma-ledgers.md; do not read whole)
 
 This is the third priority, after Templates and Create. First reconcile the current local plan, active agents, review evidence and Figma boards. All 21 P5 inventory entries already had 1440/375 Sonnet concept B frames at the planning inspection. Do not recreate them or call them missing. Determine which interactions/states are actually incomplete, preserving approved designs and all originals.
 

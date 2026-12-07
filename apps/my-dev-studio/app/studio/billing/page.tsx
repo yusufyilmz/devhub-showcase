@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 
-import { StudioHeading } from "@shared/assistant/portfolio";
 import { requireConfirmedUser } from "@shared/auth";
 import { BillingSettings } from "@shared/billing/components";
 import { createServerClient } from "@shared/lib/supabase";
+import { StudioHeading } from "@shared/ui/portfolio";
 
 import { readBillingProfileAction } from "./actions";
 

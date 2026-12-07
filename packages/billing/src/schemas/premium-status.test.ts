@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  billingSummarySchema,
-  type Entitlement,
-  entitlementSummary,
-  premiumFeatureStatus,
-} from "./premium-status";
+import { entitlementSummary } from "../services";
+import type { Entitlement } from "./entitlement";
+import { billingSummarySchema, premiumFeatureStatus } from "./premium-status";
 
 const start = Date.parse("2026-10-01T00:00:00Z");
 const end = Date.parse("2026-11-01T00:00:00Z");

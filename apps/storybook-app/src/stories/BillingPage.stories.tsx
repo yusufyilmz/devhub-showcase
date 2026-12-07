@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StudioHeading, StudioShell } from "@shared/assistant/portfolio";
 import { BillingSettings } from "@shared/billing/components";
 import type { BillingRequest } from "@shared/billing/types";
+import { StudioHeading, StudioShell } from "@shared/ui/portfolio";
 import { ThemeToggle } from "@shared/ui/theme";
 
 const request: BillingRequest = async (input, init) => {

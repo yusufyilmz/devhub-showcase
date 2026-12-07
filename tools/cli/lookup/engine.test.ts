@@ -6,7 +6,13 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { getEncoding } from "js-tiktoken";
 
-import { findSymbol, getArtifactSection, searchCapabilities, searchDesign } from "./engine.ts";
+import {
+  findSymbol,
+  getArtifactSection,
+  searchCapabilities,
+  searchDesign,
+  searchLedgers,
+} from "./engine.ts";
 
 let root: string;
 const pkg = "@shared/storybook-app";
@@ -224,6 +230,29 @@ describe("read-only artifact lookup", () => {
     expect(record.constraints?.join("\n")).toContain("existing providers");
     expect(record.versions[pkg]).toBe("6.2.0");
     expect(searchDesign("Synthetic recipe", { package: "@shared/absent", root }).exitCode).toBe(3);
+  });
+  it("indexes JSON ledgers by row and retrieves a row by id without the whole file", () => {
+    const rows = [
+      { family: "actions/button", gaps: [], owner: "packages/ui" },
+      { family: "cards/card", gaps: ["no-test"], owner: "packages/ui" },
+    ];
+    fs.mkdirSync(path.join(root, ".agents/plans"), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, ".agents/plans/ledger.json"),
+      JSON.stringify({ date: "2026-12-07", families: rows, totals: { icons: 9, masters: 3 } }),
+    );
+    const result = searchLedgers("cards/card", { root });
+    expect(result.response.total).toBe(1);
+    const record = result.response.results[0]!;
+    expect(record.heading).toBe("ledger: families[cards/card]");
+    expect(record.content).toContain("no-test");
+    expect(record.content).not.toContain("actions/button");
+    expect(searchLedgers("icons", { root }).response.results[0]?.heading).toBe(
+      "ledger: totals.icons",
+    );
+    const section = getArtifactSection(record.id, { root });
+    expect(section.response.results[0]?.id).toBe(record.id);
+    expect(searchLedgers("absent-family", { root }).exitCode).toBe(3);
   });
   it("leaves artifact contents and directory entries unchanged", () => {
     const before = hashes();

@@ -5,10 +5,10 @@ import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { cache } from "react";
 
-import { StudioCompanion } from "@shared/assistant/studio-companion";
 import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
 import { LocaleProvider } from "@shared/i18n/react";
+import { StudioCompanion } from "@shared/ui/chat/studio-companion";
 import { PageShell } from "@shared/ui/page-shell";
 
 import { AccountPreferences } from "@/services/account/account-preferences";

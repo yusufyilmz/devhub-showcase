@@ -6,6 +6,7 @@ export {
   searchCatalog,
   searchDesign,
   searchDocs,
+  searchLedgers,
   searchSkills,
 } from "./engine.ts";
 export { countLookupTokens } from "./output.ts";

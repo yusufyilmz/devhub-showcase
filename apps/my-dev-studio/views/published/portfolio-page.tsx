@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { AgentCompanion } from "@shared/assistant/agent-companion";
-import { portfolioGuide } from "@shared/assistant/companion-guides";
 import { createPortfolioMetadata } from "@shared/assistant/portfolio-metadata";
 import { builderSnapshotIsPublic } from "@shared/config";
+import { AgentCompanion } from "@shared/ui/chat";
+import { portfolioGuide } from "@shared/ui/chat/guides";
 
 import { premiumChatAvailable } from "@/services/chat/get-access";
 import { EngineerPortfolio } from "@/services/portfolio/engineer-portfolio";

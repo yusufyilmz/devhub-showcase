@@ -2,7 +2,6 @@
 
 import type { ComponentProps } from "react";
 
-import { ProfileEditor } from "@shared/assistant/studio-workspace";
 import type {
   AssistantActions,
   CvLibrary,
@@ -20,6 +19,7 @@ import {
 import { uploadHeroImage } from "@/services/hero-image/upload-hero-image";
 
 import { PreviewContent } from "./PreviewContent";
+import { ProfileEditor } from "./workspace/profile-editor";
 
 export function StudioProfileEditor({
   assistantActions,

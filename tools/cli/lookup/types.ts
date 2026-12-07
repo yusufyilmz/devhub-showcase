@@ -5,6 +5,7 @@ export type LookupKind =
   | "docs"
   | "skills"
   | "catalog"
+  | "ledger"
   | "section";
 export interface LookupOptions {
   audience?: CatalogAudience;

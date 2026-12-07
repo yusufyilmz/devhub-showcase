@@ -7,7 +7,7 @@ vi.mock("@shared/lib/published-profile", () => ({
   readPublicProfileByUsername: mocks.read,
 }));
 vi.mock("@/services/chat/get-access", () => ({ premiumChatAvailable: mocks.available }));
-vi.mock("@shared/assistant/visitor-chat", () => ({ PortfolioVisitorChat: () => null }));
+vi.mock("@shared/assistant/portfolio-chat", () => ({ PortfolioVisitorChat: () => null }));
 
 import PortfolioChatPage from "./page";
 

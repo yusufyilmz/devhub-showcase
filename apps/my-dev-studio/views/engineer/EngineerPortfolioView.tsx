@@ -2,11 +2,11 @@
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { ChatSection } from "@shared/assistant/chat-section";
 import { type PortfolioProfile, selectPortfolioContent } from "@shared/config";
 import { getPortfolioResources } from "@shared/lib/portfolio";
 import { publicChatSources } from "@shared/lib/profiles";
 import type { ChatMessage } from "@shared/lib/types";
+import { ChatSection } from "@shared/ui/chat";
 import type { ReferralSection } from "@shared/ui/sections";
 
 import { type ArrangePortfolioSections, EngineerPage } from "./EngineerPage";

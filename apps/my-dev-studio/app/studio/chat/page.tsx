@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 
-import { StudioChat } from "@shared/assistant/studio-chat";
 import { Background } from "@shared/ui/background";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { getAccountMenu } from "@/services/home/get-account-menu";
+import { StudioChat } from "@/views/studio-chat";
 
 import {
   chatAssistantProposeAction,

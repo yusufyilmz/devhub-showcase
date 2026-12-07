@@ -65,6 +65,7 @@
       "!**/next-env.d.ts",
       "!**/*.generated.*",
       "!**/*.gen.*",
+      "!!.agents/plans",
       "!CLAUDE.md"
     ],
     "maxSize": 1048576

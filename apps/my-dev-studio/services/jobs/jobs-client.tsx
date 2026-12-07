@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 
-import { JobsDashboard } from "@shared/assistant/portfolio";
 import { NotificationClient } from "@shared/notifications/client";
+import { JobsDashboard } from "@shared/ui/portfolio";
 
 import type { submitJobCommand } from "./job-command";
 import type { submitJobResearch } from "./job-research";

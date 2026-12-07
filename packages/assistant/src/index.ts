@@ -10,16 +10,16 @@ export {
   referralWelcomeMessage,
   simpleResponseMessage,
   unknownMessage,
-} from "./chat/services/messages";
-export { PortfolioChatModel } from "./chat/services/portfolio-chat-model";
-export { MessageProcessor } from "./chat/services/processor";
-export { CvImportModel } from "./cv/services/cv-import-model";
-export { createCVModel } from "./cv/services/cv-model";
-export { formatAllCV, formatters } from "./cv/services/formatter";
+} from "./chat/messages";
+export { PortfolioChatModel } from "./chat/portfolio-chat-model";
+export { MessageProcessor } from "./chat/processor";
+export { CvImportModel } from "./cv/cv-import-model";
+export { createCVModel } from "./cv/cv-model";
+export { formatAllCV, formatters } from "./cv/formatter";
 export {
   applicationDraft,
   assessJobMatches,
   prepareJobApplication,
   proposeInterviewPrep,
-} from "./jobs/services/job-assistant";
-export { PortfolioEditModel } from "./studio/services/portfolio-edit-model";
+} from "./jobs/job-assistant";
+export { PortfolioEditModel } from "./studio/portfolio-edit-model";

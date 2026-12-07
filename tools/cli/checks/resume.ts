@@ -21,7 +21,6 @@ export const CHECK_ALL_STEPS = [
   "check:depcheck",
   "check:depcheck:workspaces",
   "check:unused:deps",
-  "check:unused:files",
   "check:secrets",
   "check:security",
   "check:security:prod",

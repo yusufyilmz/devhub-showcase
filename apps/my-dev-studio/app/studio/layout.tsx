@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-import { StudioShell } from "@shared/assistant/portfolio";
-import { StudioCompanion } from "@shared/assistant/studio-companion";
 import { getMessages } from "@shared/i18n";
 import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { StudioCompanion } from "@shared/ui/chat/studio-companion";
+import { StudioShell } from "@shared/ui/portfolio";
 import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeToggle } from "@shared/ui/theme";
 

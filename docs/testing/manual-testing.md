@@ -477,7 +477,7 @@ A local browser smoke check of the built apps also passed: the fictional Studio 
 | 3 | [Public portfolio](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Ask the portfolio assistant a question about a published project, then ask about a private project. | The answer uses published context and omits private facts. | Local model fixtures cover the public context boundary. Hosted check not run. |
 | 4 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Import a fictional CV through the editor. | The existing review screen shows extracted fields. The tokenizer estimates prompt text while the upload follows file limits. | Provider fixture covers the attachment boundary. Hosted check not run. |
 
-See the [provider tests](../../packages/assistant/src/chat/services/provider.test.ts) and [manual testing index](#index).
+See the [provider tests](../../packages/assistant/src/chat/provider.test.ts) and [manual testing index](#index).
 
 ---
 
@@ -1131,9 +1131,7 @@ Return to the [manual testing index](#index).
 ### Related evidence and detail
 
 - [Figma design](https://www.figma.com/design/kUZPyqUNjpMnUpwFATHp45?node-id=3-223).
-- [Workspace and CV projection tests](../../packages/assistant/src/portfolio/components/editor-workspace/editor-workspace.test.tsx).
 - [Collection editor tests](../../packages/ui/src/editors/collection-editor/collection-editor.test.tsx).
-- [Preview isolation tests](../../packages/assistant/src/portfolio/components/portfolio-preview/ResponsivePortfolioPreview.test.tsx).
 - [Editor browser checks](../../apps/my-dev-studio/uitests/e2e/edit/editor-workspace.spec.ts).
 - [Existing recovery guide](#draft-recovery) and [publication guide](#publication).
 

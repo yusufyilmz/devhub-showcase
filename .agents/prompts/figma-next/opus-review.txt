@@ -7,7 +7,7 @@ Review completed MyDevStudio template and creation work independently using:
 .agents/plans/2026-12-05-figma-create-onboarding.md
 .agents/plans/2026-12-05-figma-app-pages-remaining.md
 .agents/plans/2026-12-05-figma-editor-experience.md
-.agents/plans/2026-12-05-figma-templates-create-inventory.json
+.agents/plans/2026-12-05-figma-templates-create-inventory.json (50 KB JSON: search with `pnpm --silent lookup ledger "<query>"` or jq per docs/designs/figma-ledgers.md; do not read whole)
 
 Read current repository instructions, relevant skills, source contracts and local progress. Ask the coordinator which completed families have been released for review if ownership is unclear; meanwhile inspect those already explicitly handed off. Do not treat an existing frame or an old unchecked ticket as proof of approval or unfinished work. Do not modify the same family another agent is actively designing.
 

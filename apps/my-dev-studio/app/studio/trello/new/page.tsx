@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { StudioHeading } from "@shared/assistant/portfolio";
 import { TrelloBoardCreateForm } from "@shared/trello/pages";
 import { Feedback } from "@shared/ui/feedback";
+import { StudioHeading } from "@shared/ui/portfolio";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { requirePortfolioAdmin } from "@/services/management/get-portfolios";

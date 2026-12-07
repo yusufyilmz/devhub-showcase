@@ -2,14 +2,14 @@
 
 > **Current ownership (2026-12-06, user handoff).** Claude Sonnet owns design creation, refinement, technical review and engineering handoff, superseding earlier assignments. Approvals and deferred foundations are unchanged. See the [lead handoff](2026-12-05-figma-lead-handoff.md).
 
-**v6 owner:** GPT Work directly leads final UX and design; Opus performs independent technical acceptance. Sonnet is optional for a bounded alternative concept or artwork, not a required first pass. Follow the [program ownership](2026-12-05-figma-templates-create-program.md). Preserve original P3/P4 frames and all progress. The editor arrival is part of this priority; broader editing gaps are in the [editor experience plan](2026-12-05-figma-editor-experience.md).
+**v6 owner:** GPT Work directly leads final UX and design; Opus performs independent technical acceptance. Sonnet is optional for a bounded alternative concept or artwork, not a required first pass. Follow the [current Figma review](2026-12-07-figma-final-review-plan.md). Preserve original P3/P4 frames and all progress. The editor arrival is part of this priority; broader editing gaps are in the [editor experience plan](2026-12-05-figma-editor-experience.md).
 
 **Date:** 2026-12-05.  
 **Goal:** Let a person create a useful private draft quickly, see their own content take shape, and keep moving with or without AI.  
 **Status:** Proposed design and later implementation plan. Current source and original boards inspected; redesigned screens and runtime behavior are not delivered by this document.  
 **Priority:** Second, after the template experience; develop the connected journey as soon as the shared picker and preview direction are stable.
 
-Read the [program](2026-12-05-figma-templates-create-program.md), [template plan](2026-12-05-figma-template-experience.md), and current root/scoped AGENTS.md before execution. Preserve local progress and all unrelated work.
+Read the [historical program](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-templates-create-program.md), [historical template plan](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-template-experience.md), and current root/scoped AGENTS.md before execution. Preserve local progress and all unrelated work.
 
 ## 1. The decision
 

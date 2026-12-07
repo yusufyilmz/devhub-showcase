@@ -32,7 +32,7 @@ Keep these in the app even if the model file is the file you are editing:
 | Concern | Owner |
 | --- | --- |
 | Confirmed owner for edit and CV import | `apps/my-dev-studio/services/admin` and `@shared/auth` |
-| Visitor chat access | `@shared/assistant/chat` and `@shared/assistant/premium-chat`; app adapters bind configuration |
+| Visitor chat access | `@shared/assistant/portfolio-chat`; app adapters bind configuration |
 | Attempt limits | `@shared/lib/cache` `allowPortfolioChat`, `allowStudioAssistant`, `allowCvImport` |
 | Proposal schema | `@shared/lib/profiles` |
 | CV file size and type | `@shared/lib/cv-file` |
@@ -43,7 +43,7 @@ A missing provider key, a limit refusal, or a provider error becomes the support
 
 ## Prompts and logs
 
-Prompts live with the workflow that uses them. Chat prompts are `classification-prompt.ts`, `gpt-prompt.ts`, `casual-questions.ts`, and `question-categories.ts` under `src/chat/services`. The studio agent prompt is `src/studio/services/studio-agent-prompt.ts`. Classifier, processor, referral, summarizer, and the GPT wrapper live under `src/chat/services`. CV formatting lives under `src/cv/services/formatter`.
+Prompts live with the workflow that uses them. Chat prompts are `classification-prompt.ts`, `gpt-prompt.ts`, `casual-questions.ts`, and `question-categories.ts` under `src/chat/services`. The studio agent prompt is `src/studio/services/studio-agent-prompt.ts`. Classifier, processor, referral, summarizer, and the GPT wrapper live under `src/chat/services`. CV formatting lives under `src/cv/formatter`.
 
 Do not log prompts, CV text, tokens, raw provider bodies, or profile documents. Tests use a fictional profile and a stubbed provider. `src/studio/services/portfolio-edit-model.test.ts` is the colocated pattern. Do not call a paid provider from the unit suite.
 
@@ -80,7 +80,7 @@ Run the route test that matches the model you changed. Visitor chat behavior is 
 - [Developing the lib package](../developing-lib-package/SKILL.md)
 - [Developing the MyDevStudio app](../developing-my-dev-studio-app/SKILL.md)
 
-Backend entry points: `@shared/assistant/chat`, `@shared/assistant/premium-chat`, `@shared/assistant/fitness-context`, and `@shared/assistant/workout-draft`. Chat implementations live under `src/chat/services`. Fitness context and drafts live under `src/fitness/services`. Shared workflows receive configuration callbacks; never import app env modules.
+Backend entry points: `@shared/assistant/chat`, `@shared/assistant/chat`, `@shared/assistant/fitness-context`, and `@shared/assistant/workout-draft`. Chat implementations live under `src/chat/services`. Fitness context and drafts live under `src/fitness/services`. Shared workflows receive configuration callbacks; never import app env modules.
 
 ## Shared feature surfaces
 

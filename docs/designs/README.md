@@ -55,7 +55,9 @@ Retain unfinished implementation plans until their remaining tasks and evidence 
 
 ## Inventories and historical evidence
 
-- [UI coverage audit inventory](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.json): refresh the shared ledger in place; preserve its historical provenance.
+- [Figma ledgers](figma-ledgers.md): key map and `jq` recipes for the four large JSON ledgers below. Read this page, not the JSON files. Agents search them with `pnpm --silent lookup ledger "<query>"` and `jq`.
+- [UI coverage audit inventory](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.json) (3 MB): refresh the shared ledger in place; preserve its historical provenance.
+- [UI family ledger](../../.agents/plans/2026-12-07-figma-ui-family-ledger.json): React families with source, stories, tests, Code Connect, exports and owner.
 - [V12 screen inventory](../../.agents/plans/2026-12-05-figma-v12-screen-inventory.json) and [template/Create inventory](../../.agents/plans/2026-12-05-figma-templates-create-inventory.json): reference IDs and earlier screen coverage.
 - [shadcn Foundation Code Connect](shadcn-code-connect.md): current mapping file locations, configuration gap, verification procedure and historical Foundation candidates.
 - [Library layout snapshot](figma-library-layout.md): December 7 category map and scoped audit results, with the original December 5 reorganization retained as history.

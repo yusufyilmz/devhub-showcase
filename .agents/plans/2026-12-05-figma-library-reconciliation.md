@@ -544,7 +544,7 @@ The [comparative review and finishing gate](../skills/mydevstudio-design-directo
 
 **Status:** Phase 1 structural inventory started. Phase 2 is gated on completion and review of the audit. Phase 3 is gated per design family.
 
-**Evidence:** [Shared UI coverage audit](2026-12-06-figma-ui-coverage-audit.md) and [source-to-design evidence ledger](2026-12-06-figma-ui-coverage-audit.json).
+**Evidence:** [Shared UI coverage audit](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-06-figma-ui-coverage-audit.md) and [source-to-design evidence ledger](2026-12-06-figma-ui-coverage-audit.json) (3 MB; search with `pnpm --silent lookup ledger "<query>"` or `jq` per [Figma ledgers](../../docs/designs/figma-ledgers.md)).
 
 ### Phase 1 — Inventory, compare and review
 

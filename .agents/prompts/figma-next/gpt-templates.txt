@@ -4,7 +4,7 @@ Work as the MyDevStudio template designer. Execute the Figma design work in thes
 
 .agents/plans/2026-12-05-figma-templates-create-program.md
 .agents/plans/2026-12-05-figma-template-experience.md
-.agents/plans/2026-12-05-figma-templates-create-inventory.json
+.agents/plans/2026-12-05-figma-templates-create-inventory.json (50 KB JSON: search with `pnpm --silent lookup ledger "<query>"` or jq per docs/designs/figma-ledgers.md; do not read whole)
 
 Read root/scoped AGENTS.md and applicable current repository/Figma skills. If the installed mydevstudio-design-director skill exists, read it. Current source, approved designs and relevant Notion tickets take precedence over old conversation counts. Inspect current local progress and Figma before selecting work.
 

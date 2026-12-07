@@ -1,4 +1,4 @@
-import { createPremiumPortfolioChat } from "@shared/assistant/premium-chat";
+import { createPremiumPortfolioChat } from "@shared/assistant/chat";
 
 import { env } from "@/env";
 

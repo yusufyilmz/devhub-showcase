@@ -1,6 +1,6 @@
-import { HomeChatLauncher } from "@shared/assistant/chat/launcher";
-import { StudioCompanion } from "@shared/assistant/studio-companion";
 import { getMessages, type Locale } from "@shared/i18n";
+import { HomeChatLauncher } from "@shared/ui/chat";
+import { StudioCompanion } from "@shared/ui/chat/studio-companion";
 import type { PageAction } from "@shared/ui/home-section";
 
 import { getAccountMenu } from "@/services/home/get-account-menu";

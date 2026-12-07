@@ -2,14 +2,14 @@
 
 > **Current ownership (2026-12-06, user handoff).** Claude Sonnet owns design creation, refinement, technical review and engineering handoff, superseding earlier assignments. Approvals and deferred foundations are unchanged. See the [lead handoff](2026-12-05-figma-lead-handoff.md).
 
-**v6 owner:** GPT Work leads final UX and verified gap completion; Opus checks technical acceptance. Sonnet is a creative specialist only where GPT identifies a real unmet need. The existing Sonnet concept B boards and separate GPT Work Fitness reference remain evidence, not mandatory redesign inputs. Use the [current program](2026-12-05-figma-templates-create-program.md).
+**v6 owner:** GPT Work leads final UX and verified gap completion; Opus checks technical acceptance. Sonnet is a creative specialist only where GPT identifies a real unmet need. The existing Sonnet concept B boards and separate GPT Work Fitness reference remain evidence, not mandatory redesign inputs. Use the [current Figma review](2026-12-07-figma-final-review-plan.md).
 
 **Date:** 2026-12-05  
 **Status:** Planning only. Existing boards were inventoried; this document does not approve their design, behavior, code, or runtime verification.  
 **Priority:** Template pages first, Create/onboarding second, editor and app-page gaps third.  
 **Goal:** Complete the missing states and connected journeys around existing app designs while preserving approved work.
 
-Read with the [program](2026-12-05-figma-templates-create-program.md), [Create/onboarding plan](2026-12-05-figma-create-onboarding.md), [template plan](2026-12-05-figma-template-experience.md), [supplemental inventory](2026-12-05-figma-templates-create-inventory.json), and [source evidence](../../docs/references/figma-next/2026-12-05-source-evidence.md).
+Read with the [historical program](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-templates-create-program.md), [Create/onboarding plan](2026-12-05-figma-create-onboarding.md), [historical template plan](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-template-experience.md), [supplemental inventory](2026-12-05-figma-templates-create-inventory.json), and [source evidence](../../docs/references/figma-next/2026-12-05-source-evidence.md).
 
 ## Current evidence and scope
 

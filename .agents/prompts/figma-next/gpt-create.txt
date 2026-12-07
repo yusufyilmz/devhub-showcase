@@ -5,7 +5,7 @@ Redesign MyDevStudio's Create/onboarding journey in Figma using:
 .agents/plans/2026-12-05-figma-templates-create-program.md
 .agents/plans/2026-12-05-figma-create-onboarding.md
 .agents/plans/2026-12-05-figma-template-experience.md
-.agents/plans/2026-12-05-figma-templates-create-inventory.json
+.agents/plans/2026-12-05-figma-templates-create-inventory.json (50 KB JSON: search with `pnpm --silent lookup ledger "<query>"` or jq per docs/designs/figma-ledgers.md; do not read whole)
 
 Read current AGENTS.md, applicable repository/Figma skills and the latest local progress. Use the actual source and approved designs. Work in a labelled Create exploration area/page and preserve original P3/P4 frames and IDs. Keep the implemented headers, footers, finished Studio Chat and approved Fitness work. Reuse existing shared components, compositions, icons, tokens, text/effect styles and section instances.
 
