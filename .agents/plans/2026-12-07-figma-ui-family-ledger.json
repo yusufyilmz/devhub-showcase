@@ -1,0 +1,4427 @@
+{
+  "base": "5cfa8f65",
+  "classificationNote": "Excluded groups (providers, lib, utils, styles, seo, theme, customizers) are runtime, helper or token code with no Figma master expected.",
+  "date": "2026-12-07",
+  "families": [
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/actions/button/Button.figma.ts"],
+      "family": "actions/button",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/button"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/button/Button.tsx",
+        "packages/ui/src/actions/button/index.ts",
+        "packages/ui/src/actions/button/styles.ts"
+      ],
+      "stories": ["packages/ui/src/actions/button/Button.stories.tsx"],
+      "tests": ["packages/ui/src/actions/button/Button.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/actions/cta-block/CTABlock.figma.ts"],
+      "family": "actions/cta-block",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/actions"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/cta-block/CTABlock.tsx",
+        "packages/ui/src/actions/cta-block/index.ts",
+        "packages/ui/src/actions/cta-block/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/cta-block/CTABlock.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/icon-button",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/icon-button"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/icon-button/IconButton.tsx",
+        "packages/ui/src/actions/icon-button/StyledIconButton.tsx",
+        "packages/ui/src/actions/icon-button/index.ts",
+        "packages/ui/src/actions/icon-button/styles.ts",
+        "packages/ui/src/actions/icon-button/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/icon-button/IconButton.stories.tsx"],
+      "tests": ["packages/ui/src/actions/icon-button/IconButton.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/scroll-button",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/scroll-button"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/scroll-button/ScrollButton.tsx",
+        "packages/ui/src/actions/scroll-button/index.ts",
+        "packages/ui/src/actions/scroll-button/styles.ts",
+        "packages/ui/src/actions/scroll-button/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/scroll-button/ScrollButton.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/scroll-to-top",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/scroll-to-top"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/scroll-to-top/ScrollToTop.tsx",
+        "packages/ui/src/actions/scroll-to-top/index.ts",
+        "packages/ui/src/actions/scroll-to-top/styles.ts",
+        "packages/ui/src/actions/scroll-to-top/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/scroll-to-top/ScrollToTop.stories.tsx"],
+      "tests": ["packages/ui/src/actions/scroll-to-top/ScrollToTop.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/segmented-control",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/segmented-control"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/segmented-control/SegmentedControl.tsx",
+        "packages/ui/src/actions/segmented-control/index.ts",
+        "packages/ui/src/actions/segmented-control/styles.ts",
+        "packages/ui/src/actions/segmented-control/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/segmented-control/SegmentedControl.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/actions/studio-button/StudioButton.figma.ts"],
+      "family": "actions/studio-button",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/studio-button"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/studio-button/StudioButton.tsx",
+        "packages/ui/src/actions/studio-button/class.ts",
+        "packages/ui/src/actions/studio-button/index.ts",
+        "packages/ui/src/actions/studio-button/styles.ts",
+        "packages/ui/src/actions/studio-button/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/studio-button/StudioButton.stories.tsx"],
+      "tests": ["packages/ui/src/actions/studio-button/StudioButton.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/actions/switch/Switch.figma.ts"],
+      "family": "actions/switch",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/switch"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/switch/StyledSwitch.tsx",
+        "packages/ui/src/actions/switch/Switch.tsx",
+        "packages/ui/src/actions/switch/index.ts",
+        "packages/ui/src/actions/switch/styles.ts",
+        "packages/ui/src/actions/switch/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/switch/Switch.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/toggle",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/toggle"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/toggle/Toggle.tsx",
+        "packages/ui/src/actions/toggle/index.ts",
+        "packages/ui/src/actions/toggle/styles.ts",
+        "packages/ui/src/actions/toggle/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/toggle/Toggle.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/toggle-button",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/toggle-button"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/toggle-button/ToggleButton.tsx",
+        "packages/ui/src/actions/toggle-button/index.ts",
+        "packages/ui/src/actions/toggle-button/styles.ts",
+        "packages/ui/src/actions/toggle-button/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/toggle-button/ToggleButton.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "actions/toggle-group",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/toggle-group"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/actions/toggle-group/ToggleGroup.tsx",
+        "packages/ui/src/actions/toggle-group/index.ts",
+        "packages/ui/src/actions/toggle-group/styles.ts",
+        "packages/ui/src/actions/toggle-group/types.ts"
+      ],
+      "stories": ["packages/ui/src/actions/toggle-group/ToggleGroup.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/cards/card/CardPattern.figma.ts",
+        "packages/ui/src/cards/card/CardAccent.figma.ts",
+        "packages/ui/src/cards/card/CardReveal.figma.ts",
+        "packages/ui/src/cards/card/CardAppearance.figma.ts",
+        "packages/ui/src/cards/card/Card.figma.ts",
+        "packages/ui/src/cards/card/CardHoverOverlay.figma.ts",
+        "packages/ui/src/cards/card/CardProject.figma.ts"
+      ],
+      "family": "cards/card",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/cards"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/cards/card/Card.tsx",
+        "packages/ui/src/cards/card/bodies.tsx",
+        "packages/ui/src/cards/card/effects.tsx",
+        "packages/ui/src/cards/card/features.ts",
+        "packages/ui/src/cards/card/index.ts",
+        "packages/ui/src/cards/card/styles.ts",
+        "packages/ui/src/cards/card/types.ts"
+      ],
+      "stories": ["packages/ui/src/cards/card/Card.stories.tsx"],
+      "tests": ["packages/ui/src/cards/card/Card.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "cards/card-group",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/cards"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/cards/card-group/CardBase.tsx",
+        "packages/ui/src/cards/card-group/CardGroup.tsx",
+        "packages/ui/src/cards/card-group/index.ts",
+        "packages/ui/src/cards/card-group/types.ts"
+      ],
+      "stories": ["packages/ui/src/cards/card-group/CardGroup.stories.tsx"],
+      "tests": ["packages/ui/src/cards/card-group/CardGroup.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "cards/catalog-item-card",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/catalog-item-card"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/cards/catalog-item-card/CatalogItemCard.tsx",
+        "packages/ui/src/cards/catalog-item-card/index.ts",
+        "packages/ui/src/cards/catalog-item-card/types.ts"
+      ],
+      "stories": ["packages/ui/src/cards/catalog-item-card/CatalogItemCard.stories.tsx"],
+      "tests": ["packages/ui/src/cards/catalog-item-card/CatalogItemCard.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "cards/hover-card",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/hover-card"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/cards/hover-card/HoverCard.tsx",
+        "packages/ui/src/cards/hover-card/styles.ts"
+      ],
+      "stories": ["packages/ui/src/cards/hover-card/HoverCard.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "cards/metric-card",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/metric-card"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/cards/metric-card/MetricCard.tsx",
+        "packages/ui/src/cards/metric-card/index.ts",
+        "packages/ui/src/cards/metric-card/types.ts"
+      ],
+      "stories": ["packages/ui/src/cards/metric-card/MetricCard.stories.tsx"],
+      "tests": ["packages/ui/src/cards/metric-card/MetricCard.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "cards/surfaces",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/surfaces.css"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/agent-companion",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib", "@shared/runtime"],
+      "source": [
+        "packages/ui/src/chat/agent-companion/AgentAvatar.tsx",
+        "packages/ui/src/chat/agent-companion/AgentCompanion.tsx",
+        "packages/ui/src/chat/agent-companion/FeatureGuide.tsx",
+        "packages/ui/src/chat/agent-companion/fitness-companion.tsx",
+        "packages/ui/src/chat/agent-companion/fitness-guide.ts",
+        "packages/ui/src/chat/agent-companion/guides.ts",
+        "packages/ui/src/chat/agent-companion/index.ts",
+        "packages/ui/src/chat/agent-companion/studio-companion.tsx",
+        "packages/ui/src/chat/agent-companion/types.ts",
+        "packages/ui/src/chat/agent-companion/use-companion-dock.ts",
+        "packages/ui/src/chat/agent-companion/use-feature-progress.ts",
+        "packages/ui/src/chat/agent-companion/use-feature-tips.ts"
+      ],
+      "stories": ["packages/ui/src/chat/agent-companion/AgentCompanion.stories.tsx"],
+      "tests": [
+        "packages/ui/src/chat/agent-companion/use-feature-tips.test.ts",
+        "packages/ui/src/chat/agent-companion/fitness-guide.test.ts"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/assistant-chat",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/chat/assistant-chat/chat-actions.tsx",
+        "packages/ui/src/chat/assistant-chat/chat-avatar.tsx",
+        "packages/ui/src/chat/assistant-chat/chat-bubble.tsx",
+        "packages/ui/src/chat/assistant-chat/chat-input.tsx",
+        "packages/ui/src/chat/assistant-chat/chat-list.tsx",
+        "packages/ui/src/chat/assistant-chat/chat-panel.tsx",
+        "packages/ui/src/chat/assistant-chat/chat-typing.tsx",
+        "packages/ui/src/chat/assistant-chat/index.ts"
+      ],
+      "stories": ["packages/ui/src/chat/assistant-chat/chat.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat/Chat.tsx"],
+      "stories": ["packages/ui/src/chat/chat/Chat.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-bubble",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/chat/chat-bubble/ChatBubble.tsx",
+        "packages/ui/src/chat/chat-bubble/index.ts"
+      ],
+      "stories": ["packages/ui/src/chat/chat-bubble/ChatBubble.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-composer",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat-composer/ChatComposer.tsx"],
+      "stories": ["packages/ui/src/chat/chat-composer/ChatComposer.stories.tsx"],
+      "tests": ["packages/ui/src/chat/chat-composer/ChatComposer.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-header",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat-header/ChatHeader.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-indicator",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat-indicator/ChatTypingIndicator.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-input",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat-input/ChatInput.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-launcher",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": ["@shared/i18n", "@shared/runtime"],
+      "source": [
+        "packages/ui/src/chat/chat-launcher/chat-launcher.tsx",
+        "packages/ui/src/chat/chat-launcher/styles.ts"
+      ],
+      "stories": ["packages/ui/src/chat/chat-launcher/HomeChatLauncher.stories.tsx"],
+      "tests": ["packages/ui/src/chat/chat-launcher/chat-launcher.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-message",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat-message/ChatMessageBubble.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-section",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [
+        "@shared/config",
+        "@shared/i18n",
+        "@shared/lib",
+        "@shared/runtime",
+        "@shared/utils"
+      ],
+      "source": [
+        "packages/ui/src/chat/chat-section/ChatInput.tsx",
+        "packages/ui/src/chat/chat-section/ChatMessageBox.tsx",
+        "packages/ui/src/chat/chat-section/ChatMessageItem.tsx",
+        "packages/ui/src/chat/chat-section/ChatPopupContainer.tsx",
+        "packages/ui/src/chat/chat-section/ChatSection.tsx",
+        "packages/ui/src/chat/chat-section/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-sidebar",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/chat/chat-sidebar/ChatSidebar.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/chat-window",
+      "gaps": ["no-story", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/chat/chat-window/ChatNote.tsx",
+        "packages/ui/src/chat/chat-window/ChatWindow.tsx",
+        "packages/ui/src/chat/chat-window/OrbitBackdrop.tsx",
+        "packages/ui/src/chat/chat-window/index.ts",
+        "packages/ui/src/chat/chat-window/styles.ts",
+        "packages/ui/src/chat/chat-window/types.ts"
+      ],
+      "stories": [],
+      "tests": ["packages/ui/src/chat/chat-window/ChatWindow.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/studio-chat",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "chat/studio-chat-screen",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chat"],
+      "sharedPackageDeps": ["@shared/i18n"],
+      "source": [
+        "packages/ui/src/chat/studio-chat-screen/StudioChatScreen.tsx",
+        "packages/ui/src/chat/studio-chat-screen/copy.ts"
+      ],
+      "stories": ["packages/ui/src/chat/studio-chat-screen/StudioChatScreen.stories.tsx"],
+      "tests": ["packages/ui/src/chat/studio-chat-screen/StudioChatScreen.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/accordion.shadcn.figma.ts"],
+      "family": "core/accordion",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/accordion"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/accordion.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/accordion-item.shadcn.figma.ts"],
+      "family": "core/accordion-item",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/alert",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/alert"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/alert.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/alert-dialog.shadcn.figma.ts"],
+      "family": "core/alert-dialog",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/alert-dialog"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/alert-dialog.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/attachment",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/attachment.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/avatar.shadcn.figma.ts"],
+      "family": "core/avatar",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/avatar"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/avatar.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/badge",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/badge"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/badge.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/breadcrumb",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/breadcrumb"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/breadcrumb.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/bubble",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/bubble.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/carousel",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/carousel"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/carousel.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/chart",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chart"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/chart.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/collapsible.shadcn.figma.ts"],
+      "family": "core/collapsible",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/collapsible"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/collapsible.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/combobox",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/combobox.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/command.shadcn.figma.ts"],
+      "family": "core/command",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/command"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/command.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/context-menu.shadcn.figma.ts"],
+      "family": "core/context-menu",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/context-menu"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/context-menu.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/direction",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/direction.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/drawer",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/drawer"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/drawer.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/dropdown-menu.shadcn.figma.ts"],
+      "family": "core/dropdown-menu",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/dropdown-menu"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/dropdown-menu.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/empty",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/empty"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/empty.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/field",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/field.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/input-group",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/input-group.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/item",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/item.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/kbd",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/kbd"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/kbd.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/marker",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/marker.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/message",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/message.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/message-scroller",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/message-scroller.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/pagination",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pagination"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/pagination.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/popover.shadcn.figma.ts"],
+      "family": "core/popover",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/popover"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/popover.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/progress.shadcn.figma.ts"],
+      "family": "core/progress",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/progress"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/progress.tsx"],
+      "stories": ["packages/ui/src/core/progress.stories.tsx"],
+      "tests": ["packages/ui/src/core/progress.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/sheet",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sheet"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/sheet.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/sidebar",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sidebar"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/core/sidebar.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/skeleton",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/skeleton"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/skeleton.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/sonner",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sonner"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/sonner.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "core/spinner",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/spinner"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/spinner.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/table.shadcn.figma.ts"],
+      "family": "core/table",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/table"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/table.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/core/tooltip.shadcn.figma.ts"],
+      "family": "core/tooltip",
+      "gaps": ["no-story"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/tooltip"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/core/tooltip.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/core/tooltip.test.tsx"]
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "customizers/component-customizer",
+      "gaps": ["no-public-export"],
+      "owner": "packages/ui",
+      "publicExports": [],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/customizers/component-customizer/ComponentCustomizer.tsx"],
+      "stories": [
+        "packages/ui/src/customizers/component-customizer/ComponentCustomizer.stories.tsx"
+      ],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "customizers/customizers",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/customizers"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/customizers/customizers/index.ts",
+        "packages/ui/src/customizers/customizers/styles.ts",
+        "packages/ui/src/customizers/customizers/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "customizers/mouse-circle",
+      "gaps": ["no-public-export"],
+      "owner": "packages/ui",
+      "publicExports": [],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/customizers/mouse-circle/index.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "customizers/theme-customizer",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme-customizer"],
+      "sharedPackageDeps": ["@shared/config", "@shared/runtime"],
+      "source": [
+        "packages/ui/src/customizers/theme-customizer/ThemeCustomizer.tsx",
+        "packages/ui/src/customizers/theme-customizer/index.ts"
+      ],
+      "stories": ["packages/ui/src/customizers/theme-customizer/ThemeCustomizer.stories.tsx"],
+      "tests": ["packages/ui/src/customizers/theme-customizer/ThemeCustomizer.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/code",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/code"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/code/Code.tsx",
+        "packages/ui/src/display/code/index.ts",
+        "packages/ui/src/display/code/styles.ts",
+        "packages/ui/src/display/code/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/code/Code.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/collection-view",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/display"],
+      "sharedPackageDeps": ["@shared/config", "@shared/utils"],
+      "source": [
+        "packages/ui/src/display/collection-view/ItemCollections.tsx",
+        "packages/ui/src/display/collection-view/ItemContent.tsx",
+        "packages/ui/src/display/collection-view/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/data-table",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/data-table"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": [
+        "packages/ui/src/display/data-table/DataTable.tsx",
+        "packages/ui/src/display/data-table/features.ts",
+        "packages/ui/src/display/data-table/index.ts",
+        "packages/ui/src/display/data-table/schema.ts",
+        "packages/ui/src/display/data-table/styles.ts",
+        "packages/ui/src/display/data-table/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/data-table/DataTable.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/folder-stack",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/folder-stack"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/folder-stack/FolderStack.tsx",
+        "packages/ui/src/display/folder-stack/index.ts",
+        "packages/ui/src/display/folder-stack/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/folder-stack/FolderStack.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/google-import",
+      "gaps": ["no-story", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/google-import"],
+      "sharedPackageDeps": ["@shared/auth", "@shared/config", "@shared/lib", "@shared/runtime"],
+      "source": [
+        "packages/ui/src/display/google-import/google-import-editor.tsx",
+        "packages/ui/src/display/google-import/google-import-review.tsx",
+        "packages/ui/src/display/google-import/index.ts",
+        "packages/ui/src/display/google-import/styles.ts",
+        "packages/ui/src/display/google-import/types.ts",
+        "packages/ui/src/display/google-import/use-google-import.ts"
+      ],
+      "stories": [],
+      "tests": ["packages/ui/src/display/google-import/google-import-editor.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/iframe-preview",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/iframe-preview"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/iframe-preview/IFramePreview.tsx",
+        "packages/ui/src/display/iframe-preview/index.ts",
+        "packages/ui/src/display/iframe-preview/styles.ts",
+        "packages/ui/src/display/iframe-preview/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/iframe-preview/IFramePreview.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/inline-code",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/inline-code"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/inline-code/InlineCode.tsx",
+        "packages/ui/src/display/inline-code/index.ts",
+        "packages/ui/src/display/inline-code/styles.ts",
+        "packages/ui/src/display/inline-code/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/inline-code/InlineCode.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/logo-cloud",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/logo-cloud"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/logo-cloud/LogoCloud.tsx",
+        "packages/ui/src/display/logo-cloud/index.ts",
+        "packages/ui/src/display/logo-cloud/styles.ts",
+        "packages/ui/src/display/logo-cloud/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/logo-cloud/LogoCloud.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/map",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/map"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/display/map/LocationMap.tsx",
+        "packages/ui/src/display/map/index.ts",
+        "packages/ui/src/display/map/styles.ts",
+        "packages/ui/src/display/map/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/map/LocationMap.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/media",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/display"],
+      "sharedPackageDeps": ["@shared/config", "@shared/utils"],
+      "source": [
+        "packages/ui/src/display/media/ItemMedia.tsx",
+        "packages/ui/src/display/media/WorkMedia.tsx",
+        "packages/ui/src/display/media/iis-section-image.ts",
+        "packages/ui/src/display/media/index.ts",
+        "packages/ui/src/display/media/section-image.ts",
+        "packages/ui/src/display/media/styles.ts",
+        "packages/ui/src/display/media/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/media/WorkMedia.stories.tsx"],
+      "tests": ["packages/ui/src/display/media/WorkMedia.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/timeline",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/timeline"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/timeline/Timeline.tsx",
+        "packages/ui/src/display/timeline/index.ts",
+        "packages/ui/src/display/timeline/styles.ts",
+        "packages/ui/src/display/timeline/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/timeline/Timeline.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "display/typography",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/typography"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/display/typography/Eyebrow.tsx",
+        "packages/ui/src/display/typography/Typography.d.ts",
+        "packages/ui/src/display/typography/Typography.tsx",
+        "packages/ui/src/display/typography/eyebrow-class.ts",
+        "packages/ui/src/display/typography/index.ts",
+        "packages/ui/src/display/typography/styles.ts",
+        "packages/ui/src/display/typography/types.ts"
+      ],
+      "stories": ["packages/ui/src/display/typography/Typography.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/editors/ai-composer/AISuggestionCard.figma.ts",
+        "packages/ui/src/editors/ai-composer/AIComposer.figma.ts"
+      ],
+      "family": "editors/ai-composer",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/ai-composer/AIComposer.tsx",
+        "packages/ui/src/editors/ai-composer/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/ai-composer/AIComposer.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/collection-editor",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/collection-editor/collection-editor.tsx",
+        "packages/ui/src/editors/collection-editor/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/collection-editor/collection-editor.stories.tsx"],
+      "tests": ["packages/ui/src/editors/collection-editor/collection-editor.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/content-editor",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/editors/content-editor/content-editor.tsx",
+        "packages/ui/src/editors/content-editor/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/content-editor/content-editor.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/editor-controls",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/editors",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": ["packages/ui/src/editors/editors.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/options-editor",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/editors/options-editor/index.ts",
+        "packages/ui/src/editors/options-editor/options-editor.tsx"
+      ],
+      "stories": ["packages/ui/src/editors/options-editor/options-editor.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/editors/preview/PreviewFrame.figma.ts",
+        "packages/ui/src/editors/preview/PreviewThumbnail.figma.ts"
+      ],
+      "family": "editors/preview",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/preview/Preview.tsx",
+        "packages/ui/src/editors/preview/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/preview/Preview.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/editors/publish-visibility-row/PublishVisibilityRow.figma.ts"
+      ],
+      "family": "editors/publish-visibility-row",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/publish-visibility-row/PublishVisibilityRow.tsx",
+        "packages/ui/src/editors/publish-visibility-row/index.ts"
+      ],
+      "stories": [
+        "packages/ui/src/editors/publish-visibility-row/PublishVisibilityRow.stories.tsx"
+      ],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/editors/search-filter-toolbar/SearchFilterToolbar.figma.ts"],
+      "family": "editors/search-filter-toolbar",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/search-filter-toolbar/SearchFilterToolbar.tsx",
+        "packages/ui/src/editors/search-filter-toolbar/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/search-filter-toolbar/SearchFilterToolbar.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/editors/section-tree-item/SectionTreeItem.figma.ts"],
+      "family": "editors/section-tree-item",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/section-tree-item/SectionTreeItem.tsx",
+        "packages/ui/src/editors/section-tree-item/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/section-tree-item/SectionTreeItem.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/sortable-list",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/sortable-list/index.ts",
+        "packages/ui/src/editors/sortable-list/sortable-list.tsx"
+      ],
+      "stories": ["packages/ui/src/editors/sortable-list/sortable-list.stories.tsx"],
+      "tests": ["packages/ui/src/editors/sortable-list/sortable-list.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "editors/source-editor",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/editors/source-editor/index.ts",
+        "packages/ui/src/editors/source-editor/source-editor.tsx"
+      ],
+      "stories": ["packages/ui/src/editors/source-editor/source-editor.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/editors/wizard-stepper/WizardStepItem.figma.ts",
+        "packages/ui/src/editors/wizard-stepper/WizardStepper.figma.ts"
+      ],
+      "family": "editors/wizard-stepper",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/editors"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/editors/wizard-stepper/WizardStepper.tsx",
+        "packages/ui/src/editors/wizard-stepper/index.ts"
+      ],
+      "stories": ["packages/ui/src/editors/wizard-stepper/WizardStepper.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "effects/appearance",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/appearance"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/effects/appearance/AppearanceEffects.tsx",
+        "packages/ui/src/effects/appearance/appearance-boot.ts",
+        "packages/ui/src/effects/appearance/appearance-client.ts",
+        "packages/ui/src/effects/appearance/appearance.ts",
+        "packages/ui/src/effects/appearance/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "effects/mouse-circle",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/mouse-circle"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/effects/mouse-circle/MouseCircle.tsx",
+        "packages/ui/src/effects/mouse-circle/index.ts",
+        "packages/ui/src/effects/mouse-circle/styles.ts"
+      ],
+      "stories": ["packages/ui/src/effects/mouse-circle/MouseCircle.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/banner",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/banner"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/feedback/banner/Banner.tsx",
+        "packages/ui/src/feedback/banner/index.ts",
+        "packages/ui/src/feedback/banner/styles.ts",
+        "packages/ui/src/feedback/banner/types.ts"
+      ],
+      "stories": ["packages/ui/src/feedback/banner/Banner.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/error-boundary",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/error-boundary"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/feedback/error-boundary/index.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/feedback",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/feedback"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/feedback/feedback/Feedback.tsx",
+        "packages/ui/src/feedback/feedback/index.ts",
+        "packages/ui/src/feedback/feedback/styles.ts",
+        "packages/ui/src/feedback/feedback/types.ts"
+      ],
+      "stories": ["packages/ui/src/feedback/feedback/Feedback.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/not-found",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/not-found"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/feedback/not-found/NotFound.tsx",
+        "packages/ui/src/feedback/not-found/index.ts",
+        "packages/ui/src/feedback/not-found/types.ts"
+      ],
+      "stories": ["packages/ui/src/feedback/not-found/NotFound.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/notification",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/notification"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/feedback/notification/Notification.tsx",
+        "packages/ui/src/feedback/notification/index.ts",
+        "packages/ui/src/feedback/notification/styles.ts",
+        "packages/ui/src/feedback/notification/types.ts"
+      ],
+      "stories": ["packages/ui/src/feedback/notification/Notification.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/status-indicator",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/status-indicator"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/feedback/status-indicator/StatusIndicator.tsx",
+        "packages/ui/src/feedback/status-indicator/index.ts",
+        "packages/ui/src/feedback/status-indicator/styles.ts",
+        "packages/ui/src/feedback/status-indicator/types.ts"
+      ],
+      "stories": ["packages/ui/src/feedback/status-indicator/StatusIndicator.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/tag",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/chip", "@shared/ui/tag"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/feedback/tag/Chip.tsx",
+        "packages/ui/src/feedback/tag/Tag.tsx",
+        "packages/ui/src/feedback/tag/index.ts",
+        "packages/ui/src/feedback/tag/styles.ts",
+        "packages/ui/src/feedback/tag/types.ts"
+      ],
+      "stories": ["packages/ui/src/feedback/tag/Tag.stories.tsx"],
+      "tests": ["packages/ui/src/feedback/tag/Tag.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "feedback/toast",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/toast"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/feedback/toast/index.ts"],
+      "stories": ["packages/ui/src/feedback/toast/Toast.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/forms/calendar/Calendar.figma.ts"],
+      "family": "forms/calendar",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/calendar", "@shared/ui/core/calendar"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/calendar/calendar.tsx",
+        "packages/ui/src/forms/calendar/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/checkbox/Checkbox.figma.ts",
+        "packages/ui/src/forms/checkbox/checkbox.shadcn.figma.ts"
+      ],
+      "family": "forms/checkbox",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/checkbox", "@shared/ui/core/checkbox"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/checkbox/checkbox.tsx",
+        "packages/ui/src/forms/checkbox/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/contact-form",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/contact-form"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/forms/contact-form/ContactForm.tsx",
+        "packages/ui/src/forms/contact-form/index.ts",
+        "packages/ui/src/forms/contact-form/styles.ts",
+        "packages/ui/src/forms/contact-form/types.ts"
+      ],
+      "stories": ["packages/ui/src/forms/contact-form/ContactForm.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/editor-field",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/forms"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/editor-field/EditorField.tsx",
+        "packages/ui/src/forms/editor-field/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/forms/form/Form.figma.ts"],
+      "family": "forms/form",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/form", "@shared/ui/form"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/forms/form/form.tsx", "packages/ui/src/forms/form/index.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/input/input.shadcn.figma.ts",
+        "packages/ui/src/forms/input/InputComfortable.figma.ts",
+        "packages/ui/src/forms/input/Input.figma.ts"
+      ],
+      "family": "forms/input",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/input", "@shared/ui/input"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/forms/input/index.ts", "packages/ui/src/forms/input/input.tsx"],
+      "stories": ["packages/ui/src/forms/input/input.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/forms/input-otp/InputOTP.figma.ts"],
+      "family": "forms/input-otp",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/input-otp", "@shared/ui/input-otp"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/input-otp/index.ts",
+        "packages/ui/src/forms/input-otp/input-otp.tsx"
+      ],
+      "stories": ["packages/ui/src/forms/input-otp/input-otp.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/label/Label.figma.ts",
+        "packages/ui/src/forms/label/label.shadcn.figma.ts"
+      ],
+      "family": "forms/label",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/label", "@shared/ui/label"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/forms/label/index.ts", "packages/ui/src/forms/label/label.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/lines-field",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/forms"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/lines-field/index.ts",
+        "packages/ui/src/forms/lines-field/lines-field.tsx"
+      ],
+      "stories": ["packages/ui/src/forms/lines-field/lines-field.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/login-form",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/auth-login.css", "@shared/ui/login-form"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/login-form/LoginForm.tsx",
+        "packages/ui/src/forms/login-form/index.ts"
+      ],
+      "stories": ["packages/ui/src/forms/login-form/LoginForm.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/forms/native-select/NativeSelect.figma.ts"],
+      "family": "forms/native-select",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/native-select", "@shared/ui/native-select"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/native-select/index.ts",
+        "packages/ui/src/forms/native-select/native-select.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/notification-preferences",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/notification-preferences"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/notification-preferences/index.tsx",
+        "packages/ui/src/forms/notification-preferences/types.ts"
+      ],
+      "stories": ["packages/ui/src/forms/notification-preferences/index.stories.tsx"],
+      "tests": ["packages/ui/src/forms/notification-preferences/index.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/product-option-selector/ProductOption.figma.ts",
+        "packages/ui/src/forms/product-option-selector/ProductOptionSelector.figma.ts"
+      ],
+      "family": "forms/product-option-selector",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/product-option-selector"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/product-option-selector/ProductOption.tsx",
+        "packages/ui/src/forms/product-option-selector/ProductOptionSelector.tsx",
+        "packages/ui/src/forms/product-option-selector/index.ts",
+        "packages/ui/src/forms/product-option-selector/styles.ts",
+        "packages/ui/src/forms/product-option-selector/types.ts"
+      ],
+      "stories": [
+        "packages/ui/src/forms/product-option-selector/ProductOption.stories.tsx",
+        "packages/ui/src/forms/product-option-selector/ProductOptionSelector.stories.tsx"
+      ],
+      "tests": ["packages/ui/src/forms/product-option-selector/ProductOptionSelector.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/forms/radio-button/RadioButton.figma.ts"],
+      "family": "forms/radio-button",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/radio-button"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/radio-button/RadioButton.tsx",
+        "packages/ui/src/forms/radio-button/index.ts",
+        "packages/ui/src/forms/radio-button/styles.ts",
+        "packages/ui/src/forms/radio-button/types.ts"
+      ],
+      "stories": ["packages/ui/src/forms/radio-button/RadioButton.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/radio-group/RadioGroup.figma.ts",
+        "packages/ui/src/forms/radio-group/radio-group.shadcn.figma.ts",
+        "packages/ui/src/forms/radio-group/radio-group-item.shadcn.figma.ts",
+        "packages/ui/src/forms/radio-group/RadioGroupItem.figma.ts"
+      ],
+      "family": "forms/radio-group",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/radio-group", "@shared/ui/radio-group"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/radio-group/index.ts",
+        "packages/ui/src/forms/radio-group/radio-group.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/select/Select.figma.ts",
+        "packages/ui/src/forms/select/select.shadcn.figma.ts"
+      ],
+      "family": "forms/select",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/select", "@shared/ui/select"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/select/index.ts",
+        "packages/ui/src/forms/select/select.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/select-field",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/forms"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/select-field/index.ts",
+        "packages/ui/src/forms/select-field/select-field.tsx"
+      ],
+      "stories": ["packages/ui/src/forms/select-field/select-field.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "forms/site-login",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/site-login"],
+      "sharedPackageDeps": ["@shared/config", "@shared/i18n"],
+      "source": [
+        "packages/ui/src/forms/site-login/admin-login.tsx",
+        "packages/ui/src/forms/site-login/index.ts",
+        "packages/ui/src/forms/site-login/login-panel.tsx",
+        "packages/ui/src/forms/site-login/login-title.tsx",
+        "packages/ui/src/forms/site-login/site-login-screen.tsx",
+        "packages/ui/src/forms/site-login/site-settings.ts"
+      ],
+      "stories": [
+        "packages/ui/src/forms/site-login/login-panel.stories.tsx",
+        "packages/ui/src/forms/site-login/SignInPage.stories.tsx"
+      ],
+      "tests": [
+        "packages/ui/src/forms/site-login/login-panel.test.tsx",
+        "packages/ui/src/forms/site-login/site-login-screen.test.tsx"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/slider/Slider.figma.ts",
+        "packages/ui/src/forms/slider/slider.shadcn.figma.ts"
+      ],
+      "family": "forms/slider",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/slider", "@shared/ui/slider"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/slider/index.ts",
+        "packages/ui/src/forms/slider/slider.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/tabs/Tabs.figma.ts",
+        "packages/ui/src/forms/tabs/tabs.shadcn.figma.ts"
+      ],
+      "family": "forms/tabs",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/tabs", "@shared/ui/tabs"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/forms/tabs/index.ts", "packages/ui/src/forms/tabs/tabs.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/text-field/TextField.figma.ts",
+        "packages/ui/src/forms/text-field/SearchField.figma.ts"
+      ],
+      "family": "forms/text-field",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/text-field"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/text-field/StyledTextField.tsx",
+        "packages/ui/src/forms/text-field/TextField.tsx",
+        "packages/ui/src/forms/text-field/index.ts",
+        "packages/ui/src/forms/text-field/styles.ts",
+        "packages/ui/src/forms/text-field/types.ts"
+      ],
+      "stories": ["packages/ui/src/forms/text-field/TextField.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/forms/textarea/Textarea.figma.ts",
+        "packages/ui/src/forms/textarea/textarea.shadcn.figma.ts"
+      ],
+      "family": "forms/textarea",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/textarea", "@shared/ui/textarea"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/forms/textarea/index.ts",
+        "packages/ui/src/forms/textarea/textarea.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "icons/Icons",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/icons"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/icons/Icons.tsx"],
+      "stories": ["packages/ui/src/icons/Icons.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "icons/living-website-canvas",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/icons"],
+      "sharedPackageDeps": ["@shared/i18n"],
+      "source": ["packages/ui/src/icons/living-website-canvas.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/SharedExports",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/layout"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": ["packages/ui/src/layout/SharedExports.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/aspect-ratio",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/aspect-ratio", "@shared/ui/core/aspect-ratio"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/aspect-ratio/aspect-ratio.tsx",
+        "packages/ui/src/layout/aspect-ratio/index.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/layout/background/Background.figma.ts"],
+      "family": "layout/background",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/background"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/background/Background.tsx",
+        "packages/ui/src/layout/background/BackgroundCursorMask.tsx",
+        "packages/ui/src/layout/background/BackgroundLayers.tsx",
+        "packages/ui/src/layout/background/index.ts",
+        "packages/ui/src/layout/background/styles.ts",
+        "packages/ui/src/layout/background/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/background/Background.stories.tsx"],
+      "tests": [
+        "packages/ui/src/layout/background/GlowBackground.test.tsx",
+        "packages/ui/src/layout/background/Background.test.tsx"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/divider",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/divider"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/divider/Divider.tsx",
+        "packages/ui/src/layout/divider/index.ts",
+        "packages/ui/src/layout/divider/styles.ts",
+        "packages/ui/src/layout/divider/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/divider/Divider.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/flex",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/flex"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/flex/Flex.tsx",
+        "packages/ui/src/layout/flex/flex-utils.ts",
+        "packages/ui/src/layout/flex/index.ts",
+        "packages/ui/src/layout/flex/styles.ts",
+        "packages/ui/src/layout/flex/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/flex/Flex.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/hero",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/layout"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/hero/hero-surface.tsx",
+        "packages/ui/src/layout/hero/index.ts",
+        "packages/ui/src/layout/hero/styles.ts",
+        "packages/ui/src/layout/hero/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/hero/hero-surface.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/list",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/list"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/list/List.tsx",
+        "packages/ui/src/layout/list/ListItem.tsx",
+        "packages/ui/src/layout/list/index.ts",
+        "packages/ui/src/layout/list/styles.ts",
+        "packages/ui/src/layout/list/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/list/List.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/masonry-grid",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/layout"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/masonry-grid/MasonryGrid.tsx",
+        "packages/ui/src/layout/masonry-grid/index.ts",
+        "packages/ui/src/layout/masonry-grid/styles.ts",
+        "packages/ui/src/layout/masonry-grid/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/masonry-grid/MasonryGrid.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/layout/page-header/PageHeader.figma.ts"],
+      "family": "layout/page-header",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/page-header"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/page-header/PageHeader.tsx",
+        "packages/ui/src/layout/page-header/index.ts",
+        "packages/ui/src/layout/page-header/styles.ts",
+        "packages/ui/src/layout/page-header/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/page-header/PageHeader.stories.tsx"],
+      "tests": ["packages/ui/src/layout/page-header/PageHeader.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/page-shell",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/page-shell"],
+      "sharedPackageDeps": ["@shared/config", "@shared/runtime", "@shared/utils"],
+      "source": [
+        "packages/ui/src/layout/page-shell/index.ts",
+        "packages/ui/src/layout/page-shell/page-shell.tsx",
+        "packages/ui/src/layout/page-shell/page-theme.ts",
+        "packages/ui/src/layout/page-shell/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/page-shell/page-shell.stories.tsx"],
+      "tests": ["packages/ui/src/layout/page-shell/page-shell.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/page-variants",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/layout"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/layout/page-variants/styles.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/paper",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/paper"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/paper/Paper.tsx",
+        "packages/ui/src/layout/paper/index.ts",
+        "packages/ui/src/layout/paper/styles.ts",
+        "packages/ui/src/layout/paper/types.ts"
+      ],
+      "stories": ["packages/ui/src/layout/paper/Paper.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/resizable",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/resizable", "@shared/ui/resizable"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/resizable/index.ts",
+        "packages/ui/src/layout/resizable/resizable.tsx"
+      ],
+      "stories": ["packages/ui/src/layout/resizable/Resizable.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "layout/scrollable-container",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/scrollable-container"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/scrollable-container/ScrollArea.tsx",
+        "packages/ui/src/layout/scrollable-container/ScrollableContainer.tsx",
+        "packages/ui/src/layout/scrollable-container/index.ts",
+        "packages/ui/src/layout/scrollable-container/styles.ts",
+        "packages/ui/src/layout/scrollable-container/types.ts"
+      ],
+      "stories": [
+        "packages/ui/src/layout/scrollable-container/ScrollableContainer.stories.tsx",
+        "packages/ui/src/layout/scrollable-container/ScrollArea.stories.tsx"
+      ],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/layout/separator/separator.shadcn.figma.ts"],
+      "family": "layout/separator",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/core/separator", "@shared/ui/seperator"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/layout/separator/index.ts",
+        "packages/ui/src/layout/separator/separator.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "lib/motion",
+      "gaps": ["no-public-export"],
+      "owner": "packages/ui",
+      "publicExports": [],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/lib/motion.ts"],
+      "stories": [],
+      "tests": ["packages/ui/src/lib/motion.test.ts"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/navigation/app-sidebar/AppSidebar.figma.ts"],
+      "family": "navigation/app-sidebar",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/app-sidebar"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/navigation/app-sidebar/AppSidebar.tsx",
+        "packages/ui/src/navigation/app-sidebar/index.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/app-sidebar/AppSidebar.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/navigation/brand/Wordmark.figma.ts",
+        "packages/ui/src/navigation/brand/Brand.figma.ts"
+      ],
+      "family": "navigation/brand",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/brand"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/navigation/brand/Brand.tsx",
+        "packages/ui/src/navigation/brand/Wordmark.tsx",
+        "packages/ui/src/navigation/brand/index.ts",
+        "packages/ui/src/navigation/brand/styles.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/brand/Brand.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "navigation/chrome",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/layout.css"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/navigation/footer/Footer.figma.ts"],
+      "family": "navigation/footer",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/footer"],
+      "sharedPackageDeps": ["@shared/config", "@shared/i18n"],
+      "source": [
+        "packages/ui/src/navigation/footer/Footer.tsx",
+        "packages/ui/src/navigation/footer/index.ts",
+        "packages/ui/src/navigation/footer/styles.ts",
+        "packages/ui/src/navigation/footer/types.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/footer/Footer.stories.tsx"],
+      "tests": ["packages/ui/src/navigation/footer/Footer.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/navigation/header/Header.figma.ts",
+        "packages/ui/src/navigation/header/Navbar.figma.ts"
+      ],
+      "family": "navigation/header",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/header"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/navigation/header/Header.tsx",
+        "packages/ui/src/navigation/header/header-nav.tsx",
+        "packages/ui/src/navigation/header/index.ts",
+        "packages/ui/src/navigation/header/styles.ts",
+        "packages/ui/src/navigation/header/types.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/header/Header.stories.tsx"],
+      "tests": ["packages/ui/src/navigation/header/Header.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/navigation/language-switch/LanguageSelector.figma.ts",
+        "packages/ui/src/navigation/language-switch/LanguageSwitch.figma.ts"
+      ],
+      "family": "navigation/language-switch",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/navigation"],
+      "sharedPackageDeps": ["@shared/i18n"],
+      "source": [
+        "packages/ui/src/navigation/language-switch/LanguageSelector.tsx",
+        "packages/ui/src/navigation/language-switch/index.ts",
+        "packages/ui/src/navigation/language-switch/language-switch.tsx"
+      ],
+      "stories": ["packages/ui/src/navigation/language-switch/language-switch.stories.tsx"],
+      "tests": ["packages/ui/src/navigation/language-switch/language-switch.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/navigation/menubar/menubar.shadcn.figma.ts"],
+      "family": "navigation/menubar",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/menubar"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/navigation/menubar/index.ts",
+        "packages/ui/src/navigation/menubar/menubar.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/navigation/nav/NavUser.figma.ts",
+        "packages/ui/src/navigation/nav/NavDocuments.figma.ts",
+        "packages/ui/src/navigation/nav/NavMain.figma.ts",
+        "packages/ui/src/navigation/nav/NavSecondary.figma.ts",
+        "packages/ui/src/navigation/nav/NavProjects.figma.ts"
+      ],
+      "family": "navigation/nav",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/nav"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/navigation/nav/NavDocuments.tsx",
+        "packages/ui/src/navigation/nav/NavMain.tsx",
+        "packages/ui/src/navigation/nav/NavProjects.tsx",
+        "packages/ui/src/navigation/nav/NavSecondary.tsx",
+        "packages/ui/src/navigation/nav/NavUser.tsx",
+        "packages/ui/src/navigation/nav/index.ts",
+        "packages/ui/src/navigation/nav/styles.ts",
+        "packages/ui/src/navigation/nav/types.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/nav/NavMain.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/navigation/navigation-menu/NavigationMenu.figma.ts",
+        "packages/ui/src/navigation/navigation-menu/NavigationMenuPanel.figma.ts",
+        "packages/ui/src/navigation/navigation-menu/NavigationMenuDestination.figma.ts",
+        "packages/ui/src/navigation/navigation-menu/navigation-menu.shadcn.figma.ts"
+      ],
+      "family": "navigation/navigation-menu",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/navigation-menu"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/navigation/navigation-menu/NavigationMenuPanel.tsx",
+        "packages/ui/src/navigation/navigation-menu/index.ts",
+        "packages/ui/src/navigation/navigation-menu/navigation-menu.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/navigation/profile-menu/ProfileMenu.figma.ts",
+        "packages/ui/src/navigation/profile-menu/UserMenuTrigger.figma.ts"
+      ],
+      "family": "navigation/profile-menu",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/profile-menu"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/navigation/profile-menu/ProfileMenu.tsx",
+        "packages/ui/src/navigation/profile-menu/index.ts",
+        "packages/ui/src/navigation/profile-menu/styles.ts",
+        "packages/ui/src/navigation/profile-menu/types.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/profile-menu/ProfileMenu.stories.tsx"],
+      "tests": ["packages/ui/src/navigation/profile-menu/ProfileMenu.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/navigation/section-navigator/SectionNavigator.figma.ts"],
+      "family": "navigation/section-navigator",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/section-navigator"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/navigation/section-navigator/SectionNavigator.tsx",
+        "packages/ui/src/navigation/section-navigator/index.ts",
+        "packages/ui/src/navigation/section-navigator/sections.ts",
+        "packages/ui/src/navigation/section-navigator/styles.ts",
+        "packages/ui/src/navigation/section-navigator/types.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/section-navigator/SectionNavigator.stories.tsx"],
+      "tests": ["packages/ui/src/navigation/section-navigator/sections.test.ts"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/navigation/skip-link/SkipLink.figma.ts"],
+      "family": "navigation/skip-link",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/navigation"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/navigation/skip-link/SkipLink.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/navigation/team-switcher/TeamSwitcher.figma.ts"],
+      "family": "navigation/team-switcher",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/team-switcher"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/navigation/team-switcher/TeamSwitcher.tsx",
+        "packages/ui/src/navigation/team-switcher/index.ts",
+        "packages/ui/src/navigation/team-switcher/styles.ts",
+        "packages/ui/src/navigation/team-switcher/types.ts"
+      ],
+      "stories": ["packages/ui/src/navigation/team-switcher/TeamSwitcher.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "overlays/animated-tooltip",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/overlays"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/overlays/animated-tooltip/AnimatedTooltip.tsx",
+        "packages/ui/src/overlays/animated-tooltip/types.ts"
+      ],
+      "stories": ["packages/ui/src/overlays/animated-tooltip/AnimatedTooltip.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "overlays/dialog",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/dialog"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/overlays/dialog/Dialog.tsx",
+        "packages/ui/src/overlays/dialog/index.ts",
+        "packages/ui/src/overlays/dialog/styles.ts",
+        "packages/ui/src/overlays/dialog/types.ts"
+      ],
+      "stories": ["packages/ui/src/overlays/dialog/Dialog.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "overlays/gallery-lightbox",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/overlays"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/overlays/gallery-lightbox/GalleryLightbox.tsx",
+        "packages/ui/src/overlays/gallery-lightbox/styles.ts",
+        "packages/ui/src/overlays/gallery-lightbox/types.ts"
+      ],
+      "stories": ["packages/ui/src/overlays/gallery-lightbox/GalleryLightbox.stories.tsx"],
+      "tests": ["packages/ui/src/overlays/gallery-lightbox/GalleryLightbox.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "overlays/menu-styles",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/overlays"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/overlays/menu-styles.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "overlays/menu-surface",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/overlays"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/block-starters",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": ["packages/ui/src/pageforge/block-starters.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/collection-content",
+      "gaps": ["no-story", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": ["packages/ui/src/pageforge/collection-content.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/pageforge/collection-content.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/gallery-content",
+      "gaps": ["no-story", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/gallery-content.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/pageforge/gallery-content.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/gallery-photo",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/pageforge/gallery-photo.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/layout-picker",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/layout-picker.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/list-content",
+      "gaps": ["no-story", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/list-content.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/pageforge/list-content.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/list-editor",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/list-editor.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/menu-content",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/menu-content.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/menu-editor",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/pageforge/menu-editor.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/page-composition",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": ["packages/ui/src/pageforge/page-composition.tsx"],
+      "stories": ["packages/ui/src/pageforge/page-composition.stories.tsx"],
+      "tests": ["packages/ui/src/pageforge/page-composition.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/page-theme",
+      "gaps": ["no-story", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/page-theme.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/pageforge/page-theme.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/pilot-starters",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": ["packages/ui/src/pageforge/pilot-starters.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "pageforge/section-editor",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/pageforge"],
+      "sharedPackageDeps": ["@shared/lib"],
+      "source": ["packages/ui/src/pageforge/section-editor.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/planning/activity-row/ActivityRow.figma.ts"],
+      "family": "planning/activity-row",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/activity-row/ActivityRow.tsx",
+        "packages/ui/src/planning/activity-row/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/activity-row/ActivityRow.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/planning/agenda-entry/AgendaEntry.figma.ts"],
+      "family": "planning/agenda-entry",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/agenda-entry/AgendaEntry.tsx",
+        "packages/ui/src/planning/agenda-entry/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/agenda-entry/AgendaEntry.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/planning/availability/AvailabilityDay.figma.ts",
+        "packages/ui/src/planning/availability/TimeWindow.figma.ts",
+        "packages/ui/src/planning/availability/AvailabilitySchedule.figma.ts"
+      ],
+      "family": "planning/availability",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/availability/Availability.tsx",
+        "packages/ui/src/planning/availability/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/availability/Availability.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/planning/board/BoardCard.figma.ts",
+        "packages/ui/src/planning/board/BoardCardComments.figma.ts",
+        "packages/ui/src/planning/board/BoardColumn.figma.ts"
+      ],
+      "family": "planning/board",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/board/Board.tsx",
+        "packages/ui/src/planning/board/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/board/Board.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/planning/day-cell/DayCell.figma.ts"],
+      "family": "planning/day-cell",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/day-cell/DayCell.tsx",
+        "packages/ui/src/planning/day-cell/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/day-cell/DayCell.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/planning/day-heading/DayHeading.figma.ts"],
+      "family": "planning/day-heading",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/day-heading/DayHeading.tsx",
+        "packages/ui/src/planning/day-heading/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/day-heading/DayHeading.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/planning/event/Event.figma.ts"],
+      "family": "planning/event",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/event/Event.tsx",
+        "packages/ui/src/planning/event/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/event/Event.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/planning/event-calendar/EventCalendar.figma.ts"],
+      "family": "planning/event-calendar",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/event-calendar/EventCalendar.tsx",
+        "packages/ui/src/planning/event-calendar/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/event-calendar/EventCalendar.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/planning/schedule/Agenda.figma.ts",
+        "packages/ui/src/planning/schedule/DailySchedule.figma.ts"
+      ],
+      "family": "planning/schedule",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/planning"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/planning/schedule/Schedule.tsx",
+        "packages/ui/src/planning/schedule/index.ts"
+      ],
+      "stories": ["packages/ui/src/planning/schedule/Schedule.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/AssistantActionsProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/AssistantActionsProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/CvLibraryProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/CvLibraryProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/HeroImageUploadProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/HeroImageUploadProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/NotificationProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/NotificationProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/PageProviders",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/providers/PageProviders.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/PortfolioActionsProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/PortfolioActionsProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/PortfolioChatProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/PortfolioChatProvider.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/providers/PortfolioChatProvider.test.tsx"]
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/SectionLibraryProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/SectionLibraryProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/StudioRequestProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/providers/StudioRequestProvider.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "providers/passive-section-preview",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/providers"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/providers/passive-section-preview.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/about-hero-section/AboutHeroSection.figma.ts"],
+      "family": "sections/about-hero-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/about-hero-section/AboutHeroSection.tsx",
+        "packages/ui/src/sections/about-hero-section/AboutHeroSectionEditor.tsx",
+        "packages/ui/src/sections/about-hero-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/about-hero-section/AboutHeroSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/about-me-section/AboutMeSection.figma.ts"],
+      "family": "sections/about-me-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/sections/about-me-section/AboutMeSection.tsx",
+        "packages/ui/src/sections/about-me-section/index.ts",
+        "packages/ui/src/sections/about-me-section/styles.ts",
+        "packages/ui/src/sections/about-me-section/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/about-section/AboutSection.figma.ts"],
+      "family": "sections/about-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/i18n"],
+      "source": [
+        "packages/ui/src/sections/about-section/AboutSection.tsx",
+        "packages/ui/src/sections/about-section/AboutSectionEditor.tsx",
+        "packages/ui/src/sections/about-section/PortfolioAboutSection.tsx",
+        "packages/ui/src/sections/about-section/index.tsx",
+        "packages/ui/src/sections/about-section/styles.ts"
+      ],
+      "stories": ["packages/ui/src/sections/about-section/AboutSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/accordion-section/AccordionSection.figma.ts"],
+      "family": "sections/accordion-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/accordion-section/AccordionSection.tsx",
+        "packages/ui/src/sections/accordion-section/AccordionSectionEditor.tsx",
+        "packages/ui/src/sections/accordion-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/accordion-section/AccordionSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/awards-section/AwardsSection.figma.ts"],
+      "family": "sections/awards-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/awards-section/AwardsSection.tsx",
+        "packages/ui/src/sections/awards-section/AwardsSectionEditor.tsx",
+        "packages/ui/src/sections/awards-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/awards-section/AwardsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/blog-page-section/BlogPageSection.figma.ts"],
+      "family": "sections/blog-page-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/blog-page-section/BlogPageSection.tsx",
+        "packages/ui/src/sections/blog-page-section/BlogPageSectionEditor.tsx",
+        "packages/ui/src/sections/blog-page-section/JsonBlogPage.tsx",
+        "packages/ui/src/sections/blog-page-section/Post.tsx",
+        "packages/ui/src/sections/blog-page-section/PostPreview.tsx",
+        "packages/ui/src/sections/blog-page-section/Posts.tsx",
+        "packages/ui/src/sections/blog-page-section/SectionPostsView.tsx",
+        "packages/ui/src/sections/blog-page-section/index.tsx",
+        "packages/ui/src/sections/blog-page-section/types.ts"
+      ],
+      "stories": ["packages/ui/src/sections/blog-page-section/BlogPageSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/sections/calendar-link-section/CalendarLinkSection.figma.ts"
+      ],
+      "family": "sections/calendar-link-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/calendar-link-section/CalendarLinkSection.tsx",
+        "packages/ui/src/sections/calendar-link-section/CalendarLinkSectionEditor.tsx",
+        "packages/ui/src/sections/calendar-link-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/calendar-link-section/CalendarLinkSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/careers-section/CareersSection.figma.ts"],
+      "family": "sections/careers-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/sections/careers-section/CareersSection.tsx",
+        "packages/ui/src/sections/careers-section/CareersSectionEditor.tsx",
+        "packages/ui/src/sections/careers-section/career-editors.tsx",
+        "packages/ui/src/sections/careers-section/education-placeholders.ts",
+        "packages/ui/src/sections/careers-section/index.tsx",
+        "packages/ui/src/sections/careers-section/styles.ts",
+        "packages/ui/src/sections/careers-section/types.ts"
+      ],
+      "stories": ["packages/ui/src/sections/careers-section/CareersSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/clients-section/ClientsSection.figma.ts"],
+      "family": "sections/clients-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/clients-section/ClientsSection.tsx",
+        "packages/ui/src/sections/clients-section/ClientsSectionEditor.tsx",
+        "packages/ui/src/sections/clients-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/clients-section/ClientsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/contact-form-section/ContactFormSection.figma.ts"],
+      "family": "sections/contact-form-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/contact-form-section/ContactFormSection.tsx",
+        "packages/ui/src/sections/contact-form-section/ContactFormSectionEditor.tsx",
+        "packages/ui/src/sections/contact-form-section/SectionContactView.tsx",
+        "packages/ui/src/sections/contact-form-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/contact-form-section/ContactFormSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/contact-info-section/ContactInfoSection.figma.ts"],
+      "family": "sections/contact-info-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/contact-info-section/ContactInfoSection.tsx",
+        "packages/ui/src/sections/contact-info-section/ContactInfoSectionEditor.tsx",
+        "packages/ui/src/sections/contact-info-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/contact-info-section/ContactInfoSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/cta-section/CTASection.figma.ts"],
+      "family": "sections/cta-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/cta-section/CTASection.tsx",
+        "packages/ui/src/sections/cta-section/CTASectionEditor.tsx",
+        "packages/ui/src/sections/cta-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/cta-section/CTASection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/custom-section/CustomSection.figma.ts"],
+      "family": "sections/custom-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/custom-section/CustomSection.tsx",
+        "packages/ui/src/sections/custom-section/CustomSectionEditor.tsx",
+        "packages/ui/src/sections/custom-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/custom-section/CustomSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/cv-section/CVSection.figma.ts"],
+      "family": "sections/cv-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/cv-section/CVSection.tsx",
+        "packages/ui/src/sections/cv-section/index.ts",
+        "packages/ui/src/sections/cv-section/styles.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/dashboard-section/DashboardSection.figma.ts"],
+      "family": "sections/dashboard-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/dashboard-section/DashboardContent.tsx",
+        "packages/ui/src/sections/dashboard-section/DashboardSection.tsx",
+        "packages/ui/src/sections/dashboard-section/DashboardSectionEditor.tsx",
+        "packages/ui/src/sections/dashboard-section/SectionDashboardView.tsx",
+        "packages/ui/src/sections/dashboard-section/index.ts"
+      ],
+      "stories": ["packages/ui/src/sections/dashboard-section/DashboardSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/education-section/EducationsSection.figma.ts"],
+      "family": "sections/education-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": [
+        "packages/ui/src/sections/education-section/EducationItem.tsx",
+        "packages/ui/src/sections/education-section/EducationSection.tsx",
+        "packages/ui/src/sections/education-section/index.ts",
+        "packages/ui/src/sections/education-section/styles.ts",
+        "packages/ui/src/sections/education-section/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/experience-section/ExperienceSection.figma.ts"],
+      "family": "sections/experience-section",
+      "gaps": ["no-story"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": [
+        "packages/ui/src/sections/experience-section/ExperienceItem.tsx",
+        "packages/ui/src/sections/experience-section/ExperienceList.tsx",
+        "packages/ui/src/sections/experience-section/ExperienceSection.tsx",
+        "packages/ui/src/sections/experience-section/index.ts",
+        "packages/ui/src/sections/experience-section/types.ts"
+      ],
+      "stories": [],
+      "tests": ["packages/ui/src/sections/experience-section/ExperienceList.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/faq-section/FAQSection.figma.ts"],
+      "family": "sections/faq-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/faq-section/FAQBlock.tsx",
+        "packages/ui/src/sections/faq-section/FAQSection.tsx",
+        "packages/ui/src/sections/faq-section/FAQSectionEditor.tsx",
+        "packages/ui/src/sections/faq-section/index.tsx",
+        "packages/ui/src/sections/faq-section/types.ts"
+      ],
+      "stories": ["packages/ui/src/sections/faq-section/FAQSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/features-section/FeaturesSection.figma.ts"],
+      "family": "sections/features-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/features-section/FeaturesSection.tsx",
+        "packages/ui/src/sections/features-section/FeaturesSectionEditor.tsx",
+        "packages/ui/src/sections/features-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/features-section/FeaturesSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/gallery-grid-section/GalleryGridSection.figma.ts"],
+      "family": "sections/gallery-grid-section",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/sections/gallery-grid-section/GalleryCollection.tsx",
+        "packages/ui/src/sections/gallery-grid-section/GalleryGridSection.tsx",
+        "packages/ui/src/sections/gallery-grid-section/GalleryGridSectionEditor.tsx",
+        "packages/ui/src/sections/gallery-grid-section/MasonryGridSection.tsx",
+        "packages/ui/src/sections/gallery-grid-section/index.tsx",
+        "packages/ui/src/sections/gallery-grid-section/styles.ts",
+        "packages/ui/src/sections/gallery-grid-section/types.ts"
+      ],
+      "stories": [
+        "packages/ui/src/sections/gallery-grid-section/GalleryGridSection.stories.tsx",
+        "packages/ui/src/sections/gallery-grid-section/MasonryGridSection.stories.tsx"
+      ],
+      "tests": ["packages/ui/src/sections/gallery-grid-section/GalleryCollection.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/heading-section/HeadingSection.figma.ts"],
+      "family": "sections/heading-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/heading-section/HeadingSection.tsx",
+        "packages/ui/src/sections/heading-section/HeadingSectionEditor.tsx",
+        "packages/ui/src/sections/heading-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/heading-section/HeadingSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/hero-section/HeroSection.figma.ts"],
+      "family": "sections/hero-section",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/runtime", "@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/hero-section/HeroBlock.tsx",
+        "packages/ui/src/sections/hero-section/HeroSection.tsx",
+        "packages/ui/src/sections/hero-section/HeroSectionEditor.tsx",
+        "packages/ui/src/sections/hero-section/HeroSettingsEditor.tsx",
+        "packages/ui/src/sections/hero-section/index.tsx",
+        "packages/ui/src/sections/hero-section/styles.ts",
+        "packages/ui/src/sections/hero-section/types.ts"
+      ],
+      "stories": ["packages/ui/src/sections/hero-section/HeroSection.stories.tsx"],
+      "tests": ["packages/ui/src/sections/hero-section/HeroSection.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "sections/home-section",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": [
+        "@shared/ui/examples.css",
+        "@shared/ui/home-section",
+        "@shared/ui/home.css"
+      ],
+      "sharedPackageDeps": ["@shared/config", "@shared/env", "@shared/i18n"],
+      "source": [
+        "packages/ui/src/sections/home-section/action.ts",
+        "packages/ui/src/sections/home-section/capabilities.tsx",
+        "packages/ui/src/sections/home-section/card-buttons.tsx",
+        "packages/ui/src/sections/home-section/faq.tsx",
+        "packages/ui/src/sections/home-section/features.tsx",
+        "packages/ui/src/sections/home-section/final.tsx",
+        "packages/ui/src/sections/home-section/footer.tsx",
+        "packages/ui/src/sections/home-section/header.tsx",
+        "packages/ui/src/sections/home-section/hero-orbit.tsx",
+        "packages/ui/src/sections/home-section/hero.tsx",
+        "packages/ui/src/sections/home-section/index.ts",
+        "packages/ui/src/sections/home-section/library.tsx",
+        "packages/ui/src/sections/home-section/options.tsx",
+        "packages/ui/src/sections/home-section/portfolio-preview.tsx",
+        "packages/ui/src/sections/home-section/preview-theme.tsx",
+        "packages/ui/src/sections/home-section/pricing.tsx",
+        "packages/ui/src/sections/home-section/process.tsx",
+        "packages/ui/src/sections/home-section/section-variants.tsx",
+        "packages/ui/src/sections/home-section/site-preview.tsx",
+        "packages/ui/src/sections/home-section/studio-features.tsx",
+        "packages/ui/src/sections/home-section/styles.ts",
+        "packages/ui/src/sections/home-section/theme-picker.tsx",
+        "packages/ui/src/sections/home-section/theme-section.tsx",
+        "packages/ui/src/sections/home-section/types.ts",
+        "packages/ui/src/sections/home-section/websites-carousel.tsx",
+        "packages/ui/src/sections/home-section/websites.tsx"
+      ],
+      "stories": [
+        "packages/ui/src/sections/home-section/faq.stories.tsx",
+        "packages/ui/src/sections/home-section/pricing.stories.tsx",
+        "packages/ui/src/sections/home-section/final.stories.tsx",
+        "packages/ui/src/sections/home-section/hero.stories.tsx",
+        "packages/ui/src/sections/home-section/portfolio-preview.stories.tsx",
+        "packages/ui/src/sections/home-section/library.stories.tsx",
+        "packages/ui/src/sections/home-section/header.stories.tsx",
+        "packages/ui/src/sections/home-section/process.stories.tsx",
+        "packages/ui/src/sections/home-section/features.stories.tsx",
+        "packages/ui/src/sections/home-section/options.stories.tsx",
+        "packages/ui/src/sections/home-section/footer.stories.tsx",
+        "packages/ui/src/sections/home-section/capabilities.stories.tsx"
+      ],
+      "tests": [
+        "packages/ui/src/sections/home-section/site-preview.test.tsx",
+        "packages/ui/src/sections/home-section/section-variants.test.tsx",
+        "packages/ui/src/sections/home-section/portfolio-preview.test.tsx",
+        "packages/ui/src/sections/home-section/entry.test.ts",
+        "packages/ui/src/sections/home-section/features.test.tsx"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/how-to-section/HowToSection.figma.ts"],
+      "family": "sections/how-to-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/how-to-section/HowToSection.tsx",
+        "packages/ui/src/sections/how-to-section/HowToSectionEditor.tsx",
+        "packages/ui/src/sections/how-to-section/StepList.tsx",
+        "packages/ui/src/sections/how-to-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/how-to-section/HowToSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/instagram-section/InstagramSection.figma.ts"],
+      "family": "sections/instagram-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/instagram-section/InstagramSection.tsx",
+        "packages/ui/src/sections/instagram-section/InstagramSectionEditor.tsx",
+        "packages/ui/src/sections/instagram-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/instagram-section/InstagramSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/legal-text-section/LegalTextSection.figma.ts"],
+      "family": "sections/legal-text-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/legal-text-section/LegalTextSection.tsx",
+        "packages/ui/src/sections/legal-text-section/LegalTextSectionEditor.tsx",
+        "packages/ui/src/sections/legal-text-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/legal-text-section/LegalTextSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "sections/live-section-preview",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": [
+        "packages/ui/src/sections/live-section-preview/library-picker-styles.ts",
+        "packages/ui/src/sections/live-section-preview/library-picker.tsx",
+        "packages/ui/src/sections/live-section-preview/live-section-preview.tsx",
+        "packages/ui/src/sections/live-section-preview/preview-examples.ts",
+        "packages/ui/src/sections/live-section-preview/section-catalog-preview.tsx",
+        "packages/ui/src/sections/live-section-preview/section-catalog.tsx",
+        "packages/ui/src/sections/live-section-preview/section-example.ts",
+        "packages/ui/src/sections/live-section-preview/section-gallery.tsx"
+      ],
+      "stories": [
+        "packages/ui/src/sections/live-section-preview/section-gallery.stories.tsx",
+        "packages/ui/src/sections/live-section-preview/section-catalog.stories.tsx",
+        "packages/ui/src/sections/live-section-preview/live-section-preview.stories.tsx",
+        "packages/ui/src/sections/live-section-preview/library-picker.stories.tsx"
+      ],
+      "tests": [
+        "packages/ui/src/sections/live-section-preview/section-gallery.test.tsx",
+        "packages/ui/src/sections/live-section-preview/live-section-preview.test.tsx",
+        "packages/ui/src/sections/live-section-preview/section-catalog.test.tsx",
+        "packages/ui/src/sections/live-section-preview/library-picker.test.tsx"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "sections/map-section",
+      "gaps": ["no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/map-section/MapSection.tsx",
+        "packages/ui/src/sections/map-section/MapSectionEditor.tsx",
+        "packages/ui/src/sections/map-section/SectionMapView.tsx",
+        "packages/ui/src/sections/map-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/map-section/MapSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/menu-section/MenuSection.figma.ts"],
+      "family": "sections/menu-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/menu-section/MenuSection.tsx",
+        "packages/ui/src/sections/menu-section/MenuSectionEditor.tsx",
+        "packages/ui/src/sections/menu-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/menu-section/MenuSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/newsletter-section/NewsletterSection.figma.ts"],
+      "family": "sections/newsletter-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/newsletter-section/NewsletterSection.tsx",
+        "packages/ui/src/sections/newsletter-section/NewsletterSectionEditor.tsx",
+        "packages/ui/src/sections/newsletter-section/SectionNewsletterView.tsx",
+        "packages/ui/src/sections/newsletter-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/newsletter-section/NewsletterSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/pinterest-section/PinterestSection.figma.ts"],
+      "family": "sections/pinterest-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/pinterest-section/PinterestSection.tsx",
+        "packages/ui/src/sections/pinterest-section/PinterestSectionEditor.tsx",
+        "packages/ui/src/sections/pinterest-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/pinterest-section/PinterestSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/plans-section/PlansSection.figma.ts"],
+      "family": "sections/plans-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/plans-section/PlanCards.tsx",
+        "packages/ui/src/sections/plans-section/PlanComparison.tsx",
+        "packages/ui/src/sections/plans-section/PlansSection.tsx",
+        "packages/ui/src/sections/plans-section/PlansSectionEditor.tsx",
+        "packages/ui/src/sections/plans-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/plans-section/PlansSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "sections/portfolio-sections",
+      "gaps": ["no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": ["packages/ui/src/sections/portfolio-sections/portfolio-sections.stories.tsx"],
+      "tests": ["packages/ui/src/sections/portfolio-sections/portfolio-ui.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/posts-grid-section/PostsGridSection.figma.ts"],
+      "family": "sections/posts-grid-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/posts-grid-section/PostsGridSection.tsx",
+        "packages/ui/src/sections/posts-grid-section/PostsGridSectionEditor.tsx",
+        "packages/ui/src/sections/posts-grid-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/posts-grid-section/PostsGridSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/pricing-section/PricingSection.figma.ts"],
+      "family": "sections/pricing-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/pricing-section/PricingSection.tsx",
+        "packages/ui/src/sections/pricing-section/PricingSectionEditor.tsx",
+        "packages/ui/src/sections/pricing-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/pricing-section/PricingSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/profile-section/ProfileSection.figma.ts"],
+      "family": "sections/profile-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/profile-section/ProfileSection.tsx",
+        "packages/ui/src/sections/profile-section/ProfileSectionEditor.tsx",
+        "packages/ui/src/sections/profile-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/profile-section/ProfileSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/project-section/PortfolioProjectsSection.figma.ts"],
+      "family": "sections/project-section",
+      "gaps": ["no-story"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": [
+        "packages/ui/src/sections/project-section/ProjectForm.tsx",
+        "packages/ui/src/sections/project-section/ProjectItem.tsx",
+        "packages/ui/src/sections/project-section/ProjectList.tsx",
+        "packages/ui/src/sections/project-section/ProjectsSection.tsx",
+        "packages/ui/src/sections/project-section/index.ts",
+        "packages/ui/src/sections/project-section/styles.ts",
+        "packages/ui/src/sections/project-section/types.ts"
+      ],
+      "stories": [],
+      "tests": ["packages/ui/src/sections/project-section/ProjectForm.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/sections/projects-section/ProjectsSectionPresentation.figma.ts"
+      ],
+      "family": "sections/projects-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/projects-section/ProjectsSection.tsx",
+        "packages/ui/src/sections/projects-section/ProjectsSectionEditor.tsx",
+        "packages/ui/src/sections/projects-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/projects-section/ProjectsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/property-section/PropertySection.figma.ts"],
+      "family": "sections/property-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/property-section/PropertySection.tsx",
+        "packages/ui/src/sections/property-section/PropertySectionEditor.tsx",
+        "packages/ui/src/sections/property-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/property-section/PropertySection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/quickstart-section/QuickstartSection.figma.ts"],
+      "family": "sections/quickstart-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/quickstart-section/QuickstartSection.tsx",
+        "packages/ui/src/sections/quickstart-section/QuickstartSectionEditor.tsx",
+        "packages/ui/src/sections/quickstart-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/quickstart-section/QuickstartSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/referral-section/ReferralSection.figma.ts"],
+      "family": "sections/referral-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib"],
+      "source": [
+        "packages/ui/src/sections/referral-section/ReferralItem.tsx",
+        "packages/ui/src/sections/referral-section/ReferralSection.tsx",
+        "packages/ui/src/sections/referral-section/index.ts",
+        "packages/ui/src/sections/referral-section/styles.ts",
+        "packages/ui/src/sections/referral-section/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [],
+      "family": "sections/renderers",
+      "gaps": ["no-story", "no-test", "no-code-connect"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/sections/renderers/index.ts",
+        "packages/ui/src/sections/renderers/renderers.tsx"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/review-section/ReviewSection.figma.ts"],
+      "family": "sections/review-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/lib", "@shared/runtime"],
+      "source": [
+        "packages/ui/src/sections/review-section/ReviewButton.tsx",
+        "packages/ui/src/sections/review-section/ReviewSection.tsx",
+        "packages/ui/src/sections/review-section/index.ts",
+        "packages/ui/src/sections/review-section/styles.ts",
+        "packages/ui/src/sections/review-section/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/sections/section/SectionFrame.figma.ts",
+        "packages/ui/src/sections/section/SectionHeading.figma.ts"
+      ],
+      "family": "sections/section",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections.css"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/section/Section.tsx",
+        "packages/ui/src/sections/section/SectionAccordion.tsx",
+        "packages/ui/src/sections/section/SectionCarousel.tsx",
+        "packages/ui/src/sections/section/SectionGrid.tsx",
+        "packages/ui/src/sections/section/SectionHeader.tsx",
+        "packages/ui/src/sections/section/SectionItemCard.tsx",
+        "packages/ui/src/sections/section/SectionTabs.tsx",
+        "packages/ui/src/sections/section/index.ts",
+        "packages/ui/src/sections/section/section-frame.tsx",
+        "packages/ui/src/sections/section/section-heading.tsx",
+        "packages/ui/src/sections/section/styles.ts",
+        "packages/ui/src/sections/section/types.ts"
+      ],
+      "stories": [
+        "packages/ui/src/sections/section/SectionCarousel.stories.tsx",
+        "packages/ui/src/sections/section/spacing-contract.stories.tsx",
+        "packages/ui/src/sections/section/SectionTabs.stories.tsx",
+        "packages/ui/src/sections/section/SectionHeader.stories.tsx",
+        "packages/ui/src/sections/section/SectionAccordion.stories.tsx",
+        "packages/ui/src/sections/section/Section.stories.tsx",
+        "packages/ui/src/sections/section/SectionGrid.stories.tsx",
+        "packages/ui/src/sections/section/section-heading.stories.tsx"
+      ],
+      "tests": [
+        "packages/ui/src/sections/section/section-frame.test.tsx",
+        "packages/ui/src/sections/section/section-library.test.tsx",
+        "packages/ui/src/sections/section/section-views.test.tsx",
+        "packages/ui/src/sections/section/section-presentation.test.tsx",
+        "packages/ui/src/sections/section/section-heading.test.tsx"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/services-section/ServicesSection.figma.ts"],
+      "family": "sections/services-section",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/services-section/ServicesEditorial.tsx",
+        "packages/ui/src/sections/services-section/ServicesSection.tsx",
+        "packages/ui/src/sections/services-section/ServicesSectionEditor.tsx",
+        "packages/ui/src/sections/services-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/services-section/ServicesSection.stories.tsx"],
+      "tests": ["packages/ui/src/sections/services-section/ServicesSection.test.tsx"]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/shop-items-section/ShopItemsSection.figma.ts"],
+      "family": "sections/shop-items-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/shop-items-section/ShopItemsSection.tsx",
+        "packages/ui/src/sections/shop-items-section/ShopItemsSectionEditor.tsx",
+        "packages/ui/src/sections/shop-items-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/shop-items-section/ShopItemsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/showcase-section/ShowcaseSection.figma.ts"],
+      "family": "sections/showcase-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/showcase-section/ShowcaseSection.tsx",
+        "packages/ui/src/sections/showcase-section/ShowcaseSectionEditor.tsx",
+        "packages/ui/src/sections/showcase-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/showcase-section/ShowcaseSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/skills-section/SkillSection.figma.ts"],
+      "family": "sections/skills-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib", "@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/skills-section/SkillCategoryItem.tsx",
+        "packages/ui/src/sections/skills-section/SkillItem.tsx",
+        "packages/ui/src/sections/skills-section/SkillSection.tsx",
+        "packages/ui/src/sections/skills-section/index.ts",
+        "packages/ui/src/sections/skills-section/skills-editor.tsx",
+        "packages/ui/src/sections/skills-section/styles.ts",
+        "packages/ui/src/sections/skills-section/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/social-links-section/SocialLinksSection.figma.ts"],
+      "family": "sections/social-links-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/sections/social-links-section/SocialLinks.tsx",
+        "packages/ui/src/sections/social-links-section/SocialLinksSection.tsx",
+        "packages/ui/src/sections/social-links-section/SocialLinksSectionEditor.tsx",
+        "packages/ui/src/sections/social-links-section/index.tsx",
+        "packages/ui/src/sections/social-links-section/styles.ts",
+        "packages/ui/src/sections/social-links-section/types.ts"
+      ],
+      "stories": ["packages/ui/src/sections/social-links-section/SocialLinksSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/stats-section/StatsSection.figma.ts"],
+      "family": "sections/stats-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/stats-section/StatsSection.tsx",
+        "packages/ui/src/sections/stats-section/StatsSectionEditor.tsx",
+        "packages/ui/src/sections/stats-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/stats-section/StatsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/studies-section/StudiesSection.figma.ts"],
+      "family": "sections/studies-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/studies-section/StudiesSection.tsx",
+        "packages/ui/src/sections/studies-section/StudiesSectionEditor.tsx",
+        "packages/ui/src/sections/studies-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/studies-section/StudiesSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/studio/LanguagesSection.figma.ts"],
+      "family": "sections/studio",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/section-editors"],
+      "sharedPackageDeps": ["@shared/config", "@shared/lib", "@shared/runtime"],
+      "source": [
+        "packages/ui/src/sections/studio/configured-section.tsx",
+        "packages/ui/src/sections/studio/custom-portfolio-section.tsx",
+        "packages/ui/src/sections/studio/custom-sections-editor.tsx",
+        "packages/ui/src/sections/studio/editors.ts",
+        "packages/ui/src/sections/studio/index.ts",
+        "packages/ui/src/sections/studio/section-order-editor.tsx",
+        "packages/ui/src/sections/studio/section-settings-editor.tsx",
+        "packages/ui/src/sections/studio/section-templates-editor.tsx",
+        "packages/ui/src/sections/studio/sections-settings.tsx",
+        "packages/ui/src/sections/studio/styles.ts",
+        "packages/ui/src/sections/studio/types.ts"
+      ],
+      "stories": [
+        "packages/ui/src/sections/studio/sections-settings.stories.tsx",
+        "packages/ui/src/sections/studio/section-editors.stories.tsx"
+      ],
+      "tests": [
+        "packages/ui/src/sections/studio/custom-portfolio-section.test.tsx",
+        "packages/ui/src/sections/studio/section-templates-editor.test.tsx"
+      ]
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/summary-section/SummarySection.figma.ts"],
+      "family": "sections/summary-section",
+      "gaps": ["no-story", "no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/sections/summary-section/SummarySection.tsx",
+        "packages/ui/src/sections/summary-section/index.ts",
+        "packages/ui/src/sections/summary-section/styles.ts",
+        "packages/ui/src/sections/summary-section/types.ts"
+      ],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/sections/table-of-contents-section/TableOfContentsSection.figma.ts"
+      ],
+      "family": "sections/table-of-contents-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/table-of-contents-section/TableOfContents.tsx",
+        "packages/ui/src/sections/table-of-contents-section/TableOfContentsSection.tsx",
+        "packages/ui/src/sections/table-of-contents-section/TableOfContentsSectionEditor.tsx",
+        "packages/ui/src/sections/table-of-contents-section/index.tsx"
+      ],
+      "stories": [
+        "packages/ui/src/sections/table-of-contents-section/TableOfContentsSection.stories.tsx"
+      ],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/tabs-section/TabsSection.figma.ts"],
+      "family": "sections/tabs-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/tabs-section/TabsSection.tsx",
+        "packages/ui/src/sections/tabs-section/TabsSectionEditor.tsx",
+        "packages/ui/src/sections/tabs-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/tabs-section/TabsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/team-section/TeamSection.figma.ts"],
+      "family": "sections/team-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/team-section/TeamSection.tsx",
+        "packages/ui/src/sections/team-section/TeamSectionEditor.tsx",
+        "packages/ui/src/sections/team-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/team-section/TeamSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/sections/technical-skills-section/TechnicalSkillsSection.figma.ts"
+      ],
+      "family": "sections/technical-skills-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/technical-skills-section/TechnicalSkillsSection.tsx",
+        "packages/ui/src/sections/technical-skills-section/TechnicalSkillsSectionEditor.tsx",
+        "packages/ui/src/sections/technical-skills-section/index.tsx"
+      ],
+      "stories": [
+        "packages/ui/src/sections/technical-skills-section/TechnicalSkillsSection.stories.tsx"
+      ],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/testimonials-section/TestimonialsSection.figma.ts"],
+      "family": "sections/testimonials-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": ["@shared/utils"],
+      "source": [
+        "packages/ui/src/sections/testimonials-section/TestimonialCards.tsx",
+        "packages/ui/src/sections/testimonials-section/TestimonialsSection.tsx",
+        "packages/ui/src/sections/testimonials-section/TestimonialsSectionEditor.tsx",
+        "packages/ui/src/sections/testimonials-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/testimonials-section/TestimonialsSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/text-section/TextSection.figma.ts"],
+      "family": "sections/text-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/text-section/TextSection.tsx",
+        "packages/ui/src/sections/text-section/TextSectionEditor.tsx",
+        "packages/ui/src/sections/text-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/text-section/TextSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/timeline-section/TimelineSection.figma.ts"],
+      "family": "sections/timeline-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/timeline-section/TimelineSection.tsx",
+        "packages/ui/src/sections/timeline-section/TimelineSectionEditor.tsx",
+        "packages/ui/src/sections/timeline-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/timeline-section/TimelineSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/video-section/VideoSection.figma.ts"],
+      "family": "sections/video-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/video-section/VideoSection.tsx",
+        "packages/ui/src/sections/video-section/VideoSectionEditor.tsx",
+        "packages/ui/src/sections/video-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/video-section/VideoSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/sections/work-experience-section/WorkExperienceSection.figma.ts"
+      ],
+      "family": "sections/work-experience-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/work-experience-section/WorkExperienceSection.tsx",
+        "packages/ui/src/sections/work-experience-section/WorkExperienceSectionEditor.tsx",
+        "packages/ui/src/sections/work-experience-section/index.tsx"
+      ],
+      "stories": [
+        "packages/ui/src/sections/work-experience-section/WorkExperienceSection.stories.tsx"
+      ],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/sections/youtube-section/YouTubeSection.figma.ts"],
+      "family": "sections/youtube-section",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/sections"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/sections/youtube-section/YouTubeSection.tsx",
+        "packages/ui/src/sections/youtube-section/YouTubeSectionEditor.tsx",
+        "packages/ui/src/sections/youtube-section/index.tsx"
+      ],
+      "stories": ["packages/ui/src/sections/youtube-section/YouTubeSection.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "seo/metadata",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/seo"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/seo/metadata.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "seo/share-image",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/seo/image"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/seo/share-image.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/socials/activity/ActivityItem.figma.ts",
+        "packages/ui/src/socials/activity/Messages.figma.ts",
+        "packages/ui/src/socials/activity/Notifications.figma.ts",
+        "packages/ui/src/socials/activity/ActivityItemLoading.figma.ts"
+      ],
+      "family": "socials/activity",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/socials"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/socials/activity/Activity.tsx",
+        "packages/ui/src/socials/activity/index.ts"
+      ],
+      "stories": ["packages/ui/src/socials/activity/Activity.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": [
+        "packages/ui/src/socials/comments/CommentItem.figma.ts",
+        "packages/ui/src/socials/comments/CommentComposer.figma.ts",
+        "packages/ui/src/socials/comments/Comments.figma.ts",
+        "packages/ui/src/socials/comments/CommentReactions.figma.ts"
+      ],
+      "family": "socials/comments",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/socials"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/socials/comments/Comments.tsx",
+        "packages/ui/src/socials/comments/index.ts"
+      ],
+      "stories": ["packages/ui/src/socials/comments/Comments.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "visual",
+      "codeConnect": ["packages/ui/src/socials/cover/Cover.figma.ts"],
+      "family": "socials/cover",
+      "gaps": ["no-test"],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/socials"],
+      "sharedPackageDeps": [],
+      "source": [
+        "packages/ui/src/socials/cover/Cover.tsx",
+        "packages/ui/src/socials/cover/index.ts"
+      ],
+      "stories": ["packages/ui/src/socials/cover/Cover.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "styles/app",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/app.css", "@shared/ui/globals.css"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "styles/foundation",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": [
+        "@shared/ui/foundation.css",
+        "@shared/ui/styles.css",
+        "@shared/ui/theme.css"
+      ],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/styles/foundation.css.d.ts"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "styles/portfolio",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": [
+        "@shared/ui/components.css",
+        "@shared/ui/portfolio/bundle.css",
+        "@shared/ui/portfolios.css",
+        "@shared/ui/themes.css"
+      ],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "styles/tokens",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/shadcn.css", "@shared/ui/tokens/index.css"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/AppearanceOptions",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": ["@shared/config", "@shared/runtime"],
+      "source": ["packages/ui/src/theme/AppearanceOptions.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": ["packages/ui/src/theme/ThemeModeSwitch.figma.ts"],
+      "family": "theme/ThemeModeSwitch",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/theme/ThemeModeSwitch.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/ThemeProvider",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": ["@shared/config", "@shared/runtime"],
+      "source": ["packages/ui/src/theme/ThemeProvider.tsx"],
+      "stories": [],
+      "tests": ["packages/ui/src/theme/ThemeProvider.test.tsx"]
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/contrast",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": ["packages/ui/src/theme/contrast.test.ts"]
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/preferences",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/settings",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": [],
+      "source": [],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/store",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/theme/store.ts"],
+      "stories": [],
+      "tests": ["packages/ui/src/theme/store.test.ts"]
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/studio",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme/studio"],
+      "sharedPackageDeps": ["@shared/config"],
+      "source": [
+        "packages/ui/src/theme/studio/appearance-editor.tsx",
+        "packages/ui/src/theme/studio/index.ts",
+        "packages/ui/src/theme/studio/styles.ts",
+        "packages/ui/src/theme/studio/theme-picker.tsx",
+        "packages/ui/src/theme/studio/theme-preview.tsx",
+        "packages/ui/src/theme/studio/types.ts"
+      ],
+      "stories": ["packages/ui/src/theme/studio/StudioTheme.stories.tsx"],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "theme/theme-toggle",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/theme"],
+      "sharedPackageDeps": ["@shared/runtime"],
+      "source": ["packages/ui/src/theme/theme-toggle.tsx"],
+      "stories": [],
+      "tests": []
+    },
+    {
+      "classification": "excluded-non-visual",
+      "codeConnect": [],
+      "family": "utils/system-props",
+      "gaps": [],
+      "owner": "packages/ui",
+      "publicExports": ["@shared/ui/utils"],
+      "sharedPackageDeps": [],
+      "source": ["packages/ui/src/utils/system-props.ts"],
+      "stories": [],
+      "tests": []
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "packages/ui/src families (group/name). Public export is the family export or its group barrel. Chat is owned by packages/ui/src/chat."
+}
