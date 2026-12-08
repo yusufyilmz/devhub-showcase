@@ -83,6 +83,7 @@ export function RevealBody({
   reveal: RevealController;
 }) {
   const labels = resolveRevealLabels(options);
+  const toggleLabel = expanded ? labels.hideDetails : labels.showDetails;
   return (
     <>
       <div className={revealCardStyles.element1}>{options.heading}</div>
@@ -94,15 +95,16 @@ export function RevealBody({
       <Button
         aria-controls={reveal.detailsId}
         aria-expanded={expanded}
-        aria-label={`${expanded ? labels.hideDetails : labels.showDetails} ${options.title}`}
+        aria-label={`${toggleLabel} ${options.title}`}
         className={revealCardStyles.element4}
         onClick={reveal.onToggleClick}
         onPointerCancel={reveal.onTogglePointerCancel}
         onPointerDown={reveal.onTogglePointerDown}
-        size="icon-lg"
+        size={options.showToggleLabel ? "lg" : "icon-lg"}
         type="button"
         variant="ghost"
       >
+        {options.showToggleLabel ? toggleLabel : null}
         <span aria-hidden="true" className={revealCardStyles.element8}>
           ↗
         </span>
@@ -152,12 +154,14 @@ export function HoverOverlayBody({ options }: { options: HoverOverlayOptions }) 
     <>
       {/* biome-ignore lint/performance/noImgElement: Backgrounds come from the caller. */}
       <img alt="" className="absolute inset-0 -z-20 size-full object-cover" src={options.image} />
-      {/* biome-ignore lint/performance/noImgElement: The alternate background is decorative. */}
-      <img
-        alt=""
-        className="absolute inset-0 -z-20 size-full object-cover opacity-0 motion-safe:transition-opacity [@media(hover:hover)_and_(pointer:fine)]:group-hover/image:opacity-100"
-        src={options.hoverImage}
-      />
+      {options.hoverImage ? (
+        // biome-ignore lint/performance/noImgElement: The alternate background is decorative.
+        <img
+          alt=""
+          className="absolute inset-0 -z-20 size-full object-cover opacity-0 motion-safe:transition-opacity [@media(hover:hover)_and_(pointer:fine)]:group-hover/image:opacity-100"
+          src={options.hoverImage}
+        />
+      ) : null}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/65 to-transparent"

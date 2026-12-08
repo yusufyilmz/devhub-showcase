@@ -45,12 +45,14 @@ export type RevealLabels = {
 
 export type RevealOptions = {
   brief?: string | null;
+  defaultExpanded?: boolean;
   className?: string;
   heading: ReactNode;
   id?: string;
   labels?: RevealLabels;
   language?: PortfolioLanguage;
   pinOnDetailsClick?: boolean;
+  showToggleLabel?: boolean;
   title: string;
 };
 
@@ -61,7 +63,8 @@ export type TextRevealOptions = {
 
 export type HoverOverlayOptions = {
   description?: string;
-  hoverImage: string;
+  /** Optional alternate artwork for fine-pointer hover. */
+  hoverImage?: string;
   image: string;
   title: string;
 };

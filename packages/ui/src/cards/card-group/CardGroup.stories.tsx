@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Focus: Story = {
   args: {
-    className: "mx-auto w-full max-w-3xl",
+    className: "mx-auto w-full max-w-[1056px]",
     withFocus: [
       { src: cardStoryImages.morning, title: "First light" },
       { src: cardStoryImages.noon, title: "Midday" },
@@ -41,6 +41,7 @@ export const Expandable: Story = {
 
 export const Metrics: Story = {
   args: {
+    className: "w-full max-w-[1056px]",
     withMetrics: [
       {
         change: "+12.5%",
@@ -66,6 +67,30 @@ export const Metrics: Story = {
         trend: "Steady performance increase",
         value: "4.5%",
       },
+      {
+        change: "+3.2%",
+        detail: "For the last 30 days",
+        direction: "up",
+        label: "Active accounts",
+        trend: "Usage is steady",
+        value: "8,356",
+      },
     ],
   },
+};
+
+export const CompactFocus: Story = {
+  args: Focus.args,
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-[320px]">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const CompactMetrics: Story = {
+  args: Metrics.args,
+  decorators: CompactFocus.decorators,
 };

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ImageIcon } from "lucide-react";
+import { CalendarDays, FileText, ImageIcon, Layers3, Utensils } from "lucide-react";
 
 import { CatalogItemCard } from "./CatalogItemCard";
 import type { CatalogItemCardProps } from "./types";
@@ -66,4 +66,40 @@ export const Unavailable: Story = {
     state: "unavailable",
     status: "Unavailable",
   },
+};
+
+const previews = {
+  app: { Icon: CalendarDays, title: "Weekly planner" },
+  content: { Icon: FileText, title: "Editorial journal" },
+  page: { Icon: Layers3, title: "Selected work" },
+  template: { Icon: Utensils, title: "Restaurant menu" },
+};
+
+export const ApprovedVariants: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap gap-md p-md">
+      {(["template", "page", "app", "content"] as const).flatMap((kind) =>
+        (["default", "selected", "unavailable"] as const).map((state) => {
+          const { Icon, title } = previews[kind];
+          return (
+            <CatalogItemCard
+              {...args}
+              className="w-[320px] max-w-full p-[19px]"
+              key={`${kind}-${state}`}
+              kind={kind}
+              preview={
+                <div className="grid aspect-video place-content-center justify-items-center gap-sm rounded-md border bg-muted text-sm">
+                  <Icon aria-hidden="true" className="size-6" />
+                  <p>{title}</p>
+                </div>
+              }
+              state={state}
+              status={undefined}
+              title={title}
+            />
+          );
+        }),
+      )}
+    </div>
+  ),
 };
