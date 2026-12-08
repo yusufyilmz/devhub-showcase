@@ -50,8 +50,15 @@ export function CodeLarge(props: Omit<CodeProps, "size">) {
 }
 
 // Pre component for code blocks
-export function CodeBlock(props: Omit<CodeProps, "as">) {
-  return <Code as="pre" className={codeStyles.element1} {...props} />;
+export function CodeBlock({ className, ...props }: Omit<CodeProps, "as">) {
+  return (
+    <Code
+      as="pre"
+      className={cn(codeStyles.element1, className)}
+      data-slot="code-block"
+      {...props}
+    />
+  );
 }
 
 export type { CodeProps } from "./types";
