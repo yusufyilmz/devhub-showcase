@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { profile } from "@shared/types";
+
 import { DraftRecovery } from "./DraftRecovery";
+import type { RecoveryController } from "./types";
 
 const noop = () => {
   /* Static presentation story; persistence is exercised in browser tests. */
@@ -27,3 +30,22 @@ export const Failed: StoryObj<typeof meta> = {
   args: { recovery: { ...recovery, status: "failed" } },
 };
 export const Conflict: StoryObj<typeof meta> = { args: { recovery: { ...recovery, stale: true } } };
+
+const found: NonNullable<RecoveryController["candidate"]> = {
+  at: Date.UTC(2026, 11, 8, 12),
+  revision: 1,
+  value: { isPublic: false, profile, step: "details", tab: "About", username: "example" },
+  version: 1,
+};
+
+export const ApprovedStates: StoryObj<typeof meta> = {
+  render: () => (
+    <div className="grid w-[450px] max-w-full gap-sm">
+      {(["checking", "idle", "pending", "saving", "saved", "failed"] as const).map((status) => (
+        <DraftRecovery key={status} recovery={{ ...recovery, status }} />
+      ))}
+      <DraftRecovery recovery={{ ...recovery, stale: true }} />
+      <DraftRecovery recovery={{ ...recovery, candidate: found }} />
+    </div>
+  ),
+};

@@ -87,7 +87,7 @@ export function PreviewFrame({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-md border border-border bg-card",
+        "flex min-w-0 max-w-full flex-col overflow-hidden rounded-md border border-border bg-card",
         phone ? "w-[380px]" : "w-full",
         className,
       )}
