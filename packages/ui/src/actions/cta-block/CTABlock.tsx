@@ -37,7 +37,8 @@ export function CTABlock({
             ? "home-final-inner"
             : "grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-md rounded-xl border border-border/75 bg-linear-to-br from-primary/10 via-card to-card text-center wrap-anywhere",
           !landing && !compact && "p-md sm:p-xl",
-          compact && "grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-md p-[24px] wrap-anywhere",
+          compact &&
+            "grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-md p-[24px] wrap-anywhere",
         )}
       >
         {eyebrow && (
@@ -65,20 +66,9 @@ export function CTABlock({
           </p>
         )}
         {children}
-        {actions &&
-          (landing && !compact ? (
-            actions
-          ) : (
-            <div
-              className={cn(
-                "flex min-w-0 max-w-full flex-wrap justify-center gap-s [&_[data-slot=button]]:h-auto [&_[data-slot=button]]:min-h-10 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:max-w-full [&_[data-slot=button]]:whitespace-normal [&_[data-slot=button]]:wrap-anywhere",
-                compact &&
-                  "w-full [&_[data-slot=button]]:w-full [&_[data-slot=button]]:min-h-11 [&_[data-slot=button]]:py-xs @min-[36rem]:[&_[data-slot=button]]:w-auto",
-              )}
-            >
-              {actions}
-            </div>
-          ))}
+        <CTAActions compact={compact} landing={landing}>
+          {actions}
+        </CTAActions>
         {note && (
           <span className={landing ? "home-final-note" : "text-sm text-muted-foreground"}>
             {note}
@@ -91,5 +81,29 @@ export function CTABlock({
         </span>
       )}
     </section>
+  );
+}
+
+function CTAActions({
+  children,
+  compact,
+  landing,
+}: {
+  children: CTABlockProps["actions"];
+  compact: boolean;
+  landing: boolean;
+}) {
+  if (!children || (landing && !compact)) return children;
+
+  return (
+    <div
+      className={cn(
+        "flex min-w-0 max-w-full flex-wrap justify-center gap-s [&_[data-slot=button]]:h-auto [&_[data-slot=button]]:min-h-10 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:max-w-full [&_[data-slot=button]]:whitespace-normal [&_[data-slot=button]]:wrap-anywhere",
+        compact &&
+          "w-full [&_[data-slot=button]]:w-full [&_[data-slot=button]]:min-h-11 [&_[data-slot=button]]:py-xs @min-[36rem]:[&_[data-slot=button]]:w-auto",
+      )}
+    >
+      {children}
+    </div>
   );
 }
