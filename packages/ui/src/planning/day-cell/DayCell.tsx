@@ -31,6 +31,7 @@ export function DayCell({
 
   return (
     <StudioButton
+      aria-current={state === "today" ? "date" : undefined}
       aria-pressed={selected}
       className={cn(
         "flex flex-col items-start gap-(--spacing-xs) border-r border-b border-border px-(--spacing-s) py-(--spacing-xs) text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",

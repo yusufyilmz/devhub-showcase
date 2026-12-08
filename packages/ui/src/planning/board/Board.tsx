@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";
 
 export type BoardCardProps = Omit<ComponentProps<"div">, "title"> & {
@@ -49,7 +50,7 @@ export function BoardColumn({
   return (
     <section
       aria-busy={loading || undefined}
-      className={cn("flex w-71 flex-col gap-2 rounded-lg bg-muted p-3", className)}
+      className={cn("flex w-[284px] max-w-full flex-col gap-2 rounded-lg bg-muted p-3", className)}
       data-slot="planning-board-column"
       data-state={loading ? "loading" : cards.length ? "filled" : "empty"}
       {...props}
@@ -62,15 +63,13 @@ export function BoardColumn({
       ) : (
         cards.map(({ id, ...card }) => <BoardCard key={id} {...card} />)
       )}
+      {!loading && cards.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No cards yet</p>
+      ) : null}
       {onAddCard && !loading ? (
-        <StudioButton
-          className="self-start rounded-md px-2 py-1 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          onClick={onAddCard}
-          type="button"
-          variant="unstyled"
-        >
+        <Button className="self-start" onClick={onAddCard} size="sm" type="button" variant="ghost">
           Add card
-        </StudioButton>
+        </Button>
       ) : null}
     </section>
   );

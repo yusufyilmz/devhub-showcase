@@ -5,12 +5,19 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const loading = instance.getEnum("state", { empty: false, filled: false, loading: true });
+const state = instance.getEnum("state", { empty: "empty", filled: "filled", loading: "loading" });
+const loading = state === "loading" ? true : undefined;
 const { renderProp } = figma.helpers.react;
 const props = figma.code`${renderProp("loading", loading)}`;
+const body =
+  state === "empty"
+    ? figma.code` onAddCard={addCard}`
+    : state === "filled"
+      ? figma.code` cards={cards}`
+      : null;
 
 export default {
-  example: figma.code`<BoardColumn${props} title="Doing" cards={cards} />`,
+  example: figma.code`<BoardColumn${props} title="Doing"${body} />`,
   id: "mydevstudio-board-column",
   imports: ['import { BoardColumn } from "@shared/ui/planning";'],
 };
