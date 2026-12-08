@@ -20,12 +20,8 @@ No package scripts are declared.
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
-| `@shared/config`            | `workspace:*`    | dependencies    |
-| `@shared/types`             | `workspace:*`    | dependencies    |
-| `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@electric-sql/pglite`      | `0.6.0`          | devDependencies |
 | `@playwright/test`          | `1.65.1`         | devDependencies |
 | `@testing-library/jest-dom` | `8.0.0`          | devDependencies |
-| `@types/react`              | `19.3.0`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `vitest`                    | `5.1.1`          | devDependencies |
