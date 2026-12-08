@@ -1,6 +1,7 @@
 ---
 name: developing-assistant-package
-description: "Change @shared/assistant models, portfolio chat, owner edit proposals, CV extraction, prompts or reply processing."
+description: "Change @shared/assistant models, portfolio chat, owner edit
+  proposals, CV extraction, prompts or reply processing."
 ---
 
 # Assistant workflows

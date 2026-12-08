@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { profile } from "@shared/types";
 
 import { StudioButton } from "../../actions/studio-button";
-import { ThemeToggle } from "../../theme/theme-toggle";
+import { ThemeToggle } from "../../theme/theme-toggle/theme-toggle";
 import { Brand } from "../brand";
 import { SkipLink } from "../skip-link/SkipLink";
 import { Header } from "./Header";

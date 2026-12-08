@@ -17,6 +17,11 @@
   --input: color-mix(in srgb, var(--foreground) 48%, var(--background));
 }
 
+:where(:root, [data-theme], [data-brand]) {
+  --success-text: color-mix(in srgb, var(--success) 50%, var(--foreground));
+  --warning-text: color-mix(in srgb, var(--warning) 50%, var(--foreground));
+}
+
 :root {
   color-scheme: light;
 }

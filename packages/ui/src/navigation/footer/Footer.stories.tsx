@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { profile } from "@shared/types";
 
-import { ThemeModeSwitch } from "../../theme/ThemeModeSwitch";
+import { ThemeModeSwitch } from "../../theme/theme-mode-switch/ThemeModeSwitch";
 import { Brand } from "../brand";
 import { LanguageSelector } from "../language-switch/LanguageSelector";
 import { Footer, FooterPlatform } from "./Footer";

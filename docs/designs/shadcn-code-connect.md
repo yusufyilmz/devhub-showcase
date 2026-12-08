@@ -1,6 +1,6 @@
 # shadcn Foundation Code Connect
 
-**Updated:** 2026-12-07. **Source baseline:** [repository main at `5cfa8f65`](https://github.com/yusufyilmz/devhub-showcase/commit/5cfa8f6532de65c9e20d56d117a791d250241da4). This is a mapping reference and verification guide, not another execution plan. The [implementation plan](../../.agents/plans/2026-12-08-figma-code-connect-plan.md) owns implementation and publication. See the [design index](README.md) for the visual review programme.
+**Updated:** 2026-12-07. **Source baseline:** [repository main at `5cfa8f65`](https://github.com/yusufyilmz/devhub-showcase/commit/5cfa8f6532de65c9e20d56d117a791d250241da4). This is a mapping reference and verification guide, not another execution plan. The [Code Connect phase of the implementation plan](../../.agents/plans/2026-12-08-ui-implementation-and-code-connect-plan.md#code-connect) owns mapping changes and publication. See the [design index](README.md) for the visual review programme.
 
 The [Foundation area](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=762-10589) is part of the [MyDevStudio UI page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794). The previous review identified 24 Foundation mapping templates, distinguished by the `.shadcn.figma.ts` suffix. The 24 files live under `code-connect/templates` in directories mirroring their source components. Source files are not proof of valid live mappings.
 

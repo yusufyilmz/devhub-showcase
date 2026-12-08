@@ -3,9 +3,35 @@
 @import "./foundation/motion.css";
 @import "./foundation/theme-aliases.css";
 @import "./foundation/platform-rgb.css";
-@import "./foundation/product-tokens.css";
 @import "../cards/surfaces.css";
-@import "../sections/section/sections.css";
+
+/* Resolve legacy product names where a page or preview selects its semantic palette. */
+:root,
+:where([data-theme], [data-brand], [data-portfolio-theme]) {
+  --bg: var(--background);
+  --surface: var(--card);
+  --surface-soft: var(--secondary);
+  --ink: var(--foreground);
+  --line: var(--border);
+  --accent-soft: var(--secondary);
+  --on-primary: var(--primary-foreground);
+  --green: var(--primary);
+  --hero: var(--card);
+  --hero-ink: var(--foreground);
+  --hero-muted: var(--muted-foreground);
+  --ring-fill: var(--primary);
+  --ring-track: var(--border);
+  --focus-ring: var(--ring);
+  --shadow-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --overlay: color-mix(in srgb, var(--background) 50%, transparent);
+  --success-soft: var(--secondary);
+  --warning-soft: var(--secondary);
+  --danger: var(--destructive);
+  --danger-soft: var(--secondary);
+  --violet: var(--primary);
+  --violet-soft: var(--secondary);
+  --glow: transparent;
+}
 
 @custom-variant dark (&:is(.dark *));
 

@@ -19,11 +19,12 @@ Confirm live page names, master IDs and approved variants before editing. The De
 
 ## Review and implementation order
 
-1. Confirm the shared UI baseline, source revision, existing component masters and semantic variables.
-2. Review Sections first; resolve shared dependencies and classify extracted layouts as supported or proposed.
-3. Review Pages, App Pages, Template Pages and Template App Pages in nonoverlapping agent workstreams.
-4. Consolidate findings and approve scoped improvements. Preserve successful compositions, native master IDs, editable properties and linked instances.
-5. Reconcile approved designs with React, run relevant Storybook and repository checks, and validate Code Connect mappings. Check the [Foundation mapping configuration](shadcn-code-connect.md#configuration) and validate the selected mappings before publishing. Publish only with explicit authorization.
+1. Start shared UI work in the [UI Review Master Plan](../../.agents/plans/2026-12-08-ui-review-master-plan.md) and open the relevant folder plan. Confirm the source revision, existing component masters and semantic variables. Find verified handoffs in the [Figma UI Ready log](figma-ui-ready.md).
+2. Continue through the Section Library folder plans once the shared UI dependencies have a disposition. Apply the [Section Library review criteria](../../.agents/plans/2026-12-08-figma-design-review-plan.md#p1b4--review-the-section-library) and classify extracted layouts as supported or proposed.
+3. Consolidate findings and approve scoped improvements. Preserve successful compositions, native master IDs, editable properties and linked instances.
+4. Follow the [UI Implementation and Code Connect Plan](../../.agents/plans/2026-12-08-ui-implementation-and-code-connect-plan.md) to reconcile approved designs with React, run relevant Storybook and repository checks, and validate mappings. Check the [Foundation mapping configuration](shadcn-code-connect.md#configuration) and validate the selected mappings before publishing. Publish only with explicit authorization.
+
+Pages, App Pages, Template Pages and Template App Pages remain queued in the [wider design review plan](../../.agents/plans/2026-12-08-figma-design-review-plan.md#review-order).
 
 Use the [Design Director execution modes](../../.agents/skills/mydevstudio-design-director/workflows/execution-modes.md): start with read-only review, then polish approved defects or design approved missing compositions. Keep one owner per family or page, with independent quality review where needed. Report visual approval, native structure, renderer parity, runtime verification and Code Connect publication separately.
 

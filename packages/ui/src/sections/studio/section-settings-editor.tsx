@@ -1,5 +1,4 @@
 "use client";
-import "../../styles/portfolio/portfolio.css";
 
 import { type ReactNode, useId } from "react";
 

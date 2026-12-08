@@ -24,8 +24,8 @@ const ghost: Record<ButtonColor, string> = {
   danger: "text-destructive hover:bg-destructive/10",
   info: "text-info hover:bg-info/10",
   primary: "",
-  success: "text-success hover:bg-success/10",
-  warning: "text-warning hover:bg-warning/10",
+  success: "text-success-text hover:bg-success/10",
+  warning: "text-warning-text hover:bg-warning/10",
 };
 
 const colorsByVariant: Partial<Record<StudioButtonVariant, Record<ButtonColor, string>>> = {

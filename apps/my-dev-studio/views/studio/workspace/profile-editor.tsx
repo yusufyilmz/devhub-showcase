@@ -1,7 +1,5 @@
 "use client";
 
-import "@shared/ui/components.css";
-
 import dynamic from "next/dynamic";
 import { type ComponentType, type ReactNode, useDeferredValue, useEffect, useState } from "react";
 

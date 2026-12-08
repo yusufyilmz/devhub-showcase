@@ -17,16 +17,16 @@ export const textFieldVariants = cva(
       state: {
         default: "",
         error: "border-destructive focus:border-destructive focus:ring-destructive/20",
-        success: "border-success focus:border-success focus:ring-success/20",
-        warning: "border-warning focus:border-warning focus:ring-warning/20",
+        success: "border-success-text focus:border-success-text focus:ring-success/20",
+        warning: "border-warning-text focus:border-warning-text focus:ring-warning/20",
       },
       variant: {
         default: "",
         destructive: "border-destructive focus:border-destructive focus:ring-destructive/20",
         info: "border-info focus:border-info focus:ring-info/20",
         primary: "border-primary focus:border-primary",
-        success: "border-success focus:border-success focus:ring-success/20",
-        warning: "border-warning focus:border-warning focus:ring-warning/20",
+        success: "border-success-text focus:border-success-text focus:ring-success/20",
+        warning: "border-warning-text focus:border-warning-text focus:ring-warning/20",
       },
     },
   },
@@ -55,8 +55,8 @@ export const helperTextVariants = cva("text-[0.8125rem] leading-[1.125rem]", {
     state: {
       default: "text-[var(--muted-foreground)]",
       error: "text-destructive",
-      success: "text-success",
-      warning: "text-warning",
+      success: "text-success-text",
+      warning: "text-warning-text",
     },
   },
 });

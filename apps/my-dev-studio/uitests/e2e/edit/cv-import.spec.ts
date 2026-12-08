@@ -4,6 +4,7 @@ import { urls } from "@shared/config/urls";
 import { extractedCv } from "@shared/test-fixtures/cv-import-fixture";
 
 import { openEditor, selectEditorSection } from "../support/editor";
+import { test as fixtureTest } from "../support/fixture-owners";
 import { confirmPublication } from "../support/publication";
 
 const cvImportApi = urls.studio.cvImport();
@@ -108,4 +109,26 @@ test("owner reviews a CV, cancels safely, applies edits and explicitly saves bef
   await expect(page.getByRole("heading", { name: /Alex Reviewed/ }).first()).toBeVisible();
   await expect(page.getByText("Example Studio", { exact: true }).first()).toBeVisible();
   expect((await page.request.get(`/${device}-cv-importer/cv.pdf`)).status()).toBe(200);
+});
+
+fixtureTest("CV import consent has a visible unchecked boundary", async ({ page, seedOwner }) => {
+  const owner = await seedOwner("cv-importer");
+  await page.goto(`/${owner.username}/edit`);
+  await openEditor(page);
+  await page.getByRole("button", { name: "Continue to CV import" }).click();
+  const consent = page.getByRole("checkbox", { name: /Send this CV to OpenAI/ });
+  await expect(consent).toBeEnabled();
+  await expect(consent).not.toBeChecked();
+  const expectedBorder = await consent.evaluate((control) => {
+    const sample = document.createElement("span");
+    sample.style.color = "var(--muted-foreground)";
+    control.append(sample);
+    const color = getComputedStyle(sample).color;
+    sample.remove();
+    return color;
+  });
+  await expect(consent).toHaveCSS("border-top-color", expectedBorder);
+  await expect(consent).toHaveCSS("border-top-width", "1px");
+  await consent.check();
+  await expect(consent).toBeChecked();
 });

@@ -1,6 +1,7 @@
 ---
 name: create-plan
-description: "Write, resume or verify implementation plans with stable task IDs under .agents/plans."
+description: "Write, resume or verify implementation plans with stable task IDs
+  under .agents/plans."
 ---
 
 # Plan and track implementation

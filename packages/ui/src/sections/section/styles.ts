@@ -44,8 +44,8 @@ export const colorSchemeClasses = {
   info: "text-info bg-info/5 border-info/20",
   primary: "text-primary bg-primary/5 border-primary/20",
   secondary: "text-secondary bg-secondary/5 border-secondary/20",
-  success: "text-success bg-success/5 border-success/20",
-  warning: "text-warning bg-warning/5 border-warning/20",
+  success: "text-success-text bg-success/5 border-success/20",
+  warning: "text-warning-text bg-warning/5 border-warning/20",
 };
 
 export function sectionClassName(...values: unknown[]): string {

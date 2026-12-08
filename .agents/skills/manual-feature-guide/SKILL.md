@@ -1,6 +1,7 @@
 ---
 name: manual-feature-guide
-description: "Write a feature’s manual testing section, contents entry and related Notion testing steps."
+description: "Write a feature’s manual testing section, contents entry and
+  related Notion testing steps."
 disable-model-invocation: true
 ---
 

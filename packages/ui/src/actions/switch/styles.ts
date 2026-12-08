@@ -38,6 +38,6 @@ export const colorSchemeTextClasses = {
   error: "text-destructive",
   primary: "text-primary",
   secondary: "text-foreground",
-  success: "text-success",
-  warning: "text-warning",
+  success: "text-success-text",
+  warning: "text-warning-text",
 };

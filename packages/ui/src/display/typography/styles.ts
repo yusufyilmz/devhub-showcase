@@ -27,8 +27,8 @@ export const typographyVariants = cva("text-[var(--foreground)]", {
       popover: "text-[var(--popover-foreground)]",
       primary: "text-[var(--primary)]",
       secondary: "text-[var(--secondary-foreground)]",
-      success: "text-[var(--success)]",
-      warning: "text-[var(--warning)]",
+      success: "text-success-text",
+      warning: "text-warning-text",
     },
     decoration: {
       "line-through": "line-through",
@@ -70,8 +70,8 @@ export const typographyVariants = cva("text-[var(--foreground)]", {
       small: "text-sm leading-normal",
       subtitle1: "text-lg leading-relaxed",
       subtitle2: "text-base leading-relaxed",
-      success: "text-[var(--success)]",
-      warning: "text-[var(--warning)]",
+      success: "text-success-text",
+      warning: "text-warning-text",
     },
     weight: {
       black: "font-black",

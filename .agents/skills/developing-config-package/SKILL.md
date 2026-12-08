@@ -1,6 +1,7 @@
 ---
 name: developing-config-package
-description: "Change shared configuration, portfolio templates, branding or persisted profile settings."
+description: "Change shared configuration, portfolio templates, branding or
+  persisted profile settings."
 ---
 
 # Configuration and profile settings

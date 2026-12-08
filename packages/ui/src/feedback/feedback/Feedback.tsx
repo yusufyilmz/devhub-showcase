@@ -26,7 +26,7 @@ export function Feedback({
       )}
       role="alert"
     >
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--feedback-tone)/12 text-(--feedback-tone)">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--feedback-tone)/12 text-[color:var(--feedback-ink,var(--feedback-tone))]">
         <StatusIcon aria-hidden="true" className="size-4" />
       </span>
       <div className="grid min-w-0 flex-1 gap-xs py-1 text-sm leading-snug wrap-anywhere">

@@ -1,5 +1,3 @@
-import "@shared/ui/portfolios.css";
-
 import type { ReactNode } from "react";
 
 import { getNameInitials } from "@shared/config";

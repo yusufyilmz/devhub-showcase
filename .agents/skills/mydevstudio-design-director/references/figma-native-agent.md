@@ -30,10 +30,13 @@ For a create or update request, compose the real editable frame, inspect its ren
 
 ## Workflow and quality gate
 
+For a UI or Section Library folder batch, take the target and evidence requirements from the [UI Review Master Plan](../../../plans/2026-12-08-ui-review-master-plan.md) and its linked folder plan when the repository is accessible. Otherwise, return exact Figma node links and observed evidence to the repository agent for that folder. The [Figma UI Ready log](../../../../docs/designs/figma-ui-ready.md) records verified handoffs.
+
 1. Inspect actual target nodes, existing library assets, user goal, content and relevant states. Use source behavior only if actually inspected. Capture real baseline when editing; read-only review creates no nodes.
 2. Use real editable native text, Auto Layout content flows, actual instance links, properties and compatible bindings. Preserve already-good composition. Improve only relevant hierarchy, typography, depth, state clarity and responsive fit. Do not create every possible variant or invent product features.
 3. Check actual component widths/states, or desktop/tablet/mobile for full screens (1440/768/375 when appropriate), light/dark and applicable alternate theme, long Turkish copy, missing data and optional links where relevant. Aim for WCAG AA text contrast (4.5:1 normal, 3:1 large), clear focus, non-color state cues, adequate touch targets.
 4. Evaluate rendered screenshot and node structure independently. Compare matched before/after for changes; if worse, stop propagation and retain/recover original safely. No animation or runtime claim from a static Figma frame. Mark Red (blocking), Yellow (specific improvement), Green (verified), Not verified (missing evidence).
 5. Report scope, actual node links, unchanged/changed/proposed assets, variant/mode/width evidence, baseline and impact status, remaining gaps, and Code Connect if relevant. No paid AI/Make/image generation without authorization, no invented links or proof.
+6. Give one short summary per batch with links to the changed components, representative visual checks and remaining issues. Keep parallel assignments on separate component families. Add Figma comments only on explicit request for the batch.
 
 Use optional community-inspired lenses only where applicable: interface craft, semantic colors, component audit, independent review, state expansion, meaningful motion, component handoff, editorial imagery, camera movement, usability research. Do not claim real user research, installed slash commands, React behavior or Storybook review when they were not actually performed.

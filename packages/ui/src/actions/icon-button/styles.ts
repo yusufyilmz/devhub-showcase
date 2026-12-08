@@ -73,15 +73,15 @@ export const colorSchemeClasses = {
     outlined: "border-secondary text-secondary hover:bg-secondary/10",
   },
   success: {
-    default: "text-muted-foreground hover:bg-success/10 hover:text-success",
+    default: "text-muted-foreground hover:bg-success/10 hover:text-success-text",
     filled: "bg-success text-success-foreground hover:bg-success/90",
-    ghost: "text-success hover:bg-success/10",
-    outlined: "border-success text-success hover:bg-success/10",
+    ghost: "text-success-text hover:bg-success/10",
+    outlined: "border-success text-success-text hover:bg-success/10",
   },
   warning: {
-    default: "text-muted-foreground hover:bg-warning/10 hover:text-warning",
+    default: "text-muted-foreground hover:bg-warning/10 hover:text-warning-text",
     filled: "bg-warning text-warning-foreground hover:bg-warning/90",
-    ghost: "text-warning hover:bg-warning/10",
-    outlined: "border-warning text-warning hover:bg-warning/10",
+    ghost: "text-warning-text hover:bg-warning/10",
+    outlined: "border-warning text-warning-text hover:bg-warning/10",
   },
 };

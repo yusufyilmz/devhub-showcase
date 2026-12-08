@@ -1,5 +1,3 @@
-import "./home.css";
-
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 

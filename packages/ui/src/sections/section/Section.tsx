@@ -1,5 +1,3 @@
-import "../../styles/portfolio/portfolio.css";
-
 import { Slot } from "@radix-ui/react-slot";
 
 import { SectionFrame } from "./section-frame";

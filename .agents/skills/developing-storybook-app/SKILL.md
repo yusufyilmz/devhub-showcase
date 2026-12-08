@@ -1,6 +1,8 @@
 ---
 name: developing-storybook-app
-description: "Use when changing Storybook discovery, preview decorators, Next.js stand-ins, or verifying a shared component or Studio view story in apps/storybook-app."
+description: "Use when changing Storybook discovery, preview decorators, Next.js
+  stand-ins, or verifying a shared component or Studio view story in
+  apps/storybook-app."
 ---
 
 # Develop and verify Studio stories

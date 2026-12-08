@@ -1,6 +1,7 @@
 ---
 name: mydevstudio-business
-description: "Review business rules for onboarding, ownership, publication, transfers, portfolio settings and CV privacy."
+description: "Review business rules for onboarding, ownership, publication,
+  transfers, portfolio settings and CV privacy."
 ---
 
 # MyDevStudio business

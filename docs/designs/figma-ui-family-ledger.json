@@ -2567,7 +2567,7 @@
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": [],
       "source": [],
-      "stories": ["packages/ui/src/pageforge/block-starters.stories.tsx"],
+      "stories": ["packages/ui/src/pageforge/page-composition/block-starters.stories.tsx"],
       "tests": []
     },
     {
@@ -2578,9 +2578,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/config", "@shared/lib"],
-      "source": ["packages/ui/src/pageforge/collection-content.tsx"],
+      "source": ["packages/ui/src/pageforge/collection/collection-content.tsx"],
       "stories": [],
-      "tests": ["packages/ui/src/pageforge/collection-content.test.tsx"]
+      "tests": ["packages/ui/src/pageforge/collection/collection-content.test.tsx"]
     },
     {
       "classification": "visual",
@@ -2590,9 +2590,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/gallery-content.tsx"],
+      "source": ["packages/ui/src/pageforge/gallery/gallery-content.tsx"],
       "stories": [],
-      "tests": ["packages/ui/src/pageforge/gallery-content.test.tsx"]
+      "tests": ["packages/ui/src/pageforge/gallery/gallery-content.test.tsx"]
     },
     {
       "classification": "visual",
@@ -2602,7 +2602,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": [],
-      "source": ["packages/ui/src/pageforge/gallery-photo.tsx"],
+      "source": ["packages/ui/src/pageforge/gallery/gallery-photo.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2614,7 +2614,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/layout-picker.tsx"],
+      "source": ["packages/ui/src/pageforge/layout-picker/layout-picker.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2626,9 +2626,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/list-content.tsx"],
+      "source": ["packages/ui/src/pageforge/list/list-content.tsx"],
       "stories": [],
-      "tests": ["packages/ui/src/pageforge/list-content.test.tsx"]
+      "tests": ["packages/ui/src/pageforge/list/list-content.test.tsx"]
     },
     {
       "classification": "visual",
@@ -2638,7 +2638,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/list-editor.tsx"],
+      "source": ["packages/ui/src/pageforge/list/list-editor.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2650,7 +2650,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/menu-content.tsx"],
+      "source": ["packages/ui/src/pageforge/menu/menu-content.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2662,7 +2662,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": [],
-      "source": ["packages/ui/src/pageforge/menu-editor.tsx"],
+      "source": ["packages/ui/src/pageforge/menu/menu-editor.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2674,9 +2674,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/config", "@shared/lib"],
-      "source": ["packages/ui/src/pageforge/page-composition.tsx"],
-      "stories": ["packages/ui/src/pageforge/page-composition.stories.tsx"],
-      "tests": ["packages/ui/src/pageforge/page-composition.test.tsx"]
+      "source": ["packages/ui/src/pageforge/page-composition/page-composition.tsx"],
+      "stories": ["packages/ui/src/pageforge/page-composition/page-composition.stories.tsx"],
+      "tests": ["packages/ui/src/pageforge/page-composition/page-composition.test.tsx"]
     },
     {
       "classification": "visual",
@@ -2686,9 +2686,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/page-theme.tsx"],
+      "source": ["packages/ui/src/pageforge/page-theme/page-theme.tsx"],
       "stories": [],
-      "tests": ["packages/ui/src/pageforge/page-theme.test.tsx"]
+      "tests": ["packages/ui/src/pageforge/page-theme/page-theme.test.tsx"]
     },
     {
       "classification": "visual",
@@ -2699,7 +2699,7 @@
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": [],
       "source": [],
-      "stories": ["packages/ui/src/pageforge/pilot-starters.stories.tsx"],
+      "stories": ["packages/ui/src/pageforge/page-composition/pilot-starters.stories.tsx"],
       "tests": []
     },
     {
@@ -2710,7 +2710,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/pageforge"],
       "sharedPackageDeps": ["@shared/lib"],
-      "source": ["packages/ui/src/pageforge/section-editor.tsx"],
+      "source": ["packages/ui/src/pageforge/section-editor/section-editor.tsx"],
       "stories": [],
       "tests": []
     },
@@ -4302,19 +4302,19 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/theme"],
       "sharedPackageDeps": ["@shared/config", "@shared/runtime"],
-      "source": ["packages/ui/src/theme/AppearanceOptions.tsx"],
+      "source": ["packages/ui/src/theme/appearance-options/AppearanceOptions.tsx"],
       "stories": [],
       "tests": []
     },
     {
       "classification": "excluded-non-visual",
-      "codeConnect": ["packages/ui/src/theme/ThemeModeSwitch.figma.ts"],
+      "codeConnect": ["code-connect/templates/theme/ThemeModeSwitch.figma.ts"],
       "family": "theme/ThemeModeSwitch",
       "gaps": [],
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/theme"],
       "sharedPackageDeps": [],
-      "source": ["packages/ui/src/theme/ThemeModeSwitch.tsx"],
+      "source": ["packages/ui/src/theme/theme-mode-switch/ThemeModeSwitch.tsx"],
       "stories": [],
       "tests": []
     },
@@ -4326,9 +4326,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/theme"],
       "sharedPackageDeps": ["@shared/config", "@shared/runtime"],
-      "source": ["packages/ui/src/theme/ThemeProvider.tsx"],
+      "source": ["packages/ui/src/theme/theme-provider/ThemeProvider.tsx"],
       "stories": [],
-      "tests": ["packages/ui/src/theme/ThemeProvider.test.tsx"]
+      "tests": ["packages/ui/src/theme/theme-provider/ThemeProvider.test.tsx"]
     },
     {
       "classification": "excluded-non-visual",
@@ -4340,7 +4340,7 @@
       "sharedPackageDeps": [],
       "source": [],
       "stories": [],
-      "tests": ["packages/ui/src/theme/contrast.test.ts"]
+      "tests": ["packages/ui/src/styles/tokens/portfolio-contrast.test.ts"]
     },
     {
       "classification": "excluded-non-visual",
@@ -4374,9 +4374,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/theme"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/theme/store.ts"],
+      "source": ["packages/ui/src/theme/theme-provider/store.ts"],
       "stories": [],
-      "tests": ["packages/ui/src/theme/store.test.ts"]
+      "tests": ["packages/ui/src/theme/theme-provider/store.test.ts"]
     },
     {
       "classification": "excluded-non-visual",
@@ -4405,7 +4405,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/theme"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/theme/theme-toggle.tsx"],
+      "source": ["packages/ui/src/theme/theme-toggle/theme-toggle.tsx"],
       "stories": [],
       "tests": []
     },

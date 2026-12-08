@@ -2,10 +2,11 @@
 name: mydevstudio-design-director
 description: >-
   Create and update editable MyDevStudio and PageForge pages in Figma. Use for
-  visual art direction, page and section composition, responsive polish, component
-  and variant reviews, library organization, and Figma Code Connect parity.
-  Also covers visual critiques, sections, templates and Figma-to-code handoff.
-  Backend, tests and code-only fixes without visual design work are outside scope.
+  visual art direction, page and section composition, responsive polish,
+  component and variant reviews, library organization, and Figma Code Connect
+  parity. Also covers visual critiques, sections, templates and Figma-to-code
+  handoff. Backend, tests and code-only fixes without visual design work are
+  outside scope.
 ---
 
 # MyDevStudio Design Director
@@ -42,7 +43,8 @@ For a staged library review, follow the active plan in order: **Design Library â
 
 - Cover owns navigation and guides. Tokens & Themes and Typography own foundations. UI categories own reusable masters. Assets owns shared artwork. Customizers owns value-selection controls.
 - Sections consume foundations and shared UI. Platform owns Marketing, Studio and Library compositions. User Websites and User Applications consume existing masters. Prototype copies stay linked; archive pointers stay historical.
-- Use the active queue for the requested work. The [Design Library plan](../../plans/2026-12-08-figma-design-library-plan.md) owns native library additions, the [Design Review plan](../../plans/2026-12-08-figma-design-review-plan.md) tracks design review and links its evidence log, and the [Code Connect plan](../../plans/2026-12-08-figma-code-connect-plan.md) owns mapping work and publication. Transfer the reviewed family record when handing off.
+- Start UI and Section Library folder work in the [UI Review Master Plan](../../plans/2026-12-08-ui-review-master-plan.md). Follow the active folder plan for inventory, review and evidence. Record verified handoffs in the [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md).
+- Use the [Design Library plan](../../plans/2026-12-08-figma-design-library-plan.md) for native library additions and the [Design Review plan](../../plans/2026-12-08-figma-design-review-plan.md) for foundations, broader Section Library guidance and the later Pages review. Use the [UI Implementation and Code Connect plan](../../plans/2026-12-08-ui-implementation-and-code-connect-plan.md) for React implementation, mappings and publication. Transfer the reviewed family record at handoff.
 
 ## Safeguards
 
@@ -56,12 +58,20 @@ For a staged library review, follow the active plan in order: **Design Library â
 
 ## Tool routing
 
-Load the official Figma skill for the operation: `figma-use` for native read and write (required before any `use_figma` call), `figma-generate-design` for visible edits, and `figma-generate-library` for reusable components or library construction. Obey current tool prerequisites. Component reviews can inspect existing Code Connect mappings. Use the Code Connect plan for mapping changes and publication. A native handoff grants no mapping publication authority. Never invent node IDs or substitute screenshots for editable objects.
+Load the official Figma skill for the operation: `figma-use` for native read and write (required before any `use_figma` call), `figma-generate-design` for visible edits, and `figma-generate-library` for reusable components or library construction. Obey current tool prerequisites. Component reviews can inspect existing Code Connect mappings. Use the [Code Connect phase](../../plans/2026-12-08-ui-implementation-and-code-connect-plan.md#code-connect) for mapping changes and publication. A native handoff grants no mapping publication authority. Never invent node IDs or substitute screenshots for editable objects.
+
+For agents working in a connected Figma file, choose tools by the decision at hand.
+
+- For visual direction, render the target and an owner-approved example with `get_screenshot`. Name one visible design decision to carry over. For example, give a theme picker a preview of the same portfolio in two themes so the choice has a visible consequence. Use accessible Mobbin or Lapa Ninja references only when they help resolve an open design question.
+- For construction, use `search_design_system` to find the shared master and `use_figma` to edit the authorized scope. Reuse existing artwork. If a new asset is needed and generation is authorized, use `generate_vector_illustration` or `generate_image`. Render the result at the relevant widths and compare it with the baseline.
+- For usage, read an existing Component Tracker report in the canvas. Follow an instance to its main component, inspect the actual variants, and check consumers on active pages. Exclude archives and generated report previews from active usage counts. Record the scope of any figure used to prioritize a change.
+- For contrast, inspect the resolved foreground and background for the selected theme and state, then calculate the contrast ratio for solid colors. For gradients or imagery, check the rendered area behind the text. Record checks actually performed. A Figma Community plugin such as Stark or Component Tracker needs its own callable integration for an agent to run it directly.
 
 For React UI, follow [Storybook integration](references/storybook-integration.md). Upstream `/ui-review` reviews implemented stories, not Figma; keep it separate and unchanged, and do not claim it ran unless it was invoked and evidenced.
 
 ## Verification and handoff
 
+- Review independent families in parallel. Give each master one editor. Fix a repeated defect at its shared source, then verify the affected variants and a representative consumer. Deliver one short batch summary with component links, visible changes, checks and open decisions. Add Figma comments only when specifically requested for that batch.
 - Judge visual and UX quality with the [review rubric](references/design-review-rubric.md), and native construction separately.
 - Coverage (widths, themes, states, matched before/after) follows [coverage and evidence](workflows/execution-modes.md#coverage-and-evidence). Record inaccessible modes or runtime checks as Not verified.
 - Report mode, scoped node links, evidence, Keep / Changed / Proposed / Blocked decisions, actual checks, preserved assets, open issues and assumptions. For mutations, add baseline and downstream impact status. Report source parity and Code Connect only when relevant.

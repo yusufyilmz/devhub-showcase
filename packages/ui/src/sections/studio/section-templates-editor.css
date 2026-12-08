@@ -1,0 +1,41 @@
+.template-library {
+  display: grid;
+  gap: 1rem;
+}
+.template-library button:not([class]) {
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.template-library button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.template-library-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.template-library-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.template-library label {
+  display: block;
+}
+.template-library .editor-actions {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

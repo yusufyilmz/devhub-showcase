@@ -1,5 +1,7 @@
 "use client";
 
+import "./section-templates-editor.css";
+
 import { useEffect, useState } from "react";
 
 import { importPageForge, parseSectionFile } from "@shared/lib/services/pageforge-import";

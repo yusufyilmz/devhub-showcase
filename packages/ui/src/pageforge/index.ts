@@ -1,11 +1,17 @@
-export { PageForgeCollectionDetail, PageForgeCollectionList } from "./collection-content";
-export * from "./gallery-content";
-export * from "./gallery-photo";
-export { PageForgeLayoutPicker } from "./layout-picker";
-export * from "./list-content";
-export * from "./list-editor";
-export * from "./menu-content";
-export * from "./menu-editor";
-export { PageForgePageComposition, type PageForgePageCompositionProps } from "./page-composition";
-export * from "./page-theme";
-export { PageForgeSectionEditor } from "./section-editor";
+export {
+  PageForgeCollectionDetail,
+  PageForgeCollectionList,
+} from "./collection/collection-content";
+export * from "./gallery/gallery-content";
+export * from "./gallery/gallery-photo";
+export { PageForgeLayoutPicker } from "./layout-picker/layout-picker";
+export * from "./list/list-content";
+export * from "./list/list-editor";
+export * from "./menu/menu-content";
+export * from "./menu/menu-editor";
+export {
+  PageForgePageComposition,
+  type PageForgePageCompositionProps,
+} from "./page-composition/page-composition";
+export * from "./page-theme/page-theme";
+export { PageForgeSectionEditor } from "./section-editor/section-editor";

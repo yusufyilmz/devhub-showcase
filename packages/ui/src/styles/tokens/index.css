@@ -4,6 +4,7 @@
 @import "./tailwind.css";
 /* Design tokens: brands, modes, appearance, Tailwind @theme extensions. */
 @import "./primitives.css";
+@import "./platform.css";
 @import "./palettes.css";
 @import "./theme-modes.css";
 @import "./appearance.css";

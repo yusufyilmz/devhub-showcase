@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { SectionMapView } from "./SectionMapView";

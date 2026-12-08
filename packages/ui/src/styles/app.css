@@ -1,3 +1,5 @@
 /* MyDevStudio root stylesheet: foundation + portfolio bundle. */
 @import "./foundation.css";
+@import "./foundation/browser-base.css";
+@import "./foundation/document.css";
 @import "./portfolio/bundle.css";

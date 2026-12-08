@@ -1,3 +1,5 @@
+import "./section/section-presentation.css";
+
 import type { CSSProperties } from "react";
 
 export const presenterStyles = {

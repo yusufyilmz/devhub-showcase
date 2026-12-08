@@ -1,5 +1,3 @@
-import "../../sections/section/sections.css";
-
 import { Card } from "../../cards";
 import {
   MasonryGrid,

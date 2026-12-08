@@ -1,5 +1,4 @@
 /** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo*/
-import "../section/sections.css";
 
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { ItemContent } from "../../display/collection-view/ItemContent";

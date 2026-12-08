@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";

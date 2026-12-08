@@ -1,0 +1,123 @@
+.appearance-launcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+/* Keep chrome controls compact even when preference-driven rem spacing grows. */
+.appearance-launcher .theme-toggle {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+.appearance-launcher .theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.appearance-quick-actions {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  z-index: 110;
+  display: flex;
+  visibility: hidden;
+  gap: 4px;
+  align-items: center;
+  padding: 4px;
+  pointer-events: none;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground) 14%, transparent);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.appearance-launcher .appearance-quick-actions .theme-toggle {
+  margin: 0;
+  color: var(--foreground);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+.appearance-launcher .appearance-quick-actions .theme-toggle:hover {
+  background: color-mix(in srgb, var(--primary) 12%, var(--popover));
+}
+.appearance-launcher .theme-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.appearance-launcher:hover .appearance-quick-actions,
+.appearance-launcher:focus-within .appearance-quick-actions,
+.appearance-launcher[data-expanded] .appearance-quick-actions {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+.appearance-dialog {
+  max-height: 85dvh;
+  padding: 28px;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.appearance-dialog header {
+  padding-right: 24px;
+}
+.appearance-dialog [data-slot="dialog-title"] {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 650;
+}
+.appearance-dialog [data-slot="dialog-description"] {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .appearance-quick-actions {
+    transition: none;
+  }
+}
+.appearance-dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(760px, calc(100vw - 32px));
+  max-width: 760px;
+  height: min(820px, 85dvh);
+  overflow: hidden;
+}
+.appearance-dialog > [data-slot="dialog-close"] {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+.appearance-dialog > [data-slot="dialog-close"] svg {
+  width: 16px;
+  height: 16px;
+}
+.appearance-dialog > [data-slot="button"] {
+  align-self: end;
+  justify-self: start;
+  height: 36px;
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.appearance-launcher .appearance-quick-actions .theme-toggle {
+  width: 32px;
+  min-width: 32px;
+  height: 36px;
+  min-height: 36px;
+}

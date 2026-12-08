@@ -1,6 +1,7 @@
-export * from "./AppearanceOptions";
+export * from "./appearance-options/AppearanceOptions";
 export * from "./studio";
-export * from "./ThemeModeSwitch";
-export { ThemeProvider } from "./ThemeProvider";
-export { ThemeContext, ThemeToggle } from "./theme-toggle";
+export * from "./theme-mode-switch/ThemeModeSwitch";
+export { ThemeProvider } from "./theme-provider/ThemeProvider";
+export { ThemeContext } from "./theme-provider/theme-context";
+export { ThemeToggle } from "./theme-toggle/theme-toggle";
 export { BRANDS, SPACING_STYLES } from "./types";

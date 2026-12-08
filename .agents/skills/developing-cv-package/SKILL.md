@@ -1,6 +1,7 @@
 ---
 name: developing-cv-package
-description: "Change @shared/assistant/cv PDF rendering, Handlebars templates, layout, accents or field visibility."
+description: "Change @shared/assistant/cv PDF rendering, Handlebars templates,
+  layout, accents or field visibility."
 ---
 
 # CV PDF rendering

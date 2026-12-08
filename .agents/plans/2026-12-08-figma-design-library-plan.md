@@ -4,18 +4,17 @@ December 8, 2026
 
 ## 1. Scope
 
-Complete the missing reusable components, variants, foundations and design library categories before starting detailed design reviews.
+Complete scoped, approved additions to reusable components, variants and foundations. Send new gaps found during a UI folder review here for a Reuse, Extend, Create or Keep Local decision.
 
 Execution order:
 
 1. [Figma Design Library Plan](2026-12-08-figma-design-library-plan.md)
 2. [Figma Design Review Plan](2026-12-08-figma-design-review-plan.md)
-3. [Implementation Final Plan](2026-12-08-implementation-final-plan.md)
-4. [Code Connect Plan](2026-12-08-figma-code-connect-plan.md)
+3. [UI Implementation and Code Connect Plan](2026-12-08-ui-implementation-and-code-connect-plan.md), with React verification before Code Connect changes and publication.
 
 Use the [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio), repository, Storybook and `mydevstudio-design-director` skill.
 
-Plan 1A owns scoped native Figma creation and verification. React, Code Connect, publication and deployment are separate phases. Put comprehensive design and consumer reviews in the [Figma Design Review Plan](2026-12-08-figma-design-review-plan.md).
+Plan 1A owns scoped native Figma creation and verification. React, Code Connect, publication and deployment are separate phases. Use the [UI Review Master Plan](2026-12-08-ui-review-master-plan.md) for active UI and Section Library folder reviews and the [Figma Design Review Plan](2026-12-08-figma-design-review-plan.md) for the wider design and consumer review. Link verified native additions back to the affected folder plan. Record ready handoffs in the [Figma UI Ready log](../../docs/designs/figma-ui-ready.md) when they meet its criteria.
 
 ## 2. Library ownership
 
@@ -218,6 +217,8 @@ Keep existing individual themes and branding. Detailed template improvements and
 ### P1A.8 — Component creation verification
 
 For every changed family, record the owner, source or gap, canonical node ID and key, required properties and variant states, and inspected render links. Read back native Auto Layout, semantic variable/style bindings, nested instance links, and responsive overrides. Inspect states at their authored sizes in Light and Dark. Check a branded specimen in its own palette when relevant. Distinguish source/stories inspection from runtime behavior. Record recovery and unresolved checks in the evidence table.
+
+Combine the changed component links, observed differences, verification and remaining issues in one batch summary.
 
 ## 4. Evidence
 

@@ -1,5 +1,7 @@
 "use client";
 
+import "./home.css";
+
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,

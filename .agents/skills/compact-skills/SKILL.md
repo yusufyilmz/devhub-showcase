@@ -1,6 +1,7 @@
 ---
 name: compact-skills
-description: "Reduce skill entry-point tokens while preserving triggers, constraints, commands and behavior."
+description: "Reduce skill entry-point tokens while preserving triggers,
+  constraints, commands and behavior."
 ---
 
 # Compact a project skill

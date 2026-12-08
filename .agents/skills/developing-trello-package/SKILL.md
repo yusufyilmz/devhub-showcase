@@ -1,6 +1,7 @@
 ---
 name: developing-trello-package
-description: "Change Trello board screens, client services, card and list operations, comments, hooks or Zustand state."
+description: "Change Trello board screens, client services, card and list
+  operations, comments, hooks or Zustand state."
 ---
 
 # Trello boards

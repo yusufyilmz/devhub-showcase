@@ -1,0 +1,8 @@
+.section-hero-block[data-alignment="center"] > div:first-child {
+  justify-items: center;
+  text-align: center;
+}
+.section-hero-block[data-alignment="right"] > div:first-child {
+  justify-items: end;
+  text-align: right;
+}

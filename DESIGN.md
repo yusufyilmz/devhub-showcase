@@ -274,11 +274,11 @@ Two stacks share one component library. **Foundation** is the token + Tailwind l
 
 ### Entry points
 
-| Import                      | Loads                                                       |
-| --------------------------- | ----------------------------------------------------------- |
-| `@shared/ui/foundation.css` | Tailwind, design tokens, shared surfaces. **Storybook.**    |
-| `@shared/ui/app.css`        | Foundation + portfolio bundle. **MyDevStudio root layout.** |
-| `@shared/ui/globals.css`    | Same file as `app.css`.                                     |
+| Import | Loads |
+| --- | --- |
+| `@shared/ui/foundation.css` | Tailwind, design tokens, shared surfaces. **Storybook.** |
+| `@shared/ui/app.css` | Foundation, document defaults and portfolio bundle. **MyDevStudio root layout.** |
+| `@shared/ui/globals.css` | Same file as `app.css`. |
 
 Lazy or partial loads: `@shared/ui/portfolio/bundle.css` (portfolio CSS without the foundation `@source` setup), `@shared/ui/examples.css` (example carousel pages).
 
@@ -290,21 +290,23 @@ packages/ui/src/styles/
   foundation.css          Tailwind + tokens + shared surfaces
   tokens/                 Brand palettes, modes, appearance, @theme extensions
     index.css             Token aggregator (export: @shared/ui/shadcn.css)
-  foundation/             Theme aliases and shared design tokens
+  foundation/             Theme adapters, product aliases, and motion
 ```
 
-Component styles sit beside their components. Portfolio layout, presets, and the semantic bridge live in `packages/ui/src/styles/portfolio/`. Chat styles live in `packages/ui/src/chat`; section sheets live in `packages/ui/src/sections`. Public names such as `@shared/ui/components.css`, `@shared/ui/sections.css`, and `@shared/ui/surfaces.css` still resolve to those files.
+Component styles sit beside their components. Portfolio layout, presets, and the RGB-to-semantic mapping live in `packages/ui/src/styles/portfolio/`. Chat styles live in `packages/ui/src/chat`; section sheets live in `packages/ui/src/sections`. Public names such as `@shared/ui/components.css`, `@shared/ui/sections.css`, and `@shared/ui/surfaces.css` still resolve to those files.
 
 ### Where to edit
 
-| Change                  | File                             |
-| ----------------------- | -------------------------------- |
-| New brand or mode token | `styles/tokens/`                 |
-| Shadcn semantic token   | `styles/tokens/palettes.css`     |
-| Studio control skin     | `styles/portfolio/portfolio.css` |
-| Section layout          | `sections/section/sections.css`  |
-| Portfolio theme preset  | `styles/portfolio/presets.css`   |
-| Site header or nav      | `navigation/chrome.css`          |
+| Change                  | File                                        |
+| ----------------------- | ------------------------------------------- |
+| New brand or mode token | `styles/tokens/`                            |
+| Shadcn semantic token   | `styles/tokens/palettes.css`                |
+| Document defaults       | `styles/foundation/document.css`            |
+| Section layout          | `sections/section/section-presentation.css` |
+| Portfolio theme preset  | `styles/portfolio/presets.css`              |
+| Site header or nav      | `navigation/header/`                        |
+
+Platform and portfolio colors share the same semantic roles. Edit Platform-specific primitives in `tokens/platform.css`. The published portfolio accent pairs and default surfaces come from `@shared/types/portfolio/themes`; `pnpm --filter @shared/ui generate:portfolio-tokens` projects them into CSS.
 
 Implementation detail for contributors: [packages/ui/src/styles/STYLES.md](packages/ui/src/styles/STYLES.md) mirrors this section and links back here.
 
@@ -323,7 +325,7 @@ Users repaint the product through the Appearance dialog (`AppearanceOptions`). T
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/primitives.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
-On platform pages (`data-platform="mydevstudio"`), `portfolio/semantic-bridge.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
+On platform pages (`data-platform="mydevstudio"`), `portfolio/bundle.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
 
 Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/views`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
 
@@ -356,6 +358,8 @@ Dark mode inverts the component theme: background becomes `#0a0a0a` and primary 
 ### Platform backdrop
 
 MyDevStudio platform pages start with the Platform palette in dark mode. Saved viewer preferences take precedence. Published websites and app pages keep their existing appearance defaults.
+
+Platform controls use a distinct focus ring and popover surface in Dark. Input borders use the Platform palette with more contrast than the decorative borders. Success and warning retain their green and orange fills across brands. Use the paired foreground on filled controls and the status text tokens on plain or tinted surfaces.
 
 Use `gradient="platform"` on `Background` for the radial glow and add `effect="milky-way"` when a surface needs the static dot field and orbit artwork. See the [Background component
 guide](packages/ui/src/layout/background/README.md).

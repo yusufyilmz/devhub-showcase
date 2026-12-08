@@ -1,6 +1,7 @@
 ---
 name: developing-i18n-package
-description: "Localize MyDevStudio interface copy or change interface locale resolution in @shared/i18n."
+description: "Localize MyDevStudio interface copy or change interface locale
+  resolution in @shared/i18n."
 ---
 
 # Localize MyDevStudio interface copy

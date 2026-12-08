@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
-import { ThemeToggle } from "../../theme/theme-toggle";
+import { ThemeToggle } from "../../theme/theme-toggle/theme-toggle";
 import { SiteLoginScreen } from "./site-login-screen";
 
 const meta = {

@@ -8,7 +8,7 @@ Review in three stages: **Design Library → Section Library → Pages**. The fi
 
 ### Review order
 
-The two Figma links below open divider pages. Work on the numbered pages that follow each divider. Use the existing P1B checkboxes for progress and the [review evidence log](2026-12-08-figma-design-review-evidence.md#component-review-records) for decisions.
+The two Figma links below open divider pages. Work on the numbered pages that follow each divider. Use the P1B checkboxes for stage progress and the [review evidence log](2026-12-08-figma-design-review-evidence.md#component-review-records) for the wider review. The [UI Review Master Plan](2026-12-08-ui-review-master-plan.md) and its folder plans track the active UI and Section Library work. Page review stays queued for a later phase.
 
 1. **Design Library (P1B.1–P1B.3).** Start at [Design System](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Review the **existing UI components first** (02.01–02.18). Start each family from its existing evidence, an authored-size render and a real consuming instance. Parallel reviewers can inspect controls, headings, cards and color use independently. Trace the relevant [Tokens & Themes](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1173-1040) as part of each check. Record contrast on the Light and Dark components under review. Reuse the [verified legacy heading, Checkbox and catalog card repairs](2026-12-08-figma-design-review-evidence.md#december-8-2026--repairs-from-the-first-ui-component-review) when reviewing their consumers. Finish outstanding foundation checks before approving dependent sections. The [library plan](2026-12-08-figma-design-library-plan.md#execution-checklist) records its original creation batches as complete. Recheck the relevant deliverable before carrying forward a historical hold.
 2. **Section Library (P1B.4).** Start at [Section Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1183-52831) once the design-library review has a disposition for each family and the dependencies of the first section are clear. Use [03.01 Services](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1158-6757) as the approved craft reference. Then inspect Identity & Text, Portfolio, and the Work & Structured Data families used for experience and skills. Continue through the remaining categories using the refreshed inventory. Compare each renderer with realistic content at desktop and mobile sizes. Check headings, visual rhythm and linked masters across two adjacent sections before closing a category.
@@ -41,6 +41,7 @@ Queue the portfolio appearance dialog for a composition pass after the existing 
 - Identify what the user should notice or do first. For a control, check that its purpose, state and focus are clear. For a project section, check whether a visitor can distinguish the work, understand the author's contribution and find the project link. Record a specific failure and its impact before proposing polish.
 - Give separate visual and native-construction findings using the [design review rubric](../skills/mydevstudio-design-director/references/design-review-rubric.md). Record **Keep**, **Improve** or **Blocked**, exact widths, themes and states inspected, and the next action. Review mode is read-only. For authorized polish, compare matched before/after renders and check a consuming instance.
 - For a suspected missing component, identify the consuming node, required state or slot, nearest master and source/story. Choose **Reuse**, **Extend**, **Create** or **Keep Local** in Plan 1A. For example, an editor missing a save-failure treatment should first be checked against the existing EditorToolbar save-failure variant. Create a new master only for a demonstrated reusable gap. Link the verified result back here and recheck the original consumer.
+- When a component composes other components in code, verify the corresponding Figma instance links, including the outer surface.
 - Close each stage with links to its reviewed families, open issues and owners. An unresolved dependency keeps its affected consumer open. A deferred PageForge item carries its reason into the later queue.
 
 ### Token efficiency and incremental review
@@ -53,23 +54,25 @@ Queue the portfolio appearance dialog for a composition pass after the existing 
 - On subsequent passes, recheck changed families and affected consumers.
 - Do not repeatedly scan the entire Figma file for individual component reviews.
 - Do not duplicate inventories, review reports or implementation plans.
-- Coordinate parallel agents to prevent overlapping reviews.
+- Normally run up to three independent UI families in parallel with one editor per master. Check a representative variant in Light and Dark and trace an affected instance. Expand coverage when a shared binding, override or layout is at risk. Return one batch summary with changed component links, visible changes and outstanding decisions.
 - Preserve all required design quality and verification gates.
 
 ## 2. Execution checklist
 
 ### P1B.1 — Review foundations, tokens and themes
 
-- [ ] Review primitive, semantic and component variables.
-- [ ] Review colors, typography, spacing, radius, borders and shadows.
-- [ ] Verify theme inheritance and nested overrides.
-- [ ] Verify Light and Dark. Check a customer-selected palette when the reviewed design depends on it.
-- [ ] Verify Platform Dark as the default for platform interfaces and generic Website and Application designs.
+- [x] Review primitive, semantic and component variables.
+- [x] Review colors, typography, spacing, radius, borders and shadows.
+- [x] Verify theme inheritance and nested overrides.
+- [x] Verify Light and Dark. Check a customer-selected palette when the reviewed design depends on it.
+- [x] Verify Platform Dark as the default for platform interfaces and generic Website and Application designs.
 - [x] Preserve independent customer themes and branded templates.
 - [x] Preserve approved Fitness alternative-theme specimens and printable light CV surfaces.
-- [ ] Review Background, Glow, gradients and motion.
+- [x] Review Background, Glow, gradients and motion.
 - [ ] Verify contrast and reduced-motion design alternatives.
 - [x] Preserve the documented Source Serif 4 stand-in for Georgia.
+
+**Review complete, accessibility sign-off open.** Nine criteria are closed. The remaining criterion was assessed and remains open for Emerald Light text contrast and a documented reduced-motion screen. [Measurements, affected Figma nodes and follow-up owners](2026-12-08-figma-design-review-evidence.md#december-8-2026--p1b1-foundation-review-results).
 
 Approved platform background mapping:
 
@@ -105,7 +108,7 @@ Use the [component review workflow](../skills/mydevstudio-design-director/workfl
 
 ### P1B.3 — Review all UI component families
 
-Review every UI category in `02.01–02.18`, including newly created components. Use the [component review workflow](../skills/mydevstudio-design-director/workflows/component-review.md) for each family and record its evidence in the existing review record.
+Review every UI category in `02.01–02.18`, including newly created components. Select the active folder in the [UI Review Master Plan](2026-12-08-ui-review-master-plan.md). Use its folder plan and the [component review workflow](../skills/mydevstudio-design-director/workflows/component-review.md) for each family. Link applicable earlier evidence and add verified handoffs to the [Figma UI Ready log](../../docs/designs/figma-ui-ready.md). Use the checklist below as the stage rollup.
 
 - [ ] Review Colors and Icons, including semantic color use and icon states in a consuming control.
 - [ ] Review Core, Typography, Actions and Cards.
@@ -113,12 +116,13 @@ Review every UI category in `02.01–02.18`, including newly created components.
 - [ ] Review Planning, Socials, Editors and Displays.
 - [ ] Review Navigation, Chat, Customizers and Assets.
 - [ ] Record one Keep, Improve or Blocked verdict per family, with verified variant coverage, findings by severity and any evidence gaps.
+- [x] Repair and verify the Core menu shortcut, Button focus specimen and narrow catalog text. [Batch evidence](2026-12-08-figma-design-review-evidence.md#december-8-2026--dropdown-button-focus-and-catalog-text).
 - [x] Verify the legacy Checkbox repairs with representative consuming instances. See the [ImportReview consumer check](2026-12-08-figma-design-review-evidence.md#december-8-2026--existing-ui-components-first-parallel-review).
 - [ ] Apply authorized Figma improvements at canonical masters, archive superseded alternatives after dependency checks and reaudit affected consumers.
 
 ### P1B.4 — Review the Section Library
 
-Review the 83 historically inventoried section families across `03.01–03.14`. Refresh the inventory before execution.
+Review the 83 historically inventoried section families across `03.01–03.14`. Refresh the inventory before execution. Use the Section Library folder plans linked from the [UI Review Master Plan](2026-12-08-ui-review-master-plan.md) for active scope and evidence. Record eligible reusable masters whose handoffs meet the [Figma UI Ready criteria](../../docs/designs/figma-ui-ready.md).
 
 - [ ] Review one section category at a time.
 - [ ] Compare existing designs with React and Storybook.
@@ -310,7 +314,7 @@ The [Design Review Evidence file](2026-12-08-figma-design-review-evidence.md) pr
 
 ## 5. Evidence and handoff
 
-Write each compact dated family or screen record in the [Design Review Evidence file](2026-12-08-figma-design-review-evidence.md#component-review-records). Track checklist progress here and link to the supporting record as needed. For a component or set, use the [component workflow’s evidence fields](../skills/mydevstudio-design-director/workflows/component-review.md#4-report-findings-and-route-fixes).
+Use the folder plans linked from the [UI Review Master Plan](2026-12-08-ui-review-master-plan.md) for new UI and Section Library folder records. Keep wider design-stage evidence in the [Design Review Evidence file](2026-12-08-figma-design-review-evidence.md#component-review-records). Link supporting records when updating the stage checklist. For a component or set, use the [component workflow’s evidence fields](../skills/mydevstudio-design-director/workflows/component-review.md#4-report-findings-and-route-fixes).
 
 `Date | Family/owner | Figma node/key | Accepted variants | Source/story or gap | Evidence | Verdict/blocker | Next owner`
 
@@ -320,8 +324,6 @@ If a review discovers another missing reusable component, return that candidate 
 
 The review is complete when all active families have verified evidence or explicitly accepted blockers.
 
-Hand off approved Figma designs, variable contracts, component ownership and implementation gaps to the [Implementation Final Plan](2026-12-08-implementation-final-plan.md).
-
-Route confirmed mapping mismatches, missing eligible mappings and unresolved mapping checks to the [Code Connect Plan](2026-12-08-figma-code-connect-plan.md). That plan owns mapping changes after React contracts are stable.
+Hand off approved Figma designs, variable contracts, component ownership and implementation gaps through [React implementation](2026-12-08-ui-implementation-and-code-connect-plan.md#react-implementation). Route confirmed mapping mismatches, missing eligible mappings and unresolved checks through [Code Connect](2026-12-08-ui-implementation-and-code-connect-plan.md#code-connect) after React contracts are stable.
 
 Do not modify React, publish libraries, publish mappings or deploy during this design review phase.

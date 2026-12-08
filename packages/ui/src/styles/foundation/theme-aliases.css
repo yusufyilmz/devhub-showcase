@@ -39,12 +39,12 @@
   --color-backgroundColor-chat: var(--card);
   --color-backgroundColor-button: var(--primary);
   --color-backgroundColor-buttonHover: var(--primary);
-  --color-backgroundColor-success: var(--primary);
+  --color-backgroundColor-success: var(--success);
   --color-backgroundColor-danger: var(--destructive);
   --color-backgroundColor-messageBox: var(--secondary);
   --color-borderColor-gray: var(--border);
   --color-borderColor-button: var(--primary);
-  --color-borderColor-success: var(--primary);
+  --color-borderColor-success: var(--success);
   --color-borderColor-danger: var(--destructive);
 }
 

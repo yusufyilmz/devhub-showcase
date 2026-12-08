@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { cn } from "cn";
 
 import { SectionFrame } from "../section/section-frame";

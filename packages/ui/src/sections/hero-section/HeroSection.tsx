@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { cn } from "cn";
 
 import { getPortfolioCopy, type SectionOptions } from "@shared/types";

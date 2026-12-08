@@ -97,6 +97,7 @@ export function createJobDiscoveryWorker({
     return { examined, issues, jobs, retry };
   }
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: todo
   async function scan(client: SupabaseDbClient, search: Search) {
     const filters = jobFilters.safeParse(search.filters);
     if (!filters.success)

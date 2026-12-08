@@ -1,5 +1,4 @@
-import "../sections/section/sections.css";
-import "../styles/app.css";
+import "../styles/portfolio/bundle.css";
 
 import type { CSSProperties, ReactNode } from "react";
 

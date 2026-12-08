@@ -1,0 +1,494 @@
+# MyDevStudio UI Implementation and Code Connect Plan
+
+December 8, 2026
+
+**Goal** — Implement approved Figma UI in its owning React folders, verify parity in Storybook and relevant product surfaces, then connect eligible reusable families to their canonical Figma masters.
+
+**Status** — React implementation and mapping continue in folder-sized batches. Historical checks are recorded below. Mark a task complete only after recording current evidence.
+
+## Scope and intake
+
+The [UI Review Master Plan](2026-12-08-ui-review-master-plan.md) owns review order and readiness. The [Figma UI Ready register](../../docs/designs/figma-ui-ready.md) is the sole intake for UI folders and eligible Section Library folders. Start with a ready record for the exact folder and use its approved family, variant and state scope. The [Figma Design Library Plan](2026-12-08-figma-design-library-plan.md) supplies native library decisions, dependencies and component gap references. Page and product release work follows the Section Library and depends on approved designs and verified shared components.
+
+Read root and scoped `AGENTS.md` and applicable repository skills. Inspect the active checkout for source, exports, stories, consumers and existing mappings. Preserve compatibility, saved preferences, user data, accessibility and unrelated work.
+
+## Folder workflow
+
+1. Confirm the register entry against the canonical [Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio). Keep the Figma folder hierarchy and names as the ownership and batch structure. Carry forward each family's node ID or key, approved properties and variants, dependencies and review evidence.
+2. Determine which existing React components to keep or update and which approved missing components to implement. Resolve ownership and dependencies through the shared package and its public exports. Keep an existing compatible implementation when it satisfies the approved contract.
+3. Verify approved visual and behavioral parity for the folder in Storybook and a representative consumer as applicable. Record widths, themes, states, accessibility and the exact checks run. Resolve or document gaps before progressing. Apply the same folder workflow to the Section Library after the shared UI dependencies are ready, then implement the approved Pages using the verified library.
+4. Inventory, repair and add eligible Code Connect mappings only after the folder's Figma and React contracts are stable and verified. Keep mapping categories aligned with Figma ownership. Record local validation, authenticated dry-run and authorized publication with Dev Mode readback as separate results.
+5. Link the React and mapping evidence to the corresponding ready record. Return unresolved design questions through the master review workflow and React gaps to the owning implementation task. Keep the affected family open while a prerequisite is unresolved.
+
+Record the shared contract once for each reusable family:
+
+`Folder | Family | Figma node/key | React source | Public export | Approved props/variants | Story | Parity evidence | Remaining gap`
+
+## React implementation
+
+### P2.1 — Audit Figma and React parity
+
+- Use the finalized [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) as the design source of truth.
+- Inventory approved Figma component families and existing React exports.
+- Classify each component as Keep, Update, Create, Move, Merge or Exclude.
+- Compare component properties, variants, slots, themes and responsive behavior.
+- Identify missing implementations and incompatible public APIs.
+- Establish existing test, build and Storybook baselines.
+- Record approved ownership and dependencies.
+- Reuse the inventories from the Figma plan rather than duplicating them.
+
+### P2.2 — Synchronize foundations, themes and variables
+
+Complete foundation changes before implementing dependent components.
+
+- Compare finalized Figma variable collections with `packages/ui/src/styles/tokens` and existing theme definitions.
+- Synchronize primitive, semantic and component tokens.
+- Synchronize supported brand palettes and Light/Dark appearance modes.
+- Implement the approved Platform Dark default for platform interfaces and generic page designs.
+- Preserve independent customer themes, branded templates and saved appearance preferences.
+- Synchronize typography, spacing, sizing, radius, borders, shadows and gradients.
+- Preserve the four shadow levels: `none`, `soft`, `medium`, `strong`.
+- Verify theme persistence, SSR, hydration and appearance switching.
+- Resolve approved contrast findings, including affected light Violet, Emerald and Slate states.
+- Preserve Georgia in React and the documented Source Serif 4 Figma stand-in.
+- Reconcile the shared Background and Glow components.
+
+Support the approved Background effects:
+
+| Effect | Implementation requirement |
+| --- | --- |
+| `home-orbit` | Preserve the existing homepage visual composition |
+| `login-orbit` | Reusable login orbit effect |
+| `milky-way` | Shared assistant and chat backdrop |
+| `folded-light` | Site creation effect |
+| `portfolio-halo` | Portfolio and library compositions |
+| `aurora` | General soft atmospheric effect |
+| `grid` | Subtle workspace and planning effect |
+| `spotlight` | Focused content and settings effect |
+| `waves` | Preview and editorial effect |
+
+Verify existing additional effects and their supported configuration. Implement reduced-motion alternatives and avoid unnecessary animation in utility interfaces.
+
+### P2.3 — Align UI architecture with Figma
+
+Organize shared components according to their approved Figma ownership.
+
+Target structure under `packages/ui/src`:
+
+| Directory | Responsibility |
+| --- | --- |
+| `styles` | Design tokens, colors and foundations |
+| `theme` | Theme provider, palettes and preferences |
+| `icons` | Shared icons |
+| `core` | shadcn primitives |
+| `typography` | Typography, Eyebrow, PageHeading and SectionHeading |
+| `actions` | Buttons, CTA and action bars |
+| `cards` | Card families and reusable panels |
+| `forms` | Inputs, selection controls and forms |
+| `overlays` | Dialogs, sheets, popovers and menus |
+| `feedback` | Alerts, badges, statuses and loading states |
+| `layout` | Layout primitives, Background, Hero and Paper |
+| `planning` | Calendars, scheduling, tasks and boards |
+| `socials` | Activity, comments and social components |
+| `editors` | Editor controls, preview and selection components |
+| `displays` | Collections, media, data and document displays |
+| `navigation` | Navigation, headers, footers and menus |
+| `chat` | Shared chat and assistant presentation |
+| `customizers` | Theme and component customization |
+| `assets` | Approved reusable visual assets |
+| `sections` | Reusable website and application sections |
+
+Keep product-specific modules such as `pageforge`, `portfolio` and `studio` separate where they own domain behavior.
+
+- Establish the dedicated Typography directory.
+- Reconcile the current `display/typography`, `layout/page-header` and `sections/section/section-heading.tsx` implementations.
+- Align the existing `display` category with the approved Displays ownership.
+- Move generic components to their appropriate owners.
+- Review circular dependencies and package boundaries.
+- Update package exports, subpath imports, tests and consumers.
+- Provide compatibility exports where required.
+- Align Storybook categories and component titles with Figma.
+- Update affected architecture documentation and catalogs.
+- Verify existing apps continue to build after migration.
+
+Migrate ownership where the approved contract requires it and preserve public API compatibility.
+
+### P2.4 — Reconcile existing UI components
+
+Implement approved component improvements in dependency order:
+
+1. Typography and Core.
+2. Actions and Cards.
+3. Forms and Overlays.
+4. Feedback and Layout.
+5. Planning and Socials.
+6. Editors, Displays and Navigation.
+7. Chat, Customizers and Assets.
+
+- Compare existing implementations with approved Figma masters.
+- Reconcile all Heading, PageHeading and SectionHeading variants.
+- Separate semantic heading levels from visual typography variants.
+- Verify all approved text, boolean, variant, slot and nested component properties.
+- Reconcile Button, StudioButton, CTABlock and Progress pilot findings.
+- Verify accessible icon-only actions and the StudioButton loading indicator.
+- Preserve backward-compatible component defaults.
+- Remove unnecessary duplicate implementations.
+- Update stories, documentation and tests for changed components.
+
+### P2.5 — Implement missing UI components
+
+Use the ready folder record and its approved component gap references.
+
+- Implement approved missing reusable components.
+- Extend existing components instead of creating duplicates.
+- Reconcile page-derived patterns, including selection action bars, editor toolbars, preview toolbars, settings rows, layout pickers and planning controls.
+- Reconcile existing React implementations that lack matching Figma contracts.
+- Complete ThemeCustomizer and ComponentCustomizer parity.
+- Support meaningful states, responsive layouts and semantic variables.
+- Add Storybook stories, tests and public exports.
+- Keep unapproved concepts, including FolderStack alternatives, outside implementation scope.
+
+### P2.6 — Generalize homepage and page components
+
+Use the approved Homepage Component Review and page-derived component references attached to the ready record.
+
+- Audit `packages/ui/src/sections/home-section`.
+- Review the existing [Platform Dark Storybook homepage](http://localhost:6006/?path=/story/apps-my-dev-studio-views-home-home-page--signed-in&globals=brand:platform;mode:dark).
+- Extract reusable components into their approved shared UI categories.
+- Remove unnecessary Home prefixes from genuinely reusable components.
+- Reconcile carousel, masonry, ThemePicker, ThemeLab, SectionLibrary, ChatLauncher, FAQ and CTA compositions.
+- Reuse existing Carousel, MasonryGrid, ItemCollections and other compatible components.
+- Parameterize content, actions, variants and configuration.
+- Keep route-specific behavior, data loading and translations with the appropriate application owner.
+- Update exports, consumers, stories and tests.
+- Preserve the approved homepage appearance and behavior.
+
+Compose Pages from reusable components owned by the shared library.
+
+### P2.7 — Reconcile the Section Library
+
+Work through ready Section Library folders once their shared UI dependencies have passed parity. Connect eligible reusable section masters after the section-level React checks pass.
+
+- Implement all approved reusable section families and variants.
+- Verify section composition, spacing and heading contracts.
+- Reuse finalized shared UI components.
+- Resolve remaining nested Checkbox, Button, Tabs and heading dependency findings.
+- Preserve approved Services variants and editorial layouts.
+- Complete missing Skills and Languages desktop specimens where applicable.
+- Verify existing section data contracts and registry IDs.
+- Review mixed-page compositions, empty states and long content.
+- Update section editors, renderers, catalogs and stories.
+
+### P2.8 — Implement approved pages and templates
+
+Start approved Page compositions after the required shared UI and Section Library work. Verify that each page consumes the appropriate shared contracts.
+
+#### Platform
+
+- Reconcile Marketing and Access pages.
+- Implement the merged My Studio dashboard and separate Site Studio.
+- Verify site creation, template selection, import and private draft flows.
+- Reconcile the Page, Portfolio and CV editors.
+- Verify preview, visibility, publishing, settings, translations, domains and billing.
+- Reconcile PageForge AI, Studio Chat and Template Library.
+- Verify editor Preview, Sections and Edit states on mobile.
+- Preserve product interface translations in `@shared/i18n`.
+
+#### User Websites and Templates
+
+- Reconcile canonical Website Pages.
+- Verify template page sets, artwork, navigation and real destinations.
+- Prioritize Portfolio, Olive & Ember, Fieldnotes, Wild Grove, Mellow and Tallyboard.
+- Resolve page-set mismatches, the Wild Grove product-detail thumbnail and placeholder links.
+- Preserve template branding, authored copy, typography and theme preferences.
+- Preserve stable template and section registry IDs.
+- Reuse approved shared components and sections.
+- Verify Visitor Chat uses only permitted published content.
+
+#### User Applications
+
+- Reconcile Management, Tasks, Productivity, Boards, Calendar, Fitness, Nutrition, Jobs and Assistant designs.
+- Define installed app-page contracts, slugs, owner access, public audience and release state.
+- Verify which capabilities are implemented, missing or unsupported before enabling them.
+- Preserve approved Fitness behavior.
+- Keep connected sources and private records private.
+- Limit public demos to sample data and explicitly approved content.
+- Verify calendar consent, keyboard task completion and accessible board moves.
+- Separate public job listings from private application tracking.
+
+### P2.9 — Verify responsive behavior and accessibility
+
+- Verify relevant 320, 390, 768, 1024 and 1440 px layouts.
+- Verify desktop, tablet and mobile navigation.
+- Verify English and Turkish content and long labels.
+- Verify Light and Dark, including Platform Dark where specified. Verify the selected palette on independently branded templates.
+- Verify normal text contrast of at least 4.5:1 where applicable.
+- Verify keyboard navigation, focus, accessible names and 200% zoom.
+- Verify reduced motion and animation behavior.
+- Verify loading, empty, error, disabled, retry and recovery states.
+- Run Storybook component and browser interaction checks.
+- Verify affected apps for visual and behavioral regressions.
+
+### P2.10 — Complete product, performance and release verification
+
+#### PageForge release path
+
+Existing private workspaces live at `/studio/sites/{siteId}`, with public sites at `/{handle}`.
+
+- Replay signed-in blank, template, AI and supported import journeys.
+- Verify first save produces a private draft.
+- Confirm the first public address is selected during publication.
+- Verify duplicate submissions, owner isolation, autosave conflicts, unsafe media, reserved handles and rollback.
+- Verify real snapshot publication and republication on an approved preview deployment.
+- Check draft versus public release isolation.
+- Keep menu inclusion separate from public visibility.
+- Check localized navigation, aliases, legacy redirects, sitemap and robots.
+- Record database migration status independently for repository, local, CI and hosted environments.
+- Verify desktop and phone flows with at least two accounts.
+
+Start with `apps/my-dev-studio/app/studio/sites/actions.ts` and `apps/my-dev-studio/uitests/e2e/studio/pageforge/`.
+
+#### Performance and migrated actions
+
+- Verify signed-out and wrong-owner requests, stale saves, duplicate mutations and upload limits.
+- Refresh stale billing browser tests.
+- Preserve transport-specific routes for downloads, abortable operations, callbacks, webhooks, cron and applicable `keepalive` requests.
+- Measure cold and warm TTFB, LCP, transferred JavaScript and key server requests.
+- Verify inactive editor controls remain lazy.
+- Establish deterministic signed-in browser fixtures and account isolation.
+- Verify CI reliability before increasing concurrency.
+- Record comparable performance measurements and actual environment details.
+
+#### Job Hunter import rollout
+
+- Verify signed-in paste, preview, confirm and re-import journeys.
+- Cover empty reports, the five/six-item boundary, malicious URLs, duplicates and account isolation.
+- Confirm imported results remain unverified and unscored and generate no notifications or applications.
+- Verify `20261121033000_chatgpt_job_import_reports.sql` at applicable migration stages.
+- Verify the hosted rate-limit dependency and feature gate.
+
+Reference `docs/testing/manual/chatgpt-job-import.md`.
+
+#### Final engineering verification
+
+- Run applicable repository checks, including `pnpm check`.
+- Run focused unit and integration tests.
+- Run affected Storybook and Playwright checks.
+- Verify shared package and affected application builds.
+- Regenerate and validate catalogs where required.
+- Review package exports, architecture and documentation. Update the [manual testing guide and its index](../../docs/testing/manual-testing.md#index) for new or changed features.
+- Record actual commands, results, blockers and skipped checks.
+- Obtain approval before any deployment or publication.
+
+## Mezatonline proposals
+
+Mezatonline shared UI proposals enter the MyDevStudio release only when explicitly prioritized.
+
+Reuse approved generic Banner, StatusIndicator, Lightbox, CardGroup, PageHeader and Card improvements where compatible.
+
+Keep auction-specific UI and business behavior in Mezatonline. Verify backward-compatible defaults, localization and accessibility.
+
+## Code Connect
+
+Use current canonical Figma masters, source-owned React exports, approved properties and verified Storybook stories. The current checkout uses these independent selections.
+
+| Configuration | Selection |
+| --- | --- |
+| `figma.config.json` | Custom component mappings under `code-connect/templates/**/*.figma.ts`, excluding shadcn mappings |
+| `figma.shadcn.config.json` | `code-connect/templates/**/*.shadcn.figma.ts` |
+
+Recheck these globs if either configuration changes. Keep their matches disjoint and verify there are no duplicate targets across configurations.
+
+Preserve valid component IDs, React labels, source links and snippet behavior.
+
+### P3.1 — Establish final mapping inventory
+
+- Inventory approved reusable Figma component masters and sets.
+- Inventory eligible unique React public exports.
+- Resolve final component ownership and import paths.
+- Identify existing, missing, obsolete and duplicate mappings.
+- Compare finalized properties, slots and variants.
+- Confirm publication eligibility and accessible source revisions.
+- Exclude archived alternatives, decorative assets, arbitrary page frames and nonvisual utilities.
+- Record blocked components without creating speculative mappings.
+
+Use the approved ready record and verified React contract for each folder.
+
+### P3.2 — Reconcile existing mappings
+
+- Review existing mapping files against finalized React paths.
+- Update obsolete imports and component names.
+- Reconcile mappings affected by Typography and other category migrations.
+- Reconcile generalized homepage and page components.
+- Verify Button, StudioButton and CTABlock pilot mappings.
+- Verify determinate Progress mapping and variant behavior.
+- Preserve stable Figma component IDs and keys.
+- Remove duplicate or obsolete records only after checking their consumers.
+
+### P3.3 — Create missing mappings
+
+Work in Figma ownership order:
+
+1. Core and Typography.
+2. Actions and Cards.
+3. Forms and Overlays.
+4. Feedback and Layout.
+5. Planning and Socials.
+6. Editors, Displays and Navigation.
+7. Chat and Customizers.
+8. Reusable Sections.
+
+- Create mappings for approved missing UI components.
+- Connect reusable generic components rather than homepage-specific wrappers.
+- Connect newly implemented component families.
+- Connect eligible reusable section masters.
+- Keep custom and shadcn contracts separate.
+- Connect page-derived patterns through their independently reusable component masters and React contracts.
+
+### P3.4 — Map properties and variants
+
+- Map meaningful Figma variant values to supported React props.
+- Map text and boolean properties.
+- Map supported nested component swaps and slots.
+- Verify defaults, optional properties and fallback behavior.
+- Verify responsive and theme-dependent variants where relevant.
+- Verify snippets use actual public component exports.
+- Require one reviewed record per canonical node and React label unless a non-conflicting variant split is justified.
+
+Map only properties supported by the verified React contract.
+
+### P3.5 — Validate local mappings
+
+Run the applicable strict parsing commands from the selected checkout using the installed CLI:
+
+```sh
+pnpm exec figma connect parse --config figma.config.json --skip-update-check --exit-on-unreadable-files
+pnpm figma:shadcn:parse
+```
+
+Verify the installed CLI supports the applicable flags.
+
+- Validate both configurations independently.
+- Verify canonical target IDs and React labels.
+- Check duplicate targets and variant collisions.
+- Verify reported source paths exist.
+- Verify public named imports resolve.
+- Inspect generated snippets for meaningful variants.
+- Validate JSX fixtures and supported prop values.
+- Run applicable typecheck and focused Storybook checks.
+- Keep parser output temporary.
+- Record actual validation results.
+
+Record local parsing, authenticated validation and published coverage in their own evidence fields.
+
+### P3.6 — Authenticated dry-run
+
+Use authorized credentials and verify the actual Figma workspace entitlement, seat, permissions and library eligibility.
+
+```sh
+pnpm exec figma connect publish --dry-run --config figma.config.json --skip-update-check --exit-on-unreadable-files
+pnpm figma:shadcn:check
+```
+
+- Verify both intended configurations.
+- Verify the exact target library and reviewed source revision.
+- Verify masters are accessible and publishable.
+- Confirm explicit successful dry-run results.
+- Resolve reported mapping errors.
+- Keep secrets out of logs and output.
+- Record the dry-run outcome against the reviewed source revision and target nodes.
+
+### P3.7 — Publish and verify Dev Mode
+
+Require explicit authorization before publishing or unpublishing Figma libraries or Code Connect mappings.
+
+- Publish the approved pilot first.
+- Verify exact component node IDs in Dev Mode.
+- Verify component names, React labels, public imports and source links.
+- Verify selected snippets and representative variant behavior.
+- Expand publication only after successful pilot verification.
+- Record the source revision, target IDs and verified published count.
+- Stop expansion if published mappings differ from approved contracts.
+- Obtain separate approval for any required source push.
+
+CLI references
+
+- [Figma Code Connect documentation](https://developers.figma.com/docs/code-connect/)
+- [Figma Code Connect CLI reference](https://developers.figma.com/docs/code-connect/cli-reference/)
+
+**Open DropdownMenu shortcut finding** The [inspected mapping](../../code-connect/templates/core/dropdown-menu.shadcn.figma.ts) emits each main item label and disabled state. When the trailing shortcut is visible, emit the [exported DropdownMenuShortcut](../../packages/ui/src/core/dropdown-menu.tsx) with its authored text. Verify a visible and a hidden shortcut after the [Figma binding repair](2026-12-08-figma-design-review-evidence.md#december-8-2026--dropdown-button-focus-and-catalog-text). This finding comes from local mapping inspection. When the owning folder enters the ready register, verify the repaired snippet under P3.2 and P3.4.
+
+### Coverage reporting
+
+Track independent metrics:
+
+| Metric | Definition |
+| --- | --- |
+| Eligible Figma masters | Approved reusable components with an independent design contract |
+| Eligible React exports | Unique source-owned public components |
+| Local mappings | Valid local Code Connect records |
+| Verified property coverage | Supported properties and variants with checked snippets |
+| Published mappings | Successfully published records |
+| Dev Mode verified | Published records with verified Dev Mode readback |
+| Blocked | Components awaiting design, implementation or eligibility decisions |
+
+Count each independent React component once across its Figma variants.
+
+## Completion evidence
+
+Record evidence against the stable task ID below. For each family, link the folder readiness and parity record and reuse the canonical source and Figma references when logging mapping results.
+
+`Date | Task ID | Owner | Family or folder | React/Figma evidence | Mapping file | Props/variants | Local parse | Dry-run | Dev Mode | Verdict`
+
+For each check, record the command or procedure, source revision or environment, outcome and any blocker. Leave unverified work open. Record accepted exceptions with their scope and decision.
+
+### Historical baselines
+
+The December 7 review recorded 241 canvas dispositions, 64 mapped V12 references and 47 rendered or played specimens. The 108-board view contained 68 Keep, 38 Improve and two Blocked.
+
+Preserve prior implementation, performance and design review evidence as dated baselines. Pull approved design references from the [Figma Design Library plan](2026-12-08-figma-design-library-plan.md) and review results from the [review evidence log](2026-12-08-figma-design-review-evidence.md).
+
+Historical December 8 local validation used Figma CLI 2.1.1 and strict-parsed:
+
+- 145 custom mappings.
+- 24 shadcn mappings.
+- 169 distinct target nodes and resolved source paths.
+
+The December 7 audit recorded 387 active masters or sets, 59 archived records, 877 tracked icons and 212 inventory rows awaiting disposition.
+
+These are historical measurements. Refresh relevant denominators and evidence after final library and repository restructuring.
+
+These counts capture local validation. Publication and Dev Mode readback require their own evidence.
+
+## Completion criteria
+
+The approved foundations, components and Section Library folders have current parity evidence, and approved Pages use the verified shared contracts. Product behavior, accessibility, tests and builds pass the applicable checks. Each eligible approved family has a valid mapping or a documented exclusion. Both configurations pass strict local validation and authenticated dry-runs. Authorized publication has Dev Mode readback, and any remaining blockers have explicit acceptance.
+
+## Execution checklist
+
+Record incremental evidence by folder. Check a task when the full applicable scope meets its acceptance criteria.
+
+### React and product
+
+- [ ] **P2.1** Verify the ready folder's [Figma-to-React inventory and baseline](#p21--audit-figma-and-react-parity).
+- [ ] **P2.2** Verify [foundations, theme preferences and effects](#p22--synchronize-foundations-themes-and-variables) before dependent components.
+- [ ] **P2.3** Implement and verify [folder ownership, exports and compatibility](#p23--align-ui-architecture-with-figma).
+- [ ] **P2.4** Reconcile and verify [existing UI components and variants](#p24--reconcile-existing-ui-components).
+- [ ] **P2.5** Implement and verify [approved missing components and states](#p25--implement-missing-ui-components).
+- [ ] **P2.6** Verify [homepage and shared page-component reuse](#p26--generalize-homepage-and-page-components).
+- [ ] **P2.7** Reconcile ready [Section Library folders and consumers](#p27--reconcile-the-section-library).
+- [ ] **P2.8** Implement and verify approved [pages, templates and app surfaces](#p28--implement-approved-pages-and-templates) with the verified library.
+- [ ] **P2.9** Record [responsive, accessibility and Storybook parity evidence](#p29--verify-responsive-behavior-and-accessibility).
+- [ ] **P2.10** Record [product, engineering, performance and release evidence](#p210--complete-product-performance-and-release-verification).
+
+### Mapping and publication
+
+Complete P3.1 through P3.5 for each eligible folder after its React parity checks pass. Keep P3.6 and P3.7 open until authenticated dry-run and authorized Dev Mode readback have been recorded.
+
+- [ ] **P3.1** Verify the folder's [eligible targets, source exports and mapping inventory](#p31--establish-final-mapping-inventory).
+- [ ] **P3.2** [Repair verified mapping discrepancies](#p32--reconcile-existing-mappings).
+- [ ] **P3.3** [Add eligible missing mappings](#p33--create-missing-mappings).
+- [ ] **P3.4** Verify [properties, variants, slots and generated snippets](#p34--map-properties-and-variants).
+- [ ] **P3.5** Record [strict local validation](#p35--validate-local-mappings) for both configurations.
+- [ ] **P3.6** Record [authenticated dry-runs](#p36--authenticated-dry-run) for both configurations.
+- [ ] **P3.7** [Publish with authorization and verify Dev Mode](#p37--publish-and-verify-dev-mode).

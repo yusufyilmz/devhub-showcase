@@ -1,6 +1,7 @@
 ---
 name: developing-ui-package
-description: "Change shared controls, themes, CSS, providers, portfolio sections or editors in @shared/ui."
+description: "Change shared controls, themes, CSS, providers, portfolio sections
+  or editors in @shared/ui."
 ---
 
 # Shared UI

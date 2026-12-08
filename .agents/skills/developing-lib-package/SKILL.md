@@ -1,6 +1,7 @@
 ---
 name: developing-lib-package
-description: "Change @shared/lib services, repositories, database access, Redis caching or domain rate limits."
+description: "Change @shared/lib services, repositories, database access, Redis
+  caching or domain rate limits."
 ---
 
 # Shared backend services

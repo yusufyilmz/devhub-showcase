@@ -27,6 +27,7 @@ Inspired by the practical discipline of [elayadesign/figma-designer](https://git
 ## 4. Components, overrides and states
 
 - Anything intentionally reused should be a component instance; create a missing component once, then reuse it. Keep masters outside review compositions and organize them in the file's existing library convention.
+- For a specialized component, inspect the outermost component in its source as well as its visible children. CatalogItemCard, for example, renders a plain Card under its catalog content. Trace the visible surface to the Card master and confirm that it stretches when the catalog instance resizes. Keep catalog-specific content and state properties available to consumers.
 - Inspect actual source variants/properties and create necessary combinations. Buttons typically need default/hover/pressed/focus/disabled if supported; inputs may additionally need filled/error. Do not blindly create 25 button variants per size or invent unimplemented states.
 - Preserve text/boolean/instance-swap properties when available. Verify sample text and optional link overrides and nested component links with actual node data.
 - Data-driven UI: review loading/empty/error/partial/success where meaningful. A static design is not a functioning interactive prototype.

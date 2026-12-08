@@ -1,6 +1,7 @@
 ---
 name: developing-runtime-package
-description: "Change @shared/runtime browser hooks, debounced requests, notifications, chat state, draft storage or user preferences."
+description: "Change @shared/runtime browser hooks, debounced requests,
+  notifications, chat state, draft storage or user preferences."
 ---
 
 # Browser hooks and stores

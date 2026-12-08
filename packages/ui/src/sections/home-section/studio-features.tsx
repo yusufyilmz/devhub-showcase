@@ -1,3 +1,5 @@
+import "./home.css";
+
 import type { CSSProperties } from "react";
 
 import { getMessages, type Locale, type Messages } from "@shared/i18n";

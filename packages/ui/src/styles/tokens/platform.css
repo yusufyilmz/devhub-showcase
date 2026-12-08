@@ -1,0 +1,30 @@
+@import "./portfolio.css";
+
+/* Platform brand primitives. Channel triples also feed the portfolio RGB interface. */
+:root {
+  --clr-platform-light-destructive-rgb: 168 36 56;
+
+  --clr-platform-dark-background-rgb: 11 17 27;
+  --clr-platform-dark-foreground-rgb: 237 243 250;
+  --clr-platform-dark-card-rgb: 13 20 32;
+  --clr-platform-dark-secondary-rgb: 18 27 41;
+  --clr-platform-dark-border-rgb: 32 45 59;
+  --clr-platform-dark-muted-foreground-rgb: 154 170 189;
+  --clr-platform-dark-primary-rgb: 118 224 235;
+  --clr-platform-dark-destructive-rgb: 255 148 153;
+
+  --clr-platform-dark-primary-foreground: #0a212c;
+  --clr-platform-dark-secondary-foreground: #d5e2eb;
+  --clr-platform-dark-accent: #192a35;
+  --clr-platform-dark-border-strong: #344c5e;
+  --clr-platform-dark-ring: #7be5ef;
+  --clr-platform-dark-glow-center: #163540;
+  --clr-platform-dark-glow-mid: #102531;
+  --clr-platform-dark-dot: #58b5c1;
+  --clr-platform-dark-orbit: #5dd9ea;
+  --clr-platform-light-glow-start: #d7eff3;
+  --clr-platform-light-glow-middle: #e8f5f7;
+
+  /* Public ramp name used by palette pickers. */
+  --clr-platform-600: rgb(var(--clr-platform-dark-primary-rgb));
+}

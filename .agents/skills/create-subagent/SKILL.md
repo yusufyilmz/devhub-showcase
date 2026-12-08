@@ -1,6 +1,7 @@
 ---
 name: create-subagent
-description: "Create or revise scoped Claude Code project agents, including read-only reviewers and authorized implementers."
+description: "Create or revise scoped Claude Code project agents, including
+  read-only reviewers and authorized implementers."
 ---
 
 # Create a scoped project agent

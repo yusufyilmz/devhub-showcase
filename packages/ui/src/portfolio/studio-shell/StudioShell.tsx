@@ -1,5 +1,3 @@
-import "../../styles/portfolio/portfolio.css";
-
 import type { ReactNode } from "react";
 
 import { getMessages, type Locale } from "@shared/i18n";

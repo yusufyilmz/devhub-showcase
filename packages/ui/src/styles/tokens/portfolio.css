@@ -1,0 +1,115 @@
+/* Generated from @shared/types/portfolio/themes. Run pnpm --filter @shared/ui generate:portfolio-tokens. */
+:root {
+  --clr-platform-light-background-rgb: 246 248 251;
+  --clr-platform-light-border-rgb: 207 220 231;
+  --clr-platform-light-muted-foreground-rgb: 83 105 129;
+  --clr-platform-light-shadow-rgb: 60 84 110;
+  --clr-platform-light-secondary-rgb: 236 242 248;
+  --clr-platform-light-card-rgb: 255 255 255;
+  --clr-platform-light-foreground-rgb: 25 42 61;
+  --clr-platform-light-primary-rgb: 13 110 132;
+  --clr-portfolio-dark-background-rgb: 9 15 26;
+  --clr-portfolio-dark-border-rgb: 43 60 81;
+  --clr-portfolio-dark-muted-foreground-rgb: 160 177 198;
+  --clr-portfolio-dark-shadow-rgb: 0 0 0;
+  --clr-portfolio-dark-secondary-rgb: 22 34 52;
+  --clr-portfolio-dark-card-rgb: 16 25 41;
+  --clr-portfolio-dark-foreground-rgb: 234 241 249;
+  --clr-portfolio-dark-primary-rgb: 103 216 231;
+}
+
+:root[data-accent="aqua"],
+[data-preview-palette="aqua"] {
+  --portfolio-accent-choice-light: 12 99 103;
+  --portfolio-accent-choice-dark: 83 212 211;
+}
+
+:root[data-accent="blue"],
+[data-preview-palette="blue"] {
+  --portfolio-accent-choice-light: 3 60 248;
+  --portfolio-accent-choice-dark: 151 186 255;
+}
+
+:root[data-accent="cyan"],
+[data-preview-palette="cyan"] {
+  --portfolio-accent-choice-light: var(--clr-platform-light-primary-rgb);
+  --portfolio-accent-choice-dark: var(--clr-portfolio-dark-primary-rgb);
+}
+
+:root[data-accent="emerald"],
+[data-preview-palette="emerald"] {
+  --portfolio-accent-choice-light: 14 113 86;
+  --portfolio-accent-choice-dark: 98 220 183;
+}
+
+:root[data-accent="gray"],
+[data-preview-palette="gray"] {
+  --portfolio-accent-choice-light: 89 89 89;
+  --portfolio-accent-choice-dark: 178 178 178;
+}
+
+:root[data-accent="green"],
+[data-preview-palette="green"] {
+  --portfolio-accent-choice-light: 12 103 49;
+  --portfolio-accent-choice-dark: 83 212 124;
+}
+
+:root[data-accent="indigo"],
+[data-preview-palette="indigo"] {
+  --portfolio-accent-choice-light: 112 88 216;
+  --portfolio-accent-choice-dark: 185 173 252;
+}
+
+:root[data-accent="magenta"],
+[data-preview-palette="magenta"] {
+  --portfolio-accent-choice-light: 153 2 179;
+  --portfolio-accent-choice-dark: 220 152 253;
+}
+
+:root[data-accent="moss"],
+[data-preview-palette="moss"] {
+  --portfolio-accent-choice-light: 107 45 9;
+  --portfolio-accent-choice-dark: 134 184 73;
+}
+
+:root[data-accent="orange"],
+[data-preview-palette="orange"] {
+  --portfolio-accent-choice-light: 172 36 1;
+  --portfolio-accent-choice-dark: 255 153 100;
+}
+
+:root[data-accent="pink"],
+[data-preview-palette="pink"] {
+  --portfolio-accent-choice-light: 174 1 105;
+  --portfolio-accent-choice-dark: 253 139 228;
+}
+
+:root[data-accent="red"],
+[data-preview-palette="red"] {
+  --portfolio-accent-choice-light: 182 2 12;
+  --portfolio-accent-choice-dark: 255 150 137;
+}
+
+:root[data-accent="sand"],
+[data-preview-palette="sand"] {
+  --portfolio-accent-choice-light: 94 89 76;
+  --portfolio-accent-choice-dark: 183 178 164;
+}
+
+:root[data-accent="slate"],
+[data-preview-palette="slate"] {
+  --portfolio-accent-choice-light: 82 88 111;
+  --portfolio-accent-choice-dark: 172 178 200;
+}
+
+:root[data-accent="violet"],
+[data-preview-palette="violet"] {
+  --portfolio-accent-choice-light: 111 69 177;
+  --portfolio-accent-choice-dark: 184 165 255;
+}
+
+:root[data-accent="yellow"],
+[data-preview-palette="yellow"] {
+  --portfolio-accent-choice-light: 146 66 5;
+  --portfolio-accent-choice-dark: 254 156 11;
+}

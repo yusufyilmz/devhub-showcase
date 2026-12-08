@@ -24,7 +24,7 @@ import { Label as LibraryLabel } from "../../forms/label/label";
 import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select/native-select";
 import { TextField } from "../../forms/text-field";
 import { FlexBetween, FlexCol, FlexRow } from "../../layout/flex";
-import { companionAccentValue } from "../../theme/styles";
+import { companionAccentValue } from "../../theme/companion-accent";
 import { themeCustomizerStyles } from "../customizers/styles";
 import type {
   BrandOption,

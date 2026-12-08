@@ -1,4 +1,35 @@
 /* Published portfolios and studio surfaces that use the RGB palette model. */
 @import "./layouts.css";
 @import "./presets.css";
-@import "./semantic-bridge.css";
+
+/* Studio surfaces stay in place until a brand palette is chosen. */
+:root[data-platform="mydevstudio"][data-theme]:not([data-brand]),
+:root[data-portfolio-theme][data-theme]:not([data-brand]) {
+  --background: rgb(var(--bg-rgb));
+  --foreground: rgb(var(--text-rgb));
+  --card: rgb(var(--surface-rgb));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--palette-accent, rgb(var(--accent-rgb)));
+  --primary-foreground: var(--background);
+  --secondary: rgb(var(--surface-soft-rgb));
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: rgb(var(--muted-rgb));
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: rgb(var(--danger-rgb));
+  --destructive-foreground: var(--background);
+  --border: rgb(var(--border-rgb));
+  --input: var(--border);
+  --ring: var(--primary);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}

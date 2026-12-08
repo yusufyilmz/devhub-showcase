@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { Mail } from "lucide-react";
 
 import { ContactForm } from "../../forms";

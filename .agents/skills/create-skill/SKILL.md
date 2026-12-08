@@ -1,6 +1,7 @@
 ---
 name: create-skill
-description: "Create or refine reusable repository skills, trigger descriptions, references and workflow helpers."
+description: "Create or refine reusable repository skills, trigger descriptions,
+  references and workflow helpers."
 ---
 
 # Author a repository skill

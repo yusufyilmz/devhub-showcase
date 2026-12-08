@@ -1,5 +1,4 @@
 /** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo*/
-import "../section/sections.css";
 
 import { cn } from "cn";
 

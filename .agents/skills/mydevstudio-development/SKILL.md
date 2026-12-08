@@ -1,6 +1,7 @@
 ---
 name: mydevstudio-development
-description: "Set up the workspace, choose package boundaries and checks, or diagnose build and CI failures."
+description: "Set up the workspace, choose package boundaries and checks, or
+  diagnose build and CI failures."
 ---
 
 # MyDevStudio development

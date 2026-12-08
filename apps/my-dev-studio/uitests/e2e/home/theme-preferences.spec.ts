@@ -52,3 +52,31 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   await expect(page.locator("html")).toHaveAttribute("data-accent", "cyan");
   await expect(page.locator("html")).not.toHaveAttribute("data-portfolio-theme");
 });
+
+test("portfolio swatches match their applied accent in light and dark", async ({ page }) => {
+  await page.goto("/portfolios/examples/maya-chen");
+  await page.getByRole("button", { name: "Appearance controls" }).click();
+  await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
+
+  const root = page.locator("html");
+  const dialog = page.getByRole("dialog");
+  const palettes = themeOptions.brand.filter((palette) => palette !== "platform");
+  for (const mode of ["light", "dark"]) {
+    await dialog.getByRole("button", { name: `Mode: ${mode}` }).click();
+    await expect(root).toHaveAttribute("data-theme", mode);
+    const colors = new Set<string>();
+    for (const palette of palettes) {
+      const choice = dialog.getByRole("button", { exact: true, name: `Palette: ${palette}` });
+      const swatch = choice.locator('[data-kind="brand"]');
+      const color = await swatch.evaluate((node) => getComputedStyle(node).backgroundColor);
+      expect(color).not.toBe("rgba(0, 0, 0, 0)");
+      colors.add(color);
+      await choice.click();
+      await expect(root).toHaveAttribute("data-accent", palette);
+      await expect(root).toHaveAttribute("data-portfolio-theme", "paper");
+      await expect(choice).toHaveCSS("border-top-color", color);
+      await expect(swatch).toHaveCSS("background-color", color);
+    }
+    expect(colors.size).toBe(palettes.length);
+  }
+});

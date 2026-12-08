@@ -997,7 +997,7 @@
   --card-foreground: var(--clr-burgundy-5);
   --popover: var(--clr-burgundy-28);
   --popover-foreground: var(--clr-burgundy-5);
-  --primary: var(--clr-burgundy-14);
+  --primary: var(--palette-burgundy-primary);
   --primary-foreground: var(--clr-burgundy-30);
   --secondary: var(--clr-burgundy-23);
   --secondary-foreground: var(--clr-burgundy-5);
@@ -1026,7 +1026,7 @@
   --card-foreground: var(--clr-burgundy-26);
   --popover: var(--clr-burgundy-6);
   --popover-foreground: var(--clr-burgundy-26);
-  --primary: var(--clr-burgundy-16);
+  --primary: var(--palette-burgundy-primary);
   --primary-foreground: var(--clr-burgundy-1);
   --secondary: var(--clr-burgundy-8);
   --secondary-foreground: var(--clr-burgundy-26);
@@ -1055,7 +1055,7 @@
   --card-foreground: var(--clr-graphite-5);
   --popover: var(--clr-graphite-28);
   --popover-foreground: var(--clr-graphite-5);
-  --primary: var(--clr-graphite-13);
+  --primary: var(--palette-graphite-primary);
   --primary-foreground: var(--clr-graphite-29);
   --secondary: var(--clr-graphite-22);
   --secondary-foreground: var(--clr-graphite-5);
@@ -1084,7 +1084,7 @@
   --card-foreground: var(--clr-graphite-27);
   --popover: var(--clr-graphite-6);
   --popover-foreground: var(--clr-graphite-27);
-  --primary: var(--clr-graphite-16);
+  --primary: var(--palette-graphite-primary);
   --primary-foreground: var(--clr-graphite-1);
   --secondary: var(--clr-graphite-8);
   --secondary-foreground: var(--clr-graphite-27);
@@ -1113,7 +1113,7 @@
   --card-foreground: var(--clr-copper-5);
   --popover: var(--clr-copper-28);
   --popover-foreground: var(--clr-copper-5);
-  --primary: var(--clr-copper-14);
+  --primary: var(--palette-copper-primary);
   --primary-foreground: var(--clr-copper-30);
   --secondary: var(--clr-copper-22);
   --secondary-foreground: var(--clr-copper-5);
@@ -1142,7 +1142,7 @@
   --card-foreground: var(--clr-copper-27);
   --popover: var(--clr-copper-6);
   --popover-foreground: var(--clr-copper-27);
-  --primary: var(--clr-copper-16);
+  --primary: var(--palette-copper-primary);
   --primary-foreground: var(--clr-copper-1);
   --secondary: var(--clr-copper-8);
   --secondary-foreground: var(--clr-copper-27);
@@ -1171,7 +1171,7 @@
   --card-foreground: var(--clr-aurora-4);
   --popover: var(--clr-aurora-28);
   --popover-foreground: var(--clr-aurora-4);
-  --primary: var(--clr-aurora-14);
+  --primary: var(--palette-aurora-primary);
   --primary-foreground: var(--clr-aurora-29);
   --secondary: var(--clr-aurora-23);
   --secondary-foreground: var(--clr-aurora-4);
@@ -1200,7 +1200,7 @@
   --card-foreground: var(--clr-aurora-26);
   --popover: var(--clr-aurora-7);
   --popover-foreground: var(--clr-aurora-26);
-  --primary: var(--clr-aurora-16);
+  --primary: var(--palette-aurora-primary);
   --primary-foreground: var(--clr-aurora-1);
   --secondary: var(--clr-aurora-8);
   --secondary-foreground: var(--clr-aurora-26);
@@ -1229,7 +1229,7 @@
   --card-foreground: var(--clr-studio-1);
   --popover: var(--clr-studio-11);
   --popover-foreground: var(--clr-studio-1);
-  --primary: var(--clr-studio-6);
+  --primary: var(--palette-studio-primary);
   --primary-foreground: var(--clr-studio-1);
   --secondary: var(--clr-studio-10);
   --secondary-foreground: var(--clr-studio-1);
@@ -1258,7 +1258,7 @@
   --card-foreground: var(--clr-studio-12);
   --popover: var(--clr-studio-2);
   --popover-foreground: var(--clr-studio-12);
-  --primary: var(--clr-studio-8);
+  --primary: var(--palette-studio-primary);
   --primary-foreground: var(--clr-studio-1);
   --secondary: var(--clr-studio-3);
   --secondary-foreground: var(--clr-studio-12);
@@ -1293,30 +1293,26 @@
 }
 
 /* MyDevStudio Platform. Studio is a separate palette. */
-:root {
-  --clr-platform-600: #76e0eb;
-}
-
 :is(:root, [data-theme])[data-theme="dark"][data-brand="platform"] {
-  --bg-rgb: 11 17 27; /* #0b111b */
-  --text-rgb: 237 243 250; /* #edf3fa */
-  --surface-rgb: 13 20 32; /* #0d1420 */
-  --surface-soft-rgb: 18 27 41; /* #121b29 */
-  --border-rgb: 32 45 59; /* #202d3b */
-  --muted-rgb: 154 170 189; /* #9aaabd */
-  --accent-rgb: 118 224 235; /* #76e0eb */
-  --danger-rgb: 255 148 153;
+  --bg-rgb: var(--clr-platform-dark-background-rgb);
+  --text-rgb: var(--clr-platform-dark-foreground-rgb);
+  --surface-rgb: var(--clr-platform-dark-card-rgb);
+  --surface-soft-rgb: var(--clr-platform-dark-secondary-rgb);
+  --border-rgb: var(--clr-platform-dark-border-rgb);
+  --muted-rgb: var(--clr-platform-dark-muted-foreground-rgb);
+  --accent-rgb: var(--clr-platform-dark-primary-rgb);
+  --danger-rgb: var(--clr-platform-dark-destructive-rgb);
 }
 
 :is(:root, [data-theme])[data-theme="light"][data-brand="platform"] {
-  --bg-rgb: 246 248 251;
-  --text-rgb: 25 42 61;
-  --surface-rgb: 255 255 255;
-  --surface-soft-rgb: 236 242 248;
-  --border-rgb: 207 220 231;
-  --muted-rgb: 83 105 129;
-  --accent-rgb: 13 110 132;
-  --danger-rgb: 168 36 56;
+  --bg-rgb: var(--clr-platform-light-background-rgb);
+  --text-rgb: var(--clr-platform-light-foreground-rgb);
+  --surface-rgb: var(--clr-platform-light-card-rgb);
+  --surface-soft-rgb: var(--clr-platform-light-secondary-rgb);
+  --border-rgb: var(--clr-platform-light-border-rgb);
+  --muted-rgb: var(--clr-platform-light-muted-foreground-rgb);
+  --accent-rgb: var(--clr-platform-light-primary-rgb);
+  --danger-rgb: var(--clr-platform-light-destructive-rgb);
 }
 
 [data-theme][data-brand="platform"] {
@@ -1337,6 +1333,7 @@
   --destructive: rgb(var(--danger-rgb));
   --destructive-foreground: var(--background);
   --border: rgb(var(--border-rgb));
+  --input: color-mix(in srgb, var(--border) 55%, var(--foreground));
   --ring: var(--primary);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
@@ -1346,4 +1343,14 @@
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+}
+
+[data-theme="dark"][data-brand="platform"] {
+  --popover: var(--secondary);
+  --primary-foreground: var(--clr-platform-dark-primary-foreground);
+  --secondary-foreground: var(--clr-platform-dark-secondary-foreground);
+  --accent: var(--clr-platform-dark-accent);
+  /* Strengthen the Figma input color against the Platform surfaces. */
+  --input: color-mix(in srgb, var(--clr-platform-dark-border-strong) 75%, var(--foreground));
+  --ring: var(--clr-platform-dark-ring);
 }

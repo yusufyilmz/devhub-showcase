@@ -24,7 +24,7 @@ After reviewing the diff, merge the approved files into the canonical directory.
 | Polish | Review Studio & editor and improve styles only where useful. |
 | Design | Create a new reusable Board template or redesign an approved screen as a separate proposal. |
 
-For continuation, use the [start prompt](workflows/start.md) to select the relevant plan and family evidence. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
+For continuation, use the [start prompt](workflows/start.md) to select the relevant plan and family evidence. The [UI Review Master Plan](../../plans/2026-12-08-ui-review-master-plan.md) lists the folder workstreams. The [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md) records verified handoffs. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
 
 ## Files
 

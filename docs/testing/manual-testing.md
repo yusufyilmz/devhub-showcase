@@ -69,7 +69,7 @@
 - [Studio routing and public site checks](#pageforge-studio-routing)
 - [PageForge import and export](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
-- [Platform palette and Milky Way artwork](#platform-appearance)
+- [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
 - [Portfolio referral reviews](#portfolio-reviews)
 - [Profile menu manual testing](#profile-menu)
@@ -564,10 +564,13 @@ Use a fresh browser session and a local published site fixture.
 2. Select Light, navigate to a published portfolio, then return to the homepage. Expect the explicit mode to persist. Clear the appearance preference, then repeat. Expect Platform dark to return only on the platform pages. Check a published site app and a draft preview for their existing appearance.
 3. In Storybook under **UI / Layout / Background**, compare **Platform Gradient**, **Milky Way**, and **Milky Way Narrow**. The first has a glow. The last two also show three orbit rings and a dotted field. Check that the narrow story fits its frame.
 4. Emulate reduced motion and reload the Milky Way story. Expect the same static artwork. Switch the palette preview to Light and verify that the foreground remains legible.
+5. In Storybook, open [Input](http://127.0.0.1:6006/?path=/story/ui-forms-input--compact&globals=brand:platform) and [Feedback Variants](http://127.0.0.1:6006/?path=/story/ui-feedback-feedback--variants&globals=brand:platform) in Platform Light and Dark. Tab into the input and check the outline and focus ring. Switch Feedback to another palette and verify that success stays green and warning stays orange.
 
-**Fixture browser evidence** — Chromium desktop and mobile verified the homepage and login default, the saved light preference, navigation to a portfolio example and back, and published app paths.
+6. Open [Maya Chen’s portfolio](http://localhost:3001/portfolios/examples/maya-chen), then open **Theme settings**. In Light and Dark, select each portfolio accent in **Palette**. The selected outline should match its swatch, and the portfolio should keep its Paper template.
 
-**Storybook evidence** — Chromium verified the dark and light canvases, radial glow, dot mask, three orbit rings, 360px viewport, and unchanged artwork with reduced motion.
+**Fixture browser evidence** — Chromium desktop and mobile verified the homepage and login default, the saved light preference, navigation to a portfolio example and back, and published app paths. All 22 portfolio accent swatches matched their applied colors in both modes on both viewports.
+
+**Storybook evidence** — Chromium verified the dark and light canvases, radial glow, dot mask, three orbit rings, 360px viewport, and unchanged artwork with reduced motion. The Input, Feedback, Profile Menu and Checkbox also passed in Platform Light at 1280px and Dark at 390px. Feedback retained its status hues in Aurora. The Platform input outline measured at least 3.06:1 in Light and 3.66:1 in Dark against the four tested surfaces.
 
 **Not run manually** — Signed-in template library and draft preview.
 
@@ -1969,9 +1972,9 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 ### Related evidence and detail
 
 - Schema and limits: `packages/lib/src/schemas/page/pageforge.ts`; database checks, the gallery image approval gate and the public image allowlist: `supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
-- Gallery rendering and editing: `packages/ui/src/sections/pageforge/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
+- Gallery rendering and editing: `packages/ui/src/pageforge/gallery/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
 - Starters: `packages/lib/src/services/pageforge/block-templates.ts`, shared helpers in `starter-kit.ts`.
-- Rendering and editing: `packages/ui/src/sections/pageforge/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
+- Rendering and editing: `packages/ui/src/pageforge/list/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
 - Automated: `block-templates.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
 - The AI assistant still proposes hero, text and CTA sections only.
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
@@ -2120,7 +2123,7 @@ When a candidate has evidence, record its decision, accountable owner, data rete
 
 ### Contract and automated checks
 
-- Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui/src/sections/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
+- Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui/src/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
 - Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
 
 ---

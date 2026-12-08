@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { SectionPostsView } from "../blog-page-section/SectionPostsView";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";

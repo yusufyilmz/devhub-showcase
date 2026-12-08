@@ -1,6 +1,7 @@
 ---
 name: developing-my-dev-studio-app
-description: "Change Studio Next.js routes, actions, metadata, app-only views or service bindings."
+description: "Change Studio Next.js routes, actions, metadata, app-only views or
+  service bindings."
 ---
 
 # Develop the Studio app

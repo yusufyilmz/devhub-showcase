@@ -1,3 +1,5 @@
+import "./home.css";
+
 import type { CSSProperties } from "react";
 
 import type { PortfolioPreviewInlineStyle1Values } from "./types";

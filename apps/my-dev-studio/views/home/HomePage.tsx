@@ -1,5 +1,3 @@
-import "@shared/ui/home.css";
-
 import type { ReactNode } from "react";
 
 import { urls } from "@shared/config";

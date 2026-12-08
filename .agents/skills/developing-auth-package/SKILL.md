@@ -1,6 +1,7 @@
 ---
 name: developing-auth-package
-description: "Change Supabase sessions, origin checks, auth handlers, Google consent or People API scopes in @shared/auth."
+description: "Change Supabase sessions, origin checks, auth handlers, Google
+  consent or People API scopes in @shared/auth."
 ---
 
 # Authentication

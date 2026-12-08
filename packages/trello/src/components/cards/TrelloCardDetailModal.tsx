@@ -95,7 +95,7 @@ function CardDetailHeader({
             aria-label={isCompleted ? "Mark incomplete" : "Mark complete"}
             className={cn(
               "mt-0.5 shrink-0 text-lg",
-              isCompleted ? "text-success hover:bg-success/10" : "text-muted-foreground",
+              isCompleted ? "text-success-text hover:bg-success/10" : "text-muted-foreground",
             )}
             onClick={handleToggleComplete}
             size="sm"

@@ -1,3 +1,5 @@
+import "./home.css";
+
 import { getMessages } from "@shared/i18n";
 
 import { CTABlock } from "../../actions/cta-block/CTABlock";

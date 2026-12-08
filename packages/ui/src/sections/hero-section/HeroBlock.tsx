@@ -1,3 +1,5 @@
+import "./hero-block.css";
+
 import type { ReactNode } from "react";
 
 import { cn } from "cn";

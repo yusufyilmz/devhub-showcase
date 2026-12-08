@@ -192,13 +192,13 @@ console.log(greetUser(user));`;
                   </Typography>
                 </div>
                 <div className="p-3 bg-[var(--warning)]/10 border border-[var(--warning)]/20 rounded-md">
-                  <Typography className="text-[var(--warning)]" variant="body2">
+                  <Typography className="text-warning-text" variant="body2">
                     Warning: <CodeWarning>Deprecated API endpoint</CodeWarning> will be removed in
                     v2.0
                   </Typography>
                 </div>
                 <div className="p-3 bg-[var(--success)]/10 border border-[var(--success)]/20 rounded-md">
-                  <Typography className="text-[var(--success)]" variant="body2">
+                  <Typography className="text-success-text" variant="body2">
                     Success: <CodeSuccess>User created successfully</CodeSuccess>
                   </Typography>
                 </div>

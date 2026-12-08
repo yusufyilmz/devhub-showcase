@@ -1,5 +1,3 @@
-import "../section/sections.css";
-
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { PlanCards } from "../plans-section/PlanCards";
 import { PlanComparison } from "../plans-section/PlanComparison";

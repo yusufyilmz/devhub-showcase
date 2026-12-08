@@ -1,6 +1,8 @@
 ---
 name: compact
-description: "Write a local handoff when the user requests conversation compaction, a session summary for resuming work, or transfer to a fresh session."
+description: "Write a local handoff when the user requests conversation
+  compaction, a session summary for resuming work, or transfer to a fresh
+  session."
 ---
 
 # Compact the conversation

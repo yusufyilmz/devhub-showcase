@@ -415,6 +415,13 @@
   --clr-studio-12: #effcfd;
   --clr-studio-13: #ffffff;
 
+  /* Primary roles shared by the full brand and its accent-only portfolio choice. */
+  --palette-burgundy-primary: light-dark(var(--clr-burgundy-14), var(--clr-burgundy-16));
+  --palette-graphite-primary: light-dark(var(--clr-graphite-13), var(--clr-graphite-16));
+  --palette-copper-primary: light-dark(var(--clr-copper-14), var(--clr-copper-16));
+  --palette-aurora-primary: light-dark(var(--clr-aurora-14), var(--clr-aurora-16));
+  --palette-studio-primary: light-dark(var(--clr-studio-6), var(--clr-studio-8));
+
   --background: var(--clr-white);
   --foreground: var(--clr-gray-100);
   --card: var(--clr-gray-1200);
@@ -444,7 +451,7 @@
   --sidebar-ring: var(--clr-gray-600);
 
   --success: var(--clr-green-600);
-  --success-foreground: var(--clr-white);
+  --success-foreground: var(--clr-black);
   --warning: var(--clr-yellow-600);
   --warning-foreground: var(--clr-black);
   --info: var(--clr-blue-600);

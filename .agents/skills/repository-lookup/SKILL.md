@@ -1,6 +1,7 @@
 ---
 name: repository-lookup
-description: "Find a catalog entry, exported symbol, document, design rule or skill with a bounded pnpm lookup."
+description: "Find a catalog entry, exported symbol, document, design rule or
+  skill with a bounded pnpm lookup."
 ---
 
 # Find one repository fact

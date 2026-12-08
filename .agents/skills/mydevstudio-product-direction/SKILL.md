@@ -1,6 +1,7 @@
 ---
 name: mydevstudio-product-direction
-description: "Use for a MyDevStudio Notion ticket, V12 screen or user-facing page: product model, theme and visual evidence."
+description: "Use for a MyDevStudio Notion ticket, V12 screen or user-facing
+  page: product model, theme and visual evidence."
 ---
 
 # MyDevStudio product direction

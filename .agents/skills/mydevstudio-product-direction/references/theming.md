@@ -11,7 +11,7 @@ User choice (Appearance dialog, account preferences)
           └─ CSS layers turn attributes into variables
               ├─ foundation/platform-rgb.css   --bg-rgb, --surface-rgb, --text-rgb, --muted-rgb, --border-rgb, --accent-rgb …
               │                                 by data-theme (light/dark), data-accent (17), data-portfolio-theme (8)
-              ├─ portfolio/semantic-bridge.css maps those channels to semantic tokens on platform pages
+              ├─ portfolio/bundle.css          maps those channels to semantic tokens on platform pages
               │                                 (data-platform="mydevstudio", no data-brand)
               ├─ tokens/palettes.css           17 data-brand palettes × light/dark write semantic tokens directly
               ├─ tokens/appearance.css         radius, spacing, border, shadow, font, weight, tracking, scale, blur, motion
