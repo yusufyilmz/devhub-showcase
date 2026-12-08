@@ -509,7 +509,13 @@ Compare the [Card Variants story](http://127.0.0.1:6006/?path=/story/ui-cards-v2
 
 `packages/ui/src/forms/input` and `packages/ui/src/forms/textarea`
 
-Single-line field heights follow density: 36px compact (default), 44px comfortable, and 59px for the portfolio surface (`surface="portfolio"`, radius `{rounded.2xl}`, `bg-card`). Full width, radius `{rounded.lg}`, 1px soft hairline, `{colors.canvas}` fill, 12px horizontal padding. Type is 14px. Placeholder is muted. Focus raises the border to the ring color and draws a 3px ring at 50% `{colors.ring}`. An invalid field uses `{colors.destructive}` for the border and ring. Disabled fields use the muted fill. Dark mode fills the field with a foreground wash. The textarea keeps the same chrome with a 64px minimum height (107px on the portfolio surface) and grows with its content.
+Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="portfolio"`. The portfolio size uses the card surface and a larger radius. Enabled fields use a muted-foreground border, and invalid fields use the destructive border. Keyboard focus draws a 2px ring. Disabled fields use a subdued border and reduced opacity. Input shows an ellipsis for long text at rest and scrolls the text while editing. Textarea grows from a 64px minimum, or 107px for the portfolio size.
+
+### Settings row and file upload
+
+`@shared/ui/settings-row` displays a title with an optional icon and description. Its switch variant keeps the 36 × 20px control beside the copy as text wraps and uses the title as the accessible name.
+
+`@shared/ui/file-upload` pairs a labeled file chooser with a single-line filename and helper or error copy. The consuming form sets file constraints and handles validation and submission.
 
 ### Dialog
 

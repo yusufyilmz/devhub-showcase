@@ -29,3 +29,5 @@ export const WithNotice: Story = {
     notice: <p className="text-xs text-muted-foreground">Review the policies before continuing.</p>,
   },
 };
+
+export const HeadingHidden: Story = { args: { showHeading: false } };

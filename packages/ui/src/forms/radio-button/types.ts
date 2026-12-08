@@ -3,6 +3,7 @@ export type RadioButtonOptions = {
   value: string;
   isChecked?: boolean;
   onToggle?: () => void;
+  defaultChecked?: boolean;
   disabled?: boolean;
   label?: string;
 };

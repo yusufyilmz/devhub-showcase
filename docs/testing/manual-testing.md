@@ -89,6 +89,8 @@
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Shared Typography and headings](#shared-typography-headings)
+- [Forms library implementation](#forms-library-implementation)
+- [Themed form error copy](#ui-forms-review-checks)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
@@ -156,6 +158,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Appearance picker, fonts, tokens and stored preferences | Implemented | [Open guide](#appearance) |
 | Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](#section-navigation) |
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](#shared-ui) |
+| Forms library implementation | Local Storybook fixtures for the 20 approved masters | [Open guide](#forms-library-implementation) |
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](#shared-buttons) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
 | Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
@@ -2787,6 +2790,27 @@ Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and D
 1. Open [Approved typography roles](http://127.0.0.1:6006/?path=/story/ui-typography-typography--approved-roles) at `/?path=/story/ui-typography-typography--approved-roles`. Compare heading weights, code and overline. Expect the visual h4 sample to expose heading level 2. Manual result **Not run**.
 2. Open [Responsive section headings](http://127.0.0.1:6006/?path=/story/ui-typography-section-heading--responsive-compositions) at `/?path=/story/ui-typography-section-heading--responsive-compositions`. Resize from phone to desktop and inspect the library-stat example. Expect its stat and accent to wrap with the title. Manual result **Not run**.
 3. Open [Page heading roles](http://127.0.0.1:6006/?path=/story/ui-typography-page-heading--approved-roles) at `/?path=/story/ui-typography-page-heading--approved-roles`. Inspect the Off and Centered Page examples at a phone width. Expect Off to retain breadcrumb and actions and Centered Page to center its action row. Manual result **Not run**.
+
+## ui-forms-review-checks
+
+### Themed form error copy
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-forms-text-field--approved-states) at `/?path=/story/ui-forms-text-field--approved-states`. Compare the invalid TextField in Light, Dark and Copper. Inspect the error copy, required marker and invalid border. **Expected:** Error copy and required markers follow the scoped destructive text token. The invalid border follows the destructive border color. **Manual result:** **Not run**.
+
+## forms-library-implementation
+
+Start `pnpm storybook` locally. Use the fictional story data and switch between light, dark and Copper Light. Use Platform Dark for sign-in and the selected-file example. Review at phone and wider viewport sizes. The [Forms batch record](../designs/figma-ui-ready.md#forms-batch-checks) lists the automated results. Manual replay remains **Not run**.
+
+1. In [Input](http://127.0.0.1:6006/?path=/story/ui-forms-input--approved-states) and [Textarea](http://127.0.0.1:6006/?path=/story/ui-forms-textarea--approved-states), use `/?path=/story/ui-forms-input--approved-states` and `/?path=/story/ui-forms-textarea--approved-states`. Tab through both sizes, edit the long input value and add a line to the textarea. Expect a visible focus ring, editable single-line input and a growing textarea. Manual result **Not run**.
+2. In [Form](http://127.0.0.1:6006/?path=/story/ui-forms-form--approved-layout) at `/?path=/story/ui-forms-form--approved-layout`, enter a fictional name and activate **Save changes**. Expect the submitted name in the output and the action below the field. Manual result **Not run**.
+3. In [Tabs](http://127.0.0.1:6006/?path=/story/ui-forms-tabs--long-label) at `/?path=/story/ui-forms-tabs--long-label`, focus **Account** and press Right Arrow. Expect the Security panel to activate and the long Turkish tab label to keep its full accessible name. Manual result **Not run**.
+4. In [SettingsRow](http://127.0.0.1:6006/?path=/story/ui-forms-settings-row--narrow-switch-off) at `/?path=/story/ui-forms-settings-row--narrow-switch-off`, tab to the switch and press Space. Expect the switch to change state with the Turkish copy wrapped beside it. Manual result **Not run**.
+5. In [FileUpload](http://127.0.0.1:6006/?path=/story/ui-forms-file-upload--native-form) at `/?path=/story/ui-forms-file-upload--native-form`, choose a fictional text file and activate **Reset**. Expect the filename to appear, then clear along with the native form field. Manual result **Not run**.
+6. In [Site Login](http://127.0.0.1:6006/?path=/story/ui-forms-site-login-sign-in-page--default&globals=brand:platform;mode:dark) at `/?path=/story/ui-forms-site-login-sign-in-page--default`, use the password visibility button, then locate the policy and return links with the keyboard. Expect the password to alternate between hidden and visible and the links to have usable focus. Manual result **Not run**. Real provider sign-in and account changes were outside the fixture check.
+
+7. In [Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--keyboard), tab to the trigger and press Enter. Press Down Arrow twice, confirm Compact stays focused as the disabled option is skipped, then press Enter. Reopen and press Escape to return focus to the trigger. In [Approved Triggers](http://127.0.0.1:6006/?path=/story/ui-forms-select--approved-triggers), check that long labels clear the chevron at both heights. Manual result **Not run**.
 
 ## shared-ui-inventory
 

@@ -19,6 +19,7 @@
 
 :where(:root, [data-theme], [data-brand]) {
   --success-text: color-mix(in srgb, var(--success) 50%, var(--foreground));
+  --destructive-text: color-mix(in srgb, var(--destructive) 65%, var(--foreground));
   --warning-text: color-mix(in srgb, var(--warning) 50%, var(--foreground));
 }
 

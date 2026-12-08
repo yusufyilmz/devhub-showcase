@@ -34,7 +34,7 @@ function fieldHelperText(error?: string, success?: string, warning?: string, hel
 function FieldLabel({ className, htmlFor, label, required }: FieldLabelOptions) {
   if (!label) return null;
   return (
-    <Label className={cn(className, required && textFieldStyles.fieldLabel)} htmlFor={htmlFor}>
+    <Label className={cn("wrap-anywhere", className)} htmlFor={htmlFor} required={required}>
       {label}
     </Label>
   );
@@ -46,6 +46,7 @@ function FieldMessage({ className, errorId, helperId, state, text }: FieldMessag
     <Typography
       className={cn(helperTextVariants({ state }), className)}
       id={state === "error" ? errorId : helperId}
+      role={state === "error" ? "alert" : undefined}
       variant="caption"
     >
       {text}
