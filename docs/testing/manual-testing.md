@@ -156,7 +156,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Appearance picker, fonts, tokens and stored preferences | Implemented | [Open guide](#appearance) |
 | Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](#section-navigation) |
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](#shared-ui) |
-| Forms library implementation | Local Storybook fixtures for the 19 approved masters | [Open guide](#forms-library-implementation) |
+| Forms library implementation | Local Storybook fixtures for the 20 approved masters | [Open guide](#forms-library-implementation) |
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](#shared-buttons) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
 | Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
@@ -2791,6 +2791,8 @@ Start `pnpm storybook` locally. Use the fictional story data and switch between 
 4. In [SettingsRow](http://127.0.0.1:6006/?path=/story/ui-forms-settings-row--narrow-switch-off) at `/?path=/story/ui-forms-settings-row--narrow-switch-off`, tab to the switch and press Space. Expect the switch to change state with the Turkish copy wrapped beside it. Manual result **Not run**.
 5. In [FileUpload](http://127.0.0.1:6006/?path=/story/ui-forms-file-upload--native-form) at `/?path=/story/ui-forms-file-upload--native-form`, choose a fictional text file and activate **Reset**. Expect the filename to appear, then clear along with the native form field. Manual result **Not run**.
 6. In [Site Login](http://127.0.0.1:6006/?path=/story/ui-forms-site-login-sign-in-page--default&globals=brand:platform;mode:dark) at `/?path=/story/ui-forms-site-login-sign-in-page--default`, use the password visibility button, then locate the policy and return links with the keyboard. Expect the password to alternate between hidden and visible and the links to have usable focus. Manual result **Not run**. Real provider sign-in and account changes were outside the fixture check.
+
+7. In [Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--keyboard), tab to the trigger and press Enter. Press Down Arrow twice, confirm Compact stays focused as the disabled option is skipped, then press Enter. Reopen and press Escape to return focus to the trigger. In [Approved Triggers](http://127.0.0.1:6006/?path=/story/ui-forms-select--approved-triggers), check that long labels clear the chevron at both heights. Manual result **Not run**.
 
 ## shared-ui-inventory
 
