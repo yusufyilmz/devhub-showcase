@@ -76,6 +76,7 @@ export function SiteLoginScreen({
         ) : undefined
       }
       sessionEndpoint={urls.auth.session()}
+      showProviderIcon={false}
       submitLabel={siteText.submitLabel}
       successPath={settings.successPath}
       title={<LoginTitle emphasis={settings.titleEmphasis} lines={siteText.titleLines} />}

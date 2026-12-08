@@ -5,21 +5,16 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const state = instance.getEnum("state", {
-  default: "default",
-  disabled: "disabled",
-  error: "error",
-});
+const state = instance.getPropertyValue("state");
 const label = instance.getString("Label");
-const message = instance.getString("Message");
-const showMessage = instance.getBoolean("Show message");
-const disabled = state === "disabled" ? true : undefined;
-const helper = showMessage && state !== "error" ? figma.code` helperText="${message}"` : undefined;
-const error = showMessage && state === "error" ? figma.code` error="${message}"` : undefined;
+const message = instance.getBoolean("Show message") ? instance.getString("Message") : undefined;
+const input = instance.findInstance("Input");
+const text = input.type === "INSTANCE" ? input.getString("Text") : undefined;
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<TextField label="${label}"${helper}${error}${renderProp("disabled", disabled)} />`,
+  example: figma.code`<TextField${renderProp("label", label)}${renderProp(state === "error" ? "defaultValue" : "placeholder", text)}${renderProp("disabled", state === "disabled" || undefined)}${renderProp("state", state === "error" ? "error" : undefined)}${renderProp(state === "error" ? "error" : "helperText", message)} />`,
   id: "mydevstudio-text-field",
   imports: ['import { TextField } from "@shared/ui/text-field";'],
+  metadata: { nestable: true, props: { label, message, text } },
 };

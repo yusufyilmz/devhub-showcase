@@ -35,3 +35,47 @@ export const Checked: Story = { args: { checked: true } };
 export const Indeterminate: Story = { args: { checked: "indeterminate" } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = { args: { "aria-invalid": true } };
+
+export const ApprovedStates: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("checkbox", { name: "Partially selected" })).toHaveAttribute(
+      "aria-checked",
+      "mixed",
+    );
+    await userEvent.tab();
+    await expect(canvas.getByRole("checkbox", { name: "Unselected" })).toHaveFocus();
+  },
+  render: () => (
+    <div className="grid gap-sm">
+      {[
+        { checked: false, label: "Unselected" },
+        { checked: true, label: "Selected" },
+        { checked: "indeterminate", label: "Partially selected" },
+      ].flatMap(({ checked, label }) =>
+        [false, true].map((disabled) => {
+          const id = `${label.replaceAll(" ", "-")}-${disabled}`;
+          return (
+            <div className="flex items-center gap-2" key={id}>
+              <Checkbox
+                defaultChecked={checked === "indeterminate" ? checked : checked === true}
+                disabled={disabled}
+                id={id}
+              />
+              <label htmlFor={id}>
+                {label}
+                {disabled ? " (disabled)" : ""}
+              </label>
+            </div>
+          );
+        }),
+      )}
+      <div className="flex items-center gap-2">
+        <Checkbox aria-describedby="checkbox-error" aria-invalid id="required-option" />
+        <label htmlFor="required-option">Required</label>
+        <span className="text-sm text-[color:var(--clr-red-400)]" id="checkbox-error">
+          Select this option to continue
+        </span>
+      </div>
+    </div>
+  ),
+};

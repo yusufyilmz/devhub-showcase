@@ -6,10 +6,11 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const label = instance.getString("Label");
-const required = instance.getEnum("required", { false: "", true: " *" });
+const required = instance.getEnum("required", { false: undefined, true: true });
+const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<Label>${label}${required}</Label>`,
+  example: figma.code`<Label${renderProp("required", required)}>{${JSON.stringify(label)}}</Label>`,
   id: "mydevstudio-label",
   imports: ['import { Label } from "@shared/ui/label";'],
 };

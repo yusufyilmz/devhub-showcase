@@ -424,3 +424,31 @@ export const WideCanvas: StoryObj<typeof meta> = {
     ),
   ],
 };
+
+export const ApprovedStates: Story = {
+  render: () => (
+    <div className="grid gap-md p-lg">
+      <div className="grid w-full max-w-[310px] gap-sm">
+        <TextField
+          helperText="Choose a unique project name."
+          label="Project name"
+          placeholder="Enter a name"
+        />
+        <TextField
+          defaultValue="Untitled project"
+          disabled
+          helperText="Choose a unique project name."
+          label="Project name unavailable"
+        />
+      </div>
+      <div className="grid w-full max-w-[232px] gap-sm" lang="tr">
+        <TextField
+          defaultValue="Untitled project"
+          error="Bu proje adı zaten kullanılıyor. Farklı bir ad yazın."
+          label="Yayımlamak istediğiniz portfolyonun tam proje adı"
+        />
+        <TextField label="Portfolyo proje adı" placeholder="Bir ad girin" />
+      </div>
+    </div>
+  ),
+};

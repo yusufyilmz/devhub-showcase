@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const textFieldVariants = cva(
-  "ui-input flex w-full min-w-0 rounded-md border border-border bg-background px-md py-sm text-foreground shadow-none placeholder:text-muted-foreground motion-safe:transition-colors focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground dark:bg-foreground/5 dark:disabled:bg-muted",
+  "ui-input flex w-full min-w-0 rounded-md border border-muted-foreground bg-background px-md py-sm text-foreground shadow-none placeholder:text-muted-foreground motion-safe:transition-colors focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground dark:bg-foreground/5 dark:disabled:bg-muted",
   {
     defaultVariants: {
       size: "default",
@@ -54,7 +54,7 @@ export const helperTextVariants = cva("text-[0.8125rem] leading-[1.125rem]", {
   variants: {
     state: {
       default: "text-[var(--muted-foreground)]",
-      error: "text-destructive",
+      error: "text-[color:var(--clr-red-400)] dark:text-[color:var(--clr-red-700)]",
       success: "text-success-text",
       warning: "text-warning-text",
     },
@@ -95,7 +95,6 @@ export const textFieldStyles = {
     "absolute right-[var(--spacing-sm)] top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]",
   element4: "text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors",
   element5: "text-[var(--muted-foreground)]",
-  fieldLabel: "after:ml-0.5 after:text-destructive after:content-['*']",
   textArea: "w-full",
   textArea2: "min-h-[calc(var(--spacing-xl)*2)] resize-none",
   textArea3: "resize",

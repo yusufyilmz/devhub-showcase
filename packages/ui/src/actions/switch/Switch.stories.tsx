@@ -67,3 +67,27 @@ function PreferencesExample() {
 }
 
 export const Preferences: Story = { render: () => <PreferencesExample /> };
+
+export const ApprovedStates: Story = {
+  render: () => (
+    <div className="grid gap-sm">
+      {[
+        { checked: false, label: "Off" },
+        { checked: true, label: "On" },
+      ].flatMap(({ checked, label }) =>
+        [false, true].map((disabled) => {
+          const id = `switch-${label}-${disabled}`;
+          return (
+            <div className="flex items-center gap-2" key={id}>
+              <Switch defaultChecked={checked} disabled={disabled} id={id} />
+              <label htmlFor={id}>
+                {label}
+                {disabled ? " (disabled)" : ""}
+              </label>
+            </div>
+          );
+        }),
+      )}
+    </div>
+  ),
+};

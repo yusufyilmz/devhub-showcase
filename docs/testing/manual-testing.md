@@ -88,6 +88,7 @@
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
+- [Forms library implementation](#forms-library-implementation)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
@@ -155,6 +156,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Appearance picker, fonts, tokens and stored preferences | Implemented | [Open guide](#appearance) |
 | Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](#section-navigation) |
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](#shared-ui) |
+| Forms library implementation | Local Storybook fixtures for the 19 approved masters | [Open guide](#forms-library-implementation) |
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](#shared-buttons) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
 | Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
@@ -2778,6 +2780,17 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 - **Cards.** Open Catalog Item Card, Metric Card, and the Card variant matrix. Check selected and unavailable catalog items, portrait and landscape previews, trend direction, compact metrics, and ghost and outline surfaces.
 - **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
 - **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
+
+## forms-library-implementation
+
+Start `pnpm storybook` locally. Use the fictional story data and switch between light, dark and Copper Light. Use Platform Dark for sign-in and the selected-file example. Review at phone and wider viewport sizes. The [Forms batch record](../designs/figma-ui-ready.md#forms-batch-checks) lists the automated results. Manual replay remains **Not run**.
+
+1. In [Input](http://127.0.0.1:6006/?path=/story/ui-forms-input--approved-states) and [Textarea](http://127.0.0.1:6006/?path=/story/ui-forms-textarea--approved-states), use `/?path=/story/ui-forms-input--approved-states` and `/?path=/story/ui-forms-textarea--approved-states`. Tab through both sizes, edit the long input value and add a line to the textarea. Expect a visible focus ring, editable single-line input and a growing textarea. Manual result **Not run**.
+2. In [Form](http://127.0.0.1:6006/?path=/story/ui-forms-form--approved-layout) at `/?path=/story/ui-forms-form--approved-layout`, enter a fictional name and activate **Save changes**. Expect the submitted name in the output and the action below the field. Manual result **Not run**.
+3. In [Tabs](http://127.0.0.1:6006/?path=/story/ui-forms-tabs--long-label) at `/?path=/story/ui-forms-tabs--long-label`, focus **Account** and press Right Arrow. Expect the Security panel to activate and the long Turkish tab label to keep its full accessible name. Manual result **Not run**.
+4. In [SettingsRow](http://127.0.0.1:6006/?path=/story/ui-forms-settings-row--narrow-switch-off) at `/?path=/story/ui-forms-settings-row--narrow-switch-off`, tab to the switch and press Space. Expect the switch to change state with the Turkish copy wrapped beside it. Manual result **Not run**.
+5. In [FileUpload](http://127.0.0.1:6006/?path=/story/ui-forms-file-upload--native-form) at `/?path=/story/ui-forms-file-upload--native-form`, choose a fictional text file and activate **Reset**. Expect the filename to appear, then clear along with the native form field. Manual result **Not run**.
+6. In [Site Login](http://127.0.0.1:6006/?path=/story/ui-forms-site-login-sign-in-page--default&globals=brand:platform;mode:dark) at `/?path=/story/ui-forms-site-login-sign-in-page--default`, use the password visibility button, then locate the policy and return links with the keyboard. Expect the password to alternate between hidden and visible and the links to have usable focus. Manual result **Not run**. Real provider sign-in and account changes were outside the fixture check.
 
 ## shared-ui-inventory
 

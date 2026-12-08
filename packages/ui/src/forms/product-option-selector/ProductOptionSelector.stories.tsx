@@ -33,3 +33,26 @@ export const Narrow: Story = {
     ),
   ],
 };
+
+export const ApprovedWidths: Story = {
+  args: {
+    description: "Kullanılabilir renklerden birini seçin.",
+    label: "Ürün rengi",
+    options: [
+      { label: "Güneşte kurutulmuş domates", swatch: "tomato", value: "tomato" },
+      { label: "Pea", swatch: "mediumseagreen", value: "pea" },
+      { disabled: true, label: "Lemon", swatch: "gold", value: "lemon" },
+    ],
+  },
+  render: (args) => (
+    <div className="grid gap-md" lang="tr">
+      {[308, 440].flatMap((width) =>
+        (["pills", "swatches"] as const).map((variant) => (
+          <div className="w-full" key={`${width}-${variant}`} style={{ maxWidth: width }}>
+            <ProductOptionSelector {...args} name={`${width}-${variant}`} variant={variant} />
+          </div>
+        )),
+      )}
+    </div>
+  ),
+};

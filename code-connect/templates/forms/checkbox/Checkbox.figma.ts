@@ -14,7 +14,7 @@ const disabled = instance.getEnum("disabled", { false: undefined, true: true });
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<Checkbox${renderProp("checked", checked)}${renderProp("disabled", disabled)} />`,
+  example: figma.code`<Checkbox${renderProp("defaultChecked", checked)}${renderProp("disabled", disabled)} />`,
   id: "mydevstudio-checkbox",
   imports: ['import { Checkbox } from "@shared/ui/checkbox";'],
 };
