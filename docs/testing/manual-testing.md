@@ -60,6 +60,7 @@
 - [PageForge assistant review](#pageforge-assistant)
 - [PageForge block templates, list and gallery sections — manual testing](#pageforge-block-templates)
 - [PageForge Site Builder, Page Builder, layout and section visibility](#pageforge-builder)
+- [Page Builder preview device and appearance](#ui-layout-review-checks)
 - [PageForge collections](#pageforge-collections)
 - [PageForge custom domains](#pageforge-domains)
 - [PageForge platform expansion decisions](#pageforge-expansion)
@@ -1988,6 +1989,15 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
 
 ---
+
+## ui-layout-review-checks
+
+### Page Builder preview device and appearance
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--preview-device-and-appearance) at `/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--preview-device-and-appearance`. After story playback selects Phone and Dark, select Desktop, then Light. **Expected:** Desktop changes the device and keeps Dark. Light changes only the preview appearance. **Automated result:** The Phone and Dark playback passed. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--layout-and-sections) at `/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--layout-and-sections`. Observe the initial Light fixture, change the preview to Dark, then reset the story. In a disposable Studio draft repeat with stored System appearance and reopen the saved draft. Use [Studio](http://localhost:3001/studio) at `/studio` and open Page Builder for the disposable draft. **Expected:** The fixture resets to Light. A System draft initially follows the browser. The preview override leaves the stored site preference intact. **Manual result:** **Not run**.
 
 ## pageforge-builder
 

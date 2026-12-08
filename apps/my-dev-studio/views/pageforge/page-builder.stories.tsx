@@ -68,3 +68,22 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const LayoutAndSections: Story = {};
+
+export const PreviewDeviceAndAppearance: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const phone = canvas.getByRole("button", { name: "Phone" });
+    const dark = canvas.getByRole("button", { name: "Dark" });
+    await userEvent.click(phone);
+    await userEvent.click(dark);
+    if (
+      phone.getAttribute("aria-pressed") !== "true" ||
+      dark.getAttribute("aria-pressed") !== "true"
+    ) {
+      throw new Error("Phone and Dark must both be selected in the preview toolbar.");
+    }
+    const page = canvas.getByRole("region", { name: "Page canvas" });
+    if (page.querySelector('[data-theme="dark"]') === null) {
+      throw new Error("The page canvas must use the selected dark appearance.");
+    }
+  },
+};
