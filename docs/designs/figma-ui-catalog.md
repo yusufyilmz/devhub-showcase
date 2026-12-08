@@ -28,7 +28,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1042) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.04-typography.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) | 33 | Reviewed scopes in the register. Check width, theme and state. |
 | [PageHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=729-8114) | 21 | Reviewed scopes in the register. Check width, theme and state. |
 | [Typography](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=947-18430) | 21 | Reviewed scopes in the register. Check width, theme and state. |
@@ -39,7 +39,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20891) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.05-actions.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-856) | 96 | Reviewed scopes in the register. Check width, theme and state. |
 | [IconButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=240-4043) | 3 | Reviewed scopes in the register. Check width, theme and state. |
 | [StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103) | 30 | Reviewed scopes in the register. Check width, theme and state. |
@@ -59,7 +59,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20892) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.06-cards.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Card](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-474) | 14 | Reviewed scopes in the register. Check width, theme and state. |
 | [Card / Appearance](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=135-587) | 5 | Internal part or artwork. Reuse through its owner. |
 | [Card / Accent](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=135-597) | 5 | Internal part or artwork. Reuse through its owner. |
@@ -78,7 +78,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20893) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.07-forms.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Input](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2228) | 10 | Reviewed scopes in the register. Check width, theme and state. |
 | [TextField](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=232-3869) | 3 | Reviewed scopes in the register. Check width, theme and state. |
 | [Textarea](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2244) | 10 | Reviewed scopes in the register. Check width, theme and state. |
@@ -106,7 +106,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20894) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.08-overlays.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Dialog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=173-978) | 3 | Reviewed scopes in the register. Check width, theme and state. |
 | [AlertDialog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=244-5470) | 2 | Reviewed scopes in the register. Check width, theme and state. |
 | [Drawer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=228-3091) | 5 | Reviewed scopes in the register. Check width, theme and state. |
@@ -132,7 +132,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20895) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.09-feedback.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Badge](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2260) | 6 | Reviewed scopes in the register. Check width, theme and state. |
 | [Chip](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=244-5493) | 21 | Reviewed scopes in the register. Check width, theme and state. |
 | [Tag](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=244-5498) | 18 | Reviewed scopes in the register. Check width, theme and state. |
@@ -152,7 +152,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20896) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.10-layout.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Flex](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=173-929) | 6 | Reviewed scopes in the register. Check width, theme and state. |
 | [Resizable](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=248-5673) | 4 | Reviewed scopes in the register. Check width, theme and state. |
 | [Separator](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2273) | 2 | Reviewed scopes in the register. Check width, theme and state. |
@@ -182,7 +182,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20897) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.11-planning.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Event Calendar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-16789) | 6 | Check the open scope in the owner plan. |
 | [Scheduling / Event](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=795-12914) | 4 | Reviewed scopes in the register. Check width, theme and state. |
 | [Scheduling / Day cell](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=795-12931) | 8 | Reviewed scopes in the register. Check width, theme and state. |
@@ -208,7 +208,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20898) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.12-socials.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [ActivityItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5420) | 2 | Reviewed scopes in the register. Check width, theme and state. |
 | [CommentItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5437) | 1 | Reviewed scopes in the register. Check width, theme and state. |
 | [CommentComposer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5456) | 2 | Reviewed scopes in the register. Check width, theme and state. |
@@ -224,7 +224,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.13-editors.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [SectionTreeItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=863-16828) | 6 | Reviewed scopes in the register. Check width, theme and state. |
 | [Wizard / StepItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-17997) | 4 | Internal part or artwork. Reuse through its owner. |
 | [WizardStepper](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-18010) | 12 | Internal part or artwork. Reuse through its owner. |
@@ -256,7 +256,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20900) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.14-displays.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [ListItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=248-5731) | 1 | Check the open scope in the owner plan. |
 | [List](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=248-5734) | 1 | Check the open scope in the owner plan. |
 | [LogoCloud / Tile](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=947-18477) | 1 | Check the open scope in the owner plan. |
@@ -290,7 +290,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20901) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.15-navigation.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Brand](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5285) | 3 | Reviewed scopes in the register. Check width, theme and state. |
 | [LanguageSelector](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5297) | 4 | Reviewed scopes in the register. Check width, theme and state. |
 | [ThemeModeSwitch](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5326) | 3 | Reviewed scopes in the register. Check width, theme and state. |
@@ -341,7 +341,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20902) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.16-chat.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [AI / SuggestionCard](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-18643) | 2 | Reviewed scopes in the register. Check width, theme and state. |
 | [AIComposer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-18656) | 8 | Check the open scope in the owner plan. |
 | [FeatureGuide](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=994-20958) | 4 | Internal part or artwork. Reuse through its owner. |
@@ -370,7 +370,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6112) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.17-customizers.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [CustomizerField](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6114) | 2 | Internal part or artwork. Reuse through its owner. |
 | [CustomizerGroup](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6128) | 5 | Internal part or artwork. Reuse through its owner. |
 | [ThemePickerOption](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6389) | 8 | Internal part or artwork. Reuse through its owner. |
@@ -391,7 +391,7 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 [Figma folder](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1210-1040) · [Owner decisions](../../.agents/plans/figma-ui-folders/02.18-assets.md)
 
 | Component or part | Variants or masters | Reuse guidance |
-| --- | ---: | --- |
+| --- | --: | --- |
 | [Sections / Showcase / Media / Orbit](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=271-6446) | 1 | Internal part or artwork. Reuse through its owner. |
 | [Sections / Showcase / Media / Signal](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=271-6454) | 1 | Internal part or artwork. Reuse through its owner. |
 | [Sections / Showcase / Media / Atlas](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=318-8458) | 1 | Internal part or artwork. Reuse through its owner. |
