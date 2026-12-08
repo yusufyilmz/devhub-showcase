@@ -87,6 +87,7 @@
 - [Shared public footer](#shared-footer)
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
+- [Socials threads, comments and composer](#ui-socials-review-checks)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
@@ -2778,6 +2779,16 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 - **Cards.** Open Catalog Item Card, Metric Card, and the Card variant matrix. Check selected and unavailable catalog items, portrait and landscape previews, trend direction, compact metrics, and ghost and outline surfaces.
 - **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
 - **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
+
+## ui-socials-review-checks
+
+### Socials threads, comments and composer
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--threads) at `/?path=/story/ui-socials-approved-states--threads`. Compare the empty thread and expand and collapse the available replies with the keyboard. **Expected:** The empty message is visible. The disclosure changes reply visibility and announces its state. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--composers) at `/?path=/story/ui-socials-approved-states--composers`. Activate a secondary composer action, then enter a message and submit. **Expected:** The secondary action leaves the draft in place. Submit sends it once. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--reactions) at `/?path=/story/ui-socials-approved-states--reactions`. Tab through the reactions panel and activate a filter. **Expected:** The selected filter exposes its pressed state and the panel remains keyboard accessible. **Manual result:** **Not run**.
 
 ## shared-ui-inventory
 

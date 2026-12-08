@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within } from "storybook/test";
 
+import { avatarStoryImage } from "../storybook/avatar-story-image";
 import {
   ActivityItem,
   ActivityItemLoading,
@@ -13,13 +14,9 @@ const meta = { title: "UI/Socials/Approved States" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const photo = new URL(
-  "../../../../apps/my-dev-studio/public/android_icon_yusuf.png",
-  import.meta.url,
-).href;
 const comment = {
   author: "Alex Rivera",
-  avatarSrc: photo,
+  avatarSrc: avatarStoryImage,
   body: "The updated design is easier to read.",
   id: "review",
   time: "3h ago",
@@ -34,7 +31,7 @@ export const ActivityRows: Story = {
   render: () => (
     <div className="grid w-[328px] max-w-full gap-sm">
       <ActivityItem
-        avatarSrc={photo}
+        avatarSrc={avatarStoryImage}
         initials="AR"
         time="Just now"
         title="Alex Rivera shared an update"
