@@ -33,6 +33,7 @@
 - [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
 - [Studio editor header, sections and footer](#editor-presentation)
 - [Portfolio editor workspace — manual testing](#editor-workspace)
+- [Editor panels and revision loading](#ui-editors-review-checks)
 - [Application environment modules — manual testing](#environment-modules)
 - [Server-rendered fictional portfolios and images](#examples)
 - [Featured engineer portfolio](#featured-portfolio)
@@ -1112,6 +1113,19 @@ Return to the [manual testing index](#index).
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-editors-review-checks
+
+### Editor panels and revision loading
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--media) at `/?path=/story/ui-editors-approved-panels--media`. Choose a media item and confirm the selection, then reopen and cancel. **Expected:** Confirmation returns the selected item. Cancel leaves the selection unchanged. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--import) at `/?path=/story/ui-editors-approved-panels--import`. Read the validation issue in the blocked import fixture and inspect the apply control. **Expected:** The issue is visible and apply is disabled while blocked. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--inline-text) at `/?path=/story/ui-editors-approved-panels--inline-text`. Edit the text, review the changed preview and use the panel actions. **Expected:** Editing reaches the preview and the save and cancel controls remain reachable. **Manual result:** **Not run**.
+4. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--section-details) at `/?path=/story/ui-editors-approved-panels--section-details`. Read the selected section details and operate a visible setting. **Expected:** The inspector keeps its selected section and updates the setting. **Manual result:** **Not run**.
+5. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--collection-empty) at `/?path=/story/ui-editors-approved-panels--collection-empty`. Open the empty collection editor and inspect the available action. **Expected:** The empty message is visible and adding an entry is available. **Manual result:** **Not run**.
+6. [Open the fixture](http://localhost:6006/?path=/story/ui-portfolio-revision-history-editor--loading) at `/?path=/story/ui-portfolio-revision-history-editor--loading`. Open the loading history fixture and inspect it with the accessibility tree. **Expected:** Loading is announced and no false empty-history message appears. **Manual result:** **Not run**.
 
 ## editor-workspace
 
