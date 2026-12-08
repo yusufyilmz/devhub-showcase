@@ -29,47 +29,49 @@ const heading = {
   title: "My projects",
 };
 
+const marketingActions = (
+  <>
+    <StudioButton href="#studio">Open your studio</StudioButton>
+    <StudioButton href="#examples" variant="text">
+      Explore examples
+    </StudioButton>
+  </>
+);
+
+const studioActions = (
+  <>
+    <Button variant="secondary">Settings</Button>
+    <Button>New project</Button>
+  </>
+);
+
+function HeadingRole({ role }: { role: (typeof roles)[number] }) {
+  const marketing = role === "cinematic" || role === "landing";
+  const centered = role === "centered-page";
+  const accented = marketing || role === "standard-accent";
+  const roleHeading = {
+    ...heading,
+    accent: accented ? "Make it your own." : undefined,
+    eyebrow: centered ? undefined : heading.eyebrow,
+  };
+
+  return (
+    <PageHeading
+      actions={marketing ? marketingActions : studioActions}
+      breadcrumb={centered || marketing ? undefined : breadcrumb}
+      heading={role === "off" ? undefined : roleHeading}
+      role={role}
+    />
+  );
+}
+
 export const ApprovedRoles: Story = {
   render: () => (
     <div className="grid gap-xl">
       {[343, 760, 1120].map((width) => (
         <div className="grid w-full gap-xl" key={width} style={{ maxWidth: width }}>
           {roles.map((role) => (
-            <PageHeading
-              actions={
-                role === "cinematic" || role === "landing" ? (
-                  <>
-                    <StudioButton href="#studio">Open your studio</StudioButton>
-                    <StudioButton href="#examples" variant="text">
-                      Explore examples
-                    </StudioButton>
-                  </>
-                ) : (
-                  <>
-                    <Button variant="secondary">Settings</Button>
-                    <Button>New project</Button>
-                  </>
-                )
-              }
-              breadcrumb={
-                role === "centered-page" || role === "cinematic" || role === "landing"
-                  ? undefined
-                  : breadcrumb
-              }
-              heading={
-                role === "off"
-                  ? undefined
-                  : {
-                      ...heading,
-                      accent: ["cinematic", "landing", "standard-accent"].includes(role)
-                        ? "Make it your own."
-                        : undefined,
-                      eyebrow: role === "centered-page" ? undefined : heading.eyebrow,
-                    }
-              }
-              key={role}
-              role={role}
-            />
+            <HeadingRole key={role} role={role} />
           ))}
         </div>
       ))}
