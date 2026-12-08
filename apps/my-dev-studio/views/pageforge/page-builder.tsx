@@ -11,7 +11,7 @@ import type {
 } from "@shared/types";
 import { layoutSupportsRegion, pageRegionIds } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { type PreviewAppearance, PreviewToolbar } from "@shared/ui/layout";
+import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui/layout";
 import { NativeSelect } from "@shared/ui/native-select";
 import {
   PageForgeLayoutPicker,
@@ -60,11 +60,6 @@ export function PageBuilder({
   const editor = usePageDraft(initial, loadAction, saveAction);
   const [selected, setSelected] = useState<string>(initial.document.placements[0]?.id ?? "");
   const [dirty, setDirty] = useState(false);
-  const [phone, setPhone] = useState(false);
-  const [previewAppearance, setPreviewAppearance] = useState<PreviewAppearance | null>(null);
-  const systemTheme = useSystemPageForgeTheme();
-  const websiteAppearance =
-    previewAppearance ?? (settings.theme === "system" ? systemTheme : settings.theme);
   const [kind, setKind] = useState<keyof typeof starters>("text");
   const addButton = useRef<HTMLButtonElement>(null);
 
@@ -81,9 +76,6 @@ export function PageBuilder({
   const active = placements.find(({ id }) => id === selected);
   const section = editor.draft.sections.find(({ id }) => id === active?.sectionId)?.document;
   const locked = editor.busy || editor.retry;
-  const labels = Object.fromEntries(pages.map(({ id, title }) => [id, title]));
-  const hrefForPage = (id: string) => (labels[id] ? previewPath(siteId, id) : undefined);
-
   function focusAfter(id: string | undefined) {
     requestAnimationFrame(() => {
       if (id) document.getElementById(`outline-${id}`)?.focus();
@@ -338,33 +330,65 @@ export function PageBuilder({
             />
           )}
         </div>
-        <section aria-label="Page canvas" className="grid min-w-0 content-start gap-sm">
-          <PreviewToolbar
-            appearance={websiteAppearance}
-            device={phone ? "phone" : "desktop"}
-            onAppearanceChange={setPreviewAppearance}
-            onDeviceChange={(device) => setPhone(device === "phone")}
-          />
-          <div
-            className={
-              phone
-                ? "mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-border"
-                : "w-full overflow-hidden rounded-xl border border-border"
-            }
-          >
-            <PageForgePageComposition
-              assetUrl={(id) => draftAssetPath(siteId, id)}
-              content={editor.draft}
-              embedded
-              hrefForPage={hrefForPage}
-              mediaPlaceholders
-              navigationLabels={labels}
-              pageId={pageId}
-              settings={previewAppearance ? { ...settings, theme: previewAppearance } : settings}
-            />
-          </div>
-        </section>
+        <PageBuilderCanvas
+          content={editor.draft}
+          pageId={pageId}
+          pages={pages}
+          settings={settings}
+          siteId={siteId}
+        />
       </div>
     </main>
+  );
+}
+
+function PageBuilderCanvas({
+  content,
+  pageId,
+  pages,
+  settings,
+  siteId,
+}: {
+  content: PageForgeDraft;
+  pageId: string;
+  pages: { id: string; title: string }[];
+  settings: PageForgeSettings;
+  siteId: string;
+}) {
+  const [device, setDevice] = useState<PreviewDevice>("desktop");
+  const [previewAppearance, setPreviewAppearance] = useState<PreviewAppearance | null>(null);
+  const systemTheme = useSystemPageForgeTheme();
+  const websiteAppearance =
+    previewAppearance ?? (settings.theme === "system" ? systemTheme : settings.theme);
+  const labels = Object.fromEntries(pages.map(({ id, title }) => [id, title]));
+  const hrefForPage = (id: string) => (labels[id] ? previewPath(siteId, id) : undefined);
+
+  return (
+    <section aria-label="Page canvas" className="grid min-w-0 content-start gap-sm">
+      <PreviewToolbar
+        appearance={websiteAppearance}
+        device={device}
+        onAppearanceChange={setPreviewAppearance}
+        onDeviceChange={setDevice}
+      />
+      <div
+        className={
+          device === "phone"
+            ? "mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-border"
+            : "w-full overflow-hidden rounded-xl border border-border"
+        }
+      >
+        <PageForgePageComposition
+          assetUrl={(id) => draftAssetPath(siteId, id)}
+          content={content}
+          embedded
+          hrefForPage={hrefForPage}
+          mediaPlaceholders
+          navigationLabels={labels}
+          pageId={pageId}
+          settings={previewAppearance ? { ...settings, theme: previewAppearance } : settings}
+        />
+      </div>
+    </section>
   );
 }
