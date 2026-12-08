@@ -519,7 +519,7 @@ Centered overlay at 40% black. The panel is `{colors.canvas}`, radius `{rounded.
 
 ### Typography component
 
-`packages/ui/src/display/typography`
+`packages/ui/src/typography`
 
 Use the named variants instead of setting size by hand. `h1`–`h6` map to the table above. `body1` is `{typography.body}`. `body2` and `small` are 14px. `caption` and `overline` are 12px. Overline is uppercase with wide tracking. `code` sits on `{colors.muted}` with `{rounded.sm}` and 6px horizontal padding. Color options are `default`, `muted`, `primary`, `destructive`, `success`, `warning`, and `info`.
 

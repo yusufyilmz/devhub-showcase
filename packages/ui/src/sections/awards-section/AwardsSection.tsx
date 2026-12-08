@@ -1,8 +1,8 @@
 import { cn } from "cn";
 
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
-import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
 
 export function AwardsSection(props: SectionProps) {

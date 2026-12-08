@@ -6,9 +6,9 @@ import { Bot, FileUp, PenLine, UserRound } from "lucide-react";
 import { portfolioTypes } from "@shared/types";
 
 import { Button } from "../actions/button";
-import { Eyebrow } from "../display/typography";
 import { SelectField } from "../forms";
 import { Flex } from "../layout/flex";
+import { Eyebrow } from "../typography";
 import { PortfolioTypePicker } from "./portfolio-type-picker";
 import type { GuidedOnboardingProps, SetupNavigationProps } from "./types";
 

@@ -4,8 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Card } from "../../cards";
-import { Typography } from "../../display/typography";
 import { FlexCol } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { ThemeCustomizer } from "./ThemeCustomizer";
 
 /**

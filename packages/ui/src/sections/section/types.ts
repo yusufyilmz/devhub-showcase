@@ -70,7 +70,6 @@ export type SectionFrameSurface = "plain" | "muted" | "card";
 export type SectionFrameWidth = "contained" | "reading" | "bleed";
 /** Decorative background. `glow` paints the theme aurora (live home hero) behind the content. */
 export type SectionFrameBackgroundEffect = "none" | "glow";
-export type SectionHeadingLevel = 1 | 2 | 3;
 
 export type SectionFrameProps = PropsWithChildren<{
   id?: string;
@@ -87,17 +86,6 @@ export type SectionFrameProps = PropsWithChildren<{
   sectionType?: string;
   layout?: string;
 }>;
-
-export type SectionHeadingProps = {
-  id: string;
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  level: SectionHeadingLevel;
-  /** Visual hierarchy is independent of the document heading level. */
-  variant?: "standard" | "display-sm" | "display" | "display-lg";
-  className?: string;
-};
 
 export type CardType =
   | "animated"

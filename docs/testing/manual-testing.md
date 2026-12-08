@@ -88,6 +88,7 @@
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
+- [Shared Typography and headings](#shared-typography-headings)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
@@ -2779,6 +2780,14 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 - **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
 - **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
 
+## shared-typography-headings
+
+Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark at phone and desktop widths. The [Typography implementation record](../designs/figma-ui-ready.md#typography-implementation-checks) lists the automated checks.
+
+1. Open [Approved typography roles](http://127.0.0.1:6006/?path=/story/ui-typography-typography--approved-roles) at `/?path=/story/ui-typography-typography--approved-roles`. Compare heading weights, code and overline. Expect the visual h4 sample to expose heading level 2. Manual result **Not run**.
+2. Open [Responsive section headings](http://127.0.0.1:6006/?path=/story/ui-typography-section-heading--responsive-compositions) at `/?path=/story/ui-typography-section-heading--responsive-compositions`. Resize from phone to desktop and inspect the library-stat example. Expect its stat and accent to wrap with the title. Manual result **Not run**.
+3. Open [Page heading roles](http://127.0.0.1:6006/?path=/story/ui-typography-page-heading--approved-roles) at `/?path=/story/ui-typography-page-heading--approved-roles`. Inspect the Off and Centered Page examples at a phone width. Expect Off to retain breadcrumb and actions and Centered Page to center its action row. Manual result **Not run**.
+
 ## shared-ui-inventory
 
 **Shared UI review inventory**
@@ -2948,7 +2957,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 | [display/media](../../packages/ui/src/display/media) | See group exports | UI/Display/Media/Work Media | Pending |
 | [display/table](../../packages/ui/src/core/table.tsx) | `@shared/ui/table` | UI/Display/Table | Pending |
 | [display/timeline](../../packages/ui/src/display/timeline) | `@shared/ui/timeline` | UI/Display/Timeline | Pending |
-| [display/typography](../../packages/ui/src/display/typography) | `@shared/ui/typography` | UI/Display/Typography | Pending |
+| [typography](../../packages/ui/src/typography) | `@shared/ui/typography` | UI/Typography | Pending |
 
 ### Cards
 

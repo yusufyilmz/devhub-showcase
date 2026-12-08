@@ -1,3 +1,8 @@
+export { SectionHeading } from "../../typography/section-heading/SectionHeading";
+export type {
+  SectionHeadingLevel,
+  SectionHeadingProps,
+} from "../../typography/section-heading/types";
 export { Section } from "./Section";
 export { SectionAccordion } from "./SectionAccordion";
 export { SectionCarousel } from "./SectionCarousel";
@@ -6,7 +11,6 @@ export { SectionHeader } from "./SectionHeader";
 export { SectionItemCard } from "./SectionItemCard";
 export { SectionTabs } from "./SectionTabs";
 export { SectionFrame, sectionFrameProseClassName } from "./section-frame";
-export { SectionHeading } from "./section-heading";
 export type {
   SectionAccordionOptions,
   SectionCarouselOptions,
@@ -17,8 +21,6 @@ export type {
   SectionFrameWidth,
   SectionGridOptions,
   SectionHeaderProps,
-  SectionHeadingLevel,
-  SectionHeadingProps,
   SectionItem,
   SectionItemCardOptions,
   SectionSurfaceProps,

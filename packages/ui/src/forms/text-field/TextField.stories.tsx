@@ -5,8 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../actions/button";
 import { Card } from "../../cards";
-import { Typography } from "../../display/typography";
 import { FlexCol, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { SearchField, TextArea, TextField } from "./TextField";
 
 /**

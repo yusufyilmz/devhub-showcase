@@ -1,14 +1,11 @@
 import { cva } from "class-variance-authority";
 
-export const typographyVariants = cva("text-[var(--foreground)]", {
+export const typographyVariants = cva("font-normal text-foreground", {
   defaultVariants: {
     align: "left",
-    color: "default",
     decoration: "none",
-    transform: "none",
     truncate: "none",
     variant: "body1",
-    weight: "normal",
   },
   variants: {
     align: {
@@ -54,24 +51,24 @@ export const typographyVariants = cva("text-[var(--foreground)]", {
       body1: "text-base leading-relaxed",
       body2: "text-sm leading-relaxed",
       caption: "text-xs leading-normal",
-      code: "font-mono text-sm bg-[var(--muted)] px-1.5 py-0.5 rounded",
-      destructive: "text-[var(--destructive)]",
+      code: "font-mono text-sm font-medium leading-[1.4] bg-[var(--muted)] px-1.5 py-0.5 rounded",
+      destructive: "text-sm leading-[1.4] text-destructive",
       h1: "text-4xl font-bold leading-tight tracking-tight",
       h2: "text-3xl font-bold leading-tight tracking-tight",
       h3: "text-2xl font-semibold leading-tight tracking-tight",
       h4: "text-xl font-semibold leading-tight tracking-tight",
       h5: "text-lg font-semibold leading-tight tracking-tight",
       h6: "text-base font-semibold leading-tight tracking-tight",
-      info: "text-[var(--info)]",
+      info: "text-sm leading-[1.4] text-[color:color-mix(in_srgb,var(--info)_50%,var(--foreground))]",
       large: "text-lg leading-relaxed",
       lead: "text-lg leading-relaxed font-medium",
-      muted: "text-[var(--muted-foreground)]",
-      overline: "text-xs font-medium uppercase tracking-wide leading-normal",
+      muted: "text-sm leading-[1.4] text-muted-foreground",
+      overline: "text-xs font-medium uppercase tracking-[0.025em] leading-normal",
       small: "text-sm leading-normal",
       subtitle1: "text-lg leading-relaxed",
       subtitle2: "text-base leading-relaxed",
-      success: "text-success-text",
-      warning: "text-warning-text",
+      success: "text-sm leading-[1.4] text-success-text",
+      warning: "text-sm leading-[1.4] text-warning-text",
     },
     weight: {
       black: "font-black",

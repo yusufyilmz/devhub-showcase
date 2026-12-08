@@ -3,7 +3,7 @@ import type React from "react";
 import type { ChatMessage } from "@shared/types";
 import { formatTimestamp } from "@shared/utils";
 
-import { Typography } from "../../display/typography";
+import { Typography } from "../../typography";
 
 export const ChatMessageItem: React.FC<{ message: ChatMessage }> = ({ message }) => {
   return (

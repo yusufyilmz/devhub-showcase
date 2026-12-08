@@ -1,5 +1,4 @@
-import { cn } from "cn";
-
+import { PageHeading } from "../../typography/page-heading/PageHeading";
 import { pageHeaderStyles } from "./styles";
 import type { PageHeaderCompositionProps, PageHeaderProps } from "./types";
 
@@ -16,29 +15,6 @@ export function PageHeader(props: PageHeaderProps) {
   );
 }
 
-function PageHeaderComposition({
-  actions,
-  breadcrumb,
-  children,
-  className,
-  heading,
-}: PageHeaderCompositionProps) {
-  const Heading = `h${heading?.level ?? 2}` as const;
-
-  return (
-    <header className={cn(pageHeaderStyles.composition, className)}>
-      {breadcrumb && <div className={pageHeaderStyles.breadcrumb}>{breadcrumb}</div>}
-      {heading && (
-        <div className={pageHeaderStyles.heading}>
-          {heading.eyebrow && <p className={pageHeaderStyles.eyebrow}>{heading.eyebrow}</p>}
-          <Heading className={pageHeaderStyles.title}>{heading.title}</Heading>
-          {heading.description && (
-            <p className={pageHeaderStyles.description}>{heading.description}</p>
-          )}
-        </div>
-      )}
-      {children}
-      {actions && <div className={pageHeaderStyles.actions}>{actions}</div>}
-    </header>
-  );
+function PageHeaderComposition({ variant: _variant, ...props }: PageHeaderCompositionProps) {
+  return <PageHeading role="app-page" {...props} />;
 }

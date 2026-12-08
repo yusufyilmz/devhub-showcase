@@ -18,13 +18,13 @@ import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
 import { Alert } from "../../core/alert";
-import { Typography } from "../../display/typography";
 import { Input } from "../../forms/input/input";
 import { Label as LibraryLabel } from "../../forms/label/label";
 import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select/native-select";
 import { TextField } from "../../forms/text-field";
 import { FlexBetween, FlexCol, FlexRow } from "../../layout/flex";
 import { companionAccentValue } from "../../theme/companion-accent";
+import { Typography } from "../../typography";
 import { themeCustomizerStyles } from "../customizers/styles";
 import type {
   BrandOption,

@@ -4,9 +4,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
-import { Typography } from "../../display/typography";
 import { SectionFrame } from "../../sections/section/section-frame";
-import { SectionHeading } from "../../sections/section/section-heading";
+import { Typography } from "../../typography";
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { FlexCol } from "../flex";
 import {
   Background,

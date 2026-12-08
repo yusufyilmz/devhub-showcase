@@ -10,7 +10,6 @@ import { Button } from "../../actions/button";
 import { IconButton } from "../../actions/icon-button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
 import { CodeBlock } from "../../display/code";
-import { Typography } from "../../display/typography";
 import { Checkbox } from "../../forms/checkbox/checkbox";
 import { Input, Input as LibraryInput } from "../../forms/input/input";
 import { Label, Label as LibraryLabel } from "../../forms/label/label";
@@ -22,6 +21,7 @@ import {
   SelectValue,
 } from "../../forms/select/select";
 import { FlexBetween, FlexCenter, FlexCol, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { componentCustomizerStyles, customizerVariants } from "../customizers/styles";
 import type { ComponentCustomizerProps } from "../customizers/types";
 

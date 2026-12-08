@@ -3,8 +3,8 @@
 import { cn } from "cn";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../../core/avatar";
-import { Typography } from "../../display/typography";
 import { Flex, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { chatMessageBubbleStyles } from "../styles";
 import type { ChatMessageBubbleProps } from "../types";
 

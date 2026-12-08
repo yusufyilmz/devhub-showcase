@@ -1,4 +1,4 @@
-import { eyebrowClass } from "../display/typography";
+import { eyebrowClass } from "../typography";
 
 export const languageSettingsEditorStyles = {
   element1:
