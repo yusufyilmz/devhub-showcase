@@ -89,6 +89,7 @@
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Forms library implementation](#forms-library-implementation)
+- [Themed form error copy](#ui-forms-review-checks)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
@@ -2780,6 +2781,14 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 - **Cards.** Open Catalog Item Card, Metric Card, and the Card variant matrix. Check selected and unavailable catalog items, portrait and landscape previews, trend direction, compact metrics, and ghost and outline surfaces.
 - **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
 - **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
+
+## ui-forms-review-checks
+
+### Themed form error copy
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-forms-text-field--approved-states) at `/?path=/story/ui-forms-text-field--approved-states`. Compare the invalid TextField in Light, Dark and Copper. Inspect the error copy, required marker and invalid border. **Expected:** Error copy and required markers follow the scoped destructive text token. The invalid border follows the destructive border color. **Manual result:** **Not run**.
 
 ## forms-library-implementation
 

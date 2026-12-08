@@ -29,7 +29,7 @@ function VerificationCode({ initialValue = "", invalid = false }) {
         </InputOTPGroup>
       </InputOTP>
       {invalid && (
-        <p className="text-sm text-[color:var(--clr-red-400)]" id="code-retry" role="alert">
+        <p className="text-sm text-destructive-text" id="code-retry" role="alert">
           That code did not match. Enter the latest six-digit code.
         </p>
       )}

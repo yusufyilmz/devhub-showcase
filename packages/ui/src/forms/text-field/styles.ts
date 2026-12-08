@@ -54,7 +54,7 @@ export const helperTextVariants = cva("text-[0.8125rem] leading-[1.125rem]", {
   variants: {
     state: {
       default: "text-[var(--muted-foreground)]",
-      error: "text-[color:var(--clr-red-400)] dark:text-[color:var(--clr-red-700)]",
+      error: "text-destructive-text",
       success: "text-success-text",
       warning: "text-warning-text",
     },

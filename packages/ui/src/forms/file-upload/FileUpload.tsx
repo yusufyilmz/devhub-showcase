@@ -101,7 +101,7 @@ export function FileUpload({
         <p
           className={cn(
             "text-xs leading-normal text-muted-foreground",
-            error && "text-[color:var(--clr-red-400)] dark:text-[color:var(--clr-red-700)]",
+            error && "text-destructive-text",
           )}
           id={messageId}
           role={error ? "alert" : undefined}
