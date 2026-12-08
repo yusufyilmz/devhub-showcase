@@ -19,6 +19,7 @@ export {
 export * from "./code";
 export * from "./collection-view";
 export * from "./data-table";
+export * from "./feature-masonry/FeatureMasonry";
 export * from "./folder-stack";
 export * from "./google-import";
 export * from "./iframe-preview";

@@ -27,5 +27,6 @@ export const codeVariants = cva(
 );
 
 export const codeStyles = {
-  element1: "block p-4 overflow-x-auto",
+  element1:
+    "block min-w-0 max-w-full overflow-x-auto whitespace-pre p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 } as const;
