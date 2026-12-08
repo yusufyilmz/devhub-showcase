@@ -4,27 +4,20 @@ Workspace package: `@shared/lib` in `packages/lib`. Read [the catalog](../../../
 
 | Area | Source | Public imports |
 | --- | --- | --- |
-| Aggregate | `src/index.ts` | `@shared/lib` (Fitness and Studio aggregates; not every subpath) |
-| Database | `src/db/` | `@shared/lib/db/*`, `@shared/lib/migrations/*` |
-| Typed auth clients | `src/db/clients/` | `@shared/lib/supabase`, `@shared/lib/supabase/browser`, `@shared/lib/supabase/server` |
-| Generated database types | `src/db/generated/database.types.ts` | `@shared/types` |
-| Repositories | `src/repositories/` | Exported `@shared/lib/repositories/*` entries |
-| Domain services | `src/services/` | Exported domain and `@shared/lib/services/*` entries |
-| Validation | `src/schemas/` | `@shared/lib/schemas`, `@shared/lib/profiles`, `@shared/lib/section` |
-| Models | `src/types/` | `@shared/types` |
-| Redis | `src/cache/` | `@shared/lib/services/rate-limits` |
-| General rate limiter | `src/services/rate-limiter/index.ts` | `@shared/lib/services/rate-limiter` |
-
-Services are grouped by profile, portfolio, management, workspace, task, schedule, meal, notifications, companion, rate-limiter, Fitness and Studio. Repositories are grouped by profile, portfolio, management, workspace and notifications.
+| Service APIs | `src/services/<domain>` | Declared `@shared/lib/services/*` subpaths in the manifest |
+| Persistence | `src/repositories`, `src/db` | Internal implementations behind service APIs |
+| Validation and database contracts | `packages/types/src` (repository root) | `@shared/types/profile`, `@shared/types/section`, `@shared/types/supabase` |
+| Rate limits | `src/services/rate-limiter` | `@shared/lib/services/rate-limits` |
+| Redis client | `src/cache` | Internal cache client used by the rate-limit operations |
 
 ## Redis limits
 
 | Helper | Source | Limits and key prefixes |
 | --- | --- | --- |
-| `allowCvImport(userId)` | `src/cache/cv-import-limit.ts` | 3/user/hour, configurable global/day (default 100); `cv-import:user:<userId>`, `cv-import:global` |
-| `allowPortfolioChat(profileId, sessionId)` | `src/cache/portfolio-chat-limit.ts` | 10/visitor/minute, 100/portfolio/hour, 500/global/day; `mydevstudio:chat:<profileId>:<sessionId>`, `mydevstudio:chat:<profileId>`, `mydevstudio:chat:global` |
-| `allowStudioAssistant(account)` | `src/cache/studio-assistant-limit.ts` | 10/account/hour, 100/global/day; `studio-assistant:user:<account>`, `studio-assistant:global` |
-| `allowFitnessAssistant(account)` | `src/cache/studio-assistant-limit.ts` | Independent 10/account/hour, 100/global/day; `fitness-assistant:user:<account>`, `fitness-assistant:global` |
+| `allowCvImport(userId)` | `src/services/rate-limiter/cv-import-limit.ts` | 3/user/hour, configurable global/day (default 100); `cv-import:user:<userId>`, `cv-import:global` |
+| `allowPortfolioChat(profileId, sessionId)` | `src/services/rate-limiter/portfolio-chat-limit.ts` | 10/visitor/minute, 100/portfolio/hour, 500/global/day; `mydevstudio:chat:<profileId>:<sessionId>`, `mydevstudio:chat:<profileId>`, `mydevstudio:chat:global` |
+| `allowStudioAssistant(account)` | `src/services/rate-limiter/studio-assistant-limit.ts` | 10/account/hour, 100/global/day; `studio-assistant:user:<account>`, `studio-assistant:global` |
+| `allowFitnessAssistant(account)` | `src/services/rate-limiter/studio-assistant-limit.ts` | Independent 10/account/hour, 100/global/day; `fitness-assistant:user:<account>`, `fitness-assistant:global` |
 | `RedisCacheClient` | `src/cache/redis-cache.ts` | Default key prefix `devhub-showcase`; `get`, `set`, `expire`, `incr` |
 
 Lua results become booleans (`1` allowed, `0` refused). The Lua constants in the helper files and the cache types/store are internal, not package exports. The general `RateLimiter.isAllowed` throws on refusal; do not substitute it for the boolean helpers without adapting the caller.
@@ -32,8 +25,8 @@ Lua results become booleans (`1` allowed, `0` refused). The Lua constants in the
 ## Call sites
 
 - Visitor limits: `packages/assistant/src/chat/visitor/main-portfolio-chat.ts` and `packages/assistant/src/chat/visitor/premium-portfolio-chat.ts`.
-- CV imports: `apps/my-dev-studio/app/api/cv-import/route.ts`.
-- Studio/job assistant: `apps/my-dev-studio/app/api/assistant/route.ts` and `apps/my-dev-studio/app/api/assistant/job/route.ts`.
+- CV imports: `apps/my-dev-studio/services/cv-import/cv-import.ts`.
+- Studio/job assistant: `apps/my-dev-studio/services/assistant/studio-assistant.ts`.
 
 ## Other owners
 

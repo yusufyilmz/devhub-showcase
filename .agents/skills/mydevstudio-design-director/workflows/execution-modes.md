@@ -63,9 +63,9 @@ Figma Design version history is file-level. Open the relevant page within a save
 
 | Artifact | Visual coverage | Structural/runtime coverage |
 | --- | --- | --- |
-| Small control or standalone component | Actual authored sizes, modified and affected states; inspect light/dark and applicable alternate theme; stress text only when relevant | Existing variant and property IDs, bindings, nested instances and representative consuming contexts if affected |
+| Small control or standalone component | Actual authored sizes, modified and affected states; inspect Light and Dark and any theme explicitly requested for the component; stress text only when relevant | Existing variant and property IDs, bindings, nested instances and representative consuming contexts if affected |
 | Composed menu, dialog, panel, card | Actual desktop/mobile container sizes, relevant compact/long content and states, themes | Auto Layout, visibility and overrides; keyboard/scroll behavior only if tested in React |
-| Full page, section or editor flow | Representative actual desktop/tablet/mobile widths (1440/768/375 only when applicable), light/dark/alternate palette, relevant locales and empty/error/loading states | Current fixtures, source/renderer variants, accessible behavior evidence when available |
+| Full page, section or editor flow | Representative actual desktop/tablet/mobile widths (1440/768/375 only when applicable), Light and Dark, the authored palette for a branded template, relevant locales and empty/error/loading states | Current fixtures, source/renderer variants, accessible behavior evidence when available |
 | Foundation or shared master | Affected states, modes and representative consumers, not just the master itself | Dependency inventory, unchanged IDs/property behavior, binding and propagation checks |
 
 Follow repository theme coverage requirements for code changes. If an alternate mode, runtime, font, tool, or source is unavailable, report it as Not verified; never fabricate verification or make unsupported changes. Use real screenshots and separate structural reads. Compare matched content, theme, state, crop and dimensions. Reinspect only affected specimens after a fix. Stop once the mode's acceptance gate is met.

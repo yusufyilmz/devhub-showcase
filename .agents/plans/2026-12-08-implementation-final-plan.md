@@ -211,7 +211,7 @@ Pages compose the library; they do not own reusable UI components.
 - [ ] Verify relevant 320, 390, 768, 1024 and 1440 px layouts.
 - [ ] Verify desktop, tablet and mobile navigation.
 - [ ] Verify English and Turkish content and long labels.
-- [ ] Verify Platform Dark, supported alternate palettes and Light/Dark modes.
+- [ ] Verify Light and Dark, including Platform Dark where specified. Verify the selected palette on independently branded templates.
 - [ ] Verify normal text contrast of at least 4.5:1 where applicable.
 - [ ] Verify keyboard navigation, focus, accessible names and 200% zoom.
 - [ ] Verify reduced motion and animation behavior.

@@ -8,12 +8,12 @@ Package `@shared/assistant/cv` in `packages/assistant`.
 | `createCvDefinition` | pdfmake document definition |
 | `renderCv` | PDF bytes |
 | `cvHelpers` | Handlebars helpers shared with the CLI generator |
-| `cvFormats` | `classic`, `compact`, and `editorial` metrics inside `src/cv/pdf/data.ts` |
+| `cvFormats` | CV layout metrics inside `src/cv/pdf/data.ts` |
 
 | Export | File |
 | --- | --- |
-| `@shared/assistant/cv` | `src/index.ts` |
-| `@shared/assistant/cv.hbs` | `templates/cv.json.hbs` with types from `src/types/cv-template.d.ts` |
+| `@shared/assistant/cv` | `src/cv/index.ts` |
+| `@shared/assistant/cv.hbs` | `templates/cv.json.hbs` with types from `src/cv/pdf/cv-template.d.ts` |
 
 ## App routes that call the renderer
 
@@ -24,7 +24,7 @@ Package `@shared/assistant/cv` in `packages/assistant`.
 | `app/portfolios/[id]/cv.pdf/route.ts`            | Compatibility id route              |
 | `app/portfolios/examples/[slug]/cv.pdf/route.ts` | Public example                      |
 | `app/studio/portfolios/[id]/cv.pdf/route.ts`     | Guarded managed download            |
-| `app/api/admin/cv/route.ts`                      | Authenticated personal download     |
+| `app/api/cv/route.ts`                            | Authenticated personal download     |
 
 The feature helper is `apps/my-dev-studio/services/cv/get-response.ts`. Change authorization in the route that calls it, not in this package.
 
@@ -41,7 +41,7 @@ The feature helper is `apps/my-dev-studio/services/cv/get-response.ts`. Change a
 
 ```sh
 pnpm --filter @shared/assistant typecheck
-pnpm exec vitest run --project unit packages/assistant/src/cv/pdf/render.test.ts
+pnpm exec vitest run --project @shared/assistant packages/assistant/src/cv/pdf/render.test.ts
 ```
 
 ## Source folders
@@ -50,5 +50,4 @@ pnpm exec vitest run --project unit packages/assistant/src/cv/pdf/render.test.ts
 - `src/cv/pdf/definition.ts` owns document definitions and shared Handlebars helpers.
 - `src/cv/pdf/render.ts` configures safe in-memory fonts and produces PDF bytes.
 - ATS content and section ordering live alongside those modules, with colocated tests.
-- `src/components/studio/import/` contains import/review controls; `src/components/studio/settings/` contains CV settings. Import these through `@shared/assistant/studio`.
-- `src/types/cv-template.d.ts` types the `@shared/assistant/cv.hbs` export.
+- `src/cv/pdf/cv-template.d.ts` types the `@shared/assistant/cv.hbs` export.

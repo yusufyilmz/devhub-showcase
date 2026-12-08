@@ -1,9 +1,9 @@
 ---
 name: mydevstudio-design-director
 description: >-
-  Use when reviewing Figma components, variant sets, or instances, assessing
-  design-system consistency or Figma Code Connect parity, or organizing,
-  polishing, or designing native Figma UI for MyDevStudio and PageForge.
+  Create and update editable MyDevStudio and PageForge pages in Figma. Use for
+  visual art direction, page and section composition, responsive polish, component
+  and variant reviews, library organization, and Figma Code Connect parity.
   Also covers visual critiques, sections, templates and Figma-to-code handoff.
   Backend, tests and code-only fixes without visual design work are outside scope.
 ---
@@ -24,6 +24,12 @@ Infer the mode from the request, then state the mode and exact Figma scope befor
 | `design` | New component, section, screen, flow or template, or an explicit redesign | One coherent concept, native specimen, applicable variants, verified handoff |
 
 Follow the [execution modes](workflows/execution-modes.md) for scope and safety. Use [component and variant review](workflows/component-review.md) for a master, variant set or instance. Use the [ten-step workflow](workflows/ten-step-figma-workflow.md) for design work and [section reconciliation](workflows/section-reconciliation.md) for section rollout. Load references for the current decision.
+
+## Visual direction and page authoring
+
+When a user asks for a more stylish design, translate that into visible decisions about content, hierarchy, type, imagery and rhythm. Use [page art direction](workflows/page-art-direction.md) for the owner's approved Studio Chat example, concrete composition choices and the create/update procedure. For an authorized page change, carry the task through native editing, rendering, correction and handoff in the same run. For critique, use those visual questions to produce findings.
+
+For a staged library review, follow the active plan in order: **Design Library → Section Library → Pages**. A request to improve a particular frame can be executed directly at that scope. The portfolio builder is the current development priority; verify wider PageForge capabilities individually before describing them as shipped.
 
 ## Sources of truth
 

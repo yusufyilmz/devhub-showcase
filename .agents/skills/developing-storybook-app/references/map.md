@@ -1,39 +1,11 @@
-# Storybook app map
+# Storybook host map
 
-Package `storybook-app` in `apps/storybook-app`. Dev server port 6006.
-
-| Path | Role |
+| Change | Source |
 | --- | --- |
-| `.storybook/main.ts` | Addons, framework, story globs, Next aliases |
-| `.storybook/preview.tsx` | `globals.css`, `PageShell` decorator, a11y and docs parameters |
-| `.storybook/next-link.tsx` | Stand-in for `next/link` |
-| `.storybook/next-image.tsx` | Stand-in for `next/image` |
-| `.storybook/next-font-google.ts` | Stand-in for `next/font/google` |
-| `.storybook/next-navigation.ts` | Stand-in for `next/navigation` |
-| `vite.config.ts` | Vite app config, including `@tailwindcss/vite` |
-| `src/App.tsx`, `src/main.tsx` | Vite shell. Not the component catalog |
-| `package.json` | `storybook`, `storybook:clean`, `build-storybook` |
+| Story globs, shared aliases, Next.js stand-ins, static examples | [main.ts](../../../../apps/storybook-app/.storybook/main.ts) |
+| Workspace aliases | [monorepo-aliases.ts](../../../../apps/storybook-app/.storybook/monorepo-aliases.ts) |
+| Toolbar globals, theme context, accessibility and styles | [preview.tsx](../../../../apps/storybook-app/.storybook/preview.tsx) |
+| Canvas appearance and full-bleed rendering | [theme-preview.tsx](../../../../apps/storybook-app/.storybook/theme-preview.tsx) |
+| Host scripts | [package.json](../../../../apps/storybook-app/package.json) |
 
-## Where stories live
-
-| Stories                           | Glob in `main.ts`                       |
-| --------------------------------- | --------------------------------------- |
-| Controls, sections, and studio UI | `packages/ui/src/**/*.stories.*`        |
-| Anything added under this app     | `apps/storybook-app/src/**/*.stories.*` |
-
-Prefer the package folder. A story file uses the component's base name: `admin-login.stories.tsx` next to `admin-login.tsx`.
-
-## Decorator contract
-
-- Import `@shared/ui/globals.css` once in preview.
-- Wrap with `PageShell` unless the story component is `PageShell`.
-- Default appearance is accent `cyan` and theme `studio`.
-- `storageKey` is `storybook-document-shell`.
-- A11y `test` is `todo`.
-
-## Checks
-
-```sh
-pnpm --filter storybook-app typecheck
-pnpm --filter storybook-app storybook
-```
+`pnpm --filter storybook-app typecheck` checks the host. Typecheck a changed component in its owning workspace as well. Use `build-storybook` for the static catalog. The host's separate `build` script builds its Vite app.

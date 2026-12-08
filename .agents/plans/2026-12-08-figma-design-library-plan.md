@@ -106,6 +106,11 @@ Use the exact value lists from Theme configuration. Represent supported values t
 
 Reuse the current Card, Select, Input, Slider, Checkbox, Tabs and Button where the source calls for them. Build the field and group dependencies before the full and compact panels. Use `ThemeCustomizer` for the theme preferences, `ComponentCustomizer` for component properties and live specimens, and Editors for `ContentEditor`, `LayoutPicker` and `PreviewToolbar`. Capture narrow and wide examples plus the applicable preview, reset, code and copy states. Verify the app chrome and the preview can retain independent modes. Link the native examples from Cover and Tokens & Themes.
 
+#### Portfolio appearance dialog intake
+
+- [ ] **P1A.3.3** Resolve reusable coverage for the portfolio header appearance launcher and its visual preference dialog. Trace the [launcher and dialog](../../packages/ui/src/theme/theme-toggle.tsx), [option groups](../../packages/ui/src/theme/AppearanceOptions.tsx), [sample values](../../packages/ui/src/theme/styles.ts) and [dialog CSS](../../packages/ui/src/theme/settings.css). Compare the actual open dialog with existing Dialog, ThemePicker, PalettePicker and CustomizerField masters. Record Reuse, Extend, Create or Keep Local for the smallest necessary pieces. The select-based ThemeCustomizer has a distinct component-preview and code-preview use case.
+- For an authorized addition, build only the missing reusable contract. A choice can carry a color, typography or effect sample, readable label, selected treatment and inherited default where supported. Assemble the dialog with grouped, wrapping choices and test a long scroll region at a narrow width. Verify the result in a portfolio-header specimen. Keep the existing P1A.3 creation evidence and link any new node IDs and verified states back to the [portfolio appearance pilot](2026-12-08-figma-design-review-plan.md#portfolio-appearance-pilot-after-ui-component-review).
+
 ### P1A.4 — Add reusable homepage components
 
 Reference the [homepage design](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19813), deployed homepage, Storybook and `packages/ui/src/sections/home-section`.
@@ -212,7 +217,7 @@ Keep existing individual themes and branding. Detailed template improvements and
 
 ### P1A.8 — Component creation verification
 
-For every changed family, record the owner, source or gap, canonical node ID and key, required properties and variant states, and inspected render links. Read back native Auto Layout, semantic variable/style bindings, nested instance links, and responsive overrides. Inspect actual-size states and applicable light, dark and alternate appearance. Distinguish source/stories inspection from runtime behavior. Record recovery and unresolved checks in the evidence table.
+For every changed family, record the owner, source or gap, canonical node ID and key, required properties and variant states, and inspected render links. Read back native Auto Layout, semantic variable/style bindings, nested instance links, and responsive overrides. Inspect states at their authored sizes in Light and Dark. Check a branded specimen in its own palette when relevant. Distinguish source/stories inspection from runtime behavior. Record recovery and unresolved checks in the evidence table.
 
 ## 4. Evidence
 

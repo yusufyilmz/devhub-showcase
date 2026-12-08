@@ -1,6 +1,6 @@
 # Manual testing
 
-> Single source for manual feature checklists and acceptance evidence. Sections retain their guide content and link to one another here. Manual results are not implied by automated checks.
+> For a feature review, read the [shared prerequisites](#before-you-start) and its checklist below. The [section-read command](../README.md#current-studio-workflows) returns one complete checklist with its recorded evidence. Record manual and automated results separately.
 
 ## Contents
 
@@ -108,7 +108,7 @@
 
 **Manual feature testing**
 
-Local tooling: [Local development, Turbopack, and test login](#local-development). OAuth: [Studio Google sign-in](#studio-google-sign-in).
+Local tooling: [Local development, Turbopack, and test login](#local-development). OAuth: [Studio Google sign-in](#authentication).
 
 Shared feature ownership: [Assistant, chat, companion and portfolio migration](#assistant-package).
 

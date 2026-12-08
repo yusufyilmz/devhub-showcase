@@ -8,7 +8,7 @@ The first lookup did not answer the question, or its exit code was not 0.
 
 1. Exit 3, no match: drop the least specific word and run the same command once. For `symbol`, read `suggestions` and retry one exact name. Do not switch to reading the whole catalog.
 2. Exit 4, `budget_too_small`: when `locator.id` is present, run `pnpm --silent lookup section '<id>' --max-tokens 4000`. Otherwise repeat the same query with a higher `--max-tokens`. Empty stdout with an explanation on stderr is still a budget failure. It is not evidence that the topic is absent.
-3. Exit 2: fix the flag or the cursor. A cursor must repeat the same query, root, and filters. If the source changed, start the query again without `--cursor`.
+3. Exit 2: inspect the error code. For a symlinked skill directory, use the canonical-directory fallback in [the lookup skill](../SKILL.md). For an invalid argument, fix the flag or cursor. A cursor must repeat the same query, root, and filters. If the source changed, start the query again without `--cursor`.
 4. Exit 0 with `hasMore: true`: page only when the first result does not contain the fact. Repeat the same command with `--cursor '<cursor>'`. Do not raise `--limit` above 2.
 5. Exit 0 with `status: "ambiguous"` or more than one symbol owner: keep every owner visible. Read the source for the owner you will edit. Do not pick an owner the result did not name.
 6. Open the one source path the chosen result names. Read the function, export, or section required for the change.

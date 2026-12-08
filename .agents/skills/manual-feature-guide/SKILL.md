@@ -1,8 +1,6 @@
 ---
 name: manual-feature-guide
-description: "Use when a feature or behavior change needs its manual testing
-  section, contents entry and the Notion How to test section. Run with
-  /manual-feature-guide."
+description: "Write a feature’s manual testing section, contents entry and related Notion testing steps."
 disable-model-invocation: true
 ---
 
@@ -18,7 +16,7 @@ Every new or changed feature must update the single manual testing document in t
 4. Add the owner, other-user, signed-out and public/private checks, plus persistence, failure, retry and conflict checks, where they apply.
 5. Add or update the feature entry in the document's contents and manual testing index sections.
 6. For a Notion roadmap task, update its **How to test** section from the feature section. If Notion access is blocked, list the pending task links and do not retry.
-7. Check relative links with `pnpm check:docs`.
+7. Run `pnpm check:docs` for Markdown and `pnpm check:links` for local links.
 
 ## Rules
 

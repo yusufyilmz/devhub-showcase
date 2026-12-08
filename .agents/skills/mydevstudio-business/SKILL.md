@@ -1,9 +1,6 @@
 ---
 name: mydevstudio-business
-description: Implement or review MyDevStudio business behavior. Use for
-  onboarding, portfolios, usernames, owner editing, publication, managed
-  profiles, transfers, language/theme choices, CV downloads and privacy
-  boundaries.
+description: "Review business rules for onboarding, ownership, publication, transfers, portfolio settings and CV privacy."
 ---
 
 # MyDevStudio business

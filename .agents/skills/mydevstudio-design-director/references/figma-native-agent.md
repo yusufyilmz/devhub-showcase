@@ -22,6 +22,12 @@ Preserve existing variables/styles, masters, properties, nested links, and appro
 - Reuse the active theme's semantic roles, typography, spacing, radii, effects and existing icon/vector library. Do not substitute generic palettes or enforce blanket gradients, flatness, typography, shadows or motion.
 - The completed [Services pilot](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=263-6086) and [editable master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=262-6256) are craft references; do not modify or reproduce them. For creative composition, see [Projects/Blog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=284-8128) and [About/Team](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=284-7881). For Timeline compare [original review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=187-1324) and [native master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=306-7770). These are historical references; inspect live and keep proposals separate from verified parity.
 
+## Owner-selected visual reference
+
+Study the [Studio Chat example](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19883). In the wide frame, fine orbital artwork leads to a bold two-line question, then the composer, with smaller starters below. At 390 px the artwork crops, the prompt holds its place and the starters stack. Transfer the hierarchy and deliberate reflow to the requested content. For a portfolio, real project imagery or a dated career story may serve as the focal point. For a form, restrained alignment and readable state changes may be sufficient.
+
+For a create or update request, compose the real editable frame, inspect its render, correct the specific visual issue and return the frame links. On existing pages preserve successful choices and work at the layer that owns the issue. The repository [page authoring workflow](../workflows/page-art-direction.md) gives the full sequence.
+
 ## Workflow and quality gate
 
 1. Inspect actual target nodes, existing library assets, user goal, content and relevant states. Use source behavior only if actually inspected. Capture real baseline when editing; read-only review creates no nodes.

@@ -31,6 +31,7 @@ For continuation, use the [start prompt](workflows/start.md) to select the relev
 - [SKILL.md](SKILL.md): entry point and rules.
 - [Execution modes](workflows/execution-modes.md): scope, safety, coverage and evidence.
 - [Component and variant review](workflows/component-review.md) covers canonical masters, design tokens, source parity, Code Connect and severity-based findings.
+- [Page art direction](workflows/page-art-direction.md) explains the approved Studio Chat reference and how to create or update an editable page.
 - [Ten-step workflow](workflows/ten-step-figma-workflow.md): full creation/reconciliation procedure.
 - [Premium finishing](workflows/premium-finishing-pass.md): composition lock and non-regression.
 - [Section reconciliation](workflows/section-reconciliation.md): preserve and continue existing section families.

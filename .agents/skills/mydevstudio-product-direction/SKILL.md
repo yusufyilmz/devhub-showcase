@@ -1,9 +1,6 @@
 ---
 name: mydevstudio-product-direction
-description: "Use before implementing or reviewing a MyDevStudio Notion ticket,
-  V12 screen or any user-facing page: product model (PageForge, Studio, app
-  pages, MyFitness), the live-site visual quality bar, theme rules and evidence
-  workflow."
+description: "Use for a MyDevStudio Notion ticket, V12 screen or user-facing page: product model, theme and visual evidence."
 ---
 
 # MyDevStudio product direction
@@ -12,9 +9,9 @@ MyDevStudio is moving from a portfolio builder to a site platform. Every user-fa
 
 1. Read [the product model](references/product-model.md) to place the work: which surface, which route, which audience.
 2. Read [the visual direction](references/visual-direction.md) before writing any markup or CSS. It defines the quality bar and the mistakes to avoid.
-3. Read [theming](references/theming.md) to see how tokens, the 17 palettes, 8 portfolio themes and the appearance customizers fit together.
+3. Read [theming](references/theming.md) to see how tokens, palette tokens, portfolio themes and the appearance customizers fit together.
 4. Check [the component map](references/component-map.md) for the card props, section renderers and controls to reuse.
-5. Follow [the ticket workflow](workflows/notion-ticket.md) to go from a Notion ticket to verified, evidenced work.
+5. For a Notion task, follow [the ticket workflow](workflows/notion-ticket.md) to go from a Notion ticket to verified, evidenced work.
 
 Hard rules:
 

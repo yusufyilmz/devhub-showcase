@@ -2,31 +2,24 @@
 
 ## When to read
 
-Read this before placing new code, moving a feature between packages, or tracing how MyDevStudio and My Fitness Studio share auth, data, and assistants. Use it for package boundaries, trust boundaries, and which app owns a route. Folder-by-folder placement for `apps/my-dev-studio` is in [conventions](conventions.md#where-code-goes). This guide does not certify production provider or database configuration.
-
-MyDevStudio is a Next.js App Router application in a pnpm/Turborepo monorepo. The repository retains the name `devhub-showcase`. This guide describes current source boundaries.
+Use this guide for package ownership, request boundaries and data flow. For a new file, start with [placement conventions](conventions.md#where-code-goes).
 
 ## Workspace ownership
 
-| Package or directory | Owns | Keep out |
-| --- | --- | --- |
-| `apps/my-dev-studio` | Routes in `app/`, Studio-only screens in `views/`, app service bindings in `services/` | Reusable UI, reusable services, generic helpers |
-| `apps/storybook-app` | Storybook for `@shared/ui` | Production routes |
-| `packages/config` | Shared settings, feature defaults, non-text constants, and portfolio templates | Credentials, private database access, and HTML interface text |
-| `packages/i18n` | English and Turkish message catalogs, locale selection, and message formatting | Authored profile or page content |
-| `packages/types` | Shared contracts, validation schemas, and document metadata | App configuration and environment dependencies |
-| `packages/lib` | Public domain services and their private database clients, repositories, and caches | Route-specific presentation |
-| `packages/auth` | Shared browser/server authentication integration | Portfolio content ownership decisions in UI |
-| `packages/ui` | Shared controls, layouts, theme tokens and global CSS | Auth, routes and private repositories |
-| `packages/assistant` | Model workflows, assistant proposals, visitor chat, and PDF rendering | Ownership or publication authority |
-| `packages/utils` | Domain-independent helpers such as logging and URL utilities | App policy and feature-specific behavior |
-| `packages/runtime` | Shared browser hooks and stores | Secrets or private payloads in telemetry |
-| `tools/test-fixtures` | Reusable test data shared across workspace packages | UI components, app imports, and test harness setup |
-| `supabase/migrations` | Schema and RLS change history | Implicit execution during app builds |
+| Owner | Responsibility |
+| --- | --- |
+| `apps/my-dev-studio` | Next.js routes, Studio-only views, request/session bindings in domain services |
+| `apps/storybook-app` | Stories for shared UI |
+| `packages/ui`, `packages/i18n` | Reusable controls, layouts and styling in UI. English and Turkish interface messages in i18n. Keep authored portfolio content in the profile. |
+| `packages/config`, `packages/env` | Non-text defaults and portfolio templates in config. Environment access in env. Keep credentials server-side. |
+| `packages/types`, `packages/utils` | Shared validation and contracts in types. Domain-independent helpers in utils. |
+| `packages/lib`, `packages/auth` | Domain operations and private persistence in lib. Identity and session integration in auth. |
+| `packages/assistant` | Model orchestration, proposals, visitor chat and PDF rendering. Domain services authorize persisted changes. |
+| `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
+| `packages/billing`, `packages/notifications`, `packages/trello` | Billing, notification and Trello integrations respectively |
+| `tools/test-fixtures`, `supabase/migrations` | Reusable test data and versioned schema/RLS changes respectively |
 
-Inside `apps/my-dev-studio`, `app/` holds `page`, `route`, `actions`, and other Next.js page variants. `views/` holds screens used only by MyDevStudio. `services/<domain>` holds this app's service calls, combined service use, and server or API functions, including session, cookie, and environment binding. Reusable UI lives in `packages/ui`, reusable services in `packages/lib`, and generic helpers in `packages/utils`. The decision list and examples are in [conventions](conventions.md#where-code-goes).
-
-Shared contracts and validation schemas come from `@shared/types`, generic helpers from `@shared/utils`, and shared settings and non-text constants from `@shared/config`. Product-owned text rendered in HTML comes from `@shared/i18n` with matching keys in the English and Turkish catalogs. See [placement examples](conventions.md#examples).
+See [placement examples](conventions.md#examples) for imports and [enforced boundaries](#enforced-workspace-boundaries) for dependency rules.
 
 ## Service and persistence boundary
 
@@ -122,12 +115,11 @@ flowchart TD
   Result -->|Stale revision| Conflict["Keep draft and resolve conflict"]
   Result -->|Failure| Retry["Keep draft and show error"]
   Result -->|Success| Snapshot["Return new saved revision"]
-  Snapshot --> Public{"Sharing enabled?"}
-  Public -->|No| Private["Private saved profile"]
-  Public -->|Yes| Published["Public page and PDF use saved content"]
+  Snapshot --> DraftSaved["Private working revision saved"]
+  DraftSaved -->|Confirmed publication| Published["Update published snapshot"]
 ```
 
-A save is not automatically a publish operation. Publication follows the validated sharing setting. Concurrent edits require explicit recovery; the client must not silently retry by overwriting a newer revision.
+Saving leaves the current public snapshot in place. Publication requires a separate authorized action. On a revision conflict, keep the draft until the owner resolves it.
 
 ## Public page and PDF read sequence
 
@@ -156,24 +148,7 @@ Authenticated private downloads use separate guarded routes. The main-profile fa
 
 ## CI and release flow
 
-```mermaid
-flowchart TD
-  Event["PR or main workflow run"] --> Install["Frozen dependency installation"]
-  Install --> Static["Biome, complexity and types"]
-  Static --> Unit["Vitest"]
-  Unit --> Build["Workspace production build"]
-  Build --> Browser["Playwright with local fixtures"]
-  Browser --> Gate{"Verify succeeded?"}
-  Gate -->|No| Stop["Block release and inspect reports"]
-  Gate -->|Yes| Main{"Non-PR run on main?"}
-  Main -->|No| Review["PR ready for review and merge"]
-  Main -->|Yes| Target{"Which app was selected?"}
-  Target -->|Studio| Config["Pull production Vercel configuration"]
-  Config --> Prod["Build and deploy prebuilt production output"]
-  Target -->|Fitness OS| Hosted["Build and deploy on Vercel"]
-```
-
-Browser reports are uploaded for diagnosis. Database migrations and provider setup are separate operational changes; this workflow does not apply them.
+[CI Verify](../.github/workflows/ci.yml) requires successful unit, workspace build and Storybook build jobs. Quality and browser results report separately. Eligible main-branch changes can then deploy Studio. See [CI jobs](testing.md#parallel-ci-jobs) for browser artifacts and [deployments](deployments.md) for release workflows. Database migrations and provider setup are separate operations.
 
 ## Routes and trust boundaries
 
@@ -182,9 +157,9 @@ Browser reports are uploaded for diagnosis. Database migrations and provider set
 | `/` | Platform homepage |
 | `/{username}`, `/{username}/cv.pdf` | Published profile and PDF |
 | `/{username}/edit`, `/studio` | Authenticated personal studio and entry point |
-| `/api/admin/profile`, `/api/admin/cv` | Authenticated personal save/download |
-| `/studio/portfolios`, `/api/admin/managed` | Restricted managed-portfolio operations |
-| `/api/admin/cv-import` | Authenticated, limited CV extraction |
+| `/{username}/edit` actions, `/api/cv` | Authorized draft save and private CV download |
+| `/studio/portfolios` actions | Restricted managed-portfolio operations |
+| `/{username}/edit` CV import action | Authenticated, limited CV extraction |
 | `/auth/callback` | Authentication callback |
 | `/portfolios/{id}`, `/portfolios/examples/{slug}` | Compatibility routes and public examples (`/p/*` redirects) |
 | `/cv.pdf` | Original main portfolio PDF |
@@ -197,9 +172,9 @@ Managed portfolios are a separate administrator flow. Transfer requires explicit
 
 Server components and handlers load permitted data. Client components own interactive state and editor controls. Keep client boundaries narrow and avoid importing server credentials or repositories into shared browser code.
 
-PDFs are generated from normalized profile data using the shared CV package and its Handlebars/JSON template. Treat profile strings as data. Preserve the independent portfolio/PDF settings and visibility rules.
+PDFs are generated from normalized profile data by the shared assistant package using its CV template. Treat profile strings as data. Preserve the independent portfolio/PDF settings and visibility rules.
 
-Saved AI knowledge has separate public and owner projections. The authorized editor can inspect saved knowledge without an LLM request; private owner knowledge is not public chat context. Public chat currently remains restricted to the main portfolio, reads its published snapshot on every request and does not enable premium chat for other accounts. See [AI foundation](/docs/dev-studio/portfolio-ai-foundation.md).
+Owner knowledge stays private. Visitor chat uses the published public projection. The main portfolio has its own configuration. Named portfolios also require an eligible owner, active entitlement, assignment and opt-in. See [AI knowledge](dev-studio/portfolio-ai-foundation.md) and [premium chat access](dev-studio/premium-portfolio-chat.md#request-boundaries).
 
 AI chat uses OpenAI with Redis rate limiting. CV extraction additionally has per-user and global limits. Missing optional services should produce the supported unavailable/fallback behavior without preventing a credential-free build.
 

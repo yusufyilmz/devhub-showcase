@@ -1,6 +1,6 @@
 # Lookup commands
 
-Run these from the repository root with Node 24.15+ below 25 and pnpm 11. `pnpm lookup` and `pnpm cli:lookup` are the same script. Flags shown here are the ones that keep stdout small.
+Run these from the repository root with Node from `.nvmrc` and pnpm from the root `packageManager`. `pnpm lookup` and `pnpm cli:lookup` are the same script. Flags shown here are the ones that keep stdout small.
 
 | Need | Command |
 | --- | --- |

@@ -36,7 +36,7 @@ About 60 section folders. Authorable types (`authorableSectionTypes`, currently 
 
 | Folder | Main pieces |
 | --- | --- |
-| `buttons/` | `StudioButton` (links and actions; variants default, outline, ghost, link, unstyled, primary, subtle), `Button`, `IconButton`, `Toggle`, `ToggleGroup`, `SegmentedControl`, `Switch` |
+| `actions/` | `StudioButton` (links and actions; variants default, outline, ghost, link, unstyled, primary, subtle), `Button`, `IconButton`, `Toggle`, `ToggleGroup`, `SegmentedControl`, `Switch` |
 | `forms/` | `Input`, `Textarea`, `TextField`, `SelectField`, `Select`, `NativeSelect`, `Checkbox`, `RadioGroup`, `Slider`, `Calendar`, `Field`, `Form`, `Label`, `ContactForm`, `LoginForm`, `SiteLoginScreen` |
 | `layout/` | `PageShell`, `Background` (effect `aurora`), `Hero`, `MasonryGrid`, `Flex*`, `Tabs`, `Accordion`, `Collapsible`, `AspectRatio`, `Paper`, `Resizable`, `ScrollableContainer`, `Divider` |
 | `navigation/` | `Header`, `SiteHeader`, `Navbar`, `Footer`, `Brand`, `AppSidebar`, `Sidebar`, `TeamSwitcher` (site switcher), `ProfileMenu`, `Breadcrumb`, `PageHeader`, `Pagination`, `SectionNavigator`, `LanguageSwitch`, `SkipLink` |

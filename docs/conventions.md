@@ -2,52 +2,21 @@
 
 ## When to read
 
-Read this before adding a file, a dependency, a TypeScript module, a React component, or a validation boundary. It covers where MyDevStudio code lives, Node and pnpm versions, Biome, package exports, and how untrusted input is checked. Use [AGENTS.md](../AGENTS.md) for agent workflow, [architecture](architecture.md) for package trust boundaries, and [testing](testing.md) for verification.
+Use this guide for placement, dependencies, imports, localization or validation. See [architecture](architecture.md#enforced-workspace-boundaries) for enforced boundaries and [testing](testing.md#focused-runs) for verification.
 
 ## Where code goes
 
-These rules apply to `apps/my-dev-studio` (package name `my-dev-studio`). Stop at the first match. Package trust boundaries stay in [architecture](architecture.md).
+For Studio, choose the first matching owner:
 
-```mermaid
-flowchart TD
-  start[What are you adding?]
-  start --> route{Does Next.js need a URL, metadata file, or HTTP entry?}
-  route -->|Yes| app["apps/my-dev-studio/app"]
-  route -->|No| view{Is it a screen used only by MyDevStudio?}
-  view -->|Yes| views["apps/my-dev-studio/views"]
-  view -->|No| binding{Does it call or combine services for this app?}
-  binding -->|Yes| services["apps/my-dev-studio/services"]
-  binding -->|No| reusable{Who else can use it?}
-  reusable -->|Reusable UI| ui["packages/ui"]
-  reusable -->|Reusable service| lib["packages/lib"]
-  reusable -->|Generic helper| utils["packages/utils"]
-  reusable -->|Shared settings or non-text constants| config["packages/config"]
-  reusable -->|Product text shown in HTML| i18n["packages/i18n"]
-  reusable -->|Shared contracts and validation| types["packages/types"]
-  reusable -->|Sign-in or session helper| auth["packages/auth"]
-  reusable -->|Browser hook or client store| runtime["packages/runtime"]
-  reusable -->|Chat, companion, or CV| assistant["packages/assistant"]
-```
+1. URL, metadata, handler or Server Action → `apps/my-dev-studio/app`.
+2. Studio-only screen → `views/`. Studio-specific service, identity or request binding → `services/<domain>/`.
+3. Reusable presentation → `@shared/ui`; reusable persistence or domain operation → `@shared/lib`; portable domain contracts → `@shared/types`.
+
+For other shared responsibilities, use the [workspace ownership map](architecture.md#workspace-ownership).
 
 ### `app/` — routes only
 
-`apps/my-dev-studio/app` is the App Router tree. A file belongs here when Next.js has to see it as a URL, a metadata file, or an HTTP entry.
-
-Keep these files, and the route-group or dynamic folders that hold them:
-
-| File | Role |
-| --- | --- |
-| `page.tsx` | Server entry for one URL |
-| `route.ts`, `route.tsx` | HTTP handler |
-| `actions.ts` | Server actions for that route |
-| `layout.tsx`, `template.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `default.tsx` | Page variants |
-| `sitemap.ts`, `robots.ts`, icons, Open Graph images | Route metadata |
-
-A route file stays thin. It reads params, calls `services/`, and renders a view from `views/` or a shared package. Request parsing and status codes can stay in `route.ts`. Screen markup, domain workflows, cookie wiring, and reusable helpers stay out of `app/`.
-
-Colocate `page.test.tsx`, `route.test.ts`, and `actions.test.ts` with the route file.
-
-This app has no `lib` folder. There is no `apps/web` package. Do not add a new `features/` tree. The removed home, reviews, portfolio, platform, and chat feature folders stay removed. Their bindings live in `services/<domain>`.
+Keep Next.js entry points here: pages, layouts, templates, loading/error/not-found/default variants, actions, HTTP handlers, sitemap, robots, icons and Open Graph images. Parse parameters, call a service and render a view. Keep status codes in handlers and colocate route, action and page tests. Use `views/` and `services/` for app implementation; keep the retired feature tree out of new code.
 
 ### Prefer Server Actions for app mutations
 
@@ -57,76 +26,27 @@ Load initial page data directly in Server Components. Where practical, return th
 
 ### `views/` — Studio-only screens
 
-`apps/my-dev-studio/views` holds page and view components that exist for MyDevStudio. Group them by domain, for example `views/home`, `views/published`, and `views/user`.
-
-A view receives already loaded data, links, and callbacks. The route, or a module in `services/`, loads that data. Import controls from `@shared/ui/{folder}`. Colocate `*.test.tsx` and `*.stories.tsx` with the view.
-
-A screen that another app or a portable Storybook surface would reuse belongs in `packages/ui`, not here.
+Group screens by domain, e.g. `views/home`. Receive loaded data, links and callbacks from the route or service. Compose declared `@shared/ui` controls and colocate view tests and stories.
 
 ### `packages/ui` — reusable interface
 
-Reusable components, views, sections, layouts, theme tokens, and global CSS live in `packages/ui` (`@shared/ui`). Check [packages/ui/CATALOG.md](../packages/ui/CATALOG.md) before adding markup. Import a control as `@shared/ui/{folder}`.
-
-Auth, database access, and route handlers stay out of this package. Chat, companion, assistant workflows, and CV rendering stay in `packages/assistant` (`@shared/assistant`). A composition shared across apps stays there. A composition only MyDevStudio renders stays in `views/`.
+Find the closest exported composition in the [UI catalog](../packages/ui/CATALOG.md). UI owns portable controls, sections, theme, chat presentation and Studio editor surfaces. Supply navigation and data from the app. Assistant model workflows and PDF rendering live in `@shared/assistant`.
 
 ### `services/` — app use of services
 
-`apps/my-dev-studio/services` holds this app's use of a service, and combinations of services. That includes API functions, server functions, and the wiring that binds a shared service to this app's session, cookies, environment, and navigation.
-
-Group modules by domain (`services/portfolio`, `services/admin`, `services/jobs`, `services/management`). Name the file for what it exports, such as `get-profile.ts`. Routes import these modules. Colocate the test with the module.
-
-A workflow that another app or a shared package would call belongs in `packages/lib`. A file that only re-exports a shared package does not belong here.
-
-Workspace auth and managed-portfolio access live in `services/admin` and `services/management`. Billing, jobs, calendar, publication, profile history, CV, chat, review, account, site, and home bindings live in the matching `services/<domain>` folder.
+Bind shared services to Studio sessions, cookies, configuration and navigation under `services/<domain>`. Name the file for its operation, e.g. `get-profile.ts`, and colocate its test. Keep workspace identity in `services/admin` and managed access in `services/management`. Import reusable operations from lib directly; avoid forwarding modules.
 
 ### Package source layout
 
-Choose the `src` layout from how many product areas the package owns.
-
-A package for one area, such as `@shared/trello`, uses role folders directly under `src`.
-
-| Folder         | What belongs there                 |
-| -------------- | ---------------------------------- |
-| `components/`  | Screens and controls               |
-| `services/`    | Provider calls and workflows       |
-| `middlewares/` | Custom Middlewares                 |
-| `providers/`   | Custom Providers                   |
-| `hooks/`       | Browser state for that area        |
-| `utils/`       | Helpers with no screen or provider |
-| `schemas/`     | Types and validators               |
-
-Organize packages that cover multiple areas by feature. For example, `@shared/assistant` groups code under `chat/`, `cv/`, `fitness/`, and `studio/`. Add role folders within a feature when it needs them. Lib groups domains inside the service and persistence layers described below.
-
-Keep a test next to the file it covers. Export through the package entry points. Do not import an app from a shared package.
+For a single-domain package such as Trello, put role folders (components, services, middleware, providers, hooks, utilities or schemas) directly under `src/`. For a multi-domain package such as assistant, organize by feature first (`chat/`, `cv/`, `fitness/`, `studio/`), then by role. Lib groups domains inside service and repository layers. Colocate tests and keep shared packages independent of apps.
 
 ### Package entry points
 
-Use `src/index.ts` for the package root and an `index.ts` in each public module folder. For packages organized around these folder entry points, use this export map in `package.json`:
-
-```json
-{
-  "exports": {
-    ".": "./src/index.ts",
-    "./*": "./src/*/index.ts"
-  }
-}
-```
-
-For example, export `googleAuthOrigin` from `packages/auth/src/oauth/index.ts` so consumers can import it through the public module path:
-
-```ts
-import { googleAuthOrigin } from "@shared/auth/oauth";
-```
-
-Use shallow module paths and export only the symbols callers need. Keep browser, server, and middleware entry points separate so browser imports do not pull in server modules.
+Expose the root through `src/index.ts` and public folder modules through their own `index.ts`. For packages with uniform folder entry points, the [auth manifest](../packages/auth/package.json) maps `.` to `./src/index.ts` and `./*` to `./src/*/index.ts`. Use shallow imports such as `@shared/auth/oauth`. Keep browser, server and middleware entries separate.
 
 ### `packages/lib` — reusable services
 
-Reusable services, repositories, validation, typed database clients, and the Redis cache live in `packages/lib` (`@shared/lib`).
-
-Put domain operations and their tests under `src/services/<domain>`. Keep persistence implementation in `src/db/`, `src/repositories/<domain>`, and `src/cache/`. Apps and shared packages use the declared `@shared/lib/services/<domain>` exports. Use `@shared/auth` for cookie and session binding and `@shared/types` for `Database`, `Json`, and row types.
-
-Define common input and result contracts in `@shared/types`. A service can re-export the types, schemas, and domain errors that callers use with its operations. Keep repository interfaces, client factories, tables, and query helpers private to lib. See the [service and persistence boundary](architecture.md#service-and-persistence-boundary).
+Group operations and tests under `src/services/<domain>` and keep clients, repositories and caches private. Use declared `@shared/lib/services/*` exports for operations, `@shared/auth` for cookie/session binding and `@shared/types/supabase` for `Database` and `Json`. For contracts and domain errors see [service and persistence boundaries](architecture.md#service-and-persistence-boundary).
 
 ### `packages/utils` — reusable helpers
 
@@ -134,19 +54,7 @@ Generic functions with no portfolio, publication, or billing rules live in `pack
 
 ### Other shared homes
 
-| Need | Location |
-| --- | --- |
-| Shared configuration, defaults, non-text constants, and portfolio templates | `packages/config` (`@shared/config`) |
-| Product-owned text rendered in HTML, locale selection, and message formatting | `packages/i18n` (`@shared/i18n`) |
-| Shared contracts, schemas, portfolio themes, and section metadata | `packages/types` (`@shared/types`) |
-| Sign-in and session helpers | `packages/auth` (`@shared/auth`) |
-| Browser hooks and client stores | `packages/runtime` (`@shared/runtime`) |
-| Assistant, chat, companion, and CV rendering | `packages/assistant` (`@shared/assistant`) |
-| Web push delivery | `packages/notifications` (`@shared/notifications`) |
-| Trello board UI | `packages/trello` (`@shared/trello`) |
-| Storybook for `@shared/ui` | `apps/storybook-app` |
-
-Shared packages do not import `apps/my-dev-studio` or that app's env module. The app imports the package and passes verified identity, cookies, and configuration in.
+Use [workspace ownership](architecture.md#workspace-ownership) for package responsibilities. Shared code receives verified identity and configuration from the app. Importing app code or its env module would reverse that dependency.
 
 ### Interface text
 
@@ -156,19 +64,7 @@ Keep stable IDs, defaults, and numeric limits in their owning modules. Shared ap
 
 ### Examples
 
-| You are adding | Put it in |
-| --- | --- |
-| The `/studio/jobs` URL | `app/studio/jobs/page.tsx` |
-| The jobs HTTP handler | `app/api/jobs/route.ts` |
-| Server actions for that route | `app/studio/jobs/actions.ts`, or the route folder's `actions.ts` |
-| Jobs screen markup used only by MyDevStudio | `views/jobs/` |
-| A button, section, or layout used in more than one app | `packages/ui` |
-| Loading the signed-in owner's jobs for this app | `services/jobs/` |
-| Normalizing a job listing for every caller | `packages/lib` |
-| A date or URL helper with no domain rules | `packages/utils` |
-| A profile model or runtime schema shared across packages | `packages/types` |
-| A shared feature default or non-text constant | `packages/config` |
-| An FAQ answer, button label, or page error message | Matching English and Turkish catalogs in `packages/i18n` |
+For a jobs feature, the URL is `app/studio/jobs/page.tsx`, its UI mutations belong in colocated actions, its app bindings in `services/jobs/` and shared listing normalization in lib. A caller that needs HTTP uses `app/api/jobs/route.ts`. For copy changes use [interface text](#interface-text).
 
 ## Tooling and dependencies
 
@@ -212,9 +108,9 @@ Database migrations are reviewed changes, not build side effects. Do not reintro
 
 ## Environment configuration
 
-Each app owns a T3/Zod module: `apps/my-dev-studio/env.ts`. Import the matching module in app runtime code instead of reading `process.env` directly. Use relative imports unless the app's TypeScript configuration explicitly supports the alias.
+Studio binds the shared T3/Zod schema in `apps/my-dev-studio/env.ts`. Import validated settings through the app’s configured paths.
 
-Add settings to the appropriate `server` or `client` schema and the app's `.env.example` together. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
+Update the appropriate schema in `packages/env/src/index.ts` and the app's `.env.example` together. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
 
 Copy examples into each app's `.env.local` for local credentials. Never overwrite existing local env files or copy real credentials into examples, logs, or documentation. Next.js loads env files; standalone scripts must load their environment explicitly.
 

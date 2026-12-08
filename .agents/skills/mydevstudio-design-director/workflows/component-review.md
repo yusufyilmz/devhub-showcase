@@ -8,6 +8,8 @@ Use this workflow for a standalone main component, a variant set, or an instance
 - Find the approved master or reference with the [library map](../references/figma-library-map.md). Compare identity, linked instances and nested dependencies. Check representative consumers for expected overrides. Treat lookalikes, detached copies and archived masters as candidates or findings until their role is confirmed.
 - Use the [Figma ledger lookup](../../../../docs/designs/figma-ledgers.md) to locate likely source, stories and mappings. Verify those references in the current checkout. If canonical ownership is ambiguous or a remote master is inaccessible, record what can be checked and which comparison is blocked.
 
+When a user supplies a live example or screenshot, identify the consuming route, trigger and visible state before matching the master by name. Follow the JSX into the imported CSS, data attributes, sample styles and applicable overrides. Use the [portfolio appearance example](page-art-direction.md#trace-the-visible-surface-before-matching-it) when two components configure the same values through different interactions.
+
 ## 2. Compare native structure, tokens and rendered states
 
 - Inspect the scoped variant axes, values, supported combinations and defaults. Compare property names and types, text and Boolean controls, slots, exposed nested properties and instance swaps with the canonical contract. Flag missing, duplicate or misleading states only when the expected combination is supported or approved.

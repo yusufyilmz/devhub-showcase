@@ -8,7 +8,6 @@ Package `@shared/utils` in `packages/utils`.
 | `@shared/utils/logger`        | `src/logger/index.ts`  |
 | `@shared/utils/client-logger` | `src/logger/client.ts` |
 | `@shared/utils/cli-logger`    | `src/logger/cli.ts`    |
-| `@shared/utils/i18n`          | `src/i18n/index.ts`    |
 
 ## Helpers on the package root
 
@@ -33,16 +32,6 @@ Package `@shared/utils` in `packages/utils`.
 
 The React viewport hook is `useIsMobile` in `@shared/runtime`.
 
-## i18n
-
-| Path                       | Use                             |
-| -------------------------- | ------------------------------- |
-| `src/i18n/index.ts`        | Helper entry                    |
-| `src/i18n/locales/en.json` | English strings for this helper |
-| `src/i18n/locales/th.json` | Thai strings for this helper    |
-
-Portfolio language labels live in `packages/types/src/portfolio/languages.ts`.
-
 ## Logger environment names
 
 Server: `APPLICATION_NAME`, `LOG_LEVEL`, `NODE_ENV`.
@@ -53,6 +42,6 @@ Browser: `NEXT_PUBLIC_ENABLE_LOGGING`, `NEXT_PUBLIC_LOG_LEVEL`, `NEXT_PUBLIC_LOG
 
 ```sh
 pnpm --filter @shared/utils typecheck
-pnpm exec vitest run --project unit packages/utils
+pnpm exec vitest run --project @shared/utils packages/utils
 pnpm check:exports
 ```

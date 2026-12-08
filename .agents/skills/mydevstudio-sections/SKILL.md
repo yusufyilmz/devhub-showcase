@@ -1,11 +1,13 @@
 ---
 name: mydevstudio-sections
-description: Extend MyDevStudio portfolio sections, compositions, hero
-  backgrounds and social work showcases. Use for renderer registration, section
-  settings, custom sections, ordering, previews and earlier profile
-  compatibility.
+description: "Use when adding or changing portfolio sections, PageForge site page blocks, renderer variants, section ordering, editor previews or saved document compatibility."
 ---
 
 # MyDevStudio sections
 
-Read [the section workflow](references/workflow.md) and `docs/dev-studio/section-system.md` before extending a schema. Section metadata lives in `packages/config`. Renderers and editors live in `packages/ui/src/sections`. Keep content identity, renderer choice, and presentation separate. Preserve defaults and old saved documents. Do not move auth or database access into shared components. Validate every new field and test public filtering, draft previews, empty states, mobile layout, and safe media URLs.
+Identify which document the editor saves before changing a renderer.
+
+- **Portfolio profile sections** use [the section registry and schemas](../../../packages/types/src/section), the renderer under `packages/ui/src/sections/renderers` and the editor dispatcher under `packages/ui/src/editors`. Follow the [portfolio section workflow](references/workflow.md) for stable IDs, ordering, visibility, media and older profiles.
+- **PageForge site page blocks** use [PageForge contracts](../../../packages/types/src/page/pageforge) with an editor and published composition in [the PageForge UI](../../../packages/ui/src/pageforge). Trace the affected block from the editor through the draft save service to the public renderer. For a new stored kind, variant or asset field, check the SQL document constraint, `save_site_page` validation and `private.pageforge_section_asset_ids` in the migrations. Keep draft-only placeholders out of published output.
+
+Verify the default, existing documents, rejected inputs and the affected preview and published views. Keep the owner's content independent from its layout. Check mobile layout and safe media handling for the changed family.

@@ -20,8 +20,7 @@ Package `@shared/config` in `packages/config`. No database client and no authori
 | `packages/types/src/section/section-source.ts` | Source extraction from a profile |
 | `packages/types/src/section/section-content.ts` | Content shapes |
 | `packages/types/src/section/section-templates.ts` | Template type shapes |
-| `src/copy/site-copy` | Navbar, footer, CV, chat, errors, metadata, structured data |
-| `src/copy/chat-messages` | Chat copy bundled into `copy.chatMessages` |
+| `src/copy/companion` | Companion copy |
 | `src/variables` | Shared variables, `sites-config.json`, variable schema |
 | `src/urls` | Shared URL helpers for config |
 | `src/constants.ts` | `CHATSIZE`, `dataStyle`, `effects`, `style` |
@@ -35,7 +34,7 @@ Package `@shared/config` in `packages/config`. No database client and no authori
 - [ ] Import and template mapping if the field can arrive from CV, Google, or PageForge
 - [ ] Renderer and editor
 - [ ] CV template only if the PDF shows it
-- [ ] Catalog row if the public export list changes
+- [ ] Regenerate and check catalogs if the public export list changes
 - [ ] Test with the field absent
 
 ## Values that stay independent
@@ -52,5 +51,5 @@ Read `packages/assistant/src/cv/pdf/data.ts` `createCvData` before assuming a pr
 
 ```sh
 pnpm --filter @shared/config typecheck
-pnpm exec vitest run --project unit packages/lib/src/domain
+pnpm exec vitest run --project @shared/types packages/types/src/profile
 ```

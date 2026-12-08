@@ -27,11 +27,11 @@ Use a preview deployment and a disposable confirmed account with a private test 
 For repeatable local checks without real accounts, OpenAI requests or payments, use the synthetic fixture tests:
 
 ```sh
-pnpm --filter my-dev-studio build
-pnpm exec playwright test e2e/edit/editor-workflow.spec.ts e2e/edit/ai-editor.spec.ts e2e/edit/studio-chat.spec.ts
+pnpm --filter my-dev-studio build:e2e
+pnpm --filter my-dev-studio test:e2e uitests/e2e/edit/editor-workflow.spec.ts uitests/e2e/edit/ai-editor.spec.ts uitests/e2e/edit/studio-chat.spec.ts
 ```
 
-Both desktop Chromium and Pixel 7 emulation run by default. Add `--project desktop-chromium --headed` to watch one desktop run. The test runner starts its own fixture and app servers on ports 3100, 3101 and 3102; keep them free. See [testing setup](../testing.md) for installation and failure artifacts.
+The command runs desktop Chromium and Pixel 7 emulation. See [focused runs](../testing.md#focused-runs) to select one browser project and [browser setup](../testing.md#browser-environment) for the fixture ports.
 
 Manual AI generation needs an assistant-enabled test account with remaining allowance and configured provider access. Generating a proposal consumes an attempt. The fixture tests simulate the provider and entitlement responses instead.
 
@@ -119,7 +119,7 @@ Start with a test portfolio containing at least two experience entries, public a
 Representative automated section checks:
 
 ```sh
-pnpm exec playwright test e2e/edit/custom-sections.spec.ts e2e/edit/section-library.spec.ts e2e/edit/media-sections.spec.ts e2e/portfolio/section-order.spec.ts e2e/portfolio/section-library.spec.ts e2e/portfolio/media-sections.spec.ts e2e/edit/responsive-preview.spec.ts
+pnpm --filter my-dev-studio test:e2e uitests/e2e/edit/custom-sections.spec.ts uitests/e2e/edit/section-library.spec.ts uitests/e2e/edit/media-sections.spec.ts uitests/e2e/portfolio/section-order.spec.ts uitests/e2e/portfolio/section-library.spec.ts uitests/e2e/portfolio/media-sections.spec.ts uitests/e2e/edit/responsive-preview.spec.ts
 ```
 
 Record the section names, source bindings, display styles, layouts, viewport widths and actual outcomes in the [PR template](../../.github/pull_request_template.md). Link screenshots or traces using synthetic data. Mark steps not run, unavailable live services and remaining deployed checks explicitly.

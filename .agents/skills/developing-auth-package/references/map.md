@@ -5,13 +5,13 @@ Package `@shared/auth` in `packages/auth`.
 | Export | File | Use |
 | --- | --- | --- |
 | `@shared/auth` | `src/index.ts` | `requireConfirmedUser`, `AuthAccessError`, `sameOrigin`, `AuthClient` |
-| `@shared/auth/handlers` | `src/handlers.ts` | `createAuthHandlers` |
-| `@shared/auth/client` | `src/client.ts` | Browser `createClient` |
-| `@shared/auth/server` | `src/server.ts` | Server `createClient` |
-| `@shared/auth/middleware` | `src/middleware.ts` | `updateSession` |
-| `@shared/auth/config` | `src/config.ts` | Public Supabase URL and key |
-| `@shared/auth/google-consent` | `src/google-consent.ts` | One-time Google profile consent |
-| `@shared/auth/google-provider` | `src/google-profile-scopes.ts` | People API scopes and categories |
+| `@shared/auth/handlers` | `src/handlers/index.ts` | `createAuthHandlers` |
+| `@shared/auth/client` | `src/client/index.ts` | Browser `createClient` |
+| `@shared/auth/server` | `src/server/index.ts` | Server `createClient` |
+| `@shared/auth/middleware` | `src/middleware/index.ts` | `updateSession` |
+| `@shared/auth/config` | `src/config/index.ts` | Public Supabase URL and key |
+| `@shared/auth/providers` | `src/providers/google-consent.ts` | One-time Google profile consent |
+| `@shared/auth/providers` | `src/providers/google-profile-scopes.ts` | People API scopes and categories |
 
 ## App wiring
 
@@ -20,11 +20,11 @@ Package `@shared/auth` in `packages/auth`.
 | `apps/my-dev-studio/services/admin/get-auth-handlers.ts` | Builds handlers with portfolio paths and `requireWorkspace` |
 | `apps/my-dev-studio/services/admin/get-auth.ts` | Workspace guard used after identity exists |
 | `apps/my-dev-studio/app/auth/callback/route.ts` | Callback route |
-| `apps/my-dev-studio/app/api/admin/google/route.ts` | Google start |
-| `apps/my-dev-studio/app/api/admin/session/route.ts` | Session |
+| `apps/my-dev-studio/app/login/actions.ts` | Google start |
+| `apps/my-dev-studio/app/api/auth/session/route.ts` | Session |
 | `apps/my-dev-studio/app/login/page.tsx` | Login page |
 
-`LoginPanel` presentation is `@shared/ui/login`. It receives endpoints as props.
+Keep login presentation in the app view or shared UI. Pass actions from the login route.
 
 ## Invariants
 
@@ -40,5 +40,5 @@ Package `@shared/auth` in `packages/auth`.
 
 ```sh
 pnpm --filter @shared/auth typecheck
-pnpm exec vitest run --project unit packages/auth
+pnpm exec vitest run --project @shared/auth packages/auth
 ```

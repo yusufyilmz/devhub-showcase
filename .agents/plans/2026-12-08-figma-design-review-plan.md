@@ -4,13 +4,44 @@ December 8, 2026
 
 ## 1. Scope
 
-Review and reconcile the complete MyDevStudio Figma design system. P1B.1–P1B.3 may review and improve stable families in parallel with the [Figma Design Library Plan](2026-12-08-figma-design-library-plan.md). Defer families that Plan 1A is adding or modifying. Start P1B.4 after the required foundations and UI components are complete and reviewed.
+Review in three stages: **Design Library → Section Library → Pages**. The first development handoff is the portfolio builder. The wider PageForge migration remains on the roadmap. The live homepage already presents several website types; use public portfolio examples for portfolio behavior and verify signed-in flows against their sources or stories.
 
-Use the [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio), repository, Storybook, live examples and the [Design Director skill](../skills/mydevstudio-design-director/SKILL.md).
+### Review order
 
-Review in dependency order. Shared components must be approved before their consuming sections and pages.
+The two Figma links below open divider pages. Work on the numbered pages that follow each divider. Use the existing P1B checkboxes for progress and the [review evidence log](2026-12-08-figma-design-review-evidence.md#component-review-records) for decisions.
 
-Preserve canonical component IDs, keys, meaningful overrides, intentional branding and historical evidence.
+1. **Design Library (P1B.1–P1B.3).** Start at [Design System](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Review the **existing UI components first** (02.01–02.18). Start each family from its existing evidence, an authored-size render and a real consuming instance. Parallel reviewers can inspect controls, headings, cards and color use independently. Trace the relevant [Tokens & Themes](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1173-1040) as part of each check. Record contrast on the Light and Dark components under review. Reuse the [verified legacy heading, Checkbox and catalog card repairs](2026-12-08-figma-design-review-evidence.md#december-8-2026--repairs-from-the-first-ui-component-review) when reviewing their consumers. Finish outstanding foundation checks before approving dependent sections. The [library plan](2026-12-08-figma-design-library-plan.md#execution-checklist) records its original creation batches as complete. Recheck the relevant deliverable before carrying forward a historical hold.
+2. **Section Library (P1B.4).** Start at [Section Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1183-52831) once the design-library review has a disposition for each family and the dependencies of the first section are clear. Use [03.01 Services](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1158-6757) as the approved craft reference. Then inspect Identity & Text, Portfolio, and the Work & Structured Data families used for experience and skills. Continue through the remaining categories using the refreshed inventory. Compare each renderer with realistic content at desktop and mobile sizes. Check headings, visual rhythm and linked masters across two adjacent sections before closing a category.
+3. **Pages (P1B.5–P1B.9).** Begin after the section pass. Start with one published Engineer portfolio, trace it back through preview, editor and portfolio creation, then review the homepage and examples that lead into that flow. Review the other portfolio families with their own content and themes. Continue the broader website, platform and application queues as PageForge work. Keep migration-only findings visible with their intended owner and phase. A portfolio handoff lists approved dependencies and any explicitly accepted blockers for that flow.
+
+### Visual direction for the three stages
+
+Use the owner's [Studio Chat example](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19883) as a visual reference. The [page art-direction workflow](../skills/mydevstudio-design-director/workflows/page-art-direction.md) explains what makes the desktop and mobile compositions work and how to apply that judgment to another design.
+
+| Stage | Visual question | Evidence to carry forward |
+| --- | --- | --- |
+| Design Library | Does the component have the right emphasis for its role, including quiet secondary controls? | One real-size render, its consuming context and a specific Keep, Improve or Blocked decision. |
+| Section Library | Can a visitor distinguish the most important content, scan the supporting items and follow the next action? | A real-content renderer and its compact composition, with the hierarchy and spacing decisions recorded. |
+| Pages | Does the complete page have a recognizable point of view, a clear first action and a deliberate mobile composition? | Desktop and mobile frame links, the chosen visual reference, and separate visual and native-construction findings. |
+
+For a review assignment, inspect and record. For an assignment to create or update a design, carry the authorized work through the native Figma change, render inspection and any needed correction. Use the existing review record to hand off the accepted result or the precise issue that keeps it open.
+
+### Portfolio appearance pilot after UI component review
+
+Queue the portfolio appearance dialog for a composition pass after the existing UI component review. Use the reviewed dialog, selection controls, typography and color findings to decide which pieces already work and which need additions. Page references inform this pass; page redesign stays in stage three.
+
+1. Open the palette launcher on the published portfolio and identify the visible choices, inherited defaults and selected state. Use the user's full-page capture for content and the actual dialog viewport for scale. Capture the target state at normal zoom when possible.
+2. Follow the consuming header into ThemeToggle, AppearanceOptions, its sample-style helper and the effective CSS rules. Compare those with the Figma option, picker and dialog masters. Record a disposition for the launcher, option tile, group and dialog composition in [Plan 1A](2026-12-08-figma-design-library-plan.md#portfolio-appearance-dialog-intake).
+3. Review a focused specimen showing real theme and palette choices, “Page default,” one selected alternative and type samples. Check one narrow composition with wrapping and scrollable options. Compare two genuinely different choices at a glance and verify the corresponding native bindings. Carry any ambiguous swatches into the findings.
+4. Close the pilot when the correct surface is identified, the compare-and-select task reads at both widths, and each visual or coverage gap has a disposition and an owner. Reuse this method for the next family. See the [planning comparison](2026-12-08-figma-design-review-evidence.md#portfolio-appearance-comparison) and [owner-selected visual references](../skills/mydevstudio-design-director/workflows/page-art-direction.md#choose-a-reference-by-the-decision-it-supports).
+
+### How to review one family
+
+- Capture the canonical master and a representative instance at its authored size. Name what already works and preserve its ID, meaningful overrides and intentional brand choices.
+- Identify what the user should notice or do first. For a control, check that its purpose, state and focus are clear. For a project section, check whether a visitor can distinguish the work, understand the author's contribution and find the project link. Record a specific failure and its impact before proposing polish.
+- Give separate visual and native-construction findings using the [design review rubric](../skills/mydevstudio-design-director/references/design-review-rubric.md). Record **Keep**, **Improve** or **Blocked**, exact widths, themes and states inspected, and the next action. Review mode is read-only. For authorized polish, compare matched before/after renders and check a consuming instance.
+- For a suspected missing component, identify the consuming node, required state or slot, nearest master and source/story. Choose **Reuse**, **Extend**, **Create** or **Keep Local** in Plan 1A. For example, an editor missing a save-failure treatment should first be checked against the existing EditorToolbar save-failure variant. Create a new master only for a demonstrated reusable gap. Link the verified result back here and recheck the original consumer.
+- Close each stage with links to its reviewed families, open issues and owners. An unresolved dependency keeps its affected consumer open. A deferred PageForge item carries its reason into the later queue.
 
 ### Token efficiency and incremental review
 
@@ -32,7 +63,7 @@ Preserve canonical component IDs, keys, meaningful overrides, intentional brandi
 - [ ] Review primitive, semantic and component variables.
 - [ ] Review colors, typography, spacing, radius, borders and shadows.
 - [ ] Verify theme inheritance and nested overrides.
-- [ ] Verify Light, Dark and supported brand palettes.
+- [ ] Verify Light and Dark. Check a customer-selected palette when the reviewed design depends on it.
 - [ ] Verify Platform Dark as the default for platform interfaces and generic Website and Application designs.
 - [x] Preserve independent customer themes and branded templates.
 - [x] Preserve approved Fitness alternative-theme specimens and printable light CV surfaces.
@@ -76,12 +107,13 @@ Use the [component review workflow](../skills/mydevstudio-design-director/workfl
 
 Review every UI category in `02.01–02.18`, including newly created components. Use the [component review workflow](../skills/mydevstudio-design-director/workflows/component-review.md) for each family and record its evidence in the existing review record.
 
+- [ ] Review Colors and Icons, including semantic color use and icon states in a consuming control.
 - [ ] Review Core, Typography, Actions and Cards.
 - [ ] Review Forms, Overlays, Feedback and Layout.
 - [ ] Review Planning, Socials, Editors and Displays.
 - [ ] Review Navigation, Chat, Customizers and Assets.
 - [ ] Record one Keep, Improve or Blocked verdict per family, with verified variant coverage, findings by severity and any evidence gaps.
-- [ ] Verify the legacy Checkbox repairs with representative consuming instances.
+- [x] Verify the legacy Checkbox repairs with representative consuming instances. See the [ImportReview consumer check](2026-12-08-figma-design-review-evidence.md#december-8-2026--existing-ui-components-first-parallel-review).
 - [ ] Apply authorized Figma improvements at canonical masters, archive superseded alternatives after dependency checks and reaudit affected consumers.
 
 ### P1B.4 — Review the Section Library
@@ -214,6 +246,8 @@ Sources:
 - `packages/config/src/portfolio/portfolio-templates.ts`
 - [Published portfolio examples](https://mydevstudio.vercel.app/portfolios/examples/)
 - [Yusuf's portfolio](https://mydevstudio.vercel.app/yusufyilmz)
+
+For the first Engineer page comparison, use the [December 8 portfolio reference](2026-12-08-figma-design-review-evidence.md#december-8-2026--engineer-portfolio-reference-for-the-page-phase).
 
 The initial designs are created. Exact live-page parity, renderer fidelity and theme matching remain pending.
 
