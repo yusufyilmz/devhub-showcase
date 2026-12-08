@@ -83,6 +83,8 @@
 - [Private section templates and reviewed JSON import/export](#section-templates)
 - [Published branding, metadata and private/missing responses](#seo)
 - [Shared buttons](#shared-buttons)
+- [Destructive buttons and compact CTA sizing](#ui-actions-review-checks)
+- [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer](#shared-footer)
 - [Shared CLI and test packages](#shared-tooling)
@@ -2682,6 +2684,15 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-actions-review-checks
+
+### Destructive buttons and compact CTA sizing
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-button--destructive) at `/?path=/story/ui-actions-button--destructive`. Compare the destructive button in Light, Dark and Copper. **Expected:** The fill and label resolve from the active semantic theme, with readable contrast in the default Light and Dark examples. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Keep the compact CTA at 343 px and resize the outer viewport above and below 640 px. **Expected:** The standard compact CTA keeps 24 px padding at both widths and the action rail stays 293 px wide when the container is 343 px. **Manual result:** **Not run**.
+
 ## shared-buttons
 
 **Shared buttons**
@@ -2811,6 +2822,13 @@ Start `pnpm storybook` locally. Use the fictional story data and switch between 
 6. In [Site Login](http://127.0.0.1:6006/?path=/story/ui-forms-site-login-sign-in-page--default&globals=brand:platform;mode:dark) at `/?path=/story/ui-forms-site-login-sign-in-page--default`, use the password visibility button, then locate the policy and return links with the keyboard. Expect the password to alternate between hidden and visible and the links to have usable focus. Manual result **Not run**. Real provider sign-in and account changes were outside the fixture check.
 
 7. In [Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--keyboard), tab to the trigger and press Enter. Press Down Arrow twice, confirm Compact stays focused as the disabled option is skipped, then press Enter. Reopen and press Escape to return focus to the trigger. In [Approved Triggers](http://127.0.0.1:6006/?path=/story/ui-forms-select--approved-triggers), check that long labels clear the chevron at both heights. Manual result **Not run**.
+
+## actions-selection-and-cta
+
+Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark. Automated results are in the [Actions record](../designs/figma-ui-ready.md#actions-implementation-checks).
+
+1. Open [Selection Action Bar](http://127.0.0.1:6006/?path=/story/ui-actions-selection-action-bar--stacked) at `/?path=/story/ui-actions-selection-action-bar--stacked`. Tab to **Choose a different template** and press Enter. Expect the fixture callback to fire and the selection copy to stay visible. Manual result **Not run**.
+2. Open [Compact CTA](http://127.0.0.1:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Inspect both 343 px specimens. Expect long Turkish labels to wrap within each button and both buttons to fit the content rail. Manual result **Not run**.
 
 ## shared-ui-inventory
 

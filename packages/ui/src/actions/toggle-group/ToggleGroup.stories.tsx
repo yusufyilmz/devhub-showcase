@@ -7,10 +7,12 @@ function Example({
   outline = false,
   disabled = false,
   selection = "left",
+  disableRight = outline,
 }: {
   width?: number;
   outline?: boolean;
   disabled?: boolean;
+  disableRight?: boolean;
   selection?: "left" | "center" | "right";
 }) {
   return (
@@ -28,7 +30,7 @@ function Example({
         <ToggleGroupItem aria-label="Align center" value="center">
           Center
         </ToggleGroupItem>
-        <ToggleGroupItem aria-label="Align right" disabled={outline} value="right">
+        <ToggleGroupItem aria-label="Align right" disabled={disableRight} value="right">
           Right
         </ToggleGroupItem>
       </ToggleGroup>
@@ -47,3 +49,21 @@ export const Disabled: Story = { args: { disabled: true, selection: "center" } }
 export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
 export const Outlined: Story = { args: { outline: true, width: 260 } };
+
+export const ApprovedStates: Story = {
+  render: () => (
+    <div className="grid gap-sm">
+      {(["left", "center", "right"] as const).flatMap((selection) =>
+        [false, true].map((disabled) => (
+          <Example
+            disabled={disabled}
+            disableRight={false}
+            key={`${selection}-${disabled}`}
+            outline
+            selection={selection}
+          />
+        )),
+      )}
+    </div>
+  ),
+};
