@@ -2,10 +2,16 @@
 
 December 8, 2026. Use this plan to select work, the folder plan to review each Figma family in place, and the [design-director skill](../skills/mydevstudio-design-director/SKILL.md) to judge visual quality and editable construction. The [ready register](../../docs/designs/figma-ui-ready.md) feeds the [implementation and Code Connect plan](2026-12-08-ui-implementation-and-code-connect-plan.md).
 
+## Visual direction for every component and section
+
+**Improve the design in Figma when the component looks generic, even if its dependencies and layout checks pass.** Use the owner’s references to decide what “chic and stylish” means for this particular component. In Studio Chat, the opening question leads the eye straight to the composer and the starters become a stack on mobile. In the home showcase, the cards share a surface while a miniature editor, type samples and an agenda make each feature recognizable. Choose the reference closest to the job. [Studio Chat](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19883) · [Home showcase](https://mydevstudio.vercel.app/) · [Owner-selected references by use case](../skills/mydevstudio-design-director/workflows/page-art-direction.md)
+
+During a visual pass, identify one concrete weakness in the actual placement and fix it on the owning master. For example, if two short service descriptions float in large identical cards, try the approved editorial arrangement, align the headings and give the longer description room to wrap. For a small control, the best improvement may be a clearer selected state or a better-aligned label. Compare before and after at the same desktop and phone widths, with realistic content and the intended theme. For **Improve**, link the result and name the visible difference. For **Keep**, identify what already works against the reference. A dependency-only pass ends with the visual review queued.
+
 ## Scope and order
 
 1. **UI folders.** Review existing families in their current Figma folders, including Tokens & Themes and Assets. UI / Colors, UI / Icons and UI / Core are accepted prerequisites for this pass. A documented defect in a consuming family can still block that family.
-2. **Section Library.** Work through the fourteen folder plans below after the UI folders have a disposition for each family. Begin with Services. A section can proceed once its own required dependencies are accepted. Carry forward outstanding holds for the affected sections.
+2. **Section Library.** Start section work with the approved UI components it uses. Minor visual polish can wait in the owning UI folder until the component is used in a section. If a missing or broken dependency prevents that section from working, hold the affected variant and continue with the rest.
 3. **Pages.** Stop this queue at the end of the Section Library. The portfolio-builder page and template review follows in the [broader design review plan](2026-12-08-figma-design-review-plan.md). An agent may inspect a consuming page for evidence at any stage.
 
 The live December 8 inventory contains 258 UI masters or sets, 122 section masters or sets, and 12 foundation boards. Each row represents one standalone component or variant set, including reusable internal parts. Variants remain under their set. Archive, working copies, report previews and private prototype masters are outside the review inventory. Some current instances still point to those sources. The relevant folder rows identify them.
@@ -18,6 +24,10 @@ The live December 8 inventory contains 258 UI masters or sets, 122 section maste
 - **Blocked sources.** Overlays / Menubar and Navigation / NavigationMenu / Destination reference masters under Archive. Locate the active owner and verify compatible states and overrides. The Project card dependency of Carousel and three section masters returned a local main set without an owning page. Verify its canonical source before accepting those scopes. The Carousel's two private playback sources require an explicit supported-behavior decision.
 
 ## Reviewing one family
+
+Use the English design as the shared example. When it exists, skip a separate Turkish version of the same component, section or page. For a language selector or a text-fit check, use a temporary text override on the existing instance.
+
+Open the family’s dependency checklist from its queue row. Tick each prerequisite when the owner’s evidence covers the variant, theme and placement being reviewed. Reuse an existing approval when it matches. If coverage differs by variant, split the item into named scopes and leave the outstanding scope open. Add newly discovered dependencies there and reopen affected boxes when their contract changes. The family verdict and ready register continue to record design approval.
 
 1. Claim a row in its folder plan. Identify the canonical set, key, revision or dated snapshot and the intended public role. Read the [duplicate audit](../../docs/designs/figma-duplicate-component-audit.md) and [prior review evidence](2026-12-08-figma-design-review-evidence.md). Keep related duplicate entries together in their existing owner folder. Mark each as distinct, canonical or duplicate with a link to the keeper. Verify overrides, swap defaults, instance usage and external publication before proposing a destructive consolidation.
 2. Refresh the direct dependencies listed on the row, including allowed swap values, inherited tokens and prototype/private sources where relevant. An accepted in-scope dependency has a ready record or a signed-off internal part/foundation record in its own folder. The three skipped folders satisfy the baseline gate. Review or accept an internal part alongside its parent when both are owned together. A nested variant of the same family is checked within that family. If two families genuinely depend on one another, review their contracts together. Record both decisions before releasing either.
@@ -50,7 +60,7 @@ The live December 8 inventory contains 258 UI masters or sets, 122 section maste
 
 ## Section Library folder plans
 
-Before starting a folder, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for existing variants, page examples and extraction candidates.
+Before creating or revising a section, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for an existing section, variant or approved page composition. Start with the section as it appears on desktop and phone. Reuse component, typography and theme approvals from the [ready register](../../docs/designs/figma-ui-ready.md) when the section uses the same variant on a comparable surface. Inspect a dependency in Figma only when it is new, overridden in a meaningful way, or visibly failing in this section. Tick the applicable prerequisites using existing evidence. Leave unrelated boxes for the scopes that actually use them.
 
 | Figma folder and plan | Inventory |
 | --- | ---: |
@@ -70,5 +80,7 @@ Before starting a folder, check the [page-to-section analysis](../../docs/design
 | [03.14 - Sections / Assistant & Chat](figma-ui-folders/03.14-assistant-and-chat.md) | 1 |
 
 ## Batch handoff
+
+When reporting Figma progress, lead with the actual design outcome. Link the masters changed or visually verified, name any specific visual defect still needing an edit, and list verification or dependency holds separately. If a review pass ended with holds, say “review pass complete” and identify the remaining work. An absent ready-register row alone cannot establish that a design needs changing. Resume outstanding items in the owning chat and reuse its verified work.
 
 The folder owner records each verdict and its dated evidence. Use the same update to promote eligible rows. Implementation agents consume only current ready scopes, retain Figma folder ownership, update an existing export or implement a missing one, and verify the source and mapping against the same master. Close a folder when every row has a recorded disposition and every remaining hold has an owner and resume condition. Reconcile newly added, moved and retired master IDs before closing the stage.

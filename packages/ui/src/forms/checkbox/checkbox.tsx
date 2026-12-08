@@ -10,8 +10,8 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 enabled:data-[state=unchecked]:not-focus-visible:not-aria-invalid:border-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:data-[state=checked]:bg-primary",
-        "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground dark:data-[state=indeterminate]:bg-primary",
+        "peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:not-data-[state=checked]:border-border enabled:not-data-[state=checked]:not-aria-invalid:border-muted-foreground aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:bg-border/30 dark:data-[state=checked]:bg-primary",
+        "data-[state=indeterminate]:text-foreground in-data-[brand=copper]:disabled:not-data-[state=checked]:border-foreground",
         className,
       )}
       data-slot="checkbox"
