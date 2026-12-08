@@ -44,3 +44,15 @@ export const PortfolioActions: Story = {
     </div>
   ),
 };
+
+export const ApprovedVariants: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-sm">
+      {(["default", "outline", "ghost"] as const).map((variant) => (
+        <IconButton aria-label={`Add item (${variant})`} key={variant} size="sm" variant={variant}>
+          <Plus aria-hidden="true" />
+        </IconButton>
+      ))}
+    </div>
+  ),
+};

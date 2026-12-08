@@ -171,3 +171,31 @@ export const Disabled: Story = {
     disabled: true,
   },
 };
+
+export const ApprovedVariants: Story = {
+  render: () => (
+    <div className="grid w-full gap-sm">
+      {(["default", "destructive", "ghost", "link", "outline", "secondary"] as const).map(
+        (variant) => (
+          <div className="flex flex-wrap gap-s" key={variant}>
+            {(
+              ["default", "lg", "sm", "xs", "icon", "icon-lg", "icon-sm", "icon-xs"] as const
+            ).flatMap((size) =>
+              [false, true].map((disabled) => (
+                <Button
+                  aria-label={`${variant} ${size}${disabled ? " disabled" : ""}`}
+                  disabled={disabled}
+                  key={`${size}-${disabled}`}
+                  size={size}
+                  variant={variant}
+                >
+                  {size.startsWith("icon") ? <Plus aria-hidden="true" /> : "Continue"}
+                </Button>
+              )),
+            )}
+          </div>
+        ),
+      )}
+    </div>
+  ),
+};

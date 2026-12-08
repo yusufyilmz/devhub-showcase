@@ -4,6 +4,7 @@ export * from "./icon-button";
 export * from "./scroll-button";
 export * from "./scroll-to-top";
 export * from "./segmented-control";
+export * from "./selection-action-bar";
 export * from "./studio-button";
 export * from "./switch";
 export * from "./toggle";

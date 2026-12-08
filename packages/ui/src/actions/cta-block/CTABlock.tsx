@@ -1,3 +1,5 @@
+import "./cta-block.css";
+
 import { cn } from "cn";
 
 import type { CTABlockProps } from "./types";
@@ -10,23 +12,32 @@ export function CTABlock({
   actions,
   note,
   variant = "standard",
+  layout = "default",
   className,
   children,
   ...props
 }: CTABlockProps) {
   const landing = variant === "landing";
+  const compact = layout === "compact";
   return (
     <section
       aria-labelledby={headingId}
-      className={cn(landing ? "home-container home-final home-cta mb-lg" : "py-lg", className)}
+      className={cn(
+        landing ? "home-final home-cta mb-lg" : "py-lg",
+        landing && !compact && "home-container",
+        compact && "@container relative w-full min-w-0",
+        className,
+      )}
+      data-cta-layout={layout}
       {...props}
     >
       <div
-        className={
+        className={cn(
           landing
             ? "home-final-inner"
-            : "grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-md rounded-xl border border-border/75 bg-linear-to-br from-primary/10 via-card to-card p-md text-center wrap-anywhere sm:p-xl"
-        }
+            : "grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-md rounded-xl border border-border/75 bg-linear-to-br from-primary/10 via-card to-card p-md text-center wrap-anywhere sm:p-xl",
+          compact && "grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-md p-6 wrap-anywhere",
+        )}
       >
         {eyebrow && (
           <p className={landing ? "home-eyebrow" : "text-sm font-semibold text-primary"}>
@@ -54,10 +65,16 @@ export function CTABlock({
         )}
         {children}
         {actions &&
-          (landing ? (
+          (landing && !compact ? (
             actions
           ) : (
-            <div className="flex min-w-0 max-w-full flex-wrap justify-center gap-s [&_[data-slot=button]]:h-auto [&_[data-slot=button]]:min-h-10 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:max-w-full [&_[data-slot=button]]:whitespace-normal">
+            <div
+              className={cn(
+                "flex min-w-0 max-w-full flex-wrap justify-center gap-s [&_[data-slot=button]]:h-auto [&_[data-slot=button]]:min-h-10 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:max-w-full [&_[data-slot=button]]:whitespace-normal [&_[data-slot=button]]:wrap-anywhere",
+                compact &&
+                  "w-full [&_[data-slot=button]]:w-full [&_[data-slot=button]]:min-h-11 [&_[data-slot=button]]:py-xs @min-[36rem]:[&_[data-slot=button]]:w-auto",
+              )}
+            >
               {actions}
             </div>
           ))}

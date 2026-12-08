@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bold, Italic, Underline } from "lucide-react";
+import { expect } from "storybook/test";
 
 import { Toggle } from "./Toggle";
 
@@ -73,3 +74,26 @@ export const Outline: Story = {
 };
 
 export const Disabled: Story = { ...Default, args: { disabled: true } };
+
+export const ApprovedStates: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const toggle = canvas.getByRole("button", { name: /^Bold$/ });
+    await expect(toggle).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  },
+  render: () => (
+    <div className="flex gap-sm">
+      <Toggle aria-label="Bold">
+        <Bold aria-hidden="true" />
+      </Toggle>
+      <Toggle aria-label="Bold (pressed)" defaultPressed>
+        <Bold aria-hidden="true" />
+      </Toggle>
+      <Toggle aria-label="Bold (disabled)" disabled>
+        <Bold aria-hidden="true" />
+      </Toggle>
+    </div>
+  ),
+};
