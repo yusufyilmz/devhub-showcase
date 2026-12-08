@@ -17,6 +17,7 @@ import {
 import { Progress } from "../core/progress";
 import { Skeleton } from "../core/skeleton";
 import { Spinner } from "../core/spinner";
+import { avatarStoryImage } from "../storybook/avatar-story-image";
 import { Banner } from "./banner";
 import { Feedback } from "./feedback";
 import { StatusIndicator } from "./status-indicator";
@@ -106,17 +107,13 @@ export const InlineMessages: Story = {
   ),
 };
 
-const photo = new URL(
-  "../../../../apps/my-dev-studio/public/android_icon_yusuf.png",
-  import.meta.url,
-).href;
 export const Avatars: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-sm">
       {(["sm", "default", "lg"] as const).map((size) => (
         <div className="flex gap-sm" key={size}>
           <Avatar size={size}>
-            <AvatarImage alt="Alex Rivera" src={photo} />
+            <AvatarImage alt="Alex Rivera" src={avatarStoryImage} />
             <AvatarFallback>AR</AvatarFallback>
           </Avatar>
           <Avatar size={size}>

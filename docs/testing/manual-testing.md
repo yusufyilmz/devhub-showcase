@@ -87,6 +87,7 @@
 - [Shared public footer](#shared-footer)
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
+- [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
@@ -2778,6 +2779,16 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 - **Cards.** Open Catalog Item Card, Metric Card, and the Card variant matrix. Check selected and unavailable catalog items, portrait and landscape previews, trend direction, compact metrics, and ghost and outline surfaces.
 - **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
 - **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
+
+## ui-feedback-review-checks
+
+### Banner tones, status labels and avatar fallback
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--inline-messages) at `/?path=/story/ui-feedback-approved-states--inline-messages`. Compare the information, success and error banners in Light and Dark. **Expected:** Each uses its corresponding semantic styling and keeps readable text. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--loading-and-status) at `/?path=/story/ui-feedback-approved-states--loading-and-status`. Inspect the labeled and decorative indicators in the accessibility tree. **Expected:** The labeled indicator has its status name. The decorative version has no separate announcement. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--avatars) at `/?path=/story/ui-feedback-approved-states--avatars`. Compare the image and initials fixtures at all three sizes. **Expected:** The fictional avatar loads at each size and initials remain visible in the fallback example. **Manual result:** **Not run**.
 
 ## shared-ui-inventory
 
