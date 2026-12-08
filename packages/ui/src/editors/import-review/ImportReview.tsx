@@ -7,6 +7,7 @@ import { CircleAlert, Info } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Checkbox } from "../../forms/checkbox";
+import { Label } from "../../forms/label/label";
 
 type BlockedImport = "empty" | "invalid" | "unselected";
 const defaults = {
@@ -66,14 +67,14 @@ export function ImportReview({
         <ul className="grid gap-xs">
           {options.map((option) => (
             <li key={option.id}>
-              <label className="flex items-center gap-sm text-sm">
+              <Label className="gap-sm font-normal leading-normal select-text">
                 <Checkbox
                   checked={false}
                   disabled={!onSelectItem}
                   onCheckedChange={() => onSelectItem?.(option.id)}
                 />
                 {option.label}
-              </label>
+              </Label>
             </li>
           ))}
         </ul>
