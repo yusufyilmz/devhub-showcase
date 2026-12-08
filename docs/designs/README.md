@@ -1,5 +1,7 @@
 # Design documentation
 
+[UI component catalog](figma-ui-catalog.md) · Start here to find a reusable Figma master by role or folder.
+
 Start with the [MyDevStudio design system](../../DESIGN.md), [repository instructions](../../AGENTS.md) and [Design Director workflow](../../.agents/skills/mydevstudio-design-director/workflows/start.md). Use the current repository and approved native Figma designs as the source of truth. Older design proposals and review records are historical evidence, not independent execution queues.
 
 ## Figma library
