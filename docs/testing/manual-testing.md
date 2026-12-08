@@ -53,6 +53,7 @@
 - [Managed temporary portfolios and transfer](#managed-portfolios)
 - [Hero media, cinematic backgrounds, YouTube and curated social cards](#media)
 - [My Calendar](#my-calendar)
+- [Planning board and availability window](#ui-planning-review-checks)
 - [Notifications and PWA — manual testing](#notifications)
 - [Guided portfolio onboarding](#onboarding)
 - [Independent website/CV fields — task 28](#output-fields)
@@ -1761,6 +1762,15 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-planning-review-checks
+
+### Planning board and availability window
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-planning-approved-states--board-states) at `/?path=/story/ui-planning-approved-states--board-states`. Compare loading and empty columns and Tab to the empty-state action, then press Enter. **Expected:** Loading and ready-empty content remain distinct. Keyboard activation reaches the column action. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-planning-approved-states--availability-window) at `/?path=/story/ui-planning-approved-states--availability-window`. Enter an end time before the start time and tab through the controls. Correct it using the same input. **Expected:** Accessible error guidance appears and focus stays on the edited control. A valid range clears the error. **Manual result:** **Not run**.
 
 ## my-calendar
 
