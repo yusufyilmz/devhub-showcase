@@ -106,6 +106,7 @@
 - [Overlay sizing, names and return focus](#ui-overlays-review-checks)
 - [Storybook section and Studio previews](#storybook-previews)
 - [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
+- [Chat composer and message metadata](#ui-chat-review-checks)
 - [Feature name — manual testing](#template)
 - [Testimonial reviews](#testimonial-reviews)
 - [Trello boards — manual testing](#trello)
@@ -3726,6 +3727,15 @@ Local app cross-check with the existing fixture server
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-chat-review-checks
+
+### Chat composer and message metadata
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-chat-approved-states--input-states) at `/?path=/story/ui-chat-approved-states--input-states`. Press Enter in an empty input, then compose text using a system IME and press Enter to confirm composition. Commit the text and press Enter again. Compare disabled Clear. **Expected:** Empty and composing input send nothing. Enter after composition sends once, and disabled Clear leaves content intact. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-chat-approved-states--bubbles) at `/?path=/story/ui-chat-approved-states--bubbles`. Compare the received message showing time and the sent message showing read status. **Expected:** The timestamp and status each follow their own visibility setting. **Manual result:** **Not run**.
 
 ## studio-chat
 

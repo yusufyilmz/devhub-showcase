@@ -25,20 +25,20 @@ export function ChatInput({
   fullWidth,
   className,
 }: ChatInputProps) {
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      onSend();
-    }
-    onKeyPress?.(e);
+  const canSend = value.trim().length > 0 && !disabled;
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    onKeyPress?.(event);
+    if (canSend) onSend();
   };
 
   const handleClear = () => {
     onChange("");
     onClear?.();
   };
-
-  const canSend = value.trim().length > 0 && !disabled;
 
   return (
     <div
@@ -49,12 +49,14 @@ export function ChatInput({
       <FlexCol className={chatInputStyles.element2} gap="sm">
         <FlexRow align="end" gap="sm">
           <TextField
+            aria-label="Message"
             className={chatInputStyles.element3}
             disabled={disabled}
             fullWidth
             maxLength={maxLength}
             onChange={(e) => onChange(e.target.value)}
-            onKeyPress={handleKeyPress}
+            onKeyDown={handleKeyDown}
+            onKeyPress={onKeyPress}
             placeholder={placeholder}
             value={value}
           />
@@ -63,6 +65,7 @@ export function ChatInput({
             disabled={!canSend}
             onClick={onSend}
             size="lg"
+            type="button"
           >
             <Typography className={chatInputStyles.element5} variant="body2">
               Send
@@ -81,8 +84,10 @@ export function ChatInput({
               <FlexRow gap="xs">
                 <Button
                   className={chatInputStyles.element7}
+                  disabled={disabled}
                   onClick={handleClear}
                   size="sm"
+                  type="button"
                   variant="ghost"
                 >
                   <Typography variant="caption">Clear</Typography>

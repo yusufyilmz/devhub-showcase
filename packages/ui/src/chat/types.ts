@@ -59,6 +59,7 @@ export interface ChatMessageBubbleProps {
 export interface ChatTypingIndicatorProps {
   className?: string;
   isVisible?: boolean;
+  label?: string;
   users: string[];
 }
 

@@ -80,9 +80,14 @@ export function ChatMessageBubble({
               </Typography>
             </FlexRow>
           </FlexRow>
-          <Typography className={chatMessageBubbleStyles.element7} variant="caption">
-            {formatTime(message.timestamp)}
-          </Typography>
+          {showTimestamp ? (
+            <time
+              className={chatMessageBubbleStyles.element7}
+              dateTime={message.timestamp.toISOString()}
+            >
+              {formatTime(message.timestamp)}
+            </time>
+          ) : null}
         </FlexRow>
 
         {/* Message Content */}
@@ -93,21 +98,16 @@ export function ChatMessageBubble({
         </div>
 
         {/* Message Footer */}
-        {showTimestamp && (
-          <FlexRow align="center" className={chatMessageBubbleStyles.element10} justify="between">
-            <div></div>
-            {message.isOwn && showStatus && message.status && (
-              <FlexRow align="center" gap="xs">
-                <Typography className={chatMessageBubbleStyles.element11} variant="caption">
-                  {getStatusIcon(message.status)}
-                </Typography>
-                <Typography className={chatMessageBubbleStyles.element12} variant="caption">
-                  {message.status}
-                </Typography>
-              </FlexRow>
-            )}
+        {message.isOwn && showStatus && message.status ? (
+          <FlexRow align="center" className={chatMessageBubbleStyles.element10} justify="end">
+            <span aria-hidden="true" className={chatMessageBubbleStyles.element11}>
+              {getStatusIcon(message.status)}
+            </span>
+            <Typography className={chatMessageBubbleStyles.element12} variant="caption">
+              {message.status}
+            </Typography>
           </FlexRow>
-        )}
+        ) : null}
       </Flex>
     </FlexRow>
   );
