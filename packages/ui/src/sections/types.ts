@@ -1,9 +1,9 @@
 import type {
   AuthorableSectionType,
   CustomSection,
-  Language,
+  PortfolioLanguage,
   SectionSourceField,
-} from "@shared/config";
+} from "@shared/types";
 
 export type ItemMediaOptions = {
   item: CustomSection["items"][number];
@@ -25,7 +25,7 @@ export type SpecialViewOptions = SectionProps & { type: AuthorableSectionType };
 
 export type SectionProps = {
   section: CustomSection;
-  language?: Language;
+  language?: PortfolioLanguage;
   preview?: boolean;
   anchors?: { id: string; title: string }[];
 };

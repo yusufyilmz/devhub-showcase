@@ -41,7 +41,7 @@ The React viewport hook is `useIsMobile` in `@shared/runtime`.
 | `src/i18n/locales/en.json` | English strings for this helper |
 | `src/i18n/locales/th.json` | Thai strings for this helper    |
 
-Portfolio language labels live in `packages/config/src/portfolio/languages.ts`.
+Portfolio language labels live in `packages/types/src/portfolio/languages.ts`.
 
 ## Logger environment names
 

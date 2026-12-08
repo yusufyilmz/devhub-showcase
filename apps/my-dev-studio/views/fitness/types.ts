@@ -1,5 +1,5 @@
-import type { FitnessSuggestion, TaskEditProposal } from "@shared/assistant/fitness-contract";
-import type { Task } from "@shared/lib/types";
+import type { FitnessSuggestion, TaskEditProposal } from "@shared/assistant/fitness";
+import type { Task } from "@shared/types";
 
 export interface TaskEditorTarget {
   editDraft?: TaskEditProposal;

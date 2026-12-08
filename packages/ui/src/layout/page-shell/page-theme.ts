@@ -4,7 +4,7 @@ export type { PageAppearance } from "./types";
 
 import type { CSSProperties } from "react";
 
-import { getPortfolioThemeVariables, getPreviewAccent, type PortfolioTheme } from "@shared/config";
+import { getPortfolioThemeVariables, getPreviewAccent, type PortfolioTheme } from "@shared/types";
 
 export function getPublicThemeStyle(
   theme: PortfolioTheme | undefined,

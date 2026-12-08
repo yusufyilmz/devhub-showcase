@@ -1,10 +1,9 @@
 "use client";
 import { useCallback } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
 import { urls } from "@shared/config/urls";
-import type { CvVariant } from "@shared/lib/profiles";
 import { useAssistantActions, useCvLibrary } from "@shared/runtime/studio";
+import type { CvVariant, PortfolioProfile } from "@shared/types";
 import { CvVersionsEditor } from "@shared/ui/portfolio";
 
 const downloadHref = (id: string) => `${urls.studio.cvVariants()}/${encodeURIComponent(id)}/pdf`;

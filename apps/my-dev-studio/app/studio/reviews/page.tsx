@@ -1,15 +1,12 @@
 import { redirect } from "next/navigation";
 
-import { editCvPath } from "@shared/lib/profiles";
+import { editCvPath } from "@shared/types";
 
-import { requireAdmin } from "@/services/admin/get-auth";
+import { getModeratedPortfolioUsername } from "@/services/review/get-service";
 
 export default async function ReviewsPage() {
-  const workspace = await requireAdmin().catch(() => null);
-  if (!workspace) redirect("/login");
+  const username = await getModeratedPortfolioUsername().catch(() => redirect("/login"));
+  if (!username) redirect("/studio");
 
-  const snapshot = await workspace.repository.read();
-  if (!snapshot?.username) redirect("/studio");
-
-  redirect(`${editCvPath(snapshot.username)}?tab=reviews`);
+  redirect(`${editCvPath(username)}?tab=reviews`);
 }

@@ -10,11 +10,7 @@ import type { HomeHeroSectionOptions } from "./types";
 export function HomeHeroSection({ action, createHref, locale = "en" }: HomeHeroSectionOptions) {
   const { homeHeroSection } = getMessages(locale).home;
   return (
-    <Background
-      className="home-hero-background @container rounded-none"
-      effect="aurora"
-      variant="transparent"
-    >
+    <Background className="home-hero-background @container rounded-none" gradient="platform">
       <HeroBlock
         actions={
           <>

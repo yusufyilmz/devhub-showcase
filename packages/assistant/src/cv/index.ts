@@ -1,5 +1,26 @@
-export * from "./cv-response";
-export { createCvData } from "./data";
-export { createCvDefinition, cvHelpers } from "./definition";
-export { renderCv } from "./render";
-export { orderCvContent } from "./section-order";
+export type {
+  Achievement,
+  Certificate,
+  Character,
+  ChatCategory,
+  ContactInfo,
+  CVModel,
+  CVModelKey,
+  CVModelValue,
+  Education,
+  Experience,
+  Language,
+  MessageWithoutModel,
+  PersonalInformation,
+  Project,
+  Reference,
+  Skill,
+  Skills,
+  TechnicalChallenge,
+} from "@shared/types/cv";
+
+export * from "./pdf/cv-response";
+export { createCvData } from "./pdf/data";
+export { createCvDefinition, cvHelpers } from "./pdf/definition";
+export { renderCv } from "./pdf/render";
+export { orderCvContent } from "./pdf/section-order";

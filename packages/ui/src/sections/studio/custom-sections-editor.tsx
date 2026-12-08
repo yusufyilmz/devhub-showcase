@@ -15,7 +15,7 @@ import {
   resolveSectionSource,
   type SectionComposition,
   type SectionOptions,
-} from "@shared/config";
+} from "@shared/types";
 
 import { Button } from "../../actions";
 import { EditSection } from "../../editors/editors";

@@ -12,19 +12,36 @@ MyDevStudio is a Next.js App Router application in a pnpm/Turborepo monorepo. Th
 | --- | --- | --- |
 | `apps/my-dev-studio` | Routes in `app/`, Studio-only screens in `views/`, app service bindings in `services/` | Reusable UI, reusable services, generic helpers |
 | `apps/storybook-app` | Storybook for `@shared/ui` | Production routes |
-| `packages/config` | Profile types, themes, section metadata, page copy | Credentials and private database access |
-| `packages/lib` | Shared database access, repositories, services, domain models and validation schemas | Route-specific presentation |
+| `packages/config` | Shared settings, feature defaults, non-text constants, and portfolio templates | Credentials, private database access, and HTML interface text |
+| `packages/i18n` | English and Turkish message catalogs, locale selection, and message formatting | Authored profile or page content |
+| `packages/types` | Shared contracts, validation schemas, and document metadata | App configuration and environment dependencies |
+| `packages/lib` | Public domain services and their private database clients, repositories, and caches | Route-specific presentation |
 | `packages/auth` | Shared browser/server authentication integration | Portfolio content ownership decisions in UI |
 | `packages/ui` | Shared controls, layouts, theme tokens and global CSS | Auth, routes and private repositories |
-| `packages/assistant` | Studio, portfolio and homepage compositions, PDF rendering, assistants and chat | Ownership or publication authority |
-| `packages/utils`, `packages/runtime` | Logging and shared browser stores | Secrets or private payloads in telemetry |
+| `packages/assistant` | Model workflows, assistant proposals, visitor chat, and PDF rendering | Ownership or publication authority |
+| `packages/utils` | Domain-independent helpers such as logging and URL utilities | App policy and feature-specific behavior |
+| `packages/runtime` | Shared browser hooks and stores | Secrets or private payloads in telemetry |
+| `tools/test-fixtures` | Reusable test data shared across workspace packages | UI components, app imports, and test harness setup |
 | `supabase/migrations` | Schema and RLS change history | Implicit execution during app builds |
 
 Inside `apps/my-dev-studio`, `app/` holds `page`, `route`, `actions`, and other Next.js page variants. `views/` holds screens used only by MyDevStudio. `services/<domain>` holds this app's service calls, combined service use, and server or API functions, including session, cookie, and environment binding. Reusable UI lives in `packages/ui`, reusable services in `packages/lib`, and generic helpers in `packages/utils`. The decision list and examples are in [conventions](conventions.md#where-code-goes).
 
-`packages/lib/src` is organized into `db/`, `repositories/`, `services/`, `types/`, and `schemas/`. Within `services/` and `repositories/`, implementations and colocated tests are grouped into domain folders. Database connections and table definitions are shared across domains. App service modules bind verified identities, cookies and configuration. Publication/history/access, managed portfolios, resource/review access, Google IO and Fitness notification workflows/persistence live in this package. Chat entitlement/usage orchestration lives in `packages/assistant/src/chat/services`. Fitness assistant context and drafts live in `packages/assistant/src/fitness/services`. Existing domain exports remain available, while new direct imports can use `@shared/lib/repositories/profile` or `@shared/lib/services/task`. See the [services catalog](../packages/lib/CATALOG.md).
+Shared contracts and validation schemas come from `@shared/types`, generic helpers from `@shared/utils`, and shared settings and non-text constants from `@shared/config`. Product-owned text rendered in HTML comes from `@shared/i18n` with matching keys in the English and Turkish catalogs. See [placement examples](conventions.md#examples).
 
-Shared compiler and Tailwind configuration live in their own packages. Packages expose explicit entry points; external versions are centralized in the workspace catalog.
+## Service and persistence boundary
+
+Apps and shared packages call domain operations through `@shared/lib/services/*`, such as `@shared/lib/services/profile` and `@shared/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use the private implementations in `db/`, `repositories/`, and `cache/`.
+
+A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@shared/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
+
+`@shared/assistant` owns model calls, chat orchestration, proposal generation, and PDF rendering. It calls lib services for persisted data and domain operations. For example, the assistant can propose a Fitness workout and the Fitness service in lib applies it. The shared CV extraction contract lives in `@shared/types`, the provider adapter in `@shared/assistant`, and reviewed draft transforms in `@shared/lib`.
+
+## Enforced workspace boundaries
+
+- `pnpm check:boundaries` checks that imports stay inside their workspace or use declared package dependencies. Turbo's `shared` and `app` tags also prevent shared packages from depending on apps, including through another package. [Turbo configuration](../turbo.json)
+- `pnpm check:architecture` checks source-level rules. Shared packages cannot import apps, `@shared/types` cannot import `@shared/config`, and only lib can import its database, repository, and cache implementations. [Dependency Cruiser configuration](../.dependency-cruiser.cjs)
+
+See [dependency conventions](conventions.md#tooling-and-dependencies) for declarations, test fixtures, and import examples.
 
 ## System context
 
@@ -54,13 +71,16 @@ Arrows mean **imports/declares a dependency on**. These views show selected inte
 flowchart TD
   App["apps/my-dev-studio"] --> UI["packages/ui"]
   App --> Assistant["packages/assistant"]
-  Assistant --> UI
   UI --> Config["packages/config"]
   UI --> Lib["packages/lib"]
+  UI --> Types["packages/types"]
+  App --> I18n["packages/i18n"]
+  UI --> I18n
   Assistant --> Config
+  Assistant --> Types
 ```
 
-Section renderers, editors and PDF generation live in `packages/assistant` and use profile and section metadata from `packages/config`. Shared controls live in `packages/ui`.
+PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/my-dev-studio/services/portfolio` and use reusable SEO helpers from `packages/ui`.
 
 ### Services and authorization packages
 
@@ -74,9 +94,10 @@ flowchart TD
   App --> Auth["packages/auth"]
   Assistant --> Config["packages/config"]
   Services --> Config
+  Services --> Types["packages/types"]
 ```
 
-No shared package imports `apps/my-dev-studio`. Authentication establishes identity; app guards, repositories and RLS decide resource access. See [observability](observability.md) for logging boundaries.
+Authentication establishes identity. App guards, domain services, and RLS enforce access to resources. See [observability](observability.md) for logging boundaries.
 
 ## Studio preferences and Job Hunter
 

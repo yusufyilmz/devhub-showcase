@@ -8,13 +8,13 @@ const mocks = vi.hoisted(() => ({
   publicProfile: vi.fn(),
   select: vi.fn(),
 }));
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => ({
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => ({
     auth: { getUser: mocks.getUser },
     from: mocks.from,
   }),
 }));
-vi.mock("@shared/lib/published-profile", () => ({
+vi.mock("@shared/lib/services/published-profile", () => ({
   readPublicProfile: mocks.publicProfile,
 }));
 
@@ -40,28 +40,28 @@ describe("HomeLinks", () => {
     });
     expect(mocks.from).not.toHaveBeenCalled();
   });
-  it("exposes the verified session client only to server callers", async () => {
+  it("shares an administrator check with server callers", async () => {
     mocks.getUser.mockResolvedValue({
       data: { user: { email_confirmed_at: "today", id: "alice-id" } },
       error: null,
     });
-    const { action, client } = await getHomeSession();
+    const { action, isPortfolioAdmin } = await getHomeSession();
     expect(action).toEqual({
       href: "/alice/edit",
       label: "Open your studio",
       signedIn: true,
       username: "alice",
     });
-    expect(client?.auth.getUser).toBe(mocks.getUser);
+    expect(isPortfolioAdmin).toBeTypeOf("function");
     expect(mocks.getUser).toHaveBeenCalledTimes(1);
     expect(mocks.eq).toHaveBeenCalledWith("owner_id", "alice-id");
     expect(action).not.toHaveProperty("client");
   });
 
-  it("does not return a reusable client for a guest", async () => {
+  it("does not check administrator access for a guest", async () => {
     expect(await getHomeSession()).toEqual({
       action: { href: "/login", label: "Create your portfolio", signedIn: false },
-      client: null,
+      isPortfolioAdmin: null,
     });
     expect(mocks.from).not.toHaveBeenCalled();
   });

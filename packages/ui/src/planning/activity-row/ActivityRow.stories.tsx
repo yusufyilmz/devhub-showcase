@@ -11,7 +11,7 @@ const meta = {
   },
   component: ActivityRow,
   tags: ["autodocs"],
-  title: "UI/Planning/ActivityRow",
+  title: "UI/Planning/Activity Row",
 } satisfies Meta<typeof ActivityRow>;
 export default meta;
 type Story = StoryObj<typeof meta>;

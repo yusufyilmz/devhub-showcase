@@ -3,17 +3,15 @@
 import { createContext, useContext } from "react";
 
 import type { GoogleProfileCategory } from "@shared/auth/providers";
-import type { PortfolioProfile } from "@shared/config";
 import type {
   PublicationChangeResult,
   PublicationStatusResult,
-} from "@shared/lib/portfolio-publication";
-import type { ProfileSnapshot } from "@shared/lib/profile";
+} from "@shared/lib/services/portfolio-publication";
 import type {
   ProfileHistoryListResult,
   ProfileHistoryReadResult,
-} from "@shared/lib/profile-history";
-import type { GoogleProfileReview } from "@shared/lib/profiles";
+} from "@shared/lib/services/profile-history";
+import type { GoogleProfileReview, PortfolioProfile, ProfileSnapshot } from "@shared/types";
 
 export type PublicationChangeInput = {
   publish: boolean;

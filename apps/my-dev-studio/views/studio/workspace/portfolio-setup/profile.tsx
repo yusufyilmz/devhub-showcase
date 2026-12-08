@@ -2,7 +2,7 @@ import { type ReactNode, useState } from "react";
 
 import { Bot } from "lucide-react";
 
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { EditorField } from "@shared/ui/forms";
 

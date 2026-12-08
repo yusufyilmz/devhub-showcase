@@ -1,5 +1,6 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { PortfolioStoryFrame } from "@shared/ui/storybook";
 
 import { LegalPage } from "./LegalPage";
 

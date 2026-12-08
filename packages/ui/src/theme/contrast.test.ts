@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getThemePalette, portfolioAccents, portfolioThemes } from "@shared/config";
+import { getThemePalette, portfolioAccents, portfolioThemes } from "@shared/types";
 
 function luminance(rgb: string) {
   return rgb.split(" ").reduce((sum, channel, index) => {

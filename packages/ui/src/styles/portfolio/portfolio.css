@@ -14,6 +14,9 @@ body {
   color: var(--foreground);
   background: var(--background);
 }
+body.platform-page-background {
+  background-image: var(--platform-background-gradient);
+}
 ::selection {
   color: var(--background);
   background: var(--primary);

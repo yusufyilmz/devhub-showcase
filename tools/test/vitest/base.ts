@@ -14,13 +14,13 @@ const packageFolders = [
   "assistant",
   "auth",
   "billing",
-  "calendar",
   "config",
   "env",
   "i18n",
   "lib",
   "notifications",
   "runtime",
+  "types",
   "ui",
   "utils",
 ] as const;
@@ -79,10 +79,6 @@ export const baseConfig = defineConfig({
 
   resolve: {
     alias: [
-      {
-        find: "@fixtures",
-        replacement: path.join(repoRoot, "tools/test/fixtures"),
-      },
       {
         find: "next/font/google",
         replacement: path.join(repoRoot, "tools/test/mocks/next-font-google.ts"),

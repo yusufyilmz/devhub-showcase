@@ -1,7 +1,0 @@
-DEFERRED until explicitly resumed by the user. When resumed, code first; GPT Work owns final page/visual application choices, Opus technical QA, Sonnet optional creative exploration. The detailed original deferred plan is preserved exactly; do not restart it now.
-
-Use `.agents/plans/2026-12-05-figma-effects-foundations-followups.md`, which is committed on GitHub main, and `.agents/plans/2026-12-05-shadow-tokens-code-reconciliation.md`.
-
-Before editing, inspect current local working tree: `Background.figma.ts` was reported uncommitted and must not be overwritten. Treat the native `MyDevStudio / Background` master (398:8978) and review (398:8979) as previously completed unless a fresh audit shows drift. Follow dependencies: commit Code Connect and verify Figma Dev Mode, compare Aurora with live home hero, implement typed GlowBackground plus stories and exports, decide explicit non-default SectionFrame glow, then carefully replace only semantically equivalent ad-hoc Figma glow ellipses with linked instances after pilot review.
-
-In parallel, reconcile code shadow presets and `--shadow-*` definitions before editing Figma shadow styles or the reported 506 custom shadows. Decide Source Serif 4 versus Georgia, align `--font-serif` and Figma. Preserve existing components and approval; do not run destructive bulk changes or publish through Figma. Record commit, tests, Figma node IDs and screenshots for each checked item.

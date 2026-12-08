@@ -1,15 +1,9 @@
 import { z } from "zod";
 
 import { proposeInterviewPrep } from "@shared/assistant";
-import { runPremiumOperation } from "@shared/billing";
-import {
-  type BillingClient,
-  billingServiceClient,
-  PremiumUsageRepository,
-  premiumAiConfigured,
-} from "@shared/billing/server";
-import { allowStudioAssistant } from "@shared/lib/cache";
-import { ProfileAccessError } from "@shared/lib/profile";
+import { premiumAiConfigured, runBilledOperation } from "@shared/billing/server";
+import { ProfileAccessError } from "@shared/lib/services/profile";
+import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 
@@ -32,8 +26,8 @@ export type InterviewPrepResult =
 /** Interview prep from a job description and the owner's selected CV evidence. Nothing is saved. */
 export async function prepareInterview(input: unknown): Promise<InterviewPrepResult> {
   try {
-    const { repository, user } = await requireWorkspace();
-    const snapshot = await repository.read();
+    const { readProfile, user } = await requireWorkspace();
+    const snapshot = await readProfile();
     if (!snapshot?.id) throw new ProfileAccessError();
     if (!premiumAiConfigured())
       return { error: "Interview prep is unavailable.", ok: false, status: 503 };
@@ -42,9 +36,7 @@ export async function prepareInterview(input: unknown): Promise<InterviewPrepRes
     const { requestId, ...context } = requestSchema.parse(input);
     if (!(await allowStudioAssistant(user.id)))
       return { error: "Assistant attempt limit reached.", ok: false, status: 429 };
-    const usage = new PremiumUsageRepository(billingServiceClient() as unknown as BillingClient);
-    const prep = await runPremiumOperation(
-      usage,
+    const prep = await runBilledOperation(
       {
         accountId: user.id,
         feature: "studio_assistant",

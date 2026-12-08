@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   published: vi.fn(),
   render: vi.fn(),
 }));
-vi.mock("@shared/lib/published-profile", () => ({
+vi.mock("@shared/lib/services/published-profile", () => ({
   readPublicProfile: mocks.published,
 }));
 vi.mock("@/services/cv/get-response", () => ({ cvResponse: mocks.render }));

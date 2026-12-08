@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { pageForgePageContentSchema } from "../../schemas/page/pageforge";
+import { pageForgePageContentSchema } from "@shared/types";
+
 import {
   instantiatePageForgeTemplate,
   pageForgeStarterCategories,

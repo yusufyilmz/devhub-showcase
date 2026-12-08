@@ -5,15 +5,15 @@ import "@shared/ui/components.css";
 import type { ReactNode } from "react";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
+import { chatStorage } from "@shared/runtime/storage";
+import { useAssistantActions } from "@shared/runtime/studio";
+import type { PortfolioProfile } from "@shared/types";
 import {
   type AiEditProposal,
   type AssistantTaskOptions,
   aiEditProposalSchema,
   applyAiEdit,
-} from "@shared/lib/profiles";
-import { chatStorage } from "@shared/runtime/storage";
-import { useAssistantActions } from "@shared/runtime/studio";
+} from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { StudioChatScreen } from "@shared/ui/chat";

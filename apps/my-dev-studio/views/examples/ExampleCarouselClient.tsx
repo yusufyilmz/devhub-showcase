@@ -3,7 +3,7 @@ import "@shared/ui/examples.css";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { type PortfolioType, portfolioTypes } from "@shared/config";
+import { type PortfolioType, portfolioTypes } from "@shared/types";
 import { Card } from "@shared/ui/cards";
 import { GalleryLightbox } from "@shared/ui/overlays";
 import { StudioButton } from "@shared/ui/studio-button";

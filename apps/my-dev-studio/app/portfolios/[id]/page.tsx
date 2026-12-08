@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { cvPath } from "@shared/lib/profiles";
+import { cvPath } from "@shared/types";
 
 import { getPublicProfile } from "@/services/portfolio/get-profile";
 

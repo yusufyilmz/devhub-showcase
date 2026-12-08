@@ -1,16 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  client: vi.fn(() => ({})),
   push: vi.fn(async () => undefined),
   scan: vi.fn(async () => true),
   secret: "fictional-cron-secret-for-test-only",
+  worker: vi.fn(),
 }));
 vi.mock("../../../../env", () => ({ env: { CRON_SECRET: mocks.secret } }));
-vi.mock("@/services/jobs/get-config", () => ({ jobsServiceClient: mocks.client }));
 vi.mock("@/services/jobs/get-discovery-worker", () => ({
-  runJobDiscovery: mocks.scan,
-  sendJobAlerts: mocks.push,
+  getJobDiscoveryWorker: mocks.worker.mockImplementation(() => ({
+    runJobDiscovery: mocks.scan,
+    sendJobAlerts: mocks.push,
+  })),
 }));
 
 import { GET } from "./route";
@@ -20,7 +21,7 @@ const url = "https://example.test/api/cron/jobs";
 describe("job discovery schedule endpoint", () => {
   it("rejects an unauthorized call before constructing the worker", async () => {
     expect((await GET(new Request(url))).status).toBe(403);
-    expect(mocks.client).not.toHaveBeenCalled();
+    expect(mocks.worker).not.toHaveBeenCalled();
   });
 
   it("runs discovery and delivery for an authorized invocation", async () => {

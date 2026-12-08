@@ -1,9 +1,8 @@
 import { z } from "zod";
 
-import { requireConfirmedUser } from "@shared/auth";
 import { themeOptions } from "@shared/config/theme";
 import { isLocale } from "@shared/i18n";
-import { createServerClient } from "@shared/lib/supabase";
+import { readAccountPreferenceRows } from "@shared/lib/services/account-preferences";
 
 export type AccountPreferencesData = { accountId: string; preferences: Record<string, unknown> };
 
@@ -32,28 +31,14 @@ export function validAccountPreference(key: string, value: unknown) {
   );
 }
 
-/** The signed-in account's client and identity. Guests get `user: null`. */
-export async function accountSession() {
-  const client = await createServerClient();
-  const user = await requireConfirmedUser(client, () => new Error("Sign in required")).catch(
-    () => null,
-  );
-  return { client, user };
-}
-
 /** Saved preferences for the signed-in account, or null for guests. Only valid entries are returned. */
 export async function readAccountPreferences(): Promise<AccountPreferencesData | null> {
-  const { client, user } = await accountSession();
-  if (!user) return null;
-  const { data, error } = await client
-    .from("studio_account_preferences")
-    .select("key,value")
-    .eq("user_id", user.id);
-  if (error) throw new Error("Could not load preferences.");
+  const result = await readAccountPreferenceRows();
+  if (!result) return null;
   return {
-    accountId: user.id,
+    accountId: result.accountId,
     preferences: Object.fromEntries(
-      data
+      result.entries
         .filter(({ key, value }) => validAccountPreference(key, value))
         .map(({ key, value }) => [key, value]),
     ),

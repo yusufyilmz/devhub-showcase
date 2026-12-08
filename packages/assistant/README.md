@@ -1,18 +1,18 @@
-# Shared assistant and portfolio features
+# Shared assistant workflows
 
-`@shared/assistant` owns assistant models/workflows, chat and companion presentation, portfolio/studio compositions, Fitness proposals, CV rendering, examples and management UI. Applications import shallow public entry points from the [catalog](CATALOG.md).
+`@shared/assistant` runs assistant workflows, formats CV content, and generates PDFs. Apps bind sessions, environment settings, and transport. User interfaces live in the apps and `@shared/ui`. Use the shallow imports listed in the [package catalog](CATALOG.md).
 
-| Folder | Responsibility |
+| Source | Responsibility |
 | --- | --- |
-| `src/models`, `src/services`, `src/messages` | Provider workflows, validated proposals and fixed assistant messages |
-| `src/client` | Browser streaming transport |
-| `src/components/chat`, `src/components/companion`, `src/components/fitness` | Chat state, guide content, proposals and companion presentation |
-| `src/components/portfolio`, `src/components/sections`, `src/components/editors` | Portfolio composition and editing surfaces |
-| `src/components/studio` | Studio workspace, import/settings, examples and managed-portfolio UI |
-| `src/components/cv`, `src/server`, `src/types`, `templates` | PDF rendering, reusable server response/metadata builders and template source |
+| `src/chat/visitor` | Main and premium visitor chat, portfolio context, and model tests |
+| `src/chat/replies` | Reply classification, prompts, referrals, and summaries |
+| `src/chat/portfolio-stream.ts` | Browser streaming through `@shared/assistant/stream-client` |
+| `src/generation` | Provider client, token budgets, and structured generation used across features |
+| `src/cv/import` | Extraction of a CV draft for review |
+| `src/cv/model` | Preparing and formatting CV content for assistants |
+| `src/cv/pdf` | Preparing and rendering PDFs and their HTTP responses |
+| `src/studio/portfolio-edit` | Owner draft proposals and selected-source writing |
+| `src/studio/pageforge-proposal.ts` | PageForge draft proposals |
+| `src/fitness`, `src/jobs` | Fitness proposals and job workflows |
 
-Server workflows and client components have distinct exports: `@shared/assistant/chat` is the backend factory; `@shared/assistant/chat-ui` is presentation. Import CV rendering through `@shared/assistant/cv`. Do not put browser exports in the model root barrel or provider code in a client barrel.
-
-Apps supply verified sessions, cookies, origin checks, environment settings, server actions and authenticated transport. Fitness UI receives request/notification callbacks; proposals remain drafts until explicitly reviewed and saved. Shared code must never import either app. Primitive controls and global styles remain in `@shared/ui`.
-
-Run `pnpm typecheck`, `pnpm test` and `pnpm check:exports`. See the [manual migration guide](../../docs/testing/manual-testing.md#assistant-package) for local and preview checks. Tests use fictional fixtures and stubbed providers; provider credentials and private owner context never belong in browser code or logs.
+The PDF template is in [templates/cv.json.hbs](templates/cv.json.hbs). Shared request and document contracts live in `@shared/types`. Proposals remain drafts until their owners review and save them.

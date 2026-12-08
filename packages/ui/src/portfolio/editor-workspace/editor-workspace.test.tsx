@@ -4,7 +4,7 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { DraftPreviewPane } from "./draft-preview-pane";
 import { EditorWorkspace } from "./editor-workspace";

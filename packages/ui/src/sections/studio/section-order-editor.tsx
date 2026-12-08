@@ -1,6 +1,6 @@
 "use client";
 
-import { getPortfolioEntries, type PortfolioEntryId, portfolioSectionLabels } from "@shared/config";
+import { getPortfolioEntries, type PortfolioEntryId, portfolioSectionLabels } from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";

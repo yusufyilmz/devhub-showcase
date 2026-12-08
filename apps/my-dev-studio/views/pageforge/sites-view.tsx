@@ -1,6 +1,5 @@
-import type { PageForgeUsage } from "@shared/lib/repositories/pageforge";
-import type { PageForgeSettings } from "@shared/lib/schemas/pageforge";
 import { pageForgeStarters, pageForgeTemplateKey } from "@shared/lib/services/pageforge-templates";
+import type { PageForgeSettings, PageForgeUsage } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";

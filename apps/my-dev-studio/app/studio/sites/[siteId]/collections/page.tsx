@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
-import { getPageForgeCollectionRepository } from "@/services/pageforge/get-draft-repository";
 import { CollectionsView } from "@/views/pageforge/collections-view";
 
 import { saveCollection, saveCollectionEntry } from "./actions";
@@ -21,7 +21,7 @@ export default async function CollectionsPage({
   const id = scope.data;
   if (!(await builder.readSite(id))) notFound();
   const [collections, pages, query] = await Promise.all([
-    (await getPageForgeCollectionRepository()).list(id),
+    (await getPageForgeCollections()).list(id),
     builder.listPages(id),
     searchParams,
   ]);

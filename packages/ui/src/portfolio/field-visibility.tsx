@@ -1,5 +1,5 @@
 "use client";
-import { type ContactField, contactFields, type PortfolioProfile } from "@shared/config";
+import { type ContactField, contactFields, type PortfolioProfile } from "@shared/types";
 
 import { SelectField } from "../forms";
 import { Checkbox } from "../forms/checkbox";

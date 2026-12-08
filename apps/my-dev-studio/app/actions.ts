@@ -7,18 +7,16 @@ import {
   PortfolioChatModel,
 } from "@shared/assistant";
 import { portfolioChatInput } from "@shared/assistant/chat";
-import { isCategoryReferralCategory } from "@shared/lib/referral-category";
-import { ReviewService } from "@shared/lib/studio";
-import { type ChatMessage, ChatRole, type ReviewState } from "@shared/lib/types";
+import { isCategoryReferralCategory } from "@shared/lib/services/referral-category";
+import { type ChatMessage, ChatRole, type ReviewState } from "@shared/types";
 import { logger } from "@shared/utils/logger";
 
-import { requireAdmin } from "@/services/admin/get-auth";
 import { answerPremiumChat } from "@/services/chat/get-access";
 import {
   assertCurrentPublication,
   requireMainPortfolioChat,
 } from "@/services/chat/get-stream-access";
-import { savePortfolioReferral } from "@/services/review/get-service";
+import { decidePortfolioReview, savePortfolioReferral } from "@/services/review/get-service";
 
 export async function handlePremiumChatAction(
   username: string,
@@ -88,18 +86,6 @@ export async function handleSubmitReviewAction(
   reviewState: ReviewState,
   updatedAt: string,
 ): Promise<boolean> {
-  try {
-    const { client } = await requireAdmin();
-    const reviewService = new ReviewService(logger, client);
-    await reviewService.update(referralId, {
-      state: reviewState,
-      updatedAt,
-    });
-
-    return true;
-  } catch (error) {
-    logger.error({ error }, "Error on review");
-
-    return false;
-  }
+  const result = await decidePortfolioReview(referralId, reviewState, updatedAt);
+  return result !== "error";
 }

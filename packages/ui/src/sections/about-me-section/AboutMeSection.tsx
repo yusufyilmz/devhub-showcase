@@ -1,4 +1,4 @@
-import { profile as fallback, getPortfolioCopy } from "@shared/config";
+import { profile as fallback, getPortfolioCopy } from "@shared/types";
 
 import { StudioButton } from "../../actions/studio-button";
 import { Typography } from "../../display";

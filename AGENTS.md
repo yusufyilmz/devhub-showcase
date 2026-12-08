@@ -44,7 +44,8 @@ Workspace members are `apps/*`, `packages/*`, and `tools/*`. The Next.js app pac
 | `apps/my-dev-studio` | `my-dev-studio` | Next.js routes, API handlers, and feature data access |
 | `apps/storybook-app` | `storybook-app` | Storybook. Stories load from `packages/**/src` and `apps/my-dev-studio/views` |
 | `packages/ui` | `@shared/ui` | Controls, sections, studio and portfolio surfaces, theme, and global CSS |
-| `packages/config` | `@shared/config` | Profile types, themes, section metadata, and page copy including the home FAQ |
+| `packages/config` | `@shared/config` | App configuration, portfolio templates, and page copy including the home FAQ |
+| `packages/types` | `@shared/types` | Shared types, schemas, and the domain definitions they validate |
 | `packages/billing` | `@shared/billing` | Stripe billing adapters, entitlements and premium access |
 | `packages/calendar` | `@shared/calendar` | Shared agenda/calendar controls and Google integration |
 | `packages/env` | `@shared/env` | Shared T3/Zod environment schema and validation |
@@ -67,18 +68,18 @@ Import portable UI from `@shared/ui`. Pass fetching and navigation in from the a
 
 `@shared/lib` owns service and repository implementations, organized by layer under `packages/lib/src`: `db/`, `repositories/`, `services/`, `types/`, and `schemas/`. Within `services/` and `repositories/`, group implementations and tests into domain folders instead of placing every file at the layer root. Keep shared database code under `db/`. See [packages/lib/CATALOG.md](packages/lib/CATALOG.md).
 
-`@shared/lib` also owns profile/section validation, typed database clients and database/chat models. Generic helpers belong in `@shared/utils`; localized portfolio copy and formatting remain in `@shared/config`.
+`@shared/lib` also owns profile/section validation, typed database clients and database/chat models. Generic helpers belong in `@shared/utils`. Import shared profile, page, portfolio and section contracts from `@shared/types`, which is independent of `@shared/config`.
 
-Do not add a file in one package that only re-exports another package’s implementation, especially through relative paths into a sibling folder (for example a feature module that only forwards another package’s implementation). That creates a hidden dependency, breaks package boundaries, and invites cyclic workspace deps. Import the owning package export instead (`@shared/lib/profile`, `@shared/lib/repositories/profile`, and so on). When code changes ownership, update package exports, dependencies and callers together; do not leave forwarding packages or compatibility shims.
+Do not add a file in one package that only re-exports another package’s implementation, especially through relative paths into a sibling folder (for example a feature module that only forwards another package’s implementation). That creates a hidden dependency, breaks package boundaries, and invites cyclic workspace deps. Import the owning service export, such as `@shared/lib/services/profile`. Keep database clients and repositories private to `@shared/lib`. When code changes ownership, update package exports, dependencies and callers together; do not leave forwarding packages or compatibility shims.
 
 ### Package export paths
 
 In each workspace package’s `package.json` `exports`, prefer shallow public entry points. Use at most **two** path segments after the package name:
 
-- One segment: `@shared/lib/types`, `@shared/lib/profile`, `@shared/lib/fitness`
-- Two segments: `@shared/lib/repositories/workspace`, `@shared/lib/db/client` (with `./db/*` mapping to files under `src/db/`)
+- One segment: `@shared/types`, `@shared/lib/profile`, `@shared/lib/fitness`
+- Two segments: `@shared/lib/services/workspace`, `@shared/lib/services/pageforge-drafts`
 
-Do **not** add deep export keys or tsconfig path aliases such as `@shared/lib/types/supabase/database.types` or `@shared/lib/fitness/task/service/task-service`. Expose implementations through shallow layer entry points (`./services/task`, `./repositories/profile`) or a package barrel (`./types`, `./schemas`, `./fitness`). Import `Database`, `Json`, and row types from `@shared/lib/types`, not from generated file paths.
+Do **not** add deep export keys or tsconfig path aliases such as `@shared/types/supabase/database.types` or `@shared/lib/fitness/task/service/task-service`. Expose implementations through shallow layer entry points (`./services/task`, `./services/profile`) or a package barrel (`./types`, `./schemas`, `./fitness`). Import `Database`, `Json`, and row types from `@shared/types`, not from generated file paths.
 
 ## Reuse shared UI
 

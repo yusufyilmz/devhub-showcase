@@ -1,24 +1,28 @@
 import { z } from "zod";
 
-import { type CustomSection, type PortfolioProfile, pageLimits } from "@shared/config";
-
 import {
+  type CustomSection,
   type PageForgePlacement,
   type PageForgeSection,
+  type PortfolioProfile,
   pageForgeSiteSchema,
-} from "../../schemas/page/pageforge";
+  pageLimits,
+} from "@shared/types";
+
 import { importPageForge, parseSectionFile } from "../portfolio/pageforge-import";
 
 type Site = z.output<typeof pageForgeSiteSchema>;
 type Slot = { section: PageForgeSection; region: PageForgePlacement["region"]; visible?: boolean };
 export const portfolioTransferFields = ["name", "headline", "intro", "projects"] as const;
 export const pageForgeTransferByteLimit = 500_000;
-const transferFile = z.strictObject({
+export const pageForgeTransferSchema = z.strictObject({
   format: z.literal("mydevstudio.pageforge-site"),
   includesContent: z.boolean(),
   site: pageForgeSiteSchema,
   version: z.literal(1),
 });
+export type PageForgeTransfer = z.output<typeof pageForgeTransferSchema>;
+
 const transferWarnings = [
   "Site images, uploaded assets, collection entries, and publication history stay with their original site.",
 ];
@@ -128,7 +132,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
     })),
     slug: includesContent ? page.slug : `page-${index + 1}`,
   }));
-  return transferFile.parse({
+  return pageForgeTransferSchema.parse({
     format: "mydevstudio.pageforge-site",
     includesContent,
     site: {
@@ -240,7 +244,7 @@ function importLegacy(input: unknown) {
 export function readPageForgeTransfer(raw: string) {
   const input = parseSectionFile(raw);
   if (input && typeof input === "object" && "format" in input) {
-    const parsed = transferFile.parse(input);
+    const parsed = pageForgeTransferSchema.parse(input);
     const { site } = createPageForgeTransfer(parsed.site, parsed.includesContent);
     if (!site.pages.length) throw new Error("The transfer has no pages");
     return { draft: site, warnings: [...transferWarnings] };

@@ -1,7 +1,7 @@
-import type { Language } from "@shared/config";
+import type { PortfolioLanguage } from "@shared/types";
 
 export interface LocationMapProps {
-  language?: Language;
+  language?: PortfolioLanguage;
   latitude: number;
   longitude: number;
   title: string;

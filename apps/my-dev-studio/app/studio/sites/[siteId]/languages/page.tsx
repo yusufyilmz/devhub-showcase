@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
@@ -17,10 +17,10 @@ export default async function Page({
 }) {
   const id = pageForgeIdSchema.safeParse((await params).siteId);
   if (!id.success) notFound();
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const [site, pages, { error, saved }] = await Promise.all([
-    repository.readSite(id.data),
-    repository.listPages(id.data),
+    drafts.readSite(id.data),
+    drafts.listPages(id.data),
     searchParams,
   ]);
   if (!site) notFound();

@@ -39,3 +39,4 @@ export {
   StudioRequestContext,
   useStudioRequest,
 } from "./studio-request";
+export { uploadHeroImage } from "./upload-hero-image";

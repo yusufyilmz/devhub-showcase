@@ -1,87 +1,10 @@
 # Assistant package map
 
-Package `@shared/assistant` in `packages/assistant`.
+Read the [source layout](../../../../packages/assistant/README.md) for workflow ownership and the [package catalog](../../../../packages/assistant/CATALOG.md) for exact exports.
 
-Each product area is a folder under `src`. Screens live in `components/`, provider workflows in `services/`, and validators in `schemas/`. There is no `models/`, `server/`, `client/`, or `types/` folder.
+- Visitor chat uses published portfolio context and lives in `src/chat/visitor`. Reply classification and fixed chat messages live in `src/chat/replies`.
+- CV extraction lives in `src/cv/import`, model preparation in `src/cv/model`, and PDF generation in `src/cv/pdf`.
+- Studio portfolio edits live in `src/studio/portfolio-edit`. The PageForge proposal workflow lives in `src/studio/pageforge-proposal.ts`.
+- Cross-feature provider calls, structured output, and token budgets live in `src/generation`.
 
-## Root exports from `src/index.ts`
-
-- Message helpers from `src/chat/services/messages.ts`
-- `CvImportModel` from `src/cv/cv-import-model.ts`
-- `createCVModel` from `src/cv/cv-model.ts`
-- `PortfolioChatModel` from `src/chat/services/portfolio-chat-model.ts`
-- `PortfolioEditModel` from `src/studio/services/portfolio-edit-model.ts`
-- `formatAllCV` and `formatters` from `src/cv/formatter`
-- Job workflows from `src/jobs/services/job-assistant.ts`
-- `MessageProcessor` from `src/chat/services/processor`
-
-## Chat
-
-| Path                                          | Use                                      |
-| --------------------------------------------- | ---------------------------------------- |
-| `src/chat/components`                         | Chat screens and controls                |
-| `src/chat/services/portfolio-chat-model.ts`   | Visitor answers over published knowledge |
-| `src/chat/services/main-portfolio-chat.ts`    | Main portfolio chat workflow             |
-| `src/chat/services/premium-portfolio-chat.ts` | Pro portfolio chat workflow              |
-| `src/chat/services/portfolio-stream.ts`       | Browser answer stream                    |
-| `src/chat/services/provider.ts`               | OpenAI provider wrapper                  |
-| `src/chat/services/classifier`                | Reply classification                     |
-| `src/chat/services/processor`                 | `MessageProcessor`                       |
-| `src/chat/services/referral`                  | Referral flow                            |
-| `src/chat/services/summarizer`                | Summaries                                |
-| `src/chat/services/gpt`                       | GPT wrapper                              |
-| `src/chat/services/messages.ts`               | Fixed visitor-facing strings             |
-
-## CV
-
-| Path                        | Use                                 |
-| --------------------------- | ----------------------------------- |
-| `src/cv/components`         | PDF data, definition, and rendering |
-| `src/cv/cv-import-model.ts` | Reviewed extraction                 |
-| `src/cv/cv-model.ts`        | CV text prepared for a model        |
-| `src/cv/formatter`          | CV formatting for a model           |
-| `src/cv/cv-response.ts`     | CV download response factory        |
-| `src/cv/schemas/cv.ts`      | CV types for the assistant          |
-
-## Studio and portfolio
-
-| Path                                                | Use                          |
-| --------------------------------------------------- | ---------------------------- |
-| `src/studio/components`                             | Studio editors and workspace |
-| `src/studio/services/portfolio-edit-model.ts`       | Owner draft proposals        |
-| `src/studio/services/focused-assistant.ts`          | Selected-source writing      |
-| `src/studio/services/studio-agent-prompt.ts`        | Studio agent prompt          |
-| `src/portfolio/components`                          | Portfolio and editor screens |
-| `src/portfolio/services/portfolio-metadata.ts`      | Portfolio page metadata      |
-| `src/portfolio/services/portfolio-branding.ts`      | Icon and accent branding     |
-| `src/portfolio/services/profile-structured-data.ts` | Profile structured data      |
-
-## Fitness and jobs
-
-| Path                                                | Use                                  |
-| --------------------------------------------------- | ------------------------------------ |
-| `src/fitness/components`                            | Plan assistant UI                    |
-| `src/fitness/services/fitness-assistant.ts`         | Fitness proposals                    |
-| `src/fitness/schemas/fitness-assistant-contract.ts` | Fitness request and proposal schemas |
-| `src/fitness/services/fitness-context.ts`           | Bounded fitness context              |
-| `src/fitness/services/workout-draft.ts`             | Workout draft additions              |
-| `src/jobs/services/job-assistant.ts`                | Job match and interview workflows    |
-
-## App routes
-
-| Route                                                 | Workflow               |
-| ----------------------------------------------------- | ---------------------- |
-| `apps/my-dev-studio/app/api/portfolio-chat/route.ts`  | Visitor chat           |
-| `apps/my-dev-studio/app/api/admin/assistant/route.ts` | Owner editor assistant |
-| `apps/my-dev-studio/app/api/admin/cv-import/route.ts` | CV import              |
-
-Limits for those routes are `allowPortfolioChat`, `allowStudioAssistant`, and `allowCvImport` in `@shared/lib/cache`.
-
-## Checks
-
-```sh
-pnpm --filter @shared/assistant typecheck
-pnpm exec vitest run --project unit packages/assistant
-```
-
-The feature surface map and shallow exports are maintained in [the assistant catalog](../../../../packages/assistant/CATALOG.md). App source imports are prohibited.
+Keep tests beside their workflows. The apps provide verified identity, configuration, and transport to shared assistant workflows. Rate limits such as `allowPortfolioChat`, `allowStudioAssistant`, and `allowCvImport` live in `@shared/lib/services/rate-limits`.

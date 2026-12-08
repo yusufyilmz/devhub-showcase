@@ -1,18 +1,21 @@
+import type { PageResources, PortfolioWorkspace } from "@shared/types";
 import type { Logger } from "@shared/utils/logger";
 
-import type { PageResources } from "../../types/index";
-import type { PortfolioAccessServer, PortfolioWorkspace } from "../../types/portfolio";
-import { ReferralService } from "../studio/index";
+import {
+  createPortfolioAccessServer,
+  type PortfolioAccessConfiguration,
+} from "../../db/portfolio-access";
+import { ReferralService } from "../../repositories/portfolio/referral";
 import { getPortfolioResources } from "./index";
 
 export function createPortfolioResourceLoader({
   getPublishedProfile,
-  portfolioAccessServer,
+  portfolioAccessConfiguration,
   configured,
   logger,
 }: {
-  getPublishedProfile: PortfolioWorkspace["repository"]["read"];
-  portfolioAccessServer: () => PortfolioAccessServer;
+  getPublishedProfile: PortfolioWorkspace["readProfile"];
+  portfolioAccessConfiguration: () => PortfolioAccessConfiguration;
   configured: () => boolean;
   logger: Logger;
 }) {
@@ -23,7 +26,7 @@ export function createPortfolioResourceLoader({
     const resources = getPortfolioResources(profile);
     if (!configured()) return resources;
     try {
-      const { client } = portfolioAccessServer();
+      const { client } = createPortfolioAccessServer(portfolioAccessConfiguration());
       resources.referrals = await new ReferralService(logger, client).getAll();
     } catch (error) {
       logger.warn({ error }, "Testimonials are temporarily unavailable");

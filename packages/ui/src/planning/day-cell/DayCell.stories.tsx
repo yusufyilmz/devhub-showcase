@@ -19,7 +19,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "UI/Planning/DayCell",
+  title: "UI/Planning/Day Cell",
 } satisfies Meta<typeof DayCell>;
 export default meta;
 type Story = StoryObj<typeof meta>;

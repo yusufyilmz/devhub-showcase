@@ -5,7 +5,7 @@ import { useContext, useState } from "react";
 import { cn } from "cn";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { StudioButton } from "../../actions/studio-button";
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";

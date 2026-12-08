@@ -1,9 +1,8 @@
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
 
-import { requireConfirmedUser } from "@shared/auth";
 import { type Locale, localeCookieName, resolveLocale } from "@shared/i18n";
-import { createServerClient } from "@shared/lib/supabase";
+import { readAccountLocale } from "@shared/lib/services/account-preferences";
 
 /** `/tr` is Turkish and `/` is English; other paths have no route choice. */
 export function routeLocale(path: string): Locale | undefined {
@@ -14,18 +13,7 @@ export function routeLocale(path: string): Locale | undefined {
 
 const accountLocale = cache(async (): Promise<unknown> => {
   try {
-    const client = await createServerClient();
-    const user = await requireConfirmedUser(client, () => new Error("Sign in required")).catch(
-      () => null,
-    );
-    if (!user) return undefined;
-    const { data } = await client
-      .from("studio_account_preferences")
-      .select("value")
-      .eq("user_id", user.id)
-      .eq("key", "locale")
-      .maybeSingle();
-    return data?.value ?? undefined;
+    return await readAccountLocale();
   } catch {
     // An unavailable preference store falls back to the cookie and browser language.
     return undefined;

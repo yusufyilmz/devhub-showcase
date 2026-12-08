@@ -10,8 +10,10 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ set: mocks.cookieSet }),
   headers: async () => new Headers(Object.fromEntries(mocks.headers)),
 }));
-vi.mock("@shared/lib/portfolio-unlock", () => ({ unlockPortfolio: mocks.unlock }));
-vi.mock("@/services/portfolio/get-access-session", () => ({ portfolioAccessServer: vi.fn() }));
+vi.mock("@shared/lib/services/portfolio-unlock", () => ({ unlockPortfolio: mocks.unlock }));
+vi.mock("@/services/portfolio/get-access-session", () => ({
+  portfolioAccessConfiguration: vi.fn(),
+}));
 vi.mock("@/env", () => ({ env: { NODE_ENV: "production" } }));
 
 import { unlockPortfolioAction } from "./actions";

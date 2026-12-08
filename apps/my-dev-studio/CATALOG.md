@@ -33,7 +33,6 @@ No public package export map or main entry is declared.
 | `@shared/assistant`         | `workspace:*`    | dependencies    |
 | `@shared/auth`              | `workspace:*`    | dependencies    |
 | `@shared/billing`           | `workspace:*`    | dependencies    |
-| `@shared/calendar`          | `workspace:*`    | dependencies    |
 | `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/env`               | `workspace:*`    | dependencies    |
 | `@shared/i18n`              | `workspace:*`    | dependencies    |
@@ -41,6 +40,7 @@ No public package export map or main entry is declared.
 | `@shared/notifications`     | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
 | `@shared/trello`            | `workspace:*`    | dependencies    |
+| `@shared/types`             | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
@@ -50,11 +50,16 @@ No public package export map or main entry is declared.
 | `react-dom`                 | `19.3.1`         | dependencies    |
 | `sharp`                     | `0.35.5`         | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
+| `@electric-sql/pglite`      | `0.6.0`          | devDependencies |
+| `@playwright/test`          | `1.65.1`         | devDependencies |
+| `@shared/test-fixtures`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@storybook/react-vite`     | `^11.0.2`        | devDependencies |
 | `@tailwindcss/postcss`      | `4.3.5`          | devDependencies |
+| `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `@types/react`              | `19.3.0`         | devDependencies |
 | `@types/react-dom`          | `19.3.0`         | devDependencies |
 | `postcss`                   | `8.5.33`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
+| `vitest`                    | `5.1.1`          | devDependencies |

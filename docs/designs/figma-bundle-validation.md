@@ -4,8 +4,6 @@ Historical receipt for the December 5 v6 distribution archive. The results below
 
 ## Current disposition
 
-The v6 bundle is superseded as an execution programme. Work from the [design index](README.md), [final Figma review plan](../../.agents/plans/2026-12-07-figma-final-review-plan.md), and [React and Code Connect plan](../../.agents/plans/2026-12-07-figma-library-react-code-connect.md). Keep the original ZIPs, manifest, historical evidence and JSON inventories as references; do not reinstall the old planning bundle to restore superseded plans or assignments.
-
 The [December 7 library record](figma-library-layout.md) describes the later UI/Sections reorganization and its remaining review issues. The older bundle receipt does not verify that work, the current repository, or the newer master plans. The [pinned repository baseline](https://github.com/yusufyilmz/devhub-showcase/tree/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans) preserves the committed versions of the historical plans; preserve local-only changes separately before retiring files.
 
 ## Checks actually run

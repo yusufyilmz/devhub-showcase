@@ -1,5 +1,3 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
-import { sectionStory } from "@fixtures/section-story";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type {
@@ -7,8 +5,10 @@ import type {
   ExperienceWithCompanyProjectAndSkills,
   ProjectWithCompanyAndSkills,
   Skill,
-} from "@shared/lib/types";
+} from "@shared/types";
 
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
+import { sectionStory } from "../../storybook/section-story";
 import { AboutMeSection } from "../about-me-section";
 import { PortfolioAboutSection } from "../about-section";
 import { JsonBlogPage, Post, Posts } from "../blog-page-section";

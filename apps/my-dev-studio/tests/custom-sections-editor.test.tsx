@@ -5,15 +5,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  type CustomSection,
-  customSectionViews,
-  getPortfolioEntries,
-  getPortfolioSections,
-  type PortfolioProfile,
-  profile,
-} from "@shared/config";
-import { profileSchema } from "@shared/lib/profiles";
 import type {
   CvLibrary,
   PortfolioActions,
@@ -21,6 +12,15 @@ import type {
   ProfileSaveInput,
   SectionLibrary,
 } from "@shared/runtime/studio";
+import {
+  type CustomSection,
+  customSectionViews,
+  getPortfolioEntries,
+  getPortfolioSections,
+  type PortfolioProfile,
+  profile,
+  profileSchema,
+} from "@shared/types";
 import {
   CustomPortfolioSection,
   CustomSectionsEditor,

@@ -1,5 +1,5 @@
 import { fitnessCompanionFeatures } from "@shared/config";
-import type { Workspace } from "@shared/lib/types";
+import type { Workspace } from "@shared/types";
 
 import type { AgentGuide } from "./index";
 

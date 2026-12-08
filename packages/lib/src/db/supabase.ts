@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 import { env } from "@shared/env";
+import type { Database } from "@shared/types/supabase";
 
 import { ProfileSetupError } from "../repositories/profile/contract";
-import type { Database } from "../types/index";
 
 export function discoveryClient() {
   const url = env.NEXT_PUBLIC_SUPABASE_URL;

@@ -1,7 +1,7 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
-import { sectionStory } from "@fixtures/section-story";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
+import { sectionStory } from "../../storybook/section-story";
 import { PinterestSection } from "./PinterestSection";
 
 const meta = {

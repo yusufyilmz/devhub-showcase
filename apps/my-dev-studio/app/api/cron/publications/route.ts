@@ -1,8 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
-import { createClient } from "@supabase/supabase-js";
-
-import type { Database } from "@shared/lib/types";
+import { executePortfolioSchedules } from "@shared/lib/services/publication-schedule";
 
 import { env } from "@/env";
 
@@ -23,12 +21,7 @@ export async function GET(request: Request) {
   if (!url || !key)
     return Response.json({ error: "Scheduler unavailable." }, { headers, status: 503 });
   try {
-    const client = createClient<Database>(url, key, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
-    const { data, error } = await client.rpc("execute_portfolio_schedules");
-    if (error) throw new Error("storage");
-    return Response.json({ completed: data }, { headers });
+    return Response.json({ completed: await executePortfolioSchedules(url, key) }, { headers });
   } catch {
     return Response.json(
       { error: "Scheduler unavailable. Retry safely." },

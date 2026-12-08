@@ -10,9 +10,9 @@ vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace 
 vi.mock("@/services/admin/get-google-profile", () => ({
   googleProfileClientId: mocks.clientId,
 }));
-vi.mock("@shared/lib/google-profile", () => ({ readGoogleProfile: mocks.read }));
+vi.mock("@shared/lib/services/google-profile", () => ({ readGoogleProfile: mocks.read }));
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { googleProfileSetup, importGoogleProfile } from "./google-profile";
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 const mocks = vi.hoisted(() => ({
   finish: vi.fn(),
@@ -15,31 +15,34 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/cache", () => ({ allowStudioAssistant: mocks.rate }));
+vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
 vi.mock("@shared/assistant", () => ({
   PortfolioEditModel: class {
     propose = mocks.propose;
   },
 }));
-vi.mock("@shared/billing/server", () => ({
-  BillingRepository: class {
-    summary = mocks.summary;
-  },
-  billingServiceClient: () => ({}),
-  PremiumUsageRepository: class {
-    reserve = mocks.reserve;
-    finish = mocks.finish;
-  },
-  premiumAiConfigured: () =>
-    Boolean(
-      process.env.OPENAI_API_KEY &&
-        process.env.REDIS_URL &&
-        process.env.REDIS_TOKEN &&
-        process.env.SUPABASE_SERVICE_ROLE_KEY,
-    ),
-}));
+vi.mock("@shared/billing/server", async () => {
+  const { runPremiumOperation } = await import("@shared/billing");
+  return {
+    premiumAiConfigured: () =>
+      Boolean(
+        process.env.OPENAI_API_KEY &&
+          process.env.REDIS_URL &&
+          process.env.REDIS_TOKEN &&
+          process.env.SUPABASE_SERVICE_ROLE_KEY,
+      ),
+    readAccountBillingSummary: (id: string) => mocks.summary(id),
+    runBilledOperation: (() => {
+      const usage = { finish: mocks.finish, reserve: mocks.reserve };
+      return (
+        input: Parameters<typeof runPremiumOperation>[1],
+        operation: () => Promise<unknown>,
+      ) => runPremiumOperation(usage, input, operation);
+    })(),
+  };
+});
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { assistantStatus, proposeStudioEdit } from "./studio-assistant";
 
@@ -62,8 +65,7 @@ describe("studio assistant service", () => {
     vi.stubEnv("REDIS_URL", "https://redis.example.test");
     mocks.read.mockResolvedValue(snapshot);
     mocks.workspace.mockResolvedValue({
-      client: {},
-      repository: { read: mocks.read, save: mocks.save },
+      readProfile: mocks.read,
       service: { requireOwner: mocks.requireOwner },
       user: { id: account },
     });

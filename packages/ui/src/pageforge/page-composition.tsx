@@ -3,13 +3,13 @@ import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
-import { getPortfolioCopy, type PageRegionId } from "@shared/config";
 import type {
   PageForgePageContent,
   PageForgePlacement,
   PageForgeSection,
   PageForgeSettings,
-} from "@shared/lib/schemas/pageforge";
+} from "@shared/types";
+import { getPortfolioCopy, type PageRegionId } from "@shared/types";
 
 import { StudioButton } from "../actions/studio-button";
 import { Footer } from "../navigation/footer";

@@ -1,7 +1,7 @@
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
+import { validateProfile } from "@shared/types";
+import type { Json, SupabaseDbClient } from "@shared/types/supabase";
 
-import { validateProfile } from "../../schemas/profile/index";
-import type { Json, SupabaseDbClient } from "../../types/index";
 import {
   type ProfileRepository,
   ProfileSetupError,

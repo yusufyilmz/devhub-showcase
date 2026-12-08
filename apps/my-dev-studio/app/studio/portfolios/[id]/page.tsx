@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { managedRepository } from "@/services/management/get-portfolios";
+import { managedPortfolioWorkspace } from "@shared/lib/services/managed-portfolios";
+
 import { ManagedStudioWorkspace } from "@/views/studio/ManagedStudioWorkspace";
 
 import {
@@ -21,9 +22,9 @@ import {
 
 export default async function ManagedEditor({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const admin = await managedRepository(id).catch(() => null);
+  const admin = await managedPortfolioWorkspace(id).catch(() => null);
   if (!admin) notFound();
-  const snapshot = await admin.repository.read();
+  const snapshot = await admin.readProfile();
   if (!snapshot) notFound();
   return (
     <>

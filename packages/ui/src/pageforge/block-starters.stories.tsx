@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { pageForgePageContentSchema } from "@shared/lib/schemas/pageforge";
 import { pageForgeStarters } from "@shared/lib/services/pageforge-templates";
+import { pageForgePageContentSchema } from "@shared/types";
 
 import { PageForgePageComposition, type PageForgePageCompositionProps } from "./page-composition";
 
@@ -33,7 +33,7 @@ const meta = {
   args: fixture("saas-landing"),
   component: PageForgePageComposition,
   parameters: { layout: "fullscreen" },
-  title: "UI/Sections/Pageforge/Block Starters",
+  title: "UI/Pageforge/Block Starters",
 } satisfies Meta<typeof PageForgePageComposition>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -4,7 +4,7 @@ import {
   type PageForgePlacement,
   type PageForgeSection,
   pageForgeSectionRegistry,
-} from "@shared/lib/schemas/pageforge";
+} from "@shared/types";
 
 import { Input } from "../forms/input/input";
 import { Label } from "../forms/label/label";

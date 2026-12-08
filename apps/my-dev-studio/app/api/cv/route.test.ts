@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   render: vi.fn(),
@@ -18,7 +18,7 @@ describe("Cv", () => {
 
   it("downloads only the session workspace even if another ID is supplied", async () => {
     const own = { id: "alice", profile: { name: "Alice" }, revision: 3 };
-    mocks.workspace.mockResolvedValue({ repository: { read: async () => own } });
+    mocks.workspace.mockResolvedValue({ readProfile: async () => own });
     mocks.render.mockResolvedValue(new Response("pdf"));
     expect((await GET(new Request("https://example.com/api/admin/cv?profileId=bob"))).status).toBe(
       200,

@@ -6,4 +6,6 @@ export * from "./day-cell";
 export * from "./day-heading";
 export * from "./event";
 export * from "./event-calendar";
+export * from "./ingredient-editor";
+export * from "./legacy";
 export * from "./schedule";

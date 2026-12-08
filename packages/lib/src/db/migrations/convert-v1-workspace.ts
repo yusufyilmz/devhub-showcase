@@ -1,6 +1,7 @@
+import { createTask } from "@shared/types";
+import type { Workspace } from "@shared/types/workspace";
+
 import { ScheduleService } from "../../services/schedule/scheduling";
-import { createTask } from "../../types/task";
-import type { Workspace } from "../../types/workspace";
 import { trainerIngredients } from "./trainer-ingredients";
 import type { State as V1State, Workout as V1Workout } from "./v1-model";
 import { seed as v1Seed } from "./v1-seed";

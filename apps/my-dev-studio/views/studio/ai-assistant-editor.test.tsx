@@ -4,9 +4,8 @@ import type { PropsWithChildren } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
-import { validateProfile } from "@shared/lib/profiles";
 import { type AssistantActions, AssistantActionsContext } from "@shared/runtime/studio";
+import { profile, validateProfile } from "@shared/types";
 
 import { AiAssistantEditor } from "./ai-assistant-editor";
 

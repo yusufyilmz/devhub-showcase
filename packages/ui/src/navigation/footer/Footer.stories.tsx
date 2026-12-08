@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { ThemeModeSwitch } from "../../theme/ThemeModeSwitch";
 import { Brand } from "../brand";

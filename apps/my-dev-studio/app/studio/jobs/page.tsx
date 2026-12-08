@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { ProfileAccessError } from "@shared/lib/profile";
 import { applicationStatuses } from "@shared/lib/services/jobs";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/cards";
 
 import { requireWorkspace } from "@/services/admin/get-auth";

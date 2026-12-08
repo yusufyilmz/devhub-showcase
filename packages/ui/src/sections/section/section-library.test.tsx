@@ -6,22 +6,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { importPageForge, parseSectionFile } from "@shared/lib/services/pageforge-import";
 import {
+  applySectionTemplate,
   authorableSections,
   authorableSectionTypes,
   type CustomSection,
-  profile,
-  resolveSectionSource,
-} from "@shared/config";
-import { importPageForge, parseSectionFile } from "@shared/lib/pageforge-import";
-import { profileSchema } from "@shared/lib/profiles";
-import { customSectionSchema } from "@shared/lib/section";
-import {
-  applySectionTemplate,
   createSectionTemplate,
+  customSectionSchema,
   emptySection,
+  profile,
+  profileSchema,
+  resolveSectionSource,
   sectionTemplateFileSchema,
-} from "@shared/lib/section-templates";
+} from "@shared/types";
 
 import { LocationMap } from "../../display/map/LocationMap";
 import { sectionEditors } from "../../editors";

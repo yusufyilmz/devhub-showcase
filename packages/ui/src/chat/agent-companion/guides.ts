@@ -1,9 +1,5 @@
-import {
-  type PortfolioProfile,
-  portfolioVisitorFeatures,
-  studioCompanionFeatures,
-} from "@shared/config";
-import type { ProfileSnapshot } from "@shared/lib/profile";
+import { portfolioVisitorFeatures, studioCompanionFeatures } from "@shared/config";
+import type { PortfolioProfile, ProfileSnapshot } from "@shared/types";
 
 import type { AgentFeature, AgentGuide } from "./index";
 

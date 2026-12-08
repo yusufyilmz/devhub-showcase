@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type FormEvent, useRef, useState } from "react";
 
-import type { PageForgeSection } from "@shared/lib/schemas/pageforge";
+import type { PageForgeSection } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";

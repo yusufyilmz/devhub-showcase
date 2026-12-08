@@ -1,4 +1,5 @@
-import { createTask, dateKey, type Workspace } from "../../types/index";
+import { createTask, type Workspace } from "@shared/types";
+import { dateKey } from "@shared/utils/date";
 
 export function starterWorkspace(): Workspace {
   return {

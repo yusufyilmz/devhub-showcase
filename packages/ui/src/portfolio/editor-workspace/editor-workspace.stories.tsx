@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { ProfileFields } from "../profile-fields";
 import { DraftPreviewPane } from "./draft-preview-pane";
@@ -11,7 +11,7 @@ import { EditorWorkspace } from "./editor-workspace";
 const meta = {
   component: EditorWorkspace,
   parameters: { layout: "fullscreen" },
-  title: "Assistant/Portfolio/Editor Workspace",
+  title: "UI/Portfolio/Editor Workspace",
 } satisfies Meta<typeof EditorWorkspace>;
 export default meta;
 type Story = StoryObj<typeof meta>;

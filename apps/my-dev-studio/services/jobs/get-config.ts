@@ -1,19 +1,14 @@
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { env as sharedEnv } from "@shared/env";
-import { RedisCacheClient } from "@shared/lib/cache";
-import type { Database } from "@shared/lib/types";
 
 import { env } from "@/env";
 
-export function jobsServiceClient() {
-  if (!env.NEXT_PUBLIC_SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-    throw new Error("Job storage unavailable.");
-  }
-  return createClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+export function jobStorageSettings() {
+  return {
+    serviceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY,
+    url: env.NEXT_PUBLIC_SUPABASE_URL,
+  };
 }
 
 export function jobProviders() {
@@ -63,7 +58,6 @@ export function chatgptImportEnabled() {
   return sharedEnv.JOBS_CHATGPT_IMPORT !== "false";
 }
 
-export function adzunaCache() {
-  if (!env.REDIS_URL || !env.REDIS_TOKEN || !adzunaCacheTtl()) return null;
-  return new RedisCacheClient("mydevstudio:jobs:adzuna:v1");
+export function adzunaCacheEnabled() {
+  return Boolean(env.REDIS_URL && env.REDIS_TOKEN && adzunaCacheTtl());
 }

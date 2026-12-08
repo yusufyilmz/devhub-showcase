@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 
 import type {
   CustomSection,
-  Language,
+  PortfolioLanguage,
   PortfolioProfile,
   PortfolioSection,
   SectionRendererId,
-} from "@shared/config";
+} from "@shared/types";
 
 import type { SectionItem } from "../section";
 
@@ -27,7 +27,7 @@ export type SectionViewOptions = {
 
 export type CustomPortfolioSectionOptions = {
   section: CustomSection;
-  language?: Language;
+  language?: PortfolioLanguage;
   preview?: boolean;
   anchors?: { id: string; title: string }[];
 };

@@ -6,7 +6,10 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/services/jobs/get-config", () => ({
   jobAlertConfig: () => ({ domain: "jobs.example.test", secret: mocks.secret }),
-  jobsServiceClient: () => ({ rpc: mocks.rpc }),
+  jobStorageSettings: () => ({ serviceRoleKey: "test-placeholder", url: "https://example.test" }),
+}));
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: () => ({ rpc: mocks.rpc }),
 }));
 
 import { POST } from "./route";

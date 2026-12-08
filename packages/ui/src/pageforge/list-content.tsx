@@ -38,7 +38,7 @@ import type {
   PageForgeListItem,
   PageForgeListSection,
   pageForgeSectionRegistry,
-} from "@shared/lib/schemas/pageforge";
+} from "@shared/types";
 
 import { StudioButton } from "../actions/studio-button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../core/accordion";

@@ -2,8 +2,8 @@ import "./sites.css";
 
 import Image from "next/image";
 
-import type { PortfolioAccentId, PortfolioTheme } from "@shared/config";
 import { getMessages, type Locale, type Messages } from "@shared/i18n";
+import type { PortfolioAccentId, PortfolioTheme } from "@shared/types";
 
 import { PreviewThemeFrame } from "./preview-theme";
 

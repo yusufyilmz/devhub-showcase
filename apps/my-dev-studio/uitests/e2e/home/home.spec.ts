@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette, portfolioAccents } from "@shared/config";
+import { getThemePalette, portfolioAccents } from "@shared/types";
 
 const demoAccents = ["cyan", "yellow", "emerald", "magenta", "red", "indigo"] as const;
 
@@ -95,26 +95,52 @@ test("preview supports keyboard tabs and accent selection", async ({ page }) => 
   );
 });
 
-test("theme choice persists across homepage, studio navigation and reload", async ({ page }) => {
+test("Platform defaults to dark and an explicit light choice survives navigation and reload", async ({
+  page,
+}) => {
+  const root = page.locator("html");
   await page.goto("/");
-  await page.getByRole("button", { name: "Appearance controls" }).hover();
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(root).toHaveAttribute("data-brand", "platform");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 17, 27)");
+  await expect(page.locator(".home-hero-background")).toHaveCSS(
+    "background-image",
+    /radial-gradient/,
+  );
+  await expect(page.locator('[data-background-effect="milky-way"]')).toHaveCount(0);
+
   await page.getByRole("link", { exact: true, name: "Sign in" }).first().click();
   await expect(page).toHaveURL("/login");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 15, 26)");
+  await expect(root).toHaveAttribute("data-brand", "platform");
+  await expect(root).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("main")).toHaveClass(/auth-login/);
   await expect(page.getByRole("button", { name: "Open studio →" })).toHaveCSS(
     "background-color",
-    "rgb(103, 216, 231)",
+    "rgb(118, 224, 235)",
   );
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "light");
   await page.goto("/");
+  await expect(root).toHaveAttribute("data-brand", "platform");
+  await expect(root).toHaveAttribute("data-theme", "light");
+});
+
+test("Platform appearance clears when navigating to a portfolio example and returns on back", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Show example 2: Portfolio" }).click();
+  await page.getByRole("button", { name: "Preview: Portfolio, yn." }).click();
+  await page.getByRole("dialog").locator('a[href="/portfolios/examples/maya-chen"]').click();
+  await expect(page).toHaveURL("/portfolios/examples/maya-chen");
+  await expect(page.locator("html")).not.toHaveAttribute("data-brand", "platform");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goBack();
+  await expect(page.locator("html")).toHaveAttribute("data-brand", "platform");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
 test("FAQs expand and the layout fits the viewport", async ({ page }) => {

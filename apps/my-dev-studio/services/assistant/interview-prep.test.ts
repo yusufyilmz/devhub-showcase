@@ -10,18 +10,23 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/cache", () => ({ allowStudioAssistant: mocks.rate }));
+vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
 vi.mock("@shared/assistant", () => ({ proposeInterviewPrep: mocks.prep }));
-vi.mock("@shared/billing/server", () => ({
-  billingServiceClient: () => ({}),
-  PremiumUsageRepository: class {
-    reserve = mocks.reserve;
-    finish = mocks.finish;
-  },
-  premiumAiConfigured: () => Boolean(process.env.OPENAI_API_KEY),
-}));
+vi.mock("@shared/billing/server", async () => {
+  const { runPremiumOperation } = await import("@shared/billing");
+  return {
+    premiumAiConfigured: () => Boolean(process.env.OPENAI_API_KEY),
+    runBilledOperation: (() => {
+      const usage = { finish: mocks.finish, reserve: mocks.reserve };
+      return (
+        input: Parameters<typeof runPremiumOperation>[1],
+        operation: () => Promise<unknown>,
+      ) => runPremiumOperation(usage, input, operation);
+    })(),
+  };
+});
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { prepareInterview } from "./interview-prep";
 
@@ -38,7 +43,7 @@ describe("interview prep service", () => {
     vi.stubEnv("OPENAI_API_KEY", "test");
     mocks.read.mockResolvedValue({ id: "profile-1", revision: 2 });
     mocks.workspace.mockResolvedValue({
-      repository: { read: mocks.read },
+      readProfile: mocks.read,
       user: { id: "11111111-1111-4111-8111-111111111111" },
     });
     mocks.rate.mockResolvedValue(true);

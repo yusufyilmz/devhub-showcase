@@ -12,12 +12,16 @@
   },
   "dependencies": {
     "@shared/config": "workspace:*",
+    "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
     "@playwright/test": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
     "@types/react": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

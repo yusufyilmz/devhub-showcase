@@ -1,5 +1,4 @@
-import type { PageForgeCollectionProjection } from "@shared/lib/repositories/pageforge-collections";
-import type { PageForgeSettings } from "@shared/lib/schemas/pageforge";
+import type { PageForgeCollectionProjection, PageForgeSettings } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import {
   PageForgeCollectionDetail,

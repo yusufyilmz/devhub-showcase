@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { RevisionHistory } from "./editor";
 

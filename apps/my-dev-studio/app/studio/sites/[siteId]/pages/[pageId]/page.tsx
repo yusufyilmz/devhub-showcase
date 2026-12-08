@@ -1,4 +1,5 @@
-import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-repository";
+import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
+
 import { readPageForgeBuilderPage } from "@/services/pageforge/read-builder-page";
 import { PageBuilder } from "@/views/pageforge/page-builder";
 
@@ -11,7 +12,7 @@ export default async function EditPage({
   params: Promise<{ siteId: string; pageId: string }>;
 }) {
   const { site, page, pages, siteId, pageId } = await readPageForgeBuilderPage(params);
-  const assets = await (await getPageForgeReleaseRepository()).listAssets(siteId);
+  const assets = await (await getPageForgeReleases()).listAssets(siteId);
   return (
     <PageBuilder
       approveImage={setEditorImageApproval.bind(null, siteId)}

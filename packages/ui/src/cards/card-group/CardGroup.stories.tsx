@@ -1,6 +1,6 @@
-import { cardStoryImages } from "@fixtures/card-story-images";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { cardStoryImages } from "../../storybook/card-story-images";
 import { CardGroup } from "./CardGroup";
 
 const meta = {

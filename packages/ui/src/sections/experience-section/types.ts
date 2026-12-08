@@ -1,5 +1,4 @@
-import type { Language } from "@shared/config";
-import type { ExperienceWithCompanyProjectAndSkills } from "@shared/lib/types";
+import type { ExperienceWithCompanyProjectAndSkills, PortfolioLanguage } from "@shared/types";
 
 import type { FolderStackDirection } from "../../display/folder-stack";
 
@@ -12,14 +11,14 @@ export type ExperienceProps = {
   direction?: ExperienceDirection;
   index?: number;
   total?: number;
-  language?: Language;
+  language?: PortfolioLanguage;
   onActivate?: () => void;
 };
 
 export interface ExperienceListProps {
   direction?: ExperienceDirection;
   experiences: ExperienceWithCompanyProjectAndSkills[];
-  language?: Language;
+  language?: PortfolioLanguage;
 }
 
 export type ExperienceSectionOptions = ExperienceListProps;

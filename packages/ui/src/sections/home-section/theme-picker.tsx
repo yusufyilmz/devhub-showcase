@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 
+import { getMessages, type Locale } from "@shared/i18n";
 import {
   getPortfolioThemeVariables,
   getThemePalette,
@@ -9,8 +10,7 @@ import {
   type PortfolioTheme,
   portfolioAccents,
   portfolioThemes,
-} from "@shared/config";
-import { getMessages, type Locale } from "@shared/i18n";
+} from "@shared/types";
 
 import { ToggleGroup, ToggleGroupItem } from "../../actions/toggle-group";
 import { usePreviewTheme } from "./preview-theme";

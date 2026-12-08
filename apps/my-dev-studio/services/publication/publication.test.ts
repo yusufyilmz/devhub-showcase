@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   hash: vi.fn(),
@@ -11,20 +11,26 @@ const mocks = vi.hoisted(() => ({
   workspace: vi.fn(),
 }));
 vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@/services/management/get-portfolios", () => ({ managedRepository: mocks.managed }));
+vi.mock("@shared/lib/services/managed-portfolios", () => ({
+  managedPortfolioWorkspace: mocks.managed,
+}));
 
-vi.mock("@shared/lib/portfolio-password", () => ({
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: () => ({ rpc: mocks.reserve }),
+}));
+vi.mock("@shared/lib/services/portfolio-password", () => ({
   accessAttemptBucket: () => "bucket",
   hashPortfolioPassword: mocks.hash,
 }));
 vi.mock("@/services/portfolio/get-access-session", () => ({
-  portfolioAccessServer: () => ({ client: { rpc: mocks.reserve }, secret: "test" }),
+  portfolioAccessConfiguration: () => ({ secret: "test", url: "https://example.test" }),
 }));
 
+import { mockProfileWorkspace } from "../admin/workspace-fixture";
 import { changePublication } from "./publication";
 
 describe("explicit publication authorization", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.resetAllMocks();
     mocks.rpc.mockResolvedValue({ data: 5, error: null });
     mocks.reserve.mockResolvedValue({ data: true, error: null });
@@ -34,10 +40,7 @@ describe("explicit publication authorization", () => {
       profile: { publicationVisibility: "password" },
       revision: 5,
     });
-    const context = {
-      client: { rpc: mocks.rpc },
-      repository: { read: mocks.read },
-    };
+    const context = await mockProfileWorkspace(mocks.read, { rpc: mocks.rpc });
     mocks.workspace.mockResolvedValue(context);
     mocks.managed.mockResolvedValue(context);
   });

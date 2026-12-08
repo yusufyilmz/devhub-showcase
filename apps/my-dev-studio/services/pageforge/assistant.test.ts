@@ -4,6 +4,7 @@ import {
   buildPageForgeSiteProposal,
   editPageForgeSectionCopy,
 } from "@shared/assistant/pageforge-proposal";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 import { instantiatePageForgeTemplate } from "@shared/lib/services/pageforge-templates";
 
 import { applyPageForgeProposal, generatePageForgeProposal } from "./assistant";
@@ -33,27 +34,36 @@ const mocks = vi.hoisted(() => ({
   generateSite: vi.fn(),
   info: vi.fn(),
   readPage: vi.fn(),
-  readRequest: vi.fn(),
   readSite: vi.fn(),
   reserve: vi.fn(),
-  savePage: vi.fn(),
+  saveEdits: vi.fn(),
   usage: vi.fn(),
   workspace: vi.fn(),
 }));
 
 vi.mock("@/env", () => ({ env: { SUPABASE_SERVICE_ROLE_KEY: "synthetic-fixture-key" } }));
 vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/cache", () => ({ allowStudioAssistant: () => Promise.resolve(true) }));
-vi.mock("@shared/utils/logger", () => ({ logger: { info: mocks.info } }));
-vi.mock("./get-draft-repository", () => ({ getPageForgeDraftRepository: async () => mocks }));
-vi.mock("@shared/billing/server", () => ({
-  billingServiceClient: () => ({}),
-  PremiumUsageRepository: class {
-    reserve = mocks.reserve;
-    finish = mocks.finish;
-  },
-  premiumAiConfigured: () => true,
+vi.mock("@shared/lib/services/rate-limits", () => ({
+  allowStudioAssistant: () => Promise.resolve(true),
 }));
+vi.mock("@shared/utils/logger", () => ({ logger: { info: mocks.info } }));
+vi.mock("@shared/lib/services/pageforge-drafts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@shared/lib/services/pageforge-drafts")>()),
+  getPageForgeDrafts: async () => mocks,
+}));
+vi.mock("@shared/billing/server", async () => {
+  const { runPremiumOperation } = await import("@shared/billing");
+  return {
+    premiumAiConfigured: () => true,
+    runBilledOperation: (() => {
+      const usage = { finish: mocks.finish, reserve: mocks.reserve };
+      return (
+        input: Parameters<typeof runPremiumOperation>[1],
+        operation: () => Promise<unknown>,
+      ) => runPremiumOperation(usage, input, operation);
+    })(),
+  };
+});
 vi.mock("@shared/assistant/pageforge-proposal", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@shared/assistant/pageforge-proposal")>()),
   PageForgeProposalModel: class {
@@ -69,14 +79,14 @@ describe("PageForge assistant review and metering", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.workspace.mockResolvedValue({
-      repository: { read: async () => ({ id: "profile-fixture" }) },
+      readProfile: async () => ({ id: "profile-fixture" }),
       user: { id: owner },
     });
     mocks.reserve.mockResolvedValue(true);
     mocks.finish.mockResolvedValue(undefined);
     mocks.usage.mockResolvedValue({ pages: { limit: 5 }, sites: { limit: 3, used: 0 } });
     mocks.readPage.mockResolvedValue({ ...page, revision: 2 });
-    mocks.savePage.mockResolvedValue({ revision: 3 });
+    mocks.saveEdits.mockResolvedValue({ revision: 3 });
     mocks.generateSection.mockImplementation(
       async (_: string, before: Parameters<typeof editPageForgeSectionCopy>[0]) =>
         editPageForgeSectionCopy(before, {
@@ -96,22 +106,29 @@ describe("PageForge assistant review and metering", () => {
       signal: controller().signal,
       target,
     });
-    expect(mocks.savePage).not.toHaveBeenCalled();
+    expect(mocks.saveEdits).not.toHaveBeenCalled();
     const workspace = await mocks.workspace();
     mocks.workspace.mockResolvedValueOnce({ ...workspace, user: { id: another } });
     await expect(applyPageForgeProposal(ticket)).rejects.toMatchObject({ code: "40001" });
-    expect(mocks.savePage).not.toHaveBeenCalled();
+    expect(mocks.saveEdits).not.toHaveBeenCalled();
     await expect(applyPageForgeProposal(ticket)).resolves.toContain(target.pageId);
-    const [, revision, savedRequest, , updated] = mocks.savePage.mock.calls[0]!;
-    expect([revision, savedRequest]).toEqual([2, requestId]);
-    expect(updated.sections[0].document.heading).toBe("Proposed heading");
-    expect(updated.sections.slice(1)).toEqual(page.sections.slice(1));
+    expect(mocks.saveEdits).toHaveBeenCalledExactlyOnceWith(target, {
+      expectedRevision: target.expectedRevision,
+      operations: [
+        {
+          placementId: target.placementId,
+          section: expect.objectContaining({ heading: "Proposed heading" }),
+          type: "edit",
+        },
+      ],
+      requestId,
+    });
     expect(mocks.finish).toHaveBeenCalledExactlyOnceWith(requestId, "succeeded");
     expect(JSON.stringify(mocks.info.mock.calls)).not.toContain(prompt);
     expect(JSON.stringify(mocks.info.mock.calls)).not.toContain("synthetic-fixture-key");
   });
 
-  it("rejects a stale section first and again if it changes before apply", async () => {
+  it("rejects a stale section before generation and propagates stale edits at apply", async () => {
     mocks.readPage.mockResolvedValueOnce({ ...page, revision: 3 });
     await expect(
       generatePageForgeProposal({ prompt, requestId, signal: controller().signal, target }),
@@ -123,9 +140,12 @@ describe("PageForge assistant review and metering", () => {
       signal: controller().signal,
       target,
     });
-    mocks.readPage.mockResolvedValue({ ...page, revision: 3 });
+    mocks.saveEdits.mockRejectedValueOnce(new PageForgePersistenceError("40001"));
     await expect(applyPageForgeProposal(ticket)).rejects.toMatchObject({ code: "40001" });
-    expect(mocks.savePage).not.toHaveBeenCalled();
+    expect(mocks.saveEdits).toHaveBeenCalledExactlyOnceWith(
+      target,
+      expect.objectContaining({ expectedRevision: target.expectedRevision }),
+    );
   });
 
   it("records malformed output and cancellation without writing or repeating a reservation", async () => {
@@ -148,10 +168,10 @@ describe("PageForge assistant review and metering", () => {
       generatePageForgeProposal({ prompt, requestId: retry, signal: abort.signal, target }),
     ).rejects.toThrow();
     expect(mocks.finish).toHaveBeenLastCalledWith(retry, "failed");
-    expect(mocks.savePage).not.toHaveBeenCalled();
+    expect(mocks.saveEdits).not.toHaveBeenCalled();
   });
 
-  it("checks capacity before reservation and applies an accepted site through the draft repository", async () => {
+  it("checks capacity before reservation and applies an accepted site proposal", async () => {
     mocks.usage.mockResolvedValueOnce({ pages: { limit: 5 }, sites: { limit: 3, used: 3 } });
     await expect(
       generatePageForgeProposal({ prompt, requestId, signal: controller().signal }),

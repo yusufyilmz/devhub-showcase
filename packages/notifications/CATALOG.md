@@ -38,8 +38,9 @@ Symbol names are read statically from TypeScript declarations without executing 
 | --------------------------- | ---------------- | --------------- |
 | `web-push`                  | `4.0.0`          | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
-| `@shared/cli`               | `workspace:*`    | devDependencies |
+| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `@types/web-push`           | `3.6.4`          | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
+| `vitest`                    | `5.1.1`          | devDependencies |

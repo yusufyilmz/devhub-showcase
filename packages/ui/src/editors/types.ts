@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { AuthorableSectionType, CustomSection } from "@shared/config";
+import type { AuthorableSectionType, CustomSection } from "@shared/types";
 
 import type { SectionEditorProps } from "../sections/types";
 export type Item = { id: string; label: string };

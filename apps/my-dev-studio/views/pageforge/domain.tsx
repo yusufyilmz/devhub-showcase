@@ -1,4 +1,4 @@
-import type { PageForgeDomainClaim } from "@shared/lib/repositories/pageforge-domains";
+import type { PageForgeDomainClaim } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";

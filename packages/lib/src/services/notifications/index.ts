@@ -19,10 +19,10 @@ import {
   notificationAccountIds,
   saveDevice,
 } from "../../repositories/notifications/index";
-import { WorkspaceRepository } from "../workspace/index";
+import { WorkspaceRepository } from "../../repositories/workspace/index";
 import { dueFitnessReminders } from "./reminders";
 
-type FitnessNotificationServiceDependencies = {
+export type FitnessNotificationServiceDependencies = {
   configuration: () => {
     publicKey?: string;
     privateKey?: string;

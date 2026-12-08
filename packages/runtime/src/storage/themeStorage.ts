@@ -1,6 +1,6 @@
-import { getPortfolioThemeVariables, portfolioThemes } from "@shared/config";
 import { storage } from "@shared/config/storage";
 import { themeOptions } from "@shared/config/theme";
+import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";
@@ -55,7 +55,13 @@ export function themeBootstrapScript(fallback: ThemeMode) {
       const alias = Object.hasOwn(aliases[key] ?? {}, value) ? aliases[key][value] : undefined;
       if (!options[key].includes(value) && !(key === "spacing" && options[key].includes(alias))) continue;
       if (key === "brand") {
-        root.dataset.accent = value;
+        defaults.brand = root.getAttribute("data-brand");
+        if (value === "studio" && defaults.brand === "platform") {
+          root.dataset.brand = value;
+        } else if (value !== "platform") {
+          root.dataset.accent = value;
+          root.removeAttribute("data-brand");
+        }
         continue;
       }
       if (key === "portfolio-theme") {

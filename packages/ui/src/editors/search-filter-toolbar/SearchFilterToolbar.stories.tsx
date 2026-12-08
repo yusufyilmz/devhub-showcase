@@ -42,7 +42,7 @@ const meta = {
   component: Example,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Editors/SearchFilterToolbar",
+  title: "UI/Editors/Search Filter Toolbar",
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

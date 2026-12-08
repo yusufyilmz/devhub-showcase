@@ -60,7 +60,7 @@ function Preview({ visitor }: Pick<StudioChatScreenOptions, "visitor">) {
 const meta = {
   component: Preview,
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Assistant/Chat/Studio Chat Screen",
+  title: "UI/Chat/Studio Chat Screen",
 } satisfies Meta<typeof Preview>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -8,7 +8,7 @@ import {
   portfolioSectionLabels,
   resolveSectionSource,
   type SectionRendererId,
-} from "@shared/config";
+} from "@shared/types";
 import { ConfiguredSection, CustomPortfolioSection, SortableList } from "@shared/ui/sections";
 
 export type ArrangePortfolioSections = {

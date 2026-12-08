@@ -1,8 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { extractedCv } from "@fixtures/cv-import-fixture";
-
-import { MAX_CV_BYTES } from "@shared/lib/cv-file";
+import { MAX_CV_BYTES } from "@shared/lib/services/cv-file";
+import { extractedCv } from "@shared/test-fixtures/cv-import-fixture";
 
 const mocks = vi.hoisted(() => ({
   extract: vi.fn(),
@@ -10,10 +9,10 @@ const mocks = vi.hoisted(() => ({
   limit: vi.fn(),
 }));
 
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => ({ auth: { getUser: mocks.getUser } }),
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => ({ auth: { getUser: mocks.getUser } }),
 }));
-vi.mock("@shared/lib/cache", () => ({ allowCvImport: mocks.limit }));
+vi.mock("@shared/lib/services/rate-limits", () => ({ allowCvImport: mocks.limit }));
 vi.mock("@shared/assistant", () => ({
   CvImportModel: class {
     extract = mocks.extract;

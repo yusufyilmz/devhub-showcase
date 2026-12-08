@@ -25,7 +25,7 @@ const meta = {
   },
   component: StudioButton,
   tags: ["autodocs"],
-  title: "UI/Buttons/Studio Button",
+  title: "UI/Actions/Studio Button",
 } satisfies Meta<typeof StudioButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

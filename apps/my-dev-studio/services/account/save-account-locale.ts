@@ -3,9 +3,8 @@
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 
-import { requireConfirmedUser } from "@shared/auth";
 import { isLocale, localeCookieName } from "@shared/i18n";
-import { createServerClient } from "@shared/lib/supabase";
+import { writeAccountPreferences } from "@shared/lib/services/account-preferences";
 
 export type LocaleSaveState = { error?: "invalid" | "save" | "signin"; saved?: boolean };
 
@@ -13,15 +12,8 @@ export type LocaleSaveState = { error?: "invalid" | "save" | "signin"; saved?: b
 export async function saveAccountLocaleAction(locale: string): Promise<LocaleSaveState> {
   if (!isLocale(locale)) return { error: "invalid" };
   try {
-    const client = await createServerClient();
-    const user = await requireConfirmedUser(client, () => new Error("Sign in required")).catch(
-      () => null,
-    );
-    if (!user) return { error: "signin" };
-    const { error } = await client
-      .from("studio_account_preferences")
-      .upsert([{ key: "locale", user_id: user.id, value: locale }]);
-    if (error) return { error: "save" };
+    const result = await writeAccountPreferences([["locale", locale]]);
+    if (result !== "saved") return { error: result };
     (await cookies()).set(localeCookieName, locale, {
       maxAge: 60 * 60 * 24 * 365,
       path: "/",

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { cn } from "cn";
 import { ImagePlus } from "lucide-react";
 
-import type { PageForgeGallerySection } from "@shared/lib/schemas/pageforge";
+import type { PageForgeGallerySection } from "@shared/types";
 
 import { StudioButton } from "../actions/studio-button";
 import { GalleryLightbox } from "../overlays/gallery-lightbox/GalleryLightbox";

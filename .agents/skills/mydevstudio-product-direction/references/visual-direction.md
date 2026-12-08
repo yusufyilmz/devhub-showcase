@@ -26,7 +26,7 @@ The full token pipeline and every user-adjustable dimension are in [theming](the
 - Platform surfaces use semantic tokens (`--background`, `--card`, `--foreground`, `--muted-foreground`, `--border`, `--primary`) and follow light/dark/system, palette, density and radius settings.
 - Sample site and theme previews use `getPortfolioThemeVariables(theme)` and `getPreviewAccent(accent)` inside `.home-preview-browser[data-portfolio-theme]`, so they follow the page's light/dark mode too.
 - Published sites follow the site's own published theme, independent of the Studio theme.
-- Raw palette values live only in the token layer (`packages/ui/src/styles`, `packages/config/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
+- Raw palette values live only in the token layer (`packages/ui/src/styles`, `packages/types/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
 
 ## Anti-patterns (seen in review, do not repeat)
 

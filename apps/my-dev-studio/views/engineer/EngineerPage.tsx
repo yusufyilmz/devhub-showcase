@@ -2,8 +2,8 @@ import "./engineer-page.css";
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/config";
-import type { PageResources } from "@shared/lib/types";
+import type { PageResources } from "@shared/types";
+import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/types";
 import { Footer, FooterPlatform } from "@shared/ui/footer";
 import { Header } from "@shared/ui/header";
 import { HeroSurface } from "@shared/ui/layout";

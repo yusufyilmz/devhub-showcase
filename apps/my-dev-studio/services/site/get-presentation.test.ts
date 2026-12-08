@@ -3,9 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { portfolioTypes } from "@shared/config";
-import type { ProfileSnapshot } from "@shared/lib/profile";
-import { profileSchema } from "@shared/lib/profiles";
+import type { ProfileSnapshot } from "@shared/types";
+import { portfolioTypes, profileSchema } from "@shared/types";
 
 import {
   examplePath,
@@ -14,6 +13,38 @@ import {
   portfolioExamples,
 } from "@/services/examples/data";
 import { getPagePresentation } from "@/services/site/get-presentation";
+
+describe("Platform appearance", () => {
+  it.each([
+    "/",
+    "/tr",
+    "/login",
+    "/auth/privacy",
+    "/auth/terms",
+    "/studio",
+    "/studio/sites/new",
+    "/portfolios/examples",
+    "/ada/access",
+  ])("defaults platform-owned %s to the dark Platform palette", (path) => {
+    expect(getPagePresentation(path, true, null)).toMatchObject({
+      defaultBrand: "platform",
+      defaultTheme: "dark",
+    });
+  });
+
+  it.each([
+    "/ada",
+    "/ada/chat",
+    "/ada/fitness",
+    "/ada/calendar",
+    "/studio-engineer",
+    "/portfolios/examples/maya-chen",
+    "/studio/sites/site/pages/home/preview",
+  ])("preserves the prior viewer fallback on %s", (path) => {
+    expect(getPagePresentation(path, false, null)).toMatchObject({ defaultTheme: "light" });
+    expect(getPagePresentation(path, false, null).defaultBrand).toBeUndefined();
+  });
+});
 
 describe("Examples", () => {
   it("provides two valid, independent fictional profiles for every layout", () => {

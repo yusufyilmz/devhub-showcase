@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
 
-import type { SupabaseDbClient } from "../../types/index";
 import { SupabaseProfileRepository } from "./index";
 
 describe("private draft saves", () => {

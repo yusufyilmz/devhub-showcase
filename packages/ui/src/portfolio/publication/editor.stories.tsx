@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { PublicationControls } from "./editor";
 
 const meta = {
   component: PublicationControls,
-  title: "Assistant/Portfolio/Publication/Editor",
+  title: "UI/Portfolio/Publication/Editor",
 } satisfies Meta<typeof PublicationControls>;
 export default meta;
 export const SavedDraft: StoryObj<typeof meta> = {

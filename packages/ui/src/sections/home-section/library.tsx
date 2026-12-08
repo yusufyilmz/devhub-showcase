@@ -1,5 +1,5 @@
-import { authorableSections, authorableSectionTypes, type CustomSection } from "@shared/config";
 import { format, getMessages, type Locale } from "@shared/i18n";
+import { authorableSections, authorableSectionTypes, type CustomSection } from "@shared/types";
 
 import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";

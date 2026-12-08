@@ -1,7 +1,9 @@
-import type { PortfolioProfile } from "../profile/profile";
-import type { PortfolioSectionSettings } from "../sections/section-registry";
-import type { PortfolioSectionId } from "./portfolio-sections";
-import type { PortfolioType } from "./portfolio-types";
+import type {
+  PortfolioProfile,
+  PortfolioSectionId,
+  PortfolioSectionSettings,
+  PortfolioType,
+} from "@shared/types";
 
 type Template = {
   id: string;

@@ -1,9 +1,9 @@
 import { storage } from "@shared/config";
 import type { Locale } from "@shared/i18n";
-import type { ProfileSnapshot } from "@shared/lib/profile";
+import type { ProfileSnapshot } from "@shared/types";
 
 import { getExampleForPath } from "@/services/examples/data";
-import { isStudioPath } from "@/services/site/get-site";
+import { getRouteAppearance, isStudioPath } from "@/services/site/site-paths";
 
 function profileStorageKey(id: string | undefined) {
   return id && id !== "main" ? `${storage.theme}:${id}` : storage.theme;
@@ -29,6 +29,7 @@ export function getPagePresentation(
       ? storage.theme
       : profileStorageKey(snapshot.id);
   return {
+    ...getRouteAppearance(path),
     appearance,
     documentLanguage: interfacePage ? interfaceLocale : (profile?.portfolioLanguage ?? "en"),
     example,

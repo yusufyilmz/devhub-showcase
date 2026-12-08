@@ -1,8 +1,7 @@
-import { z } from "zod";
+import type { StudioTask } from "@shared/lib/services/studio-calendar";
+import type { CalendarItem } from "@shared/types";
 
-import { type CalendarItem, taskDraftSchema } from "@shared/calendar";
-
-export type StudioTask = CalendarItem & { source: "studio"; type: "task"; revision: number };
+export type { StudioTask };
 
 export interface CalendarData {
   connection: "connected" | "disconnected" | "expired" | "unavailable";
@@ -10,11 +9,3 @@ export interface CalendarData {
   tasks: StudioTask[];
   warnings: string[];
 }
-
-const existingTask = { id: z.uuid(), revision: z.number().int().positive().max(2147483646) };
-
-export const taskMutation = z.discriminatedUnion("action", [
-  z.strictObject({ action: z.literal("create"), draft: taskDraftSchema }),
-  z.strictObject({ action: z.literal("update"), draft: taskDraftSchema, ...existingTask }),
-  z.strictObject({ action: z.literal("delete"), ...existingTask }),
-]);

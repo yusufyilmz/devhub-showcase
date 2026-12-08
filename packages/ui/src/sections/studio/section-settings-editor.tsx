@@ -13,7 +13,7 @@ import {
   type SectionRendererId,
   sectionRegistry,
   sectionRendererViews,
-} from "@shared/config";
+} from "@shared/types";
 
 import { Button } from "../../actions";
 import { SegmentedControl } from "../../actions/segmented-control";

@@ -1,5 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 
+import type { Workspace } from "@shared/types/workspace";
+
 import type { Transaction } from "../../db/client";
 import {
   dayOverrides,
@@ -9,7 +11,6 @@ import {
   taskIngredients,
   weights,
 } from "../../db/schema";
-import type { Workspace } from "../../types/workspace";
 export type PlanningRecords = Pick<
   Workspace,
   "ingredients" | "schedules" | "choices" | "overrides" | "weights"

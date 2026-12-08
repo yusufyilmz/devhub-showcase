@@ -1,10 +1,12 @@
 import { ZodError } from "zod";
 
-import { validateProfile } from "../../schemas/profile/index";
-import type { PortfolioWorkspace } from "../../types/portfolio";
-import { ProfileAccessError } from "./index";
+import type { PortfolioWorkspace } from "@shared/types";
+import { validateProfile } from "@shared/types";
 
-type ProfileHistoryServiceDependencies = {
+import { ProfileAccessError } from "./index";
+import { getProfileWorkspaceClient } from "./workspace-client";
+
+export type ProfileHistoryServiceDependencies = {
   workspace: (id?: string) => Promise<PortfolioWorkspace>;
 };
 
@@ -42,8 +44,9 @@ class ProfileHistoryService {
   /** Lists the most recent revisions of the authorized profile; the owner filter comes from the workspace. */
   async listProfileHistory(id?: string): Promise<ProfileHistoryListResult> {
     try {
-      const { client, repository } = await this.dependencies.workspace(id);
-      const snapshot = await repository.read();
+      const workspace = await this.dependencies.workspace(id);
+      const client = getProfileWorkspaceClient(workspace);
+      const snapshot = await workspace.readProfile();
       if (!snapshot?.id) return { error: "Profile unavailable.", ok: false };
       const result = await client
         .from("portfolio_profile_history")
@@ -66,8 +69,9 @@ class ProfileHistoryService {
   /** Reads one saved revision of the authorized profile; a malformed revision number is rejected first. */
   async readProfileRevision(requested: string, id?: string): Promise<ProfileHistoryReadResult> {
     try {
-      const { client, repository } = await this.dependencies.workspace(id);
-      const snapshot = await repository.read();
+      const workspace = await this.dependencies.workspace(id);
+      const client = getProfileWorkspaceClient(workspace);
+      const snapshot = await workspace.readProfile();
       if (!snapshot?.id) return { error: "Profile unavailable.", ok: false };
       if (!/^\d+$/.test(requested) || !Number.isSafeInteger(Number(requested)))
         return { error: "Invalid revision.", ok: false };

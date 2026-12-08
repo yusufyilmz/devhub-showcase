@@ -1,9 +1,10 @@
 import { eq } from "drizzle-orm";
 
+import type { Task } from "@shared/types";
+import { taskSchema } from "@shared/types";
+
 import type { Transaction } from "../../db/client";
 import { tasks as table } from "../../db/schema";
-import { taskSchema } from "../../schemas/task";
-import type { Task } from "../../types/task";
 export interface BaseTaskRepository {
   insertAll(userId: string, tasks: Task[]): Promise<void>;
   list(userId: string): Promise<Task[]>;

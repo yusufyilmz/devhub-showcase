@@ -1,6 +1,6 @@
 "use client";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { themePreviewStyles } from "./styles";
 import { themePreviewStyle } from "./theme-picker";

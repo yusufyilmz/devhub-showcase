@@ -1,6 +1,20 @@
 module.exports = {
   forbidden: [
     {
+      comment: "Shared types must not import configuration.",
+      from: { path: "^packages/types/" },
+      name: "no-types-importing-config",
+      severity: "error",
+      to: { path: "^packages/config/" },
+    },
+    {
+      comment: "Call @shared/lib services for data access.",
+      from: { pathNot: "^packages/lib/" },
+      name: "no-lib-persistence-imports",
+      severity: "error",
+      to: { path: "^packages/lib/src/(db|repositories|cache)/" },
+    },
+    {
       comment: "Shared packages must not depend on applications.",
       from: { path: "^packages/" },
       name: "no-packages-importing-apps",

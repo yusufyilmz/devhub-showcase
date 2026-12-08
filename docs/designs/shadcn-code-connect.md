@@ -1,51 +1,43 @@
 # shadcn Foundation Code Connect
 
-**Updated:** 2026-12-07. **Source baseline:** [repository main at `5cfa8f65`](https://github.com/yusufyilmz/devhub-showcase/commit/5cfa8f6532de65c9e20d56d117a791d250241da4). This is a mapping reference and verification guide, not another execution plan. The [React and Code Connect plan](../../.agents/plans/2026-12-07-figma-library-react-code-connect.md) owns implementation and publication. See the [design index](README.md) for the visual review programme.
+**Updated:** 2026-12-07. **Source baseline:** [repository main at `5cfa8f65`](https://github.com/yusufyilmz/devhub-showcase/commit/5cfa8f6532de65c9e20d56d117a791d250241da4). This is a mapping reference and verification guide, not another execution plan. The [implementation plan](../../.agents/plans/2026-12-08-figma-code-connect-plan.md) owns implementation and publication. See the [design index](README.md) for the visual review programme.
 
-The [Foundation area](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=762-10589) is part of the [MyDevStudio UI page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794). The previous review identified 24 Foundation mapping templates, distinguished by the `.shadcn.figma.ts` suffix. The current source census confirms 24 such files under `packages/ui/src`, but they no longer all live in `src/core` after the package reorganization. Source files are not proof of valid live mappings.
+The [Foundation area](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=762-10589) is part of the [MyDevStudio UI page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794). The previous review identified 24 Foundation mapping templates, distinguished by the `.shadcn.figma.ts` suffix. The 24 files live under `code-connect/templates` in directories mirroring their source components. Source files are not proof of valid live mappings.
 
 ## Mapping locations
 
-| Owner directory                                | Template files at the inspected revision |
-| ---------------------------------------------- | ---------------------------------------: |
-| [core](../../packages/ui/src/core)             |                                       12 |
-| [forms](../../packages/ui/src/forms)           |                                        9 |
-| [layout](../../packages/ui/src/layout)         |                                        1 |
-| [navigation](../../packages/ui/src/navigation) |                                        2 |
-| **Total**                                      |                                   **24** |
+| Owner directory                                       | Template files at the inspected revision |
+| ----------------------------------------------------- | ---------------------------------------: |
+| [core](../../code-connect/templates/core)             |                                       12 |
+| [forms](../../code-connect/templates/forms)           |                                        9 |
+| [layout](../../code-connect/templates/layout)         |                                        1 |
+| [navigation](../../code-connect/templates/navigation) |                                        2 |
+| **Total**                                             |                                   **24** |
 
-Read the colocated source and [UI export map](../../packages/ui/package.json) before changing any example. Use the real public import; an internal folder move does not require inventing a new public entry point. For example, Input now lives in `packages/ui/src/forms/input` but `@shared/ui/core/input` remains an explicit public export. Menubar is in the navigation owner and its mapping emits `@shared/ui/navigation/menubar`. The current custom Button mapping is under `packages/ui/src/actions/button`; do not recreate `src/core/button.tsx` to match obsolete instructions.
+Read the source named in each template and [UI export map](../../packages/ui/package.json) before changing any example. Use the real public import; an internal folder move does not require inventing a new public entry point. For example, Input now lives in `packages/ui/src/forms/input` but `@shared/ui/core/input` remains an explicit public export. Menubar is in the navigation owner and its mapping emits `@shared/ui/navigation/menubar`. The custom Button mapping is under `code-connect/templates/actions/button`.
 
 The older inventory excluded Foundation masters for Button (`1:85`), Switch (`9:338`), Dialog (`4:329`), ScrollArea (`20:1084`) and InlineCode (`21:1344`). Recheck these against the current canonical masters, public exports and approved mapping ownership. An older Foundation node is not automatically an additional publication target if the relevant canonical MyDevStudio master is already mapped. The custom Button set at `118:856` is a distinct existing mapping target.
 
-## Configuration gap
+## Configuration
 
-The inspected configuration files still use the pre-reorganization flat `src/core` glob:
+Code Connect templates live under `code-connect/templates/`, outside the pnpm workspaces. The two configurations use disjoint patterns.
 
-| Configuration | Current pattern | Consequence |
-| --- | --- | --- |
-| [figma.shadcn.config.json](../../figma.shadcn.config.json) | Include `packages/ui/src/core/*.shadcn.figma.ts` | Matches only the 12 remaining core templates |
-| [figma.config.json](../../figma.config.json) | Include `packages/ui/src/**/*.figma.ts`; exclude `packages/ui/src/core/*.shadcn.figma.ts` | The 12 relocated Foundation files are eligible for the custom configuration |
-| [Foundation TypeScript project](../../packages/ui/code-connect/shadcn/tsconfig.json) | Include `../../src/core/*.shadcn.figma.ts` | The relocated templates are outside the dedicated explicit include pattern |
+| Configuration | Pattern |
+| --- | --- |
+| [Foundation](../../figma.shadcn.config.json) | Include `code-connect/templates/**/*.shadcn.figma.ts` |
+| [Custom](../../figma.config.json) | Include `code-connect/templates/**/*.figma.ts` and exclude Foundation templates |
+| [Foundation TypeScript project](../../code-connect/shadcn/tsconfig.json) | Include `../templates/**/*.shadcn.figma.ts` |
 
-These are static file-path and glob observations, not an executed CLI parse, dry run or typecheck. The current dedicated `figma:shadcn:*` commands cannot be treated as verifying all 24 files. Do not publish a full batch until the split and actual mapping output have been reconciled.
-
-The engineering plan should review a suffix-based recursive split:
-
-- Dedicated Foundation configuration: include `packages/ui/src/**/*.shadcn.figma.ts`.
-- Custom configuration: include `packages/ui/src/**/*.figma.ts`, exclude `packages/ui/src/**/*.shadcn.figma.ts`.
-- Foundation TypeScript project: include `../../src/**/*.shadcn.figma.ts`.
-
-This is the recommended configuration correction, **not an applied change**. Preserve existing labels, stable mapping IDs, helper imports and correct live connections. Confirm the actual CLI version, resolved file sets, source metadata, valid import paths and unique node/React-label combinations. Keep the two configuration scopes disjoint and avoid moving mapping files back into `core` solely to satisfy the old glob. Reconcile any current local changes before applying the proposed patterns.
+Local parsing found 24 Foundation templates and 145 custom templates. Record live validation and publication separately.
 
 ## Verify and preview
 
-Run these commands from the repository root with the prescribed Node/pnpm versions and installed dependencies (`pnpm install --frozen-lockfile`). The root scripts below exist at the inspected revision. First resolve the configuration gap so their results cover the intended Foundation scope.
+Run these commands from the repository root with the prescribed Node/pnpm versions and installed dependencies (`pnpm install --frozen-lockfile`).
 
 | Command | Behavior |
 | --- | --- |
 | `pnpm figma:shadcn:parse` | Parses and bundles selected templates locally as JSON without a Figma token. Use `--outFile` to save JSON outside the repository. |
-| `pnpm exec tsc --project packages/ui/code-connect/shadcn` | Checks the selected templates against Figma's TypeScript API; does not by itself prove every emitted JSX example is valid. |
+| `pnpm exec tsc --project code-connect/shadcn` | Checks the selected templates against Figma's TypeScript API; does not by itself prove every emitted JSX example is valid. |
 | `pnpm figma:shadcn:preview` | Uses the Figma API to render selected snippets without publishing. Check installed CLI help for path, `--inspect` and `--unique` options. |
 | `pnpm figma:shadcn:check` | Runs Figma validation with `publish --dry-run`. Requires `FIGMA_ACCESS_TOKEN`. |
 | `pnpm figma:shadcn:publish` | Uploads the selected mappings only after explicit authorization and validation. |
@@ -68,7 +60,7 @@ The earlier review found that Slider and Progress have no exposed numeric proper
 1. Inspect the canonical native main component or component set, its property definitions and named child layers. Match its visual contract to the current source, actual public `@shared/ui` export, supported states and Storybook examples.
 2. If the installed CLI supports scaffolding, use `pnpm exec figma connect create "$FIGMA_NODE_URL" --config figma.shadcn.config.json --outDir "$(mktemp -d)"` with an eligible token. Keep scaffolds outside configured source globs until reviewed.
 3. Fill in correct source metadata, a unique and stable `shadcn-foundation-` ID, dynamic JSX and imports. Save the reviewed `.shadcn.figma.ts` template beside the owning React source, not automatically in `src/core`. Verify helper import paths from the actual directory and the two-config ownership boundary.
-4. Confirm no duplicate target/label records, then parse, typecheck, preview and dry-run the intended files. Exercise meaningful prop and nested-content combinations and validate emitted React usage. Add the source/mapping disposition to the [coverage ledger](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.json). Publish only when explicitly authorized; read back the Dev Mode snippet for representative variants.
+4. Confirm no duplicate target/label records, then parse, typecheck, preview and dry-run the intended files. Exercise meaningful prop and nested-content combinations and validate emitted React usage. Publish only when explicitly authorized; read back the Dev Mode snippet for representative variants.
 
 Do not create a new Figma master, map a page screenshot, or duplicate an already valid mapping to increase coverage. A compound element, token specimen, nested instance, vendor asset or technical helper may be intentionally excluded; record that disposition rather than force a mapping.
 

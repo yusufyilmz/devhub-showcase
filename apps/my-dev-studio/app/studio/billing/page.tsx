@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 
 import { requireConfirmedUser } from "@shared/auth";
+import { createClient as createServerClient } from "@shared/auth/server";
 import { BillingSettings } from "@shared/billing/components";
-import { createServerClient } from "@shared/lib/supabase";
 import { StudioHeading } from "@shared/ui/portfolio";
 
 import { readBillingProfileAction } from "./actions";

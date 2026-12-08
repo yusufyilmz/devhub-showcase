@@ -8,18 +8,18 @@ description: Change profile types, themes, languages, CV layout choices, and
 
 # Developing the config package
 
-`packages/config` is `@shared/config`. It owns the profile shape, themes, languages, portfolio and CV choices, section metadata, and copy that describes those structures. It does not read a database, authorize a request, or render a page.
+`packages/config` contains URL and storage settings, page copy, portfolio templates, and profile branding. Shared types, schemas, portfolio themes and locales, and section metadata live in `packages/types`.
 
 Read [the file map](references/map.md) and [packages/config/CATALOG.md](../../../packages/config/CATALOG.md). A section change also needs [mydevstudio-sections](../mydevstudio-sections/SKILL.md). Publication, usernames, and privacy need [mydevstudio-business](../mydevstudio-business/SKILL.md).
 
-Homepage FAQ copy lives in `@shared/config`, not here. Zod validation of a save lives in `@shared/lib`. Rendering lives in `@shared/ui` and `@shared/assistant/cv`.
+Homepage FAQ copy lives in `@shared/config`, not here. Zod validation of a save lives in `@shared/types`. Rendering lives in `@shared/ui` and `@shared/assistant/cv`.
 
 ## Change a persisted profile field
 
 Update these together. A document that omits the field must keep loading.
 
-1. The type and default on `PortfolioProfile` in `src/profile/profile.ts`. The exported `profile` value is the default document.
-2. The save and import schemas in `packages/lib/src/schemas/profile/profile.ts`, plus any import path that copies the field (`cv-import`, `pageforge-import`, `google-profile`, `section-templates`).
+1. The type and default on `PortfolioProfile` in `packages/types/src/profile/profile/contract.ts`. The exported `profile` value is the default document.
+2. The save and import schemas in `packages/types/src/profile/profile/schema.ts`, plus any import path that copies the field (`cv-import`, `pageforge-import`, `google-profile`, `section-templates`).
 3. The renderer and editor in `@shared/ui`.
 4. PDF output in `@shared/assistant/cv` when the field can appear on a CV.
 5. Tests for the valid value, the rejected value, and a fixture that omits the field.
@@ -32,13 +32,13 @@ Portfolio language and theme are independent from CV language and PDF layout. `c
 
 | Module | Role |
 | --- | --- |
-| `src/sections/authorable-sections.ts` | Families an owner can add, their sources, and `MAX_CUSTOM_SECTIONS` |
-| `src/sections/section-registry.ts` | Built-in section order |
-| `src/sections/section-compositions.ts` | Compositions over existing sources, not a second data store |
-| `src/sections/custom-sections.ts` | Custom section ids and views |
-| `src/sections/section-source.ts` | How a section reads profile fields |
-| `src/sections/section-content.ts` | Section content types |
-| `src/sections/section-templates.ts` | Saved and exported template shapes |
+| `packages/types/src/section/authorable-sections.ts` | Families an owner can add, their sources, and `MAX_CUSTOM_SECTIONS` |
+| `packages/types/src/section/section-registry.ts` | Built-in section order |
+| `packages/types/src/section/section-compositions.ts` | Compositions over existing sources, not a second data store |
+| `packages/types/src/section/custom-sections.ts` | Custom section ids and views |
+| `packages/types/src/section/section-source.ts` | How a section reads profile fields |
+| `packages/types/src/section/section-content.ts` | Section content types |
+| `packages/types/src/section/section-templates.ts` | Saved and exported template shapes |
 
 Keep the six built-in ids in `sectionOrder`. `sectionSequence` interleaves built-in and custom ids and must contain each existing section once. A missing sequence falls back to the old built-in order, then custom creation order.
 
@@ -50,10 +50,10 @@ Register renderer metadata explicitly. Do not accept an arbitrary component path
 
 | Export | Module | Use |
 | --- | --- | --- |
-| `portfolioThemes`, `portfolioAccents`, `getThemePalette` | `src/portfolio/themes.ts` | Palette and preview accent |
-| `languages`, `getPortfolioCopy`, `formatPortfolioPeriod` | `src/portfolio/languages.ts` | Portfolio and CV labels |
-| `portfolioTypes`, `cvLayouts` | `src/portfolio/portfolio-types.ts` | Layout and PDF format choices |
-| `getPortfolioSections`, `portfolioSectionIds` | `src/portfolio/portfolio-sections.ts` | Built-in section order and labels |
+| `portfolioThemes`, `portfolioAccents`, `getThemePalette` | `packages/types/src/portfolio/themes.ts` | Palette and preview accent |
+| `languages`, `getPortfolioCopy`, `formatPortfolioPeriod` | `packages/types/src/portfolio/languages.ts` | Portfolio and CV labels |
+| `portfolioTypes`, `cvLayouts` | `packages/types/src/portfolio/portfolio-types.ts` | Layout and PDF format choices |
+| `getPortfolioSections`, `portfolioSectionIds` | `packages/types/src/portfolio/portfolio-sections.ts` | Built-in section order and labels |
 
 Theme tokens that the browser applies still live in `@shared/ui`. This package describes the allowed theme ids and palettes. Adding a theme id requires both the config entry and the CSS variables.
 
@@ -61,24 +61,25 @@ Theme tokens that the browser applies still live in `@shared/ui`. This package d
 
 `src/copy` holds site, chat, CV, error, and structured-data copy exported as `copy` from the package root. Chat message strings that the assistant speaks as fixed replies also have a home in `@shared/assistant` `src/messages`. Match the existing file before adding a new copy module. Public marketing FAQ belongs in `@shared/config`.
 
-`src/profile/demo-profile.json` is fixture content. Use fictional people. Do not commit a real CV, token, or private export.
+`packages/types/src/profile/profile/demo-profile.json` is fixture content. Use fictional people. Do not commit a real CV, token, or private export.
 
 ## Exports
 
-| Export                     | Path            |
-| -------------------------- | --------------- |
-| `@shared/config`           | `src/index.ts`  |
-| `@shared/config/variables` | `src/variables` |
-| `@shared/config/urls`      | `src/urls`      |
-| `@shared/config/sections`  | `src/sections`  |
+| Export                     | Path                          |
+| -------------------------- | ----------------------------- |
+| `@shared/config`           | `src/index.ts`                |
+| `@shared/config/variables` | `src/variables`               |
+| `@shared/config/urls`      | `src/urls`                    |
+| `@shared/types`            | `packages/types/src/index.ts` |
 
-`@shared/config/sections` exists so callers can load section metadata without the rest of the package. Add a symbol to the matching `index.ts` and to `CATALOG.md`. This package has no runtime dependency on `@shared/lib`; keep it that way so validation can depend on config without a cycle.
+Import shared contracts directly from `@shared/types`. Keep that package independent of config and its runtime environment.
 
 ## Verification
 
 ```sh
 pnpm --filter @shared/config typecheck
-pnpm exec vitest run --project unit packages/lib/src/domain/profile.test.ts
+pnpm --filter @shared/types typecheck
+pnpm exec vitest run packages/types/src/profile
 pnpm check:exports
 ```
 

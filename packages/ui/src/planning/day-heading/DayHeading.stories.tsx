@@ -6,7 +6,7 @@ const meta = {
   args: { date: 9, weekday: "Wed" },
   component: DayHeading,
   tags: ["autodocs"],
-  title: "UI/Planning/DayHeading",
+  title: "UI/Planning/Day Heading",
 } satisfies Meta<typeof DayHeading>;
 export default meta;
 type Story = StoryObj<typeof meta>;

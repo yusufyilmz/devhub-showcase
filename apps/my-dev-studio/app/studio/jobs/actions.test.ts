@@ -16,9 +16,9 @@ vi.mock("@/services/jobs/get-workspace", () => ({
   JobsError: class extends Error {},
   loadJobs: mocks.loadJobs,
 }));
-vi.mock("@shared/lib/cache", () => ({ allowJobResearchImport: mocks.allow }));
+vi.mock("@shared/lib/services/rate-limits", () => ({ allowJobResearchImport: mocks.allow }));
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { importJobResearchAction, loadJobsAction } from "./actions";
 

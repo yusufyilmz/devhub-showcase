@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { layoutSupportsRegion, pageRegionIds } from "@shared/config";
-import type { PageForgeDraft } from "@shared/lib/repositories/pageforge";
-import type { PageForgeAsset } from "@shared/lib/repositories/pageforge-releases";
-import type { PageForgePlacement, PageForgeSettings } from "@shared/lib/schemas/pageforge";
 import { pageForgeSectionPresets as starters } from "@shared/lib/services/pageforge-templates";
+import type {
+  PageForgeAsset,
+  PageForgeDraft,
+  PageForgePlacement,
+  PageForgeSettings,
+} from "@shared/types";
+import { layoutSupportsRegion, pageRegionIds } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { NativeSelect } from "@shared/ui/native-select";
 import { PageForgeLayoutPicker, PageForgePageComposition } from "@shared/ui/pageforge";

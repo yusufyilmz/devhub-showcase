@@ -1,7 +1,7 @@
-import { TaskService } from "@shared/lib/fitness";
-import type { Task, Workspace } from "@shared/lib/types";
-
-import type { FitnessAssistantRequest } from "./schemas/fitness-assistant-contract";
+import { TaskService } from "@shared/lib/services/task";
+import { workoutTarget } from "@shared/lib/services/workout-draft";
+import type { Task, Workspace } from "@shared/types";
+import type { FitnessAssistantRequest } from "@shared/types/fitness";
 
 const tasks = new TaskService();
 export function canSuggestSubtasks(task: Task) {
@@ -10,10 +10,6 @@ export function canSuggestSubtasks(task: Task) {
 
 export function planTasks(templates: Task[], plan: Task) {
   return [plan, ...tasks.descendants(templates, plan.id)];
-}
-
-export function workoutTarget(task: Task) {
-  return ["gym", "workout", "superset", "exercise"].includes(task.kind);
 }
 
 export function reminderTarget(task: Task) {

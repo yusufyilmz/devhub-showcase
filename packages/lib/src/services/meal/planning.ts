@@ -1,8 +1,12 @@
+import type {
+  MealIngredient,
+  PlannedMeal,
+  ResolvedIngredient,
+  Task,
+  Workspace,
+} from "@shared/types";
 import { shiftDate } from "@shared/utils/date";
 
-import type { MealIngredient, PlannedMeal, ResolvedIngredient } from "../../types/nutrition";
-import type { Task } from "../../types/task";
-import type { Workspace } from "../../types/workspace";
 import { ScheduleService } from "../schedule/scheduling";
 
 export class MealPlanningService {

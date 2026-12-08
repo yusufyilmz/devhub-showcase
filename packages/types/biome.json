@@ -1,0 +1,28 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "extends": "//",
+  "linter": {
+    "rules": {
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["@shared/types", "@shared/types/**"],
+                "message": "Use relative imports within @shared/types instead of the package alias."
+              },
+              {
+                "group": ["@shared/config", "@shared/config/**"],
+                "message": "@shared/types owns shared contracts and must stay independent of @shared/config."
+              }
+            ]
+          }
+        }
+      },
+      "suspicious": {
+        "noExplicitAny": "info"
+      }
+    }
+  }
+}

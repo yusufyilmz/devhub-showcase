@@ -1,1 +1,0 @@
-Use prompts/figma-next/opus-master.txt and .agents/plans/2026-12-05-figma-v12-pages-gpt-review.md. Review GPT-released families, not a required Sonnet-first handoff. Technical acceptance only; preserve the selected composition, report or fix bounded defects, return material UX decisions to GPT. Preserve existing evidence and shared masters.

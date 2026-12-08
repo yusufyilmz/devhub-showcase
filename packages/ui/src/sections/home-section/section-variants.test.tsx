@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { getSectionRenderers } from "@shared/config";
+import { getSectionRenderers } from "@shared/types";
 
 import { HomePreviewThemeProvider } from "./preview-theme";
 import { SectionVariantPreview } from "./section-variants";

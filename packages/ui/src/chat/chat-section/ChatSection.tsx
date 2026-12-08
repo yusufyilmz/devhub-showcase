@@ -4,8 +4,8 @@ import type React from "react";
 import { useState } from "react";
 
 import { portfolioVisitorFeatures } from "@shared/config";
-import type { ChatMessage, ChatType } from "@shared/lib/types";
 import { type ChatIdentity, useChatState } from "@shared/runtime/chat";
+import type { ChatMessage, ChatType } from "@shared/types";
 
 import { IconButton } from "../../actions/icon-button";
 import { ChatIcon, ReferralIcon } from "../../icons";

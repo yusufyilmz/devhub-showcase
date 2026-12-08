@@ -5,8 +5,7 @@ import { resolve } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderCv } from "@shared/assistant/cv";
-import { profile } from "@shared/config";
-import { readPublicProfile, readPublishedProfile } from "@shared/lib/published-profile";
+import { readPublicProfile, readPublishedProfile } from "@shared/lib/services/published-profile";
 
 import generator from "./config";
 
@@ -16,7 +15,7 @@ vi.mock("node:fs/promises", () => ({
   readFile: vi.fn(async () => "fixture template"),
   writeFile: vi.fn(),
 }));
-vi.mock("@shared/lib/published-profile", () => ({
+vi.mock("@shared/lib/services/published-profile", () => ({
   readPublicProfile: vi.fn(),
   readPublishedProfile: vi.fn(),
 }));
@@ -43,7 +42,11 @@ describe("CV generator", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(existsSync).mockReturnValue(false);
-    vi.mocked(readPublishedProfile).mockResolvedValue({ profile, revision: 7, updatedAt: "" });
+    vi.mocked(readPublishedProfile).mockResolvedValue({
+      profile: {} as any,
+      revision: 7,
+      updatedAt: "",
+    });
     vi.mocked(readPublicProfile).mockResolvedValue(null);
     vi.mocked(renderCv).mockResolvedValue(Buffer.from("fixture PDF"));
   });
@@ -55,7 +58,7 @@ describe("CV generator", () => {
       resolve("packages/assistant/templates/cv.json.hbs"),
       "utf8",
     );
-    expect(renderCv).toHaveBeenCalledWith(profile, "fixture template", expect.any(Function));
+    expect(renderCv).toHaveBeenCalledWith({} as any, "fixture template", expect.any(Function));
     expect(writeFile).toHaveBeenCalledWith(resolve("output/cv.pdf"), Buffer.from("fixture PDF"), {
       flag: "wx",
     });

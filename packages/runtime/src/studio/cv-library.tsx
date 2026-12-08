@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from "react";
 
-import type { CvVariant } from "@shared/lib/profiles";
+import type { CvVariant } from "@shared/types";
 
 export type CvLibraryResult =
   | { ok: true; revision: number; variants: CvVariant[] }

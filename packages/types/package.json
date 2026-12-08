@@ -1,0 +1,55 @@
+{
+  "name": "@shared/types",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./api": "./src/api/index.ts",
+    "./calendar": "./src/calendar/index.ts",
+    "./chat": "./src/chat/index.ts",
+    "./cv": "./src/cv/index.ts",
+    "./page": "./src/page/index.ts",
+    "./nutrition": "./src/nutrition/index.ts",
+    "./fitness": "./src/fitness/index.ts",
+    "./portfolio": "./src/portfolio/index.ts",
+    "./portfolio/themes": "./src/portfolio/themes.ts",
+    "./profile": "./src/profile/index.ts",
+    "./profile/demo.json": "./src/profile/profile/demo-profile.json",
+    "./project": "./src/project/index.ts",
+    "./section": "./src/section/index.ts",
+    "./section/authorable": "./src/section/authorable-sections.ts",
+    "./task": "./src/task/index.ts",
+    "./workspace": "./src/workspace/index.ts",
+    "./db": "./src/db/index.ts",
+    "./supabase": "./src/supabase/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsdown",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "lint:check": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "types:check": "pnpm typecheck"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "catalog:",
+    "react": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@shared/tsdown-config": "workspace:*",
+    "@shared/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

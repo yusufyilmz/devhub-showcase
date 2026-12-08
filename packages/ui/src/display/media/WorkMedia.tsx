@@ -3,7 +3,7 @@ import "./work-media.css";
 
 import { useContext, useState } from "react";
 
-import { getSocialWork } from "@shared/config";
+import { getSocialWork } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";

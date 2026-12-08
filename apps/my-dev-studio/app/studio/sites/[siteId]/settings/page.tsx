@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { sitePath } from "@/services/pageforge/builder-paths";
 

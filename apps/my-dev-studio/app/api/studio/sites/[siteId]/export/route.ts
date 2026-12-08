@@ -1,27 +1,27 @@
 import { notFound } from "next/navigation";
 
 import { sameOrigin } from "@shared/auth";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
 import {
   createPageForgeTransfer,
   pageForgeTransferByteLimit,
 } from "@shared/lib/services/pageforge-transfer";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 
 type Context = { params: Promise<{ siteId: string }> };
 
 async function download(context: Context, includesContent: boolean) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const scope = pageForgeIdSchema.safeParse((await context.params).siteId);
   if (!scope.success) notFound();
   const siteId = scope.data;
-  const site = await repository.readSite(siteId);
+  const site = await drafts.readSite(siteId);
   if (!site) notFound();
-  const list = await repository.listPages(siteId);
+  const list = await drafts.listPages(siteId);
   const pages = await Promise.all(
     list.map(async ({ id }) => {
-      const page = await repository.readPage({ pageId: id, siteId });
+      const page = await drafts.readPage({ pageId: id, siteId });
       return page && { document: page.document, id, sections: page.sections, slug: page.slug };
     }),
   );

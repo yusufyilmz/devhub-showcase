@@ -38,6 +38,26 @@ describe("Background", () => {
     expect(container.querySelector("[data-background-layers]")).toBeNull();
   });
 
+  it("offers a plain Platform gradient without decorative artwork", () => {
+    const { getByTestId } = render(<Background data-testid="surface" gradient="platform" />);
+    const surface = getByTestId("surface");
+    expect(surface.classList.contains("bg-[image:var(--platform-background-gradient)]")).toBe(true);
+    expect(surface.querySelector("[data-background-effect]")).toBeNull();
+  });
+
+  it("renders the optional Milky Way as decorative artwork without adding a gradient", () => {
+    const { container } = render(<Background effect="milky-way" />);
+    const artwork = container.querySelector('[data-background-effect="milky-way"]');
+    expect(artwork?.getAttribute("aria-hidden")).toBe("true");
+    expect(artwork?.querySelectorAll("ellipse")).toHaveLength(3);
+    expect(artwork?.querySelectorAll("circle")).toHaveLength(6);
+    expect(
+      container.firstElementChild?.classList.contains(
+        "bg-[image:var(--platform-background-gradient)]",
+      ),
+    ).toBe(false);
+  });
+
   it("keeps the effect, image, pattern, and overlay as independent decoration", () => {
     const { getByRole, getByTestId } = render(
       <Background

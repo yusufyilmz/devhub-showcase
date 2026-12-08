@@ -3,7 +3,7 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { SectionOrderEditor } from "../../sections/studio/section-order-editor";
 import { moveItem, SortableList } from "./sortable-list";

@@ -1,5 +1,5 @@
 /** Sign-in pages per app. Text lives in the `login.siteLoginScreen` catalog. */
-export type LoginSiteId = "my-dev-studio" | "my-fitness-app";
+export type LoginSiteId = "my-dev-studio";
 
 export const loginSiteSettings: Record<
   LoginSiteId,
@@ -15,10 +15,5 @@ export const loginSiteSettings: Record<
     contentId: "admin-content",
     successPath: "/studio",
     titleEmphasis: "second",
-  },
-  "my-fitness-app": {
-    backHref: "/preview",
-    successPath: "/",
-    titleEmphasis: "none",
   },
 };

@@ -4,11 +4,9 @@ const cacheState = vi.hoisted(() => ({
   stores: [] as Map<unknown, unknown>[],
 }));
 const mocks = vi.hoisted(() => ({
-  createServerClient: vi.fn(),
-  ensureUserProfile: vi.fn(),
-  read: vi.fn(),
-  requireConfirmedUser: vi.fn(),
-  requireOwner: vi.fn(),
+  createClient: vi.fn(),
+  getUser: vi.fn(),
+  lookup: vi.fn(),
 }));
 
 // React's cache is request-scoped in server rendering, but is a pass-through
@@ -28,33 +26,39 @@ vi.mock("react", async (importOriginal) => {
     },
   };
 });
-vi.mock("@shared/auth", () => ({ requireConfirmedUser: mocks.requireConfirmedUser }));
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: mocks.createServerClient,
-}));
-vi.mock("@shared/lib/user-profile", () => ({ ensureUserProfile: mocks.ensureUserProfile }));
-vi.mock("@shared/lib/profile", () => ({
-  ProfileAccessError: class extends Error {},
-  ProfileService: class {
-    requireOwner = mocks.requireOwner;
-  },
-  SupabaseProfileRepository: class {},
-}));
+vi.mock("@shared/auth/server", () => ({ createClient: mocks.createClient }));
+
+import { profile } from "@shared/types";
 
 import { readWorkspaceSnapshot, requireAdmin, requireWorkspace } from "./get-auth";
 
 describe("workspace request cache", () => {
-  const client = { auth: {} };
-  const user = { email_confirmed_at: "2026-11-20", id: "owner-id" };
+  const ownerId = "owner-id";
+  const user = { email_confirmed_at: "2026-11-20", id: ownerId };
+  const existing = { data: { id: "portfolio-id" }, error: null };
+  const snapshot = {
+    data: {
+      document: profile,
+      id: existing.data.id,
+      is_public: false,
+      revision: 1,
+      updated_at: "2026-11-20T00:00:00Z",
+      username: "alice",
+    },
+    error: null,
+  };
+
+  function studioClient() {
+    const filters = { eq: () => filters, maybeSingle: mocks.lookup };
+    return { auth: { getUser: mocks.getUser }, from: () => ({ select: () => filters }) };
+  }
 
   beforeEach(() => {
     vi.resetAllMocks();
     for (const entries of cacheState.stores) entries.clear();
-    mocks.createServerClient.mockResolvedValue(client);
-    mocks.requireConfirmedUser.mockResolvedValue(user);
-    mocks.ensureUserProfile.mockResolvedValue({ read: mocks.read });
-    mocks.read.mockResolvedValue({ username: "alice" });
-    mocks.requireOwner.mockResolvedValue(undefined);
+    mocks.createClient.mockResolvedValue(studioClient());
+    mocks.getUser.mockResolvedValue({ data: { user }, error: null });
+    mocks.lookup.mockResolvedValue(existing);
   });
 
   it("shares one authenticated workspace across callers in the same request", async () => {
@@ -62,44 +66,42 @@ describe("workspace request cache", () => {
     const second = await requireWorkspace();
 
     expect(second).toBe(first);
-    expect(mocks.createServerClient).toHaveBeenCalledOnce();
-    expect(mocks.requireConfirmedUser).toHaveBeenCalledOnce();
-    expect(mocks.ensureUserProfile).toHaveBeenCalledExactlyOnceWith(client, user);
-    expect(mocks.requireOwner).toHaveBeenCalledExactlyOnceWith(user.id);
+    expect(mocks.createClient).toHaveBeenCalledOnce();
+    expect(mocks.getUser).toHaveBeenCalledOnce();
+    expect(mocks.lookup).toHaveBeenCalledTimes(2);
   });
 
   it("reads one snapshot shared by the layout and editor", async () => {
     await requireWorkspace();
+    mocks.lookup.mockResolvedValue(snapshot);
     const first = await readWorkspaceSnapshot();
     const second = await readWorkspaceSnapshot();
 
     expect(second).toBe(first);
-    expect(first).toEqual({ username: "alice" });
-    expect(mocks.createServerClient).toHaveBeenCalledOnce();
-    expect(mocks.ensureUserProfile).toHaveBeenCalledOnce();
-    expect(mocks.read).toHaveBeenCalledOnce();
+    expect(first?.username).toBe("alice");
+    expect(mocks.createClient).toHaveBeenCalledOnce();
+    expect(mocks.lookup).toHaveBeenCalledTimes(3);
   });
 
   it("separates workspace cache entries by provided client", async () => {
     type Client = NonNullable<Parameters<typeof requireWorkspace>[0]>;
-    const first = { id: "first" } as unknown as Client;
-    const second = { id: "second" } as unknown as Client;
+    const first = studioClient() as unknown as Client;
+    const second = studioClient() as unknown as Client;
 
     await requireWorkspace(first);
     await requireWorkspace(first);
     await requireWorkspace(second);
 
-    expect(mocks.createServerClient).not.toHaveBeenCalled();
-    expect(mocks.ensureUserProfile).toHaveBeenCalledTimes(2);
-    expect(mocks.ensureUserProfile).toHaveBeenNthCalledWith(1, first, user);
-    expect(mocks.ensureUserProfile).toHaveBeenNthCalledWith(2, second, user);
+    expect(mocks.createClient).not.toHaveBeenCalled();
+    expect(mocks.getUser).toHaveBeenCalledTimes(2);
+    expect(mocks.lookup).toHaveBeenCalledTimes(4);
   });
 
   it("keeps moderation authorization uncached", async () => {
     await requireAdmin();
     await requireAdmin();
 
-    expect(mocks.createServerClient).toHaveBeenCalledTimes(2);
-    expect(mocks.requireOwner).toHaveBeenCalledTimes(2);
+    expect(mocks.createClient).toHaveBeenCalledTimes(2);
+    expect(mocks.lookup).toHaveBeenCalledTimes(2);
   });
 });

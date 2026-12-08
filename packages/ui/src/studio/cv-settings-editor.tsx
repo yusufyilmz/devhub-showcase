@@ -1,6 +1,6 @@
 "use client";
 
-import { type CvLayout, cvLayouts, type PortfolioProfile } from "@shared/config";
+import { type CvLayout, cvLayouts, type PortfolioProfile } from "@shared/types";
 
 import { Card } from "../cards";
 import { SelectField } from "../forms";

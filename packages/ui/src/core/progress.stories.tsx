@@ -31,7 +31,7 @@ const meta: Meta<typeof Progress> = {
     ),
   ],
   tags: ["autodocs"],
-  title: "UI/Feedback/Progress",
+  title: "UI/Core/Progress",
 };
 
 export default meta;

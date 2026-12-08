@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 import { googleProfileCategories } from "@shared/auth/providers";
-import { readGoogleProfile } from "@shared/lib/google-profile";
-import { ProfileAccessError } from "@shared/lib/profile";
+import { readGoogleProfile } from "@shared/lib/services/google-profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { googleProfileClientId } from "@/services/admin/get-google-profile";

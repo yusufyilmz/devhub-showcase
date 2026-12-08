@@ -8,15 +8,15 @@ vi.mock("@shared/auth", () => ({
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://studio.test",
 }));
 vi.mock("@/services/pageforge/builder-access", () => ({ isPageForgeEnabled: () => true }));
-vi.mock("@/services/pageforge/get-draft-repository", () => ({
-  getPageForgeReleaseRepository: async () => ({ uploadAsset: mocks.upload }),
+vi.mock("@shared/lib/services/pageforge-releases", () => ({
+  getPageForgeReleases: async () => ({ uploadAsset: mocks.upload }),
 }));
 vi.mock("@/services/pageforge/image-rendition", () => ({
   makePageForgeRendition: async () => "encoded",
   pageForgeImageLimit: 2_000_000,
 }));
 
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 
 import { POST } from "./route";
 

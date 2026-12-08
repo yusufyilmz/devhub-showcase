@@ -71,7 +71,7 @@ Layout IDs: `about-editorial`, `blog-featured`, `careers-openings`, `contact-spl
 
 ## Built-in portfolio renderers
 
-These are separate from the authorable custom-section views. Source: `packages/config/src/sections/section-registry.ts`.
+These are separate from the authorable custom-section views. Source: `packages/types/src/section/section-registry.ts`.
 
 | Kind | Renderer IDs | Source field | Spacing | Reviewed |
 | --- | --- | --- | --- | --- |

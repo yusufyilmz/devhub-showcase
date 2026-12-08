@@ -7,7 +7,7 @@ import {
   getPortfolioCopy,
   type PortfolioProfile,
   projectPublicProfile,
-} from "@shared/config";
+} from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";

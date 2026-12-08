@@ -1,3 +1,5 @@
+import type { PageResources } from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
 import type { Logger } from "@shared/utils/logger";
 
 import { EducationService } from "../../repositories/portfolio/education";
@@ -5,7 +7,6 @@ import { ExperienceService } from "../../repositories/portfolio/experience";
 import { ProjectService } from "../../repositories/portfolio/project";
 import { ReferralService } from "../../repositories/portfolio/referral";
 import { SkillService } from "../../repositories/portfolio/skill";
-import type { PageResources, SupabaseDbClient } from "../../types/index";
 
 export class ResourceManager {
   private readonly dbClient: SupabaseDbClient;

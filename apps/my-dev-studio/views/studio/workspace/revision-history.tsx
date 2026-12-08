@@ -1,8 +1,8 @@
 "use client";
 import { useCallback } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
 import { usePortfolioActions } from "@shared/runtime/studio";
+import type { PortfolioProfile } from "@shared/types";
 import { RevisionHistory } from "@shared/ui/portfolio";
 export function OwnerRevisionHistory({
   profile,

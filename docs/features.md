@@ -68,7 +68,7 @@ Themes work with all six layouts in light/dark mode. Appearance thumbnails and p
 
 Existing documents default to Engineer, Studio, English and Classic where settings are absent. A new user's first layout selection suggests a CV format; later layout changes preserve their chosen CV format. Layout and theme changes do not publish, change usernames or replace profile content.
 
-Language choices localize the interface, not authored prose. Names, biographies, project descriptions, skills and qualifications stay as entered. The platform/editor/sign-in UI remains English. There are no alternate-language routes or automatic translation service.
+Names, biographies, project descriptions, skills, and qualifications stay as entered. The English and Turkish platform catalogs supply interface text on localized surfaces, including the homepage at `/` and `/tr`. Portfolio and PDF language choices are saved independently and also offer Spanish. Follow the [interface-text convention](conventions.md#interface-text) when adding product text to a page.
 
 Project covers use validated public image URLs loaded by the visitor's browser with no referrer. Missing images have a usable placeholder. The app/PDF renderer does not fetch arbitrary remote project images.
 
@@ -128,7 +128,7 @@ The theme preview (Portfolio/CV tabs, eight themes, accents) and the section exp
 
 Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/services/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
 
-Code: homepage routing and metadata live under `apps/my-dev-studio/app`. The homepage FAQ copy is in the message catalogs `packages/i18n/src/messages/en/home.ts` and `packages/i18n/src/messages/tr/home.ts`; keep them aligned with the visible feature cards and this inventory.
+Homepage routes and metadata live under `apps/my-dev-studio/app`. Update the [English](../packages/i18n/src/messages/en/home.ts) and [Turkish](../packages/i18n/src/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
 
 ## Search and public branding
 

@@ -1,14 +1,14 @@
 import { useState } from "react";
 
-import { pageProfile } from "@fixtures/page-profile";
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { pageProfile } from "@shared/test-fixtures/page-profile";
 import { noopAsync } from "@shared/utils";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";
 import { ReviewSection } from "../../sections";
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { ThemeToggle } from "../../theme";
 import { ProfileFields } from "../profile-fields";
 import { StudioHeading } from "../studio-heading/StudioHeading";
@@ -25,7 +25,7 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Assistant/Portfolio/Studio Shell",
+  title: "UI/Portfolio/Studio Shell",
 } satisfies Meta<typeof StudioShell>;
 
 export default meta;

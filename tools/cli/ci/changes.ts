@@ -18,7 +18,7 @@ const sharedFiles = new Set([
 ]);
 export function classifyChanges(paths: readonly string[]) {
   let studio = false;
-  let fitness = false;
+  const fitness = false;
   for (const path of paths) {
     const shared =
       path.startsWith("packages/") ||
@@ -28,7 +28,6 @@ export function classifyChanges(paths: readonly string[]) {
       sharedFiles.has(path) ||
       /^tsconfig[^/]*\.json$/.test(path);
     studio ||= shared || path.startsWith("apps/my-dev-studio/");
-    fitness ||= shared || path.startsWith("apps/my-fitness-app/");
   }
   return { fitness, studio };
 }

@@ -2,6 +2,7 @@ import "./examples.css";
 
 import type { CSSProperties } from "react";
 
+import { getMessages, type Locale } from "@shared/i18n";
 import {
   cvLayouts,
   getPortfolioThemeVariables,
@@ -9,8 +10,7 @@ import {
   type PortfolioAccentId,
   portfolioAccents,
   portfolioThemes,
-} from "@shared/config";
-import { getMessages, type Locale } from "@shared/i18n";
+} from "@shared/types";
 
 import registry from "../../../registry.json";
 import { Card } from "../../cards";

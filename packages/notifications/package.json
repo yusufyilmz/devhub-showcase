@@ -22,11 +22,12 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/cli": "workspace:*",
+    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@types/web-push": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

@@ -1,0 +1,49 @@
+{
+  "extends": ["//"],
+  "tags": ["app"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "description": "Build the MyDevStudio Next.js app.",
+      "env": [
+        "CI",
+        "GOOGLE_PROFILE_CLIENT_ID",
+        "NODE_ENV",
+        "REDIS_TOKEN",
+        "REDIS_URL",
+        "NEXT_PUBLIC_*",
+        "VERCEL_ENV"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!**/*.mdx",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/e2e/**",
+        "!**/playwright.config.ts",
+        "!uitests/**",
+        ".env",
+        ".env.*"
+      ],
+      "outputLogs": "new-only",
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
+      "passThroughEnv": [
+        "APPLICATION_NAME",
+        "CV_IMPORT_DAILY_LIMIT",
+        "LOG_LEVEL",
+        "OPENAI_API_KEY",
+        "OPENAI_CHAT_MODEL",
+        "OPENAI_CV_MODEL",
+        "OPENAI_EDITOR_MODEL",
+        "OPENAI_MODEL",
+        "STRIPE_PRO_CHAT_LIMIT",
+        "STRIPE_PRO_EDITOR_LIMIT",
+        "STRIPE_PRO_PRICE_ID",
+        "STRIPE_SECRET_KEY",
+        "STRIPE_WEBHOOK_SECRET",
+        "SUPABASE_SERVICE_ROLE_KEY"
+      ]
+    }
+  }
+}

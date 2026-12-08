@@ -2,7 +2,7 @@
 
 import { type ComponentPropsWithoutRef, useSyncExternalStore } from "react";
 
-import type { PageForgeSettings } from "@shared/lib/schemas/pageforge";
+import type { PageForgeSettings } from "@shared/types";
 
 const query = "(prefers-color-scheme: dark)";
 const light = () => false;

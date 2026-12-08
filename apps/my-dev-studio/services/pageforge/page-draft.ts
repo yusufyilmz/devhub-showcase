@@ -1,17 +1,17 @@
 import { z } from "zod";
 
 import { AuthAccessError } from "@shared/auth";
-import { pageLimits } from "@shared/config";
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import {
+  getPageForgeDrafts,
+  PageForgePersistenceError,
+} from "@shared/lib/services/pageforge-drafts";
 import {
   PageForgeEditError,
   pageForgeEditRequestSchema,
-  savePageForgeEdits,
-} from "@shared/lib/services/pageforge";
+} from "@shared/lib/services/pageforge-edits";
+import { pageForgeIdSchema, pageLimits } from "@shared/types";
 
 import { isPageForgeEnabled } from "./builder-access";
-import { getPageForgeDraftRepository } from "./get-draft-repository";
 
 const pageDraftScope = z.object({ pageId: pageForgeIdSchema, siteId: pageForgeIdSchema });
 
@@ -40,9 +40,9 @@ function pageDraftFailure(error: unknown) {
 export async function loadPageDraft(scope: unknown) {
   if (!isPageForgeEnabled()) return { error: "Page not found", status: 404 };
   try {
-    const repository = await getPageForgeDraftRepository();
+    const drafts = await getPageForgeDrafts();
     const path = pageDraftScope.safeParse(scope);
-    const page = path.success ? await repository.readPage(path.data) : null;
+    const page = path.success ? await drafts.readPage(path.data) : null;
     return page ?? { error: "Page not found", status: 404 };
   } catch (error) {
     return pageDraftFailure(error);
@@ -52,7 +52,7 @@ export async function loadPageDraft(scope: unknown) {
 export async function savePageDraft(scope: unknown, body: string) {
   if (!isPageForgeEnabled()) return { error: "Page not found", status: 404 };
   try {
-    const repository = await getPageForgeDraftRepository();
+    const drafts = await getPageForgeDrafts();
     const path = pageDraftScope.safeParse(scope);
     if (!path.success) return { error: "Page not found", status: 404 };
 
@@ -67,7 +67,7 @@ export async function savePageDraft(scope: unknown, body: string) {
       return { error: "Invalid JSON", status: 400 };
     }
     const edit = pageForgeEditRequestSchema.parse(input);
-    return await savePageForgeEdits(repository, path.data, edit);
+    return await drafts.saveEdits(path.data, edit);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return {

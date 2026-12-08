@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { getPortfolioCopy, type PortfolioProfile } from "@shared/config";
 import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@shared/runtime/studio";
+import { getPortfolioCopy, type PortfolioProfile } from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";

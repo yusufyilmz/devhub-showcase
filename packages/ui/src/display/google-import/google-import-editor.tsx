@@ -9,7 +9,7 @@ import {
   googleProfileCategories,
   googleProfilePermissions,
 } from "@shared/auth/providers";
-import { applyGoogleProfile, type GoogleImportField } from "@shared/lib/profiles";
+import { applyGoogleProfile, type GoogleImportField } from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";

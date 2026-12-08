@@ -39,6 +39,7 @@ No public package export map or main entry is declared.
 | `@storybook/addon-vitest`    | `^11.0.2`        | devDependencies |
 | `@storybook/react-vite`      | `^11.0.2`        | devDependencies |
 | `@tailwindcss/vite`          | `4.3.5`          | devDependencies |
+| `@testing-library/react`     | `16.3.3`         | devDependencies |
 | `@types/node`                | `26.6.6`         | devDependencies |
 | `@types/react`               | `19.3.0`         | devDependencies |
 | `@types/react-dom`           | `19.3.0`         | devDependencies |
@@ -48,3 +49,4 @@ No public package export map or main entry is declared.
 | `storybook`                  | `^11.0.2`        | devDependencies |
 | `typescript`                 | `7.0.2`          | devDependencies |
 | `vite`                       | `^8.4.1`         | devDependencies |
+| `vitest`                     | `5.1.1`          | devDependencies |

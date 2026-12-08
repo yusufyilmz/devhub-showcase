@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
-import type { suggestCvEvidence } from "@shared/lib/profiles";
+import type { PortfolioProfile, suggestCvEvidence } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import type { InterviewPrep, RequestInterviewPrep } from "./types";

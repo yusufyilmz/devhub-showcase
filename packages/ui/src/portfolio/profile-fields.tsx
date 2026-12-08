@@ -1,6 +1,6 @@
 "use client";
 
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 
 import { Button } from "../actions/button";
 import { EditorField, LinesField } from "../forms";

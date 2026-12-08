@@ -1,5 +1,5 @@
 "use client";
-import { type PortfolioProfile, projectPublicProfile } from "@shared/config";
+import { type PortfolioProfile, projectPublicProfile } from "@shared/types";
 
 import { EngineerPortfolioView } from "../engineer/EngineerPortfolioView";
 import { type ArrangePortfolioSections, PortfolioLayout } from "../published/PortfolioLayout";

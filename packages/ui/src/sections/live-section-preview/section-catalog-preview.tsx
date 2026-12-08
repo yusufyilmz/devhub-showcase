@@ -1,6 +1,6 @@
 import "./section-catalog.css";
 
-import { authorableSections } from "@shared/config";
+import { authorableSections } from "@shared/types";
 
 import type { SectionExampleId, viewOnlySectionExamples } from "./preview-examples";
 

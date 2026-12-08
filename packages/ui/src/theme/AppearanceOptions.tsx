@@ -1,8 +1,8 @@
 "use client";
 
-import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/config";
 import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
+import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/types";
 
 import { StudioButton } from "../actions/studio-button";
 import {

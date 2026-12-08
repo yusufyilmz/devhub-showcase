@@ -34,7 +34,7 @@ const meta = {
   component: Example,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Editors/AIComposer",
+  title: "UI/Editors/AI Composer",
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

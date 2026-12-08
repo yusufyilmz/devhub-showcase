@@ -1,4 +1,4 @@
-import { getPortfolioCopy, getSocialWork } from "@shared/config";
+import { getPortfolioCopy, getSocialWork } from "@shared/types";
 
 import { WorkMedia } from "../../display";
 import { MasonryGrid } from "../../layout";

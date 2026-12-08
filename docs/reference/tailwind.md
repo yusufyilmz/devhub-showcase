@@ -2,7 +2,7 @@
 
 The workspace uses Tailwind CSS 4.3.5. `tailwindcss`, `@tailwindcss/postcss`, and `@tailwindcss/vite` are pinned in pnpm-workspace.yaml; package manifests use catalog references.
 
-Next.js apps build with webpack, so they keep the PostCSS plugin. `my-dev-studio` and `my-fitness-app` load the configuration exported by `@shared/ui`. Storybook is Vite, so `apps/storybook-app` uses `@tailwindcss/vite` in `vite.config.ts` and does not load the PostCSS plugin. Storybook reads that same Vite config.
+Next.js apps build with webpack, so they keep the PostCSS plugin. `my-dev-studio` load the configuration exported by `@shared/ui`. Storybook is Vite, so `apps/storybook-app` uses `@tailwindcss/vite` in `vite.config.ts` and does not load the PostCSS plugin. Storybook reads that same Vite config.
 
 Shared semantic colors, spacing and animation tokens live in packages/design-system/theme.css. The shadcn and Radix semantic theme lives in packages/design-system/shadcn.css. Both are exported by @shared/ui. The existing semantic utility names remain available. Colors use @theme inline so utilities resolve the active portfolio palette on the element, including nested previews and light/dark changes.
 

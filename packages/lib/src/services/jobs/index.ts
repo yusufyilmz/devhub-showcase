@@ -1,4 +1,5 @@
 export {
+  type ChatgptJobImport,
   chatgptImportIssues,
   chatgptJobImportSchema,
   chatgptJobKey,
@@ -10,6 +11,7 @@ export {
   discoverJobs,
   discoveryCandidates,
   isProviderConfigured,
+  type JobProviders,
 } from "./discovery";
 export { extractLinkedInAlert } from "./linkedin-alert";
 export {
@@ -18,5 +20,6 @@ export {
   type JobListing,
   jobFilters,
   listingSchema,
+  type SavedJobSearch,
   savedJobSearch,
 } from "./schema";

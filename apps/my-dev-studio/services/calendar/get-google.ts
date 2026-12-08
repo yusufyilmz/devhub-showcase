@@ -4,7 +4,7 @@ import {
   fetchGoogleItems,
   GoogleAuthorizationError,
   refreshGoogleToken,
-} from "@shared/calendar/google";
+} from "@shared/lib/services/calendar";
 
 import { env } from "@/env";
 import { openGoogleSession } from "@/services/calendar/get-google-session";

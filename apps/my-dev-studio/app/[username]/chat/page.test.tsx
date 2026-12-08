@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 const mocks = vi.hoisted(() => ({ available: vi.fn(), read: vi.fn() }));
-vi.mock("@shared/lib/published-profile", () => ({
+vi.mock("@shared/lib/services/published-profile", () => ({
   readPublicProfileByUsername: mocks.read,
 }));
 vi.mock("@/services/chat/get-access", () => ({ premiumChatAvailable: mocks.available }));
-vi.mock("@shared/assistant/portfolio-chat", () => ({ PortfolioVisitorChat: () => null }));
+vi.mock("@/views/portfolio-chat", () => ({ PortfolioVisitorChat: () => null }));
 
 import PortfolioChatPage from "./page";
 

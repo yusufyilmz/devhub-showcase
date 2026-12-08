@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
 
-import { ProfileNotFoundError, type ProfileSnapshot } from "@shared/lib/profile";
-import { readPublishedProfile } from "@shared/lib/published-profile";
+import { ProfileNotFoundError } from "@shared/lib/services/profile";
+import { readPublishedProfile } from "@shared/lib/services/published-profile";
+import type { ProfileSnapshot } from "@shared/types";
 
 import { env } from "@/env";
 import { readProtectedProfile } from "@/services/portfolio/get-access-session";

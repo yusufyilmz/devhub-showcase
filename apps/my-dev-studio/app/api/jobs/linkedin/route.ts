@@ -2,9 +2,10 @@ import { timingSafeEqual } from "node:crypto";
 
 import { z } from "zod";
 
+import { enqueueLinkedInAlert } from "@shared/lib/services/job-inbox";
 import { extractLinkedInAlert } from "@shared/lib/services/jobs";
 
-import { jobAlertConfig, jobsServiceClient } from "@/services/jobs/get-config";
+import { jobAlertConfig, jobStorageSettings } from "@/services/jobs/get-config";
 
 const envelope = z.object({
   html: z.string().max(200_000).default(""),
@@ -51,12 +52,12 @@ export async function POST(request: Request) {
     }
     const candidates = extractLinkedInAlert(message.data.text, message.data.html);
     if (candidates.length) {
-      const { error } = await jobsServiceClient().rpc("enqueue_linkedin_alert", {
-        address_token: token.data,
+      const enqueued = await enqueueLinkedInAlert(jobStorageSettings(), {
+        addressToken: token.data,
         candidates,
-        verified_sender: message.data.verifiedSender,
+        verifiedSender: message.data.verifiedSender,
       });
-      if (error) return new Response(null, { headers, status: 503 });
+      if (!enqueued) return new Response(null, { headers, status: 503 });
     }
     return new Response(null, { headers, status: 202 });
   } catch (error) {

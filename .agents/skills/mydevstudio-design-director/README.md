@@ -20,10 +20,11 @@ After reviewing the diff, merge the approved files into the canonical directory.
 | Mode | Example |
 | --- | --- |
 | Review | Review these Figma components, no edits. |
+| Organize | Relocate an existing master and preserve its linked instances and prototypes. |
 | Polish | Review Studio & editor and improve styles only where useful. |
 | Design | Create a new reusable Board template or redesign an approved screen as a separate proposal. |
 
-The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
+For continuation, choose either the native Design Library plan or the React and Code Connect plan in `.agents/plans`. Open only the selected plan and the relevant family evidence. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
 
 ## Files
 
@@ -49,5 +50,3 @@ pnpm check:links --no-external
 ```
 
 These checks must run in the actual checkout; they do not prove visual quality or agent behavior. Test representative [evaluation scenarios](references/evaluation.md) against the connected Figma/Storybook runtime before declaring the workflow proven.
-
-For ongoing library rollout, use the [current reconciliation plan](../../plans/2026-12-05-figma-library-reconciliation.md) and the [library map](references/figma-library-map.md). Do not restart old pilots or assume a historical node has not changed.

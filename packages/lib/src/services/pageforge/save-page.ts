@@ -1,10 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
 
-import {
-  type PageForgeDraftRepository,
-  type PageForgePageScope,
-  PageForgePersistenceError,
-} from "../../repositories/pageforge/drafts";
+import type { PageForgePageScope } from "@shared/types";
+
+import type { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
+import { PageForgePersistenceError } from "./errors";
 import { applyPageForgeEdits, type PageForgeEditRequest } from "./page-edits";
 
 export async function savePageForgeEdits(
@@ -31,5 +30,3 @@ export async function savePageForgeEdits(
   const content = applyPageForgeEdits(current, operations);
   return repository.savePage(scope, expectedRevision, requestId, request, content);
 }
-
-export { PageForgeEditError, pageForgeEditRequestSchema } from "./page-edits";

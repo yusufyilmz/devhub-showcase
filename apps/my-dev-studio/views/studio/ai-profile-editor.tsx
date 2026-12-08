@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 
+import { usePortfolioActions } from "@shared/runtime/studio";
 import {
   buildOwnerPortfolioKnowledge,
   buildPublicPortfolioKnowledge,
   type OwnerPortfolioKnowledge,
   type PublicPortfolioKnowledge,
-} from "@shared/lib/profiles";
-import { usePortfolioActions } from "@shared/runtime/studio";
+} from "@shared/types";
 import { Card } from "@shared/ui/cards";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";

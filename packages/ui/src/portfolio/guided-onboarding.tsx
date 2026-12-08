@@ -3,7 +3,7 @@ import "./workflow.css";
 
 import { Bot, FileUp, PenLine, UserRound } from "lucide-react";
 
-import { portfolioTypes } from "@shared/config";
+import { portfolioTypes } from "@shared/types";
 
 import { Button } from "../actions/button";
 import { Eyebrow } from "../display/typography";

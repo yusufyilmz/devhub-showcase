@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { z } from "zod";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { pageForgeAssistantProposal } from "./assistant-contract";
 

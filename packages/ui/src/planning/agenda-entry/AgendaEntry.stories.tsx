@@ -18,7 +18,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "UI/Planning/AgendaEntry",
+  title: "UI/Planning/Agenda Entry",
 } satisfies Meta<typeof AgendaEntry>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,5 +1,5 @@
-import type { Language } from "@shared/config";
-import type { Project, ProjectWithCompanyAndSkills } from "@shared/lib/types";
+import type { PortfolioLanguage } from "@shared/types";
+import type { Project, ProjectWithCompanyAndSkills } from "@shared/types/db";
 
 export interface ProjectFormProps {
   action: string;
@@ -13,11 +13,11 @@ export type ProjectListProps = {
 };
 
 export interface ProjectsSectionProps {
-  language?: Language;
+  language?: PortfolioLanguage;
   projects: ProjectWithCompanyAndSkills[];
 }
 
 export type ProjectItemOptions = {
-  language?: Language;
+  language?: PortfolioLanguage;
   project: ProjectWithCompanyAndSkills;
 };

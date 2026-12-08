@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { usePortfolioHistory } from "./use-portfolio-history";
 

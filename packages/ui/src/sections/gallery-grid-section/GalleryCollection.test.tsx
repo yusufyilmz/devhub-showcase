@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { CustomSection } from "@shared/config/sections";
+import type { CustomSection } from "@shared/types";
 
 import { GalleryCollection } from "./GalleryCollection";
 

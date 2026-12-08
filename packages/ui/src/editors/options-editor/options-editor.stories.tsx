@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import { sectionStory } from "@fixtures/section-story";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { sectionStory } from "../../storybook/section-story";
 import { OptionsEditor } from "./options-editor";
 
 const meta = {
@@ -20,7 +20,7 @@ const meta = {
     return <OptionsEditor {...args} onChange={setSection} section={section} />;
   },
   tags: ["autodocs"],
-  title: "UI/Sections/Editors/Options Editor",
+  title: "UI/Editors/Options Editor",
 } satisfies Meta<typeof OptionsEditor>;
 
 export default meta;

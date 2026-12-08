@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { starterWorkspace } from "@shared/lib/workspace-defaults";
+import { starterWorkspace } from "@shared/lib/services/workspace-defaults";
 
 import { fitnessGuide } from "./fitness-guide";
 

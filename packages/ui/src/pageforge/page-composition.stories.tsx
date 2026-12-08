@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { movePageForgeLayout, type PageForgePageContent } from "@shared/lib/schemas/pageforge";
+import { movePageForgeLayout, type PageForgePageContent } from "@shared/types";
 
 import { PageForgeLayoutPicker } from "./layout-picker";
 import { PageForgePageComposition, type PageForgePageCompositionProps } from "./page-composition";
@@ -100,7 +100,7 @@ const meta = {
   },
   component: PageForgePageComposition,
   parameters: { layout: "fullscreen" },
-  title: "UI/Sections/Pageforge/Page Composition",
+  title: "UI/Pageforge/Page Composition",
 } satisfies Meta<typeof PageForgePageComposition>;
 
 export default meta;

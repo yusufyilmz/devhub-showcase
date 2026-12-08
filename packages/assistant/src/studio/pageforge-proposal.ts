@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { pageLimits, pageRegionIds } from "@shared/config";
 import { env } from "@shared/env";
 import {
   type PageForgeSection,
@@ -8,9 +7,11 @@ import {
   pageForgeSectionRegistry,
   pageForgeSectionSchema,
   pageForgeSiteSchema,
-} from "@shared/lib/schemas/pageforge";
+  pageLimits,
+  pageRegionIds,
+} from "@shared/types";
 
-import { AssistantService } from "../chat/provider";
+import { AssistantService } from "../generation/provider";
 
 // The model proposes copy-only blocks; structured lists are authored in the editor.
 const kinds = [

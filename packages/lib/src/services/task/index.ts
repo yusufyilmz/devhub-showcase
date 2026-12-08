@@ -1,7 +1,15 @@
-import { taskSchema } from "../../schemas/task";
-import { validateWorkspace } from "../../schemas/workspace";
-import { createTask, defaultDetails, type Task, type TaskKind } from "../../types/task";
-import type { Workspace } from "../../types/workspace";
+import type { Workspace } from "@shared/types";
+import {
+  createTask,
+  defaultDetails,
+  type Task,
+  type TaskKind,
+  taskSchema,
+  validateWorkspace,
+} from "@shared/types";
+
+export { canAddPlanSubtask, defaultChildTaskKind, resolvePlanTaskPath } from "./plan";
+
 export class TaskService {
   children(tasks: Task[], parentId: string | null) {
     return tasks

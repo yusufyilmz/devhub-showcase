@@ -21,7 +21,7 @@ function Example({ width = 560, longLabel = false }: { width?: number; longLabel
 const meta = {
   component: Example,
   tags: ["autodocs"],
-  title: "UI/Buttons/Segmented Control",
+  title: "UI/Actions/Segmented Control",
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

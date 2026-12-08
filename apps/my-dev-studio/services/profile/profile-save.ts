@@ -1,20 +1,20 @@
 import { ZodError } from "zod";
 
 import {
+  managedPortfolioWorkspace,
+  requirePortfolioAdmin,
+  saveManaged,
+} from "@shared/lib/services/managed-portfolios";
+import {
   ProfileAccessError,
   ProfileConflictError,
   ProfileSetupError,
-  type ProfileSnapshot,
   ProfileUsernameError,
-} from "@shared/lib/profile";
-import { readPublicProfile } from "@shared/lib/published-profile";
+} from "@shared/lib/services/profile";
+import { readPublicProfile } from "@shared/lib/services/published-profile";
+import type { ProfileSnapshot } from "@shared/types";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
-import {
-  managedRepository,
-  requirePortfolioAdmin,
-  saveManaged,
-} from "@/services/management/get-portfolios";
 
 const maxProfileBytes = 250_000;
 
@@ -50,13 +50,13 @@ export async function saveProfile(
 export async function readProfileKnowledge(managedId?: string): Promise<ProfileResult> {
   try {
     if (managedId) {
-      const { repository } = await managedRepository(managedId);
-      const snapshot = await repository.read();
+      const { readProfile } = await managedPortfolioWorkspace(managedId);
+      const snapshot = await readProfile();
       if (!snapshot) return { error: "Portfolio not found.", ok: false, status: 404 };
       return { ok: true, snapshot: await withPublished(snapshot) };
     }
-    const { repository } = await requireWorkspace();
-    const snapshot = await repository.read();
+    const { readProfile } = await requireWorkspace();
+    const snapshot = await readProfile();
     if (!snapshot) throw new ProfileSetupError();
     return { ok: true, snapshot: await withPublished(snapshot) };
   } catch (error) {
@@ -116,8 +116,8 @@ export async function readProfileStatus(): Promise<
   | { ok: false; error: string; status: number }
 > {
   try {
-    const { repository } = await requireWorkspace();
-    const snapshot = await repository.read();
+    const { readProfile } = await requireWorkspace();
+    const snapshot = await readProfile();
     if (!snapshot?.id) throw new ProfileSetupError();
     return { ok: true, profile: { id: snapshot.id, isPublic: snapshot.isPublic ?? false } };
   } catch (error) {

@@ -1,8 +1,8 @@
 import { ZodError } from "zod";
 
-import { allowJobResearchImport } from "@shared/lib/cache";
-import { ProfileAccessError } from "@shared/lib/profile";
 import { chatgptImportIssues, parseChatgptJobImport } from "@shared/lib/services/jobs";
+import { ProfileAccessError } from "@shared/lib/services/profile";
+import { allowJobResearchImport } from "@shared/lib/services/rate-limits";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 

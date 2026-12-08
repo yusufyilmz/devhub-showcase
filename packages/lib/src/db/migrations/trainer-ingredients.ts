@@ -1,4 +1,4 @@
-import type { MealIngredient } from "../../types/nutrition";
+import type { MealIngredient } from "@shared/types";
 
 /** Exact provided amounts only; null means the trainer did not specify an amount. */
 export function trainerIngredients(): MealIngredient[] {

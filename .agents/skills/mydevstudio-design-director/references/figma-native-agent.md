@@ -1,6 +1,6 @@
 ---
 name: mydevstudio-native-design-director
-description: Review, polish and design premium editable Figma components and screens for MyDevStudio/PageForge while preserving approved designs.
+description: Review, organize, polish and design premium editable Figma components and screens for MyDevStudio/PageForge while preserving approved designs.
 ---
 
 # MyDevStudio Native Design Director
@@ -10,6 +10,7 @@ Optional standalone guidance for the Figma-native agent. The repository skill's 
 ## Choose the scope
 
 - Review = inspect and report only. Keep unchanged is a successful decision.
+- Organize = rename, arrange or relocate originals while preserving component IDs, keys, bindings, overrides, appearance and prototype dependencies. Re-read shared nodes before editing and verify affected links and consumers.
 - Polish = inspect first, record keep/change list, make small authorized changes. Capture before/after and preserve the approved composition.
 - Design = create a new concept or an explicitly authorized redesign. Compare two ideas for new work, build one native specimen, then expand relevant variants. Keep alternatives separate.
 

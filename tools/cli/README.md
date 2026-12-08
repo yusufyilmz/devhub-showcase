@@ -6,7 +6,7 @@ Private workspace package `@shared/cli`, alongside `@shared/typescript-config`.
 - `lookup/`: search repository catalogs and design notes with `pnpm lookup`. See the [lookup guide](../../docs/testing/manual-testing.md#repository-lookup).
 - `scripts/`: repository maintenance and local environment setup. Run root package commands so scripts that use the current directory operate at the repository root.
 - `generators/`: Turbo generator definitions and templates. Root generator commands pass this configuration explicitly.
-- `tsdown/`: shared library build defaults exported as `@shared/cli/tsdown`.
+- [`@shared/tsdown-config`](../tsdown-config/index.ts): shared library build defaults.
 - `storybook/`: rewrites CSF `meta.title` values from story file paths. Run `pnpm cli:storybook`.
 - `links/`: checks Markdown links. Run `pnpm check:links`.
 
@@ -14,7 +14,7 @@ Run `pnpm dev:setup` or `pnpm dev:setup --supabase` from the repository root. Th
 
 ## tsdown
 
-Library packages run [`tsdown`](https://tsdown.dev) via `pnpm build`, using `defineLibraryConfig()` from `library.ts`.
+Library packages run [`tsdown`](https://tsdown.dev) via `pnpm build`, using `defineLibraryConfig()` from `@shared/tsdown-config`.
 
 - Output: `dist/` (ESM). Turbo caches `dist/**` for package builds.
 - Workspace `package.json` exports still target `src/` for development; switch exports to `dist` when you publish a package.
@@ -29,7 +29,7 @@ pnpm --silent lookup catalog "button" --package @shared/ui --limit 2
 pnpm --silent lookup symbol Button --package @shared/ui
 pnpm --silent lookup skills "workspace" --limit 2
 pnpm --silent lookup docs "revision conflicts" --limit 2
-pnpm --silent lookup ledger "actions/button" --limit 2 --max-tokens 1500
+pnpm --silent lookup figma "actions/button" --limit 2 --max-tokens 1500
 pnpm --silent lookup design "spacing" --limit 1 --max-tokens 1000
 pnpm --silent lookup section '<id from results or locator>' --max-tokens 4000
 pnpm --filter @shared/cli test:lookup
@@ -43,6 +43,7 @@ pnpm --filter @shared/cli test:lookup
 - `design`: sections in `DESIGN.md` (or `.ai/DESIGN.md` for bundled projects), with their introduction, parent prerequisites and named global constraints.
 - `symbol`: exact, case-sensitive declared public export names from `.ai/manifest.json`, or native workspace package export targets and relative source barrels. Native parsing never executes project modules. Unexpanded wildcard package paths and external star re-exports are counted as unresolved; this is discovery evidence, not a substitute for type checking.
 - `capability`: verified compact capability rows for `.ai` bundles; native repositories use catalog excerpts. Catalog prose does not establish a working public import: check `symbol` and the package export map.
+- `figma`: bounded records from the [Figma inventories](../../docs/designs/figma-ledgers.md). `ledger` is an alias.
 - `section`: retrieves a complete current record using its opaque ID. Edits invalidate IDs for the affected source; cursors also bind to the complete scanned snapshot and filters.
 
 Text searches use case-insensitive lexical AND matching; every word must appear in the record's searchable title, description, content or source path. Try fewer keywords if nothing matches. Exact symbol misses return suggestions separately from verified matches. The default root is the nearest ancestor with `pnpm-workspace.yaml` or `.ai`; `--root` selects a project explicitly.

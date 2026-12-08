@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/config";
 import { format, getMessages } from "@shared/i18n";
+import { getPortfolioCopy } from "@shared/types";
 
 import { Brand, Footer } from "../../navigation";
 import { footerStyles } from "../../navigation/footer/styles";

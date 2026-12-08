@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { type PageForgeSection, pageForgeSiteSchema } from "../../schemas/page/pageforge";
+import { type PageForgeSection, pageForgeSiteSchema } from "@shared/types";
+
 import { pageForgeBlockStarters } from "./block-templates";
 import {
   copy,
@@ -14,7 +15,13 @@ import {
   starterPage,
 } from "./starter-kit";
 
-export { pageForgeSectionPresets, pageForgeStarterCategories } from "./starter-kit";
+export {
+  pageForgeSectionPresets,
+  pageForgeStarterCategories,
+  type Starter as PageForgeStarter,
+  type StarterCategory as PageForgeStarterCategory,
+  type StarterPage as PageForgeStarterPage,
+} from "./starter-kit";
 
 const hero = sample(
   "20000000-0000-4000-8000-000000000001",

@@ -1,21 +1,18 @@
 import { ZodError } from "zod";
 
 import { PortfolioEditModel } from "@shared/assistant";
-import { runPremiumOperation } from "@shared/billing";
 import {
-  type BillingClient,
-  BillingRepository,
-  billingServiceClient,
-  PremiumUsageRepository,
   premiumAiConfigured,
+  readAccountBillingSummary,
+  runBilledOperation,
 } from "@shared/billing/server";
-import { allowStudioAssistant } from "@shared/lib/cache";
-import { ProfileAccessError, ProfileConflictError } from "@shared/lib/profile";
+import { ProfileAccessError, ProfileConflictError } from "@shared/lib/services/profile";
+import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
 import {
   aiEditRequestSchema,
   buildOwnerPortfolioKnowledge,
   serializeAiEditContext,
-} from "@shared/lib/profiles";
+} from "@shared/types";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 
@@ -34,7 +31,7 @@ export type AssistantProposalResult =
 
 async function workspace() {
   const result = await requireWorkspace();
-  const snapshot = await result.repository.read();
+  const snapshot = await result.readProfile();
   if (!snapshot?.id) throw new ProfileAccessError();
   return { ...result, snapshot };
 }
@@ -42,10 +39,8 @@ async function workspace() {
 /** Whether the owner's assigned Pro profile can use the studio assistant now. */
 export async function assistantStatus(): Promise<AssistantStatusResult> {
   try {
-    const { client, user, snapshot } = await workspace();
-    const billing = await new BillingRepository(client as unknown as BillingClient).summary(
-      user.id,
-    );
+    const { user, snapshot } = await workspace();
+    const billing = await readAccountBillingSummary(user.id);
     return {
       enabled:
         premiumAiConfigured() &&
@@ -67,16 +62,14 @@ export async function assistantStatus(): Promise<AssistantStatusResult> {
  */
 export async function proposeStudioEdit(input: unknown): Promise<AssistantProposalResult> {
   try {
-    const { user, snapshot, repository, service, client } = await workspace();
+    const { user, snapshot, readProfile, service } = await workspace();
     if (!premiumAiConfigured()) throw new Error("Unavailable");
     if (JSON.stringify(input)?.length > maxRequestBytes) throw new RangeError("Too large");
     const request = aiEditRequestSchema.parse(input);
     if (request.profileId !== snapshot.id) throw new ProfileAccessError();
     if (request.revision !== snapshot.revision) throw new ProfileConflictError();
     serializeAiEditContext(request.draft);
-    const billing = await new BillingRepository(client as unknown as BillingClient).summary(
-      user.id,
-    );
+    const billing = await readAccountBillingSummary(user.id);
     if (
       billing.plan !== "pro" ||
       billing.assignedProfileId !== snapshot.id ||
@@ -90,9 +83,7 @@ export async function proposeStudioEdit(input: unknown): Promise<AssistantPropos
         status: 429,
       };
     const signal = AbortSignal.timeout(providerTimeoutMs);
-    const usage = new PremiumUsageRepository(billingServiceClient() as unknown as BillingClient);
-    const proposal = await runPremiumOperation(
-      usage,
+    const proposal = await runBilledOperation(
       {
         accountId: user.id,
         feature: "studio_assistant",
@@ -109,7 +100,7 @@ export async function proposeStudioEdit(input: unknown): Promise<AssistantPropos
         ),
     );
     await service.requireOwner(user.id);
-    const latest = await repository.read();
+    const latest = await readProfile();
     if (!latest || latest.revision !== snapshot.revision) throw new ProfileConflictError();
     return { ok: true, proposal, revision: snapshot.revision };
   } catch (error) {

@@ -1,10 +1,14 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { type CustomSection, profile } from "@shared/config";
-import { profileSchema } from "@shared/lib/profiles";
-import { customSectionSchema } from "@shared/lib/section";
-import { createSectionTemplate, sectionTemplateFileSchema } from "@shared/lib/section-templates";
+import {
+  type CustomSection,
+  createSectionTemplate,
+  customSectionSchema,
+  profile,
+  profileSchema,
+  sectionTemplateFileSchema,
+} from "@shared/types";
 
 import { HeroSection } from "./HeroSection";
 import { HeroSectionEditor } from "./HeroSectionEditor";

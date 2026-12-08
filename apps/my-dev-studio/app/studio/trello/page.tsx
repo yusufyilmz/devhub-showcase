@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import { TrelloBoardDirectory } from "@shared/trello/pages";
 import { TrelloService } from "@shared/trello/service";
 import { Feedback } from "@shared/ui/feedback";
 import { Skeleton } from "@shared/ui/skeleton";
 import { StudioButton } from "@shared/ui/studio-button";
 
-import { requirePortfolioAdmin } from "@/services/management/get-portfolios";
 import { trelloConfig } from "@/services/trello/get-config";
 
 export const metadata = { title: "Trello boards" };

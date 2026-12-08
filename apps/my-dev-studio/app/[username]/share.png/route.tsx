@@ -1,8 +1,8 @@
-import { brandColor } from "@shared/assistant/portfolio-branding";
 import { getNameInitials, urls } from "@shared/config";
 import { createShareImage } from "@shared/ui/seo";
 
 import { getUsernameProfile } from "@/services/portfolio/get-profile";
+import { brandColor } from "@/services/portfolio/portfolio-branding";
 
 export const dynamic = "force-dynamic";
 

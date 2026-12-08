@@ -1,9 +1,13 @@
 import { headers } from "next/headers";
 import { cache } from "react";
 
-import { createProfileStructuredData } from "@shared/assistant/structured-data";
-import { type PortfolioProfile, urls } from "@shared/config";
+import { urls } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 import { createPageMetadata, createStructuredData } from "@shared/ui/seo";
+
+import { createProfileStructuredData } from "@/services/portfolio/profile-structured-data";
+
+import { isPlatformPath } from "./site-paths";
 
 export const platformSeo = {
   description:
@@ -34,21 +38,8 @@ export const platformStructuredData = createStructuredData({
   name: platformSeo.name,
   url: platformSeo.url,
 });
-/** Private studio routes. A trailing boundary keeps `/studio-engineer` a public username. */
-export const isStudioPath = (path: string) => path === "/studio" || path.startsWith("/studio/");
+export { isPlatformPath, isStudioPath } from "./site-paths";
 
-/** The proxy overwrites this header from the actual pathname. */
-export const isPlatformPath = (path: string) =>
-  path === "/" ||
-  path === "/tr" ||
-  path === "/login" ||
-  path === "/auth/privacy" ||
-  path === "/auth/terms" ||
-  isStudioPath(path) ||
-  path === "/studio/reviews" ||
-  /^\/[a-z0-9-]+\/(?:access|chat)$/.test(path) ||
-  path === "/portfolios/examples" ||
-  path.startsWith("/portfolios/examples/");
 export const isPlatformPage = cache(async () => {
   const path = (await headers()).get("x-profile-path") ?? "/";
   return isPlatformPath(path);

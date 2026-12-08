@@ -15,6 +15,8 @@ The public `yusufyilmz/devhub-showcase` repository owns production deployment fo
 | `tools/**`, shared workspace/build configuration, CI workflows/actions | Deploy | Deploy     |
 | Documentation only, unrelated Storybook app content                    | Skip   | Skip       |
 
+The shared-package rule covers `packages/types`, `packages/utils`, `packages/config`, and `packages/i18n`. A translation-only change to the English or Turkish catalogs selects both apps under the same rule as a shared code change. See [package ownership](architecture.md#workspace-ownership).
+
 `tools/cli/ci/changes.ts` compares the complete push range, includes old paths for moves/deletions and uses the merge base for PR comparisons. Missing initial or force-push history conservatively selects both apps. The run summary records its selection. Manual runs on main offer all/studio/fitness; manual runs from another branch never deploy production.
 
 The shared deployment workflow uses a concurrency group per app and checks for newer relevant main changes before deployment. An older run skips if that app has been superseded; a change only to the other app does not discard its release. Every main push retains its selection instead of being cancelled by an unrelated push. Per-app queued runs can be replaced by a newer queued run of the same app, whose source includes those changes.

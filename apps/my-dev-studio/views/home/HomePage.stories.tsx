@@ -1,5 +1,6 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { PortfolioStoryFrame } from "@shared/ui/storybook";
 
 import { HomePage } from "@/views/home/HomePage";
 
@@ -27,5 +28,8 @@ export const Visitor: Story = {};
 export const PageForgeUnavailable: Story = { args: { createHref: undefined } };
 export const Turkish: Story = { args: { locale: "tr" } };
 export const SignedIn: Story = {
-  args: { action: { href: "/studio", label: "Open your studio", signedIn: true } },
+  args: {
+    action: { href: "/studio", label: "Open your studio", signedIn: true },
+    saveLocaleAction: async () => ({ saved: true }),
+  },
 };

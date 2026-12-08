@@ -2,7 +2,7 @@ import "./summary-section.css";
 
 import { ArrowUpRight, Download } from "lucide-react";
 
-import { profile as fallback, getPortfolioCopy } from "@shared/config";
+import { profile as fallback, getPortfolioCopy } from "@shared/types";
 
 import { Background } from "../../layout/background";
 import { summarySectionStyles } from "./styles";

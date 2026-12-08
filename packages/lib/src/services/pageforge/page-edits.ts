@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-import { pageLimits, pageRegionIds } from "@shared/config";
-
 import {
   movePageForgeLayout,
   type PageForgePage,
@@ -12,7 +10,9 @@ import {
   pageForgePageContentSchema,
   pageForgePlacementSchema,
   pageForgeSectionSchema,
-} from "../../schemas/page/pageforge";
+  pageLimits,
+  pageRegionIds,
+} from "@shared/types";
 
 const placementId = pageForgeIdSchema;
 const index = z.number().int().min(0).max(pageLimits.placementsPerPage);

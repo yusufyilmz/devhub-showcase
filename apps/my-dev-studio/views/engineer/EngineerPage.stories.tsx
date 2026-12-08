@@ -1,9 +1,9 @@
-import { pageProfile } from "@fixtures/page-profile";
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import type { PortfolioProfile } from "@shared/config";
-import { getPortfolioResources } from "@shared/lib/portfolio";
+import { getPortfolioResources } from "@shared/lib/services/portfolio";
+import { pageProfile } from "@shared/test-fixtures/page-profile";
+import type { PortfolioProfile } from "@shared/types";
+import { PortfolioStoryFrame } from "@shared/ui/storybook";
 
 import { EngineerPage } from "@/views/engineer/EngineerPage";
 

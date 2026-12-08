@@ -7,22 +7,16 @@
     "./studio": "./src/studio/index.ts",
     "./fitness": "./src/fitness/index.ts",
     "./jobs": "./src/jobs/index.ts",
-    "./portfolio": "./src/portfolio/index.ts",
-    "./fitness-contract": "./src/fitness/schemas/fitness-assistant-contract.ts",
     "./chat": "./src/chat/index.ts",
     "./pageforge-proposal": "./src/studio/pageforge-proposal.ts",
     "./fitness-context": "./src/fitness/fitness-context.ts",
-    "./workout-draft": "./src/fitness/workout-draft.ts",
-    "./cv.hbs": {
-      "types": "./src/cv/schemas/cv-template.d.ts",
-      "default": "./templates/cv.json.hbs"
-    },
     "./cv": "./src/cv/index.ts",
-    "./cv-response": "./src/cv/cv-response.ts",
+    "./cv-response": "./src/cv/pdf/cv-response.ts",
     "./stream-client": "./src/chat/portfolio-stream.ts",
-    "./portfolio-branding": "./src/portfolio/portfolio-branding.ts",
-    "./portfolio-metadata": "./src/portfolio/portfolio-metadata.ts",
-    "./structured-data": "./src/portfolio/profile-structured-data.ts"
+    "./cv.hbs": {
+      "types": "./src/cv/pdf/cv-template.d.ts",
+      "default": "./templates/cv.json.hbs"
+    }
   },
   "main": "src/index.ts",
   "scripts": {
@@ -45,7 +39,7 @@
     "@shared/lib": "workspace:*",
     "@shared/notifications": "workspace:*",
     "@shared/runtime": "workspace:*",
-    "@shared/ui": "workspace:*",
+    "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "class-variance-authority": "catalog:",
     "cn": "catalog:",
@@ -62,13 +56,15 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/cli": "workspace:*",
+    "@shared/test-fixtures": "workspace:*",
+    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@types/node": "catalog:",
     "@types/pdfmake": "catalog:",
     "storybook": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

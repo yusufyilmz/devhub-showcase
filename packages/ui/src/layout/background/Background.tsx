@@ -4,6 +4,7 @@ import "./image-backgrounds.css";
 import { cn } from "cn";
 
 import { BackgroundLayers } from "./BackgroundLayers";
+import { OrbitArtwork } from "./OrbitArtwork";
 import { backgroundOverlays, backgroundPatterns, backgroundVariants } from "./styles";
 import type { BackgroundProps } from "./types";
 
@@ -47,7 +48,11 @@ export function Background({
       data-slot="background"
       {...props}
     >
-      {effect && <div aria-hidden="true" data-background-effect={effect} />}
+      {effect && (
+        <div aria-hidden="true" data-background-effect={effect}>
+          {effect === "milky-way" && <OrbitArtwork />}
+        </div>
+      )}
       {image && <div aria-hidden="true" data-background-image={image} />}
       {patternClass && (
         <div aria-hidden="true" className={patternClass} data-background-pattern={pattern} />

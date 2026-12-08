@@ -1,23 +1,31 @@
 import { ZodError, z } from "zod";
 
-import { validatePublicProfile } from "../../schemas/profile/index";
-import type { PortfolioAccessServer, PortfolioWorkspace } from "../../types/portfolio";
+import type { PortfolioWorkspace } from "@shared/types";
+import { validatePublicProfile } from "@shared/types";
+
+import {
+  createPortfolioAccessServer,
+  type PortfolioAccessConfiguration,
+} from "../../db/portfolio-access";
 import { ProfileAccessError } from "../profile/index";
+import { getProfileWorkspaceClient } from "../profile/workspace-client";
 import { accessAttemptBucket, hashPortfolioPassword } from "./password";
 
-type PortfolioPublicationServiceDependencies = {
+export type PortfolioPublicationServiceDependencies = {
   workspace: (id?: string) => Promise<PortfolioWorkspace>;
-  portfolioAccessServer: () => PortfolioAccessServer;
+  portfolioAccessConfiguration: () => PortfolioAccessConfiguration;
 };
 
 const maxRequestBytes = 1024;
-const inputSchema = z
+export const portfolioPublicationInputSchema = z
   .object({
     password: z.string().min(12).max(128).optional(),
     publish: z.boolean(),
     revision: z.number().int().min(1),
   })
   .strict();
+
+export type PortfolioPublicationInput = z.output<typeof portfolioPublicationInputSchema>;
 
 export type PublicationStatusResult =
   | {
@@ -44,8 +52,9 @@ class PortfolioPublicationService {
 
   async publicationStatus(id?: string): Promise<PublicationStatusResult> {
     try {
-      const { client, repository } = await this.dependencies.workspace(id);
-      const snapshot = await repository.read();
+      const workspace = await this.dependencies.workspace(id);
+      const client = getProfileWorkspaceClient(workspace);
+      const snapshot = await workspace.readProfile();
       if (!snapshot?.id) return { error: "Profile unavailable.", ok: false };
       const result = await client
         .from("portfolio_publications")
@@ -81,12 +90,13 @@ class PortfolioPublicationService {
   /** Changes publication for the authorized workspace; identity never comes from the input. */
   async changePublication(input: unknown, id?: string): Promise<PublicationChangeResult> {
     try {
-      const { client, repository } = await this.dependencies.workspace(id);
+      const workspace = await this.dependencies.workspace(id);
+      const client = getProfileWorkspaceClient(workspace);
       if (new TextEncoder().encode(JSON.stringify(input) ?? "").length > maxRequestBytes)
         return { error: "Request too large.", ok: false };
-      const parsed = inputSchema.parse(input);
+      const parsed = portfolioPublicationInputSchema.parse(input);
       // Identity comes from the authorized workspace, never from the request body.
-      const snapshot = await repository.read();
+      const snapshot = await workspace.readProfile();
       if (!snapshot?.id) return { error: "Profile unavailable.", ok: false };
       if (
         parsed.password &&
@@ -103,7 +113,9 @@ class PortfolioPublicationService {
         };
       let digest: string | undefined;
       if (parsed.password) {
-        const server = this.dependencies.portfolioAccessServer();
+        const server = createPortfolioAccessServer(
+          this.dependencies.portfolioAccessConfiguration(),
+        );
         const reserved = await server.client.rpc("reserve_portfolio_access_attempt", {
           request_bucket: accessAttemptBucket(snapshot.id, "owner-publication", server.secret),
         });

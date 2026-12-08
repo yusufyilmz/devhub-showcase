@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 for (const language of ["es", "tr"] as const) {
   // Labels come from the language, not the layout: one layout per language.

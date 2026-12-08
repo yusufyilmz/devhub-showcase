@@ -52,11 +52,4 @@ describe("SiteLoginScreen", () => {
     fireEvent.submit(google.closest("form")!);
     await waitFor(() => expect(signInWithGoogle).toHaveBeenCalledOnce());
   });
-
-  it("maps fitness error codes from site copy", () => {
-    render(<SiteLoginScreen errorCode="unconfirmed" site="my-fitness-app" />);
-    expect(screen.getByRole("alert").textContent).toContain(
-      "Confirm your account before continuing.",
-    );
-  });
 });

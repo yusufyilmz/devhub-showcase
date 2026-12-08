@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import type { PortfolioProfile, PortfolioType } from "@shared/config";
+import type { PortfolioProfile, PortfolioType } from "@shared/types";
 import { Dialog, DialogContent } from "@shared/ui/dialog";
 
 import { SetupActions } from "./portfolio-setup/actions";

@@ -38,7 +38,7 @@ function Example({
 const meta = {
   component: Example,
   tags: ["autodocs"],
-  title: "UI/Buttons/Toggle Group",
+  title: "UI/Actions/Toggle Group",
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

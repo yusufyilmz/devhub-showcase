@@ -11,8 +11,8 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: mocks.cookie }),
   headers: async () => ({ get: mocks.header }),
 }));
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => ({
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => ({
     from: () => ({
       select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: mocks.preference }) }) }),
     }),

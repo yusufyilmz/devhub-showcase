@@ -1,12 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
 
-import {
-  portfolioAccentIds,
-  portfolioThemes,
-} from "../../../packages/config/src/portfolio/themes.ts";
-import { authorableSectionTypes } from "../../../packages/config/src/sections/authorable-sections.ts";
-import { themeOptions } from "../../../packages/config/src/theme/index.ts";
-import registry from "../../../packages/ui/registry.json" with { type: "json" };
+import { themeOptions } from "@shared/config/theme";
+import { portfolioAccentIds, portfolioThemes } from "@shared/types/portfolio/themes";
+import { authorableSectionTypes } from "@shared/types/section/authorable";
+import registry from "@shared/ui/registry.json" with { type: "json" };
+
 import { code, table } from "./table.ts";
 
 export function renderUiCatalogMarkers(template) {
@@ -18,7 +16,9 @@ export function renderUiCatalogMarkers(template) {
   ];
   for (const [label, actual, expected] of checks) {
     if (!isDeepStrictEqual(actual, expected)) {
-      throw new Error(`UI registry ${label} differ from the supported options in @shared/config.`);
+      throw new Error(
+        `UI registry ${label} differ from the supported options in @shared/config or @shared/types.`,
+      );
     }
   }
 

@@ -1,4 +1,4 @@
-import { profile as fallback, getPortfolioCopy } from "@shared/config";
+import { profile as fallback, getPortfolioCopy } from "@shared/types";
 
 import { IconButtonWithLink } from "../../actions";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../core/tooltip";

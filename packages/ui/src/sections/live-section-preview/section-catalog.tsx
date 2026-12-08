@@ -9,7 +9,7 @@ import {
   authorableSections,
   getSectionLayouts,
   type SectionOptions,
-} from "@shared/config";
+} from "@shared/types";
 
 import { Button } from "../../actions";
 import { StudioButton } from "../../actions/studio-button";

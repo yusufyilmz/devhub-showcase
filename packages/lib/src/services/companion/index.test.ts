@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { SupabaseDbClient } from "../../types/index";
+import type { SupabaseDbClient } from "@shared/types/supabase";
+
 import { companionProgressHandlers } from "./index";
 
 const url = "https://example.test/api/companion-progress";

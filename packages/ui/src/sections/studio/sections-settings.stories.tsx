@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { SectionsSettings } from "./sections-settings";
 

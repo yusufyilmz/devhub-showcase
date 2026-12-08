@@ -3,8 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { type CustomSection, getSocialWork, profile, sectionCompositions } from "@shared/config";
-import { profileSchema } from "@shared/lib/profiles";
+import {
+  type CustomSection,
+  getSocialWork,
+  profile,
+  profileSchema,
+  sectionCompositions,
+} from "@shared/types";
 
 import { WorkMedia } from "../../display";
 import { HeroSurface } from "../../layout";

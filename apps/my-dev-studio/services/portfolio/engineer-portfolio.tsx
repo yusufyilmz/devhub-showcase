@@ -1,7 +1,7 @@
 "use client";
 import type { ComponentProps } from "react";
 
-import type { ChatMessage } from "@shared/lib/types";
+import type { ChatMessage } from "@shared/types";
 
 import { EngineerPortfolioView } from "@/views/engineer/EngineerPortfolioView";
 

@@ -4,10 +4,10 @@ import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
 import { useMessages } from "@shared/i18n/react";
-import { cvPath, isPlaceholderUsername } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
 import { useStudioRequest } from "@shared/runtime/studio";
 import { useUserConfigStore } from "@shared/runtime/user";
+import { cvPath, isPlaceholderUsername } from "@shared/types";
 import {
   BookmarkIcon,
   BriefcaseIcon,

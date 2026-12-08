@@ -1,4 +1,4 @@
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { cvResponse } from "@/services/cv/get-response";
@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET(_request: Request) {
   try {
-    const { repository } = await requireWorkspace();
-    const snapshot = await repository.read();
+    const { readProfile } = await requireWorkspace();
+    const snapshot = await readProfile();
     if (!snapshot) throw new Error("Missing profile");
     return await cvResponse(snapshot);
   } catch (error) {

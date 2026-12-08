@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { Section } from "../../layout";
 import { ProjectItem } from "./ProjectItem";

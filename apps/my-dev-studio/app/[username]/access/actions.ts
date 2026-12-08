@@ -2,11 +2,11 @@
 
 import { cookies, headers } from "next/headers";
 
-import { issuePortfolioGrant, portfolioGrantCookie } from "@shared/lib/portfolio-password";
-import { unlockPortfolio } from "@shared/lib/portfolio-unlock";
+import { issuePortfolioGrant, portfolioGrantCookie } from "@shared/lib/services/portfolio-password";
+import { unlockPortfolio } from "@shared/lib/services/portfolio-unlock";
 
 import { env } from "@/env";
-import { portfolioAccessServer } from "@/services/portfolio/get-access-session";
+import { portfolioAccessConfiguration } from "@/services/portfolio/get-access-session";
 
 const denied = { error: "Could not unlock this portfolio.", ok: false as const };
 
@@ -21,7 +21,7 @@ export async function unlockPortfolioAction(username: string, password: string) 
   const address = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const result = await unlockPortfolio({
     address,
-    portfolioAccessServer,
+    portfolioAccessConfiguration,
     raw: JSON.stringify({ password }),
     username,
   });

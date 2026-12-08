@@ -20,7 +20,7 @@ describe("Turkish HomePage", () => {
     const guest = { href: "/login", label: "Create your portfolio", signedIn: false };
     mocks.action.mockResolvedValue(guest);
     mocks.example.mockResolvedValue("/yusufyilmz");
-    mocks.session.mockResolvedValue({ action: guest, client: null });
+    mocks.session.mockResolvedValue({ action: guest, isPortfolioAdmin: null });
     class LayoutObserver {
       observe() {}
       disconnect() {}

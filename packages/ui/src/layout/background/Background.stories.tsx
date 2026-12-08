@@ -529,6 +529,51 @@ function HeroEffectStory({ effect }: { effect: keyof typeof heroEffectCopy }) {
   );
 }
 
+export const PlatformGradient: Story = {
+  globals: { brand: "platform", mode: "dark" },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('[data-slot="background"]')).toHaveClass(
+      "bg-[image:var(--platform-background-gradient)]",
+    );
+    await expect(canvasElement.querySelector("[data-background-effect]")).toBeNull();
+  },
+  render: () => (
+    <Background className="min-h-80 p-xl" gradient="platform">
+      <Typography variant="h2">Platform gradient</Typography>
+    </Background>
+  ),
+};
+
+export const MilkyWay: Story = {
+  globals: { brand: "platform", mode: "dark" },
+  play: async ({ canvasElement }) => {
+    const artwork = canvasElement.querySelector('[data-background-effect="milky-way"]');
+    await expect(artwork).toHaveAttribute("aria-hidden", "true");
+    await expect(artwork?.querySelectorAll("ellipse")).toHaveLength(3);
+  },
+  render: () => (
+    <Background className="min-h-80 p-xl" effect="milky-way" gradient="platform">
+      <Typography variant="h2">Milky Way</Typography>
+    </Background>
+  ),
+};
+
+export const MilkyWayNarrow: Story = {
+  ...MilkyWay,
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-[320px]">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const MilkyWayLight: Story = {
+  ...MilkyWay,
+  globals: { brand: "platform", mode: "light" },
+};
+
 export const HeroMesh: Story = { render: () => <HeroEffectStory effect="mesh" /> };
 export const HeroOrbs: Story = { render: () => <HeroEffectStory effect="orbs" /> };
 export const HeroGrid: Story = { render: () => <HeroEffectStory effect="grid" /> };

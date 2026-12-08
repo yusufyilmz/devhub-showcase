@@ -1,5 +1,4 @@
-import type { PortfolioProfile } from "@shared/config";
-import type { GoogleImportField, GoogleProfileReview } from "@shared/lib/profiles";
+import type { GoogleImportField, GoogleProfileReview, PortfolioProfile } from "@shared/types";
 
 export type GoogleImportReviewOptions = {
   profile: PortfolioProfile;

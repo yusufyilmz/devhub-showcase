@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import {
   type BoardCreationState,
   parseBoardCreation,
@@ -9,7 +10,6 @@ import {
 } from "@shared/trello/board-creation";
 import { TrelloService } from "@shared/trello/service";
 
-import { requirePortfolioAdmin } from "@/services/management/get-portfolios";
 import { trelloConfig } from "@/services/trello/get-config";
 
 export async function createTrelloBoard(

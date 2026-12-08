@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { createChatStore, useAddMessage, useChatMessages } from "@shared/runtime/chat";
 import { chatStorage } from "@shared/runtime/storage";
+import { ChatRole } from "@shared/types";
 
-import { ChatRole } from "../../../lib/src/types";
 import { PortfolioChatProvider } from "./PortfolioChatProvider";
 
 const alex = { id: "alex", name: "Alex Example", revision: 1 };

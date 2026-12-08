@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { updateSession } from "@shared/auth/middleware";
 import { urls } from "@shared/config";
-import { updateSession } from "@shared/lib/supabase";
 
 import { publicSitePath } from "@/services/pageforge/builder-paths";
 import {

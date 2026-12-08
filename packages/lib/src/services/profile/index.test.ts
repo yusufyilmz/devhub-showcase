@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
+import { profile, profileSchema } from "@shared/types";
 
 import type { ProfileRepository } from "../../repositories/profile/contract";
-import { profileSchema } from "../../schemas/profile/index";
 import { ProfileService } from "./index";
 
 function repository(owner = true): ProfileRepository {

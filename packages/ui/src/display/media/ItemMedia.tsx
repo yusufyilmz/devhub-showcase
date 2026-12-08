@@ -2,7 +2,7 @@
 
 import { useContext } from "react";
 
-import { getPortfolioCopy, getSocialWork } from "@shared/config";
+import { getPortfolioCopy, getSocialWork } from "@shared/types";
 import { safeLink } from "@shared/utils";
 
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";

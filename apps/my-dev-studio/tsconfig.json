@@ -6,8 +6,7 @@
       "@/env": ["./env.ts"],
       "@/features/*": ["./features/*"],
       "@/services/*": ["./services/*"],
-      "@/views/*": ["./views/*"],
-      "@fixtures/*": ["../../tools/test/fixtures/*"]
+      "@/views/*": ["./views/*"]
     },
     "plugins": [
       {

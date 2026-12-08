@@ -1,19 +1,30 @@
+import { type PortfolioWorkspace, ReviewState } from "@shared/types";
 import type { Logger } from "@shared/utils/logger";
 
-import { ReviewState, type SupabaseDbClient } from "../../types/index";
-import { ReferralService, ReviewService } from "../studio/index";
+import {
+  createPortfolioAccessServer,
+  type PortfolioAccessConfiguration,
+} from "../../db/portfolio-access";
+import { ReferralService } from "../../repositories/portfolio/referral";
+import { ReviewService } from "../../repositories/portfolio/review";
+import { getProfileWorkspaceClient } from "../profile/workspace-client";
 
 export function createPortfolioReviewService({
   requireAdmin,
-  portfolioAccessServer,
+  portfolioAccessConfiguration,
   logger,
 }: {
-  requireAdmin: () => Promise<{ client: SupabaseDbClient }>;
-  portfolioAccessServer: () => { client: SupabaseDbClient };
+  requireAdmin: () => Promise<PortfolioWorkspace>;
+  portfolioAccessConfiguration: () => PortfolioAccessConfiguration;
   logger: Logger;
 }) {
-  async function loadPendingPortfolioReviews(client: SupabaseDbClient) {
+  async function getModeratedPortfolioUsername() {
+    return (await (await requireAdmin()).readProfile())?.username ?? null;
+  }
+
+  async function loadPendingPortfolioReviews() {
     try {
+      const client = getProfileWorkspaceClient(await requireAdmin());
       return await new ReviewService(logger, client).getPendingReviews();
     } catch {
       logger.error("Could not load the portfolio review queue");
@@ -33,7 +44,7 @@ export function createPortfolioReviewService({
     }
 
     try {
-      const { client } = await requireAdmin();
+      const client = getProfileWorkspaceClient(await requireAdmin());
       const saved = await new ReviewService(logger, client).update(id, { state, updatedAt });
       return saved ? "saved" : "conflict";
     } catch {
@@ -42,9 +53,14 @@ export function createPortfolioReviewService({
   }
 
   async function savePortfolioReferral(category: string, answer: string, sessionId: string) {
-    const { client } = portfolioAccessServer();
+    const { client } = createPortfolioAccessServer(portfolioAccessConfiguration());
     await new ReferralService(logger, client).saveReferral(category, answer, sessionId);
   }
 
-  return { decidePortfolioReview, loadPendingPortfolioReviews, savePortfolioReferral };
+  return {
+    decidePortfolioReview,
+    getModeratedPortfolioUsername,
+    loadPendingPortfolioReviews,
+    savePortfolioReferral,
+  };
 }

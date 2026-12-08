@@ -1,5 +1,8 @@
 import { and, eq, sql } from "drizzle-orm";
 
+import { workspaceSchema } from "@shared/types";
+import type { Workspace } from "@shared/types/workspace";
+
 import type { Database, Transaction } from "../../db/client";
 import {
   dayOverrides,
@@ -12,8 +15,6 @@ import {
   workspaces,
 } from "../../db/schema";
 import { seedWorkspace } from "../../db/seed";
-import { workspaceSchema } from "../../schemas/workspace";
-import type { Workspace } from "../../types/workspace";
 import { PlanningRepository } from "./planning";
 import { TaskRepository } from "./task";
 export interface WorkspaceSnapshot {

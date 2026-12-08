@@ -1,7 +1,7 @@
 import type React from "react";
 import type { CSSProperties } from "react";
 
-import type { CVCategoryType } from "../../../../lib/src/types";
+import type { CVCategoryType } from "@shared/types";
 
 export interface ScrollableContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   category?: CVCategoryType;

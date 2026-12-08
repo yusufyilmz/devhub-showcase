@@ -1,41 +1,16 @@
 import { sameOrigin } from "@shared/auth";
-import { calendarRangeSchema } from "@shared/calendar";
-import type { Database } from "@shared/lib/types";
+import { calendarRangeSchema } from "@shared/lib/services/calendar";
+import { openStudioCalendar, taskMutation } from "@shared/lib/services/studio-calendar";
 
-import { type CalendarData, type StudioTask, taskMutation } from "@/services/calendar/contracts";
-import { calendarJson, calendarSession } from "@/services/calendar/get-access";
+import type { CalendarData } from "@/services/calendar/contracts";
+import { calendarJson } from "@/services/calendar/get-access";
 import { googleFeed } from "@/services/calendar/get-google";
-
-type Row = Database["public"]["Tables"]["studio_calendar_tasks"]["Row"];
-
-function calendarTask(row: Row): StudioTask {
-  return {
-    completed: row.completed,
-    date: row.day,
-    description: row.description,
-    id: row.id,
-    revision: row.revision,
-    source: "studio",
-    time: row.start_time?.slice(0, 5),
-    title: row.title,
-    type: "task",
-  };
-}
-
-function sameAccount(request: Request, user: { id: string } | null) {
-  return user && request.headers.get("x-calendar-account") === user.id ? user : null;
-}
-
-function taskStorageMissing(error: { code: string }) {
-  return error.code === "42P01" || error.code === "PGRST205";
-}
 
 const taskSetupMessage =
   "Studio task storage isn’t set up yet. Ask your administrator to apply the calendar migration.";
 
 export async function GET(request: Request) {
-  const { client, user } = await calendarSession();
-  const account = sameAccount(request, user);
+  const account = await openStudioCalendar(request.headers.get("x-calendar-account"));
   if (!account) return calendarJson({ error: "Sign in again to view your calendar." }, 401);
   const params = new URL(request.url).searchParams;
   const range = calendarRangeSchema.safeParse({
@@ -45,24 +20,17 @@ export async function GET(request: Request) {
   });
   if (!range.success) return calendarJson({ error: "Choose a valid date range." }, 400);
 
-  const [{ data, error }, google] = await Promise.all([
-    client
-      .from("studio_calendar_tasks")
-      .select("*")
-      .eq("user_id", account.id)
-      .gte("day", range.data.from)
-      .lt("day", range.data.to)
-      .order("day")
-      .order("id"),
-    googleFeed(account.id, range.data),
+  const [{ tasks, issue }, google] = await Promise.all([
+    account.loadTasks(range.data),
+    googleFeed(account.accountId, range.data),
   ]);
   const result: CalendarData = {
     ...google,
-    tasks: (data ?? []).map(calendarTask),
-    warnings: error
+    tasks,
+    warnings: issue
       ? [
           ...google.warnings,
-          taskStorageMissing(error)
+          issue === "setup"
             ? taskSetupMessage
             : "Studio tasks couldn’t load. Try refreshing the calendar.",
         ]
@@ -73,8 +41,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return calendarJson({ error: "Invalid origin." }, 403);
-  const { client, user } = await calendarSession();
-  const account = sameAccount(request, user);
+  const account = await openStudioCalendar(request.headers.get("x-calendar-account"));
   if (!account) return calendarJson({ error: "Sign in again to change your tasks." }, 401);
 
   const raw = await request.text();
@@ -87,53 +54,13 @@ export async function POST(request: Request) {
   if (!input.success)
     return calendarJson({ error: "Enter a title, a valid date, and an optional time." }, 400);
 
-  const table = client.from("studio_calendar_tasks");
-  const task = input.data;
-  if (task.action === "delete") {
-    const result = await table
-      .delete()
-      .eq("id", task.id)
-      .eq("user_id", account.id)
-      .eq("revision", task.revision)
-      .select("id")
-      .maybeSingle();
-    return mutationResponse(result);
-  }
-
-  const fields = {
-    completed: task.draft.completed,
-    day: task.draft.date,
-    description: task.draft.description,
-    start_time: task.draft.time,
-    title: task.draft.title,
-  };
-  if (task.action === "create") {
-    const result = await table
-      .insert({ ...fields, user_id: account.id })
-      .select("id")
-      .single();
-    return mutationResponse(result);
-  }
-
-  const result = await table
-    .update({ ...fields, revision: task.revision + 1 })
-    .eq("id", task.id)
-    .eq("user_id", account.id)
-    .eq("revision", task.revision)
-    .select("id")
-    .maybeSingle();
-  return mutationResponse(result);
-}
-
-function mutationResponse({ data, error }: { data: unknown; error: { code: string } | null }) {
-  if (error)
+  const result = await account.changeTask(input.data);
+  if (result === "setup" || result === "storage")
     return calendarJson(
-      {
-        error: taskStorageMissing(error) ? taskSetupMessage : "Couldn’t save the task. Try again.",
-      },
+      { error: result === "setup" ? taskSetupMessage : "Couldn’t save the task. Try again." },
       503,
     );
-  if (!data)
+  if (result === "conflict")
     return calendarJson(
       { error: "This task has changed. Refresh the calendar and try again." },
       409,

@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
-import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-repository";
 import { ReleaseReviewView } from "@/views/pageforge/release-review";
 
 import { changeRelease } from "./actions";
@@ -18,8 +18,8 @@ export default async function ReleaseReviewPage({
   await requirePageForgeBuilder();
   const id = pageForgeIdSchema.safeParse((await params).siteId);
   if (!id.success) notFound();
-  const repository = await getPageForgeReleaseRepository();
-  const [review, { result }] = await Promise.all([repository.review(id.data), searchParams]);
+  const releases = await getPageForgeReleases();
+  const [review, { result }] = await Promise.all([releases.review(id.data), searchParams]);
   if (!review) notFound();
   return (
     <ReleaseReviewView

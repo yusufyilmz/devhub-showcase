@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { ColorMode, PortfolioProfile } from "@shared/config";
+import type { ColorMode, PortfolioProfile } from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";

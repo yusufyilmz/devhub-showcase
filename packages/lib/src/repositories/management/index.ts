@@ -1,9 +1,10 @@
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
+import type { Json, SupabaseDbClient } from "@shared/types/supabase";
 
-import type { Json, SupabaseDbClient } from "../../types/index";
-import type { ManagedPortfolioAdmin } from "../../types/portfolio";
 import { ProfileAccessError, ProfileSetupError, ProfileUsernameError } from "../profile/contract";
 import { SupabaseProfileRepository } from "../profile/index";
+
+export type ManagedPortfolioAdmin = { client: SupabaseDbClient; user: { id: string } };
 
 export async function isPortfolioAdmin(client: SupabaseDbClient) {
   const { data, error } = await client.rpc("is_portfolio_admin", {});

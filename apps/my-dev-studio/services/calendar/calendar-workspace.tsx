@@ -4,18 +4,18 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 
 import type { z } from "zod";
 
-import { type CalendarItem, calendarRange, type TaskDraft } from "@shared/calendar";
-import { CalendarGrid } from "@shared/calendar/calendar-grid";
-import { AgendaItem, DayAgenda } from "@shared/calendar/day-agenda";
-import { TaskForm } from "@shared/calendar/task-form";
+import { calendarRange } from "@shared/lib/services/calendar";
+import type { taskMutation } from "@shared/lib/services/studio-calendar";
+import type { CalendarItem, TaskDraft } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { Dialog, DialogContent, DialogTitle } from "@shared/ui/dialog";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";
+import { AgendaItem, CalendarGrid, DayAgenda, TaskForm } from "@shared/ui/planning";
 import { dateKey, dateLabel } from "@shared/utils/date";
 
-import type { CalendarData, StudioTask, taskMutation } from "@/services/calendar/contracts";
+import type { CalendarData, StudioTask } from "@/services/calendar/contracts";
 
 type Mutation = z.infer<typeof taskMutation>;
 type Filter = "all" | CalendarItem["source"];

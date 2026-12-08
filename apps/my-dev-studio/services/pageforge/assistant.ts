@@ -2,18 +2,14 @@ import {
   PageForgeProposalModel,
   type PageForgeTokenUsage,
 } from "@shared/assistant/pageforge-proposal";
-import { runPremiumOperation } from "@shared/billing";
+import { premiumAiConfigured, runBilledOperation } from "@shared/billing/server";
 import {
-  type BillingClient,
-  billingServiceClient,
-  PremiumUsageRepository,
-  premiumAiConfigured,
-} from "@shared/billing/server";
-import { pageLimits } from "@shared/config";
-import { allowStudioAssistant } from "@shared/lib/cache";
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { savePageForgeEdits } from "@shared/lib/services/pageforge";
+  getPageForgeDrafts,
+  PageForgePersistenceError,
+} from "@shared/lib/services/pageforge-drafts";
 import { clonePageForgeDraft } from "@shared/lib/services/pageforge-transfer";
+import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
+import { pageLimits } from "@shared/types";
 import { logger } from "@shared/utils/logger";
 
 import { env } from "@/env";
@@ -22,15 +18,14 @@ import { requireWorkspace } from "@/services/admin/get-auth";
 import type { PageForgeAssistantProposal, PageForgeAssistantTarget } from "./assistant-contract";
 import { readPageForgeProposal, sealPageForgeProposal } from "./assistant-ticket";
 import { pagePath, sitePath } from "./builder-paths";
-import { getPageForgeDraftRepository } from "./get-draft-repository";
 
 const duration = 20 * 60_000;
-type DraftRepository = Awaited<ReturnType<typeof getPageForgeDraftRepository>>;
+type Drafts = Awaited<ReturnType<typeof getPageForgeDrafts>>;
 
 export class PageForgeAssistantUnavailable extends Error {}
 
-async function currentSection(repository: DraftRepository, target: PageForgeAssistantTarget) {
-  const draft = await repository.readPage(target);
+async function currentSection(drafts: Drafts, target: PageForgeAssistantTarget) {
+  const draft = await drafts.readPage(target);
   if (!draft) throw new PageForgePersistenceError("P0002");
   if (draft.revision !== target.expectedRevision) throw new PageForgePersistenceError("40001");
   const placement = draft.document.placements.find(({ id }) => id === target.placementId);
@@ -39,8 +34,8 @@ async function currentSection(repository: DraftRepository, target: PageForgeAssi
   return section.document;
 }
 
-async function newSiteCapacity(repository: DraftRepository) {
-  const usage = await repository.usage();
+async function newSiteCapacity(drafts: Drafts) {
+  const usage = await drafts.usage();
   if (!usage || usage.sites.used >= usage.sites.limit) throw new PageForgePersistenceError("PFG01");
   return Math.min(usage.pages.limit, pageLimits.pages);
 }
@@ -53,20 +48,18 @@ export async function generatePageForgeProposal(input: {
 }) {
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key || !premiumAiConfigured()) throw new PageForgeAssistantUnavailable();
-  const { user, repository: profile } = await requireWorkspace();
-  const snapshot = await profile.read();
+  const { readProfile, user } = await requireWorkspace();
+  const snapshot = await readProfile();
   if (!snapshot?.id) throw new PageForgeAssistantUnavailable();
-  const repository = await getPageForgeDraftRepository();
+  const drafts = await getPageForgeDrafts();
   const { target, signal, requestId, prompt } = input;
-  const before = target && (await currentSection(repository, target));
-  const limit = target ? 0 : await newSiteCapacity(repository);
+  const before = target && (await currentSection(drafts, target));
+  const limit = target ? 0 : await newSiteCapacity(drafts);
   if (!(await allowStudioAssistant(user.id))) throw new PageForgeAssistantUnavailable();
   const start = performance.now();
   let tokens: PageForgeTokenUsage | undefined;
-  const usage = new PremiumUsageRepository(billingServiceClient() as unknown as BillingClient);
   try {
-    const proposal = await runPremiumOperation(
-      usage,
+    const proposal = await runBilledOperation(
       {
         accountId: user.id,
         feature: "studio_assistant",
@@ -80,7 +73,7 @@ export async function generatePageForgeProposal(input: {
         });
         if (target && before) {
           const change = await model.section(prompt, before, signal);
-          await currentSection(repository, target);
+          await currentSection(drafts, target);
           return { ...change, before, kind: "section", target };
         }
         const result = await model.site(prompt, limit, signal);
@@ -116,10 +109,10 @@ export async function applyPageForgeProposal(ticket: string, handle?: string) {
   const reviewed = readPageForgeProposal(ticket, user.id, key);
   if (!reviewed) throw new PageForgePersistenceError("40001");
   const { proposal, requestId } = reviewed;
-  const repository = await getPageForgeDraftRepository();
+  const drafts = await getPageForgeDrafts();
   if (proposal.kind === "section") {
     const { target, section } = proposal;
-    await savePageForgeEdits(repository, target, {
+    await drafts.saveEdits(target, {
       expectedRevision: target.expectedRevision,
       operations: [{ placementId: target.placementId, section, type: "edit" }],
       requestId,
@@ -128,10 +121,10 @@ export async function applyPageForgeProposal(ticket: string, handle?: string) {
   }
   if (!handle) throw new PageForgePersistenceError("22023");
   const draft = clonePageForgeDraft(proposal.draft);
-  const site = await repository.applyTemplate("site-ai@1", handle, draft, undefined, {
+  const site = await drafts.applyTemplate("site-ai@1", handle, draft, undefined, {
     id: requestId,
     selection: { proposal: requestId },
   });
-  const home = (await repository.readSite(site))?.settings.homePageId;
+  const home = (await drafts.readSite(site))?.settings.homePageId;
   return home ? pagePath(site, home) : sitePath(site);
 }

@@ -1,5 +1,6 @@
-import { createTask, type Task } from "../../types/task";
-import type { Workspace } from "../../types/workspace";
+import type { Workspace } from "@shared/types";
+import { createTask, type Task } from "@shared/types";
+
 import { TaskService } from "../task/index";
 
 export class ScheduleService {

@@ -1,0 +1,16 @@
+{
+  "name": "@shared/test-fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./cv-import-fixture": "./cv-import-fixture.ts",
+    "./page-profile": "./page-profile.ts"
+  },
+  "dependencies": {
+    "@shared/types": "workspace:*"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

@@ -4,13 +4,13 @@ import { type ReactNode, useEffect, useState } from "react";
 
 import { Save } from "lucide-react";
 
-import type { ProfileSnapshot } from "@shared/lib/profile";
-import { editCvPath } from "@shared/lib/profiles";
 import type {
   AssistantActions,
   ProfileActionResult,
   ProfileSaveInput,
 } from "@shared/runtime/studio";
+import type { ProfileSnapshot } from "@shared/types";
+import { editCvPath } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { AssistantActionsProvider } from "@shared/ui/providers";
 

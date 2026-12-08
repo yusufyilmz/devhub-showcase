@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette } from "@shared/config";
+import { getThemePalette } from "@shared/types";
 
 const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
 

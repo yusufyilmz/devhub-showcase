@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
-import type { Language } from "@shared/config";
+import type { PortfolioLanguage } from "@shared/types";
 
 import type { HoverCard, HoverCardContent } from "../hover-card/HoverCard";
 
@@ -49,7 +49,7 @@ export type RevealOptions = {
   heading: ReactNode;
   id?: string;
   labels?: RevealLabels;
-  language?: Language;
+  language?: PortfolioLanguage;
   pinOnDetailsClick?: boolean;
   title: string;
 };

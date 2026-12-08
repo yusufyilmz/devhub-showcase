@@ -25,3 +25,4 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `@types/react`              | `19.3.0`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
+| `vitest`                    | `5.1.1`          | devDependencies |

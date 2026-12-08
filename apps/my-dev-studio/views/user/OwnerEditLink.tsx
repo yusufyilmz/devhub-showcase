@@ -1,6 +1,5 @@
-import { editCvPath } from "@shared/lib/profiles";
-import { readProfileOwnership } from "@shared/lib/repositories/profile";
-import { createServerClient } from "@shared/lib/supabase";
+import { hasOwnedProfile } from "@shared/lib/services/profile";
+import { editCvPath } from "@shared/types";
 import { EditIcon, GripVerticalIcon } from "@shared/ui/icons";
 
 const editLinkClass =
@@ -15,13 +14,7 @@ export async function OwnerEditLink({
   floating?: boolean;
   offset?: boolean;
 }) {
-  const client = await createServerClient();
-  const {
-    data: { user },
-  } = await client.auth.getUser();
-  if (!user?.email_confirmed_at) return null;
-  const { data, error } = await readProfileOwnership(client, user.id, username);
-  if (error || !data) return null;
+  if (!(await hasOwnedProfile(username))) return null;
   const href = editCvPath(username);
   const links = (
     <div className="flex gap-2">

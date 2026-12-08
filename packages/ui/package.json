@@ -38,6 +38,7 @@
     "./folder-stack": "./src/display/folder-stack/index.ts",
     "./layout": "./src/layout/index.ts",
     "./sections": "./src/sections/index.ts",
+    "./storybook": "./src/storybook/index.ts",
     "./section-editors": "./src/sections/studio/editors.ts",
     "./home-section": "./src/sections/home-section/index.ts",
     "./theme": "./src/theme/index.ts",
@@ -228,6 +229,7 @@
     "@shared/i18n": "workspace:*",
     "@shared/lib": "workspace:*",
     "@shared/runtime": "workspace:*",
+    "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "@tabler/icons-react": "catalog:",
     "@tanstack/react-table": "catalog:",
@@ -257,17 +259,20 @@
   },
   "devDependencies": {
     "@figma/code-connect": "catalog:",
-    "@shared/cli": "workspace:*",
+    "@shared/test-fixtures": "workspace:*",
+    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/postcss": "catalog:",
+    "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "postcss": "catalog:",
     "storybook": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

@@ -1,9 +1,9 @@
 import "./home.css";
 
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { HomeHeroSection } from "./hero";
 
 const action = { href: "/login", label: "Create your portfolio", signedIn: false };

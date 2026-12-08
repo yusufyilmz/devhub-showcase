@@ -14,7 +14,7 @@ vi.mock("@/services/jobs/get-workspace", () => ({
   loadJobs: vi.fn(),
 }));
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { POST } from "./route";
 

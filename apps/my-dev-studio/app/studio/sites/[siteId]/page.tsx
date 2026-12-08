@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { customDomainsEnabled } from "@/services/pageforge/domain-routing";
-import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-repository";
 import { SiteImages } from "@/views/pageforge/site-images";
 import { SiteSettingsView } from "@/views/pageforge/sites-view";
 
@@ -24,19 +24,19 @@ export default async function SitePage({
   params: Promise<{ siteId: string }>;
   searchParams: Promise<{ error?: string; handle?: string; media?: string }>;
 }) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const scope = pageForgeIdSchema.safeParse((await params).siteId);
   if (!scope.success) notFound();
   const id = scope.data;
   const [site, pages, archived, usage, { error, handle, media }] = await Promise.all([
-    repository.readSite(id),
-    repository.listPages(id),
-    repository.listPages(id, true),
-    repository.usage(id),
+    drafts.readSite(id),
+    drafts.listPages(id),
+    drafts.listPages(id, true),
+    drafts.usage(id),
     searchParams,
   ]);
   if (!site) notFound();
-  const assets = await (await getPageForgeReleaseRepository()).listAssets(id);
+  const assets = await (await getPageForgeReleases()).listAssets(id);
   return (
     <SiteSettingsView
       addTemplate={addStarterPage.bind(null, id)}

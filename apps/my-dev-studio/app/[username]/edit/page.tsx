@@ -77,7 +77,7 @@ export default async function EditCvPage({
         canModerate ? (
           <ReviewSection
             handleReview={submitPortfolioReviewAction}
-            reviews={await loadPendingPortfolioReviews(workspace.client)}
+            reviews={await loadPendingPortfolioReviews()}
           />
         ) : undefined
       }

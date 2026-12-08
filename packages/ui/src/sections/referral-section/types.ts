@@ -1,11 +1,11 @@
-import type { Language } from "@shared/config";
-import type { Referral } from "@shared/lib/types";
+import type { PortfolioLanguage } from "@shared/types";
+import type { Referral } from "@shared/types/db";
 
 export interface ReferralItemProps {
   children?: React.ReactElement;
   referral: Pick<Referral, "name" | "feedback" | "recommendation" | "relationship">;
 }
 export interface ReferralSectionProps {
-  language?: Language;
+  language?: PortfolioLanguage;
   referrals: Referral[];
 }

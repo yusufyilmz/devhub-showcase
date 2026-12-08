@@ -8,7 +8,7 @@ Package `@shared/assistant/cv` in `packages/assistant`.
 | `createCvDefinition` | pdfmake document definition |
 | `renderCv` | PDF bytes |
 | `cvHelpers` | Handlebars helpers shared with the CLI generator |
-| `cvFormats` | `classic`, `compact`, and `editorial` metrics inside `src/components/cv/data.ts` |
+| `cvFormats` | `classic`, `compact`, and `editorial` metrics inside `src/cv/pdf/data.ts` |
 
 | Export | File |
 | --- | --- |
@@ -41,14 +41,14 @@ The feature helper is `apps/my-dev-studio/services/cv/get-response.ts`. Change a
 
 ```sh
 pnpm --filter @shared/assistant typecheck
-pnpm exec vitest run --project unit packages/assistant/src/cv/components/render.test.ts
+pnpm exec vitest run --project unit packages/assistant/src/cv/pdf/render.test.ts
 ```
 
 ## Source folders
 
-- `src/components/cv/data.ts` prepares projected profile data and layout metrics.
-- `src/components/cv/definition.ts` owns document definitions and shared Handlebars helpers.
-- `src/components/cv/render.ts` configures safe in-memory fonts and produces PDF bytes.
+- `src/cv/pdf/data.ts` prepares projected profile data and layout metrics.
+- `src/cv/pdf/definition.ts` owns document definitions and shared Handlebars helpers.
+- `src/cv/pdf/render.ts` configures safe in-memory fonts and produces PDF bytes.
 - ATS content and section ordering live alongside those modules, with colocated tests.
 - `src/components/studio/import/` contains import/review controls; `src/components/studio/settings/` contains CV settings. Import these through `@shared/assistant/studio`.
 - `src/types/cv-template.d.ts` types the `@shared/assistant/cv.hbs` export.

@@ -1,8 +1,8 @@
 import { cache } from "react";
 
 import { isLocale } from "@shared/i18n";
-import { readPageForgeRelease } from "@shared/lib/repositories/pageforge-releases";
-import { pageForgeHandleSchema, pageForgeSlugSchema } from "@shared/lib/schemas/pageforge";
+import { readPageForgeRelease } from "@shared/lib/services/pageforge-releases";
+import { pageForgeHandleSchema, pageForgeSlugSchema } from "@shared/types";
 
 import { isPageForgeEnabled } from "./builder-access";
 

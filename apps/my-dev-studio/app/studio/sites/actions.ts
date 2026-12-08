@@ -4,9 +4,10 @@ import { notFound, redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeAuthoringSlugSchema, pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
 import { instantiatePageForgeTemplate } from "@shared/lib/services/pageforge-templates";
+import { pageForgeAuthoringSlugSchema, pageForgeIdSchema } from "@shared/types";
 import { logger } from "@shared/utils/logger";
 
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
@@ -18,7 +19,6 @@ import {
   sitePath,
   sitesPath,
 } from "@/services/pageforge/builder-paths";
-import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-repository";
 
 function reason(error: unknown) {
   if (error instanceof z.ZodError) return "invalid";
@@ -37,10 +37,10 @@ function reason(error: unknown) {
 }
 
 export async function createSite(form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   let id: string;
   try {
-    id = await repository.createSite(
+    id = await drafts.createSite(
       z.string().parse(form.get("handle")),
       {
         homePageId: null,
@@ -64,7 +64,7 @@ export async function createPageFromTitle(
   form: FormData,
 ) {
   const path = siteId ? newPagePath(siteId) : newSitePath;
-  const repository = await requirePageForgeBuilder(path);
+  const drafts = await requirePageForgeBuilder(path);
   const input = form.get("title");
   const title = typeof input === "string" ? input.slice(0, 120) : "";
   let destination: string;
@@ -84,11 +84,11 @@ export async function createPageFromTitle(
       : `page-${requestId.slice(0, 8)}`;
     if (siteId) {
       const id = pageForgeIdSchema.parse(siteId);
-      const page = await repository.createTitledPage(id, name, draftSlug, requestId);
+      const page = await drafts.createTitledPage(id, name, draftSlug, requestId);
       destination = pagePath(id, page);
     } else {
       const locale = await getInterfaceLocale(path);
-      const result = await repository.createFirstPage(name, draftSlug, locale, requestId);
+      const result = await drafts.createFirstPage(name, draftSlug, locale, requestId);
       destination = pagePath(result.siteId, result.pageId);
     }
   } catch (error) {
@@ -107,10 +107,10 @@ export async function createPageFromTitle(
 }
 
 export async function claimSiteHandle(siteId: string, form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
   try {
-    await repository.claimHandle(id, z.string().parse(form.get("handle")));
+    await drafts.claimHandle(id, z.string().parse(form.get("handle")));
   } catch (error) {
     redirect(`${sitePath(id)}?error=${reason(error)}#public-handle`);
   }
@@ -118,10 +118,10 @@ export async function claimSiteHandle(siteId: string, form: FormData) {
 }
 
 export async function saveSiteSettings(siteId: string, form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
   try {
-    const site = await repository.readSite(id);
+    const site = await drafts.readSite(id);
     if (!site) notFound();
     const navigation = z
       .string()
@@ -129,7 +129,7 @@ export async function saveSiteSettings(siteId: string, form: FormData) {
       .split(/[\s,]+/)
       .filter(Boolean);
     const language = z.string().parse(form.get("language"));
-    await repository.updateSiteSettings(id, {
+    await drafts.updateSiteSettings(id, {
       ...site.settings,
       footer: z.string().parse(form.get("footer")),
       homePageId: z.string().parse(form.get("homePageId")) || null,
@@ -145,11 +145,11 @@ export async function saveSiteSettings(siteId: string, form: FormData) {
 }
 
 export async function saveSiteTranslations(siteId: string, form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
   const path = `${sitePath(id)}/languages`;
   try {
-    const site = await repository.readSite(id);
+    const site = await drafts.readSite(id);
     if (!site) notFound();
     const sourcePageId = pageForgeIdSchema.parse(form.get("sourcePageId"));
     const pageId = form.get("pageId");
@@ -159,7 +159,7 @@ export async function saveSiteTranslations(siteId: string, form: FormData) {
     );
     if (pageId !== "")
       translations.push({ locale, pageId: pageForgeIdSchema.parse(pageId), sourcePageId });
-    await repository.updateSiteSettings(id, { ...site.settings, translations });
+    await drafts.updateSiteSettings(id, { ...site.settings, translations });
   } catch (error) {
     redirect(`${path}?error=${reason(error)}`);
   }
@@ -172,12 +172,12 @@ export async function manageSitePage(
   pageId: string | undefined,
   form: FormData,
 ) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
   let target: string;
   try {
     const action = z.enum(["create", "rename", "duplicate", "archive"]).parse(operation);
-    target = await repository.managePage(id, action, {
+    target = await drafts.managePage(id, action, {
       pageId: pageId ? pageForgeIdSchema.parse(pageId) : undefined,
       requestId:
         action === "create" || action === "duplicate"
@@ -206,7 +206,7 @@ export async function manageSitePage(
 }
 
 export async function applyStarter(form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   let siteId: string;
   try {
     const input = z
@@ -224,7 +224,7 @@ export async function applyStarter(form: FormData) {
         key: form.get("template"),
         title: form.get("title"),
       });
-    siteId = await repository.applyTemplate(
+    siteId = await drafts.applyTemplate(
       input.key,
       input.handle,
       instantiatePageForgeTemplate(input),
@@ -240,7 +240,7 @@ export async function applyStarter(form: FormData) {
 }
 
 export async function addStarterPage(siteId: string, form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
   try {
     const [key, source] = z
@@ -253,7 +253,7 @@ export async function addStarterPage(siteId: string, form: FormData) {
       slug: z.string().parse(form.get("slug")),
       title: "Page starter",
     });
-    await repository.applyTemplate(key, undefined, template, id, {
+    await drafts.applyTemplate(key, undefined, template, id, {
       id: pageForgeIdSchema.parse(form.get("requestId")),
       selection: { slug: form.get("slug") as string, source },
     });
@@ -271,10 +271,10 @@ export async function changeImageApproval(
   _form: FormData,
 ) {
   await requirePageForgeBuilder();
-  const repository = await getPageForgeReleaseRepository();
+  const releases = await getPageForgeReleases();
   const id = pageForgeIdSchema.parse(siteId);
   try {
-    await repository.setAssetApproval(id, pageForgeIdSchema.parse(assetId), approved);
+    await releases.setAssetApproval(id, pageForgeIdSchema.parse(assetId), approved);
   } catch (error) {
     redirect(`${sitePath(id)}?error=${reason(error)}#images`);
   }
@@ -288,9 +288,9 @@ export async function setEditorImageApproval(
   approved: boolean,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   await requirePageForgeBuilder();
-  const repository = await getPageForgeReleaseRepository();
+  const releases = await getPageForgeReleases();
   try {
-    await repository.setAssetApproval(
+    await releases.setAssetApproval(
       pageForgeIdSchema.parse(siteId),
       pageForgeIdSchema.parse(assetId),
       approved,
@@ -302,9 +302,9 @@ export async function setEditorImageApproval(
 }
 
 export async function restoreDraftPage(siteId: string, pageId: string) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   try {
-    await repository.restorePage(pageForgeIdSchema.parse(siteId), pageForgeIdSchema.parse(pageId));
+    await drafts.restorePage(pageForgeIdSchema.parse(siteId), pageForgeIdSchema.parse(pageId));
   } catch (error) {
     redirect(`${sitePath(siteId)}?error=${reason(error)}`);
   }

@@ -1,6 +1,6 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { PortfolioPreview } from "./portfolio-preview";
 
 function Example({ width = 1120 }: { width?: number }) {

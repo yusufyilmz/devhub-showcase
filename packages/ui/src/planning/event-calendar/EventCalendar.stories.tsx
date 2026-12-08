@@ -23,7 +23,7 @@ const meta = {
   component: EventCalendar,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Planning/EventCalendar",
+  title: "UI/Planning/Event Calendar",
 } satisfies Meta<typeof EventCalendar>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
-import type { AssistantTaskOptions } from "@shared/lib/profiles";
+import type { AssistantTaskOptions } from "@shared/types";
+import { profile } from "@shared/types";
 
 import { AssistantFeedback, AssistantTools, PublishedSources } from "./assistant-tools";
 
@@ -32,7 +32,7 @@ function Example() {
     </div>
   );
 }
-const meta = { component: Example, title: "Assistant/Portfolio/Assistant Tools" } satisfies Meta<
+const meta = { component: Example, title: "UI/Portfolio/Assistant Tools" } satisfies Meta<
   typeof Example
 >;
 export default meta;

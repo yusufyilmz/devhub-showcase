@@ -1,8 +1,8 @@
 "use client";
 
-import type { PortfolioProfile } from "@shared/config";
-import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/cv-import";
-import { profileSchema } from "@shared/lib/profiles";
+import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/services/cv-import";
+import type { PortfolioProfile } from "@shared/types";
+import { profileSchema } from "@shared/types";
 import { Checkbox } from "@shared/ui/checkbox";
 import { EditorField, LinesField } from "@shared/ui/forms";
 import { Label as LibraryLabel } from "@shared/ui/label";

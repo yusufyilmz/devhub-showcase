@@ -1,7 +1,8 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { ChatRole } from "../../../lib/src/types";
+import { ChatRole } from "@shared/types";
+
 import { chatStorage } from "../storage/chatStorage";
 import { createChatStore } from "./chat-store";
 

@@ -1,6 +1,6 @@
+import type { Education, ResourceService } from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
 import { keysToCamelCase } from "@shared/utils";
-
-import type { Education, ResourceService, SupabaseDbClient } from "../../types/index";
 
 export class EducationService implements ResourceService<Education> {
   private readonly dbClient: SupabaseDbClient;

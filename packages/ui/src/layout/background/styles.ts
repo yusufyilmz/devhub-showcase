@@ -40,6 +40,7 @@ export const backgroundVariants = cva(
         ice: "bg-linear-to-br from-cyan-400 via-blue-500 to-indigo-600",
         none: "",
         ocean: "bg-linear-to-br from-blue-400 via-blue-500 to-blue-600",
+        platform: "bg-[image:var(--platform-background-gradient)]",
         primary: "bg-linear-to-br from-primary to-primary/80",
         rainbow: "bg-linear-to-r from-red-500 via-yellow-500 to-green-500",
         secondary: "bg-linear-to-br from-secondary to-secondary/80",

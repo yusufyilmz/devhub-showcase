@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { portfolioIcon } from "@shared/assistant/portfolio-branding";
-import { createPortfolioMetadata } from "@shared/assistant/portfolio-metadata";
-import { getNameInitials, profile, urls } from "@shared/config";
-import { listPublishedPortfolioLinks } from "@shared/lib/published-profile";
+import { getNameInitials, urls } from "@shared/config";
+import { listPublishedPortfolioLinks } from "@shared/lib/services/published-profile";
+import { profile } from "@shared/types";
 
 import { platformSeo } from "@/services/site/get-site";
+
+import { portfolioIcon } from "./portfolio-branding";
+import { createPortfolioMetadata } from "./portfolio-metadata";
 
 const portfolioMetadata = (
   profile: Parameters<typeof createPortfolioMetadata>[0],

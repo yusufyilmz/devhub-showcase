@@ -4,7 +4,7 @@ import type React from "react";
 import { useState } from "react";
 
 import { useMessages } from "@shared/i18n/react";
-import type { ChatType } from "@shared/lib/types";
+import type { ChatType } from "@shared/types";
 
 import { IconButton } from "../../actions/icon-button";
 import { Input as LibraryInput } from "../../forms/input";

@@ -1,6 +1,5 @@
-import { portfolioIcon } from "@shared/assistant/portfolio-branding";
-
 import { getUsernameProfile } from "@/services/portfolio/get-profile";
+import { portfolioIcon } from "@/services/portfolio/portfolio-branding";
 
 export const dynamic = "force-dynamic";
 

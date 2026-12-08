@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   render: vi.fn(),
   resolve: vi.fn(),
 }));
-vi.mock("@shared/lib/published-profile", () => ({
+vi.mock("@shared/lib/services/published-profile", () => ({
   readPortfolioAccessStatus: vi.fn().mockResolvedValue(null),
   readPublicProfileByUsername: mocks.publicRead,
   resolvePublishedUsername: mocks.resolve,

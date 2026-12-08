@@ -6,7 +6,7 @@ import {
   readPublicProfile,
   readPublicProfileByUsername,
   resolvePublishedUsername,
-} from "@shared/lib/published-profile";
+} from "@shared/lib/services/published-profile";
 
 import { readProtectedProfile } from "@/services/portfolio/get-access-session";
 

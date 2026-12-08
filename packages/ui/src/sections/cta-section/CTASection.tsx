@@ -3,7 +3,7 @@ import "../section/sections.css";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { getPortfolioCopy, getSocialWork } from "@shared/config";
+import { getPortfolioCopy, getSocialWork } from "@shared/types";
 import { safeLink } from "@shared/utils";
 
 import { CTABlock } from "../../actions/cta-block/CTABlock";

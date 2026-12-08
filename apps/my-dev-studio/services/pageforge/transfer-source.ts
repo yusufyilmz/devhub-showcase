@@ -2,16 +2,13 @@ import { createHash } from "node:crypto";
 
 import { z } from "zod";
 
-import { requireConfirmedUser } from "@shared/auth";
-import { SupabaseProfileRepository } from "@shared/lib/profile";
-import { readPublicProfile } from "@shared/lib/published-profile";
 import {
   importPortfolioDraft,
   pageForgeTransferByteLimit,
   portfolioTransferFields,
   readPageForgeTransfer,
 } from "@shared/lib/services/pageforge-transfer";
-import { createServerClient } from "@shared/lib/supabase";
+import { readOwnedPortfolioTransferSource } from "@shared/lib/services/profile";
 
 const modeSchema = z.enum(["published", "draft", "file"]);
 const fieldsSchema = z.array(z.enum(portfolioTransferFields)).max(portfolioTransferFields.length);
@@ -19,19 +16,9 @@ const fieldsSchema = z.array(z.enum(portfolioTransferFields)).max(portfolioTrans
 export class PageForgeSourceUnavailable extends Error {}
 
 async function readOwnedPortfolio(isDraft: boolean) {
-  const client = await createServerClient();
-  const user = await requireConfirmedUser(client);
-  const { data, error } = await client
-    .from("portfolio_profiles")
-    .select("id")
-    .eq("owner_id", user.id)
-    .maybeSingle();
-  if (error || !data) throw new PageForgeSourceUnavailable();
-  const snapshot = isDraft
-    ? await new SupabaseProfileRepository(client, data.id).read()
-    : await readPublicProfile(data.id);
-  if (!snapshot) throw new PageForgeSourceUnavailable();
-  return snapshot.profile;
+  const profile = await readOwnedPortfolioTransferSource(isDraft ? "draft" : "public");
+  if (!profile) throw new PageForgeSourceUnavailable();
+  return profile;
 }
 
 async function getRawFile(form: FormData) {

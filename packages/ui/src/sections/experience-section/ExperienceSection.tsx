@@ -1,4 +1,4 @@
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { Section } from "../section";
 import { ExperienceList } from "./ExperienceList";

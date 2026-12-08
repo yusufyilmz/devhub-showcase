@@ -1,0 +1,29 @@
+{
+  "extends": ["//"],
+  "tags": ["app"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "description": "Build the Storybook Vite app.",
+      "env": ["VITE_*"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!**/*.mdx", ".env", ".env.*"],
+      "outputLogs": "new-only",
+      "outputs": ["dist/**"]
+    },
+    "build-storybook": {
+      "env": ["VITE_*", "STORYBOOK_*"],
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        ".env",
+        ".env.*",
+        "$TURBO_ROOT$/apps/my-dev-studio/views/**",
+        "$TURBO_ROOT$/apps/my-dev-studio/services/**",
+        "$TURBO_ROOT$/apps/my-dev-studio/public/examples/**",
+        "$TURBO_ROOT$/packages/*/package.json",
+        "$TURBO_ROOT$/packages/*/src/**",
+        "$TURBO_ROOT$/tools/test/fixtures/**",
+        "$TURBO_ROOT$/tools/test-fixtures/*.ts"
+      ]
+    }
+  }
+}

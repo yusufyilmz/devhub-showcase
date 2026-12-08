@@ -57,7 +57,7 @@ export interface BackgroundProps
     Omit<BackgroundVariants, "gradient"> {
   children?: React.ReactNode;
   dots?: DotsLayer;
-  effect?: "aurora" | "mesh" | "orbs" | "grid" | "spotlight" | "waves" | "grain";
+  effect?: "aurora" | "mesh" | "orbs" | "grid" | "spotlight" | "waves" | "grain" | "milky-way";
   gradient?: BackgroundVariants["gradient"] | GradientLayer;
   grid?: GridLayer;
   image?: BackgroundImage;

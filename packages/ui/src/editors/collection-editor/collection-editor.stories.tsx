@@ -49,7 +49,7 @@ const meta = {
   component: Example,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI/Sections/Editors/Collection Editor",
+  title: "UI/Editors/Collection Editor",
 } satisfies Meta<typeof Example>;
 
 export default meta;

@@ -1,10 +1,11 @@
-import { generateStructuredProposal } from "../chat/structured-proposal";
 import {
   fitnessProposalSchema,
   reminderProposalSchema,
   taskEditProposalSchema,
   workoutProposalSchema,
-} from "./schemas/fitness-assistant-contract";
+} from "@shared/types/fitness";
+
+import { generateStructuredProposal } from "../generation/structured-proposal";
 
 const instructions = {
   FITNESS:

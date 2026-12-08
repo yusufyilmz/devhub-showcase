@@ -1,4 +1,4 @@
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { newPagePath, newSitePath } from "./builder-paths";
 

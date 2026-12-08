@@ -236,14 +236,15 @@ describe("read-only artifact lookup", () => {
       { family: "actions/button", gaps: [], owner: "packages/ui" },
       { family: "cards/card", gaps: ["no-test"], owner: "packages/ui" },
     ];
-    fs.mkdirSync(path.join(root, ".agents/plans"), { recursive: true });
+    fs.mkdirSync(path.join(root, "docs/designs"), { recursive: true });
     fs.writeFileSync(
-      path.join(root, ".agents/plans/ledger.json"),
+      path.join(root, "docs/designs/ledger.json"),
       JSON.stringify({ date: "2026-12-07", families: rows, totals: { icons: 9, masters: 3 } }),
     );
     const result = searchLedgers("cards/card", { root });
     expect(result.response.total).toBe(1);
     const record = result.response.results[0]!;
+    expect(record.artifact).toBe("docs/designs/ledger.json");
     expect(record.heading).toBe("ledger: families[cards/card]");
     expect(record.content).toContain("no-test");
     expect(record.content).not.toContain("actions/button");

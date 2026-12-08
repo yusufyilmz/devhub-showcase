@@ -1,4 +1,4 @@
-import { getSocialWork } from "@shared/config";
+import { getSocialWork } from "@shared/types";
 import { safeLink } from "@shared/utils";
 
 import { presenterInlineStyle1, presenterStyles } from "../../sections/styles";

@@ -1,13 +1,13 @@
 import { z } from "zod";
 
 import { AuthAccessError, sameOrigin } from "@shared/auth";
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
+import { pageForgeIdSchema } from "@shared/types";
 import { logger } from "@shared/utils/logger";
 
 import { isPageForgeEnabled } from "@/services/pageforge/builder-access";
 import { sitePath } from "@/services/pageforge/builder-paths";
-import { getPageForgeReleaseRepository } from "@/services/pageforge/get-draft-repository";
 import { makePageForgeRendition, pageForgeImageLimit } from "@/services/pageforge/image-rendition";
 
 export async function POST(request: Request, { params }: { params: Promise<{ siteId: string }> }) {
@@ -25,14 +25,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ sit
       : Response.redirect(new URL(`${sitePath(id.data)}?media=${result}#images`, request.url), 303);
   if (Number(length) > pageForgeImageLimit + 8192) return back("invalid");
   try {
-    const repository = await getPageForgeReleaseRepository();
+    const releases = await getPageForgeReleases();
     const form = await request.formData();
     const file = form.get("image");
     const label = z.string().trim().min(1).max(120).safeParse(form.get("label"));
     const allocation = pageForgeIdSchema.safeParse(form.get("requestId"));
     if (!(file instanceof File) || !label.success || !allocation.success) return back("invalid");
     const rendition = await makePageForgeRendition(file);
-    const assetId = await repository.uploadAsset(id.data, label.data, rendition, allocation.data);
+    const assetId = await releases.uploadAsset(id.data, label.data, rendition, allocation.data);
     return back("uploaded", assetId);
   } catch (error) {
     return uploadFailure(error, back);

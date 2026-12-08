@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 export type ResponsivePortfolioPreviewProps = {
   children: ReactNode;
   arrange?: { active: boolean; disabled?: boolean; onToggle: () => void; saveAction?: ReactNode };

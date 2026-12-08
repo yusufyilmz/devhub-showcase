@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cn } from "cn";
 import { Braces, ChevronDown, Database, Layers, Terminal, Workflow } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";

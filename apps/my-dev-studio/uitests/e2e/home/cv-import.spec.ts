@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { authorableSectionTypes } from "@shared/config";
+import { authorableSectionTypes } from "@shared/types";
 
 test("homepage showcases working section previews, templates and CV import", async ({ page }) => {
   await page.goto("/");

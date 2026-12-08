@@ -1,6 +1,4 @@
-import type { PortfolioProfile } from "@shared/config";
-
-import type { ProfileSnapshot } from "../../schemas/profile/index";
+import type { PortfolioProfile, ProfileSnapshot } from "@shared/types";
 
 export type { ProfileSnapshot };
 export interface ProfileRepository {

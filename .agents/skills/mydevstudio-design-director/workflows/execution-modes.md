@@ -1,4 +1,4 @@
-# Execution modes: review, polish, design
+# Execution modes: review, organize, polish, design
 
 This file owns scope, permissions, rollback safety, coverage and reporting. It takes precedence over older workflow examples within this skill. Repository rules and the user's explicit scope still govern. Use the smallest workflow that achieves the goal; do not downgrade a substantial change merely to avoid required safeguards.
 
@@ -7,6 +7,7 @@ This file owns scope, permissions, rollback safety, coverage and reporting. It t
 | Request | Mode | Expected behavior |
 | --- | --- | --- |
 | Review this component; is anything wrong? | review | Inspect, classify, report; do not edit. |
+| Move Project Card to Cards and fix the Cover links. | organize | Relocate the original master and verify the same keys, properties, consumers and navigation. |
 | Review this and improve the styles if useful. | polish | Inspect first; edit only demonstrated issues. A no-change result is valid. |
 | Make this button's disabled state clearer. | polish | Check affected variants and consuming specimens; no full-page redesign. |
 | Create a board template or a new reusable component. | design | One native representative composition or component, then required variants. |
@@ -23,6 +24,12 @@ If the user asks for analysis and implementation in one message, use polish or d
 3. Classify each group: **Keep unchanged** (sound), **Improve** (specific observed defect/opportunity), **Blocked** (missing evidence/access). Separate defects from optional taste. Cite node links and actual evidence; for each finding state impact and proposed smallest fix. Preserve successful designs.
 
 Output: brief scope, prioritized findings, what should remain, and limitations. No full ten-step log, code parity audit, or rollout inventory unless explicitly requested.
+
+## Organize: preserve identity and visual behavior
+
+1. Record the original page and destination, node IDs and component keys, bindings, variant/property IDs, overrides, master references and affected prototype endpoints. Split ownership by page or dependency and coordinate a single writer for a shared master or destination.
+2. For a cross-page or substantial restructure, record a recoverable checkpoint. Immediately before moving, re-read touched nodes and destinations. If another editor changed the same scope, compare against the baseline and coordinate before proceeding. Move original nodes using a method that preserves IDs and keys. Preserve internal layout and approved artwork. Keep working copies separate from canonical masters.
+3. Re-read moved nodes, representative existing instances, Cover links and affected prototype destinations. Compare renders and play affected journeys when available. Record cross-page playback gaps separately from saved link validity. If dependency preservation fails, stop propagation and recover only the affected scope when safe.
 
 ## Polish: bounded improvement
 
@@ -43,6 +50,8 @@ Use [the full ten-step workflow](ten-step-figma-workflow.md). If a new compositi
 **Before any visible edit:** inspect the exact nodes and scope, capture an actual rendered baseline (matching content, theme, state and size), and record the affected IDs and keep/change decisions. For small, isolated fixes, record the exact original values or otherwise retain a scoped reversible edit path. A screenshot is comparison evidence, not an editable backup.
 
 **Before substantial edits** (multiple masters/groups, composition changes, shared property APIs, destructive changes, token changes, or a broad consumer impact), confirm a recoverable checkpoint. Prefer a named Figma version that the available tools can actually create and verify, or an isolated draft/duplicate with independent masters and relevant dependencies. A duplicated instance still bound to the same edited master is not a recoverable baseline. Do not claim a saved version or branch without evidence. If versioning is unavailable, create an isolated proposal only if it can be safely verified; otherwise return a read-only plan. Never restore an entire collaborative file, delete originals, or publish a library without explicit approval.
+
+Figma Design version history is file-level. Open the relevant page within a saved version or inspect an isolated duplicate. Recover individual content only after checking impact on master identity and references. Coordinate with concurrent editors and avoid whole-file restore as a routine repair. [Figma version history](https://help.figma.com/hc/en-us/articles/360038006754-View-a-file-s-version-history)
 
 **Shared masters:** identify parent component sets, nested dependencies, relevant in-file instances, and any known published or remote consumers. Record affected approved areas. If a global edit could change areas outside scope, or consumers cannot be enumerated reliably, do not edit the shared master/global token in place. Use a scoped instance override, a separate local proposal, or ask for approval to change the shared dependency. Do not detach or swap existing instances as a shortcut. Keep upstream core/shadcn components and foundation tokens unchanged unless explicitly requested. Test representative approved consumers if a shared edit is authorized; mark unknown external consumers as unknown rather than asserting no impact.
 

@@ -1,7 +1,8 @@
+import { createEmptyProfile } from "@shared/types";
+import type { Json, SupabaseDbClient } from "@shared/types/supabase";
+
 import { ProfileSetupError } from "../../repositories/profile/contract";
 import { SupabaseProfileRepository } from "../../repositories/profile/index";
-import { createEmptyProfile } from "../../schemas/profile/index";
-import type { Json, SupabaseDbClient } from "../../types/index";
 
 /** Resolve identity from the verified session, never from a request body or email. */
 export async function ensureUserProfile(

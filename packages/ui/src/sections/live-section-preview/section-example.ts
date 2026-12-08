@@ -3,7 +3,7 @@ import {
   authorableSections,
   type CustomSection,
   getSectionRenderers,
-} from "@shared/config";
+} from "@shared/types";
 
 import type { SectionProps } from "../types";
 

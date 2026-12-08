@@ -27,10 +27,10 @@ const nextConfig = {
   transpilePackages: [
     "@shared/env",
     "@shared/i18n",
-    "@shared/calendar",
     "@shared/ui",
     "@shared/auth",
     "@shared/config",
+    "@shared/types",
     "@shared/lib",
     "@shared/assistant",
     "@shared/runtime",

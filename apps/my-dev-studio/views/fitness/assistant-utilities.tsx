@@ -2,12 +2,13 @@
 
 import { useMemo, useRef, useState } from "react";
 
-import { quantityLabel, WeeklyPlanningService } from "@shared/lib/meal";
-import { dateLabel, monday, type Workspace } from "@shared/lib/types";
+import { quantityLabel, WeeklyPlanningService } from "@shared/lib/services/meal";
 import type { NotificationMessage } from "@shared/notifications";
+import type { Workspace } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
+import { dateLabel, monday } from "@shared/utils/date";
 
 const weekly = new WeeklyPlanningService();
 

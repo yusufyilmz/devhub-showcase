@@ -8,8 +8,8 @@ const mocks = vi.hoisted(() => ({
   upsert: vi.fn(),
 }));
 vi.mock("@shared/auth", () => ({ requireConfirmedUser: mocks.confirmed }));
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => ({ from: mocks.from }),
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => ({ from: mocks.from }),
 }));
 vi.mock("next/cache", () => ({ refresh: mocks.refresh }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ set: mocks.setCookie }) }));

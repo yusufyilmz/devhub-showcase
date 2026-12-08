@@ -4,7 +4,7 @@ import {
   ProfileAccessError,
   ProfileConflictError,
   ProfileUsernameError,
-} from "@shared/lib/profile";
+} from "@shared/lib/services/profile";
 
 export async function readManagedBody(request: Request): Promise<unknown> {
   return parseManagedBody(await request.text());

@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { ReviewState } from "@shared/lib/types";
 import { useNotification } from "@shared/runtime/notifications";
+import { ReviewState } from "@shared/types/db";
 
 import { StudioButton } from "../../actions/studio-button";
 import type { ReviewButtonOptions } from "./types";

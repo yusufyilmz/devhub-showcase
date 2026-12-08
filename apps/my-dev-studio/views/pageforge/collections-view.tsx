@@ -1,4 +1,4 @@
-import type { PageForgeCollectionDraft } from "@shared/lib/repositories/pageforge-collections";
+import type { PageForgeCollectionDraft } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";

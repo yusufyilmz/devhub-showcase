@@ -2,13 +2,11 @@
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 
-import { projectPublicProfile } from "../../../../packages/config/src/portfolio/public-projection.ts";
-import { portfolioThemes } from "../../../../packages/config/src/portfolio/themes.ts";
-import { profile } from "../../../../packages/config/src/profile/profile.ts";
-import {
-  authorableSectionTypes,
-  getSectionRenderers,
-} from "../../../../packages/config/src/sections/authorable-sections.ts";
+import { projectPublicProfile } from "@shared/types/portfolio";
+import { portfolioThemes } from "@shared/types/portfolio/themes";
+import { profile } from "@shared/types/profile";
+import { authorableSectionTypes, getSectionRenderers } from "@shared/types/section/authorable";
+
 import { accountPreferencesFixture } from "./support/account-preferences-fixture.mjs";
 import { calendarFixture } from "./support/calendar-fixture.mjs";
 import { jobsFixture } from "./support/jobs-fixture.mjs";

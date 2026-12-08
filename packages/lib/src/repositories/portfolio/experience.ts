@@ -1,11 +1,10 @@
-import { keysToCamelCase } from "@shared/utils";
-
 import type {
   Experience,
   ExperienceWithCompanyProjectAndSkills,
   ResourceService,
-  SupabaseDbClient,
-} from "../../types/index";
+} from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
+import { keysToCamelCase } from "@shared/utils";
 
 export class ExperienceService implements ResourceService<ExperienceWithCompanyProjectAndSkills> {
   private readonly dbClient: SupabaseDbClient;

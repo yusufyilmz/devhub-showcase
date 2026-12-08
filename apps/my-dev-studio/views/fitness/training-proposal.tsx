@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import type { WorkoutProposal } from "@shared/assistant/fitness-contract";
-import type { Task } from "@shared/lib/types";
+import type { WorkoutProposal } from "@shared/assistant/fitness";
+import type { Task } from "@shared/types";
 import { Button } from "@shared/ui/button";
 
 export function TrainingProposal({

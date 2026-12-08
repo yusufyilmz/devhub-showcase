@@ -1,4 +1,4 @@
-import { portfolioTypes } from "@shared/config";
+import { portfolioTypes } from "@shared/types";
 
 import { isDraftStructure } from "./structure";
 import type { RecoveryRecord } from "./types";

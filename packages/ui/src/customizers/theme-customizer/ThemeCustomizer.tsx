@@ -5,14 +5,14 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "cn";
 import { CodeXml, RotateCcw } from "lucide-react";
 
+import { themeOptions } from "@shared/config/theme";
+import { useThemeStore } from "@shared/runtime/user";
 import {
   getPortfolioThemeAppearance,
   getPortfolioThemeVariables,
   type PortfolioTheme,
   portfolioThemes,
-} from "@shared/config";
-import { themeOptions } from "@shared/config/theme";
-import { useThemeStore } from "@shared/runtime/user";
+} from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";

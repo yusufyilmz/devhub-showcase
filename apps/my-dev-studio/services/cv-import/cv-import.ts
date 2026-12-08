@@ -1,9 +1,9 @@
 import { CvImportModel } from "@shared/assistant";
 import { requireConfirmedUser } from "@shared/auth";
-import { allowCvImport } from "@shared/lib/cache";
-import { CV_PROCESS_TIMEOUT_MS, CvImportError, validateCvFile } from "@shared/lib/cv-file";
-import { ProfileAccessError } from "@shared/lib/profile";
-import { createServerClient } from "@shared/lib/supabase";
+import { createClient as createServerClient } from "@shared/auth/server";
+import { CV_PROCESS_TIMEOUT_MS, CvImportError, validateCvFile } from "@shared/lib/services/cv-file";
+import { ProfileAccessError } from "@shared/lib/services/profile";
+import { allowCvImport } from "@shared/lib/services/rate-limits";
 
 import { env } from "@/env";
 

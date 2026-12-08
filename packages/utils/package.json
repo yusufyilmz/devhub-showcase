@@ -22,7 +22,6 @@
     "./date": "./src/date/index.ts",
     "./cache": "./src/cache/index.ts",
     "./errors": "./src/errors/index.ts",
-    "./types": "./src/types/api.ts",
     "./api-client": "./src/http/api-client.ts",
     "./fetcher": "./src/http/fetcher.ts",
     "./converters": "./src/converters/camel-case.ts",
@@ -51,7 +50,7 @@
     "short-uuid": "catalog:"
   },
   "devDependencies": {
-    "@shared/cli": "workspace:*",
+    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
@@ -61,7 +60,8 @@
     "remark-html": "catalog:",
     "remark-math": "catalog:",
     "remark-parse": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

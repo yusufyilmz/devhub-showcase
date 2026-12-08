@@ -13,7 +13,7 @@ const meta = {
   },
   component: ResponsivePortfolioPreview,
   tags: ["autodocs"],
-  title: "Assistant/Portfolio/Portfolio Preview/Responsive Portfolio Preview",
+  title: "UI/Portfolio/Portfolio Preview/Responsive Portfolio Preview",
 } satisfies Meta<typeof ResponsivePortfolioPreview>;
 export default meta;
 type Story = StoryObj<typeof meta>;

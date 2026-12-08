@@ -7,7 +7,7 @@ import {
   type PortfolioSection,
   sectionRendererViews,
   selectPortfolioContent,
-} from "@shared/config";
+} from "@shared/types";
 
 import { Card } from "../../cards";
 import {

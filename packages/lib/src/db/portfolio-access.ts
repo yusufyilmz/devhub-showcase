@@ -1,15 +1,15 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { ProfileSetupError } from "../repositories/profile/contract";
-import type { Database } from "../types/index";
+import type { Database } from "@shared/types/supabase";
 
-export function createPortfolioAccessServer({
-  url,
-  secret,
-}: {
+import { ProfileSetupError } from "../repositories/profile/contract";
+
+export type PortfolioAccessConfiguration = {
   url: string | undefined;
   secret: string | undefined;
-}) {
+};
+
+export function createPortfolioAccessServer({ url, secret }: PortfolioAccessConfiguration) {
   if (!url || !secret) throw new ProfileSetupError();
   const client = createClient<Database>(url, secret, {
     auth: { autoRefreshToken: false, persistSession: false },

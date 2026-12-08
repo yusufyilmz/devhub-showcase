@@ -25,7 +25,7 @@ export default async function ChatPage() {
   } catch {
     redirect("/login");
   }
-  const snapshot = await workspace.repository.read();
+  const snapshot = await workspace.readProfile();
   if (!snapshot) redirect("/studio");
   return (
     <Background className="min-h-dvh" effect="aurora">

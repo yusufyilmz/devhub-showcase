@@ -6,8 +6,8 @@ const mocks = vi.hoisted(() => ({
   maybeSingle: vi.fn(),
   select: vi.fn(),
 }));
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => ({
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => ({
     auth: { getUser: mocks.getUser },
     from: () => ({ select: mocks.select }),
   }),

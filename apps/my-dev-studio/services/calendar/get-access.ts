@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 
 import { requireConfirmedUser } from "@shared/auth";
-import { createServerClient } from "@shared/lib/supabase";
+import { createClient } from "@shared/auth/server";
 
 export async function calendarSession() {
-  const client = await createServerClient();
+  const client = await createClient();
   const user = await requireConfirmedUser(client).catch(() => null);
-  return { client, user };
+  return { user };
 }
 
 export function calendarJson(value: unknown, status = 200) {

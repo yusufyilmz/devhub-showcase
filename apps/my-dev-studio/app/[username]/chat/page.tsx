@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { publicChatSources } from "@shared/lib/profiles";
-import { readPublicProfileByUsername } from "@shared/lib/published-profile";
+import { readPublicProfileByUsername } from "@shared/lib/services/published-profile";
+import { publicChatSources } from "@shared/types";
 
 import { premiumChatAvailable } from "@/services/chat/get-access";
 import { PortfolioVisitorChat } from "@/views/portfolio-chat";

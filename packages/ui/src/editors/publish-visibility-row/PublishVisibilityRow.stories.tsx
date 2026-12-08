@@ -35,7 +35,7 @@ const meta = {
   },
   component: Example,
   tags: ["autodocs"],
-  title: "UI/Editors/PublishVisibilityRow",
+  title: "UI/Editors/Publish Visibility Row",
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -13,7 +13,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "UI/Editors/SectionTreeItem",
+  title: "UI/Editors/Section Tree Item",
 } satisfies Meta<typeof SectionTreeItem>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,4 +1,6 @@
-import { dateKey, type Workspace } from "../../types/index";
+import type { Workspace } from "@shared/types";
+import { dateKey } from "@shared/utils/date";
+
 import { ScheduleService } from "../schedule/index";
 
 const kinds = new Set(["meal", "supplement", "water", "workout"]);

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { createCvVariant } from "@shared/lib/profiles";
+import { createCvVariant } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";

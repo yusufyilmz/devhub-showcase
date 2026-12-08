@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 
 import { sameOrigin } from "@shared/auth";
-import { googleAuthorizationUrl } from "@shared/calendar/google";
+import { googleAuthorizationUrl } from "@shared/lib/services/calendar";
 
 import { calendarJson, calendarSession } from "@/services/calendar/get-access";
 import { googleConfig, googleCookieOptions, oauthCookie } from "@/services/calendar/get-google";

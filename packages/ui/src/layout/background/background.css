@@ -306,6 +306,28 @@
   }
 }
 
+/* The Milky Way is static in every motion mode. */
+[data-background-effect="milky-way"]::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(circle, var(--platform-dot) 0.75px, transparent 1.1px);
+  background-position: center 5px;
+  background-size: 22px 22px;
+  opacity: 0.28;
+  mask-image: radial-gradient(ellipse min(690px, 90vw) 415px at 50% 125px, black 5%, transparent);
+}
+
+[data-background-effect="milky-way"] > svg {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  width: min(100%, 1050px);
+  height: auto;
+  color: var(--platform-orbit);
+  transform: translate(-50%, -50%);
+}
+
 /* The decorative layers paint in DOM order over the surface and below the content. */
 [data-slot="background"]:has(
   > :is(

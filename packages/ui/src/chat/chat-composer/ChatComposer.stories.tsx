@@ -23,7 +23,7 @@ const meta = {
     );
   },
   tags: ["autodocs"],
-  title: "Assistant/Chat/Chat Composer",
+  title: "UI/Chat/Chat Composer",
 } satisfies Meta<typeof ChatComposer>;
 
 export default meta;

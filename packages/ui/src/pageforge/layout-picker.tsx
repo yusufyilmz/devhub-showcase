@@ -2,11 +2,7 @@
 
 import { useId, useState } from "react";
 
-import {
-  type PageForgePage,
-  pageForgeLayoutMoves,
-  pageForgeLayouts,
-} from "@shared/lib/schemas/pageforge";
+import { type PageForgePage, pageForgeLayoutMoves, pageForgeLayouts } from "@shared/types";
 
 import { Button } from "../actions/button";
 import { Label } from "../forms/label/label";

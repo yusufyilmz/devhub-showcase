@@ -15,7 +15,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-import type { TaskDetails } from "../types/task";
+import type { TaskDetails } from "@shared/types";
 
 const owner = () => uuid("user_id").notNull();
 const ownPolicy = (name: string) =>

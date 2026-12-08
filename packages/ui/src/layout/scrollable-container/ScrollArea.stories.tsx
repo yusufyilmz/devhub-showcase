@@ -5,7 +5,7 @@ import { ScrollArea } from "./ScrollArea";
 const meta = {
   component: ScrollArea,
   tags: ["autodocs"],
-  title: "UI/Layout/Scroll Area",
+  title: "UI/Layout/Scrollable Container/Scroll Area",
 } satisfies Meta<typeof ScrollArea>;
 
 export default meta;

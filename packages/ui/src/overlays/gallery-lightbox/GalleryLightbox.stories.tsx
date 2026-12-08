@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import { cardStoryImages } from "@fixtures/card-story-images";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../actions/button";
+import { cardStoryImages } from "../../storybook/card-story-images";
 import { GalleryLightbox } from "./GalleryLightbox";
 
 const items = [

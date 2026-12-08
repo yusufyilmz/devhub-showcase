@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { premiumAiConfigured } from "@shared/billing/server";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { AssistantView } from "@/views/pageforge/assistant";
@@ -15,7 +15,7 @@ export default async function PageForgeAssistantPage({
 }: {
   searchParams: Promise<{ siteId?: string; pageId?: string; placementId?: string }>;
 }) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const { siteId, pageId, placementId } = await searchParams;
   const enabled = premiumAiConfigured();
   if (!siteId && !pageId && !placementId) {
@@ -24,7 +24,7 @@ export default async function PageForgeAssistantPage({
   const scope = [siteId, pageId, placementId].map((id) => pageForgeIdSchema.safeParse(id));
   const [site, page, placement] = scope;
   if (!site?.success || !page?.success || !placement?.success) notFound();
-  const draft = await repository.readPage({ pageId: page.data, siteId: site.data });
+  const draft = await drafts.readPage({ pageId: page.data, siteId: site.data });
   if (!draft?.document.placements.some(({ id }) => id === placement.data)) notFound();
 
   return (

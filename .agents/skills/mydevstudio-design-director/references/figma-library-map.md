@@ -1,8 +1,24 @@
-# MyDevStudio Figma library map: inspect, do not assume completion
+# MyDevStudio Figma library map
 
-These are navigation pointers from prior work, not a claim that the current live file is unchanged. Check their node structure and visibility before making decisions. A design proposal is not the shipped React renderer. Preserve the existing completed Services pilot.
+Start with the selected page or family in the [MyDevStudio file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio). The December 8 page list is a navigation checkpoint. Check relevant nodes and actual approval as work resumes.
 
-## Existing shared foundations
+| Sidebar | Native owner |
+| --- | --- |
+| `00 - Cover` `2:287` | Entry shortcuts, directories, usage guide, references and linked examples. |
+| `01 - UI / Tokens & Themes` `1173:1040` | Semantic variables, independent preference modes, token specimens and links to Typography and Customizers. |
+| `02.01–02.04` | Colors `21:1150`, Lucide Icons `4:463`, flat Core (shadcn) `1149:734`, and Typography `1174:1042`. |
+| `02.05–02.16` | Actions, Cards, Forms, Overlays, Feedback, Layout, Planning, Socials, Editors, Displays, Navigation and Chat, respectively. Move the original UI master to its owning category when approved. |
+| Planned `02.17 - UI / Customizers` | Theme Customizer and Component Customizer, built from existing controls, styles and variables. Cover and Tokens & Themes link to their previews. |
+| `02.18 - UI / Assets` `1210:1040` | Orbit, Signal, Atlas and Form Study originals. Brand Assets, Media Placeholders and Decorative Assets are reserved groups. Project Card belongs to Cards. |
+| `03.01–03.14` | Section Library from Services `1158:6757` through Assistant & Chat `1158:6770`. Reuse foundation/UI assets and canonical section masters. |
+| `04`, `05.01–05.06`, `06.01–06.02` | Platform Marketing & Access, Studio, and Template Library. Keep management, billing and publishing here. |
+| `07`, `08.01–08.05` | User Websites. `07` owns published website pages. `08` groups Personal & Portfolio, Business & Commerce, Technology & Products, Education & Community, and Starters & Proposed. |
+| Planned `09.01–09.07` | User Applications. Start from the existing MyDevStudio Template App Pages `753:10874` and confirm exact family destinations before moving originals. |
+| `90`, `90.01`, `90.02` | Working copies and the Studio Creation/Publishing `1196:31014` and Template Library `1196:1650` prototypes. Canonical designs remain in their owning pages. |
+
+Use the historical anchors below only to recover design intent or compare an affected family. The former Shared UI index `116:794` and former Section Library index `287:7464` are archived. The old Header/Footer board is comparison evidence. Read one relevant pointer at a time.
+
+## Historical anchors
 
 | Scope | Native Figma reference | Code relationship |
 | --- | --- | --- |
@@ -15,7 +31,7 @@ These are navigation pointers from prior work, not a claim that the current live
 
 Do not create parallel palettes or normalize counts based on memory. User noted ten palette examples in custom shared UI; current code has multiple palette/theme dimensions. Inspect actual Figma collections and current semantic token source rather than assuming these numbers conflict.
 
-## Shipped/reconciliation references
+### Shipped and reconciliation references
 
 | Family | Reference | Status to recheck |
 | --- | --- | --- |
@@ -28,7 +44,7 @@ Do not create parallel palettes or normalize counts based on memory. User noted 
 | Gallery review slots | [188:1388](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=188-1388) | Review-local slots, not authoritative masters |
 | FAQ reconciliation | [188:2259](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=188-2259) | Review exists; verify current contents |
 
-## Batch groups
+### Earlier batch groups
 
 - [Plan 1 Services pilot masters](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=262-5814)
 - [Plan 2 Identity, headings and editorial](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=272-6430)
@@ -36,7 +52,7 @@ Do not create parallel palettes or normalize counts based on memory. User noted 
 
 Prior inspection only, re-evaluate now: Plan 2 Heading, Text, Legal Text and Table of Contents contained component sets and review content. About Hero, About, Hero, Profile, Team and Quickstart appeared as empty master/review placeholders. Plan 3 Showcase had partial review content; Video, YouTube, Instagram, Pinterest, Blog Page, Posts Grid, Clients and Awards reviews appeared empty. Those are preliminary discoveries, not automatic Verified or Missing decisions.
 
-## Previous design proposals: not shipped parity evidence
+### Earlier design proposals
 
 | Proposal | Node |
 | --- | --- |
@@ -47,16 +63,14 @@ Prior inspection only, re-evaluate now: Plan 2 Heading, Text, Legal Text and Tab
 
 These proposals contain fictional source copy and may include flattened one-off frames instead of true reusable instances. Audit compatibility before adopting. Keep proposals separate and labeled until React can support them.
 
-## Running references
+### Runtime references
 
 - [Storybook Services](https://yusufyilmz.github.io/devhub-showcase/?path=/story/ui-sections-services-section--default)
 - [Live section explorer](https://mydevstudio.vercel.app/#section-library)
 - React ownership: `packages/ui/src/sections` and metadata in `packages/config`.
 - Current source code and renderers win for shipped functionality; verified Figma masters and `DESIGN.md` for visual foundations.
 
-## Prior continuation and creative direction
-
-See [Figma library reconciliation plan](../../../plans/2026-12-05-figma-library-reconciliation.md). At the December 5 live inspection, Timeline had native Item (306:7788) and Collection (308:7864) sets. Inspect the latest file again; only complete genuine gaps and never reconstruct these masters wholesale. Use this pointer only for an explicitly authorized continuation task.
+### Prior creative direction
 
 The user preferred the editorial, asymmetric visual compositions in [Sonnet's Projects + Blog proposal (284:8128)](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=284-8128) and [About + Team proposal (284:7881)](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=284-7881), but noted missing finishing touches (backgrounds, shadows/effects, interaction/motion). Treat these as creative baselines, not production-complete masters.
 

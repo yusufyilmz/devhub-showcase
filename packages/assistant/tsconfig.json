@@ -5,8 +5,7 @@
     "paths": {
       "@/env": ["../../apps/my-dev-studio/env.ts"],
       "@/services/*": ["../../apps/my-dev-studio/services/*"],
-      "@/views/*": ["../../apps/my-dev-studio/views/*"],
-      "@fixtures/*": ["../../tools/test/fixtures/*"]
+      "@/views/*": ["../../apps/my-dev-studio/views/*"]
     },
     "types": ["node"],
     "verbatimModuleSyntax": true

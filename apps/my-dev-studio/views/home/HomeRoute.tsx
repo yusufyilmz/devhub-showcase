@@ -3,6 +3,7 @@ import { HomeChatLauncher } from "@shared/ui/chat";
 import { StudioCompanion } from "@shared/ui/chat/studio-companion";
 import type { PageAction } from "@shared/ui/home-section";
 
+import { saveAccountLocaleAction } from "@/services/account/save-account-locale";
 import { getAccountMenu } from "@/services/home/get-account-menu";
 import { getHomeAction } from "@/services/home/get-home-links";
 import { isPageForgeEnabled } from "@/services/pageforge/builder-access";
@@ -22,6 +23,7 @@ export async function renderHome(locale: Locale) {
         chatLauncher={<HomeChatLauncher locale={locale} />}
         createHref={createHref}
         locale={locale}
+        saveLocaleAction={action.signedIn ? saveAccountLocaleAction : undefined}
       />
       <StudioCompanion autoTips={false} defaultSide="right" signedIn={action.signedIn} />
     </>

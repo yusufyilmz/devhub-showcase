@@ -41,11 +41,11 @@ Periods use `formatPortfolioPeriod` from `@shared/config` with `cvLanguage`.
 
 ## Tests
 
-`src/components/cv/render.test.ts` covers the renderer. Extend it when layout metrics, a visibility flag, or escaping changes. Use a fictional profile. App route tests such as `app/[username]/cv.pdf/route.test.ts` cover authorization and response headers. Run both when the bytes or the route contract change.
+`src/cv/pdf/render.test.ts` covers the renderer. Extend it when layout metrics, a visibility flag, or escaping changes. Use a fictional profile. App route tests such as `app/[username]/cv.pdf/route.test.ts` cover authorization and response headers. Run both when the bytes or the route contract change.
 
 ```sh
 pnpm --filter @shared/assistant typecheck
-pnpm exec vitest run --project unit packages/assistant/src/cv/components/render.test.ts
+pnpm exec vitest run --project unit packages/assistant/src/cv/pdf/render.test.ts
 ```
 
 The root script `pnpm cv:generate` is a generator. Read `turbo/generators` before running it. Do not commit a generated PDF unless the task's deliverable is that file.

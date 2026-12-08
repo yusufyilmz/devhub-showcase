@@ -11,7 +11,6 @@
   "include": [
     "./lookup/**/*.ts",
     "./generators/**/*.ts",
-    "./tsdown/**/*.ts",
     "./catalog/**/*.ts",
     "./storybook/**/*.ts",
     "./links/**/*.ts",

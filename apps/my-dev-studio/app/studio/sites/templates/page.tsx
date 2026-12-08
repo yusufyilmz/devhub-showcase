@@ -1,10 +1,10 @@
-import { pageForgePageContentSchema } from "@shared/lib/schemas/pageforge";
 import {
   pageForgeStarter,
   pageForgeStarterCategories,
   pageForgeStarters,
   pageForgeTemplateKey,
 } from "@shared/lib/services/pageforge-templates";
+import { pageForgePageContentSchema } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Input } from "@shared/ui/input";

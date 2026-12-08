@@ -1,6 +1,10 @@
 "use client";
-import { type CvLayout, cvLayouts, type Language } from "@shared/config";
-import { normalizeCvProfile } from "@shared/lib/profiles";
+import {
+  type CvLayout,
+  cvLayouts,
+  normalizeCvProfile,
+  type PortfolioLanguage,
+} from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { EditorField, SelectField } from "../../forms";
@@ -29,7 +33,7 @@ export function CvVersionFields({ variant, onChange }: CvVersionFieldsProps) {
       />
       <SelectField
         label="Version language"
-        onChange={(cvLanguage) => update({ cvLanguage: cvLanguage as Language })}
+        onChange={(cvLanguage) => update({ cvLanguage: cvLanguage as PortfolioLanguage })}
         value={profile.cvLanguage ?? "en"}
       >
         <option value="en">English</option>

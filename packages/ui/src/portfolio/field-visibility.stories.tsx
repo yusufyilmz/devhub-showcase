@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { FieldVisibilityEditor } from "./field-visibility";
 
@@ -10,7 +10,7 @@ function Example() {
   const [draft, setDraft] = useState(profile);
   return <FieldVisibilityEditor onChange={setDraft} profile={draft} />;
 }
-const meta = { component: Example, title: "Assistant/Portfolio/Field Visibility" } satisfies Meta<
+const meta = { component: Example, title: "UI/Portfolio/Field Visibility" } satisfies Meta<
   typeof Example
 >;
 export default meta;

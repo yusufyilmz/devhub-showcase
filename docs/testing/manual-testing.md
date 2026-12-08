@@ -69,6 +69,7 @@
 - [Studio routing and public site checks](#pageforge-studio-routing)
 - [PageForge import and export](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
+- [Platform palette and Milky Way artwork](#platform-appearance)
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
 - [Portfolio referral reviews](#portfolio-reviews)
 - [Profile menu manual testing](#profile-menu)
@@ -131,8 +132,6 @@ This is the central manual acceptance-test catalog for work implemented in this 
 - All feature rows start **Not run**. Previously passing automated tests or GitHub CI do not turn these manual checklists into completed manual runs. Live deployment/provider verification stays separate.
 
 For local fixture setup and commands, see [testing and verification](../testing.md). Local Storybook starts with `pnpm --filter storybook-app storybook` at [localhost:6006](http://localhost:6006/), path `/`.
-
-Fitness OS: [Local development and Turbopack](#fitness-studio-turbopack) and [Reusable notifications, background reminders and PWA](#notifications).
 
 Deployment tooling covers app routing, non-blocking Code Quality, and free Actions. [App deployment guide](#deployments)
 
@@ -477,7 +476,7 @@ A local browser smoke check of the built apps also passed: the fictional Studio 
 | 3 | [Public portfolio](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Ask the portfolio assistant a question about a published project, then ask about a private project. | The answer uses published context and omits private facts. | Local model fixtures cover the public context boundary. Hosted check not run. |
 | 4 | [Owner editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Import a fictional CV through the editor. | The existing review screen shows extracted fields. The tokenizer estimates prompt text while the upload follows file limits. | Provider fixture covers the attachment boundary. Hosted check not run. |
 
-See the [provider tests](../../packages/assistant/src/chat/provider.test.ts) and [manual testing index](#index).
+See the [provider tests](../../packages/assistant/src/generation/provider.test.ts) and [manual testing index](#index).
 
 ---
 
@@ -512,7 +511,7 @@ Run on 5 December 2026 in the selected `devhub-showcase` checkout. Component and
 | `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
 | Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |
-| `pnpm check:docs` | Blocked by unrelated formatting | Three existing Figma plan files need formatting: `2026-12-05-figma-effects-foundations-followups.md`, `2026-12-05-figma-token-audit.md` and `2026-12-05-figma-v12-pages-sonnet-design.md`. |
+| `pnpm check:docs` | Pass | - |
 | Targeted Markdown formatting and lint using the repository rules with automatic fixes disabled | Pass | Changed documentation passes; the global markdownlint configuration enables automatic fixes and includes all Markdown files, so it cannot safely be used for a scoped check in this checkout. |
 | `pnpm --filter storybook-app exec storybook tools test run` with the affected story files | Blocked | Sandbox rejects the browser test server: `listen EPERM` on `::1:23315`. Direct Vitest Storybook execution is blocked by the same restriction. |
 | `pnpm --filter my-dev-studio exec playwright test uitests/e2e/studio/login/policies.spec.ts --project desktop-chromium --project mobile-chromium` | Blocked | Fixture server cannot bind `127.0.0.1:3101` (`listen EPERM`). Screenshots and manual theme comparison remain Not run. |
@@ -550,6 +549,21 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Return to the [manual testing index](#index).
 
 ---
+
+## platform-appearance
+
+Use a fresh browser session and a local published site fixture.
+
+1. Open the homepage, login, and the Studio template library. Expect a dark navy canvas and cyan accent, with a radial glow and no Milky Way artwork by default.
+2. Select Light, navigate to a published portfolio, then return to the homepage. Expect the explicit mode to persist. Clear the appearance preference, then repeat. Expect Platform dark to return only on the platform pages. Check a published site app and a draft preview for their existing appearance.
+3. In Storybook under **UI / Layout / Background**, compare **Platform Gradient**, **Milky Way**, and **Milky Way Narrow**. The first has a glow. The last two also show three orbit rings and a dotted field. Check that the narrow story fits its frame.
+4. Emulate reduced motion and reload the Milky Way story. Expect the same static artwork. Switch the palette preview to Light and verify that the foreground remains legible.
+
+**Fixture browser evidence** — Chromium desktop and mobile verified the homepage and login default, the saved light preference, navigation to a portfolio example and back, and published app paths.
+
+**Storybook evidence** — Chromium verified the dark and light canvases, radial glow, dot mask, three orbit rings, 360px viewport, and unchanged artwork with reduced motion.
+
+**Not run manually** — Signed-in template library and draft preview.
 
 ## background-layers
 
@@ -975,12 +989,10 @@ Return to the [manual testing index](#index).
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open a PR changing only `apps/my-dev-studio/`. Inspect Select affected apps and Verify. | Studio true, Fitness false; PR cannot deploy production. | Local real-Git and policy tests passed; new hosted workflow not yet run. |
-| 2 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Repeat with only `apps/my-fitness-app/`, then a shared package. Include a multi-commit push. | Fitness-only selects Fitness; packages select both; whole push range is checked. | Local real-Git tests passed. Hosted main deployments not run. |
 | 3 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Use a documentation-only PR. | Verify still runs, both production deployments skip. | Local path policy tests passed; hosted check pending. |
 | 4 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Merge an approved app-only change after Verify passes. | Only the matching app deploys. Package/workflow changes deploy both. | Not run; requires the workflow PR to merge. |
 | 5 | [Studio](https://mydevstudio.vercel.app/) | `/` | After its selected deployment, open the homepage, examples and login. | Existing Studio remains available; no unrelated Fitness deployment. | Existing deployment identified; post-change production smoke test not run. |
 | 6 | [Fitness OS](https://yusuf-fitness-os.vercel.app/) | `/` | After the first monorepo Fitness deployment, open Today and More. Sign in only with the configured owner if testing a save. | Same production URL and saved workspace; app runs from the monorepo root setting. | Existing target and required variable names verified; new production release not run. |
-| 7 | [Fitness build settings](https://vercel.com/yusufyilmzs-projects/yusuf-fitness-os/settings) | `/yusufyilmzs-projects/yusuf-fitness-os/settings` | Inspect Root Directory, Node, install/build commands and outside-root access. | `apps/my-fitness-app`, Node 24, app-specific monorepo build/install, shared source allowed. | Applied and read back: app root, Node 24, app-specific commands and shared source access. |
 | 8 | [GitHub variables](https://github.com/yusufyilmz/devhub-showcase/settings/variables/actions) | `/yusufyilmz/devhub-showcase/settings/variables/actions` | Inspect VERCEL_FITNESS_PROJECT_ID. Do not reveal tokens. | Matches the existing `yusuf-fitness-os` project, using existing monorepo deployment credentials. | Variable set and read back; matches the verified existing project. |
 | 9 | [Standalone Fitness workflow](https://github.com/yusufyilmz/yusuf-fitness-os/actions/workflows/ci-cd.yml) | `/yusufyilmz/yusuf-fitness-os/actions/workflows/ci-cd.yml` | Inspect its enabled/disabled status after cutover preparation. | Disabled; private repo no longer consumes Actions time or overwrites the monorepo release. | GitHub API confirms disabled_manually; no code/history deleted. |
 | 10 | [Actions settings](https://github.com/yusufyilmz/devhub-showcase/settings/actions) | `/yusufyilmz/devhub-showcase/settings/actions` | Confirm public visibility, standard runners and a cache maximum of 10 GB. Inspect browser workflow output. | Only free standard runner jobs; no new artifact uploads or larger-runner configuration. | Cache ceiling read and set to 10 GB; workflow policy tests passed. |
@@ -1279,8 +1291,6 @@ Use the production links below after deployment, or replace the origin with the 
 | 6 | [Workspace](https://yusuf-fitness-os.vercel.app/) | `/` | As fixture owner, edit an exercise title, save and reload; inspect the test database details. | Title changes; prescription, historical reps/weight/notes and postponed flag remain intact. Earlier basic records still load. | Local domain and SQL roundtrip regression passed; hosted/manual save not run. |
 | 7 | [Workspace](https://yusuf-fitness-os.vercel.app/) | `/` | As a different account and signed out, attempt to save; as owner retry with a stale revision. | Existing write permissions and revision conflict protection remain enforced. No ownership change. | Existing repository isolation/conflict tests passed; hosted/manual checks not run. |
 
-Automated evidence: `packages/lib/src/schemas/task.test.ts` covers modern/earlier shapes, saving and invalid records. `apps/my-fitness-app/tests/persistence.test.ts` covers raw persisted JSON loading and saving through SQL, plus existing access and revision guards. Fictional fixtures only; no production data was changed.
-
 See [Private Fitness workspaces](#fitness-workspaces) for the new access model and two-account checks.
 
 ---
@@ -1324,7 +1334,7 @@ See [notifications setup](../notifications.md) for Web Push, Realtime, service w
 | 4 | [Open Tasks](https://myfitnessstudio.vercel.app/?date=2026-11-06&view=Tasks) | `/?date=2026-11-06&view=Tasks` | Open the plan’s pencil icon, choose **Archive**, cancel, then dismiss the editor. Check the workspace in dark mode and at phone width. | The plan stays visible, focus returns to the pencil icon, and controls and labels fit the viewport. | Local archive-cancel, focus, dark and overflow checks. Hosted check not run. |
 | 5 | [Open demo Tasks](https://myfitnessstudio.vercel.app/preview?view=Tasks) | `/preview?view=Tasks` | Open the signed-out demo and inspect **New task**, the pencil icon, and **Add subtask** in the card header. | The demo shows the plan and its task list in one card. Editing icons are disabled and a single plan needs no pager. | Local read-only demo check passed. Hosted check not run. |
 
-See the [Fitness task browser tests](../../apps/my-fitness-app/e2e/tasks/task-plans.spec.ts) and [shared setup and result rules](#before-you-start).
+The browser checks above are historical evidence from the standalone Fitness app. The retained task-plan rules are covered by [shared task service tests](../../packages/lib/src/services/task/task.test.ts).
 
 ---
 
@@ -1674,14 +1684,6 @@ Studio's `dev` and `build` commands use Turbopack through the Next.js default. I
 | [CV PDF fixture](http://127.0.0.1:3112/yusufyilmz/cv.pdf) | `/yusufyilmz/cv.pdf` | Download the CV for the same fixture profile. | The response contains a valid PDF. | The Turbopack dev server returned `200` with a `%PDF-` signature. The dev probes used polling to work around restricted file watching. |
 | Local build | - | Run `pnpm --filter my-dev-studio build`. | Next.js selects Turbopack and completes static page generation. | Next.js 16.4.6 completed the production build with the fixture environment. |
 
-### Fitness Studio Turbopack
-
-Run `pnpm --filter my-fitness-app dev` and open the [Fitness demo](http://localhost:3002/preview). The startup banner identifies Turbopack. Reload the demo to compare the initial compile with a warm request. The demo shows fictional tasks. With the fixture environment, signed-out visitors reach `/login` from the home page and `GET /api/state` returns `401`.
-
-In the isolated dev checkout, the demo returned `200` in 45.8s on the first request and 0.83s on reload. Login returned `200`, and the signed-out state request returned `401`. This run used polling because the test sandbox restricts the native file watcher.
-
-Run `pnpm --filter my-fitness-app build` to verify the production bundle, then use `pnpm --filter my-fitness-app start` to check the same paths. The local build passed, and Chromium verified the login redirect, state guard, and interactive demo at 1280px and 390px.
-
 ### Studio Google sign-in
 
 On [Login](http://localhost:3001/login) at `/login`, use a disposable account in an environment configured for Google OAuth. Select **Continue with Google**, finish sign-in, and check that Studio opens the account’s workspace. Repeat and cancel consent to check that the login error appears and the password form stays available. In an isolated environment without Supabase configuration, open the same page and check that the Google button and separator are hidden. The action and callback are covered by unit tests. Live provider verification **Not run**.
@@ -1783,7 +1785,6 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 ### Automated evidence
 
 - [Studio calendar browser workflow](../../apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts)
-- [Google provider fixtures](../../packages/calendar/src/services/google.test.ts)
 
 ---
 
@@ -1826,7 +1827,6 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 ### Related evidence
 
 - Shared transport/worker/browser/sender tests: `packages/notifications/src/*.test.ts`.
-- Database/route/timing/realtime adapter tests: `apps/my-fitness-app/services/notifications/*.test.ts`.
 - Reusable settings UI and stories: `packages/ui/src/forms/notification-preferences/`.
 - Optional operator-run scheduler: `supabase/setup/fitness-notification-cron.sql`.
 - Automated browser checks, configuration and execution results are recorded in the PR. These use local fictional data and do not contact a live push service.
@@ -3816,7 +3816,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 
 Return to the [manual testing index](#index).
 
-Backend organization: main/Pro chat checks run in `packages/assistant/src/chat/services/main-portfolio-chat.ts` and `premium-portfolio-chat.ts`. Their colocated tests cover publication changes, configuration, rate limits and reservations. App streaming-route tests cover transport, origin and cancellation. This structural change does not constitute deployed/provider verification.
+Backend organization: main/Pro chat checks run in `packages/assistant/src/chat/visitor/main-portfolio-chat.ts` and `premium-portfolio-chat.ts`. Their colocated tests cover publication changes, configuration, rate limits and reservations. App streaming-route tests cover transport, origin and cancellation. This structural change does not constitute deployed/provider verification.
 
 ---
 

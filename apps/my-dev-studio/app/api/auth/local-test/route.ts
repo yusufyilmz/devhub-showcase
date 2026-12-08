@@ -1,5 +1,6 @@
 import { localTestLoginRequestAllowed } from "@shared/auth/login";
-import { createServerClient } from "@shared/lib/supabase";
+import { createClient as createServerClient } from "@shared/auth/server";
+import type { Database } from "@shared/types/supabase";
 
 import { env } from "@/env";
 import { requireWorkspace } from "@/services/admin/get-auth";
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const client = await createServerClient();
+    const client = await createServerClient<Database>();
     const { error } = await client.auth.signInWithPassword({ email, password });
     if (error) {
       return Response.json(

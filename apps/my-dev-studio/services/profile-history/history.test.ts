@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   eq: vi.fn(),
@@ -9,12 +9,15 @@ const mocks = vi.hoisted(() => ({
   workspace: vi.fn(),
 }));
 vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@/services/management/get-portfolios", () => ({ managedRepository: mocks.managed }));
+vi.mock("@shared/lib/services/managed-portfolios", () => ({
+  managedPortfolioWorkspace: mocks.managed,
+}));
 
+import { mockProfileWorkspace } from "../admin/workspace-fixture";
 import { listProfileHistory, readProfileRevision } from "./history";
 
 describe("revision history service", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.resetAllMocks();
     const chain = {
       eq: mocks.eq,
@@ -25,10 +28,10 @@ describe("revision history service", () => {
     };
     mocks.eq.mockReturnValue(chain);
     mocks.from.mockReturnValue(chain);
-    const context = {
-      client: { from: mocks.from },
-      repository: { read: async () => ({ id: "authorized-managed", revision: 4 }) },
-    };
+    const context = await mockProfileWorkspace(
+      async () => ({ id: "authorized-managed", revision: 4 }),
+      { from: mocks.from },
+    );
     mocks.managed.mockResolvedValue(context);
     mocks.workspace.mockResolvedValue(context);
   });

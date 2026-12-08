@@ -37,7 +37,7 @@ const meta: Meta<typeof Toggle> = {
     layout: "centered",
   },
   tags: ["autodocs"],
-  title: "UI/Buttons/Toggle",
+  title: "UI/Actions/Toggle",
 };
 
 export default meta;

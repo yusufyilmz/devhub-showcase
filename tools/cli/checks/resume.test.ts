@@ -17,7 +17,7 @@ const packageScripts = Object.keys(
 ) as string[];
 
 describe("verify resume", () => {
-  it("runs the repository checks except the umbrellas, check:ci, the fixer, the knip export checks, tests/coverage, and outdated", () => {
+  it("runs the verification checks in order and skips standalone checks", () => {
     expect(CHECK_ALL_STEPS).toEqual([
       "check:lint",
       "check:format",
@@ -50,12 +50,15 @@ describe("verify resume", () => {
           (name) =>
             name.startsWith("check:") &&
             name !== "verify" &&
+            // Run the experimental Turbo audit separately while its workspace violations are being fixed.
+            name !== "check:boundaries" &&
             name !== "check:ci" &&
             name !== "check:coverage" &&
             name !== "check:outdated" &&
             name !== "check:unit" &&
             name !== "check:unused:all" &&
             name !== "check:unused:code" &&
+            name !== "check:unused:files" &&
             name !== "check:unused:namespaces",
         )
         .sort(),

@@ -41,6 +41,17 @@ import { Background } from '@shared/ui/background'
 </Background>
 ```
 
+## Platform backdrop
+
+Use the Platform palette for the navy canvas and cyan accents. Add the radial glow and the optional Milky Way artwork through independent props.
+
+```tsx
+<Background gradient="platform">Platform content</Background>
+<Background gradient="platform" effect="milky-way">Featured content</Background>
+```
+
+The Milky Way adds a masked dot field and three orbit rings. It scales within the background and stays static with reduced motion.
+
 ## Layered effects
 
 Pass an options object to enable each decorative layer. Stack the layers on any surface variant. The order from back to front is gradient, grid, lines, then dots.
@@ -78,7 +89,8 @@ The mask applies to these decorative layers. Set `cursor: true` to follow the mo
 | --- | --- | --- | --- |
 | `variant` | `'default' \| 'primary' \| 'secondary' \| 'accent' \| 'card' \| 'muted' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'popover' \| 'transparent'` | `'default'` | Background variant |
 | `pattern` | `'none' \| 'dots' \| 'grid' \| 'diagonal' \| 'stripes' \| 'waves' \| 'noise'` | `'none'` | Background pattern |
-| `gradient` | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'rainbow' \| 'sunset' \| 'ocean' \| 'forest' \| 'fire' \| 'ice' \| 'earth' \| 'sky' \| 'cosmic'` or a gradient options object | `'none'` | Gradient background |
+| `gradient` | `'none' \| 'primary' \| 'secondary' \| 'accent' \| 'rainbow' \| 'sunset' \| 'ocean' \| 'forest' \| 'fire' \| 'ice' \| 'earth' \| 'sky' \| 'cosmic' \| 'platform'` or a gradient options object | `'none'` | Gradient background |
+| `effect` | 'aurora', 'mesh', 'orbs', 'grid', 'spotlight', 'waves', 'grain', 'milky-way' | — | Decorative background effect |
 | `overlay` | `'none' \| 'subtle' \| 'medium' \| 'strong' \| 'primary' \| 'accent' \| 'gradient'` | `'none'` | Overlay effect |
 | `animation` | `'none' \| 'pulse' \| 'bounce' \| 'spin' \| 'ping' \| 'wiggle' \| 'float' \| 'glow'` | `'none'` | Animation effect |
 | `blur` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'none'` | Backdrop blur |

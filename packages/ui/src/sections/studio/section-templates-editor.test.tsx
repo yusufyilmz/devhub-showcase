@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { type PortfolioProfile, profile, type SavedSectionTemplate } from "@shared/config";
 import type { SectionLibrary } from "@shared/runtime/studio";
+import { type PortfolioProfile, profile, type SavedSectionTemplate } from "@shared/types";
 
 import { SectionLibraryProvider } from "../../providers";
 import { SectionTemplatesEditor } from "./section-templates-editor";

@@ -59,8 +59,10 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `react`                     | `19.3.1`         | dependencies    |
 | `uuid`                      | `14.0.3`         | dependencies    |
 | `zustand`                   | `5.1.0`          | dependencies    |
-| `@shared/cli`               | `workspace:*`    | devDependencies |
+| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
+| `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `@types/react`              | `19.3.0`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
+| `vitest`                    | `5.1.1`          | devDependencies |

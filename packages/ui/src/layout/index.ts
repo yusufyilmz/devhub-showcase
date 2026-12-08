@@ -13,6 +13,8 @@ export * from "./list";
 export { MasonryGrid, type MasonryGridProps } from "./masonry-grid";
 export * from "./page-header";
 export * from "./page-shell";
+export * from "./page-variants/error-page";
+export * from "./page-variants/not-found-page";
 export * from "./page-variants/styles";
 export * from "./paper";
 export * from "./resizable/resizable";

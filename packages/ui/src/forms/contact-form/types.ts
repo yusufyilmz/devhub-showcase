@@ -1,3 +1,3 @@
-import type { Language } from "@shared/config";
+import type { PortfolioLanguage } from "@shared/types";
 
-export type ContactFormOptions = { email: string; language?: Language; preview?: boolean };
+export type ContactFormOptions = { email: string; language?: PortfolioLanguage; preview?: boolean };

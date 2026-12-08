@@ -9,13 +9,13 @@ import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
 import { LocaleProvider } from "@shared/i18n/react";
 import { StudioCompanion } from "@shared/ui/chat/studio-companion";
-import { PageShell } from "@shared/ui/page-shell";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
 import { readAccountPreferences } from "@/services/account/account-preferences-data";
 import { readWorkspaceSnapshot } from "@/services/admin/get-auth";
 import { getPublishedProfile } from "@/services/cv/get-published-profile";
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
+import { customDomainsEnabled, isHostedPageForgeHost } from "@/services/pageforge/domain-routing";
 import { getPublicPageForgePresentation } from "@/services/pageforge/public-release";
 import { getPublicProfile, getUsernameProfile } from "@/services/portfolio/get-profile";
 import { getPagePresentation } from "@/services/site/get-presentation";
@@ -26,6 +26,7 @@ import {
   isStudioPath,
   platformMetadata,
 } from "@/services/site/get-site";
+import { SitePageShell } from "@/views/site/site-page-shell";
 
 import {
   assignBillingProfileAction,
@@ -80,8 +81,16 @@ const getActiveProfile = cache(async () => {
   return orNullIfNotFound(() => getPublishedProfile());
 });
 
+function isCustomDomain(authority: string | null) {
+  if (!authority || !customDomainsEnabled()) return false;
+  const hostname = URL.parse(`http://${authority}`)?.hostname.replace(/\.$/, "");
+  return Boolean(hostname && !isHostedPageForgeHost(hostname));
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const path = (await headers()).get("x-profile-path") ?? "/";
+  const requestHeaders = await headers();
+  const path = requestHeaders.get("x-profile-path") ?? "/";
+  const customDomain = isCustomDomain(requestHeaders.get("host"));
   const pageForge = isPlatformPath(path) ? null : await getPublicPageForgePresentation(path);
   const platform = await isPlatformPage();
   const interfaceLocale =
@@ -90,12 +99,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const initialPreferences = await readAccountPreferences().catch(() => null);
   const showPublicCompanion =
     path === "/login" || path.endsWith("/access") || path.startsWith("/portfolios/examples/");
-  const { profile, documentLanguage, appearance, portfolioTheme, example } = getPagePresentation(
-    path,
-    platform,
-    snapshot,
-    interfaceLocale,
-  );
+  const {
+    profile,
+    documentLanguage,
+    appearance,
+    defaultBrand,
+    defaultTheme,
+    portfolioTheme,
+    example,
+  } = getPagePresentation(path, platform, snapshot, interfaceLocale);
   const publicPortfolio =
     !example &&
     !isStudioPath(path) &&
@@ -108,9 +120,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   );
 
   return (
-    <PageShell
+    <SitePageShell
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      customDomain={customDomain}
+      defaultBrand={defaultBrand}
+      defaultTheme={defaultTheme}
       documentLanguage={pageForge?.documentLanguage ?? documentLanguage}
       portfolioTheme={portfolioTheme}
       structuredData={pageForge ? undefined : structuredData}
@@ -122,6 +137,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </BillingProvider>
         {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
       </LocaleProvider>
-    </PageShell>
+    </SitePageShell>
   );
 }

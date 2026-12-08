@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthorableSectionType } from "@shared/config";
+import type { AuthorableSectionType } from "@shared/types";
 
 import { AboutHeroSectionEditor } from "../sections/about-hero-section/AboutHeroSectionEditor";
 import { AboutSectionEditor } from "../sections/about-section/AboutSectionEditor";

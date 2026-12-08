@@ -66,11 +66,7 @@ describe("Edit", () => {
 
   it("opens the original portfolio's review queue for its owner", async () => {
     const snapshot = { id: "main", profile: { name: "Alice" }, username: "alice" };
-    const client = {};
-    mocks.workspace.mockResolvedValue({
-      client,
-      user: { id: "owner-id" },
-    });
+    mocks.workspace.mockResolvedValue({ user: { id: "owner-id" } });
     mocks.snapshot.mockResolvedValue(snapshot);
     mocks.loadPending.mockResolvedValue([]);
     const result = await EditPage({
@@ -79,6 +75,6 @@ describe("Edit", () => {
     });
     expect(result.props.initialTab).toBe("Reviews");
     expect(result.props.reviews.props.reviews).toEqual([]);
-    expect(mocks.loadPending).toHaveBeenCalledWith(client);
+    expect(mocks.loadPending).toHaveBeenCalledExactlyOnceWith();
   });
 });

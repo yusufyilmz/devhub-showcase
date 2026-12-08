@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-import type { PageForgeAsset } from "@shared/lib/repositories/pageforge-releases";
+import type { PageForgeAsset } from "@shared/types";
 import {
   type PageForgeGalleryImage,
   type PageForgeGallerySection,
   pageForgeGalleryLimits,
-} from "@shared/lib/schemas/pageforge";
+} from "@shared/types";
 import { Badge } from "@shared/ui/badge";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";

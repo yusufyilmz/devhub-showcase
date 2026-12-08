@@ -7,12 +7,18 @@ import type { PageProvidersOptions } from "./types";
 export function PageProviders({
   accent,
   children,
+  defaultBrand,
   defaultTheme,
   portfolioTheme,
   request,
 }: PageProvidersOptions) {
   return (
-    <ThemeProvider accent={accent} defaultTheme={defaultTheme} portfolioTheme={portfolioTheme}>
+    <ThemeProvider
+      accent={accent}
+      defaultBrand={defaultBrand}
+      defaultTheme={defaultTheme}
+      portfolioTheme={portfolioTheme}
+    >
       <NotificationProvider>
         <StudioRequestProvider request={request}>
           {children}

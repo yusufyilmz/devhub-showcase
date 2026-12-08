@@ -466,7 +466,7 @@ const ChatDemo: React.FC = () => {
 const meta = {
   component: ChatDemo,
   parameters: { layout: "fullscreen" },
-  title: "Assistant/Chat",
+  title: "UI/Chat/Chat",
 } satisfies Meta<typeof ChatDemo>;
 
 export default meta;

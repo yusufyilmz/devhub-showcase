@@ -1,21 +1,21 @@
 import { type ComponentType, useState } from "react";
 
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
-import { sectionStory } from "@fixtures/section-story";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import type { SectionLibrary } from "@shared/runtime/studio";
 import {
   type AuthorableSectionType,
   authorableSections,
   authorableSectionTypes,
   profile as exampleProfile,
   type PortfolioProfile,
-} from "@shared/config";
-import type { SectionLibrary } from "@shared/runtime/studio";
+} from "@shared/types";
 
 import { EditSection } from "../../editors/editors";
 import { SelectField } from "../../forms";
 import { SectionLibraryProvider } from "../../providers";
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
+import { sectionStory } from "../../storybook/section-story";
 import {
   EducationEditor,
   ExperienceEditor,

@@ -44,7 +44,11 @@ function rememberMatch(row: StoredRow) {
 }
 
 vi.mock("@/services/jobs/get-config", () => ({
-  jobsServiceClient: () => ({
+  jobStorageSettings: () => ({ serviceRoleKey: "test-placeholder", url: "https://example.test" }),
+}));
+
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: () => ({
     from: (table: string) => ({
       insert: async (row: { job_count: number; new_count: number; user_id: string }) => {
         mocks.tables.push(table);

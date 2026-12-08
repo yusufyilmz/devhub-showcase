@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import type { LucideIcon } from "lucide-react";
 
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 
 export type DraftPreviewPaneProps = {
   profile: PortfolioProfile;

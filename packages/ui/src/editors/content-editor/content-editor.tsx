@@ -2,7 +2,7 @@
 
 import "../editor-controls.css";
 
-import { authorableSections, type CustomSection, getSectionRenderers } from "@shared/config";
+import { authorableSections, type CustomSection, getSectionRenderers } from "@shared/types";
 
 import { EditorField, LinesField, SelectField } from "../../forms";
 import { CollectionEditor } from "../collection-editor";

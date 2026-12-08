@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@shared/config";
+import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@shared/types";
 
 import { Card } from "../../cards";
 import { TimelineBody, TimelineHeader, TimelineIcon, TimelineItem } from "../../display";

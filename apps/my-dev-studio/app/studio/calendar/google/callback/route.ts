@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import { exchangeGoogleCode } from "@shared/calendar/google";
+import { exchangeGoogleCode } from "@shared/lib/services/calendar";
 
 import { calendarJson, calendarSession } from "@/services/calendar/get-access";
 import {

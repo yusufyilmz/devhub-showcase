@@ -25,7 +25,6 @@
     "@shared/assistant": "workspace:*",
     "@shared/auth": "workspace:*",
     "@shared/billing": "workspace:*",
-    "@shared/calendar": "workspace:*",
     "@shared/config": "workspace:*",
     "@shared/env": "workspace:*",
     "@shared/i18n": "workspace:*",
@@ -33,6 +32,7 @@
     "@shared/notifications": "workspace:*",
     "@shared/runtime": "workspace:*",
     "@shared/trello": "workspace:*",
+    "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*",
     "@shared/utils": "workspace:*",
     "@supabase/supabase-js": "catalog:",
@@ -44,14 +44,19 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
+    "@playwright/test": "catalog:",
+    "@shared/test-fixtures": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/postcss": "catalog:",
+    "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "postcss": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { RevisionHistory } from "./editor";
 
 const meta = {
   component: RevisionHistory,
-  title: "Assistant/Portfolio/Revision History/Editor",
+  title: "UI/Portfolio/Revision History/Editor",
 } satisfies Meta<typeof RevisionHistory>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {

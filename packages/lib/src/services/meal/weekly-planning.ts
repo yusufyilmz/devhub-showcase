@@ -1,7 +1,7 @@
+import type { Workspace } from "@shared/types";
+import { createTask, type Task } from "@shared/types";
 import { monday } from "@shared/utils/date";
 
-import { createTask, type Task } from "../../types/task";
-import type { Workspace } from "../../types/workspace";
 import { TaskService } from "../task/index";
 import { MealPlanningService } from "./planning";
 import { ShoppingListService } from "./shopping-list";

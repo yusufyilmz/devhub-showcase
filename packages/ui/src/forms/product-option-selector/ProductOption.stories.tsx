@@ -6,7 +6,7 @@ const meta = {
   args: { label: "Tomato", name: "colour", value: "tomato" },
   component: ProductOption,
   tags: ["autodocs"],
-  title: "UI/Forms/Product Option",
+  title: "UI/Forms/Product Option Selector/Product Option",
 } satisfies Meta<typeof ProductOption>;
 
 export default meta;

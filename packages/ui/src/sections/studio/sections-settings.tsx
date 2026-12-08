@@ -1,6 +1,6 @@
 import { Layers3, ListOrdered, PanelTop, SlidersHorizontal } from "lucide-react";
 
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";

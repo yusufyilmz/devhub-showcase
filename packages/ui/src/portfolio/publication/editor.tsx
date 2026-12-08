@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { projectPublicProfile } from "@shared/config";
+import { projectPublicProfile } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";

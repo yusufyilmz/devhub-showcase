@@ -1,4 +1,4 @@
-import type { AuthorableSectionType } from "@shared/config";
+import type { AuthorableSectionType } from "@shared/types";
 
 import { AboutHeroSection } from "../about-hero-section/AboutHeroSection";
 import { AboutSection } from "../about-section/AboutSection";

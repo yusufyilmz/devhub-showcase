@@ -7,12 +7,12 @@ import {
   getPortfolioSections,
   portfolioSectionIds,
   portfolioSectionLabels,
+  portfolioSectionSchema,
   portfolioTypes,
   profile,
+  profileSchema,
   sectionRegistry,
-} from "@shared/config";
-import { profileSchema } from "@shared/lib/profiles";
-import { portfolioSectionSchema } from "@shared/lib/section";
+} from "@shared/types";
 
 import { RegisteredSections } from "@/views/published/RegisteredSections";
 

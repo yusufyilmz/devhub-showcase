@@ -1,17 +1,14 @@
 import {
   type CustomSection,
+  customSectionSchema,
+  emptySection,
   getSectionRenderers,
   MAX_CUSTOM_SECTIONS,
   type SectionOptions,
   type SectionTemplateFile,
-} from "@shared/config";
-
-import { customSectionSchema } from "../../schemas/section/index";
-import {
-  emptySection,
   sectionTemplateFileSchema,
   sectionTypeFromPageForge,
-} from "../../schemas/section/templates";
+} from "@shared/types";
 
 type RecordValue = Record<string, unknown>;
 const object = (value: unknown): RecordValue =>

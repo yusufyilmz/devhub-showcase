@@ -1,12 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ pending: vi.fn(), requireAdmin: vi.fn() }));
+const mocks = vi.hoisted(() => ({ pending: vi.fn(), username: vi.fn() }));
 
-vi.mock("@/services/admin/get-auth", () => ({ requireAdmin: mocks.requireAdmin }));
-vi.mock("@shared/lib/studio", () => ({
-  ReviewService: class {
-    getPendingReviews = mocks.pending;
-  },
+vi.mock("@/services/review/get-service", () => ({
+  getModeratedPortfolioUsername: mocks.username,
+  loadPendingPortfolioReviews: mocks.pending,
 }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
@@ -26,10 +24,7 @@ describe("portfolio reviews route", () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    mocks.requireAdmin.mockResolvedValue({
-      client: {},
-      repository: { read: async () => ({ username: "current-owner" }) },
-    });
+    mocks.username.mockResolvedValue("current-owner");
     mocks.pending.mockResolvedValue([]);
   });
 
@@ -38,7 +33,7 @@ describe("portfolio reviews route", () => {
   });
 
   it("redirects unauthenticated requests before reading reviews", async () => {
-    mocks.requireAdmin.mockRejectedValue(new Error("Forbidden"));
+    mocks.username.mockRejectedValue(new Error("Forbidden"));
     await expect(ReviewsRedirect()).rejects.toThrow("Redirect: /login");
     await expect(PortfolioReviewPage(params("current-owner"))).rejects.toThrow("Redirect: /login");
     expect(mocks.pending).not.toHaveBeenCalled();

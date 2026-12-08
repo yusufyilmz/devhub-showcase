@@ -1291,3 +1291,59 @@
   --border: color-mix(in srgb, var(--foreground) 18%, transparent);
   --sidebar-border: color-mix(in srgb, var(--foreground) 18%, transparent);
 }
+
+/* MyDevStudio Platform. Studio is a separate palette. */
+:root {
+  --clr-platform-600: #76e0eb;
+}
+
+:is(:root, [data-theme])[data-theme="dark"][data-brand="platform"] {
+  --bg-rgb: 11 17 27; /* #0b111b */
+  --text-rgb: 237 243 250; /* #edf3fa */
+  --surface-rgb: 13 20 32; /* #0d1420 */
+  --surface-soft-rgb: 18 27 41; /* #121b29 */
+  --border-rgb: 32 45 59; /* #202d3b */
+  --muted-rgb: 154 170 189; /* #9aaabd */
+  --accent-rgb: 118 224 235; /* #76e0eb */
+  --danger-rgb: 255 148 153;
+}
+
+:is(:root, [data-theme])[data-theme="light"][data-brand="platform"] {
+  --bg-rgb: 246 248 251;
+  --text-rgb: 25 42 61;
+  --surface-rgb: 255 255 255;
+  --surface-soft-rgb: 236 242 248;
+  --border-rgb: 207 220 231;
+  --muted-rgb: 83 105 129;
+  --accent-rgb: 13 110 132;
+  --danger-rgb: 168 36 56;
+}
+
+[data-theme][data-brand="platform"] {
+  --background: rgb(var(--bg-rgb));
+  --foreground: rgb(var(--text-rgb));
+  --card: rgb(var(--surface-rgb));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: rgb(var(--accent-rgb));
+  --primary-foreground: var(--background);
+  --secondary: rgb(var(--surface-soft-rgb));
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: rgb(var(--muted-rgb));
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: rgb(var(--danger-rgb));
+  --destructive-foreground: var(--background);
+  --border: rgb(var(--border-rgb));
+  --ring: var(--primary);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}

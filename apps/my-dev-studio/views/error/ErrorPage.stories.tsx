@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { ErrorPage } from "@/views/error/ErrorPage";
+import { ErrorPage } from "@shared/ui/layout";
 
 const meta = {
   component: ErrorPage,

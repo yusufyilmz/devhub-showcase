@@ -12,7 +12,7 @@ import {
   portfolioAccentIds,
   portfolioAccents,
   portfolioThemes,
-} from "@shared/config";
+} from "@shared/types";
 
 import { Button } from "../../actions";
 import { StudioButton } from "../../actions/studio-button";

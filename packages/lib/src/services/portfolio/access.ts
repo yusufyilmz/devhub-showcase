@@ -1,8 +1,12 @@
 import { z } from "zod";
 
+import { validatePublicProfile } from "@shared/types";
+
+import {
+  createPortfolioAccessServer,
+  type PortfolioAccessConfiguration,
+} from "../../db/portfolio-access";
 import { ProfileSetupError, type ProfileSnapshot } from "../../repositories/profile/contract";
-import { validatePublicProfile } from "../../schemas/profile/index";
-import type { PortfolioAccessServer } from "../../types/portfolio";
 import { portfolioGrantCookie, verifyPortfolioGrant } from "./password";
 
 export const passwordRecordSchema = z.object({
@@ -19,10 +23,10 @@ const protectedSnapshotSchema = z.object({
 
 export function createProtectedProfileReader({
   readCookie,
-  accessServer,
+  accessConfiguration,
 }: {
   readCookie: (name: string) => Promise<string | undefined>;
-  accessServer: () => PortfolioAccessServer;
+  accessConfiguration: () => PortfolioAccessConfiguration;
 }) {
   async function readProtectedProfile(
     id: string,
@@ -31,7 +35,7 @@ export function createProtectedProfileReader({
     if (id !== "main" && !z.uuid().safeParse(id).success) return null;
     const value = await readCookie(portfolioGrantCookie(id));
     if (!value) return null;
-    const { client, secret } = accessServer();
+    const { client, secret } = createPortfolioAccessServer(accessConfiguration());
     const version = verifyPortfolioGrant(id, value, secret);
     if (!version) return null;
     const { data, error } = await client.rpc("read_protected_publication", {

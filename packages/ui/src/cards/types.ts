@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import type { VariantProps } from "class-variance-authority";
 
-import type { Language } from "@shared/config";
+import type { PortfolioLanguage } from "@shared/types";
 
 import type { SystemProps } from "../utils/system-props";
 import type {
@@ -245,8 +245,8 @@ export type StandardCardProps = BaseCardProps & CardShortcuts & { type?: "tilt" 
 
 export type CardProps =
   | StandardCardProps
-  | (RevealCardProps & { type: "reveal"; language?: Language })
-  | (RevealCardProps & { withReveal: true; type?: undefined; language?: Language })
+  | (RevealCardProps & { type: "reveal"; language?: PortfolioLanguage })
+  | (RevealCardProps & { withReveal: true; type?: undefined; language?: PortfolioLanguage })
   | (VariantCardProps & { type: "variants" })
   | (ContentCardProps & { type: "content" })
   | (AppearanceCardProps & { type: "appearance" })
@@ -373,4 +373,4 @@ export type AppearanceCardInlineStyle1Values = [
 ];
 
 export type VariantCardInlineStyle1Values = [CSSProperties["opacity"]];
-export type LocalizedRevealCardProps = RevealCardProps & { language?: Language };
+export type LocalizedRevealCardProps = RevealCardProps & { language?: PortfolioLanguage };

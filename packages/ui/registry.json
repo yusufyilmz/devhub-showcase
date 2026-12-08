@@ -329,7 +329,7 @@
           "use": "Missing page presentation"
         },
         {
-          "export": "`@shared/assistant/portfolio`",
+          "export": "`@shared/ui/portfolio`",
           "path": "`src/portfolio/index.ts`",
           "use": "Published portfolio layouts and studio tools"
         },
@@ -1205,7 +1205,8 @@
         "graphite",
         "copper",
         "aurora",
-        "studio"
+        "studio",
+        "platform"
       ],
       "companion": [
         "white",

@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-import { generateStructuredProposal } from "../chat/structured-proposal";
+import { applicationDraft } from "@shared/types";
+
+import { generateStructuredProposal } from "../generation/structured-proposal";
 
 const jobReviewSchema = z.object({
   gaps: z.array(z.string().max(300)).max(5),
@@ -40,12 +42,6 @@ export function assessJobMatches(
     signal,
   );
 }
-
-export const applicationDraft = z.object({
-  answers: z.array(z.object({ answer: z.string().max(500), question: z.string().max(180) })).max(4),
-  coverLetter: z.string().min(1).max(2800),
-  summary: z.string().min(1).max(650),
-});
 
 export function prepareJobApplication(context: { cv: unknown; job: unknown }, signal: AbortSignal) {
   return generateStructuredProposal(

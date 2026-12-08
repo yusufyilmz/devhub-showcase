@@ -1,6 +1,6 @@
 "use client";
 
-import { type Language, languages } from "@shared/config";
+import { languages, type PortfolioLanguage } from "@shared/types";
 
 import { Card } from "../cards";
 import { SelectField } from "../forms";
@@ -14,7 +14,9 @@ export function LanguageSettingsEditor({ profile, onChange }: LanguageSettingsEd
         <h2>Portfolio and CV languages</h2>
         <SelectField
           label="Portfolio language"
-          onChange={(value) => onChange({ ...profile, portfolioLanguage: value as Language })}
+          onChange={(value) =>
+            onChange({ ...profile, portfolioLanguage: value as PortfolioLanguage })
+          }
           value={profile.portfolioLanguage ?? "en"}
         >
           {languages.map((language) => (
@@ -25,7 +27,7 @@ export function LanguageSettingsEditor({ profile, onChange }: LanguageSettingsEd
         </SelectField>
         <SelectField
           label="CV language"
-          onChange={(value) => onChange({ ...profile, cvLanguage: value as Language })}
+          onChange={(value) => onChange({ ...profile, cvLanguage: value as PortfolioLanguage })}
           value={profile.cvLanguage ?? "en"}
         >
           {languages.map((language) => (

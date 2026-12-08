@@ -92,3 +92,6 @@ docs/references/figma-v12/
 
 debug-storybook.log
 .agents/handoffs/
+
+catalog.template.md
+debug-storybook.log

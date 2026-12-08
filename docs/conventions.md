@@ -21,7 +21,9 @@ flowchart TD
   reusable -->|Reusable UI| ui["packages/ui"]
   reusable -->|Reusable service| lib["packages/lib"]
   reusable -->|Generic helper| utils["packages/utils"]
-  reusable -->|Copy, types, or themes| config["packages/config"]
+  reusable -->|Shared settings or non-text constants| config["packages/config"]
+  reusable -->|Product text shown in HTML| i18n["packages/i18n"]
+  reusable -->|Shared contracts and validation| types["packages/types"]
   reusable -->|Sign-in or session helper| auth["packages/auth"]
   reusable -->|Browser hook or client store| runtime["packages/runtime"]
   reusable -->|Chat, companion, or CV| assistant["packages/assistant"]
@@ -81,7 +83,7 @@ Workspace auth and managed-portfolio access live in `services/admin` and `servic
 
 Choose the `src` layout from how many product areas the package owns.
 
-A package for one area, such as `@shared/calendar`, uses role folders directly under `src`:
+A package for one area, such as `@shared/trello`, uses role folders directly under `src`.
 
 | Folder         | What belongs there                 |
 | -------------- | ---------------------------------- |
@@ -93,9 +95,7 @@ A package for one area, such as `@shared/calendar`, uses role folders directly u
 | `utils/`       | Helpers with no screen or provider |
 | `schemas/`     | Types and validators               |
 
-`@shared/calendar` is that shape: the grid, agenda, event row, task form, and activity details are in `components/`; Google Calendar loading is in `services/`; `calendarRange` is in `utils/`; item and draft validation is in `schemas/`. The apps still own authentication, persistence, and domain-specific behavior.
-
-A package for many areas, such as `@shared/ui`, `@shared/lib`, and `@shared/assistant`, uses a folder per feature under `src` (`buttons/`, `jobs/`, `studio/`). Put `components/`, `services/`, `hooks/`, `utils/`, and `schemas/` inside the feature when that feature needs more than one role. Do not add a new top-level role folder to hold every feature.
+Organize packages that cover multiple areas by feature. For example, `@shared/assistant` groups code under `chat/`, `cv/`, `fitness/`, and `studio/`. Add role folders within a feature when it needs them. Lib groups domains inside the service and persistence layers described below.
 
 Keep a test next to the file it covers. Export through the package entry points. Do not import an app from a shared package.
 
@@ -124,17 +124,21 @@ Use shallow module paths and export only the symbols callers need. Keep browser,
 
 Reusable services, repositories, validation, typed database clients, and the Redis cache live in `packages/lib` (`@shared/lib`).
 
-`packages/lib/src` currently groups shared database code under `db/`, with `repositories/`, `services/`, `types/`, and `schemas/` beside it. New work follows the package source layout above: a feature folder first, then role folders inside that feature. Export through the shallow entry points in [architecture](architecture.md). Import `Database`, `Json`, and row types from `@shared/lib/types`.
+Put domain operations and their tests under `src/services/<domain>`. Keep persistence implementation in `src/db/`, `src/repositories/<domain>`, and `src/cache/`. Apps and shared packages use the declared `@shared/lib/services/<domain>` exports. Use `@shared/auth` for cookie and session binding and `@shared/types` for `Database`, `Json`, and row types.
+
+Define common input and result contracts in `@shared/types`. A service can re-export the types, schemas, and domain errors that callers use with its operations. Keep repository interfaces, client factories, tables, and query helpers private to lib. See the [service and persistence boundary](architecture.md#service-and-persistence-boundary).
 
 ### `packages/utils` — reusable helpers
 
-Generic functions with no portfolio, publication, or billing rules live in `packages/utils` (`@shared/utils`): logging, URL and date helpers, and other shared utilities. Localized portfolio copy and formatting stay in `packages/config`.
+Generic functions with no portfolio, publication, or billing rules live in `packages/utils` (`@shared/utils`): logging, URL and date helpers, and other shared utilities. Portfolio and CV locale definitions live in `packages/types/src/portfolio/languages.ts`.
 
 ### Other shared homes
 
 | Need | Location |
 | --- | --- |
-| Page copy, profile types, themes, section metadata | `packages/config` (`@shared/config`) |
+| Shared configuration, defaults, non-text constants, and portfolio templates | `packages/config` (`@shared/config`) |
+| Product-owned text rendered in HTML, locale selection, and message formatting | `packages/i18n` (`@shared/i18n`) |
+| Shared contracts, schemas, portfolio themes, and section metadata | `packages/types` (`@shared/types`) |
 | Sign-in and session helpers | `packages/auth` (`@shared/auth`) |
 | Browser hooks and client stores | `packages/runtime` (`@shared/runtime`) |
 | Assistant, chat, companion, and CV rendering | `packages/assistant` (`@shared/assistant`) |
@@ -143,6 +147,12 @@ Generic functions with no portfolio, publication, or billing rules live in `pack
 | Storybook for `@shared/ui` | `apps/storybook-app` |
 
 Shared packages do not import `apps/my-dev-studio` or that app's env module. The app imports the package and passes verified identity, cookies, and configuration in.
+
+### Interface text
+
+Add matching keys under `packages/i18n/src/messages/en/` and `packages/i18n/src/messages/tr/` for product-owned text rendered in HTML. This includes headings, labels, buttons, help text, validation errors, empty states, toasts, and accessible names. Load messages for the active locale with `getMessages` on the server or `useMessages` in React. Use named placeholders for dynamic values so each language can order the words naturally. User-authored profile and site content stays in the source document.
+
+Keep stable IDs, defaults, and numeric limits in their owning modules. Shared application constants belong in `@shared/config`. Values that define a schema's accepted input live with the contract in `@shared/types`. Localized labels for those values belong in the message catalogs.
 
 ### Examples
 
@@ -156,17 +166,27 @@ Shared packages do not import `apps/my-dev-studio` or that app's env module. The
 | Loading the signed-in owner's jobs for this app | `services/jobs/` |
 | Normalizing a job listing for every caller | `packages/lib` |
 | A date or URL helper with no domain rules | `packages/utils` |
-| FAQ or portfolio copy | `packages/config` |
+| A profile model or runtime schema shared across packages | `packages/types` |
+| A shared feature default or non-text constant | `packages/config` |
+| An FAQ answer, button label, or page error message | Matching English and Turkish catalogs in `packages/i18n` |
 
 ## Tooling and dependencies
 
 - Follow the Node engine and exact pnpm version in root `package.json`.
 - Install with `pnpm install --frozen-lockfile`; keep one pnpm lockfile.
-- Reference external dependencies with `catalog:` and pin versions in `pnpm-workspace.yaml`.
-- Reference internal packages with `workspace:*` and maintain explicit export maps.
+- Declare each dependency in the manifest of the package that imports it. Use `catalog:` for external versions managed in [pnpm-workspace.yaml](../pnpm-workspace.yaml), and use `workspace:*` for internal packages. Put test-only imports in `devDependencies`.
+- Import another workspace through its public export map. Keep TypeScript path aliases within their owning workspace. For example, import `@shared/types/workspace` for a workspace contract and `@shared/test-fixtures/page-profile` for shared test data.
 - Change the catalog, affected manifests and generated lockfile together.
 - Use Biome for formatting, lint and import assistance. Do not add competing formatter/linter configuration or weaken complexity limits max: 15 line.
 - Never hand-edit generated Next.js files or commit build output, reports, credentials or private exports.
+
+### Shared test and tooling code
+
+Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `@shared/test-fixtures`. Use `@shared/test` for harness setup and mocks. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
+
+Library packages import build defaults from `@shared/tsdown-config`. Repository commands live in `@shared/cli`, which can depend on application-facing shared packages. Figma templates live under `code-connect/templates/` and are checked with their [Code Connect configuration](../figma.config.json).
+
+Run `pnpm check:boundaries` and `pnpm check:architecture` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
 
 ## TypeScript and modules
 
@@ -176,7 +196,7 @@ Follow adjacent file naming and module structure. Export through package entry p
 
 ## React and presentation
 
-Keep server-side data access in app adapters and repositories. Add client boundaries only for browser interaction, hooks and state. Portable components must not depend on private data access, route-specific assumptions or authentication providers.
+Keep server-side data access behind domain services and use app adapters to bind the request context. Add client boundaries only for browser interaction, hooks and state. Portable components must not depend on private data access, route-specific assumptions or authentication providers.
 
 Reuse existing primitives, theme tokens, localization resources and section renderer/editor contracts. Preserve existing defaults and reduced-motion behavior. Use semantic controls, accessible names and visible focus. Handle loading, empty, error and mobile states deliberately.
 

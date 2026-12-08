@@ -2,10 +2,9 @@
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { type PortfolioProfile, selectPortfolioContent } from "@shared/config";
-import { getPortfolioResources } from "@shared/lib/portfolio";
-import { publicChatSources } from "@shared/lib/profiles";
-import type { ChatMessage } from "@shared/lib/types";
+import { getPortfolioResources } from "@shared/lib/services/portfolio";
+import type { ChatMessage } from "@shared/types";
+import { type PortfolioProfile, publicChatSources, selectPortfolioContent } from "@shared/types";
 import { ChatSection } from "@shared/ui/chat";
 import type { ReferralSection } from "@shared/ui/sections";
 

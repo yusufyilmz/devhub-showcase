@@ -3,8 +3,8 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
 
-import { ChatRole, type ChatType } from "@shared/lib/types";
 import { useChatMessages } from "@shared/runtime/chat";
+import { ChatRole, type ChatType } from "@shared/types";
 
 import { ChatMessageItem } from "./ChatMessageItem";
 

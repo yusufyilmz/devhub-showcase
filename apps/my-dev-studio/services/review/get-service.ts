@@ -1,8 +1,12 @@
-import { createPortfolioReviewService } from "@shared/lib/portfolio-reviews";
+import { createPortfolioReviewService } from "@shared/lib/services/portfolio-reviews";
 import { logger } from "@shared/utils/logger";
 
 import { requireAdmin } from "@/services/admin/get-auth";
-import { portfolioAccessServer } from "@/services/portfolio/get-access-session";
+import { portfolioAccessConfiguration } from "@/services/portfolio/get-access-session";
 
-export const { loadPendingPortfolioReviews, decidePortfolioReview, savePortfolioReferral } =
-  createPortfolioReviewService({ logger, portfolioAccessServer, requireAdmin });
+export const {
+  decidePortfolioReview,
+  getModeratedPortfolioUsername,
+  loadPendingPortfolioReviews,
+  savePortfolioReferral,
+} = createPortfolioReviewService({ logger, portfolioAccessConfiguration, requireAdmin });

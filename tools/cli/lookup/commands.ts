@@ -16,7 +16,7 @@ export function makeLookupCommands(): Command[] {
   return (
     [
       ["docs", searchDocs, "Search repository documentation sections"],
-      ["ledger", searchLedgers, "Search large JSON ledgers in .agents/plans by row or entry"],
+      ["figma", searchLedgers, "Search Figma inventories by row or entry"],
       ["skills", searchSkills, "Search skill instructions and references"],
       ["catalog", searchCatalog, "Search package catalog sections"],
       ["symbol", findSymbol, "Find every exact public symbol owner/subpath"],
@@ -34,7 +34,7 @@ export function makeLookupCommands(): Command[] {
     ] as const
   ).map(([kind, helper, description]) => {
     const command = new Command(kind)
-      .alias(`lookup:${kind}`)
+      .aliases(kind === "figma" ? ["lookup:figma", "ledger", "lookup:ledger"] : [`lookup:${kind}`])
       .description(`Read-only: ${description}`)
       .argument(
         kind === "section" ? "<id>" : "<query>",
@@ -51,7 +51,7 @@ export function makeLookupCommands(): Command[] {
         "--max-tokens <number>",
         "Final stdout budget using js-tiktoken 1.0.21 cl100k_base; encoding-specific estimate",
         Number,
-        ["design", "docs", "skills", "catalog", "ledger", "section"].includes(kind) ? 2500 : 1500,
+        ["design", "docs", "skills", "catalog", "figma", "section"].includes(kind) ? 2500 : 1500,
       )
       .addOption(
         new Option("--format <format>", "Output format; diagnostics always on stderr")

@@ -1,6 +1,6 @@
 import "../editor-controls.css";
 
-import { authorableSections, getSectionLayouts, type SectionOptions } from "@shared/config";
+import { authorableSections, getSectionLayouts, type SectionOptions } from "@shared/types";
 
 import { EditorField, SelectField } from "../../forms";
 import { editorPanelStyles, optionsEditorStyles } from "../styles";

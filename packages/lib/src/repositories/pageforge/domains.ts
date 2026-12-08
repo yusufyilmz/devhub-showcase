@@ -2,20 +2,12 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { env } from "@shared/env";
+import { type PageForgeDomainClaim, pageForgeDomainClaimSchema } from "@shared/types";
+import type { Database, SupabaseDbClient } from "@shared/types/supabase";
 
-import { discoveryClient } from "../../db/supabase";
-import type { Database, SupabaseDbClient } from "../../types";
-import { PageForgePersistenceError } from "./drafts";
+import { PageForgePersistenceError } from "../../services/pageforge/errors";
 
 const routeSchema = z.object({ active: z.boolean(), handle: z.string(), hostname: z.string() });
-const claimSchema = z.object({
-  active: z.boolean(),
-  challenge: z.uuid(),
-  hostname: z.string(),
-  verifiedUntil: z.string().nullable(),
-});
-export type PageForgeDomainClaim = z.output<typeof claimSchema>;
-
 export class PageForgeDomainRepository {
   constructor(private readonly client: SupabaseDbClient) {}
 
@@ -24,7 +16,7 @@ export class PageForgeDomainRepository {
       target_site: siteId,
     });
     if (error) throw new PageForgePersistenceError(error.code);
-    return data ? claimSchema.parse(data) : null;
+    return data ? pageForgeDomainClaimSchema.parse(data) : null;
   }
 
   async change(siteId: string, kind: "claim" | "detach", hostname?: string) {
@@ -37,13 +29,14 @@ export class PageForgeDomainRepository {
   }
 }
 
-export async function readPageForgeDomainRoute(input: {
-  hostname?: string;
-  target_handle?: string;
-}) {
-  const client = discoveryClient();
-  if (!client) return null;
-  const { data, error } = await client.rpc("pageforge_domain_route", input);
+export async function readPageForgeDomainRoute(
+  client: SupabaseDbClient,
+  input: { hostname?: string; handle?: string },
+) {
+  const { data, error } = await client.rpc("pageforge_domain_route", {
+    hostname: input.hostname,
+    target_handle: input.handle,
+  });
   if (error) throw new PageForgePersistenceError(error.code);
   return data ? routeSchema.parse(data) : null;
 }

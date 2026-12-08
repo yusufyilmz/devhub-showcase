@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 
 import { Bell, Dumbbell, PencilLine, Plus, ShoppingBasket, Sparkles } from "lucide-react";
 
-import {
-  canSuggestSubtasks,
-  planTasks,
-  reminderTarget,
-  workoutTarget,
-} from "@shared/assistant/fitness-context";
+import { canSuggestSubtasks, planTasks, reminderTarget } from "@shared/assistant/fitness-context";
+import { urls } from "@shared/config/urls";
+import { TaskService } from "@shared/lib/services/task";
+import { appendWorkoutDraft, workoutTarget } from "@shared/lib/services/workout-draft";
+import type { NotificationMessage } from "@shared/notifications";
+import type { Task, Workspace } from "@shared/types";
 import {
   type FitnessAssistantRequest,
   fitnessProposalSchema,
@@ -17,12 +17,7 @@ import {
   taskEditProposalSchema,
   type WorkoutProposal,
   workoutProposalSchema,
-} from "@shared/assistant/fitness-contract";
-import { appendWorkoutDraft } from "@shared/assistant/workout-draft";
-import { urls } from "@shared/config/urls";
-import { TaskService } from "@shared/lib/fitness";
-import type { Task, Workspace } from "@shared/lib/types";
-import type { NotificationMessage } from "@shared/notifications";
+} from "@shared/types/fitness";
 import { Alert, AlertDescription } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
 import { ChatComposer } from "@shared/ui/chat";

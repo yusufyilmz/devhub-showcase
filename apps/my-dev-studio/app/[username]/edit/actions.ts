@@ -1,11 +1,12 @@
 "use server";
 
-import type { ReviewState } from "@shared/lib/types";
+import { loadCvLibrary, saveCvLibrary } from "@shared/lib/services/cv-library";
+import { loadSectionLibrary, saveSectionLibrary } from "@shared/lib/services/section-library";
+import type { ReviewState } from "@shared/types";
 
 import { prepareInterview } from "@/services/assistant/interview-prep";
 import { assistantStatus, proposeStudioEdit } from "@/services/assistant/studio-assistant";
 import { cvImportStatus, extractCvImport } from "@/services/cv-import/cv-import";
-import { loadCvLibrary, saveCvLibrary } from "@/services/cv-variants/cv-library";
 import { googleProfileSetup, importGoogleProfile } from "@/services/google-profile/google-profile";
 import { readProfileKnowledge, saveProfile } from "@/services/profile/profile-save";
 import { listProfileHistory, readProfileRevision } from "@/services/profile-history/history";
@@ -15,10 +16,6 @@ import {
   loadPublicationSchedule,
 } from "@/services/publication/publication-schedule";
 import { decidePortfolioReview } from "@/services/review/get-service";
-import {
-  loadSectionLibrary,
-  saveSectionLibrary,
-} from "@/services/section-templates/section-library";
 
 export async function submitPortfolioReviewAction(
   id: string,

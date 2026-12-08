@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { PortfolioProfile, PortfolioType } from "@shared/config";
+import type { PortfolioProfile, PortfolioType } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { PortfolioTypePicker } from "@shared/ui/portfolio";
 import { CustomSectionsEditor, SectionSettingsEditor } from "@shared/ui/sections";

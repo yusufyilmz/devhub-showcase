@@ -181,9 +181,9 @@ export class ArtifactReader {
         kind === "catalog" ? this.catalogRecords(file) : this.sections(file, kind),
       );
   }
-  /** Large JSON ledgers in `.agents/plans`: one record per row or entry, never the whole file. */
+  /** Design inventory JSON in `docs/designs`: one record per row or entry, never the whole file. */
   ledgers(): LookupRecord[] {
-    return discoverJson(this.root, ".agents/plans").flatMap((file) => this.ledgerRecords(file));
+    return discoverJson(this.root, "docs/designs").flatMap((file) => this.ledgerRecords(file));
   }
   private ledgerRecords(file: string): LookupRecord[] {
     const content = this.read(file);

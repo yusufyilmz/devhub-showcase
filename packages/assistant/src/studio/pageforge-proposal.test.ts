@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { PageForgeSection } from "@shared/lib/schemas/pageforge";
+import type { PageForgeSection } from "@shared/types";
 
 import { buildPageForgeSiteProposal, editPageForgeSectionCopy } from "./pageforge-proposal";
 

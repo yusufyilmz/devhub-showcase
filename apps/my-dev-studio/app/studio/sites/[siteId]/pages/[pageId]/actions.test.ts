@@ -9,24 +9,16 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/services/pageforge/builder-access", () => ({ isPageForgeEnabled: mocks.enabled }));
 
-vi.mock("@shared/auth", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/auth")>()),
-  requireConfirmedUser: mocks.confirm,
-}));
-vi.mock("@shared/lib/supabase", () => ({ createServerClient: async () => ({ auth: {} }) }));
-vi.mock("@shared/lib/repositories/pageforge", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/lib/repositories/pageforge")>()),
-  PageForgeDraftRepository: class {
-    readPage = mocks.read;
+vi.mock("@shared/lib/services/pageforge-drafts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@shared/lib/services/pageforge-drafts")>()),
+  getPageForgeDrafts: async () => {
+    await mocks.confirm();
+    return { readPage: mocks.read, saveEdits: mocks.save };
   },
-}));
-vi.mock("@shared/lib/services/pageforge", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/lib/services/pageforge")>()),
-  savePageForgeEdits: mocks.save,
 }));
 
 import { AuthAccessError } from "@shared/auth";
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 
 import { loadPageDraftAction, savePageDraftAction } from "./actions";
 
@@ -80,6 +72,6 @@ describe("PageForge draft actions", () => {
     expect(await savePageDraftAction(siteId, pageId, body)).toHaveProperty("status", 409);
     mocks.save.mockResolvedValueOnce({ revision: 2 });
     expect(await savePageDraftAction(siteId, pageId, body)).toEqual({ revision: 2 });
-    expect(mocks.save).toHaveBeenCalledWith(expect.anything(), { pageId, siteId }, edit);
+    expect(mocks.save).toHaveBeenCalledWith({ pageId, siteId }, edit);
   });
 });

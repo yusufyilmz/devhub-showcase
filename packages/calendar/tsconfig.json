@@ -1,5 +1,0 @@
-{
-  "compilerOptions": { "types": ["node"] },
-  "extends": "@shared/typescript-config/react-library.json",
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
-}

@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 
-import { portfolioTypes } from "@shared/config";
+import { portfolioTypes } from "@shared/types";
 
 import { Label as LibraryLabel } from "../forms/label";
 import { RadioGroup, RadioGroupItem } from "../forms/radio-group";

@@ -1,6 +1,6 @@
 import type React from "react";
 
-import type { ChatMessage } from "@shared/lib/types";
+import type { ChatMessage } from "@shared/types";
 import { formatTimestamp } from "@shared/utils";
 
 import { Typography } from "../../display/typography";

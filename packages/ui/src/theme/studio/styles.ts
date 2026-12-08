@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { getPortfolioThemeVariables, getPreviewAccent, type PortfolioTheme } from "@shared/config";
+import { getPortfolioThemeVariables, getPreviewAccent, type PortfolioTheme } from "@shared/types";
 
 import { eyebrowClass } from "../../display/typography/eyebrow-class";
 import type { Accent } from "./types";

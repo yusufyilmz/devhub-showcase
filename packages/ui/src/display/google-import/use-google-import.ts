@@ -8,8 +8,8 @@ import {
   loadGoogleConsent,
   requestGoogleProfileConsent,
 } from "@shared/auth/providers";
-import type { GoogleProfileReview } from "@shared/lib/profiles";
 import { usePortfolioActions } from "@shared/runtime/studio";
+import type { GoogleProfileReview } from "@shared/types";
 
 export function useGoogleImport() {
   const { importProfile, setup } = usePortfolioActions().google;

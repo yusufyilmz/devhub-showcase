@@ -35,7 +35,7 @@ describe("HomePage", () => {
     mocks.enabled.mockReturnValue(true);
     mocks.action.mockResolvedValue(guest);
     mocks.example.mockResolvedValue(null);
-    mocks.session.mockResolvedValue({ action: guest, client: null });
+    mocks.session.mockResolvedValue({ action: guest, isPortfolioAdmin: null });
     class LayoutObserver {
       observe() {}
       disconnect() {}
@@ -76,7 +76,7 @@ describe("HomePage", () => {
   it("keeps Open Studio for a signed-in owner", async () => {
     const owner = { href: "/alice/edit", label: "Open your studio", signedIn: true };
     mocks.action.mockResolvedValue(owner);
-    mocks.session.mockResolvedValue({ action: owner, client: null });
+    mocks.session.mockResolvedValue({ action: owner, isPortfolioAdmin: null });
     render(await Page());
     expect(hrefs(/Open your studio/)).toContain("/alice/edit");
     expect(hrefs(createPageLabel)).toContain("/studio/sites/new");

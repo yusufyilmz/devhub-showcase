@@ -318,7 +318,7 @@ Users repaint the product through the Appearance dialog (`AppearanceOptions`). T
 | --- | --- | --- |
 | `data-theme` | light, dark (system resolves to one) | every token layer |
 | `data-accent` (platform) / `data-brand` (foundation hosts) | 17 palettes: white plus the 16 ramps below | `foundation/platform-rgb.css` / `tokens/palettes.css` |
-| `data-portfolio-theme` + `--portfolio-*` vars | 8 themes: studio, paper, graphite, bloom, gloom, ink, dune, harbor | `packages/config/src/portfolio/themes.ts`, `platform-rgb.css`, `portfolio/presets.css` |
+| `data-portfolio-theme` + `--portfolio-*` vars | 8 themes: studio, paper, graphite, bloom, gloom, ink, dune, harbor | `packages/types/src/portfolio/themes.ts`, `platform-rgb.css`, `portfolio/presets.css` |
 | `data-spacing`, `data-radius`, `data-border`, `data-shadow`, `data-font`, `data-weight`, `data-tracking`, `data-scale`, motion | presets in `themeOptions` | `tokens/appearance.css` |
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/primitives.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
@@ -352,6 +352,13 @@ The component theme defaults to a light gray scale. Brand color is a swap, not a
 Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Switching `data-brand` retints `--primary` and related surfaces. It does not change radii, type, or spacing.
 
 Dark mode inverts the component theme: background becomes `#0a0a0a` and primary becomes `#ffffff`. The published page has its own light theme through `data-theme="light"` on the studio RGB tokens.
+
+### Platform backdrop
+
+MyDevStudio platform pages start with the Platform palette in dark mode. Saved viewer preferences take precedence. Published websites and app pages keep their existing appearance defaults.
+
+Use `gradient="platform"` on `Background` for the radial glow and add `effect="milky-way"` when a surface needs the static dot field and orbit artwork. See the [Background component
+guide](packages/ui/src/layout/background/README.md).
 
 ## 04 Typography, spacing, shapes and elevation
 
@@ -751,7 +758,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 
 1. Look up [`packages/ui/CATALOG.md`](packages/ui/CATALOG.md), then inspect the matching exports in `packages/ui/package.json`. Prefer existing controls such as `@shared/ui/button`, `@shared/ui/cards`, `@shared/ui/page-shell`, `@shared/ui/site-header`, `@shared/ui/carousel`, `@shared/ui/empty-state`, `@shared/ui/skeleton`, `@shared/ui/dialog` and `@shared/ui/theme`.
 2. Build new shared primitives under `packages/ui/src/{actions,cards,core,forms,feedback,layout,navigation,display,overlays,chat,sections}` as appropriate. Put token definitions under `packages/ui/src/styles`; do not duplicate global styles in apps.
-3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/views/<domain>`, Studio assistant/published section composition in `packages/assistant` when shared, and Fitness-only screens in `apps/my-fitness-app/views/<domain>`. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
+3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/views/<domain>`, Studio assistant/published section composition in `packages/assistant` when shared. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
 4. Storybook must cover default, hover/focus, disabled, loading, error and dark states for new shared controls. Keep examples fictional, accessible and independent of live provider credentials.
 5. For reusable compositional inspiration, use [Once UI blocks](https://docs.once-ui.com/basics/structure) conceptually, adapting to the current shared UI system rather than introducing a competing component library.
 

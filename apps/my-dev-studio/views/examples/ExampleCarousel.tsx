@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/config";
+import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/types";
 
 import { exampleViewProfile, portfolioExamples } from "@/services/examples/data";
 

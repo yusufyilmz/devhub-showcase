@@ -1,6 +1,6 @@
-import type { CustomSection, Language } from "@shared/config";
+import type { CustomSection, PortfolioLanguage } from "@shared/types";
 
 export type PostOptions = {
   item: CustomSection["items"][number];
-  language?: Language;
+  language?: PortfolioLanguage;
 };

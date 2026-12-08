@@ -1,5 +1,5 @@
 import { format, getMessages, type Locale, localeNames } from "@shared/i18n";
-import type { PageForgeSettings } from "@shared/lib/schemas/pageforge";
+import type { PageForgeSettings } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui/native-select";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 
 export type FooterLink = { id?: string; href: string; label: ReactNode; external?: boolean };
 

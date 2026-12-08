@@ -1,6 +1,4 @@
-import type { CustomSection } from "@shared/config";
-import type { PageForgeCollectionProjection } from "@shared/lib/repositories/pageforge-collections";
-import type { PageForgePage } from "@shared/lib/schemas/pageforge";
+import type { CustomSection, PageForgeCollectionProjection, PageForgePage } from "@shared/types";
 
 import { BlogPageSection } from "../sections/blog-page-section/BlogPageSection";
 import { Post } from "../sections/blog-page-section/Post";

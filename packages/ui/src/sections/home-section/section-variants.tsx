@@ -7,7 +7,7 @@ import {
   authorableSections,
   type CustomSection,
   getSectionRenderers,
-} from "@shared/config";
+} from "@shared/types";
 
 import { ToggleGroup, ToggleGroupItem } from "../../actions/toggle-group";
 import {

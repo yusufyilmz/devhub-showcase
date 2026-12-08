@@ -33,16 +33,7 @@ import {
   Wrench,
 } from "lucide-react";
 
-import {
-  getPortfolioEntries,
-  type PortfolioEntryId,
-  type PortfolioProfile,
-  type PortfolioType,
-  portfolioTypes,
-} from "@shared/config";
 import { urls } from "@shared/config/urls";
-import type { ProfileSnapshot } from "@shared/lib/profile";
-import { createEmptyProfile, editCvPath } from "@shared/lib/profiles";
 import { draftStorage } from "@shared/runtime/storage";
 import {
   type ProfileActionResult,
@@ -50,6 +41,16 @@ import {
   usePortfolioActions,
 } from "@shared/runtime/studio";
 import { type StoredUser, useUserConfigStore, useUserStorageSync } from "@shared/runtime/user";
+import type { ProfileSnapshot } from "@shared/types";
+import {
+  createEmptyProfile,
+  editCvPath,
+  getPortfolioEntries,
+  type PortfolioEntryId,
+  type PortfolioProfile,
+  type PortfolioType,
+  portfolioTypes,
+} from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/cards";
 import { AgentCompanion } from "@shared/ui/chat";

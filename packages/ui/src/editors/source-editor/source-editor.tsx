@@ -2,7 +2,7 @@
 
 import "../editor-controls.css";
 
-import { authorableSections, type SectionSourceField } from "@shared/config";
+import { authorableSections, type SectionSourceField } from "@shared/types";
 
 import { SelectField } from "../../forms";
 import { Checkbox } from "../../forms/checkbox/checkbox";

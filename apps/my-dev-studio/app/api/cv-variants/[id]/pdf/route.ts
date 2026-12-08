@@ -1,8 +1,7 @@
 import { renderCv } from "@shared/assistant/cv";
 import template from "@shared/assistant/cv.hbs";
-import { AuthAccessError, requireConfirmedUser } from "@shared/auth";
-import { cvLibrarySchema } from "@shared/lib/profiles";
-import { createServerClient } from "@shared/lib/supabase";
+import { AuthAccessError } from "@shared/auth";
+import { readCvVariant } from "@shared/lib/services/cv-library";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,18 +9,9 @@ const headers = { "Cache-Control": "private, no-store" };
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const client = await createServerClient();
-    const user = await requireConfirmedUser(client);
-    const result = await client
-      .from("portfolio_cv_variants")
-      .select("variants,revision")
-      .eq("owner_id", user.id)
-      .maybeSingle();
-    if (result.error) throw new Error("storage");
-    const variant = cvLibrarySchema
-      .parse(result.data?.variants ?? [])
-      .find((item) => item.id === id);
-    if (!variant) return new Response("CV version not found.", { headers, status: 404 });
+    const result = await readCvVariant(id);
+    if (!result) return new Response("CV version not found.", { headers, status: 404 });
+    const { revision, variant } = result;
     const bytes = await renderCv(variant.profile, template, undefined, variant.order);
     const filename = variant.name.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 90);
     return new Response(new Uint8Array(bytes), {
@@ -30,7 +20,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         "Content-Disposition": `attachment; filename="${filename}.pdf"`,
         "Content-Type": "application/pdf",
         "X-Content-Type-Options": "nosniff",
-        "X-CV-Library-Revision": String(result.data?.revision),
+        "X-CV-Library-Revision": String(revision),
       },
     });
   } catch (error) {

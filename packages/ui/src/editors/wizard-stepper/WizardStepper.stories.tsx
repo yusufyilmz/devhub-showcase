@@ -15,7 +15,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "UI/Editors/WizardStepper",
+  title: "UI/Editors/Wizard Stepper",
 } satisfies Meta<typeof WizardStepper>;
 export default meta;
 type Story = StoryObj<typeof meta>;

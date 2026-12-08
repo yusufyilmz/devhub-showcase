@@ -8,7 +8,7 @@ description: Develops shared services, repositories, database clients, schemas,
 
 # Developing the lib package
 
-`packages/lib` is the workspace package `@shared/lib`. It owns shared backend implementations, validation, database/chat models, typed clients and Redis caching. Cache helpers are the `@shared/lib/cache` subpath, not a separate package.
+`packages/lib` is the workspace package `@shared/lib`. It owns shared backend implementations, validation, database/chat models, typed clients and Redis caching. Cache helpers are the `@shared/lib/services/rate-limits` subpath, not a separate package.
 
 Read [the file map](references/map.md), [the lib catalog](../../../packages/lib/CATALOG.md), and the current `packages/lib/package.json` exports before adding or moving a public entry point.
 
@@ -17,16 +17,16 @@ Read [the file map](references/map.md), [the lib catalog](../../../packages/lib/
 - Put database connections, Drizzle tables, client adapters and generated schema types in `src/db/`.
 - Put persistence implementations in `src/repositories/<domain>/`; keep owner filters and transaction boundaries there.
 - Put domain workflows in `src/services/<domain>/`. Pass repositories and configuration where the current API supports them.
-- Put Zod validation in `src/schemas/<domain>/` and shared models in `src/types/`.
-- Put Redis clients and atomic attempt helpers in `src/cache/`; export public helpers from its `index.ts` and `./cache` in the package manifest.
+- Put shared schemas and models in `@shared/types`. Colocate operation-specific validation with the service that uses it.
+- Keep Redis clients in `src/cache/`. Publish domain rate limit operations through `@shared/lib/services/rate-limits`.
 
 App routes own HTTP transport, verified identity, origin checks, cookies and app env wiring. Shared code must not import either app. Generic browser/cache/logging utilities remain in `@shared/utils`; portable UI remains in `@shared/ui`; AI provider workflows remain in `@shared/assistant`.
 
 ## Package boundaries
 
-Use relative imports inside lib and declared public exports across packages. `@shared/lib/cache` is an import path; the pnpm filter is `@shared/lib`. Do not recreate forwarding `services` or `cache` workspace packages. Read `package.json` rather than inventing deep imports. Public paths have at most two segments after the package name.
+Use relative imports inside lib and declared public exports across packages. `@shared/lib/services/rate-limits` is an import path; the pnpm filter is `@shared/lib`. Do not recreate forwarding `services` or `cache` workspace packages. Read `package.json` rather than inventing deep imports. Public paths have at most two segments after the package name.
 
-Import generated `Database` and `Json` through `@shared/lib/types`, and typed auth clients through `@shared/lib/supabase` or its exported browser/server entry points. Do not hand-edit generated Supabase schema files. Update schemas, persisted types, save/import boundaries and renderers together when stored data changes; preserve documents that omit newer fields.
+Import generated `Database` and `Json` through `@shared/types`. Apps bind sessions through `@shared/auth` and call domain operations through `@shared/lib/services/*`. Keep database clients and repositories private to lib. Do not hand-edit generated Supabase schema files. Update schemas, persisted types, save/import boundaries and renderers together when stored data changes; preserve documents that omit newer fields.
 
 ## Authorization and persistence
 
@@ -34,7 +34,7 @@ Preserve caller-scoped authenticated clients, owner isolation, revision conflict
 
 ## Redis and rate limits
 
-The boolean helpers in `@shared/lib/cache` limit attempts; they do not authenticate or authorize. Derive account/profile keys on the server, and preserve separate visitor, Studio, Fitness and global buckets. Read [the limit map](references/map.md#redis-limits) before changing thresholds or key prefixes.
+The boolean helpers in `@shared/lib/services/rate-limits` limit attempts; they do not authenticate or authorize. Derive account/profile keys on the server, and preserve separate visitor, Studio, Fitness and global buckets. Read [the limit map](references/map.md#redis-limits) before changing thresholds or key prefixes.
 
 Keep increment/expiry operations atomic with Redis Lua. Missing or failed Redis calls must not become permission to continue. The CV daily cap defaults to 100 when its configured value is missing, non-positive or non-integer. `RedisCacheClient` defaults to the `devhub-showcase` prefix; preserve caller overrides and TTL behavior. Never store raw profile documents, prompts, CV text or credentials in rate-limit counters.
 

@@ -2,18 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-import {
-  resolveSectionSource,
-  type SavedSectionTemplate,
-  type SectionTemplateFile,
-} from "@shared/config";
-import { importPageForge, parseSectionFile } from "@shared/lib/pageforge-import";
+import { importPageForge, parseSectionFile } from "@shared/lib/services/pageforge-import";
+import { useSectionLibrary } from "@shared/runtime/studio";
 import {
   applySectionTemplate,
   createSectionTemplate,
+  resolveSectionSource,
+  type SavedSectionTemplate,
+  type SectionTemplateFile,
   sectionTemplateFileSchema,
-} from "@shared/lib/section-templates";
-import { useSectionLibrary } from "@shared/runtime/studio";
+} from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";

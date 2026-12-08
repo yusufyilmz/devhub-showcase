@@ -1,9 +1,12 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { authorableSectionTypes, profile } from "@shared/config";
-import { profileSchema } from "@shared/lib/profiles";
-import { createSectionTemplate } from "@shared/lib/section-templates";
+import {
+  authorableSectionTypes,
+  createSectionTemplate,
+  profile,
+  profileSchema,
+} from "@shared/types";
 
 import { LiveSectionPreview } from "./live-section-preview";
 import { sectionExamples, viewOnlySectionExamples } from "./preview-examples";

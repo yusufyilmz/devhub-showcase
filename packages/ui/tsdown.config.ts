@@ -1,3 +1,3 @@
-import { defineLibraryConfig } from "@shared/cli/tsdown";
+import { defineLibraryConfig } from "@shared/tsdown-config";
 
 export default defineLibraryConfig({ platform: "browser" });

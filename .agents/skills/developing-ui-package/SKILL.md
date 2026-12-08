@@ -47,7 +47,7 @@ Named portfolio actions such as `DownloadCVButton` live in `src/buttons/buttons`
 
 ## Change a section
 
-Read `packages/config/src/sections/section-registry.ts`, `custom-sections.ts`, and `packages/lib/src/schemas/section/index.ts` first.
+Read `packages/types/src/section/section-registry.ts`, `custom-sections.ts`, and `packages/types/src/section/schema.ts` first.
 
 1. Keep content identity, renderer choice, and presentation separate. Built-in sections use fixed profile fields. Custom sections use stable UUID ids.
 2. Add the view under `src/sections/<name>`. Export it from `src/sections/index.ts`, which is `@shared/assistant/sections`.
@@ -68,7 +68,7 @@ Fetching and navigation stay in the app's `services/` and `views/`. The screen a
 
 | Surface                   | Path                | Export                                    |
 | ------------------------- | ------------------- | ----------------------------------------- |
-| Portfolio editors         | `src/portfolio`     | `@shared/assistant/portfolio`             |
+| Portfolio editors         | `src/portfolio`     | `@shared/ui/portfolio`                    |
 | Hero media                | `src/layout/hero`   | `HeroSurface` through `@shared/ui/layout` |
 | Work imagery              | `src/display/media` | `WorkMedia` through `@shared/ui/display`  |
 | Chat bubbles and composer | `src/chat`          | `@shared/assistant/chat-ui`               |
@@ -78,7 +78,7 @@ Fetching and navigation stay in the app's `services/` and `views/`. The screen a
 
 Chat presentation lives in `packages/assistant/src/chat/components`, including assistant chat, portfolio dialogs, chat sections, composers and agent companions. Both the package export and root TypeScript alias resolve `@shared/assistant/chat-ui` to `src/chat/components/index.ts`. Assistant workflows stay in the assistant package; portfolio chat access validation stays in the app’s chat feature.
 
-Chat placed inside a portfolio section stays in that section folder. Visitor authorization and rate limits stay in the app, `@shared/lib`, and `@shared/lib/cache`. This package renders the conversation it is given.
+Chat placed inside a portfolio section stays in that section folder. Visitor authorization and rate limits stay in the app, `@shared/lib`, and `@shared/lib/services/rate-limits`. This package renders the conversation it is given.
 
 Hero text must stay readable over image and video. Video needs a pause control and a reduced-motion path. Keep the plain hero when media is unset. Do not autoplay audio.
 

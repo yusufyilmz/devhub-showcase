@@ -1,6 +1,6 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { HomePricingSection } from "./pricing";
 
 const action = { href: "/login", label: "Create your portfolio", signedIn: false };

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { isLocale, localeNames } from "@shared/i18n";
+import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
 import { PageForgeCollectionList, PageForgePageComposition } from "@shared/ui/pageforge";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { publicAssetPath, publicSitePath } from "@/services/pageforge/builder-paths";
 import { getPageForgeCustomOrigin, pageForgePublicUrl } from "@/services/pageforge/domain-routing";
-import { getPageForgeDraftRepository } from "@/services/pageforge/get-draft-repository";
 import { type CollectionQuery, getPublicCollection } from "@/services/pageforge/public-collection";
 import { getPublicRelease } from "@/services/pageforge/public-release";
 import { PublicCollectionView } from "@/views/pageforge/public-collection";
@@ -107,8 +107,8 @@ export default async function PublicSitePage(props: Props) {
     );
   }
   const { canonical, origin, release } = route;
-  const ownerSite = await getPageForgeDraftRepository()
-    .then((repository) => repository.listSites())
+  const ownerSite = await getPageForgeDrafts()
+    .then((drafts) => drafts.listSites())
     .then((sites) => sites.find((site) => site.handle === release.handle))
     .catch(() => undefined);
   const printable = release.content.sections.some(

@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { GuidedOnboarding, SetupNavigation } from "./guided-onboarding";
 import { ProfileFields } from "./profile-fields";
@@ -34,7 +34,7 @@ function Example() {
     </>
   );
 }
-const meta = { component: Example, title: "Assistant/Portfolio/Guided Onboarding" } satisfies Meta<
+const meta = { component: Example, title: "UI/Portfolio/Guided Onboarding" } satisfies Meta<
   typeof Example
 >;
 export default meta;

@@ -11,7 +11,6 @@
 | `@shared/cli/generators` | `./generators/config.ts` | `default`                                                                                                                                                                                                                                                                                          |
 | `@shared/cli/lookup`     | `./lookup/index.ts`      | `countLookupTokens`, `findSymbol`, `getArtifactSection`, `makeLookupCommands`, `searchCapabilities`, `searchCatalog`, `searchDesign`, `searchDocs`, `searchLedgers`, `searchSkills`, `type CatalogAudience`, `type LookupOptions`, `type LookupOutput`, `type LookupRecord`, `type LookupResponse` |
 | `@shared/cli/storybook`  | `./storybook/index.ts`   | `makeRewriteTitlesCommand`                                                                                                                                                                                                                                                                         |
-| `@shared/cli/tsdown`     | `./tsdown/library.ts`    | `defineLibraryConfig`                                                                                                                                                                                                                                                                              |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
@@ -25,14 +24,20 @@ Symbol names are read statically from TypeScript declarations without executing 
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
+| `@shared/assistant`         | `workspace:*`    | dependencies    |
+| `@shared/config`            | `workspace:*`    | dependencies    |
+| `@shared/lib`               | `workspace:*`    | dependencies    |
+| `@shared/types`             | `workspace:*`    | dependencies    |
+| `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@babel/parser`             | `^8.1.5`         | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@turbo/gen`                | `2.11.13`        | devDependencies |
 | `commander`                 | `^15.1.0`        | devDependencies |
+| `glob`                      | `^15.0.0`        | devDependencies |
 | `js-tiktoken`               | `1.0.21`         | devDependencies |
+| `js-yaml`                   | `^5.5.0`         | devDependencies |
 | `remark-gfm`                | `4.0.1`          | devDependencies |
 | `remark-parse`              | `11.0.0`         | devDependencies |
-| `tsdown`                    | `0.23.8`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `unified`                   | `11.0.5`         | devDependencies |
 | `vitest`                    | `5.1.1`          | devDependencies |

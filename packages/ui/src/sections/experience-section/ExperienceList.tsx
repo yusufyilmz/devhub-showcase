@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 
-import { getPortfolioCopy } from "@shared/config";
-import type { ExperienceWithCompanyProjectAndSkills } from "@shared/lib/types";
+import type { ExperienceWithCompanyProjectAndSkills } from "@shared/types";
+import { getPortfolioCopy } from "@shared/types";
 
 import { FolderStack } from "../../display/folder-stack";
 import { createExperienceFolder } from "./ExperienceItem";

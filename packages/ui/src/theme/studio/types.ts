@@ -1,4 +1,4 @@
-import type { ColorMode, PortfolioProfile, PortfolioTheme } from "@shared/config";
+import type { ColorMode, PortfolioProfile, PortfolioTheme } from "@shared/types";
 
 export type Accent = NonNullable<PortfolioProfile["appearance"]>["accent"];
 

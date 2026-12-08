@@ -1,7 +1,6 @@
 import { type GoogleProfileCategory, googleProfilePermissions } from "@shared/auth/providers";
 import { urls } from "@shared/config/urls";
-
-import { reviewGooglePerson } from "../../schemas/profile/index";
+import { reviewGooglePerson } from "@shared/types";
 
 export async function boundedText(source: Pick<Request, "body">, limit: number) {
   const reader = source.body?.getReader();

@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createEmptyProfile } from "../../schemas/profile/index";
-import type { SupabaseDbClient } from "../../types/index";
+import { createEmptyProfile } from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
+
 import { ensureUserProfile } from "./user-profile";
 
 describe("personal workspace", () => {

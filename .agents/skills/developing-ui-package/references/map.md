@@ -17,7 +17,7 @@ Package `@shared/ui` in `packages/ui`. Controls, sections, studio and portfolio 
 | `@shared/ui/utils` | `src/utils/index.ts` |
 | `@shared/ui/sections` | `src/sections/index.ts` |
 | `@shared/ui/sections/studio` | `src/sections/studio/index.ts` |
-| `@shared/assistant/portfolio` | `src/portfolio/index.ts` |
+| `@shared/ui/portfolio` | `src/portfolio/index.ts` |
 | `@shared/ui/google-import` | `src/google-import/index.ts` |
 | `@shared/ui/chat` | `src/chat/index.ts` |
 | `@shared/ui/*.css` and `./postcss.config` | `src/styles` and `postcss.config.js` |
@@ -52,16 +52,16 @@ The root `tsconfig.json` also aliases `@shared/ui/editor` to `src/editors/index.
 
 ## Files to open for a section change
 
-1. `packages/config/src/sections/section-registry.ts`
-2. `packages/config/src/sections/custom-sections.ts`
-3. `packages/lib/src/schemas/section/index.ts`
+1. `packages/types/src/section/section-registry.ts`
+2. `packages/types/src/section/custom-sections.ts`
+3. `packages/types/src/section/schema.ts`
 4. `src/sections/<name>`
 5. `src/sections/index.ts`
 6. `src/sections/renderers/renderers.tsx`
 7. `src/sections/editors/editors.tsx`
 8. `CATALOG.md`
 
-A persisted field also updates `packages/config/src/profile/profile.ts` and `packages/lib/src/schemas/profile/profile.ts`.
+A persisted field also updates `packages/types/src/profile/profile/contract.ts` and `packages/types/src/profile/profile/schema.ts`.
 
 ## Styles
 
@@ -87,7 +87,7 @@ A persisted field also updates `packages/config/src/profile/profile.ts` and `pac
 | Whether a profile is public | `@shared/lib` published-profile path and the app route |
 | Save URL and revision conflict handling | App route calls `@shared/lib` `ProfileService` |
 | Stripe checkout | `@shared/billing` |
-| Rate limit | `@shared/lib/cache`, called from the app route |
+| Rate limit | `@shared/lib/services/rate-limits`, called from the app route |
 | Allowed theme ids | `@shared/config` `portfolioThemes` and `portfolioAccents` |
 
 ## Checks

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { portfolioTypes } from "@shared/config";
 import { urls } from "@shared/config/urls";
+import { portfolioTypes } from "@shared/types";
 
 import { openEditor, selectEditorSection, showEditorPreview } from "../support/editor";
 

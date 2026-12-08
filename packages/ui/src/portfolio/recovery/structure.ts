@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { profileSchema } from "@shared/lib/profiles";
+import { profileSchema } from "@shared/types";
 
 type Shape = {
   type?: string;

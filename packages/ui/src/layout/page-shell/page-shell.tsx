@@ -10,16 +10,12 @@ import { PageProviders } from "../../providers";
 import { getPublicThemeStyle } from "./page-theme";
 import type { EmbeddedDocumentOptions, PageShellOptions } from "./types";
 
-/**
- * Light/dark mode is the viewer's choice, not the page's. Every page uses this default until the
- * viewer picks a mode, so moving between pages never flips the mode.
- */
-const viewerDefaultTheme = "light" as const;
-
 function EmbeddedDocument({
   appearance,
   bodyClassName,
   children,
+  defaultBrand,
+  defaultTheme = "light",
   documentLanguage,
   portfolioTheme,
   themeStyle,
@@ -29,6 +25,7 @@ function EmbeddedDocument({
     const root = document.documentElement;
     const previous = {
       accent: root.dataset.accent,
+      brand: root.dataset.brand,
       lang: root.lang,
       portfolioTheme: root.dataset.portfolioTheme,
       theme: root.dataset.theme,
@@ -52,6 +49,8 @@ function EmbeddedDocument({
         else root.style.removeProperty(key);
       }
       root.lang = previous.lang;
+      if (previous.brand) root.dataset.brand = previous.brand;
+      else delete root.dataset.brand;
       if (previous.accent) root.dataset.accent = previous.accent;
       else delete root.dataset.accent;
       if (previous.theme) root.dataset.theme = previous.theme;
@@ -65,7 +64,8 @@ function EmbeddedDocument({
     <div className={bodyClassName}>
       <PageProviders
         accent={appearance.accent}
-        defaultTheme={viewerDefaultTheme}
+        defaultBrand={defaultBrand}
+        defaultTheme={defaultTheme}
         portfolioTheme={portfolioTheme}
         request={request}
       >
@@ -80,6 +80,8 @@ export function PageShell({
   appearance,
   bodyClassName,
   children,
+  defaultBrand,
+  defaultTheme = "light",
   documentLanguage,
   embed = false,
   portfolioTheme,
@@ -96,6 +98,8 @@ export function PageShell({
       <EmbeddedDocument
         appearance={appearance}
         bodyClassName={bodyClassName}
+        defaultBrand={defaultBrand}
+        defaultTheme={defaultTheme}
         documentLanguage={documentLanguage}
         portfolioTheme={portfolioTheme}
         request={request}
@@ -106,14 +110,16 @@ export function PageShell({
     );
   }
 
-  const themeScript = themeBootstrapScript(viewerDefaultTheme).replace(/</g, "\\u003c");
+  const themeScript = themeBootstrapScript(defaultTheme).replace(/</g, "\\u003c");
 
   return (
     <html
+      className={defaultTheme === "dark" ? "dark" : undefined}
       data-accent={appearance.accent}
+      data-brand={defaultBrand}
       data-platform="mydevstudio"
       data-portfolio-theme={portfolioTheme}
-      data-theme={viewerDefaultTheme}
+      data-theme={defaultTheme === "dark" ? "dark" : "light"}
       lang={documentLanguage}
       style={themeStyle}
       suppressHydrationWarning
@@ -125,7 +131,8 @@ export function PageShell({
         ) : null}
         <PageProviders
           accent={appearance.accent}
-          defaultTheme={viewerDefaultTheme}
+          defaultBrand={defaultBrand ?? null}
+          defaultTheme={defaultTheme}
           portfolioTheme={portfolioTheme}
           request={request}
         >

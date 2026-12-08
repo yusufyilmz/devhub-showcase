@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import type { PlopTypes } from "@turbo/gen";
 
 import { cvHelpers, renderCv } from "@shared/assistant/cv";
-import { readPublicProfile, readPublishedProfile } from "@shared/lib/published-profile";
+import { readPublicProfile, readPublishedProfile } from "@shared/lib/services/published-profile";
 
 import { logWarn } from "../shared/logger/log.ts";
 

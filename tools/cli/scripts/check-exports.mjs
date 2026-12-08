@@ -135,6 +135,13 @@ async function checkPackage(packageJsonPath) {
     }
     for (const target of targets) {
       assertTarget(target);
+      if (
+        name === "@shared/lib" &&
+        target !== "./src/index.ts" &&
+        !target.startsWith("./src/services/")
+      ) {
+        fail(`${label} must expose an operation from src/services`);
+      }
       if (starCount(specifier) !== starCount(target)) {
         fail(`${name} ${specifier} -> ${target} has a different number of "*" wildcards`);
       }

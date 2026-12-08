@@ -2,7 +2,7 @@ import "../section/sections.css";
 
 import { cn } from "cn";
 
-import { getPortfolioCopy, type SectionOptions } from "@shared/config";
+import { getPortfolioCopy, type SectionOptions } from "@shared/types";
 import { safeLink } from "@shared/utils";
 
 import { StudioButton } from "../../actions/studio-button";

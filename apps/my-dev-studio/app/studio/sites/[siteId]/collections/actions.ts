@@ -4,13 +4,16 @@ import { notFound, redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeCollectionKindSchema } from "@shared/lib/repositories/pageforge-collections";
-import { pageForgeIdSchema, pageForgeSlugSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import {
+  pageForgeCollectionKindSchema,
+  pageForgeIdSchema,
+  pageForgeSlugSchema,
+} from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { collectionsPath } from "@/services/pageforge/builder-paths";
-import { getPageForgeCollectionRepository } from "@/services/pageforge/get-draft-repository";
 
 const revision = z.coerce.number().int().min(0);
 const field = (form: FormData, name: string) => z.string().parse(form.get(name));
@@ -34,16 +37,11 @@ export async function saveCollection(siteId: string, selected: string | undefine
   let slug: string;
   try {
     slug = pageForgeSlugSchema.parse(selected ?? form.get("slug"));
-    await (await getPageForgeCollectionRepository()).save(
-      id,
-      slug,
-      revision.parse(form.get("revision")),
-      {
-        kind: pageForgeCollectionKindSchema.parse(form.get("kind")),
-        pageIds: z.array(pageForgeIdSchema).parse(form.getAll("page")),
-        title: field(form, "title"),
-      },
-    );
+    await (await getPageForgeCollections()).save(id, slug, revision.parse(form.get("revision")), {
+      kind: pageForgeCollectionKindSchema.parse(form.get("kind")),
+      pageIds: z.array(pageForgeIdSchema).parse(form.getAll("page")),
+      title: field(form, "title"),
+    });
   } catch (error) {
     redirect(collectionsPath(id, selected, undefined, failure(error)));
   }
@@ -63,7 +61,7 @@ export async function saveCollectionEntry(
     slug = pageForgeSlugSchema.parse(selected ?? form.get("slug"));
     const availability = form.get("availability");
     const amount = form.get("amount");
-    await (await getPageForgeCollectionRepository()).saveEntry(
+    await (await getPageForgeCollections()).saveEntry(
       id,
       collection,
       slug,

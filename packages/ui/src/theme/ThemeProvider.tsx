@@ -3,7 +3,6 @@ import "./preferences.css";
 
 import { useEffect, useRef, useState } from "react";
 
-import { getPortfolioThemeVariables, type PortfolioTheme, portfolioThemes } from "@shared/config";
 import { themeOptions } from "@shared/config/theme";
 import {
   accountPreferenceSession,
@@ -12,6 +11,7 @@ import {
   themeStorage,
 } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
+import { getPortfolioThemeVariables, type PortfolioTheme, portfolioThemes } from "@shared/types";
 
 import "./store";
 import { companionAccentValue } from "./styles";
@@ -89,6 +89,20 @@ function restorePortfolioTheme(root: HTMLElement, defaults: Record<string, strin
   }
 }
 
+function applyBrandPreference(
+  root: HTMLElement,
+  value: string,
+  defaults: Record<string, string | null>,
+) {
+  if (!("brand" in defaults)) defaults.brand = root.getAttribute("data-brand");
+  if (value === "studio" && defaults.brand === "platform") {
+    root.dataset.brand = value;
+  } else if (value !== "platform") {
+    root.dataset.accent = value;
+    root.removeAttribute("data-brand");
+  }
+}
+
 function applyPreference(
   root: HTMLElement,
   key: string,
@@ -102,9 +116,7 @@ function applyPreference(
     return;
   }
   if (key === "brand" && accentThemes.has(value)) {
-    if (!("brand" in defaults)) defaults.brand = root.getAttribute("data-brand");
-    root.dataset.accent = value;
-    root.removeAttribute("data-brand");
+    applyBrandPreference(root, value, defaults);
     return;
   }
   if (key === "companion") {
@@ -135,7 +147,13 @@ function restoreDefault(
     root.style.removeProperty("--companion-accent");
     return;
   }
-  if (key === "accent" && preferences.brand && accentThemes.has(preferences.brand)) return;
+  if (
+    key === "accent" &&
+    preferences.brand &&
+    preferences.brand !== "platform" &&
+    accentThemes.has(preferences.brand)
+  )
+    return;
   if (value === null) root.removeAttribute(attributeName(key));
   else root.setAttribute(attributeName(key), value);
 }
@@ -154,6 +172,7 @@ function applyAppearance(root: HTMLElement, defaults: Record<string, string | nu
 export function ThemeProvider({
   accent,
   children,
+  defaultBrand,
   defaultTheme,
   portfolioTheme,
 }: ThemeProviderOptions) {
@@ -165,14 +184,18 @@ export function ThemeProvider({
     const defaults = defaultsRef.current ?? readAppearanceDefaults(root);
     defaultsRef.current = defaults;
     defaults.accent = accent;
+    if (defaultBrand !== undefined) defaults.brand = defaultBrand;
     const apply = () => {
       const resolved = resolveTheme(useThemeStore.getState().activeMode ?? defaultTheme);
       setMode(resolved);
       root.dataset.theme = resolved;
       root.classList.toggle("dark", resolved === "dark");
+      // Reapply route defaults before overlaying the current viewer choices.
+      if (defaultBrand === null) root.removeAttribute("data-brand");
+      else if (defaultBrand) root.dataset.brand = defaultBrand;
+      root.dataset.accent = accent;
       applyAppearance(root, defaults);
     };
-    root.dataset.accent = accent;
     apply();
     const chosenPortfolioTheme = useThemeStore.getState().themePreferences["portfolio-theme"];
     if (!chosenPortfolioTheme) {
@@ -195,7 +218,7 @@ export function ThemeProvider({
       media.removeEventListener("change", apply);
       window.removeEventListener("storage", syncStorage);
     };
-  }, [accent, defaultTheme, portfolioTheme]);
+  }, [accent, defaultBrand, defaultTheme, portfolioTheme]);
   const toggle = () => useThemeStore.getState().setActiveMode(mode === "dark" ? "light" : "dark");
   return <ThemeContext.Provider value={{ mode, toggle }}>{children}</ThemeContext.Provider>;
 }

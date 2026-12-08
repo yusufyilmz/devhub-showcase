@@ -2,8 +2,7 @@
 
 import { createContext, useContext } from "react";
 
-import type { SavedSectionTemplate } from "@shared/config";
-import type { SectionLibraryResult } from "@shared/lib/section-templates";
+import type { SavedSectionTemplate, SectionLibraryResult } from "@shared/types";
 
 /** Server-backed section library operations supplied by the app; the editor never calls URLs itself. */
 export type SectionLibrary = {

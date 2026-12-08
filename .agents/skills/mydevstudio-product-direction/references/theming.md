@@ -25,7 +25,7 @@ User choice (Appearance dialog, account preferences)
 | --- | --- | --- | --- |
 | Color mode | `data-theme` (+ `.dark`) | light, dark (system resolves to one) | Every token |
 | Palette / accent | `data-accent` on platform pages, `data-brand` elsewhere | 17: white, sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink | `--primary`, `--ring`; `data-brand` repaints all surfaces |
-| Portfolio theme | `data-portfolio-theme` + `--portfolio-*` inline vars | 8: studio, paper, graphite, bloom, gloom, ink, dune, harbor (`packages/config/src/portfolio/themes.ts`) | Surfaces, text, borders, display font, heading weight, radius |
+| Portfolio theme | `data-portfolio-theme` + `--portfolio-*` inline vars | 8: studio, paper, graphite, bloom, gloom, ink, dune, harbor (`packages/types/src/portfolio/themes.ts`) | Surfaces, text, borders, display font, heading weight, radius |
 | Density | `data-spacing` | compact … spacious | `--spacing-xs` … `--spacing-3xl` |
 | Shape | `data-radius`, `data-border` | square … pill; none … thick | `--radius-scale`, `--border-width` |
 | Depth | `data-shadow`, `data-blur`, `data-surface` | none … dramatic; filled, translucent | `--shadow-level`, blur and surface treatment |

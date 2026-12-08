@@ -1,6 +1,11 @@
 {
   "$schema": "https://turbo.build",
   "agentGuidance": true,
+  "boundaries": {
+    "tags": {
+      "shared": { "dependencies": { "deny": ["app"] } }
+    }
+  },
   "futureFlags": {
     "affectedUsingTaskInputs": true,
     "errorsOnlyShowHash": true,
@@ -13,13 +18,16 @@
     "watchUsingTaskInputs": true
   },
   "global": {
-    "cacheDir": ".turbo/cache",
-    "cacheMaxAge": "5d",
+    "cacheMaxAge": "14d",
     "cacheMaxSize": "10GB",
     "concurrency": "5",
     "env": ["CRON_SECRET"],
     "envMode": "strict",
-    "inputs": ["pnpm-workspace.yaml", "tools/typescript-config/**", "**/.env*.local"],
+    "inputs": [
+      "pnpm-workspace.yaml",
+      "tools/typescript-config/*.json",
+      "tools/typescript-config/*.d.ts"
+    ],
     "passThroughEnv": [
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
@@ -120,49 +128,6 @@
       "cache": false,
       "description": "Lint a package and write safe fixes."
     },
-    "my-dev-studio#build": {
-      "dependsOn": ["^build"],
-      "description": "Build the MyDevStudio Next.js app.",
-      "env": [
-        "CI",
-        "GOOGLE_PROFILE_CLIENT_ID",
-        "NEXT_PUBLIC_SITE_URL",
-        "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
-        "NEXT_PUBLIC_SUPABASE_URL",
-        "NODE_ENV",
-        "REDIS_TOKEN",
-        "REDIS_URL",
-        "VERCEL_ENV"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "!**/*.md",
-        "!**/*.mdx",
-        "!**/*.test.ts",
-        "!**/*.test.tsx",
-        "!**/e2e/**",
-        "!**/playwright.config.ts"
-      ],
-      "outputLogs": "new-only",
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
-      "passThroughEnv": [
-        "APPLICATION_NAME",
-        "CV_IMPORT_DAILY_LIMIT",
-        "LOG_LEVEL",
-        "OPENAI_API_KEY",
-        "OPENAI_CHAT_MODEL",
-        "OPENAI_CV_MODEL",
-        "OPENAI_EDITOR_MODEL",
-        "OPENAI_MODEL",
-        "STRIPE_PRO_CHAT_LIMIT",
-        "STRIPE_PRO_EDITOR_LIMIT",
-        "STRIPE_PRO_PRICE_ID",
-        "STRIPE_SECRET_KEY",
-        "STRIPE_WEBHOOK_SECRET",
-        "SUPABASE_SERVICE_ROLE_KEY"
-      ]
-    },
     "start": {
       "cache": false,
       "description": "Serve a production build.",
@@ -175,20 +140,19 @@
       "interruptible": true,
       "persistent": true
     },
-    "storybook-app#build": {
-      "dependsOn": ["^build"],
-      "description": "Build the Storybook Vite app.",
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!**/*.mdx"],
-      "outputLogs": "new-only",
-      "outputs": ["dist/**"]
-    },
     "test": {
       "dependsOn": ["transit"],
       "description": "Run a package test script.",
       "env": ["CI"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tools/test/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tools/test/package.json",
+        "$TURBO_ROOT$/tools/test/{fixtures,mocks,support,vitest}/**",
+        ".env",
+        ".env.*"
+      ],
       "outputLogs": "errors-only",
-      "outputs": ["coverage/**"]
+      "outputs": []
     },
     "transit": {
       "dependsOn": ["^transit"],

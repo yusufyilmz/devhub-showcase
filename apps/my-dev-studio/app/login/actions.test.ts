@@ -24,8 +24,8 @@ const client = {
     signInWithOAuth: mocks.oauth,
   },
 };
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => client,
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => client,
 }));
 
 import { signInWithGoogle } from "./actions";

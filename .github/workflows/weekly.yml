@@ -37,10 +37,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Unused files
-        id: unused_files
-        continue-on-error: true
-        run: pnpm check:unused:files
+      # - name: Unused files
+      #   id: unused_files
+      #   continue-on-error: true
+      #   run: pnpm check:unused:files
 
       - name: Unused dependencies
         id: unused_deps

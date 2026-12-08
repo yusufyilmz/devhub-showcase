@@ -1,6 +1,6 @@
 import { ZodError } from "zod";
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 

@@ -4,8 +4,8 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
-import { profile as fallback, getPortfolioCopy, type PortfolioProfile } from "@shared/config";
 import { getMessages, type Locale } from "@shared/i18n";
+import { profile as fallback, getPortfolioCopy, type PortfolioProfile } from "@shared/types";
 
 import { Brand, Wordmark } from "../brand";
 import { footerStyles } from "./styles";

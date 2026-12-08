@@ -1,6 +1,6 @@
 "use client";
 
-import { portfolioThemes } from "@shared/config";
+import { portfolioThemes } from "@shared/types";
 
 import { Label as LibraryLabel } from "../../forms/label/label";
 import { RadioGroup, RadioGroupItem } from "../../forms/radio-group/radio-group";

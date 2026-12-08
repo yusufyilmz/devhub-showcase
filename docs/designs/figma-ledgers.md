@@ -1,74 +1,35 @@
-# Figma ledgers (large JSON)
+# Figma inventories
 
-Four JSON ledgers hold Figma and source evidence. They are too large to read whole (the coverage audit is about 3 MB). Search them with the ledger command, which returns one row or entry at a time:
+These three files are reference snapshots. Use their records for source and design evidence, and verify current code or Figma when a decision depends on live state.
 
-```sh
-pnpm --silent lookup ledger "actions/button" --limit 2 --max-tokens 1500
-pnpm --silent lookup ledger "118:856" --limit 1
-pnpm --silent lookup section '<id from a result>' --max-tokens 4000   # full row when it did not fit
-```
+| Inventory | Use |
+| --- | --- |
+| [UI family ledger](figma-ui-family-ledger.json) | React families, owners, source files, stories, tests, Code Connect, and public exports |
+| [Screen inventory](figma-screen-inventory.json) | V12 screen IDs, groups, and reference links |
+| [Template and Create inventory](figma-templates-create-inventory.json) | App screens, template catalog, and creation states |
 
-`lookup ledger` indexes every `.json` file under `.agents/plans`. Each record is a row (for example `families[actions/button]`) or a small entry (for example `liveRefresh2026_12_07.archivedTotals`), with the file name in its heading. Use the keys below and `jq` when you need a computed answer such as counts or filters. Never open a ledger with Read, `cat` or an unbounded `jq .`.
+## Look up a record
 
-| Ledger | Size | Use |
-| --- | --- | --- |
-| [UI coverage audit](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.json) | 3.1 MB | Source-to-design evidence, master IDs, Code Connect mappings |
-| [UI family ledger](../../.agents/plans/2026-12-07-figma-ui-family-ledger.json) | 167 KB | React families: source, stories, tests, Code Connect, exports, owner |
-| [V12 screen inventory](../../.agents/plans/2026-12-05-figma-v12-screen-inventory.json) | 14 KB | 64 V12 screens and group counts |
-| [Template and Create inventory](../../.agents/plans/2026-12-05-figma-templates-create-inventory.json) | 50 KB | App screens, template catalog, creation states |
-
-Run `jq` from the repository root. Print key names and sizes first, then drill in.
-
-## UI coverage audit
-
-Top-level keys: `activeMasters`, `auxiliaryPages`, `census`, `classification`, `externalAliases`, `figmaOnlyExamples`, `foundationCollections`, `mappingFiles` (70), `mappingTargetAncestry`, `pageSnapshot`, `selectedMasterVariantsAndLocalInstances`, `sourceExportRows` (721), `technicalNamedValues`, `pathRefresh`, `liveRefresh2026_12_07`. Rows in `activeMasters` are `[id, name, type, parentId, variantCount, props, …]`.
+Run these commands from the repository root. Start with one or two results and use the returned record ID to follow up.
 
 ```sh
-F=.agents/plans/2026-12-06-figma-ui-coverage-audit.json
-jq 'to_entries|map({k:.key,t:(.value|type),n:(.value|length?)})' $F          # keys and sizes
-jq '.census' $F                                                              # counts and status totals
-jq '.liveRefresh2026_12_07|{activeTotals,archivedTotals,icons}' $F           # December 7 live totals
-jq '.liveRefresh2026_12_07.versusDec6Ledger|map_values(del(.ledgerOnly))' $F # live vs ledger rows
-jq '.sourceExportRows[]|select(.designNodes|index("118:856"))|{designStatus,contractStatus}' $F
-jq '.pathRefresh.needsReview' $F                                             # source paths still unresolved
+pnpm --silent lookup figma "actions/button" --limit 2 --max-tokens 1500
+pnpm --silent lookup figma "118:856" --limit 1 --max-tokens 1000
+pnpm --silent lookup section '<record ID>' --max-tokens 1500
 ```
 
-`pathRefresh.previousPath` maps December 6 source paths to the current tree. `liveRefresh2026_12_07.activePages.<pageId>.masterIds` lists the live master IDs.
+The lookup command reads JSON under `docs/designs` locally and returns bounded rows or entries. Use a targeted `jq` expression when you need counts or computed filters.
 
-## UI family ledger
-
-Keys: `families` (279 rows), `scope`, `classificationNote`, `date`, `base`. Row fields: `family`, `owner`, `classification` (`visual` or `excluded-non-visual`), `source`, `stories`, `tests`, `codeConnect`, `publicExports`, `sharedPackageDeps`, `gaps`.
+## Query one inventory
 
 ```sh
-F=.agents/plans/2026-12-07-figma-ui-family-ledger.json
-jq '.families[]|select(.family=="actions/button")' $F
-jq '[.families[]|select(.classification=="visual" and (.gaps|index("no-code-connect")))|.family]' $F
-jq '.families|group_by(.family|split("/")[0])|map({group:.[0].family|split("/")[0],n:length})' $F
+family=docs/designs/figma-ui-family-ledger.json
+screens=docs/designs/figma-screen-inventory.json
+templates=docs/designs/figma-templates-create-inventory.json
+
+jq -c '.families[] | select(.family == "actions/button") | {family,owner,gaps}' "$family"
+jq -c '{count,groupCounts}' "$screens"
+jq -c '.templateCatalog | keys' "$templates"
 ```
 
-## V12 screen inventory
-
-Keys: `count`, `groupCounts`, `screens` (64), `source`, `queryParameter`.
-
-```sh
-F=.agents/plans/2026-12-05-figma-v12-screen-inventory.json
-jq '{count,groupCounts}' $F
-jq '.screens[0]' $F        # row shape, then filter with select()
-```
-
-## Template and Create inventory
-
-Keys: `appScreens` (21), `templateCatalog`, `proposedCreationStates`, `existingCreationReferences`, `statusDefinitions`, `priorityOrder`, `productionOwnership`, `editorContinuation`, `deferredTopics`, `figma`.
-
-```sh
-F=.agents/plans/2026-12-05-figma-templates-create-inventory.json
-jq '.statusDefinitions' $F
-jq '.templateCatalog|keys' $F
-jq '.appScreens[0]' $F
-```
-
-## Rules
-
-- Refresh the audit and family ledgers in place and keep historical provenance (`previousPath`, archived IDs).
-- Edit a ledger by key with a script, then parse it (`jq empty <file>`). Do not reformat it: Biome ignores these files and a reformat creates a huge diff.
-- Update the totals in this page when a ledger's shape changes.
+Keep each inventory's provenance when updating individual records. Validate edits with `jq empty`.

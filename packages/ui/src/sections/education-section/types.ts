@@ -1,12 +1,11 @@
-import type { Language } from "@shared/config";
-import type { Education } from "@shared/lib/types";
+import type { Education, PortfolioLanguage } from "@shared/types";
 
 export interface EducationsSectionProps {
   educations: Education[];
-  language?: Language;
+  language?: PortfolioLanguage;
 }
 
 export type EducationItemOptions = {
   education: Education;
-  language?: Language;
+  language?: PortfolioLanguage;
 };

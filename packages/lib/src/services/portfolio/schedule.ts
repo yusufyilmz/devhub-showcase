@@ -1,44 +1,51 @@
+import { createClient } from "@supabase/supabase-js";
 import { ZodError, z } from "zod";
 
-import type { PortfolioWorkspace } from "../../types/portfolio";
+import type { PortfolioWorkspace } from "@shared/types";
+import type { Database, SupabaseDbClient } from "@shared/types/supabase";
+
 import { ProfileAccessError } from "../profile/index";
+import { getProfileWorkspaceClient } from "../profile/workspace-client";
 
 export type ScheduleFailure = { ok: false; error: string; status: number };
 export type ScheduleOutcome = { ok: true; result: unknown } | ScheduleFailure;
 
+export type PublicationScheduleDependencies = {
+  workspace: (id?: string) => Promise<PortfolioWorkspace>;
+  schedulerConfigured: () => boolean;
+};
+
+export const schedulePublicationInputSchema = z
+  .object({
+    revision: z.number().int().min(1),
+    runAt: z.iso.datetime({ offset: true }),
+    timezone: z.string().min(1).max(100),
+  })
+  .strict();
+export const cancelPublicationInputSchema = z.object({ scheduleId: z.uuid() }).strict();
+export type SchedulePublicationInput = z.output<typeof schedulePublicationInputSchema>;
+export type CancelPublicationInput = z.output<typeof cancelPublicationInputSchema>;
+
 export function createPublicationSchedule({
   workspace,
   schedulerConfigured,
-}: {
-  workspace: (id?: string) => Promise<PortfolioWorkspace>;
-  schedulerConfigured: () => boolean;
-}) {
-  const scheduleInput = z
-    .object({
-      revision: z.number().int().min(1),
-      runAt: z.iso.datetime({ offset: true }),
-      timezone: z.string().min(1).max(100),
-    })
-    .strict();
-  const cancelInput = z.object({ scheduleId: z.uuid() }).strict();
-  type ScheduleClient = PortfolioWorkspace["client"];
-
+}: PublicationScheduleDependencies) {
   async function operation(
     method: string,
     body: string,
-    client: ScheduleClient,
+    client: SupabaseDbClient,
     profileId: string,
   ) {
     if (method === "GET") return client.rpc("portfolio_schedule_status", { profile_id: profileId });
     if (new TextEncoder().encode(body).length > 1024) throw new RangeError("Request too large.");
     if (method === "DELETE") {
-      const input = cancelInput.parse(JSON.parse(body));
+      const input = cancelPublicationInputSchema.parse(JSON.parse(body));
       return client.rpc("cancel_portfolio_schedule", {
         profile_id: profileId,
         schedule_id: input.scheduleId,
       });
     }
-    const input = scheduleInput.parse(JSON.parse(body));
+    const input = schedulePublicationInputSchema.parse(JSON.parse(body));
     if (!schedulerConfigured()) throw new Error("Scheduler setup required");
     return client.rpc("schedule_portfolio_publication", {
       expected_revision: input.revision,
@@ -86,8 +93,9 @@ export function createPublicationSchedule({
   ): Promise<ScheduleOutcome> {
     try {
       const body = method === "GET" ? "" : await readBody();
-      const { client, repository } = await workspace(id);
-      const snapshot = await repository.read();
+      const selected = await workspace(id);
+      const client = getProfileWorkspaceClient(selected);
+      const snapshot = await selected.readProfile();
       if (!snapshot?.id) return { error: "Profile unavailable.", ok: false, status: 404 };
       const result = await operation(method, body, client, snapshot.id);
       if (result.error) return databaseFailure(result.error.code);
@@ -97,4 +105,13 @@ export function createPublicationSchedule({
     }
   }
   return { runSchedule };
+}
+
+export async function executePortfolioSchedules(url: string, key: string) {
+  const client = createClient<Database>(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  const { data, error } = await client.rpc("execute_portfolio_schedules");
+  if (error) throw new Error("storage");
+  return data;
 }

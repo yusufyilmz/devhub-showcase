@@ -2,8 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
-import { createCvVariant } from "@shared/lib/profiles";
+import { createCvVariant, profile } from "@shared/types";
 
 import { CvVersionsEditor } from "./editor";
 

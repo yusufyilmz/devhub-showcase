@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { profile, projectPublicProfile } from "@shared/config";
+import { profile, projectPublicProfile } from "@shared/types";
 
 import {
   readPublicProfileByUsername,

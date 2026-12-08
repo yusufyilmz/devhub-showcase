@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { Card } from "../../cards";
 import { WorkMedia } from "../../display";

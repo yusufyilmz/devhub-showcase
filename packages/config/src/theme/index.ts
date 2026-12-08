@@ -26,6 +26,7 @@ export const themeOptions = {
     "copper",
     "aurora",
     "studio",
+    "platform",
   ],
   companion: [
     "white",

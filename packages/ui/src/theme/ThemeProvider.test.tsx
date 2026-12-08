@@ -130,6 +130,58 @@ describe("Shared document theme", () => {
     render(<Page />);
     expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeTruthy();
   });
+  it("switches the default palette and mode with the route while honoring viewer choices", () => {
+    const { rerender } = render(
+      <ThemeProvider accent="cyan" defaultBrand="platform" defaultTheme="dark">
+        <ThemeToggle />
+      </ThemeProvider>,
+    );
+    const root = document.documentElement;
+    expect(root.dataset.brand).toBe("platform");
+    expect(root.dataset.theme).toBe("dark");
+
+    act(() => useThemeStore.setState({ activeMode: "light", themePreferences: { brand: "aqua" } }));
+    expect(root.dataset.brand).toBeUndefined();
+    expect(root.dataset.accent).toBe("aqua");
+    expect(root.dataset.theme).toBe("light");
+
+    act(() => useThemeStore.setState({ themePreferences: { brand: "studio" } }));
+    expect(root.dataset.brand).toBe("studio");
+
+    act(() => useThemeStore.setState({ themePreferences: { brand: "platform" } }));
+    expect(root.dataset.brand).toBe("platform");
+    expect(root.dataset.theme).toBe("light");
+
+    rerender(
+      <ThemeProvider accent="cyan" defaultBrand={null} defaultTheme="light">
+        <ThemeToggle />
+      </ThemeProvider>,
+    );
+    expect(root.dataset.brand).toBeUndefined();
+    expect(root.dataset.accent).toBe("cyan");
+    expect(root.dataset.theme).toBe("light");
+  });
+
+  it("overlays a saved palette and mode before the first paint", () => {
+    const root = document.documentElement;
+    root.dataset.brand = "platform";
+    localStorage.setItem(
+      themeStorage.name,
+      JSON.stringify({
+        state: { activeMode: "light", themePreferences: { brand: "aqua" } },
+        version: storage.version,
+      }),
+    );
+    runInNewContext(themeBootstrapScript("dark"), {
+      document,
+      localStorage,
+      matchMedia: window.matchMedia,
+    });
+    expect(root.dataset.brand).toBeUndefined();
+    expect(root.dataset.accent).toBe("aqua");
+    expect(root.dataset.theme).toBe("light");
+  });
+
   it("follows the device in system mode and preserves an explicit override", () => {
     render(<Page defaultTheme="system" />);
     dark = true;

@@ -8,6 +8,7 @@ import type {
   PortfolioActions,
   SectionLibrary,
 } from "@shared/runtime/studio";
+import { uploadHeroImage } from "@shared/runtime/studio";
 import {
   AssistantActionsProvider,
   CvLibraryProvider,
@@ -15,8 +16,6 @@ import {
   PortfolioActionsProvider,
   SectionLibraryProvider,
 } from "@shared/ui/providers";
-
-import { uploadHeroImage } from "@/services/hero-image/upload-hero-image";
 
 import { PreviewContent } from "./PreviewContent";
 import { ProfileEditor } from "./workspace/profile-editor";

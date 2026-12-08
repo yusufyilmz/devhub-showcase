@@ -1,10 +1,6 @@
 import { z } from "zod";
 
-import {
-  pageForgeIdSchema,
-  pageForgeSectionSchema,
-  pageForgeSiteSchema,
-} from "@shared/lib/schemas/pageforge";
+import { pageForgeIdSchema, pageForgeSectionSchema, pageForgeSiteSchema } from "@shared/types";
 
 export const pageForgeAssistantTarget = z.strictObject({
   expectedRevision: z.number().int().positive(),

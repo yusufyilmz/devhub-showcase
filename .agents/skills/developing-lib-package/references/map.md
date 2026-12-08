@@ -7,13 +7,13 @@ Workspace package: `@shared/lib` in `packages/lib`. Read [the catalog](../../../
 | Aggregate | `src/index.ts` | `@shared/lib` (Fitness and Studio aggregates; not every subpath) |
 | Database | `src/db/` | `@shared/lib/db/*`, `@shared/lib/migrations/*` |
 | Typed auth clients | `src/db/clients/` | `@shared/lib/supabase`, `@shared/lib/supabase/browser`, `@shared/lib/supabase/server` |
-| Generated database types | `src/db/generated/database.types.ts` | `@shared/lib/types` |
+| Generated database types | `src/db/generated/database.types.ts` | `@shared/types` |
 | Repositories | `src/repositories/` | Exported `@shared/lib/repositories/*` entries |
 | Domain services | `src/services/` | Exported domain and `@shared/lib/services/*` entries |
 | Validation | `src/schemas/` | `@shared/lib/schemas`, `@shared/lib/profiles`, `@shared/lib/section` |
-| Models | `src/types/` | `@shared/lib/types` |
-| Redis | `src/cache/` | `@shared/lib/cache` |
-| General rate limiter | `src/services/rate-limiter/index.ts` | `@shared/lib/rate-limiter` |
+| Models | `src/types/` | `@shared/types` |
+| Redis | `src/cache/` | `@shared/lib/services/rate-limits` |
+| General rate limiter | `src/services/rate-limiter/index.ts` | `@shared/lib/services/rate-limiter` |
 
 Services are grouped by profile, portfolio, management, workspace, task, schedule, meal, notifications, companion, rate-limiter, Fitness and Studio. Repositories are grouped by profile, portfolio, management, workspace and notifications.
 
@@ -31,10 +31,9 @@ Lua results become booleans (`1` allowed, `0` refused). The Lua constants in the
 
 ## Call sites
 
-- Visitor limits: `packages/assistant/src/chat/services/main-portfolio-chat.ts` and `packages/assistant/src/chat/services/premium-portfolio-chat.ts`.
+- Visitor limits: `packages/assistant/src/chat/visitor/main-portfolio-chat.ts` and `packages/assistant/src/chat/visitor/premium-portfolio-chat.ts`.
 - CV imports: `apps/my-dev-studio/app/api/cv-import/route.ts`.
 - Studio/job assistant: `apps/my-dev-studio/app/api/assistant/route.ts` and `apps/my-dev-studio/app/api/assistant/job/route.ts`.
-- Fitness assistant: `apps/my-fitness-app/app/api/assistant/route.ts`.
 
 ## Other owners
 

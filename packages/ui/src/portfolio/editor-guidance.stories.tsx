@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/config";
+import { profile } from "@shared/types";
 
 import { EditorGuidance } from "./editor-guidance";
 import { usePortfolioHistory } from "./use-portfolio-history";
 
 const meta = {
   component: EditorGuidance,
-  title: "Assistant/Portfolio/Editor Guidance",
+  title: "UI/Portfolio/Editor Guidance",
 } satisfies Meta<typeof EditorGuidance>;
 export default meta;
 function Example() {

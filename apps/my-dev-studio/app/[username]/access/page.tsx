@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { readPortfolioAccessStatus } from "@shared/lib/published-profile";
+import { readPortfolioAccessStatus } from "@shared/lib/services/published-profile";
 import { PortfolioPasswordGate } from "@shared/ui/portfolio/password-gate";
 
 import { unlockPortfolioAction } from "./actions";

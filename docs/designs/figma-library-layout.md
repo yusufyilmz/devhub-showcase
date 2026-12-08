@@ -2,8 +2,6 @@
 
 **Updated:** 2026-12-07. The category map below records the design-review baseline established in the latest Figma work. The original December 5 migration record remains historical evidence. Recount live nodes before a new review; the numbers in this document are scoped observations, not current implementation or publication coverage.
 
-Use the [design index](README.md) to start work. The [final Figma review plan](../../.agents/plans/2026-12-07-figma-final-review-plan.md) owns the five design-review pages. The [React and Code Connect plan](../../.agents/plans/2026-12-07-figma-library-react-code-connect.md) owns source reconciliation and mappings. Do not start a separate execution queue here.
-
 ## December 7 UI baseline
 
 The [MyDevStudio UI page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794) is the common visual baseline for the section and page libraries. The following category IDs were recorded in the December 7 engineering plan and Chat review. Category order describes the intended organization, not a requirement to recreate existing masters.
@@ -76,7 +74,7 @@ The after-expansion audit reported zero broken or archived master references, to
 
 ## December 5 migration record (historical)
 
-The following record is retained from the original December 5 layout snapshot. Its category names and counts describe that revision only. The [December 6 audit report](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-06-figma-ui-coverage-audit.md) provides the subsequent historical source coverage findings; the [audit JSON](../../.agents/plans/2026-12-06-figma-ui-coverage-audit.json) remains the engineering evidence ledger.
+The following record is retained from the original December 5 layout snapshot. Its category names and counts describe that revision only. The [December 6 audit report](https://github.com/yusufyilmz/devhub-showcase/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-06-figma-ui-coverage-audit.md) provides the subsequent historical source coverage findings. Use the [current Figma inventories](figma-ledgers.md) for targeted lookup of retained evidence.
 
 ### [MyDevStudio UI](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=116-794)
 

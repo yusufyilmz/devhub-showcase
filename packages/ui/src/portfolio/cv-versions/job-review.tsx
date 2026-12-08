@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-import { suggestCvEvidence, tailorCvVariant } from "@shared/lib/profiles";
+import { suggestCvEvidence, tailorCvVariant } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";

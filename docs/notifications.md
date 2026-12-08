@@ -6,6 +6,12 @@ Read this before changing browser push, Fitness reminders, or the shared notific
 
 `@shared/notifications` separates browser capabilities, service worker delivery, WebSocket transport and the server push sender from fitness scheduling. Its [package guide](../packages/notifications/README.md) and [catalog](../packages/notifications/CATALOG.md) describe reuse in other apps. Existing toast notifications in `@shared/runtime` remain a separate UI concern.
 
+## Package ownership
+
+Keep reusable delivery and browser permission handling in `@shared/notifications`. Put notification payload contracts shared across packages in `@shared/types`, domain-independent helpers in `@shared/utils`, and shared non-text defaults in `@shared/config`. Keep secrets in the app's environment configuration.
+
+Put product text rendered in HTML in `@shared/i18n`, with matching English and Turkish messages for notification settings, permission buttons, conflict toasts, and the reconnect page. See [interface text](conventions.md#interface-text).
+
 ## Implemented flow
 
 1. A saved Fitness OS revision inserts a revision-only event in the same database transaction. The owner's Supabase Realtime WebSocket receives it. Other-device changes show a reload/conflict message without overwriting current edits. Reconnecting checks the current server revision to catch missed events.

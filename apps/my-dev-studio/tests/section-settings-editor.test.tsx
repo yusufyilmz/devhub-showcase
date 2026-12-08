@@ -6,13 +6,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  getPortfolioSections,
-  type PortfolioProfile,
-  profile,
-  selectPortfolioContent,
-} from "@shared/config";
-import { profileSchema } from "@shared/lib/profiles";
 import type {
   CvLibrary,
   PortfolioActions,
@@ -20,6 +13,13 @@ import type {
   ProfileSaveInput,
   SectionLibrary,
 } from "@shared/runtime/studio";
+import {
+  getPortfolioSections,
+  type PortfolioProfile,
+  profile,
+  profileSchema,
+  selectPortfolioContent,
+} from "@shared/types";
 import { ConfiguredSection, EducationEditor, SectionSettingsEditor } from "@shared/ui/sections";
 
 import { RegisteredSections } from "@/views/published/RegisteredSections";

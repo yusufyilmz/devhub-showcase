@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/config";
 import type { PortfolioActions } from "@shared/runtime/studio";
+import { profile } from "@shared/types";
 
 import { PortfolioActionsProvider } from "../../providers";
 import { GoogleImportEditor } from "./google-import-editor";

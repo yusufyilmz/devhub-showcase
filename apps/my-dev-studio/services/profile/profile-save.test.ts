@@ -1,33 +1,35 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  managedPortfolioWorkspace: vi.fn(async () => ({ readProfile: mocks.managedRead })),
   managedRead: vi.fn(async () => ({ id: "managed-1", profile: {} })),
-  managedRepository: vi.fn(async () => ({ repository: { read: mocks.managedRead } })),
   ownRead: vi.fn(async () => ({ id: "main", profile: {}, revision: 1 })),
   readPublicProfile: vi.fn(async () => ({ public: true })),
   requirePortfolioAdmin: vi.fn(async () => ({ user: { id: "admin" } })),
   saveManaged: vi.fn(async () => ({ id: "managed-1", revision: 2 })),
   saveOwn: vi.fn(async () => ({ id: "main", revision: 2 })),
   workspace: vi.fn(async () => ({
-    repository: { read: mocks.ownRead },
+    readProfile: mocks.ownRead,
     service: { save: mocks.saveOwn },
     user: { id: "confirmed-user" },
   })),
 }));
 
 vi.mock("@/services/admin/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@/services/management/get-portfolios", () => ({
-  managedRepository: mocks.managedRepository,
+vi.mock("@shared/lib/services/managed-portfolios", () => ({
+  managedPortfolioWorkspace: mocks.managedPortfolioWorkspace,
   requirePortfolioAdmin: mocks.requirePortfolioAdmin,
   saveManaged: mocks.saveManaged,
 }));
-vi.mock("@shared/lib/published-profile", () => ({ readPublicProfile: mocks.readPublicProfile }));
+vi.mock("@shared/lib/services/published-profile", () => ({
+  readPublicProfile: mocks.readPublicProfile,
+}));
 
 import {
   ProfileAccessError,
   ProfileConflictError,
   ProfileUsernameError,
-} from "@shared/lib/profile";
+} from "@shared/lib/services/profile";
 
 import { readProfileKnowledge, readProfileStatus, saveProfile } from "./profile-save";
 
@@ -105,7 +107,7 @@ describe("profile knowledge read", () => {
 
   it("reads a managed portfolio only through the managed lookup", async () => {
     expect(await readProfileKnowledge("managed-1")).toMatchObject({ ok: true });
-    expect(mocks.managedRepository).toHaveBeenCalledExactlyOnceWith("managed-1");
+    expect(mocks.managedPortfolioWorkspace).toHaveBeenCalledExactlyOnceWith("managed-1");
     expect(mocks.workspace).not.toHaveBeenCalled();
   });
 

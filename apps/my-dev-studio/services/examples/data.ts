@@ -1,10 +1,10 @@
-import {
-  applyPortfolioTemplate,
-  type Language,
-  type PortfolioProfile,
-  type PortfolioTheme,
-  type PortfolioType,
-} from "@shared/config";
+import { applyPortfolioTemplate } from "@shared/config";
+import type {
+  PortfolioLanguage,
+  PortfolioProfile,
+  PortfolioTheme,
+  PortfolioType,
+} from "@shared/types";
 
 type Seed = {
   slug: string;
@@ -18,7 +18,7 @@ type Seed = {
   company: string;
   skills: string[];
   projects: [string, string, string, string];
-  language?: Language;
+  language?: PortfolioLanguage;
   covers?: [string, string];
 };
 export type PortfolioExample = {

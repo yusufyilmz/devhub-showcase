@@ -12,7 +12,7 @@ const meta: Meta<typeof Switch> = {
     layout: "centered",
   },
   tags: ["autodocs"],
-  title: "UI/Buttons/Switch",
+  title: "UI/Actions/Switch",
 };
 
 export default meta;

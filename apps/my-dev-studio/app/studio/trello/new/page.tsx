@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 
+import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import { TrelloBoardCreateForm } from "@shared/trello/pages";
 import { Feedback } from "@shared/ui/feedback";
 import { StudioHeading } from "@shared/ui/portfolio";
 import { StudioButton } from "@shared/ui/studio-button";
 
-import { requirePortfolioAdmin } from "@/services/management/get-portfolios";
 import { trelloConfig } from "@/services/trello/get-config";
 
 import { createTrelloBoard } from "./actions";

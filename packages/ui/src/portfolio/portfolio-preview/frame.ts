@@ -1,4 +1,4 @@
-import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/config";
+import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/types";
 
 import type { ResponsivePortfolioPreviewProps } from "./types";
 

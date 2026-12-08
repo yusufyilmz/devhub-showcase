@@ -1,18 +1,19 @@
 import { z } from "zod";
 
-import { profileSchema, usernameSchema } from "@shared/lib/profiles";
+import {
+  createManagedPortfolio as createManaged,
+  transferManagedPortfolio as transferManaged,
+} from "@shared/lib/services/managed-portfolios";
+import { profileSchema, usernameSchema } from "@shared/types";
 
 import { managedIssue, parseManagedBody } from "./get-api";
-import { createManaged, managedRepository, requirePortfolioAdmin } from "./get-portfolios";
 
 const createInput = z.object({ profile: profileSchema, username: usernameSchema });
 const transferInput = z.object({ email: z.email(), revision: z.number().int().min(1) });
 
 export async function createManagedPortfolio(body: string) {
   try {
-    const admin = await requirePortfolioAdmin();
-    const input = createInput.parse(parseManagedBody(body));
-    return await createManaged(admin, input.username, input.profile);
+    return await createManaged(() => createInput.parse(parseManagedBody(body)));
   } catch (error) {
     return managedIssue(error);
   }
@@ -20,22 +21,7 @@ export async function createManagedPortfolio(body: string) {
 
 export async function transferManagedPortfolio(id: string, body: string) {
   try {
-    const admin = await managedRepository(id);
-    const input = transferInput.parse(parseManagedBody(body));
-    const { error } = await admin.client.rpc("transfer_managed_portfolio", {
-      expected_revision: input.revision,
-      profile_id: admin.repository.id,
-      target_email: input.email,
-    });
-    if (error) {
-      return {
-        error: ["22023", "23505", "40001"].includes(error.code)
-          ? error.message
-          : "Could not transfer this portfolio.",
-        status: 409,
-      };
-    }
-    return { ok: true as const };
+    return await transferManaged(id, () => transferInput.parse(parseManagedBody(body)));
   } catch (error) {
     return managedIssue(error);
   }

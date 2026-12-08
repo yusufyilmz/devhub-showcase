@@ -1,6 +1,6 @@
 import "./experience-folders.css";
 
-import { formatPortfolioPeriod, getPortfolioCopy } from "@shared/config";
+import { formatPortfolioPeriod, getPortfolioCopy } from "@shared/types";
 
 import { FolderStackItem } from "../../display/folder-stack/FolderStack";
 import type { FolderStackEntry } from "../../display/folder-stack/types";

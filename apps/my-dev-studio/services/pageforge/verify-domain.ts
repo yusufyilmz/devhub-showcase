@@ -2,10 +2,7 @@ import { Resolver } from "node:dns/promises";
 
 import { z } from "zod";
 
-import {
-  finishPageForgeDomain,
-  type PageForgeDomainClaim,
-} from "@shared/lib/repositories/pageforge-domains";
+import type { PageForgeDomainClaim } from "@shared/types";
 
 import { env } from "@/env";
 
@@ -72,7 +69,6 @@ async function vercelReady(hostname: string) {
   );
 }
 
-export async function verifyPageForgeDomain(siteId: string, claim: PageForgeDomainClaim) {
-  const matched = (await ownsDomain(claim)) && (await vercelReady(claim.hostname));
-  return finishPageForgeDomain(siteId, claim, matched);
+export async function verifyPageForgeDomain(claim: PageForgeDomainClaim) {
+  return (await ownsDomain(claim)) && (await vercelReady(claim.hostname));
 }

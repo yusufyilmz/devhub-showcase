@@ -26,7 +26,7 @@ export default mergeConfig(
           "packages/lib/src/services/portfolio/resource-manager.ts",
           "packages/lib/src/repositories/portfolio/**",
           "packages/utils/src/date/**",
-          "packages/assistant/src/services/formatter/**",
+          "packages/assistant/src/cv/model/formatter.ts",
         ],
         provider: "v8",
       },

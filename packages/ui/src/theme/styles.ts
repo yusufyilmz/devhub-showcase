@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-import { getPortfolioThemeVariables, getThemePalette, portfolioThemes } from "@shared/config";
 import { themeOptions } from "@shared/config/theme";
+import { getPortfolioThemeVariables, getThemePalette, portfolioThemes } from "@shared/types";
 export const themeToggleStyles = {
   element1:
     "theme-toggle [display:grid] [flex:0_0_auto] [place-items:center] [width:40px] [height:40px] [font-size:22px] [color:var(--foreground)] [background:var(--card)] [border:1px_solid_var(--border)] [border-radius:50%] [transition:border-color_160ms] hover:[border-color:var(--primary)] [display:inline-flex] [gap:7px] [align-items:center] [justify-content:center] [min-height:36px] [padding:8px_10px] [font-size:11px] [color:var(--accent)] [background:var(--surface)] [border:1px_solid_var(--line)] [border-radius:8px] hover:[background:var(--accent-soft)] [border-color:var(--accent)] max-[700px]:[&_span]:[display:none] max-[700px]:[min-width:36px]",
@@ -65,7 +65,11 @@ export function appearancePreviewStyle(key: string, value: string, index: number
     ...(colors && value
       ? {
           background:
-            value === "white" ? "var(--clr-white)" : `var(--clr-${value}-600, var(--primary))`,
+            value === "white"
+              ? "var(--clr-white)"
+              : value === "platform"
+                ? "var(--clr-platform-600)"
+                : `var(--clr-${value}-600, var(--primary))`,
         }
       : {}),
     ...(palette && theme

@@ -2,7 +2,7 @@
 import { act, fireEvent, render, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { PageForgeGallerySection } from "@shared/lib/schemas/pageforge";
+import type { PageForgeGallerySection } from "@shared/types";
 
 const refresh = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));

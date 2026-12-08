@@ -2,7 +2,7 @@
 
 import { type ReactNode, useId } from "react";
 
-import type { CustomSection, SectionOptions } from "@shared/config";
+import type { CustomSection, SectionOptions } from "@shared/types";
 
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
 import { AboutMeSection } from "../about-me-section";

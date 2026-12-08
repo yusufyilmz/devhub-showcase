@@ -1,7 +1,7 @@
+import { ReviewState, type ReviewWithReferrals } from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
 import { keysToCamelCase } from "@shared/utils";
 import type { Logger } from "@shared/utils/logger";
-
-import { ReviewState, type ReviewWithReferrals, type SupabaseDbClient } from "../../types/index";
 
 export class ReviewService {
   private logger: Logger;

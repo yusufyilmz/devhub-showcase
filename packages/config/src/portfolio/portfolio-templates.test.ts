@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { profile } from "../profile/profile";
+import { profile } from "@shared/types";
+
 import { applyPortfolioTemplate, portfolioTemplates } from "./portfolio-templates";
 
 describe("profession templates", () => {

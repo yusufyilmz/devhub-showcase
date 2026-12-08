@@ -1,7 +1,7 @@
 import { cache } from "react";
 
-import { readPageForgeCollection } from "@shared/lib/repositories/pageforge-collections";
-import { pageForgeHandleSchema, pageForgeSlugSchema } from "@shared/lib/schemas/pageforge";
+import { readPageForgeCollection } from "@shared/lib/services/pageforge-collections";
+import { pageForgeHandleSchema, pageForgeSlugSchema } from "@shared/types";
 
 import { isPageForgeEnabled } from "./builder-access";
 

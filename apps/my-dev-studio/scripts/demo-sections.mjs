@@ -3,7 +3,7 @@ import {
   authorableSectionTypes,
   getSectionRenderers,
   MAX_CUSTOM_SECTIONS,
-} from "../../../packages/config/src/sections/authorable-sections.ts";
+} from "@shared/types/section/authorable";
 
 const baseUrl = "https://mydevstudio.vercel.app";
 const image = `${baseUrl}/examples/orbit-brand.svg`;

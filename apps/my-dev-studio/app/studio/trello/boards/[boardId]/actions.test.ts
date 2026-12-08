@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ guard: vi.fn(), refresh: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.refresh }));
-vi.mock("@/services/management/get-portfolios", () => ({ requirePortfolioAdmin: mocks.guard }));
+vi.mock("@shared/lib/services/managed-portfolios", () => ({ requirePortfolioAdmin: mocks.guard }));
 vi.mock("@/services/trello/get-config", () => ({
   trelloConfig: () => ({ apiKey: "fixture", token: "fixture" }),
 }));

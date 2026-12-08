@@ -1,6 +1,6 @@
 import { AuthAccessError } from "@shared/auth";
-import { ProfileAccessError } from "@shared/lib/profile";
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 export function pageForgeAssistantFailure(error: unknown) {
   if (error instanceof AuthAccessError || error instanceof ProfileAccessError)

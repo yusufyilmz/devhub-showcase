@@ -19,8 +19,6 @@ import {
 } from "@shared/ui/home-section";
 import { SkipLink } from "@shared/ui/navigation";
 
-import { saveAccountLocaleAction } from "@/services/account/save-account-locale";
-
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 
 /** Matching PageForge starter for each sample site; blog has no starter yet. */
@@ -41,6 +39,7 @@ export function HomePage({
   chatLauncher,
   createHref,
   locale = "en",
+  saveLocaleAction,
 }: {
   accountMenu?: ReactNode;
   action: PageAction;
@@ -48,6 +47,7 @@ export function HomePage({
   /** PageForge creation route; omitted when PageForge is unavailable. */
   createHref?: string;
   locale?: Locale;
+  saveLocaleAction?: (locale: Locale) => Promise<unknown>;
 }) {
   const { homePage } = getMessages(locale).home;
   return (
@@ -58,7 +58,7 @@ export function HomePage({
         action={action}
         createHref={createHref}
         locale={locale}
-        saveLocale={action.signedIn ? saveAccountLocaleAction : undefined}
+        saveLocale={saveLocaleAction}
       />
       <main id="home-content">
         <HomeHeroSection action={action} createHref={createHref} locale={locale} />

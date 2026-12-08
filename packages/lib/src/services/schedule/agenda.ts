@@ -1,7 +1,6 @@
-import { dateSchema, timeSchema } from "../../schemas/task";
-import { validateWorkspace } from "../../schemas/workspace";
-import type { Task } from "../../types/task";
-import type { Workspace } from "../../types/workspace";
+import type { CalendarItem, Task, Workspace } from "@shared/types";
+import { dateSchema, timeSchema, validateWorkspace } from "@shared/types";
+
 import { TaskService } from "../task/index";
 import { ScheduleService } from "./scheduling";
 
@@ -11,6 +10,22 @@ export interface AgendaEvent {
   task: Task;
   time: string | null;
 }
+export function toFitnessCalendarItem(
+  { date, status, task, time }: AgendaEvent,
+  href?: string,
+): CalendarItem {
+  return {
+    completed: status === "done",
+    date,
+    href,
+    id: task.id,
+    source: "fitness",
+    time: time ?? undefined,
+    title: task.title,
+    type: "event",
+  };
+}
+
 const containers = new Set(["day", "category", "diet", "gym", "week", "cooking"]);
 export class AgendaService {
   constructor(

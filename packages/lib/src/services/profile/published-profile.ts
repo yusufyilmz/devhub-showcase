@@ -1,24 +1,22 @@
 import { z } from "zod";
 
-import { profile, projectPublicProfile } from "@shared/config";
-
-import { discoveryClient } from "../../db/supabase";
 import {
-  ProfileNotFoundError,
-  ProfileSetupError,
   type ProfileSnapshot,
-} from "../../repositories/profile/contract";
-import {
+  profile,
+  projectPublicProfile,
   usernameSchema,
   validateProfile,
   validatePublicProfile,
-} from "../../schemas/profile/index";
+} from "@shared/types";
 
-type PublicSurface = "website" | "cv";
+import { discoveryClient } from "../../db/supabase";
+import { ProfileNotFoundError, ProfileSetupError } from "../../repositories/profile/contract";
+
+export type PublishedProfileSurface = "website" | "cv";
 
 /** Reads only explicit published snapshots. Configured storage failures never fall back. */
 export async function readPublishedProfile(
-  surface: PublicSurface = "website",
+  surface: PublishedProfileSurface = "website",
 ): Promise<ProfileSnapshot> {
   if (!discoveryClient())
     return {
@@ -33,7 +31,7 @@ export async function readPublishedProfile(
 
 export async function readPublicProfile(
   id: string,
-  surface: PublicSurface = "website",
+  surface: PublishedProfileSurface = "website",
 ): Promise<ProfileSnapshot | null> {
   if (id !== "main" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))
     return null;
@@ -42,7 +40,7 @@ export async function readPublicProfile(
 
 export async function readPublicProfileByUsername(
   username: string,
-  surface: PublicSurface = "website",
+  surface: PublishedProfileSurface = "website",
 ): Promise<ProfileSnapshot | null> {
   if (!usernameSchema.safeParse(username).success) return null;
   return readSnapshot("username", username, surface);
@@ -51,7 +49,7 @@ export async function readPublicProfileByUsername(
 async function readSnapshot(
   field: "id" | "username",
   value: string,
-  surface: PublicSurface,
+  surface: PublishedProfileSurface,
 ): Promise<ProfileSnapshot | null> {
   const client = discoveryClient();
   if (!client) return null;

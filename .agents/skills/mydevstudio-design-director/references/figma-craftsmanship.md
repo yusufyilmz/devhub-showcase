@@ -73,3 +73,7 @@ Modes checked: [light, dark, alternate palette]
 Widths checked: [actual pixel values]
 Known gaps: [none / explicit evidence]
 ```
+
+## Audit bindings and nested dependencies
+
+Inspect the rendered instance and trace its main component and nested swaps to the canonical owner. Compare exposed text, boolean, variant, slot and swap properties with actual bindings and overrides. Read resolved variable/style values under the target mode, including inherited modes and explicit overrides. Check semantic color and contrast, text roles, spacing, radius, effects and shared Lucide masters. Preserve template typography, authored artwork and fixed responsive geometry where intentional. When reporting binding coverage, count applicable family-owned properties separately from inherited instance properties and document exceptions. Repair the owning shared master first when approved, then check affected consumers with matched renders and native readback.

@@ -5,7 +5,7 @@ vi.mock("@shared/auth", async (original) => ({
   ...(await original<typeof import("@shared/auth")>()),
   requireConfirmedUser: mocks.user,
 }));
-vi.mock("@shared/lib/supabase", () => ({ createServerClient: async () => ({}) }));
+vi.mock("@shared/auth/server", () => ({ createClient: async () => ({}) }));
 vi.mock("@/services/admin/get-auth", () => ({
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://example.test",
 }));

@@ -6,7 +6,6 @@
     ".": "./src/index.ts",
     "./variables": "./src/variables/index.ts",
     "./urls": "./src/urls/index.ts",
-    "./sections": "./src/sections/index.ts",
     "./profile": "./src/profile/index.ts",
     "./portfolios": "./src/portfolio/index.ts",
     "./copy": "./src/copy/index.ts",
@@ -27,11 +26,13 @@
     "types:check": "pnpm typecheck"
   },
   "devDependencies": {
-    "@shared/cli": "workspace:*",
     "@shared/env": "workspace:*",
+    "@shared/tsdown-config": "workspace:*",
+    "@shared/types": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@shared/utils": "workspace:*",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=26"

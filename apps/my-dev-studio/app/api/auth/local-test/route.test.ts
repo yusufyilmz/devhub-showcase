@@ -5,8 +5,8 @@ const mocks = vi.hoisted(() => ({
   signIn: vi.fn(),
   signOut: vi.fn(),
 }));
-vi.mock("@shared/lib/supabase", () => ({
-  createServerClient: async () => ({
+vi.mock("@shared/auth/server", () => ({
+  createClient: async () => ({
     auth: { signInWithPassword: mocks.signIn, signOut: mocks.signOut },
   }),
 }));

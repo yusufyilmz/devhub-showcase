@@ -1,11 +1,18 @@
 import { ZodError, z } from "zod";
 
-import type { PortfolioAccessServer } from "../../types/portfolio";
+import {
+  createPortfolioAccessServer,
+  type PortfolioAccessConfiguration,
+} from "../../db/portfolio-access";
 import { readPortfolioAccessStatus } from "../profile/published-profile";
 import { passwordRecordSchema } from "./access";
 import { accessAttemptBucket, verifyPortfolioPassword } from "./password";
 
-const inputSchema = z.object({ password: z.string().min(1).max(128) }).strict();
+export const portfolioUnlockInputSchema = z
+  .object({ password: z.string().min(1).max(128) })
+  .strict();
+
+export type PortfolioUnlockInput = z.output<typeof portfolioUnlockInputSchema>;
 
 export type PortfolioUnlockResult =
   | { ok: true; id: string; version: string; secret: string }
@@ -23,23 +30,23 @@ const denied: PortfolioUnlockResult = {
  */
 export async function unlockPortfolio({
   address,
-  portfolioAccessServer,
+  portfolioAccessConfiguration,
   raw,
   username,
 }: {
   /** Best-effort visitor address for the per-visitor bucket; the database also has a global ceiling. */
   address: string;
-  portfolioAccessServer: () => PortfolioAccessServer;
+  portfolioAccessConfiguration: () => PortfolioAccessConfiguration;
   raw: string;
   username: string;
 }): Promise<PortfolioUnlockResult> {
   try {
     if (new TextEncoder().encode(raw).length > 1024)
       return { error: "Request too large.", ok: false, status: 413 };
-    const { password } = inputSchema.parse(JSON.parse(raw));
+    const { password } = portfolioUnlockInputSchema.parse(JSON.parse(raw));
     const gate = await readPortfolioAccessStatus(username);
     if (!gate) return denied;
-    const { client, secret } = portfolioAccessServer();
+    const { client, secret } = createPortfolioAccessServer(portfolioAccessConfiguration());
     const reserved = await client.rpc("reserve_portfolio_access_attempt", {
       request_bucket: accessAttemptBucket(gate.id, address, secret),
     });

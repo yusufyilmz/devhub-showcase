@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import type { PageForgeGallerySection } from "@shared/lib/schemas/pageforge";
+import type { PageForgeGallerySection } from "@shared/types";
 
 import { PageForgeGalleryContent } from "./gallery-content";
 

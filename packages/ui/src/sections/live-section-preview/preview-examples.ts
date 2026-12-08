@@ -2,14 +2,14 @@ import {
   type AuthorableSectionType,
   authorableSectionTypes,
   type PortfolioProfile,
-} from "@shared/config";
+} from "@shared/types";
 import type {
   Education,
   ExperienceWithCompanyProjectAndSkills,
   ProjectWithCompanyAndSkills,
   Referral,
   Skill,
-} from "@shared/lib/types";
+} from "@shared/types/db";
 
 import registry from "../../../registry.json";
 

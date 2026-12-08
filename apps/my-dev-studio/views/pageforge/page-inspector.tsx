@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 
-import type { PageForgeAsset } from "@shared/lib/repositories/pageforge-releases";
-import type { PageForgePlacement, PageForgeSection } from "@shared/lib/schemas/pageforge";
+import type { PageForgeAsset, PageForgePlacement, PageForgeSection } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";

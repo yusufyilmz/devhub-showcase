@@ -1,7 +1,7 @@
 import { domainToASCII } from "node:url";
 
 import { urls } from "@shared/config";
-import { readPageForgeDomainRoute } from "@shared/lib/repositories/pageforge-domains";
+import { readPageForgeDomainRoute } from "@shared/lib/services/pageforge-domains";
 
 import { env } from "@/env";
 
@@ -47,7 +47,7 @@ export async function readPageForgeCustomHost(hostname: string) {
 
 export async function getPageForgeCustomOrigin(handle: string) {
   if (!customDomainsEnabled()) return undefined;
-  const domain = await readPageForgeDomainRoute({ target_handle: handle }).catch(() => null);
+  const domain = await readPageForgeDomainRoute({ handle }).catch(() => null);
   return domain?.active ? `https://${domain.hostname}` : undefined;
 }
 

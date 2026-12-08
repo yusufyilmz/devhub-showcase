@@ -1,6 +1,6 @@
 "use client";
 
-import { getPortfolioCopy, type PortfolioProfile } from "@shared/config";
+import { getPortfolioCopy, type PortfolioProfile } from "@shared/types";
 
 import { Card } from "../cards";
 import { TextArea, TextField } from "../forms";

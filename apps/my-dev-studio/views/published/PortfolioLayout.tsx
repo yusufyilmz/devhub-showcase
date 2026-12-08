@@ -2,14 +2,14 @@ import "@shared/ui/portfolios.css";
 
 import type { ReactNode } from "react";
 
+import { getNameInitials } from "@shared/config";
 import {
   formatPortfolioPeriod,
-  getNameInitials,
   getPortfolioCopy,
   type PortfolioProfile,
   type SectionRendererId,
   selectPortfolioContent,
-} from "@shared/config";
+} from "@shared/types";
 import { Card } from "@shared/ui/cards";
 import { Footer, FooterPlatform } from "@shared/ui/footer";
 import { Header, SkipLink } from "@shared/ui/header";

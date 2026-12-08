@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 import {
+  type PageForgeDraft,
   type PageForgePageContent,
+  type PageForgePageScope,
   type PageForgeSettings,
   pageForgeAuthoringSlugSchema,
   pageForgeHandleSchema,
@@ -9,32 +11,13 @@ import {
   pageForgePageSchema,
   pageForgeSettingsSchema,
   pageForgeSiteSchema,
-} from "../../schemas/page/pageforge";
-import type { Json, SupabaseDbClient } from "../../types";
+  pageForgeUsageSchema,
+} from "@shared/types";
+import type { Json, SupabaseDbClient } from "@shared/types/supabase";
 
-export type PageForgePageScope = { siteId: string; pageId: string };
-export type PageForgeDraft = PageForgePageContent & { revision: number; slug: string };
-
-export class PageForgePersistenceError extends Error {
-  constructor(public readonly code: string) {
-    super("PageForge draft operation failed");
-  }
-}
+import { PageForgePersistenceError } from "../../services/pageforge/errors";
 
 const revisionSchema = z.strictObject({ revision: z.number().int().positive() });
-
-const usageCount = z.object({
-  limit: z.number().int().positive(),
-  used: z.number().int().nonnegative(),
-});
-const usageSchema = z.object({
-  images: usageCount,
-  pages: usageCount,
-  plan: z.enum(["free", "pro"]),
-  sites: usageCount,
-  storage: usageCount,
-});
-export type PageForgeUsage = z.output<typeof usageSchema>;
 
 export class PageForgeDraftRepository {
   constructor(
@@ -45,7 +28,7 @@ export class PageForgeDraftRepository {
   async usage(siteId?: string) {
     const { data, error } = await this.client.rpc("pageforge_usage", { target_site: siteId });
     if (error) throw new PageForgePersistenceError(error.code);
-    return data ? usageSchema.parse(data) : null;
+    return data ? pageForgeUsageSchema.parse(data) : null;
   }
 
   async restorePage(siteId: string, pageId: string) {

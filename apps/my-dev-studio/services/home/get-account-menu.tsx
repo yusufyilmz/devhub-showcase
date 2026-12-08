@@ -3,7 +3,6 @@ import type { PageAction } from "@shared/ui/home-section";
 import { getHomeSession } from "@/services/home/get-home-links";
 import { ProfileMenu } from "@/services/home/profile-menu";
 import { jobAlertConfig } from "@/services/jobs/get-config";
-import { portfolioAdminStatus } from "@/services/management/get-portfolios";
 import { trelloConfig } from "@/services/trello/get-config";
 
 export async function getAccountMenu({
@@ -20,7 +19,7 @@ export async function getAccountMenu({
   const session = action ?? home.action;
   if (!session.signedIn || !home.action.signedIn) return null;
 
-  const isAdmin = home.client ? await portfolioAdminStatus(home.client).catch(() => false) : false;
+  const isAdmin = (await home.isPortfolioAdmin?.().catch(() => false)) ?? false;
   return (
     <ProfileMenu
       canAccessTrello={Boolean(isAdmin && trelloConfig())}

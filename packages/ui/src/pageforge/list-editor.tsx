@@ -5,7 +5,7 @@ import {
   type PageForgeListSection,
   pageForgeListIcons,
   pageForgeListLimits,
-} from "@shared/lib/schemas/pageforge";
+} from "@shared/types";
 
 import { Button } from "../actions/button";
 import { Checkbox } from "../forms/checkbox/checkbox";

@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 import { sameOrigin } from "@shared/auth";
-import { revokeGoogleToken } from "@shared/calendar/google";
+import { revokeGoogleToken } from "@shared/lib/services/calendar";
 
 import { calendarJson, calendarSession } from "@/services/calendar/get-access";
 import {

@@ -2,8 +2,9 @@
 
 import { notFound, redirect } from "next/navigation";
 
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeDomains } from "@shared/lib/services/pageforge-domains";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitePath } from "@/services/pageforge/builder-paths";
@@ -11,7 +12,6 @@ import {
   customDomainsEnabled,
   normalizePageForgeHostname,
 } from "@/services/pageforge/domain-routing";
-import { getPageForgeDomainRepository } from "@/services/pageforge/get-draft-repository";
 import { verifyPageForgeDomain } from "@/services/pageforge/verify-domain";
 
 function status(error: unknown) {
@@ -42,14 +42,13 @@ export async function changeDomain(
   const id = pageForgeIdSchema.parse(siteId);
   if (!(await builder.readSite(id))) notFound();
   const view = `${sitePath(id)}/domains`;
-  const repository = await getPageForgeDomainRepository();
+  const domains = await getPageForgeDomains();
   let result: string;
   try {
     if (action === "verify") {
-      const claim = await repository.read(id);
-      result = claim && (await verifyPageForgeDomain(id, claim)) ? "verified" : "pending";
+      result = (await domains.verify(id, verifyPageForgeDomain)) ? "verified" : "pending";
     } else {
-      await repository.change(id, action, action === "claim" ? claimHostname(form) : undefined);
+      await domains.change(id, action, action === "claim" ? claimHostname(form) : undefined);
       result = action === "claim" ? "pending" : "detached";
     }
   } catch (error) {

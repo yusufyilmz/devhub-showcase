@@ -22,7 +22,7 @@ const meta = {
   id: "ui-cards-hover-card",
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI/Overlays/Hover Card",
+  title: "UI/Cards/Hover Card",
 } satisfies Meta<typeof HoverCard>;
 
 export default meta;

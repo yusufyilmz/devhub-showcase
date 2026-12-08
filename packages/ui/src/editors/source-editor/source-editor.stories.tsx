@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import { sectionStory } from "@fixtures/section-story";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { sectionStory } from "../../storybook/section-story";
 import { SourceEditor } from "./source-editor";
 
 const meta = {
@@ -20,7 +20,7 @@ const meta = {
     return <SourceEditor {...args} onChange={setSection} section={section} />;
   },
   tags: ["autodocs"],
-  title: "UI/Sections/Editors/Source Editor",
+  title: "UI/Editors/Source Editor",
 } satisfies Meta<typeof SourceEditor>;
 
 export default meta;

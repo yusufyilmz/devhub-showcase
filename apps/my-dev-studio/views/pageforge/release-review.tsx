@@ -1,4 +1,4 @@
-import type { PageForgeReview } from "@shared/lib/repositories/pageforge-releases";
+import type { PageForgeReview } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { StudioButton } from "@shared/ui/studio-button";

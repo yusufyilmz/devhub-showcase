@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 
-import { pageForgeHandleSchema } from "@shared/lib/schemas/pageforge";
+import { pageForgeHandleSchema } from "@shared/types";
 
 import { applyPageForgeProposal } from "@/services/pageforge/assistant";
 import { pageForgeAssistantFailure } from "@/services/pageforge/assistant-error";

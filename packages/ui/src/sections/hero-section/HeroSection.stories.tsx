@@ -1,9 +1,9 @@
-import { PortfolioStoryFrame } from "@fixtures/portfolio-story-frame";
-import { sectionStory } from "@fixtures/section-story";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import type { SectionOptions } from "@shared/config";
+import type { SectionOptions } from "@shared/types";
 
+import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
+import { sectionStory } from "../../storybook/section-story";
 import { HeroSection } from "./HeroSection";
 
 const meta = {

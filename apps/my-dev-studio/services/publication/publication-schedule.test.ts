@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/profile";
+import { ProfileAccessError } from "@shared/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   managed: vi.fn(),
@@ -11,9 +11,12 @@ vi.mock("@/services/admin/get-auth", () => ({
   requireWorkspace: mocks.workspace,
   sameOrigin: () => true,
 }));
-vi.mock("@/services/management/get-portfolios", () => ({ managedRepository: mocks.managed }));
+vi.mock("@shared/lib/services/managed-portfolios", () => ({
+  managedPortfolioWorkspace: mocks.managed,
+}));
 vi.mock("../../env", () => ({ env: process.env }));
 
+import { mockProfileWorkspace } from "../admin/workspace-fixture";
 import { changePublicationSchedule, loadPublicationSchedule } from "./publication-schedule";
 
 const create = {
@@ -25,15 +28,14 @@ const create = {
 const scheduleId = "0a8e5f2c-5b1e-4f7a-9c3d-2b6e8f1a7c90";
 
 describe("publication schedule actions", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.resetAllMocks();
     vi.stubEnv("CRON_SECRET", "fixture-only-scheduler-secret-32-characters");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "fixture-service");
     mocks.rpc.mockResolvedValue({ data: [], error: null });
-    const context = {
-      client: { rpc: mocks.rpc },
-      repository: { read: async () => ({ id: "authorized", revision: 5 }) },
-    };
+    const context = await mockProfileWorkspace(async () => ({ id: "authorized", revision: 5 }), {
+      rpc: mocks.rpc,
+    });
     mocks.workspace.mockResolvedValue(context);
     mocks.managed.mockResolvedValue(context);
   });
@@ -115,10 +117,9 @@ describe("publication schedule actions", () => {
   });
 
   it("reports a missing profile without touching the schedule", async () => {
-    mocks.workspace.mockResolvedValue({
-      client: { rpc: mocks.rpc },
-      repository: { read: async () => null },
-    });
+    mocks.workspace.mockResolvedValue(
+      await mockProfileWorkspace(async () => null, { rpc: mocks.rpc }),
+    );
     expect(await loadPublicationSchedule()).toEqual({
       error: "Profile unavailable.",
       ok: false,

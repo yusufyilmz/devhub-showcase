@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { ReviewService } from "@shared/lib/studio";
 import { StudioHeading } from "@shared/ui/portfolio";
 import { ReviewSection } from "@shared/ui/sections";
-import { logger } from "@shared/utils/logger";
 
-import { requireAdmin } from "@/services/admin/get-auth";
+import {
+  getModeratedPortfolioUsername,
+  loadPendingPortfolioReviews,
+} from "@/services/review/get-service";
 
 import { handleSubmitReviewAction } from "../../actions";
 
@@ -15,27 +16,16 @@ export const metadata: Metadata = {
   title: "Portfolio reviews",
 };
 
-async function reviewWorkspace() {
-  const { client, repository } = await requireAdmin();
-  const portfolio = await repository.read();
-  return portfolio?.username ? { client, username: portfolio.username } : null;
-}
-
 export default async function PortfolioReviewPage({
   params,
 }: {
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
-  const workspace = await reviewWorkspace().catch(() => redirect("/login"));
-  if (!workspace || workspace.username !== username) notFound();
+  const moderatedUsername = await getModeratedPortfolioUsername().catch(() => redirect("/login"));
+  if (!moderatedUsername || moderatedUsername !== username) notFound();
 
-  const reviews = await new ReviewService(logger, workspace.client)
-    .getPendingReviews()
-    .catch(() => {
-      logger.error("Error fetching pending portfolio reviews");
-      return null;
-    });
+  const reviews = await loadPendingPortfolioReviews();
 
   return (
     <main

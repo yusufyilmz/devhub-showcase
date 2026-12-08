@@ -5,7 +5,7 @@ import { HomeChatLauncher } from "./chat-launcher";
 const meta = {
   component: HomeChatLauncher,
   parameters: { layout: "fullscreen" },
-  title: "Assistant/Home Chat Launcher",
+  title: "UI/Chat/Chat Launcher/Home Chat Launcher",
 } satisfies Meta<typeof HomeChatLauncher>;
 
 export default meta;

@@ -1,9 +1,11 @@
-import type { Database, SupabaseDbClient } from "../../types/index";
+import { sameOrigin } from "@shared/auth";
+import type { SupabaseDbClient } from "@shared/types/supabase";
 
-export type FeatureProgressDatabase = Database;
+import { createClient } from "../../db/clients/server";
+
 type App = "studio" | "fitness";
 type Identity = { client: SupabaseDbClient; user: { id: string } | null };
-type Options = {
+export type CompanionProgressOptions = {
   app: App;
   identify: (request: Request) => Promise<Identity>;
   sameOrigin: (request: Request) => boolean;
@@ -24,7 +26,7 @@ function featureIds(input: unknown) {
   return [...new Set(input.ids)];
 }
 
-export function companionProgressHandlers({ app, identify, sameOrigin }: Options) {
+export function companionProgressHandlers({ app, identify, sameOrigin }: CompanionProgressOptions) {
   return {
     async GET(request: Request) {
       try {
@@ -88,4 +90,20 @@ export function companionProgressHandlers({ app, identify, sameOrigin }: Options
       }
     },
   };
+}
+
+export function studioCompanionProgressHandlers() {
+  return companionProgressHandlers({
+    app: "studio",
+    async identify() {
+      const client = await createClient();
+      const { data, error } = await client.auth.getUser();
+      const user = data.user;
+      return {
+        client,
+        user: !error && user?.email_confirmed_at && !user.is_anonymous ? user : null,
+      };
+    },
+    sameOrigin,
+  });
 }

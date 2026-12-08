@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 
-import { type PortfolioProfile, type PortfolioType, portfolioTypes } from "@shared/config";
-import { createEmptyProfile } from "@shared/lib/profiles";
+import {
+  createEmptyProfile,
+  type PortfolioProfile,
+  type PortfolioType,
+  portfolioTypes,
+} from "@shared/types";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { NativeSelect as LibraryNativeSelect } from "@shared/ui/native-select";

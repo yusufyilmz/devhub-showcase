@@ -1,4 +1,4 @@
-import type { PortfolioProfile } from "@shared/config";
+import type { PortfolioProfile } from "@shared/types";
 
 export type PublicationStatus = {
   currentRevision: number;

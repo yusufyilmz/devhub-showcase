@@ -1,6 +1,6 @@
 # Studio Agent
 
-The private portfolio model is `PortfolioEditModel` in `@shared/assistant`. Its version-controlled instructions live in `packages/assistant/src/studio/services/studio-agent-prompt.ts` and are imported directly into the provider request. Changing this module changes the live editor prompt; there is no separate dashboard prompt to synchronize or model to train.
+The private portfolio model is `PortfolioEditModel` in `@shared/assistant`. Its version-controlled instructions live in `packages/assistant/src/studio/portfolio-edit/studio-agent-prompt.ts` and are imported directly into the provider request. Changing this module changes the live editor prompt; there is no separate dashboard prompt to synchronize or model to train.
 
 The existing `/api/admin/assistant` endpoint connects it to the AI editor. It checks the authenticated owner, origin, profile ID, revision, Pro entitlement, quota and rate limit before calling the model. It validates the returned proposal and rechecks ownership and revision afterward. Review and apply update the local draft; Save uses the existing revision-aware persistence path. Publish remains a separate owner action. Neither the prompt nor the model can execute writes.
 

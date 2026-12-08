@@ -1,37 +1,16 @@
 import { z } from "zod";
 
-import { discoveryClient } from "../../db/supabase";
 import {
+  pageForgeAssetsSchema,
+  pageForgeCollectionProjectionSchema,
   pageForgeIdSchema,
   pageForgePageContentSchema,
+  pageForgeReviewSchema,
   pageForgeSettingsSchema,
-} from "../../schemas/page/pageforge";
-import type { SupabaseDbClient } from "../../types";
-import { pageForgeCollectionProjectionSchema } from "./collections";
-import { PageForgePersistenceError } from "./drafts";
+} from "@shared/types";
+import type { SupabaseDbClient } from "@shared/types/supabase";
 
-const reviewSchema = z.object({
-  active: pageForgeIdSchema.nullable(),
-  collections: z
-    .array(z.object({ published: z.number(), slug: z.string(), title: z.string() }))
-    .default([]),
-  handle: z.string().nullable(),
-  history: z.array(z.object({ createdAt: z.string(), id: pageForgeIdSchema, number: z.number() })),
-  pages: z.array(
-    z.object({
-      id: pageForgeIdSchema,
-      revision: z.number(),
-      slug: z.string(),
-      title: z.string(),
-      visible: z.boolean(),
-    }),
-  ),
-  samples: z.array(z.string()),
-  settings: pageForgeSettingsSchema,
-  token: z.string().regex(/^[a-f0-9]{32}$/),
-  unapprovedImages: z.number().int().nonnegative(),
-});
-export type PageForgeReview = z.output<typeof reviewSchema>;
+import { PageForgePersistenceError } from "../../services/pageforge/errors";
 
 const releaseSchema = z.object({
   alternates: z.record(z.string(), z.string()).default({}),
@@ -53,16 +32,6 @@ const releaseSchema = z.object({
   settings: pageForgeSettingsSchema,
 });
 const pathsSchema = z.array(z.object({ handle: z.string(), path: z.string() }));
-const assetsSchema = z.array(
-  z.object({
-    bytes: z.number(),
-    id: pageForgeIdSchema,
-    label: z.string(),
-    status: z.enum(["pending", "approved", "revoked"]),
-  }),
-);
-export type PageForgeAsset = z.output<typeof assetsSchema>[number];
-
 export class PageForgeReleaseRepository {
   constructor(private readonly client: SupabaseDbClient) {}
 
@@ -71,7 +40,7 @@ export class PageForgeReleaseRepository {
       target_site: siteId,
     });
     if (error) throw new PageForgePersistenceError(error.code);
-    return data ? reviewSchema.parse(data) : null;
+    return data ? pageForgeReviewSchema.parse(data) : null;
   }
 
   async change(
@@ -94,7 +63,7 @@ export class PageForgeReleaseRepository {
   async listAssets(siteId: string) {
     const { data, error } = await this.client.rpc("pageforge_list_assets", { target_site: siteId });
     if (error) throw new PageForgePersistenceError(error.code);
-    return assetsSchema.parse(data);
+    return pageForgeAssetsSchema.parse(data);
   }
 
   /** Returns the new asset id when the database reports it. */
@@ -139,9 +108,7 @@ export class PageForgeReleaseRepository {
   }
 }
 
-export async function readPageForgeRelease(handle: string, path: string) {
-  const client = discoveryClient();
-  if (!client) return null;
+export async function readPageForgeRelease(client: SupabaseDbClient, handle: string, path: string) {
   const { data, error } = await client.rpc("pageforge_read_release", {
     target_handle: handle,
     target_path: path,
@@ -150,17 +117,17 @@ export async function readPageForgeRelease(handle: string, path: string) {
   return data ? releaseSchema.parse(data) : null;
 }
 
-export async function listPageForgePublicPaths() {
-  const client = discoveryClient();
-  if (!client) return [];
+export async function listPageForgePublicPaths(client: SupabaseDbClient) {
   const { data, error } = await client.rpc("pageforge_public_paths");
   if (error) throw new PageForgePersistenceError(error.code);
   return pathsSchema.parse(data);
 }
 
-export async function readPageForgePublicAsset(handle: string, assetId: string) {
-  const client = discoveryClient();
-  if (!client) return null;
+export async function readPageForgePublicAsset(
+  client: SupabaseDbClient,
+  handle: string,
+  assetId: string,
+) {
   const { data, error } = await client.rpc("pageforge_read_public_asset", {
     target_asset: assetId,
     target_handle: handle,
@@ -170,11 +137,10 @@ export async function readPageForgePublicAsset(handle: string, assetId: string) 
 }
 
 export async function reportPageForgeRelease(
+  client: SupabaseDbClient,
   handle: string,
   reason: "abuse" | "copyright" | "broken",
 ) {
-  const client = discoveryClient();
-  if (!client) return false;
   const { data, error } = await client.rpc("pageforge_report_release", {
     report_reason: reason,
     target_handle: handle,

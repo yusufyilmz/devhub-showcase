@@ -1,6 +1,6 @@
 # Section workflow
 
-1. Read `packages/config/src/sections/section-registry.ts`, `packages/config/src/sections/custom-sections.ts`, `packages/config/src/profile/profile.ts`, and `packages/lib/src/schemas/section/index.ts`. Built-in sources are fixed profile fields. Custom sections use stable custom UUID ids, and their items have their own ids.
+1. Read `packages/types/src/section/section-registry.ts`, `packages/types/src/section/custom-sections.ts`, `packages/types/src/profile/profile/contract.ts`, and `packages/types/src/section/schema.ts`. Built-in sources are fixed profile fields. Custom sections use stable custom UUID ids, and their items have their own ids.
 2. Register renderer metadata explicitly. Implement the view and editor in `packages/ui/src/sections` and export them through the existing package entry points. Do not accept an arbitrary component path, script, or raw HTML.
 3. Keep the six built-in ids in `sectionOrder`. `sectionSequence` interleaves built-in and custom ids and must contain each existing section once. A missing sequence falls back to the old built-in order, then custom creation order.
 4. Add editor controls and previews through the existing draft and save pipeline. Duplicate ids independently. Remove stale ordering references. Use the shared sortable list.

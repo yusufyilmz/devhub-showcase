@@ -2,17 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type { PortfolioProfile } from "@shared/config";
-import { MAX_CV_BYTES } from "@shared/lib/cv-file";
+import { MAX_CV_BYTES } from "@shared/lib/services/cv-file";
 import {
   applyCvDraft,
   type CvImportGroup,
   createCvDraft,
-  cvExtractionSchema,
   cvImportGroups,
   cvReviewNotes,
-} from "@shared/lib/cv-import";
+} from "@shared/lib/services/cv-import";
 import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/runtime/studio";
+import type { PortfolioProfile } from "@shared/types";
+import { cvExtractionSchema } from "@shared/types/cv";
 import { Card } from "@shared/ui/cards";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Input as LibraryInput } from "@shared/ui/input";

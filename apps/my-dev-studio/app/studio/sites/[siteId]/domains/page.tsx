@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeDomains } from "@shared/lib/services/pageforge-domains";
+import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { customDomainsEnabled } from "@/services/pageforge/domain-routing";
-import { getPageForgeDomainRepository } from "@/services/pageforge/get-draft-repository";
 import { DomainView } from "@/views/pageforge/domain";
 
 import { changeDomain } from "./actions";
@@ -27,7 +27,7 @@ export default async function SiteDomainPage({
     builder.usage(id),
   ]);
   if (!site?.handle) notFound();
-  const claim = await (await getPageForgeDomainRepository()).read(id);
+  const claim = await (await getPageForgeDomains()).read(id);
   return (
     <DomainView
       attach={changeDomain.bind(null, id, "claim")}

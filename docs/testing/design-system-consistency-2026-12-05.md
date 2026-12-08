@@ -1,7 +1,5 @@
 # Design system consistency evidence · 5 December 2026
 
-Focused reconciliation using the existing [library react code connect](../../.agents/plans/2026-12-07-figma-library-react-code-connect.md) and [library reconciliation plan](../../.agents/plans/2026-12-05-figma-library-reconciliation.md). Approved compositions, component IDs, collection names and existing modes were preserved.
-
 This review record supplements those checklists. Direct writes beneath `.agents` are blocked by this session's filesystem permissions, so their historical unchecked items were not edited. The user will push the code directly; no agent commit, push or PR was created. Creating a local branch was blocked by read-only `.git`; the app's managed-worktree endpoint also failed. The user subsequently committed the main implementation as `d088995b` during this session; the final documentation and Code Connect additions remain local.
 
 ## Focused acceptance checklist

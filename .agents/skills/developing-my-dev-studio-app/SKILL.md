@@ -39,7 +39,7 @@ Feature folders:
 | Personal API | `app/api/admin/profile/route.ts`, `app/api/admin/cv/route.ts` | Origin check on mutations, then `requireWorkspace` |
 | Managed | `app/studio/portfolios`, `app/api/admin/managed` | Separate administrator flow. Transfer is explicit |
 | Billing | `app/api/billing/checkout`, `portal`, `webhook`, `pricing` | Gateway in `@shared/billing` (`/server`, `/handler`); account binding in `services/billing` |
-| Chat and import | `app/api/portfolio-chat`, `app/api/admin/assistant`, `app/api/admin/cv-import` | Access, then `@shared/lib/cache`, then the assistant model |
+| Chat and import | `app/api/portfolio-chat`, `app/api/admin/assistant`, `app/api/admin/cv-import` | Access, then `@shared/lib/services/rate-limits`, then the assistant model |
 | Compatibility | `app/portfolios/[id]`, `app/portfolios/examples/[slug]`, `app/cv.pdf`; `/p/*` and `/s/*` redirect in `next.config.mjs` | Keep the documented fallback. Do not use it for arbitrary usernames |
 | Platform | `app/page.tsx`, `app/sitemap.ts`, `app/robots.ts` | Home and metadata. Personal metadata belongs on the username route |
 

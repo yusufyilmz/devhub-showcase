@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { createPortfolioMetadata } from "@shared/assistant/portfolio-metadata";
-import { builderSnapshotIsPublic } from "@shared/config";
+import { builderSnapshotIsPublic } from "@shared/types";
 import { AgentCompanion } from "@shared/ui/chat";
 import { portfolioGuide } from "@shared/ui/chat/guides";
 
@@ -10,6 +9,7 @@ import { premiumChatAvailable } from "@/services/chat/get-access";
 import { EngineerPortfolio } from "@/services/portfolio/engineer-portfolio";
 import { getUsernameProfile } from "@/services/portfolio/get-profile";
 import { loadPageResources } from "@/services/portfolio/get-resources";
+import { createPortfolioMetadata } from "@/services/portfolio/portfolio-metadata";
 import { platformSeo } from "@/services/site/get-site";
 import { PortfolioLayout } from "@/views/published/PortfolioLayout";
 import { OwnerEditLink } from "@/views/user/OwnerEditLink";

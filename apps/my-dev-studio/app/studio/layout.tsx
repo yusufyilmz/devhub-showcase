@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 
 import { getMessages } from "@shared/i18n";
-import { pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
+import { pageForgeIdSchema } from "@shared/types";
 import { StudioCompanion } from "@shared/ui/chat/studio-companion";
 import { StudioShell } from "@shared/ui/portfolio";
 import { StudioButton } from "@shared/ui/studio-button";
@@ -14,7 +15,6 @@ import { getHomeAction } from "@/services/home/get-home-links";
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
 import { isPageForgeEnabled } from "@/services/pageforge/builder-access";
 import { sitePath, sitesPath } from "@/services/pageforge/builder-paths";
-import { getPageForgeDraftRepository } from "@/services/pageforge/get-draft-repository";
 import { InterfaceLanguageForm } from "@/views/studio/interface-language-form";
 
 export const metadata: Metadata = {
@@ -33,8 +33,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const id = pageForgeIdSchema.safeParse(path.split("/")[3]);
   const activeSite =
     canBuild && id.success && path.startsWith(`${sitesPath}/`)
-      ? await getPageForgeDraftRepository()
-          .then((repo) => repo.readSite(id.data))
+      ? await getPageForgeDrafts()
+          .then((drafts) => drafts.readSite(id.data))
           .catch(() => null)
       : null;
   return (

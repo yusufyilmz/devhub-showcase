@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useState } from "react";
 
-import { type ChatMessage, ChatRole, type ChatType } from "@shared/lib/types";
 import { useChatMessages, useChatState } from "@shared/runtime/chat";
+import { type ChatMessage, ChatRole, type ChatType } from "@shared/types";
 
 import { ChatPanel, type ChatPanelMessage } from "../assistant-chat/chat-panel";
 import { PublishedSources } from "../Resources";

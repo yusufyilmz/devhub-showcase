@@ -137,3 +137,24 @@
   --surface-soft-rgb: var(--portfolio-soft-light, 236 242 248);
   --text-rgb: var(--portfolio-text-light, 25 42 61);
 }
+
+/* Opt-in artwork tokens for the Platform body canvas and Background presets. */
+:where(:root, [data-theme]) {
+  --platform-glow-start: #163540;
+  --platform-glow-middle: #102531;
+  --platform-dot: #58b5c1;
+  --platform-orbit: var(--clr-platform-600);
+  --platform-background-gradient: radial-gradient(
+    ellipse min(670px, 90vw) 445px at 50% 105px,
+    var(--platform-glow-start) 0%,
+    var(--platform-glow-middle) 43%,
+    transparent 100%
+  );
+}
+
+[data-theme="light"] {
+  --platform-glow-start: #d7eff3;
+  --platform-glow-middle: #e8f5f7;
+  --platform-dot: #0d6e84;
+  --platform-orbit: #0d6e84;
+}

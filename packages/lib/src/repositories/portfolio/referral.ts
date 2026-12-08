@@ -1,9 +1,10 @@
+import type { ResourceService } from "@shared/types";
+import { type Referral, ReviewState } from "@shared/types";
+import type { Database, SupabaseDbClient } from "@shared/types/supabase";
 import { keysToCamelCase } from "@shared/utils";
 import type { Logger } from "@shared/utils/logger";
 
 import { referralFormatter } from "../../services/portfolio/formatter";
-import type { Database, ResourceService } from "../../types/index";
-import { type Referral, ReviewState, type SupabaseDbClient } from "../../types/index";
 
 // PostgREST can embed this relation as an object when it detects the unique foreign key.
 function getReviewState(review: { state: string } | { state: string }[] | null) {

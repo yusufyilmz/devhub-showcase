@@ -1,32 +1,9 @@
-import type { themeOptions } from "@shared/config/theme";
+import { themeOptions } from "@shared/config/theme";
 
 export const THEME_MODES = ["light", "dark", "system"] as const;
 export type ThemeMode = (typeof THEME_MODES)[number];
 
-export const BRANDS = [
-  "white",
-  "sand",
-  "gray",
-  "slate",
-  "red",
-  "orange",
-  "yellow",
-  "moss",
-  "green",
-  "emerald",
-  "aqua",
-  "cyan",
-  "blue",
-  "indigo",
-  "violet",
-  "magenta",
-  "pink",
-  "burgundy",
-  "graphite",
-  "copper",
-  "aurora",
-  "studio",
-] as const;
+export const BRANDS = themeOptions.brand;
 export type Brand = (typeof BRANDS)[number];
 
 export const BORDER_STYLES = ["none", "thin", "base", "thick", "moderate"] as const;
@@ -156,6 +133,7 @@ export type ThemeToggleOptions = {
 export type ThemeProviderOptions = {
   accent: "cyan" | "violet" | "emerald";
   children: React.ReactNode;
+  defaultBrand?: Brand | null;
   defaultTheme: ThemeMode;
   portfolioTheme?: string;
   /** Read only to migrate a preference written by an older version. */

@@ -4,7 +4,7 @@ import { useId } from "react";
 
 import { Mail } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/config";
+import { getPortfolioCopy } from "@shared/types";
 
 import { StudioButton } from "../../actions/studio-button";
 import { Input } from "../input/input";

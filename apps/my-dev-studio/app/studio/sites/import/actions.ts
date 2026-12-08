@@ -2,9 +2,9 @@
 
 import { redirect } from "next/navigation";
 
-import { PageForgePersistenceError } from "@shared/lib/repositories/pageforge";
-import { pageForgeHandleSchema, pageForgeIdSchema } from "@shared/lib/schemas/pageforge";
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 import { clonePageForgeDraft } from "@shared/lib/services/pageforge-transfer";
+import { pageForgeHandleSchema, pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitePath, sitesPath } from "@/services/pageforge/builder-paths";
@@ -34,7 +34,7 @@ export async function reviewSiteImport(
 }
 
 export async function applySiteImport(form: FormData) {
-  const repository = await requirePageForgeBuilder();
+  const drafts = await requirePageForgeBuilder();
   const handle = pageForgeHandleSchema.safeParse(form.get("handle"));
   const requestId = pageForgeIdSchema.safeParse(form.get("requestId"));
   if (!handle.success || !requestId.success || form.get("confirmed") !== "yes")
@@ -43,11 +43,11 @@ export async function applySiteImport(form: FormData) {
   const source = await reviewPageForgeSource(form).catch(() => null);
   if (!source || source.digest !== form.get("digest")) redirect(`${importPath}?error=changed`);
   const draft = clonePageForgeDraft(source.draft);
-  const usage = await repository.usage();
+  const usage = await drafts.usage();
   if (usage && draft.pages.length > usage.pages.limit) redirect(`${importPath}?error=capacity`);
   let site: string;
   try {
-    site = await repository.applyTemplate("site-import@1", handle.data, draft, undefined, {
+    site = await drafts.applyTemplate("site-import@1", handle.data, draft, undefined, {
       id: requestId.data,
       selection: { digest: source.digest },
     });
