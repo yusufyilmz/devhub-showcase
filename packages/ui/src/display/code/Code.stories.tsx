@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
 import { FlexCol } from "../../layout/flex";
-import { Typography } from "../typography";
+import { Typography } from "../../typography";
 import {
   Code,
   CodeBlock,

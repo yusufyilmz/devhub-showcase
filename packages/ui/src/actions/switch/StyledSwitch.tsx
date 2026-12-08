@@ -2,8 +2,8 @@ import { type ChangeEvent, useId } from "react";
 
 import { cn } from "cn";
 
-import { Typography } from "../../display/typography";
 import { FlexCol, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { Switch } from "./Switch";
 import {
   colorSchemeBgClasses,

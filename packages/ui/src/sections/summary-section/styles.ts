@@ -1,5 +1,5 @@
 import { studioButtonClass } from "../../actions/studio-button";
-import { eyebrowClass } from "../../display/typography";
+import { eyebrowClass } from "../../typography";
 
 export const summarySectionStyles = {
   element1: "portfolio-hero",

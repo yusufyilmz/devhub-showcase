@@ -1,16 +1,6 @@
-import type { ReactNode } from "react";
+import type { PageHeadingProps } from "../../typography/page-heading/types";
 
-export interface PageHeaderCompositionProps {
-  actions?: ReactNode;
-  breadcrumb?: ReactNode;
-  children?: ReactNode;
-  className?: string;
-  heading?: {
-    description?: string;
-    eyebrow?: string;
-    level?: 1 | 2 | 3;
-    title: string;
-  };
+export interface PageHeaderCompositionProps extends PageHeadingProps {
   variant: "composition";
 }
 

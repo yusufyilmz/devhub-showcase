@@ -1,4 +1,5 @@
 export { SortableList } from "../editors/sortable-list";
+export type { SectionHeadingLevel, SectionHeadingProps } from "../typography/section-heading/types";
 export { AboutHeroSection, AboutHeroSectionEditor } from "./about-hero-section";
 export { AboutMeSection } from "./about-me-section";
 export {
@@ -143,8 +144,6 @@ export type {
   SectionFrameWidth,
   SectionGridOptions,
   SectionHeaderProps,
-  SectionHeadingLevel,
-  SectionHeadingProps,
   SectionItem,
   SectionItemCardOptions,
   SectionSurfaceProps,

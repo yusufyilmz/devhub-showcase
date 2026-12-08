@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
 
-import { Typography } from "../../display/typography";
 import { Flex, FlexCenter, FlexCol } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { ChatHeader } from "../chat-header/ChatHeader";
 import { ChatTypingIndicator } from "../chat-indicator/ChatTypingIndicator";
 import { ChatInput } from "../chat-input/ChatInput";

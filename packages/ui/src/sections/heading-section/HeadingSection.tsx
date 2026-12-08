@@ -1,7 +1,7 @@
 import { cn } from "cn";
 
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { SectionFrame } from "../section/section-frame";
-import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
 
 export function HeadingSection(props: SectionProps) {

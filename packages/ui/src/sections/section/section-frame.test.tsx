@@ -1,9 +1,9 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { Section } from "./Section";
 import { SectionFrame } from "./section-frame";
-import { SectionHeading } from "./section-heading";
 
 describe("SectionFrame", () => {
   afterEach(() => {

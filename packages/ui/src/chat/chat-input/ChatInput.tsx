@@ -5,9 +5,9 @@ import type * as React from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { Typography } from "../../display/typography";
 import { TextField } from "../../forms/text-field";
 import { FlexCol, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { chatInputStyles } from "../styles";
 import type { ChatInputProps } from "../types";
 

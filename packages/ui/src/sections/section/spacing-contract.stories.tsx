@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../actions/button";
 import { ContactForm } from "../../forms/contact-form";
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { SectionFrame, sectionFrameProseClassName } from "./section-frame";
-import { SectionHeading } from "./section-heading";
 
 const densities = ["compact", "comfortable", "spacious"] as const;
 

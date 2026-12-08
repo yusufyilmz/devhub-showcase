@@ -15,7 +15,7 @@ import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { Checkbox } from "../../forms/checkbox/checkbox";
 import { Label as LibraryLabel } from "../../forms/label/label";
-import { Eyebrow } from "../typography/Eyebrow";
+import { Eyebrow } from "../../typography/Eyebrow";
 import { GoogleImportReview } from "./google-import-review";
 import { googleImportEditorStyles } from "./styles";
 import type { GoogleImportEditorOptions, GoogleImportWorkspaceOptions } from "./types";

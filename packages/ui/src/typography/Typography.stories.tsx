@@ -2,9 +2,9 @@ import type React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Card } from "../../cards";
-import { FlexCol } from "../../layout/flex";
-import { Code } from "../code";
+import { Card } from "../cards";
+import { Code } from "../display/code";
+import { FlexCol } from "../layout/flex";
 import {
   Body1,
   Body2,
@@ -257,7 +257,7 @@ function Counter() {
 const meta = {
   component: TypographyDemo,
   parameters: { layout: "fullscreen" },
-  title: "UI/Display/Typography",
+  title: "UI/Typography/Typography",
 } satisfies Meta<typeof TypographyDemo>;
 
 export default meta;
@@ -286,4 +286,43 @@ export const WideCanvas: StoryObj<typeof meta> = {
       </div>
     ),
   ],
+};
+
+const approvedRoles = [
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "body1",
+  "body2",
+  "caption",
+  "lead",
+  "large",
+  "small",
+  "subtitle1",
+  "subtitle2",
+  "overline",
+  "muted",
+  "destructive",
+  "success",
+  "warning",
+  "info",
+  "code",
+] as const;
+
+export const ApprovedRoles: Story = {
+  render: () => (
+    <div className="grid justify-items-start gap-md p-lg">
+      {approvedRoles.map((role) => (
+        <Typography key={role} variant={role}>
+          {role === "overline" ? "Selected work" : role}
+        </Typography>
+      ))}
+      <Typography as="h2" variant="h4">
+        Visual h4, semantic h2
+      </Typography>
+    </div>
+  ),
 };

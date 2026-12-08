@@ -99,7 +99,7 @@
     "./kbd": "./src/core/kbd.tsx",
     "./footer": "./src/navigation/footer/index.ts",
     "./nav": "./src/navigation/nav/index.ts",
-    "./typography": "./src/display/typography/index.ts",
+    "./typography": "./src/typography/index.ts",
     "./code": "./src/display/code/index.ts",
     "./flex": "./src/layout/flex/index.ts",
     "./list": "./src/layout/list/index.ts",

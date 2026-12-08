@@ -2,8 +2,8 @@ import { forwardRef } from "react";
 
 import { cn } from "cn";
 
-import { Typography } from "../../display/typography";
 import { FlexCol } from "../../layout/flex/Flex";
+import { Typography } from "../../typography";
 import { Input } from "../input/input";
 import { Label } from "../label/label";
 import { styledTextFieldStyles } from "./styles";

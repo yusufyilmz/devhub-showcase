@@ -5,8 +5,8 @@ import { cn } from "cn";
 import { Button } from "../../actions/button";
 import { Avatar, AvatarFallback, AvatarImage } from "../../core/avatar";
 import { Badge } from "../../core/badge";
-import { Typography } from "../../display/typography";
 import { FlexCol, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { chatHeaderStyles } from "../styles";
 import type { ChatHeaderProps } from "../types";
 

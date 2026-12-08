@@ -6,8 +6,8 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button/Button";
 import { Badge } from "../../core/badge";
-import { Typography } from "../../display/typography/Typography";
 import { Flex, FlexRow } from "../../layout/flex/Flex";
+import { Typography } from "../../typography/Typography";
 import { colorSchemeClasses, sectionHeaderStyles } from "./styles";
 import type { SectionHeaderProps } from "./types";
 

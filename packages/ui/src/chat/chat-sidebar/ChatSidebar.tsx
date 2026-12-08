@@ -5,9 +5,9 @@ import { cn } from "cn";
 import { Button } from "../../actions/button";
 import { Avatar, AvatarFallback } from "../../core/avatar";
 import { Badge } from "../../core/badge";
-import { Typography } from "../../display/typography";
 import { Input } from "../../forms/input";
 import { Flex, FlexCenter, FlexCol, FlexRow } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { chatSidebarStyles } from "../styles";
 import type { ChatSidebarProps, ChatSidebarSection } from "../types";
 

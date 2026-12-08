@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import { getPortfolioThemeVariables, getPreviewAccent, type PortfolioTheme } from "@shared/types";
 
-import { eyebrowClass } from "../../display/typography/eyebrow-class";
+import { eyebrowClass } from "../../typography/eyebrow-class";
 import type { Accent } from "./types";
 
 export function themePreviewStyle(theme: PortfolioTheme, accent: Accent): CSSProperties {

@@ -5,8 +5,8 @@ import React from "react";
 import { cn } from "cn";
 
 import { IconButton } from "../../actions/icon-button";
-import { Typography } from "../../display/typography";
 import { Flex, FlexCenter, FlexCol } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { Input as LibraryInput } from "../input/input";
 import { Label } from "../label/label";
 import { Textarea as LibraryTextarea } from "../textarea/textarea";
