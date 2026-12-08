@@ -12,6 +12,10 @@ The [UI Review Master Plan](2026-12-08-ui-review-master-plan.md) owns review ord
 
 Read root and scoped `AGENTS.md` and applicable repository skills. Inspect the active checkout for source, exports, stories, consumers and existing mappings. Preserve compatibility, saved preferences, user data, accessibility and unrelated work.
 
+## Checks during folder work
+
+Skip documentation lint, link checks and full verification for plan, register and evidence edits. When React changes, run the affected tests and inspect the changed stories against their approved Figma states. Reuse those results across register rows for the same master. When mappings change, use P3.5 once per affected configuration after the folder edits. Run both parsers if a shared configuration change affects both. Use the existing PR and release stages for repository-wide checks.
+
 ## Folder workflow
 
 1. Confirm the register entry against the canonical [Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio). Keep the Figma folder hierarchy and names as the ownership and batch structure. Carry forward each family's node ID or key, approved properties and variants, dependencies and review evidence.
@@ -33,7 +37,7 @@ Record the shared contract once for each reusable family:
 - Classify each component as Keep, Update, Create, Move, Merge or Exclude.
 - Compare component properties, variants, slots, themes and responsive behavior.
 - Identify missing implementations and incompatible public APIs.
-- Establish existing test, build and Storybook baselines.
+- Reuse current test, build and Storybook baselines. Refresh the affected evidence when the implementation changes.
 - Record approved ownership and dependencies.
 - Reuse the inventories from the Figma plan rather than duplicating them.
 
@@ -368,7 +372,7 @@ pnpm figma:shadcn:parse
 
 Verify the installed CLI supports the applicable flags.
 
-- Validate both configurations independently.
+- During folder work, select the command for each affected configuration. At release, validate both configurations independently.
 - Verify canonical target IDs and React labels.
 - Check duplicate targets and variant collisions.
 - Verify reported source paths exist.
