@@ -99,6 +99,7 @@
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
 - [Cards disclosure and hover media](#ui-cards-review-checks)
+- [Overlay sizing, names and return focus](#ui-overlays-review-checks)
 - [Storybook section and Studio previews](#storybook-previews)
 - [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
 - [Feature name — manual testing](#template)
@@ -3561,6 +3562,16 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 1. [Open the fixture](http://localhost:6006/?path=/story/ui-cards-card--approved-reveal-poses) at `/?path=/story/ui-cards-card--approved-reveal-poses`. Inspect the initially expanded card. Activate the labeled disclosure twice with Enter. **Expected:** The expanded card starts open. The visible label and expanded state follow each toggle. **Manual result:** **Not run**.
 2. [Open the fixture](http://localhost:6006/?path=/story/ui-cards-card--hover-overlay-single-image) at `/?path=/story/ui-cards-card--hover-overlay-single-image`. Move the pointer in and out and tab to the card action. **Expected:** The single image remains visible and the action remains keyboard reachable. **Manual result:** **Not run**.
+
+## ui-overlays-review-checks
+
+### Overlay sizing, names and return focus
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-overlays-gallery-lightbox--external-trigger) at `/?path=/story/ui-overlays-gallery-lightbox--external-trigger`. Open Preview gallery and press Escape. Repeat using the built-in trigger in the keyboard navigation fixture. **Expected:** Focus returns to the control that opened each gallery. Arrow keys move between items. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-overlays-approved-disclosures--command-modal) at `/?path=/story/ui-overlays-approved-disclosures--command-modal`. Open the accessibility tree and inspect the dialog. **Expected:** Workspace commands is the dialog name and Search the workspace actions is its description. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-overlays-approved-modals--dialog-large) at `/?path=/story/ui-overlays-approved-modals--dialog-large`. Set the viewport to 720 px, then to at least 960 px. **Expected:** The panel is 688 px wide at 720 px with both margins visible, and reaches 896 px at desktop width. **Manual result:** **Not run**.
 
 ## shared-ui
 

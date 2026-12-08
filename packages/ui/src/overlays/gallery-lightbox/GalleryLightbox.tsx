@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
@@ -28,6 +30,7 @@ export function GalleryLightbox({
   label?: string;
   size?: "sm" | "md" | "lg";
 }) {
+  const returnFocus = useRef<HTMLElement | null>(null);
   const active = index === null ? undefined : items[index];
   const position = `${String((index ?? 0) + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
   const move = (direction: number) => {
@@ -46,6 +49,14 @@ export function GalleryLightbox({
         <DialogContent
           className={cn(galleryLightboxStyles.dialog, size && galleryLightboxSizes[size])}
           data-size={size}
+          onCloseAutoFocus={(event) => {
+            const opener = returnFocus.current;
+            returnFocus.current = null;
+            if (opener?.isConnected) {
+              event.preventDefault();
+              opener.focus();
+            }
+          }}
           onKeyDown={(event) => {
             if (
               event.defaultPrevented ||
@@ -60,13 +71,19 @@ export function GalleryLightbox({
               move(event.key === "ArrowLeft" ? -1 : 1);
             }
           }}
+          onOpenAutoFocus={(event) => {
+            if (trigger || !(event.target instanceof HTMLElement)) return;
+            const { activeElement, body } = event.target.ownerDocument;
+            returnFocus.current =
+              activeElement instanceof HTMLElement && activeElement !== body ? activeElement : null;
+          }}
           showCloseButton={false}
         >
           <div className={galleryLightboxStyles.layout}>
             <div className={galleryLightboxStyles.toolbar}>
               <p className={galleryLightboxStyles.label}>{label}</p>
               <DialogClose asChild>
-                <Button aria-label="Close" className="rounded-full" size="icon" variant="outline">
+                <Button aria-label="Close" className="rounded-full" size="icon" variant="ghost">
                   <X aria-hidden="true" />
                 </Button>
               </DialogClose>
@@ -103,7 +120,7 @@ export function GalleryLightbox({
                   disabled={index === 0}
                   onClick={() => move(-1)}
                   size="icon"
-                  variant="outline"
+                  variant="ghost"
                 >
                   <ArrowLeft aria-hidden="true" />
                 </Button>
@@ -114,7 +131,7 @@ export function GalleryLightbox({
                   disabled={index === items.length - 1}
                   onClick={() => move(1)}
                   size="icon"
-                  variant="outline"
+                  variant="ghost"
                 >
                   <ArrowRight aria-hidden="true" />
                 </Button>
