@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
 
 import type { PageForgeDraft } from "@shared/types";
 
@@ -76,9 +75,15 @@ export const PreviewDeviceAndAppearance: Story = {
     const dark = canvas.getByRole("button", { name: "Dark" });
     await userEvent.click(phone);
     await userEvent.click(dark);
-    await expect(phone).toHaveAttribute("aria-pressed", "true");
-    await expect(dark).toHaveAttribute("aria-pressed", "true");
+    if (
+      phone.getAttribute("aria-pressed") !== "true" ||
+      dark.getAttribute("aria-pressed") !== "true"
+    ) {
+      throw new Error("Phone and Dark must both be selected in the preview toolbar.");
+    }
     const page = canvas.getByRole("region", { name: "Page canvas" });
-    await expect(page.querySelector("[data-theme]")).toHaveAttribute("data-theme", "dark");
+    if (page.querySelector('[data-theme="dark"]') === null) {
+      throw new Error("The page canvas must use the selected dark appearance.");
+    }
   },
 };
