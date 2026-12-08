@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CreditCard, Folders, Pencil } from "lucide-react";
 import { expect, within } from "storybook/test";
 
+import { avatarStoryImage } from "../../storybook/avatar-story-image";
 import { ProfileMenu, ProfileMenuIdentity } from "./ProfileMenu";
 
 const groups = [
@@ -55,11 +56,6 @@ export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
 export const FullTrigger: Story = { args: { layout: "full" } };
 
-const photo = new URL(
-  "../../../../../apps/my-dev-studio/public/android_icon_yusuf.png",
-  import.meta.url,
-).href;
-
 export const ImageAndFallback: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Compact account" });
@@ -72,7 +68,7 @@ export const ImageAndFallback: Story = {
   render: () => (
     <div className="flex flex-wrap items-start gap-md">
       <ProfileMenu
-        avatarSrc={photo}
+        avatarSrc={avatarStoryImage}
         groups={groups}
         initials="AY"
         layout="full"
@@ -81,7 +77,7 @@ export const ImageAndFallback: Story = {
         title="Alex Morgan"
       />
       <ProfileMenu
-        avatarSrc={photo}
+        avatarSrc={avatarStoryImage}
         groups={groups}
         initials="AY"
         menuLabel="Compact account"
@@ -89,7 +85,7 @@ export const ImageAndFallback: Story = {
         title="Alex Morgan"
       />
       <ProfileMenuIdentity
-        avatarSrc={photo}
+        avatarSrc={avatarStoryImage}
         initials="AY"
         subtitle="Pro plan"
         title="Alex Morgan"
