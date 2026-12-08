@@ -638,7 +638,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `vaul`                         | `^1.1.2`         | dependencies    |
 | `zod`                          | `4.6.7`          | dependencies    |
 | `zustand`                      | `5.1.0`          | dependencies    |
-| `@figma/code-connect`          | `^2.1.1`         | devDependencies |
 | `@shared/test-fixtures`        | `workspace:*`    | devDependencies |
 | `@shared/tsdown-config`        | `workspace:*`    | devDependencies |
 | `@shared/typescript-config`    | `workspace:*`    | devDependencies |

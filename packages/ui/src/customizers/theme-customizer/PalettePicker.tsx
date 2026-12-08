@@ -5,6 +5,8 @@ import { useId } from "react";
 import { cn } from "cn";
 import { Check } from "lucide-react";
 
+import { Input } from "../../forms/input/input";
+import { Label } from "../../forms/label/label";
 import type { PalettePickerProps } from "../customizers/types";
 
 export function PalettePicker<Value extends string>({
@@ -21,8 +23,8 @@ export function PalettePicker<Value extends string>({
       <legend className="mb-xs text-sm font-medium">{label}</legend>
       <div className={cn("flex flex-wrap", variant === "chip" ? "gap-xs" : "gap-1")}>
         {options.map((option) => (
-          <label className="relative min-w-0 max-w-full" key={option.value}>
-            <input
+          <Label className="relative block min-w-0 max-w-full" key={option.value}>
+            <Input
               checked={value === option.value}
               className="peer sr-only"
               name={name}
@@ -61,7 +63,7 @@ export function PalettePicker<Value extends string>({
               </span>
               <span className="min-w-0 wrap-break-word text-center">{option.label}</span>
             </span>
-          </label>
+          </Label>
         ))}
       </div>
     </fieldset>

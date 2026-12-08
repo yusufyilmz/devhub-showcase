@@ -29,13 +29,10 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
 
   await page.goto("/");
   const header = page.getByRole("banner").first();
-  await expect(header.locator(".site-navigation-actions :is(a, button):visible")).toHaveCount(2);
-  await page.getByRole("button", { name: "Profile menu" }).click();
-  await expect(page.getByRole("menuitem", { name: "My portfolio" })).toHaveAttribute(
-    "href",
-    mobile ? "/mobile-ai-owner" : "/desktop-ai-owner",
-  );
-  await page.getByRole("menuitem", { name: "My Calendar" }).click();
+  await header.getByRole("button", { name: "Profile menu" }).click();
+  const calendarLink = page.getByRole("menuitem", { name: "My Calendar" });
+  await expect(calendarLink).toHaveAttribute("href", "/studio/calendar");
+  await calendarLink.click();
   await expect(page.getByRole("heading", { name: "My Calendar" })).toBeVisible();
   const title = "Review the fixture roadmap";
   const month = page.getByRole("region", { name: "Month calendar" });

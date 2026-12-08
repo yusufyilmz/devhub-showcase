@@ -261,7 +261,6 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
-    "@figma/code-connect": "catalog:",
     "@shared/test-fixtures": "workspace:*",
     "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
