@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "cn";
 import { CodeXml, RotateCcw } from "lucide-react";
@@ -19,7 +19,7 @@ import { StudioButton } from "../../actions/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
 import { Alert } from "../../core/alert";
 import { Typography } from "../../display/typography";
-import { Input, Input as LibraryInput } from "../../forms/input/input";
+import { Input } from "../../forms/input/input";
 import { Label as LibraryLabel } from "../../forms/label/label";
 import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select/native-select";
 import { TextField } from "../../forms/text-field";
@@ -85,25 +85,28 @@ export const scaleOptions: SelectOption[] = [
   { label: "110% (Extra Large)", value: "110" },
 ];
 
-const SelectField = ({ label, value, options, onChange }: ThemeCustomizerOptions) => (
-  <div className={themeCustomizerStyles.element1}>
-    <LibraryLabel className={themeCustomizerStyles.element2}>
-      <LibraryInput type="hidden" value={value} />
-      {label}
-    </LibraryLabel>
-    <LibraryNativeSelect
-      className={themeCustomizerStyles.element3}
-      onChange={(e) => onChange(e.target.value)}
-      value={value}
-    >
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </LibraryNativeSelect>
-  </div>
-);
+function SelectField({ label, value, options, onChange }: ThemeCustomizerOptions) {
+  const id = useId();
+  return (
+    <div className={themeCustomizerStyles.element1}>
+      <LibraryLabel className={themeCustomizerStyles.element2} htmlFor={id}>
+        {label}
+      </LibraryLabel>
+      <LibraryNativeSelect
+        className={themeCustomizerStyles.element3}
+        id={id}
+        onChange={(e) => onChange(e.target.value)}
+        value={value}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </LibraryNativeSelect>
+    </div>
+  );
+}
 
 function PreferenceSelect({
   label,

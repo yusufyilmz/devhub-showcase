@@ -2,16 +2,23 @@
 
 import { useState } from "react";
 
-import type { ColorMode, PortfolioProfile } from "@shared/types";
+import { type ColorMode, type PortfolioProfile, portfolioAccents } from "@shared/types";
 
 import { Button } from "../../actions";
 import { Card } from "../../cards";
+import { PalettePicker } from "../../customizers/theme-customizer/PalettePicker";
 import { SelectField } from "../../forms";
 import { HeroSettingsEditor } from "../../sections/hero-section/HeroSettingsEditor";
 import { appearanceEditorStyles } from "./styles";
 import { ThemePicker } from "./theme-picker";
 import { ThemePreview } from "./theme-preview";
 import type { AppearanceEditorOptions } from "./types";
+
+const accentOptions = [
+  { label: "Ocean cyan", value: "cyan" },
+  { label: "Soft violet", value: "violet" },
+  { label: "Fresh emerald", value: "emerald" },
+] as const;
 
 export function AppearanceEditor({ profile, onChange }: AppearanceEditorOptions) {
   const appearance = profile.appearance ?? {
@@ -53,15 +60,16 @@ export function AppearanceEditor({ profile, onChange }: AppearanceEditorOptions)
               <option value="light">Light</option>
               <option value="system">Match device</option>
             </SelectField>
-            <SelectField
+            <PalettePicker
               label="Accent color"
-              onChange={(accent) => update({ accent: accent as typeof appearance.accent })}
+              onChange={(accent) => update({ accent })}
+              options={accentOptions.map((option) => ({
+                ...option,
+                color: `rgb(${portfolioAccents[option.value][previewMode]})`,
+              }))}
               value={appearance.accent}
-            >
-              <option value="cyan">Ocean cyan</option>
-              <option value="violet">Soft violet</option>
-              <option value="emerald">Fresh emerald</option>
-            </SelectField>
+              variant="chip"
+            />
           </div>
           <div className={appearanceEditorStyles.element5}>
             <h3>Try it with your story</h3>

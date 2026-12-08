@@ -93,7 +93,8 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await page.getByRole("textbox", { name: "Page name" }).fill("About");
     await page.getByRole("textbox", { name: "Page slug" }).fill("about");
     await page.getByRole("button", { name: "Create page" }).click();
-    await page.getByLabel("Page layout").selectOption("split-scroll");
+    await page.getByText("Split", { exact: true }).click();
+    await expect(page.getByRole("radio", { name: "Split" })).toBeChecked();
     await page.getByRole("button", { name: "Add section" }).click();
     await page.getByLabel("Region for Text").selectOption("aside");
     await page.getByRole("button", { name: "Save page" }).click();

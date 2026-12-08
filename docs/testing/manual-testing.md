@@ -10,7 +10,7 @@
 - [Saved private and published public AI knowledge](#ai-knowledge)
 - [AI change review, apply and undo — task 17](#ai-review)
 - [Focused writing alternatives — task 18](#ai-writing)
-- [Appearance picker, fonts, tokens and stored preferences](#appearance)
+- [Appearance picker, portfolio accent, fonts, tokens and stored preferences](#appearance)
 - [Shared assistant package — manual testing](#assistant-package)
 - [Assistant token budgeting](#assistant-token-budget)
 - [Public policies and Google consent branding](#auth-policies)
@@ -59,7 +59,7 @@
 - [MyDevStudio full-page compositions](#page-compositions)
 - [PageForge assistant review](#pageforge-assistant)
 - [PageForge block templates, list and gallery sections — manual testing](#pageforge-block-templates)
-- [PageForge Site Builder and Page Builder manual testing](#pageforge-builder)
+- [PageForge Site Builder, Page Builder, layout and section visibility](#pageforge-builder)
 - [PageForge collections](#pageforge-collections)
 - [PageForge custom domains](#pageforge-domains)
 - [PageForge platform expansion decisions](#pageforge-expansion)
@@ -409,6 +409,12 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Choose serif, then monospace and sans; change spacing, accent, corners and another visual preference. | Page text and controls use the selected font; size/weight hierarchy, contrast and focus remain readable. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Close, reload, switch light/dark and navigate to another page; reopen settings. | All selected preferences remain stored, not only color mode. | Not run |
 | 5 | [Open](https://mydevstudio.vercel.app/) | `/` | Select Reset appearance and reload. | Defaults return and stale preference overrides are removed. | Not run |
+
+### Portfolio accent
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio Theme story](http://localhost:6006/?path=/story/ui-theme-studio-studio-theme--default) | `/` | Choose **Soft violet**. Switch from **Preview light** to **Preview dark** and use arrow keys to select another accent. | The color and selection are visible. Preview mode keeps the selected accent. | Local Storybook verified selection and preview-mode retention. Hosted manual check **Not run**. |
 
 ### Admin header regression
 
@@ -1990,6 +1996,7 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 | 4 | [Edit a fixture page](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Add Hero, Text, and Call to action. Change content in the inspector and apply it. Use Tab and Enter on the movement buttons, duplicate a section, edit the copy, and save. Reload, then repeat with a different layout on About. | The editor restores focus after moves. The copy can be edited independently. Each page reloads its saved composition. | Focus recovery, outline ordering, copy editing and saving through the supplied action verified in the DOM. Hosted manual check **Not run**. |
 | 5 | [Open saved owner preview](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002/preview) | `/studio/sites/:siteId/pages/:pageId/preview` | Open the saved preview as the owner and revisit it with a different account and signed out. Use **Phone** and **Desktop** in the editor to compare the canvas. | Only the owner can render the preview. It reflects the saved draft and is excluded from indexing. The canvas shows local edits with the same composition. | Phone control verified in the DOM. Hosted owner-preview check **Not run**. |
 | 6 | [Exercise a two-tab conflict](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open the same page in two tabs. Save in tab A, then try saving different changes in tab B. Review saved preview and choose **Reapply my edits** in tab B. Finally repeat with the network temporarily disconnected. | Conflict keeps tab B's edits visible. Reapply loads the latest revision for review before saving. Retry uses the same request ID after a network failure. | Both recovery paths verified in DOM request tests. Hosted manual check **Not run**. |
+| 7 | [Edit a fixture page](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Select **Split**, move a section into Aside, then select **Cover**. Choose **Cancel** once, then **Move and switch**. Turn off **Show** for that section and save. Reload, turn it on again and save. | Cancel keeps Aside and restores focus. Confirmation moves the section to Main. Hiding it updates the canvas and keeps its content and placement in the draft. | Local Storybook and DOM checks verified layout selection, relocation confirmation and visibility. DOM tests checked the save request. Hosted manual check **Not run**. |
 
 ### Automated checks
 

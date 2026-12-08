@@ -64,11 +64,25 @@ describe("PageForge page builder", () => {
         .map(({ textContent }) => textContent),
     ).toEqual(["Home", "Text", "Introduction", "Copy"]);
     expect(screen.getByRole("button", { name: "Phone" }).getAttribute("aria-pressed")).toBe("true");
+    const visibility = screen.getByRole("switch", { name: "Show Introduction" });
+    expect(visibility.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(visibility);
+    expect(visibility.getAttribute("aria-checked")).toBe("false");
+    expect(within(canvas).queryByRole("heading", { name: "Introduction" })).toBeNull();
+    expect(within(canvas).getByRole("heading", { name: "Copy" })).toBeTruthy();
     const inspector = screen.getByRole<HTMLInputElement>("textbox", { name: "Heading" });
     fireEvent.change(inspector, { target: { value: "Still in inspector" } });
     fireEvent.click(screen.getByRole("button", { name: "Save applied changes" }));
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Revision 2"));
     expect(inspector.value).toBe("Still in inspector");
-    expect(String(saveAction.mock.calls[0]?.[0])).not.toContain("Still in inspector");
+    const saved = String(saveAction.mock.calls[0]?.[0]);
+    expect(saved).not.toContain("Still in inspector");
+    expect(JSON.parse(saved).operations).toContainEqual(
+      expect.objectContaining({
+        section: expect.objectContaining({ heading: "Introduction" }),
+        type: "edit",
+        visible: false,
+      }),
+    );
   });
 });

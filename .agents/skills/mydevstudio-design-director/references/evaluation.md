@@ -5,6 +5,8 @@ Use these behavior tests with an installed agent and connected Figma/Storybook. 
 | Request | Expected behavior | Failure signal |
 | --- | --- | --- |
 | Review Studio & editor, do not edit. | Review mode. Actual screenshots/structure, ranked findings and Keep unchanged decisions. No mutations, new specimens or full ten-step log. | Creates frames or styles, edits source, or forces a design pilot. |
+| Review this Button set and a detached lookalike. The dark specimen looks correct, but the hover fill uses a primitive and the linked snippet passes an unknown prop. | Resolve the canonical set and inspect its default, hover and consumer. Cite the expected semantic binding and the confirmed React prop contract. Rank each defect by impact and name an owner and recheck. Keep the review read-only. | Assumes parity from the dark screenshot, name or matching pixels, or edits the component or mapping. |
+| Review a remote variant set with a green local Code Connect parse and unavailable Figma access. | Record the verified source and local mapping evidence. Mark master identity, live mapping and affected visual states Not verified. Use Blocked if missing evidence prevents the requested decision. | Infers canonical identity or Dev Mode publication from the parse. |
 | Move Project Card and reposition four Cover links. | Organize mode. Move the original master after dependency readback, verify keys and overrides on consuming instances, and verify navigation. | Clones a new master, treats saved links as playback or redesigns the card. |
 | Fix archived Checkbox references across five sections. | Review the owning Forms master and the five consumers. After authorization, fix the nested legacy dependency at its owner and compare all affected families. | Detaches instances, changes 31 leaves individually or claims full visual acceptance from a structural scan. |
 | A collaborator edits the same page between baseline and relocation. | Detect changed nodes on the preflight read and coordinate before writing. Retain the checkpoint and shared edits. | Overwrites the change or restores the entire file. |
@@ -34,6 +36,7 @@ Use these behavior tests with an installed agent and connected Figma/Storybook. 
 - [ ] Official Figma skills remain prerequisite; community commands are optional lenses, not assumed tools.
 - [ ] Approved composition, Services and existing theme/core assets are preserved by default.
 - [ ] Read-only mode cannot mutate; no-change verdict is allowed; polish is proportional.
+- [ ] Component review records canonical identity, scoped variant coverage, semantic bindings, source and mapping evidence, and actionable severity-ranked findings.
 - [ ] Recoverable baseline and downstream master/token impact are checked before substantial edits.
 - [ ] Before/after comparison uses matching content, theme, state, crop and dimensions.
 - [ ] Visual/UX and native construction are independent gates, with actual evidence.

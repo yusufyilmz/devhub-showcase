@@ -6,7 +6,7 @@ December 8, 2026
 
 Review and reconcile the complete MyDevStudio Figma design system. P1B.1–P1B.3 may review and improve stable families in parallel with the [Figma Design Library Plan](2026-12-08-figma-design-library-plan.md). Defer families that Plan 1A is adding or modifying. Start P1B.4 after the required foundations and UI components are complete and reviewed.
 
-Use the [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio), repository, Storybook, live examples and `mydevstudio-design-director` skill.
+Use the [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio), repository, Storybook, live examples and the [Design Director skill](../skills/mydevstudio-design-director/SKILL.md).
 
 Review in dependency order. Shared components must be approved before their consuming sections and pages.
 
@@ -14,16 +14,13 @@ Preserve canonical component IDs, keys, meaningful overrides, intentional brandi
 
 ### Token efficiency and incremental review
 
-- Follow the `mydevstudio-design-director` skill and applicable repository instructions.
 - Reuse existing review evidence for unchanged component families.
 - Perform structural audits in batches using Figma scripts.
 - Return compact summaries, counts, affected node IDs and actionable findings instead of full node hierarchies.
-- Inspect individual nodes only when an issue is detected.
-- Use representative screenshots rather than screenshots of every variant, subject to required visual verification.
-- Avoid repeating successful checks without a relevant change.
-- Validate only modified components and affected consumers.
+- Open individual nodes for canonical identity, representative evidence and suspected issues.
+- Render representative variants and record the coverage actually inspected.
+- On subsequent passes, recheck changed families and affected consumers.
 - Do not repeatedly scan the entire Figma file for individual component reviews.
-- Record one concise evidence entry per component family.
 - Do not duplicate inventories, review reports or implementation plans.
 - Coordinate parallel agents to prevent overlapping reviews.
 - Preserve all required design quality and verification gates.
@@ -73,24 +70,19 @@ Review [PageHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevst
 - [ ] Replace compatible manually constructed headings during consumer reviews.
 - [ ] Preserve intentional template typography.
 
-Complete the foundation heading review before reviewing sections and pages.
+Use the [component review workflow](../skills/mydevstudio-design-director/workflows/component-review.md) for the heading sets. Complete the foundation heading review before reviewing sections and pages.
 
 ### P1B.3 — Review all UI component families
 
-Review every UI category in `02.01–02.18`, including newly created components.
+Review every UI category in `02.01–02.18`, including newly created components. Use the [component review workflow](../skills/mydevstudio-design-director/workflows/component-review.md) for each family and record its evidence in the existing review record.
 
-- [ ] Compare Figma contracts with existing React and Storybook references.
 - [ ] Review Core, Typography, Actions and Cards.
 - [ ] Review Forms, Overlays, Feedback and Layout.
 - [ ] Review Planning, Socials, Editors and Displays.
 - [ ] Review Navigation, Chat, Customizers and Assets.
-- [ ] Verify all meaningful properties, slots, swaps and variants.
-- [ ] Review loading, empty, disabled, hover, focus and error states.
-- [ ] Verify nested dependencies and legacy Checkbox repairs.
-- [ ] Verify responsive sizing, semantic variables and contrast.
-- [ ] Apply approved improvements at canonical masters.
-- [ ] Archive superseded alternatives.
-- [ ] Reaudit affected consumers after master changes.
+- [ ] Record one Keep, Improve or Blocked verdict per family, with verified variant coverage, findings by severity and any evidence gaps.
+- [ ] Verify the legacy Checkbox repairs with representative consuming instances.
+- [ ] Apply authorized Figma improvements at canonical masters, archive superseded alternatives after dependency checks and reaudit affected consumers.
 
 ### P1B.4 — Review the Section Library
 
@@ -280,11 +272,11 @@ Use Keep, Improve or Blocked verdicts. Distinguish static Figma verification, sa
 
 ## 4. Preserved evidence
 
-Historical results and the December 8 checkpoint live in [the evidence file](2026-12-08-figma-design-review-evidence.md). Refresh affected evidence when changing a family.
+The [Design Review Evidence file](2026-12-08-figma-design-review-evidence.md) preserves historical results and the December 8 checkpoint.
 
 ## 5. Evidence and handoff
 
-Keep one compact dated Markdown record per reviewed family or screen group.
+Write each compact dated family or screen record in the [Design Review Evidence file](2026-12-08-figma-design-review-evidence.md#component-review-records). Track checklist progress here and link to the supporting record as needed. For a component or set, use the [component workflow’s evidence fields](../skills/mydevstudio-design-director/workflows/component-review.md#4-report-findings-and-route-fixes).
 
 `Date | Family/owner | Figma node/key | Accepted variants | Source/story or gap | Evidence | Verdict/blocker | Next owner`
 
@@ -296,6 +288,6 @@ The review is complete when all active families have verified evidence or explic
 
 Hand off approved Figma designs, variable contracts, component ownership and implementation gaps to the [Implementation Final Plan](2026-12-08-implementation-final-plan.md).
 
-Final Code Connect mappings belong to the [Code Connect Plan](2026-12-08-figma-code-connect-plan.md), after React contracts are stable.
+Route confirmed mapping mismatches, missing eligible mappings and unresolved mapping checks to the [Code Connect Plan](2026-12-08-figma-code-connect-plan.md). That plan owns mapping changes after React contracts are stable.
 
 Do not modify React, publish libraries, publish mappings or deploy during this design review phase.

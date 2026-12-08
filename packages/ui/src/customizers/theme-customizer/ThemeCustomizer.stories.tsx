@@ -1,6 +1,7 @@
 import type React from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { Card } from "../../cards";
 import { Typography } from "../../display/typography";
@@ -114,7 +115,12 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Demo: Story = {};
+export const Demo: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("combobox", { name: "Color mode" })).toBeVisible();
+    await expect(canvas.getByRole("combobox", { name: "Palette" })).toBeVisible();
+  },
+};
 
 export const NarrowCanvas: StoryObj<typeof meta> = {
   ...Demo,

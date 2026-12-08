@@ -24,12 +24,13 @@ After reviewing the diff, merge the approved files into the canonical directory.
 | Polish | Review Studio & editor and improve styles only where useful. |
 | Design | Create a new reusable Board template or redesign an approved screen as a separate proposal. |
 
-For continuation, choose either the native Design Library plan or the React and Code Connect plan in `.agents/plans`. Open only the selected plan and the relevant family evidence. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
+For continuation, use the [start prompt](workflows/start.md) to select the relevant plan and family evidence. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
 
 ## Files
 
 - [SKILL.md](SKILL.md): entry point and rules.
 - [Execution modes](workflows/execution-modes.md): scope, safety, coverage and evidence.
+- [Component and variant review](workflows/component-review.md) covers canonical masters, design tokens, source parity, Code Connect and severity-based findings.
 - [Ten-step workflow](workflows/ten-step-figma-workflow.md): full creation/reconciliation procedure.
 - [Premium finishing](workflows/premium-finishing-pass.md): composition lock and non-regression.
 - [Section reconciliation](workflows/section-reconciliation.md): preserve and continue existing section families.
@@ -38,7 +39,7 @@ For continuation, choose either the native Design Library plan or the React and 
 - [Figma craftsmanship](references/figma-craftsmanship.md), [library map](references/figma-library-map.md), [review rubric](references/design-review-rubric.md): reusable standards and project references.
 - [Evaluation scenarios](references/evaluation.md): behavior tests, not evidence that they ran.
 - [Native-agent edition](references/figma-native-agent.md): optional text for the Figma-native agent.
-- [Start prompt](workflows/start.md): optional section-rollout request.
+- [Start prompt](workflows/start.md) resumes a design batch.
 
 ## Validate in the repository
 

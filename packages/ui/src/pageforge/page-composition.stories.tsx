@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { movePageForgeLayout, type PageForgePageContent } from "@shared/types";
 
@@ -141,4 +142,20 @@ function EditableLayout(args: PageForgePageCompositionProps) {
   );
 }
 
-export const LayoutChange: Story = { render: EditableLayout };
+export const LayoutChange: Story = {
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=552-17269",
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText("Cover", { exact: true }));
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "1 section will move from Aside to Main.",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Move and switch" }));
+    await expect(canvas.getByRole("radio", { name: "Cover" })).toBeChecked();
+  },
+  render: EditableLayout,
+};

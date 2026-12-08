@@ -5,4 +5,9 @@ export {
   type ComponentCustomizerProps,
   TypographyCustomizer,
 } from "../component-customizer/ComponentCustomizer";
-export { ThemeCustomizer, type ThemeCustomizerProps } from "../theme-customizer";
+export {
+  PalettePicker,
+  type PalettePickerProps,
+  ThemeCustomizer,
+  type ThemeCustomizerProps,
+} from "../theme-customizer";

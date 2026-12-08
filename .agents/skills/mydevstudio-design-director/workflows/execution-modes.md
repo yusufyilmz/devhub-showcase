@@ -19,11 +19,13 @@ If the user asks for analysis and implementation in one message, use polish or d
 
 ## Review: read-only
 
+For individual components, instances and variant sets, follow [component and variant review](component-review.md) for the comparison and findings format.
+
 1. Inspect the requested nodes at actual visual size and relevant hierarchy; identify the live file, scope and approved references. Read current source only when needed for a behavior/parity claim. If access is limited, review the evidence available and mark missing evidence Not verified.
 2. Check information hierarchy, spacing, alignment, typography, visual identity, surface depth, state clarity, accessibility, responsive fit and component reuse. Use the [rubric](../references/design-review-rubric.md); do not change nodes or create variants, documentation frames, new tokens or concepts.
 3. Classify each group: **Keep unchanged** (sound), **Improve** (specific observed defect/opportunity), **Blocked** (missing evidence/access). Separate defects from optional taste. Cite node links and actual evidence; for each finding state impact and proposed smallest fix. Preserve successful designs.
 
-Output: brief scope, prioritized findings, what should remain, and limitations. No full ten-step log, code parity audit, or rollout inventory unless explicitly requested.
+Report a brief scope, prioritized findings, what should remain and any limitations. For general visual critique, scope source checks to claims about behavior or parity.
 
 ## Organize: preserve identity and visual behavior
 

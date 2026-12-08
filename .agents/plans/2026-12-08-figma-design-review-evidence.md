@@ -76,3 +76,13 @@ Native checks covered 199 masters or reusable parts and 812 component nodes acro
 - **P1A.4 — homepage UI.** Hold HomeHeroOrbit, WebsiteCarousel and supporting carousel compositions, ThemePicker/ThemeLab, FeatureMasonry, ChatLauncher, ChatComposer and its context badge, CTABlock and CTA parts, Header, Footer and their dependent additions. Section Library, FAQ and hero consumer work remain in the later review phases.
 - **P1A.5 — source- and page-derived UI.** Hold CatalogItemCard, LoginScreen/LoginForm/AccessGate, SettingsRow, FileUpload, SelectionActionBar, QuickLinks/QuickLinkItem/ListItem and Pagination, EditorToolbar, PreviewToolbar, LayoutPicker, MediaPicker, SortableList, ImportReview, DraftRecovery, RevisionHistory, PublicationControls, ContentEditor, SectionInspector, InlineEditor, CollectionEntryEditor, FieldVisibilityEditor, SectionTreeItem, PublishVisibilityRow, PreviewFrame and its thumbnail dependency, AssistantProposal, AssistantFeedback, and PublishedSources. Planning and Displays discovery for BoardCardDetails, WeekDateStrip and DocumentViewer/DocumentToolbar also stays in Plan 1A. Hold the underlying Board Card/comment and Fitness sample dependencies while those lanes are active.
 - **Resume condition.** Recheck the Plan 1A evidence for foundations and required UI masters, then review the held families and the linked heading repair blockers before starting P1B.4. This pass used native renders and checked-in story definitions. Local Storybook browser behavior, complete localization/contrast coverage and source gaps listed above remain open.
+
+## Component review records
+
+Add a dated record for each reviewed component family or variant set. Use the [component review workflow](../skills/mydevstudio-design-director/workflows/component-review.md#4-report-findings-and-route-fixes) for evidence fields, verdicts and severity-ranked findings. Link back to [P1B.3](2026-12-08-figma-design-review-plan.md#p1b3--review-all-ui-component-families) for checklist progress. When rechecking a family, link its earlier record and state what changed and what was reverified.
+
+### December 8, 2026 — Workflow documentation verification
+
+- Updated the [Design Director skill](../skills/mydevstudio-design-director/SKILL.md) and [Design Review Plan](2026-12-08-figma-design-review-plan.md) to use one evidence log for component and variant reviews.
+- Repository verification of the component review update passed with `pnpm check:docs`, `pnpm check:links --no-external`, `pnpm check:skills` (six authoring tests) and `git diff --check`.
+- Live Figma review, Storybook interaction and Code Connect Dev Mode remain unverified for this documentation update. The earlier component verdicts retain their original scope.

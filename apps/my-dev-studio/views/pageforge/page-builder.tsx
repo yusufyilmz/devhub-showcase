@@ -14,6 +14,7 @@ import { Button } from "@shared/ui/button";
 import { NativeSelect } from "@shared/ui/native-select";
 import { PageForgeLayoutPicker, PageForgePageComposition } from "@shared/ui/pageforge";
 import { StudioButton } from "@shared/ui/studio-button";
+import { Switch } from "@shared/ui/switch";
 
 import {
   draftAssetPath,
@@ -187,6 +188,9 @@ export function PageBuilder({
           <fieldset className="grid gap-sm" disabled={locked || dirty}>
             <legend className="text-lg font-semibold">Section outline</legend>
             <PageForgeLayoutPicker document={editor.draft.document} onChange={editor.apply} />
+            <p className="text-sm text-muted-foreground">
+              Use Up and Down to reorder sections, or switch a section off to hide it.
+            </p>
             <ol className="grid gap-sm">
               {placements.map((placement, index) => {
                 const item = editor.draft.sections.find(
@@ -199,15 +203,31 @@ export function PageBuilder({
                     className="grid min-w-0 gap-xs rounded-lg border border-border p-xs"
                     key={placement.id}
                   >
-                    <Button
-                      aria-pressed={selected === placement.id}
-                      className="h-auto justify-start whitespace-normal wrap-break-word py-xs"
-                      id={`outline-${placement.id}`}
-                      onClick={() => setSelected(placement.id)}
-                      variant="outline"
-                    >
-                      {name}
-                    </Button>
+                    <div className="flex min-w-0 items-center gap-xs">
+                      <Button
+                        aria-pressed={selected === placement.id}
+                        className="h-auto min-w-0 flex-1 justify-start whitespace-normal wrap-break-word py-xs"
+                        id={`outline-${placement.id}`}
+                        onClick={() => setSelected(placement.id)}
+                        variant="outline"
+                      >
+                        {name}
+                      </Button>
+                      <Switch
+                        aria-label={`Show ${name}`}
+                        checked={placement.visible}
+                        disabled={!item || locked || dirty}
+                        onCheckedChange={(visible) => {
+                          if (item)
+                            editor.apply({
+                              placementId: placement.id,
+                              section: item,
+                              type: "edit",
+                              visible,
+                            });
+                        }}
+                      />
+                    </div>
                     <div className="flex flex-wrap gap-xs">
                       <Button
                         aria-label={`Move ${name} up`}

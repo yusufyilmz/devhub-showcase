@@ -26,7 +26,7 @@ describe("ThemeCustomizer", () => {
     );
     const shell = view.container.firstElementChild as HTMLElement;
     expect(shell.dataset.theme).toBe("light");
-    fireEvent.change(view.container.querySelectorAll("select")[0] as HTMLSelectElement, {
+    fireEvent.change(view.getByRole("combobox", { name: "Color mode" }), {
       target: { value: "dark" },
     });
     expect(shell.dataset.theme).toBe("dark");

@@ -55,3 +55,12 @@ export type ThemeCustomizerOptions = {
   options: SelectOption[];
   onChange: (value: string) => void;
 };
+
+export interface PalettePickerProps<Value extends string> {
+  className?: string;
+  label: string;
+  onChange: (value: Value) => void;
+  options: readonly { color: string; label: string; value: Value }[];
+  value: Value;
+  variant?: "chip" | "swatch";
+}

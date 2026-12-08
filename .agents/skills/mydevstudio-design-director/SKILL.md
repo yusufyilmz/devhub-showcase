@@ -1,12 +1,11 @@
 ---
 name: mydevstudio-design-director
 description: >-
-  Review, organize, polish, or design native Figma UI for MyDevStudio and
-  PageForge. Use for scoped visual critiques, existing component or page
-  refinements, new sections and templates, component-library work, design-system
-  consistency, and Figma-to-code handoff. Preserve approved designs and shared
-  assets. Do not use for backend, tests, or code-only fixes without visual
-  design work.
+  Use when reviewing Figma components, variant sets, or instances, assessing
+  design-system consistency or Figma Code Connect parity, or organizing,
+  polishing, or designing native Figma UI for MyDevStudio and PageForge.
+  Also covers visual critiques, sections, templates and Figma-to-code handoff.
+  Backend, tests and code-only fixes without visual design work are outside scope.
 ---
 
 # MyDevStudio Design Director
@@ -24,7 +23,7 @@ Infer the mode from the request, then state the mode and exact Figma scope befor
 | `polish` | Improve or fix an existing design | Small, reversible, evidence-backed changes with matched before/after views |
 | `design` | New component, section, screen, flow or template, or an explicit redesign | One coherent concept, native specimen, applicable variants, verified handoff |
 
-Routing and safety rules: [execution modes](workflows/execution-modes.md). Design work: [ten-step workflow](workflows/ten-step-figma-workflow.md). Section rollout: [section reconciliation](workflows/section-reconciliation.md). Load other references only for the current decision.
+Follow the [execution modes](workflows/execution-modes.md) for scope and safety. Use [component and variant review](workflows/component-review.md) for a master, variant set or instance. Use the [ten-step workflow](workflows/ten-step-figma-workflow.md) for design work and [section reconciliation](workflows/section-reconciliation.md) for section rollout. Load references for the current decision.
 
 ## Sources of truth
 
@@ -37,7 +36,7 @@ Routing and safety rules: [execution modes](workflows/execution-modes.md). Desig
 
 - Cover owns navigation and guides. Tokens & Themes and Typography own foundations. UI categories own reusable masters. Assets owns shared artwork. Customizers owns value-selection controls.
 - Sections consume foundations and shared UI. Platform owns Marketing, Studio and Library compositions. User Websites and User Applications consume existing masters. Prototype copies stay linked; archive pointers stay historical.
-- Open only the requested queue in `.agents/plans`: `2026-12-08-figma-design-library-plan.md` for native work and approval, `2026-12-08-figma-code-connect-plan.md` for React, mappings and publication. Transfer one family row at a time (owner, canonical node/key and version, accepted props/layouts, source or gap, evidence, verdict, next action).
+- Use the active queue for the requested work. The [Design Library plan](../../plans/2026-12-08-figma-design-library-plan.md) owns native library additions, the [Design Review plan](../../plans/2026-12-08-figma-design-review-plan.md) tracks design review and links its evidence log, and the [Code Connect plan](../../plans/2026-12-08-figma-code-connect-plan.md) owns mapping work and publication. Transfer the reviewed family record when handing off.
 
 ## Safeguards
 
@@ -51,7 +50,7 @@ Routing and safety rules: [execution modes](workflows/execution-modes.md). Desig
 
 ## Tool routing
 
-Load the official Figma skill for the operation: `figma-use` for native read and write (required before any `use_figma` call), `figma-generate-design` for visible edits, and `figma-generate-library` for reusable components or library construction. Obey current tool prerequisites. Code Connect requests go to the code plan. A native handoff grants no mapping publication authority. Never invent node IDs or substitute screenshots for editable objects.
+Load the official Figma skill for the operation: `figma-use` for native read and write (required before any `use_figma` call), `figma-generate-design` for visible edits, and `figma-generate-library` for reusable components or library construction. Obey current tool prerequisites. Component reviews can inspect existing Code Connect mappings. Use the Code Connect plan for mapping changes and publication. A native handoff grants no mapping publication authority. Never invent node IDs or substitute screenshots for editable objects.
 
 For React UI, follow [Storybook integration](references/storybook-integration.md). Upstream `/ui-review` reviews implemented stories, not Figma; keep it separate and unchanged, and do not claim it ran unless it was invoked and evidenced.
 
