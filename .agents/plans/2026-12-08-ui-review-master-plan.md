@@ -11,7 +11,7 @@ During a visual pass, identify one concrete weakness in the actual placement and
 ## Scope and order
 
 1. **UI folders.** Review existing families in their current Figma folders, including Tokens & Themes and Assets. UI / Colors, UI / Icons and UI / Core are accepted prerequisites for this pass. A documented defect in a consuming family can still block that family.
-2. **Section Library.** Work through the fourteen folder plans below after the UI folders have a disposition for each family. Begin with Services. A section can proceed once its own required dependencies are accepted. Carry forward outstanding holds for the affected sections.
+2. **Section Library.** Start section work with the approved UI components it uses. Minor visual polish can wait in the owning UI folder until the component is used in a section. If a missing or broken dependency prevents that section from working, hold the affected variant and continue with the rest.
 3. **Pages.** Stop this queue at the end of the Section Library. The portfolio-builder page and template review follows in the [broader design review plan](2026-12-08-figma-design-review-plan.md). An agent may inspect a consuming page for evidence at any stage.
 
 The live December 8 inventory contains 258 UI masters or sets, 122 section masters or sets, and 12 foundation boards. Each row represents one standalone component or variant set, including reusable internal parts. Variants remain under their set. Archive, working copies, report previews and private prototype masters are outside the review inventory. Some current instances still point to those sources. The relevant folder rows identify them.
@@ -60,14 +60,7 @@ Open the family’s dependency checklist from its queue row. Tick each prerequis
 
 ## Section Library folder plans
 
-Before creating or revising a section, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for an existing section, variant or approved page composition. Then work through the following reuse checks for the section you are building.
-
-- [ ] **UI components.** Inspect the relevant UI folders for each visible part. For Services, start with SectionHeading, Card, disclosure icons and Button. Use linked instances of suitable masters and their existing variants. Use the section to control reading order, spacing and responsive layout. [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041) · [Ready scopes](../../docs/designs/figma-ui-ready.md)
-- [ ] **Typography.** Choose existing roles for the section heading, item titles, descriptions and actions. Check their relative emphasis and wrapping with real copy at phone width. [Typography](figma-ui-folders/02.04-typography.md)
-- [ ] **Colors, tokens and themes.** Check UI / Colors and UI / Tokens & Themes for the semantic text, surface, accent, border and focus roles. Use existing spacing and radius tokens. Check the result in the section’s actual platform or customer theme, including nested overrides. [Tokens & Themes](figma-ui-folders/01-tokens-and-themes.md)
-- [ ] **Record the reuse decision.** In the section’s own dependency checklist, link each master used and tick the exact scope its owner has approved. If no suitable component exists, record the missing capability and its owning folder. If a dependency is pending, continue with an independent section variant. Reuse existing evidence before spending another Figma call.
-
-These checks apply per section. Record their outcome in the folder plan so concurrent agents can track their own work.
+Before creating or revising a section, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for an existing section, variant or approved page composition. Start with the section as it appears on desktop and phone. Reuse component, typography and theme approvals from the [ready register](../../docs/designs/figma-ui-ready.md) when the section uses the same variant on a comparable surface. Inspect a dependency in Figma only when it is new, overridden in a meaningful way, or visibly failing in this section. Tick the applicable prerequisites using existing evidence. Leave unrelated boxes for the scopes that actually use them.
 
 | Figma folder and plan | Inventory |
 | --- | ---: |
