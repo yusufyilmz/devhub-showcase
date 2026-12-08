@@ -83,9 +83,9 @@ type RevealRefs = {
   pointerIntent: { current: boolean | null };
 };
 
-export function useRevealController(active: boolean) {
-  const [expanded, setExpanded] = useState(false);
-  const pinned = useRef(false);
+export function useRevealController(active: boolean, defaultExpanded = false) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+  const pinned = useRef(defaultExpanded);
   const pointerIntent = useRef<boolean | null>(null);
   const detailsId = useId();
   const refs: RevealRefs = { pinned, pointerIntent };

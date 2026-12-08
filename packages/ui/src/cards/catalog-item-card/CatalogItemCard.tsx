@@ -27,18 +27,16 @@ export function CatalogItemCard({
       asChild
       className={cn(
         "flex w-full flex-col gap-sm rounded-lg border-border px-sm pt-sm pb-md inset-shadow-none",
-        state === "selected" && "border-2 border-primary bg-primary/10",
+        state === "selected" &&
+          "border-primary bg-primary/10 shadow-[inset_0_3px_0_var(--primary)]",
+        unavailable && "bg-muted/40",
         className,
       )}
       interaction="static"
       layout="plain"
     >
       <article data-kind={kind} data-state={state}>
-        {preview ? (
-          <div className={cn("min-w-0 overflow-hidden rounded-lg", unavailable && "opacity-70")}>
-            {preview}
-          </div>
-        ) : null}
+        {preview ? <div className="min-w-0 overflow-hidden rounded-lg">{preview}</div> : null}
         <div className="flex flex-wrap items-center justify-between gap-xs">
           <Badge variant="outline">{kindLabel}</Badge>
           {status ? (
