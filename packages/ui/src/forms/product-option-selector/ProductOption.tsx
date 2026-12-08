@@ -2,6 +2,8 @@
 
 import { cn } from "cn";
 
+import { Input } from "../input/input";
+import { Label } from "../label/label";
 import { productOptionStyles } from "./styles";
 import type { ProductOptionProps } from "./types";
 
@@ -18,8 +20,8 @@ export function ProductOption({
   value,
 }: ProductOptionProps) {
   return (
-    <label className={cn(productOptionStyles.label, className)}>
-      <input
+    <Label className={cn(productOptionStyles.label, className)}>
+      <Input
         checked={checked}
         className="peer sr-only"
         defaultChecked={defaultChecked}
@@ -44,6 +46,6 @@ export function ProductOption({
         )}
         <span className="min-w-0 wrap-anywhere">{label}</span>
       </span>
-    </label>
+    </Label>
   );
 }
