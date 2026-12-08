@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button/IconButton";
 import { StudioButton } from "../../actions/studio-button";
+import { Avatar, AvatarFallback, AvatarImage } from "../../core/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,9 +18,10 @@ import {
 } from "../../core/dropdown-menu";
 import { LogOutIcon } from "../../icons";
 import { profileMenuStyles } from "./styles";
-import type { ProfileMenuProps } from "./types";
+import type { ProfileMenuIdentityProps, ProfileMenuProps } from "./types";
 
 export function ProfileMenu({
+  avatarSrc,
   failure,
   groups,
   initials,
@@ -42,9 +44,11 @@ export function ProfileMenu({
               type="button"
               variant="unstyled"
             >
-              <span aria-hidden="true" className={profileMenuStyles.avatar}>
-                {initials}
-              </span>
+              <ProfileMenuAvatar
+                className={profileMenuStyles.avatar}
+                initials={initials}
+                src={avatarSrc}
+              />
               <span className={profileMenuStyles.triggerText}>
                 <span className="text-sm font-medium text-foreground">{title}</span>
                 {subtitle ? (
@@ -59,9 +63,11 @@ export function ProfileMenu({
               className={profileMenuStyles.trigger}
               variant="outline"
             >
-              <span aria-hidden="true" className={profileMenuStyles.avatar}>
-                {initials}
-              </span>
+              <ProfileMenuAvatar
+                className={profileMenuStyles.avatar}
+                initials={initials}
+                src={avatarSrc}
+              />
             </IconButton>
           )}
         </DropdownMenuTrigger>
@@ -71,14 +77,13 @@ export function ProfileMenu({
           collisionPadding={12}
           sideOffset={10}
         >
-          <DropdownMenuLabel className={profileMenuStyles.identity}>
-            <span aria-hidden="true" className={profileMenuStyles.avatarLarge}>
-              {initials}
-            </span>
-            <span className={profileMenuStyles.name}>
-              <strong>{title}</strong>
-              {subtitle ? <span>{subtitle}</span> : null}
-            </span>
+          <DropdownMenuLabel className="p-0">
+            <ProfileMenuIdentity
+              avatarSrc={avatarSrc}
+              initials={initials}
+              subtitle={subtitle}
+              title={title}
+            />
           </DropdownMenuLabel>
           {visibleGroups.map((group, index) => (
             <Fragment key={group.id}>
@@ -129,5 +134,45 @@ export function ProfileMenu({
       </DropdownMenu>
       {failure ? <span role="alert">{failure}</span> : null}
     </>
+  );
+}
+
+export function ProfileMenuIdentity({
+  avatarSrc,
+  initials,
+  subtitle,
+  title,
+}: ProfileMenuIdentityProps) {
+  return (
+    <div className={profileMenuStyles.identity} data-slot="profile-menu-identity">
+      <ProfileMenuAvatar
+        className={profileMenuStyles.avatarLarge}
+        initials={initials}
+        src={avatarSrc}
+      />
+      <span className={profileMenuStyles.name}>
+        <strong>{title}</strong>
+        {subtitle ? <span>{subtitle}</span> : null}
+      </span>
+    </div>
+  );
+}
+
+function ProfileMenuAvatar({
+  className,
+  initials,
+  src,
+}: {
+  className: string;
+  initials: string;
+  src?: string;
+}) {
+  return (
+    <Avatar aria-hidden="true" className={className}>
+      {src ? <AvatarImage alt="" className="object-cover" src={src} /> : null}
+      <AvatarFallback className="bg-transparent text-[length:inherit] text-inherit">
+        {initials}
+      </AvatarFallback>
+    </Avatar>
   );
 }

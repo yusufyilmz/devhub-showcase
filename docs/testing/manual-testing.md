@@ -73,6 +73,7 @@
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
 - [Portfolio referral reviews](#portfolio-reviews)
 - [Profile menu manual testing](#profile-menu)
+- [Quick Links, Site Header, SearchField and Profile Menu](#ui-navigation-review-checks)
 - [Separate draft save, review, publish and withdraw — task 07](#publication)
 - [Repository lookup — manual testing](#repository-lookup)
 - [Private responsive preview — task 11](#responsive-preview)
@@ -2367,6 +2368,17 @@ Return to the [manual testing index](#index).
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-navigation-review-checks
+
+### Quick Links, Site Header, SearchField and Profile Menu
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-quick-links--grid) at `/?path=/story/ui-navigation-quick-links--grid`. Resize from desktop to phone width and tab through the links. **Expected:** The grid reflows and every visible link gets focus in reading order. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-site-header--approved-widths) at `/?path=/story/ui-navigation-site-header--approved-widths`. Compare the wide and narrow headers and operate the available menu controls. **Expected:** The wordmark and navigation follow their fixture layout and stay operable. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-approved-controls--search) at `/?path=/story/ui-navigation-approved-controls--search`. Enter a search term, then clear it. **Expected:** The accessible field accepts the term and clearing removes it. **Manual result:** **Not run**.
+4. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-profile-menu--image-and-fallback) at `/?path=/story/ui-navigation-profile-menu--image-and-fallback`. Open both menus and compare their identity rows. **Expected:** One row shows the fictional image and the other initials. Identity remains centered. **Manual result:** **Not run**.
 
 ## profile-menu
 
