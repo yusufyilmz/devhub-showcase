@@ -35,8 +35,9 @@ export function CTABlock({
         className={cn(
           landing
             ? "home-final-inner"
-            : "grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-md rounded-xl border border-border/75 bg-linear-to-br from-primary/10 via-card to-card p-md text-center wrap-anywhere sm:p-xl",
-          compact && "grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-md p-6 wrap-anywhere",
+            : "grid min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-md rounded-xl border border-border/75 bg-linear-to-br from-primary/10 via-card to-card text-center wrap-anywhere",
+          !landing && !compact && "p-md sm:p-xl",
+          compact && "grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-md p-[24px] wrap-anywhere",
         )}
       >
         {eyebrow && (

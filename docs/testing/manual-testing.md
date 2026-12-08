@@ -83,6 +83,7 @@
 - [Private section templates and reviewed JSON import/export](#section-templates)
 - [Published branding, metadata and private/missing responses](#seo)
 - [Shared buttons](#shared-buttons)
+- [Destructive buttons and compact CTA sizing](#ui-actions-review-checks)
 - [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer](#shared-footer)
@@ -2678,6 +2679,15 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-actions-review-checks
+
+### Destructive buttons and compact CTA sizing
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-button--destructive) at `/?path=/story/ui-actions-button--destructive`. Compare the destructive button in Light, Dark and Copper. **Expected:** The fill and label resolve from the active semantic theme, with readable contrast in the default Light and Dark examples. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Keep the compact CTA at 343 px and resize the outer viewport above and below 640 px. **Expected:** The standard compact CTA keeps 24 px padding at both widths and the action rail stays 293 px wide when the container is 343 px. **Manual result:** **Not run**.
 
 ## shared-buttons
 

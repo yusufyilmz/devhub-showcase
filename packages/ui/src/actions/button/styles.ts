@@ -24,7 +24,7 @@ export const buttonVariants = cva(
       variant: {
         default: "border-primary bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "border-[color:var(--button-danger-fill)] bg-[color:var(--button-danger-fill)] text-[color:var(--button-danger-text)] [--button-danger-fill:rgb(var(--clr-platform-light-destructive-rgb))] [--button-danger-text:var(--clr-white)] hover:bg-[color:var(--button-danger-fill)]/90 focus-visible:outline-destructive dark:[--button-danger-fill:rgb(var(--clr-platform-dark-destructive-rgb))] dark:[--button-danger-text:rgb(var(--clr-platform-dark-background-rgb))]",
+          "border-[color:var(--button-danger-fill,var(--destructive))] bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90 focus-visible:outline-destructive",
         ghost:
           "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         link: "text-foreground underline-offset-4 hover:underline",
