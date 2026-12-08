@@ -2,6 +2,12 @@
 
 December 8, 2026. Use this plan to select work, the folder plan to review each Figma family in place, and the [design-director skill](../skills/mydevstudio-design-director/SKILL.md) to judge visual quality and editable construction. The [ready register](../../docs/designs/figma-ui-ready.md) feeds the [implementation and Code Connect plan](2026-12-08-ui-implementation-and-code-connect-plan.md).
 
+## Visual direction for every component and section
+
+**Improve the design in Figma when the component looks generic, even if its dependencies and layout checks pass.** Use the owner’s references to decide what “chic and stylish” means for this particular component. In Studio Chat, the opening question leads the eye straight to the composer and the starters become a stack on mobile. In the home showcase, the cards share a surface while a miniature editor, type samples and an agenda make each feature recognizable. Choose the reference closest to the job. [Studio Chat](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19883) · [Home showcase](https://mydevstudio.vercel.app/) · [Owner-selected references by use case](../skills/mydevstudio-design-director/workflows/page-art-direction.md)
+
+During a visual pass, identify one concrete weakness in the actual placement and fix it on the owning master. For example, if two short service descriptions float in large identical cards, try the approved editorial arrangement, align the headings and give the longer description room to wrap. For a small control, the best improvement may be a clearer selected state or a better-aligned label. Compare before and after at the same desktop and phone widths, with realistic content and the intended theme. For **Improve**, link the result and name the visible difference. For **Keep**, identify what already works against the reference. A dependency-only pass ends with the visual review queued.
+
 ## Scope and order
 
 1. **UI folders.** Review existing families in their current Figma folders, including Tokens & Themes and Assets. UI / Colors, UI / Icons and UI / Core are accepted prerequisites for this pass. A documented defect in a consuming family can still block that family.
@@ -18,6 +24,10 @@ The live December 8 inventory contains 258 UI masters or sets, 122 section maste
 - **Blocked sources.** Overlays / Menubar and Navigation / NavigationMenu / Destination reference masters under Archive. Locate the active owner and verify compatible states and overrides. The Project card dependency of Carousel and three section masters returned a local main set without an owning page. Verify its canonical source before accepting those scopes. The Carousel's two private playback sources require an explicit supported-behavior decision.
 
 ## Reviewing one family
+
+Use the English design as the shared example. When it exists, skip a separate Turkish version of the same component, section or page. For a language selector or a text-fit check, use a temporary text override on the existing instance.
+
+Open the family’s dependency checklist from its queue row. Tick each prerequisite when the owner’s evidence covers the variant, theme and placement being reviewed. Reuse an existing approval when it matches. If coverage differs by variant, split the item into named scopes and leave the outstanding scope open. Add newly discovered dependencies there and reopen affected boxes when their contract changes. The family verdict and ready register continue to record design approval.
 
 1. Claim a row in its folder plan. Identify the canonical set, key, revision or dated snapshot and the intended public role. Read the [duplicate audit](../../docs/designs/figma-duplicate-component-audit.md) and [prior review evidence](2026-12-08-figma-design-review-evidence.md). Keep related duplicate entries together in their existing owner folder. Mark each as distinct, canonical or duplicate with a link to the keeper. Verify overrides, swap defaults, instance usage and external publication before proposing a destructive consolidation.
 2. Refresh the direct dependencies listed on the row, including allowed swap values, inherited tokens and prototype/private sources where relevant. An accepted in-scope dependency has a ready record or a signed-off internal part/foundation record in its own folder. The three skipped folders satisfy the baseline gate. Review or accept an internal part alongside its parent when both are owned together. A nested variant of the same family is checked within that family. If two families genuinely depend on one another, review their contracts together. Record both decisions before releasing either.
@@ -50,7 +60,14 @@ The live December 8 inventory contains 258 UI masters or sets, 122 section maste
 
 ## Section Library folder plans
 
-Before starting a folder, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for existing variants, page examples and extraction candidates.
+Before creating or revising a section, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for an existing section, variant or approved page composition. Then work through the following reuse checks for the section you are building.
+
+- [ ] **UI components.** Inspect the relevant UI folders for each visible part. For Services, start with SectionHeading, Card, disclosure icons and Button. Use linked instances of suitable masters and their existing variants. Use the section to control reading order, spacing and responsive layout. [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041) · [Ready scopes](../../docs/designs/figma-ui-ready.md)
+- [ ] **Typography.** Choose existing roles for the section heading, item titles, descriptions and actions. Check their relative emphasis and wrapping with real copy at phone width. [Typography](figma-ui-folders/02.04-typography.md)
+- [ ] **Colors, tokens and themes.** Check UI / Colors and UI / Tokens & Themes for the semantic text, surface, accent, border and focus roles. Use existing spacing and radius tokens. Check the result in the section’s actual platform or customer theme, including nested overrides. [Tokens & Themes](figma-ui-folders/01-tokens-and-themes.md)
+- [ ] **Record the reuse decision.** In the section’s own dependency checklist, link each master used and tick the exact scope its owner has approved. If no suitable component exists, record the missing capability and its owning folder. If a dependency is pending, continue with an independent section variant. Reuse existing evidence before spending another Figma call.
+
+These checks apply per section. Record their outcome in the folder plan so concurrent agents can track their own work.
 
 | Figma folder and plan | Inventory |
 | --- | ---: |
@@ -70,5 +87,7 @@ Before starting a folder, check the [page-to-section analysis](../../docs/design
 | [03.14 - Sections / Assistant & Chat](figma-ui-folders/03.14-assistant-and-chat.md) | 1 |
 
 ## Batch handoff
+
+When reporting Figma progress, lead with the actual design outcome. Link the masters changed or visually verified, name any specific visual defect still needing an edit, and list verification or dependency holds separately. If a review pass ended with holds, say “review pass complete” and identify the remaining work. An absent ready-register row alone cannot establish that a design needs changing. Resume outstanding items in the owning chat and reuse its verified work.
 
 The folder owner records each verdict and its dated evidence. Use the same update to promote eligible rows. Implementation agents consume only current ready scopes, retain Figma folder ownership, update an existing export or implement a missing one, and verify the source and mapping against the same master. Close a folder when every row has a recorded disposition and every remaining hold has an owner and resume condition. Reconcile newly added, moved and retired master IDs before closing the stage.
