@@ -91,6 +91,7 @@
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
+- [CodeBlock overflow and FeatureMasonry](#ui-displays-review-checks)
 - [Storybook section and Studio previews](#storybook-previews)
 - [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
 - [Feature name — manual testing](#template)
@@ -3478,6 +3479,15 @@ Reference: [Once UI Card](https://docs.once-ui.com/components/card). Use the loc
 | 3 | [Variant Card Glass](http://localhost:6017/iframe.html?id=ui-cards-variant-card--glass&viewMode=story), `/iframe.html?id=ui-cards-variant-card--glass` | Compare Glass with [Elevated](http://localhost:6017/iframe.html?id=ui-cards-variant-card--elevated&viewMode=story), `/iframe.html?id=ui-cards-variant-card--elevated`. | Both fit within the viewport. Glass retains backdrop blur and Elevated retains its shadow. | Passed in all three settings above. |
 
 ---
+
+## ui-displays-review-checks
+
+### CodeBlock overflow and FeatureMasonry
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-display-approved-states--code) at `/?path=/story/ui-display-approved-states--code`. Narrow the viewport, scroll the long code line horizontally and inspect the caller class on the example. **Expected:** The code scrolls within its wrapper, the page keeps its width and the caller class stays on the intended element. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-display-approved-states--compact-masonry) at `/?path=/story/ui-display-approved-states--compact-masonry`. Set a narrow canvas and count the six tiles. **Expected:** Six cards remain readable in the compact composition with contained media and no horizontal page scroll. **Manual result:** **Not run**.
 
 ## shared-ui
 
