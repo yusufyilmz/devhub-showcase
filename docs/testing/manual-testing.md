@@ -94,6 +94,7 @@
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
+- [Socials threads, comments and composer](#ui-socials-review-checks)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Shared Typography and headings](#shared-typography-headings)
 - [Forms library implementation](#forms-library-implementation)
@@ -2888,6 +2889,16 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 1. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--inline-messages) at `/?path=/story/ui-feedback-approved-states--inline-messages`. Compare the information, success and error banners in Light and Dark. **Expected:** Each uses its corresponding semantic styling and keeps readable text. **Manual result:** **Not run**.
 2. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--loading-and-status) at `/?path=/story/ui-feedback-approved-states--loading-and-status`. Inspect the labeled and decorative indicators in the accessibility tree. **Expected:** The labeled indicator has its status name. The decorative version has no separate announcement. **Manual result:** **Not run**.
 3. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--avatars) at `/?path=/story/ui-feedback-approved-states--avatars`. Compare the image and initials fixtures at all three sizes. **Expected:** The fictional avatar loads at each size and initials remain visible in the fallback example. **Manual result:** **Not run**.
+
+## ui-socials-review-checks
+
+### Socials threads, comments and composer
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--threads) at `/?path=/story/ui-socials-approved-states--threads`. Compare the empty thread and expand and collapse the available replies with the keyboard. **Expected:** The empty message is visible. The disclosure changes reply visibility and announces its state. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--composers) at `/?path=/story/ui-socials-approved-states--composers`. Activate a secondary composer action, then enter a message and submit. **Expected:** The secondary action leaves the draft in place. Submit sends it once. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--reactions) at `/?path=/story/ui-socials-approved-states--reactions`. Tab through the reactions panel and activate a filter. **Expected:** The selected filter exposes its pressed state and the panel remains keyboard accessible. **Manual result:** **Not run**.
 
 ## shared-ui-inventory
 
