@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 
 import { cn } from "cn";
+import { Check } from "lucide-react";
 
 import { type PageForgePage, pageForgeLayoutMoves, pageForgeLayouts } from "@shared/types";
 
@@ -109,7 +110,13 @@ export function PageForgeLayoutPicker({
                 data-selected={selected === layout}
               >
                 <LayoutPreview layout={layout} />
-                <span>
+                <span className="relative pe-5">
+                  {selected === layout ? (
+                    <Check
+                      aria-hidden="true"
+                      className="absolute end-0 top-0.5 size-4 text-primary"
+                    />
+                  ) : null}
                   <span className="block text-sm font-medium" id={`${optionId}-label`}>
                     {label}
                   </span>
