@@ -91,6 +91,7 @@
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
+- [Cards disclosure and hover media](#ui-cards-review-checks)
 - [Storybook section and Studio previews](#storybook-previews)
 - [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
 - [Feature name — manual testing](#template)
@@ -3478,6 +3479,15 @@ Reference: [Once UI Card](https://docs.once-ui.com/components/card). Use the loc
 | 3 | [Variant Card Glass](http://localhost:6017/iframe.html?id=ui-cards-variant-card--glass&viewMode=story), `/iframe.html?id=ui-cards-variant-card--glass` | Compare Glass with [Elevated](http://localhost:6017/iframe.html?id=ui-cards-variant-card--elevated&viewMode=story), `/iframe.html?id=ui-cards-variant-card--elevated`. | Both fit within the viewport. Glass retains backdrop blur and Elevated retains its shadow. | Passed in all three settings above. |
 
 ---
+
+## ui-cards-review-checks
+
+### Cards disclosure and hover media
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-cards-card--approved-reveal-poses) at `/?path=/story/ui-cards-card--approved-reveal-poses`. Inspect the initially expanded card. Activate the labeled disclosure twice with Enter. **Expected:** The expanded card starts open. The visible label and expanded state follow each toggle. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-cards-card--hover-overlay-single-image) at `/?path=/story/ui-cards-card--hover-overlay-single-image`. Move the pointer in and out and tab to the card action. **Expected:** The single image remains visible and the action remains keyboard reachable. **Manual result:** **Not run**.
 
 ## shared-ui
 
