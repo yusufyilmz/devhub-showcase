@@ -157,6 +157,7 @@
     "./app-sidebar": "./src/navigation/app-sidebar/index.ts",
     "./team-switcher": "./src/navigation/team-switcher/index.ts",
     "./profile-menu": "./src/navigation/profile-menu/index.ts",
+    "./quick-links": "./src/navigation/quick-links/QuickLinks.tsx",
     "./inline-code": "./src/display/inline-code/index.ts",
     "./data-table": "./src/display/data-table/index.ts",
     "./logo-cloud": "./src/display/logo-cloud/index.ts",

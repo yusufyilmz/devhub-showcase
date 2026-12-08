@@ -24,14 +24,18 @@ export type ProfileMenuSignOut = {
   pendingLabel?: string;
 };
 
-export type ProfileMenuProps = {
+export type ProfileMenuIdentityProps = {
+  avatarSrc?: string;
+  initials: string;
+  subtitle?: string;
+  title: string;
+};
+
+export type ProfileMenuProps = ProfileMenuIdentityProps & {
   /** `compact` is an avatar-only trigger; `full` shows the name, subtitle and a chevron. */
   layout?: "compact" | "full";
   failure?: string;
   groups: readonly ProfileMenuGroup[];
-  initials: string;
   menuLabel?: string;
   signOut?: ProfileMenuSignOut;
-  subtitle?: string;
-  title: string;
 };

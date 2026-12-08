@@ -3,6 +3,7 @@
 import React from "react";
 
 import { cn } from "cn";
+import { Search, X } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button";
 import { Typography } from "../../display/typography";
@@ -184,46 +185,48 @@ export function TextArea({
 // Search input variant
 
 export function SearchField({
+  defaultValue,
+  disabled,
+  leftIcon,
+  onChange,
   onClear,
+  readOnly,
   showClearButton = true,
   value,
   ...props
 }: SearchFieldProps) {
-  const [internalValue, setInternalValue] = React.useState(value || "");
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInternalValue(e.target.value);
-    props.onChange?.(e);
-  };
-
-  const handleClear = () => {
-    setInternalValue("");
-    onClear?.();
-  };
+  const [internalValue, setInternalValue] = React.useState(defaultValue ?? "");
+  const searchValue = value ?? internalValue;
 
   return (
     <TextField
       {...props}
-      onChange={handleChange}
+      disabled={disabled}
+      leftIcon={leftIcon ?? <Search aria-hidden="true" className="size-4 text-muted-foreground" />}
+      onChange={(event) => {
+        if (value === undefined) setInternalValue(event.target.value);
+        onChange?.(event);
+      }}
+      readOnly={readOnly}
       rightIcon={
-        showClearButton && internalValue ? (
+        showClearButton && searchValue !== "" && !readOnly ? (
           <IconButton
             aria-label="Clear search"
             className={textFieldStyles.element4}
-            onClick={handleClear}
+            disabled={disabled}
+            onClick={() => {
+              if (value === undefined) setInternalValue("");
+              onClear?.();
+            }}
             size="sm"
             type="button"
             variant="ghost"
           >
-            ✕
+            <X aria-hidden="true" />
           </IconButton>
-        ) : (
-          <Typography className={textFieldStyles.element5} variant="body2">
-            🔍
-          </Typography>
-        )
+        ) : undefined
       }
-      value={internalValue}
+      value={searchValue}
     />
   );
 }
