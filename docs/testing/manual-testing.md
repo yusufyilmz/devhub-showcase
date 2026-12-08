@@ -11,6 +11,7 @@
 - [AI change review, apply and undo — task 17](#ai-review)
 - [Focused writing alternatives — task 18](#ai-writing)
 - [Appearance picker, portfolio accent, fonts, tokens and stored preferences](#appearance)
+- [Draft pages, looks and appearance inspectors](#ui-customizers-review-checks)
 - [Shared assistant package — manual testing](#assistant-package)
 - [Assistant token budgeting](#assistant-token-budget)
 - [Public policies and Google consent branding](#auth-policies)
@@ -389,6 +390,17 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-customizers-review-checks
+
+### Draft pages, looks and appearance inspectors
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--mixed-pages) at `/?path=/story/ui-customizers-approved-states--mixed-pages`. Select an editable draft by keyboard and inspect the published row. **Expected:** The draft becomes selected and published-only state stays distinct. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--look-states) at `/?path=/story/ui-customizers-approved-states--look-states`. Select a different enabled look and compare the selected state. **Expected:** The chosen look receives the selection and its preview remains visible. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--theme-inspector) at `/?path=/story/ui-customizers-approved-states--theme-inspector`. Select a visual color mode and palette and open the select fields. **Expected:** The selected mode and palette carry over to the fields. The visual selection callbacks run once each. **Manual result:** **Not run**.
+4. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--component-inspector) at `/?path=/story/ui-customizers-approved-states--component-inspector`. Keep the Storybook page in Light, select Dark in the inspector and read the outline button before hovering. **Expected:** The preview changes its background and inherited text together. The surrounding page stays Light. **Manual result:** **Not run**.
 
 ## appearance
 

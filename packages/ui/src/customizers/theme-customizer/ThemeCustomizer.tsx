@@ -336,11 +336,25 @@ Object.entries(themeConfig).forEach(([key, value]) => {
   };
 
   if (view.visual) {
+    const notifyPreferenceChange = (preference: string) => {
+      const current = inspectorPreferences(useThemeStore.getState().themePreferences);
+      const callbacks: Partial<Record<string, () => void>> = {
+        border: () => onBorderChange?.(current.border),
+        brand: () => onBrandChange?.(current.brand),
+        radius: () => onRadiusChange?.(current.radius),
+        shadow: () => onShadowChange?.(current.shadow),
+        spacing: () => onSpacingChange?.(current.spacing),
+        transition: () => onTransitionChange?.(current.transition),
+      };
+      callbacks[preference]?.();
+    };
     return (
       <VisualThemeCustomizer
         className={className}
         editableFields={view.openFields}
         generatedCode={generateCode()}
+        onModeChange={handleThemeChange}
+        onPreferenceChange={notifyPreferenceChange}
         onReset={resetToDefaults}
         previewTheme={portfolioThemes.find(({ id }) => id === portfolioTheme)?.id}
         rootRef={rootRef}
@@ -713,6 +727,8 @@ function VisualThemeCustomizer({
   className,
   editableFields,
   generatedCode,
+  onModeChange,
+  onPreferenceChange,
   onReset,
   previewTheme,
   rootRef,
@@ -723,6 +739,8 @@ function VisualThemeCustomizer({
   className?: string;
   editableFields: () => void;
   generatedCode: string;
+  onModeChange: (mode: ThemeOption) => void;
+  onPreferenceChange: (preference: string) => void;
   onReset: () => void;
   previewTheme?: PortfolioTheme;
   rootRef: Ref<HTMLDivElement>;
@@ -750,7 +768,11 @@ function VisualThemeCustomizer({
           <PortfolioPreview anchorId="" controls={false} themeOverride={previewTheme} />
         ) : null}
         <div className="grid max-h-[480px] min-w-0 overflow-y-auto rounded-xl border border-border bg-card p-sm">
-          <AppearanceOptions includeOtherPreferences={false} />
+          <AppearanceOptions
+            includeOtherPreferences={false}
+            onModeChange={onModeChange}
+            onPreferenceChange={onPreferenceChange}
+          />
         </div>
       </div>
       {showCode ? (

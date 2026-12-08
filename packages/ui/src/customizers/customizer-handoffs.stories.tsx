@@ -199,6 +199,30 @@ export const ThemeInspector: Story = {
   ),
 };
 
+export const VisualChangeCallbacks: Story = {
+  beforeEach: ThemeInspector.beforeEach,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Mode: dark" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Palette: copper" }));
+    await expect(visualModeChange).toHaveBeenCalledTimes(1);
+    await expect(visualModeChange).toHaveBeenCalledWith("dark");
+    await expect(visualBrandChange).toHaveBeenCalledTimes(1);
+    await expect(visualBrandChange).toHaveBeenCalledWith("copper");
+  },
+  render: () => (
+    <ThemeCustomizer
+      onBrandChange={visualBrandChange}
+      onThemeChange={visualModeChange}
+      presentation="visual"
+      showCode={false}
+      showPreview={false}
+    />
+  ),
+};
+
+const visualModeChange = fn();
+const visualBrandChange = fn();
+
 function PreviewAction({ look, disabled }: { look?: Look; disabled?: boolean }) {
   const style = look === "calm" ? { color: `rgb(${portfolioAccents.cyan.light})` } : undefined;
   return (

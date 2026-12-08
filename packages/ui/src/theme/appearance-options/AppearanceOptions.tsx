@@ -39,7 +39,15 @@ function chooseAppearance(preference: string, value: string) {
   else clearPreference(preference);
 }
 
-function PreferenceField({ preference }: { preference: (typeof preferenceGroups)[number] }) {
+type PreferenceChange = (preference: (typeof preferenceGroups)[number]) => void;
+
+function PreferenceField({
+  onPreferenceChange,
+  preference,
+}: {
+  onPreferenceChange?: PreferenceChange;
+  preference: (typeof preferenceGroups)[number];
+}) {
   const preferences = useThemeStore((state) => state.themePreferences);
   return (
     <fieldset className="appearance-group">
@@ -51,7 +59,10 @@ function PreferenceField({ preference }: { preference: (typeof preferenceGroups)
             aria-pressed={(preferences[preference] ?? "") === value}
             className="appearance-choice"
             key={value}
-            onClick={() => chooseAppearance(preference, value)}
+            onClick={() => {
+              chooseAppearance(preference, value);
+              onPreferenceChange?.(preference);
+            }}
             type="button"
             variant="unstyled"
           >
@@ -75,8 +86,12 @@ function PreferenceField({ preference }: { preference: (typeof preferenceGroups)
 
 export function AppearanceOptions({
   includeOtherPreferences = true,
+  onModeChange = (value) => useThemeStore.getState().setActiveMode(value),
+  onPreferenceChange,
 }: {
   includeOtherPreferences?: boolean;
+  onModeChange?: (value: "light" | "dark" | "system") => void;
+  onPreferenceChange?: PreferenceChange;
 } = {}) {
   const mode = useThemeStore((state) => state.activeMode);
   const grouped = new Set<string>(appearanceSections.flatMap((section) => section.keys));
@@ -96,7 +111,7 @@ export function AppearanceOptions({
                     aria-pressed={(mode ?? "system") === value}
                     className="appearance-choice"
                     key={value}
-                    onClick={() => useThemeStore.getState().setActiveMode(value)}
+                    onClick={() => onModeChange(value)}
                     type="button"
                     variant="unstyled"
                   >
@@ -117,12 +132,14 @@ export function AppearanceOptions({
             </fieldset>
           ) : null}
           {section.keys.map((key) => (
-            <PreferenceField key={key} preference={key} />
+            <PreferenceField key={key} onPreferenceChange={onPreferenceChange} preference={key} />
           ))}
         </section>
       ))}
       {includeOtherPreferences &&
-        remaining.map((key) => <PreferenceField key={key} preference={key} />)}
+        remaining.map((key) => (
+          <PreferenceField key={key} onPreferenceChange={onPreferenceChange} preference={key} />
+        ))}
     </div>
   );
 }
