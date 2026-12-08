@@ -29,7 +29,7 @@ export function AISuggestionCard({
   return (
     <StudioButton
       className={cn(
-        "flex w-[220px] flex-col items-start gap-2 rounded-md border border-border bg-card p-3.5 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "flex min-h-[109px] w-[220px] max-w-full flex-col items-start gap-2 rounded-md border border-border bg-card p-3.5 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className,
       )}
       data-slot="ai-suggestion-card"
