@@ -24,12 +24,10 @@
     "@shared/billing": "workspace:*",
     "@shared/ui": "workspace:*",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "tailwindcss": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "catalog:",
-    "@shared/assistant": "workspace:*",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-vitest": "catalog:",
     "@storybook/react-vite": "catalog:",

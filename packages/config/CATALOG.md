@@ -2,6 +2,8 @@
 
 # Config catalog
 
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "config" --package @shared/config --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/config`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+
 `@shared/config` contains app URL and storage settings, page and companion copy, portfolio templates, and profile branding. Shared document contracts and their validation rules are in [`@shared/types`](../types/CATALOG.md).
 
 ## Generated package reference
