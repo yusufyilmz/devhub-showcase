@@ -2810,7 +2810,7 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 | --- | --- | --- | --- |
 | [forms](../../packages/ui/src/forms) | `@shared/ui/forms` | Find consuming story | Checked |
 | [forms/calendar](../../packages/ui/src/forms/calendar) | `@shared/ui/calendar` | UI/Forms/Calendar | Today, selection, and keyboard focus. Arrow keys moved focus and Space selected a date. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/datePicker) |
-| [forms/checkbox](../../packages/ui/src/forms/checkbox) | `@shared/ui/checkbox` | UI/Forms/Checkbox | Distinct mixed indicator and shared focus ring. [Chrome checks](#checkbox-and-radio-controls). |
+| [forms/checkbox](../../packages/ui/src/forms/checkbox) | `@shared/ui/checkbox` | UI/Forms/Checkbox | Six states across three themes, keyboard focus and invalid description. [Chrome checks](#checkbox-and-radio-controls). |
 | [forms/contact-form](../../packages/ui/src/forms/contact-form) | `@shared/ui/contact-form` | UI/Forms/Contact Form | Checked |
 | [forms/field](../../packages/ui/src/core/field.tsx) | See group exports | UI/Forms/Field | Token-based label spacing and linked hint. [Chrome checks](#labeled-fields). |
 | [forms/form](../../packages/ui/src/forms/form) | `@shared/ui/form` | UI/Forms/Form | Checked |
@@ -3301,11 +3301,11 @@ These stories fit at 320px in Sand light and dark and at 1280px in Sand light. [
 
 | Story | Chrome result |
 | --- | --- |
-| [Checkbox](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--with-label&globals=brand:sand) | Tab showed a two-pixel focus ring, Space checked the control, and **Indeterminate** showed a minus. **Disabled** was disabled. |
+| Checkbox · [Platform Light](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--approved-states), [Platform Dark](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--dark-states), [Copper Light](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--copper-states), [Keyboard Focus](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--keyboard-focus), [Invalid](http://127.0.0.1:6006/?path=/story/ui-forms-checkbox--invalid) | Start `pnpm storybook`. Compare the six 16 px states in each theme. Tab through enabled states and press Space on Mixed. Chromium verified the check and dash, dimmed disabled states, 2 px focus outline, mixed-to-checked transition and the linked invalid description. Reviewed all three themes at 390 and 900 px. |
 | [Radio Button](http://127.0.0.1:6006/?path=/story/ui-forms-radio-button--narrow&globals=brand:sand) | Tab showed a two-pixel outline, Arrow Down selected Public, and Unlisted was disabled. |
 | [Radio Group](http://127.0.0.1:6006/?path=/story/ui-forms-radio-group--narrow&globals=brand:sand) | Tab focused Classic, the arrow keys selected Editorial and Classic, and Archived was disabled. |
 
-All tested stories fit at 320px in Sand light and dark and at 1280px in Cyan light. [Once UI RadioButton](https://docs.once-ui.com/form-controls/radioButton) and [InteractiveDetails](https://docs.once-ui.com/form-controls/interactiveDetails)
+Both radio stories fit at 320 px in Sand light and dark and at 1280 px in Cyan light. [Once UI RadioButton](https://docs.once-ui.com/form-controls/radioButton) and [InteractiveDetails](https://docs.once-ui.com/form-controls/interactiveDetails)
 
 ### Progress states
 
