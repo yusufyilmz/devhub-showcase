@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import { portfolioThemes } from "@shared/types";
 
 import { Label as LibraryLabel } from "../../forms/label/label";
@@ -10,11 +12,25 @@ import type { ThemePickerOptions } from "./types";
 const isPortfolioTheme = (id: string): id is ThemePickerOptions["value"] =>
   portfolioThemes.some((theme) => theme.id === id);
 
-export function ThemePicker({ value, accent, mode, onChange }: ThemePickerOptions) {
+export function ThemePicker({
+  value,
+  accent,
+  mode,
+  onChange,
+  description,
+  heading = "Portfolio theme",
+}: ThemePickerOptions) {
+  const id = useId();
   return (
     <fieldset className={themePickerStyles.element1}>
-      <legend>Portfolio theme</legend>
+      <legend>{heading}</legend>
+      {description ? (
+        <p className="mb-sm text-sm text-muted-foreground" id={`${id}-description`}>
+          {description}
+        </p>
+      ) : null}
       <RadioGroup
+        aria-describedby={description ? `${id}-description` : undefined}
         className={themePickerStyles.element2}
         name="portfolio-theme"
         onValueChange={(id) => isPortfolioTheme(id) && onChange(id)}
@@ -24,7 +40,7 @@ export function ThemePicker({ value, accent, mode, onChange }: ThemePickerOption
           <LibraryLabel
             className={themePickerStyles.element3}
             data-selected={value === theme.id}
-            htmlFor={`portfolio-theme-${theme.id}`}
+            htmlFor={`${id}-portfolio-theme-${theme.id}`}
             key={theme.id}
           >
             <span
@@ -41,7 +57,7 @@ export function ThemePicker({ value, accent, mode, onChange }: ThemePickerOption
                 <i />
               </span>
             </span>
-            <RadioGroupItem id={`portfolio-theme-${theme.id}`} value={theme.id} />
+            <RadioGroupItem id={`${id}-portfolio-theme-${theme.id}`} value={theme.id} />
             <strong>{theme.name}</strong>
             <span>{theme.description}</span>
           </LibraryLabel>

@@ -6,20 +6,11 @@ import { useContext, useId, useState } from "react";
 
 import { Moon, Palette, Sun, SwatchBook } from "lucide-react";
 
-import { useThemeStore } from "@shared/runtime/user";
-
 import { IconButton } from "../../actions";
-import { Button as LibraryButton } from "../../actions/button/Button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "../../overlays/dialog";
-import { AppearanceOptions } from "../appearance-options/AppearanceOptions";
+import { Dialog, DialogTrigger } from "../../overlays/dialog";
 import { ThemeContext } from "../theme-provider/theme-context";
 import type { ThemeToggleOptions } from "../types";
+import { PortfolioAppearanceDialogContent } from "./PortfolioAppearanceDialogContent";
 
 export function ThemeToggle({
   labels = { dark: "Switch to dark theme", light: "Switch to light theme" },
@@ -58,23 +49,7 @@ export function ThemeToggle({
           </DialogTrigger>
         </div>
       </div>
-      <DialogContent className="appearance-dialog">
-        <header>
-          <DialogTitle>Make yourself at home</DialogTitle>
-          <DialogDescription>
-            Choose your colors, typography and space. Sign in to sync your preferences across
-            devices.
-          </DialogDescription>
-        </header>
-        <AppearanceOptions />
-        <LibraryButton
-          onClick={() => useThemeStore.setState({ themePreferences: {} })}
-          type="button"
-          variant="outline"
-        >
-          Reset appearance
-        </LibraryButton>
-      </DialogContent>
+      <PortfolioAppearanceDialogContent />
     </Dialog>
   );
 }

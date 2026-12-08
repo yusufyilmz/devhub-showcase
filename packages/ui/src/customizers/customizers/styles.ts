@@ -38,7 +38,8 @@ export const componentCustomizerStyles = {
   element12: "min-w-0 flex-[1_1_22rem]",
   element13: "border-border/75 bg-card p-md",
   element14: "text-foreground",
-  element15: "min-h-[200px] border border-dashed border-border/75 rounded-xl p-md bg-muted/40",
+  element15:
+    "min-h-[200px] border border-dashed border-border/75 rounded-xl p-md bg-muted/40 text-foreground",
   element16: "border-border/75 bg-card p-md",
   element17: "text-foreground",
   element18:
