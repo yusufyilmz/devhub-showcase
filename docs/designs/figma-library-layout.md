@@ -39,15 +39,15 @@ The [Sections page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStu
 | --- | --- |
 | 00 Foundations | SectionHeading, SectionFrame, Background and theme-review specimens |
 | 01 Services | Services pilot and editorial layout extensions |
-| 02 Identity and text | Hero, About, Profile, headings, text, Team |
+| 02 Identity and text | Hero, About, Profile, headings, text, Team, Contact Info, Contact Form and CTA |
 | 03 Portfolio | Portfolio compositions, Experience, Projects and Skills |
 | 04 Media and editorial | Media states, gallery, posts, Case Study and Article Content |
-| 05 Offers and conversion | Pricing, contact, CTA and Calendar Link |
+| 05 Offers and conversion | Handoff to the current owners |
 | 06 Work and structured data | Lists, property, social links, timeline and structured collections |
 | 07 Interactive sections | Accordion, Tabs and interactive variants |
 | 08 Boards and scheduling | Calendar states, published events, weekly calendar, board collection and Kanban |
-| 09 Commerce and collections | Product Detail, Collection Grid and Announcement Ticker |
-| 10 Education and events | Schedule and weekly sessions; curriculum is an Accordion layout extension |
+| 09 Commerce and collections | Product Detail, Collection Grid, Announcement Ticker, Bag & Checkout, Order Summary, Shop Items, Menu and Pricing |
+| 10 Education and events | Schedule, weekly sessions, research and teaching, programs, Calendar Link, Plans and Newsletter. Curriculum is an Accordion layout extension. |
 | 11 Tasks and productivity | Daily Tasks and Weekly Planner |
 | 12 Fitness and nutrition | Metrics, agenda, week, workout, meal and reminders |
 | 13 Jobs and career | Job Tracker and Public Job Listings |
