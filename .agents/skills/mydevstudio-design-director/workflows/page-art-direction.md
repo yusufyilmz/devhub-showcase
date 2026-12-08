@@ -17,6 +17,8 @@ Treat Studio Chat as a taste reference. Its cyan, orbits and centered hero belon
 
 ## Choose a reference by the decision it supports
 
+For reusable page sections, compare a relevant Once UI example with one owner-selected MyDevStudio page. About5 uses a mission, statistics, partners and product imagery for a community. A portfolio can tell its story through a work sample or process instead. Use real client content when available and editable illustrative content in library defaults. [Once UI About examples](https://docs.once-ui.com/blocks/about#About5) · [Site Structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1197-19060) · [Showcase](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1197-19056)
+
 These samples capture the owner's visual preferences. Select the one closest to the user's task. Preserve each template's own type, palette and imagery.
 
 | When the user needs to… | Reference and visual decision |
