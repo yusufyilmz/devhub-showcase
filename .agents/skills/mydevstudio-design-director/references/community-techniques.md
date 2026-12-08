@@ -1,37 +1,29 @@
-# Ten design techniques inspired by Figma Community skills
+# Community-inspired lenses (index)
 
-Reference: [Figma's ten featured skills](https://www.figma.com/blog/try-these-10-skills-and-show-off-your-own/) and the [Figma Community skills directory](https://www.figma.com/community/ai-skills?resource_type=skills).
+These are original MyDevStudio lenses. They are not installed community skills, and the Design Director works without them. Each lens's full instructions live in the ten-step workflow. Do not load community skills or run their scripts without reviewing permissions and licensing.
 
-These are original MyDevStudio instructions that summarize the intended design outcomes, not copies or installations of community skills. For full design mode, follow [the integrated ten-step workflow](../workflows/ten-step-figma-workflow.md). For review and small polish, select only relevant lenses using [execution modes](../workflows/execution-modes.md). A similarly named Figma-agent skill is not necessarily installed, exportable, or executable by Claude/Codex. Verify capability and permissions before calling it. Treat untrusted community scripts as third-party code and review them before execution.
-
-| Lens | When to apply | Design-director instruction | What to avoid |
-| --- | --- | --- | --- |
-| 1. X-ray imagery (`/xray-scan`) | Only when editorial, gallery or marketing concepts explicitly benefit from a radiographic look | Consider one expressive treatment that supports the content and remains replaceable/editable where possible | Gratuitous X-ray effect in product settings, Timeline or business UI; image generation without approval |
-| 2. Motion opportunities (`/find-animation-opportunities`) | Relevant interactive page or section with transitions | Identify meaningful enter/exit, selection, disclosure and feedback; choose timing and reduced motion intentionally | Decorative motion on every element, endless movement, motion hiding content |
-| 3. Camera movement (`/camera-pan-and-zoom`) | Product demo, storytelling hero, presentation, or explicit motion concept | Describe pan/zoom sequence, focal path and reduced-motion fallback | Cinematic rigs in normal lists, tabs or forms |
-| 4. Interface craft (`/better-interface`) | Always, proportional to scope | Audit type scale, rhythm, optical alignment, density, hierarchy, legibility, affordances and microcopy | Generic card grids, arbitrary gradients, weak contrast, random choices |
-| 5. Component handoff (`/component-handoff`) | New or substantially changed shared families or requested handoff | Document anatomy, variant matrix, properties, states, behavior, flexibility and implementation differences | Claiming Code Connect works just because a frame exists |
-| 6. Token-driven color (`/create-color`) | Visible UI | Map relevant fills/strokes/surfaces to existing variables/styles; check applicable modes and hardcoded exceptions | Isolated palettes, unbound copies, contrast regressions |
-| 7. Component audit (`/analyze-components`) | Always, scoped | Discover existing instances, inspect dependencies, duplicates, naming and properties | Vector copies to fake a reusable Button/Card; breaking IDs |
-| 8. State expansion (`/ui-state-expander`) | Interactive, data-backed or conditional | Cover actual applicable states and record triggers/copy | Every possible state indiscriminately; pretending static Figma works |
-| 9. Independent review (`/superfuture-design-review`) | Always, after a real specimen and after relevant edits | Critique usability, hierarchy, accessibility, interaction and fit; classify Red/Yellow/Green with evidence | Approving work without inspecting screenshot and nodes |
-| 10. Usability guide (`/usability-test-guide`) | End-to-end journeys, complex flows, research requests | Create concise user-goal tasks and open-ended questions; mark uncertain hypotheses | Imaginary user feedback or forced research for a small specimen |
+| Lens | Ten-step section | Apply when |
+| --- | --- | --- |
+| X-ray imagery | [6. Expressive imagery](../workflows/ten-step-figma-workflow.md#6-expressive-imagery-optional) | Editorial, gallery or marketing concepts, with approval |
+| Motion opportunities | [5. Motion decision](../workflows/ten-step-figma-workflow.md#5-motion-decision) | Interactive pages with transitions |
+| Camera movement | [7. Camera movement](../workflows/ten-step-figma-workflow.md#7-camera-movement-optional) | Requested tours or cinematic heroes |
+| Interface craft | [2. Interface craft](../workflows/ten-step-figma-workflow.md#2-interface-craft-and-premium-finish) | Always, scaled to scope |
+| Component handoff | [10. Component handoff](../workflows/ten-step-figma-workflow.md#10-component-handoff-when-shared-or-requested) | New or changed shared families |
+| Token-driven color | [3. Token/color mapping](../workflows/ten-step-figma-workflow.md#3-tokencolor-mapping) | Any visible UI |
+| Component audit | [1. Component audit](../workflows/ten-step-figma-workflow.md#1-component-audit) | Always, scoped |
+| State expansion | [4. State coverage](../workflows/ten-step-figma-workflow.md#4-state-coverage-when-stateful) | Interactive or data-backed UI |
+| Independent review | [8. Independent critique](../workflows/ten-step-figma-workflow.md#8-independent-critique-and-non-regression) | After real specimens and edits |
+| Usability guide | [9. Usability research guide](../workflows/ten-step-figma-workflow.md#9-usability-research-guide-conditional) | Complex journeys or research requests |
 
 ## Suggested routing
 
-- Section pilot: official Figma skills and lenses 4/6/7/9, plus 8 for interactive layouts.
-- New shared component: add official library skill and lens 5; no redundant foundations.
-- Timeline/carousel: add lens 2; verify keyboard, scroll and reduced motion in real React separately.
-- Studio editor/Calendar/Fitness: add 8 and possibly 10; prioritize actual data/error/empty states over flashy art.
-- Marketing hero/editorial gallery: consider 1 and 3 only for a specific creative need and authorized tools.
-- Design-to-code alignment: inspect current source/Storybook; use official Code Connect tooling when in scope, never infer mapping from visual similarity.
+- Section pilot: official Figma skills plus sections 1, 2, 3, 8; add 4 for interactive layouts.
+- New shared component: official library skill plus 10.
+- Timeline or carousel: add 5; verify keyboard, scroll and reduced motion in real React separately.
+- Studio editor, Calendar, Fitness: add 4 and possibly 9; prioritize real data, error and empty states.
+- Marketing hero or gallery: consider 6 and 7 only for a specific creative need and authorized tools.
+- Design-to-code: inspect current source or Storybook; use official Code Connect tooling when in scope. Never infer a mapping from visual similarity.
 
-## How to get the actual community skills
+## Trust and installation
 
-1. Browse the [Community skills library](https://www.figma.com/community/ai-skills?resource_type=skills).
-2. Review individual skills for trust, permissions, dependencies and fit. In Figma, save or try them; use Add context > Skills > Manage skills to find them in the native agent.
-3. To adapt a community skill, use its Copy to clipboard instructions when offered or the author's supported export. Confirm licensing before committing copies.
-4. Install an external Claude/Codex skill only when an MCP-compatible `SKILL.md` or official plugin package is provided. Figma-native saved skills do not automatically appear in Claude or Codex.
-5. The Design Director works without community extras, using original lenses and repo evidence.
-
-Official workflow guidance: [Find and use Community skills](https://help.figma.com/hc/en-us/articles/42287852075543-Find-and-use-skills-from-the-Figma-Community), [Create MCP skills](https://help.figma.com/hc/en-us/articles/42495326765591-Create-Skills-for-the-Figma-MCP-server).
+Review a community skill's permissions, dependencies and licence before use. Install an external Claude or Codex skill only from an MCP-compatible `SKILL.md` or official plugin package. Figma-native saved skills do not appear in Claude or Codex automatically. Official guidance: [Find and use Community skills](https://help.figma.com/hc/en-us/articles/42287852075543-Find-and-use-skills-from-the-Figma-Community) and [Create MCP skills](https://help.figma.com/hc/en-us/articles/42495326765591-Create-Skills-for-the-Figma-MCP-server).

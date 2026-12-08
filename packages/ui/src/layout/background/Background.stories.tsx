@@ -507,12 +507,12 @@ export const SurfaceDetails: Story = {
 };
 
 const heroEffectCopy = {
-  grain: "Film grain over a soft tint.",
-  grid: "Fine grid drifting diagonally, faded at the edges.",
-  mesh: "Slow drifting colour blobs in theme tones.",
-  orbs: "Two blurred glowing orbs floating across the surface.",
-  spotlight: "A soft light beam sweeping across the top.",
-  waves: "Layered waves along the bottom edge.",
+  grain: "Fine texture with a soft wash of light.",
+  grid: "Fine lines that fade toward the center.",
+  mesh: "Overlapping pools of light from opposite corners.",
+  orbs: "Two soft points of light.",
+  spotlight: "A single light source above the content.",
+  waves: "Three contours and a muted wash along the bottom edge.",
 } as const;
 
 function HeroEffectStory({ effect }: { effect: keyof typeof heroEffectCopy }) {
@@ -580,6 +580,31 @@ export const HeroGrid: Story = { render: () => <HeroEffectStory effect="grid" />
 export const HeroSpotlight: Story = { render: () => <HeroEffectStory effect="spotlight" /> };
 export const HeroWaves: Story = { render: () => <HeroEffectStory effect="waves" /> };
 export const HeroGrain: Story = { render: () => <HeroEffectStory effect="grain" /> };
+
+const heroEffects = ["waves", "mesh", "orbs", "grid", "spotlight", "grain"] as const;
+
+export const HeroEffects: Story = {
+  globals: { brand: "platform", mode: "dark" },
+  play: async ({ canvasElement }) => {
+    await expect(
+      Array.from(canvasElement.querySelectorAll("[data-background-effect]"), (element) =>
+        element.getAttribute("data-background-effect"),
+      ),
+    ).toEqual(heroEffects);
+  },
+  render: () => (
+    <div className="grid gap-md sm:grid-cols-2 xl:grid-cols-3">
+      {heroEffects.map((effect) => (
+        <HeroEffectStory effect={effect} key={effect} />
+      ))}
+    </div>
+  ),
+};
+
+export const HeroEffectsLight: Story = {
+  ...HeroEffects,
+  globals: { brand: "platform", mode: "light" },
+};
 
 const imageBackgroundCopy = {
   blobs: "One organic shape that breathes in and out.",

@@ -569,6 +569,10 @@ Use a fresh browser session and a local published site fixture.
 
 **Layered backgrounds and spotlight**
 
+Open **Hero Effects** and **Hero Effects Light** under **UI / Layout / Background**. Verify that Waves draws three thin contours along the lower edge and that copy stays readable over all six effects. At 360px, the cards should fit in one column. Check normal and reduced motion. Mesh, Orbs and Spotlight fade in once with normal motion. All six effects stay still with reduced motion.
+
+**Hero effects evidence** — Chromium verified all six effects in light and dark, Waves at 360px, and the expected motion in both modes.
+
 Start the local Storybook app. Open [Layer Gallery](http://127.0.0.1:6006/?path=/story/ui-layout-background--layer-gallery) and check that gradients, dots, grids, and lines are visible in light, dark, and Copper themes. At phone width, all four examples should fit the viewport.
 
 Open [Layered Spotlight](http://127.0.0.1:6006/?path=/story/ui-layout-background--layered-spotlight). Move the mouse across the panel and then outside it. The decoration should follow and then return to its original position. Repeat with reduced motion enabled and check that the mask stays fixed and the heading stays visible.

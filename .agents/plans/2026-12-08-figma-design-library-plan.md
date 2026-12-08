@@ -1,358 +1,247 @@
 # MyDevStudio Figma Design Library Plan
 
-**December 8, 2026.**
+December 8, 2026
 
-This plan owns native Figma organization, foundations, reusable components, section families, page compositions, templates, reconciliation and design approval.
+## 1. Scope
 
-## 1. Scope and execution rules
+Complete the missing reusable components, variants, foundations and design library categories before starting detailed design reviews.
 
-Use the [MyDevStudio Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio), the current repository, Storybook and the `mydevstudio-design-director` skill.
+Execution order:
 
-Maintain the following execution order:
+1. [Figma Design Library Plan](2026-12-08-figma-design-library-plan.md)
+2. [Figma Design Review Plan](2026-12-08-figma-design-review-plan.md)
+3. [Implementation Final Plan](2026-12-08-implementation-final-plan.md)
+4. [Code Connect Plan](2026-12-08-figma-code-connect-plan.md)
 
-1. Finalize the Figma design library using this plan.
-2. Implement the approved designs using the [Implementation Final Plan](2026-12-08-implementation-final-plan.md).
-3. Connect the finalized components using the [Code Connect Plan](2026-12-08-figma-code-connect-plan.md).
+Use the [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio), repository, Storybook and `mydevstudio-design-director` skill.
 
-This phase is Figma-focused. React and Storybook are behavior and implementation references, not authorization to modify source code.
+Plan 1A owns scoped native Figma creation and verification. React, Code Connect, publication and deployment are separate phases. Put comprehensive design and consumer reviews in the [Figma Design Review Plan](2026-12-08-figma-design-review-plan.md).
 
-Read the applicable repository instructions and design skill before starting a batch. Preserve approved designs, component IDs, keys, bindings, overrides and unrelated work.
+## 2. Library ownership
 
-**Architecture rule:** Pages compose the design library. They do not own reusable components.
-
-## 2. Ownership and current structure
-
-| Figma area | Responsibility |
+| Area | Responsibility |
 | --- | --- |
-| `00 - Cover` | Navigation, directories, guides and linked examples |
-| `01 - UI / Tokens & Themes` | Semantic tokens, themes and appearance preferences |
-| `02.01–02.04` | Colors, Icons, Core and Typography |
-| `02.05–02.16` | Reusable UI component families |
-| `02.17 - UI / Customizers` | Theme Customizer, Component Customizer and related controls; planned |
-| `02.18 - UI / Assets` | Shared artwork and decorative assets |
-| `03.01–03.14` | Reusable section families |
-| `04–06.02` | Marketing, Studio and Template Library compositions |
-| `07` | User Website Pages |
-| `08.01–08.05` | Website Templates |
-| `09.01–09.07` | User Applications |
-| `90`, `90.01–90.02` | Working copies and prototypes |
-| `99 - Archive` | Superseded designs and historical evidence, organized by category |
+| `01` | Tokens and themes |
+| `02.01` | Colors |
+| `02.02` | Icons |
+| `02.03` | Core |
+| `02.04` | Typography |
+| `02.05` | Actions |
+| `02.06` | Cards |
+| `02.07` | Forms |
+| `02.08` | Overlays |
+| `02.09` | Feedback |
+| `02.10` | Layout |
+| `02.11` | Planning |
+| `02.12` | Socials |
+| `02.13` | Editors |
+| `02.14` | Displays |
+| `02.15` | Navigation |
+| `02.16` | Chat |
+| `02.17` | Customizers |
+| `02.18` | Assets |
+| `03.01–03.14` | Section Library |
 
-Do not create duplicate component masters in page compositions. Relocate existing masters to their accepted owners when appropriate.
+Pages consume the shared library. They do not own reusable components.
 
-## 3. Platform appearance
+## 3. Batch specifications
 
-Platform Dark is the default appearance for platform-owned interfaces. Studio remains an optional user-selectable palette.
-
-User websites, applications and embedded previews retain their independently selected themes.
-
-Use the shared Background component for platform decoration.
-
-| Platform area | Background effect |
+| Wave | Order and ownership |
 | --- | --- |
-| Home | `home-orbit` |
-| Login | `login-orbit` |
-| Examples | `portfolio-halo` |
-| Dashboard and Site Management | `aurora` |
-| Site Creation | `folded-light` |
-| Site Editor | `grid` |
-| Preview and Publishing | `waves` |
-| Studio Chat and PageForge AI | `milky-way` |
-| Private, Settings and Billing | `spotlight` |
-| Template Library | `portfolio-halo` |
+| 1 · Foundations | P1A.1–P1A.2, sequential. Save the baseline and required token and variant evidence before any component lane writes. |
+| 2 · Component additions | Parallel preparation across eight lanes. Lane 1 Customizers. Lane 2 Homepage. Lane 3 Editors and content editing. Lane 4 Navigation and QuickLinks. Lane 5 Forms, Cards and Actions. Lane 6 Chat and Assistant. Lane 7 Planning and Displays. Lane 8 Assets and independent section gaps. Coordinate a single writer for each owner and serialize native file changes. |
+| 3 · Integration and verification | P1A.6–P1A.8 after the component lanes. Check remaining section and template dependencies in parallel with creation QA, with one writer at a time for native changes. |
 
-Use restrained motion and provide reduced-motion alternatives. Keep decoration independent from foreground content and customer previews.
+### P1A.1 — Establish the baseline
 
-Native Figma specimens establish visual appearance. Runtime animation behavior belongs to the implementation phase.
+Use live master and instance readback alongside the current source, exports and stories. Classify each candidate as Reuse, Extend, Create or Keep Local. Record the canonical owner, current IDs/keys, dependencies and applicable states. For substantial edits, establish a recoverable checkpoint or isolate additive work so the current masters and assets are the recoverable baseline.
 
-## 4. Execution checklist
+### P1A.2 — Complete missing foundations and variants
 
-### P1.1 — Confirm the active batch and baseline
+Reuse [Tokens & Themes](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1173-1040), [PageHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=729-8114), [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) and [Background](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=398-8978). Inspect their actual variants and dependent designs before adding a documented gap. Preserve existing IDs, styles and effect contracts. Check Heading at its Section Library owner and Glow within Layout. Keep all four shadow levels (`none`, `soft`, `medium`, `strong`) and preserve the existing Assets originals.
 
-- [ ] Read the relevant repository instructions and design skill.
-- [ ] Inspect the affected Figma families and immediate dependencies.
-- [ ] Record canonical node IDs, keys, ownership, variants and open decisions.
-- [ ] Use review, organize, polish or design mode as appropriate.
-- [ ] Assign one writer per shared owner or destination.
-- [ ] Preserve recoverable checkpoints before substantial changes.
-- [ ] Re-read touched nodes before editing.
+### P1A.3 — Complete Customizers and theme variables
 
-#### P1.2.1 — Heading Reconciliation
+Create `02.17 - UI / Customizers`.
 
-Review all Heading, PageHeading and SectionHeading components and their usage across the entire Figma library.
+#### Design references
 
-- [ ] Review all 21 [PageHeading variants](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=729-8113): Off, Standard, Standard accent, App page, Centered page, Cinematic and Landing.
-- [ ] Review all 30 [SectionHeading variants](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-314), including responsive, display, theme-accent and library variations.
-- [ ] Establish clear usage guidelines for each variant.
-- [ ] Separate semantic heading levels from visual typography variants.
-- [ ] Review typography, gradient accents, alignment, spacing, descriptions, breadcrumbs and actions.
-- [ ] Verify desktop, mobile, wide and supported theme variations.
-- [ ] Replace compatible manually constructed headings with linked component instances.
-- [ ] Review heading selection across Sections, Homepage, Platform Pages, Website Pages, User Applications and Templates.
-- [ ] Preserve intentional template typography and branding.
-- [ ] Reconcile duplicate variants without breaking existing component references.
-- [ ] Record approved variants and implementation gaps for the later React and Code Connect phases.
+- [Layout and section customization](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=552-17267)
+- [Responsive and Turkish customization](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19886)
+- [Customization states](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=562-19682)
+- [Make it yours](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=549-22645)
 
-Complete the heading foundation review before proceeding with the Section Library and page composition reviews.
+#### Source references
 
-#### P1.2.2 — Page-derived reusable component review
+- [ThemeCustomizer](../../packages/ui/src/customizers/theme-customizer)
+- [ComponentCustomizer](../../packages/ui/src/customizers/component-customizer)
+- [Theme configuration](../../packages/config/src/theme/index.ts)
+- [Design tokens](../../packages/ui/src/styles/tokens)
+- [Portfolio themes](../../packages/types/src/portfolio/themes.ts)
 
-Review reusable UI patterns discovered across Platform Pages, User Website Pages and User Application Pages.
+#### Theme variables
 
-| Candidate | Owner | Design reference | Disposition |
-| --- | --- | --- | --- |
-| SettingsRow / Panel | Forms / Cards | [Assistant permissions](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1222-5660), [Calendar privacy](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1222-5550) | Extend existing components |
-| WebsiteCard / CatalogItemCard | Cards | [Studio site card](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=460-5744), [Template card](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=553-38644) | Reconcile existing variants |
-| SelectionActionBar | Actions | [Floating choice bar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=549-21629) | New candidate |
-| EditorToolbar | Editors | [Editor toolbar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=555-17574) | Reusable composition |
-| PreviewToolbar | Editors | [Device and theme controls](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=562-20607) | Reusable composition |
-| LayoutPicker | Editors | [Layout options](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=552-17272) | Existing React equivalent |
-| ProposalComparison | Editors / Chat | [AI proposed change](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=555-22960) | Existing React equivalent |
-| BoardCardDetails | Planning | [Card details](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=570-18503) | Extend Board family |
-| WeekDateStrip | Planning | [Fitness date strip](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1286-8298) | Review scheduling dependencies |
-| DocumentViewer / DocumentToolbar | Displays | [CV toolbar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=469-10769) | Reuse Paper and shared controls |
-| LoginForm / AccessGate | Forms | [Sign-in panel](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=534-16950) | Existing React equivalents |
+| Source groups | Figma acceptance |
+| --- | --- |
+| Color | `theme` (light, dark, system), `brand` (all 23), `portfolio-theme` (all 8), `companion` (all 17) |
+| Font | `font`, `weight`, `tracking` |
+| Size | `font-size`, `line-height`, `scale`, `spacing`, `radius` |
+| Surface | `border`, `shadow`, `blur`, `opacity` |
+| Motion | `transition`, `animation`, `perspective` |
+| Configured groups outside the rendered panel | `accent`, `container`, `gradient`. Map accent to the applicable accent styles, container to `data-container-size`, and gradient to the two explicit selectors and the base behavior. Show these as reference options only. |
 
-- [ ] Compare candidates against existing Figma masters, React exports and Storybook stories.
-- [ ] Classify each candidate as Reuse, Extend, Create or Keep Local.
-- [ ] Use generic component names and appropriate library ownership.
-- [ ] Reconcile Header, Footer, PreviewFrame, WizardStepper, PublishVisibilityRow and existing feedback components before introducing alternatives.
-- [ ] Review desktop, mobile, theme and meaningful interaction states.
-- [ ] Replace compatible page-local compositions with linked component instances.
-- [ ] Preserve independent template branding and page-specific behavior.
-- [ ] Record approved component contracts for implementation and Code Connect.
+Use the exact value lists from Theme configuration. Represent supported values through existing semantic collections, aliases and independent previews. Keep the 19 rendered groups in the panel. The token stylesheet has no direct selectors for border `moderate`, radius `none` / `moderate` / `circle`, transition `elastic`, or animation `base` / `elastic`. Check fallback behavior at the consuming CSS before adding a visual state. System appearance follows the platform in React. Figma uses separate light and dark examples. The native preview is a specimen.
 
-Do not create a new component when an existing master can support the same contract. Keep homepage-specific candidates in the dedicated Homepage Component Review phase.
+#### Reusable components
 
-### P1.3 — Design Customizers and finish Assets
+| Component | Responsibility |
+| --- | --- |
+| ThemeCustomizer | Complete theme customization |
+| ComponentCustomizer | Component properties and live preview |
+| CustomizerGroup | Reusable control group with title and description |
+| CustomizerField | Labeled preference control with inherited/default state |
+| ThemePicker | Portfolio theme preset selection |
+| PalettePicker | Brand and accent selection |
+| ThemeLab | Controls and themed preview composition |
 
-- [ ] Create or complete `02.17 - UI / Customizers`.
-- [ ] Use existing ThemeCustomizer and ComponentCustomizer implementations as behavior references.
-- [ ] Review color, font, sizing, spacing, surface and motion controls.
-- [ ] Include preview, reset, generated code and copy states.
-- [ ] Reuse existing shared controls and semantic variables.
-- [ ] Verify desktop and mobile layouts, long labels and supported themes.
-- [ ] Add linked Cover and Tokens & Themes examples.
-- [ ] Verify the original Assets masters, keys, bindings and consumers.
-- [ ] Populate reserved asset categories only when approved assets exist.
+Reuse the current Card, Select, Input, Slider, Checkbox, Tabs and Button where the source calls for them. Build the field and group dependencies before the full and compact panels. Use `ThemeCustomizer` for the theme preferences, `ComponentCustomizer` for component properties and live specimens, and Editors for `ContentEditor`, `LayoutPicker` and `PreviewToolbar`. Capture narrow and wide examples plus the applicable preview, reset, code and copy states. Verify the app chrome and the preview can retain independent modes. Link the native examples from Cover and Tokens & Themes.
 
-### P1.4 — Review and reconcile the Section Library
+### P1A.4 — Add reusable homepage components
 
-Review the 83 historically inventoried section families across `03.01–03.14`, refreshing the actual inventory before execution.
+Reference the [homepage design](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19813), deployed homepage, Storybook and `packages/ui/src/sections/home-section`.
 
-- [ ] Review one section category at a time.
-- [ ] Compare approved Figma designs with existing React and Storybook references.
-- [ ] Review every supported layout, variant and meaningful state.
-- [ ] Verify shared component dependencies, semantic variables, typography and spacing.
-- [ ] Resolve inherited legacy Checkbox dependencies at the owning Forms master.
-- [ ] Verify SectionHeading properties and visibility bindings.
-- [ ] Keep reusable Project Cards in Cards and shared artwork in Assets.
-- [ ] Preserve the approved Services pilot and existing editorial compositions.
-- [ ] Verify previous Light override and contrast repairs.
-- [ ] Finish missing Skills and Languages desktop specimens.
-- [ ] Check responsive mixed-page spacing.
-- [ ] Record a Keep, Improve or Blocked verdict for each family.
-- [ ] Apply approved improvements and archive superseded alternatives.
-- [ ] Reaudit affected consumers after shared master repairs.
-
-### P1.5 — Homepage Component Review
-
-Review the [approved homepage designs](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19813) using the same methodology as the Section Library review.
-
-Reference the [Platform Dark Storybook homepage](http://localhost:6006/?path=/story/apps-my-dev-studio-views-home-home-page--signed-in&globals=brand:platform;mode:dark), the [deployed homepage](https://mydevstudio.vercel.app/) and the existing `packages/ui/src/sections/home-section` implementation.
-
-#### Generic component ownership
-
-Extract reusable design concepts from homepage-specific compositions. Use generic names that describe their purpose, not the page where they first appeared.
-
-| Existing implementation | Proposed generic design family | Owner |
+| Existing implementation | Generic family | Owner |
 | --- | --- | --- |
-| `HomeHeroSection` | Hero + PageHeading | Sections / Typography |
-| `HomeHeroOrbit` | Background / Home Orbit | Layout |
-| `HomeWebsitesCarousel` | WebsiteCarousel | Displays |
-| `HomeThemePicker` | ThemePicker | Customizers |
-| `HomeThemeSection` | ThemeLab | Customizers |
-| `HomeLibrarySection` | SectionLibrary | Interactive Sections |
-| `HomeStudioSection` | FeatureMasonry | Displays / Interactive Sections |
-| `HomeChatLauncher` | ChatLauncher / ChatComposer | Chat |
-| `HomeFAQSection` | FAQ | Sections |
-| `HomeCTASection` | CTABlock | Actions |
-| `HomeHeader` | Shared navigation composition | Navigation |
-| `HomeFooter` | Shared footer composition | Navigation / Sections |
+| HomeHeroSection | Hero composition consuming PageHeading | Sections / Identity & Text |
+| HomeHeroOrbit | Background hero decoration consuming approved artwork | Layout |
+| HomeWebsitesCarousel and portfolio examples | WebsiteCarousel | Displays. Assess the two existing page-local Worlds carousel sets and retain their keys/instances. |
+| HomeThemePicker | ThemePicker | Customizers (P1A.3) |
+| HomeThemeSection | ThemeLab | Customizers (P1A.3) |
+| HomeLibrarySection | SectionLibrary | Interactive Sections |
+| HomeStudioSection | FeatureMasonry | Displays for reusable elements. Marketing owns its content. |
+| HomeChatLauncher | ChatLauncher / ChatComposer | Chat |
+| HomeFAQSection | FAQ | Sections |
+| HomeCTASection | CTABlock | Actions |
+| HomeHeader | Shared header composition | Navigation |
+| HomeFooter | Shared footer composition | Navigation |
 
-These are proposed ownership targets. Reuse an existing compatible master instead of creating a duplicate. Preserve page-specific wrappers where they represent genuine platform composition or behavior.
+Use [Header](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=713-5616), [Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=713-5815), [FAQ](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=421-4919), [CTA](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=122-517), and [ChatComposer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=990-20361) as starting masters. Compare desktop and phone carousel contracts before relocating an original or extracting a shared dependency. Keep the Marketing composition, wrappers and app-specific fixture content in place.
 
-#### Component review checklist
+### P1A.5 — Add page-derived reusable components
 
-| Family | Current checkpoint |
+Use the existing Platform, Website and Application page compositions as references.
+
+| Candidate | Owner | Reference |
+| --- | --- | --- |
+| SettingsRow (compose with Card for panels) | Forms | [Assistant permissions](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1222-5660) |
+| CatalogItemCard (WebsiteCard usage) | Cards | [Studio site card](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=460-5744) |
+| SelectionActionBar | Actions | [Selection bar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=549-21629) |
+| EditorToolbar | Editors | [Editor controls](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=555-17574) |
+| PreviewToolbar | Editors | [Preview controls](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=562-20607) |
+| LayoutPicker | Editors | [Layout options](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=552-17272) |
+| AssistantProposal (comparison state) | Chat | [AI proposed change](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=555-22960) |
+| BoardCardDetails | Planning | [Card details](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=570-18503) |
+| WeekDateStrip | Planning | [Fitness date strip](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1286-8298) |
+| DocumentViewer / DocumentToolbar | Displays | [CV toolbar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=469-10769) |
+| LoginForm / AccessGate | Forms | [Sign-in panel](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=534-16950) |
+| QuickLinks / QuickLinkItem | Navigation | [Desktop](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=460-5854), [Mobile](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=460-6024) |
+
+Use existing CatalogItemCard, PreviewFrame, WizardStepper, SectionTreeItem, PublishVisibilityRow, LoginScreen and Feedback where compatible. Treat EditorToolbar, PreviewToolbar and LayoutPicker as separate Editor controls. Keep comparison within AssistantProposal. Keep BoardCardDetails, WeekDateStrip and DocumentViewer logic in the owning app unless the source and designs show the same reusable contract.
+
+#### QuickLinks requirements
+
+Use the [desktop Account tools](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=460-5854) and [mobile Account tools](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=460-6024) as the initial design and usage references.
+
+Build a QuickLinkItem before the QuickLinks container. Expose icon and indicator swaps, title and description, optional badge and a configurable prototype destination. Verify Default, Hover, Focus and Disabled. Show Row, Grid (wrapping) and Column with the reference link anatomy, using ListItem when its slots and spacing fit. Keep navigation content and destination handling with consumers. Use the existing desktop and mobile references as the comparison baseline.
+
+#### P1A.5.1 — Source-derived reusable component additions
+
+Complete missing Figma component families identified in the [MyDevStudio views](../../apps/my-dev-studio/views) directory.
+
+| Component | Owner | Source reference |
+| --- | --- | --- |
+| FileUpload | Forms | [CV import](../../apps/my-dev-studio/views/studio/import/cv-import-editor.tsx), [Site images](../../apps/my-dev-studio/views/pageforge/site-images.tsx) |
+| MediaPicker / MediaItem | Editors | [Gallery images editor](../../apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx) |
+| SortableList | Editors | [SortableList](../../packages/ui/src/editors/sortable-list/sortable-list.tsx) |
+| ImportReview | Editors | [CV review](../../apps/my-dev-studio/views/studio/import/cv-import-review.tsx), [Google import review](../../packages/ui/src/display/google-import/google-import-review.tsx), [Site import](../../apps/my-dev-studio/views/pageforge/site-import.tsx) |
+| DraftRecovery | Editors | [DraftRecovery](../../packages/ui/src/portfolio/recovery/DraftRecovery.tsx) |
+| RevisionHistory | Editors | [RevisionHistory](../../packages/ui/src/portfolio/revision-history/editor.tsx), [Release review](../../apps/my-dev-studio/views/pageforge/release-review.tsx) |
+| PublicationControls | Editors | [PublicationControls](../../packages/ui/src/portfolio/publication/editor.tsx) |
+| AssistantProposal (same family as the comparison above) | Chat | [Fitness assistant](../../apps/my-dev-studio/views/fitness/plan-assistant.tsx), [PageForge assistant](../../apps/my-dev-studio/views/pageforge/assistant.tsx) |
+| AssistantFeedback / PublishedSources | Chat | [Assistant tools](../../packages/ui/src/portfolio/assistant-tools.tsx) |
+| Pagination | Navigation | [Pagination](../../packages/ui/src/core/pagination.tsx) |
+
+Build only after checking the matching sources and current masters. Keep SortableList, MediaPicker and DraftRecovery here as dependencies of ContentEditor. Reuse shared actions, forms and feedback for the states each source actually supports. Leave validation, persistence, release orchestration and assistant domain data with their current app owners.
+
+#### P1A.5.2 — Content editing components
+
+Use these approved compositions as design references:
+
+- [Content Editing](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19884)
+- [Collections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1197-19062)
+- [Portfolio and CV Editors](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1197-19061)
+
+| Component | Responsibility |
 | --- | --- |
-| Hero and Cinematic PageHeading | Reviewed; verify final composition |
-| Home Orbit and Background | Reviewed; verify source fidelity |
-| Website Carousel | Pending |
-| Chat Launcher and Composer | Pending |
-| Feature Masonry | Pending |
-| Theme Picker and Theme Lab | Pending |
-| Section Library, Picker and Preview | Pending |
-| FAQ | Pending |
-| CTA Block | Desktop arrow-only design approved; verify mobile parity |
-| Header and Footer | Pending |
+| ContentEditor | Generic content editing composition |
+| SectionInspector | Selected section properties |
+| InlineEditor | Editable text and content selection states |
+| SectionTreeItem | Existing row master, used with SortableList (P1A.5.1) |
+| MediaPicker | Image and caption dependency from P1A.5.1 |
+| CollectionEntryEditor | Structured collection entry fields |
+| FieldVisibilityEditor | Website and CV field visibility |
+| EditorToolbar | Reuse the master delivered by the toolbar batch |
+| DraftRecovery | Recovery dependency from P1A.5.1 |
 
-For each family:
+Assemble after the shared dependencies. Verify the desktop inspector and mobile editing compositions, including editable text/links, media or repeated items, ordering, visibility, and the source-supported read-only, empty and draft/save states. Keep collection, portfolio and CV data contracts with the consumer. Full editor page reconciliation remains in Plan 1B.
 
-- [ ] Inspect existing implementations and rendered Storybook specimens.
-- [ ] Identify existing compatible Figma masters.
-- [ ] Review appearance, layout, properties, variants and interaction states.
-- [ ] Create or improve reusable generic masters only where necessary.
-- [ ] Verify desktop, tablet and mobile compositions.
-- [ ] Verify theme inheritance, contrast and semantic variable bindings.
-- [ ] Verify nested dependencies and meaningful component overrides.
-- [ ] Record Keep, Improve or Blocked and implement approved improvements.
-- [ ] Preserve previous alternatives in the Archive.
+### P1A.6 — Complete missing Section Library designs
 
-#### Homepage composition
+Extend the existing [Skills](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=435-6215) and [Languages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=435-6424) sets. Live readback found 768 and 375 variants in both sets. Verify desktop against source breakpoints and the approved portfolio examples before extending. Preserve Services and approved editorial compositions. Cover other families only where an existing page or template requires a demonstrably missing renderer or variant.
 
-- [ ] Preserve the existing Aurora and Home Orbit visual direction.
-- [ ] Use the shared Cinematic PageHeading.
-- [ ] Reuse the website preview carousel, navigation and lightbox.
-- [ ] Reuse the assistant composer and chat launcher.
-- [ ] Reuse the existing masonry presentation.
-- [ ] Replace the Theme Lab placeholder with its actual reusable composition.
-- [ ] Replace the Section Library placeholder with its picker, gallery and preview compositions.
-- [ ] Preserve FAQ content and interaction states.
-- [ ] Keep the Make it yours CTA with the decorative arrow only.
-- [ ] Replace remaining header and footer placeholders with linked compositions.
-- [ ] Use one canonical homepage layout for all supported languages.
-- [ ] Review signed-in and signed-out states.
-- [ ] Verify the complete responsive homepage and all component references.
+### P1A.7 — Complete missing template designs
 
-Record the approved generic ownership decisions here. The implementation and Code Connect plans consume these decisions without duplicating this inventory.
+The [Professional Portfolios collection](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1303-7373) contains seven families and 34 desktop/mobile frames.
 
-### P1.6 — Finish Platform journeys
+Portfolio source references:
 
-The nine platform design pages have been organized and competing screen designs consolidated. Preserve the approved canonical layouts.
+- `apps/my-dev-studio/services/examples/data.ts`
+- `packages/config/src/portfolio/portfolio-templates.ts`
 
-- [ ] Recheck Platform Dark and assigned Background effects.
-- [ ] Verify the merged My Studio dashboard and individual Site Studio.
-- [ ] Verify Login and Private access.
-- [ ] Verify Examples and its approved artwork/gallery composition.
-- [ ] Verify Choose a starting point → Make it yours → private draft.
-- [ ] Review template selection, optional applications, layouts and sections.
-- [ ] Review editor Preview, Sections and Edit states.
-- [ ] Review portfolio editor, CV editor and collections.
-- [ ] Review visibility, menu inclusion and first publication.
-- [ ] Review settings, translations, domains and billing.
-- [ ] Review PageForge AI, Studio Chat and assistant states.
-- [ ] Review Template Library discovery, details, previews and application.
-- [ ] Preserve user-selected appearance inside customer previews.
-- [ ] Review empty, loading, dirty, error, retry and access states.
-- [ ] Remove or archive redundant preview fixtures after dependency checks.
-- [ ] Verify saved prototype destinations and actual playback separately.
+Keep existing individual themes and branding. Detailed template improvements and live-page parity checks belong to Plan 1B.
 
-Keep the existing prototype working copies.
+### P1A.8 — Component creation verification
 
-### P1.7 — Finish User Websites and User Applications
+For every changed family, record the owner, source or gap, canonical node ID and key, required properties and variant states, and inspected render links. Read back native Auto Layout, semantic variable/style bindings, nested instance links, and responsive overrides. Inspect actual-size states and applicable light, dark and alternate appearance. Distinguish source/stories inspection from runtime behavior. Record recovery and unresolved checks in the evidence table.
 
-The numbered User Website, Website Template and User Application pages already exist.
+## 4. Evidence
 
-#### User Websites and Templates
+| Date | Family or batch | Verified evidence and next action |
+| --- | --- | --- |
+| 2026-12-08 | Portfolio examples | Existing evidence preserved. Live readback found 34 named desktop/mobile frames across seven groups in [Professional Portfolios](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1303-7373), directly under 08.01. |
+| 2026-12-08 | Foundation variants | **Reuse.** SectionHeading 117:332 has 33 variants and covers levels 1–3 and all four source visual roles. PageHeading 729:8114 has 21 variants. Heading 435:5352 has desktop/tablet/mobile. Background 398:8978 has all four GlowVariants story surfaces through `effect=aurora`. Preserve the existing four shadow modes. |
+| 2026-12-08 | Platform Gradient | **Extended.** [Gradient master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=739-8099) kept its key and all 13 original variant keys. [Platform variant](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1327-3784) binds both source stops and a zero-alpha fade in the existing Brand Primitives and Storybook collections. [Configurable Background](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=740-8082) exposes the added choice with the prior default. Native readback verified all three stop aliases and three resolved modes. Inspected [Light, Platform Dark and Cyan specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1329-3780) at 320 × 180 after correcting the fade. Figma uses normalized specimen geometry. The authoring API provides no version-history checkpoint. The additive change is recoverable by restoring the recorded preferred values and removing the new variant, specimens and variables. |
+| 2026-12-08 | Foundation source checks | Existing Background, GlowBackground, PageHeader and SectionHeading unit tests passed (12 tests in four files) via the checkout's `pnpm run test:unit` command with the four explicit paths. Docs and local-link checks also passed after the wave plan revision. |
+| 2026-12-08 | Forms, Cards and Actions | **Created and verified.** [SettingsRow](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1334-2390), [FileUpload](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1334-2411) and [SelectionActionBar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1334-2646). Native readback verified variants, nested Switch/Button instances, editable text and visibility properties, and Geist type. Inspected corrected [Forms specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1334-5317) (440 px settings, 320 px upload) and [SelectionActionBar specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1334-5676) (860 px and 343 px with Turkish copy). Rebound dark-mode Lucide strokes on the new instances to semantic foreground and primary. Reuse CatalogItemCard 865:17347 and LoginScreen 1316:2169. |
+| 2026-12-08 | Customizers | **Created and verified.** [02.17 Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6112) contains ThemeCustomizer 1336:11567, ComponentCustomizer 1336:12322, ThemeLab 1336:12443, CustomizerField 1336:6114, CustomizerGroup 1336:6128, ThemePicker 1336:6590 and PalettePicker 1336:6430. [Preference reference](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-14558) documents all 22 groups, the three configuration-only groups, CSS gaps and exact values. Native readback verified 19 controls, 23 brand swatches, 17 companion colors and eight portfolio presets. Reused current collections and added source-backed values to Brand Primitives. Inspected [980 px and 320 px specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-13877) in Light, Platform Dark and Cyan, including Turkish and independent preview mode. Cover 1336:15000 and Tokens & Themes 1336:15001 link to the page. Keyboard, runtime switching and clipboard need separate checks. |
+| 2026-12-08 | Navigation and QuickLinks | **Created and verified.** QuickLinkItem 1336:4523, QuickLinks 1336:4584 and Pagination 1336:4786. [Specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-5803) verify four states, 1312 px row, 704 px two-column wrap, 343 px Turkish column and 480/320 px pagination. Read back configurable properties, slots, nested masters, native hover and one scoped example destination. ListItem 248:5731 remains the bullet/text owner. Approved Account tools refs retain their IDs. Prototype playback and React runtime remain unchecked. |
+| 2026-12-08 | Editors and content editing | **Created and verified.** [Toolbars and layout specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-24812) reference EditorToolbar 1336:24180, PreviewToolbar 1336:24356, LayoutPicker 1336:24476 and Layout Option 1336:24389. [Workflow specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-28847) cover MediaPicker 1336:27495, MediaItem 1336:27400, SortableList 1336:27629, DraftRecovery 1336:27791, ImportReview 1336:27905, RevisionHistory 1336:28016 and PublicationControls 1336:28111. [Content editing specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1344-4367) use InlineEditor 1344:2852, SectionInspector 1344:2880, CollectionEntryEditor 1344:2944, FieldVisibilityEditor 1344:3030 and ContentEditor 1344:3205. Final readback verified 16 sets and 74 variants, preserved the four reused editor masters and confirmed style links on all 214 owned text layers. Inspected responsive renders including the 320 px Turkish specimen. Inline editing and layout cards follow the approved designs. The current PageForge runtime uses an inspector apply action and NativeSelect. |
+| 2026-12-08 | Initial reuse | Live native readback confirmed the existing editors, navigation, typography and layout masters identified above. Storybook source supplies ThemeCustomizer Demo, NarrowCanvas and WideCanvas, and ComponentCustomizer Default, PreviewOnly and WithProps. |
 
-- [ ] Verify canonical Website Pages in `07`.
-- [ ] Review all template categories in `08.01–08.05`.
-- [ ] Verify complete page sets, matching artwork and working destinations.
-- [ ] Prioritize Portfolio, Olive & Ember, Fieldnotes, Wild Grove, Mellow and Tallyboard.
-- [ ] Resolve remaining page-set mismatches, missing thumbnails and placeholder links.
-- [ ] Preserve registry IDs, customer branding, typography and navigation.
-- [ ] Verify desktop and mobile variants.
-- [ ] Reuse approved shared sections and components.
+## Execution checklist
 
-#### User Applications
-
-- [ ] Verify existing app families in `09.01–09.07`.
-- [ ] Review Management, Tasks, Productivity, Boards, Calendar, Fitness, Nutrition, Jobs and Assistant.
-- [ ] Verify private owner and public visitor states.
-- [ ] Preserve approved Fitness designs and meaningful workflow states.
-- [ ] Verify links to reusable sections and ChatWindow components.
-- [ ] Keep public demonstrations sample-only.
-- [ ] Distinguish implemented, unsupported and proposal-only capabilities.
-
-### P1.8 — Refresh Cover and complete native QA
-
-- [ ] Update Cover directories and navigation shortcuts.
-- [ ] Verify links to all numbered active destinations.
-- [ ] Update reusable component and section guides.
-- [ ] Verify Archive navigation and historical organization.
-- [ ] Check unresolved or misplaced component instances.
-- [ ] Check theme inheritance and nested overrides.
-- [ ] Check canvas overlaps, clipping and container bounds.
-- [ ] Verify relevant prototype links and playback.
-- [ ] Record remaining gaps and explicitly accepted limitations.
-- [ ] Prepare the final design handoff for implementation.
-
-## 5. Shared review and acceptance criteria
-
-Apply the same quality gates to UI components, Sections, Homepage components, Platform Pages, User Websites and Templates.
-
-| Area | Acceptance criteria |
-| --- | --- |
-| Ownership | One canonical reusable family with a clear owner |
-| Composition | Linked shared component instances |
-| Properties | Meaningful text, boolean, variant, slot and swap properties |
-| Appearance | Semantic tokens, correct theme inheritance and contrast |
-| Layout | Correct Auto Layout, sizing, spacing and responsive behavior |
-| Responsive | Relevant 320, 390, 768, 1024 and 1440 px specimens |
-| Localization | Long English and Turkish content where applicable |
-| Accessibility | Focus, readable contrast, keyboard behavior and zoom |
-| Motion | Supported interaction states and reduced-motion behavior |
-| Preservation | Original IDs, keys, meaningful overrides and historical evidence |
-| Verification | Matching renders and native readback |
-
-Keep static design verification, saved prototype navigation, actual prototype playback and browser interaction as separate evidence levels.
-
-## 6. Preserved evidence and sources
-
-Retain previous completed work and historical review findings. Refresh affected evidence when changing an existing family.
-
-- December 7 review recorded 241 canvas dispositions, 64 mapped V12 references and 47 rendered or played specimens. Its 108-board view recorded 68 Keep, 38 Improve and two Blocked.
-- The Section Library audit recorded 83 families, 117 master families, 381 component nodes and 1,300 resolved instances. Remaining dependency and binding findings require scoped repair evidence.
-- Approved Section improvements removed 171 explicit Light overrides across 56 boards and corrected 34 contrast paint bindings.
-- Platform consolidation reported 121 Platform Dark screens, 119 linked Background instances, 2,324 resolved component instances and 67 resolved prototype navigation references. Seventy-eight superseded designs were archived.
-- User Website and User Application pages have been organized into their numbered categories.
-- Homepage desktop and mobile heroes use Cinematic PageHeading and the shared HomeHeroOrbit motif. The desktop closing CTA has no additional orbit rings. Theme Lab and Section Library compositions still require reconciliation.
-
-References:
-
-- [Historical product review](https://github.com/yusufyilmz/devhub-showcase/blob/cdae9d3a4f737f5708edbf23207ea2a35b9cfe70/.agents/plans/2026-12-07-figma-final-review-plan.md)
-- [Pinned review evidence](https://github.com/yusufyilmz/devhub-showcase/blob/cdae9d3a4f737f5708edbf23207ea2a35b9cfe70/.agents/plans/2026-12-07-figma-final-review-evidence.md)
-- [Cover guide](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1206-1049)
-- [Assets](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1210-1040)
-- [Platform Alternatives](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1236-30080)
-- [Archive](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=976-20180)
-
-## 7. Evidence and handoff
-
-Keep one compact dated Markdown record per reviewed family or screen group.
-
-`Date | Family/owner | Figma node/key | Accepted variants | Source/story or gap | Evidence | Verdict/blocker | Next owner`
-
-Do not create oversized inventories or duplicate existing evidence ledgers. Inspect only the active batch and its immediate dependencies.
-
-When an implementation gap is identified, hand it off to the [Implementation Final Plan](2026-12-08-implementation-final-plan.md).
-
-When Figma and React contracts are stable, hand off canonical component IDs, properties and approved exports to the [Code Connect Plan](2026-12-08-figma-code-connect-plan.md).
-
-Do not modify React, publish libraries, publish Code Connect mappings or deploy during this design phase.
-
-## 8. Completion evidence
-
-| Task | Verified evidence |
-| --- | --- |
-| P1.1 — Baseline | Pending final closure |
-| P1.2 — Foundations and UI | In progress |
-| P1.3 — Customizers and Assets | Assets organized; Customizers pending |
-| P1.4 — Section Library | Prior review completed; final reconciliation open |
-| P1.5 — Homepage Components | In progress |
-| P1.6 — Platform Journeys | Consolidated; final journey verification open |
-| P1.7 — Websites and Applications | Organized; final verification open |
-| P1.8 — Cover and QA | Final closure pending |
-
-The plan is complete only when all active families have verified evidence or explicitly accepted blockers.
+- [x] **P1A.1.1** Read checkout and design instructions, compare the mounted plan with the newer checkout plan, and retain the staged baseline and saved evidence.
+- [x] **P1A.1.2** Record the foundation candidate dispositions, approved reference renders and scoped recovery path. Later waves record their own baselines.
+- [x] **P1A.2.1** Verify the scoped foundations against source and close the evidenced Platform Gradient gap. Keep further preference coverage under P1A.3.1.
+- [x] **P1A.3.1** Map all 22 preference groups and exact option values to existing collections, verified source values or explicit gaps.
+- [x] **P1A.3.2** Build 02.17 in dependency order and verify the two customizers, pickers, ThemeLab and native Cover and Tokens & Themes links.
+- [ ] **P1A.4.1** Reconcile homepage candidates with current masters and source, then verify the missing reusable additions.
+- [x] **P1A.5.1** Build and verify QuickLinkItem, QuickLinks and Pagination in Navigation.
+- [x] **P1A.5.2** Verify the prioritized SettingsRow, SelectionActionBar, EditorToolbar, PreviewToolbar and LayoutPicker gaps and create or extend the canonical masters.
+- [ ] **P1A.5.3** Resolve source-derived FileUpload, MediaPicker, SortableList, ImportReview, DraftRecovery, RevisionHistory, PublicationControls, AssistantProposal, AssistantFeedback and PublishedSources against their canonical dependencies.
+- [x] **P1A.5.4** Verify ContentEditor, SectionInspector, InlineEditor, CollectionEntryEditor and FieldVisibilityEditor with the existing SectionTreeItem and the shared editing dependencies.
+- [ ] **P1A.6.1** Verify and complete required Skills and Languages desktop variants and any evidenced portfolio section gaps.
+- [x] **P1A.7.1** Create initial designs for all 16 registered portfolio examples and Yusuf's engineer reference.
+- [x] **P1A.7.2** Consolidate and verify the professional portfolio collection in 08.01 with 34 desktop/mobile frames.
+- [ ] **P1A.7.3** Confirm initial compositions across 08.01–08.05 and address only evidenced template or dependency gaps.
+- [ ] **P1A.8.1** Verify each changed batch and record node links, evidence and limitations. Run `pnpm check:docs` and `pnpm check:links --no-external` for the plan.
