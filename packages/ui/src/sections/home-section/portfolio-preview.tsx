@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { type CSSProperties, useId, useRef, useState } from "react";
 
+import { getNameInitials } from "@shared/config";
 import {
   getPortfolioThemeVariables,
   getPreviewAccent,
@@ -41,18 +42,28 @@ function accentSwatchColor(id: PortfolioAccentId) {
 export function PortfolioPreview({
   caption = "Your story, two ways",
   controls = true,
+  name = "Your name",
+  defaultView = "Portfolio",
+  themeOverride,
+  anchorId = "preview",
 }: {
   /** Toolbar label beside the Portfolio/CV tabs. */
   caption?: string;
   /** Show the built-in accent and theme swatches. Hide when a page supplies its own picker. */
   controls?: boolean;
+  name?: string;
+  defaultView?: (typeof views)[number];
+  themeOverride?: PortfolioTheme;
+  anchorId?: string;
 } = {}) {
-  const [view, setView] = useState<(typeof views)[number]>("Portfolio");
-  const { accent, setAccent, setTheme, theme } = usePreviewTheme();
+  const [view, setView] = useState<(typeof views)[number]>(defaultView);
+  const initials = getNameInitials(name).toLowerCase();
+  const { accent, setAccent, setTheme, theme: localTheme } = usePreviewTheme();
+  const theme = themeOverride ?? localTheme;
   const id = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   return (
-    <div className={portfolioPreviewStyles.element1} id="preview">
+    <div className={portfolioPreviewStyles.element1} id={anchorId || undefined}>
       <div className={portfolioPreviewStyles.element2}>
         <div aria-label="Example views" className={portfolioPreviewStyles.element3} role="tablist">
           {views.map((item, index) => (
@@ -118,17 +129,19 @@ export function PortfolioPreview({
             <div className={portfolioPreviewStyles.element9}>
               <div className={portfolioPreviewStyles.element10}>
                 <strong>
-                  yn<span>.</span>
+                  {initials}
+                  <span>.</span>
                 </strong>
                 <span>About&nbsp;&nbsp; Work&nbsp;&nbsp; Contact</span>
               </div>
               <div className={portfolioPreviewStyles.element11}>
                 <div aria-hidden="true" className={portfolioPreviewStyles.element12}>
-                  yn
+                  {initials}
                 </div>
                 <p>HELLO, I’M</p>
                 <h2>
-                  Your name<span>.</span>
+                  {name}
+                  <span>.</span>
                 </h2>
                 <p className={portfolioPreviewStyles.element13}>
                   Developer. Designer. A little of both.
@@ -188,7 +201,7 @@ export function PortfolioPreview({
             <div className={portfolioPreviewStyles.element20}>
               <div className={portfolioPreviewStyles.element21}>
                 <p className={portfolioPreviewStyles.element22}>YOUR DOWNLOADABLE CV</p>
-                <h2>Your name</h2>
+                <h2>{name}</h2>
                 <p>Software engineer</p>
                 <div className={portfolioPreviewStyles.element23}>
                   Your email · Your location · Your website

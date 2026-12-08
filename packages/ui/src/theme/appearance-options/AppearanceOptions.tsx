@@ -73,7 +73,11 @@ function PreferenceField({ preference }: { preference: (typeof preferenceGroups)
   );
 }
 
-export function AppearanceOptions() {
+export function AppearanceOptions({
+  includeOtherPreferences = true,
+}: {
+  includeOtherPreferences?: boolean;
+} = {}) {
   const mode = useThemeStore((state) => state.activeMode);
   const grouped = new Set<string>(appearanceSections.flatMap((section) => section.keys));
   const remaining = preferenceGroups.filter((key) => !grouped.has(key));
@@ -117,9 +121,8 @@ export function AppearanceOptions() {
           ))}
         </section>
       ))}
-      {remaining.map((key) => (
-        <PreferenceField key={key} preference={key} />
-      ))}
+      {includeOtherPreferences &&
+        remaining.map((key) => <PreferenceField key={key} preference={key} />)}
     </div>
   );
 }

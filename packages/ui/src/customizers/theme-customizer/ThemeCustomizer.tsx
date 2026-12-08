@@ -1,6 +1,14 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type ReactNode,
+  type Ref,
+  type RefObject,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 
 import { cn } from "cn";
 import { CodeXml, RotateCcw } from "lucide-react";
@@ -18,12 +26,15 @@ import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
 import { Alert } from "../../core/alert";
+import { CodeBlock } from "../../display/code";
 import { Typography } from "../../display/typography";
 import { Input } from "../../forms/input/input";
 import { Label as LibraryLabel } from "../../forms/label/label";
 import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select/native-select";
 import { TextField } from "../../forms/text-field";
 import { FlexBetween, FlexCol, FlexRow } from "../../layout/flex";
+import { PortfolioPreview } from "../../sections/home-section/portfolio-preview";
+import { AppearanceOptions } from "../../theme/appearance-options/AppearanceOptions";
 import { companionAccentValue } from "../../theme/companion-accent";
 import { themeCustomizerStyles } from "../customizers/styles";
 import type {
@@ -197,6 +208,7 @@ function defaultAttribute(key: string, fallback: string) {
 
 export function ThemeCustomizer({
   className,
+  presentation = "fields",
   onThemeChange,
   onBrandChange,
   onBorderChange,
@@ -213,14 +225,8 @@ export function ThemeCustomizer({
   const activeMode = useThemeStore((state) => state.activeMode);
   const theme = activeMode ?? "system";
   const setTheme = (value: ThemeOption) => useThemeStore.getState().setActiveMode(value);
-  const brand = (preferences.brand ?? defaultAttribute("brand", "white")) as BrandOption;
-  const border = preferences.border ?? defaultAttribute("border", "base");
-  const shadow = (preferences.shadow ?? defaultAttribute("shadow", "soft")) as ShadowOption;
-  const spacing = (preferences.spacing ??
-    defaultAttribute("spacing", "comfortable")) as SpacingOption;
-  const radius = preferences.radius ?? defaultAttribute("radius", "base");
-  const transition = preferences.transition ?? defaultAttribute("transition", "smooth");
-  const portfolioTheme = preferences["portfolio-theme"] ?? "";
+  const { border, brand, portfolioTheme, radius, shadow, spacing, transition } =
+    inspectorPreferences(preferences);
   const setBrand = (value: BrandOption) =>
     useThemeStore.getState().setThemePreferences({ brand: value });
   const setBorder = (value: string) =>
@@ -248,78 +254,21 @@ export function ThemeCustomizer({
     });
   };
   const [showCodePanel, setShowCodePanel] = useState(showCode);
+  const view = useInspectorPresentation(presentation);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  // Storybook pins data-theme on the preview shell, which overrides the document.
-  useEffect(() => {
-    const root = document.documentElement;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const preview = rootRef.current?.closest("[data-theme]");
-    const shell = preview && preview !== root ? preview : null;
-    const previousTheme = shell?.getAttribute("data-theme") ?? null;
-    const previousDark = shell?.classList.contains("dark") ?? false;
-    const previousPortfolioTheme = root.getAttribute("data-portfolio-theme");
-    const portfolioVariables = portfolioTheme
-      ? getPortfolioThemeVariables(portfolioTheme as PortfolioTheme)
-      : null;
-    const previousPortfolioVariables = Object.fromEntries(
-      Object.keys(getPortfolioThemeVariables()).map((name) => [
-        name,
-        root.style.getPropertyValue(name),
-      ]),
-    );
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: TODO
-    const applyMode = () => {
-      const systemMode = media.matches ? "dark" : "light";
-      const resolved = activeMode === null && shell ? previousTheme : null;
-      const mode = resolved ?? (theme === "system" ? systemMode : theme);
-      for (const element of shell ? [root, shell] : [root]) {
-        element.setAttribute("data-theme", mode);
-        element.classList.toggle("dark", mode === "dark");
-      }
-    };
-    applyMode();
-    media.addEventListener("change", applyMode);
-    const previewBrand = shell?.getAttribute("data-brand");
-    root.setAttribute("data-brand", preferences.brand ?? previewBrand ?? brand);
-    root.setAttribute("data-border", border);
-    root.setAttribute("data-shadow", shadow);
-    root.setAttribute("data-spacing", spacing);
-    root.setAttribute("data-radius", radius);
-    root.setAttribute("data-transition", transition);
-    if (portfolioVariables) {
-      root.dataset.portfolioTheme = portfolioTheme;
-      for (const [name, variable] of Object.entries(portfolioVariables))
-        root.style.setProperty(name, variable);
-    }
-    applyStoredPreferences(root, preferences);
-
-    return () => {
-      media.removeEventListener("change", applyMode);
-      if (shell) {
-        if (previousTheme === null) shell.removeAttribute("data-theme");
-        else shell.setAttribute("data-theme", previousTheme);
-        shell.classList.toggle("dark", previousDark);
-      }
-      if (previousPortfolioTheme) root.dataset.portfolioTheme = previousPortfolioTheme;
-      else root.removeAttribute("data-portfolio-theme");
-      for (const [name, variable] of Object.entries(previousPortfolioVariables)) {
-        if (variable) root.style.setProperty(name, variable);
-        else root.style.removeProperty(name);
-      }
-    };
-  }, [
+  useInspectorTheme(rootRef, {
     activeMode,
-    theme,
-    brand,
     border,
-    shadow,
-    spacing,
-    radius,
-    transition,
+    brand,
     portfolioTheme,
     preferences,
-  ]);
+    radius,
+    shadow,
+    spacing,
+    theme,
+    transition,
+  });
 
   const handleThemeChange = (newTheme: ThemeOption) => {
     setTheme(newTheme);
@@ -386,6 +335,22 @@ Object.entries(themeConfig).forEach(([key, value]) => {
 })`;
   };
 
+  if (view.visual) {
+    return (
+      <VisualThemeCustomizer
+        className={className}
+        editableFields={view.openFields}
+        generatedCode={generateCode()}
+        onReset={resetToDefaults}
+        previewTheme={portfolioThemes.find(({ id }) => id === portfolioTheme)?.id}
+        rootRef={rootRef}
+        showCode={showCodePanel}
+        showPreview={showPreview}
+        showReset={showReset}
+      />
+    );
+  }
+
   return (
     <div className={cn(themeCustomizerStyles.themeCustomizer, className)} {...props} ref={rootRef}>
       {/* Header */}
@@ -399,6 +364,7 @@ Object.entries(themeConfig).forEach(([key, value]) => {
           </Typography>
         </div>
         <FlexRow gap="sm" wrap>
+          {view.toggle}
           {showCode && (
             <StudioButton
               aria-expanded={showCodePanel}
@@ -612,6 +578,188 @@ Object.entries(themeConfig).forEach(([key, value]) => {
           </Card>
         )}
       </FlexRow>
+    </div>
+  );
+}
+
+function inspectorPreferences(
+  preferences: ReturnType<typeof useThemeStore.getState>["themePreferences"],
+) {
+  const brand = (preferences.brand ?? defaultAttribute("brand", "white")) as BrandOption;
+  const border = preferences.border ?? defaultAttribute("border", "base");
+  const shadow = (preferences.shadow ?? defaultAttribute("shadow", "soft")) as ShadowOption;
+  const spacing = (preferences.spacing ??
+    defaultAttribute("spacing", "comfortable")) as SpacingOption;
+  const radius = preferences.radius ?? defaultAttribute("radius", "base");
+  const transition = preferences.transition ?? defaultAttribute("transition", "smooth");
+  const portfolioTheme = preferences["portfolio-theme"] ?? "";
+  return { border, brand, portfolioTheme, radius, shadow, spacing, transition };
+}
+
+function useInspectorTheme(
+  rootRef: RefObject<HTMLDivElement | null>,
+  {
+    activeMode,
+    border,
+    brand,
+    portfolioTheme,
+    preferences,
+    radius,
+    shadow,
+    spacing,
+    theme,
+    transition,
+  }: {
+    activeMode: ReturnType<typeof useThemeStore.getState>["activeMode"];
+    border: string;
+    brand: string;
+    portfolioTheme: string;
+    preferences: ReturnType<typeof useThemeStore.getState>["themePreferences"];
+    radius: string;
+    shadow: string;
+    spacing: string;
+    theme: ThemeOption;
+    transition: string;
+  },
+) {
+  // Storybook pins data-theme on the preview shell, which overrides the document.
+  useEffect(() => {
+    const root = document.documentElement;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const preview = rootRef.current?.closest("[data-theme]");
+    const shell = preview && preview !== root ? preview : null;
+    const previousTheme = shell?.getAttribute("data-theme") ?? null;
+    const previousDark = shell?.classList.contains("dark") ?? false;
+    const previousPortfolioTheme = root.getAttribute("data-portfolio-theme");
+    const portfolioVariables = portfolioTheme
+      ? getPortfolioThemeVariables(portfolioTheme as PortfolioTheme)
+      : null;
+    const previousPortfolioVariables = Object.fromEntries(
+      Object.keys(getPortfolioThemeVariables()).map((name) => [
+        name,
+        root.style.getPropertyValue(name),
+      ]),
+    );
+    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: TODO
+    const applyMode = () => {
+      const systemMode = media.matches ? "dark" : "light";
+      const resolved = activeMode === null && shell ? previousTheme : null;
+      const mode = resolved ?? (theme === "system" ? systemMode : theme);
+      for (const element of shell ? [root, shell] : [root]) {
+        element.setAttribute("data-theme", mode);
+        element.classList.toggle("dark", mode === "dark");
+      }
+    };
+    applyMode();
+    media.addEventListener("change", applyMode);
+    const previewBrand = shell?.getAttribute("data-brand");
+    root.setAttribute("data-brand", preferences.brand ?? previewBrand ?? brand);
+    root.setAttribute("data-border", border);
+    root.setAttribute("data-shadow", shadow);
+    root.setAttribute("data-spacing", spacing);
+    root.setAttribute("data-radius", radius);
+    root.setAttribute("data-transition", transition);
+    if (portfolioVariables) {
+      root.dataset.portfolioTheme = portfolioTheme;
+      for (const [name, variable] of Object.entries(portfolioVariables))
+        root.style.setProperty(name, variable);
+    }
+    applyStoredPreferences(root, preferences);
+
+    return () => {
+      media.removeEventListener("change", applyMode);
+      if (shell) {
+        if (previousTheme === null) shell.removeAttribute("data-theme");
+        else shell.setAttribute("data-theme", previousTheme);
+        shell.classList.toggle("dark", previousDark);
+      }
+      if (previousPortfolioTheme) root.dataset.portfolioTheme = previousPortfolioTheme;
+      else root.removeAttribute("data-portfolio-theme");
+      for (const [name, variable] of Object.entries(previousPortfolioVariables)) {
+        if (variable) root.style.setProperty(name, variable);
+        else root.style.removeProperty(name);
+      }
+    };
+  }, [
+    activeMode,
+    theme,
+    brand,
+    border,
+    shadow,
+    spacing,
+    radius,
+    transition,
+    portfolioTheme,
+    preferences,
+    rootRef,
+  ]);
+}
+
+function useInspectorPresentation(presentation: ThemeCustomizerProps["presentation"]) {
+  const [showFields, setShowFields] = useState(false);
+  return {
+    openFields: () => setShowFields(true),
+    toggle:
+      presentation === "visual" ? (
+        <Button onClick={() => setShowFields(false)} type="button" variant="outline">
+          Show visual options
+        </Button>
+      ) : null,
+    visual: presentation === "visual" && !showFields,
+  };
+}
+
+function VisualThemeCustomizer({
+  className,
+  editableFields,
+  generatedCode,
+  onReset,
+  previewTheme,
+  rootRef,
+  showCode,
+  showPreview,
+  showReset,
+}: {
+  className?: string;
+  editableFields: () => void;
+  generatedCode: string;
+  onReset: () => void;
+  previewTheme?: PortfolioTheme;
+  rootRef: Ref<HTMLDivElement>;
+  showCode: boolean;
+  showPreview: boolean;
+  showReset: boolean;
+}) {
+  return (
+    <div className={cn("@container grid min-w-0 gap-md", className)} ref={rootRef}>
+      <div className="flex flex-wrap items-center justify-between gap-sm">
+        <h2 className="font-semibold text-lg">Theme Customizer</h2>
+        <div className="flex flex-wrap gap-xs">
+          <Button onClick={editableFields} type="button" variant="outline">
+            Show select fields
+          </Button>
+          {showReset ? (
+            <Button onClick={onReset} type="button" variant="outline">
+              Reset
+            </Button>
+          ) : null}
+        </div>
+      </div>
+      <div className="grid min-w-0 gap-md @min-[760px]:grid-cols-2">
+        {showPreview ? (
+          <PortfolioPreview anchorId="" controls={false} themeOverride={previewTheme} />
+        ) : null}
+        <div className="grid max-h-[480px] min-w-0 overflow-y-auto rounded-xl border border-border bg-card p-sm">
+          <AppearanceOptions includeOtherPreferences={false} />
+        </div>
+      </div>
+      {showCode ? (
+        <section aria-label="Generated code">
+          <CodeBlock className="whitespace-pre" tabIndex={0}>
+            {generatedCode}
+          </CodeBlock>
+        </section>
+      ) : null}
     </div>
   );
 }

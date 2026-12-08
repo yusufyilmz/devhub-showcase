@@ -44,6 +44,7 @@ export interface ThemeCustomizerProps {
   onSpacingChange?: (spacing: SpacingOption) => void;
   onThemeChange?: (theme: ThemeOption) => void;
   onTransitionChange?: (transition: string) => void;
+  presentation?: "fields" | "visual";
   showCode?: boolean;
   showPreview?: boolean;
   showReset?: boolean;
