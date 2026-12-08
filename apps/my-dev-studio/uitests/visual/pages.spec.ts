@@ -11,7 +11,7 @@ import { expectPageScreenshot } from "./support/screenshot";
 const pages = [
   { name: "home", path: "/" },
   { name: "login", path: "/login" },
-  { name: "portfolio", path: "/yusufyilmaz" },
+  { name: "portfolio", path: "/designer-example" },
   { name: "example-portfolio", path: "/portfolios/examples/maya-chen" },
 ];
 
