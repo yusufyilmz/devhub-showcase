@@ -22,7 +22,8 @@ export async function expectPageScreenshot(
   path: string,
   { name, ready, fullPage = true }: PageScreenshotOptions,
 ) {
-  await page.goto(path);
+  const response = await page.goto(path);
+  expect(response?.ok(), `Expected ${path} to return a successful response`).toBe(true);
   await expect(ready(page)).toBeVisible();
   await waitForStableLayout(page);
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage, timeout: 15_000 });
