@@ -16,5 +16,6 @@ export function PageHeader(props: PageHeaderProps) {
 }
 
 function PageHeaderComposition({ variant: _variant, ...props }: PageHeaderCompositionProps) {
-  return <PageHeading role="app-page" {...props} />;
+  const pageHeading = { role: "app-page", ...props } as const;
+  return <PageHeading {...pageHeading} />;
 }
