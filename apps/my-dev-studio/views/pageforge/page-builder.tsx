@@ -11,8 +11,13 @@ import type {
 } from "@shared/types";
 import { layoutSupportsRegion, pageRegionIds } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import { type PreviewAppearance, PreviewToolbar } from "@shared/ui/layout";
 import { NativeSelect } from "@shared/ui/native-select";
-import { PageForgeLayoutPicker, PageForgePageComposition } from "@shared/ui/pageforge";
+import {
+  PageForgeLayoutPicker,
+  PageForgePageComposition,
+  useSystemPageForgeTheme,
+} from "@shared/ui/pageforge";
 import { StudioButton } from "@shared/ui/studio-button";
 import { Switch } from "@shared/ui/switch";
 
@@ -56,6 +61,10 @@ export function PageBuilder({
   const [selected, setSelected] = useState<string>(initial.document.placements[0]?.id ?? "");
   const [dirty, setDirty] = useState(false);
   const [phone, setPhone] = useState(false);
+  const [previewAppearance, setPreviewAppearance] = useState<PreviewAppearance | null>(null);
+  const systemTheme = useSystemPageForgeTheme();
+  const websiteAppearance =
+    previewAppearance ?? (settings.theme === "system" ? systemTheme : settings.theme);
   const [kind, setKind] = useState<keyof typeof starters>("text");
   const addButton = useRef<HTMLButtonElement>(null);
 
@@ -330,14 +339,12 @@ export function PageBuilder({
           )}
         </div>
         <section aria-label="Page canvas" className="grid min-w-0 content-start gap-sm">
-          <div className="flex gap-xs">
-            <Button aria-pressed={!phone} onClick={() => setPhone(false)} variant="outline">
-              Desktop
-            </Button>
-            <Button aria-pressed={phone} onClick={() => setPhone(true)} variant="outline">
-              Phone
-            </Button>
-          </div>
+          <PreviewToolbar
+            appearance={websiteAppearance}
+            device={phone ? "phone" : "desktop"}
+            onAppearanceChange={setPreviewAppearance}
+            onDeviceChange={(device) => setPhone(device === "phone")}
+          />
           <div
             className={
               phone
@@ -353,7 +360,7 @@ export function PageBuilder({
               mediaPlaceholders
               navigationLabels={labels}
               pageId={pageId}
-              settings={settings}
+              settings={previewAppearance ? { ...settings, theme: previewAppearance } : settings}
             />
           </div>
         </section>

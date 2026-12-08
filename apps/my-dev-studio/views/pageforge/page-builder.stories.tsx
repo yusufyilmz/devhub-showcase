@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import type { PageForgeDraft } from "@shared/types";
 
@@ -68,3 +69,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const LayoutAndSections: Story = {};
+
+export const PreviewDeviceAndAppearance: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const phone = canvas.getByRole("button", { name: "Phone" });
+    const dark = canvas.getByRole("button", { name: "Dark" });
+    await userEvent.click(phone);
+    await userEvent.click(dark);
+    await expect(phone).toHaveAttribute("aria-pressed", "true");
+    await expect(dark).toHaveAttribute("aria-pressed", "true");
+    const page = canvas.getByRole("region", { name: "Page canvas" });
+    await expect(page.querySelector("[data-theme]")).toHaveAttribute("data-theme", "dark");
+  },
+};

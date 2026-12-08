@@ -14,4 +14,5 @@ export {
   type PageForgePageCompositionProps,
 } from "./page-composition/page-composition";
 export * from "./page-theme/page-theme";
+export { useSystemPageForgeTheme } from "./page-theme/page-theme";
 export { PageForgeSectionEditor } from "./section-editor/section-editor";

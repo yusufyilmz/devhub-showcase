@@ -11,8 +11,12 @@ function ScrollArea({
   className,
   children,
   density = "default",
+  viewportLabel,
   ...props
-}: React.ComponentProps<typeof ScrollAreaPrimitive.Root> & { density?: "default" | "compact" }) {
+}: React.ComponentProps<typeof ScrollAreaPrimitive.Root> & {
+  density?: "default" | "compact";
+  viewportLabel?: string;
+}) {
   return (
     <ScrollAreaPrimitive.Root
       className={cn(scrollAreaStyles.scrollArea, className)}
@@ -20,8 +24,15 @@ function ScrollArea({
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
-        className={scrollAreaStyles.element1}
+        aria-label={viewportLabel}
+        className={cn(
+          scrollAreaStyles.element1,
+          viewportLabel &&
+            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        )}
         data-slot="scroll-area-viewport"
+        role={viewportLabel ? "region" : undefined}
+        tabIndex={viewportLabel ? 0 : undefined}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

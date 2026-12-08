@@ -17,9 +17,13 @@ function subscribe(listener: () => void) {
   return () => media?.removeEventListener("change", listener);
 }
 
+export function useSystemPageForgeTheme() {
+  return useSyncExternalStore(subscribe, prefersDark, light) ? "dark" : "light";
+}
+
 function SystemTheme(props: ComponentPropsWithoutRef<"div">) {
-  const dark = useSyncExternalStore(subscribe, prefersDark, light);
-  return <div {...props} data-theme={dark ? "dark" : "light"} />;
+  const mode = useSystemPageForgeTheme();
+  return <div {...props} data-theme={mode} />;
 }
 
 export function PageForgeTheme({
