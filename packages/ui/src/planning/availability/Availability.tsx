@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import { cn } from "cn";
 import { Plus } from "lucide-react";
 
@@ -17,12 +19,13 @@ export type TimeWindowProps = {
 };
 
 export function isWindowValid({ end, start }: TimeWindowValue) {
-  return end > start;
+  return Boolean(start && end && end > start);
 }
 
 /** Recurring availability window. End must be after start. */
 export function TimeWindow({ className, onChange, onRemove, value }: TimeWindowProps) {
   const invalid = !isWindowValid(value);
+  const invalidId = useId();
   return (
     <div
       className={cn("flex flex-col gap-(--spacing-xs)", className)}
@@ -38,6 +41,7 @@ export function TimeWindow({ className, onChange, onRemove, value }: TimeWindowP
         />
         <span className="w-4 text-center text-xs text-muted-foreground">to</span>
         <Input
+          aria-describedby={invalid ? invalidId : undefined}
           aria-invalid={invalid}
           aria-label="End time"
           className="w-[94px]"
@@ -46,13 +50,13 @@ export function TimeWindow({ className, onChange, onRemove, value }: TimeWindowP
           value={value.end}
         />
         {onRemove ? (
-          <Button onClick={onRemove} size="sm" variant="ghost">
+          <Button onClick={onRemove} size="sm" type="button" variant="ghost">
             Remove
           </Button>
         ) : null}
       </div>
       {invalid ? (
-        <p className="text-xs text-destructive" role="alert">
+        <p className="text-xs text-destructive" id={invalidId} role="alert">
           End time must be after start time.
         </p>
       ) : null}
@@ -109,7 +113,7 @@ export function AvailabilityDay({
           {windows.map((window, index) => (
             <TimeWindow
               // biome-ignore lint/suspicious/noArrayIndexKey: windows have no id; position is identity
-              key={`${index}-${window.start}`}
+              key={index}
               onChange={(next) =>
                 onWindowsChange?.(windows.map((item, i) => (i === index ? next : item)))
               }
