@@ -3,8 +3,8 @@ import { ChevronDown } from "lucide-react";
 
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { ItemContent } from "../../display/collection-view/ItemContent";
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
-import { SectionHeading } from "../section/section-heading";
 import type { SectionProps } from "../types";
 
 export function CareersSection(props: SectionProps) {

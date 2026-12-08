@@ -11,5 +11,6 @@ export * from "./menubar";
 export * from "./nav";
 export * from "./navigation-menu";
 export * from "./profile-menu";
+export * from "./quick-links/QuickLinks";
 export * from "./section-navigator";
 export * from "./team-switcher";

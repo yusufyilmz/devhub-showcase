@@ -1,6 +1,6 @@
 export const switchStyles = {
   switch:
-    "peer inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-border/80 bg-foreground/20 enabled:hover:border-border outline-none motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=checked]:border-transparent data-[state=checked]:bg-primary disabled:cursor-not-allowed disabled:opacity-50",
+    "peer inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-border/80 bg-foreground/20 enabled:data-[state=unchecked]:border-muted-foreground outline-none motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=checked]:border-transparent data-[state=checked]:bg-primary disabled:cursor-not-allowed disabled:opacity-50",
   switch2:
     "pointer-events-none mx-px block size-4 rounded-full border border-border bg-background shadow-xs motion-safe:transition-transform data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4",
 } as const;

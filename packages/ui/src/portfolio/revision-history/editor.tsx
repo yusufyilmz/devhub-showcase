@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 
 import { Button } from "../../actions/button";
+import { Spinner } from "../../core/spinner";
 import { SelectField } from "../../forms";
 import { ProposalComparison } from "../proposal-comparison";
 import type { HistoryList, HistoryRead, RevisionHistoryProps } from "./types";
@@ -63,6 +64,12 @@ export function RevisionHistory({ profile, revision, load, read, onChange }: Rev
           available. Current saved revision: {list.currentRevision}.
         </p>
       )}
+      {busy && (
+        <p className="flex items-center gap-xs text-sm text-muted-foreground" role="status">
+          <Spinner aria-hidden="true" />
+          {list ? "Inspecting saved revision…" : "Loading saved revisions…"}
+        </p>
+      )}
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       <fieldset disabled={busy}>
@@ -83,7 +90,13 @@ export function RevisionHistory({ profile, revision, load, read, onChange }: Rev
             </option>
           ))}
         </SelectField>
-        <Button disabled={!selected} onClick={inspect} type="button" variant="outline">
+        <Button
+          disabled={busy || !selected}
+          onClick={inspect}
+          size="sm"
+          type="button"
+          variant="outline"
+        >
           Inspect revision
         </Button>
       </fieldset>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../actions/button";
-import { Typography } from "../../display/typography";
+import { Typography } from "../../typography";
 import { PageShell } from "./page-shell";
 
 const meta = {

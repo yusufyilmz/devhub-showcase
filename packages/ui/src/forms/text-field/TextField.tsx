@@ -3,10 +3,11 @@
 import React from "react";
 
 import { cn } from "cn";
+import { Search, X } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button";
-import { Typography } from "../../display/typography";
 import { Flex, FlexCenter, FlexCol } from "../../layout/flex";
+import { Typography } from "../../typography";
 import { Input as LibraryInput } from "../input/input";
 import { Label } from "../label/label";
 import { Textarea as LibraryTextarea } from "../textarea/textarea";
@@ -34,7 +35,7 @@ function fieldHelperText(error?: string, success?: string, warning?: string, hel
 function FieldLabel({ className, htmlFor, label, required }: FieldLabelOptions) {
   if (!label) return null;
   return (
-    <Label className={cn(className, required && textFieldStyles.fieldLabel)} htmlFor={htmlFor}>
+    <Label className={cn("wrap-anywhere", className)} htmlFor={htmlFor} required={required}>
       {label}
     </Label>
   );
@@ -46,6 +47,7 @@ function FieldMessage({ className, errorId, helperId, state, text }: FieldMessag
     <Typography
       className={cn(helperTextVariants({ state }), className)}
       id={state === "error" ? errorId : helperId}
+      role={state === "error" ? "alert" : undefined}
       variant="caption"
     >
       {text}
@@ -184,46 +186,48 @@ export function TextArea({
 // Search input variant
 
 export function SearchField({
+  defaultValue,
+  disabled,
+  leftIcon,
+  onChange,
   onClear,
+  readOnly,
   showClearButton = true,
   value,
   ...props
 }: SearchFieldProps) {
-  const [internalValue, setInternalValue] = React.useState(value || "");
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInternalValue(e.target.value);
-    props.onChange?.(e);
-  };
-
-  const handleClear = () => {
-    setInternalValue("");
-    onClear?.();
-  };
+  const [internalValue, setInternalValue] = React.useState(defaultValue ?? "");
+  const searchValue = value ?? internalValue;
 
   return (
     <TextField
       {...props}
-      onChange={handleChange}
+      disabled={disabled}
+      leftIcon={leftIcon ?? <Search aria-hidden="true" className="size-4 text-muted-foreground" />}
+      onChange={(event) => {
+        if (value === undefined) setInternalValue(event.target.value);
+        onChange?.(event);
+      }}
+      readOnly={readOnly}
       rightIcon={
-        showClearButton && internalValue ? (
+        showClearButton && searchValue !== "" && !readOnly ? (
           <IconButton
             aria-label="Clear search"
             className={textFieldStyles.element4}
-            onClick={handleClear}
+            disabled={disabled}
+            onClick={() => {
+              if (value === undefined) setInternalValue("");
+              onClear?.();
+            }}
             size="sm"
             type="button"
             variant="ghost"
           >
-            ✕
+            <X aria-hidden="true" />
           </IconButton>
-        ) : (
-          <Typography className={textFieldStyles.element5} variant="body2">
-            🔍
-          </Typography>
-        )
+        ) : undefined
       }
-      value={internalValue}
+      value={searchValue}
     />
   );
 }

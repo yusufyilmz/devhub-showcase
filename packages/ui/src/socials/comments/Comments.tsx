@@ -57,11 +57,11 @@ export function CommentItem({ className, comment, onLike, onReply }: CommentItem
     >
       <UserAvatar name={comment.author} src={comment.avatarSrc} />
       <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs)">
-        <div className="flex items-center gap-(--spacing-s)">
+        <div className="flex flex-wrap items-center gap-(--spacing-s)">
           <p className="text-sm font-medium text-foreground">{comment.author}</p>
           <p className="text-xs text-muted-foreground">{comment.time}</p>
         </div>
-        <p className="text-sm text-foreground">{comment.body}</p>
+        <p className="text-sm wrap-anywhere text-foreground">{comment.body}</p>
         {onLike || onReply ? (
           <div className="flex items-center gap-(--spacing-xs)">
             {comment.likes ? (
@@ -114,8 +114,8 @@ export function CommentComposer({
       onSubmit={(event) => {
         event.preventDefault();
         const value = text.trim();
-        if (!value) return;
-        onSubmit?.(value);
+        if (!value || !onSubmit) return;
+        onSubmit(value);
         setText("");
       }}
     >
@@ -128,16 +128,27 @@ export function CommentComposer({
         value={text}
       />
       {onEmoji ? (
-        <Button aria-label="Add emoji" onClick={onEmoji} size="icon" variant="ghost">
+        <Button aria-label="Add emoji" onClick={onEmoji} size="icon" type="button" variant="ghost">
           <Smile />
         </Button>
       ) : null}
       {onAttachImage ? (
-        <Button aria-label="Attach image" onClick={onAttachImage} size="icon" variant="ghost">
+        <Button
+          aria-label="Attach image"
+          onClick={onAttachImage}
+          size="icon"
+          type="button"
+          variant="ghost"
+        >
           <ImageIcon />
         </Button>
       ) : null}
-      <Button aria-label="Send comment" disabled={!text.trim()} size="icon" type="submit">
+      <Button
+        aria-label="Send comment"
+        disabled={!text.trim() || !onSubmit}
+        size="icon"
+        type="submit"
+      >
         <Send />
       </Button>
     </form>
@@ -150,6 +161,7 @@ export type CommentsProps = {
   comments?: CommentData[];
   /** Number of top-level comments to show while collapsed */
   collapsedCount?: number;
+  defaultExpanded?: boolean;
   onLike?: (id: string) => void;
   onReply?: (id: string) => void;
   onRetry?: () => void;
@@ -200,7 +212,14 @@ function CommentThread({
         </div>
       ))}
       {comments.length > collapsedCount ? (
-        <Button className="self-center" onClick={() => onToggle} size="sm" variant="ghost">
+        <Button
+          aria-expanded={expanded}
+          className="self-center"
+          onClick={onToggle}
+          size="sm"
+          type="button"
+          variant="ghost"
+        >
           {expanded
             ? "Show fewer comments"
             : `Show ${hidden} more ${hidden === 1 ? "comment" : "comments"}`}
@@ -216,13 +235,14 @@ export function Comments({
   className,
   collapsedCount = 2,
   comments = [],
+  defaultExpanded = false,
   onLike,
   onReply,
   onRetry,
   onSubmit,
   state = "ready",
 }: CommentsProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(defaultExpanded);
   return (
     <section
       className={cn(
@@ -254,6 +274,8 @@ export function Comments({
             </Button>
           ) : null}
         </div>
+      ) : comments.length === 0 ? (
+        <p className="py-sm text-center text-sm text-muted-foreground">No comments yet</p>
       ) : (
         <CommentThread
           collapsedCount={collapsedCount}
@@ -287,7 +309,7 @@ export function CommentReactions({ className, onClose, reactions }: CommentReact
   return (
     <section
       className={cn(
-        "flex w-86 flex-col gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md)",
+        "flex w-[344px] max-w-full flex-col gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md)",
         className,
       )}
       data-slot="social-comment-reactions"
@@ -303,11 +325,18 @@ export function CommentReactions({ className, onClose, reactions }: CommentReact
         ) : null}
       </header>
       <div className="flex items-center gap-(--spacing-s)">
-        <Button onClick={() => setFilter("all")} variant={filter === "all" ? "default" : "outline"}>
+        <Button
+          aria-pressed={filter === "all"}
+          onClick={() => setFilter("all")}
+          type="button"
+          variant={filter === "all" ? "default" : "outline"}
+        >
           All {reactions.length}
         </Button>
         <Button
+          aria-pressed={filter === "like"}
           onClick={() => setFilter("like")}
+          type="button"
           variant={filter === "like" ? "default" : "outline"}
         >
           <ThumbsUp /> Likes {likes}

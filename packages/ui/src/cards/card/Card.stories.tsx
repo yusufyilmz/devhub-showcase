@@ -110,6 +110,7 @@ export const Hover: Story = {
 export const HoverOverlay: Story = {
   args: {
     children: undefined,
+    className: undefined,
     hoverOverlay: {
       description: "The second frame fades in on hover.",
       hoverImage: cardStoryImages.evening,
@@ -117,6 +118,11 @@ export const HoverOverlay: Story = {
       title: "Frames",
     },
   },
+  render: (args) => (
+    <div className="w-[512px] max-w-full">
+      <Card {...args} />
+    </div>
+  ),
 };
 
 export const Tools: Story = {
@@ -312,5 +318,102 @@ export const Slots: Story = {
         </CardFooter>
       </div>
     </Card>
+  ),
+};
+
+export const HoverOverlaySingleImage: Story = {
+  args: {
+    children: undefined,
+    className: undefined,
+    hoverOverlay: {
+      description: "A quiet mountain ridgeline under an open sky.",
+      image: cardStoryImages.morning,
+      title: "Morning",
+    },
+  },
+  render: (args) => (
+    <div className="grid gap-md">
+      {[320, 360, 512].map((width) => (
+        <div className="max-w-full" key={width} style={{ width }}>
+          <Card {...args} />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+const revealPoses = [
+  { brief: "A short introduction to the work.", title: "Case study" },
+  {
+    brief: "A short introduction to the work.",
+    media: (
+      // biome-ignore lint/performance/noImgElement: This story uses embedded art.
+      <img
+        alt=""
+        className="mb-sm aspect-video w-full rounded-md object-cover"
+        src={cardStoryImages.morning}
+      />
+    ),
+    title: "Morning",
+  },
+  { title: "Process notes" },
+];
+
+export const ApprovedRevealPoses: Story = {
+  render: () => (
+    <div className="grid gap-md">
+      {(
+        [
+          [512, revealPoses],
+          [343, revealPoses.slice(0, 2)],
+        ] as const
+      ).map(([width, poses]) => (
+        <div className="grid max-w-full gap-sm" key={width} style={{ width: width }}>
+          {poses.flatMap(({ brief, media, title }) =>
+            [false, true].map((defaultExpanded) => (
+              <Card
+                key={`${title}-${defaultExpanded}`}
+                reveal={{
+                  brief,
+                  defaultExpanded,
+                  heading: (
+                    <>
+                      {media}
+                      <h3>{title}</h3>
+                    </>
+                  ),
+                  showToggleLabel: true,
+                  title,
+                }}
+              >
+                <p>Read the project's design decisions and outcomes.</p>
+              </Card>
+            )),
+          )}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const ApprovedSurfaces: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-md">
+      {(["stack", "plain"] as const).map((layout) => (
+        <div className="grid w-[308px] max-w-full gap-sm" key={layout}>
+          {variants.map((variant) => (
+            <Card interaction="static" key={variant} layout={layout} variant={variant}>
+              <CardHeader>
+                <CardTitle>{variant}</CardTitle>
+                {variant === "ghost" ? null : <CardDescription>Project case study</CardDescription>}
+              </CardHeader>
+              {variant === "outline" ? null : (
+                <CardContent>Summarize the decisions and outcomes for readers.</CardContent>
+              )}
+            </Card>
+          ))}
+        </div>
+      ))}
+    </div>
   ),
 };

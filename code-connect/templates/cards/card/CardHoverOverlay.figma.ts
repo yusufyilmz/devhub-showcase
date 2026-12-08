@@ -4,13 +4,22 @@
 
 import figma from "figma";
 
+const instance = figma.selectedInstance;
+const title = instance.getString("Title") ?? "Morning";
+const description =
+  instance.getString("Description") ?? "A quiet mountain ridgeline under an open sky.";
+const alternate = instance.getEnum("Media", { two: "/image-hover.jpg" });
+const hoverImage = alternate
+  ? figma.code`
+    hoverImage: ${JSON.stringify(alternate)},`
+  : null;
+
 export default {
   example: figma.code`<Card
   hoverOverlay={{
-    title: "Title",
-    description: "Shown on hover.",
-    image: "/image.jpg",
-    hoverImage: "/image-hover.jpg",
+    title: ${JSON.stringify(title)},
+    description: ${JSON.stringify(description)},
+    image: "/image.jpg",${hoverImage}
   }}
 />`,
   id: "mydevstudio-card-hover-overlay",

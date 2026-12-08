@@ -12,6 +12,7 @@ export function RadioButton({
   value,
   isChecked,
   onToggle,
+  defaultChecked,
   disabled,
   label,
 }: RadioButtonOptions) {
@@ -21,6 +22,7 @@ export function RadioButton({
       <input
         checked={isChecked}
         className={radioButtonStyles.element1}
+        defaultChecked={isChecked === undefined ? defaultChecked : undefined}
         disabled={disabled}
         id={id}
         name={name}

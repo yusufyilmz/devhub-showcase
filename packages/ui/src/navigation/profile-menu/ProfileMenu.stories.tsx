@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CreditCard, Folders, Pencil } from "lucide-react";
+import { expect, within } from "storybook/test";
 
-import { ProfileMenu } from "./ProfileMenu";
+import { avatarStoryImage } from "../../storybook/avatar-story-image";
+import { ProfileMenu, ProfileMenuIdentity } from "./ProfileMenu";
 
 const groups = [
   {
@@ -53,3 +55,42 @@ export const Default: Story = {};
 export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
 export const FullTrigger: Story = { args: { layout: "full" } };
+
+export const ImageAndFallback: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Compact account" });
+    await userEvent.click(trigger);
+    const menu = within(canvasElement.ownerDocument.body).getByRole("menu");
+    await expect(within(menu).getByText("Alex Morgan")).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect(trigger).toHaveFocus();
+  },
+  render: () => (
+    <div className="flex flex-wrap items-start gap-md">
+      <ProfileMenu
+        avatarSrc={avatarStoryImage}
+        groups={groups}
+        initials="AY"
+        layout="full"
+        menuLabel="Full account"
+        subtitle="Pro plan"
+        title="Alex Morgan"
+      />
+      <ProfileMenu
+        avatarSrc={avatarStoryImage}
+        groups={groups}
+        initials="AY"
+        menuLabel="Compact account"
+        subtitle="Pro plan"
+        title="Alex Morgan"
+      />
+      <ProfileMenuIdentity
+        avatarSrc={avatarStoryImage}
+        initials="AY"
+        subtitle="Pro plan"
+        title="Alex Morgan"
+      />
+      <ProfileMenuIdentity initials="AY" subtitle="Pro plan" title="Alex Morgan" />
+    </div>
+  ),
+};

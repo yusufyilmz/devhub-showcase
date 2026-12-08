@@ -9,7 +9,9 @@ import { cn } from "cn";
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 
 import { Button as LibraryButton } from "../../actions/button/Button";
+import { StudioButton } from "../../actions/studio-button";
 import { Alert, AlertDescription } from "../../core/alert";
+import { Separator } from "../../layout/separator";
 import { Input as LibraryInput } from "../input/input";
 import { Label as LibraryLabel } from "../label/label";
 
@@ -40,35 +42,38 @@ function LoginVisualPreview() {
   );
 }
 
-function GoogleSignInButton({ busy }: { busy: boolean }) {
+function GoogleSignInButton({ busy, showIcon }: { busy: boolean; showIcon: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <LibraryButton
-      className="min-h-11 w-full"
+    <StudioButton
+      className="min-h-[46px] border-muted-foreground"
       disabled={busy || pending}
+      fullWidth
       type="submit"
       variant="outline"
     >
-      <svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20">
-        <path
-          d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.36Z"
-          fill="#4285F4"
-        />
-        <path
-          d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.12H3.04v2.59A10 10 0 0 0 12 22Z"
-          fill="#34A853"
-        />
-        <path
-          d="M6.39 13.92A6 6 0 0 1 6.08 12c0-.67.11-1.31.31-1.92V7.49H3.04A10 10 0 0 0 2 12c0 1.61.38 3.14 1.04 4.51l3.35-2.59Z"
-          fill="#FBBC05"
-        />
-        <path
-          d="M12 5.96c1.47 0 2.79.51 3.82 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.96 5.49l3.35 2.59C7.18 7.72 9.39 5.96 12 5.96Z"
-          fill="#EA4335"
-        />
-      </svg>
+      {showIcon && (
+        <svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20">
+          <path
+            d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.36Z"
+            fill="#4285F4"
+          />
+          <path
+            d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.12H3.04v2.59A10 10 0 0 0 12 22Z"
+            fill="#34A853"
+          />
+          <path
+            d="M6.39 13.92A6 6 0 0 1 6.08 12c0-.67.11-1.31.31-1.92V7.49H3.04A10 10 0 0 0 2 12c0 1.61.38 3.14 1.04 4.51l3.35-2.59Z"
+            fill="#FBBC05"
+          />
+          <path
+            d="M12 5.96c1.47 0 2.79.51 3.82 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.96 5.49l3.35 2.59C7.18 7.72 9.39 5.96 12 5.96Z"
+            fill="#EA4335"
+          />
+        </svg>
+      )}
       Continue with Google
-    </LibraryButton>
+    </StudioButton>
   );
 }
 
@@ -89,6 +94,8 @@ export function LoginPanel({
   localTestLogin = false,
   animateVisual = false,
   notice,
+  showHeading = true,
+  showProviderIcon = true,
 }: {
   initialError?: string;
   googleAction?: string | ((formData: FormData) => Promise<void>);
@@ -106,6 +113,8 @@ export function LoginPanel({
   localTestLogin?: boolean;
   animateVisual?: boolean;
   notice?: ReactNode;
+  showHeading?: boolean;
+  showProviderIcon?: boolean;
 }) {
   const [submitError, showError] = useState<string>();
   const error = submitError ?? initialError;
@@ -114,12 +123,12 @@ export function LoginPanel({
   const panel = (
     <main
       className={cn(
-        "auth-login grid min-w-0 content-start gap-md p-lg text-card-foreground md:p-xl",
-        !brand && "mx-auto my-lg max-w-md rounded-xl border border-border/75 bg-card shadow-sm",
+        "auth-login grid w-full min-w-0 content-start gap-md p-6 text-card-foreground md:p-xl",
+        !brand && "mx-auto my-lg max-w-md rounded-lg border border-border/75 bg-card shadow-sm",
       )}
       id={contentId}
     >
-      <div className="grid gap-xs">
+      <div className={showHeading ? "grid gap-xs" : "sr-only"}>
         <p className="text-xs font-semibold tracking-wider text-muted-foreground">{eyebrow}</p>
         <h1 className="text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl">
           {title}
@@ -138,10 +147,12 @@ export function LoginPanel({
             }
           }}
         >
-          <GoogleSignInButton busy={busy} />
-          <span className="login-separator flex items-center gap-sm text-center text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border/75 after:h-px after:flex-1 after:bg-border/75">
-            or sign in with email
-          </span>
+          <GoogleSignInButton busy={busy} showIcon={showProviderIcon} />
+          <div className="login-separator flex items-center gap-sm text-center text-sm text-muted-foreground">
+            <Separator className="min-w-0 flex-1" />
+            <span>or sign in with email</span>
+            <Separator className="min-w-0 flex-1" />
+          </div>
         </form>
       )}
       <form
@@ -174,8 +185,9 @@ export function LoginPanel({
           Email
           <LibraryInput
             autoComplete="username"
-            className="h-11 text-base sm:text-sm"
+            className="text-base sm:text-sm"
             name="email"
+            placeholder="you@example.com"
             required
             type="email"
           />
@@ -185,15 +197,16 @@ export function LoginPanel({
             Password
             <LibraryInput
               autoComplete="current-password"
-              className="h-11 pe-12 text-base sm:text-sm"
+              className="pe-10 text-base sm:text-sm"
               name="password"
+              placeholder="••••••••"
               required
               type={showPassword ? "text" : "password"}
             />
           </LibraryLabel>
           <LibraryButton
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute end-1.5 bottom-1.5"
+            className="absolute end-1 bottom-1"
             onClick={() => setShowPassword(!showPassword)}
             size="icon-sm"
             type="button"
@@ -202,9 +215,9 @@ export function LoginPanel({
             {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
           </LibraryButton>
         </div>
-        <LibraryButton className="min-h-11 w-full" disabled={busy} type="submit">
+        <StudioButton className="min-h-[46px]" disabled={busy} fullWidth type="submit">
           {busy ? "Signing in…" : submitLabel}
-        </LibraryButton>
+        </StudioButton>
         {error && (
           <Alert variant="destructive">
             <AlertDescription>{error}</AlertDescription>
@@ -240,12 +253,9 @@ export function LoginPanel({
         </div>
       )}
       {notice}
-      <a
-        className="w-fit rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        href={backHref}
-      >
+      <StudioButton className="w-fit" href={backHref} variant="text">
         {backLabel}
-      </a>
+      </StudioButton>
     </main>
   );
 

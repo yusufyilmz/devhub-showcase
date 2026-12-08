@@ -18,3 +18,7 @@ export const Block: Story = {
 export const Focus: Story = {
   args: { className: "ring-[3px] ring-ring/50", presentation: "chip" },
 };
+
+export const BlockFocus: Story = {
+  args: { ...Block.args, className: "ring-[3px] ring-ring/50" },
+};

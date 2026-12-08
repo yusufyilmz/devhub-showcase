@@ -1219,15 +1219,15 @@
       "publicExports": ["@shared/ui/typography"],
       "sharedPackageDeps": [],
       "source": [
-        "packages/ui/src/display/typography/Eyebrow.tsx",
-        "packages/ui/src/display/typography/Typography.d.ts",
-        "packages/ui/src/display/typography/Typography.tsx",
-        "packages/ui/src/display/typography/eyebrow-class.ts",
-        "packages/ui/src/display/typography/index.ts",
-        "packages/ui/src/display/typography/styles.ts",
-        "packages/ui/src/display/typography/types.ts"
+        "packages/ui/src/typography/Eyebrow.tsx",
+        "packages/ui/src/typography/Typography.d.ts",
+        "packages/ui/src/typography/Typography.tsx",
+        "packages/ui/src/typography/eyebrow-class.ts",
+        "packages/ui/src/typography/index.ts",
+        "packages/ui/src/typography/styles.ts",
+        "packages/ui/src/typography/types.ts"
       ],
-      "stories": ["packages/ui/src/display/typography/Typography.stories.tsx"],
+      "stories": ["packages/ui/src/typography/Typography.stories.tsx"],
       "tests": []
     },
     {
@@ -3795,7 +3795,7 @@
         "packages/ui/src/sections/section/SectionTabs.tsx",
         "packages/ui/src/sections/section/index.ts",
         "packages/ui/src/sections/section/section-frame.tsx",
-        "packages/ui/src/sections/section/section-heading.tsx",
+        "packages/ui/src/typography/section-heading/SectionHeading.tsx",
         "packages/ui/src/sections/section/styles.ts",
         "packages/ui/src/sections/section/types.ts"
       ],
@@ -3807,7 +3807,7 @@
         "packages/ui/src/sections/section/SectionAccordion.stories.tsx",
         "packages/ui/src/sections/section/Section.stories.tsx",
         "packages/ui/src/sections/section/SectionGrid.stories.tsx",
-        "packages/ui/src/sections/section/section-heading.stories.tsx"
+        "packages/ui/src/typography/section-heading/SectionHeading.stories.tsx"
       ],
       "tests": [
         "packages/ui/src/sections/section/section-frame.test.tsx",

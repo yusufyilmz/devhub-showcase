@@ -37,7 +37,7 @@ export function Card({ hoverCard, ...surfaceProps }: CardV2Props) {
 
 function CardSurface({ children, ...props }: CardV2Props) {
   const features = resolveFeatures(props);
-  const reveal = useRevealController(features.mode === "reveal");
+  const reveal = useRevealController(features.mode === "reveal", features.reveal?.defaultExpanded);
   const spotlight = useSpotlight(features.spotlight);
   const visible = useFadeIn(Boolean(features.fadeIn), features.fadeInDelay ?? 0);
   const dom = cardDomProps(props);

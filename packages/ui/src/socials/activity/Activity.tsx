@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { cn } from "cn";
 import { Bell, Mail } from "lucide-react";
@@ -61,7 +61,8 @@ export function ActivityItem({
 export function ActivityItemLoading({ className }: { className?: string }) {
   return (
     <div
-      className={cn("flex items-center gap-(--spacing-sm) p-(--spacing-s)", className)}
+      aria-hidden="true"
+      className={cn("flex min-h-[64px] items-center gap-(--spacing-sm) p-(--spacing-s)", className)}
       data-slot="social-activity-item-loading"
     >
       <Skeleton className="size-8 rounded-full" />
@@ -108,7 +109,10 @@ function ActivityPanelBody({
   return (
     <>
       {state === "loading" ? (
-        <div aria-busy className="flex flex-col gap-(--spacing-xs)">
+        <div className="flex flex-col gap-(--spacing-xs)">
+          <p className="sr-only" role="status">
+            Loading {copy.title.toLowerCase()}…
+          </p>
           {[0, 1, 2].map((key) => (
             <ActivityItemLoading key={key} />
           ))}
@@ -151,18 +155,20 @@ export function ActivityPanel({
   state = "ready",
 }: ActivityPanelProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const panelId = useId();
   const copy = COPY[kind];
   const Icon = copy.icon;
   const unread = items.some((item) => !item.read);
 
   return (
     <div
-      className={cn("flex w-90 flex-col gap-(--spacing-xs)", className)}
+      className={cn("flex w-[360px] max-w-full flex-col gap-(--spacing-xs)", className)}
       data-slot="social-activity-panel"
       data-state={state}
     >
       <div className="flex justify-end">
         <Button
+          aria-controls={open ? panelId : undefined}
           aria-expanded={open}
           aria-label={copy.title}
           className="relative size-11"
@@ -177,7 +183,11 @@ export function ActivityPanel({
         </Button>
       </div>
       {open ? (
-        <section className="flex flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md)">
+        <section
+          aria-label={copy.title}
+          className="flex flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md)"
+          id={panelId}
+        >
           <h2 className="text-2xl leading-tight font-semibold tracking-tight text-foreground">
             {copy.title}
           </h2>

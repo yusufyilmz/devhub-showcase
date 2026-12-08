@@ -14,17 +14,22 @@ import type { ChatTypingIndicatorProps } from "../types";
 export function ChatTypingIndicator({
   users,
   isVisible = true,
+  label,
   className,
 }: ChatTypingIndicatorProps) {
   if (!isVisible || users.length === 0) return null;
 
   return (
-    <Flex className={cn(chatTypingIndicatorStyles.chatTypingIndicator, className)} fullWidth>
+    <Flex
+      className={cn(chatTypingIndicatorStyles.chatTypingIndicator, className)}
+      fullWidth
+      role="status"
+    >
       <Flex className={chatTypingIndicatorStyles.element1} fullWidth>
         {/* Subtle background pattern */}
-        <div className={chatTypingIndicatorStyles.element2} />
+        <div aria-hidden="true" className={chatTypingIndicatorStyles.element2} />
         <FlexRow align="center" className={chatTypingIndicatorStyles.element3} gap="sm">
-          <FlexRow gap="xs">
+          <FlexRow aria-hidden="true" gap="xs">
             <Flex
               className={chatTypingIndicatorStyles.element4}
               height="xs"
@@ -47,9 +52,10 @@ export function ChatTypingIndicator({
             />
           </FlexRow>
           <Typography className={chatTypingIndicatorStyles.element7} variant="body2">
-            {users.length === 1
-              ? `${users[0]} is typing...`
-              : `${users.length} people are typing...`}
+            {label ??
+              (users.length === 1
+                ? `${users[0]} is typing...`
+                : `${users.length} people are typing...`)}
           </Typography>
         </FlexRow>
       </Flex>

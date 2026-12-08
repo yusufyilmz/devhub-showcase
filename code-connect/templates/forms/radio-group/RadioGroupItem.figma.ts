@@ -5,19 +5,17 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const disabled = instance.getEnum("state", {
-  checked: undefined,
-  disabled: true,
-  unchecked: undefined,
-});
+const state = instance.getPropertyValue("state");
 const label = instance.getString("Label");
+const value = label.trim().toLowerCase().replace(/\s+/gu, "-");
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<div className="flex items-center gap-2"><RadioGroupItem id="option" value="option"${renderProp("disabled", disabled)} /><Label htmlFor="option">${label}</Label></div>`,
+  example: figma.code`<Label><RadioGroupItem${renderProp("value", value)}${renderProp("disabled", state === "disabled" || undefined)} />{${JSON.stringify(label)}}</Label>`,
   id: "mydevstudio-radio-group-item",
   imports: [
     'import { Label } from "@shared/ui/label";',
     'import { RadioGroupItem } from "@shared/ui/radio-group";',
   ],
+  metadata: { nestable: true, props: { selected: state === "checked", value } },
 };

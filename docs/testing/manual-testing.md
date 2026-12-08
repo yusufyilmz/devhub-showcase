@@ -11,6 +11,7 @@
 - [AI change review, apply and undo — task 17](#ai-review)
 - [Focused writing alternatives — task 18](#ai-writing)
 - [Appearance picker, portfolio accent, fonts, tokens and stored preferences](#appearance)
+- [Draft pages, looks and appearance inspectors](#ui-customizers-review-checks)
 - [Shared assistant package — manual testing](#assistant-package)
 - [Assistant token budgeting](#assistant-token-budget)
 - [Public policies and Google consent branding](#auth-policies)
@@ -33,6 +34,7 @@
 - [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
 - [Studio editor header, sections and footer](#editor-presentation)
 - [Portfolio editor workspace — manual testing](#editor-workspace)
+- [Editor panels and revision loading](#ui-editors-review-checks)
 - [Application environment modules — manual testing](#environment-modules)
 - [Server-rendered fictional portfolios and images](#examples)
 - [Featured engineer portfolio](#featured-portfolio)
@@ -53,6 +55,7 @@
 - [Managed temporary portfolios and transfer](#managed-portfolios)
 - [Hero media, cinematic backgrounds, YouTube and curated social cards](#media)
 - [My Calendar](#my-calendar)
+- [Planning board and availability window](#ui-planning-review-checks)
 - [Notifications and PWA — manual testing](#notifications)
 - [Guided portfolio onboarding](#onboarding)
 - [Independent website/CV fields — task 28](#output-fields)
@@ -60,6 +63,7 @@
 - [PageForge assistant review](#pageforge-assistant)
 - [PageForge block templates, list and gallery sections — manual testing](#pageforge-block-templates)
 - [PageForge Site Builder, Page Builder, layout and section visibility](#pageforge-builder)
+- [Page Builder preview device and appearance](#ui-layout-review-checks)
 - [PageForge collections](#pageforge-collections)
 - [PageForge custom domains](#pageforge-domains)
 - [PageForge platform expansion decisions](#pageforge-expansion)
@@ -73,6 +77,7 @@
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
 - [Portfolio referral reviews](#portfolio-reviews)
 - [Profile menu manual testing](#profile-menu)
+- [Quick Links, Site Header, SearchField and Profile Menu](#ui-navigation-review-checks)
 - [Separate draft save, review, publish and withdraw — task 07](#publication)
 - [Repository lookup — manual testing](#repository-lookup)
 - [Private responsive preview — task 11](#responsive-preview)
@@ -83,16 +88,27 @@
 - [Private section templates and reviewed JSON import/export](#section-templates)
 - [Published branding, metadata and private/missing responses](#seo)
 - [Shared buttons](#shared-buttons)
+- [Destructive buttons and compact CTA sizing](#ui-actions-review-checks)
+- [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer](#shared-footer)
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
+- [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
+- [Socials threads, comments and composer](#ui-socials-review-checks)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
+- [Shared Typography and headings](#shared-typography-headings)
+- [Forms library implementation](#forms-library-implementation)
+- [Themed form error copy](#ui-forms-review-checks)
 - [Shared UI review plan](#shared-ui-review-plan)
 - [Shared UI styles](#shared-ui-styles)
 - [Shared controls, Card types, tooltips and homepage motion](#shared-ui)
+- [Cards disclosure and hover media](#ui-cards-review-checks)
+- [Overlay sizing, names and return focus](#ui-overlays-review-checks)
+- [CodeBlock overflow and FeatureMasonry](#ui-displays-review-checks)
 - [Storybook section and Studio previews](#storybook-previews)
 - [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
+- [Chat composer and message metadata](#ui-chat-review-checks)
 - [Feature name — manual testing](#template)
 - [Testimonial reviews](#testimonial-reviews)
 - [Trello boards — manual testing](#trello)
@@ -155,6 +171,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Appearance picker, fonts, tokens and stored preferences | Implemented | [Open guide](#appearance) |
 | Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](#section-navigation) |
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](#shared-ui) |
+| Forms library implementation | Local Storybook fixtures for the 20 approved masters | [Open guide](#forms-library-implementation) |
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](#shared-buttons) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
 | Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
@@ -389,6 +406,17 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-customizers-review-checks
+
+### Draft pages, looks and appearance inspectors
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--mixed-pages) at `/?path=/story/ui-customizers-approved-states--mixed-pages`. Select an editable draft by keyboard and inspect the published row. **Expected:** The draft becomes selected and published-only state stays distinct. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--look-states) at `/?path=/story/ui-customizers-approved-states--look-states`. Select a different enabled look and compare the selected state. **Expected:** The chosen look receives the selection and its preview remains visible. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--theme-inspector) at `/?path=/story/ui-customizers-approved-states--theme-inspector`. Select a visual color mode and palette and open the select fields. **Expected:** The selected mode and palette carry over to the fields. The visual selection callbacks run once each. **Manual result:** **Not run**.
+4. [Open the fixture](http://localhost:6006/?path=/story/ui-customizers-approved-states--component-inspector) at `/?path=/story/ui-customizers-approved-states--component-inspector`. Keep the Storybook page in Light, select Dark in the inspector and read the outline button before hovering. **Expected:** The preview changes its background and inherited text together. The surrounding page stays Light. **Manual result:** **Not run**.
 
 ## appearance
 
@@ -1113,6 +1141,19 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-editors-review-checks
+
+### Editor panels and revision loading
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--media) at `/?path=/story/ui-editors-approved-panels--media`. Click Add Morning landscape and inspect the empty Media library below it. **Expected:** The Storybook Interactions panel records the Add action with the selected asset. The empty library shows upload guidance. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--import) at `/?path=/story/ui-editors-approved-panels--import`. Read the validation issue in the blocked import fixture and inspect the apply control. **Expected:** The issue is visible and apply is disabled while blocked. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--inline-text) at `/?path=/story/ui-editors-approved-panels--inline-text`. Tab to Edit text and press Enter. Compare the selected and read-only panels. **Expected:** The selected panel invokes the edit callback and the read-only panel offers no edit button. **Manual result:** **Not run**.
+4. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--section-details) at `/?path=/story/ui-editors-approved-panels--section-details`. Read the populated section fields and click Edit section. Compare the empty inspector. **Expected:** The edit action remains available for the populated section. The empty inspector shows selection guidance. **Manual result:** **Not run**.
+5. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-approved-panels--collection-empty) at `/?path=/story/ui-editors-approved-panels--collection-empty`. Open the empty collection editor and inspect the available action. **Expected:** The empty message is visible and adding an entry is available. **Manual result:** **Not run**.
+6. [Open the fixture](http://localhost:6006/?path=/story/ui-portfolio-revision-history-editor--loading) at `/?path=/story/ui-portfolio-revision-history-editor--loading`. Open the loading history fixture and inspect it with the accessibility tree. **Expected:** Loading is announced and no false empty-history message appears. **Manual result:** **Not run**.
+
 ## editor-workspace
 
 **Portfolio editor workspace — manual testing**
@@ -1762,6 +1803,15 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-planning-review-checks
+
+### Planning board and availability window
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-planning-approved-states--board-states) at `/?path=/story/ui-planning-approved-states--board-states`. Compare loading and empty columns and Tab to the empty-state action, then press Enter. **Expected:** Loading and ready-empty content remain distinct. Keyboard activation reaches the column action. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-planning-approved-states--availability-window) at `/?path=/story/ui-planning-approved-states--availability-window`. Focus End time in Valid hours and enter 08:00. Correct it to 17:00 using the same input. **Expected:** Accessible error guidance appears and focus stays on the edited control. A valid range clears the error. **Manual result:** **Not run**.
+
 ## my-calendar
 
 **My Calendar**
@@ -1980,6 +2030,15 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
 
 ---
+
+## ui-layout-review-checks
+
+### Page Builder preview device and appearance
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--preview-device-and-appearance) at `/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--preview-device-and-appearance`. After story playback selects Phone and Dark, select Desktop, then Light. **Expected:** Desktop changes the device and keeps Dark. Light changes only the preview appearance. **Automated result:** The Phone and Dark playback passed. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--layout-and-sections) at `/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--layout-and-sections`. Observe the initial Light fixture, change the preview to Dark, then reset the story. In a disposable Studio draft repeat with stored System appearance and reopen the saved draft. Use [Studio](http://localhost:3001/studio) at `/studio` and open Page Builder for the disposable draft. **Expected:** The fixture resets to Light. A System draft initially follows the browser. The preview override leaves the stored site preference intact. **Manual result:** **Not run**.
 
 ## pageforge-builder
 
@@ -2361,6 +2420,17 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-navigation-review-checks
+
+### Quick Links, Site Header, SearchField and Profile Menu
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-quick-links--grid) at `/?path=/story/ui-navigation-quick-links--grid`. Resize from desktop to phone width and tab through the links. **Expected:** The grid reflows and every visible link gets focus in reading order. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-site-header--approved-widths) at `/?path=/story/ui-navigation-site-header--approved-widths`. Compare the wide and narrow headers and operate the available menu controls. **Expected:** The wordmark and navigation follow their fixture layout and stay operable. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-approved-controls--search) at `/?path=/story/ui-navigation-approved-controls--search`. Enter a search term, then clear it. **Expected:** The accessible field accepts the term and clearing removes it. **Manual result:** **Not run**.
+4. [Open the fixture](http://localhost:6006/?path=/story/ui-navigation-profile-menu--image-and-fallback) at `/?path=/story/ui-navigation-profile-menu--image-and-fallback`. Open both menus and compare their identity rows. **Expected:** One row shows the fictional image and the other initials. Identity remains centered. **Manual result:** **Not run**.
+
 ## profile-menu
 
 **Profile menu manual testing**
@@ -2678,6 +2748,15 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-actions-review-checks
+
+### Destructive buttons and compact CTA sizing
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-button--destructive) at `/?path=/story/ui-actions-button--destructive`. Compare the destructive button in Light, Dark and Copper. **Expected:** The fill and label resolve from the active semantic theme, with readable contrast in the default Light and Dark examples. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Keep the compact CTA at 343 px and resize the outer viewport above and below 640 px. **Expected:** The standard compact CTA keeps 24 px padding at both widths and the action rail stays 293 px wide when the container is 343 px. **Manual result:** **Not run**.
+
 ## shared-buttons
 
 **Shared buttons**
@@ -2778,6 +2857,62 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 - **Cards.** Open Catalog Item Card, Metric Card, and the Card variant matrix. Check selected and unavailable catalog items, portrait and landscape previews, trend direction, compact metrics, and ghost and outline surfaces.
 - **Forms.** Change a product option with the keyboard and submit its native form. Verify disabled and unavailable options. Compare standard and comfortable Input, labeled TextField, and empty, filled, focused, and invalid OTP cells.
 - **Layout.** Inspect compact List, Scroll Area, both Resizable track orientations, Static Paper, and Page Header with and without a title. Resize a pane with the keyboard. In Background, combine image, pattern, overlay, and effect.
+
+## shared-typography-headings
+
+Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark at phone and desktop widths. The [Typography implementation record](../designs/figma-ui-ready.md#typography-implementation-checks) lists the automated checks.
+
+1. Open [Approved typography roles](http://127.0.0.1:6006/?path=/story/ui-typography-typography--approved-roles) at `/?path=/story/ui-typography-typography--approved-roles`. Compare heading weights, code and overline. Expect the visual h4 sample to expose heading level 2. Manual result **Not run**.
+2. Open [Responsive section headings](http://127.0.0.1:6006/?path=/story/ui-typography-section-heading--responsive-compositions) at `/?path=/story/ui-typography-section-heading--responsive-compositions`. Resize from phone to desktop and inspect the library-stat example. Expect its stat and accent to wrap with the title. Manual result **Not run**.
+3. Open [Page heading roles](http://127.0.0.1:6006/?path=/story/ui-typography-page-heading--approved-roles) at `/?path=/story/ui-typography-page-heading--approved-roles`. Inspect the Off and Centered Page examples at a phone width. Expect Off to retain breadcrumb and actions and Centered Page to center its action row. Manual result **Not run**.
+
+## ui-forms-review-checks
+
+### Themed form error copy
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-forms-text-field--approved-states) at `/?path=/story/ui-forms-text-field--approved-states`. Compare the invalid TextField in Light, Dark and Copper. Inspect the error copy, required marker and invalid border. **Expected:** Error copy and required markers follow the scoped destructive text token. The invalid border follows the destructive border color. **Manual result:** **Not run**.
+
+## forms-library-implementation
+
+Start `pnpm storybook` locally. Use the fictional story data and switch between light, dark and Copper Light. Use Platform Dark for sign-in and the selected-file example. Review at phone and wider viewport sizes. The [Forms batch record](../designs/figma-ui-ready.md#forms-batch-checks) lists the automated results. Manual replay remains **Not run**.
+
+1. In [Input](http://127.0.0.1:6006/?path=/story/ui-forms-input--approved-states) and [Textarea](http://127.0.0.1:6006/?path=/story/ui-forms-textarea--approved-states), use `/?path=/story/ui-forms-input--approved-states` and `/?path=/story/ui-forms-textarea--approved-states`. Tab through both sizes, edit the long input value and add a line to the textarea. Expect a visible focus ring, editable single-line input and a growing textarea. Manual result **Not run**.
+2. In [Form](http://127.0.0.1:6006/?path=/story/ui-forms-form--approved-layout) at `/?path=/story/ui-forms-form--approved-layout`, enter a fictional name and activate **Save changes**. Expect the submitted name in the output and the action below the field. Manual result **Not run**.
+3. In [Tabs](http://127.0.0.1:6006/?path=/story/ui-forms-tabs--long-label) at `/?path=/story/ui-forms-tabs--long-label`, focus **Account** and press Right Arrow. Expect the Security panel to activate and the long Turkish tab label to keep its full accessible name. Manual result **Not run**.
+4. In [SettingsRow](http://127.0.0.1:6006/?path=/story/ui-forms-settings-row--narrow-switch-off) at `/?path=/story/ui-forms-settings-row--narrow-switch-off`, tab to the switch and press Space. Expect the switch to change state with the Turkish copy wrapped beside it. Manual result **Not run**.
+5. In [FileUpload](http://127.0.0.1:6006/?path=/story/ui-forms-file-upload--native-form) at `/?path=/story/ui-forms-file-upload--native-form`, choose a fictional text file and activate **Reset**. Expect the filename to appear, then clear along with the native form field. Manual result **Not run**.
+6. In [Site Login](http://127.0.0.1:6006/?path=/story/ui-forms-site-login-sign-in-page--default&globals=brand:platform;mode:dark) at `/?path=/story/ui-forms-site-login-sign-in-page--default`, use the password visibility button, then locate the policy and return links with the keyboard. Expect the password to alternate between hidden and visible and the links to have usable focus. Manual result **Not run**. Real provider sign-in and account changes were outside the fixture check.
+
+7. In [Select](http://127.0.0.1:6006/?path=/story/ui-forms-select--keyboard), tab to the trigger and press Enter. Press Down Arrow twice, confirm Compact stays focused as the disabled option is skipped, then press Enter. Reopen and press Escape to return focus to the trigger. In [Approved Triggers](http://127.0.0.1:6006/?path=/story/ui-forms-select--approved-triggers), check that long labels clear the chevron at both heights. Manual result **Not run**.
+
+## actions-selection-and-cta
+
+Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark. Automated results are in the [Actions record](../designs/figma-ui-ready.md#actions-implementation-checks).
+
+1. Open [Selection Action Bar](http://127.0.0.1:6006/?path=/story/ui-actions-selection-action-bar--stacked) at `/?path=/story/ui-actions-selection-action-bar--stacked`. Tab to **Choose a different template** and press Enter. Expect the fixture callback to fire and the selection copy to stay visible. Manual result **Not run**.
+2. Open [Compact CTA](http://127.0.0.1:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Inspect both 343 px specimens. Expect long Turkish labels to wrap within each button and both buttons to fit the content rail. Manual result **Not run**.
+
+## ui-feedback-review-checks
+
+### Banner tones, status labels and avatar fallback
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--inline-messages) at `/?path=/story/ui-feedback-approved-states--inline-messages`. Compare the information, success and error banners in Light and Dark. **Expected:** Each uses its corresponding semantic styling and keeps readable text. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--loading-and-status) at `/?path=/story/ui-feedback-approved-states--loading-and-status`. Inspect the labeled and decorative indicators in the accessibility tree. **Expected:** The labeled indicator has its status name. The decorative version has no separate announcement. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-feedback-approved-states--avatars) at `/?path=/story/ui-feedback-approved-states--avatars`. Compare the image and initials fixtures at all three sizes. **Expected:** The fictional avatar loads at each size and initials remain visible in the fallback example. **Manual result:** **Not run**.
+
+## ui-socials-review-checks
+
+### Socials threads, comments and composer
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--threads) at `/?path=/story/ui-socials-approved-states--threads`. Compare the empty thread and expand and collapse the available replies with the keyboard. **Expected:** The empty message is visible. The disclosure changes reply visibility and announces its state. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--composers) at `/?path=/story/ui-socials-approved-states--composers`. Activate a secondary composer action, then enter a message and submit. **Expected:** The secondary action leaves the draft in place. Submit sends it once. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-socials-approved-states--reactions) at `/?path=/story/ui-socials-approved-states--reactions`. Tab through the reactions panel and activate a filter. **Expected:** The selected filter exposes its pressed state and the panel remains keyboard accessible. **Manual result:** **Not run**.
 
 ## shared-ui-inventory
 
@@ -2948,7 +3083,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 | [display/media](../../packages/ui/src/display/media) | See group exports | UI/Display/Media/Work Media | Pending |
 | [display/table](../../packages/ui/src/core/table.tsx) | `@shared/ui/table` | UI/Display/Table | Pending |
 | [display/timeline](../../packages/ui/src/display/timeline) | `@shared/ui/timeline` | UI/Display/Timeline | Pending |
-| [display/typography](../../packages/ui/src/display/typography) | `@shared/ui/typography` | UI/Display/Typography | Pending |
+| [typography](../../packages/ui/src/typography) | `@shared/ui/typography` | UI/Typography | Pending |
 
 ### Cards
 
@@ -3479,6 +3614,34 @@ Reference: [Once UI Card](https://docs.once-ui.com/components/card). Use the loc
 
 ---
 
+## ui-cards-review-checks
+
+### Cards disclosure and hover media
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-cards-card--approved-reveal-poses) at `/?path=/story/ui-cards-card--approved-reveal-poses`. Inspect the initially expanded card. Activate the labeled disclosure twice with Enter. **Expected:** The expanded card starts open. The visible label and expanded state follow each toggle. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-cards-card--hover-overlay-single-image) at `/?path=/story/ui-cards-card--hover-overlay-single-image`. Move the pointer in and out and tab to the card action. **Expected:** The single image remains visible and the action remains keyboard reachable. **Manual result:** **Not run**.
+
+## ui-overlays-review-checks
+
+### Overlay sizing, names and return focus
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-overlays-gallery-lightbox--external-trigger) at `/?path=/story/ui-overlays-gallery-lightbox--external-trigger`. Open Preview gallery and press Escape. Repeat using the built-in trigger in the keyboard navigation fixture. **Expected:** Focus returns to the control that opened each gallery. Arrow keys move between items. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-overlays-approved-disclosures--command-modal) at `/?path=/story/ui-overlays-approved-disclosures--command-modal`. Open the accessibility tree and inspect the dialog. **Expected:** Workspace commands is the dialog name and Search the workspace actions is its description. **Manual result:** **Not run**.
+3. [Open the fixture](http://localhost:6006/?path=/story/ui-overlays-approved-modals--dialog-large) at `/?path=/story/ui-overlays-approved-modals--dialog-large`. Set the viewport to 720 px, then to at least 960 px. **Expected:** The panel is 688 px wide at 720 px with both margins visible, and reaches 896 px at desktop width. **Manual result:** **Not run**.
+
+## ui-displays-review-checks
+
+### CodeBlock overflow and FeatureMasonry
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-display-approved-states--code) at `/?path=/story/ui-display-approved-states--code`. Narrow the viewport, scroll the long code line horizontally and inspect the caller class on the example. **Expected:** The code scrolls within its wrapper, the page keeps its width and the caller class stays on the intended element. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-display-approved-states--compact-masonry) at `/?path=/story/ui-display-approved-states--compact-masonry`. Set a narrow canvas and count the six tiles. **Expected:** Six cards remain readable in the compact composition with contained media and no horizontal page scroll. **Manual result:** **Not run**.
+
 ## shared-ui
 
 **Shared controls, Card types, tooltips and homepage motion**
@@ -3586,6 +3749,15 @@ Local app cross-check with the existing fixture server
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-chat-review-checks
+
+### Chat composer and message metadata
+
+Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
+
+1. [Open the fixture](http://localhost:6006/?path=/story/ui-chat-approved-states--input-states) at `/?path=/story/ui-chat-approved-states--input-states`. Press Enter in an empty input, then compose text using a system IME and press Enter to confirm composition. Commit the text and press Enter again. Compare disabled Clear. **Expected:** Empty and composing input send nothing. Enter after composition sends once, and disabled Clear leaves content intact. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-chat-approved-states--bubbles) at `/?path=/story/ui-chat-approved-states--bubbles`. Compare the received message showing time and the sent message showing read status. **Expected:** The timestamp and status each follow their own visibility setting. **Manual result:** **Not run**.
 
 ## studio-chat
 

@@ -9,23 +9,31 @@ function VerificationCode({ initialValue = "", invalid = false }) {
   const [value, setValue] = useState(initialValue);
 
   return (
-    <InputOTP
-      aria-invalid={invalid}
-      aria-label="Verification code"
-      maxLength={6}
-      onChange={setValue}
-      pattern={REGEXP_ONLY_DIGITS}
-      value={value}
-    >
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
-        <InputOTPSlot index={3} />
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
-      </InputOTPGroup>
-    </InputOTP>
+    <div className="grid gap-sm">
+      <InputOTP
+        aria-describedby={invalid ? "code-retry" : undefined}
+        aria-invalid={invalid}
+        aria-label="Verification code"
+        maxLength={6}
+        onChange={setValue}
+        pattern={REGEXP_ONLY_DIGITS}
+        value={value}
+      >
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+      {invalid && (
+        <p className="text-sm text-destructive-text" id="code-retry" role="alert">
+          That code did not match. Enter the latest six-digit code.
+        </p>
+      )}
+    </div>
   );
 }
 

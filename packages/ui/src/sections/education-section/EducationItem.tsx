@@ -4,7 +4,7 @@ import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@sha
 
 import { Card } from "../../cards";
 import { TimelineBody, TimelineHeader, TimelineIcon, TimelineItem } from "../../display";
-import { Typography } from "../../display/typography";
+import { Typography } from "../../typography";
 import { educationItemStyles } from "./styles";
 import type { EducationItemOptions } from "./types";
 

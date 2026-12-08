@@ -3,6 +3,8 @@ import type { ColorMode, PortfolioProfile, PortfolioTheme } from "@shared/types"
 export type Accent = NonNullable<PortfolioProfile["appearance"]>["accent"];
 
 export type ThemePickerOptions = {
+  description?: string;
+  heading?: string;
   value: PortfolioTheme;
   accent: Accent;
   mode: ColorMode;

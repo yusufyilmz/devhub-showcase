@@ -28,38 +28,35 @@ function FocusGroup({
   withFocus: readonly FocusItem[];
 }) {
   return (
-    <ul
-      className={cn(
-        "group/focus-cards grid min-w-0 grid-cols-1 gap-sm sm:grid-cols-2 lg:grid-cols-3",
-        className,
-      )}
-    >
-      {withFocus.map((card) => (
-        <li
-          className="min-w-0 motion-safe:transition-opacity motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-has-[li:hover]/focus-cards:not-hover:opacity-75"
-          key={card.src}
-        >
-          <CardBase
-            className="overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)]"
-            interaction="static"
-            layout="plain"
+    <div className={cn("@container min-w-0", className)}>
+      <ul className="group/focus-cards grid min-w-0 grid-cols-1 gap-sm @min-[492px]:grid-cols-2 @min-[744px]:grid-cols-3">
+        {withFocus.map((card) => (
+          <li
+            className="min-w-0 motion-safe:transition-opacity motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-has-[li:hover]/focus-cards:not-hover:opacity-75"
+            key={card.src}
           >
-            <figure>
-              {/* biome-ignore lint/performance/noImgElement: This component supports arbitrary caller-supplied images. */}
-              <img
-                alt={card.alt ?? card.title}
-                className="aspect-[4/3] w-full object-cover"
-                loading="lazy"
-                src={card.src}
-              />
-              <figcaption className="border-t border-border/60 px-md py-sm text-sm font-medium wrap-anywhere">
-                {card.title}
-              </figcaption>
-            </figure>
-          </CardBase>
-        </li>
-      ))}
-    </ul>
+            <CardBase
+              className="overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)]"
+              interaction="static"
+              layout="plain"
+            >
+              <figure>
+                {/* biome-ignore lint/performance/noImgElement: This component supports arbitrary caller-supplied images. */}
+                <img
+                  alt={card.alt ?? card.title}
+                  className="aspect-video w-full object-cover"
+                  loading="lazy"
+                  src={card.src}
+                />
+                <figcaption className="border-t border-border/60 px-md py-sm text-sm font-medium wrap-anywhere">
+                  {card.title}
+                </figcaption>
+              </figure>
+            </CardBase>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -126,7 +123,7 @@ function MetricsGroup({
 }) {
   return (
     <div className={cn("@container", className)}>
-      <div className="grid grid-cols-1 gap-sm @lg:grid-cols-2 @4xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-sm @min-[412px]:grid-cols-2 @min-[836px]:grid-cols-4">
         {withMetrics.map((metric) => (
           <MetricCard key={metric.label} metric={metric} />
         ))}

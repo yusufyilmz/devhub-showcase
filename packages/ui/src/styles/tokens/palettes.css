@@ -1354,3 +1354,20 @@
   --input: color-mix(in srgb, var(--clr-platform-dark-border-strong) 75%, var(--foreground));
   --ring: var(--clr-platform-dark-ring);
 }
+
+/* Destructive action colors for the Page Default palette. */
+[data-theme][data-brand],
+[data-theme][data-portfolio-theme] {
+  --button-danger-fill: var(--destructive);
+  --button-danger-text: var(--destructive-foreground);
+}
+
+[data-theme="light"][data-brand="white"] {
+  --button-danger-fill: rgb(var(--clr-platform-light-destructive-rgb));
+  --button-danger-text: var(--clr-white);
+}
+
+[data-theme="dark"][data-brand="white"] {
+  --button-danger-fill: rgb(var(--clr-platform-dark-destructive-rgb));
+  --button-danger-text: rgb(var(--clr-platform-dark-background-rgb));
+}

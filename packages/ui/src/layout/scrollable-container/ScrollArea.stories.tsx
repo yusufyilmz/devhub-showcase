@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { ScrollArea } from "./ScrollArea";
 
@@ -22,8 +23,14 @@ export const Compact: Story = {
         )}
       </ul>
     ),
-    className: "h-28 w-60 rounded-lg border border-border bg-card text-sm",
+    className: "h-[112px] w-[240px] rounded-lg border border-border bg-card text-sm",
     density: "compact",
     type: "always",
+    viewportLabel: "Settings pages",
+  },
+  play: async ({ canvas, userEvent }) => {
+    const viewport = canvas.getByRole("region", { name: "Settings pages" });
+    await userEvent.tab();
+    await expect(viewport).toHaveFocus();
   },
 };

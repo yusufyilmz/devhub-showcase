@@ -18,7 +18,7 @@ export const cardV2Styles = {
   float: "motion-safe:animate-float",
   glow: "hover:shadow-sm hover:shadow-primary/20 hover:brightness-105",
   overlay:
-    "group/image isolate min-h-64 max-w-sm justify-end overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] p-md",
+    "group/image isolate aspect-video w-full max-w-[512px] justify-end overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] p-md",
   project: "flex w-full flex-col gap-md",
   pulse: "motion-safe:animate-pulse",
   spotlight:

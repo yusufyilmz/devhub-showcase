@@ -10,7 +10,6 @@ import { Button } from "../../actions/button";
 import { IconButton } from "../../actions/icon-button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
 import { CodeBlock } from "../../display/code";
-import { Typography } from "../../display/typography";
 import { Checkbox } from "../../forms/checkbox/checkbox";
 import { Input, Input as LibraryInput } from "../../forms/input/input";
 import { Label, Label as LibraryLabel } from "../../forms/label/label";
@@ -22,8 +21,11 @@ import {
   SelectValue,
 } from "../../forms/select/select";
 import { FlexBetween, FlexCenter, FlexCol, FlexRow } from "../../layout/flex";
+import { ThemeModeSwitch } from "../../theme/theme-mode-switch/ThemeModeSwitch";
+import { Typography } from "../../typography";
 import { componentCustomizerStyles, customizerVariants } from "../customizers/styles";
 import type { ComponentCustomizerProps } from "../customizers/types";
+import { isLook, LookPicker } from "../look-picker/LookPicker";
 
 export function ComponentCustomizer({
   componentName,
@@ -65,6 +67,9 @@ export function ComponentCustomizer({
   };
 
   const renderPropControl = (key: string, value: any, type: string) => {
+    if (key === "look" && isLook(value)) {
+      return <LookPicker onChange={(next) => handlePropChange(key, next)} value={value} />;
+    }
     switch (type) {
       case "boolean":
         return (
@@ -152,19 +157,10 @@ export function ComponentCustomizer({
           </FlexCol>
           <FlexRow gap="sm" wrap>
             {showTheme && (
-              <Select
-                onValueChange={(next) => setSelectedTheme(next as "light" | "dark" | "auto")}
-                value={selectedTheme}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select theme..." />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="auto">Auto Theme</SelectItem>
-                  <SelectItem value="light">Light</SelectItem>
-                  <SelectItem value="dark">Dark</SelectItem>
-                </SelectContent>
-              </Select>
+              <ThemeModeSwitch
+                onValueChange={(next) => setSelectedTheme(next === "system" ? "auto" : next)}
+                value={selectedTheme === "auto" ? "system" : selectedTheme}
+              />
             )}
             <IconButton
               aria-expanded={showCodePanel}
@@ -197,7 +193,10 @@ export function ComponentCustomizer({
               <CardTitle className={componentCustomizerStyles.element14}>Live Preview</CardTitle>
             </CardHeader>
             <CardContent>
-              <FlexCenter className={componentCustomizerStyles.element15}>
+              <FlexCenter
+                className={componentCustomizerStyles.element15}
+                data-theme={selectedTheme === "auto" ? undefined : selectedTheme}
+              >
                 {React.cloneElement(children as React.ReactElement, customProps)}
               </FlexCenter>
             </CardContent>

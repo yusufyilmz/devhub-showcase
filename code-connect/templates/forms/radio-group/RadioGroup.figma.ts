@@ -6,9 +6,16 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const options = instance.getSlot("Options");
+const selected = instance.findConnectedInstances(
+  (option) =>
+    option.codeConnectId() === "mydevstudio-radio-group-item" &&
+    option.getPropertyValue("state") === "checked",
+)[0];
+const value = selected?.executeTemplate().metadata.props?.value;
+const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<RadioGroup defaultValue="option-1">${options}</RadioGroup>`,
+  example: figma.code`<RadioGroup${renderProp("defaultValue", value)}>${options}</RadioGroup>`,
   id: "mydevstudio-radio-group",
   imports: ['import { RadioGroup } from "@shared/ui/radio-group";'],
 };

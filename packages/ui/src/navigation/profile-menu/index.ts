@@ -1,7 +1,8 @@
-export { ProfileMenu } from "./ProfileMenu";
+export { ProfileMenu, ProfileMenuIdentity } from "./ProfileMenu";
 export type {
   ProfileMenuGroup,
   ProfileMenuIcon,
+  ProfileMenuIdentityProps,
   ProfileMenuLink,
   ProfileMenuProps,
   ProfileMenuSignOut,

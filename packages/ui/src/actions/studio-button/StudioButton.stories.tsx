@@ -59,8 +59,8 @@ export const StableLoadingWidth: Story = {
   },
   render: () => (
     <div className="flex flex-wrap gap-md">
-      <StudioButton className="w-36">Continue</StudioButton>
-      <StudioButton className="w-36" loading loadingLabel="Working…">
+      <StudioButton style={{ minHeight: 46, width: 143 }}>Continue</StudioButton>
+      <StudioButton loading loadingLabel="Working…" style={{ minHeight: 46, width: 143 }}>
         Continue
       </StudioButton>
     </div>
@@ -78,4 +78,35 @@ export const DownloadCV: Story = {
 };
 export const Project: Story = {
   args: { children: "See projects", href: "#projects", kind: "project", variant: "outline" },
+};
+
+export const ApprovedVariants: Story = {
+  render: () => (
+    <div className="grid w-full gap-sm">
+      {(
+        [
+          "default",
+          "destructive",
+          "ghost",
+          "link",
+          "outline",
+          "secondary",
+          "primary",
+          "subtle",
+          "text",
+          "unstyled",
+        ] as const
+      ).map((variant) => (
+        <div className="flex flex-wrap gap-s" key={variant}>
+          <StudioButton variant={variant}>Continue</StudioButton>
+          <StudioButton disabled variant={variant}>
+            Continue
+          </StudioButton>
+          <StudioButton loading loadingLabel="Working…" variant={variant}>
+            Continue
+          </StudioButton>
+        </div>
+      ))}
+    </div>
+  ),
 };

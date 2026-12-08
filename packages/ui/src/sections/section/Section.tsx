@@ -1,7 +1,7 @@
 import { Slot } from "@radix-ui/react-slot";
 
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { SectionFrame } from "./section-frame";
-import { SectionHeading } from "./section-heading";
 import { sectionClassName, sectionStyles } from "./styles";
 import type { SectionSurfaceProps } from "./types";
 
