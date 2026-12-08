@@ -39,6 +39,10 @@ For a staged library review, follow the active plan in order: **Design Library â
 - Shipped behavior comes from current React sources, schemas, props, stories and fixtures. A Figma-only critique does not need the whole repository or a running app.
 - [Figma library map](references/figma-library-map.md) finds owners and anchors. Check node IDs and dependencies before relying on them. Distinguish proposals from verified parity.
 
+## Reuse and organization
+
+Start each component or section review with the [UI component catalog](../../../docs/designs/figma-ui-catalog.md). Compare existing masters for the roles in the design, link the appropriate instances, and improve a shared source when the improvement applies across consumers. At category handoff, organize the live canvas by family, layout and viewport, with supporting parts next to their owner. Inspect both the folder overview and the actual desktop and phone examples.
+
 ## Ownership and queues
 
 - Cover owns navigation and guides. Tokens & Themes and Typography own foundations. UI categories own reusable masters. Assets owns shared artwork. Customizers owns value-selection controls.
