@@ -1,87 +1,311 @@
-# MyDevStudio final plan
+# MyDevStudio Implementation Final Plan
 
-December 7, 2026
+December 8, 2026
 
-The core PageForge routes, editor entry points, server-action migrations, and performance changes are already present in code. The remaining work is to prove the signed-in create-to-publish journey, close specific design and accessibility gaps, and verify the shared component library and Code Connect. Installed App Pages still need a product and implementation decision. Each checklist below is open until its acceptance evidence is recorded.
+## 1. Scope and execution order
 
-Complete signed-in release verification first. Figma review and library reconciliation can proceed alongside it. Record code completion, local tests, preview, production rollout, Figma approval, and published Code Connect as separate milestones.
+This plan owns React implementation, design token synchronization, shared UI architecture, component reconciliation, product functionality and release verification.
 
-## 1. Verify the PageForge release path
+Follow the three-plan execution order:
 
-**Already present.** The private workspace lives at `/studio/sites/{siteId}` and the public site at `/{handle}`. The blank-site, template, import, editor, preview, settings, translations, release, domain, collections, and assistant routes exist. The checked-in migrations cover drafts, releases, routes, domains, and related storage. Next.js already defines the legacy `/admin`, `/s/*`, `/p/*`, `/reviews`, and `/domain` redirects.
+1. [Figma Design Library Plan](2026-12-08-figma-design-library-plan.md)
+2. [Implementation Final Plan](2026-12-08-implementation-final-plan.md)
+3. [Figma Code Connect Plan](2026-12-08-figma-code-connect-plan.md)
 
-- [ ] Replay blank, template, and supported AI/import entry points from a signed-in preview session. Verify that first save produces a private draft and an owner editor/preview, and that the first public address is chosen in the release flow. The current create and starter actions still accept a submitted handle, so check the real forms and action contracts before declaring that transition complete. Test duplicate submission, owner isolation, autosave conflicts, unsafe media, reserved handles, and rollback.
-- [ ] Publish and republish real snapshots on an approved preview deployment. Check signed-out rendering, English and Turkish navigation, aliases and legacy redirects, sitemap and robots where applicable, authenticated owner preview, and isolation of draft edits from the current public release. Keep menu inclusion separate from public visibility. Record migration status separately for the repository, local execution, CI, and the hosted project.
-- [ ] Reconcile the six installed App Pages with the product scope. Calendar, Tasks, Board, Jobs, Fitness, and Assistant have design states, while the site Apps route still shows a coming-soon screen. Define each page's title, slug, owner access, public audience, and release state before enabling it. Check calendar consent and read-only public data, tasks completion by keyboard, board moves without dragging, and separation of public Jobs listings from the private tracker. Keep the approved Fitness Today behavior unless its scope changes. The existing Studio Assistant has its own enabled route.
+Begin design implementation after the relevant Figma designs have been approved. Complete shared component reconciliation before starting final Code Connect mappings.
 
-Start with `apps/my-dev-studio/app/studio/sites/actions.ts`, the workspace and public route trees, and `apps/my-dev-studio/uitests/e2e/studio/pageforge/`. Close this track with desktop and phone evidence for draft, preview, release, and public output, plus a two-account isolation check. Record the preview deployment and commit with the results.
+Read root and scoped `AGENTS.md` instructions and applicable repository skills before implementation.
 
-## 2. Close release and performance verification
+Preserve existing functionality, public exports, user data, saved preferences, accessibility and unrelated work.
 
-**Already present.** The core route-to-action waves were implemented across profile, section and CV libraries, import, billing reads and assignment, account preference reads, and portfolio unlock. Request-level caching and narrower UI imports are present on inspected home and editor paths. Playwright already has desktop and mobile projects and a deterministic fixture layer.
+## 2. Implementation checklist
 
-- [ ] Check the migrated actions for signed-out and wrong-owner requests, stale saves, duplicate mutations, and upload size limits including the historical 3 MB case. Refresh stale billing browser tests to use the current action and UI flow. Preserve transport-specific routes for abortable job actions, PDF and export downloads, preference writes using `keepalive`, companion progress, public media, provider callbacks, webhooks, and cron.
-- [ ] Reproduce desktop and mobile performance on the same recorded revision with cold and warm runs. Measure TTFB, LCP, transferred JavaScript, and key server requests for the public home and signed-in editor. Check that inactive editor controls stay lazy and that changes preserve visitor chat and access behavior. The old development timings were about 2.2 s for homepage application code and 2.8 s for the owner editor. Treat them as historical comparisons and report the new measurements with the environment.
-- [ ] Establish a valid signed-in desktop and mobile baseline, including a second account. Verify worker and scenario isolation, fixture reset and API readiness before increasing CI concurrency. Keep visual runs separate, retain traces and screenshots on failure, and report repeated CI times and failure counts before claiming the speedup.
+### P2.1 — Audit Figma and React parity
 
-Start with `apps/my-dev-studio/app/api/`, `apps/my-dev-studio/uitests/e2e/studio/billing/`, and the Playwright configuration. A release record should include typecheck and build results, targeted tests, and browser evidence.
+- [ ] Use the finalized [MyDevStudio Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) as the design source of truth.
+- [ ] Inventory approved Figma component families and existing React exports.
+- [ ] Classify each component as Keep, Update, Create, Move, Merge or Exclude.
+- [ ] Compare component properties, variants, slots, themes and responsive behavior.
+- [ ] Identify missing implementations and incompatible public APIs.
+- [ ] Establish existing test, build and Storybook baselines.
+- [ ] Record approved ownership and dependencies.
+- [ ] Reuse the inventories from the Figma plan rather than duplicating them.
 
-## 3. Finish the ChatGPT Job Hunter import rollout
+### P2.2 — Synchronize foundations, themes and variables
 
-**Already present.** The versioned import, preview and confirm flow, idempotent account-scoped writes, report history, and feature gate were implemented. An earlier targeted test run passed. That run only proved the signed-out redirect in the browser because the signed-in runner landed on the public welcome screen.
+Complete foundation changes before implementing dependent components.
 
-- [ ] Use a working signed-in preview to exercise paste, preview, confirm, and re-import on desktop and phone. Cover empty reports, the five/six-item boundary, malicious URLs, duplicate imports, and isolation between two accounts. Confirm that imported results remain unverified and unscored and generate no notifications or applications.
-- [ ] Verify `20261121033000_chatgpt_job_import_reports.sql` at each applicable migration stage. Check the hosted rate-limit dependency and feature-gate behavior before requesting rollout approval. Capture test results and environment explicitly.
+- [ ] Compare finalized Figma variable collections with `packages/ui/src/styles/tokens` and existing theme definitions.
+- [ ] Synchronize primitive, semantic and component tokens.
+- [ ] Synchronize supported brand palettes and Light/Dark appearance modes.
+- [ ] Implement the approved Platform Dark default for platform interfaces and generic page designs.
+- [ ] Preserve independent customer themes, branded templates and saved appearance preferences.
+- [ ] Synchronize typography, spacing, sizing, radius, borders, shadows and gradients.
+- [ ] Preserve the four shadow levels: `none`, `soft`, `medium`, `strong`.
+- [ ] Verify theme persistence, SSR, hydration and appearance switching.
+- [ ] Resolve approved contrast findings, including affected light Violet, Emerald and Slate states.
+- [ ] Preserve Georgia in React and the documented Source Serif 4 Figma stand-in.
+- [ ] Reconcile the shared Background and Glow components.
 
-Use `docs/testing/manual/chatgpt-job-import.md` and the Studio Job Hunter browser spec as the starting points.
+Support the approved Background effects:
 
-## 4. Finish the Figma product review and React parity
-
-**Recorded baseline.** The December 7 product review covered Sections, Pages, App Pages, Template Pages, and Template App Pages. It recorded 241 canvas rows, 64 mapped V12 references, 47 rendered or played specimens, and 108 active sections with 68 Keep, 38 Improve, and two Blocked. Those are historical review counts. Use the existing approved originals and record each new decision against the exact node and viewport. [MyDevStudio Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio)
-
-- [ ] **Create and editor.** Play through the corrected title-only and first-publication Figma prototype flows on desktop and phone. Keep product interface copy in `@shared/i18n` and authored template copy with the template. Verify the real editor's Preview, Sections, and Edit states on a phone, including focus, software keyboard, unsaved edits, and clear copy for Public versus In menu. Verify the linked desktop and mobile Visitor Chat compositions against the real public gates and behavior.
-- [ ] **Templates and app pages.** Review the full page set, branding, artwork, navigation, and destinations for Portfolio, Olive & Ember, Fieldnotes, Wild Grove, Mellow, and Tallyboard before the wider catalog. Resolve the advertised page mismatches in Olive & Ember and Wild Grove, the blank Wild Grove product-detail thumbnail, and placeholder links in Mellow and Tallyboard. Preserve stable registry IDs. Mark incomplete pages and unsupported actions distinctly in the review. Assess App Pages against the contracts in §1.
-- [ ] **Sections.** Keep the existing shared spacing primitives and finish the section-family and mixed-page checks. Obtain the missing 1440 Skills and Languages specimens. Verify page and nested spacing at 320, 390, 768, 1024, and 1440 px, with light/dark, Cyan, keyboard, 200% zoom, and reduced motion where applicable. Review explicit light overrides on Experience and YouTube, inherited Button and Tabs instances on CTA and Calendar Link, and the missing `SectionHeading` text and visibility bindings across its nine variants (start at `117:332`). Preserve approved section variants and keep Services’ existing card/list compatibility.
-- [ ] **Foundations.** Resolve approved contrast fixes for Cyan Daily Tasks and the affected light Violet, Emerald, and Slate primary and muted text. Verify at least 4.5:1 for normal text in the affected states. Preserve the four shadow settings (`none`, `soft`, `medium`, `strong`) and verify saved values, SSR, and computed shadow geometry from `xs` through `2xl` at the default level. Preserve Georgia in React and the documented Source Serif 4 stand-in in Figma. Verify Background/Glow against approved placements. Keep the FolderStack alternative as a proposal until approved.
-
-For each reviewed item record the design decision, exact Figma node or code/story, viewport, and remaining issue. Record design approval, React parity, and browser behavior separately. Apply design changes to approved scope only.
-
-### Pages implementation evidence
-
-The requested Pages batch was implemented in Figma. Existing Turkish specimens were restored to their pre-batch copy. The English Create card descriptions remain updated.
-
-| Scope | Applied and verified in Figma |
+| Effect | Implementation requirement |
 | --- | --- |
-| Title-only Create | The desktop and phone Create private draft controls link to blank private editor specimens 1076:18895 and 1076:19151. Native readback verified both destinations. The phone render shows one blank Home page and explicitly confirms that the draft is private. |
-| Simulated publishing | Desktop and phone address screens link to dedicated first-publication reviews for the chosen two pages. Each review links to the corresponding existing live confirmation. The existing three-page review separately links to a three-page confirmation. Verified the native links, phone review and both phone confirmation states. |
-| Visitor Chat | The 1440 and 375 frames use linked portfolio ChatWindow variants. The published header/footer slots remain in place. The visible privacy text limits answers to the published portfolio. Reviewed both renders and the reference unavailable/access states. |
-| Examples proposal | Olive Kitchen, Fieldnotes, Wild Grove and Studio Mellow now use matching artwork on the two GPT proposal boards. All eight card artwork properties and both page renders were verified. Existing labels and card interactions remain intact. |
-| English Create card descriptions | Aligned Alex Rivera, Fieldnotes and Wild Grove page-set copy with the pages shown in the reviewed Figma compositions. Verified the native labels and 1440 render. This describes the current design specimens. Registry availability is a separate check. |
+| `home-orbit` | Preserve the existing homepage visual composition |
+| `login-orbit` | Reusable login orbit effect |
+| `milky-way` | Shared assistant and chat backdrop |
+| `folded-light` | Site creation effect |
+| `portfolio-halo` | Portfolio and library compositions |
+| `aurora` | General soft atmospheric effect |
+| `grid` | Subtle workspace and planning effect |
+| `spotlight` | Focused content and settings effect |
+| `waves` | Preview and editorial effect |
 
-The browser surface was unavailable and the Figma desktop presentation attempt timed out. Prototype destination verification is based on the saved interactions and rendered target frames. Live app behavior remains outside this batch.
+Verify existing additional effects and their supported configuration. Implement reduced-motion alternatives and avoid unnecessary animation in utility interfaces.
 
-## 5. Finish library reconciliation and Code Connect
+### P2.3 — Align UI architecture with Figma
 
-**Recorded baseline.** The December 7 library review counted 387 active masters or sets, 59 archived records, and 877 icons tracked separately. It recorded 169 local template mappings (145 custom and 24 shadcn) and 281 named snippet references. An authenticated dry-run and Dev Mode readback were still open. The live Button, StudioButton, and CTABlock mappings had known older paths.
+Organize shared components according to their approved Figma ownership.
 
-- [ ] Confirm eligible published masters and eligible unique public React exports from the current library and source. Report local parsing, published mappings, and variant coverage separately. Validate component ownership, property and nested-instance bindings, and dispositions for the 212 newly inventoried rows before relying on coverage counts.
-- [ ] Resolve the Button pilot before expanding. Verify the StudioButton's 16 px loader in a real browser, an icon-only Button's nested icon and accessible name, and determinate Progress across Storybook, keyboard/accessibility, and Dev Mode. Review other foundations first, then Cards, Forms, Menus, Feedback, Layout, Display and Navigation, followed by Planning, Social, Studio, Chat, and the remaining section families.
-- [ ] Run an authenticated dry-run after the local templates pass. With approval, publish the reviewed mappings and verify the exact Figma component ID, import path, snippet, properties, and variant behavior in Dev Mode. Keep the evidenced published count separate from local coverage. Rebuild only the evidence needed for the current batch from Figma, React, and Storybook.
+Target structure under `packages/ui/src`:
 
-## 6. Keep the Mezatonline shared UI proposals separate from the release
+| Directory | Responsibility |
+| --- | --- |
+| `styles` | Design tokens, colors and foundations |
+| `theme` | Theme provider, palettes and preferences |
+| `icons` | Shared icons |
+| `core` | shadcn primitives |
+| `typography` | Typography, Eyebrow, PageHeading and SectionHeading |
+| `actions` | Buttons, CTA and action bars |
+| `cards` | Card families and reusable panels |
+| `forms` | Inputs, selection controls and forms |
+| `overlays` | Dialogs, sheets, popovers and menus |
+| `feedback` | Alerts, badges, statuses and loading states |
+| `layout` | Layout primitives, Background, Hero and Paper |
+| `planning` | Calendars, scheduling, tasks and boards |
+| `socials` | Activity, comments and social components |
+| `editors` | Editor controls, preview and selection components |
+| `displays` | Collections, media, data and document displays |
+| `navigation` | Navigation, headers, footers and menus |
+| `chat` | Shared chat and assistant presentation |
+| `customizers` | Theme and component customization |
+| `assets` | Approved reusable visual assets |
+| `sections` | Reusable website and application sections |
 
-The audit recorded 20 candidates, with 10 existing equivalents, nine partial matches, and one product-specific pattern. This is a follow-up when explicitly prioritized.
+Keep product-specific modules such as `pageforge`, `portfolio` and `studio` separate where they own domain behavior.
 
-- [ ] Confirm the approved candidates and then extend existing shared components where they fit. The proposals include semantic Banner and StatusIndicator, localized Lightbox controls and single-image layout, a localized CardGroup trigger with sparse metrics and stable IDs, opt-in PageHeader composition, and overlay or ghost/outline Card variants with accessible reveal behavior.
-- [ ] Verify backward-compatible defaults, keyboard behavior, and English/Turkish controls in the affected apps. Keep auction-specific UI and business behavior in Mezatonline. Consider Code Connect after the React API is approved and illustrated.
+- [ ] Establish the dedicated Typography directory.
+- [ ] Reconcile the current `display/typography`, `layout/page-header` and `sections/section/section-heading.tsx` implementations.
+- [ ] Align the existing `display` category with the approved Displays ownership.
+- [ ] Move generic components to their appropriate owners.
+- [ ] Review circular dependencies and package boundaries.
+- [ ] Update package exports, subpath imports, tests and consumers.
+- [ ] Provide compatibility exports where required.
+- [ ] Align Storybook categories and component titles with Figma.
+- [ ] Update affected architecture documentation and catalogs.
+- [ ] Verify existing apps continue to build after migration.
 
-### Shared Component Extraction & Migration
+Do not rename files or public APIs merely for cosmetic consistency. Establish the final ownership and migrate intentionally.
+
+### P2.4 — Reconcile existing UI components
+
+Implement approved component improvements in dependency order:
+
+1. Typography and Core.
+2. Actions and Cards.
+3. Forms and Overlays.
+4. Feedback and Layout.
+5. Planning and Socials.
+6. Editors, Displays and Navigation.
+7. Chat, Customizers and Assets.
+
+- [ ] Compare existing implementations with approved Figma masters.
+- [ ] Reconcile all Heading, PageHeading and SectionHeading variants.
+- [ ] Separate semantic heading levels from visual typography variants.
+- [ ] Verify all approved text, boolean, variant, slot and nested component properties.
+- [ ] Reconcile Button, StudioButton, CTABlock and Progress pilot findings.
+- [ ] Verify accessible icon-only actions and the StudioButton loading indicator.
+- [ ] Preserve backward-compatible component defaults.
+- [ ] Remove unnecessary duplicate implementations.
+- [ ] Update stories, documentation and tests for changed components.
+
+### P2.5 — Implement missing UI components
+
+Use the approved component gap inventory in the Figma Design Library plan.
+
+- [ ] Implement approved missing reusable components.
+- [ ] Extend existing components instead of creating duplicates.
+- [ ] Reconcile page-derived patterns, including selection action bars, editor toolbars, preview toolbars, settings rows, layout pickers and planning controls.
+- [ ] Reconcile existing React implementations that lack matching Figma contracts.
+- [ ] Complete ThemeCustomizer and ComponentCustomizer parity.
+- [ ] Support meaningful states, responsive layouts and semantic variables.
+- [ ] Add Storybook stories, tests and public exports.
+- [ ] Keep unapproved concepts, including FolderStack alternatives, outside implementation scope.
+
+### P2.6 — Generalize homepage and page components
+
+Use the approved Homepage Component Review and page-derived component inventory from the Figma plan.
 
 - [ ] Audit `packages/ui/src/sections/home-section`.
-- [ ] Follow the approved component ownership defined in the Figma Design Library plan.
-- [ ] Extract reusable components into their appropriate UI categories.
-- [ ] Remove unnecessary Home prefixes.
-- [ ] Parameterize content, actions and configuration.
-- [ ] Keep route-specific logic and translations in the application.
+- [ ] Review the existing [Platform Dark Storybook homepage](http://localhost:6006/?path=/story/apps-my-dev-studio-views-home-home-page--signed-in&globals=brand:platform;mode:dark).
+- [ ] Extract reusable components into their approved shared UI categories.
+- [ ] Remove unnecessary Home prefixes from genuinely reusable components.
+- [ ] Reconcile carousel, masonry, ThemePicker, ThemeLab, SectionLibrary, ChatLauncher, FAQ and CTA compositions.
+- [ ] Reuse existing Carousel, MasonryGrid, ItemCollections and other compatible components.
+- [ ] Parameterize content, actions, variants and configuration.
+- [ ] Keep route-specific behavior, data loading and translations with the appropriate application owner.
 - [ ] Update exports, consumers, stories and tests.
-- [ ] Verify visual and behavioral parity.
+- [ ] Preserve the approved homepage appearance and behavior.
+
+Pages compose the library; they do not own reusable UI components.
+
+### P2.7 — Reconcile the Section Library
+
+- [ ] Implement all approved reusable section families and variants.
+- [ ] Verify section composition, spacing and heading contracts.
+- [ ] Reuse finalized shared UI components.
+- [ ] Resolve remaining nested Checkbox, Button, Tabs and heading dependency findings.
+- [ ] Preserve approved Services variants and editorial layouts.
+- [ ] Complete missing Skills and Languages desktop specimens where applicable.
+- [ ] Verify existing section data contracts and registry IDs.
+- [ ] Review mixed-page compositions, empty states and long content.
+- [ ] Update section editors, renderers, catalogs and stories.
+
+### P2.8 — Implement approved pages and templates
+
+#### Platform
+
+- [ ] Reconcile Marketing and Access pages.
+- [ ] Implement the merged My Studio dashboard and separate Site Studio.
+- [ ] Verify site creation, template selection, import and private draft flows.
+- [ ] Reconcile the Page, Portfolio and CV editors.
+- [ ] Verify preview, visibility, publishing, settings, translations, domains and billing.
+- [ ] Reconcile PageForge AI, Studio Chat and Template Library.
+- [ ] Verify editor Preview, Sections and Edit states on mobile.
+- [ ] Preserve product interface translations in `@shared/i18n`.
+
+#### User Websites and Templates
+
+- [ ] Reconcile canonical Website Pages.
+- [ ] Verify template page sets, artwork, navigation and real destinations.
+- [ ] Prioritize Portfolio, Olive & Ember, Fieldnotes, Wild Grove, Mellow and Tallyboard.
+- [ ] Resolve page-set mismatches, the Wild Grove product-detail thumbnail and placeholder links.
+- [ ] Preserve template branding, authored copy, typography and theme preferences.
+- [ ] Preserve stable template and section registry IDs.
+- [ ] Reuse approved shared components and sections.
+- [ ] Verify Visitor Chat uses only permitted published content.
+
+#### User Applications
+
+- [ ] Reconcile Management, Tasks, Productivity, Boards, Calendar, Fitness, Nutrition, Jobs and Assistant designs.
+- [ ] Define installed app-page contracts, slugs, owner access, public audience and release state.
+- [ ] Verify which capabilities are implemented, missing or unsupported before enabling them.
+- [ ] Preserve approved Fitness behavior.
+- [ ] Keep connected sources and private records private.
+- [ ] Limit public demos to sample data and explicitly approved content.
+- [ ] Verify calendar consent, keyboard task completion and accessible board moves.
+- [ ] Separate public job listings from private application tracking.
+
+### P2.9 — Verify responsive behavior and accessibility
+
+- [ ] Verify relevant 320, 390, 768, 1024 and 1440 px layouts.
+- [ ] Verify desktop, tablet and mobile navigation.
+- [ ] Verify English and Turkish content and long labels.
+- [ ] Verify Platform Dark, supported alternate palettes and Light/Dark modes.
+- [ ] Verify normal text contrast of at least 4.5:1 where applicable.
+- [ ] Verify keyboard navigation, focus, accessible names and 200% zoom.
+- [ ] Verify reduced motion and animation behavior.
+- [ ] Verify loading, empty, error, disabled, retry and recovery states.
+- [ ] Run Storybook component and browser interaction checks.
+- [ ] Verify affected apps for visual and behavioral regressions.
+
+### P2.10 — Complete product, performance and release verification
+
+#### PageForge release path
+
+Existing private workspaces live at `/studio/sites/{siteId}`, with public sites at `/{handle}`.
+
+- [ ] Replay signed-in blank, template, AI and supported import journeys.
+- [ ] Verify first save produces a private draft.
+- [ ] Confirm the first public address is selected during publication.
+- [ ] Verify duplicate submissions, owner isolation, autosave conflicts, unsafe media, reserved handles and rollback.
+- [ ] Verify real snapshot publication and republication on an approved preview deployment.
+- [ ] Check draft versus public release isolation.
+- [ ] Keep menu inclusion separate from public visibility.
+- [ ] Check localized navigation, aliases, legacy redirects, sitemap and robots.
+- [ ] Record database migration status independently for repository, local, CI and hosted environments.
+- [ ] Verify desktop and phone flows with at least two accounts.
+
+Start with `apps/my-dev-studio/app/studio/sites/actions.ts` and `apps/my-dev-studio/uitests/e2e/studio/pageforge/`.
+
+#### Performance and migrated actions
+
+- [ ] Verify signed-out and wrong-owner requests, stale saves, duplicate mutations and upload limits.
+- [ ] Refresh stale billing browser tests.
+- [ ] Preserve transport-specific routes for downloads, abortable operations, callbacks, webhooks, cron and applicable `keepalive` requests.
+- [ ] Measure cold and warm TTFB, LCP, transferred JavaScript and key server requests.
+- [ ] Verify inactive editor controls remain lazy.
+- [ ] Establish deterministic signed-in browser fixtures and account isolation.
+- [ ] Verify CI reliability before increasing concurrency.
+- [ ] Record comparable performance measurements and actual environment details.
+
+#### Job Hunter import rollout
+
+- [ ] Verify signed-in paste, preview, confirm and re-import journeys.
+- [ ] Cover empty reports, the five/six-item boundary, malicious URLs, duplicates and account isolation.
+- [ ] Confirm imported results remain unverified and unscored and generate no notifications or applications.
+- [ ] Verify `20261121033000_chatgpt_job_import_reports.sql` at applicable migration stages.
+- [ ] Verify the hosted rate-limit dependency and feature gate.
+
+Reference `docs/testing/manual/chatgpt-job-import.md`.
+
+#### Final engineering verification
+
+- [ ] Run applicable repository checks, including `pnpm check`.
+- [ ] Run focused unit and integration tests.
+- [ ] Run affected Storybook and Playwright checks.
+- [ ] Verify shared package and affected application builds.
+- [ ] Regenerate and validate catalogs where required.
+- [ ] Review package exports, architecture and documentation.
+- [ ] Record actual commands, results, blockers and skipped checks.
+- [ ] Obtain approval before any deployment or publication.
+
+## 3. Mezatonline proposals
+
+Keep Mezatonline shared UI proposals separate from the MyDevStudio release unless explicitly prioritized.
+
+Reuse approved generic Banner, StatusIndicator, Lightbox, CardGroup, PageHeader and Card improvements where compatible.
+
+Keep auction-specific UI and business behavior in Mezatonline. Verify backward-compatible defaults, localization and accessibility.
+
+## 4. Preserved evidence
+
+The December 7 review recorded 241 canvas dispositions, 64 mapped V12 references and 47 rendered or played specimens. The 108-board view contained 68 Keep, 38 Improve and two Blocked.
+
+Preserve prior implementation, performance and design review evidence. Treat historical measurements and test outcomes as baselines, not current verification.
+
+Use the [Figma Design Library plan](2026-12-08-figma-design-library-plan.md) for finalized component decisions and approved design references.
+
+## 5. Code Connect handoff
+
+For each completed reusable family, record:
+
+`Family | Figma node/key | React source | Public export | Approved props/variants | Story | Verification | Remaining gap`
+
+Hand off only stable, verified component contracts to the [Code Connect Plan](2026-12-08-figma-code-connect-plan.md).
+
+Do not create final mappings for components whose public APIs, ownership or variants are still changing.
+
+## 6. Completion criteria
+
+Implementation is complete when:
+
+- Approved themes and variables are synchronized.
+- Shared UI ownership is aligned with Figma.
+- Approved missing components and variants are implemented.
+- Sections, pages and templates consume the shared library.
+- Relevant behavior, accessibility, tests and builds are verified.
+- Remaining gaps are documented and explicitly accepted.
+- Final component contracts are ready for Code Connect.
+
+Code Connect publication is not part of this plan.

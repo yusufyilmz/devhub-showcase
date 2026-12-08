@@ -436,6 +436,7 @@ export const portfolioExamples: PortfolioExample[] = [
     type: "creator",
   }),
 ];
+
 const templateByType = {
   consultant: "consultant",
   creator: "retail",
