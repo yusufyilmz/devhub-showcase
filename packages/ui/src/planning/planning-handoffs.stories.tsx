@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within } from "storybook/test";
 
@@ -105,14 +107,18 @@ export const AvailabilityWindow: Story = {
     );
     await expect(invalid.getByRole("button", { name: "Remove" })).toBeVisible();
   },
-  render: () => (
-    <div className="grid gap-sm">
-      <section aria-label="Valid hours">
-        <TimeWindow onRemove={fn()} value={{ end: "17:00", start: "09:00" }} />
-      </section>
-      <section aria-label="Invalid hours">
-        <TimeWindow onRemove={fn()} value={{ end: "08:00", start: "09:00" }} />
-      </section>
-    </div>
-  ),
+  render: function AvailabilityFixture() {
+    const [valid, setValid] = useState({ end: "17:00", start: "09:00" });
+    const [invalid, setInvalid] = useState({ end: "08:00", start: "09:00" });
+    return (
+      <div className="grid gap-sm">
+        <section aria-label="Valid hours">
+          <TimeWindow onChange={setValid} onRemove={fn()} value={valid} />
+        </section>
+        <section aria-label="Invalid hours">
+          <TimeWindow onChange={setInvalid} onRemove={fn()} value={invalid} />
+        </section>
+      </div>
+    );
+  },
 };
