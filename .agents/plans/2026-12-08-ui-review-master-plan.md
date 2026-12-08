@@ -8,7 +8,7 @@ December 8, 2026. Use this plan to select work, the folder plan to review each F
 2. **Section Library.** Work through the fourteen folder plans below after the UI folders have a disposition for each family. Begin with Services. A section can proceed once its own required dependencies are accepted. Carry forward outstanding holds for the affected sections.
 3. **Pages.** Stop this queue at the end of the Section Library. The portfolio-builder page and template review follows in the [broader design review plan](2026-12-08-figma-design-review-plan.md). An agent may inspect a consuming page for evidence at any stage.
 
-The live December 8 inventory contains 254 UI masters or sets, 122 section masters or sets, and 12 foundation boards. Each row represents one standalone component or variant set, including reusable internal parts. Variants remain under their set. Archive, working copies, report previews and private prototype masters are outside the review inventory. Some current instances still point to those sources. The relevant folder rows identify them.
+The live December 8 inventory contains 258 UI masters or sets, 122 section masters or sets, and 12 foundation boards. Each row represents one standalone component or variant set, including reusable internal parts. Variants remain under their set. Archive, working copies, report previews and private prototype masters are outside the review inventory. Some current instances still point to those sources. The relevant folder rows identify them.
 
 ## First batch
 
@@ -38,17 +38,19 @@ The live December 8 inventory contains 254 UI masters or sets, 122 section maste
 | [02.07 - UI / Forms](figma-ui-folders/02.07-forms.md) | 22 |
 | [02.08 - UI / Overlays](figma-ui-folders/02.08-overlays.md) | 18 |
 | [02.09 - UI / Feedback](figma-ui-folders/02.09-feedback.md) | 13 |
-| [02.10 - UI / Layout](figma-ui-folders/02.10-layout.md) | 21 |
+| [02.10 - UI / Layout](figma-ui-folders/02.10-layout.md) | 25 |
 | [02.11 - UI / Planning](figma-ui-folders/02.11-planning.md) | 19 |
 | [02.12 - UI / Socials](figma-ui-folders/02.12-socials.md) | 9 |
-| [02.13 - UI / Editors](figma-ui-folders/02.13-editors.md) | 23 |
+| [02.13 - UI / Editors](figma-ui-folders/02.13-editors.md) | 19 |
 | [02.14 - UI / Displays](figma-ui-folders/02.14-displays.md) | 21 |
 | [02.15 - UI / Navigation](figma-ui-folders/02.15-navigation.md) | 44 |
 | [02.16 - UI / Chat](figma-ui-folders/02.16-chat.md) | 22 |
-| [02.17 - UI / Customizers](figma-ui-folders/02.17-customizers.md) | 10 |
+| [02.17 - UI / Customizers](figma-ui-folders/02.17-customizers.md) | 14 |
 | [02.18 - UI / Assets](figma-ui-folders/02.18-assets.md) | 4 |
 
 ## Section Library folder plans
+
+Before starting a folder, check the [page-to-section analysis](../../docs/designs/figma-page-section-analysis.md) for existing variants, page examples and extraction candidates.
 
 | Figma folder and plan | Inventory |
 | --- | ---: |
