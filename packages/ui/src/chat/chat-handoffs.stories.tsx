@@ -38,10 +38,17 @@ export const SuggestionCards: Story = {
 };
 
 const send = fn();
-function MessageInput({ initial = "" }: { initial?: string }) {
+function MessageInput({
+  disabled = false,
+  initial = "",
+}: {
+  disabled?: boolean;
+  initial?: string;
+}) {
   const [value, setValue] = useState(initial);
   return (
     <ChatInput
+      disabled={disabled}
       onChange={setValue}
       onSend={() => {
         send(value);
@@ -68,6 +75,8 @@ export const InputStates: Story = {
     const compact = within(canvas.getByRole("region", { name: "Compact input" }));
     await userEvent.click(compact.getByRole("button", { name: "Clear" }));
     await expect(compact.getByRole("textbox", { name: "Message" })).toHaveValue("");
+    const disabled = within(canvas.getByRole("region", { name: "Disabled input" }));
+    await expect(disabled.getByRole("button", { name: "Clear" })).toBeDisabled();
   },
   render: () => (
     <div className="grid gap-md">
@@ -76,6 +85,9 @@ export const InputStates: Story = {
       </section>
       <section aria-label="Compact input" className="w-[358px] max-w-full">
         <MessageInput initial="Draft a short introduction" />
+      </section>
+      <section aria-label="Disabled input" className="w-[358px] max-w-full">
+        <MessageInput disabled initial="Saved draft" />
       </section>
     </div>
   ),
@@ -136,6 +148,7 @@ export const Bubbles: Story = {
             sender: { id: "studio", name: "Studio" },
             timestamp: new Date("2026-12-08T12:15:00Z"),
           }}
+          showStatus={false}
         />
         <ChatMessageBubble
           message={{
@@ -146,6 +159,7 @@ export const Bubbles: Story = {
             status: "read",
             timestamp: new Date("2026-12-08T12:17:00Z"),
           }}
+          showTimestamp={false}
         />
       </div>
     </div>
