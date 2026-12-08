@@ -48,7 +48,6 @@ catalog:
   "@electric-sql/pglite": "0.6.0"
   "@supabase/ssr": "0.12.7"
   "@supabase/supabase-js": "2.119.2"
-  "@testing-library/dom": "10.4.2"
   "@testing-library/jest-dom": "8.0.0"
   "@testing-library/react": "16.3.3"
   "@turbo/gen": "2.11.13"

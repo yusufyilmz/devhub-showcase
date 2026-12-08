@@ -32,9 +32,7 @@ No public package export map or main entry is declared.
 | `@shared/ui`                 | `workspace:*`    | dependencies    |
 | `react`                      | `19.3.1`         | dependencies    |
 | `react-dom`                  | `19.3.1`         | dependencies    |
-| `tailwindcss`                | `4.3.5`          | dependencies    |
 | `@chromatic-com/storybook`   | `^5.6.1`         | devDependencies |
-| `@shared/assistant`          | `workspace:*`    | devDependencies |
 | `@storybook/addon-a11y`      | `^11.0.2`        | devDependencies |
 | `@storybook/addon-vitest`    | `^11.0.2`        | devDependencies |
 | `@storybook/react-vite`      | `^11.0.2`        | devDependencies |
