@@ -7,6 +7,8 @@ import { cn } from "cn";
 import { type PageForgePage, pageForgeLayoutMoves, pageForgeLayouts } from "@shared/types";
 
 import { Button } from "../../actions/button";
+import { Input } from "../../forms/input/input";
+import { Label } from "../../forms/label/label";
 
 type Layout = PageForgePage["layout"];
 type LayoutChange = { type: "layout"; layout: Layout; relocateAside: boolean };
@@ -90,8 +92,8 @@ export function PageForgeLayoutPicker({
           const optionId = `${id}-${layout}`;
           const { description, label } = choices[layout];
           return (
-            <label className="relative min-w-0" key={layout}>
-              <input
+            <Label className="relative block min-w-0" key={layout}>
+              <Input
                 aria-describedby={`${optionId}-description`}
                 aria-labelledby={`${optionId}-label`}
                 checked={selected === layout}
@@ -119,7 +121,7 @@ export function PageForgeLayoutPicker({
                   </span>
                 </span>
               </span>
-            </label>
+            </Label>
           );
         })}
       </div>
