@@ -6,6 +6,8 @@ Read this before changing what ships to production, editing the deploy workflow,
 
 The public `yusufyilmz/devhub-showcase` repository owns production deployment for both apps. Main pushes must pass **Verify** before a selected app deploys. Pull requests verify code without receiving production deployment credentials.
 
+Draft pull requests run lint, type checking and unit tests in GitHub Actions. Marking a pull request ready for review starts the full checks for its current commit.
+
 ## What deploys
 
 | Changed path                                                           | Studio | Fitness OS |

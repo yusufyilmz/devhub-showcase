@@ -3,6 +3,7 @@ name: CI / CD
 on:
   pull_request:
     branches: [ main ]
+    types: [ opened, synchronize, reopened, ready_for_review, converted_to_draft ]
 
   push:
     branches: [ main ]
@@ -31,7 +32,7 @@ jobs:
   # ----------------------------------------
   changes:
     name: Select affected apps
-    if: ${{ github.event.repository.private == false }}
+    if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -84,16 +85,26 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Lint (draft PR)
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft }}
+        run: pnpm check:lint
+      - name: Typecheck (draft PR)
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft }}
+        run: pnpm check:types
       - name: Code quality
+        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
         run: pnpm check
       - name: Full lint diagnostics on failure
-        if: failure()
+        if: ${{ failure() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
         run: pnpm exec biome check . --diagnostic-level=error --max-diagnostics=none
       - name: Circular dependencies
+        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
         run: pnpm check:circular
       - name: Architecture boundaries
+        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
         run: pnpm check:architecture
       - name: Dependency vulnerability audit
+        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
         run: pnpm check:security
 
   unit:
@@ -125,7 +136,7 @@ jobs:
         run: pnpm test
 
   build:
-    if: ${{ github.event.repository.private == false }}
+    if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     name: Production monorepo build
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -161,7 +172,7 @@ jobs:
         run: pnpm build
 
   storybook:
-    if: ${{ github.event.repository.private == false }}
+    if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     name: Build Storybook
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -189,6 +200,7 @@ jobs:
         run: pnpm --filter storybook-app build-storybook
 
   browser-studio:
+    if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     name: Studio Playwright (non-blocking)
     # Build once, shard the e2e journeys and run screenshots in the pinned
     # Playwright image. Failures are reported without blocking `Verify`.
@@ -200,7 +212,7 @@ jobs:
     name: Verify
     # Code quality reports separately so it cannot block deployment.
     needs: [ unit, build, storybook ]
-    if: ${{ !cancelled() && github.event.repository.private == false }}
+    if: ${{ !cancelled() && github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
