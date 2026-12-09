@@ -1,0 +1,10 @@
+export { FAQBlock } from "./faq";
+export { FAQItem as Item } from "./faq/FAQItem";
+export { FAQSection as FAQ } from "./faq/FAQSection";
+export { HowToSection as HowTo } from "./how-to/HowToSection";
+export { Step } from "./how-to/Step";
+export { LegalTextSection as LegalText } from "./legal-text/LegalTextSection";
+export { QuickstartSection as Quickstart } from "./quickstart/QuickstartSection";
+export { TerminalStep } from "./quickstart/TerminalStep";
+export { ContentsRow } from "./table-of-contents/ContentsRow";
+export { TableOfContentsSection as TableOfContents } from "./table-of-contents/TableOfContentsSection";

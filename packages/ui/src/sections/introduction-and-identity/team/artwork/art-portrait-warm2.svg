@@ -1,0 +1,17 @@
+<svg fill="none" height="48" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 64 48" width="64" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_25)" id="art/portrait-warm" >
+<path d="M64 0H0V48H64V0Z" fill="url(#paint0_linear_0_25)" id="Vector" />
+<path d="M40.5333 30.9333C47.8971 30.9333 53.8667 24.9638 53.8667 17.6C53.8667 10.2362 47.8971 4.26667 40.5333 4.26667C33.1695 4.26667 27.2 10.2362 27.2 17.6C27.2 24.9638 33.1695 30.9333 40.5333 30.9333Z" fill="#F2CFA3" id="Vector_2" opacity="0.55" />
+<path d="M15.4667 48C16 36.8 22.4 34.1333 27.7333 33.0667V29.8667C22.9333 27.7333 21.3333 21.3333 22.9333 16.5333C24.8 10.1333 34.1333 9.06667 37.8667 14.4C39.4667 16.8 38.9333 18.6667 40.5333 21.8667L38.5067 22.9333C38.9333 26.6667 37.3333 29.0667 34.1333 29.2267L33.6 33.0667C40.5333 34.6667 48 37.3333 49.0667 48H15.4667Z" fill="#2B1A17" id="Vector_3" />
+<path d="M22.4 18.1333C20.2667 10.6667 29.8667 6.4 36.8 10.6667C41.0667 13.3333 40.5334 17.6 36.8 16C33.0667 14.4 27.7334 16 26.6667 22.4C25.6 27.7333 22.4 25.0667 22.4 18.1333Z" fill="#140C0B" id="Vector_4" />
+</g>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_0_25" x1="0" x2="0" y1="0" y2="48" >
+<stop stop-color="#D9A67A"/>
+<stop offset="1" stop-color="#8C5A46"/>
+</linearGradient>
+<clipPath id="clip0_0_25">
+<rect fill="white" height="48" width="64" />
+</clipPath>
+</defs>
+</svg>

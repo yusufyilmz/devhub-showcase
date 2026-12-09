@@ -1,0 +1,149 @@
+.social-links-layout {
+  line-height: 1.48;
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.social-links-layout-panel {
+  display: grid;
+  gap: var(--spacing-sm);
+  align-content: start;
+  justify-items: center;
+  max-width: 30rem;
+  min-height: 52.25rem;
+  padding: 3.5rem 1.75rem var(--spacing-xl);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  background: var(--background);
+  border-radius: calc(var(--radius-2xl) + var(--spacing-sm));
+}
+
+.social-links-layout-portrait {
+  display: flex;
+  justify-content: center;
+  width: 6rem;
+  height: 6rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.social-links-layout-portrait img {
+  flex: none;
+  max-width: none;
+}
+
+.social-links-layout[data-section-layout="musician"] .social-links-layout-portrait {
+  border-radius: var(--radius-md);
+}
+
+.social-links-layout-heading {
+  text-align: center;
+}
+
+.social-links-layout-heading [data-heading-variant] {
+  font-size: 1.625rem;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+
+.social-links-layout-heading p {
+  margin-inline: auto;
+  font-size: var(--text-sm);
+  line-height: inherit;
+}
+
+.social-links-layout-feature {
+  width: 100%;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--card);
+  border: 0;
+  border-radius: calc(var(--radius-2xl) + 2px);
+  box-shadow: none;
+}
+
+.social-links-layout-artwork {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 11.25rem;
+  overflow: hidden;
+}
+
+.social-links-layout-artwork img {
+  width: 100%;
+  height: auto;
+}
+
+.social-links-layout-feature-copy {
+  display: grid;
+  gap: 2px;
+  padding: var(--spacing-md);
+}
+
+.social-links-layout-feature-copy :is(p, a) {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.social-links-layout-feature-link:hover {
+  text-decoration: underline;
+}
+
+.social-links-layout-links {
+  display: grid;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.social-links-layout-action {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.0625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--foreground);
+  background: var(--card);
+  border-radius: calc(var(--radius-xl) + 2px);
+}
+
+.social-links-layout-action span {
+  color: var(--muted-foreground);
+}
+
+.social-links-layout-action[data-emphasis] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.social-links-layout-action[data-emphasis] span {
+  color: inherit;
+}
+
+.social-links-layout-action:hover,
+.social-links-layout-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.social-links-layout[data-section-layout="business"] .social-links-layout-action {
+  border-radius: var(--radius-full);
+}
+
+.social-links-layout[data-section-layout="musician"] .social-links-layout-action {
+  border-radius: var(--radius-sm);
+}
+
+.social-links-layout-caption {
+  font: 0.6875rem / 1.48 var(--font-mono);
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+@container social-links-layout (max-width: 29.99rem) {
+  .social-links-layout-panel {
+    border-radius: 0;
+  }
+}

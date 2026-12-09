@@ -14,6 +14,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
+  id: "ui-sections-home-section-studio-features",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI/Sections/Home Section/Studio Features",
 } satisfies Meta<typeof HomeStudioSection>;

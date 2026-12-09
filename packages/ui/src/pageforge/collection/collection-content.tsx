@@ -1,10 +1,10 @@
 import type { CustomSection, PageForgeCollectionProjection, PageForgePage } from "@shared/types";
 
-import { BlogPageSection } from "../../sections/blog-page-section/BlogPageSection";
-import { Post } from "../../sections/blog-page-section/Post";
-import { PostsGridSection } from "../../sections/posts-grid-section/PostsGridSection";
-import { PropertySection } from "../../sections/property-section/PropertySection";
-import { ShopItemsSection } from "../../sections/shop-items-section/ShopItemsSection";
+import { ShopItemsSection } from "../../sections/commerce-and-catalogs/product-grid/ShopItemsSection";
+import { PropertySection } from "../../sections/commerce-and-catalogs/property-listings/PropertySection";
+import { BlogPageSection } from "../../sections/media-and-editorial/blog-post/BlogPageSection";
+import { Post } from "../../sections/media-and-editorial/blog-post/Post";
+import { PostsGridSection } from "../../sections/media-and-editorial/posts-grid/PostsGridSection";
 
 type Entry = PageForgeCollectionProjection["entries"][number];
 

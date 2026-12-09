@@ -59,6 +59,7 @@ function Preview({ visitor }: Pick<StudioChatScreenOptions, "visitor">) {
 }
 const meta = {
   component: Preview,
+  id: "ui-chat-studio-chat-screen",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI/Chat/Studio Chat Screen",
 } satisfies Meta<typeof Preview>;

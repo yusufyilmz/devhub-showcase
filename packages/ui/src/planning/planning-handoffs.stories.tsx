@@ -8,7 +8,7 @@ import { BoardColumn } from "./board/Board";
 import { DayCell } from "./day-cell";
 import { Agenda, type AgendaProps } from "./schedule/Schedule";
 
-const meta = { title: "UI/Planning/Approved States" } satisfies Meta;
+const meta = { title: "UI/Planning/Planning Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

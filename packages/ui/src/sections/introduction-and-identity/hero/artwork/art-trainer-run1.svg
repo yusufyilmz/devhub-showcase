@@ -1,0 +1,21 @@
+<svg fill="none" height="300" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 400 300" width="400" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_81)" id="art/trainer-run" >
+<path d="M400 0H0V300H400V0Z" fill="#1D211C" id="Vector" />
+<path d="M320 143.333C320 180.152 290.152 210 253.333 210C216.514 210 186.667 180.152 186.667 143.333C186.667 106.514 216.514 76.6667 253.333 76.6667C290.152 76.6667 320 106.514 320 143.333Z" id="Vector_2" opacity="0.35" stroke="#C6F432"/>
+<path d="M350 143.333C350 196.721 306.721 240 253.333 240C199.946 240 156.667 196.721 156.667 143.333C156.667 89.9458 199.946 46.6667 253.333 46.6667C306.721 46.6667 350 89.9458 350 143.333Z" id="Vector_3" opacity="0.35" stroke="#C6F432"/>
+<path d="M380 143.333C380 213.289 323.289 270 253.333 270C183.377 270 126.667 213.289 126.667 143.333C126.667 73.3773 183.377 16.6667 253.333 16.6667C323.289 16.6667 380 73.3773 380 143.333Z" id="Vector_4" opacity="0.35" stroke="#C6F432"/>
+<path d="M410 143.333C410 229.858 339.858 300 253.333 300C166.809 300 96.6667 229.858 96.6667 143.333C96.6667 56.8087 166.809 -13.3333 253.333 -13.3333C339.858 -13.3333 410 56.8087 410 143.333Z" id="Vector_5" opacity="0.35" stroke="#C6F432"/>
+<path d="M216.667 78.6667C228.817 78.6667 238.667 68.8169 238.667 56.6667C238.667 44.5164 228.817 34.6667 216.667 34.6667C204.516 34.6667 194.667 44.5164 194.667 56.6667C194.667 68.8169 204.516 78.6667 216.667 78.6667Z" fill="#C6F432" id="Vector_6" />
+<path d="M203.333 83.3333C233.333 80 246.667 100 240 126.667L230 166.667L193.333 160L203.333 83.3333Z" fill="#C6F432" id="Vector_7" />
+<path d="M213.333 96.6667L166.667 110L140 83.3333" id="Vector_8" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" />
+<path d="M233.333 100L270 126.667L303.333 113.333" id="Vector_9" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" />
+<path d="M203.333 160L173.333 206.667L120 213.333" id="Vector_10" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="22" />
+<path d="M220 163.333L253.333 203.333L243.333 266.667" id="Vector_11" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="22" />
+<path d="M40 110H110M30 143.333H140M50 176.667H100" id="Vector_12" opacity="0.5" stroke="#F5F5F0" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.66667" />
+</g>
+<defs>
+<clipPath id="clip0_0_81">
+<rect fill="white" height="300" width="400" />
+</clipPath>
+</defs>
+</svg>

@@ -1,11 +1,11 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { AboutSection } from "../about-section/AboutSection";
-import { CareersSection } from "../careers-section/CareersSection";
-import { GalleryGridSection } from "../gallery-grid-section/GalleryGridSection";
-import { TextSection } from "../text-section/TextSection";
-import { WorkExperienceSection } from "../work-experience-section/WorkExperienceSection";
+import { AboutSection } from "../introduction-and-identity/about/about-section/AboutSection";
+import { CareersSection } from "../jobs-and-career/job-listings/careers-section/CareersSection";
+import { GalleryGridSection } from "../media-and-editorial/gallery/GalleryGridSection";
+import { WorkExperienceSection } from "../portfolio-and-resume/experience/work-experience-section/WorkExperienceSection";
+import { TextSection } from "../structure-and-composition/rich-text/TextSection";
 
 const item = {
   body: "A paragraph that stays in the section.",

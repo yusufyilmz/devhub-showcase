@@ -21,6 +21,7 @@ const meta = {
     view: "month",
   },
   component: EventCalendar,
+  id: "ui-planning-event-calendar",
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Planning/Event Calendar",

@@ -14,7 +14,7 @@ const meta = {
       url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=952-19827",
     },
   },
-  title: "UI/Navigation/Site Header",
+  title: "UI/Navigation/Header/Site Header",
 } satisfies Meta<typeof SiteHeader>;
 export default meta;
 type Story = StoryObj<typeof meta>;

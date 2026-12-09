@@ -28,7 +28,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1481",
         stories: [
           {
-            file: "sections/heading-section/HeadingSection.stories.tsx",
+            file: "sections/structure-and-composition/heading/HeadingSection.stories.tsx",
             label: "Heading",
             storyId: "ui-sections-heading-section--default",
           },
@@ -39,7 +39,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1484",
         stories: [
           {
-            file: "sections/text-section/TextSection.stories.tsx",
+            file: "sections/structure-and-composition/rich-text/TextSection.stories.tsx",
             label: "Rich Text",
             storyId: "ui-sections-text-section--default",
           },
@@ -50,7 +50,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4946",
         stories: [
           {
-            file: "sections/accordion-section/AccordionSection.stories.tsx",
+            file: "sections/structure-and-composition/accordion-section/AccordionSection.stories.tsx",
             label: "Accordion Section",
             storyId: "ui-sections-accordion-section--default",
           },
@@ -61,7 +61,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4948",
         stories: [
           {
-            file: "sections/tabs-section/TabsSection.stories.tsx",
+            file: "sections/structure-and-composition/tabbed-section/TabsSection.stories.tsx",
             label: "Tabbed Section",
             storyId: "ui-sections-tabs-section--default",
           },
@@ -72,7 +72,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4947",
         stories: [
           {
-            file: "sections/custom-section/CustomSection.stories.tsx",
+            file: "sections/structure-and-composition/custom-content/CustomSection.stories.tsx",
             label: "Custom Content",
             storyId: "ui-sections-custom-section--default",
           },
@@ -90,7 +90,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:846",
         stories: [
           {
-            file: "sections/services-section/ServicesSection.stories.tsx",
+            file: "sections/services-and-pricing/services/ServicesSection.stories.tsx",
             label: "Services",
             storyId: "ui-sections-services-section--default",
           },
@@ -101,7 +101,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4951",
         stories: [
           {
-            file: "sections/features-section/FeaturesSection.stories.tsx",
+            file: "sections/services-and-pricing/features/FeaturesSection.stories.tsx",
             label: "Features",
             storyId: "ui-sections-features-section--default",
           },
@@ -112,17 +112,27 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:847",
         stories: [
           {
-            file: "sections/pricing-section/PricingSection.stories.tsx",
+            file: "sections/services-and-pricing/pricing-and-plans/pricing-section/PricingLayouts.stories.tsx",
+            label: "Pricing Layouts",
+            storyId: "ui-sections-pricing-layouts--event-tickets",
+          },
+          {
+            file: "sections/services-and-pricing/pricing-and-plans/pricing-section/PriceTier.stories.tsx",
+            label: "Price Tier",
+            storyId: "ui-sections-price-tier--default",
+          },
+          {
+            file: "sections/services-and-pricing/pricing-and-plans/pricing-section/PricingSection.stories.tsx",
             label: "Pricing",
             storyId: "ui-sections-pricing-section--default",
           },
           {
-            file: "sections/plans-section/PlansSection.stories.tsx",
+            file: "sections/services-and-pricing/pricing-and-plans/plans-section/PlansSection.stories.tsx",
             label: "Plans",
             storyId: "ui-sections-plans-section--default",
           },
           {
-            file: "sections/plans-section/OfferComparisonSection.stories.tsx",
+            file: "sections/services-and-pricing/pricing-and-plans/plans-section/OfferComparisonSection.stories.tsx",
             label: "Offer Comparison",
             storyId: "ui-sections-offer-comparison--two-offers",
           },
@@ -140,12 +150,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:848",
         stories: [
           {
-            file: "sections/hero-section/HeroSection.stories.tsx",
+            file: "sections/introduction-and-identity/hero/HeroLayouts.stories.tsx",
+            label: "Hero Layouts",
+            storyId: "ui-sections-introduction-and-identity-hero-layouts--editorial",
+          },
+          {
+            file: "sections/introduction-and-identity/hero/hero-section/HeroSection.stories.tsx",
             label: "Hero",
             storyId: "ui-sections-hero-section--default",
           },
           {
-            file: "sections/about-hero-section/AboutHeroSection.stories.tsx",
+            file: "sections/introduction-and-identity/hero/about-hero-section/AboutHeroSection.stories.tsx",
             label: "About Hero",
             storyId: "ui-sections-about-hero-section--default",
           },
@@ -156,12 +171,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:849",
         stories: [
           {
-            file: "sections/about-section/AboutSection.stories.tsx",
+            file: "sections/introduction-and-identity/about/about-section/AboutSection.stories.tsx",
             label: "About",
             storyId: "ui-sections-about-section--default",
           },
           {
-            file: "sections/about-me-section/AboutMeSection.stories.tsx",
+            file: "sections/introduction-and-identity/about/about-me-section/AboutMeSection.stories.tsx",
             label: "About Me",
             storyId: "ui-sections-about-me-section--biography-and-resume",
           },
@@ -172,7 +187,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1482",
         stories: [
           {
-            file: "sections/profile-section/ProfileSection.stories.tsx",
+            file: "sections/introduction-and-identity/profile/ProfileSection.stories.tsx",
             label: "Profile",
             storyId: "ui-sections-profile-section--default",
           },
@@ -183,7 +198,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1483",
         stories: [
           {
-            file: "sections/team-section/TeamSection.stories.tsx",
+            file: "sections/introduction-and-identity/team/TeamLayouts.stories.tsx",
+            label: "Team Layouts",
+            storyId: "ui-sections-introduction-identity-team-teamlayouts--speakers",
+          },
+          {
+            file: "sections/introduction-and-identity/team/MemberPortraitCard.stories.tsx",
+            label: "Member Portrait Card",
+            storyId: "ui-sections-introduction-and-identity-team-member-portrait-card--static",
+          },
+          {
+            file: "sections/introduction-and-identity/team/TeamSection.stories.tsx",
             label: "Team",
             storyId: "ui-sections-team-section--default",
           },
@@ -194,7 +219,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:1917",
         stories: [
           {
-            file: "sections/summary-section/SummarySection.stories.tsx",
+            file: "sections/introduction-and-identity/summary/SummarySection.stories.tsx",
             label: "Summary",
             storyId: "ui-sections-summary-section--default",
           },
@@ -212,12 +237,18 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:850",
         stories: [
           {
-            file: "sections/projects-section/ProjectsSection.stories.tsx",
+            file: "sections/portfolio-and-resume/projects/ProjectsLayouts.stories.tsx",
+            label: "Projects Layouts",
+            storyId:
+              "ui-sections-portfolio-resume-projects-projectslayouts--featured-and-asymmetric",
+          },
+          {
+            file: "sections/portfolio-and-resume/projects/projects-section/ProjectsSection.stories.tsx",
             label: "Projects",
             storyId: "ui-sections-projects-section--default",
           },
           {
-            file: "sections/project-section/ProjectsSection.stories.tsx",
+            file: "sections/portfolio-and-resume/projects/project-section/ProjectsSection.stories.tsx",
             label: "Portfolio Projects",
             storyId: "ui-sections-portfolio-projects--featured-project",
           },
@@ -228,7 +259,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2947",
         stories: [
           {
-            file: "sections/case-study-section/CaseStudySection.stories.tsx",
+            file: "sections/portfolio-and-resume/case-study/CaseStudySection.stories.tsx",
             label: "Case Study",
             storyId: "ui-sections-case-study--project-facts-and-chapters",
           },
@@ -239,12 +270,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:851",
         stories: [
           {
-            file: "sections/experience-section/ExperienceSection.stories.tsx",
+            file: "sections/portfolio-and-resume/experience/RoleEntry.stories.tsx",
+            label: "Role Entry",
+            storyId: "ui-sections-portfolio-and-resume-roleentry--wide",
+          },
+          {
+            file: "sections/portfolio-and-resume/experience/experience-section/ExperienceSection.stories.tsx",
             label: "Experience",
             storyId: "ui-sections-experience--role-dossier",
           },
           {
-            file: "sections/work-experience-section/WorkExperienceSection.stories.tsx",
+            file: "sections/portfolio-and-resume/experience/work-experience-section/WorkExperienceSection.stories.tsx",
             label: "Work Experience",
             storyId: "ui-sections-work-experience-section--default",
           },
@@ -255,12 +291,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:852",
         stories: [
           {
-            file: "sections/education-section/EducationSection.stories.tsx",
+            file: "sections/portfolio-and-resume/education/StudyEntry.stories.tsx",
+            label: "Study Entry",
+            storyId: "ui-sections-portfolio-and-resume-studyentry--wide",
+          },
+          {
+            file: "sections/portfolio-and-resume/education/education-section/EducationSection.stories.tsx",
             label: "Education",
             storyId: "ui-sections-education--credential-card",
           },
           {
-            file: "sections/studies-section/StudiesSection.stories.tsx",
+            file: "sections/portfolio-and-resume/education/studies-section/StudiesSection.stories.tsx",
             label: "Studies",
             storyId: "ui-sections-studies-section--default",
           },
@@ -271,12 +312,27 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:853",
         stories: [
           {
-            file: "sections/skills-section/SkillSection.stories.tsx",
+            file: "sections/portfolio-and-resume/skills-and-expertise/skills-section/CategoryCard.stories.tsx",
+            label: "Category Card",
+            storyId: "ui-sections-portfolio-and-resume-skills-category-card--platform",
+          },
+          {
+            file: "sections/portfolio-and-resume/skills-and-expertise/SkillsRenderers.stories.tsx",
+            label: "Skills Renderers",
+            storyId: "ui-sections-portfolio-and-resume-skills-renderers--cards",
+          },
+          {
+            file: "sections/portfolio-and-resume/skills-and-expertise/SkillTile.stories.tsx",
+            label: "Skill Tile",
+            storyId: "ui-sections-portfolio-and-resume-skilltile--wide",
+          },
+          {
+            file: "sections/portfolio-and-resume/skills-and-expertise/skills-section/SkillSection.stories.tsx",
             label: "Skills",
             storyId: "ui-sections-portfolio-skills--category-cards",
           },
           {
-            file: "sections/technical-skills-section/TechnicalSkillsSection.stories.tsx",
+            file: "sections/portfolio-and-resume/skills-and-expertise/technical-skills-section/TechnicalSkillsSection.stories.tsx",
             label: "Technical Skills",
             storyId: "ui-sections-technical-skills-section--default",
           },
@@ -293,6 +349,16 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:1911",
         stories: [
           {
+            file: "sections/portfolio-and-resume/languages/LanguageItem.stories.tsx",
+            label: "Language Item",
+            storyId: "ui-sections-portfolio-and-resume-languages-item--native",
+          },
+          {
+            file: "sections/portfolio-and-resume/languages/Languages.stories.tsx",
+            label: "Languages",
+            storyId: "ui-sections-portfolio-resume-languages--cards",
+          },
+          {
             exportPrefix: "Language",
             file: "sections/studio/configured-section.stories.tsx",
             label: "Languages",
@@ -305,12 +371,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:1912",
         stories: [
           {
-            file: "sections/cv-section/CVSection.stories.tsx",
+            file: "sections/portfolio-and-resume/downloads/cv-section/CVSection.stories.tsx",
             label: "CV Download",
             storyId: "ui-sections-cv-download--download-panel",
           },
           {
-            file: "sections/resource-downloads/ResourceDownloads.stories.tsx",
+            file: "sections/portfolio-and-resume/downloads/resource-downloads/ResourceDownloads.stories.tsx",
             label: "Resource Library",
             storyId: "ui-sections-resource-downloads--resource-library",
           },
@@ -321,18 +387,28 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4431",
         stories: [
           {
-            file: "sections/timeline-section/TimelineSection.stories.tsx",
+            file: "sections/portfolio-and-resume/timeline/TimelineLayouts.stories.tsx",
+            label: "Timeline Layouts",
+            storyId: "ui-sections-portfolio-and-resume-timeline-layouts--publications",
+          },
+          {
+            file: "sections/portfolio-and-resume/timeline/Milestone.stories.tsx",
+            label: "Milestone",
+            storyId: "ui-sections-portfolio-and-resume-milestone--column-none",
+          },
+          {
+            file: "sections/portfolio-and-resume/timeline/TimelineSection.stories.tsx",
             label: "Timeline",
             storyId: "ui-sections-timeline-section--default",
           },
         ],
       },
       {
-        name: "Project Facts",
+        name: "Project facts · Case study",
         nodeId: "2247:3284",
         stories: [
           {
-            file: "sections/project-facts/ProjectFacts.stories.tsx",
+            file: "sections/portfolio-and-resume/project-facts-case-study/ProjectFacts.stories.tsx",
             label: "Project Facts",
             storyId: "ui-sections-project-facts--row",
           },
@@ -350,7 +426,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2940",
         stories: [
           {
-            file: "sections/showcase-section/ShowcaseSection.stories.tsx",
+            file: "sections/media-and-editorial/showcase/OliveEmberTableArtwork.stories.tsx",
+            label: "Olive Ember Table Artwork",
+            storyId: "ui-sections-showcase-section-olive-ember-table-artwork--table",
+          },
+          {
+            file: "sections/media-and-editorial/showcase/ShowcaseSection.stories.tsx",
             label: "Showcase",
             storyId: "ui-sections-showcase-section--default",
           },
@@ -366,12 +447,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2942",
         stories: [
           {
-            file: "sections/gallery-grid-section/GalleryGridSection.stories.tsx",
+            file: "sections/media-and-editorial/gallery/GalleryArtwork.stories.tsx",
+            label: "Gallery Artwork",
+            storyId: "ui-sections-gallery-grid-section-artwork--feature",
+          },
+          {
+            file: "sections/media-and-editorial/gallery/GalleryGridSection.stories.tsx",
             label: "Gallery Grid",
             storyId: "ui-sections-gallery-grid-section--default",
           },
           {
-            file: "sections/gallery-grid-section/MasonryGridSection.stories.tsx",
+            file: "sections/media-and-editorial/gallery/MasonryGridSection.stories.tsx",
             label: "Image Masonry",
             storyId: "ui-sections-gallery-grid-section-masonry-grid-section--default",
           },
@@ -382,12 +468,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:854",
         stories: [
           {
-            file: "sections/video-section/VideoSection.stories.tsx",
+            file: "sections/media-and-editorial/video/video-section/VideoSection.stories.tsx",
             label: "Video",
             storyId: "ui-sections-video-section--default",
           },
           {
-            file: "sections/youtube-section/YouTubeSection.stories.tsx",
+            file: "sections/media-and-editorial/video/youtube-section/YouTubeSection.stories.tsx",
             label: "YouTube",
             storyId: "ui-sections-youtube-section--default",
           },
@@ -398,12 +484,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:855",
         stories: [
           {
-            file: "sections/instagram-section/InstagramSection.stories.tsx",
+            file: "sections/media-and-editorial/social-feed/instagram-section/InstagramSection.stories.tsx",
             label: "Instagram",
             storyId: "ui-sections-instagram-section--default",
           },
           {
-            file: "sections/pinterest-section/PinterestSection.stories.tsx",
+            file: "sections/media-and-editorial/social-feed/pinterest-section/PinterestSection.stories.tsx",
             label: "Pinterest",
             storyId: "ui-sections-pinterest-section--default",
           },
@@ -414,7 +500,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2951",
         stories: [
           {
-            file: "sections/posts-grid-section/PostsGridSection.stories.tsx",
+            file: "sections/media-and-editorial/posts-grid/PostsGridSection.stories.tsx",
             label: "Posts Grid",
             storyId: "ui-sections-posts-grid-section--default",
           },
@@ -425,18 +511,18 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2948",
         stories: [
           {
-            file: "sections/article-content-section/ArticleContentSection.stories.tsx",
+            file: "sections/media-and-editorial/article-content/ArticleContentSection.stories.tsx",
             label: "Article Content",
             storyId: "ui-sections-article-content--reading-column",
           },
         ],
       },
       {
-        name: "Article Intro",
+        name: "Article intro · Reading layout",
         nodeId: "2233:2102",
         stories: [
           {
-            file: "sections/article-intro/ArticleIntro.stories.tsx",
+            file: "sections/media-and-editorial/article-intro-reading-layout/ArticleIntro.stories.tsx",
             label: "Article Intro",
             storyId: "ui-sections-article-intro--desktop",
           },
@@ -447,7 +533,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2293:843",
         stories: [
           {
-            file: "sections/blog-page-section/BlogPost.stories.tsx",
+            file: "sections/media-and-editorial/blog-post/BlogPost.stories.tsx",
             label: "Blog Post",
             storyId: "ui-sections-blog-post--image",
           },
@@ -465,7 +551,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3503",
         stories: [
           {
-            file: "sections/contact-info-section/ContactInfoSection.stories.tsx",
+            file: "sections/contact-and-conversion/contact-information/ContactInfoSection.stories.tsx",
             label: "Contact Info",
             storyId: "ui-sections-contact-info-section--location-and-opening-hours",
           },
@@ -476,7 +562,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3508",
         stories: [
           {
-            file: "sections/contact-form-section/ContactFormSection.stories.tsx",
+            file: "sections/contact-and-conversion/contact-form/ContactFormSection.stories.tsx",
             label: "Contact Form",
             storyId: "ui-sections-contact-form-section--default",
           },
@@ -487,7 +573,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3501",
         stories: [
           {
-            file: "sections/cta-section/CTASection.stories.tsx",
+            file: "sections/contact-and-conversion/cta/CTASection.stories.tsx",
             label: "CTA",
             storyId: "ui-sections-cta-section--default",
           },
@@ -498,7 +584,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3509",
         stories: [
           {
-            file: "sections/newsletter-section/NewsletterSection.stories.tsx",
+            file: "sections/contact-and-conversion/newsletter/NewsletterSection.stories.tsx",
             label: "Newsletter",
             storyId: "ui-sections-newsletter-section--default",
           },
@@ -509,7 +595,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4430",
         stories: [
           {
-            file: "sections/social-links-section/SocialLinksSection.stories.tsx",
+            file: "sections/contact-and-conversion/social-links/SocialLinksLayouts.stories.tsx",
+            label: "Social Links Layouts",
+            storyId: "ui-sections-social-links-layouts--creator",
+          },
+          {
+            file: "sections/contact-and-conversion/social-links/SocialLinkRow.stories.tsx",
+            label: "Social Link Row",
+            storyId: "ui-sections-social-link-row--wide",
+          },
+          {
+            file: "sections/contact-and-conversion/social-links/SocialLinksSection.stories.tsx",
             label: "Social Links",
             storyId: "ui-sections-social-links-section--portfolio-and-journal",
           },
@@ -520,7 +616,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5721",
         stories: [
           {
-            file: "sections/announcement-ticker/AnnouncementTicker.stories.tsx",
+            file: "sections/contact-and-conversion/announcement/AnnouncementTicker.stories.tsx",
             label: "Announcement Ticker",
             storyId: "ui-sections-announcement-ticker--default",
           },
@@ -538,7 +634,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2013:879",
         stories: [
           {
-            file: "sections/programs-section/ProgramsSection.stories.tsx",
+            file: "sections/education-and-learning/programs/ProgramsSection.stories.tsx",
             label: "Programs",
             storyId: "ui-sections-programs--illustrated-grid",
           },
@@ -549,7 +645,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2012:987",
         stories: [
           {
-            file: "sections/research-teaching-section/ResearchTeachingSection.stories.tsx",
+            file: "sections/education-and-learning/research-and-teaching/ResearchTeachingSection.stories.tsx",
             label: "Research & Teaching",
             storyId: "ui-sections-research-and-teaching--projects-and-teaching",
           },
@@ -567,7 +663,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4428",
         stories: [
           {
-            file: "sections/faq-section/FAQSection.stories.tsx",
+            file: "sections/help-and-reference/faq/FAQSection.stories.tsx",
             label: "FAQ",
             storyId: "ui-sections-faq-section--default",
           },
@@ -578,7 +674,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4429",
         stories: [
           {
-            file: "sections/how-to-section/HowToSection.stories.tsx",
+            file: "sections/help-and-reference/how-to/HowToSection.stories.tsx",
             label: "How To",
             storyId: "ui-sections-how-to-section--default",
           },
@@ -589,7 +685,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1487",
         stories: [
           {
-            file: "sections/quickstart-section/QuickstartSection.stories.tsx",
+            file: "sections/help-and-reference/quickstart/QuickstartSection.stories.tsx",
             label: "Quickstart",
             storyId: "ui-sections-quickstart-section--default",
           },
@@ -600,7 +696,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1485",
         stories: [
           {
-            file: "sections/legal-text-section/LegalTextSection.stories.tsx",
+            file: "sections/help-and-reference/legal-text/LegalTextSection.stories.tsx",
             label: "Legal Text",
             storyId: "ui-sections-legal-text-section--default",
           },
@@ -611,7 +707,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1161:1486",
         stories: [
           {
-            file: "sections/table-of-contents-section/TableOfContentsSection.stories.tsx",
+            file: "sections/help-and-reference/table-of-contents/TableOfContentsSection.stories.tsx",
             label: "Table of Contents",
             storyId: "ui-sections-table-of-contents-section--default",
           },
@@ -629,7 +725,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4425",
         stories: [
           {
-            file: "sections/dashboard-section/DashboardSection.stories.tsx",
+            file: "sections/tasks-and-productivity/dashboard-summary/DashboardSection.stories.tsx",
             label: "Dashboard",
             storyId: "ui-sections-dashboard-section--default",
           },
@@ -639,6 +735,16 @@ export const sectionLibrary: readonly SectionCategory[] = [
         name: "Calendar",
         nodeId: "2135:856",
         stories: [
+          {
+            file: "sections/tasks-and-productivity/calendar/WeeklyCalendar.stories.tsx",
+            label: "Weekly Calendar",
+            storyId: "ui-sections-tasks-productivity-calendar-weekly-calendar--desktop",
+          },
+          {
+            file: "sections/tasks-and-productivity/calendar/CalendarWeek.stories.tsx",
+            label: "Calendar Week",
+            storyId: "ui-sections-tasks-and-productivity-calendar-week--week",
+          },
           {
             file: "planning/event-calendar/EventCalendar.stories.tsx",
             label: "Event Calendar",
@@ -651,12 +757,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:857",
         stories: [
           {
-            file: "sections/weekly-planner-section/WeeklyPlannerSection.stories.tsx",
+            file: "sections/tasks-and-productivity/task-planner/WeeklyPlannerSection.stories.tsx",
             label: "Weekly Planner",
             storyId: "ui-sections-weekly-planner--week-overview",
           },
           {
-            file: "sections/productivity-sections/DailyTasksSection.stories.tsx",
+            file: "sections/tasks-and-productivity/task-planner/DailyTasksSection.stories.tsx",
             label: "Daily Tasks",
             storyId: "ui-sections-daily-tasks--daily-list",
           },
@@ -667,7 +773,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5684",
         stories: [
           {
-            file: "sections/productivity-sections/BoardCollectionSection.stories.tsx",
+            file: "sections/tasks-and-productivity/board-collection/BoardCollectionSection.stories.tsx",
             label: "Board Collection",
             storyId: "ui-sections-board-collection--collection",
           },
@@ -678,7 +784,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:858",
         stories: [
           {
-            file: "sections/productivity-sections/KanbanBoardSection.stories.tsx",
+            file: "sections/tasks-and-productivity/kanban-board/KanbanBoardSection.stories.tsx",
             label: "Kanban Board",
             storyId: "ui-sections-kanban-board--board",
           },
@@ -689,7 +795,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5928",
         stories: [
           {
-            file: "sections/productivity-sections/RemindersSection.stories.tsx",
+            file: "sections/tasks-and-productivity/reminders/RemindersSection.stories.tsx",
             label: "Reminders",
             storyId: "ui-sections-reminders--schedule-settings",
           },
@@ -700,7 +806,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2361:1355",
         stories: [
           {
-            file: "sections/productivity-sections/NotificationsSection.stories.tsx",
+            file: "sections/tasks-and-productivity/notifications/NotificationsSection.stories.tsx",
             label: "Notifications",
             storyId: "ui-sections-notifications--bell-and-dialog",
           },
@@ -718,7 +824,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3502",
         stories: [
           {
-            file: "sections/shop-items-section/ShopItemsSection.stories.tsx",
+            file: "sections/commerce-and-catalogs/product-grid/Product.stories.tsx",
+            label: "Product",
+            storyId: "ui-sections-commerce-catalogs-product-grid-product--signal-poster",
+          },
+          {
+            file: "sections/commerce-and-catalogs/product-grid/ShopItemsSection.stories.tsx",
             label: "Shop Items",
             storyId: "ui-sections-shop-items-section--product-grid",
           },
@@ -729,9 +840,9 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5719",
         stories: [
           {
-            file: "sections/product-detail-section/ProductDetailSection.stories.tsx",
+            file: "sections/commerce-and-catalogs/product-detail/ProductDetailSection.stories.tsx",
             label: "Product Detail",
-            storyId: "ui-sections-product-detail--gallery-and-purchase",
+            storyId: "ui-sections-commerce-catalogs-product-detail--gallery-and-purchase",
           },
         ],
       },
@@ -740,9 +851,9 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5720",
         stories: [
           {
-            file: "sections/collection-grid-section/CollectionGridSection.stories.tsx",
+            file: "sections/commerce-and-catalogs/collection-grid/CollectionGridSection.stories.tsx",
             label: "Collection Grid",
-            storyId: "ui-sections-collection-grid--editorial-collections",
+            storyId: "ui-sections-commerce-catalogs-collection-grid--editorial-collections",
           },
         ],
       },
@@ -751,7 +862,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3507",
         stories: [
           {
-            file: "sections/menu-section/MenuSection.stories.tsx",
+            file: "sections/commerce-and-catalogs/menu/DishRow.stories.tsx",
+            label: "Dish Row",
+            storyId: "ui-sections-commerce-catalogs-dish-row--with-dietary-note",
+          },
+          {
+            file: "sections/commerce-and-catalogs/menu/MenuSection.stories.tsx",
             label: "Menu",
             storyId: "ui-sections-menu-section--default",
           },
@@ -762,7 +878,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4423",
         stories: [
           {
-            file: "sections/property-section/PropertySection.stories.tsx",
+            file: "sections/commerce-and-catalogs/property-listings/PropertyLayouts.stories.tsx",
+            label: "Property Layouts",
+            storyId: "ui-sections-commerce-catalogs-property-layouts--search-hero",
+          },
+          {
+            file: "sections/commerce-and-catalogs/property-listings/Listing.stories.tsx",
+            label: "Listing",
+            storyId: "ui-sections-commerce-catalogs-property-listings-listing--wide",
+          },
+          {
+            file: "sections/commerce-and-catalogs/property-listings/PropertySection.stories.tsx",
             label: "Property Listings",
             storyId: "ui-sections-property-section--listing-cards",
           },
@@ -773,9 +899,9 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1993:909",
         stories: [
           {
-            file: "sections/bag-checkout-section/BagCheckoutSection.stories.tsx",
+            file: "sections/commerce-and-catalogs/cart-and-checkout/BagCheckoutSection.stories.tsx",
             label: "Cart & Checkout",
-            storyId: "ui-sections-bag-and-checkout--inline-bag",
+            storyId: "ui-sections-commerce-catalogs-cart-checkout--inline-bag",
           },
         ],
       },
@@ -784,9 +910,9 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2057:1003",
         stories: [
           {
-            file: "sections/order-summary/OrderSummary.stories.tsx",
+            file: "sections/commerce-and-catalogs/order-summary/OrderSummary.stories.tsx",
             label: "Order Summary",
-            storyId: "ui-sections-order-summary--desktop-panel",
+            storyId: "ui-sections-commerce-catalogs-order-summary--desktop-panel",
           },
         ],
       },
@@ -802,7 +928,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5686",
         stories: [
           {
-            file: "sections/event-listings-section/EventListingsSection.stories.tsx",
+            file: "sections/events-and-booking/event-listings/EventListingsSection.stories.tsx",
             label: "Event Listings",
             storyId: "ui-sections-event-listings--curated-events",
           },
@@ -813,7 +939,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5722",
         stories: [
           {
-            file: "sections/event-schedule-section/EventScheduleSection.stories.tsx",
+            file: "sections/events-and-booking/event-schedule/EventScheduleSection.stories.tsx",
             label: "Event Schedule",
             storyId: "ui-sections-event-schedule--day-one",
           },
@@ -824,12 +950,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:3505",
         stories: [
           {
-            file: "sections/calendar-link-section/CalendarLinkSection.stories.tsx",
+            file: "sections/events-and-booking/booking-link/CalendarLinkSection.stories.tsx",
             label: "Calendar Link",
             storyId: "ui-sections-calendar-link-section--default",
           },
           {
-            file: "sections/calendar-link-section/AvailabilityBookingSection.stories.tsx",
+            file: "sections/events-and-booking/booking-link/AvailabilityBookingSection.stories.tsx",
             label: "Availability & Booking",
             storyId: "ui-sections-availability-booking--services",
           },
@@ -840,7 +966,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2346:1095",
         stories: [
           {
-            file: "sections/event-detail-section/EventDetailSection.stories.tsx",
+            file: "sections/events-and-booking/event-detail/EventDetailSection.stories.tsx",
             label: "Event Detail",
             storyId: "ui-sections-event-detail--registration",
           },
@@ -858,7 +984,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2040:102497",
         stories: [
           {
-            file: "sections/testimonials-section/TestimonialsSection.stories.tsx",
+            file: "sections/trust-and-social-proof/testimonials/TestimonialsSection.stories.tsx",
             label: "Testimonials",
             storyId: "ui-sections-testimonials-section--default",
           },
@@ -869,7 +995,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:1910",
         stories: [
           {
-            file: "sections/review-section/ReviewSection.stories.tsx",
+            file: "sections/trust-and-social-proof/reviews/ReviewSection.stories.tsx",
             label: "Reviews",
             storyId: "ui-sections-review-section--pending-review-queue",
           },
@@ -880,7 +1006,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:1909",
         stories: [
           {
-            file: "sections/referral-section/ReferralSection.stories.tsx",
+            file: "sections/trust-and-social-proof/referrals/ReferralSection.stories.tsx",
             label: "Referrals",
             storyId: "ui-sections-referral-section--featured-testimonial",
           },
@@ -891,7 +1017,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2941",
         stories: [
           {
-            file: "sections/clients-section/ClientsSection.stories.tsx",
+            file: "sections/trust-and-social-proof/clients/ClientsSection.stories.tsx",
             label: "Clients",
             storyId: "ui-sections-clients-section--default",
           },
@@ -902,7 +1028,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:2946",
         stories: [
           {
-            file: "sections/awards-section/AwardsSection.stories.tsx",
+            file: "sections/trust-and-social-proof/credentials-and-recognition/AwardsSection.stories.tsx",
             label: "Awards",
             storyId: "ui-sections-awards-section--certifications-and-licenses",
           },
@@ -913,7 +1039,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:4949",
         stories: [
           {
-            file: "sections/stats-section/StatsSection.stories.tsx",
+            file: "sections/trust-and-social-proof/stats/StatsSection.stories.tsx",
             label: "Stats",
             storyId: "ui-sections-stats-section--default",
           },
@@ -931,12 +1057,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5923",
         stories: [
           {
-            file: "sections/fitness-sections/FitnessMetricsSection.stories.tsx",
+            file: "sections/fitness-and-nutrition/fitness-metrics/FitnessMetricsSection.stories.tsx",
             label: "Fitness Metrics",
             storyId: "ui-sections-fitness-metrics--summary",
           },
           {
-            file: "sections/fitness-sections/FitnessDashboardSection.stories.tsx",
+            file: "sections/fitness-and-nutrition/fitness-metrics/FitnessDashboardSection.stories.tsx",
             label: "Daily Progress",
             storyId: "ui-sections-fitness-dashboard--daily-progress",
           },
@@ -947,7 +1073,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5925",
         stories: [
           {
-            file: "sections/fitness-sections/FitnessAgendaSection.stories.tsx",
+            file: "sections/fitness-and-nutrition/fitness-agenda/FitnessAgendaSection.stories.tsx",
             label: "Fitness Agenda",
             storyId: "ui-sections-fitness-agenda--daily-schedule",
           },
@@ -958,12 +1084,12 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5927",
         stories: [
           {
-            file: "sections/fitness-sections/FitnessWeekSection.stories.tsx",
+            file: "sections/fitness-and-nutrition/fitness-week/FitnessWeekSection.stories.tsx",
             label: "Week Overview",
             storyId: "ui-sections-fitness-week--week-overview",
           },
           {
-            file: "sections/fitness-sections/TrainingWeekSelector.stories.tsx",
+            file: "sections/fitness-and-nutrition/fitness-week/TrainingWeekSelector.stories.tsx",
             label: "Training Week Selector",
             storyId: "ui-sections-training-week-selector--select-day",
           },
@@ -974,7 +1100,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5926",
         stories: [
           {
-            file: "sections/fitness-sections/WorkoutSection.stories.tsx",
+            file: "sections/fitness-and-nutrition/workout/WorkoutSection.stories.tsx",
             label: "Workout",
             storyId: "ui-sections-workout--exercise-plan",
           },
@@ -985,7 +1111,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5924",
         stories: [
           {
-            file: "sections/fitness-sections/MealSection.stories.tsx",
+            file: "sections/fitness-and-nutrition/meal/MealSection.stories.tsx",
             label: "Meal",
             storyId: "ui-sections-meal--checklist",
           },
@@ -1003,12 +1129,17 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2135:859",
         stories: [
           {
-            file: "sections/careers-section/CareersSection.stories.tsx",
+            file: "sections/jobs-and-career/job-listings/careers-section/RoleRow.stories.tsx",
+            label: "Role Row",
+            storyId: "ui-sections-jobs-career-role-row--closed",
+          },
+          {
+            file: "sections/jobs-and-career/job-listings/careers-section/CareersSection.stories.tsx",
             label: "Careers",
             storyId: "ui-sections-careers-section--default",
           },
           {
-            file: "sections/job-listings/JobListingsPublic.stories.tsx",
+            file: "sections/jobs-and-career/job-listings/job-listings/JobListingsPublic.stories.tsx",
             label: "Public Job Listings",
             storyId: "ui-sections-public-job-listings--role-cards",
           },
@@ -1019,18 +1150,18 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:5953",
         stories: [
           {
-            file: "sections/job-tracker/JobTracker.stories.tsx",
+            file: "sections/jobs-and-career/job-tracker/JobTracker.stories.tsx",
             label: "Job Tracker",
             storyId: "ui-sections-job-tracker--status-lanes",
           },
         ],
       },
       {
-        name: "Role Overview",
+        name: "Role overview",
         nodeId: "2234:1051",
         stories: [
           {
-            file: "sections/role-overview/RoleOverview.stories.tsx",
+            file: "sections/jobs-and-career/role-overview/RoleOverview.stories.tsx",
             label: "Role Overview",
             storyId: "ui-sections-role-overview--open-role",
           },
@@ -1041,7 +1172,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "2354:5906",
         stories: [
           {
-            file: "sections/job-detail/JobDetail.stories.tsx",
+            file: "sections/jobs-and-career/job-detail/JobDetail.stories.tsx",
             label: "Job Detail",
             storyId: "ui-sections-job-detail--open-role",
           },
@@ -1059,7 +1190,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1163:6391",
         stories: [
           {
-            file: "sections/assistant-conversation/AssistantConversation.stories.tsx",
+            file: "sections/assistant-and-chat/assistant-conversation/AssistantConversation.stories.tsx",
             label: "Assistant Conversation",
             storyId: "ui-sections-assistant-conversation--owner-thread",
           },
@@ -1069,6 +1200,11 @@ export const sectionLibrary: readonly SectionCategory[] = [
         name: "Chat Welcome",
         nodeId: "1928:1457",
         stories: [
+          {
+            file: "sections/assistant-and-chat/chat-welcome/ChatWelcome.stories.tsx",
+            label: "Chat Welcome",
+            storyId: "ui-sections-assistant-and-chat-chat-welcome--studio",
+          },
           {
             file: "chat/studio-chat-screen/StudioChatScreen.stories.tsx",
             label: "Studio and Visitor welcomes",
@@ -1081,7 +1217,7 @@ export const sectionLibrary: readonly SectionCategory[] = [
         nodeId: "1928:1459",
         stories: [
           {
-            file: "chat/prompt-starter/PromptStarter.stories.tsx",
+            file: "sections/assistant-and-chat/ai-prompt-starter/AIPromptStarter.stories.tsx",
             label: "Prompt Starter",
             storyId: "ui-chat-prompt-starter--default",
           },

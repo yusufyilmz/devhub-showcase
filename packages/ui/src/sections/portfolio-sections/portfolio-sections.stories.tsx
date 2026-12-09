@@ -9,18 +9,22 @@ import type {
 
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../storybook/section-story";
-import { AboutMeSection } from "../about-me-section";
-import { PortfolioAboutSection } from "../about-section";
-import { JsonBlogPage, Post, Posts } from "../blog-page-section";
-import { CVSection } from "../cv-section";
-import { EducationsSection } from "../education-section";
-import { ExperienceSection } from "../experience-section";
-import { ProjectForm, ProjectList, ProjectsSection } from "../project-section";
-import { ReferralSection } from "../referral-section";
-import { ReviewSection } from "../review-section";
-import { SkillSection } from "../skills-section";
-import { SummarySection } from "../summary-section";
-import { TableOfContents } from "../table-of-contents-section";
+import { TableOfContents } from "../help-and-reference/table-of-contents";
+import { AboutMeSection } from "../introduction-and-identity/about/about-me-section";
+import { PortfolioAboutSection } from "../introduction-and-identity/about/about-section";
+import { SummarySection } from "../introduction-and-identity/summary";
+import { JsonBlogPage, Post, Posts } from "../media-and-editorial/blog-post";
+import { CVSection } from "../portfolio-and-resume/downloads/cv-section";
+import { EducationsSection } from "../portfolio-and-resume/education/education-section";
+import { ExperienceSection } from "../portfolio-and-resume/experience/experience-section";
+import {
+  ProjectForm,
+  ProjectList,
+  ProjectsSection,
+} from "../portfolio-and-resume/projects/project-section";
+import { SkillSection } from "../portfolio-and-resume/skills-and-expertise/skills-section";
+import { ReferralSection } from "../trust-and-social-proof/referrals";
+import { ReviewSection } from "../trust-and-social-proof/reviews";
 
 const timestamp = "2025-06-01T12:00:00Z";
 const company = {

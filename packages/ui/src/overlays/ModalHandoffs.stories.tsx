@@ -45,7 +45,7 @@ import {
   DialogTrigger,
 } from "./dialog";
 
-const meta = { title: "UI/Overlays/Approved Modals" } satisfies Meta;
+const meta = { title: "UI/Overlays/Modal Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 type Direction = "bottom" | "left" | "right" | "top";

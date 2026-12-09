@@ -25,7 +25,7 @@ import { Chip } from "./tag/Chip";
 import { Tag } from "./tag/Tag";
 import { Toaster, toast } from "./toast";
 
-const meta = { title: "UI/Feedback/Approved States" } satisfies Meta;
+const meta = { title: "UI/Feedback/Feedback Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

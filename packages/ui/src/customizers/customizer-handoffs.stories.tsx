@@ -20,7 +20,7 @@ import { type Look, LookPicker } from "./look-picker/LookPicker";
 import { PalettePicker } from "./theme-customizer/PalettePicker";
 import { ThemeCustomizer } from "./theme-customizer/ThemeCustomizer";
 
-const meta = { title: "UI/Customizers/Approved States" } satisfies Meta;
+const meta = { title: "UI/Customizers/Customizer Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

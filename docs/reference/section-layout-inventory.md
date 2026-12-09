@@ -123,7 +123,7 @@ Kept on purpose until a later task checks each consumer.
 | `packages/ui/src/sections/section/sections.css` | `.library-section` block padding `3.5rem`, a top border, heading and paragraph margins, and descendant `p` / `h3` rules. The timeline rail now uses spacing tokens. Step items, template-library controls, and a `100px` scroll margin still use fixed sizes. The descendant paragraph rule can restyle nested controls; it stays until Task 3 checks consumers. |
 | `packages/ui/src/sections/section/section-views.css` | Collection tracks use `minmax(min(100%, 15rem), 1fr)`. Control padding and carousel item width are view geometry, not page rhythm. |
 | `packages/ui/src/sections/section-presentation-styles.ts` | Configured sections still use `py-14`, a `600px` compact padding, and mixed pixel type rules. This is the current family frame and is outside Task 1. |
-| `packages/ui/src/sections/summary-section/summary-section.css` | Hero block padding uses `clamp(3rem, 8vw, 7rem)` for the portfolio introduction, not the shared section stack. |
+| `packages/ui/src/sections/introduction-and-identity/summary/summary-section.css` | Hero block padding uses `clamp(3rem, 8vw, 7rem)` for the portfolio introduction, not the shared section stack. |
 | `packages/ui/src/sections/home-section/examples.css` | Homepage example illustrations use fixed card, type, and padding sizes. They are not portfolio section frames. |
 | `packages/ui/src/sections/live-section-preview/section-catalog.css` | Picker chrome uses pixel margins and padding. It is gallery UI, not published page rhythm. |
 

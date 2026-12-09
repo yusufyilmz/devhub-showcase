@@ -8,7 +8,7 @@ import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { PalettePicker } from "../../customizers/theme-customizer/PalettePicker";
 import { SelectField } from "../../forms";
-import { HeroSettingsEditor } from "../../sections/hero-section/HeroSettingsEditor";
+import { HeroSettingsEditor } from "../../sections/introduction-and-identity/hero/hero-section/HeroSettingsEditor";
 import { appearanceEditorStyles } from "./styles";
 import { ThemePicker } from "./theme-picker";
 import { ThemePreview } from "./theme-preview";

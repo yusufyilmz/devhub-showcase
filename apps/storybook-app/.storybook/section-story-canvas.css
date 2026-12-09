@@ -1,0 +1,33 @@
+body.sb-main-padded:has([data-section-story-canvas]) {
+  padding: 0;
+}
+
+.section-story-canvas {
+  --portfolio-story-frame-padding: 0px;
+
+  min-width: 0;
+}
+
+.section-story-canvas[data-section-story-canvas="padded"] {
+  --section-story-padding: var(--spacing-md, 1rem);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 90rem;
+  padding: var(--section-story-padding);
+  margin-inline: auto;
+  background: var(--muted);
+}
+
+.section-story-surface {
+  min-width: 0;
+  padding: var(--section-story-padding);
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+@media (min-width: 40rem) {
+  .section-story-canvas[data-section-story-canvas="padded"] {
+    --section-story-padding: var(--spacing-lg, 1.5rem);
+  }
+}

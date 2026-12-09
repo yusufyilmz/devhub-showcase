@@ -4,8 +4,8 @@ export {
   ExperienceEditor,
   LanguagesEditor,
   ProjectsEditor,
-} from "../careers-section/career-editors";
-export { SkillsEditor } from "../skills-section/skills-editor";
+} from "../jobs-and-career/job-listings/careers-section/career-editors";
+export { SkillsEditor } from "../portfolio-and-resume/skills-and-expertise/skills-section/skills-editor";
 export { CustomSectionsEditor } from "./custom-sections-editor";
 export { SectionOrderEditor } from "./section-order-editor";
 export { SectionSettingsEditor } from "./section-settings-editor";

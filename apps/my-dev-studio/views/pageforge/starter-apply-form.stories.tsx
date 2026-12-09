@@ -12,7 +12,7 @@ const meta = {
     requestId: "10000000-0000-4000-8000-000000000001",
   },
   component: StarterApplyForm,
-  title: "Apps/My Dev Studio/Views/Pageforge/Starter form",
+  title: "Apps/My Dev Studio/Views/Pageforge/Starter Apply Form",
 } satisfies Meta<typeof StarterApplyForm>;
 
 export default meta;

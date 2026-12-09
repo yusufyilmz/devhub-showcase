@@ -9,7 +9,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import { importPageForge, parseSectionFile } from "@shared/lib/services/pageforge-import";
 import {
   applySectionTemplate,
-  authorableSections,
   authorableSectionTypes,
   type CustomSection,
   createSectionTemplate,
@@ -40,10 +39,12 @@ describe("SectionLibrary", () => {
   it("provides working public renderer and editor entry points for all 42 source section families and native additions", () => {
     const fixture = JSON.parse(readFileSync(pageforgeFixture, "utf8"));
     expect(fixture.content.main[0].blocks).toHaveLength(42);
+    const uiRoot = resolve(sectionsRoot, "../..");
+    const { exports } = JSON.parse(readFileSync(resolve(uiRoot, "package.json"), "utf8"));
     for (const type of authorableSectionTypes) {
-      const component = authorableSections[type].name.replaceAll(" ", "");
-      const sectionDir = resolve(sectionsRoot, `${type}-section`);
-      expect(existsSync(sectionDir), `${component} folder`).toBe(true);
+      const publicPath = `./sections/${type}-section`;
+      const source = exports[publicPath] ?? `./src/sections/${type}-section/index.ts`;
+      expect(existsSync(resolve(uiRoot, source)), publicPath).toBe(true);
       const section = customSectionSchema.parse({
         ...emptySection(type, newId),
         items: [

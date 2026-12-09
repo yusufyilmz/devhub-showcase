@@ -26,7 +26,7 @@ import {
 } from "./navigation-menu";
 import { SkipLink } from "./skip-link/SkipLink";
 
-const meta = { title: "UI/Navigation/Approved Controls" } satisfies Meta;
+const meta = { title: "UI/Navigation/Navigation Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

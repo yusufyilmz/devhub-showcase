@@ -14,7 +14,7 @@ import { ChatInput } from "./chat-input/ChatInput";
 import { ChatMessageBubble } from "./chat-message/ChatMessageBubble";
 import { ChatWindow } from "./chat-window";
 
-const meta = { title: "UI/Chat/Approved States" } satisfies Meta;
+const meta = { title: "UI/Chat/Chat Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

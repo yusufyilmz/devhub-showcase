@@ -25,7 +25,7 @@ import {
 } from "../core/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../core/tooltip";
 
-const meta = { title: "UI/Overlays/Approved Disclosures" } satisfies Meta;
+const meta = { title: "UI/Overlays/Disclosure Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

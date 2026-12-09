@@ -2,7 +2,7 @@ import { getMessages } from "@shared/i18n";
 
 import { StudioButton } from "../../actions/studio-button";
 import { Background } from "../../layout";
-import { HeroBlock } from "../hero-section/HeroBlock";
+import { HeroBlock } from "../introduction-and-identity/hero/hero-section/HeroBlock";
 import { HomeHeroOrbit } from "./hero-orbit";
 import { heroStyles } from "./styles";
 import type { HomeHeroSectionOptions } from "./types";

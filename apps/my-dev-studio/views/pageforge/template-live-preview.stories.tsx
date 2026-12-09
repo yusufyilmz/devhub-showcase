@@ -29,7 +29,7 @@ const meta = {
     pageCanvas: true,
   },
   tags: ["autodocs"],
-  title: "Apps/My Dev Studio/Views/PageForge/Template Live Preview",
+  title: "Apps/My Dev Studio/Views/Pageforge/Template Live Preview",
 } satisfies Meta<typeof TemplateLivePreview>;
 
 export default meta;

@@ -7,7 +7,7 @@ import {
   type SectionItem,
   SectionTabs,
 } from "../../layout";
-import { StepList } from "../../sections/how-to-section/StepList";
+import { StepList } from "../../sections/help-and-reference/how-to/StepList";
 import { collectionViewClassName, presenterStyles } from "../../sections/styles";
 import type { SectionProps } from "../../sections/types";
 import { ItemContent } from "./ItemContent";
