@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../storybook/section-story";
@@ -9,11 +10,14 @@ const meta = {
   component: FeaturesSection,
   decorators: [
     (Story) => (
-      <PortfolioStoryFrame>
-        <Story />
-      </PortfolioStoryFrame>
+      <div style={{ paddingInline: "clamp(20px, 4.45vw, 64px)" }}>
+        <PortfolioStoryFrame fullBleed>
+          <Story />
+        </PortfolioStoryFrame>
+      </div>
     ),
   ],
+  parameters: { layout: "fullscreen", pageCanvas: true },
   tags: ["autodocs"],
   title: "UI/Sections/Features Section",
 } satisfies Meta<typeof FeaturesSection>;
@@ -29,5 +33,18 @@ export const BentoGrid: Story = {
       ...meta.args.section,
       options: { ...meta.args.section.options, layout: "features-bento" },
     },
+  },
+};
+
+export const Walkthrough: Story = {
+  args: {
+    section: {
+      ...meta.args.section,
+      options: { ...meta.args.section.options, layout: "features-walkthrough" },
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("img", { name: "Filter reports" })).toBeVisible();
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
   },
 };

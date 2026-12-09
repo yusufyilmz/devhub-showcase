@@ -2,7 +2,12 @@
 
 import "../editor-controls.css";
 
-import { authorableSections, type CustomSection, getSectionRenderers } from "@shared/types";
+import {
+  authorableSections,
+  type CustomSection,
+  featureItemIcons,
+  getSectionRenderers,
+} from "@shared/types";
 
 import { EditorField, LinesField, SelectField } from "../../forms";
 import { CollectionEditor } from "../collection-editor";
@@ -11,7 +16,7 @@ import { SourceEditor } from "../source-editor";
 import { contentEditorStyles, editorPanelStyles } from "../styles";
 import type { ItemFieldsOptions, SectionContentEditorOptions } from "../types";
 
-function ItemFields({ item, onChange, view }: ItemFieldsOptions) {
+function ItemFields({ item, onChange, type, view }: ItemFieldsOptions) {
   return (
     <>
       <EditorField
@@ -40,6 +45,20 @@ function ItemFields({ item, onChange, view }: ItemFieldsOptions) {
         type="url"
         value={item.imageUrl ?? ""}
       />
+      {type === "features" && (
+        <SelectField
+          label="Feature icon"
+          onChange={(value) =>
+            onChange({ ...item, featureIcon: featureItemIcons.find((icon) => icon === value) })
+          }
+          value={item.featureIcon ?? ""}
+        >
+          <option value="">None</option>
+          <option value="filter">Filter</option>
+          <option value="bookmark">Bookmark</option>
+          <option value="link">Link</option>
+        </SelectField>
+      )}
       {["dashboard", "pricing", "quotes", "shop", "menu", "property", "statistics"].includes(
         view,
       ) && (
@@ -134,7 +153,7 @@ export function SectionContentEditor({
             maxItems={30}
             onChange={(items) => onChange({ ...section, items })}
             render={(item, change) => (
-              <ItemFields item={item} onChange={change} view={definition.view} />
+              <ItemFields item={item} onChange={change} type={type} view={definition.view} />
             )}
             title="Section items"
           />

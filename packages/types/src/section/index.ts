@@ -17,7 +17,7 @@ export type {
   CustomSectionId,
   PortfolioEntryId,
 } from "./custom-sections";
-export { customSectionViews, getPortfolioEntries } from "./custom-sections";
+export { customSectionViews, featureItemIcons, getPortfolioEntries } from "./custom-sections";
 export * from "./schema";
 export type { SectionComposition } from "./section-compositions";
 export {

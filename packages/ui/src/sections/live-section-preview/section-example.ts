@@ -206,10 +206,19 @@ function sectionContent(exampleUrl: (file: string) => string) {
         {
           ...atlas,
           body: "Narrow the archive by topic, year, and organization.",
+          featureIcon: "filter",
           title: "Filter reports",
         },
-        { body: "Group related reports into reading lists.", title: "Save collections" },
-        { body: "Send collaborators a link that keeps your filters.", title: "Share a view" },
+        {
+          body: "Group related reports into reading lists.",
+          featureIcon: "bookmark",
+          title: "Save collections",
+        },
+        {
+          body: "Send collaborators a link that keeps your filters.",
+          featureIcon: "link",
+          title: "Share a view",
+        },
       ],
       title: "What Atlas can do",
     },

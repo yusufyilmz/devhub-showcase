@@ -142,11 +142,18 @@ const sectionLayouts = {
   "blog-page": [{ id: "blog-featured", label: "Featured story" }],
   careers: [{ id: "careers-openings", label: "Open roles" }],
   "contact-form": [{ id: "contact-split", label: "Contact details and form" }],
+  custom: [
+    { id: "custom-notebook", label: "Notebook" },
+    { id: "custom-specimen-board", label: "Specimen board" },
+  ],
   faq: [
     { id: "faq-stacked", label: "Centered questions" },
     { id: "faq-reversed", label: "Questions on the left" },
   ],
-  features: [{ id: "features-bento", label: "Bento grid" }],
+  features: [
+    { id: "features-bento", label: "Bento grid" },
+    { id: "features-walkthrough", label: "Walkthrough" },
+  ],
   hero: [
     { id: "hero-centered", label: "Centered introduction" },
     { id: "hero-cover", label: "Full-width image" },
@@ -155,6 +162,7 @@ const sectionLayouts = {
   plans: [{ id: "pricing-comparison", label: "Plan comparison" }],
   pricing: [{ id: "pricing-comparison", label: "Plan comparison" }],
   services: [{ id: "services-editorial", label: "Editorial list" }],
+  text: [{ id: "text-pull-quote", label: "Pull quote essay" }],
 } as const;
 
 type SectionLayout = (typeof sectionLayouts)[keyof typeof sectionLayouts][number];
