@@ -1754,7 +1754,7 @@ Return to the [manual testing index](#index).
 
 ## section-library-layouts
 
-Run `pnpm storybook` and select Platform Dark unless the family has a different approved palette. Use fictional content. For authoring, use the local Studio fixture owner on port 3100.
+Run `pnpm storybook` and select Platform Dark unless the family has a different approved palette. Start in **Section Library**. Each of the 15 categories has an **Overview** with links to every current family and its Storybook stories. Use fictional content. For authoring, use the local Studio fixture owner on port 3100. [Open the Portfolio & Resume overview](http://127.0.0.1:6006/?path=/story/section-library--portfolio-and-resume).
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result |
 | --- | --- | --- | --- | --- | --- |
@@ -1767,6 +1767,24 @@ Run `pnpm storybook` and select Platform Dark unless the family has a different 
 | 7 | [Research and Teaching](http://127.0.0.1:6006/?path=/story/ui-sections-research-and-teaching--courses-by-term) and [Programs](http://127.0.0.1:6006/?path=/story/ui-sections-programs--supplied-artwork) | `/?path=/story/ui-sections-research-and-teaching--courses-by-term` and `/?path=/story/ui-sections-programs--supplied-artwork` | Compare the term index and featured hierarchy at desktop and phone widths. | Term and degree stay with their course. Supporting programs retain media and titles. | Five browser stories passed. Exact Programs artwork is pending. |
 | 8 | [Prompt Starter](http://127.0.0.1:6006/?path=/story/ui-chat-prompt-starter--default) | `/?path=/story/ui-chat-prompt-starter--default` | Choose a starter, edit the draft, and explicitly send. | A starter fills the draft and keeps it editable before send. | See [category evidence](../../.agents/plans/2026-12-08-ui-implementation-and-code-connect-plan.md#december-9-category-verification). |
 | 9 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Save an existing section and duplicate it, then reload the editor and public preview. | Existing layout defaults and content persist. Newly chosen section layouts stay selected. | Local schema and section preview tests cover the added authorable layout IDs. Browser save and reload was not run. |
+
+### Follow-up variant checks
+
+At 1440 and 375 px, compare content order and verify focus stays visible. Check 768 px for the Career History, Gallery and comparison layouts too. These fixtures drive presentation and callbacks. Test real storage, payment, submission and access rules in the consumer.
+
+| Category | Start with | What to check |
+| --- | --- | --- |
+| 03.01 Services & Pricing | [Offer Comparison](http://127.0.0.1:6006/?path=/story/ui-sections-offer-comparison--two-offers) | Compare both offers and verify included, excluded and unspecified features are distinguishable. |
+| 03.03 Portfolio & Resume | [Career History](http://127.0.0.1:6006/?path=/story/ui-sections-experience--career-history), [Project Facts](http://127.0.0.1:6006/?path=/story/ui-sections-project-facts--row), [Resource Library](http://127.0.0.1:6006/?path=/story/ui-sections-resource-downloads--resource-library) | Compare the dossier and card list, Row and Stack, and the download grid and phone stack. Download the example brief and check the optional details story. |
+| 03.04 Media & Editorial | [Gallery](http://127.0.0.1:6006/?path=/story/ui-sections-gallery-grid-section--default), [Filtered Index](http://127.0.0.1:6006/?path=/story/ui-sections-posts-grid-section--filtered-index), [Blog Post](http://127.0.0.1:6006/?path=/story/ui-sections-blog-post--carousel) | Try the carousel and lightbox, switch and clear a filter, then compare the article's image, video and carousel covers. |
+| 03.05 Contact & Conversion | [Location & Opening Hours](http://127.0.0.1:6006/?path=/story/ui-sections-contact-info-section--location-and-opening-hours) | Compare the map and control labels, then select Visit and Booking and Visit Details. Verify the optional map and links. |
+| 03.08 Tasks & Productivity | [Daily Tasks](http://127.0.0.1:6006/?path=/story/ui-sections-daily-tasks--save-failed), [Notifications](http://127.0.0.1:6006/?path=/story/ui-sections-notifications--bell-and-dialog) | Run the save-failure and retry interaction and check focus returns to Edit. Open the dialog and close it with Escape and the Close action. |
+| 03.09 Commerce & Catalogs | [Product Detail](http://127.0.0.1:6006/?path=/story/ui-sections-product-detail--gallery-and-purchase), [Checkout](http://127.0.0.1:6006/?path=/story/ui-sections-bag-and-checkout--basket-and-payment) | Switch gallery image and product option, exercise the add callback, and verify quantity, discounts and payment state in the fixture. |
+| 03.10 Events & Booking | [Weekly Sessions](http://127.0.0.1:6006/?path=/story/ui-sections-event-schedule--weekly-sessions), [Event Detail](http://127.0.0.1:6006/?path=/story/ui-sections-event-detail--registration) | Check schedule reading order and that registration and facts remain near the title on phone. |
+| 03.11 Trust & Social Proof | [Certifications & Licenses](http://127.0.0.1:6006/?path=/story/ui-sections-awards-section--certifications-and-licenses), [Review queue](http://127.0.0.1:6006/?path=/story/ui-sections-review-section--pending-review-queue) | Check credential metadata and the optional proof link. Exercise both moderation decisions in their fixture. |
+| 03.12 Fitness & Nutrition | [Training Week Selector](http://127.0.0.1:6006/?path=/story/ui-sections-training-week-selector--select-day), [Workout Logger](http://127.0.0.1:6006/?path=/story/ui-sections-workout--working-set) | Select each date, check the selected activity on phone, and compare Working Set, Rest, Last Set and Logged. |
+| 03.13 Jobs & Career | [Public Job Listings](http://127.0.0.1:6006/?path=/story/ui-sections-public-job-listings--compact-index), [Job Detail](http://127.0.0.1:6006/?path=/story/ui-sections-job-detail--open-role) | Check listing metadata and actions for open and closed roles. Compare Role Overview with the separate full posting. |
+| 03.14 Assistant & Chat | [Assistant Conversation](http://127.0.0.1:6006/?path=/story/ui-sections-assistant-conversation--owner-thread) | Check message ordering and composer actions at desktop and phone width. |
 
 Return to the [manual testing index](#index).
 

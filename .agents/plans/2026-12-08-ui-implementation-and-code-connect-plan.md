@@ -185,10 +185,10 @@ Start each approved section scope once its own shared UI dependencies have passe
 
 #### December 9 section implementation queue
 
-The [epic](https://app.notion.com/p/43131f7bdb56816fadf0f7e45a0bff72) and [implementation board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb568147ac65000c8e7cf986) track one task per current Figma category. The supplied December 9 inventory contains 15 categories and 76 family groups. Use the names below for ownership, stories and new mappings. Existing ready records may carry older category numbers or family names.
+The [epic](https://app.notion.com/p/43131f7bdb56816fadf0f7e45a0bff72) and [implementation board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb568147ac65000c8e7cf986) track one task per current Figma category. The live December 9 inventory contains 15 categories and 79 family groups. Notifications, Event Detail and Job Detail are present in Figma in addition to the 76 families in the earlier handoff. The owner confirmed all 15 folders are ready for implementation. Use the current names for ownership, Storybook and new mappings. Existing ready records may carry older category numbers or family names.
 
 1. Start with [Services](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=262-6256) in 03.01. Its ready row identifies the approved static scope, existing `ServicesSection` and local mapping. Verify those before extending coverage.
-2. Within each task match the live master ID or key and exact layout to the ready record. Record old name → current family where needed. A renamed group can contain several masters. A moved or changed layout with no matching approval stays pending design review. Project Facts, Article Intro, Blog Post and Role Overview also need this check.
+2. Within each task match the live master ID or key and exact layout to the ready record. Record old name → current family where needed. A renamed group can contain several masters. Read the live master and its variants for layouts added after the register was written. Record what you could verify against the design and which comparisons remain open when the live reference is inaccessible.
 3. Run independent approved families in parallel. Coordinate shared registry or export edits. Hold only the family that needs an unfinished UI dependency. Reuse shared headings, controls and semantic surfaces. Keep saved section types, template content and existing public imports working through any rename.
 4. For each family, link the master, implementation, export and story. Compare approved desktop and mobile layouts and exercise the editor or renderer that consumes them. Record the focused check and any excluded variants. Then follow P3.4–P3.7. Batch local parsing by changed configuration. Track authenticated dry-run and authorized publication with Dev Mode readback separately.
 
@@ -202,19 +202,19 @@ The [epic](https://app.notion.com/p/43131f7bdb56816fadf0f7e45a0bff72) and [imple
 | [03.05 · Contact & Conversion](https://app.notion.com/p/43131f7bdb5681c8844df02809bff302) | Contact Information, Contact Form, CTA, Newsletter, Social Links, Announcement | Location & Opening Hours → Contact Information. |
 | [03.06 · Education & Learning](https://app.notion.com/p/43131f7bdb568125b8b2ca8502d790c5) | Programs, Research & Teaching | — |
 | [03.07 · Help & Reference](https://app.notion.com/p/43131f7bdb568105bc2eddbffdf8e0ac) | FAQ, How To, Quickstart, Legal Text, Table of Contents | — |
-| [03.08 · Tasks & Productivity](https://app.notion.com/p/43131f7bdb56818da439d5e5faf49b88) | Dashboard Summary, Calendar, Task Planner, Board Collection, Kanban Board, Reminders | Task Planner includes Daily Tasks and Weekly Planner. |
+| [03.08 · Tasks & Productivity](https://app.notion.com/p/43131f7bdb56818da439d5e5faf49b88) | Dashboard Summary, Calendar, Task Planner, Board Collection, Kanban Board, Reminders, Notifications | Task Planner includes Daily Tasks and Weekly Planner. |
 | [03.09 · Commerce & Catalogs](https://app.notion.com/p/43131f7bdb5681078af9c31830cb5176) | Product Grid, Product Detail, Collection Grid, Menu, Property Listings, Cart & Checkout, Order Summary | — |
-| [03.10 · Events & Booking](https://app.notion.com/p/43131f7bdb5681d3a58bcd87247e7cee) | Event Listings, Event Schedule, Booking Link | Availability & Booking → Booking Link. Event Detail is a proposed new family. |
+| [03.10 · Events & Booking](https://app.notion.com/p/43131f7bdb5681d3a58bcd87247e7cee) | Event Listings, Event Schedule, Booking Link, Event Detail | Availability & Booking → Booking Link. |
 | [03.11 · Trust & Social Proof](https://app.notion.com/p/43131f7bdb56813c9528d8be3f9e794f) | Testimonials, Reviews, Referrals, Clients, Credentials & Recognition, Stats | Certifications & Licenses → Credentials & Recognition. |
 | [03.12 · Fitness & Nutrition](https://app.notion.com/p/43131f7bdb568198944ecec80781d103) | Fitness Metrics, Fitness Agenda, Fitness Week, Workout, Meal | — |
-| [03.13 · Jobs & Career](https://app.notion.com/p/43131f7bdb568115a42ffb27fb723dcc) | Job Listings, Job Tracker, Role Overview | Job Detail → check Role Overview for reuse. |
+| [03.13 · Jobs & Career](https://app.notion.com/p/43131f7bdb568115a42ffb27fb723dcc) | Job Listings, Job Tracker, Role Overview, Job Detail | Role Overview is the concise role summary. Job Detail owns the full posting. |
 | [03.14 · Assistant & Chat](https://app.notion.com/p/43131f7bdb56819cb59ec310dcc29fae) | Assistant Conversation, Chat Welcome, AI Prompt Starter | — |
 
-Seven requested additions await confirmation in Figma: Comparison, Resource Downloads, Location & Opening Hours, Availability & Booking, Event Detail, Certifications & Licenses and Job Detail. Their owning tasks identify where to extend a family or check for overlap. Count each addition only once its approved scope is recorded.
+The seven requested additions are present in Figma. Offer Comparison, Resource Downloads, Location & Opening Hours, Availability & Booking, and Certifications & Licenses extend their existing families. Event Detail and Job Detail have their own family groups.
 
 #### December 9 implementation audit
 
-The December 9 [Figma update](../../docs/business/mydevstudio-section-library-update-2026-12-09.md#canonical-sets-and-viewport-targets) records native masters and desktop/mobile previews for all seven additions. Their exact variants still need Ready handoffs before they enter the React queue. This includes the new Offer comparison master. The existing [Plans](../../packages/ui/src/sections/plans-section/PlansSection.tsx) component and its [local mapping](../../packages/ui/src/sections/plans-section/PlansSection.figma.ts) cover the earlier Plans master.
+The December 9 [Figma update](../../docs/business/mydevstudio-section-library-update-2026-12-09.md#canonical-sets-and-viewport-targets) records native masters and desktop/mobile previews for all seven additions. Their viewport IDs and published properties are separate checks. The existing [Plans](../../packages/ui/src/sections/plans-section/PlansSection.tsx) component and its [local mapping](../../packages/ui/src/sections/plans-section/PlansSection.figma.ts) cover the earlier Plans master.
 
 On `4826e228`, the [Ready register](../../docs/designs/figma-ui-ready.md#ready-handoffs) has 69 distinct Ready section target IDs. The React configuration parsed 166 entries overall. Of the 69 Ready targets, 44 have a matching local mapping and 25 need an ownership or eligibility check for that exact ID. Some are internal layout specimens or consumer-specific designs. This inventory measures local coverage. It leaves React parity, authenticated dry-run and Dev Mode verification open.
 
@@ -248,6 +248,30 @@ The Mezatonline migration at `88c6d4f5` dropped the 70 Section Library handoff r
 | 03.14 Assistant & Chat | Added the public PromptStarter composition using ChatComposer and explicit draft selection. Chromium verified the Studio and visitor Chat Welcome story compositions at all four approved widths. Desktop uses three starter columns, phone stacks them, and selecting a starter keeps the draft editable. | PromptStarter requires library edit access. The welcome variants link to existing shared dependencies in Figma. Exact live snippet and artwork readback remain open. |
 
 Use the [Section Library manual guide](../../docs/testing/manual-testing.md#section-library-layouts) for the routes and fixture actions. The [December 9 Code Connect audit](2026-12-09-section-code-connect-audit.md) retains the full category inventory and its earlier live readback evidence. Both configurations parsed 190 distinct canonical targets with resolved source files on this pass. Figma’s tool quota prevented additional live reads, and this environment had no CLI access token for authenticated dry-runs.
+
+#### Full Section Library follow-up
+
+The [Storybook Section Library](../../apps/storybook-app/.storybook/section-library.ts) uses the current 15 Figma category names and links a representative story and Figma group for each family. The inventory has 79 family groups and 98 representative story links. The sidebar preserves existing story IDs and uses the same component story files. The [manual checks](../../docs/testing/manual-testing.md#section-library-layouts) identify representative variants to run. The [Ready register](../../docs/designs/figma-ui-ready.md#section-library-follow-up-checks) records the source used and the remaining Figma and consumer checks.
+
+| Category | Changes and checks | Open scope |
+| --- | --- | --- |
+| 03.00 Structure & Composition | Indexed all five existing families by the live folder names. | Figma Dev Mode readback. |
+| 03.01 Services & Pricing | Added Offer Comparison as a separate pricing composition. Preserved Services, Features and the earlier Plans comparison. | Live Offer Comparison review and mapping eligibility. |
+| 03.02 Introduction & Identity | Added the About Me tablet identity and biography layout, including the monogram and résumé actions. Checked 375, 768 and 1440 px in Chromium. | Reference portrait and exact About Me comparison, including the authored baseline measurements. |
+| 03.03 Portfolio & Resume | Added Career History, Project Facts Row and Stack, and Resource Downloads alongside CV Download. | Authenticated Code Connect validation and live asset URLs for consumer-supplied downloads. |
+| 03.04 Media & Editorial | Added two branded Gallery layouts, three Posts layouts, the Showcase gallery and homepage feature list, Article Intro, and three Blog Post cover layouts. Confirmed the Featured Reel overlay and keyboard playback, and added local consent checks. | Original branded artwork, exact motion and real social player behavior. Some masters require library edit access. |
+| 03.05 Contact & Conversion | Added Location & Opening Hours, Visit and Booking, Visit Details and a Social Links story. | Real restaurant address, map, and booking destination verification. Visit Layouts requires library edit access. |
+| 03.06 Education & Learning | Indexed the existing Programs and Research & Teaching variants. | Exact Programs artwork and Figma library edit access. |
+| 03.07 Help & Reference | Indexed all five families. Checked FAQ keyboard disclosure and How To's ordered steps. | Exact live reference readback for FAQ and How To. |
+| 03.08 Tasks & Productivity | Added Daily Tasks list, inline editing, grid and focus session, plus Board Collection, Kanban Board, Reminders and the Notifications dialog. Kept Weekly Planner and Calendar. | Workspace data, persistence, dispatch, and exact comparison for designs that hit the Figma quota. |
+| 03.09 Commerce & Catalogs | Added Product Detail, Collections, Basket and Checkout, and Order Summary. Added fixtures for both Menu modes, Product Grid and Property Listings. | Real catalog, basket, tax and payment providers. Exact Figma comparison and mapping eligibility. |
+| 03.10 Events & Booking | Added Weekly Sessions, Availability & Booking, Event Listings and Event Detail. | Booking and registration destinations and Figma readback. |
+| 03.11 Trust & Social Proof | Added Certifications & Licenses and Review and Referral fixtures. | Exact Review and Referral comparison and eligibility for the new certifications master. |
+| 03.12 Fitness & Nutrition | Added Summary and Dashboard Metrics, Fitness Agenda, Fitness Week, the seven-day selector, Meal Checklist and Logged, and Workout with editable notes, reps and load, plus four logger states. | Adopting Fitness workspace, persistence, timer and reminder dispatch. Exact comparison where the Figma quota blocked the design. |
+| 03.13 Jobs & Career | Added curated public listings, Tracker status lanes, Role Overview and Job Detail. | Live designs that hit the quota, data integration, owner authorization and application workflow. |
+| 03.14 Assistant & Chat | Added Assistant Conversation and indexed the existing Welcome and Prompt Starter stories. | Live conversation delivery and authorization, and Code Connect eligibility for the new composition. |
+
+The colocated Experience and Video templates were updated for Career History and Featured Reel. Both Code Connect configuration files parsed successfully with 190 distinct targets. Mocked snippet evaluation checked both Experience Layout values and editable Video text. Figma throttled eligibility checks for new masters and reported missing library edit access for Gallery Layouts, Visit Layouts and Reminders. Authenticated dry-run and publication remain pending review.
 
 ### P2.8 — Implement approved pages and templates
 
