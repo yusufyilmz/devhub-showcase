@@ -12,6 +12,14 @@ export const pagesEn = {
     message: "Oops! The page you're looking for doesn't exist.",
     title: "Page Not Found",
   },
+  publicPageUnavailable: {
+    eyebrow: "Page unavailable",
+    goHome: "Go to homepage",
+    message:
+      "If you own this page, sign in to check its visibility. Otherwise, you can return to MyDevStudio.",
+    signIn: "Owner sign in",
+    title: "This page isn’t available.",
+  },
 };
 
 export type PagesMessages = typeof pagesEn;

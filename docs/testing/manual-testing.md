@@ -71,6 +71,7 @@
 - [PageForge platform expansion decisions](#pageforge-expansion)
 - [PageForge foundation manual testing](#pageforge-foundation)
 - [PageForge template pilot and rollout](#pageforge-pilot)
+- [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, starter retries and images](#pageforge-release)
 - [Studio routing, app pages and public site checks](#pageforge-studio-routing)
 - [PageForge import and export](#pageforge-transfer)
@@ -189,6 +190,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | PageForge Studio routing and published languages | Site switching, title-only drafts, claims, translated URLs and collections | [Open guide](#pageforge-studio-routing) |
 | PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](#pageforge-release) |
 | PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](#pageforge-pilot) |
+| MyDevStudio Figma page parity | Unavailable public pages and starter live preview | [Open guide](#mydevstudio-page-parity) |
 | PageForge block templates, list and gallery sections | Categorised starters, list blocks, and image galleries with in-editor upload, approval and lightbox | [Open guide](#pageforge-block-templates) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](#pageforge-collections) |
 | PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](#pageforge-transfer) |
@@ -4085,6 +4087,21 @@ Backend organization: main/Pro chat checks run in `packages/assistant/src/chat/v
 | 2 | [Arrange the draft](http://localhost:3100/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview) | `/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview` | Open Arrange layout from the editor heading, then drag the About handle above another section. Use the move buttons or keyboard on a phone. | The preview reflects the new order. Hidden sections and private projects stay out of the preview. | Passed with pointer dragging in the desktop draft preview and keyboard reordering on mobile. The editor heading shortcut opened the drag handles. |
 | 3 | [Save the draft](http://localhost:3100/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview) | `/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview` | Click Save layout draft and reopen the editor. Check the public link in a signed-out browser. | The saved draft keeps its new order. Hidden entries stay in the saved sequence. The published page stays as it was. | Passed on desktop and mobile. The saved order survived reopening and included hidden IDs. The test portfolio remained private. |
 | 4 | [Draft access](http://localhost:3100/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview) | `/desktop-preview-owner/edit?view=arrange#portfolio-draft-preview` | Open the draft link signed out or signed in as a different fixture owner. | Access follows the existing login and ownership checks. | Signed-out editor access redirected to login in both browser projects. The other-user shortcut check passed in the unit suite. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## mydevstudio-page-parity
+
+**Unavailable page and starter live preview**
+
+Use a disposable public user site with a known private page and an owner with Template Library access. Follow the [Figma page evidence](../designs/figma-page-section-analysis.md#mydevstudio-page-verification-on-december-9) for the approved designs and the remaining screen inventory.
+
+| View or route | Action | Expected result | Actual result or evidence |
+| --- | --- | --- | --- |
+| `/[username]/[[...path]]` | While signed out, load a missing page and a known private page. Repeat on the platform and a test custom host. Tab through both links. | Both paths show the same unavailable screen. Homepage precedes Owner sign in, and a custom host routes both actions to Studio. | Chromium against a production fixture build confirmed the same HTTP 404 and recovery links for missing and private profiles and a missing child page. Three story checks passed, including Turkish and custom-host links. Actual custom-domain HTTP behavior remains open. |
+| `/studio/sites/templates?starter=restaurant-menu&preview=1` | Open live preview, switch Phone and Dark, follow View the menu, then use Skip to content. Switch back to Desktop and Light. | The canvas stays on the menu through the theme and viewport changes. Back and Use template return to the same starter and its existing apply form. | The Chromium story covers the preview controls and navigation. Chromium with a signed-in fixture verified the preview route, Phone, Dark, the Menu link, the content anchor and return to the apply form. Submitting the form was outside this check. |
 
 Return to the [manual testing index](#index).
 

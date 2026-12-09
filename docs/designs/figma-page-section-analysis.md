@@ -2,6 +2,20 @@
 
 December 8, 2026. Start the section pass with **Menu**, **Portfolio Projects / Experience**, and **end-of-story navigation**. The first two have existing owners. The third is a candidate for extraction if existing project and post lists cannot supply the needed navigation.
 
+## MyDevStudio page verification on December 9
+
+The route audit traced 42 page files across the platform, Studio and public user sites. The existing Notion views retain the rest of the implementation queue. [Platform pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde) · [User pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681a0a939000c4a5db396)
+
+| Page or flow | Repository result | Remaining verification |
+| --- | --- | --- |
+| [Private or unavailable page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19817) | The public user-site route renders the same recovery screen for missing and private pages. It reuses the linked Background, Card and StudioButton. A production fixture build returned HTTP 404 for missing and private profiles and a missing child page. Chromium stories checked keyboard order, Turkish and custom-host destinations. | Verify recovery from an actual custom-domain route. |
+| [Template live preview](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=679-6154) | The Template Library previews existing starter pages with the shared PageForge renderer. Chromium verified phone width, light and dark modes, and navigation in the story. A signed-in fixture browser verified the actual route, menu navigation, Skip to content and return to the existing apply form. | The authored Private Dining example needs its content and images. The additional appearance options still need verification. |
+| [Add a Page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=679-6155) | Site Builder already has a starter-page action. The `/studio/sites/[siteId]/pages/new` route serves the title-only flow. | Confirm which of the designed gallery entries to make available through the existing ownership and creation actions. |
+| [Authentication & Access](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1197-19057) | The app uses Google sign-in. `/auth/privacy` and `/auth/terms` both exist. The design group contains sign-in and unavailable frames. The Privacy story was rendered at 1440 and 390 px. | The email and password design needs an approved authentication contract. The Terms and Privacy full-page Figma baselines remain open. Figma’s Professional Full seat hit its tool quota before the native writes. |
+| [Notifications](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2361-1491) | Desktop and phone designs exist. The route audit found no matching user inbox. | Confirm the owner-scoped inbox source and read/unread, empty, loading and retry behavior before implementing the page. |
+
+The private page and live preview use existing shared component mappings where available. Their linked Storybook stories record the page-level design context. The [manual testing guide](../testing/manual-testing.md#mydevstudio-page-parity) lists the route checks still required.
+
 ## Update existing sections
 
 | Owner | Page evidence and existing master | Decision and acceptance check |

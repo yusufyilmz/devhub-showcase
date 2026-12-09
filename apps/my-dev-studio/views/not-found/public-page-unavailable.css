@@ -1,0 +1,7 @@
+.public-page-unavailable-spotlight [data-background-effect="spotlight"]::before {
+  background: radial-gradient(
+    ellipse 30% 80% at 0% 50%,
+    color-mix(in srgb, var(--primary) 16%, transparent),
+    transparent 75%
+  );
+}
