@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Languages } from "lucide-react";
 
 import {
@@ -227,22 +228,25 @@ function LanguageCards({
 }) {
   return (
     <Section
-      className={
-        portfolioType !== "engineer"
-          ? "folio-section scroll-mt-6 border-t border-border py-14 max-[600px]:py-[38px]"
-          : undefined
-      }
+      className={cn(
+        "@container",
+        portfolioType !== "engineer" &&
+          "folio-section scroll-mt-6 border-t border-border py-14 max-[600px]:py-[38px]",
+      )}
       eyebrow=""
       sectionId={id}
       title={label}
     >
       <ul
-        className="m-0 grid list-none gap-md p-0 data-[direction=column]:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        className={cn(
+          "m-0 grid min-w-0 list-none gap-md p-0",
+          direction !== "column" && "@min-[36rem]:grid-cols-2 @min-[60rem]:grid-cols-3",
+        )}
         data-direction={direction}
       >
         {items.map((item) => (
-          <Card asChild key={item.id}>
-            <li className="flex min-w-0 flex-row items-start gap-md border-border/75 p-md">
+          <Card asChild interaction="static" key={item.id} layout="plain" surface="portfolio">
+            <li className="flex min-w-0 flex-row items-center gap-md border-border/75 p-md">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
                 <Languages aria-hidden="true" className="size-5" />
               </span>
@@ -250,7 +254,7 @@ function LanguageCards({
                 <h3 className="m-0 wrap-anywhere text-lg font-semibold leading-snug">
                   {item.title}
                 </h3>
-                <div className="text-sm text-muted-foreground empty:hidden [&_p]:m-0">
+                <div className="min-w-0 text-sm text-muted-foreground wrap-anywhere empty:hidden [&_p]:m-0">
                   {item.content}
                 </div>
               </div>
@@ -275,7 +279,14 @@ function SectionView({ renderer, items, label }: SectionViewOptions) {
         ))}
       </ol>
     );
-  if (view === "accordion") return <SectionAccordion items={items} label={label} />;
+  if (view === "accordion")
+    return (
+      <SectionAccordion
+        defaultOpenItemId={renderer === "skill-accordion" ? items[0]?.id : undefined}
+        items={items}
+        label={label}
+      />
+    );
   if (view === "tabs") return <SectionTabs items={items} label={label} />;
   if (view === "carousel") return <SectionCarousel items={items} label={label} />;
   if (view === "cards") return <SectionGrid items={items} label={label} />;

@@ -128,7 +128,7 @@ const COVER_CLASS_NAME =
   "relative isolate min-h-[20rem] content-end overflow-hidden rounded-xl border border-border/70 bg-linear-to-br from-card to-muted/40 p-lg sm:min-h-[27rem] sm:p-xl";
 
 function HeroVisual({ centered, visual }: { centered: boolean; visual: HeroBlockProps["visual"] }) {
-  return centered && visual ? <div className="w-full max-w-3xl">{visual}</div> : visual;
+  return centered && visual ? <div className="w-full max-w-[65rem]">{visual}</div> : visual;
 }
 
 function HeroCopy({

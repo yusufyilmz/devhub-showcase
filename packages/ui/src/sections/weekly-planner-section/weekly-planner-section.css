@@ -1,0 +1,139 @@
+.weekly-planner {
+  min-width: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.weekly-planner-content {
+  display: grid;
+  gap: clamp(1.5rem, 2.084cqi, 1.875rem);
+  padding: clamp(2rem, 3.34cqi, 3rem) clamp(1.25rem, 4.45cqi, 4rem);
+}
+
+.weekly-planner-days {
+  display: grid;
+  min-width: 0;
+}
+
+.weekly-planner[data-layout="overview"] .weekly-planner-days {
+  gap: clamp(0.75rem, 0.972cqi, 0.875rem);
+}
+
+.weekly-planner-day h3 {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.39cqi, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.weekly-planner-day[data-current] h3 {
+  color: var(--primary);
+}
+
+.weekly-planner-day ul {
+  display: grid;
+  gap: var(--spacing-s);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.weekly-planner-day li {
+  min-width: 0;
+  font-size: clamp(0.9375rem, 1.112cqi, 1rem);
+  font-weight: 500;
+  line-height: 1.375;
+}
+
+.weekly-planner-day li[data-completed] .weekly-planner-item-title {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.weekly-planner-item-meta,
+.weekly-planner-empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.weekly-planner-item-meta[data-overdue] {
+  color: var(--destructive);
+}
+
+.weekly-planner[data-layout="overview"] .weekly-planner-day {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.875rem var(--spacing-sm);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.weekly-planner[data-layout="overview"] .weekly-planner-day[data-current] {
+  background: var(--muted);
+}
+
+.weekly-planner[data-layout="overview"] .weekly-planner-day h3 {
+  padding-block-end: 0.625rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.weekly-planner[data-layout="overview"] .weekly-planner-day[data-current] h3 {
+  border-color: var(--primary);
+}
+
+.weekly-planner[data-layout="overview"] .weekly-planner-day li {
+  display: grid;
+  gap: 0.1875rem;
+  padding: 0.5625rem 0.625rem 0.625rem;
+  background: var(--background);
+  border-radius: var(--radius-sm);
+}
+
+.weekly-planner[data-layout="agenda"] .weekly-planner-day {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-block: 1rem 1.125rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.weekly-planner[data-layout="agenda"] .weekly-planner-day ul {
+  gap: 0;
+}
+
+.weekly-planner[data-layout="agenda"] .weekly-planner-day li {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: space-between;
+  padding-block: var(--spacing-s);
+}
+
+@container (min-width: 64rem) {
+  .weekly-planner[data-layout="overview"] .weekly-planner-days {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .weekly-planner[data-layout="overview"] .weekly-planner-day {
+    min-block-size: 22.125rem;
+  }
+
+  .weekly-planner[data-layout="agenda"] .weekly-planner-content {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3.89cqi, 3.5rem);
+    align-items: start;
+  }
+
+  .weekly-planner[data-layout="agenda"] .weekly-planner-day {
+    grid-template-columns: minmax(0, 7.125rem) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .weekly-planner[data-layout="agenda"] .weekly-planner-day h3 {
+    padding-block-start: var(--spacing-s);
+  }
+}

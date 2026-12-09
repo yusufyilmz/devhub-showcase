@@ -10,6 +10,7 @@ const instance = figma.selectedInstance;
 const fixture = {
   items: [],
   options: {
+    alignment: "left",
     columns: 3,
     description: "Research tools, identities, and editorial experiments.",
   },

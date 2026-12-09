@@ -18,7 +18,7 @@ const fixture = {
   ],
   options: {
     columns: 3,
-    description: "Sample licensing terms for studio artwork.",
+    description: "Permissions for reproducing and sharing studio artwork.",
   },
   renderer: "text",
   sectionType: "legal-text",

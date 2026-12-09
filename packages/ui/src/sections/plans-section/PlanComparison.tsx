@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Check } from "lucide-react";
 
 import { safeLink } from "@shared/utils";
@@ -12,6 +13,7 @@ export function PlanComparison({
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
   const headingId = `${section.id}-heading`;
   const features = [...new Set(section.items.flatMap((item) => item.details ?? []))];
+  const narrowWorkshop = type === "plans" && section.items.length <= 2;
   return (
     <section
       aria-labelledby={headingId}
@@ -40,7 +42,12 @@ export function PlanComparison({
           // biome-ignore lint/a11y/noNoninteractiveTabindex: The scrollable table must be keyboard-scrollable.
           tabIndex={0}
         >
-          <table className="w-full border-collapse text-start text-sm">
+          <table
+            className={cn(
+              "w-full border-collapse text-start text-sm",
+              narrowWorkshop && "workshop-comparison",
+            )}
+          >
             <thead>
               <tr className="divide-x divide-border/70 bg-card text-start">
                 <th className="min-w-20 p-s text-start align-top @lg:min-w-36 @lg:p-md" scope="col">

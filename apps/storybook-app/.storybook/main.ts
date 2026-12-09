@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
 
 import { getMonorepoAliases } from "./monorepo-aliases.ts";
+import { preserveSectionStoryIds, withSectionLibrary } from "./section-library-indexer.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
 const studioDir = fileURLToPath(new URL("../../my-dev-studio/", import.meta.url));
@@ -25,6 +26,7 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-vitest"),
     getAbsolutePath("@storybook/addon-a11y"),
   ],
+  experimental_indexers: withSectionLibrary,
   framework: getAbsolutePath("@storybook/react-vite"),
   staticDirs: [{ from: "../../my-dev-studio/public/examples", to: "/examples" }],
   stories: [
@@ -33,6 +35,7 @@ const config: StorybookConfig = {
     "../../../apps/my-dev-studio/views/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   async viteFinal(config) {
+    config.plugins = [...(config.plugins ?? []), preserveSectionStoryIds()];
     config.resolve ??= {};
     const alias = config.resolve.alias;
     const existing = Array.isArray(alias)

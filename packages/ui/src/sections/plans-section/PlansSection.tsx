@@ -1,3 +1,5 @@
+import "./plans-section.css";
+
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
@@ -23,7 +25,7 @@ export function PlansSection(props: SectionProps) {
         <p className={presenterStyles.element8}>{section.options.description}</p>
       )}
       {section.renderer === "cards" ? (
-        <PlanCards language={props.language} section={section} />
+        <PlanCards language={props.language} section={section} workshop />
       ) : (
         <ItemCollections {...props} />
       )}

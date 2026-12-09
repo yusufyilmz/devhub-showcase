@@ -1,6 +1,6 @@
 export const educationItemStyles = {
-  element1: "mt-sm text-xs font-light text-main-light-slate",
-  element2: "ms-0 my-xl me-md md:mx-xl",
+  element1: "text-xs font-light text-main-light-slate max-md:leading-tight md:mt-sm",
+  element2: "ms-0 max-md:my-sm max-md:ml-0",
   element3: "education-card",
   element4: "reveal-subtitle mt-s text-sm text-muted-foreground",
   element5:

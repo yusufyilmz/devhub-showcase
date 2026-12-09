@@ -1,0 +1,109 @@
+.stats-layout {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  container-type: inline-size;
+}
+
+.stats-layout [data-heading-variant] {
+  font-size: clamp(2.25rem, 8.6cqi, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.stats-layout .section-frame-heading p {
+  font-size: clamp(1rem, 2.75cqi, 1.1875rem);
+  line-height: 1.5;
+}
+
+.stats-layout-items {
+  display: grid;
+  min-width: 0;
+  padding: 0;
+  margin: clamp(1.25rem, 3.25cqi, 1.625rem) 0 0;
+  list-style: none;
+}
+
+.stats-layout-metric {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.stats-layout-value {
+  margin: 0;
+  font-size: clamp(3rem, 8.7cqi, 5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.stats-layout-label {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.stats-layout-label h3 {
+  margin: 0;
+  font-size: clamp(1.0625rem, 3.2cqi, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--foreground);
+  letter-spacing: -0.035em;
+}
+
+.stats-layout-label a {
+  text-decoration: underline;
+}
+
+.stats-layout-label pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+[data-section-layout="stats-metric-index"] .stats-layout-metric {
+  align-items: center;
+  padding-block: clamp(1.0625rem, 3.4cqi, 1.375rem);
+}
+
+[data-section-layout="stats-metric-index"] .stats-layout-metric:has(.stats-layout-value) {
+  grid-template-columns: minmax(0, clamp(5.75rem, 24cqi, 16.5rem)) minmax(0, 1fr);
+  gap: var(--spacing-sm);
+}
+
+[data-section-layout="stats-summary-band"] .stats-layout-items {
+  gap: clamp(0.75rem, 2.25cqi, 1.125rem);
+  margin-block-start: clamp(1.125rem, 4.9cqi, 2.625rem);
+}
+
+.stats-layout-card[data-slot="card"] {
+  min-width: 0;
+  padding: clamp(1.125rem, 2.4cqi, 2rem);
+  box-shadow: none;
+}
+
+.stats-layout-card:first-child[data-slot="card"] {
+  background-color: var(--muted);
+}
+
+.stats-layout-card .stats-layout-value {
+  margin-block-end: var(--spacing-xs);
+  font-size: clamp(3.375rem, 7cqi, 5.625rem);
+}
+
+.stats-layout-items > :first-child .stats-layout-value {
+  color: var(--primary);
+}
+
+.stats-layout-card .stats-layout-label h3 {
+  font-size: clamp(1.125rem, 2.75cqi, 1.625rem);
+}
+
+@container (min-width: 40rem) {
+  [data-section-layout="stats-summary-band"] .stats-layout-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

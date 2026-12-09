@@ -7,7 +7,7 @@ import { getThemePalette, type PortfolioTheme, portfolioThemes } from "@shared/t
 
 import { StudioButton } from "../../actions/studio-button";
 import { Card } from "../../cards";
-import { MasonryGrid } from "../../layout";
+import { FeatureMasonry } from "../../display/feature-masonry/FeatureMasonry";
 import { Section } from "../section";
 
 type StudioCopy = Messages["home"]["homeLanding"]["studio"];
@@ -127,7 +127,7 @@ export function HomeStudioSection({
           </h2>
           <p>{studio.description}</p>
         </div>
-        <MasonryGrid columns={3}>
+        <FeatureMasonry columns={3}>
           {studio.cards.map((card, index) => (
             <Card
               backdrop="accent"
@@ -156,7 +156,7 @@ export function HomeStudioSection({
               )}
             </Card>
           ))}
-        </MasonryGrid>
+        </FeatureMasonry>
       </section>
     </Section>
   );

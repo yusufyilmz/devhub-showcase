@@ -12,13 +12,15 @@ export function SectionNewsletterView({ section, language }: SpecialViewOptions)
   const options = section.options ?? {};
   if (!options.actionUrl || !safeLink(options.actionUrl)) return null;
   return (
-    <StudioButton
-      className="w-fit"
-      endIcon={<ArrowUpRight />}
-      href={options.actionUrl}
-      variant="default"
-    >
-      {text.subscribe}
-    </StudioButton>
+    <div className="newsletter-signup-action">
+      <StudioButton
+        className="w-full rounded-full"
+        endIcon={<ArrowUpRight />}
+        href={options.actionUrl}
+        variant="primary"
+      >
+        {text.subscribe}
+      </StudioButton>
+    </div>
   );
 }

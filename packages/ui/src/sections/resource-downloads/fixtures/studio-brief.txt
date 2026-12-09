@@ -1,0 +1,4 @@
+Studio project brief
+
+Describe the audience and the problem the project should solve.
+List the deliverables, owners, milestones, and review dates.

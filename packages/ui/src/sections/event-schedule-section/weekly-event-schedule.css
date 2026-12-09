@@ -1,0 +1,23 @@
+.weekly-event-schedule {
+  container-type: inline-size;
+}
+
+.weekly-event-schedule-table {
+  width: 100%;
+  font-size: clamp(0.8125rem, 3cqi, 1rem);
+  text-align: start;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.weekly-event-schedule-table :is(td, th) {
+  padding: clamp(0.5rem, 2cqi, 1rem);
+  vertical-align: top;
+  text-align: start;
+  overflow-wrap: anywhere;
+  border-block-start: 1px solid var(--border);
+}
+
+.weekly-event-schedule-table tbody td {
+  color: var(--muted-foreground);
+}

@@ -1,0 +1,102 @@
+.award-rows {
+  container-type: inline-size;
+}
+
+.certifications-section {
+  width: 100%;
+  max-width: 90rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 4rem);
+  margin-inline: auto;
+  container: certifications / inline-size;
+  overflow-wrap: anywhere;
+}
+
+.certifications-content,
+.certifications-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.certification-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: clamp(1rem, 2.5cqi, 1.5rem);
+}
+
+.certification-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.certification-muted,
+.certification-reference {
+  color: var(--muted-foreground);
+}
+
+.certification-reference {
+  font: var(--font-weight-medium) var(--text-xs) / 1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.certification-verify {
+  margin-block-start: auto;
+}
+
+@container certifications (min-width: 49rem) {
+  .certifications-grid:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.award-rows-list {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.award-row {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  padding-block: clamp(1.25rem, 2.5cqi, 2rem);
+  overflow-wrap: anywhere;
+  border-block-start: 1px solid var(--border, currentColor);
+}
+
+.award-row-period {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.award-row-description {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  color: var(--muted-foreground);
+}
+
+.award-row-description h3 {
+  margin: 0;
+  font-size: clamp(1.0625rem, 3cqi, 1.625rem);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.award-row-description pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+@container (min-width: 38rem) {
+  .award-row:has(.award-row-period) {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+    gap: var(--spacing-md);
+    align-items: start;
+  }
+}

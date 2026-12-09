@@ -78,7 +78,7 @@ export function SummarySection({ profile = fallback, featured = false }: Summary
           <div className={summarySectionStyles.element8}>
             {(!featured || projects.length > 0) && (
               <a className={summarySectionStyles.element9} href="#projects">
-                {text.exploreWork} <span aria-hidden="true">↗</span>
+                {text.exploreWork} <ArrowUpRight aria-hidden="true" size={15} />
               </a>
             )}
             {featured && profile.cvUrl && (

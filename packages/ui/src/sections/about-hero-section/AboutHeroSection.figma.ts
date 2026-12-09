@@ -12,6 +12,7 @@ const fixture = {
   options: {
     columns: 3,
     description: "Independent designer and illustrator based in Barcelona.",
+    layout: "about-hero-split",
     mediaUrl: "/examples/form-study.svg",
   },
   renderer: "list",

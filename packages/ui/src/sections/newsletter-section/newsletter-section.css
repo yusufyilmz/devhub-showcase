@@ -1,0 +1,49 @@
+.newsletter-signup-section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  container-type: inline-size;
+}
+
+.newsletter-signup-card {
+  display: grid;
+  max-inline-size: 58rem;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.newsletter-signup-heading {
+  align-content: center;
+  padding: clamp(1.25rem, 5cqi, 3.25rem);
+}
+
+.newsletter-signup-section[data-alignment="center"] .newsletter-signup-heading {
+  text-align: center;
+}
+
+.newsletter-signup-section[data-alignment="right"] .newsletter-signup-heading {
+  text-align: end;
+}
+
+.newsletter-signup-action {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  padding: clamp(1rem, 4cqi, 3rem);
+  background: color-mix(in srgb, var(--muted) 32%, var(--card));
+  border-block-start: 1px dashed var(--border);
+}
+
+@container (min-width: 34rem) {
+  .newsletter-signup-card:has(.newsletter-signup-action) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  }
+
+  .newsletter-signup-action {
+    border-block-start: 0;
+    border-inline-start: 1px dashed var(--border);
+  }
+
+  .newsletter-signup-action > a {
+    width: fit-content;
+  }
+}

@@ -5,6 +5,15 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
+const heading =
+  instance.getEnum("Heading", { Original: "original", Shared: "shared" }) ?? "original";
+const shared = heading === "shared" ? instance.findInstance("SectionHeading") : undefined;
+const originalEyebrow = instance.findInstance("Eyebrow · catalog");
+const eyebrow =
+  shared?.type === "INSTANCE"
+    ? shared.getBoolean("Show eyebrow") && shared.getString("eyebrow")
+    : originalEyebrow?.type === "INSTANCE" && originalEyebrow.getString("Text");
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
@@ -42,7 +51,10 @@ const fixture = {
 };
 
 const layers = instance.findLayers(
-  (layer) => layer.type === "INSTANCE" && layer.name === "OPUS / REVIEW / Timeline / Milestone",
+  (layer) =>
+    layer.type === "INSTANCE" &&
+    (layer.name === "Timeline / Milestone" ||
+      layer.name === "OPUS / REVIEW / Timeline / Milestone"),
 );
 const items = fixture.items.map((item, index) => {
   const layer = layers[index];
@@ -55,17 +67,31 @@ const items = fixture.items.map((item, index) => {
       }
     : item;
 });
+const highlightedIndex = layers.findIndex(
+  (layer) =>
+    layer.type === "INSTANCE" &&
+    layer.getEnum("Emphasis", { "Current (proposal)": true, None: false }),
+);
 
 const section = {
   ...fixture,
   id: `custom-timeline-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
   items,
-  options: { ...fixture.options, description: instance.getString("Section description") },
-  title: instance.getString("Section title"),
+  options: {
+    ...fixture.options,
+    description:
+      shared?.type === "INSTANCE"
+        ? shared.getBoolean("Show description")
+          ? shared.getString("description")
+          : undefined
+        : instance.getString("Section description"),
+  },
+  title:
+    shared?.type === "INSTANCE" ? shared.getString("title") : instance.getString("Section title"),
 };
 
 export default {
-  example: figma.code`<TimelineSection section={${JSON.stringify(section, null, 2)}} />`,
+  example: figma.code`<TimelineSection section={${JSON.stringify(section, null, 2)}}${renderProp("heading", heading)}${renderProp("eyebrow", eyebrow || undefined)}${renderProp("highlightedItemId", items[highlightedIndex]?.id)} />`,
   id: "mydevstudio-timeline-section",
   imports: ['import { TimelineSection } from "@shared/ui/sections";'],
   metadata: { nestable: true },

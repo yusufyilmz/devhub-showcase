@@ -64,7 +64,20 @@ const meta = {
 } satisfies Meta<typeof Preview>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Empty: Story = {};
+export const Empty: Story = {
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1928-1531",
+    },
+  },
+};
 export const PortfolioVisitor: Story = {
   args: { visitor: { href: "/?path=/story/pages-portfolio--designer", name: "Alex Morgan" } },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1940-1526",
+    },
+  },
 };

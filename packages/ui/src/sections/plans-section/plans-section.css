@@ -1,0 +1,35 @@
+.library-section.section-type-plans > .workshop-plan-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+}
+
+.library-section.section-type-plans[data-columns="1"] > .workshop-plan-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workshop-comparison thead th {
+  text-align: center;
+}
+
+.workshop-comparison thead th:first-child {
+  text-align: start;
+}
+
+@container (max-width: 28rem) {
+  .workshop-comparison {
+    table-layout: fixed;
+  }
+
+  .workshop-comparison thead th {
+    min-width: 0;
+  }
+
+  .workshop-comparison thead th:first-child {
+    width: 45%;
+  }
+
+  .workshop-comparison thead strong {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+}

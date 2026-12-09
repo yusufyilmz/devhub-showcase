@@ -108,7 +108,9 @@ export type SectionGridOptions = SectionCollectionOptions & {
   variant?: "cards" | "gallery";
 };
 
-export type SectionAccordionOptions = SectionCollectionOptions;
+export type SectionAccordionOptions = SectionCollectionOptions & {
+  defaultOpenItemId?: string;
+};
 export type SectionTabsOptions = SectionCollectionOptions;
 
 export type SectionCarouselOptions = SectionCollectionOptions & {
@@ -119,4 +121,5 @@ export type SectionCarouselOptions = SectionCollectionOptions & {
 export type SectionItemCardOptions = Pick<SectionCollectionOptions, "surface" | "type"> & {
   item: SectionItem;
   accordion?: boolean;
+  defaultOpen?: boolean;
 };

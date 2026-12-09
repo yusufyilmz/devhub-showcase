@@ -5,6 +5,12 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const layout =
+  instance.getEnum("Layout", {
+    Notebook: "custom-notebook",
+    "Specimen board": "custom-specimen-board",
+  }) ?? "custom-notebook";
+const illustrated = layout === "custom-specimen-board";
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
@@ -36,11 +42,13 @@ const items = [
   {
     ...fixture.items[0],
     body: instance.getString("Item 1 body"),
+    imageUrl: illustrated ? "/examples/signal-cover.svg" : undefined,
     title: instance.getString("Item 1 title"),
   },
   {
     ...fixture.items[1],
     body: instance.getString("Item 2 body"),
+    imageUrl: illustrated ? "/examples/form-study.svg" : undefined,
     title: instance.getString("Item 2 title"),
   },
 ];
@@ -49,7 +57,7 @@ const section = {
   ...fixture,
   id: `custom-custom-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
   items,
-  options: { ...fixture.options, description: instance.getString("Section description") },
+  options: { ...fixture.options, description: instance.getString("Section description"), layout },
   title: instance.getString("Section title"),
 };
 

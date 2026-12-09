@@ -27,16 +27,32 @@ const section = {
 };
 
 // Supply the actual page anchors when using this section on a published page.
-const anchors = [
+const exampleAnchors = [
   {
-    id: "introduction",
-    title: "Introduction",
-  },
-  {
-    id: "work",
+    id: "selected-work",
     title: "Selected work",
   },
+  {
+    id: "about",
+    title: "About",
+  },
+  {
+    id: "services",
+    title: "Services",
+  },
+  {
+    id: "contact",
+    title: "Contact",
+  },
 ];
+const rows = instance.findLayers(
+  (layer) => layer.type === "INSTANCE" && layer.name === "Table of Contents / Contents row",
+);
+const anchors = exampleAnchors.map((anchor, index) => {
+  const row = rows[index];
+  if (row?.type !== "INSTANCE") return anchor;
+  return { ...anchor, title: row.getString("Label") || anchor.title };
+});
 
 export default {
   example: figma.code`<TableOfContentsSection section={${JSON.stringify(section, null, 2)}} anchors={${JSON.stringify(anchors)}} />`,

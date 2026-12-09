@@ -11,9 +11,10 @@ export function SectionItemCard({
   type,
   surface = "semantic",
   accordion = false,
+  defaultOpen,
 }: SectionItemCardOptions) {
   const content = accordion ? (
-    <details>
+    <details open={defaultOpen}>
       <summary>
         {item.title}
         <ChevronDown aria-hidden="true" size={16} />

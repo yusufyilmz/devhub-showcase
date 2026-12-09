@@ -36,7 +36,9 @@ const fixture = {
 
 const layers = instance.findLayers(
   (layer) =>
-    layer.type === "INSTANCE" && layer.name === "OPUS / REVIEW / Team / Member portrait card",
+    layer.type === "INSTANCE" &&
+    (layer.name === "Team / Member portrait card" ||
+      layer.name === "OPUS / REVIEW / Team / Member portrait card"),
 );
 const items = fixture.items.map((item, index) => {
   const layer = layers[index];

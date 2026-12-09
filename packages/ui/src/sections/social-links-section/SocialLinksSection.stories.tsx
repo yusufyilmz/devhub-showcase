@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../storybook/section-story";
@@ -22,3 +23,18 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Compact: Story = { args: sectionStory("social-links", "compact") };
 export const Empty: Story = { args: sectionStory("social-links", "empty") };
+
+export const PortfolioAndJournal: Story = {
+  globals: { brand: "platform", mode: "dark" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading", { name: "Find me online" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: /Portfolio/ })).toHaveAttribute(
+      "href",
+      "https://example.com/portfolio",
+    );
+    await expect(canvas.getByRole("link", { name: /Journal/ })).toHaveAttribute(
+      "href",
+      "https://example.com/journal",
+    );
+  },
+};

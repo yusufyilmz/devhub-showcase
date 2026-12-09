@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../storybook/section-story";
@@ -19,6 +20,16 @@ const meta = {
 } satisfies Meta<typeof CTASection>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Send a project brief" })).toHaveAttribute(
+      "href",
+      "https://example.com/contact",
+    );
+    await expect(
+      canvas.getByText("Include your timeline and what you need help with."),
+    ).toBeVisible();
+  },
+};
 export const Compact: Story = { args: sectionStory("cta", "compact") };
 export const Empty: Story = { args: sectionStory("cta", "empty") };

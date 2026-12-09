@@ -1,0 +1,200 @@
+.daily-tasks-section {
+  display: grid;
+  gap: clamp(1rem, 3cqi, 1.25rem);
+  min-width: 0;
+  padding-block: clamp(1.75rem, 4cqi, 2.5rem);
+  container-type: inline-size;
+}
+
+.daily-tasks-section .section-frame-heading {
+  gap: 0.4375rem;
+}
+
+.daily-tasks-section .section-frame-heading > div {
+  gap: 0.375rem;
+}
+
+.daily-task-entry > p {
+  margin: 0;
+}
+
+.daily-tasks-section .section-frame-heading p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.daily-tasks-section [data-heading-variant] {
+  margin: 0;
+  font-size: clamp(2rem, 7.5cqi, 2.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+
+[data-section-layout="focus-session"] [data-heading-variant] {
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-tasks-content {
+  display: grid;
+  gap: clamp(1rem, 3cqi, 1.25rem);
+  min-width: 0;
+}
+
+.daily-task-panel[data-slot="card"] {
+  min-width: 0;
+  padding: 0;
+  background-color: var(--card);
+  border: 1px solid var(--border, currentColor);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.daily-task-list {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.daily-task-row {
+  position: relative;
+  min-width: 0;
+}
+
+.daily-task-row + .daily-task-row {
+  border-block-start: 1px solid var(--border);
+}
+
+.daily-task-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.625rem, 2cqi, 1rem);
+  align-items: center;
+  min-width: 0;
+  padding: clamp(0.8125rem, 2cqi, 0.9375rem) clamp(0.875rem, 2.75cqi, 1.375rem);
+}
+
+.daily-task-line[hidden] {
+  display: none;
+}
+
+.daily-task-copy {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.daily-task-title {
+  display: block;
+  width: fit-content;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: clamp(1rem, 3cqi, 1.1875rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.daily-task-title:hover {
+  text-decoration: underline;
+}
+
+.daily-task-title:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.daily-task-row[data-completed="true"] .daily-task-title {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.daily-task-secondary {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.daily-task-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-s, 0.5rem);
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.daily-task-time {
+  min-width: 3.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.daily-task-entry {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.daily-task-entry-editing {
+  padding: clamp(0.75rem, 2cqi, 1rem) clamp(0.875rem, 2.75cqi, 1.125rem);
+}
+
+.daily-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-s, 0.5rem);
+  align-items: center;
+}
+
+.daily-task-progress[data-slot="progress"] {
+  height: 0.5rem;
+}
+
+[data-section-layout="task-grid"] .daily-task-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+[data-section-layout="task-grid"] .daily-task-row {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+@container (max-width: 35rem) {
+  .daily-task-status[data-slot="badge"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (min-width: 48rem) {
+  .daily-task-panel[data-slot="card"] {
+    border-radius: 1rem;
+  }
+
+  [data-section-layout="task-grid"] .daily-task-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    padding: 1rem;
+  }
+}
