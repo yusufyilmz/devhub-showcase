@@ -6,7 +6,6 @@
     "./core": "./src/core/index.ts",
     "./display": "./src/display/index.ts",
     "./pageforge": "./src/pageforge/index.ts",
-
     "./actions": "./src/actions/index.ts",
     "./core/calendar": "./src/forms/calendar/index.ts",
     "./core/checkbox": "./src/forms/checkbox/index.ts",
@@ -262,6 +261,7 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
+    "@figma/code-connect": "catalog:",
     "@shared/test-fixtures": "workspace:*",
     "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",

@@ -6,6 +6,7 @@ import { defineConfig, mergeConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
+import { mezatonlineUnitProject } from "./apps/mezatonline/vitest.config.mjs";
 import { baseConfig } from "./tools/test/vitest/base";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,7 @@ export default mergeConfig(
 
       projects: [
         "apps/*/vitest.config.mts",
+        mezatonlineUnitProject,
         "packages/*/vitest.config.mts",
         "tools/*/vitest.config.mts",
 

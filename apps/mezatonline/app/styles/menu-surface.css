@@ -1,0 +1,74 @@
+/* Dropdown chrome adapted from DevHub Showcase overlays/menu-surface.css. */
+:root [data-slot="dropdown-menu-content"],
+:root [data-slot="dropdown-menu-sub-content"] {
+  z-index: 120;
+  padding: 6px;
+  color: var(--foreground);
+  background:
+    radial-gradient(
+      ellipse 125% 225px at top,
+      color-mix(in srgb, var(--primary) 28%, transparent),
+      transparent
+    ),
+    var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: 0 16px 44px color-mix(in srgb, var(--foreground) 18%, transparent);
+  transition-duration: 0.01ms;
+  animation-duration: 0.01ms;
+}
+
+:root [data-slot="dropdown-menu-item"],
+:root [data-slot="dropdown-menu-sub-trigger"],
+:root [data-slot="dropdown-menu-checkbox-item"],
+:root [data-slot="dropdown-menu-radio-item"] {
+  gap: 12px;
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+:root [data-slot="dropdown-menu-checkbox-item"],
+:root [data-slot="dropdown-menu-radio-item"] {
+  padding-left: 32px;
+}
+
+:root [data-slot="dropdown-menu-item"] svg,
+:root [data-slot="dropdown-menu-sub-trigger"] svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted-foreground);
+}
+
+:root [data-slot="dropdown-menu-item"][data-highlighted],
+:root [data-slot="dropdown-menu-sub-trigger"][data-highlighted],
+:root [data-slot="dropdown-menu-checkbox-item"][data-highlighted],
+:root [data-slot="dropdown-menu-radio-item"][data-highlighted] {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--popover));
+}
+
+:root [data-slot="dropdown-menu-item"][data-variant="destructive"],
+:root [data-slot="dropdown-menu-item"][data-variant="destructive"] svg {
+  color: var(--destructive);
+}
+
+:root [data-slot="dropdown-menu-item"][data-variant="destructive"][data-highlighted] {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--popover));
+}
+
+:root [data-slot="dropdown-menu-separator"] {
+  margin: 4px;
+}
+
+.home-hero-background {
+  --aurora-accent: var(--primary);
+}
+
+.home-hero-background[data-slot="background"][data-effect="aurora"]::before,
+.home-hero-background[data-slot="background"][data-effect="aurora"]::after {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+}

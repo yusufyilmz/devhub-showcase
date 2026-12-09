@@ -8,6 +8,10 @@ import { type ThemePreferences, themePreferenceAliases } from "./themePreference
 
 export type ThemeMode = "light" | "dark" | "system";
 export type ThemeSettings = { activeMode: ThemeMode | null; themePreferences: ThemePreferences };
+export type ThemeOverrides = {
+  activeMode?: ThemeMode | null;
+  themePreferences: Partial<Record<keyof ThemePreferences, string | null>>;
+};
 
 const browserTheme = versionedStorage<ThemeSettings>(localStorageBase, storage.theme);
 export const themeStorage = {
@@ -25,7 +29,7 @@ export function isThemeMode(value: unknown): value is ThemeMode {
 }
 
 /** Apply validated preferences before the browser paints the document. */
-export function themeBootstrapScript(fallback: ThemeMode) {
+export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOverrides) {
   return `(() => {
     const root = document.documentElement;
     let state;
@@ -33,14 +37,15 @@ export function themeBootstrapScript(fallback: ThemeMode) {
       const record = JSON.parse(localStorage.getItem(${JSON.stringify(themeStorage.name)}) || "null");
       if (record?.version === ${storage.version}) state = record.state;
     } catch {}
-    let mode = state?.activeMode;
+    const account = ${JSON.stringify(accountTheme ?? null)};
+    let mode = account?.activeMode === undefined ? state?.activeMode : account.activeMode;
     if (!["light", "dark", "system"].includes(mode)) mode = ${JSON.stringify(fallback)};
     const resolved = mode === "system"
       ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
       : mode;
     root.dataset.theme = resolved;
     root.classList.toggle("dark", resolved === "dark");
-    const preferences = state?.themePreferences ?? {};
+    const preferences = { ...state?.themePreferences, ...account?.themePreferences };
     const options = ${JSON.stringify(themeOptions)};
     const aliases = ${JSON.stringify(themePreferenceAliases)};
     const portfolioThemes = ${JSON.stringify(

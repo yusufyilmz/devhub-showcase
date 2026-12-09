@@ -12,7 +12,7 @@ For Studio, choose the first matching owner:
 2. Studio-only screen → `views/`. Studio-specific service, identity or request binding → `services/<domain>/`.
 3. Reusable presentation → `@shared/ui`; reusable persistence or domain operation → `@shared/lib`; portable domain contracts → `@shared/types`.
 
-For other shared responsibilities, use the [workspace ownership map](architecture.md#workspace-ownership).
+For Mezatonline, follow the [marketplace placement guide](../apps/mezatonline/docs/conventions.md#where-code-goes). Its locale routes and views are app-owned, and its domain work belongs to `@shared/mezatonline-lib`. For other shared responsibilities, use [workspace ownership](architecture.md#workspace-ownership).
 
 ### `app/` — routes only
 
@@ -104,13 +104,13 @@ A new saved property needs its type, validator, import/save handling, default an
 
 Choose records from authenticated authority on the server. Never trust payload owner IDs, usernames or editable identity metadata to grant access. Keep publication explicit. Respect revision conflicts instead of silently overwriting newer work.
 
-Database migrations are reviewed changes, not build side effects. Do not reintroduce Prisma or a second persistence path. Consult [SECURITY.md](../SECURITY.md) before changing ownership, publication, policies or transfer behavior.
+Keep database migrations in the owning app's `supabase/migrations` directory. The [local database helpers](../README.md#local-database-commands) select the app's Supabase project. Do not reintroduce Prisma or a second persistence path. Consult [SECURITY.md](../SECURITY.md) before changing ownership, publication, policies or transfer behavior.
 
 ## Environment configuration
 
 Studio binds the shared T3/Zod schema in `apps/my-dev-studio/env.ts`. Import validated settings through the app’s configured paths.
 
-Update the appropriate schema in `packages/env/src/index.ts` and the app's `.env.example` together. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
+Update the owning schema and its environment example together. Studio uses `packages/env/src/index.ts`. Mezatonline uses `packages/env/src/mezatonline.ts` and an app-local `.env.example`. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
 
 Copy examples into each app's `.env.local` for local credentials. Never overwrite existing local env files or copy real credentials into examples, logs, or documentation. Next.js loads env files; standalone scripts must load their environment explicitly.
 

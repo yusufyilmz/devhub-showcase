@@ -474,6 +474,10 @@ CLI references
 
 **Open DropdownMenu shortcut finding** The [inspected mapping](../../packages/ui/src/core/dropdown-menu.shadcn.figma.ts) emits each main item label and disabled state. When the trailing shortcut is visible, emit the [exported DropdownMenuShortcut](../../packages/ui/src/core/dropdown-menu.tsx) with its authored text. Verify a visible and a hidden shortcut after the [Figma binding repair](2026-12-08-figma-design-review-evidence.md#december-8-2026--dropdown-button-focus-and-catalog-text). This finding comes from local mapping inspection. When the owning folder enters the ready register, verify the repaired snippet under P3.2 and P3.4.
 
+**December 9 Code Connect audit** The [ordered family results](2026-12-09-section-code-connect-audit.md) cover all 15 Section Library tasks. Both local configurations parsed 190 distinct React targets and resolved all 312 named snippet imports. DraftPagePicker now resolves through its public export. DropdownMenu emits the authored shortcut when visible. Heading, Rich Text, Pricing and Plans have verified local snippet repairs. Services has live snippets for all ten static variants.
+
+The Figma request limit stopped 23 of the 56 in-queue live readbacks. Both CLI dry-runs require a Figma access token. The fixes await publication and 32 live section groups still need an approved React match or implementation.
+
 ### Coverage reporting
 
 Track independent metrics:

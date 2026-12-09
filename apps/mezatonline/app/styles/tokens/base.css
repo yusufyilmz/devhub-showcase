@@ -1,0 +1,89 @@
+@media (prefers-reduced-motion: reduce) {
+  /* Shadcn state animations must not override the user's reduced-motion preference. */
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"] {
+    animation: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html:has([data-home-sections]) {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  [data-shell="auth"] {
+    background: color-mix(in srgb, var(--secondary) 42%, var(--background));
+  }
+
+  [data-shell="admin"] {
+    background: color-mix(in srgb, var(--muted) 35%, var(--background));
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-ring;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-wait opacity-65;
+  }
+}
+
+.page-aurora::before,
+.page-aurora::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.page-aurora::before {
+  background: radial-gradient(
+    ellipse at 18% -10%,
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    transparent 53%
+  );
+}
+
+.page-aurora::after {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 23%, transparent) 0.75px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 22% 18%, #000, transparent 72%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-aurora::before {
+    animation: background-wash-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes background-wash-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

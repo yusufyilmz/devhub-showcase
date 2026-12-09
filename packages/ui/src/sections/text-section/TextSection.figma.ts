@@ -10,7 +10,6 @@ const instance = figma.selectedInstance;
 const fixture = {
   items: [
     {
-      body: "I start by observing how people use the existing service.\n\nTheir workarounds often tell me where a redesign can help.",
       id: "text-1",
       title: "First steps",
       url: "",
@@ -29,6 +28,9 @@ const fixture = {
 const items = [
   {
     ...fixture.items[0],
+    body: [instance.getString("Body passage"), instance.getString("Closing passage")]
+      .filter(Boolean)
+      .join("\n\n"),
     title: instance.getString("Item 1 title"),
   },
 ];

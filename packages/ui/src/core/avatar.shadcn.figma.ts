@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { jsxText, text } from "../../../../code-connect/shadcn/layers";
+import { jsxText, text } from "../../scripts/code-connect/shadcn/layers";
 
 const layer = figma.selectedInstance;
 const image = layer.getEnum("type", { "avatar image": true, "avatar initials": false });

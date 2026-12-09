@@ -23,6 +23,10 @@ pnpm --silent lookup design "spacing" --limit 1 --max-tokens 1000
 - `section` retrieves a complete current record using an ID returned in a result or locator.
 - `capability` searches compact capability rows in a bundle, or catalog excerpts in a native workspace.
 
+## Product scope
+
+Use the [workspace map](skills/mydevstudio-development/references/workspace.md) to choose an owner. Read [Studio instructions](../apps/my-dev-studio/AGENTS.md) for MyDevStudio or [marketplace instructions](../apps/mezatonline/AGENTS.md) for Mezatonline. Marketplace guides live [inside the app](../apps/mezatonline/docs/README.md).
+
 ## Keep context small and complete
 
 1. Start with a few specific keywords and `--limit 1` or `--limit 2`. Text searches are case-insensitive lexical AND matches; every word must match. Use fewer words if there is no result.
@@ -37,7 +41,7 @@ Exit codes: 0 match (including multiple symbol owners), 1 command syntax error, 
 
 ## Repository sources and optional bundles
 
-This repository uses `packages/*/CATALOG.md`, `.agents/skills`, `docs/`, root `DESIGN.md`, and package export maps. A generated `.ai` folder is not a catalog or skill source. `.ai/manifest.json`, when a project actually ships one, supplies bundled symbols only.
+This repository uses workspace `CATALOG.md` files, `.agents/skills`, root `docs/`, root `DESIGN.md`, and package export maps. A generated `.ai` folder is not a catalog or skill source. `.ai/manifest.json`, when a project actually ships one, supplies bundled symbols only.
 
 Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../tools/cli/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual-testing.md#repository-lookup) for checks.
 

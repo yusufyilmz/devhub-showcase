@@ -4,8 +4,8 @@
 
 import figma from "figma";
 
-import { radioOption, radioSelected } from "../../../../../code-connect/shadcn/compound-items";
-import { instances, join } from "../../../../../code-connect/shadcn/layers";
+import { radioOption, radioSelected } from "../../../scripts/code-connect/shadcn/compound-items";
+import { instances, join } from "../../../scripts/code-connect/shadcn/layers";
 
 const options = instances(figma.selectedInstance, "radio button");
 const selected = options.findIndex(radioSelected);

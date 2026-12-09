@@ -23,6 +23,8 @@ Stop at the first yes. The full decision list is [docs/conventions.md](../../doc
 
 Do not add a file that only re-exports a shared component. Do not recreate removed `features/home`, `features/reviews`, `features/portfolio`, `features/platform`, or `features/chat` folders. There is no `lib` folder here and no `apps/web` package.
 
+The local Supabase config and migration history live in `supabase/`. Run `pnpm devstudio:db:start` from the repository root.
+
 ### Route rules
 
 - A public profile route serves the published snapshot only. An unknown or private username is 404 and must not fall back to someone else's profile.

@@ -13,7 +13,9 @@
     "./user": "./src/user/index.ts",
     "./storage": "./src/storage/index.ts",
     "./chat": "./src/chat/index.ts",
-    "./studio": "./src/studio/index.ts"
+    "./studio": "./src/studio/index.ts",
+    "./browser-storage": "./src/storage/browserStorage.ts",
+    "./account-preference-session": "./src/storage/accountPreferenceSession.ts"
   },
   "main": "./src/index.ts",
   "scripts": {

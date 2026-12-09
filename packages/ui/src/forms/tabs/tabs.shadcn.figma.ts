@@ -10,7 +10,7 @@ import {
   join,
   jsxText,
   text,
-} from "../../../../../code-connect/shadcn/layers";
+} from "../../../scripts/code-connect/shadcn/layers";
 
 const layer = figma.selectedInstance;
 const tabs = instances(layer, "tab item");

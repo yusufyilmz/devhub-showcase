@@ -4,11 +4,24 @@ import { cn } from "cn";
 
 type InputProps = Omit<React.ComponentProps<"input">, "size"> & {
   density?: "compact" | "comfortable";
+  htmlSize?: number;
   /** `portfolio` is the larger, rounded field used on public portfolio pages. */
   size?: "default" | "portfolio";
+  unstyled?: boolean;
 };
 
-function Input({ className, density = "compact", size = "default", type, ...props }: InputProps) {
+function Input({
+  className,
+  density = "compact",
+  htmlSize,
+  size = "default",
+  type,
+  unstyled = false,
+  ...props
+}: InputProps) {
+  if (unstyled) {
+    return <input className={className} size={htmlSize} type={type} {...props} />;
+  }
   return (
     <input
       className={cn(
@@ -20,8 +33,9 @@ function Input({ className, density = "compact", size = "default", type, ...prop
           "h-[59px] rounded-2xl bg-card px-(--spacing-md) text-base leading-[1.55] md:text-base dark:bg-card",
         className,
       )}
-      data-size={size}
+      data-size={size ?? "default"}
       data-slot="input"
+      size={htmlSize}
       type={type}
       {...props}
     />

@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { firstText, instances, join, jsxText } from "../../../../code-connect/shadcn/layers";
+import { firstText, instances, join, jsxText } from "../../scripts/code-connect/shadcn/layers";
 
 const cells = instances(figma.selectedInstance, "table item");
 const header = cells.filter((cell) => cell.getPropertyValue("type") === "table head");

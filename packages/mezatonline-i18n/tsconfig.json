@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "incremental": false,
+    "lib": ["DOM", "DOM.Iterable", "ES2025"],
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "dist"],
+  "extends": "@shared/typescript-config/library.json",
+  "include": ["src/**/*.ts"]
+}

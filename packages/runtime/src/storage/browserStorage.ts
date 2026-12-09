@@ -30,7 +30,11 @@ function browserStorage(kind: "localStorage" | "sessionStorage") {
 export const localStorageBase = browserStorage("localStorage");
 export const sessionStorageBase = browserStorage("sessionStorage");
 
-export function versionedStorage<T>(area: typeof localStorageBase, name: string) {
+export function versionedStorage<T>(
+  area: typeof localStorageBase,
+  name: string,
+  version = storage.version,
+) {
   const adapter: PersistStorage<T> = {
     getItem: (key) => {
       const record = area.readJSON(key);
@@ -38,14 +42,14 @@ export function versionedStorage<T>(area: typeof localStorageBase, name: string)
         !record ||
         typeof record !== "object" ||
         !("version" in record) ||
-        record.version !== storage.version ||
+        record.version !== version ||
         !("state" in record)
       )
         return null;
-      return { state: record.state as T, version: storage.version };
+      return { state: record.state as T, version };
     },
     removeItem: area.removeItem,
     setItem: area.writeJSON,
   };
-  return { name, skipHydration: true, storage: adapter, version: storage.version };
+  return { name, skipHydration: true, storage: adapter, version };
 }

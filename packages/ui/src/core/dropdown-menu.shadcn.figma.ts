@@ -4,8 +4,8 @@
 
 import figma from "figma";
 
-import { instances, join, jsxText, text } from "../../../../code-connect/shadcn/layers";
-import { menuDisabled, menuHeading, menuLabel } from "../../../../code-connect/shadcn/menu-items";
+import { instances, join, jsxText, text } from "../../scripts/code-connect/shadcn/layers";
+import { menuDisabled, menuHeading, menuLabel } from "../../scripts/code-connect/shadcn/menu-items";
 
 const entries = instances(figma.selectedInstance, "menu item");
 const { renderProp } = figma.helpers.react;
@@ -16,7 +16,11 @@ const contents = join(
       return figma.code`<DropdownMenuLabel>${jsxText(title)}</DropdownMenuLabel>
 <DropdownMenuSeparator />`;
     }
-    const item = figma.code`<DropdownMenuItem${renderProp("disabled", menuDisabled(entry))}>${jsxText(menuLabel(entry))}</DropdownMenuItem>`;
+    const shortcutLabel = entry.getBoolean("right text") ? entry.getString("right label") : "";
+    const shortcut = shortcutLabel
+      ? figma.code`<DropdownMenuShortcut>${jsxText(shortcutLabel)}</DropdownMenuShortcut>`
+      : null;
+    const item = figma.code`<DropdownMenuItem${renderProp("disabled", menuDisabled(entry))}>${jsxText(menuLabel(entry))}${shortcut}</DropdownMenuItem>`;
     return index === entries.length - 1 ? figma.code`<DropdownMenuSeparator />${item}` : item;
   }),
 );
@@ -31,6 +35,6 @@ export default {
   id: "shadcn-foundation-dropdown-menu",
   imports: [
     'import { Button } from "@shared/ui/button";',
-    'import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@shared/ui/core/dropdown-menu";',
+    'import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@shared/ui/core/dropdown-menu";',
   ],
 };

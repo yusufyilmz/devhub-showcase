@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { firstText, instances, join, jsxText } from "../../../../../code-connect/shadcn/layers";
+import { firstText, instances, join, jsxText } from "../../../scripts/code-connect/shadcn/layers";
 
 const entries = instances(figma.selectedInstance, "navigation menu item");
 const defaultLabels = ["Getting started", "Components", "Documentation"];

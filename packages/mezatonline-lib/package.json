@@ -1,0 +1,56 @@
+{
+  "name": "@shared/mezatonline-lib",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./db/browser": "./src/db/browser.ts",
+    "./db/config": "./src/db/config.ts",
+    "./db/proxy": "./src/db/proxy.ts",
+    "./db/server": "./src/db/server.ts",
+    "./repositories/account-preferences": "./src/repositories/account-preferences.ts",
+    "./repositories/auction-investigation": "./src/repositories/auction-investigation.ts",
+    "./repositories/auction-stores": "./src/repositories/auction-stores.ts",
+    "./repositories/auctions": "./src/repositories/auctions.ts",
+    "./repositories/catalog-items": "./src/repositories/catalog-items.ts",
+    "./repositories/marketplace-saves": "./src/repositories/marketplace-saves.ts",
+    "./repositories/pilot-roles": "./src/repositories/pilot-roles.ts",
+    "./repositories/privacy-requests": "./src/repositories/privacy-requests.ts",
+    "./repositories/profiles": "./src/repositories/profiles.ts",
+    "./repositories/seller-applications": "./src/repositories/seller-applications.ts",
+    "./repositories/seller-reputation": "./src/repositories/seller-reputation.ts",
+    "./repositories/theme-settings": "./src/repositories/theme-settings.ts",
+    "./services/auction": "./src/services/auction/index.ts",
+    "./services/auction-mail": "./src/services/auction-mail/deliver.ts",
+    "./services/bidder-activity": "./src/services/bidder-activity/bidder-activity.ts",
+    "./services/cache": "./src/services/cache/index.ts",
+    "./services/catalog-discovery": "./src/services/catalog-discovery/index.ts",
+    "./services/catalog-draft": "./src/services/catalog-draft/index.ts",
+    "./services/listing-policy": "./src/services/listing-policy/index.ts",
+    "./services/marketplace": "./src/services/marketplace/index.ts",
+    "./services/offers": "./src/services/offers/index.ts",
+    "./services/rate-limit": "./src/services/rate-limit/index.ts",
+    "./services/seller-activity": "./src/services/seller-activity/seller-activity.ts",
+    "./services/telemetry": "./src/services/telemetry/safe-event.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shared/env": "workspace:*",
+    "@supabase/ssr": "catalog:",
+    "@supabase/supabase-js": "catalog:",
+    "@upstash/redis": "catalog:mezatonline",
+    "next": "catalog:"
+  },
+  "devDependencies": {
+    "@shared/tsdown-config": "workspace:*",
+    "@shared/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

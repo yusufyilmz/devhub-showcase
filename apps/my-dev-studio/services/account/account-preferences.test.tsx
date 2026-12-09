@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { companionStorage } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
+import { readAccountPreferencesAction } from "@/services/account/account-preferences-action";
+import type { AccountPreferencesData } from "@/services/account/account-preferences-data";
 
 const accountId = "11111111-1111-4111-8111-111111111111";
 const saved = {
@@ -31,6 +33,34 @@ describe("Studio account preference sync", () => {
     expect(useThemeStore.getState().activeMode).toBe("dark");
     expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
     expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
+  });
+
+  it("keeps a theme change when an older refresh finishes after the save", async () => {
+    const refresh = Promise.withResolvers<AccountPreferencesData>();
+    vi.mocked(readAccountPreferencesAction).mockReturnValueOnce(refresh.promise);
+    const patch = vi.fn(async () => Response.json({ saved: true }));
+    vi.stubGlobal("fetch", patch);
+
+    render(<AccountPreferences initial={saved} />);
+    await act(async () => useThemeStore.getState().setActiveMode("light"));
+    expect(patch).toHaveBeenCalledOnce();
+
+    await act(async () => refresh.resolve(saved));
+    expect(useThemeStore.getState().activeMode).toBe("light");
+  });
+
+  it("honors an account reset even when the browser has an older preference", () => {
+    useThemeStore.setState({
+      activeMode: "light",
+      themePreferences: { brand: "aqua", font: "serif" },
+    });
+    render(
+      <AccountPreferences
+        initial={{ accountId, preferences: { mode: null, "theme:brand": null } }}
+      />,
+    );
+    expect(useThemeStore.getState().activeMode).toBeNull();
+    expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
   });
 
   it("loads account values and saves only the fields changed by the user", async () => {

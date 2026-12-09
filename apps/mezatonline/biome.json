@@ -1,0 +1,35 @@
+{
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":STYLE:"],
+              ["use client;"],
+              ":BLANK_LINE:",
+              ["react", "react/**", "react-*", "react-*/**", "next", "next/**", ":NODE:"],
+              ":BLANK_LINE:",
+              ["vitest", "vitest/**", "@testing-library", "@testing-library/**"],
+              ":BLANK_LINE:",
+              [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:", "!@mezatonline/**"],
+              ":BLANK_LINE:",
+              "@mezatonline/**",
+              ":BLANK_LINE:",
+              ":ALIAS:",
+              ":BLANK_LINE:",
+              ":PATH:",
+              ["./**"],
+              {
+                "type": true
+              }
+            ],
+            "sortBareImports": true
+          }
+        }
+      }
+    }
+  },
+  "extends": "//"
+}

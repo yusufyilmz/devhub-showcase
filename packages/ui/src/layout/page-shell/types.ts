@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import type { ThemeOverrides } from "@shared/runtime/storage";
 import type { StudioRequest } from "@shared/runtime/studio";
 import type { PortfolioProfile, PortfolioTheme } from "@shared/types";
 
@@ -18,6 +19,7 @@ export type EmbeddedDocumentOptions = {
 };
 
 export type PageShellOptions = {
+  accountTheme?: ThemeOverrides;
   appearance: PageAppearance;
   bodyClassName?: string;
   children: ReactNode;

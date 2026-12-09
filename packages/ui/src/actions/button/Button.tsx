@@ -13,9 +13,16 @@ function Button({
   size = "default",
   asChild = false,
   type,
+  unstyled = false,
   ...props
-}: ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+}: ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & { asChild?: boolean; unstyled?: boolean }) {
   const Comp = asChild ? Slot : ButtonPrimitive;
+  if (unstyled) {
+    return (
+      <Comp className={className} type={asChild ? undefined : (type ?? "button")} {...props} />
+    );
+  }
 
   return (
     <Comp

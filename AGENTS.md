@@ -1,6 +1,6 @@
-# Working on MyDevStudio
+# Working in DevHub Showcase
 
-These rules apply across this pnpm/Turborepo monorepo. Root `CLAUDE.md` points here. Read the scoped [Studio instructions](apps/my-dev-studio/AGENTS.md) when editing that app.
+These rules apply across this pnpm/Turborepo monorepo. Root `CLAUDE.md` points here. Read the scoped instructions for [MyDevStudio](apps/my-dev-studio/AGENTS.md) or [Mezatonline](apps/mezatonline/AGENTS.md) before editing an app.
 
 ## Confirm the checkout
 
@@ -12,7 +12,9 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 
 ## Quick commands
 
-- Studio on port 3001: `pnpm dev:studio`. Production build: `pnpm build:studio`. Storybook: `pnpm storybook`.
+- MyDevStudio runs on port 3001 with `pnpm dev:studio`. Build with `pnpm build:studio`.
+- Mezatonline runs on port 3100 with `pnpm --filter mezatonline dev`. Build with `pnpm --filter mezatonline build`.
+- Run `pnpm devstudio:db:start` or `pnpm mezatonline:db:start` for the owning local database. Use `db:start:full` when you need Supabase Studio. Storybook runs with `pnpm storybook`.
 - Tests: `pnpm test` (Turbo), `pnpm test:unit` (single Vitest run), `pnpm test:affected` (changed workspaces). One file: `pnpm exec vitest run --project <workspace-name> <file>`.
 - More commands and fixture builds: [development workflow](.agents/skills/mydevstudio-development/references/workflow.md). Workspace sanity check: `node .agents/skills/mydevstudio-development/scripts/check-workspace.mjs`.
 
@@ -28,17 +30,23 @@ Use `symbol` to confirm an exact public export against the manifest and source. 
 
 ## Product direction
 
-Read the [product direction skill](.agents/skills/mydevstudio-product-direction/SKILL.md) before any ticket or user-facing page. PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. Notion tickets and V12 screens supply scope, content and flow. Extend existing styled compositions with semantic theme tokens. Verify screenshots in light, dark and one alternate theme against the [live site](https://mydevstudio.vercel.app/).
+For MyDevStudio or PageForge tickets and user-facing pages, read the [Studio product direction](.agents/skills/mydevstudio-product-direction/SKILL.md). For Mezatonline, use its [product baseline](apps/mezatonline/docs/project/01-PRD.md) and [design contract](apps/mezatonline/DESIGN.md). PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. Notion tickets and V12 screens supply scope, content and flow. Extend existing styled compositions with semantic theme tokens. For MyDevStudio, compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/).
 
 ## Apps and packages
 
 In `apps/my-dev-studio`, keep Next.js entry points in `app/`, app-only screens in `views/`, and app-specific server and API bindings in `services/<domain>/`. Pass fetched data, navigation and actions into views. Keep removed feature folders retired. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`.
+
+Mezatonline routes and actions live in `apps/mezatonline/app/[locale]`, and marketplace screens in `apps/mezatonline/app/views`. Import marketplace services, repositories and Supabase bindings from `@shared/mezatonline-lib`, and interface messages from `@mezatonline/i18n`.
 
 For the remaining owners, see the [workspace map](.agents/skills/mydevstudio-development/references/workspace.md). Workspace manifests under `apps/*`, `packages/*` and `tools/*` declare ownership. Shared packages are named `@shared/<name>`. Use the [placement conventions](docs/conventions.md#where-code-goes) and [architecture](docs/architecture.md) for boundary changes.
 
 ### Services and utilities
 
 `lib` owns domain services and repositories, internal database clients in `src/db` and Redis in `src/cache`. Group services, repositories and their tests by domain. `types` owns schemas and document models independently of config. Import `Database` and `Json` from `@shared/types/supabase`. Generic helpers belong in `utils`. Calendar integration lives in `@shared/lib/services/calendar` with bindings in Studio's calendar service.
+
+### Local database ownership
+
+Each app owns its Supabase config and migration history under its own `supabase/` directory. Run the app-specific [database helpers](README.md#local-database-commands) from the repository root.
 
 ### Package export paths
 
@@ -87,7 +95,7 @@ Keep secrets, private data, CV content, raw prompts and request bodies out of lo
 
 ## Environment configuration
 
-Studio binds `@shared/env` in `apps/my-dev-studio/env.ts`. Add validated settings in `packages/env/src/index.ts` and the relevant `.env.example`. Expose public keys via `experimental__runtimeEnv`. Preserve local env files and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
+Studio binds `@shared/env` in `apps/my-dev-studio/env.ts`. Add validated settings in the owning schema and update the applicable environment example. Studio uses `packages/env/src/index.ts`. Mezatonline uses `@shared/env/mezatonline` and its app-local `.env.example`. Expose public keys via `experimental__runtimeEnv`. Preserve local env files and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
 
 ## Verification gates
 
@@ -103,11 +111,11 @@ Studio binds `@shared/env` in `apps/my-dev-studio/env.ts`. Add validated setting
 
 ### Testing
 
-Colocate same-basename tests and stories with source (including `route.test.ts`). Put cases and lifecycle hooks inside `describe`, helpers at module scope. For Studio browser tests install Chromium with `pnpm exec playwright install chromium`, run `pnpm --filter my-dev-studio build:e2e`, then `pnpm test:e2e`. Use fictional fixtures. Report local, hosted and provider verification separately. See [testing](docs/testing.md).
+Colocate same-basename tests and stories with source (including `route.test.ts`). Put cases and lifecycle hooks inside `describe`, helpers at module scope. For Studio browser tests install Chromium with `pnpm exec playwright install chromium`, run `pnpm --filter my-dev-studio build:e2e`, then `pnpm test:e2e`. Mezatonline's unit, local DB and browser suites use [the marketplace testing guide](apps/mezatonline/docs/testing.md). Use fictional fixtures. Report local, hosted and provider verification separately. See [testing](docs/testing.md).
 
 ### Required manual feature documentation
 
-For every new or changed feature, update its section and contents entry in the [manual testing guide](docs/testing/manual-testing.md#index) in the same PR. For a Notion roadmap task also update **How to test**. Record prerequisites, clickable URLs, routes, actions and expected and actual results. Use **Not run** for unexecuted steps. Follow the [manual review contract](.agents/skills/mydevstudio-development/references/manual-feature-review.md).
+For every new or changed feature, update its checklist and contents entry in the owning guide ([Studio](docs/testing/manual-testing.md#contents) or [Mezatonline](apps/mezatonline/docs/testing.md#manual-guides)) in the same PR. For a Notion roadmap task also update **How to test**. Record prerequisites, clickable URLs, routes, actions and expected and actual results. Use **Not run** for unexecuted steps. Follow the [manual review contract](.agents/skills/mydevstudio-development/references/manual-feature-review.md).
 
 ## Pull requests
 

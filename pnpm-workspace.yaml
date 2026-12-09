@@ -140,6 +140,17 @@ catalog:
   "vaul": "^1.1.2"
   "@figma/code-connect": ^2.1.1
 
+  # Mezatonline dependencies
+  "@testing-library/dom": "10.4.2"
+  "@types/jsdom": "30.0.0"
+  "radix-ui": "^1.8.1"
+
+catalogs:
+  mezatonline:
+    "@upstash/redis": "1.41.1"
+    "lucide-react": "1.87.0"
+    "postcss": "8.5.34"
+
 permissions:
   "@tanstack/react-table":
     skills: [ getting-started, migrate-v8-to-v9, table-state ]

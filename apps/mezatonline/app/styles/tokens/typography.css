@@ -1,0 +1,104 @@
+:root {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, sans-serif;
+  /* Commerce scale: display 30–64px, section 28–36px, body 16px, meta 14px. */
+  --type-display: clamp(1.875rem, 2vw + 1.4rem, 4rem);
+  --type-display-leading: 1.08;
+  --type-display-tracking: -0.04em;
+  --type-section: clamp(1.75rem, 0.6vw + 1.5rem, 2.25rem);
+  --type-section-leading: 1.15;
+  --type-body: 1rem;
+  --type-body-leading: 1.5;
+  --type-meta: 0.875rem;
+  /* Hero copy sits on the page surface, not on the palette accent. */
+  --hero-foreground: var(--foreground);
+  --hero-heading: var(--foreground);
+  --hero-muted: var(--muted-foreground);
+  --hero-panel: color-mix(in srgb, var(--background) 95%, transparent);
+  --hero-scrim: linear-gradient(
+    180deg,
+    var(--background) 0%,
+    color-mix(in srgb, var(--background) 88%, transparent) 46%,
+    transparent 100%
+  );
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --hero-scrim: linear-gradient(
+      90deg,
+      var(--background) 0%,
+      color-mix(in srgb, var(--background) 78%, transparent) 46%,
+      transparent 100%
+    );
+  }
+}
+
+[data-font="sans"] {
+  --font-family: var(--font-body);
+}
+
+[data-font="serif"] {
+  --font-family: var(--font-display);
+}
+
+[data-font="mono"] {
+  --font-family: var(--font-mono);
+}
+
+[data-weight="light"] {
+  --font-weight: 300;
+}
+
+[data-weight="normal"] {
+  --font-weight: 400;
+}
+
+[data-weight="medium"] {
+  --font-weight: 500;
+}
+
+[data-weight="semibold"] {
+  --font-weight: 600;
+}
+
+[data-weight="bold"] {
+  --font-weight: 700;
+}
+
+[data-tracking="tight"] {
+  --tracking: -0.025em;
+}
+
+[data-tracking="normal"] {
+  --tracking: 0em;
+}
+
+[data-tracking="wide"] {
+  --tracking: 0.05em;
+}
+
+@layer base {
+  body,
+  [data-font] {
+    font-family: var(--font-family, var(--font-body));
+  }
+
+  [data-weight] {
+    font-weight: var(--font-weight);
+  }
+
+  [data-tracking] {
+    letter-spacing: var(--tracking);
+  }
+}
+
+@utility font-body {
+  font-family: var(--font-family, var(--font-body));
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}

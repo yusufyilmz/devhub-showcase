@@ -4,8 +4,8 @@
 
 import figma from "figma";
 
-import { instances, join, jsxText, text } from "../../../../code-connect/shadcn/layers";
-import { menuDisabled, menuHeading, menuLabel } from "../../../../code-connect/shadcn/menu-items";
+import { instances, join, jsxText, text } from "../../scripts/code-connect/shadcn/layers";
+import { menuDisabled, menuHeading, menuLabel } from "../../scripts/code-connect/shadcn/menu-items";
 
 const entries = instances(figma.selectedInstance, "menu item");
 const { renderProp } = figma.helpers.react;

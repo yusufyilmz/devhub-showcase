@@ -77,6 +77,7 @@ function EmbeddedDocument({
 }
 
 export function PageShell({
+  accountTheme,
   appearance,
   bodyClassName,
   children,
@@ -110,16 +111,19 @@ export function PageShell({
     );
   }
 
-  const themeScript = themeBootstrapScript(defaultTheme).replace(/</g, "\\u003c");
+  const initialMode = accountTheme?.activeMode;
+  const initialDark =
+    (initialMode === "light" || initialMode === "dark" ? initialMode : defaultTheme) === "dark";
+  const themeScript = themeBootstrapScript(defaultTheme, accountTheme).replace(/</g, "\\u003c");
 
   return (
     <html
-      className={defaultTheme === "dark" ? "dark" : undefined}
+      className={initialDark ? "dark" : undefined}
       data-accent={appearance.accent}
       data-brand={defaultBrand}
       data-platform="mydevstudio"
       data-portfolio-theme={portfolioTheme}
-      data-theme={defaultTheme === "dark" ? "dark" : "light"}
+      data-theme={initialDark ? "dark" : "light"}
       lang={documentLanguage}
       style={themeStyle}
       suppressHydrationWarning

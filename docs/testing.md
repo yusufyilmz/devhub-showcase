@@ -4,6 +4,8 @@
 
 Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts) and [Playwright configuration](../apps/my-dev-studio/playwright.config.ts) for exact settings.
 
+Use the [Mezatonline testing guide](../apps/mezatonline/docs/testing.md) for marketplace unit, database and browser tests. Studio's fixture server and Mezatonline's dev server both use port 3100, so run those two servers separately.
+
 ## Manual feature catalog
 
 Read the [shared prerequisites](testing/manual-testing.md#before-you-start) and [extract the relevant checklist](README.md#current-studio-workflows). Every feature PR updates its checklist and contents entry using the [template](testing/manual-testing.md#template). Record actual manual evidence separately from automated results. A private save and a confirmed publication require separate checks. [PR requirements](../AGENTS.md#required-manual-feature-documentation)

@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { radioOption, radioSelected } from "../../../../../code-connect/shadcn/compound-items";
+import { radioOption, radioSelected } from "../../../scripts/code-connect/shadcn/compound-items";
 
 const layer = figma.selectedInstance;
 const props = figma.helpers.react.renderProp(

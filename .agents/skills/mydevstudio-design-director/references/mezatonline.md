@@ -1,6 +1,6 @@
 # Mezatonline design context
 
-Use the common design director for the user's requested Mezatonline work: plan an app in DevHub, categorize its existing pages and components, reuse suitable UI and sections, improve existing page designs and create designs for confirmed gaps. Keep the existing skill name and MyDevStudio workflow.
+Use the common design director for the user's requested Mezatonline work: review the existing app in DevHub, categorize its pages and components, reuse suitable UI and sections, and design confirmed gaps. Keep the existing skill name and MyDevStudio workflow.
 
 This public reference defines the workflow. Load product-specific requirements and implementation evidence from the authorized task context; do not copy non-public source findings into this repository merely to make the skill self-contained.
 
@@ -32,7 +32,7 @@ Do not hardcode private route counts, package internals, provider choices, polic
 
 ## Reuse and app boundaries
 
-- Treat `apps/mezatonline` as the user-requested destination until its existence is verified. Resolve the current source location and applicable instructions before editing.
+- Follow the [Mezatonline app instructions](../../../../apps/mezatonline/AGENTS.md). Use its [design contract](../../../../apps/mezatonline/DESIGN.md) and verify the current source before editing.
 - Reuse approved semantic theme roles and compatible UI/section masters. Keep the product's own navigation, copy and visual identity; Studio and PageForge are references for craft and reuse, not a substitute product brief.
 - Compare whole compositions as well as controls: navigation, galleries, identity, filters, forms, feedback, timelines and informational sections. Verify actual public exports, props and nested dependencies before claiming compatibility.
 - Treat shared commerce sections as candidates. Their visual appearance does not establish product-specific eligibility, transaction state, authorization or server behavior.

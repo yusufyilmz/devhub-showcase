@@ -1,0 +1,51 @@
+@property --reveal-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.reveal-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  pointer-events: none;
+  content: "";
+  background: conic-gradient(
+    from var(--reveal-angle),
+    transparent 65%,
+    color-mix(in srgb, var(--primary) 15%, transparent) 78%,
+    color-mix(in srgb, var(--primary) 45%, transparent) 90%,
+    transparent 100%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 300ms ease;
+  animation: reveal-shimmer 12s linear infinite;
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reveal-card:hover::before,
+  .reveal-card:focus-within::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+}
+
+@keyframes reveal-shimmer {
+  to {
+    --reveal-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card::before {
+    opacity: 0;
+    animation: none;
+  }
+}

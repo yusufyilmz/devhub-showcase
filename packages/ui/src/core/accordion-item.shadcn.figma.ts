@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { accordionItem, accordionOpen } from "../../../../code-connect/shadcn/compound-items";
+import { accordionItem, accordionOpen } from "../../scripts/code-connect/shadcn/compound-items";
 
 const layer = figma.selectedInstance;
 const props = figma.helpers.react.renderProp(

@@ -10,5 +10,10 @@ export {
   type ThemePreferences,
   themePreferenceAliases,
 } from "./themePreferences";
-export { type ThemeMode, themeBootstrapScript, themeStorage } from "./themeStorage";
+export {
+  type ThemeMode,
+  type ThemeOverrides,
+  themeBootstrapScript,
+  themeStorage,
+} from "./themeStorage";
 export { type StoredUser, userStorage } from "./userStorage";

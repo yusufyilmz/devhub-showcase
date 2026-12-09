@@ -17,6 +17,12 @@ Open the matching source when editing it. For Figma inventory data, use the [rec
 - [Focused tests](testing.md#focused-runs), [CI jobs](testing.md#parallel-ci-jobs), [deployments](deployments.md), [logging and monitoring](observability.md).
 - [Design and Figma](designs/README.md), [Trello integration](trello/README.md).
 
+## App guides
+
+- [MyDevStudio](dev-studio/README.md) covers Studio, portfolios and PageForge.
+- [Mezatonline](../apps/mezatonline/docs/README.md) covers marketplace development, architecture and tests.
+- [Local database commands](../README.md#local-database-commands) selects the Supabase project for each app.
+
 ## Features
 
 The Studio index groups [accounts and editing](dev-studio/README.md#accounts-and-editing), [sections and CV](dev-studio/README.md#sections-and-cv), and [premium, billing and assistants](dev-studio/README.md#premium-billing-and-assistants).

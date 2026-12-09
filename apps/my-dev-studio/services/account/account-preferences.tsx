@@ -7,20 +7,7 @@ import { useThemeStore } from "@shared/runtime/user";
 
 import { readAccountPreferencesAction } from "./account-preferences-action";
 import type { AccountPreferencesData } from "./account-preferences-data";
-
-function themeValues(values: Record<string, unknown>) {
-  const mode = values.mode;
-  return {
-    activeMode: mode === "light" || mode === "dark" || mode === "system" ? mode : null,
-    themePreferences: cleanThemePreferences(
-      Object.fromEntries(
-        Object.entries(values)
-          .filter(([key]) => key.startsWith("theme:"))
-          .map(([key, value]) => [key.slice(6), value]),
-      ),
-    ),
-  } as const;
-}
+import { readAccountTheme } from "./account-theme";
 
 type Theme = ReturnType<typeof useThemeStore.getState>;
 function themePatch(next: Theme, previous: Theme) {
@@ -37,7 +24,7 @@ function themePatch(next: Theme, previous: Theme) {
   return patch;
 }
 
-/** `initial` is read on the server with the page, so saved values apply before the first paint. */
+/** Keep the hydrated theme and companion preferences in sync with the signed-in account. */
 export function AccountPreferences({ initial }: { initial?: AccountPreferencesData | null }) {
   const [saveError, setSaveError] = useState(false);
   const seed = useRef(initial);
@@ -48,6 +35,7 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     let writing = false;
     let refreshing = false;
     let applying = false;
+    let editRevision = 0;
 
     const reportError = (failed: boolean) => {
       if (!controller.signal.aborted) setSaveError(failed);
@@ -78,6 +66,7 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     }
 
     function queue(patch: Record<string, unknown>) {
+      editRevision++;
       pending = { ...pending, ...patch };
       save();
     }
@@ -89,13 +78,17 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       accountId = data.accountId;
       applying = true;
       try {
+        // Read browser preferences before the account overlay so later provider hydration cannot replace it.
+        if (!useThemeStore.persist.hasHydrated()) useThemeStore.persist.rehydrate();
         accountPreferenceSession.load(data.preferences);
-        // Merge, don't replace: a choice saved only on this browser must survive a page change.
-        const saved = themeValues(data.preferences);
+        const saved = readAccountTheme(data.preferences);
         const current = useThemeStore.getState();
         useThemeStore.setState({
-          activeMode: saved.activeMode ?? current.activeMode,
-          themePreferences: { ...current.themePreferences, ...saved.themePreferences },
+          activeMode: saved.activeMode === undefined ? current.activeMode : saved.activeMode,
+          themePreferences: cleanThemePreferences({
+            ...current.themePreferences,
+            ...saved.themePreferences,
+          }),
         });
       } finally {
         applying = false;
@@ -105,9 +98,10 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     async function refresh() {
       if (refreshing || hasChanges()) return;
       refreshing = true;
+      const revision = editRevision;
       try {
         const data = await readAccountPreferencesAction();
-        if (!data || !canApply()) return;
+        if (!data || revision !== editRevision || !canApply()) return;
         applyAccount(data);
       } catch {
         // Guest preferences stay available if the account cannot be read.
