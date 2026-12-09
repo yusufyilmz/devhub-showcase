@@ -1,9 +1,17 @@
-// Placeholder for the installed app pages of a site. Replace when the app page list is built.
-export default function Page() {
-  return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-2xl font-semibold">App pages</h1>
-      <p className="mt-2 text-[var(--muted-foreground)]">This page is coming soon.</p>
-    </main>
-  );
+import { notFound } from "next/navigation";
+
+import { pageForgeIdSchema } from "@shared/types";
+
+import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
+import { sitePath } from "@/services/pageforge/builder-paths";
+import { SiteAppsView } from "@/views/pageforge/site-apps-view";
+
+export default async function Page({ params }: { params: Promise<{ siteId: string }> }) {
+  const id = pageForgeIdSchema.safeParse((await params).siteId);
+  if (!id.success) notFound();
+  const drafts = await requirePageForgeBuilder();
+  const site = await drafts.readSite(id.data);
+  if (!site) notFound();
+
+  return <SiteAppsView back={sitePath(site.id)} siteTitle={site.settings.title} />;
 }

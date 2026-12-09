@@ -374,8 +374,8 @@ function PageBuilderCanvas({
       <div
         className={
           device === "phone"
-            ? "mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-border"
-            : "w-full overflow-hidden rounded-xl border border-border"
+            ? "mx-auto w-full max-w-[320px] overflow-clip rounded-xl border border-border"
+            : "w-full overflow-clip rounded-xl border border-border"
         }
       >
         <PageForgePageComposition

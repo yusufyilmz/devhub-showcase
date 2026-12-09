@@ -1,20 +1,17 @@
 import {
+  type PageForgeStarter,
   pageForgeStarter,
   pageForgeStarterCategories,
   pageForgeStarters,
   pageForgeTemplateKey,
 } from "@shared/lib/services/pageforge-templates";
 import { pageForgePageContentSchema } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
 import { PageForgePageComposition } from "@shared/ui/pageforge";
 import { StudioButton } from "@shared/ui/studio-button";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitesPath } from "@/services/pageforge/builder-paths";
+import { StarterApplyForm } from "@/views/pageforge/starter-apply-form";
 
 import { applyStarter } from "../actions";
 
@@ -28,12 +25,14 @@ const starterGroups = [...pageForgeStarterCategories, "Basics" as const]
 export default async function PageForgeTemplates({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; starter?: string }>;
+  searchParams: Promise<{ starter?: string }>;
 }) {
   await requirePageForgeBuilder();
-  const { error, starter: selected } = await searchParams;
-  const starter = pageForgeStarters.find(({ id }) => id === selected) ?? pageForgeStarter;
+  const { starter: selected } = await searchParams;
+  const starter: PageForgeStarter =
+    pageForgeStarters.find(({ id }) => id === selected) ?? pageForgeStarter;
   const { pages, label } = starter;
+  const key = pageForgeTemplateKey(starter);
   const navigationLabels = Object.fromEntries(pages.map((page) => [page.id, page.document.title]));
   return (
     <main
@@ -68,55 +67,19 @@ export default async function PageForgeTemplates({
           </div>
         ))}
       </nav>
-      <form
-        action={applyStarter}
-        className="grid max-w-lg gap-sm rounded-xl border border-border bg-card p-lg"
-      >
-        <Input name="template" type="hidden" value={pageForgeTemplateKey(starter)} />
-        <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
-        {error && (
-          <p role="alert">
-            {error === "duplicate"
-              ? "Choose a different site handle."
-              : error === "capacity"
-                ? "Your site limit has been reached. Existing drafts remain editable."
-                : "Select a homepage from included pages and check your available site capacity."}
-          </p>
-        )}
-        <Label className="grid gap-xs">
-          Site name
-          <Input maxLength={120} name="title" required />
-        </Label>
-        <Label className="grid gap-xs">
-          Site handle
-          <Input maxLength={50} minLength={3} name="handle" required />
-        </Label>
-        <fieldset className="grid gap-xs">
-          <legend>Pages to include</legend>
-          {pages.map((page) => (
-            <Label className="flex items-center gap-xs" key={page.key}>
-              <Checkbox defaultChecked name="page" value={page.key} />
-              {page.document.title}
-            </Label>
-          ))}
-        </fieldset>
-        <Label className="grid gap-xs">
-          Homepage
-          <NativeSelect defaultValue={pages[0]?.key} name="home">
-            {pages.map((page) => (
-              <option key={page.key} value={page.key}>
-                {page.document.title}
-              </option>
-            ))}
-          </NativeSelect>
-        </Label>
-        <div>
-          <Button type="submit">Create site from template</Button>
-        </div>
-      </form>
+      <StarterApplyForm
+        action={applyStarter.bind(null, key)}
+        key={key}
+        pages={pages.map(({ document, key: pageKey, optional }) => ({
+          key: pageKey,
+          optional,
+          title: document.title,
+        }))}
+        requestId={crypto.randomUUID()}
+      />
       {pages.map((page) => (
         <section
-          className="overflow-hidden rounded-xl border border-border"
+          className="overflow-clip rounded-xl border border-border"
           id={`starter-${page.key}`}
           key={page.key}
         >

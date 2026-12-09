@@ -124,10 +124,13 @@ function sectionBody(
     case "gallery":
       return (
         <PageForgeGalleryContent
-          assetUrl={assetUrl}
+          body={section.body}
+          images={section.images.flatMap((image) => {
+            const src = assetUrl?.(image.assetId);
+            return src ? [{ ...image, src }] : [];
+          })}
           language={language}
           placeholders={mediaPlaceholders}
-          section={section}
           variant={variant}
         />
       );
@@ -346,7 +349,10 @@ export function PageForgePageComposition({
         >
           <div className="grid min-w-0 content-start gap-xl">{renderRegion("main")}</div>
           {aside && (
-            <aside aria-label="Related content" className="min-w-0">
+            <aside
+              aria-label="Related content"
+              className="min-w-0 @min-[48rem]:sticky @min-[48rem]:top-(--spacing-xl) @min-[48rem]:self-start print:static"
+            >
               {aside}
             </aside>
           )}

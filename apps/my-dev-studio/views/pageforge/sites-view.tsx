@@ -15,6 +15,7 @@ import {
   pagePath,
   previewPath,
   releasePath,
+  siteAppsPath,
   sitePath,
   sitesPath,
 } from "@/services/pageforge/builder-paths";
@@ -191,6 +192,9 @@ export function SiteSettingsView({
           </StudioButton>
           <StudioButton href={collectionsPath(site.id)} variant="outline">
             Collections
+          </StudioButton>
+          <StudioButton href={siteAppsPath(site.id)} variant="outline">
+            App pages
           </StudioButton>
           <StudioButton href={`${sitePath(site.id)}/languages`} variant="outline">
             Languages

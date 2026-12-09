@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { type BrowserContext, expect, test } from "@playwright/test";
 
+import { test as fixtureTest, signInAs } from "../../support/fixture-owners";
+
 async function signIn(context: BrowserContext, id: string) {
   const expires_at = Math.floor(Date.now() / 1000) + 3600;
   const token = `fixture.${Buffer.from(JSON.stringify({ exp: expires_at, sub: id })).toString("base64url")}.signature`;
@@ -253,3 +255,63 @@ for (const starter of [...pilots.slice(0, 1), ...expansion.slice(0, 1)]) {
     }
   });
 }
+
+fixtureTest(
+  "starter duplicate feedback keeps the configuration and accepts a corrected handle",
+  async ({ page, browser, request, seedOwner }) => {
+    const claimed = `starter-${randomUUID().slice(0, 8)}`;
+    const other = await browser.newContext({ baseURL: "http://localhost:3100" });
+    try {
+      await signInAs(other, await seedOwner("pageforge", { signIn: false }));
+      const existing = await other.newPage();
+      await existing.goto("/studio/sites");
+      await existing.getByLabel("Site name").fill("Existing fixture");
+      await existing.getByLabel("Site handle").fill(claimed);
+      await existing.getByRole("button", { exact: true, name: "Create site" }).click();
+      await expect(existing).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+
+      await seedOwner("pageforge");
+      await page.goto("/studio/sites/templates?starter=studio-starter");
+      await page.getByLabel("Site name").fill("Starter retry fixture");
+      await page.getByLabel("Site handle").fill(claimed);
+      await page.getByRole("checkbox", { exact: true, name: "Home" }).uncheck();
+      await page.getByRole("combobox", { name: "Homepage" }).selectOption("about");
+      await page.getByRole("button", { name: "Create site from template" }).click();
+      await expect(
+        page.getByRole("alert").filter({ hasText: "That site handle is already taken" }),
+      ).toBeVisible();
+      await expect(page).toHaveURL(/\/studio\/sites\/templates\?starter=studio-starter$/);
+      await expect(page.getByLabel("Site name")).toHaveValue("Starter retry fixture");
+      await expect(page.getByLabel("Site handle")).toHaveValue(claimed);
+      await expect(page.getByRole("checkbox", { exact: true, name: "Home" })).not.toBeChecked();
+      await expect(page.getByRole("checkbox", { exact: true, name: "About" })).toBeChecked();
+      await expect(page.getByRole("combobox", { name: "Homepage" })).toHaveValue("about");
+      await page.getByLabel("Site handle").fill(`${claimed}-retry`);
+      await page.getByRole("button", { name: "Create site from template" }).click();
+      await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+      await expect(page.getByRole("heading", { name: "Starter retry fixture" })).toBeVisible();
+
+      await page.getByRole("link", { name: "App pages" }).click();
+      await expect(page.getByRole("heading", { name: "App pages" })).toBeVisible();
+      await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(6);
+      expect((await other.request.get(page.url())).status()).toBe(404);
+      expect((await request.get(`/${claimed}-retry/about`)).status()).toBe(404);
+
+      await page.goto("/studio/sites/templates?starter=studio-starter");
+      await page.getByLabel("Site name").fill("Capacity retry fixture");
+      await page.getByLabel("Site handle").fill(`${claimed}-capacity`);
+      await page.getByRole("checkbox", { exact: true, name: "Home" }).uncheck();
+      await page.getByRole("combobox", { name: "Homepage" }).selectOption("about");
+      await page.getByRole("button", { name: "Create site from template" }).click();
+      await expect(
+        page.getByRole("alert").filter({ hasText: "Your plan limit has been reached" }),
+      ).toBeVisible();
+      await expect(page.getByLabel("Site name")).toHaveValue("Capacity retry fixture");
+      await expect(page.getByLabel("Site handle")).toHaveValue(`${claimed}-capacity`);
+      await expect(page.getByRole("checkbox", { exact: true, name: "Home" })).not.toBeChecked();
+      await expect(page.getByRole("combobox", { name: "Homepage" })).toHaveValue("about");
+    } finally {
+      await other.close();
+    }
+  },
+);

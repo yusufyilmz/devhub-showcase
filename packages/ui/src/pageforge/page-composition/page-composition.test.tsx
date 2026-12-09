@@ -72,6 +72,56 @@ describe("PageForge page composition", () => {
     expect(footer).toContain('aria-label="Footer navigation"');
     expect(footer).toContain('href="/s/demo/about"');
     expect(markup).not.toContain("Private draft text");
+    expect(markup).not.toContain("<aside");
+  });
+
+  it("renders only gallery images that resolve for the current page", () => {
+    const markup = renderToStaticMarkup(
+      <composition.PageForgePageComposition
+        assetUrl={(id) => (id === home ? "/media/approved" : undefined)}
+        content={{
+          document: {
+            layout: "flow",
+            placements: [
+              {
+                id: home,
+                presentation: { surface: "plain", variant: "masonry", width: "contained" },
+                region: "main",
+                sectionId: home,
+                visible: true,
+              },
+            ],
+            schemaVersion: 1,
+            title: "Gallery",
+          },
+          sections: [
+            {
+              document: {
+                images: [
+                  { alt: "Approved photo", assetId: home },
+                  { alt: "Private photo", assetId: about },
+                ],
+                kind: "gallery",
+                schemaVersion: 1,
+              },
+              id: home,
+            },
+          ],
+        }}
+        hrefForPage={() => undefined}
+        navigationLabels={{}}
+        pageId={home}
+        settings={{
+          homePageId: home,
+          navigation: [],
+          schemaVersion: 1,
+          theme: "light",
+          title: "Demo studio",
+        }}
+      />,
+    );
+    expect(markup).toContain('src="/media/approved"');
+    expect(markup).not.toContain("Private photo");
   });
 
   it("renders dietary labels and distinguishes zero from missing prices", () => {

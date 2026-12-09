@@ -700,6 +700,8 @@ These are **targets for future UI changes**, not claims that every illustrated s
 
 Templates are editorial compositions assembled from reusable sections. Each template has its own **independent brand identity** (palette, type pairing, imagery), expressed through `data-portfolio-theme` and section settings, not by forking shared components. A template never copies a shared control: it composes `packages/ui` components and sections, and it adds only a layout and art direction. Template starters live in `services/pageforge/block-templates.ts`.
 
+The [Editorial Portfolio starter](packages/lib/src/services/pageforge/portfolio-starter.ts) uses PageForge's cover, split and flow layouts. The Split layout keeps the aside in view while the main content scrolls when the page container is at least 48rem wide. Below that width, the aside follows the main content in reading order.
+
 ### App templates
 
 | Surface        | Composition                                                           |

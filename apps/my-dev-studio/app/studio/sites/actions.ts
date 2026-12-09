@@ -6,8 +6,16 @@ import { z } from "zod";
 
 import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { instantiatePageForgeTemplate } from "@shared/lib/services/pageforge-templates";
-import { pageForgeAuthoringSlugSchema, pageForgeIdSchema } from "@shared/types";
+import {
+  instantiatePageForgeTemplate,
+  pageForgeStarters,
+  pageForgeTemplateKey,
+} from "@shared/lib/services/pageforge-templates";
+import {
+  pageForgeAuthoringSlugSchema,
+  pageForgeHandleSchema,
+  pageForgeIdSchema,
+} from "@shared/types";
 import { logger } from "@shared/utils/logger";
 
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
@@ -19,6 +27,7 @@ import {
   sitePath,
   sitesPath,
 } from "@/services/pageforge/builder-paths";
+import type { StarterApplyIssue } from "@/views/pageforge/starter-apply-form";
 
 function reason(error: unknown) {
   if (error instanceof z.ZodError) return "invalid";
@@ -205,38 +214,56 @@ export async function manageSitePage(
   );
 }
 
-export async function applyStarter(form: FormData) {
+const starterPersistenceIssues: Readonly<Record<string, StarterApplyIssue>> = {
+  "23505": "duplicate",
+  PFG01: "capacity",
+  PFG02: "paused",
+};
+
+export async function applyStarter(
+  key: string,
+  _previous: StarterApplyIssue | null,
+  form: FormData,
+): Promise<StarterApplyIssue> {
   const drafts = await requirePageForgeBuilder();
+  if (!pageForgeStarters.some((starter) => pageForgeTemplateKey(starter) === key)) return "starter";
+
+  const title = z.string().trim().min(1).max(120).safeParse(form.get("title"));
+  if (!title.success) return "title";
+  const handle = pageForgeHandleSchema.safeParse(form.get("handle"));
+  if (!handle.success) return "handle";
+  const pages = z
+    .object({ choices: z.array(z.string()).min(1).max(50), home: z.string() })
+    .safeParse({ choices: form.getAll("page"), home: form.get("home") });
+  if (!pages.success) return "pages";
+  const id = pageForgeIdSchema.safeParse(form.get("requestId"));
+  if (!id.success) return "save";
+
+  const selection = { ...pages.data, handle: handle.data, key, title: title.data };
+  let template: ReturnType<typeof instantiatePageForgeTemplate>;
+  try {
+    template = instantiatePageForgeTemplate(selection);
+  } catch {
+    return "pages";
+  }
+
   let siteId: string;
   try {
-    const input = z
-      .object({
-        choices: z.array(z.string()),
-        handle: z.string(),
-        home: z.string(),
-        key: z.string(),
-        title: z.string(),
-      })
-      .parse({
-        choices: form.getAll("page"),
-        handle: form.get("handle"),
-        home: form.get("home"),
-        key: form.get("template"),
-        title: form.get("title"),
-      });
-    siteId = await drafts.applyTemplate(
-      input.key,
-      input.handle,
-      instantiatePageForgeTemplate(input),
-      undefined,
-      { id: pageForgeIdSchema.parse(form.get("requestId")), selection: input },
-    );
+    siteId = await drafts.applyTemplate(key, handle.data, template, undefined, {
+      id: id.data,
+      selection,
+    });
   } catch (error) {
-    const result = error instanceof PageForgePersistenceError ? reason(error) : "invalid";
-    const template = String(form.get("template")).split("@")[0] ?? "";
-    redirect(`${sitesPath}/templates?error=${result}&starter=${encodeURIComponent(template)}`);
+    if (
+      error instanceof PageForgePersistenceError &&
+      Object.hasOwn(starterPersistenceIssues, error.code)
+    )
+      return starterPersistenceIssues[error.code] ?? "save";
+    return "save";
   }
-  redirect(sitePath(siteId));
+  const saved = pageForgeIdSchema.safeParse(siteId);
+  if (!saved.success) return "save";
+  redirect(sitePath(saved.data));
 }
 
 export async function addStarterPage(siteId: string, form: FormData) {

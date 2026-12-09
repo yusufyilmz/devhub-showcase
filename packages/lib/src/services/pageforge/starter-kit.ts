@@ -91,6 +91,7 @@ export type StarterPage = {
   key: string;
   id: string;
   slug: string;
+  optional?: boolean;
   document: PageForgePage;
   sections: { id: string; document: PageForgeSection }[];
 };

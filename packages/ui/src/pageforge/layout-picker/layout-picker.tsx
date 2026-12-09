@@ -36,7 +36,7 @@ const choices = {
   },
   "split-scroll": {
     areas: ["first-text", "first-media", "second-text", "second-media"],
-    description: "Text beside media",
+    description: "Sidebar stays in view on wide screens",
     diagram: "grid-cols-2 grid-rows-2",
     label: "Split",
   },

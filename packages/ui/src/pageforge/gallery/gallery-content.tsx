@@ -11,7 +11,7 @@ import type { PageForgeGallerySection } from "@shared/types";
 import { StudioButton } from "../../actions/studio-button";
 import { GalleryLightbox } from "../../overlays/gallery-lightbox/GalleryLightbox";
 
-type ResolveAsset = (assetId: string) => string | undefined;
+type GalleryImage = PageForgeGallerySection["images"][number] & { src: string };
 
 const copy = {
   en: { empty: "Add photos in the page editor", open: "Open photo" },
@@ -40,15 +40,15 @@ const layouts = {
 type Variant = keyof typeof layouts;
 
 export function PageForgeGalleryContent({
-  section,
+  body,
+  images,
   variant,
-  assetUrl,
   language,
   placeholders = false,
 }: {
-  section: PageForgeGallerySection;
+  body?: string;
+  images: readonly GalleryImage[];
   variant: string;
-  assetUrl?: ResolveAsset;
   language?: string;
   /** Show empty tiles in Studio previews; published pages never show them. */
   placeholders?: boolean;
@@ -57,20 +57,18 @@ export function PageForgeGalleryContent({
   const text = copy[language?.startsWith("tr") ? "tr" : "en"];
   const layout = layouts[(variant in layouts ? variant : "grid") as Variant];
   const seen = new Map<string, number>();
-  const photos = section.images.flatMap((image) => {
-    const src = assetUrl?.(image.assetId);
-    if (!src) return [];
+  const photos = images.map((image) => {
     // An image may appear twice; the occurrence count keeps keys stable.
     const count = (seen.get(image.assetId) ?? 0) + 1;
     seen.set(image.assetId, count);
-    return [{ ...image, key: `${image.assetId}#${count}`, src }];
+    return { ...image, key: `${image.assetId}#${count}` };
   });
 
   if (!photos.length) {
-    if (!placeholders) return section.body ? <Lede body={section.body} /> : null;
+    if (!placeholders) return body ? <Lede body={body} /> : null;
     return (
       <div className="grid gap-lg">
-        {section.body && <Lede body={section.body} />}
+        {body && <Lede body={body} />}
         <ul aria-label={text.empty} className={layout.list}>
           {Array.from({ length: variant === "featured" ? 5 : 6 }, (_value, position) => (
             <li
@@ -115,7 +113,7 @@ export function PageForgeGalleryContent({
 
   return (
     <div className="grid gap-lg">
-      {section.body && <Lede body={section.body} />}
+      {body && <Lede body={body} />}
       <ul className={layout.list}>
         {photos.map(({ alt, caption, key, src }, position) => (
           <li className={layout.item(position)} key={key}>

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { type PageForgeSection, pageForgeSiteSchema } from "@shared/types";
 
 import { pageForgeBlockStarters } from "./block-templates";
+import { editorialPortfolioStarter } from "./portfolio-starter";
 import {
   copy,
   fixtureId,
@@ -325,6 +326,7 @@ const expansionStarters: readonly Starter[] = [
 
 export const pageForgeStarters: readonly Starter[] = [
   ...pageForgeBlockStarters,
+  editorialPortfolioStarter,
   ...pageForgePilotStarters,
   ...expansionStarters,
   pageForgeStarter,

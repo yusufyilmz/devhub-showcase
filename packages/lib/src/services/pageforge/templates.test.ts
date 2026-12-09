@@ -41,6 +41,49 @@ describe("PageForge starter templates", () => {
     expect(draft.pages.flatMap(({ sections }) => sections).length).toBeGreaterThan(2);
   });
 
+  it("creates the editorial portfolio with editable page layouts and remapped case study links", () => {
+    const { pages, settings } = instantiatePageForgeTemplate({
+      choices: ["intro", "work", "field-kit", "about", "writing", "gallery"],
+      home: "intro",
+      key: "editorial-portfolio@1",
+      title: "Portfolio fixture",
+    });
+    const [home, work, caseStudy, about, , gallery] = pages;
+
+    expect(pages.map(({ slug }) => slug)).toEqual([
+      "home",
+      "work",
+      "field-kit",
+      "about",
+      "writing",
+      "gallery",
+    ]);
+    expect(settings.homePageId).toBe(home?.id);
+    expect(work?.sections.map(({ document }) => document)).toContainEqual(
+      expect.objectContaining({ destination: { pageId: caseStudy?.id, type: "page" } }),
+    );
+    expect(about?.document).toMatchObject({
+      layout: "split-scroll",
+      placements: expect.arrayContaining([expect.objectContaining({ region: "aside" })]),
+    });
+    expect(gallery?.document.placements).toContainEqual(
+      expect.objectContaining({ presentation: expect.objectContaining({ variant: "masonry" }) }),
+    );
+  });
+
+  it("adds the editorial Work template on its own without links to unselected pages", () => {
+    const { pages } = instantiatePageForgeTemplate({
+      choices: ["work"],
+      home: "work",
+      key: "editorial-portfolio@1",
+      slug: "selected-projects",
+      title: "Page starter",
+    });
+
+    expect(pages.map(({ slug }) => slug)).toEqual(["selected-projects"]);
+    expect(pages[0]?.sections.map(({ document }) => document.kind)).toEqual(["hero", "list"]);
+  });
+
   it("preserves zero and omitted menu prices and removes links to omitted pages", () => {
     const key = "restaurant-menu@1";
     const menu = instantiatePageForgeTemplate({

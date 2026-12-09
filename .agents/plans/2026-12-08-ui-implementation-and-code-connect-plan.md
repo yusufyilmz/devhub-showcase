@@ -171,7 +171,7 @@ Compose Pages from reusable components owned by the shared library.
 
 ### P2.7 — Reconcile the Section Library
 
-Work through ready Section Library folders once their shared UI dependencies have passed parity. Connect eligible reusable section masters after the section-level React checks pass.
+Start each approved section scope once its own shared UI dependencies have passed parity. Connect eligible reusable section masters after the section-level React checks pass.
 
 - Implement all approved reusable section families and variants.
 - Verify section composition, spacing and heading contracts.
@@ -183,9 +183,48 @@ Work through ready Section Library folders once their shared UI dependencies hav
 - Review mixed-page compositions, empty states and long content.
 - Update section editors, renderers, catalogs and stories.
 
+#### December 9 section implementation queue
+
+The [epic](https://app.notion.com/p/43131f7bdb56816fadf0f7e45a0bff72) and [implementation board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb568147ac65000c8e7cf986) track one task per current Figma category. The supplied December 9 inventory contains 15 categories and 76 family groups. Use the names below for ownership, stories and new mappings. Existing ready records may carry older category numbers or family names.
+
+1. Start with [Services](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=262-6256) in 03.01. Its ready row identifies the approved static scope, existing `ServicesSection` and local mapping. Verify those before extending coverage.
+2. Within each task match the live master ID or key and exact layout to the ready record. Record old name → current family where needed. A renamed group can contain several masters. A moved or changed layout with no matching approval stays pending design review. Project Facts, Article Intro, Blog Post and Role Overview also need this check.
+3. Run independent approved families in parallel. Coordinate shared registry or export edits. Hold only the family that needs an unfinished UI dependency. Reuse shared headings, controls and semantic surfaces. Keep saved section types, template content and existing public imports working through any rename.
+4. For each family, link the master, implementation, export and story. Compare approved desktop and mobile layouts and exercise the editor or renderer that consumes them. Record the focused check and any excluded variants. Then follow P3.4–P3.7. Batch local parsing by changed configuration. Track authenticated dry-run and authorized publication with Dev Mode readback separately.
+
+| Category task | Current Figma families | Consolidations and follow-up scope |
+| --- | --- | --- |
+| [03.00 · Structure & Composition](https://app.notion.com/p/43131f7bdb5681b085bfd22ec59fabeb) | Heading, Rich Text, Accordion Section, Tabbed Section, Custom Content | — |
+| [03.01 · Services & Pricing](https://app.notion.com/p/43131f7bdb56812bba1dc44a8173f1d8) | Services, Features, Pricing & Plans | Comparison → Pricing & Plans. Check the existing comparison layout. |
+| [03.02 · Introduction & Identity](https://app.notion.com/p/43131f7bdb568167a462c42aae955f02) | Hero, About, Profile, Team, Summary | — |
+| [03.03 · Portfolio & Resume](https://app.notion.com/p/43131f7bdb56818cb886ccce4c49be00) | Projects, Case Study, Experience, Education, Skills & Expertise, Languages, Downloads, Timeline, Project Facts | Resource Downloads → Downloads. Experience includes Work Experience, Education includes Studies, and Skills & Expertise includes Technical Skills. |
+| [03.04 · Media & Editorial](https://app.notion.com/p/43131f7bdb5681b9bc38f2d330f4dfbb) | Showcase, Gallery, Video, Social Feed, Posts Grid, Article Content, Article Intro, Blog Post | Video includes YouTube. Social Feed includes Instagram and Pinterest. |
+| [03.05 · Contact & Conversion](https://app.notion.com/p/43131f7bdb5681c8844df02809bff302) | Contact Information, Contact Form, CTA, Newsletter, Social Links, Announcement | Location & Opening Hours → Contact Information. |
+| [03.06 · Education & Learning](https://app.notion.com/p/43131f7bdb568125b8b2ca8502d790c5) | Programs, Research & Teaching | — |
+| [03.07 · Help & Reference](https://app.notion.com/p/43131f7bdb568105bc2eddbffdf8e0ac) | FAQ, How To, Quickstart, Legal Text, Table of Contents | — |
+| [03.08 · Tasks & Productivity](https://app.notion.com/p/43131f7bdb56818da439d5e5faf49b88) | Dashboard Summary, Calendar, Task Planner, Board Collection, Kanban Board, Reminders | Task Planner includes Daily Tasks and Weekly Planner. |
+| [03.09 · Commerce & Catalogs](https://app.notion.com/p/43131f7bdb5681078af9c31830cb5176) | Product Grid, Product Detail, Collection Grid, Menu, Property Listings, Cart & Checkout, Order Summary | — |
+| [03.10 · Events & Booking](https://app.notion.com/p/43131f7bdb5681d3a58bcd87247e7cee) | Event Listings, Event Schedule, Booking Link | Availability & Booking → Booking Link. Event Detail is a proposed new family. |
+| [03.11 · Trust & Social Proof](https://app.notion.com/p/43131f7bdb56813c9528d8be3f9e794f) | Testimonials, Reviews, Referrals, Clients, Credentials & Recognition, Stats | Certifications & Licenses → Credentials & Recognition. |
+| [03.12 · Fitness & Nutrition](https://app.notion.com/p/43131f7bdb568198944ecec80781d103) | Fitness Metrics, Fitness Agenda, Fitness Week, Workout, Meal | — |
+| [03.13 · Jobs & Career](https://app.notion.com/p/43131f7bdb568115a42ffb27fb723dcc) | Job Listings, Job Tracker, Role Overview | Job Detail → check Role Overview for reuse. |
+| [03.14 · Assistant & Chat](https://app.notion.com/p/43131f7bdb56819cb59ec310dcc29fae) | Assistant Conversation, Chat Welcome, AI Prompt Starter | — |
+
+Seven requested additions await confirmation in Figma: Comparison, Resource Downloads, Location & Opening Hours, Availability & Booking, Event Detail, Certifications & Licenses and Job Detail. Their owning tasks identify where to extend a family or check for overlap. Count each addition only once its approved scope is recorded.
+
 ### P2.8 — Implement approved pages and templates
 
 Start approved Page compositions after the required shared UI and Section Library work. Verify that each page consumes the appropriate shared contracts.
+
+#### Page implementation boards
+
+| Board | Figma folders |
+| --- | --- |
+| [Platform pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde) | 04 Marketing & Access and 06.01–06.02 Template Library discovery, preview and application |
+| [Studio pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681d4a201000c94449dd2) | 05.01–05.06 signed-in Studio flows |
+| [User pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681a0a939000c4a5db396) | 07 Website Pages, 08.01–08.05 Templates and 09.01–09.07 User Applications, plus [Notifications](https://app.notion.com/p/43131f7bdb568111a4c9c3ef63e10b08) |
+
+Each folder task links its Figma groups and related backlog work where identified. Start a page when its own sections are ready. Verify the actual route on desktop and phone, then link implementation evidence and eligible shared-component mappings. Track Notifications as a private user-app inbox with read/unread, loading, empty and retry states. Confirm its page design before starting React.
 
 #### Platform
 

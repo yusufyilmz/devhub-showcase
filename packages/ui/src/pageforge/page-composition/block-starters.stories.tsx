@@ -5,9 +5,15 @@ import { pageForgePageContentSchema } from "@shared/types";
 
 import { PageForgePageComposition, type PageForgePageCompositionProps } from "./page-composition";
 
-function fixture(key: string, theme: "light" | "dark" = "light"): PageForgePageCompositionProps {
+function fixture(
+  key: string,
+  theme: PageForgePageCompositionProps["settings"]["theme"] = "light",
+  slug?: string,
+): PageForgePageCompositionProps {
   const starter = pageForgeStarters.find(({ id }) => id === key);
-  const page = starter?.pages[0];
+  const page = slug
+    ? starter?.pages.find((candidate) => candidate.slug === slug)
+    : starter?.pages[0];
   if (!starter || !page) throw new Error("Missing Storybook starter");
   return {
     content: pageForgePageContentSchema.parse({ document: page.document, sections: page.sections }),
@@ -20,7 +26,7 @@ function fixture(key: string, theme: "light" | "dark" = "light"): PageForgePageC
     ),
     pageId: page.id,
     settings: {
-      homePageId: page.id,
+      homePageId: starter.pages[0]?.id ?? null,
       navigation: starter.pages.map(({ id }) => id),
       schemaVersion: 1,
       theme,
@@ -63,12 +69,8 @@ const sampleArt = Array.from({ length: 9 }, (_value, index) => {
 });
 
 function withImages(key: string, slug?: string): PageForgePageCompositionProps {
-  const base = fixture(key);
-  const starter = pageForgeStarters.find(({ id }) => id === key);
-  const page = slug ? starter?.pages.find((candidate) => candidate.slug === slug) : undefined;
-  const content = page
-    ? pageForgePageContentSchema.parse({ document: page.document, sections: page.sections })
-    : base.content;
+  const base = fixture(key, "light", slug);
+  const { content } = base;
   const ids = sampleArt.map(
     (_src, index) => `60000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
   );
@@ -93,7 +95,6 @@ function withImages(key: string, slug?: string): PageForgePageCompositionProps {
           : section,
       ),
     },
-    pageId: page?.id ?? base.pageId,
   };
 }
 
@@ -107,4 +108,20 @@ export const CreatorPhotosDark: Story = {
     const props = withImages("links-creator", "photos");
     return { ...props, settings: { ...props.settings, theme: "dark" as const } };
   })(),
+};
+export const EditorialPortfolioHome: Story = {
+  args: fixture("editorial-portfolio"),
+  parameters: { pageCanvas: true },
+};
+export const EditorialPortfolioAbout: Story = {
+  args: fixture("editorial-portfolio", "system", "about"),
+  parameters: { pageCanvas: true },
+};
+export const EditorialPortfolioCaseStudy: Story = {
+  args: withImages("editorial-portfolio", "field-kit"),
+  parameters: { pageCanvas: true },
+};
+export const EditorialPortfolioGallery: Story = {
+  args: withImages("editorial-portfolio", "gallery"),
+  parameters: { pageCanvas: true },
 };

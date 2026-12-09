@@ -62,6 +62,7 @@
 - [MyDevStudio full-page compositions](#page-compositions)
 - [PageForge assistant review](#pageforge-assistant)
 - [PageForge block templates, list and gallery sections — manual testing](#pageforge-block-templates)
+- [PageForge Editorial Portfolio starter](#pageforge-editorial-portfolio)
 - [PageForge Site Builder, Page Builder, layout and section visibility](#pageforge-builder)
 - [Page Builder preview device and appearance](#ui-layout-review-checks)
 - [PageForge collections](#pageforge-collections)
@@ -69,8 +70,8 @@
 - [PageForge platform expansion decisions](#pageforge-expansion)
 - [PageForge foundation manual testing](#pageforge-foundation)
 - [PageForge template pilot and rollout](#pageforge-pilot)
-- [PageForge publication, templates and images](#pageforge-release)
-- [Studio routing and public site checks](#pageforge-studio-routing)
+- [PageForge publication, starter retries and images](#pageforge-release)
+- [Studio routing, app pages and public site checks](#pageforge-studio-routing)
 - [PageForge import and export](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
 - [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
@@ -2031,6 +2032,23 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 
 ---
 
+## pageforge-editorial-portfolio
+
+The Editorial Portfolio starter includes Home, Work, a sample case study, About and Gallery by default. Writing is available as an optional sixth page. Each page is an editable draft built from the existing PageForge sections.
+
+Use the [shared templates setup](#pageforge-block-templates), including the list and gallery migration. Open the links in the matching preview. Replace the sample handle and IDs with values from the fixture site.
+
+Local Chromium verification covered free-plan creation, draft privacy, optional Writing, adding a standalone Work page, and navigating the published case study and gallery. Storybook verified the sticky aside at 768px and 1440px, its stacked order at 375px, and lightbox keyboard navigation with sample photos.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Editorial Portfolio](https://mydevstudio.vercel.app/studio/sites/templates?starter=editorial-portfolio) | `/studio/sites/templates?starter=editorial-portfolio` | Follow the case study CTA in the Work preview. Enter a site name and new handle, then create the site with Home selected as the homepage. | The preview jumps to Field Kit. Studio opens a private site with five editable pages by default, within the standard free limit. | Not run on hosted preview |
+| 2 | [Fixture site in Studio](http://localhost:3100/studio/sites/10000000-0000-4000-8000-000000000001) | `/studio/sites/<site>` | With a free page slot, choose **Editorial Portfolio → Work** under **Add a page from a template**, enter a new slug, then apply. | One private page is added with its own content and no links to pages excluded from the template selection. | Not run on hosted preview |
+| 3 | [Fixture About page](http://localhost:3100/editorial-fixture/about) | `/<handle>/about` | Publish the fixture after review. As a signed-out visitor, scroll About at desktop width and check again at 375px. | The linked sidebar stays in view alongside the background and experience on desktop. It follows the main content on the phone. | Not run on hosted preview |
+| 4 | [Fixture Gallery page](http://localhost:3100/editorial-fixture/gallery) | `/<handle>/gallery` | In Studio, add two images with alt text, approve them and publish. Open Gallery signed out, select a photo, then use the arrow keys and Escape. | The gallery opens the selected image in a lightbox, switches photos and returns focus to the selected tile on close. | Not run on hosted preview |
+
+---
+
 ## ui-layout-review-checks
 
 ### Page Builder preview device and appearance
@@ -2255,12 +2273,14 @@ A browser check at 320 and 1440 pixels confirmed no horizontal overflow at the s
 | Signed-out read | [Fixture Home](http://localhost:3001/s/fixture-studio), `/s/:handle`, and [fixture About](http://localhost:3001/s/fixture-studio/about), `/s/:handle/:slug` | Visit both URLs signed out. Save a private change to Home in the editor and reload the public site. Try an owner-only preview using the second account. | Public HTML and metadata retain the active snapshot. The second account cannot see the draft. |
 | Withdraw or restore | [Release review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release), `/studio/sites/:siteId/release` | Withdraw the live site, revisit both public routes, then select an eligible previous release from history. | Both routes disappear on withdrawal and return with their historical content on restore. |
 | Templates | [Studio starter](http://localhost:3001/studio/sites/templates), `/studio/sites/templates` | Preview and leave without applying. Return, select About only and choose it as Home. Apply, edit the copy and inspect the release review. Repeat with an unselected homepage or after reaching the site limit. | Preview writes nothing. Application makes independent editable drafts, flags unchanged sample copy and rejects invalid or above-limit attempts atomically. |
+| Starter retry | [Studio starter](http://localhost:3001/studio/sites/templates?starter=studio-starter), `/studio/sites/templates?starter=studio-starter` | Select About only and choose it as Homepage. Submit with a handle already claimed by a second fixture owner. Repeat with the fixture owner at capacity and with a simulated save error. | Each failure has specific feedback. Title, starter version, selected pages, homepage and handle stay in the form. The URL contains only the starter selection. Correct the handle to retry. |
 | Images | [Site settings](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#images), `/studio/sites/:siteId` | Upload a synthetic PNG and a file over 2 MB. Attach the valid image to a Hero. Try publishing before and after approving the image. Revoke approval and revisit the release. | The oversized file is rejected. Draft media is owner-only. The approved rendition appears on the live page. Revocation denies the binary immediately while the hero keeps its image space. |
 | Canonical and sitemap | [Sitemap](http://localhost:3001/sitemap.xml), `/sitemap.xml`, and [former About](http://localhost:3001/s/fixture-studio/about), `/s/:handle/:previousSlug` | Rename About and publish. Request the former URL and compare the canonical element with the sitemap. Withdraw the site. | The former slug redirects directly to the current page. Sitemap lists the canonical route once and removes it on withdrawal. |
 | Legacy routes | [Portfolio](http://localhost:3001/yusufyilmz), `/:username`, and [CV](http://localhost:3001/yusufyilmz/cv.pdf), `/:username/cv.pdf` | On the fixture transport, visit both routes after withdrawing the generic site. | Both legacy routes still resolve independently of PageForge. |
 
 ### Local checks
 
+- The local Chromium fixture confirmed that a duplicate handle and a full site quota keep the starter selection on desktop and mobile. Correcting the duplicate handle opened the new private draft. Action and form tests forced a save error and verified that the form stays available for retry.
 - Run `pnpm --filter my-dev-studio build` and `pnpm test:e2e:studio`. The PageForge browser test uses the same SQL migrations through a disposable PGlite fixture. No hosted provider calls are needed.
 - See [pilot capacity and rollout](#pageforge-pilot) for Free and Premium limits, test-mode Stripe prerequisites and withdrawal operations.
 
@@ -2278,12 +2298,13 @@ Use the local PageForge fixture with a disposable signed-in owner, a second owne
 | First draft | Open [Create a site](http://localhost:3001/studio/sites/new) signed out, complete sign-in, and enter a page title. Double-submit or retry with the same request ID. Open the saved preview in the second account. | The one submission creates one private site and homepage. The original owner can edit and preview before choosing a public handle. The second account is denied. |
 | Additional page | Open a site's **Create page** link, enter About, and submit. Retry with the same request ID, then create another page titled About. | The same request returns the same editor. The first page uses the available default slug. A second independent submission uses a different slug. |
 | Claim and rename | Open **Public address** in the site settings. Try a reserved handle, then claim an available one. Publish and rename the handle. | The editor URL stays stable. The old public address redirects to the same released content at the new address. |
+| App pages | From the [fixture site](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001), open **App pages** at `/studio/sites/:siteId/apps`. Try the URL as the second owner. | Tasks, Fitness, Calendar, Boards, Assistant and Jobs each show **Coming soon**. The second owner receives 404. Site publication leaves unrelated private app data in its original workspace. |
 | Translation | Create About and Hakkında. In **Languages**, link About to Hakkında and publish. Remove the link from the draft and visit the released site again. | The default URL remains unprefixed. The published Turkish URL uses `/tr/about`, exposes the Turkish document language and reciprocal alternate links, and remains live until a new release. |
 | Collections | Bind fixture listings to a Flow page, a Split Scroll page and a Gallery page. Publish and open each list and a released entry at desktop and phone widths. | Each list uses its intended layout and the same released detail URL. Article details use editorial presentation. Product and property details retain their projected summary and availability. |
 
 The fixture-backed production build and Studio typecheck passed. A built-app HTTP run exercised the sign-in return destination, Studio home, first draft submission and replay, private editor, Turkish release route and language metadata, and the old handle redirect. Focused Vitest runs passed 64 unit tests and 27 PGlite tests.
 
-Playwright was blocked at Chromium startup before desktop and mobile assertions. Hosted OAuth and migration deployment are **Not run**.
+The App pages fixture passed in desktop and mobile Chromium. The site owner saw all six status entries, the second owner received 404, and a signed-out request could not read the authored draft. Hosted OAuth and migration deployment are **Not run**.
 
 ---
 
