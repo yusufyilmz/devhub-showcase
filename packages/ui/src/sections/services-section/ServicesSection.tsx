@@ -1,3 +1,5 @@
+import "./services-section.css";
+
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
@@ -7,6 +9,15 @@ export function ServicesSection(props: SectionProps) {
   const { section } = props;
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
   if (section.options?.layout === "services-editorial") return <ServicesEditorial {...props} />;
+  const grid = section.renderer === "cards" || section.renderer === "gallery";
+  const heading = (
+    <>
+      <h2 id={`${section.id}-heading`}>{section.title}</h2>
+      {section.options?.description && (
+        <p className={presenterStyles.element8}>{section.options.description}</p>
+      )}
+    </>
+  );
   return (
     <section
       aria-labelledby={`${section.id}-heading`}
@@ -18,13 +29,20 @@ export function ServicesSection(props: SectionProps) {
       data-alignment={section.options?.alignment ?? "left"}
       data-columns={section.options?.columns ?? 3}
       data-section-type="services"
+      data-services-grid={grid ? section.renderer : undefined}
       id={section.id}
     >
-      <h2 id={`${section.id}-heading`}>{section.title}</h2>
-      {section.options?.description && (
-        <p className={presenterStyles.element8}>{section.options.description}</p>
+      {grid && section.items.length > 0 ? (
+        <div className="services-grid-layout">
+          <header className="services-grid-intro">{heading}</header>
+          <ItemCollections {...props} />
+        </div>
+      ) : (
+        <>
+          {heading}
+          <ItemCollections {...props} />
+        </>
       )}
-      <ItemCollections {...props} />
     </section>
   );
 }

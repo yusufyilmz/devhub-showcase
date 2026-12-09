@@ -86,6 +86,7 @@
 - [App route colocation — manual testing](#route-colocation)
 - [Reviewed scheduled publication — task 16](#scheduled-publication)
 - [Page section rail and hover previews](#section-navigation)
+- [Services Section Library pilot](#section-library-services)
 - [Private section templates and reviewed JSON import/export](#section-templates)
 - [Published branding, metadata and private/missing responses](#seo)
 - [Shared buttons](#shared-buttons)
@@ -206,6 +207,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared UI styles, card layouts, hover previews and folders | Storybook checks for cards, tag effects, and folder peeks and reset | [Open guide](#shared-ui-styles) |
 | Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
+| Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
 | Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
 | Independent website and CV languages | Implemented; authored text is not automatically translated | [Open guide](#language) |
 | PDF settings and ATS layouts — task 27 | Implemented; ATS compatibility is not guaranteed | [Open guide](#cv-layouts) |
@@ -1699,6 +1701,25 @@ Automated coverage uses fictional relay requests and disposable PostgreSQL fixtu
 | 4 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | In **Custom sections**, add a Hero and set **Block layout** to **Centered introduction**. Preview, save, and export a configuration-only template. | The preview updates and the exported template retains the layout. | Unit tests passed profile and template round trips. Browser save flow for layout changes not run. |
 
 For the follow-up layouts, [About](http://127.0.0.1:6006/?path=/story/assistant-sections-about-section--editorial-profile), [Blog](http://127.0.0.1:6006/?path=/story/assistant-sections-blog-page-section--featured-story), [Careers](http://127.0.0.1:6006/?path=/story/assistant-sections-careers-section--open-roles), [Contact](http://127.0.0.1:6006/?path=/story/assistant-sections-contact-form-section--details-and-form), and [Pricing comparison](http://127.0.0.1:6006/?path=/story/assistant-sections-pricing-section--plan-comparison) were checked at 320px and 1280px in Chrome. The Careers disclosures opened with Enter. The pricing comparison scrolled within its table using the arrow keys. Contact preview fields stayed disabled.
+
+Return to the [manual testing index](#index).
+
+---
+
+## section-library-services
+
+**Scope and status** — Generic Services Cards, compact Cards, Gallery and Numbered editorial in the shared portfolio renderer. The tests use fictional content and the existing Services section ID and layout options.
+
+**Prerequisites** — Run `pnpm storybook`. Use the Storybook theme toolbar and resize the canvas or open the story in a new tab.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Services Cards](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--default) | `/?path=/story/ui-sections-services-section--default` | In Platform Dark, resize from desktop to tablet to phone. | Wide places the introduction beside stacked cards. Tablet lays the cards side by side. Phone stacks the introduction and cards. | Chromium confirmed columns and overflow at 1440, 768 and 375 px, plus 768 px in Copper Light. |
+| 2 | [Compact Cards](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--compact) and [Gallery](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--gallery) | `/?path=/story/ui-sections-services-section--compact` and `/?path=/story/ui-sections-services-section--gallery` | Open both stories at tablet width. | Compact keeps one column. Gallery shows two cards. | Both column counts passed in Chromium at 768 px. |
+| 3 | [Turkish Cards](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--turkish) | `/?path=/story/ui-sections-services-section--turkish` | Resize to phone width and tab to the research link. | Titles and descriptions wrap. The link can receive keyboard focus. | Chromium passed the narrow overflow and keyboard focus checks. |
+| 4 | [Numbered editorial](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--editorial) | `/?path=/story/ui-sections-services-section--editorial` | Review desktop and phone in light mode, then switch to Copper Dark. | Desktop puts the number, title and description in one row. Phone stacks those fields and retains the list rules and reading order. | Chromium checked 1440 and 375 px, and the story test confirmed heading order. |
+| 5 | [Live Section Preview](http://127.0.0.1:6006/?path=/story/ui-sections-live-section-preview--services) | `/?path=/story/ui-sections-live-section-preview--services` | Open the Services preview and switch to Compact. | The selected renderer fits the constrained preview. | Shared preview story and focused unit tests passed. |
+| 6 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Switch a fixture Services section to Editorial list, save and reload. | Authored text and the selected layout persist. | Not run |
 
 Return to the [manual testing index](#index).
 

@@ -212,6 +212,19 @@ The [epic](https://app.notion.com/p/43131f7bdb56816fadf0f7e45a0bff72) and [imple
 
 Seven requested additions await confirmation in Figma: Comparison, Resource Downloads, Location & Opening Hours, Availability & Booking, Event Detail, Certifications & Licenses and Job Detail. Their owning tasks identify where to extend a family or check for overlap. Count each addition only once its approved scope is recorded.
 
+#### December 9 implementation audit
+
+The December 9 [Figma update](../../docs/business/mydevstudio-section-library-update-2026-12-09.md#canonical-sets-and-viewport-targets) records native masters and desktop/mobile previews for all seven additions. Their exact variants still need Ready handoffs before they enter the React queue. This includes the new Offer comparison master. The existing [Plans](../../packages/ui/src/sections/plans-section/PlansSection.tsx) component and its [local mapping](../../code-connect/templates/sections/plans-section/PlansSection.figma.ts) cover the earlier Plans master.
+
+On `4826e228`, the [Ready register](../../docs/designs/figma-ui-ready.md#ready-handoffs) has 69 distinct Ready section target IDs. The React configuration parsed 166 entries overall. Of the 69 Ready targets, 44 have a matching local mapping and 25 need an ownership or eligibility check for that exact ID. Some are internal layout specimens or consumer-specific designs. This inventory measures local coverage. It leaves React parity, authenticated dry-run and Dev Mode verification open.
+
+| Scope | Implementation finding |
+| --- | --- |
+| Services | Existing public renderer and mapping. The generic Cards presentation and Numbered editorial required React changes. See the [pilot record](figma-ui-folders/03.01-services.md#december-9-react-and-code-connect-pilot). |
+| Features | The [React renderer](../../packages/ui/src/sections/features-section/FeaturesSection.tsx) supports Bento and generic renderers. The [mapping](../../code-connect/templates/sections/features-section/FeaturesSection.figma.ts) emits `features-bento` for the whole [set](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=435-8347), including the approved Walkthrough. Both scopes need visual comparison and Walkthrough needs its React layout before it can have a matching snippet. |
+| Ready source gaps | Case Study (`1022:5717`), Article Content (`1022:5852`), Research and Teaching (`2012:1091`) and Programs (`2013:1385`) have no matching mapping. Verify the shared placement and renderer contract before mapping. |
+| Remaining Ready scopes | Resume per master and variant using the current category tasks above. Exact live comparison was interrupted by the Figma MCP read quota. |
+
 ### P2.8 — Implement approved pages and templates
 
 Start approved Page compositions after the required shared UI and Section Library work. Verify that each page consumes the appropriate shared contracts.
