@@ -5,7 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const variant = instance.getPropertyValue("variant");
+const variant = instance.getPropertyValue("Type");
 const text = instance.getString("Text");
 const { renderProp } = figma.helpers.react;
 

@@ -4,5 +4,6 @@ export type {
   ButtonColor,
   StudioButtonKind,
   StudioButtonProps,
+  StudioButtonSize,
   StudioButtonVariant,
 } from "./types";

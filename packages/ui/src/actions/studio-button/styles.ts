@@ -1,7 +1,7 @@
 import { cn } from "cn";
 
 import { buttonVariants } from "../button";
-import { studioButtonClass } from "./class";
+import { getStudioButtonClass } from "./class";
 import type { ButtonColor, StudioButtonProps, StudioButtonVariant } from "./types";
 
 const solid: Record<ButtonColor, string> = {
@@ -41,6 +41,9 @@ const textClasses =
 const cursor =
   "cursor-pointer aria-busy:cursor-progress disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
 
+const extraLargeButtonSize =
+  "h-10 gap-xs px-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2";
+
 /** Studio looks and `unstyled` skip the shadcn base classes; the rest build on `buttonVariants`. */
 export function isStandalone(variant: StudioButtonVariant) {
   return variant === "primary" || variant === "subtle" || variant === "unstyled";
@@ -58,11 +61,16 @@ export function studioButtonClasses({
   const color = colorScheme && colorsByVariant[variant]?.[colorScheme];
   const extra = cn(fullWidth && "w-full", color, className);
   if (variant === "primary" || variant === "subtle") {
-    return cn(studioButtonClass[variant], cursor, extra);
+    const studioSize = size === "sm" || size === "lg" || size === "xl" ? size : "md";
+    return cn(getStudioButtonClass(variant, studioSize), cursor, extra);
   }
   if (variant === "unstyled") return cn(cursor, extra);
-  if (variant === "text") {
-    return cn(buttonVariants({ size, variant: "ghost" }), textClasses, cursor, extra);
-  }
-  return cn(buttonVariants({ size, variant }), cursor, extra);
+  const buttonSize = size === "md" ? "default" : size === "xl" ? null : size;
+  return cn(
+    buttonVariants({ size: buttonSize, variant: variant === "text" ? "ghost" : variant }),
+    size === "xl" && extraLargeButtonSize,
+    variant === "text" && textClasses,
+    cursor,
+    extra,
+  );
 }

@@ -73,7 +73,7 @@ function resolveType(
 
 export function StudioButton({
   variant = "primary",
-  size = "default",
+  size = "md",
   kind,
   asChild = false,
   colorScheme,

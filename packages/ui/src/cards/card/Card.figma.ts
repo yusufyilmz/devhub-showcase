@@ -5,7 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const variant = instance.getEnum("variant", {
+const variant = instance.getEnum("Type", {
   default: "default",
   elevated: "elevated",
   ghost: "ghost",

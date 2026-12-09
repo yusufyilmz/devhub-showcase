@@ -3,10 +3,14 @@ import { ArrowRight, Plus } from "lucide-react";
 import { expect } from "storybook/test";
 
 import { StudioButton } from "./StudioButton";
+import type { StudioButtonSize } from "./types";
+
+const sizes = ["sm", "md", "lg", "xl"] as const satisfies readonly StudioButtonSize[];
 
 const meta = {
   args: { children: "Save changes" },
   argTypes: {
+    size: { control: "select", options: sizes },
     variant: {
       control: "select",
       options: [
@@ -67,6 +71,21 @@ export const StableLoadingWidth: Story = {
   ),
 };
 export const Disabled: Story = { args: { disabled: true } };
+export const Sizes: Story = {
+  render: () => (
+    <div className="grid gap-md">
+      {(["primary", "subtle", "outline"] as const).map((variant) => (
+        <div className="flex flex-wrap items-center gap-sm" key={variant}>
+          {sizes.map((size) => (
+            <StudioButton key={size} size={size} variant={variant}>
+              {size.toUpperCase()}
+            </StudioButton>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
 export const Link: Story = { args: { fullWidth: true, href: "#destination", variant: "subtle" } };
 export const LoadingLink: Story = { args: { href: "#destination", loading: true } };
 

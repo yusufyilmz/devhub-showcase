@@ -5,7 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const variant = instance.getEnum("variant", {
+const variant = instance.getEnum("Type", {
   default: "default",
   destructive: "destructive",
   ghost: "ghost",
@@ -19,6 +19,7 @@ const variant = instance.getEnum("variant", {
 });
 const disabled = instance.getEnum("disabled", { false: false, true: true });
 const loading = instance.getEnum("loading", { false: false, true: true });
+const size = instance.getEnum("size", { lg: "lg", md: undefined, sm: "sm", xl: "xl" });
 const label = instance.getString("Label") ?? "";
 const labelCode = label ? figma.code`{${JSON.stringify(label)}}` : null;
 const loadingLabel = loading ? instance.getString("Loading label") : undefined;
@@ -29,7 +30,7 @@ const endIcon = instance.getBoolean("Show end icon")
   ? instance.getInstanceSwap("endIcon")
   : undefined;
 const { renderProp } = figma.helpers.react;
-const props = figma.code`${renderProp("variant", variant)}${renderProp("disabled", disabled)}${renderProp("loading", loading)}${renderProp("loadingLabel", loadingLabel)}`;
+const props = figma.code`${renderProp("variant", variant)}${renderProp("size", size)}${renderProp("disabled", disabled)}${renderProp("loading", loading)}${renderProp("loadingLabel", loadingLabel)}`;
 const leading = startIcon?.type === "INSTANCE" ? startIcon.executeTemplate().example : undefined;
 const trailing = endIcon?.type === "INSTANCE" ? endIcon.executeTemplate().example : undefined;
 

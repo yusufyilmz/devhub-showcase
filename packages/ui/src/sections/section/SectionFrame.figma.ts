@@ -30,7 +30,7 @@ const headingCode =
 function renderSectionHeading(heading: typeof instance, title: string) {
   const level = heading.getEnum("level", { "1": 1, "2": 2, "3": 3 }) ?? 2;
   const variant =
-    heading.getEnum("variant", {
+    heading.getEnum("type", {
       display: "display",
       "display-lg": "display-lg",
       "display-sm": "display-sm",

@@ -5,7 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const variant = instance.getEnum("variant", { default: "default", line: "line" });
+const variant = instance.getEnum("Type", { default: "default", line: "line" });
 const orientation = instance.getEnum("orientation", {
   horizontal: "horizontal",
   vertical: "vertical",

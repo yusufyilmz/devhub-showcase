@@ -1097,9 +1097,12 @@ Use fictional Storybook fixtures. Run `pnpm --filter storybook-app storybook` on
 5. Open [type role specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=416-325), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=416-325`. Inspect Type Small/Base/Large and Radius/Spacing token definitions. Expected: body 13.125/15/16.875px; item 16.625/19/21.375px; full radius 9999 in every mode; fixed spacing 40 in every density. Actual: variable values and bindings read back; manual mode switching **Not run**.
 6. Open [legacy Projects](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=344-15670), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=344-15670`. Inspect set `344:16607` before considering archival. Expected: retain while dependencies exist. Actual: all 11 file pages scanned; 15 instances still reference this set within its review boards. Neither container nor set was archived. External-file dependencies were not verified.
 
+7. Open [StudioButton Sizes](http://localhost:6006/?path=/story/ui-actions-studio-button--sizes). Check `sm`, `md`, `lg`, and `xl`. In the standard spacing mode, expect primary and subtle heights of 40, 46, 52 and 60 px and outline heights of 28, 32, 36 and 40 px. All twelve heights matched in the local styled preview. The XL samples matched in dark Cyan as well. Figma’s original 30 masters stayed at `md`, and five sampled instances retained their overrides.
+8. Select the [Cyan card’s muted text](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=1178-1831) and open Stark Contrast. Expect at least 4.5:1 for normal text. Stark reported 6.37:1 after the repair.
+
 ### Automated and hosted evidence
 
-Focused heading, section-frame and StudioButton unit tests: 13 passed. Full checks and current limitations are recorded in the [consistency checklist](design-system-consistency-2026-12-05.md). Preview deployment and provider behavior: **Not run**. Persistence, authorization and conflict tests are not applicable to these presentation-only changes.
+The earlier focused heading, section-frame and StudioButton run passed 13 tests. This size change passed nine StudioButton unit tests. Full checks and earlier limitations are recorded in the [consistency checklist](design-system-consistency-2026-12-05.md). Preview deployment and provider behavior are **Not run**. Persistence, authorization and conflict tests are not applicable to these presentation-only changes.
 
 ---
 

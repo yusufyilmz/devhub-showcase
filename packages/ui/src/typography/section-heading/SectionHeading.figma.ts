@@ -8,7 +8,7 @@ const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const id = `section-heading-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 const level = instance.getEnum("level", { "1": 1, "2": 2, "3": 3 }) ?? 2;
-const authored = String(instance.getPropertyValue("variant"));
+const authored = String(instance.getPropertyValue("type"));
 const variant = authored.replace(/-(mobile|desktop|wide)$/u, "");
 const layout = variant === authored ? undefined : "responsive";
 const title = instance.getString("title");

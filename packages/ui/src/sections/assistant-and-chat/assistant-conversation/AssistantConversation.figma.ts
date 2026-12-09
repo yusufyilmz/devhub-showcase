@@ -58,7 +58,7 @@ function example() {
       ? [
           {
             id: b.id,
-            role: b.getEnum("variant", { received: "assistant", sent: "user" }),
+            role: b.getEnum("Type", { received: "assistant", sent: "user" }),
             text: b.getString("Message"),
           },
         ]

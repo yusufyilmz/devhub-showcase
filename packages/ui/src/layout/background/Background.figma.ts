@@ -6,7 +6,7 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
-const starterVariant = instance.getEnum("variant", {
+const starterVariant = instance.getEnum("Type", {
   card: "card",
   default: "default",
   muted: "muted",
@@ -15,7 +15,7 @@ const starterVariant = instance.getEnum("variant", {
 const surface = instance.getInstanceSwap("Surface");
 const variant =
   surface?.type === "INSTANCE"
-    ? (surface.getEnum("variant", {
+    ? (surface.getEnum("Type", {
         accent: "accent",
         card: "card",
         default: "default",

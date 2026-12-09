@@ -24,7 +24,7 @@ function offer(option: "A" | "B", layerName: string, href: string) {
   }
   const action = JSON.stringify({
     label: link.getString("Label"),
-    variant: link.getEnum("variant", { link: "link", primary: "primary" }),
+    variant: link.getEnum("Type", { link: "link", primary: "primary" }),
   });
   return `{ ...${JSON.stringify(fields, null, 2)}, action: { ...${action}, href: ${href} } }`;
 }
