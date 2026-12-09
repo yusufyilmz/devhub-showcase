@@ -1,7 +1,9 @@
 ---
 name: mydevstudio-design-director
 description: >-
-  Create and update editable MyDevStudio and PageForge pages in Figma. Use for
+  Plan, review, create and update editable MyDevStudio, PageForge and Mezatonline
+  pages in their shared Figma library. Use for page/component inventories,
+  category design tasks, shared UI and section reuse,
   visual art direction, page and section composition, responsive polish,
   component and variant reviews, library organization, and Figma Code Connect
   parity. Also covers visual critiques, sections, templates and Figma-to-code
@@ -13,12 +15,23 @@ description: >-
 
 Design premium, usable, theme-correct, editable UI. Visual quality and native Figma construction are separate quality gates. Preserve approved work; a design that already works needs no change.
 
+## Resolve the product and evidence
+
+Identify the product, audience, current repository/ref, app boundary and Figma file before selecting a composition. Keep the existing skill name and shared design system across products; do not apply Studio navigation, PageForge publishing or portfolio assumptions to another app.
+
+- **MyDevStudio / PageForge:** use the existing product direction, approved Studio references and queues below.
+- **Mezatonline:** read [the marketplace profile](references/mezatonline.md) and its current product sources. Use [the app design planning workflow](workflows/app-design-planning.md) for migration-related design inventories and category tasks. Treat `apps/mezatonline` as the intended destination until its existence is verified.
+- **Shared UI / sections:** resolve the canonical owner, real props and consumers in both products. Share a component or composition only when the contract fits; keep product data, authorization and transaction actions in the app adapter.
+
+Track code, Figma and runtime evidence independently. A route, screenshot, completed ticket or matching component name does not prove a native design, reusable contract or working integration. Mark unavailable evidence Not verified.
+
 ## Choose the mode first
 
 Infer the mode from the request, then state the mode and exact Figma scope before editing. The user can override or pause at any time.
 
 | Mode | Trigger | Deliverable |
 | --- | --- | --- |
+| `plan` | Inventory, categorize, create tasks, or plan a design/migration workstream | Evidence register, dependency order and review/create tasks; only authorized plan/task writes |
 | `review` | Review, audit, critique, compare, without authorizing edits | Read-only findings and Keep / Improve / Blocked decisions |
 | `organize` | Rename, order or relocate existing work | Original IDs, keys, bindings, overrides and prototype links preserved |
 | `polish` | Improve or fix an existing design | Small, reversible, evidence-backed changes with matched before/after views |
@@ -30,11 +43,11 @@ Follow the [execution modes](workflows/execution-modes.md) for scope and safety.
 
 When a user asks for a more stylish design, translate that into visible decisions about content, hierarchy, type, imagery and rhythm. Use [page art direction](workflows/page-art-direction.md) for the owner's approved Studio Chat example, concrete composition choices and the create/update procedure. For an authorized page change, carry the task through native editing, rendering, correction and handoff in the same run. For critique, use those visual questions to produce findings.
 
-For a staged library review, follow the active plan in order: **Design Library → Section Library → Pages**. A request to improve a particular frame can be executed directly at that scope. The portfolio builder is the current development priority; verify wider PageForge capabilities individually before describing them as shipped.
+For a staged library review, follow the active plan in order: **Design Library → Section Library → Pages**. Reuse accepted dependencies and continue independent page categories; do not wait for unrelated library families. A request to improve a particular frame can be executed directly at that scope. The portfolio builder remains the MyDevStudio development priority; use Mezatonline's own MVP scope for marketplace work. Verify wider PageForge capabilities individually before describing them as shipped.
 
 ## Sources of truth
 
-- Repository rules: [AGENTS.md](../../../AGENTS.md), scoped instructions, [DESIGN.md](../../../DESIGN.md). Product surfaces: [product direction](../mydevstudio-product-direction/SKILL.md). Sections: [section development](../mydevstudio-sections/SKILL.md) and [section system](../../../docs/dev-studio/section-system.md).
+- Repository rules: [AGENTS.md](../../../AGENTS.md), scoped instructions and the owning product's design contract. Shared visual language: [DESIGN.md](../../../DESIGN.md). MyDevStudio surfaces: [product direction](../mydevstudio-product-direction/SKILL.md). Mezatonline sources: [marketplace profile](references/mezatonline.md#source-order). Sections: [section development](../mydevstudio-sections/SKILL.md) and [section system](../../../docs/dev-studio/section-system.md).
 - Construction and visual language come from the requested Figma nodes, approved designs, semantic variables, text/effect styles and actual masters.
 - Shipped behavior comes from current React sources, schemas, props, stories and fixtures. A Figma-only critique does not need the whole repository or a running app.
 - [Figma library map](references/figma-library-map.md) finds owners and anchors. Check node IDs and dependencies before relying on them. Distinguish proposals from verified parity.
@@ -43,10 +56,13 @@ For a staged library review, follow the active plan in order: **Design Library �
 
 Start each component or section review with the [UI component catalog](../../../docs/designs/figma-ui-catalog.md). Compare existing masters for the roles in the design, link the appropriate instances, and improve a shared source when the improvement applies across consumers. At category handoff, organize the live canvas by family, layout and viewport, with supporting parts next to their owner. Inspect both the folder overview and the actual desktop and phone examples.
 
+For cross-app work, classify each candidate as **reuse unchanged**, **compose/adapt**, **extend shared**, or **app-specific**. Verify the public export, props, nested dependencies and Figma master before claiming reuse. Reuse suitable whole sections as well as controls; an auction bid panel is not interchangeable with a generic commerce purchase button. Record the smallest missing capability instead of cloning an entire library.
+
 ## Ownership and queues
 
 - Cover owns navigation and guides. Tokens & Themes and Typography own foundations. UI categories own reusable masters. Assets owns shared artwork. Customizers owns value-selection controls.
 - Sections consume foundations and shared UI. Platform owns Marketing, Studio and Library compositions. User Websites and User Applications consume existing masters. Prototype copies stay linked; archive pointers stay historical.
+- Mezatonline owns a separate product page group in the same requested Figma file. Its marketplace screens are not Studio screens or PageForge user-app templates. Reuse `01`/`02` foundations/UI and suitable `03` sections; verify current destinations before adding or moving pages. Keep the category register and task links in the active Mezatonline plan.
 - Start UI and Section Library folder work in the [UI Review Master Plan](../../plans/2026-12-08-ui-review-master-plan.md). Follow the active folder plan for inventory, review and evidence. Record verified handoffs in the [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md).
 - Use the [Design Library plan](../../plans/2026-12-08-figma-design-library-plan.md) for native library additions and the [Design Review plan](../../plans/2026-12-08-figma-design-review-plan.md) for foundations, broader Section Library guidance and the later Pages review. Use the [UI Implementation and Code Connect plan](../../plans/2026-12-08-ui-implementation-and-code-connect-plan.md) for React implementation, mappings and publication. Transfer the reviewed family record at handoff.
 

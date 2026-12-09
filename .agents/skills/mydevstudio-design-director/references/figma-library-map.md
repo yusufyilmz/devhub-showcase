@@ -18,6 +18,14 @@ Start with the selected page or family in the [MyDevStudio file](https://www.fig
 
 Use the historical anchors below only to recover design intent or compare an affected family. The former Shared UI index `116:794` and former Section Library index `287:7464` are archived. The old Header/Footer board is comparison evidence. Read one relevant pointer at a time.
 
+## Mezatonline product area
+
+Use the same requested file and shared `01`/`02` foundations/UI and compatible `03` sections. Resolve the current sidebar before allocating a distinct `Mezatonline / <category>` page group; a planned `10.xx` prefix is a proposal until the live destination is verified. Do not place the marketplace under Studio or the PageForge user-app template group.
+
+Review current Commerce & Collections, Identity & Text, Media & Editorial, Navigation, Forms and Feedback families as reuse candidates. Follow the active folder records to their actual masters; wrapper frames and historical node links do not establish canonical component identity or source parity. Marketplace bidding, checkout, reputation and operator behavior remain subject to [the product profile](mezatonline.md).
+
+Inspect the current task context for shared work already owned by another epic before creating a new workstream. Record the route-to-frame map and any restricted product evidence in the owning app plan using [the planning workflow](../workflows/app-design-planning.md).
+
 ## Historical anchors
 
 | Scope | Native Figma reference | Code relationship |

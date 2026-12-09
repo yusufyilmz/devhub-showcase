@@ -1,4 +1,4 @@
-# Execution modes: review, organize, polish, design
+# Execution modes: plan, review, organize, polish, design
 
 This file owns scope, permissions, rollback safety, coverage and reporting. It takes precedence over older workflow examples within this skill. Repository rules and the user's explicit scope still govern. Use the smallest workflow that achieves the goal; do not downgrade a substantial change merely to avoid required safeguards.
 
@@ -6,6 +6,7 @@ This file owns scope, permissions, rollback safety, coverage and reporting. It t
 
 | Request | Mode | Expected behavior |
 | --- | --- | --- |
+| Categorize Mezatonline pages and create Figma review/design tasks. | plan | Inspect sources and native inventory; write the requested plan/tasks without editing Figma or migrating code. |
 | Review this component; is anything wrong? | review | Inspect, classify, report; do not edit. |
 | Move Project Card to Cards and fix the Cover links. | organize | Relocate the original master and verify the same keys, properties, consumers and navigation. |
 | Review this and improve the styles if useful. | polish | Inspect first; edit only demonstrated issues. A no-change result is valid. |
@@ -16,6 +17,12 @@ This file owns scope, permissions, rollback safety, coverage and reporting. It t
 | Review changes in the running Storybook. | Storybook workflow | Use installed upstream skills; native Figma edit not implied. |
 
 If the user asks for analysis and implementation in one message, use polish or design as appropriate; no second confirmation is needed for routine, scoped fixes. A materially different concept, a global design-system change, a risky shared-master edit, or an unrecoverable mutation requires an explicit decision before promotion to approved work.
+
+## Plan: inventory and executable tasks
+
+Use [app design planning](app-design-planning.md). Record the product, route/view/section inventory, existing native node evidence, reusable dependencies and missing journey states. Write the requested documents and tasks with acceptance criteria and an explicit next execution mode. Treat "create tasks to design" as planning authorization; it does not authorize the queued Figma changes, migration, library publication or Code Connect publication.
+
+If the user also explicitly authorizes design execution, continue with the relevant mode after planning. Mark a design Missing only after inspecting the relevant current file scope; use Not verified when access or coverage is incomplete. Keep source presence separate from design coverage and runtime validation. Do not mark the task's design or implementation complete because its plan exists.
 
 ## Review: read-only
 

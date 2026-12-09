@@ -1,3 +1,4 @@
 interface:
-  display_name: MyDevStudio Design Director
-  short_description: Art-direct, create and refine native MyDevStudio Figma pages.
+  display_name: "MyDevStudio Design Director"
+  short_description: "Design MyDevStudio and Mezatonline with shared UI."
+  default_prompt: "Use $mydevstudio-design-director to plan or improve this product surface with existing shared UI and sections."
