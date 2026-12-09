@@ -1,0 +1,53 @@
+.award-rows {
+  container-type: inline-size;
+}
+
+.award-rows-list {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.award-row {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  padding-block: clamp(1.25rem, 2.5cqi, 2rem);
+  overflow-wrap: anywhere;
+  border-block-start: 1px solid var(--border, currentColor);
+}
+
+.award-row-period {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.award-row-description {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  color: var(--muted-foreground);
+}
+
+.award-row-description h3 {
+  margin: 0;
+  font-size: clamp(1.0625rem, 3cqi, 1.625rem);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.award-row-description pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+@container (min-width: 38rem) {
+  .award-row:has(.award-row-period) {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+    gap: var(--spacing-md);
+    align-items: start;
+  }
+}

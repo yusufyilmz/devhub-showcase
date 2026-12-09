@@ -49,8 +49,8 @@ function ReadingText({ language, section }: SectionProps) {
   return (
     <SectionFrame
       className={cn(
-        "@container scroll-mt-24 py-xl @min-[64rem]:py-2xl",
-        !pullQuote && "mx-auto w-full max-w-[48rem]",
+        "@container scroll-mt-24",
+        pullQuote ? "py-xl @min-[64rem]:py-2xl" : "max-w-[48rem]",
         alignment === "center" && "text-center [&_.section-frame-heading_p]:mx-auto",
         alignment === "right" && "text-end [&_.section-frame-heading_p]:ms-auto",
       )}
@@ -59,7 +59,7 @@ function ReadingText({ language, section }: SectionProps) {
       labelledBy={headingId}
       layout={pullQuote ? "text-pull-quote" : undefined}
       sectionType="text"
-      width="contained"
+      width={pullQuote ? "contained" : "reading"}
     >
       <div
         className={cn(

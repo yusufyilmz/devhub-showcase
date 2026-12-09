@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { getSectionRenderers } from "@shared/types";
 
+import { createSectionExample } from "../live-section-preview/section-example";
 import { HomePreviewThemeProvider } from "./preview-theme";
 import { SectionVariantPreview } from "./section-variants";
 
@@ -20,12 +21,17 @@ describe("SectionVariantPreview", () => {
     expect(layouts.getAllByRole("radio")).toHaveLength(getSectionRenderers("timeline").length);
     expect(layouts.getByRole("radio", { checked: true, name: "Timeline" })).toBeTruthy();
 
-    const previewName = "Project milestones";
-    const content = screen.getByRole("region", { name: previewName }).textContent;
-    fireEvent.click(layouts.getByRole("radio", { name: "List" }));
-
-    expect(layouts.getByRole("radio", { checked: true, name: "List" })).toBeTruthy();
-    expect(screen.getByRole("region", { name: previewName }).textContent).toBe(content);
+    const example = createSectionExample("timeline").section;
+    for (const name of ["Timeline", "List"]) {
+      fireEvent.click(layouts.getByRole("radio", { name }));
+      expect(layouts.getByRole("radio", { checked: true, name })).toBeTruthy();
+      const preview = within(screen.getByRole("region", { name: example.title }));
+      for (const { body, period, title } of example.items) {
+        expect(preview.getAllByText(title)).toHaveLength(1);
+        if (period) expect(preview.getAllByText(period)).toHaveLength(1);
+        if (body) expect(preview.getAllByText(body)).toHaveLength(1);
+      }
+    }
   });
 
   it("wears the shared demo theme", () => {

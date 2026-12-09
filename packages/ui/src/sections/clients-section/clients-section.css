@@ -1,0 +1,68 @@
+.client-marks {
+  container-type: inline-size;
+}
+
+.client-marks-list {
+  display: grid;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.client-mark-card[data-slot="card"] {
+  display: grid;
+  gap: var(--spacing-sm);
+  align-items: center;
+  min-width: 0;
+  padding: clamp(1rem, 3cqi, 2rem);
+}
+
+.client-mark-card:has(.client-mark-image) {
+  grid-template-columns: minmax(0, clamp(4rem, 24cqi, 6rem)) minmax(0, 1fr);
+}
+
+.client-mark-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.client-mark-description {
+  display: grid;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.client-mark-description h3 {
+  margin: 0;
+  font-size: clamp(1rem, 2.8cqi, 1.5rem);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.client-mark-description pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+@container (min-width: 42rem) {
+  .client-marks[data-single-column="false"] .client-marks-list:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .client-mark-card:has(.client-mark-image) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .client-mark-image {
+    width: min(100%, 16rem);
+  }
+}
