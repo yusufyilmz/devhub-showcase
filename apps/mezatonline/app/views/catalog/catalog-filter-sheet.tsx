@@ -1,10 +1,10 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
-
-import { cn } from "cn";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "../../components/button";
+
+const desktopQuery = "(min-width: 64rem)";
 
 export function CatalogFilterSheet({
   children,
@@ -17,40 +17,58 @@ export function CatalogFilterSheet({
 }) {
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const desktop = window.matchMedia?.(desktopQuery);
+    if (!desktop) return;
+    function closeAtDesktop(event: MediaQueryListEvent) {
+      if (event.matches && panel.current?.open) panel.current.close();
+    }
+    desktop.addEventListener("change", closeAtDesktop);
+    return () => desktop.removeEventListener("change", closeAtDesktop);
+  }, []);
 
   function show() {
+    if (!panel.current || panel.current.open) return;
+    panel.current.showModal();
     setOpen(true);
-    requestAnimationFrame(() => {
-      panel.current?.querySelector<HTMLElement>("input, select")?.focus();
-    });
   }
 
-  function hide() {
+  function restoreFocus() {
     setOpen(false);
-    opener.current?.focus();
+    if (!window.matchMedia?.(desktopQuery).matches) opener.current?.focus();
   }
 
   return (
     <>
-      <Button className="min-h-11 lg:hidden" onClick={show} ref={opener} type="button">
+      <Button
+        aria-haspopup="dialog"
+        className="min-h-11 lg:hidden"
+        onClick={show}
+        ref={opener}
+        type="button"
+      >
         {openLabel}
       </Button>
-      <div
-        className={cn(
-          open
-            ? "max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:block max-lg:overflow-y-auto max-lg:bg-background max-lg:p-4"
-            : "max-lg:hidden",
-        )}
+      <dialog
+        aria-labelledby={open ? titleId : undefined}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-background p-4 text-foreground lg:static lg:block lg:h-auto lg:w-auto lg:overflow-visible lg:bg-transparent lg:p-0"
+        onClose={restoreFocus}
         ref={panel}
+        role={open ? undefined : "presentation"}
       >
-        <div className="mb-3 flex justify-end lg:hidden">
-          <Button onClick={hide} type="button" variant="outline">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 lg:hidden">
+          <h2 className="font-display text-3xl" id={titleId}>
+            {openLabel}
+          </h2>
+          <Button onClick={() => panel.current?.close()} type="button" variant="outline">
             {closeLabel}
           </Button>
         </div>
         {children}
-      </div>
+      </dialog>
     </>
   );
 }

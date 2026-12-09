@@ -19,6 +19,16 @@ async function renderCatalog(searchParams = {}) {
   );
 }
 
+function showFilters() {
+  const dialog = document.querySelector("dialog");
+  // JSDOM exposes the dialog state but does not implement modal activation.
+  dialog.showModal = () => {
+    dialog.open = true;
+  };
+  fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+  return within(screen.getByRole("dialog", { name: "Filters" }));
+}
+
 describe("buyer catalog", () => {
   beforeEach(() => {
     rpc.mockReset();
@@ -29,8 +39,9 @@ describe("buyer catalog", () => {
 
   it("selects the parent when choosing a child first and clears it when changing parent", async () => {
     await renderCatalog();
-    const category = screen.getByLabelText("Category", { exact: true });
-    const subcategory = screen.getByLabelText("Subcategory", { exact: true });
+    const filters = showFilters();
+    const category = filters.getByLabelText("Category", { exact: true });
+    const subcategory = filters.getByLabelText("Subcategory", { exact: true });
     expect(subcategory.disabled).toBe(false);
     expect(within(subcategory).getByRole("option", { name: "Phones" })).toBeTruthy();
 
@@ -113,7 +124,7 @@ describe("buyer catalog", () => {
         ),
       ).toEqual({ ...filters, ending: "", page });
     }
-    const reset = new URL(screen.getByRole("link", { name: "Clear filters" }).href);
+    const reset = new URL(showFilters().getByRole("link", { name: "Clear filters" }).href);
     expect(Object.fromEntries(reset.searchParams)).toEqual({ lot: "clock" });
     const homeCategory = new URL(screen.getByRole("link", { name: "Home & Living" }).href);
     expect(homeCategory.searchParams.has("page")).toBe(false);
