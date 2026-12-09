@@ -7,5 +7,5 @@
     "target": "ES2024",
     "types": ["@figma/code-connect/figma-types-no-require"]
   },
-  "include": ["../templates/**/*.shadcn.figma.ts"]
+  "include": ["../../packages/ui/src/**/*.shadcn.figma.ts"]
 }

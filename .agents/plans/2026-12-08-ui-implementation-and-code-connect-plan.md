@@ -214,14 +214,14 @@ Seven requested additions await confirmation in Figma: Comparison, Resource Down
 
 #### December 9 implementation audit
 
-The December 9 [Figma update](../../docs/business/mydevstudio-section-library-update-2026-12-09.md#canonical-sets-and-viewport-targets) records native masters and desktop/mobile previews for all seven additions. Their exact variants still need Ready handoffs before they enter the React queue. This includes the new Offer comparison master. The existing [Plans](../../packages/ui/src/sections/plans-section/PlansSection.tsx) component and its [local mapping](../../code-connect/templates/sections/plans-section/PlansSection.figma.ts) cover the earlier Plans master.
+The December 9 [Figma update](../../docs/business/mydevstudio-section-library-update-2026-12-09.md#canonical-sets-and-viewport-targets) records native masters and desktop/mobile previews for all seven additions. Their exact variants still need Ready handoffs before they enter the React queue. This includes the new Offer comparison master. The existing [Plans](../../packages/ui/src/sections/plans-section/PlansSection.tsx) component and its [local mapping](../../packages/ui/src/sections/plans-section/PlansSection.figma.ts) cover the earlier Plans master.
 
 On `4826e228`, the [Ready register](../../docs/designs/figma-ui-ready.md#ready-handoffs) has 69 distinct Ready section target IDs. The React configuration parsed 166 entries overall. Of the 69 Ready targets, 44 have a matching local mapping and 25 need an ownership or eligibility check for that exact ID. Some are internal layout specimens or consumer-specific designs. This inventory measures local coverage. It leaves React parity, authenticated dry-run and Dev Mode verification open.
 
 | Scope | Implementation finding |
 | --- | --- |
 | Services | Existing public renderer and mapping. The generic Cards presentation and Numbered editorial required React changes. See the [pilot record](figma-ui-folders/03.01-services.md#december-9-react-and-code-connect-pilot). |
-| Features | The [React renderer](../../packages/ui/src/sections/features-section/FeaturesSection.tsx) supports Bento and generic renderers. The [mapping](../../code-connect/templates/sections/features-section/FeaturesSection.figma.ts) emits `features-bento` for the whole [set](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=435-8347), including the approved Walkthrough. Both scopes need visual comparison and Walkthrough needs its React layout before it can have a matching snippet. |
+| Features | The [React renderer](../../packages/ui/src/sections/features-section/FeaturesSection.tsx) supports Bento and generic renderers. The [mapping](../../packages/ui/src/sections/features-section/FeaturesSection.figma.ts) emits `features-bento` for the whole [set](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=435-8347), including the approved Walkthrough. Both scopes need visual comparison and Walkthrough needs its React layout before it can have a matching snippet. |
 | Ready source gaps | Case Study (`1022:5717`), Article Content (`1022:5852`), Research and Teaching (`2012:1091`) and Programs (`2013:1385`) have no matching mapping. Verify the shared placement and renderer contract before mapping. |
 | Remaining Ready scopes | Resume per master and variant using the current category tasks above. Exact live comparison was interrupted by the Figma MCP read quota. |
 
@@ -350,12 +350,12 @@ Use current canonical Figma masters, source-owned React exports, approved proper
 
 | Configuration | Selection |
 | --- | --- |
-| `figma.config.json` | Custom component mappings under `code-connect/templates/**/*.figma.ts`, excluding shadcn mappings |
-| `figma.shadcn.config.json` | `code-connect/templates/**/*.shadcn.figma.ts` |
+| `figma.config.json` | Custom component mappings under `packages/ui/src/**/*.figma.ts`, excluding shadcn mappings |
+| `figma.shadcn.config.json` | `packages/ui/src/**/*.shadcn.figma.ts` |
 
 Recheck these globs if either configuration changes. Keep their matches disjoint and verify there are no duplicate targets across configurations.
 
-Preserve valid component IDs, React labels, source links and snippet behavior.
+Keep each template next to the React source named in its `// source=` metadata. Preserve valid component IDs, React labels, source links and snippet behavior.
 
 ### P3.1 — Establish final mapping inventory
 
@@ -472,7 +472,7 @@ CLI references
 - [Figma Code Connect documentation](https://developers.figma.com/docs/code-connect/)
 - [Figma Code Connect CLI reference](https://developers.figma.com/docs/code-connect/cli-reference/)
 
-**Open DropdownMenu shortcut finding** The [inspected mapping](../../code-connect/templates/core/dropdown-menu.shadcn.figma.ts) emits each main item label and disabled state. When the trailing shortcut is visible, emit the [exported DropdownMenuShortcut](../../packages/ui/src/core/dropdown-menu.tsx) with its authored text. Verify a visible and a hidden shortcut after the [Figma binding repair](2026-12-08-figma-design-review-evidence.md#december-8-2026--dropdown-button-focus-and-catalog-text). This finding comes from local mapping inspection. When the owning folder enters the ready register, verify the repaired snippet under P3.2 and P3.4.
+**Open DropdownMenu shortcut finding** The [inspected mapping](../../packages/ui/src/core/dropdown-menu.shadcn.figma.ts) emits each main item label and disabled state. When the trailing shortcut is visible, emit the [exported DropdownMenuShortcut](../../packages/ui/src/core/dropdown-menu.tsx) with its authored text. Verify a visible and a hidden shortcut after the [Figma binding repair](2026-12-08-figma-design-review-evidence.md#december-8-2026--dropdown-button-focus-and-catalog-text). This finding comes from local mapping inspection. When the owning folder enters the ready register, verify the repaired snippet under P3.2 and P3.4.
 
 ### Coverage reporting
 

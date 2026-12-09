@@ -4308,7 +4308,7 @@
     },
     {
       "classification": "excluded-non-visual",
-      "codeConnect": ["code-connect/templates/theme/ThemeModeSwitch.figma.ts"],
+      "codeConnect": ["packages/ui/src/theme/theme-mode-switch/ThemeModeSwitch.figma.ts"],
       "family": "theme/ThemeModeSwitch",
       "gaps": [],
       "owner": "packages/ui",
