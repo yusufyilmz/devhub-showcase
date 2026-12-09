@@ -1,6 +1,3 @@
-import { cn } from "cn";
-import { Languages } from "lucide-react";
-
 import {
   formatPortfolioPeriod,
   getPortfolioCopy,
@@ -10,16 +7,15 @@ import {
   selectPortfolioContent,
 } from "@shared/types";
 
-import { Card } from "../../cards";
 import {
-  Section,
   SectionAccordion,
   SectionCarousel,
   SectionGrid,
   type SectionItem,
   SectionTabs,
 } from "../../layout";
-import { educationPlaceholders } from "../careers-section/education-placeholders";
+import { educationPlaceholders } from "../jobs-and-career/job-listings/careers-section/education-placeholders";
+import { Languages } from "../portfolio-and-resume/languages/Languages";
 import { configuredSectionInlineStyle1, configuredSectionStyles } from "./styles";
 import type { ConfiguredSectionOptions, SectionViewOptions } from "./types";
 
@@ -176,93 +172,37 @@ export function ConfiguredSection({
     });
   }
   if (!items.length) return emptyState ?? null;
+  const engineer = (profile.portfolioType ?? "engineer") === "engineer";
+  const anchors: Partial<Record<PortfolioSection["kind"], string>> = engineer
+    ? { about: "about-me", education: "educations", experience: "experiences" }
+    : { projects: "work" };
+  const anchor = previewId ?? anchors[section.kind] ?? section.kind;
   const text = getPortfolioCopy(profile.portfolioLanguage);
   const label = section.kind === "languages" ? text.spokenLanguages : text[section.kind];
-  const props = { items, label };
   if (section.renderer === "language-cards") {
     return (
-      <LanguageCards
+      <Languages
+        className={
+          !engineer
+            ? "folio-section scroll-mt-6 border-t border-border py-14 max-[600px]:py-[38px]"
+            : undefined
+        }
         direction={direction}
-        id={previewId ?? section.kind}
-        portfolioType={profile.portfolioType}
-        {...props}
+        id={anchor}
+        languages={items.map((item) => ({
+          id: item.id,
+          language: item.title,
+          proficiency: item.content,
+        }))}
+        title={label}
       />
     );
   }
   return (
-    <section
-      className={configuredSectionStyles.element1}
-      data-direction={direction}
-      id={
-        previewId ??
-        (profile.portfolioType === "engineer" || !profile.portfolioType
-          ? ({
-              about: "about-me",
-              education: "educations",
-              experience: "experiences",
-              languages: "languages",
-              projects: "projects",
-              skills: "skills",
-            }[section.kind] ?? section.kind)
-          : section.kind === "projects"
-            ? "work"
-            : section.kind)
-      }
-    >
+    <section className={configuredSectionStyles.element1} data-direction={direction} id={anchor}>
       <h2>{label}</h2>
-      <SectionView renderer={section.renderer} {...props} />
+      <SectionView items={items} label={label} renderer={section.renderer} />
     </section>
-  );
-}
-
-function LanguageCards({
-  direction,
-  id,
-  items,
-  label,
-  portfolioType = "engineer",
-}: Pick<SectionViewOptions, "items" | "label"> & {
-  direction?: "row" | "column";
-  id: string;
-  portfolioType: PortfolioProfile["portfolioType"];
-}) {
-  return (
-    <Section
-      className={cn(
-        "@container",
-        portfolioType !== "engineer" &&
-          "folio-section scroll-mt-6 border-t border-border py-14 max-[600px]:py-[38px]",
-      )}
-      eyebrow=""
-      sectionId={id}
-      title={label}
-    >
-      <ul
-        className={cn(
-          "m-0 grid min-w-0 list-none gap-md p-0",
-          direction !== "column" && "@min-[36rem]:grid-cols-2 @min-[60rem]:grid-cols-3",
-        )}
-        data-direction={direction}
-      >
-        {items.map((item) => (
-          <Card asChild interaction="static" key={item.id} layout="plain" surface="portfolio">
-            <li className="flex min-w-0 flex-row items-center gap-md border-border/75 p-md">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                <Languages aria-hidden="true" className="size-5" />
-              </span>
-              <div className="flex min-w-0 flex-col items-start gap-xs">
-                <h3 className="m-0 wrap-anywhere text-lg font-semibold leading-snug">
-                  {item.title}
-                </h3>
-                <div className="min-w-0 text-sm text-muted-foreground wrap-anywhere empty:hidden [&_p]:m-0">
-                  {item.content}
-                </div>
-              </div>
-            </li>
-          </Card>
-        ))}
-      </ul>
-    </Section>
   );
 }
 

@@ -8,7 +8,7 @@ import { InlineEditor } from "./inline-editor/InlineEditor";
 import { MediaPicker } from "./media-picker/MediaPicker";
 import { SectionInspector } from "./section-inspector/SectionInspector";
 
-const meta = { title: "UI/Editors/Approved Panels" } satisfies Meta;
+const meta = { title: "UI/Editors/Editor Panels" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

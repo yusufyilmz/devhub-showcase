@@ -1,0 +1,17 @@
+<svg fill="none" height="302" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 402.667 302" width="402.667" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_40)" id="art/portrait-warm" >
+<path d="M402.667 0H0V302H402.667V0Z" fill="url(#paint0_linear_0_40)" id="Vector" />
+<path d="M255.022 194.622C301.353 194.622 338.911 157.064 338.911 110.733C338.911 64.4028 301.353 26.8444 255.022 26.8444C208.692 26.8444 171.133 64.4028 171.133 110.733C171.133 157.064 208.692 194.622 255.022 194.622Z" fill="#F2CFA3" id="Vector_2" opacity="0.55" />
+<path d="M97.3111 302C100.667 231.533 140.933 214.756 174.489 208.044V187.911C144.289 174.489 134.222 134.222 144.289 104.022C156.033 63.7555 214.756 57.0444 238.244 90.6C248.311 105.7 244.956 117.444 255.022 137.578L242.271 144.289C244.956 167.778 234.889 182.878 214.756 183.884L211.4 208.044C255.022 218.111 302 234.889 308.711 302H97.3111Z" fill="#2B1A17" id="Vector_3" />
+<path d="M140.934 114.089C127.511 67.1111 187.911 40.2667 231.534 67.1111C258.378 83.8889 255.022 110.733 231.534 100.667C208.045 90.6 174.489 100.667 167.778 140.933C161.067 174.489 140.934 157.711 140.934 114.089Z" fill="#140C0B" id="Vector_4" />
+</g>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_0_40" x1="0" x2="0" y1="0" y2="302" >
+<stop stop-color="#D9A67A"/>
+<stop offset="1" stop-color="#8C5A46"/>
+</linearGradient>
+<clipPath id="clip0_0_40">
+<rect fill="white" height="302" width="402.667" />
+</clipPath>
+</defs>
+</svg>

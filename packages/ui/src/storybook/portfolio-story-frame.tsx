@@ -14,7 +14,7 @@ export function PortfolioStoryFrame({
     background: "var(--background)",
     color: "var(--foreground)",
     minWidth: 0,
-    padding: fullBleed ? 0 : "24px",
+    padding: fullBleed ? 0 : "var(--portfolio-story-frame-padding, 24px)",
   } as CSSProperties;
   return <div style={style}>{children}</div>;
 }

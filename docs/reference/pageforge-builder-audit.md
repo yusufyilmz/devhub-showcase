@@ -21,7 +21,7 @@ The registry has 48 authorable section types, each paired with a renderer and ed
 ### Representative trace
 
 1. The registry defines `gallery-grid` and its permitted renderers. The gallery editor updates a validated `CustomSection` with ordered items and gallery settings.
-2. [LiveSectionPreview](../../packages/ui/src/sections/live-section-preview/live-section-preview.tsx) supplies a draft or fixture to [CustomPortfolioSection](../../packages/ui/src/sections/studio/custom-portfolio-section.tsx). That component dispatches to [GalleryGridSection](../../packages/ui/src/sections/gallery-grid-section/GalleryGridSection.tsx). The gallery can use grid, masonry, carousel or cards.
+2. [LiveSectionPreview](../../packages/ui/src/sections/live-section-preview/live-section-preview.tsx) supplies a draft or fixture to [CustomPortfolioSection](../../packages/ui/src/sections/studio/custom-portfolio-section.tsx). That component dispatches to [GalleryGridSection](../../packages/ui/src/sections/media-and-editorial/gallery/GalleryGridSection.tsx). The gallery can use grid, masonry, carousel or cards.
 3. The portfolio public route loads the publication snapshot before rendering. [RegisteredSections](../../apps/my-dev-studio/views/published/RegisteredSections.tsx) resolves data against that projected profile and uses the same custom section renderer. Project bindings filter private projects through [resolveSectionSource](../../packages/types/src/section/section-source.ts).
 4. A generic site can reuse the gallery presentation and lightbox after validating owned-asset references and producing the renderer input from the site's release. Recheck image captions, alt text, focus return and withdrawal with a signed-out browser. The portfolio fixtures cover the earlier path.
 

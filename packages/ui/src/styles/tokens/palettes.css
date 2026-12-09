@@ -886,7 +886,7 @@
   --secondary: var(--clr-cyan-300);
   --secondary-foreground: var(--clr-cyan-1000);
   --muted: var(--clr-cyan-1000);
-  --muted-foreground: var(--clr-cyan-500);
+  --muted-foreground: var(--clr-cyan-400);
   --accent: var(--clr-cyan-900);
   --accent-foreground: var(--clr-cyan-200);
   --destructive: var(--clr-red-600);

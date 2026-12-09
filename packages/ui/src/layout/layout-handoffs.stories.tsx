@@ -7,7 +7,7 @@ import { Flex } from "./flex";
 import { Paper } from "./paper";
 import { Separator } from "./separator/separator";
 
-const meta = { title: "UI/Layout/Approved Surfaces" } satisfies Meta;
+const meta = { title: "UI/Layout/Layout Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

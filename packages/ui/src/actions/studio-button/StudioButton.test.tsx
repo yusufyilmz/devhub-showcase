@@ -18,6 +18,31 @@ describe("StudioButton", () => {
     expect(screen.getByRole("button", { name: "Save" }).className).not.toContain("ui-button");
   });
   afterEach(cleanup);
+  it("uses md by default and applies sizes to both Studio and standard styles", () => {
+    render(
+      <>
+        <StudioButton>Default Studio</StudioButton>
+        <StudioButton size="md">Medium Studio</StudioButton>
+        <StudioButton size="sm" variant="subtle">
+          Small Studio
+        </StudioButton>
+        <StudioButton size="lg">Large Studio</StudioButton>
+        <StudioButton size="xl">Extra Large Studio</StudioButton>
+        <StudioButton size="xl" variant="outline">
+          Extra Large Outline
+        </StudioButton>
+      </>,
+    );
+    const button = (name: string) => screen.getByRole("button", { name });
+    expect(button("Default Studio").className).toBe(button("Medium Studio").className);
+    expect(button("Small Studio").classList.contains("min-h-10")).toBe(true);
+    expect(button("Small Studio").classList.contains("min-h-[46px]")).toBe(false);
+    expect(button("Large Studio").classList.contains("min-h-[52px]")).toBe(true);
+    expect(button("Extra Large Studio").classList.contains("min-h-[60px]")).toBe(true);
+    expect(button("Extra Large Outline").classList.contains("h-10")).toBe(true);
+    expect(button("Extra Large Outline").classList.contains("h-9")).toBe(false);
+  });
+
   it("preserves anchor attributes and handlers used by page actions", () => {
     const click = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
     render(

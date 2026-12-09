@@ -1,6 +1,6 @@
 import { getMessages, type Locale } from "@shared/i18n";
 
-import { FAQBlock } from "../faq-section/FAQBlock";
+import { FAQBlock } from "../help-and-reference/faq/FAQBlock";
 
 export function HomeFAQSection({ locale = "en" }: { locale?: Locale }) {
   const { homeFAQSection } = getMessages(locale).home;

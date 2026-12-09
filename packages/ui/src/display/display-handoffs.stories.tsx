@@ -8,7 +8,7 @@ import { cardStoryImages } from "../storybook/card-story-images";
 import { CodeBlock } from "./code";
 import { FeatureMasonry } from "./feature-masonry/FeatureMasonry";
 
-const meta = { title: "UI/Display/Approved States" } satisfies Meta;
+const meta = { title: "UI/Display/Display Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

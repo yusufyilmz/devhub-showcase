@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 
-import { SectionHeading } from "../../typography";
+import { SectionHeading, type SectionHeadingProps } from "../../typography";
 import { SectionFrame } from "./section-frame";
 
 export function SectionContentFrame({
@@ -10,6 +10,8 @@ export function SectionContentFrame({
   eyebrow,
   sectionType,
   layout,
+  headingVariant,
+  className = "@container gap-md py-xl",
 }: {
   children: ReactNode;
   title: string;
@@ -17,11 +19,13 @@ export function SectionContentFrame({
   eyebrow?: string;
   sectionType: string;
   layout?: string;
+  className?: string;
+  headingVariant?: SectionHeadingProps["variant"];
 }) {
   const headingId = useId();
   return (
     <SectionFrame
-      className="@container gap-md py-xl"
+      className={className}
       context="composed"
       heading={
         <SectionHeading
@@ -30,6 +34,7 @@ export function SectionContentFrame({
           id={headingId}
           level={2}
           title={title}
+          variant={headingVariant}
         />
       }
       layout={layout}

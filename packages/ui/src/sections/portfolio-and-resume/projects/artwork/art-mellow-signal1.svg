@@ -1,0 +1,15 @@
+<svg fill="none" height="80" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 106.667 80" width="106.667" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_48)" id="art/mellow-signal" >
+<path d="M106.667 0H0V80H106.667V0Z" fill="#7C4DFF" id="Vector" />
+<path d="M53.3333 66.6667C68.0609 66.6667 80 54.7276 80 40C80 25.2724 68.0609 13.3333 53.3333 13.3333C38.6057 13.3333 26.6667 25.2724 26.6667 40C26.6667 54.7276 38.6057 66.6667 53.3333 66.6667Z" fill="#2B1450" id="Vector_2" />
+<path d="M53.3333 58.6667C63.6426 58.6667 72 50.3093 72 40C72 29.6907 63.6426 21.3333 53.3333 21.3333C43.024 21.3333 34.6667 29.6907 34.6667 40C34.6667 50.3093 43.024 58.6667 53.3333 58.6667Z" fill="#FF6A3D" id="Vector_3" />
+<path d="M53.3333 50.6667C59.2244 50.6667 64 45.891 64 40C64 34.109 59.2244 29.3333 53.3333 29.3333C47.4423 29.3333 42.6667 34.109 42.6667 40C42.6667 45.891 47.4423 50.6667 53.3333 50.6667Z" fill="#C9F24B" id="Vector_4" />
+<path d="M106.667 38.2222H0V41.7777H106.667V38.2222Z" fill="#F3ECFF" id="Vector_5" />
+<path d="M55.1111 0H51.5555V80H55.1111V0Z" fill="#F3ECFF" id="Vector_6" />
+</g>
+<defs>
+<clipPath id="clip0_0_48">
+<rect fill="white" height="80" width="106.667" />
+</clipPath>
+</defs>
+</svg>

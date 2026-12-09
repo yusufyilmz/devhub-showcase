@@ -1,0 +1,76 @@
+import { cn } from "cn";
+
+import { ItemCollections } from "../../../../display/collection-view/ItemCollections";
+import { ItemContent } from "../../../../display/collection-view/ItemContent";
+import { SectionHeading } from "../../../../typography/section-heading/SectionHeading";
+import { SectionFrame, sectionFrameProseClassName } from "../../../section/section-frame";
+import type { SectionProps } from "../../../types";
+import { RoleRow } from "./RoleRow";
+
+export function CareersSection(props: SectionProps) {
+  const { section, language } = props;
+  if (section.options?.layout !== "careers-openings") {
+    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+    const alignment = section.options?.alignment ?? "left";
+    return (
+      <SectionFrame
+        className={cn(
+          "scroll-mt-24",
+          alignment === "center" && "text-center",
+          alignment === "right" && "text-end",
+        )}
+        context="composed"
+        heading={
+          <SectionHeading
+            description={section.options?.description}
+            id={`${section.id}-heading`}
+            level={2}
+            title={section.title}
+          />
+        }
+        id={section.id}
+        sectionType="careers"
+        width="contained"
+      >
+        <div className={sectionFrameProseClassName}>
+          <ItemCollections {...props} />
+        </div>
+      </SectionFrame>
+    );
+  }
+  if (!section.visible || (!section.items.length && !section.options.description)) return null;
+
+  const headingId = `${section.id}-heading`;
+  return (
+    <SectionFrame
+      className="@container scroll-mt-24"
+      context="composed"
+      id={section.id}
+      labelledBy={headingId}
+      layout="careers-openings"
+      sectionType="careers"
+    >
+      <div className="grid min-w-0 gap-lg @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <SectionHeading
+          description={section.options.description}
+          id={headingId}
+          level={2}
+          title={section.title}
+        />
+        {section.items.length > 0 && (
+          <ul className="m-0 grid min-w-0 list-none gap-sm p-0">
+            {section.items.map((item, index) => (
+              <li className="min-w-0 wrap-anywhere" key={item.id}>
+                <RoleRow
+                  body={<ItemContent item={item} language={language} />}
+                  open={index === 0}
+                  title={item.title}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </SectionFrame>
+  );
+}

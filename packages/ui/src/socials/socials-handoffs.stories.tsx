@@ -10,7 +10,7 @@ import {
 } from "./activity/Activity";
 import { CommentComposer, CommentItem, CommentReactions, Comments } from "./comments/Comments";
 
-const meta = { title: "UI/Socials/Approved States" } satisfies Meta;
+const meta = { title: "UI/Socials/Socials Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

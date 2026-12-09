@@ -98,7 +98,9 @@ export const PortfolioAndResume: Story = {
       "href",
       "./?path=/story/ui-sections-experience--role-dossier",
     );
-    await expect(canvas.getByRole("heading", { name: /^Project Facts$/ })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { name: /^Project facts · Case study$/ }),
+    ).toBeVisible();
   },
 };
 

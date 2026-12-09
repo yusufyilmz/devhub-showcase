@@ -257,7 +257,7 @@ function Counter() {
 const meta = {
   component: TypographyDemo,
   parameters: { layout: "fullscreen" },
-  title: "UI/Typography/Typography",
+  title: "UI/Typography",
 } satisfies Meta<typeof TypographyDemo>;
 
 export default meta;

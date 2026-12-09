@@ -22,7 +22,7 @@ const split: PageForgePage = {
 const meta = {
   args: { document: { ...split, layout: "flow", placements: [] }, onChange: fn() },
   component: PageForgeLayoutPicker,
-  title: "UI/Editors/Layout Picker",
+  title: "UI/Pageforge/Layout Picker",
 } satisfies Meta<typeof PageForgeLayoutPicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

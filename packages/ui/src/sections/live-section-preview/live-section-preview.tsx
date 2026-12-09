@@ -5,16 +5,16 @@ import { type ReactNode, useId } from "react";
 import type { CustomSection, SectionOptions } from "@shared/types";
 
 import { PassiveSectionPreview } from "../../providers/passive-section-preview";
-import { AboutMeSection } from "../about-me-section";
-import { CVSection } from "../cv-section";
-import { EducationsSection } from "../education-section";
-import { ExperienceSection } from "../experience-section";
-import { ProjectsSection } from "../project-section";
-import { ReferralSection } from "../referral-section";
-import { SkillSection } from "../skills-section";
+import { AboutMeSection } from "../introduction-and-identity/about/about-me-section";
+import { SummarySection } from "../introduction-and-identity/summary";
+import { CVSection } from "../portfolio-and-resume/downloads/cv-section";
+import { EducationsSection } from "../portfolio-and-resume/education/education-section";
+import { ExperienceSection } from "../portfolio-and-resume/experience/experience-section";
+import { ProjectsSection } from "../portfolio-and-resume/projects/project-section";
+import { SkillSection } from "../portfolio-and-resume/skills-and-expertise/skills-section";
 import { ConfiguredSection } from "../studio/configured-section";
 import { CustomPortfolioSection } from "../studio/custom-portfolio-section";
-import { SummarySection } from "../summary-section";
+import { ReferralSection } from "../trust-and-social-proof/referrals";
 import type { SectionProps } from "../types";
 import {
   portfolioSectionExamples as examples,

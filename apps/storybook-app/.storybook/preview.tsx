@@ -5,6 +5,7 @@ import { useGlobals } from "storybook/preview-api";
 
 import { BRANDS, SPACING_STYLES, ThemeContext } from "@shared/ui/theme";
 
+import { SectionStoryCanvas } from "./section-story-canvas";
 import { ThemePreview } from "./theme-preview";
 
 const preview: Preview = {
@@ -12,15 +13,28 @@ const preview: Preview = {
     (Story, context) => {
       const [globals, updateGlobals] = useGlobals();
       const mode = globals.mode === "dark" ? "dark" : "light";
+      const sectionStory =
+        context.componentId !== "section-library" &&
+        (context.title.startsWith("Section Library/") || context.title.startsWith("UI/Sections/"));
+      const pageCanvas = context.parameters.pageCanvas === true;
+      const fullBleed =
+        context.parameters.sectionCanvas === "full-bleed" ||
+        (pageCanvas && context.parameters.sectionCanvas !== "padded");
       return (
-        <ThemePreview fullBleed={context.parameters.pageCanvas === true} globals={globals}>
+        <ThemePreview fullBleed={sectionStory || pageCanvas} globals={globals}>
           <ThemeContext.Provider
             value={{
               mode,
               toggle: () => updateGlobals({ mode: mode === "dark" ? "light" : "dark" }),
             }}
           >
-            <Story />
+            {sectionStory ? (
+              <SectionStoryCanvas fullBleed={fullBleed}>
+                <Story />
+              </SectionStoryCanvas>
+            ) : (
+              <Story />
+            )}
           </ThemeContext.Provider>
         </ThemePreview>
       );

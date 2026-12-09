@@ -1,0 +1,35 @@
+.event-detail-section {
+  padding: clamp(2rem, 5%, 4rem) clamp(1rem, 5% - 0.25rem, 4rem);
+  container-type: inline-size;
+}
+
+.event-detail-layout,
+.event-detail-story {
+  display: grid;
+  gap: var(--spacing-md);
+  align-items: start;
+  min-width: 0;
+}
+
+.event-detail-facts[data-slot="card"] {
+  display: grid;
+  gap: var(--spacing-lg);
+  min-width: 0;
+  padding: var(--spacing-lg);
+}
+
+@container (min-width: 52rem) {
+  .event-detail-layout {
+    grid-template-areas: "story facts";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: var(--spacing-lg);
+  }
+
+  .event-detail-facts[data-slot="card"] {
+    grid-area: facts;
+  }
+
+  .event-detail-story {
+    grid-area: story;
+  }
+}

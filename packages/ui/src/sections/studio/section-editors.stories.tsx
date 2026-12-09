@@ -16,14 +16,14 @@ import { SelectField } from "../../forms";
 import { SectionLibraryProvider } from "../../providers";
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../storybook/section-story";
+import { HeroSettingsEditor } from "../introduction-and-identity/hero/hero-section";
 import {
   EducationEditor,
   ExperienceEditor,
   LanguagesEditor,
   ProjectsEditor,
-} from "../careers-section";
-import { HeroSettingsEditor } from "../hero-section";
-import { SkillsEditor } from "../skills-section/skills-editor";
+} from "../jobs-and-career/job-listings/careers-section";
+import { SkillsEditor } from "../portfolio-and-resume/skills-and-expertise/skills-section/skills-editor";
 import { CustomSectionsEditor } from "./custom-sections-editor";
 import { SectionOrderEditor } from "./section-order-editor";
 import { SectionSettingsEditor } from "./section-settings-editor";

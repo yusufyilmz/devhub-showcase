@@ -89,25 +89,35 @@ function ChatIntro({
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <div className={chatWindowStyles.intro}>
-      <div aria-hidden="true" className={chatWindowStyles.emblem}>
+      <div aria-hidden="true" className={chatWindowStyles.emblem} data-slot="chat-window-emblem">
         <Sparkles strokeWidth={1.65} />
       </div>
       {eyebrow && (
-        <p className={chatWindowStyles.eyebrow}>
-          <span aria-hidden="true" className={chatWindowStyles.eyebrowDot} />
+        <p className={chatWindowStyles.eyebrow} data-slot="chat-window-eyebrow">
+          <span
+            aria-hidden="true"
+            className={chatWindowStyles.eyebrowDot}
+            data-slot="chat-window-eyebrow-dot"
+          />
           {eyebrow}
         </p>
       )}
-      <Heading className={chatWindowStyles.title} id={headingId}>
+      <Heading className={chatWindowStyles.title} data-slot="chat-window-title" id={headingId}>
         {title}
         {titleAccent && (
           <>
             {" "}
-            <span className={chatWindowStyles.titleAccent}>{titleAccent}</span>
+            <span className={chatWindowStyles.titleAccent} data-slot="chat-window-title-accent">
+              {titleAccent}
+            </span>
           </>
         )}
       </Heading>
-      {description && <p className={chatWindowStyles.description}>{description}</p>}
+      {description && (
+        <p className={chatWindowStyles.description} data-slot="chat-window-description">
+          {description}
+        </p>
+      )}
     </div>
   );
 }
@@ -153,7 +163,7 @@ export function ChatWindow({
         ) : (
           <ChatIntro headingLevel={headingLevel} {...intro} />
         )}
-        <div className={chatWindowStyles.composer}>
+        <div className={chatWindowStyles.composer} data-slot="chat-window-composer">
           <ChatComposer
             {...composer}
             badge={composer.badge ?? defaultBadge}

@@ -52,6 +52,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
+  id: "ui-sections-studio-configured-section",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI/Sections/Studio/Configured Section",
 } satisfies Meta<typeof ConfiguredSection>;

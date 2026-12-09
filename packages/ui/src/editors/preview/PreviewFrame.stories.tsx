@@ -12,7 +12,7 @@ const meta = {
     },
   },
   tags: ["autodocs"],
-  title: "UI/Editors/Preview Frame",
+  title: "UI/Editors/Preview/Preview Frame",
 } satisfies Meta<typeof PreviewFrame>;
 export default meta;
 type Story = StoryObj<typeof meta>;

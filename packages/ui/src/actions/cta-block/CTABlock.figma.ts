@@ -7,7 +7,7 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const headingId = `cta-heading-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-const authored = String(instance.getPropertyValue("variant"));
+const authored = String(instance.getPropertyValue("Type"));
 const variant = authored.startsWith("landing") ? "landing" : "standard";
 const layout = authored.endsWith(" compact") ? "compact" : undefined;
 const title = instance.getString("title");

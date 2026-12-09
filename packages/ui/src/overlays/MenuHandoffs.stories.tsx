@@ -37,7 +37,7 @@ import {
   MenubarTrigger,
 } from "../navigation/menubar";
 
-const meta = { title: "UI/Overlays/Approved Menus" } satisfies Meta;
+const meta = { title: "UI/Overlays/Menu Handoffs" } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

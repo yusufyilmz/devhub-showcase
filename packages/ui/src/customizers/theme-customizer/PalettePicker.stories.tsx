@@ -43,7 +43,7 @@ const meta = {
     );
   },
   tags: ["autodocs"],
-  title: "UI/Customizers/Palette Picker",
+  title: "UI/Customizers/Theme Customizer/Palette Picker",
 } satisfies Meta<typeof PalettePicker>;
 
 export default meta;

@@ -300,11 +300,11 @@ Identify the job of the heading, media, surface and actions. Open the closest ma
 | [ProfileMenu icons / Edit profile](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14555) | 1 | Internal part or artwork. Reuse through its owner. |
 | [ProfileMenu icons / Studio assistant](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14558) | 1 | Internal part or artwork. Reuse through its owner. |
 | [ProfileMenu icons / My Calendar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14561) | 1 | Internal part or artwork. Reuse through its owner. |
-| [ProfileMenu icons / Manage portfolios](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14565) | 1 | Duplicate artwork. See the owning Navigation plan for the canonical icon. |
+| [ProfileMenu icons / Manage portfolios](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-93878) | 1 | Reuses the My portfolio artwork. |
 | [ProfileMenu icons / Trello boards](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14568) | 1 | Internal part or artwork. Reuse through its owner. |
 | [ProfileMenu icons / Job Hunter](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14574) | 1 | Internal part or artwork. Reuse through its owner. |
 | [ProfileMenu icons / Saved jobs](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14578) | 1 | Internal part or artwork. Reuse through its owner. |
-| [ProfileMenu icons / Applications](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14581) | 1 | Duplicate artwork. See the owning Navigation plan for the canonical icon. |
+| [ProfileMenu icons / Applications](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-93881) | 1 | Reuses the My Calendar artwork. |
 | [ProfileMenu icons / Job settings](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14585) | 1 | Internal part or artwork. Reuse through its owner. |
 | [ProfileMenu icons / Plan and billing](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14589) | 1 | Internal part or artwork. Reuse through its owner. |
 | [ProfileMenu icons / Sign out](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-14593) | 1 | Internal part or artwork. Reuse through its owner. |

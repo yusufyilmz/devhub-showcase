@@ -1,0 +1,36 @@
+<svg fill="none" height="420" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 560 420" width="560" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_84)" id="art/field-sea" >
+<path d="M560 0H0V242.667H560V0Z" fill="url(#paint0_linear_0_84)" id="Vector" />
+<path d="M382.667 210C405.863 210 424.667 191.196 424.667 168C424.667 144.804 405.863 126 382.667 126C359.471 126 340.667 144.804 340.667 168C340.667 191.196 359.471 210 382.667 210Z" fill="#FFF0C2" id="Vector_2" />
+<path d="M560 210H0V284.667H560V210Z" fill="#3D7288" id="Vector_3" />
+<path d="M37.3333 224C46.6667 220.267 56 220.267 65.3333 224C74.6667 227.733 84 227.733 93.3333 224" id="Vector_4" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M107.333 238C116.667 234.267 126 234.267 135.333 238C144.667 241.733 154 241.733 163.333 238" id="Vector_5" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M177.333 252C186.667 248.267 196 248.267 205.333 252C214.667 255.733 224 255.733 233.333 252" id="Vector_6" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M247.333 224C256.667 220.267 266 220.267 275.333 224C284.667 227.733 294 227.733 303.333 224" id="Vector_7" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M317.333 238C326.667 234.267 336 234.267 345.333 238C354.667 241.733 364 241.733 373.333 238" id="Vector_8" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M387.333 252C396.667 248.267 406 248.267 415.333 252C424.667 255.733 434 255.733 443.333 252" id="Vector_9" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M457.333 224C466.667 220.267 476 220.267 485.333 224C494.667 227.733 504 227.733 513.333 224" id="Vector_10" stroke="#CFE3E6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
+<path d="M560 284.667H0V420H560V284.667Z" fill="#D9C3A5" id="Vector_11" />
+<path d="M0 0H121.333V284.667L0 420V0Z" fill="#EFE6D6" id="Vector_12" />
+<path d="M560 0H438.667V284.667L560 420V0Z" fill="#E6DAC6" id="Vector_13" />
+<path d="M121.333 0V284.667H438.667V0M280 0V284.667" id="Vector_14" stroke="#F8F3E8" stroke-linecap="round" stroke-linejoin="round" stroke-width="9.33333" />
+<path d="M121.333 0C177.333 74.6667 140 196 168 284.667H121.333V0Z" fill="white" id="Vector_15" opacity="0.65" />
+<path d="M443.333 322H312.667C299.78 322 289.333 332.447 289.333 345.333V354.667C289.333 367.553 299.78 378 312.667 378H443.333C456.22 378 466.667 367.553 466.667 354.667V345.333C466.667 332.447 456.22 322 443.333 322Z" fill="#F6EFE0" id="Vector_16" />
+<path d="M373.333 298.667H326.667C316.357 298.667 308 307.024 308 317.333V322C308 332.309 316.357 340.667 326.667 340.667H373.333C383.643 340.667 392 332.309 392 322V317.333C392 307.024 383.643 298.667 373.333 298.667Z" fill="#C4603F" id="Vector_17" />
+<path d="M322 373.333H308V401.333H322V373.333Z" fill="#5D3A28" id="Vector_18" />
+<path d="M448 373.333H434V401.333H448V373.333Z" fill="#5D3A28" id="Vector_19" />
+<path d="M84 345.333C94.3093 345.333 102.667 336.976 102.667 326.667C102.667 316.357 94.3093 308 84 308C73.6907 308 65.3333 316.357 65.3333 326.667C65.3333 336.976 73.6907 345.333 84 345.333Z" fill="#527A4D" id="Vector_20" />
+<path d="M60.6672 328.533C69.4301 328.533 76.5339 321.429 76.5339 312.667C76.5339 303.904 69.4301 296.8 60.6672 296.8C51.9043 296.8 44.8005 303.904 44.8005 312.667C44.8005 321.429 51.9043 328.533 60.6672 328.533Z" fill="#6D9460" id="Vector_21" />
+<path d="M98 317.333C105.732 317.333 112 311.065 112 303.333C112 295.601 105.732 289.333 98 289.333C90.268 289.333 84 295.601 84 303.333C84 311.065 90.268 317.333 98 317.333Z" fill="#6D9460" id="Vector_22" />
+<path d="M65.3333 336H102.667L95.6667 387.333H72.3333L65.3333 336Z" fill="#B8603C" id="Vector_23" />
+</g>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_0_84" x1="0" x2="0" y1="0" y2="242.667" >
+<stop stop-color="#F6D9B8"/>
+<stop offset="1" stop-color="#F2B8A0"/>
+</linearGradient>
+<clipPath id="clip0_0_84">
+<rect fill="white" height="420" width="560" />
+</clipPath>
+</defs>
+</svg>

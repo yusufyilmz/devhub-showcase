@@ -1,0 +1,21 @@
+<svg fill="none" height="380" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 506.667 380" width="506.667" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_501)" id="art/photo-coast" >
+<path d="M506.667 0H0V181.556H506.667V0Z" fill="url(#paint0_linear_0_501)" id="Vector" />
+<path d="M506.667 181.556H0V380H506.667V181.556Z" fill="#2F6F7E" id="Vector_2" />
+<path d="M0 236.444C92.8889 198.444 160.444 270.222 270.222 253.333C380 236.444 439.111 219.556 506.667 249.111V380H0V236.444Z" fill="#E9D8B4" id="Vector_3" />
+<path d="M0 234.756C92.8889 196.756 160.444 268.533 270.222 251.644C380 234.756 439.111 217.867 506.667 247.422" id="Vector_4" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="9.28889" />
+<path d="M25.3333 211.111C109.778 190 177.333 236.444 270.222 228C363.111 219.556 405.333 198.444 481.333 211.111" id="Vector_5" opacity="0.6" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.37778" />
+<path d="M346.222 181.556L380 118.222L439.111 139.333L506.667 105.556V181.556H346.222Z" fill="#47615A" id="Vector_6" />
+<path d="M243.622 312.444H216.6C213.569 312.444 211.111 314.902 211.111 317.933C211.111 320.965 213.569 323.422 216.6 323.422H243.622C246.654 323.422 249.111 320.965 249.111 317.933C249.111 314.902 246.654 312.444 243.622 312.444Z" fill="#C4492F" id="Vector_7" />
+<path d="M270.222 344.533C298.205 344.533 320.889 341.509 320.889 337.778C320.889 334.047 298.205 331.022 270.222 331.022C242.24 331.022 219.556 334.047 219.556 337.778C219.556 341.509 242.24 344.533 270.222 344.533Z" fill="black" id="Vector_8" opacity="0.12" />
+</g>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_0_501" x1="0" x2="0" y1="0" y2="181.556" >
+<stop stop-color="#D8E9E4"/>
+<stop offset="1" stop-color="#A9CFD0"/>
+</linearGradient>
+<clipPath id="clip0_0_501">
+<rect fill="white" height="380" width="506.667" />
+</clipPath>
+</defs>
+</svg>

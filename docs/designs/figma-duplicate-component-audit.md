@@ -2,6 +2,30 @@
 
 December 8, 2026. The read-only audit found **two visually identical icon pairs inside Navigation** and **two Planning card masters that represent the same React component with different visual treatments**. Across the active product UI folders, the scan found no confirmed duplicate master spanning folders. The review kept the current Figma ownership paths.
 
+## December 9 cleanup
+
+The duplicate Navigation icons for Manage portfolios and Applications now use My portfolio and My Calendar respectively. The Lucide Icons page also had two identical clocks. The `icon/clock-4` alias now uses `icon/clock`. Six authored menu icon swaps and three tracker previews rendered identically after the change. The three original catalog positions now hold instances of the retained masters.
+
+The [Duplicate Assets archive](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-93877) retains the three original master IDs and keys. Each retired name uses Figma’s period prefix for hiding components when publishing. An in-file scan of 23,934 instances found zero remaining references to the retired masters after the swaps. External usage and publication remain unverified. [Figma’s publishing guidance](https://help.figma.com/hc/en-us/articles/360039238193-Hide-styles-components-and-variables-when-publishing)
+
+ComponentQA now reports 391 similarity candidates on Icons, down from 392, and 38 on Navigation. Examples group `align-left` with `align-right`, and `state=default` across separate masters. A follow-up check found no identical layer structures among 876 active Lucide masters. Direct image comparisons found no matches among 12 sampled Lucide icons or the 10 remaining ProfileMenu icon masters.
+
+### Full warning follow-up
+
+The fresh ComponentQA runs exposed all **432 current warning rows**. Navigation returned 41 rows, up from 38 in the previous scan. Each row’s listed comparisons were checked against render matches from the active masters on its page. The two scans listed 2,918 comparisons, including repeated pairings.
+
+| Page and warning group | Rows | Listed comparisons | Disposition |
+| --- | ---: | ---: | --- |
+| Icons | 391 | 2,733 | Retain the distinct glyphs. None of the listed pairings matched in the render comparison. |
+| Navigation ProfileMenu icons | 9 | 81 | Retain the distinct artwork. |
+| Navigation states | 25 | 93 | Retain the state definitions in their owning masters. |
+| Navigation viewport | 4 | 8 | Retain the viewport definitions in their owning masters. |
+| Navigation layout | 3 | 3 | Retain the layout definitions in their owning masters. |
+
+Rendering all 876 active Icons masters at 2× revealed two artwork errors outside the listed pairings. `divide-circle` matched `minus-circle`, and `divide-square` matched `minus-square`. The two division dots in each master had empty paths. I restored their strokes at the existing dot positions and verified both icons visually. The original component IDs, keys and dot-layer IDs were retained. All 876 icon render fingerprints are now distinct. Icons warning rows 134 and 135 compare the two divide masters to the unframed divide glyph and to each other. ComponentQA still reports 391 Icons warnings after the fix.
+
+The 107 Navigation components and variant masters produced two identical static render pairs within their respective sets. SectionNavigatorItem’s active and preview states represent current location and preview. SidebarNavRow’s open and hover states represent menu and pointer states. Both pairs retain their variant IDs and values. The plugin did not list either equal-render pair as a direct comparison. The earlier three archived masters remain recorded above.
+
 ## Scope and evidence
 
 The repository audit scanned 1,276 active master components or sets across 61 pages, including dividers. It excluded the Component Tracker report and its generated preview instances, four historical pages, three private or historical masters on active pages, and 1,551 variant children as independent candidates.

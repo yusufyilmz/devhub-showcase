@@ -1,0 +1,21 @@
+<svg fill="none" height="720" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 960 720" width="960" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_0_171)" id="art/trainer-run" >
+<path d="M960 0H0V720H960V0Z" fill="#1D211C" id="Vector" />
+<path d="M768 344C768 432.366 696.366 504 608 504C519.634 504 448 432.366 448 344C448 255.634 519.634 184 608 184C696.366 184 768 255.634 768 344Z" id="Vector_2" opacity="0.35" stroke="#C6F432" stroke-width="2.4" />
+<path d="M840 344C840 472.13 736.13 576 608 576C479.87 576 376 472.13 376 344C376 215.87 479.87 112 608 112C736.13 112 840 215.87 840 344Z" id="Vector_3" opacity="0.35" stroke="#C6F432" stroke-width="2.4" />
+<path d="M912 344C912 511.895 775.895 648 608 648C440.105 648 304 511.895 304 344C304 176.105 440.105 40 608 40C775.895 40 912 176.105 912 344Z" id="Vector_4" opacity="0.35" stroke="#C6F432" stroke-width="2.4" />
+<path d="M984 344C984 551.659 815.659 720 608 720C400.341 720 232 551.659 232 344C232 136.341 400.341 -32 608 -32C815.659 -32 984 136.341 984 344Z" id="Vector_5" opacity="0.35" stroke="#C6F432" stroke-width="2.4" />
+<path d="M520 188.8C549.161 188.8 572.8 165.161 572.8 136C572.8 106.839 549.161 83.2 520 83.2C490.839 83.2 467.2 106.839 467.2 136C467.2 165.161 490.839 188.8 520 188.8Z" fill="#C6F432" id="Vector_6" />
+<path d="M488 200C560 192 592 240 576 304L552 400L464 384L488 200Z" fill="#C6F432" id="Vector_7" />
+<path d="M512 232L400 264L336 200" id="Vector_8" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="43.2" />
+<path d="M560 240L648 304L728 272" id="Vector_9" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="43.2" />
+<path d="M488 384L416 496L288 512" id="Vector_10" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="52.8" />
+<path d="M528 392L608 488L584 640" id="Vector_11" stroke="#C6F432" stroke-linecap="round" stroke-linejoin="round" stroke-width="52.8" />
+<path d="M96 264H264M72 344H336M120 424H240" id="Vector_12" opacity="0.5" stroke="#F5F5F0" stroke-linecap="round" stroke-linejoin="round" stroke-width="11.2" />
+</g>
+<defs>
+<clipPath id="clip0_0_171">
+<rect fill="white" height="720" width="960" />
+</clipPath>
+</defs>
+</svg>

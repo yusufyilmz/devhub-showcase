@@ -8,7 +8,7 @@ const meta = {
     siteTitle: "Fictional studio",
   },
   component: SiteAppsView,
-  title: "Apps/My Dev Studio/Views/Pageforge/App pages",
+  title: "Apps/My Dev Studio/Views/Pageforge/Site Apps View",
 } satisfies Meta<typeof SiteAppsView>;
 
 export default meta;
