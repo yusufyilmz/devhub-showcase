@@ -1,7 +1,7 @@
 {
   "codeConnect": {
-    "exclude": ["code-connect/templates/**/*.shadcn.figma.ts"],
-    "include": ["code-connect/templates/**/*.figma.ts"],
+    "exclude": ["packages/ui/src/**/*.shadcn.figma.ts"],
+    "include": ["packages/ui/src/**/*.figma.ts"],
     "label": "React",
     "language": "jsx"
   }

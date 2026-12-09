@@ -80,7 +80,7 @@ For a jobs feature, the URL is `app/studio/jobs/page.tsx`, its UI mutations belo
 
 Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `@shared/test-fixtures`. Use `@shared/test` for harness setup and mocks. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
-Library packages import build defaults from `@shared/tsdown-config`. Repository commands live in `@shared/cli`, which can depend on application-facing shared packages. Figma templates live under `code-connect/templates/` and are checked with their [Code Connect configuration](../figma.config.json).
+Library packages import build defaults from `@shared/tsdown-config`. Repository commands live in `@shared/cli`, which can depend on application-facing shared packages. Figma templates live beside their component sources in `packages/ui/src/`. The [custom](../figma.config.json) and [Foundation](../figma.shadcn.config.json) Code Connect configurations discover the template files directly.
 
 Run `pnpm check:boundaries` and `pnpm check:architecture` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
 

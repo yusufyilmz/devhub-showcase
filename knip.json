@@ -3,6 +3,7 @@
   "ignoreBinaries": ["gitleaks", "supabase"],
   "ignoreFiles": [
     "packages/trello/**",
+    "packages/ui/src/**/*.figma.ts",
     "packages/utils/**",
     "**/.storybook/**",
     "**/scripts/**",

@@ -2,33 +2,33 @@
 
 **Updated:** 2026-12-07. **Source baseline:** [repository main at `5cfa8f65`](https://github.com/yusufyilmz/devhub-showcase/commit/5cfa8f6532de65c9e20d56d117a791d250241da4). This is a mapping reference and verification guide, not another execution plan. The [Code Connect phase of the implementation plan](../../.agents/plans/2026-12-08-ui-implementation-and-code-connect-plan.md#code-connect) owns mapping changes and publication. See the [design index](README.md) for the visual review programme.
 
-The [Foundation area](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=762-10589) is part of the [MyDevStudio UI page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794). The previous review identified 24 Foundation mapping templates, distinguished by the `.shadcn.figma.ts` suffix. The 24 files live under `code-connect/templates` in directories mirroring their source components. Source files are not proof of valid live mappings.
+The [Foundation area](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=762-10589) is part of the [MyDevStudio UI page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=116-794). The 24 Foundation templates use the `.shadcn.figma.ts` suffix and live beside their component sources.
 
 ## Mapping locations
 
-| Owner directory                                       | Template files at the inspected revision |
-| ----------------------------------------------------- | ---------------------------------------: |
-| [core](../../code-connect/templates/core)             |                                       12 |
-| [forms](../../code-connect/templates/forms)           |                                        9 |
-| [layout](../../code-connect/templates/layout)         |                                        1 |
-| [navigation](../../code-connect/templates/navigation) |                                        2 |
-| **Total**                                             |                                   **24** |
+| Owner directory                                | Template files |
+| ---------------------------------------------- | -------------: |
+| [core](../../packages/ui/src/core)             |             12 |
+| [forms](../../packages/ui/src/forms)           |              9 |
+| [layout](../../packages/ui/src/layout)         |              1 |
+| [navigation](../../packages/ui/src/navigation) |              2 |
+| **Total**                                      |         **24** |
 
-Read the source named in each template and [UI export map](../../packages/ui/package.json) before changing any example. Use the real public import; an internal folder move does not require inventing a new public entry point. For example, Input now lives in `packages/ui/src/forms/input` but `@shared/ui/core/input` remains an explicit public export. Menubar is in the navigation owner and its mapping emits `@shared/ui/navigation/menubar`. The custom Button mapping is under `code-connect/templates/actions/button`.
+Read the source named in each template and [UI export map](../../packages/ui/package.json) before changing any example. Use the real public import; an internal folder move does not require inventing a new public entry point. For example, Input now lives in `packages/ui/src/forms/input` but `@shared/ui/core/input` remains an explicit public export. Menubar is in the navigation owner and its mapping emits `@shared/ui/navigation/menubar`. The [custom Button mapping](../../packages/ui/src/actions/button/Button.figma.ts) is beside its source in `packages/ui/src/actions/button`.
 
 The older inventory excluded Foundation masters for Button (`1:85`), Switch (`9:338`), Dialog (`4:329`), ScrollArea (`20:1084`) and InlineCode (`21:1344`). Recheck these against the current canonical masters, public exports and approved mapping ownership. An older Foundation node is not automatically an additional publication target if the relevant canonical MyDevStudio master is already mapped. The custom Button set at `118:856` is a distinct existing mapping target.
 
 ## Configuration
 
-Code Connect templates live under `code-connect/templates/`, outside the pnpm workspaces. The two configurations use disjoint patterns.
+Code Connect discovers templates directly under `packages/ui/src`. The two configurations use disjoint patterns. The UI package TypeScript project excludes the templates, and the Foundation mapping project checks its templates with Figma API types.
 
 | Configuration | Pattern |
 | --- | --- |
-| [Foundation](../../figma.shadcn.config.json) | Include `code-connect/templates/**/*.shadcn.figma.ts` |
-| [Custom](../../figma.config.json) | Include `code-connect/templates/**/*.figma.ts` and exclude Foundation templates |
-| [Foundation TypeScript project](../../code-connect/shadcn/tsconfig.json) | Include `../templates/**/*.shadcn.figma.ts` |
+| [Foundation](../../figma.shadcn.config.json) | Include `packages/ui/src/**/*.shadcn.figma.ts` |
+| [Custom](../../figma.config.json) | Include `packages/ui/src/**/*.figma.ts` and exclude Foundation templates |
+| [Foundation TypeScript project](../../code-connect/shadcn/tsconfig.json) | Include `../../packages/ui/src/**/*.shadcn.figma.ts` |
 
-Local parsing found 24 Foundation templates and 145 custom templates. Record live validation and publication separately.
+The December 9 colocation check parsed 24 Foundation templates and 166 custom templates. Both configurations emitted the same targets, source links, labels and snippet code before and after the move. Generated template paths reflected the new locations. All targets were distinct across both configurations. Record live validation and publication separately.
 
 ## Verify and preview
 
