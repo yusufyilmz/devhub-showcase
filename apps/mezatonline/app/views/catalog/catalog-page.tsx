@@ -63,7 +63,7 @@ function CatalogFilters({
   return (
     <search aria-labelledby="catalog-filters" className="min-w-0">
       <Card>
-        <CardHeader className="border-b border-border/80">
+        <CardHeader className="hidden border-b border-border/80 lg:grid">
           <CardTitle>
             <h2 className="flex items-center gap-2" id="catalog-filters">
               <DecorativeIcon className="text-brand-accent" icon={SlidersHorizontal} />
