@@ -1,6 +1,8 @@
-# Resume a MyDevStudio design batch
+# Resume a product design batch
 
 Confirm the requested checkout, the current Figma target and its owner. Read the applicable repository rules and [execution modes](execution-modes.md). Open the queue for the requested work from the [skill entry point](../SKILL.md#ownership-and-queues). Use the [library map](../references/figma-library-map.md) to resolve the target and open the relevant evidence. Follow [component and variant review](component-review.md) for a shared component or variant set and [section reconciliation](section-reconciliation.md) for section work.
+
+Resolve the product before opening a queue. For Mezatonline, read [the product context](../references/mezatonline.md) and its authorized category plan/task. Use [app design planning](app-design-planning.md) for inventory and task creation; do not begin Figma edits or repository migration from a planning-only request. Reuse shared UI/section dependencies while keeping the app's pages in their own product group. Link existing shared work instead of creating a duplicate workstream.
 
 To continue a UI or Section Library folder review, use the active folder in the [UI Review Master Plan](../../../plans/2026-12-08-ui-review-master-plan.md) and resume at its first open family. For a named UI or Section Library folder, open its linked plan. Use the [Figma UI Ready log](../../../../docs/designs/figma-ui-ready.md) to find verified handoffs. For the wider design review, continue from the current stage of the [review plan](../../../plans/2026-12-08-figma-design-review-plan.md#review-order). For “create this page” or “update this page,” follow [page art direction](page-art-direction.md) and deliver the editable Figma frames. Use the same guide to assess visual character in a read-only review.
 

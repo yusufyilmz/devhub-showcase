@@ -2,6 +2,8 @@
 
 The canonical skill belongs in `.agents/skills/mydevstudio-design-director/`. It is a project-specific design workflow for Claude Code/Codex. It complements the official Figma MCP and Storybook skills; it does not install or impersonate them.
 
+The same skill serves MyDevStudio, PageForge and Mezatonline. Resolve the product first and retain its own behavior, content and app boundaries while reusing compatible shared UI and sections. Mezatonline work uses the [marketplace profile](references/mezatonline.md).
+
 ## Install or review the updated bundle
 
 The ZIP contains a single `mydevstudio-design-director/` folder. Extract to a temporary directory, compare against your local skill, and merge intentionally so uncommitted changes are not overwritten. Do not duplicate the skill under `.claude/skills` or `.cursor/skills` if those are already linked to `.agents/skills`.
@@ -19,6 +21,7 @@ After reviewing the diff, merge the approved files into the canonical directory.
 
 | Mode | Example |
 | --- | --- |
+| Plan | Categorize Mezatonline routes and create category review and missing-design tasks. |
 | Review | Review these Figma components, no edits. |
 | Organize | Relocate an existing master and preserve its linked instances and prototypes. |
 | Polish | Review Studio & editor and improve styles only where useful. |
@@ -29,6 +32,8 @@ For continuation, use the [start prompt](workflows/start.md) to select the relev
 ## Files
 
 - [SKILL.md](SKILL.md): entry point and rules.
+- [Mezatonline profile](references/mezatonline.md): product sources, marketplace states, reuse and app boundaries.
+- [App design planning](workflows/app-design-planning.md): evidence register, category tasks, confirmed gaps and incremental handoff.
 - [Execution modes](workflows/execution-modes.md): scope, safety, coverage and evidence.
 - [Component and variant review](workflows/component-review.md) covers canonical masters, design tokens, source parity, Code Connect and severity-based findings.
 - [Page art direction](workflows/page-art-direction.md) explains the approved Studio Chat reference and how to create or update an editable page.

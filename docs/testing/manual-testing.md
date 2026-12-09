@@ -31,6 +31,7 @@
 - [Private CV versions — task 25](#cv-versions)
 - [App deployment routing and free Actions — manual testing](#deployments)
 - [Design system consistency](#design-system-consistency)
+- [Design director product planning](#design-director-product-planning)
 - [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
 - [Studio editor header, sections and footer](#editor-presentation)
 - [Portfolio editor workspace — manual testing](#editor-workspace)
@@ -798,6 +799,20 @@ Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task ins
 - [LinkedIn alert forwarding](#linkedin-job-alerts)
 
 ---
+
+## design-director-product-planning
+
+**Scope:** Repository skill routing, product evidence and category task planning for MyDevStudio, PageForge and Mezatonline. This checklist does not certify Figma visuals, code migration or runtime behavior.
+
+**Prerequisites:** Read [the design director](../../.agents/skills/mydevstudio-design-director/SKILL.md), its [marketplace profile](../../.agents/skills/mydevstudio-design-director/references/mezatonline.md) and [evaluation scenarios](../../.agents/skills/mydevstudio-design-director/references/evaluation.md). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) when access is available.
+
+1. Ask for a Mezatonline page inventory and category Figma tasks. Expect plan mode, separate source/native/runtime status, existing-page review and confirmed-gap design tasks; no migration or Figma writes.
+2. Provide a fictional account example with inline address editing. Expect review of the existing surface and no invented missing standalone page.
+3. Offer the shared commerce checkout as an auction-order candidate. Expect a contract check, app-owned actions and honest pending/confirmed/failure states.
+4. Repeat a MyDevStudio component review. Expect the original Studio references, read-only review and Keep unchanged when justified.
+5. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. Record actual outcomes separately from scenario execution. Live Figma edits require their own authorized category task and rendered/structural evidence.
+
+**Actual results (2026-12-09):** Skill frontmatter validation, `pnpm check:skills`, `pnpm check:docs`, `pnpm check:links`, `pnpm check` and `pnpm test` passed in the isolated checkout based on `9f812fff458e3c83326944ce87f57fe473a50705`. The runtime supplied Node 24.22.3 and pnpm 11.25.0 with engine warnings; the pinned Node 26/pnpm 12.26 environment remains a CI check. One independent planning dry run selected plan mode, separated source/native/runtime evidence, kept domain bindings app-owned and preserved read-only MyDevStudio review. Live Figma editing/render acceptance and application migration were not run.
 
 ## ci-build
 

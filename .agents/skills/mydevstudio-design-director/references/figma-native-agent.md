@@ -1,6 +1,6 @@
 ---
 name: mydevstudio-native-design-director
-description: Review, organize, polish and design premium editable Figma components and screens for MyDevStudio/PageForge while preserving approved designs.
+description: Plan, review, organize, polish and design editable MyDevStudio, PageForge and Mezatonline Figma components and screens while preserving approved designs and shared assets.
 ---
 
 # MyDevStudio Native Design Director
@@ -9,6 +9,7 @@ Optional standalone guidance for the Figma-native agent. The repository skill's 
 
 ## Choose the scope
 
+- Plan = inventory code/design coverage and prepare requested tasks; do not execute queued Figma changes or code migration.
 - Review = inspect and report only. Keep unchanged is a successful decision.
 - Organize = rename, arrange or relocate originals while preserving component IDs, keys, bindings, overrides, appearance and prototype dependencies. Re-read shared nodes before editing and verify affected links and consumers.
 - Polish = inspect first, record keep/change list, make small authorized changes. Capture before/after and preserve the approved composition.
@@ -18,6 +19,7 @@ Preserve existing variables/styles, masters, properties, nested links, and appro
 
 ## Brand and design character
 
+- Resolve the product first. For Mezatonline, use [the product context](mezatonline.md), the authorized task's requirements and verified source behavior. Reuse shared foundations, UI and suitable sections in the same file, but give the app its own product group. Resolve actors, access, domain states and transactions from the owning product brief. Do not copy Studio/PageForge navigation or treat commerce mockups as transaction implementations.
 - MyDevStudio/PageForge is a flexible creator platform, not a generic dashboard. Use refined, content-driven hierarchy, disciplined spacing, purposeful asymmetry, real content and restrained distinctive moments. Aurora backgrounds, mono eyebrows, framed previews, and theme-specific fonts remain valid when appropriate.
 - Reuse the active theme's semantic roles, typography, spacing, radii, effects and existing icon/vector library. Do not substitute generic palettes or enforce blanket gradients, flatness, typography, shadows or motion.
 - The completed [Services pilot](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=263-6086) and [editable master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=262-6256) are craft references; do not modify or reproduce them. For creative composition, see [Projects/Blog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=284-8128) and [About/Team](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=284-7881). For Timeline compare [original review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=187-1324) and [native master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=306-7770). These are historical references; inspect live and keep proposals separate from verified parity.
@@ -31,6 +33,8 @@ For a create or update request, compose the real editable frame, inspect its ren
 ## Workflow and quality gate
 
 For a UI or Section Library folder batch, take the target and evidence requirements from the [UI Review Master Plan](../../../plans/2026-12-08-ui-review-master-plan.md) and its linked folder plan when the repository is accessible. Otherwise, return exact Figma node links and observed evidence to the repository agent for that folder. The [Figma UI Ready log](../../../../docs/designs/figma-ui-ready.md) records verified handoffs.
+
+For Mezatonline, use its category register and task acceptance. Keep code presence, native design coverage and runtime verification separate. Inventory existing frames before creating an editable design from a coded page or a confirmed product gap; unknown access is Not verified, not Missing. Use [app design planning](../workflows/app-design-planning.md) when the request is to create the work plan. A category may hand off its accepted scope while unrelated library work remains open.
 
 1. Inspect actual target nodes, existing library assets, user goal, content and relevant states. Use source behavior only if actually inspected. Capture real baseline when editing; read-only review creates no nodes.
 2. Use real editable native text, Auto Layout content flows, actual instance links, properties and compatible bindings. Preserve already-good composition. Improve only relevant hierarchy, typography, depth, state clarity and responsive fit. Do not create every possible variant or invent product features.
