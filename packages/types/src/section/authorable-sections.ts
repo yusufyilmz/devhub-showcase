@@ -138,10 +138,18 @@ export type SectionSource = {
   itemIds?: string[];
 };
 const sectionLayouts = {
-  about: [{ id: "about-editorial", label: "Editorial profile" }],
+  about: [
+    { id: "about-editorial", label: "Editorial profile" },
+    { id: "about-field-notes", label: "Field notes" },
+  ],
+  "about-hero": [{ id: "about-hero-split", label: "Introduction and artwork" }],
   "blog-page": [{ id: "blog-featured", label: "Featured story" }],
   careers: [{ id: "careers-openings", label: "Open roles" }],
   "contact-form": [{ id: "contact-split", label: "Contact details and form" }],
+  custom: [
+    { id: "custom-notebook", label: "Notebook" },
+    { id: "custom-specimen-board", label: "Specimen board" },
+  ],
   faq: [
     { id: "faq-stacked", label: "Centered questions" },
     { id: "faq-reversed", label: "Questions on the left" },
@@ -157,7 +165,20 @@ const sectionLayouts = {
   ],
   plans: [{ id: "pricing-comparison", label: "Plan comparison" }],
   pricing: [{ id: "pricing-comparison", label: "Plan comparison" }],
-  services: [{ id: "services-editorial", label: "Editorial list" }],
+  services: [
+    { id: "services-editorial", label: "Editorial list" },
+    { id: "services-packages", label: "Packages" },
+    { id: "services-index", label: "Service index" },
+  ],
+  stats: [
+    { id: "stats-metric-index", label: "Metric index" },
+    { id: "stats-summary-band", label: "Summary band" },
+  ],
+  testimonials: [
+    { id: "testimonials-quote-pair", label: "Quote pair" },
+    { id: "testimonials-project-spotlight", label: "Project spotlight" },
+  ],
+  text: [{ id: "text-pull-quote", label: "Pull quote essay" }],
 } as const;
 
 type SectionLayout = (typeof sectionLayouts)[keyof typeof sectionLayouts][number];

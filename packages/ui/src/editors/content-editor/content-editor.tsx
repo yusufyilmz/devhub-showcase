@@ -107,6 +107,34 @@ function ItemFields({ item, onChange, type, view }: ItemFieldsOptions) {
   );
 }
 
+function ServiceLayoutFields({
+  item,
+  layout,
+  onChange,
+}: Pick<ItemFieldsOptions, "item" | "onChange"> & {
+  layout: NonNullable<CustomSection["options"]>["layout"];
+}) {
+  if (layout === "services-packages") {
+    return (
+      <EditorField
+        label="Package price"
+        onChange={(value) => onChange({ ...item, value })}
+        value={item.value ?? ""}
+      />
+    );
+  }
+  if (layout === "services-index") {
+    return (
+      <EditorField
+        label="Service category"
+        onChange={(period) => onChange({ ...item, period })}
+        value={item.period ?? ""}
+      />
+    );
+  }
+  return null;
+}
+
 export function SectionContentEditor({
   section,
   type,
@@ -153,7 +181,14 @@ export function SectionContentEditor({
             maxItems={30}
             onChange={(items) => onChange({ ...section, items })}
             render={(item, change) => (
-              <ItemFields item={item} onChange={change} type={type} view={definition.view} />
+              <>
+                <ItemFields item={item} onChange={change} type={type} view={definition.view} />
+                <ServiceLayoutFields
+                  item={item}
+                  layout={section.options?.layout}
+                  onChange={change}
+                />
+              </>
             )}
             title="Section items"
           />

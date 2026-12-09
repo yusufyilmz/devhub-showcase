@@ -2,11 +2,18 @@
 
 import { cn } from "cn";
 
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { PostPreview } from "./PostPreview";
 import { Posts } from "./Posts";
 import { SectionPostsView } from "./SectionPostsView";
+
+const earlierStories = {
+  en: "Earlier stories",
+  es: "Artículos anteriores",
+  tr: "Önceki yazılar",
+};
 
 export function BlogPageSection(props: SectionProps) {
   const { section, language } = props;
@@ -39,6 +46,7 @@ export function BlogPageSection(props: SectionProps) {
 
   const [featured, ...posts] = section.items;
   const headingId = `${section.id}-heading`;
+  const archiveHeadingId = `${section.id}-archive-heading`;
   return (
     <section
       aria-labelledby={headingId}
@@ -55,7 +63,10 @@ export function BlogPageSection(props: SectionProps) {
         )}
       >
         <h2
-          className="m-0 text-balance text-3xl font-semibold tracking-tight @lg:text-5xl"
+          className={cn(
+            "m-0 text-balance text-3xl tracking-tight wrap-anywhere @lg:text-5xl",
+            split ? "font-serif font-normal" : "font-semibold",
+          )}
           id={headingId}
         >
           {section.title}
@@ -76,13 +87,24 @@ export function BlogPageSection(props: SectionProps) {
           <PostPreview item={featured} language={language} variant={split ? "card" : "featured"} />
           {posts.length > 0 &&
             (split ? (
-              <ul className="m-0 grid min-w-0 list-none content-start gap-md p-0">
-                {posts.map((item) => (
-                  <li className="@container min-w-0" key={item.id}>
-                    <PostPreview item={item} language={language} variant="row" />
-                  </li>
-                ))}
-              </ul>
+              <section
+                aria-labelledby={archiveHeadingId}
+                className="grid min-w-0 content-start gap-md"
+              >
+                <SectionHeading
+                  className="[&_h3]:text-lg"
+                  id={archiveHeadingId}
+                  level={3}
+                  title={earlierStories[language ?? "en"]}
+                />
+                <ul className="m-0 grid min-w-0 list-none gap-md p-0">
+                  {posts.map((item) => (
+                    <li className="@container min-w-0" key={item.id}>
+                      <PostPreview headingLevel={4} item={item} language={language} variant="row" />
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ) : (
               <Posts language={language} section={{ ...section, items: posts }} />
             ))}

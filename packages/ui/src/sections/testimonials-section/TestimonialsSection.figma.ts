@@ -5,6 +5,12 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const layout =
+  instance.getEnum("Layout", {
+    "Project spotlight": "testimonials-project-spotlight",
+    "Quote pair": "testimonials-quote-pair",
+  }) ?? "testimonials-quote-pair";
+const spotlight = layout === "testimonials-project-spotlight";
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
@@ -34,26 +40,33 @@ const fixture = {
   visible: true,
 };
 
-const items = [
-  {
-    ...fixture.items[0],
-    body: instance.getString("Item 1 body"),
-    title: instance.getString("Item 1 title"),
-    value: instance.getString("Item 1 value"),
-  },
-  {
-    ...fixture.items[1],
-    body: instance.getString("Item 2 body"),
-    title: instance.getString("Item 2 title"),
-    value: instance.getString("Item 2 value"),
-  },
-];
+const lead = {
+  ...fixture.items[0],
+  body: instance.getString("Item 1 body"),
+  title: instance.getString("Item 1 title"),
+  value: instance.getString("Item 1 value"),
+};
+const items = spotlight
+  ? [{ ...lead, imageUrl: "/examples/atlas-interface.svg" }]
+  : [
+      lead,
+      {
+        ...fixture.items[1],
+        body: instance.getString("Item 2 body"),
+        title: instance.getString("Item 2 title"),
+        value: instance.getString("Item 2 value"),
+      },
+    ];
 
 const section = {
   ...fixture,
   id: `custom-testimonials-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
   items,
-  options: { ...fixture.options, description: instance.getString("Section description") },
+  options: {
+    ...fixture.options,
+    description: spotlight ? undefined : instance.getString("Section description"),
+    layout,
+  },
   title: instance.getString("Section title"),
 };
 

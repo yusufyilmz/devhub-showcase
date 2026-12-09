@@ -7,6 +7,7 @@ import { ServicesSection } from "./ServicesSection";
 
 const researchBody =
   "Interviews and usability testing for public services, with a practical research brief your team can use to decide what to design next.";
+const shortResearchBody = "Interviews, synthesis, and usability tests.";
 
 const cards = {
   ...sectionStory("services").section,
@@ -28,12 +29,21 @@ const cards = {
   title: "Design services",
 };
 
+const compactCards = {
+  ...cards,
+  items: cards.items.map((item) =>
+    item.id === "research" ? { ...item, body: shortResearchBody } : item,
+  ),
+};
+
+const fullBleed = { layout: "fullscreen", pageCanvas: true };
+
 const meta = {
   args: { section: cards },
   component: ServicesSection,
   decorators: [
-    (Story) => (
-      <PortfolioStoryFrame>
+    (Story, context) => (
+      <PortfolioStoryFrame fullBleed={context.parameters.pageCanvas === true}>
         <Story />
       </PortfolioStoryFrame>
     ),
@@ -53,9 +63,13 @@ export const Compact: Story = {
   args: { section: { ...cards, options: { ...cards.options, columns: 1 } } },
 };
 export const Gallery: Story = { args: { section: { ...cards, renderer: "gallery" } } };
-export const List: Story = { args: { section: { ...cards, renderer: "list" } } };
+export const List: Story = {
+  args: { section: { ...compactCards, renderer: "list" } },
+  parameters: fullBleed,
+};
 export const Carousel: Story = {
-  args: { section: { ...cards, renderer: "carousel" } },
+  args: { section: { ...compactCards, renderer: "carousel" } },
+  parameters: fullBleed,
   play: async ({ canvas, userEvent }) => {
     const next = canvas.getByRole("button", { name: "Next items" });
     await userEvent.click(next);
@@ -63,19 +77,21 @@ export const Carousel: Story = {
   },
 };
 export const Accordion: Story = {
-  args: { section: { ...cards, renderer: "accordion" } },
+  args: { section: { ...compactCards, renderer: "accordion" } },
+  parameters: fullBleed,
   play: async ({ canvas, userEvent }) => {
     const firstItem = canvas.getByText("Design research", { exact: true });
     await userEvent.tab();
     await expect(firstItem).toHaveFocus();
     await userEvent.click(firstItem);
-    await expect(canvas.getByText(researchBody)).toBeVisible();
+    await expect(canvas.getByText(shortResearchBody)).toBeVisible();
     await userEvent.click(firstItem);
-    await expect(canvas.getByText(researchBody)).not.toBeVisible();
+    await expect(canvas.getByText(shortResearchBody)).not.toBeVisible();
   },
 };
 export const Tabs: Story = {
-  args: { section: { ...cards, renderer: "tabs" } },
+  args: { section: { ...compactCards, renderer: "tabs" } },
+  parameters: fullBleed,
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await userEvent.keyboard("{ArrowRight}");
@@ -134,5 +150,95 @@ export const Editorial: Story = {
     await expect(
       canvas.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent),
     ).toEqual(["Identity", "Digital", "Direction"]);
+  },
+};
+
+export const Packages: Story = {
+  args: {
+    section: {
+      ...cards,
+      items: [
+        {
+          body: "Coordination only",
+          details: ["Run sheet", "Supplier contact", "One lead on site"],
+          id: "the-day",
+          title: "The day",
+          url: "",
+          value: "from €600",
+        },
+        {
+          body: "Dinner, styled",
+          details: ["Flowers and linen", "Candles and place cards", "Set up and clear"],
+          id: "the-table",
+          title: "The table",
+          url: "",
+          value: "from €1,400",
+        },
+        {
+          body: "Planning to last dance",
+          details: ["Venue search", "Styling", "Two leads on site"],
+          id: "the-whole-thing",
+          title: "The whole thing",
+          url: "",
+          value: "by proposal",
+        },
+      ],
+      options: { layout: "services-packages" },
+      title: "Three ways to hand it over",
+    },
+  },
+  parameters: fullBleed,
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+    await expect(canvas.getByText("from €600")).toBeVisible();
+    await expect(canvas.getByText("Two leads on site")).toBeVisible();
+  },
+};
+
+export const ServiceIndex: Story = {
+  args: {
+    section: {
+      ...cards,
+      items: [
+        {
+          body: "Seasonal stems, collected the next morning.",
+          id: "flowers",
+          period: "Flowers",
+          title: "Arches, tables and arms",
+          url: "",
+        },
+        {
+          body: "Set before the first guest, cleared after the last.",
+          id: "tables",
+          period: "Tables",
+          title: "Linen, candles and place cards",
+          url: "",
+        },
+        {
+          body: "Run sheet and supplier contact.",
+          id: "timing",
+          period: "Timing",
+          title: "One lead on the day",
+          url: "",
+        },
+        {
+          body: "By proposal.",
+          id: "planning",
+          period: "Planning",
+          title: "From venue search to last dance",
+          url: "",
+        },
+      ],
+      options: {
+        description: "Choose individual services for the ceremony, dinner or reception.",
+        layout: "services-index",
+      },
+      title: "À la carte services",
+    },
+  },
+  parameters: fullBleed,
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(4);
+    await expect(canvas.getByText("Flowers", { exact: true })).toBeVisible();
   },
 };

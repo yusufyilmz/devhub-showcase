@@ -1,0 +1,9 @@
+.legal-reading {
+  container: legal / inline-size;
+}
+
+@container legal (width < 36rem) {
+  .legal-reading-navigation[data-single-clause="true"] {
+    display: none;
+  }
+}

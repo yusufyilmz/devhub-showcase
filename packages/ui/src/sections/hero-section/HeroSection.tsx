@@ -15,6 +15,10 @@ export function HeroSection({ section, language, preview }: SectionProps) {
   const { actionUrl, alignment, background, description, layout, mediaUrl } = section.options ?? {};
   const cinematic = layout === "hero-cinematic";
   const centered = cinematic || layout === "hero-centered";
+  const visual =
+    !cinematic && isSectionImage(mediaUrl) ? (
+      <WorkMedia imageUrl={mediaUrl} title={section.title} />
+    ) : undefined;
   const copy = getPortfolioCopy(language);
   return (
     <HeroBlock
@@ -34,9 +38,18 @@ export function HeroSection({ section, language, preview }: SectionProps) {
       layout={centered || layout === "hero-cover" ? layout : undefined}
       title={section.title}
       visual={
-        !cinematic && isSectionImage(mediaUrl) ? (
-          <WorkMedia imageUrl={mediaUrl} title={section.title} />
-        ) : undefined
+        layout === "hero-centered" && visual ? (
+          <div className="hero-centered-preview">
+            <span aria-hidden="true" className="hero-centered-preview-indicators">
+              <span />
+              <span />
+              <span />
+            </span>
+            {visual}
+          </div>
+        ) : (
+          visual
+        )
       }
     >
       {section.items.length > 0 && (

@@ -4,11 +4,14 @@ import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { ServicesEditorial } from "./ServicesEditorial";
+import { ServicesIndex, ServicesPackages } from "./ServicesLayouts";
 
 export function ServicesSection(props: SectionProps) {
   const { section } = props;
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
   if (section.options?.layout === "services-editorial") return <ServicesEditorial {...props} />;
+  if (section.options?.layout === "services-packages") return <ServicesPackages {...props} />;
+  if (section.options?.layout === "services-index") return <ServicesIndex {...props} />;
   const grid = section.renderer === "cards" || section.renderer === "gallery";
   const heading = (
     <>
@@ -30,6 +33,7 @@ export function ServicesSection(props: SectionProps) {
       data-columns={section.options?.columns ?? 3}
       data-section-type="services"
       data-services-grid={grid ? section.renderer : undefined}
+      data-services-renderer={section.renderer}
       id={section.id}
     >
       {grid && section.items.length > 0 ? (

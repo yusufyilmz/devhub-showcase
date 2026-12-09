@@ -1,5 +1,7 @@
 /** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo*/
 
+import "./cta-section.css";
+
 import { ArrowUpRight } from "lucide-react";
 
 import { getPortfolioCopy, getSocialWork } from "@shared/types";
@@ -50,39 +52,45 @@ export function CTASection(props: SectionProps) {
   return (
     <CTABlock
       actions={
-        actions.length > 0 ? (
-          actions.map((item, index) => (
-            <StudioButton
-              endIcon={<ArrowUpRight />}
-              href={item.url}
-              key={item.id}
-              variant={index === 0 ? "default" : "outline"}
-            >
-              {item.title}
-            </StudioButton>
-          ))
-        ) : actionUrl && safeLink(actionUrl) ? (
-          <StudioButton endIcon={<ArrowUpRight />} href={actionUrl} variant="default">
-            {getPortfolioCopy(language).exploreWork}
-          </StudioButton>
+        actions.length > 0 || (actionUrl && safeLink(actionUrl)) || details.length > 0 ? (
+          <div className="cta-section-action-panel">
+            <div className="flex min-w-0 flex-wrap gap-s">
+              {actions.length > 0 ? (
+                actions.map((item, index) => (
+                  <StudioButton
+                    endIcon={<ArrowUpRight />}
+                    href={item.url}
+                    key={item.id}
+                    variant={index === 0 ? "default" : "outline"}
+                  >
+                    {item.title}
+                  </StudioButton>
+                ))
+              ) : actionUrl && safeLink(actionUrl) ? (
+                <StudioButton endIcon={<ArrowUpRight />} href={actionUrl} variant="default">
+                  {getPortfolioCopy(language).exploreWork}
+                </StudioButton>
+              ) : null}
+            </div>
+            {details.length > 0 && (
+              <div className="grid min-w-0 max-w-prose gap-s text-sm text-muted-foreground">
+                {details.map((item) => (
+                  <div key={item.id}>
+                    {!safeLink(item.url) && <h3 className="text-base">{item.title}</h3>}
+                    <ItemContent hideLink item={item} language={language} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         ) : undefined
       }
+      className="cta-conversion-section @container"
       data-section-type="cta"
       description={description}
       headingId={`${section.id}-heading`}
       id={section.id}
       title={section.title}
-    >
-      {details.length > 0 && (
-        <div className="grid w-full max-w-prose gap-s">
-          {details.map((item) => (
-            <div key={item.id}>
-              {!safeLink(item.url) && <h3 className="text-base">{item.title}</h3>}
-              <ItemContent hideLink item={item} language={language} />
-            </div>
-          ))}
-        </div>
-      )}
-    </CTABlock>
+    />
   );
 }

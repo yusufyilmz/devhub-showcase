@@ -5,42 +5,37 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-
-// Example data comes from the matching repository section fixture.
-const fixture = {
-  items: [
-    {
-      id: "text-1",
-      title: "First steps",
-      url: "",
-    },
-  ],
-  options: {
-    columns: 3,
-    description: "An example of long-form text in a portfolio.",
-  },
-  renderer: "text",
-  sectionType: "text",
-  title: "A note on process",
-  visible: true,
-};
+const layout = instance.getEnum("Layout", {
+  "Pull quote essay": "text-pull-quote",
+  "Reading column": "reading",
+});
+const bodyPassage = instance.getString("Body passage");
+const closingPassage = instance.getString("Closing passage");
+const pullQuote = layout === "text-pull-quote";
 
 const items = [
   {
-    ...fixture.items[0],
-    body: [instance.getString("Body passage"), instance.getString("Closing passage")]
-      .filter(Boolean)
-      .join("\n\n"),
+    body: pullQuote ? bodyPassage : [bodyPassage, closingPassage].filter(Boolean).join("\n\n"),
+    id: "text-1",
     title: instance.getString("Item 1 title"),
+    url: "",
   },
 ];
+if (pullQuote && closingPassage) {
+  items.push({ body: closingPassage, id: "text-quote", title: "Pull quote", url: "" });
+}
 
 const section = {
-  ...fixture,
   id: `custom-text-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
   items,
-  options: { ...fixture.options, description: instance.getString("Section description") },
+  options: {
+    description: instance.getString("Section description"),
+    layout: pullQuote ? layout : undefined,
+  },
+  renderer: "text",
+  sectionType: "text",
   title: instance.getString("Section title"),
+  visible: true,
 };
 
 export default {

@@ -8,6 +8,15 @@ export {
   PortfolioAboutSection,
 } from "./about-section";
 export { AccordionSection, AccordionSectionEditor } from "./accordion-section";
+export {
+  AnnouncementTicker,
+  type AnnouncementTickerProps,
+} from "./announcement-ticker/AnnouncementTicker";
+export {
+  type ArticleContentBlock,
+  ArticleContentSection,
+  type ArticleContentSectionProps,
+} from "./article-content-section/ArticleContentSection";
 export { AwardsSection, AwardsSectionEditor } from "./awards-section";
 export {
   BlogPageSection,
@@ -28,6 +37,10 @@ export {
   LanguagesEditor,
   ProjectsEditor,
 } from "./careers-section";
+export {
+  CaseStudySection,
+  type CaseStudySectionProps,
+} from "./case-study-section/CaseStudySection";
 export { ClientsSection, ClientsSectionEditor } from "./clients-section";
 export {
   ContactFormSection,
@@ -48,6 +61,10 @@ export { CVSection } from "./cv-section";
 export { DashboardSection, DashboardSectionEditor } from "./dashboard-section";
 export { EducationsSection } from "./education-section";
 export { EducationItem } from "./education-section/EducationItem";
+export {
+  EventScheduleSection,
+  type EventScheduleSectionProps,
+} from "./event-schedule-section/EventScheduleSection";
 export { ExperienceSection } from "./experience-section";
 export { ExperienceItem } from "./experience-section/ExperienceItem";
 export { ExperienceList } from "./experience-section/ExperienceList";
@@ -109,6 +126,7 @@ export { PlansSection, PlansSectionEditor } from "./plans-section";
 export { PostsGridSection, PostsGridSectionEditor } from "./posts-grid-section";
 export { PricingSection, PricingSectionEditor } from "./pricing-section";
 export { ProfileSection, ProfileSectionEditor } from "./profile-section";
+export { ProgramsSection, type ProgramsSectionProps } from "./programs-section/ProgramsSection";
 export { ProjectsSection as PortfolioProjectsSection } from "./project-section";
 export { ProjectForm } from "./project-section/ProjectForm";
 export { ProjectItem } from "./project-section/ProjectItem";
@@ -126,6 +144,10 @@ export {
 export { ReferralSection } from "./referral-section";
 export { ReferralItem } from "./referral-section/ReferralItem";
 export * from "./renderers";
+export {
+  ResearchTeachingSection,
+  type ResearchTeachingSectionProps,
+} from "./research-teaching-section/ResearchTeachingSection";
 export { ReviewSection } from "./review-section";
 export { ReviewButton } from "./review-section/ReviewButton";
 export { Section, SectionFrame, SectionHeading, SectionItemCard } from "./section";
@@ -190,6 +212,10 @@ export { TextSection, TextSectionEditor } from "./text-section";
 export { TimelineSection, TimelineSectionEditor } from "./timeline-section";
 export type { SectionEditorProps, SectionProps } from "./types";
 export { VideoSection, VideoSectionEditor } from "./video-section";
+export {
+  WeeklyPlannerSection,
+  type WeeklyPlannerSectionProps,
+} from "./weekly-planner-section/WeeklyPlannerSection";
 export {
   WorkExperienceSection,
   WorkExperienceSectionEditor,

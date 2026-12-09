@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it } from "vitest";
 
+import { customSectionSchema } from "@shared/types";
+
 import type { SectionProps } from "../types";
 import { ServicesSection } from "./ServicesSection";
 
@@ -32,5 +34,32 @@ describe("ServicesSection editorial layout", () => {
     expect(renderToStaticMarkup(<ServicesSection section={{ ...section, visible: false }} />)).toBe(
       "",
     );
+  });
+
+  it.each([
+    ["services-packages", "From €600"],
+    ["services-index", "Research"],
+  ] as const)("accepts and renders saved %s sections", (layout, expected) => {
+    const saved = customSectionSchema.parse({
+      ...section,
+      items: [
+        {
+          body: "Interviews and usability tests.",
+          id: "00000000-0000-4000-8000-000000000001",
+          period: "Research",
+          title: "Design research",
+          url: "",
+          value: "From €600",
+        },
+      ],
+      options: { layout },
+      sectionType: "services",
+    });
+
+    const html = renderToStaticMarkup(<ServicesSection section={saved} />);
+
+    expect(html).toContain(`data-section-layout="${layout}"`);
+    expect(html).toContain(expected);
+    expect(html).toContain("Design research");
   });
 });

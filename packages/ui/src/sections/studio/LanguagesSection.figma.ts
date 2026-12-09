@@ -4,19 +4,27 @@
 
 import figma from "figma";
 
+const instance = figma.selectedInstance;
+const languages = [
+  { language: "Turkish", proficiency: "Native" },
+  { language: "English", proficiency: "Fluent" },
+  { language: "Spanish", proficiency: "Intermediate" },
+].map(({ language, proficiency }, index) => {
+  const item = instance.findInstance(language);
+  return {
+    id: `example-language-${index + 1}`,
+    language: item?.type === "INSTANCE" ? item.getString("Language") : language,
+    proficiency: item?.type === "INSTANCE" ? item.getString("Level") : proficiency,
+  };
+});
+
 const profile = {
   about: ["I work with cultural organizations and research teams."],
   education: [],
   email: "",
   experiences: [],
   github: "",
-  languages: [
-    {
-      id: "example-language",
-      language: "Spanish",
-      proficiency: "Fluent",
-    },
-  ],
+  languages,
   linkedin: "",
   location: "Barcelona, Spain",
   name: "Alex Morgan",

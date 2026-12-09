@@ -1,0 +1,44 @@
+.cta-conversion-section > div {
+  gap: var(--spacing-sm);
+  justify-items: start;
+  padding: clamp(1.25rem, 5cqi, 4.5rem);
+  text-align: start;
+  background: var(--card);
+}
+
+.cta-conversion-section > div > :has(> .cta-section-action-panel) {
+  display: grid;
+  width: 100%;
+}
+
+.cta-section-action-panel {
+  display: grid;
+  gap: var(--spacing-sm);
+  align-content: center;
+  min-width: 0;
+}
+
+@container (max-width: 28rem) {
+  .cta-section-action-panel a[data-slot="button"] {
+    width: 100%;
+  }
+}
+
+@container (min-width: 62rem) {
+  .cta-conversion-section > div:has(.cta-section-action-panel) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    column-gap: var(--spacing-xl);
+    align-content: center;
+  }
+
+  .cta-conversion-section > div:has(.cta-section-action-panel) > :is(h2, p) {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .cta-conversion-section > div > :has(> .cta-section-action-panel) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+  }
+}

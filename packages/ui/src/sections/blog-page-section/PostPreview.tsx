@@ -15,7 +15,9 @@ export function PostPreview({
   item,
   language,
   variant = "card",
-}: PostOptions & { variant?: "card" | "featured" | "row" }) {
+  headingLevel = 3,
+}: PostOptions & { variant?: "card" | "featured" | "row"; headingLevel?: 3 | 4 }) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   const social = getSocialWork(item.url);
   const linked = safeLink(item.url) && !social;
   const hasMedia = isSectionImage(item.imageUrl) || Boolean(social);
@@ -46,7 +48,7 @@ export function PostPreview({
           )}
         >
           <PostMetadata item={item} />
-          <h3
+          <Heading
             className={cn(
               "m-0 text-balance text-lg leading-tight font-semibold tracking-tight",
               variant === "featured" && "text-2xl @2xl:text-3xl",
@@ -63,7 +65,7 @@ export function PostPreview({
             ) : (
               item.title
             )}
-          </h3>
+          </Heading>
           <div className="grid min-w-0 gap-s text-sm leading-relaxed text-muted-foreground [&_p]:m-0 [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:ps-md">
             <ItemContent hideLink hideMedia hideMetadata item={item} language={language} />
           </div>

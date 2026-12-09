@@ -90,6 +90,7 @@
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
 - [Features Bento and Walkthrough](#section-library-features)
+- [Section Library layout reconciliation](#section-library-layouts)
 - [Private section templates and reviewed JSON import/export](#section-templates)
 - [Published branding, metadata and private/missing responses](#seo)
 - [Shared buttons](#shared-buttons)
@@ -213,6 +214,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
 | Features Bento and Walkthrough | Local Storybook and portfolio section editor | [Open guide](#section-library-features) |
+| Section Library layout reconciliation | Local Storybook and portfolio section options | [Open guide](#section-library-layouts) |
 | Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
 | Independent website and CV languages | Implemented; authored text is not automatically translated | [Open guide](#language) |
 | PDF settings and ATS layouts — task 27 | Implemented; ATS compatibility is not guaranteed | [Open guide](#cv-layouts) |
@@ -1745,6 +1747,26 @@ Return to the [manual testing index](#index).
 | 1 | [Bento](http://127.0.0.1:6006/?path=/story/ui-sections-features-section--bento-grid) | `/?path=/story/ui-sections-features-section--bento-grid` | Select Platform Dark. Compare 1440, 768 and 375 px. | Wide places the lead tile beside the two supporting tiles. Tablet and phone stack the three cards in reading order. | Chromium confirmed columns, loaded 4:3 artwork and no horizontal overflow at all three widths. |
 | 2 | [Walkthrough](http://127.0.0.1:6006/?path=/story/ui-sections-features-section--walkthrough) | `/?path=/story/ui-sections-features-section--walkthrough` | Repeat at the three widths. Switch phone to White Light and tablet to Copper Dark. | The wide preview sits beside the list. At narrower widths it precedes the three feature rows. Each row keeps its own icon and title. | Chromium confirmed columns, artwork sizing, and overflow in the five checked width and theme combinations. |
 | 3 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Add or open Features in Custom sections. Select Walkthrough, change an item icon, save and reload. | The layout and icon persist. A section saved without a layout still opens with its original renderer. | The saved profile schema and shared section preview passed local tests. The browser save and reload flow was not run. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## section-library-layouts
+
+Run `pnpm storybook` and select Platform Dark unless the family has a different approved palette. Use fictional content. For authoring, use the local Studio fixture owner on port 3100.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Accordion Prototype](http://127.0.0.1:6006/?path=/story/ui-sections-accordion-section--prototype) and [Tabs Outcome](http://127.0.0.1:6006/?path=/story/ui-sections-tabs-section--outcome) | `/?path=/story/ui-sections-accordion-section--prototype` and `/?path=/story/ui-sections-tabs-section--outcome` | Compare selected and expanded states. Use Enter on disclosures and arrow keys on tabs. | Only the intended panel is initially active. Keyboard interaction updates the active panel. | The Structure batch passed 22 browser stories, including these controls. |
+| 2 | [Pull Quote](http://127.0.0.1:6006/?path=/story/ui-sections-text-section--pull-quote) and [Specimen Board](http://127.0.0.1:6006/?path=/story/ui-sections-custom-section--specimen-board) | `/?path=/story/ui-sections-text-section--pull-quote` and `/?path=/story/ui-sections-custom-section--specimen-board` | Compare 1440, 768 and 375 px. For an authored Pull Quote, enter the passage as the first section item and the quote as the second. | The quote sits beside the passage when wide and follows it when narrow. Specimen images keep their text and reading order. | The layouts passed focused browser stories. |
+| 3 | [Services Packages](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--packages) and [Service index](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--service-index) | `/?path=/story/ui-sections-services-section--packages` and `/?path=/story/ui-sections-services-section--service-index` | Check cards and price against the index rows and optional category. Switch to phone width. | The cards stack and the index retains its headings and descriptions. | Twelve Services browser stories and four focused unit tests passed. |
+| 4 | [Workshop comparison](http://127.0.0.1:6006/?path=/story/ui-sections-plans-section--plan-comparison) | `/?path=/story/ui-sections-plans-section--plan-comparison` | Check the two-plan table on phone and tab to the comparison region. | Both offers fit and their inclusion indicators stay associated with their row and column headers. | See [category evidence](../../.agents/plans/2026-12-08-ui-implementation-and-code-connect-plan.md#december-9-category-verification). |
+| 5 | [Contact Form](http://127.0.0.1:6006/?path=/docs/ui-sections-contact-form-section--docs) | `/?path=/docs/ui-sections-contact-form-section--docs` | Review the Project and Inline inquiry stories. Complete required fields and use the mail action. | Required fields remain accessible, and the action opens a local email draft using the authored destination. | Four Contact & Conversion story files passed 14 Chromium tests. |
+| 6 | [Case Study](http://127.0.0.1:6006/?path=/story/ui-sections-case-study--project-facts-and-chapters) and [Article Content](http://127.0.0.1:6006/?path=/story/ui-sections-article-content--reading-column) | `/?path=/story/ui-sections-case-study--project-facts-and-chapters` and `/?path=/story/ui-sections-article-content--reading-column` | Check desktop and phone heading order, case facts, chapters, and article reading width. | The wide Case Study has three chapters per row. Phone stacks them. The article centers its reading column. | Four browser stories passed. The desktop and phone content layouts rendered without overflow. Exact art is pending. |
+| 7 | [Research and Teaching](http://127.0.0.1:6006/?path=/story/ui-sections-research-and-teaching--courses-by-term) and [Programs](http://127.0.0.1:6006/?path=/story/ui-sections-programs--supplied-artwork) | `/?path=/story/ui-sections-research-and-teaching--courses-by-term` and `/?path=/story/ui-sections-programs--supplied-artwork` | Compare the term index and featured hierarchy at desktop and phone widths. | Term and degree stay with their course. Supporting programs retain media and titles. | Five browser stories passed. Exact Programs artwork is pending. |
+| 8 | [Prompt Starter](http://127.0.0.1:6006/?path=/story/ui-chat-prompt-starter--default) | `/?path=/story/ui-chat-prompt-starter--default` | Choose a starter, edit the draft, and explicitly send. | A starter fills the draft and keeps it editable before send. | See [category evidence](../../.agents/plans/2026-12-08-ui-implementation-and-code-connect-plan.md#december-9-category-verification). |
+| 9 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Save an existing section and duplicate it, then reload the editor and public preview. | Existing layout defaults and content persist. Newly chosen section layouts stay selected. | Local schema and section preview tests cover the added authorable layout IDs. Browser save and reload was not run. |
 
 Return to the [manual testing index](#index).
 

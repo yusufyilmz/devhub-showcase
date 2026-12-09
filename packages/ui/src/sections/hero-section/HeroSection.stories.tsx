@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import type { SectionOptions } from "@shared/types";
 
@@ -75,6 +76,14 @@ export const CenteredIntroduction: Story = {
         layout: "hero-centered",
       },
     },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading", { name: "Design for public life" })).toBeVisible();
+    await expect(canvas.getByRole("img", { name: "Design for public life" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: /Explore my work/ })).toHaveAttribute(
+      "href",
+      "https://example.com/projects",
+    );
   },
 };
 

@@ -13,8 +13,12 @@ export type ProjectListProps = {
 };
 
 export interface ProjectsSectionProps {
+  description?: string;
   language?: PortfolioLanguage;
+  layout?: "featured" | "index";
+  projectActionLabel?: string;
   projects: ProjectWithCompanyAndSkills[];
+  title?: string;
 }
 
 export type ProjectItemOptions = {

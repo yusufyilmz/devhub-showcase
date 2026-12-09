@@ -42,6 +42,16 @@ const items = instance
         ]
       : [],
   );
+
+if (renderer === "tabs") {
+  const inactiveTab = instance.findInstance("Unselected tab");
+  if (inactiveTab.type === "INSTANCE") {
+    const title = inactiveTab.getString("Label").trim();
+    // The inactive panel has no authored body or destination in this specimen.
+    if (title) items.push({ body: "", id: inactiveTab.id, title, url: "" });
+  }
+}
+
 const section = {
   id,
   items,

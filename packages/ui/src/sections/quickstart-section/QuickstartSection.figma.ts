@@ -26,17 +26,16 @@ const fixture = {
   ],
   options: {
     columns: 3,
-    description: "Preview a project on your own machine.",
+    description: "Install the dependencies, then start the development server.",
   },
   renderer: "steps",
   sectionType: "quickstart",
-  title: "Quickstart",
+  title: "Run the project locally",
   visible: true,
 };
 
 const layers = instance.findLayers(
-  (layer) =>
-    layer.type === "INSTANCE" && layer.name === "OPUS / REVIEW / Quickstart / Terminal step",
+  (layer) => layer.type === "INSTANCE" && layer.name === "Quickstart / Terminal step",
 );
 const items = fixture.items.map((item, index) => {
   const layer = layers[index];

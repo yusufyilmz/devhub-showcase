@@ -1,5 +1,6 @@
-import { ArrowDownRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
+import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import type { SectionProps } from "../types";
 
 export function TableOfContents({ anchors, section }: SectionProps) {
@@ -8,33 +9,38 @@ export function TableOfContents({ anchors, section }: SectionProps) {
 
   return (
     <nav
-      aria-label={section.title}
-      className="grid w-full max-w-lg scroll-mt-24 gap-s rounded-xl border border-border/75 bg-card p-md text-card-foreground sm:p-lg"
+      aria-labelledby={`${section.id}-heading`}
+      className="@container/table-of-contents w-full min-w-0 scroll-mt-24 py-xl @min-[64rem]:py-2xl"
       data-section-type="table-of-contents"
       id={section.id}
     >
-      <h2 className="m-0 text-base font-semibold tracking-tight">{section.title}</h2>
-      {section.options?.description && (
-        <p className="m-0 text-sm leading-relaxed text-muted-foreground">
-          {section.options.description}
-        </p>
-      )}
-      <ol className="m-0 grid list-none divide-y divide-border/70 p-0">
-        {entries.map(({ id, title }) => (
-          <li className="min-w-0" key={id}>
-            <a
-              className="flex items-center justify-between gap-md rounded-sm py-s text-sm font-medium wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              href={`#${id}`}
-            >
-              {title}
-              <ArrowDownRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-muted-foreground"
-              />
-            </a>
-          </li>
-        ))}
-      </ol>
+      <div className="grid min-w-0 items-start gap-lg @min-[56rem]/table-of-contents:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] @min-[56rem]/table-of-contents:gap-xl">
+        <SectionHeading
+          className="@min-[40rem]/table-of-contents:[&_[data-heading-variant]]:text-6xl"
+          description={section.options?.description}
+          id={`${section.id}-heading`}
+          level={2}
+          title={section.title}
+          variant="display"
+        />
+        {/* biome-ignore lint/a11y/noRedundantRoles: Retain ordered list semantics in Safari when markers are hidden. */}
+        <ol className="m-0 grid list-none p-0" role="list">
+          {entries.map(({ id, title }, index) => (
+            <li className="min-w-0 border-t border-border/70" key={id}>
+              <a
+                className="grid min-w-0 grid-cols-[max-content_minmax(0,1fr)_max-content] items-center gap-md rounded-sm px-s py-md text-lg font-medium wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @min-[40rem]/table-of-contents:text-2xl"
+                href={`#${id}`}
+              >
+                <span aria-hidden="true" className="font-mono text-xs tabular-nums text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {title}
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </nav>
   );
 }

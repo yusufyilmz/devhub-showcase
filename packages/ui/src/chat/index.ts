@@ -18,5 +18,6 @@ export { ChatMessageBubble, type ChatMessageBubbleProps } from "./chat-message/C
 export { ChatSection } from "./chat-section/ChatSection";
 export { ChatSidebar } from "./chat-sidebar/ChatSidebar";
 export { type ChatStarter, ChatWindow, type ChatWindowProps } from "./chat-window";
+export { PromptStarter, type PromptStarterProps } from "./prompt-starter/PromptStarter";
 export { StudioChatScreen } from "./studio-chat-screen/StudioChatScreen";
 export type { ChatSidebarItem, ChatSidebarProps, ChatSidebarSection } from "./types";

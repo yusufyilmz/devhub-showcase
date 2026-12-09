@@ -1,0 +1,45 @@
+.calendar-booking-panel {
+  container-type: inline-size;
+}
+
+.calendar-booking-card[data-slot="card"] {
+  display: grid;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: clamp(1.25rem, 3cqi, 2rem);
+}
+
+.calendar-booking-card .calendar-booking-duration,
+.calendar-booking-details > p {
+  margin: 0;
+}
+
+.calendar-booking-card .calendar-booking-duration {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.calendar-booking-details:empty {
+  display: none;
+}
+
+.calendar-booking-action {
+  display: inline-flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+  justify-self: start;
+  min-width: 0;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.calendar-booking-action svg {
+  flex: none;
+}
+
+@container (min-width: 40rem) {
+  .calendar-booking-card[data-slot="card"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    align-items: center;
+  }
+}

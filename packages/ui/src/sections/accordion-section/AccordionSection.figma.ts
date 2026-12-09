@@ -5,6 +5,14 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
+const expanded = instance.getEnum("Expanded", {
+  Closed: "",
+  Prototype: "accordion-2",
+  Research: "accordion-1",
+});
+const sectionLabel = instance.findInstance("Section label");
+const eyebrow = sectionLabel.type === "INSTANCE" ? sectionLabel.getString("Text") : undefined;
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
@@ -40,6 +48,7 @@ const items = [
   },
   {
     ...fixture.items[1],
+    body: instance.getString("Item 2 body"),
     title: instance.getString("Item 2 title"),
   },
 ];
@@ -53,7 +62,7 @@ const section = {
 };
 
 export default {
-  example: figma.code`<AccordionSection section={${JSON.stringify(section, null, 2)}} />`,
+  example: figma.code`<AccordionSection section={${JSON.stringify(section, null, 2)}}${renderProp("eyebrow", eyebrow)}${renderProp("defaultExpandedItemId", expanded || undefined)} />`,
   id: "mydevstudio-accordion-section",
   imports: ['import { AccordionSection } from "@shared/ui/sections";'],
   metadata: { nestable: true },

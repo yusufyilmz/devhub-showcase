@@ -5,6 +5,10 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const layout = instance.getEnum("Layout", {
+  "Inline inquiry": "inline",
+  "Project inquiry": "contact-split",
+});
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
@@ -13,7 +17,6 @@ const fixture = {
     columns: 3,
     description: "Share a brief outline of what you’re working on.",
     email: "hello@example.com",
-    layout: "contact-split",
   },
   renderer: "list",
   sectionType: "contact-form",
@@ -24,7 +27,11 @@ const fixture = {
 const section = {
   ...fixture,
   id: `custom-contact-form-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
-  options: { ...fixture.options, description: instance.getString("Section description") },
+  options: {
+    ...fixture.options,
+    description: instance.getString("Section description"),
+    layout: layout === "contact-split" ? layout : undefined,
+  },
   title: instance.getString("Section title"),
 };
 

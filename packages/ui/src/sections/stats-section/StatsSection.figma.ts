@@ -5,6 +5,11 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const layout =
+  instance.getEnum("Layout", {
+    "Metric index": "stats-metric-index",
+    "Summary band": "stats-summary-band",
+  }) ?? "stats-metric-index";
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
@@ -66,7 +71,7 @@ const section = {
   ...fixture,
   id: `custom-stats-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
   items,
-  options: { ...fixture.options, description: instance.getString("Section description") },
+  options: { ...fixture.options, description: instance.getString("Section description"), layout },
   title: instance.getString("Section title"),
 };
 

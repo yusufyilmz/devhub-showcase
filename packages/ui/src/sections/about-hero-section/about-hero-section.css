@@ -1,0 +1,50 @@
+.about-hero-split-section {
+  container: about-hero-split / inline-size;
+}
+
+.about-hero-split-grid {
+  display: grid;
+  gap: clamp(1.5rem, 5cqi, 4rem);
+  align-items: center;
+  width: 100%;
+  max-width: 75rem;
+  padding: clamp(2.5rem, 7cqi, 6rem) clamp(1rem, 2.5cqi, 2.5rem);
+  margin-inline: auto;
+}
+
+.about-hero-split-copy {
+  display: grid;
+  gap: var(--spacing-md);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.about-hero-split-copy[data-alignment="center"] {
+  text-align: center;
+}
+
+.about-hero-split-copy[data-alignment="right"] {
+  text-align: end;
+}
+
+.about-hero-split-copy [data-heading-variant] {
+  font-size: clamp(2.5rem, 5.2cqi, 4.75rem);
+  line-height: 1.08;
+}
+
+.about-hero-split-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+@container about-hero-split (min-width: 56.25rem) {
+  .about-hero-split-grid[data-has-artwork] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
