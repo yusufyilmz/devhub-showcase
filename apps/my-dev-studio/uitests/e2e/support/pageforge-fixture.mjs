@@ -38,7 +38,7 @@ async function initialize() {
   `);
   for (const migration of migrations) {
     const file = new URL(
-      `../../../../../supabase/migrations/${migration.startsWith("2026") ? migration : `20261202${migration}`}.sql`,
+      `../../../supabase/migrations/${migration.startsWith("2026") ? migration : `20261202${migration}`}.sql`,
       import.meta.url,
     );
     await db.exec(await readFile(file, "utf8"));

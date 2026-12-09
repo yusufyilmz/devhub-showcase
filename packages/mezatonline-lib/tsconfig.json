@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ES2025"],
+    "types": ["node"]
+  },
+  "extends": "@shared/typescript-config/library.json",
+  "include": ["src/**/*.ts"]
+}

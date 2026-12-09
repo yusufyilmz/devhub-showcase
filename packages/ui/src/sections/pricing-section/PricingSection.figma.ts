@@ -16,7 +16,7 @@ function readText(tier: typeof instance, layerName: string) {
 }
 
 const tiers = instance.findLayers(
-  (layer) => layer.type === "INSTANCE" && layer.name === "OPUS / REVIEW / Pricing / Price tier",
+  (layer) => layer.type === "INSTANCE" && layer.name === "Pricing / Price tier",
 );
 const items = tiers.flatMap((layer) => {
   if (layer.type !== "INSTANCE") return [];

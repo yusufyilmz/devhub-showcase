@@ -4,7 +4,13 @@
 
 import figma from "figma";
 
-import { firstText, instances, join, jsxText, text } from "../../../../code-connect/shadcn/layers";
+import {
+  firstText,
+  instances,
+  join,
+  jsxText,
+  text,
+} from "../../scripts/code-connect/shadcn/layers";
 
 const layer = figma.selectedInstance;
 const open = layer.getEnum("state", { closed: false, open: true });

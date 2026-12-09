@@ -11,7 +11,10 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 | Assistant workflow or CV generation | [Assistant source](../../../../packages/assistant/src) |
 | Persistence, publication or calendar service | [Lib services](../../../../packages/lib/src/services) |
 | Interface locale and translated labels | [Shared i18n](../../../../packages/i18n/src) |
-| Playwright behavior and screenshot suites | [Studio browser tests](../../../../apps/my-dev-studio/uitests) |
+| Marketplace routes, locale or screens | [Mezatonline routes and views](../../../../apps/mezatonline/app) and [messages](../../../../packages/mezatonline-i18n) |
+| Marketplace operations or Supabase bindings | [Mezatonline backend](../../../../packages/mezatonline-lib) |
+| App database configuration or migrations | [MyDevStudio Supabase](../../../../apps/my-dev-studio/supabase) or [Mezatonline Supabase](../../../../apps/mezatonline/supabase) |
+| Browser tests | [Studio fixtures](../../../../apps/my-dev-studio/uitests) and [Mezatonline tests](../../../../apps/mezatonline/tests) |
 
 Keep UI callbacks and fixtures independent of request credentials. Bind session, navigation and transport in the app.
 

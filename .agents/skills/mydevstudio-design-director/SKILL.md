@@ -1,14 +1,14 @@
 ---
 name: mydevstudio-design-director
 description: >-
-  Plan, review, create and update editable MyDevStudio, PageForge and Mezatonline
-  pages in their shared Figma library. Use for page/component inventories,
-  category design tasks, shared UI and section reuse,
-  visual art direction, page and section composition, responsive polish,
-  component and variant reviews, library organization, and Figma Code Connect
-  parity. Also covers visual critiques, sections, templates and Figma-to-code
-  handoff. Backend, tests and code-only fixes without visual design work are
-  outside scope.
+  Plan, review, create and update editable MyDevStudio, PageForge and
+  Mezatonline pages in their shared Figma library. Use for page/component
+  inventories, category design tasks, shared UI and section reuse, visual art
+  direction, page and section composition, responsive polish, component and
+  variant reviews, library organization, and Figma Code Connect parity. Also
+  covers visual critiques, sections, templates and Figma-to-code handoff.
+  Backend, tests and code-only fixes without visual design work are outside
+  scope.
 ---
 
 # MyDevStudio Design Director
@@ -20,7 +20,7 @@ Design premium, usable, theme-correct, editable UI. Visual quality and native Fi
 Identify the product, audience, current repository/ref, app boundary and Figma file before selecting a composition. Keep the existing skill name and shared design system across products; do not apply Studio navigation, PageForge publishing or portfolio assumptions to another app.
 
 - **MyDevStudio / PageForge:** use the existing product direction, approved Studio references and queues below.
-- **Mezatonline:** read [the marketplace profile](references/mezatonline.md) and its current product sources. Use [the app design planning workflow](workflows/app-design-planning.md) for migration-related design inventories and category tasks. Treat `apps/mezatonline` as the intended destination until its existence is verified.
+- **Mezatonline:** read [the marketplace profile](references/mezatonline.md) and its current product sources. Use [the app design planning workflow](workflows/app-design-planning.md) for migration-related design inventories and category tasks. Use the [Mezatonline app instructions](../../../apps/mezatonline/AGENTS.md) for code ownership.
 - **Shared UI / sections:** resolve the canonical owner, real props and consumers in both products. Share a component or composition only when the contract fits; keep product data, authorization and transaction actions in the app adapter.
 
 Track code, Figma and runtime evidence independently. A route, screenshot, completed ticket or matching component name does not prove a native design, reusable contract or working integration. Mark unavailable evidence Not verified.

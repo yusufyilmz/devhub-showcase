@@ -6,18 +6,22 @@ import { createConsoleUI } from "../shared/logger/console-ui.ts";
 
 const log = createConsoleUI("dev-setup");
 
-const root = fileURLToPath(new URL("../../../", import.meta.url));
-const target = new URL("../../../apps/my-dev-studio/.env.development.local", import.meta.url);
+const studio = new URL("../../../apps/my-dev-studio/", import.meta.url);
+const target = new URL(".env.development.local", studio);
 const args = process.argv.slice(2);
 
 async function localSupabaseDefaults() {
-  const result = spawnSync("supabase", ["status", "-o", "json", "--workdir", root], {
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  const result = spawnSync(
+    "supabase",
+    ["status", "-o", "json", "--workdir", fileURLToPath(studio)],
+    {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
   if (result.error || result.status !== 0) {
     throw new Error(
-      "Local Supabase status unavailable. Install the CLI, start Docker and run supabase start from the repository root, then retry.",
+      "Local Supabase status unavailable. Install the CLI, start Docker and run pnpm supabase:start from the repository root, then retry.",
     );
   }
   const status = JSON.parse(result.stdout);
@@ -63,7 +67,7 @@ async function setup() {
     "Created apps/my-dev-studio/.env.development.local. Shell variables take precedence; this file overrides .env.local during development.",
   );
   log.info(
-    "For local login, create a confirmed disposable user in local Studio, set LOCAL_TEST_LOGIN=true and its email/password in this ignored file, then run pnpm --filter my-dev-studio dev.",
+    "For local login, use pnpm devstudio:db:start:full when starting your local stack to access Supabase Studio, then create a confirmed disposable user, set LOCAL_TEST_LOGIN=true and its email/password in this ignored file, then run pnpm --filter my-dev-studio dev.",
   );
 }
 

@@ -1,0 +1,26 @@
+{
+  "name": "@mezatonline/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./locale": "./src/locale.ts",
+    "./messages": "./src/messages/index.ts",
+    "./offer": "./src/offer.ts"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shared/mezatonline-lib": "workspace:*",
+    "@shared/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@shared/typescript-config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

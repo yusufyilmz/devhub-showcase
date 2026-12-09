@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { instances, join, jsxText, text } from "../../../../code-connect/shadcn/layers";
+import { instances, join, jsxText, text } from "../../scripts/code-connect/shadcn/layers";
 
 const layer = figma.selectedInstance;
 const title = text(layer, "Dimensions", "Dimensions");

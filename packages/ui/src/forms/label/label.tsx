@@ -8,9 +8,12 @@ import { Label as LabelPrimitive } from "radix-ui";
 type LabelProps = React.ComponentProps<typeof LabelPrimitive.Root> & {
   /** Show the required marker. Set `required` on the associated control as well. */
   required?: boolean;
+  unstyled?: boolean;
 };
 
-function Label({ className, required, ...props }: LabelProps) {
+function Label({ className, required, unstyled = false, ...props }: LabelProps) {
+  if (unstyled) return <LabelPrimitive.Root className={className} {...props} />;
+
   return (
     <LabelPrimitive.Root
       className={cn(

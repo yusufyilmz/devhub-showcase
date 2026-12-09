@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { text } from "../../../../../code-connect/shadcn/layers";
+import { text } from "../../../scripts/code-connect/shadcn/layers";
 
 const layer = figma.selectedInstance;
 const placeholder = text(layer, "Select an option", "Select an option");

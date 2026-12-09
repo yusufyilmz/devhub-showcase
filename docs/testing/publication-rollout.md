@@ -28,7 +28,7 @@ Apply by migration name and dependency order. The connected migration tool recor
 
 **Update, 2026-11-04:** The manual setup has now run. Read-only verification confirmed all five migration names/versions, three website and three CV snapshots, no anonymous canonical SELECT grant, and no authenticated worker-execution grant. `mydevstudio-publication-worker` is active on `* * * * *`; its latest three recorded runs succeeded. Do not rerun the setup bundle. The separate password migration remains unapplied.
 
-The publication confirmation expired repeatedly without executing. Open [the project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, copy the complete [remaining-setup script](../../supabase/rollout/publication-setup.sql), and run it once. It applies the five pending migrations in one transaction, records the repository versions, then reports public snapshot counts and the active cron job. It requires no credentials in the editor. It deliberately excludes unfinished password-protection work.
+The publication confirmation expired repeatedly without executing. Open [the project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, copy the complete [remaining-setup script](../../apps/my-dev-studio/supabase/rollout/publication-setup.sql), and run it once. It applies the five pending migrations in one transaction, records the repository versions, then reports public snapshot counts and the active cron job. It requires no credentials in the editor. It deliberately excludes unfinished password-protection work.
 
 If it reports that publication setup already exists or is partially applied, stop and inspect state before rerunning. Do not drop existing publication tables or rerun the two already-applied prerequisite migrations.
 
@@ -43,7 +43,7 @@ Read-only Vercel metadata now confirms `SUPABASE_SERVICE_ROLE_KEY` exists for Pr
 ## Remaining verification
 
 - Publication/alias/unlisted/scheduling/cron setup is verified as above.
-- The user approved the separate password migration after code checks passed, but its connector confirmation expired without execution. Run the one-time [password setup script](../../supabase/rollout/password-setup.sql) in the same verified project SQL Editor; it records the source version and reports grants. Do not rerun the publication setup.
+- The user approved the separate password migration after code checks passed, but its connector confirmation expired without execution. Run the one-time [password setup script](../../apps/my-dev-studio/supabase/rollout/password-setup.sql) in the same verified project SQL Editor; it records the source version and reports grants. Do not rerun the publication setup.
 - Do not create or publish a real user's scheduled revision solely as a test.
 - After credentials and a reviewed deployment, follow the [scheduled publication manual guide](manual-testing.md#scheduled-publication) using disposable content.
 

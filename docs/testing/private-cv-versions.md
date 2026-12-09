@@ -8,7 +8,7 @@ Job tailoring uses local, transparent keyword matches against the selected snaps
 
 ## Setup
 
-Apply `supabase/migrations/20261103110000_private_cv_variants.sql` through the normal reviewed migration process before enabling the library on a deployment. This migration has not been applied to production by this task. It adds an owner-only table, revokes anonymous privileges and enables per-operation row policies. No new environment variables or paid AI configuration is needed. Missing storage shows an unavailable state while the ordinary editor remains usable. Managers do not use another owner's CV library from a managed portfolio editor.
+Apply `apps/my-dev-studio/supabase/migrations/20261103110000_private_cv_variants.sql` through the normal reviewed migration process before enabling the library on a deployment. This migration has not been applied to production by this task. It adds an owner-only table, revokes anonymous privileges and enables per-operation row policies. No new environment variables or paid AI configuration is needed. Missing storage shows an unavailable state while the ordinary editor remains usable. Managers do not use another owner's CV library from a managed portfolio editor.
 
 The API derives identity from a verified confirmed session. `GET /api/cv-variants`, `PUT /api/cv-variants` and `GET /api/cv-variants/{id}/pdf` never accept another owner as authority. Public portfolio and CV routes do not expose versions. Authentication, database policies, request size and revision checks all apply. See the official [Supabase row policy guide](https://supabase.com/docs/guides/database/postgres/row-level-security).
 

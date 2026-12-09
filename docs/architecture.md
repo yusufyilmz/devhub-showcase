@@ -9,25 +9,30 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | Owner | Responsibility |
 | --- | --- |
 | `apps/my-dev-studio` | Next.js routes, Studio-only views, request/session bindings in domain services |
+| `apps/mezatonline` | Marketplace routes, views, and app-specific appearance |
 | `apps/storybook-app` | Stories for shared UI |
 | `packages/ui`, `packages/i18n` | Reusable controls, layouts and styling in UI. English and Turkish interface messages in i18n. Keep authored portfolio content in the profile. |
 | `packages/config`, `packages/env` | Non-text defaults and portfolio templates in config. Environment access in env. Keep credentials server-side. |
 | `packages/types`, `packages/utils` | Shared validation and contracts in types. Domain-independent helpers in utils. |
 | `packages/lib`, `packages/auth` | Domain operations and private persistence in lib. Identity and session integration in auth. |
+| `packages/mezatonline-lib`, `packages/mezatonline-i18n` | Marketplace operations, repository and Supabase bindings, and marketplace translations |
 | `packages/assistant` | Model orchestration, proposals, visitor chat and PDF rendering. Domain services authorize persisted changes. |
 | `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
 | `packages/billing`, `packages/notifications`, `packages/trello` | Billing, notification and Trello integrations respectively |
-| `tools/test-fixtures`, `supabase/migrations` | Reusable test data and versioned schema/RLS changes respectively |
+| `tools/test-fixtures` | Reusable test data |
+| `apps/my-dev-studio/supabase`, `apps/mezatonline/supabase` | Separate app-owned configuration, schema and access policies |
 
 See [placement examples](conventions.md#examples) for imports and [enforced boundaries](#enforced-workspace-boundaries) for dependency rules.
 
 ## Service and persistence boundary
 
-Apps and shared packages call domain operations through `@shared/lib/services/*`, such as `@shared/lib/services/profile` and `@shared/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use the private implementations in `db/`, `repositories/`, and `cache/`.
+Studio and its shared packages call domain operations through `@shared/lib/services/*`, such as `@shared/lib/services/profile` and `@shared/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use the private implementations in `db/`, `repositories/`, and `cache/`.
 
 A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@shared/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
 
 `@shared/assistant` owns model calls, chat orchestration, proposal generation, and PDF rendering. It calls lib services for persisted data and domain operations. For example, the assistant can propose a Fitness workout and the Fitness service in lib applies it. The shared CV extraction contract lives in `@shared/types`, the provider adapter in `@shared/assistant`, and reviewed draft transforms in `@shared/lib`.
+
+Mezatonline binds sessions and marketplace operations through [its own backend package](../packages/mezatonline-lib/CATALOG.md). Review its [app architecture](../apps/mezatonline/docs/architecture.md) for auctions and pilot trust boundaries.
 
 ## Enforced workspace boundaries
 

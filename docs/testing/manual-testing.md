@@ -439,7 +439,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Hover, focus or tap Appearance controls; activate Theme settings. | One launcher exposes mode/settings actions and opens a visual picker. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect every preference group and selectable tile, including all accents/themes and Page default. | Options are visible as selectable previews; none are hidden behind More preferences or text-only dropdowns. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Choose serif, then monospace and sans; change spacing, accent, corners and another visual preference. | Page text and controls use the selected font; size/weight hierarchy, contrast and focus remain readable. | Not run |
-| 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Close, reload, switch light/dark and navigate to another page; reopen settings. | All selected preferences remain stored, not only color mode. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Sign in with a disposable account, change the theme, navigate to another page and reload. | The saved mode and palette appear on the first render and stay selected after navigation. | User confirmed the reported behavior was fixed. Repeat the full manual check on each target viewport. |
 | 5 | [Open](https://mydevstudio.vercel.app/) | `/` | Select Reset appearance and reload. | Defaults return and stale preference overrides are removed. | Not run |
 
 ### Portfolio accent
@@ -713,7 +713,7 @@ Verified locally on 2026-11-07: all 16 workspace catalogs passed `pnpm check:cat
 
 **Import ChatGPT job research into Job Hunter**
 
-**Scope/status:** Local paste-and-review import. Automatic delivery is not available. Apply `supabase/migrations/20261121033000_chatgpt_job_import_reports.sql` on a disposable database before checking report history. Do not apply it to production from this change. Set `JOBS_CHATGPT_IMPORT=false` to hide the importer without deleting saved research.
+**Scope/status:** Local paste-and-review import. Automatic delivery is not available. Apply `apps/my-dev-studio/supabase/migrations/20261121033000_chatgpt_job_import_reports.sql` on a disposable database before checking report history. Do not apply it to production from this change. Set `JOBS_CHATGPT_IMPORT=false` to hide the importer without deleting saved research.
 
 **Prerequisites:** A confirmed disposable account, the Job Hunter tables, and the import-report migration. Redis is required on Preview and Production; without it those deployments refuse new imports. Local development without Redis still accepts a paste. Use fictional companies and public example URLs. Do not paste recruiter addresses, private email, or live candidate data.
 
@@ -1041,42 +1041,34 @@ Return to the [manual testing index](#index).
 
 **App deployment routing and free Actions — manual testing**
 
-**Scope/status:** Implemented workflow routing and free-only guards. Configuration inspection is separate from actual post-merge deployment. A green local suite does not prove that GitHub's stored token can deploy Fitness or that billing is zero.
+Use the [deployment setup](../deployments.md) for the current routing. Local selector results verify path rules. Hosted deployment acceptance needs a recorded run and smoke check.
 
-**Prerequisites:** Matching PR/commit, public monorepo, existing Vercel projects and [deployment setup](../deployments.md). Use reviewed main-branch changes for production acceptance; do not modify real fitness records to test routing.
-
-| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
-| --- | --- | --- | --- | --- | --- |
-| 1 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open a PR changing only `apps/my-dev-studio/`. Inspect Select affected apps and Verify. | Studio true, Fitness false; PR cannot deploy production. | Local real-Git and policy tests passed; new hosted workflow not yet run. |
-| 3 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Use a documentation-only PR. | Verify still runs, both production deployments skip. | Local path policy tests passed; hosted check pending. |
-| 4 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Merge an approved app-only change after Verify passes. | Only the matching app deploys. Package/workflow changes deploy both. | Not run; requires the workflow PR to merge. |
-| 5 | [Studio](https://mydevstudio.vercel.app/) | `/` | After its selected deployment, open the homepage, examples and login. | Existing Studio remains available; no unrelated Fitness deployment. | Existing deployment identified; post-change production smoke test not run. |
-| 6 | [Fitness OS](https://yusuf-fitness-os.vercel.app/) | `/` | After the first monorepo Fitness deployment, open Today and More. Sign in only with the configured owner if testing a save. | Same production URL and saved workspace; app runs from the monorepo root setting. | Existing target and required variable names verified; new production release not run. |
-| 8 | [GitHub variables](https://github.com/yusufyilmz/devhub-showcase/settings/variables/actions) | `/yusufyilmz/devhub-showcase/settings/variables/actions` | Inspect VERCEL_FITNESS_PROJECT_ID. Do not reveal tokens. | Matches the existing `yusuf-fitness-os` project, using existing monorepo deployment credentials. | Variable set and read back; matches the verified existing project. |
-| 9 | [Standalone Fitness workflow](https://github.com/yusufyilmz/yusuf-fitness-os/actions/workflows/ci-cd.yml) | `/yusufyilmz/yusuf-fitness-os/actions/workflows/ci-cd.yml` | Inspect its enabled/disabled status after cutover preparation. | Disabled; private repo no longer consumes Actions time or overwrites the monorepo release. | GitHub API confirms disabled_manually; no code/history deleted. |
-| 10 | [Actions settings](https://github.com/yusufyilmz/devhub-showcase/settings/actions) | `/yusufyilmz/devhub-showcase/settings/actions` | Confirm public visibility, standard runners and a cache maximum of 10 GB. Inspect browser workflow output. | Only free standard runner jobs; no new artifact uploads or larger-runner configuration. | Cache ceiling read and set to 10 GB; workflow policy tests passed. |
-| 11 | [Billing budgets](https://github.com/settings/billing/budgets) | `/settings/billing/budgets` | Set an Actions budget of $0 with Stop usage enabled and confirm its scope. | Billable overage is stopped according to GitHub's supported budget controls. | Not run: personal billing UI requires account-owner confirmation; no API access to this setting. |
-| 12 | [Workflow dispatch](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | On main, select Fitness in Run workflow after cutover. Try a non-main branch separately. | Main verifies then deploys only Fitness; non-main never gets production deployment steps. | Manual-target selection and workflow gates tested locally; no production dispatch run. |
-| 13 | [Concurrent runs](https://github.com/yusufyilmz/devhub-showcase/actions) | `/yusufyilmz/devhub-showcase/actions` | Inspect real runs when approved changes arrive close together. | Old same-app releases skip; an unrelated app change does not discard a pending app release. | Local real-Git stale-release tests passed; concurrent live deployment not run. |
+| Check | Expected result |
+| --- | --- |
+| Review a PR changing only `apps/my-dev-studio/`. | Select affected apps marks Studio selected. The PR does not deploy. |
+| Review a PR changing only `apps/mezatonline/` or documentation. | The workspace Verify job runs. Studio is skipped for deployment. |
+| Review a shared-package change after an eligible main push. | Studio deploys after Verify succeeds. |
+| After a selected Studio release, open the homepage, an example and sign-in. | Each page loads on [MyDevStudio](https://mydevstudio.vercel.app/). |
+| Inspect a main workflow dispatch with `studio` and compare the non-main gating. | Studio can deploy from main only. |
 
 ### Code Quality and Verify
 
-In an approved post-merge run with a Code Quality failure, open the job list and inspect **Verify** and the selected deployment jobs. Expect **Verify** to pass when Unit tests, PGlite database tests, Production monorepo build, and Build Storybook succeed. The affected deployment should start and Code Quality should still show its failure. A failure in any of the four required jobs should block the deployment. Hosted check **Not run**. [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml)
+Verify requires Unit tests, Production monorepo build and Build Storybook. Code Quality reports separately. Check the [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) for the run's actual job results.
 
 ### Verification recorded on 2026-11-05
+
+This record describes the earlier Studio and Fitness workflow.
 
 - `pnpm check`: passed.
 - `pnpm test`: 535 workspace tests and 45 Fitness tests passed (580 total).
 - Actionlint 1.7.12: all three workflows passed schema/expression checks.
 - Studio and Fitness production builds: passed locally.
 - Existing Fitness production deployment remains READY at its existing domain; project configuration changes did not create a new release.
-- The account-wide $0 billing budget and the first post-merge deployment are still unverified; the table above does not mark them complete.
+- The dated record did not verify the account-wide billing budget or first post-merge deployment.
 
 ### Repeatable local checks
 
-`pnpm exec vitest run --project unit tools/cli/ci/changes.test.ts` exercises actual Git histories, moved files, shared paths, missing history, PR comparisons and stale-release rules. Actionlint validates GitHub syntax. Neither invokes Vercel, uses deployment tokens, changes billing, nor writes production data.
-
-The first merged workflow edit selects both apps by design. Follow the rollback instructions in [deployment setup](../deployments.md) before re-enabling the standalone repository; never leave two production publishers active.
+Run the [local selection previews](../deployments.md#verification) for Studio-only, shared-package and documentation changes. Use actionlint to validate changes to GitHub workflow syntax.
 
 ---
 
@@ -1582,7 +1574,7 @@ Return to the [manual testing index](#index).
 
 **Scope/status:** Local MVP. Verify the configured provider, scheduled worker and browser delivery in a disposable preview before rollout.
 
-**Prerequisites:** Apply the Job Hunter migration to a disposable Supabase database. Use two confirmed test accounts and add a fictional CV with a few job-relevant achievements to the first account. Configure `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and a `JOOBLE_COUNTRY_KEYS` JSON object with an authorized key for each tested country (for example, `{"gb":"…"}`). Adzuna commercial or ongoing use requires the appropriate provider agreement. Configure the app's existing OpenAI and rate-limit settings. For push, set `JOB_PUSH_SUBJECT`, `JOB_PUSH_PUBLIC_KEY`, and `JOB_PUSH_PRIVATE_KEY` and use a secure browser. For unattended discovery, configure a dedicated preview `CRON_SECRET` of at least 32 characters, then follow the Vault and Cron instructions in [job-hunter-cron.sql](../../supabase/setup/job-hunter-cron.sql). Enter secrets through the environment or Vault.
+**Prerequisites:** Apply the Job Hunter migration to a disposable Supabase database. Use two confirmed test accounts and add a fictional CV with a few job-relevant achievements to the first account. Configure `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and a `JOOBLE_COUNTRY_KEYS` JSON object with an authorized key for each tested country (for example, `{"gb":"…"}`). Adzuna commercial or ongoing use requires the appropriate provider agreement. Configure the app's existing OpenAI and rate-limit settings. For push, set `JOB_PUSH_SUBJECT`, `JOB_PUSH_PUBLIC_KEY`, and `JOB_PUSH_PRIVATE_KEY` and use a secure browser. For unattended discovery, configure a dedicated preview `CRON_SECRET` of at least 32 characters, then follow the Vault and Cron instructions in [job-hunter-cron.sql](../../apps/my-dev-studio/supabase/setup/job-hunter-cron.sql). Enter secrets through the environment or Vault.
 
 Use [shared setup and result rules](#before-you-start). Replace the sample hostname with the deployed preview or local app origin. Each external test scan consumes provider requests and can use the configured AI model.
 
@@ -1607,7 +1599,7 @@ Use [shared setup and result rules](#before-you-start). Replace the sample hostn
 - [Provider normalization, filtering, and deduplication](../../packages/lib/src/services/jobs/discovery.test.ts)
 - [Cancellable job operations route](../../apps/my-dev-studio/app/api/jobs/route.test.ts)
 - [Cron authentication and delivery route](../../apps/my-dev-studio/app/api/cron/jobs/route.test.ts)
-- [Database ownership, lease, application, and alert checks](../../supabase/tests/job-hunter.sql). Run with `psql -v ON_ERROR_STOP=1 -f supabase/tests/job-hunter.sql` against a disposable database with the migration applied.
+- [Database ownership, lease, application, and alert checks](../../apps/my-dev-studio/supabase/tests/job-hunter.sql). Run with `psql -v ON_ERROR_STOP=1 -f apps/my-dev-studio/supabase/tests/job-hunter.sql` against a disposable database with the migration applied.
 
 Provider APIs offer market-specific coverage and abbreviated vacancy data. Location and title queries run against provider search. Filters that require specific evidence may exclude listings with missing metadata. Jooble update timestamps are displayed as updates. A posted-date filter requires an actual posting date.
 
@@ -1748,7 +1740,7 @@ Scope: local development setup, test login, and Next.js build checks.
 
 ### Prerequisites
 
-Use Node and pnpm versions from root package.json and install dependencies. Start Docker and run `pnpm supabase:start` from the repository root for authentication. `pnpm supabase:stop` and `pnpm supabase:restart` control the same stack. `pnpm supabase:status` prints the local URL and keys. `pnpm supabase:studio` opens Studio at <http://127.0.0.1:54323>. Use a confirmed disposable local Studio user and fictional content. Run `pnpm dev:setup --supabase` before the app environment file exists, add its credentials to the ignored app file, enable `LOCAL_TEST_LOGIN`, and start `pnpm --filter my-dev-studio dev`. Never copy hosted credentials. Existing environment files require manual edits; the setup command preserves them.
+Use Node and pnpm versions from root package.json and install dependencies. Start Docker and run `pnpm devstudio:db:start:full` from the repository root for authentication and Supabase Studio. `pnpm supabase:stop` and `pnpm supabase:restart` control the same stack. `pnpm supabase:status` prints the local URL and keys. `pnpm supabase:studio` opens Studio at <http://127.0.0.1:54323>. Use a confirmed disposable local Studio user and fictional content. Run `pnpm dev:setup --supabase` before the app environment file exists, add its credentials to the ignored app file, enable `LOCAL_TEST_LOGIN`, and start `pnpm --filter my-dev-studio dev`. Never copy hosted credentials. Existing environment files require manual edits; the setup command preserves them.
 
 ### Steps
 
@@ -1855,7 +1847,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 **Scope/status** · Studio has month, week and day agenda views, private Studio tasks, and an optional read-only Google Calendar and Google Tasks connection. Fitness uses the shared month, week and agenda views with its existing workout, diet and scheduling rules.
 
-**Prerequisites** · Use the [shared setup and result rules](#before-you-start), a matching local or preview build, two confirmed disposable Studio accounts, and apply [the task migration](../../supabase/migrations/20261117090000_studio_calendar_tasks.sql) to a disposable database. Use a Google test account with a meeting, a recurring event, a multi-day event, and a dated task. Complete the Google configuration below for steps 5–7. Use the fictional Fitness [preview](https://myfitnessstudio.vercel.app/preview) for visual verification.
+**Prerequisites** · Use the [shared setup and result rules](#before-you-start), a matching local or preview build, two confirmed disposable Studio accounts, and apply [the task migration](../../apps/my-dev-studio/supabase/migrations/20261117090000_studio_calendar_tasks.sql) to a disposable database. Use a Google test account with a meeting, a recurring event, a multi-day event, and a dated task. Complete the Google configuration below for steps 5–7. Use the fictional Fitness [preview](https://myfitnessstudio.vercel.app/preview) for visual verification.
 
 **Manual result** · Not run. Record the environment, commit, tester, date and safe evidence when executing the checklist.
 
@@ -1928,7 +1920,7 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 
 - Shared transport/worker/browser/sender tests: `packages/notifications/src/*.test.ts`.
 - Reusable settings UI and stories: `packages/ui/src/forms/notification-preferences/`.
-- Optional operator-run scheduler: `supabase/setup/fitness-notification-cron.sql`.
+- Optional operator-run scheduler: `apps/my-dev-studio/supabase/setup/fitness-notification-cron.sql`.
 - Automated browser checks, configuration and execution results are recorded in the PR. These use local fictional data and do not contact a live push service.
 
 ---
@@ -2035,7 +2027,7 @@ The mock service and DOM tests exercise validation, ownership, stale drafts, can
 
 **Scope/status:** Implemented. Adds a `list` section kind (variants: features, pricing, testimonials, stats, FAQ, links, logos, steps) and a `gallery` section kind (grid, masonry, featured) whose images open in the lightbox. Includes thirteen block-based starters grouped by category, among them three link-in-bio versions and a photographer gallery.
 
-**Prerequisites:** Preview built from this branch, with migration `supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql` applied to the preview database. You also need a disposable owner account with PageForge builder access and one free site slot. Creating a site uses one slot of the site allowance. Uploading uses the image allowance. Use two or three fictional PNG or JPEG files under 2 MB.
+**Prerequisites:** Preview built from this branch, with migration `apps/my-dev-studio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql` applied to the preview database. You also need a disposable owner account with PageForge builder access and one free site slot. Creating a site uses one slot of the site allowance. Uploading uses the image allowance. Use two or three fictional PNG or JPEG files under 2 MB.
 
 Use [shared setup and result rules](#before-you-start). Replace the hostname/account placeholders.
 
@@ -2058,7 +2050,7 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 
 ### Related evidence and detail
 
-- Schema and limits: `packages/lib/src/schemas/page/pageforge.ts`; database checks, the gallery image approval gate and the public image allowlist: `supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
+- Schema and limits: `packages/lib/src/schemas/page/pageforge.ts`; database checks, the gallery image approval gate and the public image allowlist: `apps/my-dev-studio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
 - Gallery rendering and editing: `packages/ui/src/pageforge/gallery/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
 - Starters: `packages/lib/src/services/pageforge/block-templates.ts`, shared helpers in `starter-kit.ts`.
 - Rendering and editing: `packages/ui/src/pageforge/list/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
@@ -2379,7 +2371,7 @@ A file can be up to 500 KB. The existing builder validates links and enforces cu
 
 ### One-time production migration fallback
 
-The user approved the password migration, but the connector confirmation expired without executing. Open the [verified project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, and run the complete [password setup script](../../supabase/rollout/password-setup.sql) once. It requires the existing publication prerequisites, records the migration version and reports access grants. It does not publish or change profile documents. Expected results: password storage ready `true`, anonymous password-record access `false`, ordinary-user privileged snapshot access `false`, server snapshot access `true`. Do not rerun the earlier publication setup bundle.
+The user approved the password migration, but the connector confirmation expired without executing. Open the [verified project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, and run the complete [password setup script](../../apps/my-dev-studio/supabase/rollout/password-setup.sql) once. It requires the existing publication prerequisites, records the migration version and reports access grants. It does not publish or change profile documents. Expected results: password storage ready `true`, anonymous password-record access `false`, ordinary-user privileged snapshot access `false`, server snapshot access `true`. Do not rerun the earlier publication setup bundle.
 
 ### Remaining verification before review
 

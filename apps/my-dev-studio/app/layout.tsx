@@ -12,6 +12,7 @@ import { StudioCompanion } from "@shared/ui/chat/studio-companion";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
 import { readAccountPreferences } from "@/services/account/account-preferences-data";
+import { readAccountTheme } from "@/services/account/account-theme";
 import { readWorkspaceSnapshot } from "@/services/admin/get-auth";
 import { getPublishedProfile } from "@/services/cv/get-published-profile";
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
@@ -121,6 +122,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <SitePageShell
+      accountTheme={pageForge ? undefined : readAccountTheme(initialPreferences?.preferences)}
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
       customDomain={customDomain}

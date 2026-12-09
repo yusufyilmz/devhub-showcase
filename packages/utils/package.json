@@ -25,7 +25,9 @@
     "./api-client": "./src/http/api-client.ts",
     "./fetcher": "./src/http/fetcher.ts",
     "./converters": "./src/converters/camel-case.ts",
-    "./axios": "./src/http/axios.ts"
+    "./axios": "./src/http/axios.ts",
+    "./format": "./src/helpers/format.ts",
+    "./generate-random-uuid": "./src/uuid/generate-random-uuid.ts"
   },
   "main": "src/index.ts",
   "scripts": {

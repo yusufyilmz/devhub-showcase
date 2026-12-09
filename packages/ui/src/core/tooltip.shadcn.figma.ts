@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { jsxText, text } from "../../../../code-connect/shadcn/layers";
+import { jsxText, text } from "../../scripts/code-connect/shadcn/layers";
 
 const label = text(figma.selectedInstance, "Add to library", "Add to library");
 

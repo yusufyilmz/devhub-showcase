@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+@import "./tokens/primitives.css";
+@import "./tokens/palettes.css";
+@import "./tokens/theme-modes.css";
+@import "./tokens/appearance.css";
+@import "./tokens/tailwind.css";
+@import "./tokens/base.css";
+@import "./tokens/typography.css";
+@import "./menu-surface.css";
+@import "./reveal-card.css";
+
+@source "../";
+@source "../../../../packages/ui/src/core";

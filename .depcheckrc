@@ -7,7 +7,7 @@ ignores:
   - "@shared/assistant"
   - "@shared/cli"
   - "figma"
-  - "figma"
+  - "@figma/code-connect"
   - "@shared/config"
   - "@shared/lib"
   - "@shared/lib"

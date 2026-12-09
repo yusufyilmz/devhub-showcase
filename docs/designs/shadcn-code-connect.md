@@ -20,7 +20,7 @@ The older inventory excluded Foundation masters for Button (`1:85`), Switch (`9:
 
 ## Configuration
 
-Code Connect discovers templates directly under `packages/ui/src`. The two configurations use disjoint patterns. The UI package TypeScript project excludes the templates, and the Foundation mapping project checks its templates with Figma API types.
+Code Connect discovers templates directly under `packages/ui/src`. The two configurations use disjoint patterns. The UI package TypeScript project excludes the templates, and the Foundation mapping project checks its templates with Figma API types. Shared Foundation helpers live in `packages/ui/scripts/code-connect/shadcn` and stay inside the UI package. Code Connect supplies the `figma` module while bundling templates, so the UI package declares it as an implicit dependency for Turbo's boundary check.
 
 | Configuration | Pattern |
 | --- | --- |

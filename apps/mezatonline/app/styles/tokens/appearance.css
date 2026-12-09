@@ -1,0 +1,301 @@
+/* Density uses semantic spacing steps. Numeric Tailwind spacing retains its scale. */
+:where(:root, [data-spacing="comfortable"]) {
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+}
+
+[data-spacing="compact"] {
+  --space-xs: 0.125rem;
+  --space-s: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.75rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2rem;
+  --space-3xl: 3rem;
+}
+
+[data-spacing="spacious"] {
+  --space-xs: 0.375rem;
+  --space-s: 0.625rem;
+  --space-sm: 1rem;
+  --space-md: 1.25rem;
+  --space-lg: 1.75rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 4.5rem;
+}
+
+[data-container-size="small"] {
+  --container-width: 48rem;
+}
+
+[data-container-size="medium"] {
+  --container-width: 64rem;
+}
+
+[data-container-size="large"] {
+  --container-width: 80rem;
+}
+
+[data-border="none"] {
+  --border-width: 0px;
+}
+
+[data-border="thin"] {
+  --border-width: 1px;
+}
+
+[data-border="base"] {
+  --border-width: 2px;
+}
+
+[data-border="thick"] {
+  --border-width: 3px;
+}
+
+[data-radius="square"],
+[data-radius="none"] {
+  --radius: 0rem;
+  --radius-scale: 0;
+}
+
+[data-radius="sharp"] {
+  --radius: 0.25rem;
+  --radius-scale: 1;
+}
+
+[data-radius="small"] {
+  --radius: 0.3125rem;
+  --radius-scale: 1;
+}
+
+[data-radius="classic"],
+[data-radius="base"] {
+  --radius: 0.625rem;
+  --radius-scale: 1;
+}
+
+[data-radius="soft"],
+[data-radius="rounded"] {
+  --radius: 1rem;
+  --radius-scale: 1;
+}
+
+[data-radius="pill"] {
+  --radius: 9999px;
+  --radius-scale: 1;
+}
+
+[data-shadow="none"] {
+  --shadow-level: 0;
+}
+
+[data-shadow="minimal"] {
+  --shadow-level: 0.5;
+}
+
+[data-shadow="soft"],
+[data-shadow="subtle"] {
+  --shadow-level: 1;
+}
+
+[data-shadow="medium"],
+[data-shadow="pronounced"] {
+  --shadow-level: 2;
+}
+
+[data-shadow="strong"],
+[data-shadow="dramatic"] {
+  --shadow-level: 3;
+}
+
+[data-scale="small"] {
+  --text-scale: 0.875;
+}
+
+[data-scale="base"],
+[data-scale="100"] {
+  --text-scale: 1;
+}
+
+[data-scale="large"] {
+  --text-scale: 1.125;
+}
+
+[data-scale="90"] {
+  --text-scale: 0.9;
+}
+
+[data-scale="95"] {
+  --text-scale: 0.95;
+}
+
+[data-scale="105"] {
+  --text-scale: 1.05;
+}
+
+[data-scale="110"] {
+  --text-scale: 1.1;
+}
+
+[data-scale="120"] {
+  --text-scale: 1.2;
+}
+
+[data-surface="filled"] {
+  --card: var(--surface);
+}
+
+[data-surface="translucent"] {
+  --card: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+
+/* Use the local palette when an explicit gradient is selected. */
+[data-gradient="subtle"] {
+  --gradient: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+[data-gradient="vivid"] {
+  --gradient: linear-gradient(120deg, var(--brand-accent), var(--primary), var(--secondary));
+}
+
+[data-opacity="none"] {
+  --opacity-level: 0;
+}
+
+[data-opacity="soft"] {
+  --opacity-level: 0.25;
+}
+
+[data-opacity="low"] {
+  --opacity-level: 0.5;
+}
+
+[data-opacity="strong"] {
+  --opacity-level: 0.75;
+}
+
+[data-opacity="medium"] {
+  --opacity-level: 0.8;
+}
+
+[data-opacity="full"] {
+  --opacity-level: 1;
+}
+
+[data-blur="none"] {
+  --blur-level: 0px;
+}
+
+[data-blur="soft"] {
+  --blur-level: 4px;
+}
+
+[data-blur="medium"] {
+  --blur-level: 12px;
+}
+
+[data-blur="strong"] {
+  --blur-level: 16px;
+}
+
+[data-blur="extra"] {
+  --blur-level: 24px;
+}
+
+[data-blur="huge"] {
+  --blur-level: 40px;
+}
+
+[data-blur="gigantic"] {
+  --blur-level: 64px;
+}
+
+[data-perspective="flat"] {
+  --perspective: 300px;
+}
+
+[data-perspective="normal"] {
+  --perspective: 800px;
+}
+
+[data-perspective="dramatic"] {
+  --perspective: 1200px;
+}
+
+[data-ease="standard"] {
+  --transition-ease: var(--easing-standard);
+}
+
+[data-ease="emphasized"] {
+  --transition-ease: var(--easing-emphasized);
+}
+
+[data-transition="none"] {
+  --transition-duration: 0s;
+  --transition-ease: linear;
+}
+
+[data-transition="base"] {
+  --transition-duration: 0.2s;
+}
+
+[data-transition="smooth"] {
+  --transition-duration: 0.4s;
+}
+
+[data-transition="bouncy"] {
+  --transition-duration: 0.5s;
+  --transition-ease: var(--easing-emphasized);
+}
+
+[data-transition="micro"] {
+  --transition-fast: 75ms;
+  --transition-medium: 150ms;
+  --transition-slow: 250ms;
+  --transition-duration: var(--transition-medium);
+}
+
+[data-transition="macro"] {
+  --transition-fast: 300ms;
+  --transition-medium: 600ms;
+  --transition-slow: 900ms;
+  --transition-duration: var(--transition-medium);
+}
+
+[data-animation="none"] {
+  --anim-speed: 0s;
+}
+
+[data-animation="base"],
+[data-animation="smooth"] {
+  --anim-speed: 0.4s;
+  --anim-ease: var(--easing-standard);
+}
+
+[data-animation="bouncy"] {
+  --anim-speed: 0.6s;
+  --anim-ease: var(--easing-emphasized);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-transition] {
+    --transition-duration: 0s;
+    --transition-fast: 0s;
+    --transition-medium: 0s;
+    --transition-slow: 0s;
+  }
+
+  :root,
+  [data-animation] {
+    --anim-speed: 0s;
+  }
+}

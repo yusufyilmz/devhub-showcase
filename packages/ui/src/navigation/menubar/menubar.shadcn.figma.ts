@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { firstText, instances, join, jsxText } from "../../../../../code-connect/shadcn/layers";
+import { firstText, instances, join, jsxText } from "../../../scripts/code-connect/shadcn/layers";
 
 const menus = instances(figma.selectedInstance, "menubar item");
 const defaultLabels = ["File", "Edit", "View", "Profile"];

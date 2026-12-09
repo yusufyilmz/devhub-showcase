@@ -1,0 +1,20 @@
+{
+  "extends": ["//"],
+  "tags": ["app"],
+  "tasks": {
+    "build": {
+      "env": [
+        "MEZATONLINE_AUTH_ORIGIN",
+        "MEZATONLINE_ENVIRONMENT",
+        "MEZATONLINE_RELEASE",
+        "NEXT_PUBLIC_*"
+      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
+      "passThroughEnv": ["LOCAL_TEST_*", "MEZATONLINE_ALERT_URL"]
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/mezatonline-i18n/**", ".env", ".env.*"]
+    }
+  }
+}

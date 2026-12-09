@@ -6,8 +6,14 @@ import { ChevronDownIcon } from "lucide-react";
 function NativeSelect({
   className,
   size = "default",
+  unstyled = false,
   ...props
-}: Omit<React.ComponentProps<"select">, "size"> & { size?: "sm" | "default" }) {
+}: Omit<React.ComponentProps<"select">, "size"> & {
+  size?: "sm" | "default";
+  unstyled?: boolean;
+}) {
+  if (unstyled) return <select className={className} {...props} />;
+
   return (
     <div
       className="group/native-select relative w-fit has-[select:disabled]:opacity-50"

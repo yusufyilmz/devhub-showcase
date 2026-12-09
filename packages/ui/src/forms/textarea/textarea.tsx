@@ -5,9 +5,12 @@ import { cn } from "cn";
 type TextareaProps = React.ComponentProps<"textarea"> & {
   /** `portfolio` is the larger, rounded field used on public portfolio pages. */
   size?: "default" | "portfolio";
+  unstyled?: boolean;
 };
 
-function Textarea({ className, size = "default", ...props }: TextareaProps) {
+function Textarea({ className, size = "default", unstyled = false, ...props }: TextareaProps) {
+  if (unstyled) return <textarea className={className} {...props} />;
+
   return (
     <textarea
       className={cn(

@@ -6,14 +6,17 @@
 
 ## Generated package reference
 
-| Import        | Source / condition | Declared symbols      |
-| ------------- | ------------------ | --------------------- |
-| `@shared/env` | `./src/index.ts`   | `createAppEnv`, `env` |
+| Import                         | Source / condition          | Declared symbols                                                                                                                                                         |
+| ------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@shared/env`                  | `./src/index.ts`            | `createAppEnv`, `env`                                                                                                                                                    |
+| `@shared/env/mezatonline`      | `./src/mezatonline.ts`      | `createAppEnv`, `env`, `telemetryContext`                                                                                                                                |
+| `@shared/env/mezatonline-test` | `./src/mezatonline-test.ts` | `defaultTestDatabaseUrl`, `playwrightTestSettings`, `requireTestSupabaseAdminKey`, `testAppUrl`, `testBrowserBinary`, `testMobileScreenshotPath`, `testSupabaseAdminKey` |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
 | Script      | Command        |
 | ----------- | -------------- |
+| `test`      | `vitest run`   |
 | `typecheck` | `tsc --noEmit` |
 
 | Dependency                  | Declared version | Kind            |
@@ -23,3 +26,4 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
+| `vitest`                    | `5.1.1`          | devDependencies |

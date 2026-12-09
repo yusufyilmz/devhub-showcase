@@ -2,7 +2,7 @@
 
 - [AGENTS.md](AGENTS.md) is authoritative. Read its applicable sections and any scoped `AGENTS.md` before editing, and its verification gates before running checks. Preserve unrelated work and keep security checks in place.
 - Start discovery with bounded repository lookup using `--limit 1 --max-tokens 1000`. Use `lookup symbol` to confirm declared exports. Give `bounded-code-explorer` a focused question and the relevant lookup results.
-- Before any Notion ticket or user-facing page, read the `mydevstudio-product-direction` skill (product model, live-site visual bar, theming, component map).
+- For MyDevStudio and PageForge tickets or user-facing pages, read `mydevstudio-product-direction`. For Mezatonline, follow its [scoped instructions](apps/mezatonline/AGENTS.md) and [design contract](apps/mezatonline/DESIGN.md).
 - Open `/repo-architecture`, `/repo-development`, `/repo-ui`, `/repo-workflow`, or `/repo-pr` when you need that guide.
 - Commands: on macOS `sed -i` needs a suffix (`sed -i ''`). For multi-line edits, use the Edit tool or a short Python script.
 - Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
@@ -20,5 +20,5 @@
 - `lucide-react` 1.x has no brand icons (Instagram, YouTube, GitHub…). Use a generic glyph next to the platform name.
 - Views in `apps/my-dev-studio/views` can't import from `app/` (there's no `@/app` alias). Bind server actions in the route `page.tsx` and pass them down as props.
 - Usernames: new portfolio profiles get a `cv-<uuid>` placeholder from a DB default. Check `isPlaceholderUsername()` before linking to a public URL.
-- Migrations: add files under `supabase/migrations`. Don't apply them to production without explicit approval (AGENTS.md).
+- Add migrations under the owning app's `supabase/migrations` directory. Use the app-specific local database helpers in the [README](README.md#local-database-commands). Hosted migration changes require explicit approval.
 - Before debugging a red test, run `git status`. Uncommitted work in `packages/ui` (for example `google-import-review.tsx`) can break tests and typechecks.

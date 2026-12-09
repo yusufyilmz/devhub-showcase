@@ -1,0 +1,152 @@
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --radius-xs: calc(0.125rem * var(--radius-scale));
+  --radius-sm: calc(max(0px, var(--radius) - 4px) * var(--radius-scale));
+  --radius-md: calc(max(0px, var(--radius) - 2px) * var(--radius-scale));
+  --radius-lg: calc(var(--radius) * var(--radius-scale));
+  --radius-xl: calc((var(--radius) + 4px) * var(--radius-scale));
+  --radius-2xl: calc(1rem * var(--radius-scale));
+  --radius-3xl: calc(1.5rem * var(--radius-scale));
+  --radius-4xl: calc(2rem * var(--radius-scale));
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-brand-highlight-foreground: var(--brand-highlight-foreground);
+  --color-overlay: var(--overlay);
+  --color-success: var(--success-background);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning-background);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info-background);
+  --color-info-foreground: var(--info-foreground);
+
+  /* Scope density steps to spacing utilities so named widths keep their container sizes. */
+  --gap-xs: var(--space-xs);
+  --gap-s: var(--space-s);
+  --gap-sm: var(--space-sm);
+  --gap-md: var(--space-md);
+  --gap-lg: var(--space-lg);
+  --gap-xl: var(--space-xl);
+  --gap-2xl: var(--space-2xl);
+  --gap-3xl: var(--space-3xl);
+  --padding-xs: var(--space-xs);
+  --padding-s: var(--space-s);
+  --padding-sm: var(--space-sm);
+  --padding-md: var(--space-md);
+  --padding-lg: var(--space-lg);
+  --padding-xl: var(--space-xl);
+  --padding-2xl: var(--space-2xl);
+  --padding-3xl: var(--space-3xl);
+  --margin-xs: var(--space-xs);
+  --margin-s: var(--space-s);
+  --margin-sm: var(--space-sm);
+  --margin-md: var(--space-md);
+  --margin-lg: var(--space-lg);
+  --margin-xl: var(--space-xl);
+  --margin-2xl: var(--space-2xl);
+  --margin-3xl: var(--space-3xl);
+  --container-theme: var(--container-width);
+
+  --text-xs: calc(0.75rem * var(--text-scale));
+  --text-sm: calc(0.875rem * var(--text-scale));
+  --text-base: calc(1rem * var(--text-scale));
+  --text-lg: calc(1.125rem * var(--text-scale));
+  --text-xl: calc(1.25rem * var(--text-scale));
+  --text-2xl: calc(1.5rem * var(--text-scale));
+  --text-3xl: calc(1.875rem * var(--text-scale));
+  --text-4xl: calc(2.25rem * var(--text-scale));
+  --text-5xl: calc(3rem * var(--text-scale));
+  --text-6xl: calc(3.75rem * var(--text-scale));
+  --text-7xl: calc(4.5rem * var(--text-scale));
+  --text-8xl: calc(6rem * var(--text-scale));
+  --text-9xl: calc(8rem * var(--text-scale));
+
+  --shadow-2xs: 0 1px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
+  --shadow-sm:
+    0 1px 3px 0 rgb(0 0 0 / calc(0.1 * var(--shadow-level))),
+    0 1px 2px -1px rgb(0 0 0 / calc(0.1 * var(--shadow-level)));
+  --shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / calc(0.1 * var(--shadow-level))),
+    0 2px 4px -2px rgb(0 0 0 / calc(0.1 * var(--shadow-level)));
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / calc(0.1 * var(--shadow-level))),
+    0 4px 6px -4px rgb(0 0 0 / calc(0.1 * var(--shadow-level)));
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / calc(0.1 * var(--shadow-level))),
+    0 8px 10px -6px rgb(0 0 0 / calc(0.1 * var(--shadow-level)));
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / calc(0.25 * var(--shadow-level)));
+
+  --ease-theme: var(--transition-ease);
+  --blur-theme: var(--blur-level);
+  --background-image-theme: var(--gradient);
+  --perspective-theme: var(--perspective);
+  --tracking-theme: var(--tracking);
+  --font-weight-theme: var(--font-weight);
+  --animate-view-reveal: view-reveal var(--anim-speed) var(--anim-ease) backwards;
+
+  @keyframes view-reveal {
+    from {
+      opacity: 0.7;
+      translate: 0 0.375rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@theme {
+  --animate-accordion-down: accordion-down 180ms ease-out;
+  --animate-accordion-up: accordion-up 180ms ease-in;
+}
+
+@utility border-theme {
+  --tw-border-style: var(--border-style);
+  border-style: var(--border-style);
+  border-width: var(--border-width);
+}
+
+@utility duration-theme {
+  --tw-duration: var(--transition-duration);
+  transition-duration: var(--transition-duration);
+}
+
+@utility opacity-theme {
+  opacity: var(--opacity-level);
+}

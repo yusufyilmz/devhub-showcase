@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { jsxStringProp, jsxText, text } from "../../../../../code-connect/shadcn/layers";
+import { jsxStringProp, jsxText, text } from "../../../scripts/code-connect/shadcn/layers";
 
 const layer = figma.selectedInstance;
 const small = layer.getEnum("Size", { default: false, small: true });

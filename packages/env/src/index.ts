@@ -1,6 +1,8 @@
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
+import { supabasePublicEnv } from "./supabase-public";
+
 const text = z.string().min(1).optional();
 const url = z.url().optional();
 const flag = z.enum(["true", "false"]).optional();
@@ -26,8 +28,7 @@ const client = {
   NEXT_PUBLIC_PROJECT_URL: url,
   NEXT_PUBLIC_SITE_URL: url,
   NEXT_PUBLIC_SUPABASE_ANON_KEY: text,
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: text,
-  NEXT_PUBLIC_SUPABASE_URL: url,
+  ...supabasePublicEnv,
   NEXT_PUBLIC_TRELLO_API_KEY: text,
   NEXT_PUBLIC_TRELLO_API_TOKEN: text,
 };

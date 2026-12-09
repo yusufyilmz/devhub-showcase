@@ -4,8 +4,8 @@
 
 import figma from "figma";
 
-import { accordionItem, accordionOpen } from "../../../../code-connect/shadcn/compound-items";
-import { instances, join } from "../../../../code-connect/shadcn/layers";
+import { accordionItem, accordionOpen } from "../../scripts/code-connect/shadcn/compound-items";
+import { instances, join } from "../../scripts/code-connect/shadcn/layers";
 
 const items = instances(figma.selectedInstance, "accordion Item");
 const open = items.findIndex(accordionOpen);

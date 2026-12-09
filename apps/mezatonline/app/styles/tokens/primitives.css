@@ -1,0 +1,61 @@
+:root {
+  --radius: 0.625rem;
+  --radius-scale: 1;
+  --border-width: 1px;
+  --border-style: solid;
+  --shadow-level: 1;
+  --text-scale: 1;
+  --font-weight: 400;
+  --tracking: 0em;
+  --container-width: 64rem;
+  --layout-gutter: 1rem;
+  --layout-max: 80rem;
+  --section-space: 3rem;
+  --radius-card: 1rem;
+  --radius-hero: 1.5rem;
+
+  --opacity-level: 1;
+  --blur-level: 0px;
+  --perspective: 800px;
+
+  --transition-fast: 150ms;
+  --transition-medium: 300ms;
+  --transition-slow: 500ms;
+  --transition-duration: 150ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-emphasized: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-ease: var(--easing-standard);
+  --anim-speed: 0.4s;
+  --anim-ease: var(--easing-standard);
+}
+
+/* Charts and the default gradient resolve against the nearest palette. */
+:where(:root, [data-brand]) {
+  --overlay: rgb(26 22 14 / 53%);
+  --brand-highlight-foreground: #211b24;
+  --chart-1: var(--primary);
+  --chart-2: var(--brand-accent);
+  --chart-3: light-dark(#466b85, #8bc2e6);
+  --chart-4: light-dark(#a44936, #f0aa93);
+  --chart-5: light-dark(#665484, #cbafe8);
+  --success-background: light-dark(#eceee2, #253b2a);
+  --success-foreground: light-dark(#34432b, #c6e9c8);
+  --warning-background: light-dark(#f3ead9, #41341d);
+  --warning-foreground: light-dark(#755827, #f6d99c);
+  --info-background: light-dark(#e5edf6, #223749);
+  --info-foreground: light-dark(#284965, #bbdef7);
+  --gradient: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --layout-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-gutter: 2rem;
+    --section-space: 4.5rem;
+  }
+}

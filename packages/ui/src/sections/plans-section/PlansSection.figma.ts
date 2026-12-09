@@ -29,7 +29,6 @@ const fixture = {
   options: {
     columns: 3,
     description: "Choose a format that fits the size of your team.",
-    layout: "pricing-comparison",
   },
   renderer: "cards",
   sectionType: "plans",
@@ -50,11 +49,16 @@ const items = [
   },
 ];
 
+const layout = instance.getEnum("Layout", {
+  "Comparison table": "pricing-comparison",
+  "Workshop cards": undefined,
+});
+
 const section = {
   ...fixture,
   id: `custom-plans-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
   items,
-  options: { ...fixture.options, description: instance.getString("Section description") },
+  options: { ...fixture.options, description: instance.getString("Section description"), layout },
   title: instance.getString("Section title"),
 };
 
