@@ -10,6 +10,7 @@ export type Drag = { id: string; items: Item[]; pointerId: number };
 export type ItemFieldsOptions = {
   item: CustomSection["items"][number];
   onChange: (item: CustomSection["items"][number]) => void;
+  type: AuthorableSectionType;
   view: string;
 };
 

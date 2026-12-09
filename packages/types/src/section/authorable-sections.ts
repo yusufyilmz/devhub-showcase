@@ -146,7 +146,10 @@ const sectionLayouts = {
     { id: "faq-stacked", label: "Centered questions" },
     { id: "faq-reversed", label: "Questions on the left" },
   ],
-  features: [{ id: "features-bento", label: "Bento grid" }],
+  features: [
+    { id: "features-bento", label: "Bento grid" },
+    { id: "features-walkthrough", label: "Walkthrough" },
+  ],
   hero: [
     { id: "hero-centered", label: "Centered introduction" },
     { id: "hero-cover", label: "Full-width image" },

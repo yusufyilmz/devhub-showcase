@@ -88,6 +88,7 @@
 - [Reviewed scheduled publication — task 16](#scheduled-publication)
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
+- [Features Bento and Walkthrough](#section-library-features)
 - [Private section templates and reviewed JSON import/export](#section-templates)
 - [Published branding, metadata and private/missing responses](#seo)
 - [Shared buttons](#shared-buttons)
@@ -209,6 +210,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
+| Features Bento and Walkthrough | Local Storybook and portfolio section editor | [Open guide](#section-library-features) |
 | Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
 | Independent website and CV languages | Implemented; authored text is not automatically translated | [Open guide](#language) |
 | PDF settings and ATS layouts — task 27 | Implemented; ATS compatibility is not guaranteed | [Open guide](#cv-layouts) |
@@ -1727,6 +1729,20 @@ Return to the [manual testing index](#index).
 | 4 | [Numbered editorial](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--editorial) | `/?path=/story/ui-sections-services-section--editorial` | Review desktop and phone in light mode, then switch to Copper Dark. | Desktop puts the number, title and description in one row. Phone stacks those fields and retains the list rules and reading order. | Chromium checked 1440 and 375 px, and the story test confirmed heading order. |
 | 5 | [Live Section Preview](http://127.0.0.1:6006/?path=/story/ui-sections-live-section-preview--services) | `/?path=/story/ui-sections-live-section-preview--services` | Open the Services preview and switch to Compact. | The selected renderer fits the constrained preview. | Shared preview story and focused unit tests passed. |
 | 6 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Switch a fixture Services section to Editorial list, save and reload. | Authored text and the selected layout persist. | Not run |
+
+Return to the [manual testing index](#index).
+
+---
+
+## section-library-features
+
+**Scope and prerequisites** — Run `pnpm storybook` and use the fictional Atlas fixtures. For the editor check, use a local disposable portfolio owner fixture on port 3100.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Bento](http://127.0.0.1:6006/?path=/story/ui-sections-features-section--bento-grid) | `/?path=/story/ui-sections-features-section--bento-grid` | Select Platform Dark. Compare 1440, 768 and 375 px. | Wide places the lead tile beside the two supporting tiles. Tablet and phone stack the three cards in reading order. | Chromium confirmed columns, loaded 4:3 artwork and no horizontal overflow at all three widths. |
+| 2 | [Walkthrough](http://127.0.0.1:6006/?path=/story/ui-sections-features-section--walkthrough) | `/?path=/story/ui-sections-features-section--walkthrough` | Repeat at the three widths. Switch phone to White Light and tablet to Copper Dark. | The wide preview sits beside the list. At narrower widths it precedes the three feature rows. Each row keeps its own icon and title. | Chromium confirmed columns, artwork sizing, and overflow in the five checked width and theme combinations. |
+| 3 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Add or open Features in Custom sections. Select Walkthrough, change an item icon, save and reload. | The layout and icon persist. A section saved without a layout still opens with its original renderer. | The saved profile schema and shared section preview passed local tests. The browser save and reload flow was not run. |
 
 Return to the [manual testing index](#index).
 

@@ -39,6 +39,32 @@ describe("LiveSectionPreview", () => {
     expect(screen.getByRole("heading", { name: "Draft services" })).toBeTruthy();
   });
 
+  it("retains the chosen feature icon and layout when reading a saved profile", () => {
+    const example = createSectionExample("features").section;
+    const draft = {
+      ...profile,
+      customSections: [
+        {
+          ...example,
+          id: "custom-bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          items: [
+            {
+              body: "Browse reports by topic.",
+              featureIcon: "filter",
+              id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+              title: "Find reports",
+              url: "",
+            },
+          ],
+          options: { layout: "features-walkthrough" },
+        },
+      ],
+    };
+    const saved = profileSchema.parse(JSON.parse(JSON.stringify(draft))).customSections?.[0];
+    expect(saved?.options?.layout).toBe("features-walkthrough");
+    expect(saved?.items[0]?.featureIcon).toBe("filter");
+  });
+
   it("shows each real block layout, persists it, and retains it in configuration-only templates", () => {
     const cases = [
       ["hero", "hero-centered"],
@@ -46,6 +72,7 @@ describe("LiveSectionPreview", () => {
       ["faq", "faq-stacked"],
       ["faq", "faq-reversed"],
       ["features", "features-bento"],
+      ["features", "features-walkthrough"],
       ["about", "about-editorial"],
       ["blog-page", "blog-featured"],
       ["careers", "careers-openings"],

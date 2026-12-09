@@ -5,12 +5,18 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const layout =
+  instance.getEnum("Layout", {
+    "Product bento": "features-bento",
+    Walkthrough: "features-walkthrough",
+  }) ?? "features-bento";
 
 // Example data comes from the matching repository section fixture.
 const fixture = {
   items: [
     {
       body: "Narrow the archive by topic, year, and organization.",
+      featureIcon: "filter",
       id: "features-1",
       imageUrl: "/examples/atlas-interface.svg",
       title: "Filter reports",
@@ -18,12 +24,14 @@ const fixture = {
     },
     {
       body: "Group related reports into reading lists.",
+      featureIcon: "bookmark",
       id: "features-2",
       title: "Save collections",
       url: "",
     },
     {
       body: "Send collaborators a link that keeps your filters.",
+      featureIcon: "link",
       id: "features-3",
       title: "Share a view",
       url: "",
@@ -32,7 +40,7 @@ const fixture = {
   options: {
     columns: 3,
     description: "Three ways to find and share research.",
-    layout: "features-bento",
+    layout,
   },
   renderer: "cards",
   sectionType: "features",

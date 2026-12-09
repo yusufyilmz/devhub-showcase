@@ -8,7 +8,7 @@ import {
   getSectionRenderers,
   sectionLayoutIds,
 } from "./authorable-sections";
-import { customSectionViews } from "./custom-sections";
+import { customSectionViews, featureItemIcons } from "./custom-sections";
 import { getSocialWork, sectionCompositionIds } from "./section-compositions";
 import { sectionRegistry } from "./section-registry";
 
@@ -95,6 +95,7 @@ const customSectionBase = z
             captionsUrl: optionalSectionUrl,
             code: z.string().max(6000).optional(),
             details: z.array(z.string().max(500)).max(30).optional(),
+            featureIcon: z.enum(featureItemIcons).optional(),
             id: z.uuid(),
             imageUrl: z
               .union([z.url().refine((value) => /^https?:\/\//i.test(value)), z.literal("")])

@@ -15,6 +15,7 @@ export const customSectionViews = [
   "steps",
   "text",
 ] as const;
+export const featureItemIcons = ["filter", "bookmark", "link"] as const;
 export type CustomSectionId = `custom-${string}`;
 export type CustomSection = {
   id: CustomSectionId;
@@ -33,6 +34,7 @@ export type CustomSection = {
     value?: string;
     period?: string;
     details?: string[];
+    featureIcon?: (typeof featureItemIcons)[number];
     code?: string;
     captionsUrl?: string;
     imageUrl?: string;

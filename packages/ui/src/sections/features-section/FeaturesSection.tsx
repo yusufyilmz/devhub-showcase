@@ -1,17 +1,35 @@
-/** biome-ignore-all lint/complexity/noExcessiveCognitiveComplexity: todo*/
+import "./features-section.css";
 
-import { cn } from "cn";
+import { Bookmark, Filter, Link } from "lucide-react";
 
 import { Card } from "../../cards";
 import { ItemCollections } from "../../display/collection-view/ItemCollections";
 import { ItemContent } from "../../display/collection-view/ItemContent";
+import { ItemMedia } from "../../display/media/ItemMedia";
+import { Separator } from "../../layout/separator";
+import { SectionHeading } from "../../typography";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 
+const featureIcons = { bookmark: Bookmark, filter: Filter, link: Link };
+
+type FeatureItem = SectionProps["section"]["items"][number];
+
+function FeatureTitle({ item, showIcon = true }: { item: FeatureItem; showIcon?: boolean }) {
+  const Icon = showIcon && item.featureIcon ? featureIcons[item.featureIcon] : null;
+  return (
+    <h3 className="feature-layout-title">
+      {Icon && <Icon aria-hidden="true" className="size-6 shrink-0 text-primary" />}
+      <span>{item.title}</span>
+    </h3>
+  );
+}
+
 export function FeaturesSection(props: SectionProps) {
   const { section, language } = props;
-  if (section.options?.layout !== "features-bento") {
-    if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+  const { description, layout } = section.options ?? {};
+  if (!section.visible || (!section.items.length && !description)) return null;
+  if (layout !== "features-bento" && layout !== "features-walkthrough") {
     return (
       <section
         aria-labelledby={`${section.id}-heading`}
@@ -26,72 +44,76 @@ export function FeaturesSection(props: SectionProps) {
         id={section.id}
       >
         <h2 id={`${section.id}-heading`}>{section.title}</h2>
-        {section.options?.description && (
-          <p className={presenterStyles.element8}>{section.options.description}</p>
-        )}
+        {description && <p className={presenterStyles.element8}>{description}</p>}
         <ItemCollections {...props} />
       </section>
     );
   }
-  if (!section.visible || (!section.items.length && !section.options.description)) return null;
-
   const headingId = `${section.id}-heading`;
-  const hasSupportingTiles = section.items.length > 2;
+  const walkthrough = layout === "features-walkthrough";
+  const lead = section.items[0];
+  const walkthroughPreview = walkthrough && lead?.imageUrl ? lead : undefined;
   return (
     <section
       aria-labelledby={headingId}
-      className="@container scroll-mt-24 grid min-w-0 gap-lg py-lg sm:py-xl"
-      data-section-layout="features-bento"
+      className="feature-layout @container scroll-mt-24 min-w-0 wrap-anywhere"
+      data-section-layout={layout}
       data-section-type="features"
       id={section.id}
     >
-      <div className="grid gap-s">
-        <h2 className="text-balance text-3xl font-semibold tracking-tight" id={headingId}>
-          {section.title}
-        </h2>
-        {section.options.description && (
-          <p className="max-w-prose leading-relaxed text-muted-foreground">
-            {section.options.description}
-          </p>
-        )}
-      </div>
-      {section.items.length > 0 && (
-        <ul
-          className={cn(
-            "grid min-w-0 list-none gap-sm p-0",
-            section.items.length > 1 && "@lg:grid-cols-2",
-            hasSupportingTiles && "@3xl:grid-cols-3",
-          )}
+      <SectionHeading description={description} id={headingId} level={2} title={section.title} />
+      {lead && (
+        <div
+          className="feature-layout-content"
+          data-preview={walkthroughPreview ? "true" : undefined}
         >
-          {section.items.map((item, index) => (
-            <Card
-              asChild
-              className={cn(
-                "grid min-w-0 content-start gap-sm rounded-xl border-border/70 p-md wrap-anywhere @lg:p-lg",
-                index === 0 && "bg-linear-to-br from-primary/10 via-card to-card",
-                index === 0 && hasSupportingTiles && "@3xl:col-span-2 @3xl:row-span-2",
-              )}
-              interaction="static"
-              key={item.id}
-              layout="plain"
-            >
-              <li>
-                <h3
-                  className={
-                    index === 0
-                      ? "text-2xl font-semibold tracking-tight"
-                      : "text-base font-semibold"
-                  }
-                >
-                  {item.title}
-                </h3>
-                <div className="grid min-w-0 gap-s text-sm leading-relaxed text-muted-foreground [&_a]:w-fit [&_a]:text-foreground [&_a]:underline [&_pre]:max-w-full [&_pre]:overflow-x-auto">
-                  <ItemContent item={item} language={language} />
+          {walkthroughPreview && (
+            <div className="feature-layout-media">
+              <ItemMedia item={walkthroughPreview} language={language} video={false} />
+            </div>
+          )}
+          {/* biome-ignore lint/a11y/noRedundantRoles: Keep list semantics in Safari when markers are hidden. */}
+          <ul className="feature-layout-items" role="list">
+            {section.items.map((item) => {
+              const content = (
+                <div className="feature-layout-body" key={item.id}>
+                  <ItemContent
+                    hideMedia={
+                      item === walkthroughPreview || (!walkthrough && Boolean(item.imageUrl))
+                    }
+                    item={item}
+                    language={language}
+                  />
                 </div>
-              </li>
-            </Card>
-          ))}
-        </ul>
+              );
+              return walkthrough ? (
+                <li className="feature-layout-row" key={item.id}>
+                  <Separator className="mb-md" />
+                  <FeatureTitle item={item} />
+                  {content}
+                </li>
+              ) : (
+                <Card
+                  asChild
+                  className="feature-layout-card"
+                  interaction="static"
+                  key={item.id}
+                  layout="plain"
+                >
+                  <li>
+                    {item.imageUrl && (
+                      <div className="feature-layout-media">
+                        <ItemMedia item={item} language={language} video={false} />
+                      </div>
+                    )}
+                    <FeatureTitle item={item} showIcon={!item.imageUrl} />
+                    {content}
+                  </li>
+                </Card>
+              );
+            })}
+          </ul>
+        </div>
       )}
     </section>
   );
