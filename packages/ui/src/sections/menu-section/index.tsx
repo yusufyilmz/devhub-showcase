@@ -1,2 +1,2 @@
-export { MenuSection } from "./MenuSection";
+export { MenuSection, type MenuSectionProps } from "./MenuSection";
 export { MenuSectionEditor } from "./MenuSectionEditor";

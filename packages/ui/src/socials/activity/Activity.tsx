@@ -93,19 +93,14 @@ const COPY = {
   notifications: { empty: "You're all caught up", icon: Bell, title: "Notifications" },
 } as const;
 
-function ActivityPanelBody({
-  copy,
-  items,
+export function ActivityPanelContent({
+  kind = "notifications",
+  items = [],
   onItemClick,
   onRetry,
-  state,
-}: {
-  copy: (typeof COPY)[keyof typeof COPY];
-  items: ActivityEntry[];
-  onItemClick?: (id: string) => void;
-  onRetry?: () => void;
-  state: ActivityPanelState;
-}) {
+  state = "ready",
+}: Pick<ActivityPanelProps, "items" | "kind" | "onItemClick" | "onRetry" | "state">) {
+  const copy = COPY[kind];
   return (
     <>
       {state === "loading" ? (
@@ -136,7 +131,7 @@ function ActivityPanelBody({
       ) : (
         <div className="flex flex-col gap-(--spacing-xs)">
           {items.map(({ id, ...item }) => (
-            <ActivityItem key={id} onClick={() => onItemClick?.(id)} {...item} />
+            <ActivityItem key={id} onClick={onItemClick && (() => onItemClick(id))} {...item} />
           ))}
         </div>
       )}
@@ -191,9 +186,9 @@ export function ActivityPanel({
           <h2 className="text-2xl leading-tight font-semibold tracking-tight text-foreground">
             {copy.title}
           </h2>
-          <ActivityPanelBody
-            copy={copy}
+          <ActivityPanelContent
             items={items}
+            kind={kind}
             onItemClick={onItemClick}
             onRetry={onRetry}
             state={state}

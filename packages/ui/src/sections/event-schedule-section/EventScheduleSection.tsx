@@ -1,5 +1,7 @@
 "use client";
 
+import "./weekly-event-schedule.css";
+
 import { useId, useState } from "react";
 
 import { Button } from "../../actions/button";
@@ -16,6 +18,7 @@ type ScheduleEntry = {
 
 export type EventScheduleSectionProps = {
   id?: string;
+  layout?: "agenda";
   title: string;
   daysLabel: string;
   emptyLabel: string;
@@ -28,7 +31,84 @@ export type EventScheduleSectionProps = {
   }[];
 };
 
-export function EventScheduleSection({
+export type WeeklyEventScheduleSectionProps = {
+  id?: string;
+  layout: "weekly-sessions";
+  title: string;
+  description?: string;
+  emptyLabel: string;
+  labels: { day: string; time: string; session: string; availability: string };
+  sessions: readonly (Pick<ScheduleEntry, "dateTime" | "id" | "time" | "title"> & {
+    day: string;
+    availability: string;
+  })[];
+};
+
+export function EventScheduleSection(
+  props: EventScheduleSectionProps | WeeklyEventScheduleSectionProps,
+) {
+  return props.layout === "weekly-sessions" ? (
+    <WeeklySessions {...props} />
+  ) : (
+    <EventAgenda {...props} />
+  );
+}
+
+function WeeklySessions({
+  description,
+  emptyLabel,
+  id,
+  labels,
+  sessions,
+  title,
+}: WeeklyEventScheduleSectionProps) {
+  const headingId = useId();
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="weekly-event-schedule grid min-w-0 gap-lg py-xl wrap-anywhere"
+      data-section-layout="weekly-sessions"
+      data-section-type="event-schedule"
+      id={id}
+    >
+      <SectionHeading description={description} id={headingId} level={2} title={title} />
+      {sessions.length > 0 ? (
+        <table aria-labelledby={headingId} className="weekly-event-schedule-table">
+          <colgroup>
+            <col className="w-[18%]" />
+            <col className="w-[19%]" />
+            <col className="w-[39%]" />
+            <col className="w-[24%]" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">{labels.day}</th>
+              <th scope="col">{labels.time}</th>
+              <th scope="col">{labels.session}</th>
+              <th scope="col">{labels.availability}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sessions.map((session) => (
+              <tr key={session.id}>
+                <td>{session.day}</td>
+                <td>
+                  <time dateTime={session.dateTime}>{session.time}</time>
+                </td>
+                <th scope="row">{session.title}</th>
+                <td>{session.availability}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p className="text-muted-foreground">{emptyLabel}</p>
+      )}
+    </section>
+  );
+}
+
+function EventAgenda({
   id,
   title,
   daysLabel,

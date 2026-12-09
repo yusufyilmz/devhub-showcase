@@ -143,9 +143,15 @@ const sectionLayouts = {
     { id: "about-field-notes", label: "Field notes" },
   ],
   "about-hero": [{ id: "about-hero-split", label: "Introduction and artwork" }],
+  awards: [{ id: "awards-certifications", label: "Certifications and licenses" }],
   "blog-page": [{ id: "blog-featured", label: "Featured story" }],
   careers: [{ id: "careers-openings", label: "Open roles" }],
   "contact-form": [{ id: "contact-split", label: "Contact details and form" }],
+  "contact-info": [
+    { id: "contact-location-hours", label: "Location and opening hours" },
+    { id: "contact-visit-booking", label: "Visit and booking" },
+    { id: "contact-visit-details", label: "Visit details" },
+  ],
   custom: [
     { id: "custom-notebook", label: "Notebook" },
     { id: "custom-specimen-board", label: "Specimen board" },

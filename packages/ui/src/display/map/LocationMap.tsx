@@ -25,7 +25,15 @@ export function LocationMap(props: LocationMapProps) {
   return <MapPreview key={`${latitude}:${longitude}`} {...props} />;
 }
 
-function MapPreview({ latitude, longitude, title, language }: LocationMapProps) {
+function MapPreview({
+  latitude,
+  loadLabel,
+  longitude,
+  title,
+  language,
+  viewLabel,
+  viewportClassName,
+}: LocationMapProps) {
   const text = getPortfolioCopy(language);
   const passive = useContext(PassiveSectionPreview);
   const [status, setStatus] = useState<"idle" | "loading" | "ready">("idle");
@@ -33,7 +41,10 @@ function MapPreview({ latitude, longitude, title, language }: LocationMapProps) 
 
   return (
     <div className={locationMapStyles.container}>
-      <div aria-busy={status === "loading"} className={locationMapStyles.viewport}>
+      <div
+        aria-busy={status === "loading"}
+        className={cn(locationMapStyles.viewport, viewportClassName)}
+      >
         {status !== "idle" && (
           <iframe
             className={cn(
@@ -60,7 +71,7 @@ function MapPreview({ latitude, longitude, title, language }: LocationMapProps) 
               type="button"
               variant="default"
             >
-              {text.loadMap}
+              {loadLabel ?? text.loadMap}
             </StudioButton>
           </div>
         )}
@@ -71,7 +82,7 @@ function MapPreview({ latitude, longitude, title, language }: LocationMapProps) 
         href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`}
         variant="link"
       >
-        {text.viewMap}
+        {viewLabel ?? text.viewMap}
       </StudioButton>
     </div>
   );

@@ -2,6 +2,55 @@
   container-type: inline-size;
 }
 
+.certifications-section {
+  width: 100%;
+  max-width: 90rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 4rem);
+  margin-inline: auto;
+  container: certifications / inline-size;
+  overflow-wrap: anywhere;
+}
+
+.certifications-content,
+.certifications-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.certification-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: clamp(1rem, 2.5cqi, 1.5rem);
+}
+
+.certification-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.certification-muted,
+.certification-reference {
+  color: var(--muted-foreground);
+}
+
+.certification-reference {
+  font: var(--font-weight-medium) var(--text-xs) / 1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.certification-verify {
+  margin-block-start: auto;
+}
+
+@container certifications (min-width: 49rem) {
+  .certifications-grid:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .award-rows-list {
   min-width: 0;
   padding: 0;

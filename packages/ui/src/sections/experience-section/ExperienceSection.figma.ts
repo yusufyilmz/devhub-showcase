@@ -4,6 +4,11 @@
 
 import figma from "figma";
 
+const layout = figma.selectedInstance.getEnum("Layout", {
+  "Career history": "career-history",
+  "Role dossier": "role-dossier",
+});
+
 const experiences = [
   {
     achievements: ["Made reference material easier to discover and share."],
@@ -44,7 +49,7 @@ const experiences = [
 ];
 
 export default {
-  example: figma.code`<ExperienceSection experiences={${JSON.stringify(experiences, null, 2)}} />`,
+  example: figma.code`<ExperienceSection experiences={${JSON.stringify(experiences, null, 2)}}${layout === "career-history" ? ' layout="career-history"' : ""} />`,
   id: "mydevstudio-built-in-experience-section",
   imports: ['import { ExperienceSection } from "@shared/ui/sections";'],
   metadata: { nestable: true },

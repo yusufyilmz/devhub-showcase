@@ -8,10 +8,16 @@ import { ItemContent } from "../../display/collection-view/ItemContent";
 import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
+import { ContactLocationHours, ContactVisitLayout } from "./ContactVisitLayout";
 
 export function ContactInfoSection(props: SectionProps) {
   const { section, language } = props;
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+  const layout = section.options?.layout;
+  if (layout === "contact-location-hours") return <ContactLocationHours {...props} />;
+  if (layout === "contact-visit-booking" || layout === "contact-visit-details") {
+    return <ContactVisitLayout {...props} layout={layout} />;
+  }
 
   if (section.renderer === "cards") {
     const headingId = `${section.id}-heading`;

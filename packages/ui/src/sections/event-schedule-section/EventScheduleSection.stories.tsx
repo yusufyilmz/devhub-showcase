@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { EventScheduleSection } from "./EventScheduleSection";
+import {
+  EventScheduleSection,
+  type EventScheduleSectionProps,
+  type WeeklyEventScheduleSectionProps,
+} from "./EventScheduleSection";
 
 const meta = {
   args: {
@@ -82,7 +86,6 @@ const meta = {
     emptyLabel: "No sessions are scheduled.",
     title: "Agenda",
   },
-  component: EventScheduleSection,
   decorators: [
     (Story) => (
       <div style={{ paddingInline: "clamp(20px, 5.55vw, 80px)" }}>
@@ -91,8 +94,9 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen", pageCanvas: true },
+  render: (args: EventScheduleSectionProps) => <EventScheduleSection {...args} />,
   title: "UI/Sections/Event Schedule",
-} satisfies Meta<typeof EventScheduleSection>;
+} satisfies Meta<EventScheduleSectionProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -111,3 +115,49 @@ export const DayOne: Story = {
 };
 
 export const DayTwo: Story = { args: { initialDayId: "day-2" } };
+
+export const WeeklySessions: StoryObj<WeeklyEventScheduleSectionProps> = {
+  args: {
+    description: "Recurring studio sessions with organizer-supplied availability.",
+    emptyLabel: "No sessions are scheduled.",
+    labels: { availability: "Availability", day: "Day", session: "Session", time: "Time" },
+    layout: "weekly-sessions",
+    sessions: [
+      {
+        availability: "Available",
+        day: "Mon",
+        id: "fieldwork",
+        time: "09:30",
+        title: "Fieldwork introduction for new studio members",
+      },
+      {
+        availability: "Few places",
+        day: "Tue",
+        id: "review",
+        time: "11:00",
+        title: "Project review",
+      },
+      { availability: "Waitlist", day: "Wed", id: "shop", time: "14:00", title: "Open workshop" },
+      { availability: "Full", day: "Fri", id: "studio", time: "15:30", title: "Studio practice" },
+    ],
+    title: "Weekly sessions",
+  },
+  play: async ({ canvas }) => {
+    const table = canvas.getByRole("table", { name: "Weekly sessions" });
+    const row = canvas.getByRole("row", { name: /Fieldwork introduction/ });
+    await expect(row).toHaveTextContent("Mon");
+    await expect(row).toHaveTextContent("09:30");
+    await expect(row).toHaveTextContent("Available");
+    await expect(canvas.getAllByRole("row")).toHaveLength(5);
+    const section = canvas.getByRole("region", { name: "Weekly sessions" });
+    // The shared Storybook test project stubs CSS imports.
+    if (getComputedStyle(section).containerType !== "inline-size") return;
+    try {
+      section.style.width = "343px";
+      await expect(table.scrollWidth).toBeLessThanOrEqual(table.clientWidth);
+    } finally {
+      section.style.removeProperty("width");
+    }
+  },
+  render: (args) => <EventScheduleSection {...args} />,
+};

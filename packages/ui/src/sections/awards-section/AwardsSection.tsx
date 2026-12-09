@@ -7,10 +7,14 @@ import { ItemContent } from "../../display/collection-view/ItemContent";
 import { SectionHeading } from "../../typography/section-heading/SectionHeading";
 import { SectionFrame, sectionFrameProseClassName } from "../section/section-frame";
 import type { SectionProps } from "../types";
+import { CertificationsLayout } from "./CertificationsLayout";
 
 export function AwardsSection(props: SectionProps) {
   const { section } = props;
   if (!section.visible || (!section.items.length && !section.options?.description)) return null;
+  if (section.options?.layout === "awards-certifications") {
+    return <CertificationsLayout {...props} />;
+  }
   const alignment = section.options?.alignment ?? "left";
   return (
     <SectionFrame

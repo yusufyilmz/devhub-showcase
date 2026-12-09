@@ -18,10 +18,14 @@ export function Post({ item, language, showTitle = true }: PostOptions & { showT
       )}
       <ItemMedia item={item} language={language} video={false} />
       <div className="mx-auto grid w-full min-w-0 max-w-[68ch] gap-md text-base leading-[1.8] text-foreground [&_a]:w-fit [&_a]:underline [&_a]:underline-offset-4 [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:ps-md">
-        <ItemContent hideMedia hideMetadata item={item} language={language} />
+        <PostBody item={item} language={language} />
       </div>
     </article>
   );
+}
+
+export function PostBody({ item, language }: PostOptions) {
+  return <ItemContent hideMedia hideMetadata item={item} language={language} />;
 }
 
 export function PostMetadata({ item }: Pick<PostOptions, "item">) {

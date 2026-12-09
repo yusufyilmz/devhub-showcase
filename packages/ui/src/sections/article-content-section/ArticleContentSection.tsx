@@ -42,7 +42,7 @@ const blockPresentation = {
   },
 } as const;
 
-function ArticleAuthorAvatar({
+export function ArticleAuthorAvatar({
   initials,
   src,
   className,
@@ -57,6 +57,17 @@ function ArticleAuthorAvatar({
       <AvatarFallback>{initials}</AvatarFallback>
     </Avatar>
   );
+}
+
+export function ArticleReadingBlocks({ blocks }: { blocks: readonly ArticleContentBlock[] }) {
+  return blocks.map(({ id, kind, text }) => {
+    const { Tag, className } = blockPresentation[kind];
+    return (
+      <Tag className={className} key={id}>
+        {text}
+      </Tag>
+    );
+  });
 }
 
 export function ArticleContentSection({
@@ -133,14 +144,7 @@ export function ArticleContentSection({
       </header>
       <div className="px-5 pt-8 pb-9 @min-[64rem]:px-20 @min-[64rem]:pt-16 @min-[64rem]:pb-[4.5rem]">
         <div className="mx-auto grid max-w-[42.5rem] min-w-0 gap-5 font-serif wrap-anywhere @min-[64rem]:gap-[1.625rem]">
-          {blocks.map(({ id: blockId, kind, text }) => {
-            const { Tag, className } = blockPresentation[kind];
-            return (
-              <Tag className={className} key={blockId}>
-                {text}
-              </Tag>
-            );
-          })}
+          <ArticleReadingBlocks blocks={blocks} />
           {author && (author.bio || author.portraitSrc) && (
             <footer className="flex min-w-0 items-center gap-4 pt-6">
               <ArticleAuthorAvatar

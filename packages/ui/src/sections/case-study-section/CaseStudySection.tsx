@@ -6,6 +6,7 @@ import { isSectionImage } from "../../display/media/section-image";
 import { Separator } from "../../layout/separator";
 import { Eyebrow } from "../../typography/Eyebrow";
 import { SectionHeading } from "../../typography/section-heading/SectionHeading";
+import { DetailFact, type DetailFactEntry } from "../detail-fact/DetailFact";
 import { SectionFrame } from "../section/section-frame";
 
 export type CaseStudySectionProps = {
@@ -14,7 +15,7 @@ export type CaseStudySectionProps = {
   title: string;
   description?: string;
   artwork?: { src: string; alt: string };
-  facts?: readonly { id: string; label: string; value: string }[];
+  facts?: readonly DetailFactEntry[];
   chapters?: readonly { id: string; title: string; body: string }[];
 };
 
@@ -71,17 +72,14 @@ export function CaseStudySection({
             {facts.length > 0 && (
               <dl className="m-0 grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 @min-[64rem]:grid-cols-1 @min-[64rem]:gap-0 @min-[64rem]:pt-2">
                 {facts.map(({ id: factId, label, value }) => (
-                  <div
-                    className="grid min-w-0 gap-0.5 @min-[64rem]:gap-1.5 @min-[64rem]:border-t @min-[64rem]:border-border @min-[64rem]:py-4"
+                  <DetailFact
+                    className="gap-0.5 @min-[64rem]:gap-1.5 @min-[64rem]:border-t @min-[64rem]:border-border @min-[64rem]:py-4"
                     key={factId}
-                  >
-                    <dt className="font-mono text-xs leading-normal text-muted-foreground wrap-anywhere">
-                      {label}
-                    </dt>
-                    <dd className="m-0 text-base leading-tight font-medium wrap-anywhere @min-[64rem]:text-[1.4375rem]">
-                      {value}
-                    </dd>
-                  </div>
+                    label={label}
+                    labelClassName="font-mono text-xs leading-normal font-normal"
+                    value={value}
+                    valueClassName="leading-tight font-medium @min-[64rem]:text-[1.4375rem]"
+                  />
                 ))}
               </dl>
             )}

@@ -21,4 +21,6 @@ export interface ExperienceListProps {
   language?: PortfolioLanguage;
 }
 
-export type ExperienceSectionOptions = ExperienceListProps;
+export type ExperienceSectionOptions = ExperienceListProps & {
+  layout?: "role-dossier" | "career-history";
+};

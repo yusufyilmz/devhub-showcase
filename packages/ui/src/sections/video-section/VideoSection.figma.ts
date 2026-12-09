@@ -13,17 +13,17 @@ const fixture = {
       body: "A poster series about finding patterns in noise.",
       id: "video-1",
       imageUrl: "/examples/signal-cover.svg",
-      title: "Sample reel",
+      title: "Studio reel",
       url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     },
   ],
   options: {
     columns: 1,
-    description: "A video preview with playback controls.",
+    description: "A study in rhythm, drawn from the Signal poster series.",
   },
   renderer: "cards",
   sectionType: "video",
-  title: "Studio motion reel",
+  title: "Signal in motion",
   visible: true,
 };
 
@@ -43,7 +43,7 @@ const section = {
 };
 
 export default {
-  example: figma.code`<VideoSection section={${JSON.stringify(section, null, 2)}} />`,
+  example: figma.code`<VideoSection layout="featured-reel" section={${JSON.stringify(section, null, 2)}} />`,
   id: "mydevstudio-video-section",
   imports: ['import { VideoSection } from "@shared/ui/sections";'],
   metadata: { nestable: true },
