@@ -12,6 +12,7 @@ import { StudioButton } from "@shared/ui/studio-button";
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitesPath } from "@/services/pageforge/builder-paths";
 import { StarterApplyForm } from "@/views/pageforge/starter-apply-form";
+import { TemplateLivePreview } from "@/views/pageforge/template-live-preview";
 
 import { applyStarter } from "../actions";
 
@@ -25,13 +26,24 @@ const starterGroups = [...pageForgeStarterCategories, "Basics" as const]
 export default async function PageForgeTemplates({
   searchParams,
 }: {
-  searchParams: Promise<{ starter?: string }>;
+  searchParams: Promise<{ preview?: string; starter?: string }>;
 }) {
   await requirePageForgeBuilder();
-  const { starter: selected } = await searchParams;
+  const { preview, starter: selected } = await searchParams;
   const starter: PageForgeStarter =
     pageForgeStarters.find(({ id }) => id === selected) ?? pageForgeStarter;
   const { pages, label } = starter;
+  const detailHref = `${sitesPath}/templates?starter=${starter.id}`;
+  const previewPages = pages.map(({ document, id, key, sections }) => ({
+    content: pageForgePageContentSchema.parse({ document, sections }),
+    id,
+    key,
+  }));
+
+  if (preview === "1" && previewPages.length > 0) {
+    return <TemplateLivePreview backHref={detailHref} label={label} pages={previewPages} />;
+  }
+
   const key = pageForgeTemplateKey(starter);
   const navigationLabels = Object.fromEntries(pages.map((page) => [page.id, page.document.title]));
   return (
@@ -67,27 +79,31 @@ export default async function PageForgeTemplates({
           </div>
         ))}
       </nav>
-      <StarterApplyForm
-        action={applyStarter.bind(null, key)}
-        key={key}
-        pages={pages.map(({ document, key: pageKey, optional }) => ({
-          key: pageKey,
-          optional,
-          title: document.title,
-        }))}
-        requestId={crypto.randomUUID()}
-      />
-      {pages.map((page) => (
+      <div>
+        <StudioButton href={`${detailHref}&preview=1`} variant="outline">
+          Open live preview
+        </StudioButton>
+      </div>
+      <div id="apply-template">
+        <StarterApplyForm
+          action={applyStarter.bind(null, key)}
+          key={key}
+          pages={pages.map(({ document, key: pageKey, optional }) => ({
+            key: pageKey,
+            optional,
+            title: document.title,
+          }))}
+          requestId={crypto.randomUUID()}
+        />
+      </div>
+      {previewPages.map((page) => (
         <section
           className="overflow-clip rounded-xl border border-border"
           id={`starter-${page.key}`}
           key={page.key}
         >
           <PageForgePageComposition
-            content={pageForgePageContentSchema.parse({
-              document: page.document,
-              sections: page.sections,
-            })}
+            content={page.content}
             embedded
             hrefForPage={(target) => {
               const found = pages.find(({ id: pageId }) => pageId === target);
