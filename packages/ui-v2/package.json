@@ -12,6 +12,7 @@
       "types": "./src/styles/foundation.css.d.ts",
       "default": "./src/styles/foundation.css"
     },
+    "./icons": "./src/icons/index.ts",
     "./motion": "./src/motion/index.ts",
     "./motion-preference": "./src/motion/useMotionPreference.ts",
     "./motion-presence": "./src/motion/presence/index.ts",
@@ -35,6 +36,7 @@
     "class-variance-authority": "catalog:",
     "cn": "catalog:",
     "framer-motion": "catalog:",
+    "lucide-react": "catalog:",
     "react": "catalog:"
   },
   "devDependencies": {
