@@ -1,0 +1,36 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { Paper } from "./Paper";
+
+describe("Paper", () => {
+  afterEach(cleanup);
+
+  it("renders its title as plain text and its content in a group", () => {
+    render(
+      <Paper title="Workspace settings">
+        <p>Manage your pages.</p>
+      </Paper>,
+    );
+    const title = screen.getByText("Workspace settings");
+    expect(title.tagName).toBe("P");
+    expect(screen.queryByRole("heading")).toBeNull();
+    expect(screen.getByText("Manage your pages.")).toBeTruthy();
+  });
+
+  it("renders a heading when a title level is given", () => {
+    render(<Paper title="Workspace settings" titleLevel={3} />);
+    expect(screen.getByRole("heading", { level: 3, name: "Workspace settings" })).toBeTruthy();
+  });
+
+  it("hides the title when showTitle is false", () => {
+    render(<Paper showTitle={false} title="Hidden" />);
+    expect(screen.queryByText("Hidden")).toBeNull();
+  });
+
+  it("uses the xl radius when requested", () => {
+    const { container } = render(<Paper borderRadius="xl" />);
+    expect((container.firstElementChild as HTMLElement).className).toContain("rounded-xl");
+  });
+});

@@ -57,11 +57,11 @@ const data =
           ["Direction", "Campaigns and art direction."],
         ];
 const section = {
-  id: "services-" + instance.id,
+  id: `services-${instance.id}`,
   items: data.map(([title, body, period, value, details], i) => ({
     body: text(body),
     details: details ? text(details).split("\n") : undefined,
-    id: "service-" + (i + 1),
+    id: `service-${i + 1}`,
     period: period ? text(period) : undefined,
     title: text(title),
     url: "",

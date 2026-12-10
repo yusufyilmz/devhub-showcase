@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { EditorToolbar } from "./EditorToolbar";
+
+describe("EditorToolbar", () => {
+  afterEach(cleanup);
+
+  it("announces the save state in a live status region", () => {
+    render(<EditorToolbar onSave={() => {}} pageName="Olive Kitchen" status="saving" />);
+    const status = screen.getByRole("status");
+    expect(status.textContent).toBe("Saving");
+    expect(screen.getByRole("button", { name: "Save page" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("offers a retry after a failed save", () => {
+    const onSave = vi.fn();
+    render(<EditorToolbar onSave={onSave} pageName="Home" status="failed" />);
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
+
+  it("disables Save when nothing is saveable and marks the current page", () => {
+    render(<EditorToolbar onHome={() => {}} onSave={() => {}} pageName="Home" status="saved" />);
+    expect(screen.getByRole("button", { name: "Save page" }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: "Home" }).getAttribute("aria-current")).toBe("page");
+  });
+
+  it("hides the page row when showPages is false", () => {
+    render(<EditorToolbar pageName="Home" showPages={false} />);
+    expect(screen.queryByRole("navigation", { name: "Pages" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Preview" })).toBeTruthy();
+  });
+
+  it("disables actions that have no handler", () => {
+    render(<EditorToolbar pageName="Home" />);
+    expect(screen.getByRole("button", { name: "Preview" }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: "Add page" }).hasAttribute("disabled")).toBe(true);
+  });
+});

@@ -38,6 +38,7 @@ Retain unfinished implementation plans until their remaining tasks and evidence 
 
 - [Figma inventories](figma-ledgers.md) lists the three reference files and shows how to retrieve individual records or counts.
 - [shadcn Foundation Code Connect](shadcn-code-connect.md) describes the current mapping locations, configuration, and verification procedure.
+- [UI v2 Storybook and Code Connect QA](ui-v2-storybook-qa.md) defines category acceptance checks, visual baselines and the mapping cutover workflow.
 - [Library layout snapshot](figma-library-layout.md): December 7 category map and scoped audit results, with the original December 5 reorganization retained as history.
 - [Bundle validation](figma-bundle-validation.md): archive provenance and installer behavior. Do not rerun archived installers against the current layout.
 

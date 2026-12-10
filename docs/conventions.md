@@ -68,6 +68,46 @@ Declare one explicit `./<component-name>` entry in `package.json` for each publi
 
 Consumers use `import { Button } from "@shared/ui-v2/button"`. Add or update the component's row in [UI-CATALOG.md](../packages/ui-v2/UI-CATALOG.md) in the same change as its export, description or design reference. The package's generated `CATALOG.md` remains the reference for exports and dependencies.
 
+#### Categories and boundaries
+
+Create a category folder with its first component: `actions`, `cards`, `forms`, `overlays`, `feedback`, `layout`, `typography`, `navigation`, `displays`, `planning`, `socials`, `chat`, `editors`, `icons`, `assets`. Shared behavior lives in `theme`, `motion` and `hooks`.
+
+UI v2 may import `@shared/config`, `@shared/runtime`, `@shared/theme`, `@shared/types` and `@shared/utils`. It does not import `@shared/ui`, domain packages or apps. [`boundaries.test.ts`](../packages/ui-v2/src/boundaries.test.ts) enforces this. `pnpm check:architecture` does not read TypeScript sources with TypeScript 7.0.
+
+Entries are server-safe unless their module starts with `"use client"`. Put hooks, context and Framer Motion behind a client entry, and keep tokens, types and pure helpers in a server-safe one.
+
+#### Adopting UI v2 beside UI v1
+
+Load one foundation per document. A host that already imports `@shared/ui/foundation.css` keeps it, adds `@import "@shared/ui-v2/motion.css";` when it uses motion presets, and adds `@source` for `packages/ui-v2/src`. A UI v2-only host imports `@shared/ui-v2/foundation.css`. Keep the UI v1 providers; UI v2 reads their root attributes and adds none of its own. The [migration register](designs/ui-v2-migration-register.md) maps UI v1 exports to UI v2 owners.
+
+#### Scoped themes
+
+`ThemeScope` from `@shared/ui-v2/theme-scope` themes one region and never writes the document root.
+
+| Prop | Left out | Set |
+| --- | --- | --- |
+| `mode`, `brand` | Inherits the parent scope, then the document root. | Replaces it. The other one is carried along, because palettes need both. |
+| `appearance` | Inherits key by key. | Overrides only the given keys. Saved legacy values are read as their current aliases. |
+
+Reset a value by removing it. `system` mode, saved preferences and the first paint stay with the root `ThemeProvider` and its bootstrap script. Spread `useThemeScope()` on portal content, which mounts outside the scope. Use semantic tokens: `dark:` utilities are correct for a light scope inside a dark page, but not for a dark scope nested inside that light scope.
+
+#### Motion
+
+Nothing animates by default. Use a CSS class first; use `MotionPresence` from `@shared/ui-v2/motion-presence` when content must animate as it is removed. Layout and `layoutId` animation arrive with the first component that needs them.
+
+| Class | Behavior | Duration |
+| --- | --- | --- |
+| `motion-fade`, `motion-press`, `motion-lift` | Opacity, 97% press, 2px lift | Fast, 150ms |
+| `motion-slide`, `motion-expand` | Directional entrance, height reveal | Medium, 300ms |
+| `motion-reveal` | Content entrance | Smooth, 400ms |
+| `motion-stagger` | Children enter 40ms apart, capped at 200ms | Slow, 500ms |
+| `motion-shimmer` | One light sweep | 1.1s |
+| `motion-float`, `-pulse`, `-glow`, `-spin`, `-bounce`, `-ping`, `-wiggle` | Optional decorative loops | Per effect, 1–3s |
+
+The "None" transition preference stops functional motion, "None" animation stops decorative motion, and the device's reduced-motion setting stops both. Disabled controls drop decorative motion; show loading with a status indicator, not a decorative class. Content that is leaving is `inert`, so move focus before removing a focused element. Native timing comes from the [Figma motion board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2615-1402); Figma's decorative previews are not CSS timing specifications. UI v1 keeps its own keyframes.
+
+On December 10, 2026, `MotionPresence` bundled to 35 kB gzip with esbuild, React excluded, against 50 kB for `motion` with `AnimatePresence`. CSS presets add no JavaScript.
+
 #### Storybook structure
 
 Use one colocated `<Component>.stories.tsx` per public component. The [Storybook host](../apps/storybook-app/.storybook/main.ts) discovers package stories under `src/`. Use `UI v2/<Category>/<Component>` for the title and match the catalog's category and display name. Use typed `Meta`, `StoryObj<typeof meta>`, `autodocs`, and realistic default args. Set `layout` to `centered` for small controls, `padded` for larger components, or `fullscreen` for components that need the full canvas.

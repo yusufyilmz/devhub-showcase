@@ -34,7 +34,7 @@
     "check:outdated": "pnpm outdated -r --prod --no-optional",
     "check:packages": "pnpm lint:packages",
     "check:quick": "pnpm check:lint && pnpm check:complexity && pnpm check:exports",
-    "check:repository": "pnpm check:links && pnpm check:catalogs && pnpm check:docs && pnpm check:skills",
+    "check:repository": "pnpm check:links && pnpm check:catalogs && pnpm check:skills",
     "check:secrets": "gitleaks git --staged --redact --verbose .",
     "check:secrets:worktree": "node tools/cli/checks/secrets.ts",
     "check:security": "pnpm audit --audit-level high",

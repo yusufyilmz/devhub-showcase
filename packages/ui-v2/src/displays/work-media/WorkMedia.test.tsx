@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { WorkMedia } from "./WorkMedia";
+
+describe("WorkMedia", () => {
+  afterEach(cleanup);
+
+  it("explains when the cover image fails to load and keeps the description", () => {
+    const { container } = render(
+      <WorkMedia imageUrl="https://example.com/cover.jpg" title="Ridgeline portfolio" />,
+    );
+
+    fireEvent.error(container.querySelector("img") as HTMLImageElement);
+
+    expect(screen.getByRole("status").textContent).toContain("Image unavailable");
+    expect(container.querySelector("img")).toBeNull();
+  });
+
+  it("does not embed the YouTube player until the visitor asks", () => {
+    const { container } = render(<WorkMedia title="Example video" youtubeId="dQw4w9WgXcQ" />);
+
+    expect(container.querySelector("iframe")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Load YouTube video: Example video" }));
+
+    expect(container.querySelector("iframe")?.getAttribute("src")).toBe(
+      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+    );
+  });
+
+  it("ignores a malformed YouTube ID", () => {
+    const { container } = render(<WorkMedia title="Example video" youtubeId="not a video" />);
+
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("opens a public Instagram post in a new tab without embedding it", () => {
+    const { container } = render(
+      <WorkMedia sourceUrl="https://www.instagram.com/p/ABC123/" title="Ridgeline portfolio" />,
+    );
+
+    const link = screen.getByRole("link", { name: /Open original: Ridgeline portfolio/ });
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(container.querySelector("iframe")).toBeNull();
+  });
+});

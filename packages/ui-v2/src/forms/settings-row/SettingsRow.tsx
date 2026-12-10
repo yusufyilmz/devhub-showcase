@@ -1,0 +1,77 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { useId } from "react";
+
+import { cn } from "cn";
+
+import { Switch } from "../switch";
+
+type SettingsRowBase = {
+  className?: string;
+  /** Supporting copy under the title. Omit it for a single-line row. */
+  description?: ReactNode;
+  /** Decorative icon shown before the copy. */
+  icon?: ReactNode;
+  title: string;
+};
+
+export type SettingsRowProps = SettingsRowBase &
+  (
+    | { variant?: "information" }
+    | {
+        variant: "switch";
+        checked?: boolean;
+        defaultChecked?: boolean;
+        disabled?: boolean;
+        onCheckedChange?: (checked: boolean) => void;
+      }
+  );
+
+export function SettingsRow(props: SettingsRowProps) {
+  const { className, description, icon, title, variant = "information" } = props;
+  const id = useId();
+  const titleId = `${id}-title`;
+  const descriptionId = description == null ? undefined : `${id}-description`;
+
+  return (
+    <div
+      className={cn(
+        "flex w-full min-w-0 items-center gap-(--spacing-s) rounded-md border border-border bg-card p-(--spacing-md) text-card-foreground",
+        className,
+      )}
+      data-slot="settings-row"
+      data-variant={variant}
+    >
+      {icon ? (
+        <span
+          aria-hidden="true"
+          className="shrink-0 text-foreground [&>svg]:size-5"
+          data-slot="settings-row-icon"
+        >
+          {icon}
+        </span>
+      ) : null}
+      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs) wrap-anywhere">
+        <p className="text-sm leading-[18px] font-semibold text-foreground" id={titleId}>
+          {title}
+        </p>
+        {descriptionId ? (
+          <p className="text-xs leading-[18px] text-muted-foreground" id={descriptionId}>
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {props.variant === "switch" ? (
+        <Switch
+          aria-describedby={descriptionId}
+          aria-labelledby={titleId}
+          checked={props.checked}
+          defaultChecked={props.defaultChecked}
+          disabled={props.disabled}
+          onCheckedChange={props.onCheckedChange}
+        />
+      ) : null}
+    </div>
+  );
+}

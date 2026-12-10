@@ -1,4 +1,4 @@
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { ThemePreview } from "./theme-preview";
@@ -25,5 +25,36 @@ describe("Storybook theme isolation", () => {
     expect(root.hasAttribute("data-spacing")).toBe(false);
     delete root.dataset.brand;
     delete root.dataset.theme;
+  });
+
+  it("keeps sibling previews independent and preserves the document theme", () => {
+    const root = document.documentElement;
+    const initialBrand = root.getAttribute("data-brand");
+    render(
+      <>
+        <ThemePreview
+          globals={{ brand: "sand", mode: "light", spacing: "compact" }}
+          themeDocument={false}
+        >
+          <span>Sand sample</span>
+        </ThemePreview>
+        <ThemePreview
+          globals={{ brand: "aqua", mode: "dark", motion: "reduced", spacing: "spacious" }}
+          themeDocument={false}
+        >
+          <span>Aqua sample</span>
+        </ThemePreview>
+      </>,
+    );
+    const sand = screen.getByText("Sand sample").parentElement;
+    const aqua = screen.getByText("Aqua sample").parentElement;
+    expect(sand?.dataset).toMatchObject({ brand: "sand", spacing: "compact", theme: "light" });
+    expect(aqua?.dataset).toMatchObject({
+      brand: "aqua",
+      motion: "reduced",
+      spacing: "spacious",
+      theme: "dark",
+    });
+    expect(root.getAttribute("data-brand")).toBe(initialBrand);
   });
 });

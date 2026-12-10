@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
 
 import { SectionHeading } from "./SectionHeading";
 
@@ -74,24 +75,74 @@ export const StandaloneVariants: Story = {
 };
 
 export const ResponsiveCompositions: Story = {
+  parameters: { chromatic: { viewports: [390, 1440] } },
+  play: async ({ canvas }) => {
+    for (const name of ["Phone 343 px", "Desktop 1000 px", "Wide 1200 px"]) {
+      const group = within(canvas.getByRole("region", { name }));
+      await expect(group.getAllByRole("heading", { level: 3 })).toHaveLength(variants.length);
+    }
+  },
   render: (args) => (
-    <div className="grid gap-xl">
-      {[343, 1000, 1200].map((width) => (
-        <div className="grid w-full gap-xl" key={width} style={{ maxWidth: width }}>
-          {variants.map((variant) => (
-            <SectionHeading
-              {...args}
-              accent={variant === "theme-accent" ? "Make it your own." : undefined}
-              id={`${variant}-${width}`}
-              key={variant}
-              layout="responsive"
-              {...(variant === "library-stat" ? libraryStat : undefined)}
-              variant={variant}
-            />
-          ))}
-        </div>
+    <main className="grid gap-2xl">
+      <header className="grid gap-s">
+        <h1 className="text-2xl font-semibold">Responsive compositions</h1>
+        <p className="max-w-prose text-sm text-muted-foreground">
+          Compare seven variants at three content widths. Samples shrink to fit the current
+          viewport.
+        </p>
+        <nav aria-label="Sample widths" className="flex flex-wrap gap-md text-sm">
+          <a className="underline" href="#heading-width-343">
+            Phone
+          </a>
+          <a className="underline" href="#heading-width-1000">
+            Desktop
+          </a>
+          <a className="underline" href="#heading-width-1200">
+            Wide
+          </a>
+        </nav>
+      </header>
+      {(
+        [
+          [343, "Phone"],
+          [1000, "Desktop"],
+          [1200, "Wide"],
+        ] as const
+      ).map(([width, label]) => (
+        <section
+          aria-labelledby={`heading-width-${width}`}
+          className="grid min-w-0 gap-md"
+          key={width}
+        >
+          <h2 className="border-b pb-sm text-lg font-semibold" id={`heading-width-${width}`}>
+            {label} <span className="ml-s font-mono text-sm text-muted-foreground">{width} px</span>
+          </h2>
+          <div
+            className="grid w-full min-w-0 gap-md"
+            style={{ maxWidth: `calc(${width}px + 2 * var(--spacing-md))` }}
+          >
+            {variants.map((variant) => (
+              <div className="min-w-0 rounded-lg bg-card ring-1 ring-border" key={variant}>
+                <p className="border-b px-md py-s font-mono text-xs text-muted-foreground">
+                  {variant}
+                </p>
+                <div className="px-md py-lg">
+                  <SectionHeading
+                    {...args}
+                    accent={variant === "theme-accent" ? "Make it your own." : undefined}
+                    id={`${variant}-${width}`}
+                    layout="responsive"
+                    level={3}
+                    {...(variant === "library-stat" ? libraryStat : undefined)}
+                    variant={variant}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       ))}
-    </div>
+    </main>
   ),
 };
 

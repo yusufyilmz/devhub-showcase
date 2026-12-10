@@ -1,0 +1,38 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { Tag } from "./Tag";
+
+describe("Tag", () => {
+  afterEach(cleanup);
+
+  it("renders plain text when it is not interactive", () => {
+    render(<Tag label="Website" />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText("Website")).toBeTruthy();
+  });
+
+  it("makes the label a pressable button when onClick is given", () => {
+    const onClick = vi.fn();
+    render(<Tag label="Design" onClick={onClick} selected />);
+    const button = screen.getByRole("button", { name: "Design" });
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("names the remove button after the label by default", () => {
+    const onRemove = vi.fn();
+    render(<Tag label="Design" onRemove={onRemove} />);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Design" }));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it("exposes the variant as a data attribute", () => {
+    const { container } = render(<Tag label="Done" variant="success" />);
+    expect(container.querySelector("[data-slot='tag']")?.getAttribute("data-variant")).toBe(
+      "success",
+    );
+  });
+});

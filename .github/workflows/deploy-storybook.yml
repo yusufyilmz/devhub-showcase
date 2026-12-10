@@ -62,6 +62,32 @@ jobs:
         run: |
           test -f apps/storybook-app/storybook-static/index.html
           test -f apps/storybook-app/storybook-static/iframe.html
+          node --input-type=commonjs <<'NODE'
+          const assert = require("node:assert/strict");
+          const { entries } = require("./apps/storybook-app/storybook-static/index.json");
+          assert.equal(Object.keys(entries)[0], "introduction--welcome");
+          for (const id of [
+            "foundations--overview",
+            "foundations--colors",
+            "foundations--geometry",
+            "foundations--visual-effects",
+            "foundations--motion",
+            "foundations--themes",
+            "migration-qa--mixed-composition",
+            "migration-qa--keyboard-actions",
+            "migration-qa--reduced-motion",
+            "ui-v2-typography-sectionheading--responsive-compositions",
+          ]) assert.equal(entries[id]?.type, "story", `Missing Storybook entry: ${id}`);
+          NODE
+
+      - name: Install Chromium for Storybook
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test UI v2 Storybook fixtures
+        run: >-
+          pnpm test:storybook
+          apps/storybook-app/src/guide/
+          packages/ui-v2/src/typography/section-heading/SectionHeading.stories.tsx
 
       - name: Publish Vercel preview
         if: github.event_name == 'pull_request'

@@ -12,6 +12,20 @@ const nextFontGoogle = `${storybookDir}next-font-google.ts`;
 const nextImage = `${storybookDir}next-image.tsx`;
 const nextLink = `${storybookDir}next-link.tsx`;
 const nextNavigation = `${storybookDir}next-navigation.ts`;
+const guideOrder = [
+  "introduction--welcome",
+  "foundations--overview",
+  "foundations--colors",
+  "foundations--geometry",
+  "foundations--visual-effects",
+  "foundations--motion",
+  "foundations--themes",
+];
+
+function guideRank(id: string) {
+  const index = guideOrder.indexOf(id);
+  return index < 0 ? guideOrder.length : index;
+}
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -34,6 +48,7 @@ const config: StorybookConfig = {
     "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     "../../../apps/my-dev-studio/views/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
+  storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
   async viteFinal(config) {
     config.resolve ??= {};
     const alias = config.resolve.alias;

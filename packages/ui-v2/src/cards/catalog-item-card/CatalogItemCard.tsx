@@ -1,0 +1,130 @@
+import type { MouseEventHandler, ReactNode } from "react";
+
+import { cn } from "cn";
+
+import { Button, buttonVariants } from "../../actions/button";
+import { Card } from "../card";
+
+export type CatalogItemKind = "app" | "content" | "page" | "template";
+export type CatalogItemState = "default" | "selected" | "unavailable";
+
+export type CatalogItemAction = { label: string } & (
+  | { href: string; onClick?: never }
+  | { href?: never; onClick: MouseEventHandler<HTMLButtonElement> }
+);
+
+export type CatalogItemCardProps = {
+  /** Figma `kind`: the item type shown as a label. */
+  kind: CatalogItemKind;
+  /** Figma `state`. Selected adds a primary border; unavailable disables actions. */
+  state?: CatalogItemState;
+  /** Figma `Title`. */
+  title: string;
+  /** Figma `Summary`. */
+  summary?: string;
+  /** Figma `Metadata`. */
+  metadata?: string;
+  /** Figma `Preview media` slot. */
+  preview?: ReactNode;
+  /** Optional first action (Figma `Primary action`). */
+  primaryAction?: CatalogItemAction;
+  /** Optional second action (Figma `Preview action`). */
+  secondaryAction?: CatalogItemAction;
+  kindLabel?: string;
+  statusLabel?: string;
+  className?: string;
+};
+
+const kindLabels: Record<CatalogItemKind, string> = {
+  app: "App",
+  content: "Content",
+  page: "Page",
+  template: "Template",
+};
+const stateLabels: Record<CatalogItemState, string | undefined> = {
+  default: undefined,
+  selected: "Selected",
+  unavailable: "Unavailable",
+};
+
+export function CatalogItemCard({
+  className,
+  kind,
+  kindLabel = kindLabels[kind],
+  metadata,
+  preview,
+  primaryAction,
+  secondaryAction,
+  state = "default",
+  statusLabel = stateLabels[state],
+  summary,
+  title,
+}: CatalogItemCardProps) {
+  const unavailable = state === "unavailable";
+  return (
+    <Card
+      className={cn(
+        "w-full gap-3 rounded-xl border-border bg-gradient-to-br from-card to-muted/40 p-4",
+        state === "selected" && "border-primary shadow-sm",
+        className,
+      )}
+      data-kind={kind}
+      data-slot="catalog-item-card"
+      data-state={state}
+      layout="plain"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-medium text-foreground">{kindLabel}</span>
+        {statusLabel ? (
+          <span
+            className={cn(
+              "rounded-full px-2 py-0.5 text-xs",
+              state === "selected"
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground",
+            )}
+            data-slot="catalog-item-status"
+          >
+            {statusLabel}
+          </span>
+        ) : null}
+      </div>
+      {preview ? <div className="min-w-0 overflow-hidden rounded-lg">{preview}</div> : null}
+      <div className="grid min-w-0 gap-1 wrap-anywhere">
+        <h3 className="text-base font-semibold leading-tight text-foreground">{title}</h3>
+        {summary ? <p className="text-sm leading-5 text-muted-foreground">{summary}</p> : null}
+        {metadata ? <p className="text-xs text-muted-foreground">{metadata}</p> : null}
+      </div>
+      {primaryAction || secondaryAction ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <CatalogAction action={primaryAction} disabled={unavailable} variant="default" />
+          <CatalogAction action={secondaryAction} disabled={unavailable} variant="outline" />
+        </div>
+      ) : null}
+    </Card>
+  );
+}
+
+function CatalogAction({
+  action,
+  disabled,
+  variant,
+}: {
+  action?: CatalogItemAction;
+  disabled: boolean;
+  variant: "default" | "outline";
+}) {
+  if (!action) return null;
+  if (action.href && !disabled) {
+    return (
+      <a className={buttonVariants({ size: "sm", variant })} href={action.href}>
+        {action.label}
+      </a>
+    );
+  }
+  return (
+    <Button disabled={disabled} onClick={action.onClick} size="sm" variant={variant}>
+      {action.label}
+    </Button>
+  );
+}

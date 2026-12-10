@@ -313,6 +313,10 @@
   },
   "overrides": [
     {
+      "includes": ["**/AGENTS.md"],
+      "linter": { "rules": { "nursery": { "useSingleTopLevelHeading": "off" } } }
+    },
+    {
       "includes": [
         "**/*.test.*",
         "**/*.spec.*",

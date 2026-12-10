@@ -1,4 +1,5 @@
-import "@shared/ui/foundation.css";
+import "./preview.css";
+import "./story-canvas.css";
 
 import type { Preview } from "@storybook/react-vite";
 import { useGlobals } from "storybook/preview-api";
@@ -17,11 +18,21 @@ const preview: Preview = {
         context.componentId !== "section-library" &&
         (context.title.startsWith("Section Library/") || context.title.startsWith("UI/Sections/"));
       const pageCanvas = context.parameters.pageCanvas === true;
+      const componentCanvas =
+        context.title.startsWith("UI v2/") &&
+        !sectionStory &&
+        !pageCanvas &&
+        context.parameters.layout !== "fullscreen" &&
+        context.viewMode === "story";
       const fullBleed =
         context.parameters.sectionCanvas === "full-bleed" ||
         (pageCanvas && context.parameters.sectionCanvas !== "padded");
       return (
-        <ThemePreview fullBleed={sectionStory || pageCanvas} globals={globals}>
+        <ThemePreview
+          fullBleed={sectionStory || pageCanvas || componentCanvas}
+          globals={globals}
+          themeDocument={context.viewMode === "story"}
+        >
           <ThemeContext.Provider
             value={{
               mode,
@@ -32,6 +43,12 @@ const preview: Preview = {
               <SectionStoryCanvas fullBleed={fullBleed}>
                 <Story />
               </SectionStoryCanvas>
+            ) : componentCanvas ? (
+              <div className="story-canvas" data-story-canvas="">
+                <div className="story-canvas-surface">
+                  <Story />
+                </div>
+              </div>
             ) : (
               <Story />
             )}
@@ -49,6 +66,10 @@ const preview: Preview = {
       description: "Color mode",
       toolbar: { dynamicTitle: true, icon: "circlehollow", items: ["light", "dark"] },
     },
+    motion: {
+      description: "Follow the OS preference or reduce motion in this preview",
+      toolbar: { dynamicTitle: true, icon: "play", items: ["system", "reduced"] },
+    },
     radius: {
       toolbar: {
         dynamicTitle: true,
@@ -57,6 +78,7 @@ const preview: Preview = {
       },
     },
     spacing: {
+      name: "Density",
       toolbar: {
         dynamicTitle: true,
         icon: "grow",
@@ -64,11 +86,24 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { brand: "white", mode: "light", radius: "base", spacing: "comfortable" },
+  initialGlobals: {
+    brand: "white",
+    mode: "light",
+    motion: "system",
+    radius: "base",
+    spacing: "comfortable",
+  },
   parameters: {
     a11y: { test: "todo" },
     backgrounds: { disable: true },
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    viewport: {
+      options: {
+        desktop: { name: "Desktop", styles: { height: "900px", width: "1440px" } },
+        phone: { name: "Phone", styles: { height: "844px", width: "390px" } },
+        tablet: { name: "Tablet", styles: { height: "1024px", width: "768px" } },
+      },
+    },
   },
 };
 

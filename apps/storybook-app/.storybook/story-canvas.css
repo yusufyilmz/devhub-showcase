@@ -1,0 +1,31 @@
+body.sb-main-padded:has([data-story-canvas]) {
+  padding: 0;
+}
+
+.story-canvas {
+  min-width: 0;
+  min-height: 100vh;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: var(--muted);
+}
+
+.story-canvas-surface {
+  min-width: 0;
+  max-width: 90rem;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  margin-inline: auto;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+:is([data-motion="reduced"], [data-motion="reduced"] *),
+:is([data-motion="reduced"], [data-motion="reduced"] *)::before,
+:is([data-motion="reduced"], [data-motion="reduced"] *)::after {
+  /* biome-ignore lint/complexity/noImportantStyles: Storybook must override component CSS for this preference. */
+  scroll-behavior: auto !important;
+  /* biome-ignore lint/complexity/noImportantStyles: Storybook must override component CSS for this preference. */
+  transition: none !important;
+  /* biome-ignore lint/complexity/noImportantStyles: Storybook must override component CSS for this preference. */
+  animation: none !important;
+}

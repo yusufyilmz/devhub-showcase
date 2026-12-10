@@ -350,7 +350,7 @@ export function TaskEntry({
       {showForm && (
         <form aria-label={formLabel} className={formClassName} id={formId} onSubmit={submit}>
           {visibleLabel && (
-            <Label className="font-semibold" htmlFor={formId + "-input"} unstyled>
+            <Label className="font-semibold" htmlFor={`${formId}-input`} unstyled>
               {visibleLabel}
             </Label>
           )}
@@ -359,7 +359,7 @@ export function TaskEntry({
             aria-invalid={failed || undefined}
             aria-label={labels.titleField}
             className="min-w-0"
-            id={formId + "-input"}
+            id={`${formId}-input`}
             onChange={(event) => setValue(event.target.value)}
             placeholder={isEditing ? undefined : labels.quickAddPlaceholder}
             readOnly={saving}

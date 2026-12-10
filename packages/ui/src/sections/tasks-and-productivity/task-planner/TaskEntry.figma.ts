@@ -13,9 +13,9 @@ const mode = instance.getEnum("State", {
 });
 const label = instance.findText("Field label");
 const failure = instance.findText("Save error");
-const input = instance.findInstance("Task name"),
-  submit = instance.findInstance("Submit"),
-  dismiss = instance.findInstance("Dismiss");
+const input = instance.findInstance("Task name");
+const submit = instance.findInstance("Submit");
+const dismiss = instance.findInstance("Dismiss");
 const fieldLabel = label.type === "TEXT" ? label.textContent : "";
 const value = input.type === "INSTANCE" ? input.getString("Text") : "";
 const submitLabel = submit.type === "INSTANCE" ? submit.getString("Label") : "";

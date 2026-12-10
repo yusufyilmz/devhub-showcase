@@ -1,4 +1,13 @@
-@custom-variant dark (&:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+/* A light scope inside a dark page keeps light utilities. `:where` adds no specificity.
+   Only one level is excluded: a dark scope inside that light scope gets no dark utilities. */
+@custom-variant dark (
+  &:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(
+    :where(
+      :is(.dark, [data-theme="dark"]) [data-theme="light"],
+      :is(.dark, [data-theme="dark"]) [data-theme="light"] *
+    )
+  )
+);
 
 @theme inline {
   --color-background: var(--background);

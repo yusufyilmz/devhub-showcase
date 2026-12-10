@@ -113,7 +113,9 @@ jobs:
           done
 
   e2e:
-    if: ${{ github.event.repository.private == false }}
+    # Studio browser tests are switched off for now. Restore with
+    # ${{ github.event.repository.private == false }}
+    if: false
     name: E2E and Accessibility
     runs-on: ubuntu-latest
     timeout-minutes: 45

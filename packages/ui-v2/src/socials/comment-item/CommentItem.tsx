@@ -1,0 +1,125 @@
+import { cn } from "cn";
+import { ThumbsUp } from "lucide-react";
+
+import { Button } from "../../actions/button";
+import { Avatar } from "../../feedback/avatar";
+
+export type CommentItemProps = {
+  className?: string;
+  /** Name of the person who wrote the comment. */
+  author: string;
+  /** Relative time, such as "3h ago". */
+  time: string;
+  /** The comment text. */
+  body: string;
+  /** Author profile image. Initials show when it is missing. */
+  avatarSrc?: string;
+  /** Short initials for the avatar fallback. */
+  initials?: string;
+  /** Number of likes from host data. Shown only when it is given. */
+  likeCount?: number;
+  /** Opens the list of people who reacted. Without it, the count is plain text. */
+  onShowReactions?: () => void;
+  /** Whether the signed-in user has liked the comment. */
+  liked?: boolean;
+  /** Toggles the like. The host saves it; leave out to hide the Like control. */
+  onLike?: () => void;
+  /** Starts a reply. Leave out to hide the Reply control. */
+  onReply?: () => void;
+  /** Plays a single entrance for a row that was just added. Existing rows stay still. */
+  isNew?: boolean;
+};
+
+/**
+ * One comment in a thread. Like and Reply appear only when the host gives them a
+ * handler, so no control is shown without permission or saved data behind it.
+ */
+export function CommentItem({
+  className,
+  author,
+  time,
+  body,
+  avatarSrc,
+  initials = "",
+  likeCount,
+  onShowReactions,
+  liked = false,
+  onLike,
+  onReply,
+  isNew = false,
+}: CommentItemProps) {
+  const hasCount = likeCount !== undefined && likeCount > 0;
+  const hasActions = hasCount || onLike || onReply;
+
+  return (
+    <article
+      className={cn(
+        "flex w-full min-w-0 items-start gap-(--spacing-sm) rounded-md p-(--spacing-s)",
+        isNew && "motion-fade [animation-duration:var(--transition-base)]",
+        className,
+      )}
+      data-new={isNew || undefined}
+      data-slot="comment-item"
+    >
+      <Avatar alt="" initials={initials} size="default" src={avatarSrc} />
+      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs)">
+        <div className="flex flex-wrap items-center gap-(--spacing-s)">
+          <span className="font-medium text-sm leading-[21px] text-foreground">{author}</span>
+          <span className="text-xs leading-[18px] text-muted-foreground">{time}</span>
+        </div>
+        <p className="text-sm leading-[21px] text-foreground [overflow-wrap:anywhere]">{body}</p>
+        {hasActions ? (
+          <CommentItemActions
+            likeCount={likeCount}
+            liked={liked}
+            onLike={onLike}
+            onReply={onReply}
+            onShowReactions={onShowReactions}
+          />
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+function CommentItemActions({
+  likeCount,
+  onShowReactions,
+  liked,
+  onLike,
+  onReply,
+}: Pick<CommentItemProps, "likeCount" | "onShowReactions" | "liked" | "onLike" | "onReply">) {
+  const hasCount = likeCount !== undefined && likeCount > 0;
+  const countLabel = `${likeCount} ${likeCount === 1 ? "like" : "likes"}`;
+  return (
+    <div className="flex flex-wrap items-center gap-(--spacing-xs)">
+      {hasCount && onShowReactions ? (
+        <Button className="text-foreground" onClick={onShowReactions} variant="ghost">
+          <ThumbsUp aria-hidden="true" />
+          {countLabel}
+        </Button>
+      ) : null}
+      {hasCount && !onShowReactions ? (
+        <span className="inline-flex h-8 items-center gap-1 px-3 text-sm font-medium text-foreground">
+          <ThumbsUp aria-hidden="true" className="size-4" />
+          {countLabel}
+        </span>
+      ) : null}
+      {onLike ? (
+        <Button
+          aria-pressed={liked}
+          className="text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary"
+          onClick={onLike}
+          variant="ghost"
+        >
+          Like
+        </Button>
+      ) : null}
+      {onReply ? (
+        <Button className="text-foreground" onClick={onReply} variant="ghost">
+          Reply
+        </Button>
+      ) : null}
+    </div>
+  );
+}

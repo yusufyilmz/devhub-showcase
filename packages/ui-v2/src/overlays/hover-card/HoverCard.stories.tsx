@@ -1,0 +1,64 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+
+import { Button } from "../../actions/button";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "./HoverCard";
+
+const meta = {
+  args: {
+    children: "Designer and maintainer of the component library.",
+    side: "top",
+    width: "default",
+  },
+  component: HoverCardContent,
+  decorators: [
+    (Story) => (
+      <HoverCard closeDelay={0} openDelay={0}>
+        <HoverCardTrigger asChild>
+          <Button variant="outline">Mina Chen</Button>
+        </HoverCardTrigger>
+        <Story />
+      </HoverCard>
+    ),
+  ],
+  parameters: { layout: "padded" },
+  tags: ["autodocs"],
+  title: "UI v2/Overlays/HoverCard",
+} satisfies Meta<typeof HoverCardContent>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Variants: Story = {
+  render: (args) => (
+    <div className="grid grid-cols-2 gap-(--spacing-lg)">
+      <HoverCard defaultOpen>
+        <HoverCardTrigger asChild>
+          <Button variant="outline">Top</Button>
+        </HoverCardTrigger>
+        <HoverCardContent {...args} side="top" />
+      </HoverCard>
+      <HoverCard defaultOpen>
+        <HoverCardTrigger asChild>
+          <Button variant="outline">Bottom</Button>
+        </HoverCardTrigger>
+        <HoverCardContent {...args} side="bottom" />
+      </HoverCard>
+      <HoverCard defaultOpen>
+        <HoverCardTrigger asChild>
+          <Button variant="outline">Wide</Button>
+        </HoverCardTrigger>
+        <HoverCardContent {...args} side="top" width="wide" />
+      </HoverCard>
+    </div>
+  ),
+};
+
+export const Interaction: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.hover(canvas.getByRole("button", { name: "Mina Chen" }));
+    expect(await within(document.body).findByText(/Designer and maintainer/)).toBeVisible();
+  },
+};

@@ -701,7 +701,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `embla-carousel-react`         | `^8.6.0`         | dependencies    |
 | `framer-motion`                | `^14.14.0`       | dependencies    |
 | `input-otp`                    | `^1.5.0`         | dependencies    |
-| `lucide-react`                 | `^1.86.0`        | dependencies    |
+| `lucide-react`                 | `^1.87.0`        | dependencies    |
 | `next`                         | `16.4.6`         | dependencies    |
 | `next-themes`                  | `^0.4.6`         | dependencies    |
 | `radix-ui`                     | `^1.8.1`         | dependencies    |
