@@ -16,6 +16,7 @@
 - [UI v2 chat](#ui-v2-chat)
 - [UI v2 socials](#ui-v2-socials)
 - [UI v2 layout](#ui-v2-layout)
+- [UI v2 planning](#ui-v2-planning)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -4450,6 +4451,19 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/
 | [Flex](http://localhost:6006/?path=/story/ui-v2-layout-flex--default) | Change direction and gap. | Children follow the direction and the gap token. |
 | [AspectRatio](http://localhost:6006/?path=/story/ui-v2-layout-aspectratio--default) | Compare 16:9, 4:3 and 1:1 while resizing. | Each box keeps its ratio. |
 | [Divider](http://localhost:6006/?path=/story/ui-v2-layout-divider--default) and [Separator](http://localhost:6006/?path=/story/ui-v2-layout-separator--default) | Compare decorative and announced variants with a screen reader. | Decorative rules are hidden from assistive technology. Announced rules are read as separators. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-planning
+
+Run `pnpm storybook` and open the stories under **UI v2 / Planning**.
+
+| Do | Expected |
+| --- | --- |
+| Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
+| Tab through the calendar, schedules and board cards. | Every action is reachable and labelled. Not run. |
 
 Return to the [manual testing index](#index).
 
