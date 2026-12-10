@@ -8,14 +8,14 @@ export type BoardCardProps = {
   title: string;
   /** Secondary line, such as the due date and comment count. */
   meta?: string;
-  /** Focused shows a ring; moving shows a lifted, faded card. */
+  /** Focused shows a ring; moving shows a lifted card with a dashed border. */
   state?: BoardCardState;
 };
 
 const stateClasses: Record<BoardCardState, string> = {
   default: "border-border",
   focused: "border-2 border-ring",
-  moving: "border-primary opacity-60 shadow-lg",
+  moving: "border-dashed border-primary shadow-lg",
 };
 
 /** One task on a board column. Presentation only; the host handles opening and moving it. */

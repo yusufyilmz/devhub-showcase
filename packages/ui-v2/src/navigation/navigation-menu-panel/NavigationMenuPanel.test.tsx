@@ -19,5 +19,7 @@ describe("NavigationMenuPanel", () => {
     expect(panel?.getAttribute("data-slot")).toBe("navigation-menu-panel");
     expect(panel?.children).toHaveLength(2);
     expect(panel?.className).toContain("divide-x");
+    // Rounded columns would curl the ends of the divider.
+    expect(panel?.className).toContain("[&>*]:rounded-none");
   });
 });

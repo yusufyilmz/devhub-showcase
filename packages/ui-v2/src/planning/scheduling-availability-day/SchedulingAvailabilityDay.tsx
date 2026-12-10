@@ -39,10 +39,11 @@ export function SchedulingAvailabilityDay({
 }: SchedulingAvailabilityDayProps) {
   const isEnabled = enabled ?? state !== "unavailable";
 
+  const isWide = layout === "wide";
   const addButton =
     onAddWindow && state !== "unavailable" ? (
       <Button
-        className={cn("shrink-0", layout === "compact" && "ms-auto")}
+        className={cn("shrink-0", isWide ? "self-start" : "ms-auto")}
         onClick={onAddWindow}
         size="sm"
         variant="ghost"
@@ -55,8 +56,7 @@ export function SchedulingAvailabilityDay({
   return (
     <div
       className={cn(
-        "flex w-full min-w-0 py-4",
-        layout === "wide" ? "items-start gap-4" : "flex-col gap-3",
+        "@container w-full min-w-0 py-4",
         state === "invalid" && "rounded-lg border border-destructive px-3",
         className,
       )}
@@ -64,23 +64,27 @@ export function SchedulingAvailabilityDay({
       data-slot="scheduling-availability-day"
       data-state={state}
     >
-      <div className={cn("flex h-9 shrink-0 items-center gap-3", layout === "wide" && "w-36")}>
-        <Switch
-          aria-label={`Available on ${day}`}
-          checked={isEnabled}
-          onCheckedChange={(checked) => onEnabledChange?.(checked)}
-        />
-        <span className="text-sm font-medium text-foreground">{day}</span>
-        {layout === "compact" ? addButton : null}
+      <div
+        className={cn("flex flex-col gap-3", isWide && "@2xl:flex-row @2xl:items-start @2xl:gap-4")}
+      >
+        <div className={cn("flex min-h-9 shrink-0 items-center gap-3", isWide && "@2xl:w-36")}>
+          <Switch
+            aria-label={`Available on ${day}`}
+            checked={isEnabled}
+            onCheckedChange={(checked) => onEnabledChange?.(checked)}
+          />
+          <span className="min-w-0 text-sm font-medium text-foreground">{day}</span>
+          {isWide ? null : addButton}
+        </div>
+        {state === "unavailable" ? (
+          <span className="flex min-h-9 items-center text-sm text-muted-foreground">
+            {unavailableLabel}
+          </span>
+        ) : (
+          <div className="flex min-w-0 flex-col gap-2">{children}</div>
+        )}
+        {isWide ? addButton : null}
       </div>
-      {state === "unavailable" ? (
-        <span className="flex min-h-9 items-center text-sm text-muted-foreground">
-          {unavailableLabel}
-        </span>
-      ) : (
-        <div className="flex min-w-0 flex-col gap-2">{children}</div>
-      )}
-      {layout === "wide" ? addButton : null}
     </div>
   );
 }

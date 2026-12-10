@@ -457,7 +457,7 @@
   --warning: var(--clr-yellow-600);
   --warning-foreground: var(--clr-black);
   --info: var(--clr-blue-600);
-  --info-foreground: var(--clr-white);
+  --info-foreground: var(--clr-black);
   --ring-offset: var(--clr-white);
 
   --chart-1: var(--clr-blue-600);

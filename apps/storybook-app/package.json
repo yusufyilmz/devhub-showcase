@@ -6,6 +6,8 @@
   "scripts": {
     "build": "tsc -b && vite build",
     "build-storybook": "storybook build",
+    "build-storybook:ui-v2": "STORYBOOK_SCOPE=ui-v2 storybook build",
+    "chromatic": "chromatic",
     "dev": "vite",
     "format": "biome format --write .",
     "format:check": "biome format .",

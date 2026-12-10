@@ -15,4 +15,11 @@ describe("BoardCard", () => {
     expect(card.getAttribute("data-state")).toBe("focused");
     expect(card.className).toContain("border-ring");
   });
+
+  it("marks a moving card without fading its text", () => {
+    render(<BoardCard state="moving" title="Confirm Friday booking" />);
+    const card = screen.getByRole("article");
+    expect(card.className).toContain("border-dashed");
+    expect(card.className).not.toMatch(/opacity-\d/);
+  });
 });

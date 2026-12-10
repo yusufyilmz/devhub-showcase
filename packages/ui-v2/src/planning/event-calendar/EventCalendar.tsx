@@ -110,22 +110,26 @@ function WeekStrip({
 }: Pick<EventCalendarProps, "onSelectDate" | "selectedDate">) {
   return (
     <div className="grid grid-cols-7">
-      {weekOf(selectedDate).map((iso) => (
-        <button
-          aria-label={longDay(iso)}
-          aria-pressed={iso === selectedDate}
-          className="cursor-pointer rounded-md py-1 focus-visible:outline-2 focus-visible:outline-ring"
-          key={iso}
-          onClick={() => onSelectDate?.(iso)}
-          type="button"
-        >
-          <SchedulingDayHeading
-            date={String(parseDate(iso).getUTCDate())}
-            state={iso === selectedDate ? "selected" : "default"}
-            weekday={(WEEKDAYS[weekdayIndex(parseDate(iso))] ?? "").slice(0, 1)}
-          />
-        </button>
-      ))}
+      {weekOf(selectedDate).map((iso) => {
+        const date = String(parseDate(iso).getUTCDate());
+        const weekday = (WEEKDAYS[weekdayIndex(parseDate(iso))] ?? "").slice(0, 1);
+        return (
+          <button
+            aria-label={`${weekday} ${date}, ${longDay(iso)}`}
+            aria-pressed={iso === selectedDate}
+            className="cursor-pointer rounded-md py-1 focus-visible:outline-2 focus-visible:outline-ring"
+            key={iso}
+            onClick={() => onSelectDate?.(iso)}
+            type="button"
+          >
+            <SchedulingDayHeading
+              date={date}
+              state={iso === selectedDate ? "selected" : "default"}
+              weekday={weekday}
+            />
+          </button>
+        );
+      })}
     </div>
   );
 }

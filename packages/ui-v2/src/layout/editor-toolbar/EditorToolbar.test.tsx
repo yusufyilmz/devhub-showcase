@@ -38,4 +38,11 @@ describe("EditorToolbar", () => {
     expect(screen.getByRole("button", { name: "Preview" }).hasAttribute("disabled")).toBe(true);
     expect(screen.getByRole("button", { name: "Add page" }).hasAttribute("disabled")).toBe(true);
   });
+
+  it("keeps room for the page name when forced wide", () => {
+    render(<EditorToolbar pageName="Olive Kitchen" size="wide" />);
+    const name = screen.getByText("Olive Kitchen");
+    expect(name.parentElement?.className).toContain("min-w-40");
+    expect(name.parentElement?.parentElement?.className).toContain("flex-wrap");
+  });
 });

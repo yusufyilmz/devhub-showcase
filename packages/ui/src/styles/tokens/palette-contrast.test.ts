@@ -93,3 +93,57 @@ describe("Reconciled palette roles", () => {
     });
   }
 });
+
+/** Light palettes that are not in Figma yet, corrected from their own 400 step (UIV2-002). */
+const corrected = [
+  ["gray", "#595959"],
+  ["red", "#b6020c"],
+  ["orange", "#ac2401"],
+  ["yellow", "#924205"],
+  ["moss", "#3c630a"],
+  ["green", "#0c6731"],
+  ["aqua", "#0c6367"],
+  ["cyan", "#045b9c"],
+  ["blue", "#033cf8"],
+  ["indigo", "#5625f7"],
+  ["magenta", "#9902b3"],
+  ["pink", "#ae0169"],
+] as const;
+
+const surfaces = ["--background", "--card", "--muted"] as const;
+
+describe("Corrected light palettes", () => {
+  it.each(corrected)("%s keeps primary, muted text and focus readable", (brand, hex) => {
+    const role = palette("light", brand);
+    for (const name of ["--primary", "--ring", "--muted-foreground", "--sidebar-primary"]) {
+      expect(role(name), name).toBe(hex);
+    }
+    expect(role("--sidebar-ring")).toBe(hex);
+    expect(contrast(role("--primary-foreground"), hex)).toBeGreaterThanOrEqual(4.5);
+    for (const surface of surfaces) {
+      expect(contrast(hex, role(surface)), surface).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(
+      contrast(role("--button-danger-text"), role("--button-danger-fill")),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(role("--destructive")).toBe("#ff5f53");
+  });
+
+  it("studio keeps its primary and corrects muted text and focus", () => {
+    const role = palette("light", "studio");
+    for (const name of ["--muted-foreground", "--ring", "--sidebar-ring"]) {
+      expect(role(name), name).toBe("#045b9c");
+    }
+    for (const surface of surfaces) {
+      expect(contrast("#045b9c", role(surface)), surface).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(role("--primary")).not.toBe("#045b9c");
+  });
+});
+
+describe("Info colour pair", () => {
+  it("keeps text on the info fill readable", () => {
+    const role = palette("light", "white");
+    expect(contrast(role("--info-foreground"), role("--info"))).toBeGreaterThanOrEqual(4.5);
+  });
+});

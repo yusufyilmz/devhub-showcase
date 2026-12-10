@@ -2,6 +2,8 @@ import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { barSurfaceClass } from "./surface";
+
 export type HeaderContext = "public" | "studio" | "portfolio";
 export type HeaderViewport = "desktop" | "mobile" | "compact";
 
@@ -22,7 +24,7 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
 
 const contextDesktopClasses = {
   portfolio: "min-h-14 px-md py-s",
-  public: "min-h-14 px-md py-s",
+  public: "min-h-14 ps-md pe-xs py-xs",
   studio: "min-h-16 ps-lg pe-sm py-s",
 } satisfies Record<HeaderContext, string>;
 
@@ -47,21 +49,41 @@ export function Header({
   ...props
 }: HeaderProps) {
   const desktop = viewport === "desktop";
+  // With centred navigation, both ends take the same share so the links sit in the middle.
+  const centred = desktop && Boolean(navigation) && !search;
   return (
     <header
       {...props}
       className={cn(
-        "flex min-w-0 items-center gap-s rounded-2xl border border-border bg-card text-card-foreground",
+        "flex min-w-0 items-center gap-s",
+        barSurfaceClass,
         desktop ? contextDesktopClasses[context] : viewportClasses[viewport],
         className,
       )}
       data-context={context}
       data-viewport={viewport}
     >
-      {leading && <div className="flex min-w-0 shrink-0 items-center gap-xs">{leading}</div>}
-      {navigation && <div className="flex min-w-0 flex-1 items-center gap-xs">{navigation}</div>}
+      {leading && (
+        <div className={cn("flex min-w-0 items-center gap-xs", centred ? "flex-1" : "shrink-0")}>
+          {leading}
+        </div>
+      )}
+      {navigation && (
+        <div className={cn("flex min-w-0 items-center gap-xs", !centred && "flex-1")}>
+          {navigation}
+        </div>
+      )}
       {search && <div className="min-w-0 flex-1 max-w-80">{search}</div>}
-      {actions && <div className="ms-auto flex min-w-0 shrink-0 items-center gap-s">{actions}</div>}
+      {actions && (
+        <div
+          className={cn(
+            "ms-auto flex min-w-0 items-center justify-end gap-s",
+            centred ? "flex-1" : "shrink-0",
+          )}
+        >
+          {actions}
+        </div>
+      )}
     </header>
   );
 }

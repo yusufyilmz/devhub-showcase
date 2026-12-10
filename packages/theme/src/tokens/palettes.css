@@ -125,26 +125,26 @@
   --card-foreground: var(--clr-aqua-100);
   --popover: var(--clr-aqua-1100);
   --popover-foreground: var(--clr-aqua-100);
-  --primary: var(--clr-aqua-600);
+  --primary: var(--clr-aqua-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-aqua-300);
   --secondary-foreground: var(--clr-aqua-1000);
   --muted: var(--clr-aqua-1000);
-  --muted-foreground: var(--clr-aqua-500);
+  --muted-foreground: var(--clr-aqua-400);
   --accent: var(--clr-aqua-900);
   --accent-foreground: var(--clr-aqua-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-aqua-900);
-  --ring: var(--clr-aqua-600);
+  --ring: var(--clr-aqua-400);
   --sidebar: var(--clr-aqua-1200);
   --sidebar-foreground: var(--clr-aqua-300);
-  --sidebar-primary: var(--clr-aqua-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-aqua-900);
   --sidebar-accent-foreground: var(--clr-aqua-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-aqua-600);
+  --sidebar-ring: var(--ring);
 }
 
 [data-theme="dark"][data-brand="aqua"] {
@@ -185,26 +185,26 @@
   --card-foreground: var(--clr-gray-100);
   --popover: var(--clr-gray-1100);
   --popover-foreground: var(--clr-gray-100);
-  --primary: var(--clr-gray-600);
+  --primary: var(--clr-gray-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-gray-300);
   --secondary-foreground: var(--clr-gray-1000);
   --muted: var(--clr-gray-1000);
-  --muted-foreground: var(--clr-gray-500);
+  --muted-foreground: var(--clr-gray-400);
   --accent: var(--clr-gray-900);
   --accent-foreground: var(--clr-gray-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-900);
-  --ring: var(--clr-gray-600);
+  --ring: var(--clr-gray-400);
   --sidebar: var(--clr-gray-1200);
   --sidebar-foreground: var(--clr-gray-300);
-  --sidebar-primary: var(--clr-gray-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-gray-900);
   --sidebar-accent-foreground: var(--clr-gray-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-gray-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="gray"] {
   --background: var(--clr-gray-100);
@@ -301,26 +301,26 @@
   --card-foreground: var(--clr-red-100);
   --popover: var(--clr-red-1100);
   --popover-foreground: var(--clr-red-100);
-  --primary: var(--clr-red-600);
+  --primary: var(--clr-red-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-red-300);
   --secondary-foreground: var(--clr-red-1000);
   --muted: var(--clr-red-1000);
-  --muted-foreground: var(--clr-red-500);
+  --muted-foreground: var(--clr-red-400);
   --accent: var(--clr-red-900);
   --accent-foreground: var(--clr-red-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-red-900);
-  --ring: var(--clr-red-600);
+  --ring: var(--clr-red-400);
   --sidebar: var(--clr-red-1200);
   --sidebar-foreground: var(--clr-red-300);
-  --sidebar-primary: var(--clr-red-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-red-900);
   --sidebar-accent-foreground: var(--clr-red-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-red-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="red"] {
   --background: var(--clr-red-100);
@@ -359,26 +359,26 @@
   --card-foreground: var(--clr-orange-100);
   --popover: var(--clr-orange-1100);
   --popover-foreground: var(--clr-orange-100);
-  --primary: var(--clr-orange-600);
+  --primary: var(--clr-orange-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-orange-300);
   --secondary-foreground: var(--clr-orange-1000);
   --muted: var(--clr-orange-1000);
-  --muted-foreground: var(--clr-orange-500);
+  --muted-foreground: var(--clr-orange-400);
   --accent: var(--clr-orange-900);
   --accent-foreground: var(--clr-orange-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-orange-900);
-  --ring: var(--clr-orange-600);
+  --ring: var(--clr-orange-400);
   --sidebar: var(--clr-orange-1200);
   --sidebar-foreground: var(--clr-orange-300);
-  --sidebar-primary: var(--clr-orange-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-orange-900);
   --sidebar-accent-foreground: var(--clr-orange-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-orange-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="orange"] {
   --background: var(--clr-orange-100);
@@ -417,26 +417,26 @@
   --card-foreground: var(--clr-yellow-100);
   --popover: var(--clr-yellow-1100);
   --popover-foreground: var(--clr-yellow-100);
-  --primary: var(--clr-yellow-600);
+  --primary: var(--clr-yellow-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-yellow-300);
   --secondary-foreground: var(--clr-yellow-1000);
   --muted: var(--clr-yellow-1000);
-  --muted-foreground: var(--clr-yellow-500);
+  --muted-foreground: var(--clr-yellow-400);
   --accent: var(--clr-yellow-900);
   --accent-foreground: var(--clr-yellow-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-yellow-900);
-  --ring: var(--clr-yellow-600);
+  --ring: var(--clr-yellow-400);
   --sidebar: var(--clr-yellow-1200);
   --sidebar-foreground: var(--clr-yellow-300);
-  --sidebar-primary: var(--clr-yellow-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-yellow-900);
   --sidebar-accent-foreground: var(--clr-yellow-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-yellow-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="yellow"] {
   --background: var(--clr-yellow-100);
@@ -475,26 +475,26 @@
   --card-foreground: var(--clr-moss-100);
   --popover: var(--clr-moss-1100);
   --popover-foreground: var(--clr-moss-100);
-  --primary: var(--clr-moss-600);
+  --primary: var(--clr-moss-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-moss-300);
   --secondary-foreground: var(--clr-moss-1000);
   --muted: var(--clr-moss-1000);
-  --muted-foreground: var(--clr-moss-500);
+  --muted-foreground: var(--clr-moss-400);
   --accent: var(--clr-moss-900);
   --accent-foreground: var(--clr-moss-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-moss-900);
-  --ring: var(--clr-moss-600);
+  --ring: var(--clr-moss-400);
   --sidebar: var(--clr-moss-1200);
   --sidebar-foreground: var(--clr-moss-300);
-  --sidebar-primary: var(--clr-moss-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-moss-900);
   --sidebar-accent-foreground: var(--clr-moss-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-moss-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="moss"] {
   --background: var(--clr-moss-100);
@@ -533,26 +533,26 @@
   --card-foreground: var(--clr-green-100);
   --popover: var(--clr-green-1100);
   --popover-foreground: var(--clr-green-100);
-  --primary: var(--clr-green-600);
+  --primary: var(--clr-green-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-green-300);
   --secondary-foreground: var(--clr-green-1000);
   --muted: var(--clr-green-1000);
-  --muted-foreground: var(--clr-green-500);
+  --muted-foreground: var(--clr-green-400);
   --accent: var(--clr-green-900);
   --accent-foreground: var(--clr-green-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-green-900);
-  --ring: var(--clr-green-600);
+  --ring: var(--clr-green-400);
   --sidebar: var(--clr-green-1200);
   --sidebar-foreground: var(--clr-green-300);
-  --sidebar-primary: var(--clr-green-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-green-900);
   --sidebar-accent-foreground: var(--clr-green-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-green-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="green"] {
   --background: var(--clr-green-100);
@@ -591,26 +591,26 @@
   --card-foreground: var(--clr-indigo-100);
   --popover: var(--clr-indigo-1100);
   --popover-foreground: var(--clr-indigo-100);
-  --primary: var(--clr-indigo-600);
+  --primary: var(--clr-indigo-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-indigo-300);
   --secondary-foreground: var(--clr-indigo-1000);
   --muted: var(--clr-indigo-1000);
-  --muted-foreground: var(--clr-indigo-500);
+  --muted-foreground: var(--clr-indigo-400);
   --accent: var(--clr-indigo-900);
   --accent-foreground: var(--clr-indigo-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-indigo-900);
-  --ring: var(--clr-indigo-600);
+  --ring: var(--clr-indigo-400);
   --sidebar: var(--clr-indigo-1200);
   --sidebar-foreground: var(--clr-indigo-300);
-  --sidebar-primary: var(--clr-indigo-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-indigo-900);
   --sidebar-accent-foreground: var(--clr-indigo-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-indigo-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="indigo"] {
   --background: var(--clr-indigo-100);
@@ -649,26 +649,26 @@
   --card-foreground: var(--clr-magenta-100);
   --popover: var(--clr-magenta-1100);
   --popover-foreground: var(--clr-magenta-100);
-  --primary: var(--clr-magenta-600);
+  --primary: var(--clr-magenta-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-magenta-300);
   --secondary-foreground: var(--clr-magenta-1000);
   --muted: var(--clr-magenta-1000);
-  --muted-foreground: var(--clr-magenta-500);
+  --muted-foreground: var(--clr-magenta-400);
   --accent: var(--clr-magenta-900);
   --accent-foreground: var(--clr-magenta-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-magenta-900);
-  --ring: var(--clr-magenta-600);
+  --ring: var(--clr-magenta-400);
   --sidebar: var(--clr-magenta-1200);
   --sidebar-foreground: var(--clr-magenta-300);
-  --sidebar-primary: var(--clr-magenta-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-magenta-900);
   --sidebar-accent-foreground: var(--clr-magenta-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-magenta-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="magenta"] {
   --background: var(--clr-magenta-100);
@@ -707,26 +707,26 @@
   --card-foreground: var(--clr-blue-100);
   --popover: var(--clr-blue-1100);
   --popover-foreground: var(--clr-blue-100);
-  --primary: var(--clr-blue-600);
+  --primary: var(--clr-blue-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-blue-300);
   --secondary-foreground: var(--clr-blue-1000);
   --muted: var(--clr-blue-1000);
-  --muted-foreground: var(--clr-blue-500);
+  --muted-foreground: var(--clr-blue-400);
   --accent: var(--clr-blue-900);
   --accent-foreground: var(--clr-blue-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-blue-900);
-  --ring: var(--clr-blue-600);
+  --ring: var(--clr-blue-400);
   --sidebar: var(--clr-blue-1200);
   --sidebar-foreground: var(--clr-blue-300);
-  --sidebar-primary: var(--clr-blue-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-blue-900);
   --sidebar-accent-foreground: var(--clr-blue-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-blue-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="blue"] {
   --background: var(--clr-blue-100);
@@ -823,26 +823,26 @@
   --card-foreground: var(--clr-pink-100);
   --popover: var(--clr-pink-1100);
   --popover-foreground: var(--clr-pink-100);
-  --primary: var(--clr-pink-600);
+  --primary: var(--clr-pink-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-pink-300);
   --secondary-foreground: var(--clr-pink-1000);
   --muted: var(--clr-pink-1000);
-  --muted-foreground: var(--clr-pink-500);
+  --muted-foreground: var(--clr-pink-400);
   --accent: var(--clr-pink-900);
   --accent-foreground: var(--clr-pink-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-pink-900);
-  --ring: var(--clr-pink-600);
+  --ring: var(--clr-pink-400);
   --sidebar: var(--clr-pink-1200);
   --sidebar-foreground: var(--clr-pink-300);
-  --sidebar-primary: var(--clr-pink-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-pink-900);
   --sidebar-accent-foreground: var(--clr-pink-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-pink-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="pink"] {
   --background: var(--clr-pink-100);
@@ -881,7 +881,7 @@
   --card-foreground: var(--clr-cyan-100);
   --popover: var(--clr-cyan-1100);
   --popover-foreground: var(--clr-cyan-100);
-  --primary: var(--clr-cyan-600);
+  --primary: var(--clr-cyan-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-cyan-300);
   --secondary-foreground: var(--clr-cyan-1000);
@@ -892,15 +892,15 @@
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-cyan-900);
-  --ring: var(--clr-cyan-600);
+  --ring: var(--clr-cyan-400);
   --sidebar: var(--clr-cyan-1200);
   --sidebar-foreground: var(--clr-cyan-300);
-  --sidebar-primary: var(--clr-cyan-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-cyan-900);
   --sidebar-accent-foreground: var(--clr-cyan-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-cyan-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="cyan"] {
   --background: var(--clr-cyan-100);
@@ -1234,13 +1234,13 @@
   --secondary: var(--clr-studio-10);
   --secondary-foreground: var(--clr-studio-1);
   --muted: var(--clr-studio-11);
-  --muted-foreground: var(--clr-studio-5);
+  --muted-foreground: var(--clr-cyan-400);
   --accent: var(--clr-studio-9);
   --accent-foreground: var(--clr-studio-1);
   --destructive: var(--clr-studio-4);
   --destructive-foreground: var(--clr-studio-13);
   --border: var(--clr-studio-9);
-  --ring: var(--clr-studio-6);
+  --ring: var(--clr-cyan-400);
   --sidebar: var(--clr-studio-12);
   --sidebar-foreground: var(--clr-studio-1);
   --sidebar-primary: var(--clr-studio-6);
@@ -1248,7 +1248,7 @@
   --sidebar-accent: var(--clr-studio-9);
   --sidebar-accent-foreground: var(--clr-studio-1);
   --sidebar-border: var(--clr-studio-9);
-  --sidebar-ring: var(--clr-studio-6);
+  --sidebar-ring: var(--ring);
 }
 
 [data-theme="dark"][data-brand="studio"] {
@@ -1362,14 +1362,26 @@
   --button-danger-text: var(--destructive-foreground);
 }
 
-/* White keeps the Page Default deep red. The other four cannot carry white on red-600, so their
-   filled danger actions use it too. Error and validation text still reads --destructive. */
+/* White keeps the Page Default deep red. The other listed palettes cannot carry white on red-600, so
+   their filled danger actions use it too. Error and validation text still reads --destructive. */
 [data-theme="light"]:is(
   [data-brand="white"],
   [data-brand="violet"],
   [data-brand="emerald"],
   [data-brand="sand"],
-  [data-brand="slate"]
+  [data-brand="slate"],
+  [data-brand="gray"],
+  [data-brand="red"],
+  [data-brand="orange"],
+  [data-brand="yellow"],
+  [data-brand="moss"],
+  [data-brand="green"],
+  [data-brand="aqua"],
+  [data-brand="cyan"],
+  [data-brand="blue"],
+  [data-brand="indigo"],
+  [data-brand="magenta"],
+  [data-brand="pink"]
 ) {
   --button-danger-fill: rgb(var(--clr-platform-light-destructive-rgb));
   --button-danger-text: var(--clr-white);

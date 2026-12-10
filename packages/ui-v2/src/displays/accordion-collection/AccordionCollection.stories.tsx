@@ -47,3 +47,8 @@ export const Plain: Story = {};
 export const Numbered: Story = {
   args: { presentation: "numbered" },
 };
+
+/** Hover, focus or the arrow opens a card, as in the questions on the home page. */
+export const Reveal: Story = {
+  args: { defaultOpenItemId: undefined, presentation: "reveal" },
+};

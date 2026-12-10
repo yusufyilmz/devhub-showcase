@@ -173,6 +173,7 @@
     "./scheduling-time-window": "./src/planning/scheduling-time-window/index.ts",
     "./scroll-area": "./src/layout/scroll-area/index.ts",
     "./scroll-button": "./src/actions/scroll-button/index.ts",
+    "./scroll-process": "./src/displays/scroll-process/index.ts",
     "./search-field": "./src/navigation/search-field/index.ts",
     "./section": "./src/layout/section/index.ts",
     "./section-background": "./src/layout/section-background/index.ts",

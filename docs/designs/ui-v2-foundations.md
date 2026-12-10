@@ -24,12 +24,22 @@ The earlier result (340 variables, 1,316 records, 319 of 324 samples) is histori
 | Filled danger action | Violet, Emerald, Sand, Slate light | `--button-danger-fill` is `#a82438` with white. `--destructive` is unchanged for error and validation text. |
 | Input | Platform light and dark | Source mixes kept; Figma now matches them. |
 
+The rows below are corrected in code only. Figma has not been changed.
+
+| Role | Mode | Decision |
+| --- | --- | --- |
+| Primary, ring, muted text, sidebar primary and ring | Aqua, Blue, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red and Yellow light | Step 400 of each ramp. |
+| Filled danger action | The same 12 palettes, light | `#a82438` with white. |
+| Muted text, ring, sidebar ring | Studio light | `--clr-cyan-400`. |
+| `--info-foreground` | All | Black, like success and warning (was white, 2.99:1 on `--info`). Figma `info-foreground` (`VariableID:737:8114`) aliases white until it is updated. |
+
 Filled danger buttons in both UI packages read the action roles. Appearance thumbnails for Subtle and Vivid use the shared `--gradient` recipes.
 
 ### Open gaps
 
 - Figma has no Palette Pilot mode for Aqua, Blue, Burgundy, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red, Studio or Yellow. Do not import them as approved designs before their contrast is decided.
-- In light mode, 12 of those (all but Burgundy and Studio) fail on primary labels (about 3.0:1), focus rings (about 2.85:1) and filled danger buttons (2.99:1); all but Cyan also fail on muted text (about 4.4:1). Studio light narrowly fails muted text (4.47:1) and focus ring (2.86:1). Burgundy and every dark mode pass these four checks.
+- In code, all 14 of those now pass in Light and Dark for text on background, card, muted, secondary and accent fills (4.5:1) and for focus rings on background, card and muted (3:1). This was sampled in Chromium on December 10, 2026. Dark colors did not change. The register was not regenerated, because no Figma value changed and these palettes have no Figma mode.
+- Still below 4.5:1: `--destructive` used as text or under white (about 3:1), and some dark primaries used as bare text, such as the brand Tag in Violet dark (2.77:1).
 - The Figma gradient paint styles scale with the shape, so exact CSS angles on rectangles need a visual check.
 - UI v2 Card has its own glass and gradient recipes. The six legacy gradient helpers do not prove Card parity.
 

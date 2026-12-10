@@ -50,4 +50,22 @@ describe("Calendar", () => {
     const day = dayButton(new Date(2026, 11, 5));
     expect(day.getAttribute("data-selected-single")).toBe("true");
   });
+
+  it("starts each day's spoken name with the visible day number", () => {
+    render(<Calendar defaultMonth={new Date(2026, 11, 1)} mode="single" />);
+    expect(dayButton(new Date(2026, 11, 8)).getAttribute("aria-label")).toBe(
+      "8, Tuesday, December 8th, 2026",
+    );
+  });
+
+  it("keeps a consumer's own day label", () => {
+    render(
+      <Calendar
+        defaultMonth={new Date(2026, 11, 1)}
+        labels={{ labelDayButton: (date) => `${date.getDate()}, booked` }}
+        mode="single"
+      />,
+    );
+    expect(dayButton(new Date(2026, 11, 8)).getAttribute("aria-label")).toBe("8, booked");
+  });
 });

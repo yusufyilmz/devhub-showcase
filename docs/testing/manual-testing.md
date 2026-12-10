@@ -16,6 +16,8 @@
 - [UI v2 chat](#ui-v2-chat)
 - [UI v2 socials](#ui-v2-socials)
 - [UI v2 layout](#ui-v2-layout)
+- [UI v2 icons](#ui-v2-icons)
+- [UI v2 scroll process](#ui-v2-scroll-process)
 - [UI v2 planning](#ui-v2-planning)
 - [UI v2 navigation](#ui-v2-navigation)
 - [Manual feature testing](#index)
@@ -4309,6 +4311,8 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 
 Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../packages/ui-v2/UI-CATALOG.md#displays) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it. | [LogoCloud](http://localhost:6006/?path=/story/ui-v2-displays-logocloud--default) | Compare Default, Linked and Image at phone and desktop widths. | Two columns on phone, six on desktop. Linked tiles open their site. Empty renders nothing. | | [LocationMap](http://localhost:6006/?path=/story/ui-v2-displays-locationmap--interaction) | Read the map placeholder, then select Load location map. | No map request before the click. After it, the OpenStreetMap embed loads and the View link opens OpenStreetMap. | | [IFramePreview](http://localhost:6006/?path=/story/ui-v2-displays-iframepreview--default) | Change the zoom, then open the invalid story. | Zoom scales the frame. The invalid story shows the message and no frame. | | [WorkMedia](http://localhost:6006/?path=/story/ui-v2-displays-workmedia--video-loaded) | Select Load YouTube video, then Unload video. Open the Source link story. | The embed appears only after the click and goes away on unload. The source link opens in a new tab. | | [ItemMedia](http://localhost:6006/?path=/story/ui-v2-displays-itemmedia--native-video) | Open the Image, Video, Native video and Social stories. | Native video shows controls with preload off. Social shows an open-original link only. | | [ItemContent](http://localhost:6006/?path=/story/ui-v2-displays-itemcontent--with-details) | Compare the Default, With details, Quote and hidden metadata stories. | Blank lines split paragraphs. Hidden fields leave no empty rows. Unsafe links are not shown. | | [ItemCollections](http://localhost:6006/?path=/story/ui-v2-displays-itemcollections--renderers) | Scan the renderers, then open the Tabs story and press Right arrow. | Each renderer lists all items. Arrow keys move between tabs and the panel updates. | | [Cover](http://localhost:6006/?path=/story/ui-v2-displays-cover--variants) | Compare the three viewports. Open the Visitor story. | Desktop places the name on a dark scrim; tablet and mobile stack it. Only the owner sees Change cover. | | [VideoPlayer](http://localhost:6006/?path=/story/ui-v2-displays-videoplayer--embed-interaction) | Play the native story, then load the embed. Compare Narrow. | Native video plays with controls. Embed loads after consent. Narrow stays near phone width. | | [MediaFigure](http://localhost:6006/?path=/story/ui-v2-displays-mediafigure--default) | Compare with and without the caption. | The caption sits under the media and is absent when omitted. | | [Masonry](http://localhost:6006/?path=/story/ui-v2-displays-masonry--variants) | Resize from wide to phone width. | Three columns on large screens, one column on phone, with reading order kept per column. | | [FolderStack](http://localhost:6006/?path=/story/ui-v2-displays-folderstack--interaction) | Select a folder, then Reset order. Open Horizontal. | The chosen folder comes to the front and shows its sheet. Reset restores the order. | | [CarouselProgress](http://localhost:6006/?path=/story/ui-v2-displays-carouselprogress--variants) | Compare 2 to 5 slides and the last-slide story. | The active segment is the long one. Screen readers hear "Slide n of m". |
 
+AccordionCollection reveal: open [Reveal](http://localhost:6006/?path=/story/ui-v2-displays-accordioncollection--reveal&globals=brand:platform;mode:dark) beside the [home page questions](https://mydevstudio.vercel.app/#questions). Hover, Tab to and click a card arrow. Expected: bold question, gradient edge and an arrow that opens the answer, as on the home page. Dark Platform opening by click was checked on 2026-12-10; hover, keyboard, Light and phone width are **Not run**.
+
 Return to the [manual testing index](#index).
 
 Return to the [manual testing index](#index).
@@ -4469,9 +4473,45 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/
 | [AspectRatio](http://localhost:6006/?path=/story/ui-v2-layout-aspectratio--default) | Compare 16:9, 4:3 and 1:1 while resizing. | Each box keeps its ratio. |
 | [Divider](http://localhost:6006/?path=/story/ui-v2-layout-divider--default) and [Separator](http://localhost:6006/?path=/story/ui-v2-layout-separator--default) | Compare decorative and announced variants with a screen reader. | Decorative rules are hidden from assistive technology. Announced rules are read as separators. |
 
+Header and EditorToolbar glass bar: open the [Header](http://localhost:6006/?path=/story/ui-v2-layout-header--default&globals=brand:platform;mode:dark) and [EditorToolbar](http://localhost:6006/?path=/story/ui-v2-layout-editortoolbar--default&globals=brand:platform;mode:dark) stories beside the [live header](https://mydevstudio.vercel.app). Expected: translucent bar with a soft shadow and a thin accent line, centred header links, and a tinted current page. Check Light, Dark and 375 px. **Not run**.
+
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-v2-icons
+
+**Scope/status:** `@shared/ui-v2/icons` re-exports lucide icons and adds `GitHubIcon` and `LinkedInIcon`. Storybook only. Code Connect templates are parsed locally and not published.
+
+**Prerequisites:** Run `pnpm storybook`.
+
+| Step | Clickable URL | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- |
+| 1 | [Sizes](http://localhost:6006/?path=/story/ui-v2-icons-icons--default) | Compare the four sizes in Light, Dark and one other brand. | Mail, GitHub and LinkedIn share the same outline style at 16, 20, 24 and 32px. | Not run |
+| 2 | [Colour roles](http://localhost:6006/?path=/story/ui-v2-icons-icons--colour-roles) | Compare primary, outline, ghost, disabled and status rows. | Icons follow the surrounding text colour; status colour is on the icon only. | Not run |
+| 3 | [Icon-only actions](http://localhost:6006/?path=/story/ui-v2-icons-icons--icon-only-actions) | Tab through the buttons with a screen reader. | Each enabled button announces its name; the icon is not read. | Not run |
+| 4 | [Motion](http://localhost:6006/?path=/story/ui-v2-icons-icons--motion) | Open Details and switch the theme icon, then repeat with reduced motion on. | The chevron turns and the spinner rotates. With reduced motion both stop animating and "Saving" stays visible. | Not run |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-scroll-process
+
+**Scope/status:** `@shared/ui-v2/scroll-process` pins the steps on wide, tall viewports with motion enabled and lists them otherwise. The How To section offers it as the opt-in layout "Scroll orbit". The homepage pilot and Figma design are not done.
+
+**Prerequisites:** Run `pnpm storybook`. Real scrolling needs a desktop browser at least 48rem wide and 36rem tall.
+
+| Step | Clickable URL | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- |
+| 1 | [Full page](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--full-page) | Scroll slowly through the process at 1440 by 900. | The stage stays at the top while Select, Arrange and Make it yours take turns. Content after the process appears once the stage releases. | Not run manually. Headless Chromium at 1440 by 900 kept the stage at top 0 at four scroll positions and the active step followed each. |
+| 2 | [Full page](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--full-page) | Scroll back up from the last step. | The steps reverse in order and the stage releases at the top boundary. | Not run |
+| 3 | [Full page](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--full-page) at 375 by 800 | Scroll the section. | Every step is listed in order with its media, and there is no horizontal overflow. | Headless Chromium confirmed static mode with no horizontal overflow. Not run manually. |
+| 4 | [Playable](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--playable) | Press Arrange in the navigator. | The Arrange text shows, Arrange is marked as the current step, and the page scrolls to it. | Storybook play test passed. Not run manually. |
+| 5 | [Nested scroll root](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--nested-scroll-root) and [Two nested previews](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--two-nested-previews) | Scroll each box separately. | Each process follows its own box and keeps its own selection. | Not run |
+| 6 | [Reduced motion](http://localhost:6006/?path=/story/ui-v2-displays-scrollprocess--full-page) with the operating system setting on | Reload the page. | Static list, no navigator and no extra scroll distance. | Not run |
+| 7 | [How To scroll orbit](http://localhost:6006/?path=/story/ui-sections-how-to-section--scroll-orbit) | Check the default steps, then the orbit at a wide and a narrow width. | Default steps are a list. The orbit pins only when wide and tall, and falls back to a list otherwise. | Not run |
+| 8 | Studio section editor, How To section | Open the layout choices. | "Scroll orbit" appears. Choosing it keeps the step text, media and order, and saving and reloading keeps the choice. | Not run |
 
 ## ui-v2-planning
 
@@ -4481,6 +4521,9 @@ Run `pnpm storybook` and open the stories under **UI v2 / Planning**.
 | --- | --- |
 | Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
 | Tab through the calendar, schedules and board cards. | Every action is reachable and labelled. Not run. |
+| Open AvailabilitySchedule **Wide In Narrow Container**, then **Default** at 320px and 375px. | Rows stack; no field or button overlaps or is cut off. Not run. |
+| Open the skipped agenda entry, the moving board card and the selected training day in Light, Dark and another brand. | Text stays readable; the moving card has a dashed border. Not run. |
+| Use a screen reader on a month day with 0, 1 and several events, and on a calendar day. | The name starts with what is shown and says "1 event" or "2 events". Not run. |
 
 Return to the [manual testing index](#index).
 
@@ -4495,6 +4538,10 @@ Run `pnpm storybook` and open the stories under **UI v2 / Navigation**, listed i
 | Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
 | Tab through the menus, switches, sidebar and pagination. Open ProfileMenu, TeamSwitcher and MobileMenu, then press Escape. | Focus is visible, the menu closes and focus returns to its trigger. Not run. |
 | Open Navbar, SiteHeader and SectionNavigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
+| Open NavigationMenu **Inline Panels** and choose Explore, on desktop and at 375px. | The panel drops below the bar; Overview and Docs do not move; the column divider is straight. Not run. |
+| Open ProfileMenu and EditorToolbar **Wide** at 320px; open Tag, CardContent **Solid Treatment**, Code **Types** and ChatStarters in Light, Dark and another brand. | The page name stays on one line, Preview and Save stay reachable, and text is readable, including red text such as Delete, Sign out, error alerts and danger tags. Not run. |
+
+ProfileMenu: open [Desktop](http://localhost:6006/?path=/story/ui-v2-navigation-profilemenu--desktop&globals=brand:platform;mode:dark) beside the account menu on the [live site](https://mydevstudio.vercel.app). Expected: large avatar, rounded panel with a soft top glow, labelled groups with rules, tinted item on hover and focus. Check Light, Dark, an alternate palette and 375 px. **Not run**.
 
 Return to the [manual testing index](#index).
 

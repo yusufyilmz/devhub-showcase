@@ -9,7 +9,7 @@ export const alertVariants = cva("relative flex w-full items-start gap-3 rounded
   variants: {
     variant: {
       default: "border-border bg-background text-foreground",
-      destructive: "border-destructive bg-background text-destructive",
+      destructive: "border-destructive bg-background text-destructive-text",
     },
   },
 });

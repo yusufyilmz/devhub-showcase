@@ -57,7 +57,7 @@ export function ChatStarters({
     >
       <div className="flex items-center gap-3">
         <h2
-          className="font-mono text-[10px] leading-4 font-bold tracking-[0.12em] whitespace-nowrap text-muted-foreground uppercase"
+          className="font-mono text-[11px] leading-4 font-bold tracking-[0.12em] whitespace-nowrap text-muted-foreground uppercase"
           id={headingId}
         >
           {label ?? defaultLabel[context]}

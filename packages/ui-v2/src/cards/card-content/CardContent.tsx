@@ -115,7 +115,7 @@ function initialsOf(name: string) {
 function copyTone(overMedia: boolean, treatment: CardContentTreatment) {
   if (overMedia) return { muted: "text-white/85", strong: "text-white" };
   if (treatment === "solid") {
-    return { muted: "text-primary-foreground/85", strong: "text-primary-foreground" };
+    return { muted: "text-primary-foreground", strong: "text-primary-foreground" };
   }
   return { muted: "text-muted-foreground", strong: "text-foreground" };
 }

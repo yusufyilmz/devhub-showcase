@@ -66,7 +66,7 @@ Counting only public masters named `MyDevStudio / …`, 299 exist and 192 have n
 | [Chat](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20902) | 22 | 19 |
 | [Assets](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1210-1040) | 4 | 4: showcase media |
 
-[Icons](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=4-463) are `lucide-react` glyphs and need no per-icon port.
+[Icons](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=4-463) are `lucide-react` glyphs and need no per-icon port. `@shared/ui-v2/icons` adds only `GitHubIcon` and `LinkedInIcon`, which lucide lacks. The other v1 filled icons map to lucide names at adoption: ArrowBack to ArrowLeft, ArrowDownward to ArrowDown, ArrowForward to ArrowRight, Chat to MessagesSquare, Close to X, Dashboard to LayoutDashboard, Edit to Pencil, Email to Mail, ExternalLink to ExternalLink, Info to Info, Menu to Menu, Pdf to FileText, Phone to Phone, Referral to BadgeCheck, Send to Send.
 
 ## Styles and dependencies
 

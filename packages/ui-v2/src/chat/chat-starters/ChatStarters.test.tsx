@@ -53,4 +53,9 @@ describe("ChatStarters", () => {
     const { container } = render(<ChatStarters starters={[]} />);
     expect(container.innerHTML).toBe("");
   });
+
+  it("sets the label at 11px", () => {
+    render(<ChatStarters starters={starters} />);
+    expect(screen.getByRole("heading").className).toContain("text-[11px]");
+  });
 });

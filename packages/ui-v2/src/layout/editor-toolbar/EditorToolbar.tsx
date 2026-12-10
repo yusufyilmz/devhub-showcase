@@ -2,6 +2,7 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import { Tag } from "../../feedback/tag";
+import { barSurfaceClass } from "../header/surface";
 
 export const editorSaveStatuses = [
   "draft",
@@ -62,20 +63,27 @@ export function EditorToolbar({
   const phase = saveStatus[status];
   const row =
     size === "wide"
-      ? "flex-row items-center justify-between"
+      ? "flex-row flex-wrap items-center justify-between"
       : size === "auto"
-        ? "@min-[700px]:flex-row @min-[700px]:items-center @min-[700px]:justify-between"
+        ? "@min-[700px]:flex-row @min-[700px]:flex-wrap @min-[700px]:items-center @min-[700px]:justify-between"
         : undefined;
 
   return (
     <div
-      className={cn("@container rounded-lg border border-border bg-card p-sm", className)}
+      className={cn("@container p-sm", barSurfaceClass, className)}
       data-size={size}
       data-slot="editor-toolbar"
       data-status={status}
     >
       <div className={cn("flex min-w-0 flex-col gap-sm", row)}>
-        <div className="flex min-w-0 items-center justify-between gap-sm">
+        <div
+          className={cn(
+            "flex min-w-0 items-center justify-between gap-sm",
+            // Wraps the controls below instead of squeezing the page name on a phone.
+            size === "wide" && "min-w-40",
+            size === "auto" && "@min-[700px]:min-w-40",
+          )}
+        >
           <span className="min-w-0 text-sm font-semibold wrap-anywhere">{pageName}</span>
           <span role="status">
             <Tag label={phase.label} variant={phase.tag} />
@@ -85,11 +93,11 @@ export function EditorToolbar({
           <nav aria-label="Pages" className="flex shrink-0 gap-1">
             <Button
               aria-current="page"
-              className="flex-1 border-b-2 border-b-primary"
+              className="flex-1 bg-primary/12 text-primary hover:bg-primary/12 hover:text-primary"
               disabled={!onHome}
               onClick={onHome}
               size="sm"
-              variant="outline"
+              variant="ghost"
             >
               Home
             </Button>

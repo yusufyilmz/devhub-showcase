@@ -13,4 +13,9 @@ describe("ProfileMenuBackdrop", () => {
     expect(backdrop?.getAttribute("aria-hidden")).toBe("true");
     expect(backdrop?.className).toContain("pointer-events-none");
   });
+
+  it("keeps the glow faint behind the profile text", () => {
+    const { container } = render(<ProfileMenuBackdrop />);
+    expect(container.innerHTML).toContain("bg-primary/10");
+  });
 });

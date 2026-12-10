@@ -84,7 +84,7 @@ export function DropdownMenuItem({
     <DropdownMenuPrimitive.Item
       className={cn(
         "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0",
-        destructive && "text-destructive data-[highlighted]:text-destructive",
+        destructive && "text-destructive-text data-[highlighted]:text-destructive-text",
         className,
       )}
       data-slot="dropdown-menu-item"

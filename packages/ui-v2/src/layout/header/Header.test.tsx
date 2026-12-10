@@ -38,4 +38,13 @@ describe("Header", () => {
     render(<Header search={<input aria-label="Search" />} />);
     expect(screen.getByRole("textbox", { name: "Search" })).toBeTruthy();
   });
+
+  it("floats as a glass bar and centres navigation between two equal sides", () => {
+    render(
+      <Header actions="Actions" leading="Brand" navigation={<nav aria-label="Primary">x</nav>} />,
+    );
+    expect(screen.getByRole("banner").className).toContain("backdrop-blur-2xl");
+    expect(screen.getByText("Brand").className).toContain("flex-1");
+    expect(screen.getByText("Actions").className).toContain("flex-1");
+  });
 });

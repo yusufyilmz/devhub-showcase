@@ -610,6 +610,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.1(@vitest/browser@5.1.1)(vitest@5.1.1)
+      chromatic:
+        specifier: ^18.18.0
+        version: 18.18.0
       depcheck:
         specifier: 'catalog:'
         version: 1.4.7(supports-color@10.2.2)
@@ -1495,6 +1498,9 @@ importers:
       '@shared/types':
         specifier: workspace:*
         version: link:../types
+      '@shared/ui-v2':
+        specifier: workspace:*
+        version: link:../ui-v2
       '@shared/utils':
         specifier: workspace:*
         version: link:../utils
@@ -5272,8 +5278,8 @@ packages:
   chardet@2.2.0:
     resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
 
-  chromatic@18.15.6:
-    resolution: {integrity: sha512-NK4AmtaT9G/LTtE3AKOZkYKQ2et655SruNStz+ZwMTbEhXm9D80G82Q5kbVFH+K9hicpYgkX0YK+ebjos40jhw==}
+  chromatic@18.18.0:
+    resolution: {integrity: sha512-JeeOxJLOuEtK0yW+JZe+srbD3/pBfzXt+/XfrliYicpse2GK08tej8RckhIklGrRDFyS9sDv6wOpyBjS6elG/A==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -8606,7 +8612,7 @@ snapshots:
   '@chromatic-com/storybook@5.6.1(storybook@11.0.2(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.1))':
     dependencies:
       '@neoconfetti/react': 1.0.0
-      chromatic: 18.15.6
+      chromatic: 18.18.0
       jsonfile: 6.2.1
       storybook: 11.0.2(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.1)
       strip-ansi: 7.2.0
@@ -11237,7 +11243,7 @@ snapshots:
 
   chardet@2.2.0: {}
 
-  chromatic@18.15.6:
+  chromatic@18.18.0:
     dependencies:
       semver: 7.8.6
 

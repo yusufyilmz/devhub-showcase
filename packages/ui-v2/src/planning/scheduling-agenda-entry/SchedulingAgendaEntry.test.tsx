@@ -31,4 +31,13 @@ describe("SchedulingAgendaEntry", () => {
 
     expect(screen.queryByRole("checkbox")).toBeNull();
   });
+
+  it("marks a skipped entry without fading its text", () => {
+    const { container } = render(
+      <SchedulingAgendaEntry state="skipped" time="09:00" title="Design review" />,
+    );
+    expect(screen.getByText("Skipped")).toBeTruthy();
+    expect(screen.getByText("Design review").className).toContain("text-muted-foreground");
+    expect(container.firstElementChild?.className).not.toContain("opacity-");
+  });
 });

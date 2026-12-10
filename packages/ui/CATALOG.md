@@ -691,6 +691,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/runtime`              | `workspace:*`    | dependencies    |
 | `@shared/theme`                | `workspace:*`    | dependencies    |
 | `@shared/types`                | `workspace:*`    | dependencies    |
+| `@shared/ui-v2`                | `workspace:*`    | dependencies    |
 | `@shared/utils`                | `workspace:*`    | dependencies    |
 | `@tabler/icons-react`          | `^3.55.0`        | dependencies    |
 | `@tanstack/react-table`        | `^9.3.1`         | dependencies    |

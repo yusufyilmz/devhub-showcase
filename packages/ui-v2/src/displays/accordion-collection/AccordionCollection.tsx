@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { RevealCard } from "../../cards/reveal-card";
 import { DisclosureItem } from "../disclosure-item";
 import { NumberedDisclosureItem } from "../numbered-disclosure-item";
 
@@ -19,8 +20,8 @@ export type AccordionCollectionProps = {
   label: string;
   /** Opens this item first. Other items start closed. */
   defaultOpenItemId?: string;
-  /** "plain" uses DisclosureItem rows. "numbered" uses numbered cards. */
-  presentation?: "plain" | "numbered";
+  /** "plain" uses DisclosureItem rows, "numbered" numbered cards, "reveal" RevealCards. */
+  presentation?: "plain" | "numbered" | "reveal";
   className?: string;
   id?: string;
 };
@@ -43,7 +44,14 @@ export function AccordionCollection({
       id={id}
     >
       {items.map((item, index) =>
-        presentation === "numbered" ? (
+        presentation === "reveal" ? (
+          <RevealCard
+            defaultExpanded={item.id === defaultOpenItemId}
+            details={item.content}
+            heading={item.title}
+            key={item.id}
+          />
+        ) : presentation === "numbered" ? (
           <NumberedDisclosureItem
             answer={item.content}
             defaultOpen={item.id === defaultOpenItemId}

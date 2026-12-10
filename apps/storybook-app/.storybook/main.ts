@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import type { StorybookConfig } from "@storybook/react-vite";
 
+import { skipExtraSnapshots } from "./chromatic-default-stories.ts";
 import { getMonorepoAliases } from "./monorepo-aliases.ts";
 import { withSectionLibrary } from "./section-library-indexer.ts";
 
@@ -12,6 +13,7 @@ const nextFontGoogle = `${storybookDir}next-font-google.ts`;
 const nextImage = `${storybookDir}next-image.tsx`;
 const nextLink = `${storybookDir}next-link.tsx`;
 const nextNavigation = `${storybookDir}next-navigation.ts`;
+const visualTests = process.env.STORYBOOK_SCOPE === "ui-v2";
 const guideOrder = [
   "introduction--welcome",
   "foundations--overview",
@@ -43,11 +45,14 @@ const config: StorybookConfig = {
   experimental_indexers: withSectionLibrary,
   framework: getAbsolutePath("@storybook/react-vite"),
   staticDirs: [{ from: "../../my-dev-studio/public/examples", to: "/examples" }],
-  stories: [
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-    "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-    "../../../apps/my-dev-studio/views/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-  ],
+  // STORYBOOK_SCOPE=ui-v2 builds only the UI v2 stories, one snapshot each, for visual tests on CI.
+  stories: visualTests
+    ? ["../../../packages/ui-v2/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"]
+    : [
+        "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+        "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+        "../../../apps/my-dev-studio/views/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+      ],
   storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
   async viteFinal(config) {
     config.resolve ??= {};
@@ -73,6 +78,16 @@ const config: StorybookConfig = {
       "process.env.NEXT_PUBLIC_API_URL": JSON.stringify("http://localhost:3000"),
       "process.env.NEXT_PUBLIC_PROJECT_URL": JSON.stringify("http://localhost:3000"),
     };
+    if (visualTests) {
+      config.plugins = [
+        ...(config.plugins ?? []),
+        {
+          name: "chromatic-default-stories",
+          transform: (code: string, id: string) =>
+            id.endsWith(".stories.tsx") ? { code: skipExtraSnapshots(code), map: null } : null,
+        },
+      ];
+    }
     return config;
   },
 };

@@ -136,7 +136,7 @@ export function CommentComposer({
       </div>
       {error ? (
         <p
-          className="px-(--spacing-s) pl-[48px] text-sm text-destructive"
+          className="px-(--spacing-s) pl-[48px] text-sm text-destructive-text"
           id={errorId}
           role="alert"
         >
