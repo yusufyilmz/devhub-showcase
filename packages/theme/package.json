@@ -1,0 +1,23 @@
+{
+  "name": "@shared/theme",
+  "version": "0.0.0",
+  "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./foundation.css": "./src/foundation.css",
+    "./tokens.css": "./src/tokens/index.css",
+    "./platform.css": "./src/tokens/platform.css",
+    "./portfolio.css": "./src/tokens/portfolio.css",
+    "./platform-rgb.css": "./src/foundation/platform-rgb.css",
+    "./sidebar.css": "./src/foundation/sidebar.css",
+    "./browser-base.css": "./src/foundation/browser-base.css",
+    "./document.css": "./src/foundation/document.css"
+  },
+  "dependencies": {
+    "shadcn": "catalog:",
+    "tailwindcss": "catalog:",
+    "tw-animate-css": "catalog:"
+  }
+}

@@ -18,6 +18,7 @@ const meta = {
   parameters: { layout: "padded", pageCanvas: true },
   title: "UI/Sections/Commerce And Catalogs/Product Grid/Product",
 } satisfies Meta<typeof Product>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 

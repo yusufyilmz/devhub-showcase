@@ -1,37 +1,5 @@
-@layer base {
-  body {
-    font-family: var(--font-body, system-ui, sans-serif);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    color: var(--foreground, var(--color-gray-900));
-    background-color: var(--background, var(--color-white));
-  }
-
-  *,
-  ::before,
-  ::after,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--border, var(--color-gray-200, currentColor));
-  }
-  input::placeholder,
-  textarea::placeholder {
-    color: var(--muted-foreground, var(--color-gray-400));
-  }
-}
+@import "@shared/theme/browser-base.css";
 
 #iframe {
   zoom: 0.3;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *::before,
-  *::after {
-    /* biome-ignore lint/complexity/noImportantStyles: Accessibility override. */
-    transition-duration: 0.01ms !important;
-    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preference must override component animations. */
-    animation-duration: 0.01ms !important;
-    /* biome-ignore lint/complexity/noImportantStyles: Accessibility override. */
-    animation-iteration-count: 1 !important;
-  }
 }

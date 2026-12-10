@@ -149,7 +149,7 @@ components:
     height: 32px
     padding: 0 10px
   button-destructive:
-    backgroundColor: "{colors.destructive}"
+    backgroundColor: "{colors.danger-studio-light}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.lg}"
     height: 32px
@@ -217,11 +217,13 @@ components:
 
 # MyDevStudio
 
+## Overview
+
 Published portfolios read as a dark studio: navy canvas, one cyan accent, Inter for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
 
-Styles and tokens live in `packages/ui/src/styles`. Components in `packages/ui` consume those tokens. They do not invent a second palette. The folder map and export names are documented below; day-to-day edits follow the “where to edit” table.
+The YAML describes the White/Light reference UI at comfortable density and base radius. Studio and portfolio entries describe named surfaces. Resolve other brands, modes and preferences through the shared theme. Update this document alongside changes to canonical values. The [foundation register](docs/designs/ui-v2-foundations.md) records Figma bindings, compatibility differences and outstanding decisions.
 
-## AI lookup guide
+### AI lookup guide
 
 Before reading the full design reference, run these commands from the repository root:
 
@@ -235,7 +237,7 @@ Use a few specific keywords: text searches require every query word to match. Re
 
 See the [AI quick start](.agents/README.md) and [full CLI usage](tools/cli/README.md#token-bounded-repository-lookup).
 
-## 01 Design principles and sources of truth
+### 01 Design principles and sources of truth
 
 Published portfolios read as a dark studio: navy canvas, one cyan accent, Inter for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface: a compact product UI with a white canvas, near-black primary, gray secondary, and small 8px corners.
 
@@ -243,83 +245,24 @@ Published portfolios read as a dark studio: navy canvas, one cyan accent, Inter 
 | --- | --- |
 | How does it look? | The approved Figma master (see Figma governance and visual acceptance) |
 | How does it behave and ship? | The React source in `packages/ui/src` |
-| Which tokens exist? | `packages/ui/src/styles/tokens` |
+| Which tokens exist? | `packages/theme/src/tokens` |
 | Which components and exports exist? | [`packages/ui/CATALOG.md`](packages/ui/CATALOG.md) and `packages/ui/package.json` exports |
 | Where are designs and plans? | [`docs/designs/README.md`](docs/designs/README.md) |
 
 Principles: one accent per page; components consume semantic tokens and never invent a second palette; brand swaps retint but never reshape; flat surfaces by default; visual polish never changes behavior.
 
-## 02 Stylesheet architecture and mandatory styling policy
+## Colors
 
-Keep tokens and the foundation layer in `packages/ui/src/styles`. Global bundles load tokens, themes, layout rules and resets. The Storybook demo shell lives with the Storybook app.
+### 03 Theme and token foundations
 
-### Styling policy (mandatory)
-
-All component and page styling MUST use Tailwind CSS utilities and existing design tokens by default.
-
-1. Prefer Tailwind utilities for layouts, spacing, typography, colors, responsive behavior, hover states, transitions and animations.
-2. Do NOT create CSS files, CSS modules, styled-jsx or custom CSS classes when Tailwind can achieve the same result.
-3. Custom CSS is allowed ONLY when Tailwind cannot reasonably implement the required behavior.
-4. Exceptions include global resets, theme definitions, design tokens, font declarations, unavoidable third-party overrides and unsupported CSS behavior.
-5. Before introducing CSS, evaluate Tailwind utilities, variants, arbitrary values and existing shared components.
-6. All colors, spacing, typography, shadows and radii MUST respect existing theme tokens.
-7. Do not introduce hardcoded colors or duplicate Tailwind utilities in custom CSS.
-8. Document the technical justification for every new CSS exception.
-9. When modifying existing components, prefer migrating component-specific CSS to Tailwind where practical. Existing CSS does not require immediate removal.
-10. Prefer Tailwind transitions and animations. Use Framer Motion when more advanced interaction or animation orchestration is required.
-
-These rules apply to all apps, packages, shared components, page builders and Storybook examples.
-
-Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-brand`, `data-theme`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
-
-### Entry points
-
-| Import | Loads |
-| --- | --- |
-| `@shared/ui/foundation.css` | Tailwind, design tokens, shared surfaces. **Storybook.** |
-| `@shared/ui/app.css` | Foundation, document defaults and portfolio bundle. **MyDevStudio root layout.** |
-| `@shared/ui/globals.css` | Same file as `app.css`. |
-
-Lazy or partial loads: `@shared/ui/portfolio/bundle.css` (portfolio CSS without the foundation `@source` setup), `@shared/ui/examples.css` (example carousel pages).
-
-### Repository layout
-
-```tree
-packages/ui/src/styles/
-  app.css                 Full app (foundation + portfolio bundle)
-  foundation.css          Tailwind + tokens + shared surfaces
-  tokens/                 Brand palettes, modes, appearance, @theme extensions
-    index.css             Token aggregator (export: @shared/ui/shadcn.css)
-  foundation/             Theme adapters, product aliases, and motion
-```
-
-Component styles sit beside their components. Portfolio layout, presets, and the RGB-to-semantic mapping live in `packages/ui/src/styles/portfolio/`. Chat styles live in `packages/ui/src/chat`; section sheets live in `packages/ui/src/sections`. Public names such as `@shared/ui/components.css`, `@shared/ui/sections.css`, and `@shared/ui/surfaces.css` still resolve to those files.
-
-### Where to edit
-
-| Change                  | File                                        |
-| ----------------------- | ------------------------------------------- |
-| New brand or mode token | `styles/tokens/`                            |
-| Shadcn semantic token   | `styles/tokens/palettes.css`                |
-| Document defaults       | `styles/foundation/document.css`            |
-| Section layout          | `sections/section/section-presentation.css` |
-| Portfolio theme preset  | `styles/portfolio/presets.css`              |
-| Site header or nav      | `navigation/header/`                        |
-
-Platform and portfolio colors share the same semantic roles. Edit Platform-specific primitives in `tokens/platform.css`. The published portfolio accent pairs and default surfaces come from `@shared/types/portfolio/themes`; `pnpm --filter @shared/ui generate:portfolio-tokens` projects them into CSS.
-
-Implementation detail for contributors: [packages/ui/src/styles/STYLES.md](packages/ui/src/styles/STYLES.md) mirrors this section and links back here.
-
-## 03 Theme and token foundations
-
-### Theming pipeline
+#### Theming pipeline
 
 Users repaint the product through the Appearance dialog (`AppearanceOptions`). Their choices persist in `useThemeStore` (`@shared/runtime/user`), are validated against `themeOptions` (`@shared/config/theme`) and are written to `<html>` as `data-*` attributes before paint:
 
 | Attribute | Values | Resolved by |
 | --- | --- | --- |
 | `data-theme` | light, dark (system resolves to one) | every token layer |
-| `data-accent` (platform) / `data-brand` (foundation hosts) | 17 palettes: white plus the 16 ramps below | `foundation/platform-rgb.css` / `tokens/palettes.css` |
+| `data-accent` (platform) / `data-brand` (foundation hosts) | Use the brand list in `@shared/config/theme`; full brand modes and accent-only selections have different semantics | `foundation/platform-rgb.css` / `tokens/palettes.css` |
 | `data-portfolio-theme` + `--portfolio-*` vars | 8 themes: studio, paper, graphite, bloom, gloom, ink, dune, harbor | `packages/types/src/portfolio/themes.ts`, `platform-rgb.css`, `portfolio/presets.css` |
 | `data-spacing`, `data-radius`, `data-border`, `data-shadow`, `data-font`, `data-weight`, `data-tracking`, `data-scale`, motion | presets in `themeOptions` | `tokens/appearance.css` |
 
@@ -329,7 +272,7 @@ On platform pages (`data-platform="mydevstudio"`), `portfolio/bundle.css` maps t
 
 Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/views`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
 
-### Colors
+#### Reference palette
 
 The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive actions use the red-600 step, not the brand accent.
 
@@ -355,7 +298,7 @@ Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, 
 
 Dark mode inverts the component theme: background becomes `#0a0a0a` and primary becomes `#ffffff`. The published page has its own light theme through `data-theme="light"` on the studio RGB tokens.
 
-### Platform backdrop
+#### Platform backdrop
 
 MyDevStudio platform pages start with the Platform palette in dark mode. Saved viewer preferences take precedence. Published websites and app pages keep their existing appearance defaults.
 
@@ -364,9 +307,9 @@ Platform controls use a distinct focus ring and popover surface in Dark. Input b
 Use `gradient="platform"` on `Background` for the radial glow and add `effect="milky-way"` when a surface needs the static dot field and orbit artwork. See the [Background component
 guide](packages/ui/src/layout/background/README.md).
 
-## 04 Typography, spacing, shapes and elevation
+## Typography
 
-### Typography
+### 04 Typography, spacing, shapes and elevation
 
 Component type is Inter, loaded as `--font-heading`, `--font-body`, `--font-label`, and `--font-code`. Published chrome also references Geist Sans for body and Geist Mono for eyebrows and the scroll hint.
 
@@ -389,6 +332,8 @@ The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 
 
 The shared Figma masters are [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332) and [StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103). StudioButton labels use Geist with linked `Code/Button/Medium` or `Code/Button/SemiBold` styles and `font/sans` + `text/sm` bindings. Portfolio display font overrides remain separate.
 
+## Layout
+
 ### Spacing
 
 Comfortable is the default. The appearance controls offer Compact, Comfortable, and Spacious. These presets adjust semantic padding and gaps. The 4px Tailwind unit stays fixed so controls and icons keep their intended dimensions.
@@ -410,27 +355,76 @@ Fixed 40px spacing uses Tailwind's existing ten-unit step (`spacing/10` in Figma
 
 Published sections use a wider rhythm: 40px page padding, 82px section padding, and a 64px gap between the sticky heading column and the content. The content column starts at 1200px max width. The floating site header is at least 56px tall inside the 1280px content width (see Navigation and page chrome).
 
-### Shapes
+### 02 Stylesheet architecture and mandatory styling policy
 
-Radius is multiplied by `--radius-scale` (default 1). Controls stay small. Cards are the roundest component surface.
+Keep canonical tokens and generic foundations in `packages/theme/src`. UI v1 owns composition, source discovery, compatibility names and component recipes. Global bundles load tokens, themes, layout rules and resets. The Storybook demo shell lives with the Storybook app.
 
-| Token            | Value  | Use                          |
-| ---------------- | ------ | ---------------------------- |
-| `{rounded.xs}`   | 2px    | Close control                |
-| `{rounded.sm}`   | 4px    | Tight chrome                 |
-| `{rounded.md}`   | 6px    | Inputs, badges, icon buttons |
-| `{rounded.lg}`   | 8px    | Buttons, dialogs             |
-| `{rounded.xl}`   | 12px   | Cards                        |
-| `{rounded.2xl}`  | 16px   | Large shells                 |
-| `{rounded.pill}` | 9999px | Theme toggle, status dot     |
+#### Styling policy (mandatory)
 
-Published section cards use 14px. Studio buttons use 9px. Those are fixed radii, not the scale above.
+All component and page styling MUST use Tailwind CSS utilities and existing design tokens by default.
 
-### Elevation
+1. Prefer Tailwind utilities for layouts, spacing, typography, colors, responsive behavior, hover states, transitions and animations.
+2. Do NOT create CSS files, CSS modules, styled-jsx or custom CSS classes when Tailwind can achieve the same result.
+3. Custom CSS is allowed ONLY when Tailwind cannot reasonably implement the required behavior.
+4. Exceptions include global resets, theme definitions, design tokens, font declarations, unavoidable third-party overrides and unsupported CSS behavior.
+5. Before introducing CSS, evaluate Tailwind utilities, variants, arbitrary values and existing shared components.
+6. All colors, spacing, typography, shadows and radii MUST respect existing theme tokens.
+7. Do not introduce hardcoded colors or duplicate Tailwind utilities in custom CSS.
+8. Document the technical justification for every new CSS exception.
+9. When modifying existing components, prefer migrating component-specific CSS to Tailwind where practical. Existing CSS does not require immediate removal.
+10. Prefer Tailwind transitions and animations. Use Framer Motion when more advanced interaction or animation orchestration is required.
+
+These rules apply to all apps, packages, shared components, page builders and Storybook examples.
+
+Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-brand`, `data-theme`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
+
+#### Entry points
+
+| Import | Loads |
+| --- | --- |
+| `@shared/ui-v2/foundation.css` | Shared tokens, Tailwind utilities and RGB adapters for standalone v2 hosts. A host that already loads v1 foundation can use both component packages with that single import. |
+| `@shared/ui/foundation.css` | Tailwind, design tokens, shared surfaces. **Storybook.** |
+| `@shared/ui/app.css` | Foundation, document defaults and portfolio bundle. **MyDevStudio root layout.** |
+| `@shared/ui/globals.css` | Same file as `app.css`. |
+
+Lazy or partial loads: `@shared/ui/portfolio/bundle.css` (portfolio CSS without the foundation `@source` setup), `@shared/ui/examples.css` (example carousel pages).
+
+#### Repository layout
+
+```tree
+packages/ui/src/styles/
+  app.css                 Full app (foundation + portfolio bundle)
+  foundation.css          Tailwind + tokens + shared surfaces
+  tokens/index.css        Compatibility entry for @shared/ui/shadcn.css
+  foundation/             UI v1 adapters, product aliases and motion
+packages/theme/src/
+  tokens/                 Primitives, generated palettes, preferences and utilities
+  foundation/             Browser, document, sidebar and RGB rules
+  foundation.css          Shared entry point for both UI versions
+```
+
+Component styles sit beside their components. Portfolio layout, presets, and the RGB-to-semantic mapping live in `packages/ui/src/styles/portfolio/`. Chat styles live in `packages/ui/src/chat`; section sheets live in `packages/ui/src/sections`. Public names such as `@shared/ui/components.css`, `@shared/ui/sections.css`, and `@shared/ui/surfaces.css` still resolve to those files.
+
+#### Where to edit
+
+| Change                  | File                                         |
+| ----------------------- | -------------------------------------------- |
+| New brand or mode token | `packages/theme/src/tokens/`                 |
+| Shadcn semantic token   | `packages/theme/src/tokens/palettes.css`     |
+| Document defaults       | `packages/theme/src/foundation/document.css` |
+| Section layout          | `sections/section/section-presentation.css`  |
+| Portfolio theme preset  | `styles/portfolio/presets.css`               |
+| Site header or nav      | `navigation/header/`                         |
+
+Platform and portfolio colors share the same semantic roles. Edit Platform-specific primitives in `tokens/platform.css`. The published portfolio accent pairs and default surfaces come from `@shared/types/portfolio/themes`; `pnpm --filter @shared/ui generate:portfolio-tokens` projects them into CSS.
+
+Implementation detail for contributors: [packages/ui/src/styles/STYLES.md](packages/ui/src/styles/STYLES.md) mirrors this section and links back here.
+
+## Elevation & Depth
 
 Controls sit on the page as flat surfaces. A card or dialog is separated by its border, not by a drop shadow. Solid buttons and the selected segmented option use a 1px top inset highlight.
 
-One recipe serves both `shadow-*` utilities (`tokens/tailwind.css`) and direct `var(--shadow-*)` users (`tokens/primitives.css`). Opacity scales with `--shadow-level`, set by `data-shadow`: `none` 0, `soft` 1 (default), `medium` 2, `strong` 3. Figma effect styles `shadow/xs…2xl` show level 1. Choose by role: cards `sm` or none, hover and popovers `md`, lead panels `lg` at most, `xl`/`2xl` only for dialogs, the floating chat and tooltips.
+The static inline theme in `tokens/tailwind.css` emits the `shadow-*` utilities and public `--shadow-*` variables from the same recipes. Opacity scales with `--shadow-level`, set by `data-shadow`: `none` 0, `soft` 1 (default), `medium` 2, `strong` 3. Figma effect styles `shadow/xs…2xl` show level 1. Choose by role: cards `sm` or none, hover and popovers `md`, lead panels `lg` at most, `xl`/`2xl` only for dialogs, the floating chat and tooltips.
 
 | Token | Value at level 1                |
 | ----- | ------------------------------- |
@@ -447,11 +441,29 @@ Focus is a 2px ring at 40% `{colors.ring}` on components. A focused field also d
 
 Motion is short. Cards wash their background on hover over 160ms and stay in place. Dialogs fade and scale from 95% over 200ms. The easing curve is `cubic-bezier(0.4, 0, 0.2, 1)`.
 
-## 05 Shared UI component contracts
+## Shapes
+
+Figma Base and Tailwind `rounded-lg` both resolve to 8px at a 16px root. Direct CSS `var(--radius-lg)` defaults to 12px and has legacy border and published-site overrides. Preserve existing callers during migration. The following utility scale is multiplied by `--radius-scale` (default 1). Controls stay small. Cards are the roundest component surface.
+
+| Token            | Value  | Use                          |
+| ---------------- | ------ | ---------------------------- |
+| `{rounded.xs}`   | 2px    | Close control                |
+| `{rounded.sm}`   | 4px    | Tight chrome                 |
+| `{rounded.md}`   | 6px    | Inputs, badges, icon buttons |
+| `{rounded.lg}`   | 8px    | Buttons, dialogs             |
+| `{rounded.xl}`   | 12px   | Cards                        |
+| `{rounded.2xl}`  | 16px   | Large shells                 |
+| `{rounded.pill}` | 9999px | Theme toggle, status dot     |
+
+Published section cards use 14px. Studio buttons use 9px. Those are fixed radii, not the scale above.
+
+## Components
+
+### 05 Shared UI component contracts
 
 The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `packages/ui` are listed in [the UI catalog](packages/ui/CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.template.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
 
-### Button
+#### Button
 
 `packages/ui/src/actions/button`
 
@@ -463,7 +475,7 @@ The recipes below are the pieces that define the look, in the same sense as Airb
 
 **`button-ghost`** — Transparent fill and muted text. Hover strengthens the text to `{colors.ink}`.
 
-**`button-destructive`** — Solid `{colors.destructive}` fill, white text, and the same inset highlight. Hover mixes the fill to 90%.
+**`button-destructive`** — White/Light uses `--button-danger-fill` (`{colors.danger-studio-light}`) and white text. Other modes resolve the same component roles through their palette. Hover mixes the fill to 90%.
 
 **`button-link`** — `{colors.ink}` text with an underline on hover.
 
@@ -471,19 +483,19 @@ The `text` variant belongs to `StudioButton` (`packages/ui/src/actions/studio-bu
 
 Sizes: `xs` 24px, `sm` 28px, default 32px, `lg` 36px. Icon-only sizes match those heights and are square. Icons inside a label are 16px, 14px at `sm`, and 12px at `xs`.
 
-### Icon button
+#### Icon button
 
 `packages/ui/src/actions/icon-button`
 
 40px square at the default size, 36px small, 44px large. Radius `{rounded.lg}`. Variants match the button set: solid default, transparent secondary, border-on-hover outline, text-only ghost, and a solid destructive fill. The published theme toggle is the circular exception: 40px, full pill, surface fill, hairline border, accent border on hover.
 
-### Badge
+#### Badge
 
 `packages/ui/src/core/badge.tsx`
 
 `{typography.caption}`, medium weight, full pill, padding 2px 8px. Default is a quiet foreground wash with a hairline. Secondary is a 12% primary wash. Outline is transparent with a hairline. Destructive is a 12% destructive wash with destructive text. The published status dot is separate: 6px, accent fill, and a 4px accent ring at 9% opacity.
 
-### Card
+#### Card
 
 `@shared/ui/cards` · [implementation](packages/ui/src/cards/card/Card.tsx)
 
@@ -505,51 +517,51 @@ Set the surface with `variant`, then choose `layout` and `interaction` separatel
 
 Compare the [Card Variants story](http://127.0.0.1:6006/?path=/story/ui-cards-v2-card--variants) in light and dark before using glass or gradient for text-heavy content.
 
-### Input and textarea
+#### Input and textarea
 
 `packages/ui/src/forms/input` and `packages/ui/src/forms/textarea`
 
 Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="portfolio"`. The portfolio size uses the card surface and a larger radius. Enabled fields use a muted-foreground border, and invalid fields use the destructive border. Keyboard focus draws a 2px ring. Disabled fields use a subdued border and reduced opacity. Input shows an ellipsis for long text at rest and scrolls the text while editing. Textarea grows from a 64px minimum, or 107px for the portfolio size.
 
-### Settings row and file upload
+#### Settings row and file upload
 
 `@shared/ui/settings-row` displays a title with an optional icon and description. Its switch variant keeps the 36 × 20px control beside the copy as text wraps and uses the title as the accessible name.
 
 `@shared/ui/file-upload` pairs a labeled file chooser with a single-line filename and helper or error copy. The consuming form sets file constraints and handles validation and submission.
 
-### Dialog
+#### Dialog
 
 `packages/ui/src/overlays/dialog`
 
 Centered overlay at 40% black. The panel is `{colors.canvas}`, radius `{rounded.xl}`, a hairline, padding `{spacing.md}`, no drop shadow, max width 32rem. It fades and scales in over 200ms. The title is 18px semibold. The close control sits 16px from the top and right. Description text is 14px muted. Menus and popovers use the same flat panel.
 
-### Typography component
+#### Typography component
 
 `packages/ui/src/typography`
 
 Use the named variants instead of setting size by hand. `h1`–`h6` map to the table above. `body1` is `{typography.body}`. `body2` and `small` are 14px. `caption` and `overline` are 12px. Overline is uppercase with wide tracking. `code` sits on `{colors.muted}` with `{rounded.sm}` and 6px horizontal padding. Color options are `default`, `muted`, `primary`, `destructive`, `success`, `warning`, and `info`.
 
-### Layout
+#### Layout
 
 `packages/ui/src/layout/flex`
 
 `Flex` is the layout primitive. Direction, gap, and alignment use the spacing scale (`xs` through `3xl`). `FlexRow`, `FlexCol`, and `FlexStack` are the row, column, and stacked column. Gap defaults to `{spacing.md}` when a stack does not set one. Published pages still use the two-column section grid: 250px sticky heading and a fluid content column.
 
-## 06 Navigation and page chrome
+### 06 Navigation and page chrome
 
-### Header
+#### Header
 
 `packages/ui/src/navigation/header`
 
 A floating glass bar, not a traditional full-width strip. The shell is `sticky top-0` with top padding, and the bar inside is at least 56px tall (`min-h-14`) with `{rounded.2xl}` corners, a hairline, a 65% card fill, `backdrop-blur-2xl`, and a soft diffuse shadow. Navigation links are 13px with `-0.01em` tracking, `{rounded.lg}`, and 55% foreground text. The active link takes a 9% primary wash, medium weight, and a primary-tinted label. The header CTA and menu trigger are 36px with 10px radius. Below 760px (container query) the CTA hides and gaps tighten; long navigation moves into a menu.
 
-### Footer
+#### Footer
 
 `packages/ui/src/navigation/footer`
 
 A top hairline on a card fill, hidden in print. The main area is a responsive grid: two columns on narrow screens and a 12-column grid from 48rem, with `{spacing.lg}` column gaps and `{spacing.xl}` row gaps. Group headings are 12px, semibold, uppercase, with 0.08em tracking. Links are 14px muted with a 32px minimum tap height, underline on hover, and a visible outline on focus. Spacing uses semantic tokens only, and the last row clears the fixed assistant and navigation on narrow screens.
 
-### Published page chrome
+#### Published page chrome
 
 The published page is not a second component library. It is the same type and accent, applied to a dark canvas.
 
@@ -562,33 +574,33 @@ The published page is not a second component library. It is the same type and ac
 
 Navigation links follow the header recipe (13px). The language switch and profile menu reuse the same 13px, 10px-radius trigger.
 
-## 07 Display and media components
+### 07 Display and media components
 
-### FolderStack
+#### FolderStack
 
 `packages/ui/src/display/folder-stack`
 
 Layered folder tabs. Selecting a tab brings its layer forward and dims the rest. Hover previews a tab without selecting it. A reset control (with an accessible `resetLabel`) clears the selection and returns the stack to its resting layers. Selection and reset must be reachable by keyboard.
 
-### Timeline
+#### Timeline
 
 `packages/ui/src/display/timeline` and `section-timeline`
 
 A left connector line with one marker per entry. Markers are small filled dots on the connector. The active or current entry takes the accent marker and stronger text. Items keep 16px padding and vertical rhythm. Connectors use the hairline color, never the accent.
 
-### Media
+#### Media
 
 `packages/ui/src/display/media`, `iframe-preview`, `map`
 
 Every external or embedded source defines five states: **preview** (stable aspect ratio, reserved height), **consent** (explain the third-party source and ask before loading), **loading**, **error** (message and safe retry or a link out), and **external source** (label the origin). Never stretch or crop screenshots until the UI becomes misleading. Map frames use the 400px, 12px-radius frame. Do not show blurred private screenshots in public cards.
 
-### Data display
+#### Data display
 
 `packages/ui/src/display/data-table`, `collection-view`, `layout/list`
 
 Tables use semantic tokens with a hairline header, tabular numerals, and a sticky header when scrolling. Filters sit above the data and show active filters as removable tags. Lists reuse Card or Item rows. Every collection defines its **empty state**: an explanation, a clear action if allowed, and no fabricated records.
 
-## 08 Chat and companion components
+### 08 Chat and companion components
 
 `packages/ui/src/chat`
 
@@ -600,7 +612,7 @@ Use `@shared/ui/cards`, `@shared/ui/button`, `@shared/ui/input` and `@shared/ui/
 
 Use `Card asChild layout="plain"` around an existing section or article to keep its semantics and page layout. Existing published palettes use the explicit `surface="portfolio"` adapter, which maps local card tokens without overwriting root shadcn tokens. New semantic screens use the default surface.
 
-### Chat contracts
+#### Chat contracts
 
 - **Composer** (`chat-composer`): one rounded, flat hairline surface, an auto-growing field, and a single icon-only send action named "Send message". Disabled while sending.
 - **Starters**: short prompt chips above or inside the empty state. They fill the composer. They do not send.
@@ -609,9 +621,9 @@ Use `Card asChild layout="plain"` around an existing section or article to keep 
 - **Companion** (`agent-companion`, `chat-launcher`): a floating launcher that opens the window. It never covers the footer's last row or primary actions on mobile.
 - **Screen** (`studio-chat-screen`): sidebar, centered empty state, bottom composer once a conversation starts.
 
-## 09 Sections and page compositions
+### 09 Sections and page compositions
 
-### Section library
+#### Section library
 
 Portfolio sections share one frame, `.library-section`, styled in `packages/ui/src/sections/section/sections.css`. A section does not invent its own palette. It uses the studio canvas, hairline, and accent.
 
@@ -639,7 +651,7 @@ Portfolio sections share one frame, `.library-section`, styled in `packages/ui/s
 
 **Video** — Native video is full width, at most 600px tall, with 12px radius.
 
-### Functional sections
+#### Functional sections
 
 Sections that carry data or tools share the library-section frame and add behavior without a new palette. Each defines loading, empty, error and permission-denied states.
 
@@ -652,7 +664,7 @@ Sections that carry data or tools share the library-section frame and add behavi
 | Jobs | Dense results with source, entitlement and irreversible-action labels |
 | Assistant | Honest loading and source labels; never imply AI success before it is confirmed |
 
-### Experience hierarchy and page compositions
+#### Experience hierarchy and page compositions
 
 | Surface | Composition | Primary action and visual restraint |
 | --- | --- | --- |
@@ -696,15 +708,15 @@ Desktop: calendar/agenda alongside task detail; retain chronological order
 
 These are **targets for future UI changes**, not claims that every illustrated screen exists today.
 
-## 10 Website and app templates
+### 10 Website and app templates
 
-### Website templates
+#### Website templates
 
 Templates are editorial compositions assembled from reusable sections. Each template has its own **independent brand identity** (palette, type pairing, imagery), expressed through `data-portfolio-theme` and section settings, not by forking shared components. A template never copies a shared control: it composes `packages/ui` components and sections, and it adds only a layout and art direction. Template starters live in `services/pageforge/block-templates.ts`.
 
 The [Editorial Portfolio starter](packages/lib/src/services/pageforge/portfolio-starter.ts) uses PageForge's cover, split and flow layouts. The Split layout keeps the aside in view while the main content scrolls when the page container is at least 48rem wide. Below that width, the aside follows the main content in reading order.
 
-### App templates
+#### App templates
 
 | Surface        | Composition                                                           |
 | -------------- | --------------------------------------------------------------------- |
@@ -712,7 +724,7 @@ The [Editorial Portfolio starter](packages/lib/src/services/pageforge/portfolio-
 | Fitness OS     | Agenda or calendar, task rows, detail drill-down                      |
 | Marketing home | The V12 order in the experience hierarchy above                       |
 
-### Using it
+#### Using it
 
 - Reach for `packages/ui` components before adding a one-off control.
 - Keep one accent on a page. Cyan is the product accent. Red is for contrast marks and destructive actions.
@@ -720,9 +732,11 @@ The [Editorial Portfolio starter](packages/lib/src/services/pageforge/portfolio-
 - Keep cards, dialogs, and menus flat. Solid buttons use the inset highlight; text, ghost, and outline actions stay flat.
 - Swap brand with `data-brand` and theme with `data-theme`. Do not hard-code a new hex for a one-off screen.
 
-## 11 Responsive, accessibility and interaction rules
+## Do's and Don'ts
 
-### Responsive layout and density
+### 11 Responsive, accessibility and interaction rules
+
+#### Responsive layout and density
 
 Use existing breakpoints and available CSS variables as the source of truth. For new compositions, target:
 
@@ -737,7 +751,7 @@ Maintain the existing **4px base scale and Compact / Comfortable / Spacious pres
 
 Image handling: avatar 1:1, portfolio/feature preview 16:9 or contained original ratio, card preview 4:3 or 16:9 consistently within its grid; never stretch or crop screenshots to the point that their UI becomes misleading. Reserve media height before loading. Do not show blurred private screenshots in public gallery cards.
 
-### Motion and interaction language
+#### Motion and interaction language
 
 The established quiet 160ms hover wash and 200ms dialog animation remain the default. **Framer Motion is already a workspace dependency**, but is optional per screen. Use motion sparingly:
 
@@ -750,7 +764,7 @@ The established quiet 160ms hover wash and 200ms dialog animation remain the def
 
 Use the existing component and palette semantics from the sections above, not new one-off CSS colors. WCAG AA contrast targets: 4.5:1 for normal text, 3:1 for large text and relevant non-text UI boundaries. Keyboard focus must be visible on both dark studio and light component canvas, ideally using the established outline/ring tokens. Preserve zoom usability at 200%, including dialogs and mobile navigation.
 
-### Theme and state matrix
+#### Theme and state matrix
 
 Test these as _independent_ dimensions: foundation appearance (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [style architecture](packages/ui/src/styles/STYLES.md) before editing the token pipeline.
 
@@ -768,17 +782,17 @@ Every major block must define:
 
 For authentication, billing, AI and saved tasks, **visual polish must not change behavior**: keep the server as authority for access, published snapshots, subscriptions, revisions, and ownership. Do not make disabled integrations look available.
 
-### Component ownership and reuse
+#### Component ownership and reuse
 
 1. Look up [`packages/ui/CATALOG.md`](packages/ui/CATALOG.md), then inspect the matching exports in `packages/ui/package.json`. Prefer existing controls such as `@shared/ui/button`, `@shared/ui/cards`, `@shared/ui/page-shell`, `@shared/ui/site-header`, `@shared/ui/carousel`, `@shared/ui/empty-state`, `@shared/ui/skeleton`, `@shared/ui/dialog` and `@shared/ui/theme`.
-2. Build new shared primitives under `packages/ui/src/{actions,cards,core,forms,feedback,layout,navigation,display,overlays,chat,sections}` as appropriate. Put token definitions under `packages/ui/src/styles`; do not duplicate global styles in apps.
+2. Build new shared primitives under `packages/ui/src/{actions,cards,core,forms,feedback,layout,navigation,display,overlays,chat,sections}` as appropriate. Put token definitions under `packages/theme/src/tokens`; do not duplicate global styles in apps.
 3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/views/<domain>`, Studio assistant/published section composition in `packages/assistant` when shared. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
 4. Storybook must cover default, hover/focus, disabled, loading, error and dark states for new shared controls. Keep examples fictional, accessible and independent of live provider credentials.
 5. For reusable compositional inspiration, use [Once UI blocks](https://docs.once-ui.com/basics/structure) conceptually, adapting to the current shared UI system rather than introducing a competing component library.
 
-## 12 Figma governance and visual acceptance
+### 12 Figma governance and visual acceptance
 
-### Figma design governance
+#### Figma design governance
 
 1. Approved Figma masters define visual appearance. React defines shipped behavior.
 2. Reuse shared components and keep their master IDs and editable properties. Never detach a shared component to restyle it.
@@ -789,7 +803,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 
 Where an approved Figma design and the React source differ, reconcile them: record the engineering change in the plan rather than overwriting either side. Use [`docs/designs/README.md`](docs/designs/README.md) as the design navigation index. Active plans are not duplicated here.
 
-### Visual acceptance checklist
+#### Visual acceptance checklist
 
 For changes to prominent screens, capture and review **375×812 mobile, 768×1024 tablet and 1440×900 desktop**. Include light/dark foundation states; for published portfolios, test light/dark user-selected portfolio themes; include one alternate brand, text scaling and Compact/Spacious density. Check 320px widths and 200% text zoom.
 

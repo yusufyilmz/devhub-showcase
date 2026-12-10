@@ -30,7 +30,6 @@ Plan: [MyDevStudio MVP Requirements and Completion Plan](https://app.notion.com/
 
 **Selected engineering workstream · 9 December 2026.** Build the Section Builder foundation before expanding Page Builder composition. Extend the shared section components; convert the component-builder flow into real document authoring; create its native Figma design from Editors and Customizers; then revise the complete PR #233 section catalogue. Preserve every underlying Card and Background variant and setting.
 
-
 ## Outcome
 
 An owner can compose a section from registered parts, choose layouts and complete visual options, edit content, save/reload, and reuse the result through PageForge. Existing sections use the same composition and renderer instead of maintaining separate frame/header/card/background implementations.
@@ -168,8 +167,7 @@ Record environment, commit, actors, steps, expected/actual results and evidence 
 
 The full conversion also accounts for **232 surviving changed implementation TSX files (226 family + six support), eight removed implementation paths and the additional BlogPage mapping**. Category owners cover all family helpers/editors; PFG-140 reconciles shared consumers, exports and retired paths. The detailed source checklist prevents the 142-master design register from hiding implementation work. Retained-with-evidence is valid for unchanged support code, but does not waive requested family/variant conversion.
 
-
-# Component capability contract and proposed JSON shape
+## Component capability contract and proposed JSON shape
 
 Epic: [MVP-E09 · Section Builder](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52). Implementation owners: [PFG-129 · Define the versioned section composition contract and registry](https://app.notion.com/p/43131f7bdb5681c78a73f301218117ed), [PFG-131 · Add SectionBackground with full Background variant and layer parity](https://app.notion.com/p/43131f7bdb5681dba82ef70ae57a9dbf), [PFG-132 · Preserve the complete Card contract in SectionCard and SectionItem](https://app.notion.com/p/43131f7bdb568169a680fd2b16901135).
 
@@ -274,18 +272,29 @@ The concrete envelope/version belongs to PFG-129 and must extend current PageFor
     "radius": "xl"
   },
   "header": {
-    "heading": { "id": "heading_services_1", "title": "Services", "level": 2, "variant": "display-sm" }
+    "heading": {
+      "id": "heading_services_1",
+      "title": "Services",
+      "level": 2,
+      "variant": "display-sm"
+    }
   },
   "content": {
     "id": "grid_services_1",
     "kind": "grid",
     "props": { "layout": "responsive" },
     "slots": {
-      "items": [{
-        "id": "item_services_1",
-        "kind": "card",
-        "props": { "variant": "glass", "mode": "tools", "tools": { "title": "Product engineering" } }
-      }]
+      "items": [
+        {
+          "id": "item_services_1",
+          "kind": "card",
+          "props": {
+            "variant": "glass",
+            "mode": "tools",
+            "tools": { "title": "Product engineering" }
+          }
+        }
+      ]
     }
   }
 }
@@ -297,8 +306,7 @@ The owning page supplies placement/available width separately. Example IDs are f
 
 A gradient preset and custom gradient object are alternatives for the same property. Provided layer objects render unless display is false. Numeric gradient dimensions/positions and mask lengths become percentages; numeric dots/grid/lines lengths become pixels. String lengths retain supported CSS units. The mask applies to BackgroundLayers only and needs actual layers. The current effect API selects a named effect; it does not define separate per-effect configuration objects. Preserve these semantics in controls and serialization.
 
-
-# Detailed implementation tasks
+## Detailed implementation tasks
 
 ## PFG-129 · Define the versioned section composition contract and registry
 
@@ -913,13 +921,11 @@ Complete source/migration register: [Section Builder — Complete Section Migrat
 
 Source checklist: [Section Builder — Source Component Inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db).
 
-
-# Existing-work reconciliation
+## Existing-work reconciliation
 
 The additions below preserve original records and acceptance history. They are dependency/scope additions, not completion claims.
 
-
-### PFG-108
+## PFG-108
 
 ## Section Builder dependency update · 9 December 2026
 
@@ -1020,7 +1026,6 @@ Reuse section serialization, registry validation and nested ID/reference remappi
 **How to verify the integration:** use the canonical section fixtures and operation/schema contract in this task's existing checks; preserve authored fields, identities, applicable access and release behavior. Record executed evidence when implemented. This dependency update does not mark the task or the new integration implemented.
 
 ## Section Library parent and category migration additions
-
 
 ### SEC-CC
 
@@ -1316,8 +1321,7 @@ Foundation epic: [MVP-E09 · Section Builder](https://app.notion.com/p/43131f7bd
 
 **How to test this addition:** compare each mapped family/variant against its source and approved native reference; execute applicable section authoring and consumer fixtures; inspect exact saved values and existing-release compatibility. Record environment, commit, actors, steps and actual evidence. All new migration checks are **Not run / Not verified** at planning time.
 
-
-# Complete family migration register
+## Complete family migration register
 
 Epic: [MVP-E09 · Section Builder](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52). Completion gate: [PFG-140 · Complete the PR #233 section migration and verify the Page Builder handoff](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728). Category implementation remains in [SEC-CC · Section Library implementation & Code Connect](https://app.notion.com/p/43131f7bdb56816fadf0f7e45a0bff72) and its fifteen existing cards.
 
@@ -1479,11 +1483,9 @@ SEC-CC-04 also accounts for `packages/ui/src/sections/media-and-editorial/blog-p
 
 This source register supplements the design/variant register. Completing one does not automatically complete the other.
 
-
 Complete source checklist: [Section Builder — Source Component Inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db).
 
-
-# Complete implementation-source register
+## Complete implementation-source register
 
 Epic: [MVP-E09 · Section Builder](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52). Family/design register: [Section Builder — Complete Section Migration Register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99). Reconciliation owner: [PFG-140 · Complete the PR #233 section migration and verify the Page Builder handoff](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728).
 

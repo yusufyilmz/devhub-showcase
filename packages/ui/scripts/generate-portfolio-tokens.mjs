@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 import { getThemePalette, portfolioAccents } from "@shared/types/portfolio/themes";
 
-const file = new URL("../src/styles/tokens/portfolio.css", import.meta.url);
+const file = new URL(import.meta.resolve("@shared/theme/portfolio.css"));
 const roles = {
   bg: "background",
   border: "border",

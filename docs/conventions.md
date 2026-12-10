@@ -32,6 +32,102 @@ Group screens by domain, e.g. `views/home`. Receive loaded data, links and callb
 
 Find the closest exported composition in the [UI catalog](../packages/ui/CATALOG.md). UI owns portable controls, sections, theme, chat presentation and Studio editor surfaces. Supply navigation and data from the app. Assistant model workflows and PDF rendering live in `@shared/assistant`.
 
+### `packages/ui-v2` — UI v2 components
+
+Organize UI v2 (`@shared/ui-v2`) by component category. Use kebab-case for category and component folders and PascalCase for the component and its colocated files. Keep shared styles under `src/styles/` and import semantic theme tokens from `@shared/theme`.
+
+```text
+packages/ui-v2/
+  package.json
+  UI-CATALOG.md
+  src/
+    actions/
+      button/
+        index.ts
+        Button.tsx
+        Button.test.tsx
+        Button.stories.tsx
+        Button.figma.ts
+    styles/
+      foundation.css
+```
+
+Use the component folder's `index.ts` to export the component and its public types. Colocate its behavior tests and stories. Add `<Component>.figma.ts` when an approved Figma component or component set is available. Link to that node in both the [UI v2 component catalog](../packages/ui-v2/UI-CATALOG.md) and Code Connect metadata. When setting up Code Connect for UI v2, include its source tree in the applicable discovery configuration.
+
+#### Public component imports
+
+Declare one explicit `./<component-name>` entry in `package.json` for each public component. Short subpaths match existing UI imports and let the component move between categories without changing consumer code. Keep public names unique across categories. Export package-wide styles under a dedicated subpath when consumers need them. Keep stories, tests, Code Connect templates and internal helpers outside the public export map.
+
+```json
+{
+  "exports": {
+    "./button": "./src/actions/button/index.ts"
+  }
+}
+```
+
+Consumers use `import { Button } from "@shared/ui-v2/button"`. Add or update the component's row in [UI-CATALOG.md](../packages/ui-v2/UI-CATALOG.md) in the same change as its export, description or design reference. The package's generated `CATALOG.md` remains the reference for exports and dependencies.
+
+#### Storybook structure
+
+Use one colocated `<Component>.stories.tsx` per public component. The [Storybook host](../apps/storybook-app/.storybook/main.ts) discovers package stories under `src/`. Use `UI v2/<Category>/<Component>` for the title and match the catalog's category and display name. Use typed `Meta`, `StoryObj<typeof meta>`, `autodocs`, and realistic default args. Set `layout` to `centered` for small controls, `padded` for larger components, or `fullscreen` for components that need the full canvas.
+
+Declare stories in the following order. Include the groups that apply to the component's public API.
+
+1. `Default` — the typical usage, with Storybook controls driven by args.
+2. `Variants` — a compact, labeled comparison of supported visual variants. Add `Sizes` when size warrants a separate comparison.
+3. Named states such as `Disabled`, `Loading`, `Empty` or `Error` — use realistic props and content for each supported state worth reviewing.
+4. `Interaction` or a specific behavior name — use `play`, `userEvent`, and accessible queries to exercise key interactions, including keyboard use where relevant.
+5. `InContext` — an optional example in a realistic form, layout or composition when standalone examples leave usage unclear.
+
+Use the shared preview for theme and provider setup, wiring UI v2 styles there when the package is introduced. Use fictional fixtures and mock callbacks. Review visual states in light and dark modes and check wider and narrow viewports for components that wrap, resize or overflow. Keep design-only comparisons in stories and cover behavior and edge cases in colocated tests.
+
+```tsx
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
+
+import { Button } from "./index";
+
+const meta = {
+  title: "UI v2/Actions/Button",
+  component: Button,
+  tags: ["autodocs"],
+  args: { children: "Save changes" },
+  parameters: { layout: "centered" },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Variants: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap gap-s">
+      <Button {...args} variant="default">
+        Default
+      </Button>
+      <Button {...args} variant="outline">
+        Outline
+      </Button>
+    </div>
+  ),
+};
+
+export const Disabled: Story = { args: { disabled: true } };
+
+export const Interaction: Story = {
+  args: { onClick: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: "Save changes" });
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+```
+
 ### `services/` — app use of services
 
 Bind shared services to Studio sessions, cookies, configuration and navigation under `services/<domain>`. Name the file for its operation, e.g. `get-profile.ts`, and colocate its test. Keep workspace identity in `services/admin` and managed access in `services/management`. Import reusable operations from lib directly; avoid forwarding modules.

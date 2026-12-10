@@ -1,4 +1,4 @@
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -43,14 +43,6 @@
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
 
-  /* Shadows - Dynamic based on --shadow-level */
-  --shadow-xs: 0 0.5px 1px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
-  --shadow-md: 0 2px 4px rgb(0 0 0 / calc(0.08 * var(--shadow-level)));
-  --shadow-lg: 0 5px 10px rgb(0 0 0 / calc(0.12 * var(--shadow-level)));
-  --shadow-xl: 0 8px 16px rgb(0 0 0 / calc(0.16 * var(--shadow-level)));
-  --shadow-2xl: 0 16px 32px rgb(0 0 0 / calc(0.2 * var(--shadow-level)));
-
   /* Semantic spacing steps (--spacing-md, etc.) live on :root via appearance.css.
      Flex/layout use those vars directly; do not mirror them here (self-ref breaks values). */
 
@@ -82,4 +74,14 @@
   --radius-lg: calc(0.5rem * var(--radius-scale));
   --radius-xl: calc(0.75rem * var(--radius-scale));
   --radius-2xl: calc(1rem * var(--radius-scale));
+}
+
+/* Emit the CSS variables for direct consumers and inline recipes for Tailwind shadow colors. */
+@theme static inline {
+  --shadow-xs: 0 0.5px 1px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
+  --shadow-md: 0 2px 4px rgb(0 0 0 / calc(0.08 * var(--shadow-level)));
+  --shadow-lg: 0 5px 10px rgb(0 0 0 / calc(0.12 * var(--shadow-level)));
+  --shadow-xl: 0 8px 16px rgb(0 0 0 / calc(0.16 * var(--shadow-level)));
+  --shadow-2xl: 0 16px 32px rgb(0 0 0 / calc(0.2 * var(--shadow-level)));
 }

@@ -14,18 +14,18 @@ Read the [shared prerequisites](testing/manual-testing.md#before-you-start) and 
 
 Install with `pnpm install --frozen-lockfile`. Choose the command for the change.
 
-| Command              | Scope                                                              |
-| -------------------- | ------------------------------------------------------------------ |
-| `pnpm check:quick` | Combined Biome, complexity and exports |
-| `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
-| `pnpm check` | Full static checks, including architecture and cycles |
-| `pnpm verify` | Static checks, security, staged secrets, tests and builds |
-| `pnpm verify:full` | Verification plus maintenance audits |
-| `pnpm audit:quality` | Package lint, duplication and dependency hygiene |
-| `pnpm test`          | Cached workspace unit suites via Turbo                             |
-| `pnpm test:all`      | All Vitest projects in one process                                 |
-| `pnpm test:coverage` | V8 coverage of the configured source subset                        |
-| `pnpm build`         | Production workspace build                                         |
+| Command                | Scope                                                     |
+| ---------------------- | --------------------------------------------------------- |
+| `pnpm check:quick`     | Combined Biome, complexity and exports                    |
+| `pnpm verify:affected` | Quick checks, root and affected types, affected tests     |
+| `pnpm check`           | Full static checks, including architecture and cycles     |
+| `pnpm verify`          | Static checks, security, staged secrets, tests and builds |
+| `pnpm verify:full`     | Verification plus maintenance audits                      |
+| `pnpm audit:quality`   | Package lint, duplication and dependency hygiene          |
+| `pnpm test`            | Cached workspace unit suites via Turbo                    |
+| `pnpm test:all`        | All Vitest projects in one process                        |
+| `pnpm test:coverage`   | V8 coverage of the configured source subset               |
+| `pnpm build`           | Production workspace build                                |
 
 `verify` starts every step on each invocation; Turbo can still reuse valid task caches. It requires Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. Affected runs are a development shortcut, not a substitute for full verification: inspect the selected tasks and use full checks if local or new files are not included. Database and browser suites require their own fixtures; use `pnpm test:db:mezatonline` and `pnpm test:e2e:mezatonline` for marketplace tests.
 

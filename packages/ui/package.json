@@ -309,6 +309,7 @@
     "@shared/i18n": "workspace:*",
     "@shared/lib": "workspace:*",
     "@shared/runtime": "workspace:*",
+    "@shared/theme": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "@tabler/icons-react": "catalog:",
