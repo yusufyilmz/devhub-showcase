@@ -4,7 +4,7 @@
 2. Pick the targeted check for the changed behavior from the [verification gates](../../../../AGENTS.md#verification-gates). Discover the owning Vitest project in its workspace config. For example, `pnpm exec vitest run --project @shared/utils packages/utils/src/helpers/url.test.ts` runs one file from the repository root.
 3. When a persisted field changes, exercise the validator, import/save path and renderer with an older document that omits the field.
 4. For Studio browser tests, build with `pnpm --filter my-dev-studio build:e2e`, then run `pnpm test:e2e`. Playwright starts the app on port 3100 and its fixture transport on 3101. Reserve port 3100 by stopping the Mezatonline dev server before running Studio browser fixtures. Use `pnpm --filter my-dev-studio test:ui` for the separate visual projects.
-5. For a requested PR, run the root gates and affected builds. Record actual results, including skipped and blocked checks. See [CI](../../../../.github/workflows/ci.yml) and the [browser workflow](../../../../.github/workflows/e2e.yml) for hosted checks.
+5. During implementation use `pnpm check:quick`; after a task use `pnpm verify:affected` and relevant builds. Confirm affected selection or use full checks. For a requested PR, run `pnpm verify`; install Gitleaks for the staged scan. Run `pnpm verify:full` for maintenance audits. Regenerate catalogs explicitly when inputs change. Record actual results, including skipped and blocked checks. See [CI](../../../../.github/workflows/ci.yml) and the [browser workflow](../../../../.github/workflows/e2e.yml) for hosted checks.
 
 ## Command reference
 
@@ -21,7 +21,16 @@
 | `pnpm dev` | Workspace development tasks through Turbo |
 | `pnpm build` | Build every workspace package and app |
 | `pnpm --filter my-dev-studio start` | Start the built Next.js app |
+| `pnpm check:quick` | Combined Biome, complexity and exports |
+| `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
 | `pnpm check` | All required static checks |
+| `pnpm check:ci` | Static checks and vulnerability audit |
+| `pnpm check:strict` | Biome warnings treated as errors and Markdown lint |
+| `pnpm verify` | Full verification, starting from the first step |
+| `pnpm verify:full` | Full verification and maintenance audits |
+| `pnpm audit:quality` | Package lint, duplicates and dependency hygiene |
+| `pnpm build:affected` | Production builds selected by Turbo |
+| `pnpm build:storybook` | Static Storybook build |
 | `pnpm check:exports` | Confirm package.json export targets exist |
 | `pnpm typecheck` / `pnpm check:types` | Root TypeScript check and package type checks |
 | `pnpm --filter my-dev-studio typecheck` | App TypeScript check only |

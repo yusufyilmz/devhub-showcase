@@ -83,6 +83,7 @@
 - [Quick Links, Site Header, SearchField and Profile Menu](#ui-navigation-review-checks)
 - [Separate draft save, review, publish and withdraw — task 07](#publication)
 - [Repository lookup — manual testing](#repository-lookup)
+- [Repository verification commands and CI — manual testing](#repository-verification)
 - [Private responsive preview — task 11](#responsive-preview)
 - [Private saved revision history — task 10](#revision-history)
 - [App route colocation — manual testing](#route-colocation)
@@ -138,7 +139,7 @@ Route structure: [App route colocation](#route-colocation).
 
 Workspace catalogs: [Generic catalog generation](#catalog-generation).
 
-Workspace tooling: [Shared CLI and test packages](#shared-tooling) and [Repository lookup](#repository-lookup).
+Workspace tooling: [Shared CLI and test packages](#shared-tooling), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
 
 This is the central manual acceptance-test catalog for work implemented in this project/chat. Each feature section records prerequisites, numbered steps, clickable URLs, route paths, expected results and a place to record actual evidence. The contents list links to every section.
 
@@ -241,6 +242,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Public/unlisted discovery — partial task 15 | Public/unlisted implemented in PR #87; protected flow locally verified, separate migration pending | [Open guide](#unlisted) |
 | Published branding, metadata and private/missing responses | Implemented | [Open guide](#seo) |
 | Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
+| Repository verification commands and CI | Command hierarchy, retry, affected checks and parallel CI; manual and hosted acceptance pending | [Open guide](#repository-verification) |
 | Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
 
 ### Password access
@@ -2636,6 +2638,48 @@ Local automated validation on 2026-11-07 in the primary checkout, using Node 26.
 - Full `pnpm check` remains blocked by existing repository lint/format findings. Full `pnpm test` cannot load the root Vitest config because it references removed `packages/lib/package.json`. The broader CLI package typecheck reports the existing null-profile error at `tools/cli/generators/config.ts:22`; the isolated lookup typecheck passes. No application build or deployed checks were needed for this CLI-only change.
 
 The AI lookup guide is linked from root `AGENTS.md`, `DESIGN.md`, all current package catalogs and [.agents/README.md](../../.agents/README.md). The UI catalog guidance is maintained in `packages/ui/catalog.template.md` and regenerated. A regression fixture verifies that a README-only `.ai` directory preserves native symbol, catalog and design lookups. Recheck the generated catalog with `pnpm check:ui-catalog` and run `pnpm --filter @shared/cli test:lookup` after changing guide placement or bundle selection.
+
+---
+
+## repository-verification
+
+**Repository verification commands and CI — manual testing**
+
+**Scope/status:** Verification command hierarchy, fresh-by-default runner, explicit catalog generation, affected workspaces, maintenance audits, CLI delegation and CI orchestration. Changes are proposed in [PR #235](https://github.com/yusufyilmz/devhub-showcase/pull/235) and also applied to the UI v2 foundation branch. Local verification and hosted acceptance are pending; the deployment gate policy is unchanged.
+
+**Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
+
+**Manual result:** **Not run**. Record the branch and exact commit, local toolchain or Actions run URL, tester/date, prerequisite availability, command exit codes and safe log evidence. Follow the [shared result rules](#before-you-start); record failures and blockers rather than marking unexecuted checks as passed. Browser, database, deployment and provider evidence remain separate.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | In a disposable checkout of the reviewed commit, run `pnpm check:quick` and then `pnpm check`. Compare `git status --short` before and after. | Quick checks run Biome, complexity and exports. Full static checks additionally cover links, catalogs, docs, skills, architecture, cycles and types. Neither command rewrites source files. | **Not run** |
+| 2 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm verify:affected` after an uncommitted edit to an existing shared workspace source file in the disposable checkout. Inspect the selected Turbo tasks and repeat with a newly added workspace. Restore the fixture edits afterward. | Quick checks and root typechecking run; affected workspace typechecks and tests include the edited workspace and relevant dependents. If local or new files are omitted, record the selection as a failure and use full verification. | **Not run** |
+| 3 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm exec vitest run --project @shared/cli tools/cli/checks/resume.test.ts`. | The runner tests cover canonical steps, nonzero exit propagation, restarting after a failed run, repeated complete runs and the legacy `--fresh` argument. | **Not run** |
+| 4 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify`. Remove only the fixture assertion and rerun `pnpm verify`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1, rather than resuming at the failed test. Turbo may reuse valid cached tasks. | **Not run** |
+| 5 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm verify --fresh`. Record the step names, exit status and logs. | The legacy flag is accepted; `check:ci`, `check:secrets`, `test`, `build` and `build:storybook` execute in that order. A successful run returns zero; a failed step returns nonzero and stops the sequence. | **Not run** |
+| 6 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
+| 7 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks. Full verification runs the five canonical steps before the maintenance audit. | **Not run** |
+| 8 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
+| 9 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:mezatonline`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Mezatonline build targets its app; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
+| 10 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm cli:check exports`, `pnpm cli:check catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
+| 11 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect Code quality, Unit tests, build, Storybook and Verify. | Draft PRs run lint, typechecking and unit tests. The non-draft build, Storybook, browser and Verify jobs do not run. No deployment occurs. | **Not run** |
+| 12 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality calls `pnpm check:ci`; Unit tests calls `pnpm test`; Production monorepo build calls `pnpm build`; Build Storybook calls `pnpm build:storybook`. The redundant standalone architecture, cycles and dependency-audit steps are absent. Studio Playwright remains non-blocking. | **Not run** |
+| 13 | [PR Quality workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml` | Inspect the ready PR's PR Quality run and its job logs. | The existing Code Quality job runs only `pnpm audit:quality`, not a second full verification or production build. Secret Scan independently scans commit history. | **Not run** |
+| 14 | [PR checks](https://github.com/yusufyilmz/devhub-showcase/pull/235/checks) | `/yusufyilmz/devhub-showcase/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when Unit tests, Production monorepo build and Build Storybook succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
+| 15 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Run `actionlint` from the repository root with the reviewed workflow files and inspect deployment conditions in `.github/workflows/ci.yml` without dispatching a main-branch run. | Workflow syntax and expressions validate; deployment remains restricted to eligible main-branch runs after Verify and affected-app selection. No deployment or production smoke test is implied. | **Not run** |
+| 16 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | For marketplace changes only, follow the Mezatonline test guide, prepare disposable local database and browser fixtures, then run `pnpm test:db:mezatonline` and `pnpm test:e2e:mezatonline`. | The aliases invoke the marketplace database and browser suites separately. Routine verification does not imply these fixture-dependent suites, hosted checks or provider verification ran. | **Not run** |
+
+### Related evidence and detail
+
+- [Command definitions](../../package.json) and [development workflow](../../.agents/skills/mydevstudio-development/references/workflow.md).
+- [Verification runner](../../tools/cli/checks/all.ts), [step contract](../../tools/cli/checks/resume.ts) and [regression tests](../../tools/cli/checks/resume.test.ts).
+- [CI / CD](../../.github/workflows/ci.yml), [PR Quality](../../.github/workflows/quality-pr.yml) and [deployment policy](../deployments.md).
+- [Testing and verification](../testing.md), [catalog generation](#catalog-generation) and [Mezatonline fixture prerequisites](../../apps/mezatonline/docs/testing.md).
+
+Automated and hosted evidence: **Not run** in the documentation update. A passing GitHub Verify job is not evidence that the maintenance, manual, browser, database or production checks passed. Record the actual job conclusions separately.
+
+Return to the [manual testing index](#index).
 
 ---
 
