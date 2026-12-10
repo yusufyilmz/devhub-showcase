@@ -15,6 +15,13 @@ type AgendaProps = {
   selectedDate: string;
 };
 
+/** Label for the time column: the display time, else the start hour, else "Anytime". */
+function agendaTime(event: CalendarEvent): string {
+  if (event.time) return event.time;
+  if (event.hour !== undefined) return `${String(event.hour).padStart(2, "0")}:00`;
+  return "Anytime";
+}
+
 function AgendaItem({
   event,
   onOpenEvent,
@@ -23,7 +30,7 @@ function AgendaItem({
   const arrow = <ChevronRight className="size-4 text-muted-foreground" />;
   return (
     <li className="grid min-h-20 grid-cols-[3.75rem_2rem_1fr_auto_1.5rem] items-center gap-s px-xs">
-      <span className="text-xs text-muted-foreground">{event.time ?? "Anytime"}</span>
+      <span className="text-xs text-muted-foreground">{agendaTime(event)}</span>
       <span
         aria-hidden
         className="grid size-8 place-items-center rounded-lg bg-accent text-primary"
