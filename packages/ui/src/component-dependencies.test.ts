@@ -63,7 +63,9 @@ function dependencyCycles(graph: Map<string, string[]>): string[][] {
 describe("UI component dependency boundaries", () => {
   it("keeps application form controls behind shared primitives", () => {
     const repository = resolve(root, "../../..");
-    const packages = readdirSync(join(repository, "packages")).flatMap((name) => {
+    // UI v2 builds its own controls from native elements, so it is not application code.
+    const names = readdirSync(join(repository, "packages")).filter((name) => name !== "ui-v2");
+    const packages = names.flatMap((name) => {
       const src = join(repository, "packages", name, "src");
       return existsSync(src) ? sourceFiles(src) : [];
     });
