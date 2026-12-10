@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 describe("DemoSeed", () => {
-  it.skip("runs guarded demo provisioning tests without external services", () => {
+  it("runs guarded demo provisioning tests without external services", () => {
     const output = execFileSync(
       process.execPath,
       [
