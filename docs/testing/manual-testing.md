@@ -17,6 +17,7 @@
 - [UI v2 socials](#ui-v2-socials)
 - [UI v2 layout](#ui-v2-layout)
 - [UI v2 planning](#ui-v2-planning)
+- [UI v2 navigation](#ui-v2-navigation)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -4273,6 +4274,13 @@ Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:
 | 3 | [RevealCard](http://localhost:6006/?path=/story/ui-v2-cards-revealcard--compact&globals=brand:platform) | `/?path=/story/ui-v2-cards-revealcard--compact` | Open Compact, then Tab to Show details and press Enter. Press Escape. Hover with a mouse, then tap on a touch device or emulator. | Details appear and the button says Hide details. Escape collapses and keeps focus on the button. Touch reveals only on tap. | **Not run**. |
 | 4 | [HoverOverlayCard](http://localhost:6006/?path=/story/ui-v2-cards-hoveroverlaycard--as-link&globals=brand:platform) | `/?path=/story/ui-v2-cards-hoveroverlaycard--as-link` | Hover the card with a mouse. Tab to it and check the hover image shows on focus. Compare Default and Hover with the Figma board. | The copy stays readable on both images. Focus shows the hover image and a visible outline. | **Not run**. |
 
+Card parts: open the Card, CardContent, CardGroup, CardProject, CardTextReveal and CardTools stories under **UI v2 / Cards**.
+
+| Do | Expected |
+| --- | --- |
+| Compare each story with its Figma frame in Light and Dark, including scrims, spotlight and pattern. | Layout and colours match. Not run. |
+| Hover and Tab through the hover effects, tools, reveal button and project links. Repeat with reduced motion on. | Keyboard focus shows the same effect as hover. Nothing tilts or floats with reduced motion. Not run. |
+
 Return to the [manual testing index](#index).
 
 ---
@@ -4397,6 +4405,12 @@ Return to the [manual testing index](#index).
 
 Start Storybook with `pnpm storybook` and open the [Chat catalog](../../packages/ui-v2/UI-CATALOG.md#chat). Open [ChatInput](http://localhost:6006/?path=/story/ui-v2-chat-chatinput--default&globals=brand:platform). Type a line, press Shift+Enter, then Enter: the line should break once, then the message should send and clear. Open [ChatStarters](http://localhost:6006/?path=/story/ui-v2-chat-chatstarters--default&globals=brand:platform) and Tab to a starter: the focus ring should show, and Enter should press it. Open [ChatTypingIndicator](http://localhost:6006/?path=/story/ui-v2-chat-chattypingindicator--default) and [ChatNote](http://localhost:6006/?path=/story/ui-v2-chat-chatnote--interaction): with reduced motion on, the dots should stop and the note's details should open and close with Escape. Check ChatMessageBubble and AgentAvatar in Light and Dark with the platform brand.
 
+| Do | Expected |
+| --- | --- |
+| In ChatComposer and ChatWindow, type, press Shift+Enter, then Enter. Open Generating and stop it. | The line breaks once, then the message sends. Stop keeps the draft and focus. Not run. |
+| In ChatWindow, pick a starter, then open Conversation. | The starter fills the draft and the thread scrolls on its own. Not run. |
+| Tab through AgentNotice, AgentCompanion, FeatureGuide, AIComposer, AISuggestionCard, the assistant proposal and feedback stories, and PublishedSources. | Every action has a visible focus ring and a clear label. Not run. |
+
 Return to the [manual testing index](#index).
 
 ---
@@ -4464,6 +4478,20 @@ Run `pnpm storybook` and open the stories under **UI v2 / Planning**.
 | --- | --- |
 | Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
 | Tab through the calendar, schedules and board cards. | Every action is reachable and labelled. Not run. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-navigation
+
+Run `pnpm storybook` and open the stories under **UI v2 / Navigation**, listed in the [Navigation catalog](../../packages/ui-v2/UI-CATALOG.md#navigation).
+
+| Do | Expected |
+| --- | --- |
+| Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
+| Tab through the menus, switches, sidebar and pagination. Open ProfileMenu, TeamSwitcher and MobileMenu, then press Escape. | Focus is visible, the menu closes and focus returns to its trigger. Not run. |
+| Open Navbar, SiteHeader and SectionNavigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
 
 Return to the [manual testing index](#index).
 

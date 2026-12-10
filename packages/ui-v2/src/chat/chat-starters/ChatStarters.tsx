@@ -25,6 +25,7 @@ export type ChatStartersProps = {
   /** The prompt currently in the composer, so its starter shows as pressed. */
   value?: string;
   onPick?: (prompt: string) => void;
+  disabled?: boolean;
   className?: string;
 };
 
@@ -41,6 +42,7 @@ export function ChatStarters({
   layout = "stacked",
   value,
   onPick,
+  disabled = false,
   className,
 }: ChatStartersProps) {
   const headingId = useId();
@@ -49,7 +51,7 @@ export function ChatStarters({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/chat-starters flex flex-col gap-3", className)}
       data-context={context}
       data-slot="chat-starters"
     >
@@ -64,12 +66,15 @@ export function ChatStarters({
       </div>
       <div
         className={cn(
-          layout === "row" ? "flex flex-col gap-2" : "grid grid-cols-1 gap-3 md:grid-cols-3",
+          layout === "row"
+            ? "flex flex-col gap-2"
+            : "grid grid-cols-1 gap-2 @min-[600px]/chat-starters:grid-cols-3 @min-[600px]/chat-starters:gap-3",
         )}
       >
         {starters.map((starter) => (
           <ChatStarter
             detail={starter.detail}
+            disabled={disabled}
             icon={starter.icon}
             key={starter.prompt}
             layout={layout}
