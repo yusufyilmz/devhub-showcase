@@ -1,10 +1,15 @@
 ---
 name: repo-review
-description: Use when asked to review code, a diff, a branch or a pull request in
-  this repository. Finds real bugs and broken repository rules; changes nothing.
+description: Use when asked to review code, a diff, a branch or a pull request
+  in this repository. Finds real bugs and broken repository rules; changes
+  nothing.
 ---
 
 # Code review
+
+Repository: https://github.com/yusufyilmz/devhub-showcase
+
+Open the linked files from GitHub before reviewing. If the change under review edits one of them, use the version in that change. Paths mentioned in those files are relative to https://github.com/yusufyilmz/devhub-showcase/blob/main/. If you cannot run commands, review the PR or diff you can read, and write "Checks run: none". If you cannot open a file, say so instead of guessing its rules.
 
 Report problems the change introduces. Do not edit, stage, commit or push, and do not post to GitHub unless the request asks for comments.
 
@@ -23,11 +28,11 @@ State which diff you reviewed. For a PR, stop if it is closed or a draft, unless
 
 ## 2. Load only the rules that apply
 
-- [AGENTS.md](../../../AGENTS.md), always. Read "Hard constraints" and "Verification gates".
-- Any `AGENTS.md` in or above a changed folder.
+- [AGENTS.md](https://github.com/yusufyilmz/devhub-showcase/blob/main/AGENTS.md), always. Read "Hard constraints" and "Verification gates".
+- Any `AGENTS.md` in or above a changed folder: [MyDevStudio](https://github.com/yusufyilmz/devhub-showcase/blob/main/apps/my-dev-studio/AGENTS.md), [Mezatonline](https://github.com/yusufyilmz/devhub-showcase/blob/main/apps/mezatonline/AGENTS.md).
 - The matching skill from the AGENTS.md skill map for each changed app or package.
-- [SECURITY.md](../../../SECURITY.md) for auth, API routes, server actions, billing, database or publication changes.
-- [DESIGN.md](../../../DESIGN.md) for visual changes (relevant sections only).
+- [SECURITY.md](https://github.com/yusufyilmz/devhub-showcase/blob/main/SECURITY.md) for auth, API routes, server actions, billing, database or publication changes.
+- [DESIGN.md](https://github.com/yusufyilmz/devhub-showcase/blob/main/DESIGN.md) for visual changes (relevant sections only).
 
 ## 3. Review in passes
 

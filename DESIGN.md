@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: MyDevStudio
-description: A portfolio and CV studio with two surfaces. Published pages sit on a deep navy canvas with a single cyan accent, Inter headlines, and quiet section cards. Editing chrome uses the shared UI kit — near-black ink on white, a gray scale, and small rounded controls. Color brands can swap, but the shape of the interface stays the same.
+description: A portfolio and CV studio with two surfaces. Published pages sit on a deep navy canvas with a single cyan accent, Geist headlines, and quiet section cards. Editing chrome uses the shared UI kit — near-black ink on white, a gray scale, and small rounded controls. Color brands can swap, but the shape of the interface stays the same.
 
 colors:
   ink: "#0a0a0a"
@@ -32,58 +32,68 @@ colors:
   ring: "#595959"
   card: "#f9f9f9"
   popover: "#ffffff"
+  platform-canvas: "#0b111b"
+  platform-ink: "#edf3fa"
+  platform-card: "#0d1420"
+  platform-primary: "#76e0eb"
+  platform-on-primary: "#0a212c"
+  platform-canvas-light: "#f6f8fb"
+  platform-ink-light: "#192a3d"
+  platform-card-light: "#ffffff"
+  platform-primary-light: "#0d6e84"
+  platform-on-primary-light: "#f6f8fb"
 
 typography:
   display:
-    fontFamily: "Inter, var(--font-heading), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 36px
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.025em
   h2:
-    fontFamily: "Inter, var(--font-heading), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 30px
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.025em
   h3:
-    fontFamily: "Inter, var(--font-heading), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 24px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: -0.025em
   h4:
-    fontFamily: "Inter, var(--font-heading), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 20px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: -0.025em
   lead:
-    fontFamily: "Inter, var(--font-body), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 18px
     fontWeight: 500
     lineHeight: 1.625
     letterSpacing: 0
   body:
-    fontFamily: "Inter, var(--font-body), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.625
     letterSpacing: 0
   body-sm:
-    fontFamily: "Inter, var(--font-body), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.625
     letterSpacing: 0
   button:
-    fontFamily: "Inter, var(--font-body), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.25
     letterSpacing: 0
   caption:
-    fontFamily: "Inter, var(--font-body), system-ui, sans-serif"
+    fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.5
@@ -95,7 +105,7 @@ typography:
     lineHeight: 1.6
     letterSpacing: 0.15em
   code:
-    fontFamily: "Inter, var(--font-code), ui-monospace, monospace"
+    fontFamily: "var(--font-mono), ui-monospace, monospace"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
@@ -130,20 +140,17 @@ components:
     height: 32px
     padding: 0 10px
   button-secondary:
-    backgroundColor: transparent
     textColor: "{colors.ink}"
     typography: "{typography.button}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   button-outline:
-    backgroundColor: transparent
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   button-ghost:
-    backgroundColor: transparent
     textColor: "{colors.muted}"
     rounded: "{rounded.lg}"
     height: 32px
@@ -183,11 +190,9 @@ components:
     height: 64px
     padding: 8px 12px
   card-ghost:
-    backgroundColor: transparent
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
   card-outline:
-    backgroundColor: transparent
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
   header-floating:
@@ -213,13 +218,31 @@ components:
     rounded: 9px
     height: 46px
     padding: 12px 20px
+  platform-page:
+    backgroundColor: "{colors.platform-canvas}"
+    textColor: "{colors.platform-ink}"
+  platform-card:
+    backgroundColor: "{colors.platform-card}"
+    textColor: "{colors.platform-ink}"
+  platform-button:
+    backgroundColor: "{colors.platform-primary}"
+    textColor: "{colors.platform-on-primary}"
+  platform-page-light:
+    backgroundColor: "{colors.platform-canvas-light}"
+    textColor: "{colors.platform-ink-light}"
+  platform-card-light:
+    backgroundColor: "{colors.platform-card-light}"
+    textColor: "{colors.platform-ink-light}"
+  platform-button-light:
+    backgroundColor: "{colors.platform-primary-light}"
+    textColor: "{colors.platform-on-primary-light}"
 ---
 
 # MyDevStudio
 
 ## Overview
 
-Published portfolios read as a dark studio: navy canvas, one cyan accent, Inter for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
+Published portfolios read as a dark studio: navy canvas, one cyan accent, Geist for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
 
 The YAML describes the White/Light reference UI at comfortable density and base radius. Studio and portfolio entries describe named surfaces. Resolve other brands, modes and preferences through the shared theme. Update this document alongside changes to canonical values. The [foundation register](docs/designs/ui-v2-foundations.md) records Figma bindings, compatibility differences and outstanding decisions.
 
@@ -238,8 +261,6 @@ Use a few specific keywords: text searches require every query word to match. Re
 See the [AI quick start](.agents/README.md) and [full CLI usage](tools/cli/README.md#token-bounded-repository-lookup).
 
 ### 01 Design principles and sources of truth
-
-Published portfolios read as a dark studio: navy canvas, one cyan accent, Inter for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface: a compact product UI with a white canvas, near-black primary, gray secondary, and small 8px corners.
 
 | Question | Source of truth |
 | --- | --- |
@@ -274,7 +295,7 @@ Tailwind generates utilities only for folders listed with `@source` in `styles/f
 
 #### Reference palette
 
-The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive and validation text uses the red-600 step, not the brand accent.
+The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive and validation text uses the red-600 step, not the brand accent. Known gap: `#ff5f53` on white is about 3:1, below the 4.5:1 minimum for normal text.
 
 | Token                     | Value     | Use                                           |
 | ------------------------- | --------- | --------------------------------------------- |
@@ -297,6 +318,25 @@ The component theme defaults to a light gray scale. Brand color is a swap, not a
 Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Switching `data-brand` retints `--primary` and related surfaces. It does not change radii, type, or spacing.
 
 Dark mode inverts the component theme: background becomes `#0a0a0a` and primary becomes `#ffffff`. The published page has its own light theme through `data-theme="light"` on the studio RGB tokens.
+
+#### Platform palette
+
+Platform pages use this palette, in Dark by default. The source is `packages/theme/src/tokens`.
+
+| Role                     | Dark      | Light     |
+| ------------------------ | --------- | --------- |
+| Background               | `#0b111b` | `#f6f8fb` |
+| Text                     | `#edf3fa` | `#192a3d` |
+| Card                     | `#0d1420` | `#ffffff` |
+| Popover                  | `#121b29` | `#ffffff` |
+| Primary                  | `#76e0eb` | `#0d6e84` |
+| Text on primary          | `#0a212c` | `#f6f8fb` |
+| Secondary and muted fill | `#121b29` | `#ecf2f8` |
+| Muted text               | `#9aaabd` | `#536981` |
+| Accent fill              | `#192a35` | `#ecf2f8` |
+| Destructive              | `#ff9499` | `#a82438` |
+| Focus ring               | `#7be5ef` | `#0d6e84` |
+| Border                   | `#202d3b` | `#cfdce7` |
 
 #### Roles that differ from the ramp default
 
@@ -329,7 +369,7 @@ guide](packages/ui/src/layout/background/README.md).
 
 ### 04 Typography, spacing, shapes and elevation
 
-Component type is Inter, loaded as `--font-heading`, `--font-body`, `--font-label`, and `--font-code`. Published chrome also references Geist Sans for body and Geist Mono for eyebrows and the scroll hint.
+Component and body type is Geist, loaded by the app root layout as `--font-geist-sans`. Geist Mono (`--font-geist-mono`) is used for eyebrows and the scroll hint. Inter is not loaded.
 
 | Style | Size | Weight | Line height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
@@ -339,7 +379,8 @@ Component type is Inter, loaded as `--font-heading`, `--font-body`, `--font-labe
 | `{typography.h4}` | 20px | 600 | 1.25 | -0.025em | h4 |
 | `{typography.lead}` | 18px | 500 | 1.625 | 0 | Lead |
 | `{typography.body}` | 16px | 400 | 1.625 | 0 | Body |
-| `{typography.body-sm}` | 14px | 500 | 1.25 | 0 | Buttons, small body |
+| `{typography.body-sm}` | 14px | 400 | 1.625 | 0 | Small body |
+| `{typography.button}` | 14px | 500 | 1.25 | 0 | Buttons |
 | `{typography.caption}` | 12px | 400 | 1.5 | 0 | Captions, badges |
 | `{typography.eyebrow}` | 11px | 500 | 1.6 | 0.15em | Section labels, uppercase |
 | `{typography.code}` | 14px | 400 | 1.5 | 0 | Inline code on `{colors.muted}` surface |
