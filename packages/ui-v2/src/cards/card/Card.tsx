@@ -102,6 +102,7 @@ export function Card({
   onPointerMove,
   pattern = "off",
   showBody = true,
+  shimmer = false,
   showDescription = true,
   spotlight = "none",
   style,
@@ -121,6 +122,7 @@ export function Card({
       cardHoverEffectVariants({ hoverEffect }),
       cardMotionVariants({ motion }),
       decorated && "isolate",
+      shimmer && "motion-border-shimmer",
       decorated && !allowOverflow && "overflow-hidden",
       fullWidth && "w-full",
       className,
@@ -149,6 +151,7 @@ export function Card({
       data-layout={layout}
       data-motion={motion}
       data-pattern={pattern}
+      data-shimmer={shimmer || undefined}
       data-slot="card"
       data-spotlight={spotlight}
       data-type={type}

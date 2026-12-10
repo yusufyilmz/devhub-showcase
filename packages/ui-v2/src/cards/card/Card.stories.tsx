@@ -33,3 +33,4 @@ export const Backdrop: Story = { args: { backdrop: "accent" } };
 export const Spotlight: Story = { args: { spotlight: "primary" } };
 export const HoverEffect: Story = { args: { hoverEffect: "glow-and-tilt" } };
 export const Motion: Story = { args: { motion: "float" } };
+export const Shimmer: Story = { args: { backdrop: "accent", shimmer: true } };

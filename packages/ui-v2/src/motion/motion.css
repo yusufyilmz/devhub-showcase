@@ -58,6 +58,42 @@
     var(--ease-in-out) both;
 }
 
+/* A 1px accent arc that circles the border of a positioned surface. Decorative. */
+@property --motion-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@utility motion-border-shimmer {
+  &::before {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    pointer-events: none;
+    content: "";
+    background: conic-gradient(
+      from var(--motion-border-angle),
+      transparent 65%,
+      color-mix(in srgb, var(--primary) 15%, transparent) 78%,
+      color-mix(in srgb, var(--primary) 45%, transparent) 90%,
+      transparent 100%
+    );
+    border-radius: inherit;
+    mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    mask-composite: exclude;
+    animation: motion-border-shimmer calc(12s * var(--motion-decor, 1)) linear infinite;
+  }
+}
+
+@keyframes motion-border-shimmer {
+  to {
+    --motion-border-angle: 360deg;
+  }
+}
+
 @utility motion-stagger {
   & > * {
     animation: motion-reveal calc(var(--transition-slow) * var(--motion-scale, 1))

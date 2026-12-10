@@ -6,6 +6,10 @@ import { RevealCard } from "./RevealCard";
 
 afterEach(cleanup);
 
+/** Folded details stay in the page for the animation, but are inert and hidden from readers. */
+const isFolded = (element: HTMLElement) =>
+  element.getAttribute("aria-hidden") === "true" && element.hasAttribute("inert");
+
 const copy = {
   brief: "A short introduction",
   details: "The full story.",
@@ -17,12 +21,12 @@ describe("RevealCard", () => {
     const { container } = render(<RevealCard {...copy} />);
     const details = container.querySelector("[data-slot='reveal-card-details']") as HTMLElement;
     const button = screen.getByRole("button", { name: "Show details" });
-    expect(details.hidden).toBe(true);
+    expect(isFolded(details)).toBe(true);
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(button.getAttribute("aria-controls")).toBe(details.id);
 
     fireEvent.click(button);
-    expect(details.hidden).toBe(false);
+    expect(isFolded(details)).toBe(false);
     expect(screen.getByRole("button", { name: "Hide details" }).getAttribute("aria-expanded")).toBe(
       "true",
     );
@@ -33,10 +37,10 @@ describe("RevealCard", () => {
     const details = container.querySelector("[data-slot='reveal-card-details']") as HTMLElement;
     const button = screen.getByRole("button", { name: "Show details" });
     fireEvent.focus(button);
-    expect(details.hidden).toBe(false);
+    expect(isFolded(details)).toBe(false);
 
     fireEvent.blur(button, { relatedTarget: document.body });
-    expect(details.hidden).toBe(true);
+    expect(isFolded(details)).toBe(true);
   });
 
   it("reveals on mouse hover and collapses on leave, but not on touch", () => {
@@ -45,12 +49,12 @@ describe("RevealCard", () => {
     const card = container.querySelector("[data-slot='reveal-card']") as HTMLElement;
 
     fireEvent.pointerEnter(card, { pointerType: "touch" });
-    expect(details.hidden).toBe(true);
+    expect(isFolded(details)).toBe(true);
 
     fireEvent.pointerEnter(card, { pointerType: "mouse" });
-    expect(details.hidden).toBe(false);
+    expect(isFolded(details)).toBe(false);
     fireEvent.pointerLeave(card, { pointerType: "mouse" });
-    expect(details.hidden).toBe(true);
+    expect(isFolded(details)).toBe(true);
   });
 
   it("collapses on Escape and returns focus to the disclosure button", () => {
@@ -71,5 +75,14 @@ describe("RevealCard", () => {
 
     rerender(<RevealCard {...copy} media={media} mode="rich" />);
     expect(container.querySelector("[data-slot='reveal-card-media']")).not.toBeNull();
+  });
+
+  it("circles the accent border except on the quiet surface", () => {
+    const { container, rerender } = render(<RevealCard {...copy} />);
+    const card = () => container.querySelector("[data-slot='reveal-card']");
+    expect(card()?.getAttribute("data-shimmer")).toBe("true");
+
+    rerender(<RevealCard {...copy} mode="quiet" />);
+    expect(card()?.getAttribute("data-shimmer")).toBeNull();
   });
 });
