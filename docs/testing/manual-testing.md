@@ -7,6 +7,12 @@
 - [UI v2 typography](#ui-v2-typography)
 - [UI v2 Storybook and migration QA](#ui-v2-storybook-qa)
 - [UI v2 theme scopes and motion](#ui-v2-foundations)
+- [UI v2 actions](#ui-v2-actions)
+- [UI v2 cards](#ui-v2-cards)
+- [UI v2 displays](#ui-v2-displays)
+- [UI v2 feedback](#ui-v2-feedback)
+- [UI v2 forms](#ui-v2-forms)
+- [UI v2 overlays](#ui-v2-overlays)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -4233,6 +4239,149 @@ Start Storybook with `pnpm storybook`.
 | [Preference none](http://localhost:6006/?path=/story/ui-v2-foundations-motion--preference-none) | Replay, Remove and Add. Repeat any motion story with the device's reduced motion on. | Nothing moves; content appears and leaves immediately. |
 
 On December 10, 2026, Chromium confirmed the independent previews, entrance durations, the None preference and reduced-motion removal. Press, lift, touch, the portal surface and nested inheritance are **Not run** by hand.
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-actions
+
+Start Storybook with `pnpm storybook`. Use the keyboard only for the first column, then a touch device or narrow viewport.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Button](http://localhost:6006/?path=/story/ui-v2-actions-button--keyboard) | Tab to the button and press Enter or Space. Then open Loading. | Focus shows a visible ring. The action runs once. Loading keeps the label width, shows a spinner and blocks clicks. |
+| [ToggleGroup](http://localhost:6006/?path=/story/ui-v2-actions-togglegroup--interaction) | Tab into the group, press the arrow keys, then press Enter on another option. | Arrow keys move focus only. Enter selects one option, the selection bar slides in over 300ms, and the previous option is no longer pressed. |
+| [StudioButton](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--effects) | Hover, then press and hold each Effect button. Turn on Reduce motion in the OS. | Shimmer sweeps once. Spotlight follows the pointer. With reduced motion, neither moves. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-cards
+
+Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-v2-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-v2-cards-metriccard--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-v2-cards-contentitem--stack) listed in the [Cards catalog](../../packages/ui-v2/UI-CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
+
+| Step | Open | Route | Action | Expected | Actual |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [CatalogItemCard states](http://localhost:6006/?path=/story/ui-v2-cards-catalogitemcard--selected&globals=brand:platform) | `/?path=/story/ui-v2-cards-catalogitemcard--selected` | Compare Template, Page, App and Content with the Figma board in light mode. Tab to each action and press Enter. Open Unavailable. | The primary border shows on Selected. Unavailable actions are disabled and cannot be activated. Focus is visible on every action. | **Not run**. |
+| 2 | [SectionCard](http://localhost:6006/?path=/story/ui-v2-cards-sectioncard--default&globals=brand:platform) | `/?path=/story/ui-v2-cards-sectioncard--default` | Compare Default, Glass, Gradient and Subtle with the Figma board in light mode. Tab through the card content. | Each surface matches the Card family. The title and description stay in order. | **Not run**. |
+| 3 | [RevealCard](http://localhost:6006/?path=/story/ui-v2-cards-revealcard--compact&globals=brand:platform) | `/?path=/story/ui-v2-cards-revealcard--compact` | Open Compact, then Tab to Show details and press Enter. Press Escape. Hover with a mouse, then tap on a touch device or emulator. | Details appear and the button says Hide details. Escape collapses and keeps focus on the button. Touch reveals only on tap. | **Not run**. |
+| 4 | [HoverOverlayCard](http://localhost:6006/?path=/story/ui-v2-cards-hoveroverlaycard--as-link&globals=brand:platform) | `/?path=/story/ui-v2-cards-hoveroverlaycard--as-link` | Hover the card with a mouse. Tab to it and check the hover image shows on focus. Compare Default and Hover with the Figma board. | The copy stays readable on both images. Focus shows the hover image and a visible outline. | **Not run**. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-displays
+
+Start Storybook with `pnpm storybook` and open the [Displays catalog](../../packages/ui-v2/UI-CATALOG.md#displays). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-v2-displays-datatable--default), [Carousel](http://localhost:6006/?path=/story/ui-v2-displays-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-v2-displays-gallery--grid) with `globals=brand:platform`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the buttons, the arrow keys and the indicators, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
+
+Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../packages/ui-v2/UI-CATALOG.md#displays).
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [AccordionCollection](http://localhost:6006/?path=/story/ui-v2-displays-accordioncollection--plain) | Open two questions, then switch to Numbered. | Each question opens on its own, and the numbered cards keep their open state. |
+| [ContentCarousel](http://localhost:6006/?path=/story/ui-v2-displays-contentcarousel--default) | Use the arrows and the Narrow story. | The slider moves one card at a time, and the position reads "01 / 04" on the first card. |
+| [ContentTabs](http://localhost:6006/?path=/story/ui-v2-displays-contenttabs--default) | Click a tab, then use the arrow, Home and End keys. | Only the selected tab's panel shows, and focus follows the keys. |
+| [DetailFact](http://localhost:6006/?path=/story/ui-v2-displays-detailfact--group) | Compare the grouped facts. | The label is muted and the value is foreground, with even spacing. |
+| [DisclosureItem](http://localhost:6006/?path=/story/ui-v2-displays-disclosureitem--closed) | Press the row, then Tab to it and press Enter. | The answer opens and the chevron turns. A focus ring shows on keyboard focus. |
+| [List](http://localhost:6006/?path=/story/ui-v2-displays-list--default) | Compare Default, Divided, Compact and Decimal. | Disc markers show in Default, dividers in Divided, and tighter text in Compact. |
+| [ListItem](http://localhost:6006/?path=/story/ui-v2-displays-listitem--clickable) | Click the clickable item and Tab to it. | The click fires and the focus ring shows. |
+| [NumberedDisclosureItem](http://localhost:6006/?path=/story/ui-v2-displays-numbereddisclosureitem--closed) | Hover, Tab to the card and press Enter. | The border turns primary on hover and focus. The toggle fills and the answer opens. |
+| [Timeline](http://localhost:6006/?path=/story/ui-v2-displays-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. |
+| [TimelineItem](http://localhost:6006/?path=/story/ui-v2-displays-timelineitem--current) | Compare Current and Past. | Only Current uses the primary marker. |
+
+Not run by hand yet. Return to the [manual testing index](#index).
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-feedback
+
+Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../packages/ui-v2/UI-CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Button loading](http://localhost:6006/?path=/story/ui-v2-actions-button--default) | Set loading on and press Tab. | The label keeps its width, a spinner appears, clicks are blocked, and the status is announced as Loading. |
+| [Alert](http://localhost:6006/?path=/story/ui-v2-feedback-alert--default) | Toggle Type between default and destructive. | The title and icon change with the type. The destructive message is announced as an alert. |
+| [Feedback](http://localhost:6006/?path=/story/ui-v2-feedback-feedback--default) | Use Tab to reach Dismiss, then press Enter. | Dismiss is reachable with the keyboard and has a visible focus ring. |
+| [Progress](http://localhost:6006/?path=/story/ui-v2-feedback-progress--default) | Look at the static and animated indeterminate bars with the device's reduced motion on. | The animated bar stops moving; the static bar still shows an indeterminate state. |
+| [Skeleton](http://localhost:6006/?path=/story/ui-v2-feedback-skeleton--default) | Pair it with visible loading text. | The shape is decorative. The loading text gives the status. |
+| [Tag](http://localhost:6006/?path=/story/ui-v2-feedback-tag--default) | Tab to the remove button and press Enter. | The remove button is named "Remove Website" and has a focus ring. |
+| [StatusIndicator](http://localhost:6006/?path=/story/ui-v2-feedback-statusindicator--default) | Compare green, gray, red and blue in Light and Dark. | Every colour has text beside it. |
+
+Status: **Not run** by hand. Visual comparison with the Figma PNGs has not been done for these components.
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-forms
+
+Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-v2-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-v2-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-v2-forms-textfield--default), [Textarea](http://localhost:6006/?path=/story/ui-v2-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-v2-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-v2-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-v2-forms-radiogroup--default) and [RadioButton](http://localhost:6006/?path=/story/ui-v2-forms-radiobutton--default). Use the [Forms catalog](../../packages/ui-v2/UI-CATALOG.md#forms) for the Figma links.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [TextField invalid](http://localhost:6006/?path=/story/ui-v2-forms-textfield--invalid) | Read the field. | The error replaces the helper text, the field has a red border, and the error is announced as an alert. |
+| [TextField interaction](http://localhost:6006/?path=/story/ui-v2-forms-textfield--interaction) | Let the play function run, then Tab away. | Focus moves into the field, typing is accepted, and the helper text is linked to the field. |
+| [RadioGroup interaction](http://localhost:6006/?path=/story/ui-v2-forms-radiogroup--interaction) | Tab into the group, press Arrow Down, then Space. | Focus moves between options, Space selects Unlisted, and Password protected stays unavailable. |
+| [Switch interaction](http://localhost:6006/?path=/story/ui-v2-forms-switch--interaction) | Tab to the switch, then press Space. | The switch turns on and its state is announced. |
+| [Checkbox interaction](http://localhost:6006/?path=/story/ui-v2-forms-checkbox--interaction) | Tab to the checkbox, then press Space. | The checkbox becomes checked. |
+| [Input variants](http://localhost:6006/?path=/story/ui-v2-forms-input--sizes) | Compare default, comfortable and portfolio fields in Light and Dark, with the brand on Platform. | Heights are 36, 44 and 59 px. Colours follow the theme. |
+
+**Not run.** Manual checks for these components have not been performed. Automated checks cover behaviour; compare the stories with the Figma PNGs before marking the batch complete.
+
+Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../packages/ui-v2/UI-CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Select](http://localhost:6006/?path=/story/ui-v2-forms-select--interaction&globals=brand:platform) | Tab to the trigger, press Enter, then Arrow Down and Enter. | The menu opens, moves focus through the options, and closes with the chosen value. Disabled options are skipped. |
+| [Tabs](http://localhost:6006/?path=/story/ui-v2-forms-tabs--interaction&globals=brand:platform) | Focus Account and press Right Arrow. | Security becomes selected and its panel shows. The disabled Billing tab is skipped. |
+| [Slider](http://localhost:6006/?path=/story/ui-v2-forms-slider--interaction&globals=brand:platform) | Focus the thumb, then press Arrow Right, Home and End. | The value moves one step at a time and jumps to the limits. |
+| [InputOTP](http://localhost:6006/?path=/story/ui-v2-forms-inputotp--interaction&globals=brand:platform) | Type three digits, then paste a six-digit code. | Digits fill the cells in order. The invalid story shows destructive borders. |
+| [ProductOptionSelector](http://localhost:6006/?path=/story/ui-v2-forms-productoptionselector--interaction&globals=brand:platform) | Tab into the group and use Arrow keys. | One option is checked at a time. Unavailable options cannot be chosen. |
+| [FileUpload](http://localhost:6006/?path=/story/ui-v2-forms-fileupload--interaction&globals=brand:platform) | Tab to Choose file and press Enter. | The file picker opens. After a choice, the chosen name replaces No file selected. |
+| [Form](http://localhost:6006/?path=/story/ui-v2-forms-form--interaction&globals=brand:platform) | Press Save changes with the field empty, then type a name. | The required message is announced as an alert and clears once the field is valid. |
+| [SettingsRow](http://localhost:6006/?path=/story/ui-v2-forms-settingsrow--interaction&globals=brand:platform) | Tab to the switch and press Space. | The switch changes state and keeps its title as its name. |
+| [Calendar](http://localhost:6006/?path=/story/ui-v2-forms-calendar--interaction&globals=brand:platform) | Press Next month, then Tab to a day and press Enter. | The month changes and the chosen day is selected. |
+
+Manual result **Not run**. Automated behaviour tests live beside each component under `packages/ui-v2/src/forms`.
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-overlays
+
+Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../packages/ui-v2/UI-CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [AlertDialog](http://localhost:6006/?path=/story/ui-v2-overlays-alertdialog--default) | Open it, press Escape, reopen, then click outside. Tab through Cancel and Delete. | Escape and Cancel close it and focus returns to the trigger. An outside click does not close it. Focus stays inside while open. |
+| [Drawer](http://localhost:6006/?path=/story/ui-v2-overlays-drawer--default) | Open it, check the grab handle, then press Escape. Open Directions and try each edge. | Bottom shows the handle; the other edges do not. Each slides from its edge. Escape closes and focus returns. |
+| [Sheet](http://localhost:6006/?path=/story/ui-v2-overlays-sheet--default) | Open it, use the close button, then reopen and press Escape. Check Sides. | The close button closes it. Each side slides from its edge. Escape closes and focus returns. |
+| [Popover](http://localhost:6006/?path=/story/ui-v2-overlays-popover--default) | Open it, Tab into the panel, press Escape. Click outside to reopen and close it. | Focus moves into the panel. Escape and an outside click close it. |
+| [Tooltip](http://localhost:6006/?path=/story/ui-v2-overlays-tooltip--interaction) | Tab onto the icon button, then press Escape. Hover it with a mouse. | The label shows on focus and hover. Escape hides it. |
+| [Accordion](http://localhost:6006/?path=/story/ui-v2-overlays-accordion--default) | Press a heading, then press another. Use Arrow keys, Home and End between headings. | One section opens at a time in Default and several in Multiple. Arrow keys move focus between headings. |
+| [Collapsible](http://localhost:6006/?path=/story/ui-v2-overlays-collapsible--default) | Press the label, then press it again. | The content shows and hides. The chevron turns when open. |
+| [DropdownMenu](http://localhost:6006/?path=/story/ui-v2-overlays-dropdownmenu--default) | Open the menu, use Arrow keys, press Escape. Check the disabled Delete item. | Arrow keys move through enabled items. Disabled items cannot be chosen. Escape closes and focus returns to the trigger. |
+
+Reduced motion: turn on the device setting, then open a Drawer and an Accordion. The panel should appear without sliding and the chevron should turn without a transition. Status: **Not run** by hand. Verification so far is automated behaviour tests only.
+
+Start Storybook with `pnpm storybook`.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Default](http://localhost:6006/?path=/story/ui-v2-overlays-hovercard--default) | Hover the trigger, then Tab to it and press Escape. Try Top, Bottom and Wide variants. | The preview opens on hover and focus, shows the wide and standard widths, and Escape closes it. |
+| [Default](http://localhost:6006/?path=/story/ui-v2-overlays-dialog--default) | Open the dialog, Tab through it, press Escape. | Focus stays inside, Escape closes it, and focus returns to the trigger. |
+| [Default](http://localhost:6006/?path=/story/ui-v2-overlays-contextmenu--default) | Right-click the canvas, then use arrow keys to Move to and open its submenu. Try Escape and Delete. | The menu opens at the pointer, the submenu opens from the keyboard, Escape returns focus to the canvas, and Delete is styled as destructive. |
+| [Default](http://localhost:6006/?path=/story/ui-v2-overlays-lightbox--default) | Open the gallery, press the arrow keys and the Next and Previous buttons, then Escape. Repeat in Single item and Phone widths. | Arrow keys and buttons move between items, the counter updates, Next and Previous stop at the ends, Single hides navigation, and Escape returns focus to the trigger. |
+| [Default](http://localhost:6006/?path=/story/ui-v2-overlays-menubar--default) | Tab to File, press Enter, then use the arrow keys to move between File and View and open Share. Press Escape. | The bar moves focus between top-level menus with the arrow keys, Share opens its submenu, and Escape closes each menu and returns focus to its trigger. |
+| [In dialog](http://localhost:6006/?path=/story/ui-v2-overlays-command--in-dialog) | Open the palette, type part of a command name, use the arrow keys, press Enter. Then reopen it, type nonsense, and press Escape. | Typing filters the list, the arrow keys skip Account, Enter runs the command and closes the palette, the empty message appears for no match, and Escape returns focus to the button. |
+| [Placements](http://localhost:6006/?path=/story/ui-v2-overlays-animatedtooltip--placements) | Tab to each button and press Escape after each label appears. Then open Follows pointer and move across the button. | Labels appear on the chosen side with an arrow, Escape hides them, the label stays at the pointer position along the edge, and Disabled shows no label. |
+| [Default](http://localhost:6006/?path=/story/ui-v2-overlays-segmentedcontrol--default) | Tab to the control, use the arrow keys to choose Drafts, then Published, and click All. Try a disabled option. | The indicator slides under the selected segment, the arrow keys move the selection and skip disabled options, and the label beneath In context changes. With reduced motion on, the indicator jumps without sliding. |
 
 Return to the [manual testing index](#index).
 

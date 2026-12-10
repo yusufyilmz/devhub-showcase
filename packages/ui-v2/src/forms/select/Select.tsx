@@ -1,0 +1,143 @@
+"use client";
+
+import type * as React from "react";
+
+import { cn } from "cn";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { Select as SelectPrimitive } from "radix-ui";
+
+export const Select = SelectPrimitive.Root;
+export const SelectGroup = SelectPrimitive.Group;
+export const SelectValue = SelectPrimitive.Value;
+
+export type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  /** `default` is the 36px field; `sm` is the 32px field. */
+  size?: "default" | "sm";
+  /** Marks the selection as invalid. Also sets `aria-invalid` on the trigger. */
+  invalid?: boolean;
+};
+
+export function SelectTrigger({
+  "aria-invalid": ariaInvalid,
+  children,
+  className,
+  invalid = false,
+  size = "default",
+  ...props
+}: SelectTriggerProps) {
+  const isInvalid = invalid || ariaInvalid === true || ariaInvalid === "true";
+
+  return (
+    <SelectPrimitive.Trigger
+      aria-invalid={isInvalid || undefined}
+      className={cn(
+        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-(--spacing-xs) rounded-md border border-muted-foreground bg-card px-(--spacing-sm) text-sm leading-5 text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
+        size === "sm" ? "h-8" : "h-9",
+        className,
+      )}
+      data-size={size}
+      data-slot="select-trigger"
+      {...props}
+    >
+      {children}
+      <SelectPrimitive.Icon asChild>
+        <ChevronDownIcon
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground opacity-50 transition-transform duration-150"
+        />
+      </SelectPrimitive.Icon>
+    </SelectPrimitive.Trigger>
+  );
+}
+
+export function SelectContent({
+  children,
+  className,
+  position = "popper",
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Content
+        className={cn(
+          "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md motion-fade",
+          position === "popper" &&
+            "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+          className,
+        )}
+        data-slot="select-content"
+        position={position}
+        {...props}
+      >
+        <SelectPrimitive.ScrollUpButton className="flex cursor-default items-center justify-center py-1">
+          <ChevronUpIcon aria-hidden="true" className="size-4" />
+        </SelectPrimitive.ScrollUpButton>
+        <SelectPrimitive.Viewport
+          className={cn(
+            "p-(--spacing-xs)",
+            position === "popper" &&
+              "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width) scroll-my-1",
+          )}
+        >
+          {children}
+        </SelectPrimitive.Viewport>
+        <SelectPrimitive.ScrollDownButton className="flex cursor-default items-center justify-center py-1">
+          <ChevronDownIcon aria-hidden="true" className="size-4" />
+        </SelectPrimitive.ScrollDownButton>
+      </SelectPrimitive.Content>
+    </SelectPrimitive.Portal>
+  );
+}
+
+export function SelectLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Label>) {
+  return (
+    <SelectPrimitive.Label
+      className={cn("px-(--spacing-sm) py-1.5 text-xs text-muted-foreground", className)}
+      data-slot="select-label"
+      {...props}
+    />
+  );
+}
+
+export function SelectItem({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Item>) {
+  return (
+    <SelectPrimitive.Item
+      className={cn(
+        "relative flex w-full cursor-default select-none items-center gap-(--spacing-xs) rounded-sm py-1.5 pr-8 pl-(--spacing-sm) text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+        className,
+      )}
+      data-slot="select-item"
+      {...props}
+    >
+      <span className="absolute right-(--spacing-sm) flex size-3.5 items-center justify-center">
+        <SelectPrimitive.ItemIndicator>
+          <CheckIcon aria-hidden="true" className="size-4" />
+        </SelectPrimitive.ItemIndicator>
+      </span>
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    </SelectPrimitive.Item>
+  );
+}
+
+export function SelectSeparator({
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Separator>) {
+  return (
+    <SelectPrimitive.Separator
+      className={cn(
+        "pointer-events-none -mx-(--spacing-xs) my-(--spacing-xs) h-px bg-border",
+        className,
+      )}
+      data-slot="select-separator"
+      {...props}
+    />
+  );
+}
