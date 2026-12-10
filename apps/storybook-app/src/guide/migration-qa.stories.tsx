@@ -76,12 +76,12 @@ export const MixedComposition: Story = {
       <ThemeScope
         appearance={{ spacing: "spacious" }}
         aria-label="Independent theme"
-        brand="aqua"
+        brand="platform"
         className="grid min-w-0 gap-md rounded-lg border p-md"
         mode="dark"
         role="region"
       >
-        <p className="text-sm text-muted-foreground">UI v2 · Aqua dark · spacious</p>
+        <p className="text-sm text-muted-foreground">UI v2 · Platform dark · spacious</p>
         <SectionHeading {...sample} id="alternate-work" layout="responsive" />
       </ThemeScope>
     </main>
@@ -91,7 +91,7 @@ export const MixedComposition: Story = {
 function ActionComposition() {
   const [submitted, setSubmitted] = useState(false);
   return (
-    <main className="mx-auto grid max-w-3xl gap-md rounded-lg border bg-card p-lg">
+    <main className="mx-auto grid max-w-3xl gap-md rounded-lg border p-lg">
       <SectionHeading
         actions={
           <>

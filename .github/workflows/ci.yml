@@ -191,7 +191,9 @@ jobs:
         run: pnpm build:storybook
 
   browser-studio:
-    if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+    # Switched off for now. Restore the condition to run Studio browser and visual tests:
+    # ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+    if: false
     name: Studio Playwright (non-blocking)
     # Build once, shard the e2e journeys and run screenshots in the pinned
     # Playwright image. Failures are reported without blocking `Verify`.

@@ -11,6 +11,8 @@ ignores:
   - "@shared/config"
   - "@shared/lib"
   - "@shared/lib"
+  # Imported only from CSS, which depcheck does not read.
+  - "@shared/theme"
   - "@storybook/addon-a11y"
   - "@storybook/addon-vitest"
   - "@tailwindcss/postcss"

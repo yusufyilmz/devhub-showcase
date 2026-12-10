@@ -40,7 +40,9 @@ export default mergeConfig(
 
         // Real Chromium browser tests for Storybook.
         {
-          extends: true,
+          // Not `extends: true`: the unit-test base empties every CSS file, which would leave
+          // stories unstyled. Storybook's own config supplies aliases and plugins.
+          extends: false,
 
           plugins: [
             storybookTest({

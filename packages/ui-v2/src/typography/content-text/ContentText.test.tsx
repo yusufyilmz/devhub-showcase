@@ -2,7 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { ContentText } from "@shared/ui-v2/content-text";
+import { ContentText } from "./index";
 
 describe("ContentText", () => {
   afterEach(cleanup);

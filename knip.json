@@ -32,6 +32,10 @@
     "packages/*": {
       "includeEntryExports": true
     },
+    "packages/ui": {
+      "ignoreDependencies": ["shadcn", "tailwindcss", "tw-animate-css"],
+      "includeEntryExports": true
+    },
     "packages/utils": {
       "ignoreDependencies": [
         "pino-pretty",

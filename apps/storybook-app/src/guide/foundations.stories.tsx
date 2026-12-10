@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
 import { StudioButton } from "@shared/ui/studio-button";
 import { ThemeScope } from "@shared/ui-v2/theme-scope";
@@ -238,7 +238,8 @@ function MotionSample() {
 export const Motion: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Replay entrance" }));
-    await expect(canvas.getByText("A new section is ready.")).toBeVisible();
+    // The entrance starts at zero opacity, so wait for it.
+    await waitFor(() => expect(canvas.getByText("A new section is ready.")).toBeVisible());
   },
   render: () => (
     <GuidePage
