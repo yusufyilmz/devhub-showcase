@@ -9,16 +9,34 @@
     "./foundation.css": {
       "types": "./src/styles/foundation.css.d.ts",
       "default": "./src/styles/foundation.css"
-    }
+    },
+    "./typography": "./src/typography/typography/index.ts",
+    "./content-text": "./src/typography/content-text/index.ts",
+    "./eyebrow": "./src/typography/eyebrow/index.ts",
+    "./page-heading": "./src/typography/page-heading/index.ts",
+    "./section-heading": "./src/typography/section-heading/index.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/theme": "workspace:*"
+    "@shared/theme": "workspace:*",
+    "class-variance-authority": "catalog:",
+    "cn": "catalog:",
+    "react": "catalog:"
   },
   "devDependencies": {
+    "@shared/typescript-config": "workspace:*",
+    "@storybook/react-vite": "catalog:",
     "@tailwindcss/node": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
     "vitest": "catalog:"
   }
 }

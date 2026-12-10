@@ -4,6 +4,7 @@
 
 ## Contents
 
+- [UI v2 typography](#ui-v2-typography)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -4193,3 +4194,7 @@ Use a disposable public user site with a known private page and an owner with Te
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-v2-typography
+
+Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-v2-typography-contenttext--default) and the other default stories in the [Typography catalog](../../packages/ui-v2/UI-CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. With reduced motion enabled, verify the default text is immediately visible. Manual result: **Not run**.
