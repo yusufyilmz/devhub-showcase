@@ -434,7 +434,7 @@ catalogs:
       version: 17.6.3
     lucide-react:
       specifier: ^1.86.0
-      version: 1.87.0
+      version: 1.86.0
     markdownlint-cli2:
       specifier: 0.24.2
       version: 0.24.2

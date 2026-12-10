@@ -11,6 +11,7 @@
 | `@shared/ui-v2/content-text`      | `./src/typography/content-text/index.ts`                                          | `ContentText`, `type ContentTextProps`                                                                                                                     |
 | `@shared/ui-v2/eyebrow`           | `./src/typography/eyebrow/index.ts`                                               | `Eyebrow`, `eyebrowClass`                                                                                                                                  |
 | `@shared/ui-v2/foundation.css`    | `default: ./src/styles/foundation.css`, `types: ./src/styles/foundation.css.d.ts` | —                                                                                                                                                          |
+| `@shared/ui-v2/icons`             | `./src/icons/index.ts`                                                            | —                                                                                                                                                          |
 | `@shared/ui-v2/motion`            | `./src/motion/index.ts`                                                           | `motionDurations`, `motionEasings`, `resolveMotion`, `type MotionPreference`, `type MotionPreferenceInput`                                                 |
 | `@shared/ui-v2/motion-preference` | `./src/motion/useMotionPreference.ts`                                             | `useMotionPreference`                                                                                                                                      |
 | `@shared/ui-v2/motion-presence`   | `./src/motion/presence/index.ts`                                                  | `MotionPresence`, `type MotionPresenceProps`                                                                                                               |
@@ -35,6 +36,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `class-variance-authority`  | `^0.7.1`         | dependencies    |
 | `cn`                        | `^0.5.2`         | dependencies    |
 | `framer-motion`             | `^14.14.0`       | dependencies    |
+| `lucide-react`              | `^1.86.0`        | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@storybook/react-vite`     | `^11.0.2`        | devDependencies |
