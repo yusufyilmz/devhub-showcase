@@ -36,9 +36,7 @@ export function runCheckAll(input: RunCheckAllInput): number {
     input.log?.start(`${index + 1}/${total} ${script}`);
     const code = input.run(script);
     if (code !== 0) {
-      input.log?.error(
-        `${script} failed with exit ${code}. Rerun pnpm verify to recheck every step.`,
-      );
+      input.log?.error(`${script} failed with exit ${code}. Rerun pnpm verify to recheck every step.`);
       return code;
     }
     input.log?.success(`${script} passed`);
