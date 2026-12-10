@@ -4539,7 +4539,7 @@ Run `pnpm storybook` and open the stories under **UI v2 / Navigation**, listed i
 | Tab through the menus, switches, sidebar and pagination. Open ProfileMenu, TeamSwitcher and MobileMenu, then press Escape. | Focus is visible, the menu closes and focus returns to its trigger. Not run. |
 | Open Navbar, SiteHeader and SectionNavigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
 | Open NavigationMenu **Inline Panels** and choose Explore, on desktop and at 375px. | The panel drops below the bar; Overview and Docs do not move; the column divider is straight. Not run. |
-| Open ProfileMenu and EditorToolbar **Wide** at 320px; open Tag, CardContent **Solid Treatment**, Code **Types** and ChatStarters in Light, Dark and another brand. | The page name stays on one line, Preview and Save stay reachable, and text is readable (destructive red is a known gap). Not run. |
+| Open ProfileMenu and EditorToolbar **Wide** at 320px; open Tag, CardContent **Solid Treatment**, Code **Types** and ChatStarters in Light, Dark and another brand. | The page name stays on one line, Preview and Save stay reachable, and text is readable, including red text such as Delete, Sign out, error alerts and danger tags. Not run. |
 
 ProfileMenu: open [Desktop](http://localhost:6006/?path=/story/ui-v2-navigation-profilemenu--desktop&globals=brand:platform;mode:dark) beside the account menu on the [live site](https://mydevstudio.vercel.app). Expected: large avatar, rounded panel with a soft top glow, labelled groups with rules, tinted item on hover and focus. Check Light, Dark, an alternate palette and 375 px. **Not run**.
 

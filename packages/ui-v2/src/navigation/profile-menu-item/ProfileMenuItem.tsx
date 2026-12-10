@@ -21,7 +21,7 @@ export type ProfileMenuItemProps =
 const stateClass: Record<ProfileMenuItemState, string> = {
   default:
     "text-foreground hover:bg-primary/12 hover:text-primary focus-visible:bg-primary/12 focus-visible:text-primary",
-  destructive: "text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10",
+  destructive: "text-destructive-text hover:bg-destructive/10 focus-visible:bg-destructive/10",
   disabled: "pointer-events-none cursor-not-allowed text-muted-foreground opacity-50",
   focus: "bg-muted text-foreground ring-2 ring-ring",
   hover: "bg-muted text-foreground",

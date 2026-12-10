@@ -72,7 +72,7 @@ export function ContextMenuItem({
       className={cn(
         itemClass,
         inset && "pl-8",
-        variant === "destructive" && "text-destructive data-highlighted:text-destructive",
+        variant === "destructive" && "text-destructive-text data-highlighted:text-destructive-text",
         className,
       )}
       data-slot="context-menu-item"

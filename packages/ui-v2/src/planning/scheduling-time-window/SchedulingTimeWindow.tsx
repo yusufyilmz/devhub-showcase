@@ -71,7 +71,7 @@ export function SchedulingTimeWindow({
         ) : null}
       </div>
       {invalid && validationMessage ? (
-        <p className="text-xs text-destructive" role="alert">
+        <p className="text-xs text-destructive-text" role="alert">
           {validationMessage}
         </p>
       ) : null}

@@ -3,7 +3,6 @@
   "enabledPlugins": {
     "design-superpowers@anthropic-plugin-directory": true,
     "figma@anthropic-tools": true,
-    "superpowers@claude-plugins-official": true,
     "typescript@plugins": true
   },
   "hooks": {

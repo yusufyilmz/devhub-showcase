@@ -16,7 +16,7 @@ export const tagVariants = cva(
       },
       variant: {
         brand: "bg-primary/10 text-primary",
-        danger: "bg-destructive/15 text-destructive",
+        danger: "bg-destructive/15 text-destructive-text",
         info: "bg-info/15 text-foreground",
         neutral: "bg-muted text-foreground",
         success: "bg-success/15 text-foreground",
