@@ -32,6 +32,29 @@ describe("ScrollProcess", () => {
   });
   afterEach(cleanup);
 
+  it("keeps a step selected when later steps are removed", () => {
+    stubMedia({ pinned: true, reduced: false });
+    const { rerender } = render(<ScrollProcess defaultStep={2} label="How to" steps={steps} />);
+
+    rerender(<ScrollProcess defaultStep={2} label="How to" steps={steps.slice(0, 2)} />);
+
+    expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Arrange");
+    expect(screen.getByText("Step 2 of 2")).toBeTruthy();
+  });
+
+  it("uses the host's counter text", () => {
+    stubMedia({ pinned: true, reduced: false });
+    render(
+      <ScrollProcess
+        formatCounter={(current, total) => `Adım ${current} / ${total}`}
+        label="How to"
+        steps={steps}
+      />,
+    );
+
+    expect(screen.getByText("Adım 1 / 3")).toBeTruthy();
+  });
+
   it("renders nothing without steps", () => {
     stubMedia({ pinned: true, reduced: false });
     const { container } = render(<ScrollProcess label="How to" steps={[]} />);

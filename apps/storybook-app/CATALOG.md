@@ -13,6 +13,7 @@ No public package export map or main entry is declared.
 | `build`                 | `tsc -b && vite build`                                                                                                                                                                                                                                                 |
 | `build-storybook`       | `storybook build`                                                                                                                                                                                                                                                      |
 | `build-storybook:ui-v2` | `STORYBOOK_SCOPE=ui-v2 storybook build`                                                                                                                                                                                                                                |
+| `chromatic`             | `chromatic`                                                                                                                                                                                                                                                            |
 | `dev`                   | `vite`                                                                                                                                                                                                                                                                 |
 | `format`                | `biome format --write .`                                                                                                                                                                                                                                               |
 | `format:check`          | `biome format .`                                                                                                                                                                                                                                                       |
@@ -45,6 +46,7 @@ No public package export map or main entry is declared.
 | `@types/react-dom`           | `19.3.0`         | devDependencies |
 | `@vitejs/plugin-react`       | `^6.3.1`         | devDependencies |
 | `@vitest/browser-playwright` | `5.1.1`          | devDependencies |
+| `chromatic`                  | `^18.18.0`       | devDependencies |
 | `react-docgen`               | `^8.0.2`         | devDependencies |
 | `storybook`                  | `^11.0.2`        | devDependencies |
 | `typescript`                 | `7.0.2`          | devDependencies |

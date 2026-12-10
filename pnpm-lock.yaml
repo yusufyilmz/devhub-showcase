@@ -369,6 +369,9 @@ catalogs:
     beautify-console-log:
       specifier: ^1.4.0
       version: 1.4.0
+    chromatic:
+      specifier: ^18.18.0
+      version: 18.18.0
     class-variance-authority:
       specifier: ^0.7.1
       version: 0.7.1
@@ -610,9 +613,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.1(@vitest/browser@5.1.1)(vitest@5.1.1)
-      chromatic:
-        specifier: ^18.18.0
-        version: 18.18.0
       depcheck:
         specifier: 'catalog:'
         version: 1.4.7(supports-color@10.2.2)
@@ -925,6 +925,9 @@ importers:
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.1(playwright@1.65.1)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.1)
+      chromatic:
+        specifier: 'catalog:'
+        version: 18.18.0
       react-docgen:
         specifier: ^8.0.2
         version: 8.0.4(supports-color@10.2.2)

@@ -1,3 +1,4 @@
+import { getPortfolioCopy } from "@shared/types";
 import { ScrollProcess, type ScrollProcessStep } from "@shared/ui-v2/scroll-process";
 
 import { ItemCollections } from "../../../display/collection-view/ItemCollections";
@@ -17,7 +18,8 @@ export function HowToSection(props: SectionProps) {
   const steps: ScrollProcessStep[] = section.items.map((item) => ({
     description: <ItemContent hideMedia item={item} language={language} />,
     id: item.id,
-    media: item.imageUrl ? <ItemMedia item={item} language={language} video={false} /> : undefined,
+    // ItemMedia decides what to show; a social link needs it even without an image.
+    media: <ItemMedia item={item} language={language} video={false} />,
     title: item.title,
   }));
   return (
@@ -35,7 +37,15 @@ export function HowToSection(props: SectionProps) {
         <p className={presenterStyles.element8}>{section.options.description}</p>
       )}
       {scrollOrbit ? (
-        <ScrollProcess label={section.title} steps={steps} />
+        <ScrollProcess
+          formatCounter={(current, total) =>
+            getPortfolioCopy(language)
+              .stepCounter.replace("{current}", String(current))
+              .replace("{total}", String(total))
+          }
+          label={section.title}
+          steps={steps}
+        />
       ) : (
         <ItemCollections {...props} />
       )}

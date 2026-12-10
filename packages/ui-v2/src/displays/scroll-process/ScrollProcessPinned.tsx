@@ -41,12 +41,14 @@ export function ScrollProcessPinned({
   defaultStep,
   onStepChange,
   container,
+  formatCounter = (current, total) => `Step ${current} of ${total}`,
   ...props
 }: PinnedProps) {
   const count = steps.length;
   const outerRef = useRef<HTMLDivElement>(null);
   const [uncontrolled, setUncontrolled] = useState(() => clampIndex(defaultStep ?? 0, count));
-  const active = step === undefined ? uncontrolled : clampIndex(step, count);
+  // Clamped on read, so removing steps never leaves the selection past the end.
+  const active = clampIndex(step ?? uncontrolled, count);
   const [viewport, setViewport] = useState(() =>
     typeof window === "undefined" ? 0 : window.innerHeight,
   );
@@ -145,7 +147,7 @@ export function ScrollProcessPinned({
           style={{ height: count * viewport }}
         >
           <div
-            className="sticky top-0 grid items-center gap-lg overflow-hidden md:grid-cols-[minmax(0,_1fr)_minmax(0,_1.4fr)]"
+            className="sticky top-0 grid grid-rows-[minmax(0,_1fr)] items-center gap-lg overflow-hidden md:grid-cols-[minmax(0,_1fr)_minmax(0,_1.4fr)]"
             data-slot="scroll-process-stage"
             style={{ height: viewport }}
           >
@@ -173,18 +175,24 @@ export function ScrollProcessPinned({
                 ))}
               </m.div>
             </nav>
-            <div className="min-w-0 pe-md">
+            {/* Scrolls on its own when a step is taller than the stage, so nothing is clipped. */}
+            <div
+              className="max-h-full min-h-0 min-w-0 overflow-y-auto pe-md"
+              data-slot="scroll-process-panel"
+              key={current?.id}
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need focus to scroll a tall step.
+              tabIndex={0}
+            >
               <m.div
                 animate={{ opacity: 1, y: 0 }}
                 initial={{ opacity: 0, y: 8 }}
-                key={current?.id}
                 transition={{
                   duration: motionDurations.base / 1000,
                   ease: motionEasings.standard,
                 }}
               >
                 <p className="text-sm font-medium text-muted-foreground">
-                  Step {active + 1} of {count}
+                  {formatCounter(active + 1, count)}
                 </p>
                 <h3 className="mt-s text-xl font-semibold text-foreground">{current?.title}</h3>
                 {current?.description ? (

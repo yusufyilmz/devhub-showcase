@@ -21,6 +21,8 @@ export type ScrollProcessProps = Omit<ComponentProps<"div">, "children"> & {
   defaultStep?: number;
   /** Called when the selected step changes, from a press or from scrolling. */
   onStepChange?: (index: number) => void;
+  /** Text of the pinned step counter, for localized hosts. Positions count from 1. */
+  formatCounter?: (current: number, total: number) => string;
   /** Scrolling element that contains the process. Defaults to the window. */
   container?: RefObject<HTMLElement | null>;
 };

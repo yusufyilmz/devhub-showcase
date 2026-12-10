@@ -42,6 +42,7 @@ export function ScrollProcess({
   defaultStep,
   onStepChange,
   container,
+  formatCounter,
   ...props
 }: ScrollProcessProps) {
   const { transitions } = useMotionPreference();
@@ -55,6 +56,7 @@ export function ScrollProcess({
         className={className}
         container={container}
         defaultStep={defaultStep}
+        formatCounter={formatCounter}
         label={label}
         onStepChange={onStepChange}
         step={step}
