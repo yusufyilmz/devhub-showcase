@@ -31,8 +31,8 @@ const boards = [
   ["PageForge launch", "Team board · three columns"],
   ["Personal projects", "Private board · ideas and plans"],
 ].map(([title, description], index) => {
-  const badge = badges[index],
-    action = actions[index];
+  const badge = badges[index];
+  const action = actions[index];
   return {
     description: text(description),
     id: `board-${index + 1}`,

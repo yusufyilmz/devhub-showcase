@@ -23,3 +23,10 @@ Link to the component entry point in Source and the default story in Storybook. 
 | PageHeading | Introduce a page with responsive copy, breadcrumbs and actions. | `@shared/ui-v2/page-heading` | [Entry](src/typography/page-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-v2-typography-pageheading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=729-8114) |
 | SectionHeading | Give a section a semantic heading with optional supporting content. | `@shared/ui-v2/section-heading` | [Entry](src/typography/section-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) |
 | Typography | Select a text role independently of its HTML element. | `@shared/ui-v2/typography` | [Entry](src/typography/typography/index.ts) | [Default](http://localhost:6006/?path=/story/ui-v2-typography-typography--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=947-18430) |
+
+## Foundations
+
+| Component | Description | Import | Source | Storybook | Figma |
+| --- | --- | --- | --- | --- | --- |
+| MotionPresence | Animate content that must also animate as it is removed. | `@shared/ui-v2/motion-presence` | [Entry](src/motion/presence/index.ts) | [Default](http://localhost:6006/?path=/story/ui-v2-foundations-motion--presence-exit) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2620-3634) |
+| ThemeScope | Theme one preview, page or section without changing the rest. | `@shared/ui-v2/theme-scope` | [Entry](src/theme/theme-scope/index.ts) | [Default](http://localhost:6006/?path=/story/ui-v2-foundations-theme-scope--default) | Pending |

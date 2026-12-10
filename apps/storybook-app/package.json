@@ -23,6 +23,7 @@
   "dependencies": {
     "@shared/billing": "workspace:*",
     "@shared/ui": "workspace:*",
+    "@shared/ui-v2": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

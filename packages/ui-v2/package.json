@@ -6,24 +6,35 @@
     "**/*.css"
   ],
   "exports": {
+    "./content-text": "./src/typography/content-text/index.ts",
+    "./eyebrow": "./src/typography/eyebrow/index.ts",
     "./foundation.css": {
       "types": "./src/styles/foundation.css.d.ts",
       "default": "./src/styles/foundation.css"
     },
-    "./typography": "./src/typography/typography/index.ts",
-    "./content-text": "./src/typography/content-text/index.ts",
-    "./eyebrow": "./src/typography/eyebrow/index.ts",
+    "./motion": "./src/motion/index.ts",
+    "./motion-preference": "./src/motion/useMotionPreference.ts",
+    "./motion-presence": "./src/motion/presence/index.ts",
+    "./motion.css": {
+      "types": "./src/motion/motion.css.d.ts",
+      "default": "./src/motion/motion.css"
+    },
     "./page-heading": "./src/typography/page-heading/index.ts",
-    "./section-heading": "./src/typography/section-heading/index.ts"
+    "./section-heading": "./src/typography/section-heading/index.ts",
+    "./theme-scope": "./src/theme/theme-scope/index.ts",
+    "./typography": "./src/typography/typography/index.ts"
   },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@shared/config": "workspace:*",
+    "@shared/runtime": "workspace:*",
     "@shared/theme": "workspace:*",
     "class-variance-authority": "catalog:",
     "cn": "catalog:",
+    "framer-motion": "catalog:",
     "react": "catalog:"
   },
   "devDependencies": {
@@ -31,6 +42,7 @@
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/node": "catalog:",
     "@testing-library/react": "catalog:",
+    "@types/jsdom": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "jsdom": "catalog:",

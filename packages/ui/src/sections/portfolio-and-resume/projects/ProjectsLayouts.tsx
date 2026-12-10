@@ -11,8 +11,8 @@ export type ProjectsLayoutsProps = {
   projects: readonly ProjectLayoutItem[];
 };
 export function ProjectsLayouts({ layout, title, description, projects }: ProjectsLayoutsProps) {
-  const titleId = useId(),
-    index = layout === "case-index";
+  const titleId = useId();
+  const index = layout === "case-index";
   return (
     <section aria-labelledby={titleId} className="@container bg-background text-foreground">
       <div className="mx-auto grid max-w-[90rem] gap-8 px-5 py-10 @min-[52rem]:gap-12 @min-[52rem]:px-20 @min-[52rem]:py-16">

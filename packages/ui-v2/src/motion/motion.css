@@ -1,0 +1,238 @@
+/*
+ * Opt-in motion presets. Nothing moves until a component adds a class.
+ * --motion-scale gates functional motion (the "transition" preference).
+ * --motion-decor gates decorative motion (the "animation" preference).
+ */
+:root,
+[data-transition]:not([data-transition="none"]) {
+  --motion-scale: 1;
+}
+
+[data-transition="none"] {
+  --motion-scale: 0;
+}
+
+:root,
+[data-animation]:not([data-animation="none"]) {
+  --motion-decor: 1;
+}
+
+[data-animation="none"],
+:disabled,
+[aria-disabled="true"] {
+  --motion-decor: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced motion overrides every preference. */
+    --motion-scale: 0 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced motion overrides every preference. */
+    --motion-decor: 0 !important;
+  }
+}
+
+/* Entrances start hidden only while they play, so server HTML stays readable. */
+@utility motion-fade {
+  animation: motion-fade calc(var(--transition-fast) * var(--motion-scale, 1)) var(--ease-in-out)
+    both;
+}
+
+@utility motion-reveal {
+  animation: motion-reveal calc(var(--transition-smooth) * var(--motion-scale, 1))
+    var(--ease-in-out) both;
+}
+
+/* Direction comes from --motion-x and --motion-y. The default enters from below. */
+@utility motion-slide {
+  animation: motion-slide calc(var(--transition-medium) * var(--motion-scale, 1)) var(--ease-in-out)
+    both;
+}
+
+/* Put on a grid wrapper whose only child has min-h-0 and overflow-hidden. */
+@utility motion-expand {
+  display: grid;
+  animation: motion-expand calc(var(--transition-medium) * var(--motion-scale, 1))
+    var(--ease-in-out) both;
+}
+
+@utility motion-stagger {
+  & > * {
+    animation: motion-reveal calc(var(--transition-slow) * var(--motion-scale, 1))
+      var(--ease-in-out) both;
+    animation-delay: calc(var(--motion-index, 0) * 40ms * var(--motion-scale, 1));
+  }
+  /* The offset stops growing after the sixth item so long lists are not delayed. */
+  & > :nth-child(2) {
+    --motion-index: 1;
+  }
+  & > :nth-child(3) {
+    --motion-index: 2;
+  }
+  & > :nth-child(4) {
+    --motion-index: 3;
+  }
+  & > :nth-child(5) {
+    --motion-index: 4;
+  }
+  & > :nth-child(n + 6) {
+    --motion-index: 5;
+  }
+}
+
+@utility motion-press {
+  transition:
+    scale calc(var(--transition-fast) * var(--motion-scale, 1)) var(--ease-in-out),
+    translate calc(var(--transition-fast) * var(--motion-scale, 1)) var(--ease-in-out);
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    scale: 0.97;
+  }
+}
+
+/* For interactive cards. */
+@utility motion-lift {
+  transition:
+    scale calc(var(--transition-fast) * var(--motion-scale, 1)) var(--ease-in-out),
+    translate calc(var(--transition-fast) * var(--motion-scale, 1)) var(--ease-in-out);
+  &:focus-visible {
+    translate: 0 -2px;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      translate: 0 -2px;
+    }
+  }
+}
+
+/* One sweep, 1.1s. */
+@utility motion-shimmer {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--primary-foreground) 35%, transparent) 50%,
+      transparent 70%
+    );
+    translate: -100% 0;
+    animation: motion-shimmer calc(1.1s * var(--motion-decor, 1)) var(--ease-in-out);
+  }
+}
+
+/* Decorative loops. Their durations belong to each effect, not to the token scale. */
+@utility motion-float {
+  animation: motion-float calc(3s * var(--motion-decor, 1)) ease-in-out infinite;
+}
+
+@utility motion-pulse {
+  animation: motion-pulse calc(2s * var(--motion-decor, 1)) ease-in-out infinite;
+}
+
+@utility motion-glow {
+  animation: motion-glow calc(3s * var(--motion-decor, 1)) ease-in-out infinite;
+}
+
+@utility motion-spin {
+  animation: motion-spin calc(1s * var(--motion-decor, 1)) linear infinite;
+}
+
+@utility motion-bounce {
+  animation: motion-bounce calc(1s * var(--motion-decor, 1)) ease-in-out infinite;
+}
+
+@utility motion-ping {
+  animation: motion-ping calc(1s * var(--motion-decor, 1)) cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@utility motion-wiggle {
+  animation: motion-wiggle calc(1s * var(--motion-decor, 1)) ease-in-out infinite;
+}
+
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-reveal {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes motion-slide {
+  from {
+    opacity: 0;
+    translate: var(--motion-x, 0) var(--motion-y, 1rem);
+  }
+}
+
+@keyframes motion-expand {
+  from {
+    grid-template-rows: 0fr;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes motion-shimmer {
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes motion-float {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes motion-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes motion-glow {
+  50% {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+}
+
+@keyframes motion-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes motion-bounce {
+  50% {
+    translate: 0 -25%;
+  }
+}
+
+@keyframes motion-ping {
+  75%,
+  to {
+    opacity: 0;
+    scale: 2;
+  }
+}
+
+@keyframes motion-wiggle {
+  25% {
+    rotate: -6deg;
+  }
+  75% {
+    rotate: 6deg;
+  }
+}

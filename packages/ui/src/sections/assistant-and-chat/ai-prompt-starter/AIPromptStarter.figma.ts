@@ -25,7 +25,7 @@ const props = {
   badgeLabel: badgeLabel && badgeLabel.type === "TEXT" ? badgeLabel.textContent : "Studio",
   hint:
     hint && hint.type === "TEXT" && key && key.type === "TEXT"
-      ? key.textContent + " " + hint.textContent
+      ? `${key.textContent} ${hint.textContent}`
       : undefined,
   placeholder: field && field.type === "INSTANCE" ? field.getString("Text") : "",
   suggestions,

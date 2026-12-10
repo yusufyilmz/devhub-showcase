@@ -40,8 +40,8 @@ const groups = [
 const labels = ["Mon 7", "Tue 8", "Wed 9", "Thu 10", "Fri 11"];
 const days = groups.map((group, index) => ({
   items: group.map(([name, meta], position) => {
-    const value = text(meta),
-      time = value.match(/\b\d{1,2}:\d{2}\b/)?.[0];
+    const value = text(meta);
+    const time = value.match(/\b\d{1,2}:\d{2}\b/)?.[0];
     return {
       completed: meta.includes("Done"),
       id: `task-${index}-${position}`,

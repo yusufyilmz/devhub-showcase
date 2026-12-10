@@ -6,12 +6,13 @@ Run from the repository root:
 pnpm --filter storybook-app storybook
 ```
 
-Open `http://localhost:6006` and select **Design system / Themes / Playground**. The toolbar selects White, Sand or Aqua, light/dark mode, spacing and radius. The same attributes apply to the document root so portaled controls share the palette. Changes do not write portfolio settings or use the portfolio theme storage key.
+Open [Welcome](http://localhost:6006/?path=/story/introduction--welcome) for the design system entry points. [Foundations](http://localhost:6006/?path=/story/foundations--overview) displays the shared tokens. Use the toolbar to select brand, light/dark mode, density, radius, viewport and motion. Stories with fixed inline scopes can compare palettes on the same canvas. Storybook does not write portfolio preferences.
 
 ```sh
 pnpm --filter storybook-app build-storybook
+pnpm test:storybook apps/storybook-app/src/guide/ packages/ui-v2/src/typography/section-heading/SectionHeading.stories.tsx
 ```
 
-Stories load `@shared/ui/foundation.css` (tokens + Tailwind, no portfolio bundle). Full app CSS is `@shared/ui/app.css` / `@shared/ui/globals.css`. Portfolio-only styles are `@shared/ui/portfolio/bundle.css`. See `packages/ui/src/styles/STYLES.md`. used by the Next.js app during migration. It is not loaded into primitive stories. See [the design system catalog](../../packages/ui/CATALOG.md).
+Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI v2 QA guide](../../docs/designs/ui-v2-storybook-qa.md) covers category checks, visual baselines, and Code Connect.
 
-Stories belong beside their components in `packages/ui`. The `dev` and `build` commands still target the separate Vite shell; use the Storybook commands above for the component explorer.
+The story host loads the v1 foundation and the v2 motion presets. The shared foundation supplies Tailwind and the theme tokens. Keep stories next to the components they document. The `dev` and `build` scripts still target the separate Vite shell.

@@ -5,6 +5,8 @@
 ## Contents
 
 - [UI v2 typography](#ui-v2-typography)
+- [UI v2 Storybook and migration QA](#ui-v2-storybook-qa)
+- [UI v2 theme scopes and motion](#ui-v2-foundations)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -3878,6 +3880,27 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-v2-storybook-qa
+
+Start Storybook with `pnpm storybook` on port 6006. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../designs/ui-v2-storybook-qa.md).
+
+| Step | Open | Route | Action | Expected | Actual |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Storybook home](http://localhost:6006/) | `/` | Open with a fresh browser session. Follow **Explore foundations** and open each of the five groups. | Welcome comes first. The overview, Colors, Geometry, Visual Effects, Motion and Themes load and link to Figma. | The static index passed the Welcome ordering and route checks. Browser navigation **Not run**. |
+| 2 | [Colors](http://localhost:6006/?path=/story/foundations--colors) | `/?path=/story/foundations--colors` | Toggle White, Sand and Aqua in Light and Dark. | Semantic swatches update. Primitive swatches preserve their color. | **Not run**. |
+| 3 | [Geometry](http://localhost:6006/?path=/story/foundations--geometry) | `/?path=/story/foundations--geometry` | Change Density from Compact to Comfortable and Spacious. Try Phone, Tablet and Desktop. | The spacing bars grow with density. Specimens remain within the canvas. | **Not run**. |
+| 4 | [Responsive SectionHeading](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--responsive-compositions) | `/?path=/story/ui-v2-typography-sectionheading--responsive-compositions` | Open the three width groups at Phone and Desktop. Check Library stat beside or below its heading. | Each group has seven labeled variants. The stat stacks when space is narrow. | **Not run**. |
+| 5 | [Mixed composition](http://localhost:6006/?path=/story/migration-qa--mixed-composition) | `/?path=/story/migration-qa--mixed-composition` | Compare the two Sand Light examples and the Aqua Dark example. Change the toolbar theme. | Same-theme v1/v2 samples share color roles. The Aqua sample keeps its own colors and density. | **Not run** in the browser. The preview scope unit test passed. |
+| 6 | [Keyboard actions](http://localhost:6006/?path=/story/migration-qa--keyboard-actions) | `/?path=/story/migration-qa--keyboard-actions` | Tab to **Save example** and press Enter. Inspect **Unavailable** and **Saving example**. | Focus is visible, the save result is announced, and disabled/loading actions cannot be activated. | **Not run**. |
+| 7 | [Reduced motion](http://localhost:6006/?path=/story/migration-qa--reduced-motion) | `/?path=/story/migration-qa--reduced-motion` | Inspect the loading action and confirm its indicator is still. | The indicator remains visible and the button remains busy. | **Not run**. |
+| 8 | [Figma SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) | `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332` | In Dev Mode, compare the live connection with the parsed v2 candidate and check the responsive variant and action slots. | The v2 candidate points to the canonical master and its real public source. The active v1 connection remains until cutover. | The live master and existing React snippets were read. Both configs parsed successfully. v2 Dev Mode readback **Not run** pending publication authorization. |
+
+The static build and focused unit tests ran locally. The Storybook browser runner could not bind a local port in the managed environment. The existing Storybook workflow now runs these browser fixtures before publishing. Initial Chromatic baseline approval is pending.
+
+Return to the [manual testing index](#index).
+
+---
+
 ## storybook-previews
 
 **Storybook section and Studio previews**
@@ -4190,6 +4213,26 @@ Use a disposable public user site with a known private page and an owner with Te
 | --- | --- | --- | --- |
 | `/[username]/[[...path]]` | While signed out, load a missing page and a known private page. Repeat on the platform and a test custom host. Tab through both links. | Both paths show the same unavailable screen. Homepage precedes Owner sign in, and a custom host routes both actions to Studio. | Chromium against a production fixture build confirmed the same HTTP 404 and recovery links for missing and private profiles and a missing child page. Three story checks passed, including Turkish and custom-host links. Actual custom-domain HTTP behavior remains open. |
 | `/studio/sites/templates?starter=restaurant-menu&preview=1` | Open live preview, switch Phone and Dark, follow View the menu, then use Skip to content. Switch back to Desktop and Light. | The canvas stays on the menu through the theme and viewport changes. Back and Use template return to the same starter and its existing apply form. | The Chromium story covers the preview controls and navigation. Chromium with a signed-in fixture verified the preview route, Phone, Dark, the Menu link, the content anchor and return to the apply form. Submitting the form was outside this check. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-foundations
+
+Start Storybook with `pnpm storybook`.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Independent previews](http://localhost:6006/?path=/story/ui-v2-foundations-theme-scope--independent-previews&globals=mode:dark) | Set the toolbar to Dark, then change brand and spacing. | The left preview stays light, emerald and compact; its last line is not underlined. The right stays dark, violet and spacious; its last line is underlined. |
+| [Nested inheritance](http://localhost:6006/?path=/story/ui-v2-foundations-theme-scope--nested-inheritance) | Compare the two cards. | The inner card is light and compact, with the page's sand palette and rounded corners. |
+| [Portal attributes](http://localhost:6006/?path=/story/ui-v2-foundations-theme-scope--portal-attributes) | Select Show detached surface. | The surface uses the scope's dark blue theme. |
+| [Entrances](http://localhost:6006/?path=/story/ui-v2-foundations-motion--default) | Select Replay. | Each tile enters once and stays visible. The shimmer sweeps once. |
+| [Press and lift](http://localhost:6006/?path=/story/ui-v2-foundations-motion--press-and-lift) | Click, hover, then Tab through. Try a touch device. | Press shrinks, hover and keyboard focus lift, the disabled button does neither, and touch does not stick lifted. |
+| [Presence](http://localhost:6006/?path=/story/ui-v2-foundations-motion--presence-exit) | Pick each preset, then Remove and Add. | Content animates both ways. |
+| [Preference none](http://localhost:6006/?path=/story/ui-v2-foundations-motion--preference-none) | Replay, Remove and Add. Repeat any motion story with the device's reduced motion on. | Nothing moves; content appears and leaves immediately. |
+
+On December 10, 2026, Chromium confirmed the independent previews, entrance durations, the None preference and reduced-motion removal. Press, lift, touch, the portal surface and nested inheritance are **Not run** by hand.
 
 Return to the [manual testing index](#index).
 

@@ -8,9 +8,9 @@ const instance = figma.selectedInstance;
 const heading = instance.findText("Title", { traverseInstances: true });
 const props = {
   groups: ["Interfaces", "Research", "Frontend", "Delivery"].map((group) => ({
-    description: instance.getString(group + " skills"),
+    description: instance.getString(`${group} skills`),
     id: group.toLowerCase(),
-    title: instance.getString(group + " group"),
+    title: instance.getString(`${group} group`),
   })),
   renderer: instance.getEnum("Renderer", { Accordion: "accordion", Cards: "cards", List: "list" }),
   title: heading?.type === "TEXT" ? heading.textContent : "Skills",
