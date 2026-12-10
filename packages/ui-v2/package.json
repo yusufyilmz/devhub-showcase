@@ -1,0 +1,24 @@
+{
+  "name": "@shared/ui-v2",
+  "version": "0.0.0",
+  "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./foundation.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/foundation.css"
+    }
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@shared/theme": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}

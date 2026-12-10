@@ -502,13 +502,6 @@
   --text-scale: 1;
 
   --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
-  /* Same recipe as the `shadow-*` utilities in tailwind.css, so direct var() users match. */
-  --shadow-xs: 0 0.5px 1px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
-  --shadow-md: 0 2px 4px rgb(0 0 0 / calc(0.08 * var(--shadow-level)));
-  --shadow-lg: 0 5px 10px rgb(0 0 0 / calc(0.12 * var(--shadow-level)));
-  --shadow-xl: 0 8px 16px rgb(0 0 0 / calc(0.16 * var(--shadow-level)));
-  --shadow-2xl: 0 16px 32px rgb(0 0 0 / calc(0.2 * var(--shadow-level)));
 
   /* Inset shadows */
   --inset-shadow-2xs: inset 0 1px rgb(0 0 0 / 0.05);
