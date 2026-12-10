@@ -1,0 +1,44 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { Section } from "./Section";
+
+describe("Section", () => {
+  afterEach(cleanup);
+
+  it("renders a labelled section landmark with contained layout by default", () => {
+    render(
+      <Section aria-labelledby="work-heading">
+        <h2 id="work-heading">Work</h2>
+        <p>Case studies</p>
+      </Section>,
+    );
+    const section = screen.getByRole("region", { name: "Work" });
+    expect(section.tagName).toBe("SECTION");
+    expect(section.dataset.layout).toBe("contained");
+  });
+
+  it("renders header before content and footer after it", () => {
+    render(
+      <Section
+        footer={<footer>Footer</footer>}
+        header={<h2 id="work-heading">Work</h2>}
+        layout="reading"
+      >
+        <p>Body</p>
+      </Section>,
+    );
+    const order = Array.from(document.querySelector("section")?.children ?? []).map(
+      (child) => child.textContent,
+    );
+    expect(order).toEqual(["Work", "Body", "Footer"]);
+    expect(document.querySelector("section")?.dataset.layout).toBe("reading");
+  });
+
+  it("hides the background layer from assistive technology", () => {
+    const { container } = render(<Section background={<span>Glow</span>}>Body</Section>);
+    const layer = container.querySelector("[aria-hidden='true']");
+    expect(layer?.textContent).toBe("Glow");
+  });
+});

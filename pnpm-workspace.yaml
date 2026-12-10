@@ -133,6 +133,7 @@ catalog:
   "next-themes": "^0.4.6"
   "react-day-picker": ^10.0.2
   "react-hook-form": "^7.92.0"
+  "react-resizable-panels": ^4.27.0
   "remark": "^15.0.1"
   "remark-html": "^16.0.1"
   "remark-math": "^6.0.0"

@@ -1,0 +1,61 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { Notifications } from "./Notifications";
+
+const items = [
+  { id: "1", initials: "AR", read: false, time: "Just now", title: "Your portfolio was published" },
+  { id: "2", initials: "SL", read: true, time: "2 hours ago", title: "A new member joined" },
+];
+
+describe("Notifications", () => {
+  afterEach(cleanup);
+
+  it("labels the trigger with the unread count and shows the dot", () => {
+    const { container } = render(<Notifications items={items} />);
+    expect(screen.getByRole("button", { name: "Notifications, 1 unread" })).toBeTruthy();
+    expect(container.querySelector('[data-slot="activity-panel-unread"]')).not.toBeNull();
+  });
+
+  it("opens and closes the panel and reports the change", () => {
+    const onOpenChange = vi.fn();
+    render(<Notifications items={items} onOpenChange={onOpenChange} />);
+    const trigger = screen.getByRole("button", { name: "Notifications, 1 unread" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(trigger);
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("region", { name: "Notifications" })).toBeTruthy();
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("closes on Escape and returns focus to the trigger", () => {
+    render(<Notifications defaultOpen items={items} />);
+    const trigger = screen.getByRole("button", { name: "Notifications, 1 unread" });
+    fireEvent.keyDown(screen.getByRole("region", { name: "Notifications" }), { key: "Escape" });
+    expect(screen.queryByRole("region", { name: "Notifications" })).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it("shows an empty message when there are no notifications", () => {
+    render(<Notifications defaultOpen />);
+    expect(screen.getByText("No notifications yet")).toBeTruthy();
+  });
+
+  it("announces loading politely and shows an error alert with retry", () => {
+    const onRetry = vi.fn();
+    const { rerender } = render(<Notifications defaultOpen state="loading" />);
+    expect(screen.getByText("Loading notifications").closest("[role='status']")).not.toBeNull();
+    rerender(<Notifications defaultOpen onRetry={onRetry} state="error" />);
+    expect(screen.getByRole("alert").textContent).toContain("Something went wrong");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes the clicked item id to onItemClick", () => {
+    const onItemClick = vi.fn();
+    render(<Notifications defaultOpen items={items} onItemClick={onItemClick} />);
+    fireEvent.click(screen.getByRole("button", { name: /Your portfolio was published/ }));
+    expect(onItemClick).toHaveBeenCalledWith("1");
+  });
+});

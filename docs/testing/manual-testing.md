@@ -13,6 +13,9 @@
 - [UI v2 feedback](#ui-v2-feedback)
 - [UI v2 forms](#ui-v2-forms)
 - [UI v2 overlays](#ui-v2-overlays)
+- [UI v2 chat](#ui-v2-chat)
+- [UI v2 socials](#ui-v2-socials)
+- [UI v2 layout](#ui-v2-layout)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -4384,6 +4387,69 @@ Start Storybook with `pnpm storybook`.
 | [In dialog](http://localhost:6006/?path=/story/ui-v2-overlays-command--in-dialog) | Open the palette, type part of a command name, use the arrow keys, press Enter. Then reopen it, type nonsense, and press Escape. | Typing filters the list, the arrow keys skip Account, Enter runs the command and closes the palette, the empty message appears for no match, and Escape returns focus to the button. |
 | [Placements](http://localhost:6006/?path=/story/ui-v2-overlays-animatedtooltip--placements) | Tab to each button and press Escape after each label appears. Then open Follows pointer and move across the button. | Labels appear on the chosen side with an arrow, Escape hides them, the label stays at the pointer position along the edge, and Disabled shows no label. |
 | [Default](http://localhost:6006/?path=/story/ui-v2-overlays-segmentedcontrol--default) | Tab to the control, use the arrow keys to choose Drafts, then Published, and click All. Try a disabled option. | The indicator slides under the selected segment, the arrow keys move the selection and skip disabled options, and the label beneath In context changes. With reduced motion on, the indicator jumps without sliding. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-chat
+
+Start Storybook with `pnpm storybook` and open the [Chat catalog](../../packages/ui-v2/UI-CATALOG.md#chat). Open [ChatInput](http://localhost:6006/?path=/story/ui-v2-chat-chatinput--default&globals=brand:platform). Type a line, press Shift+Enter, then Enter: the line should break once, then the message should send and clear. Open [ChatStarters](http://localhost:6006/?path=/story/ui-v2-chat-chatstarters--default&globals=brand:platform) and Tab to a starter: the focus ring should show, and Enter should press it. Open [ChatTypingIndicator](http://localhost:6006/?path=/story/ui-v2-chat-chattypingindicator--default) and [ChatNote](http://localhost:6006/?path=/story/ui-v2-chat-chatnote--interaction): with reduced motion on, the dots should stop and the note's details should open and close with Escape. Check ChatMessageBubble and AgentAvatar in Light and Dark with the platform brand.
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-socials
+
+Start Storybook with `pnpm storybook`.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [ActivityItem](http://localhost:6006/?path=/story/ui-v2-socials-activityitem--variants&globals=brand:platform) | Compare Unread and Read rows. Tab to an unread row and press Enter in Interaction. | Unread rows have a tint, a dot and a screen-reader "Unread" label; read rows have neither. Focus shows a ring and Enter triggers the click. |
+| [ActivityItemLoading](http://localhost:6006/?path=/story/ui-v2-socials-activityitemloading--list&globals=brand:platform) | Open the List story. Turn on the device's reduced motion and reload. | Three rows of grey placeholders keep the row size. They pulse normally and stay still with reduced motion. |
+| [CommentComposer](http://localhost:6006/?path=/story/ui-v2-socials-commentcomposer--interaction&globals=brand:platform) | Tab to the field, type text, then press Enter. Open Submitting and WithError. | The post button stays disabled while the field is blank. Enter posts and clears the field. Submitting blocks input and says "Posting comment" to screen readers. The error shows under the field and is linked to it. |
+| [CommentItem](http://localhost:6006/?path=/story/ui-v2-socials-commentitem--interaction&globals=brand:platform) | Tab to Like and press Enter, then press again. Check Variants with the device's reduced motion on. | Like shows a pressed tint and the count changes by one each press. Reply and count are hidden when no handler is given. Entrance motion only plays for new rows. |
+| [CommentReactions](http://localhost:6006/?path=/story/ui-v2-socials-commentreactions--interaction&globals=brand:platform) | Click Likes, then press Escape. Open Empty, Loading and LoadFailed. | The filter pressed state and list update. Escape closes the panel. Empty says "No reactions yet"; Loading and LoadFailed announce their status or alert. |
+| [Comments](http://localhost:6006/?path=/story/ui-v2-socials-comments--interaction&globals=brand:platform) | Type a comment and press Enter. Open View more comments, then Show fewer comments. Open Compact at a phone width. | The new comment appears at the top and "Comment posted." is announced. The toggle changes its label and aria-expanded state. Compact hides the emoji button and narrows the replies indent. |
+| [Notifications](http://localhost:6006/?path=/story/ui-v2-socials-notifications--interaction&globals=brand:platform) | Open the panel, click an item, then press Escape. Check Loading, Empty and LoadFailed. | The trigger label states the unread count and its dot shows. Escape closes the panel and returns focus to the bell. Empty and LoadFailed show their copy; Loading announces "Loading notifications". |
+| [Messages](http://localhost:6006/?path=/story/ui-v2-socials-messages--interaction&globals=brand:platform) | Open the panel, click a conversation, then press Escape. Check Empty and LoadFailed. | Same behaviour as Notifications with mail copy: "No messages yet" and "We could not load your messages." Escape returns focus to the mail trigger. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-layout
+
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui-v2/UI-CATALOG.md#layout) and the default stories.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Background](http://localhost:6006/?path=/story/ui-v2-layout-background--default&globals=brand:platform) | Turn on Gradients, Effects, Animated and each mask in turn. Check Light and Dark, desktop and phone widths. | Layers stay behind the text, the text stays readable, and the page does not scroll sideways. |
+| [Cursor spotlight](http://localhost:6006/?path=/story/ui-v2-layout-background--cursor-spotlight) | Move the mouse over the card, then leave it. Try a touch device. | The grid shows around the pointer and returns to centre on leave. Touch keeps the centre. |
+| [Animated](http://localhost:6006/?path=/story/ui-v2-layout-background--animated) | Turn on the device's reduced motion, then reload. | The artwork stays still. |
+| [SectionBackground](http://localhost:6006/?path=/story/ui-v2-layout-sectionbackground--default) | Compare with Background at the same size. | The section is transparent until a gradient or effect is added. |
+| [Resizable](http://localhost:6006/?path=/story/ui-v2-layout-resizable--horizontal) | Drag the separator, then move it with the arrow keys. Switch to Vertical. | The panels resize in both directions. The focus ring shows on the separator. |
+| [EditorToolbar](http://localhost:6006/?path=/story/ui-v2-layout-editortoolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
+| [PreviewToolbar](http://localhost:6006/?path=/story/ui-v2-layout-previewtoolbar--interactive) | Click Phone, then Dark. | The pressed choice shows the outline style and an underline. Each group changes independently. |
+
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui-v2/UI-CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Section](http://localhost:6006/?path=/story/ui-v2-layout-section--default) | Compare Contained, Compact, Reading and Bleed. | Each frame keeps its own width and spacing. The background stays inside the section. |
+| [SectionHeader](http://localhost:6006/?path=/story/ui-v2-layout-sectionheader--default) | Select Inline, then resize to 343 px. | Actions sit beside the heading on wide screens and below it when narrow. |
+| [SectionFooter](http://localhost:6006/?path=/story/ui-v2-layout-sectionfooter--default) | Toggle Show divider. | The rule appears only when enabled. |
+| [SplitLayout](http://localhost:6006/?path=/story/ui-v2-layout-splitlayout--default) | Switch Aside-left, Aside-right and Stacked at 1120 px and 343 px. | Side content sits beside main content from tablet width. At 343 px the aside stays first. |
+| [ContentGroup](http://localhost:6006/?path=/story/ui-v2-layout-contentgroup--default) | Switch Row, Grid and Split. | Row and grid blocks stack on phones. Split keeps a narrower first block on desktop. |
+| [CollectionGrid](http://localhost:6006/?path=/story/ui-v2-layout-collectiongrid--default) | Change columns from 1 to 4. | Items stay in one column on phones and gain columns as width grows. |
+| [ScrollArea](http://localhost:6006/?path=/story/ui-v2-layout-scrollarea--default) | Tab to the region, then press the arrow keys. | The viewport takes focus and scrolls with the keyboard. The frame height does not change. |
+| [Header](http://localhost:6006/?path=/story/ui-v2-layout-header--default) | Compare Public, Studio and Portfolio, then Mobile and Compact. | Studio is taller. Narrow viewports use a shorter bar. Slots keep their order. |
+| [Footer](http://localhost:6006/?path=/story/ui-v2-layout-footer--default) | Compare Desktop and Mobile. | Rows stack on mobile. The divider appears only when both rows have content. |
+| [Paper](http://localhost:6006/?path=/story/ui-v2-layout-paper--default) | Toggle Showtitle and change the radius. | The title hides and the corners change without other shifts. |
+| [Flex](http://localhost:6006/?path=/story/ui-v2-layout-flex--default) | Change direction and gap. | Children follow the direction and the gap token. |
+| [AspectRatio](http://localhost:6006/?path=/story/ui-v2-layout-aspectratio--default) | Compare 16:9, 4:3 and 1:1 while resizing. | Each box keeps its ratio. |
+| [Divider](http://localhost:6006/?path=/story/ui-v2-layout-divider--default) and [Separator](http://localhost:6006/?path=/story/ui-v2-layout-separator--default) | Compare decorative and announced variants with a screen reader. | Decorative rules are hidden from assistive technology. Announced rules are read as separators. |
 
 Return to the [manual testing index](#index).
 
