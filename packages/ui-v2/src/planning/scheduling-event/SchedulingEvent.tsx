@@ -30,9 +30,9 @@ export function SchedulingEvent({
   return (
     <button
       className={cn(
-        "flex w-full min-w-0 rounded-lg bg-primary/10 text-left text-foreground",
-        isBlock ? "flex-col gap-0.5 p-(--spacing-s)" : "items-center gap-1 px-1.5 py-0.5",
-        state === "focus" && "ring-2 ring-ring",
+        "flex w-full min-w-0 cursor-pointer overflow-hidden rounded-md border-l-2 border-primary bg-muted text-left text-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring",
+        isBlock ? "flex-col justify-start gap-0.5 px-2 py-1" : "items-center gap-1 px-1.5 py-0.5",
+        state === "focus" && "border-2",
         className,
       )}
       data-presentation={presentation}
@@ -41,7 +41,12 @@ export function SchedulingEvent({
       onClick={onSelect}
       type="button"
     >
-      <span className={cn("min-w-0 truncate font-medium", isBlock ? "text-sm" : "text-xs")}>
+      <span
+        className={cn(
+          "min-w-0 max-w-full shrink-0 truncate text-xs font-medium",
+          isBlock && "leading-4",
+        )}
+      >
         {title}
       </span>
       {isBlock && time ? <span className="text-xs text-muted-foreground">{time}</span> : null}

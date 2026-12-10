@@ -27,9 +27,22 @@ describe("AvailabilitySchedule", () => {
       />,
     );
     expect(screen.getByRole("heading", { name: "Weekly availability" })).toBeTruthy();
-    expect(screen.getByText("Time zone: Europe/Madrid")).toBeTruthy();
+    expect(screen.getByText("Europe/Madrid")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Save availability" }));
     expect(onSave).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports edits to a window's times", () => {
+    const onWindowChange = vi.fn();
+    render(
+      <AvailabilitySchedule
+        days={days}
+        onWindowChange={onWindowChange}
+        title="Weekly availability"
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Start time"), { target: { value: "08:30" } });
+    expect(onWindowChange).toHaveBeenCalledWith(0, "m1", { endTime: "17:00", startTime: "08:30" });
   });
 
   it("passes the day index back when a day is switched", () => {
@@ -41,7 +54,7 @@ describe("AvailabilitySchedule", () => {
         title="Weekly availability"
       />,
     );
-    const toggles = screen.getAllByRole("checkbox");
+    const toggles = screen.getAllByRole("switch");
     fireEvent.click(toggles[1] as HTMLElement);
     expect(onDayEnabledChange).toHaveBeenCalledWith(1, true);
   });

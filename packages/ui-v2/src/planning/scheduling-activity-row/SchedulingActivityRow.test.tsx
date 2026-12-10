@@ -18,16 +18,18 @@ describe("SchedulingActivityRow", () => {
     expect(onCompletedChange).toHaveBeenCalledWith(true);
   });
 
-  it("hides the description in the compact layout", () => {
+  it("keeps the description and drops the icon in the compact layout", () => {
     render(
       <SchedulingActivityRow
         description="Chicken & quinoa bowl"
+        icon={<svg data-testid="icon" />}
         layout="compact"
         time="13:00"
         title="Lunch"
       />,
     );
 
-    expect(screen.queryByText("Chicken & quinoa bowl")).toBeNull();
+    expect(screen.getByText("Chicken & quinoa bowl")).toBeTruthy();
+    expect(screen.queryByTestId("icon")).toBeNull();
   });
 });

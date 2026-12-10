@@ -1,7 +1,11 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { cn } from "cn";
+import { Plus } from "lucide-react";
+
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
+import { PlanningEmpty } from "../PlanningEmpty";
 import { SchedulingActivityRow, type SchedulingActivityRowState } from "../scheduling-activity-row";
 
 export type DailyScheduleActivity = {
@@ -21,13 +25,17 @@ export type DailyScheduleProps = Omit<ComponentProps<"section">, "children"> & {
   date?: string;
   /** Activities for the day, already sorted by time. */
   activities: DailyScheduleActivity[];
-  /** Shown instead of the activities when there are none. */
+  /** Heading and line shown instead of the activities when there are none. */
+  emptyTitle?: string;
   emptyLabel?: string;
+  onToggleActivity?: (id: string, completed: boolean) => void;
+  /** Opens an activity. Rows get no chevron when omitted. */
+  onOpenActivity?: (id: string) => void;
   /** Called when the user adds an activity. Hidden when omitted. */
   onAddActivity?: () => void;
   /** Label for the add button. */
   addLabel?: string;
-  /** `wide` shows descriptions; `compact` hides them. */
+  /** `compact` suits a phone: tighter padding and no category icons. */
   layout?: "wide" | "compact";
 };
 
@@ -40,36 +48,48 @@ export function DailySchedule({
   addLabel = "Add task",
   className,
   date,
-  emptyLabel = "Nothing planned yet.",
+  emptyLabel = "Add an activity to start your daily plan.",
+  emptyTitle = "Nothing scheduled",
   layout = "wide",
   onAddActivity,
+  onOpenActivity,
+  onToggleActivity,
   title,
   ...props
 }: DailyScheduleProps) {
+  const empty = activities.length === 0;
   return (
     <section className={className} data-layout={layout} data-slot="daily-schedule" {...props}>
-      <Card className="flex flex-col gap-4 p-6">
-        <header className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-xl leading-7 font-semibold text-foreground">{title}</h2>
+      <Card className={cn("gap-3", layout === "compact" ? "p-3" : "p-6")} interaction="static">
+        <header className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="text-2xl font-semibold leading-tight text-foreground">{title}</h2>
             {date ? <p className="text-sm leading-5 text-muted-foreground">{date}</p> : null}
           </div>
-          {onAddActivity ? (
-            <Button onClick={onAddActivity} size="default">
+          {onAddActivity && !empty ? (
+            <Button onClick={onAddActivity} size="lg">
+              <Plus aria-hidden />
               {addLabel}
             </Button>
           ) : null}
         </header>
-        {activities.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">{emptyLabel}</p>
+        {empty ? (
+          <PlanningEmpty
+            actionLabel={addLabel}
+            description={emptyLabel}
+            onAction={onAddActivity}
+            title={emptyTitle}
+          />
         ) : (
           <ul className="flex flex-col divide-y divide-border">
             {activities.map((activity) => (
               <li key={activity.id}>
                 <SchedulingActivityRow
-                  description={layout === "wide" ? activity.description : undefined}
+                  description={activity.description}
                   icon={activity.icon}
                   layout={layout}
+                  onCompletedChange={(done) => onToggleActivity?.(activity.id, done)}
+                  onOpen={onOpenActivity ? () => onOpenActivity(activity.id) : undefined}
                   state={activity.state}
                   time={activity.time}
                   title={activity.title}

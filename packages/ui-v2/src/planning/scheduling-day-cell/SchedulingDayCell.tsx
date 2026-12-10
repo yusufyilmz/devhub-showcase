@@ -14,7 +14,7 @@ export type SchedulingDayCellProps = Omit<ComponentProps<"button">, "children"> 
   events?: string[];
   /** Event count, shown in the compact presentation. */
   count?: number;
-  /** Overflow label, such as "+2 more". Shown only when provided. */
+  /** Overflow label. Worked out from the events when omitted. */
   moreLabel?: string;
   /** Selection handler; receives the button's click event. */
   onSelect?: SchedulingDayCellProps["onClick"];
@@ -34,16 +34,17 @@ export function SchedulingDayCell({
   ...props
 }: SchedulingDayCellProps) {
   const isFull = presentation === "full";
+  const overflow = moreLabel ?? (events.length > 2 ? `+${events.length - 2} more` : undefined);
 
   return (
     <button
       aria-label={`${date}${events.length ? `, ${events.length} events` : ""}`}
       aria-pressed={state === "selected"}
       className={cn(
-        "flex min-h-28 w-full flex-col items-start gap-1 rounded-lg p-(--spacing-xs) text-left",
-        !isFull && "min-h-0 items-center",
+        "flex w-full min-w-0 cursor-pointer flex-col items-start gap-1 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        isFull ? "min-h-24 border-r border-b border-border p-1.5" : "min-h-12 items-center py-1",
         state === "selected" && "bg-muted",
-        state === "outside" && "opacity-50",
+        state === "outside" && "text-muted-foreground",
         className,
       )}
       data-presentation={presentation}
@@ -58,8 +59,9 @@ export function SchedulingDayCell({
     >
       <span
         className={cn(
-          "flex size-7 items-center justify-center rounded-full text-xs font-medium text-foreground",
-          state === "today" && "bg-primary text-primary-foreground",
+          "flex size-7 items-center justify-center rounded-full text-xs font-medium",
+          state === "today" && "border border-primary",
+          state === "selected" && "bg-primary text-primary-foreground",
         )}
       >
         {date}
@@ -68,13 +70,13 @@ export function SchedulingDayCell({
         <>
           {events.slice(0, 2).map((title) => (
             <span
-              className="w-full truncate rounded-lg bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-foreground"
+              className="w-full truncate rounded-md border-l-2 border-primary bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground"
               key={title}
             >
               {title}
             </span>
           ))}
-          {moreLabel ? <span className="text-xs text-primary">{moreLabel}</span> : null}
+          {overflow ? <span className="text-xs text-primary">{overflow}</span> : null}
         </>
       ) : count && count > 0 ? (
         <span className="text-xs text-muted-foreground">{count}</span>

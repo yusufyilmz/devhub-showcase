@@ -29,7 +29,7 @@ describe("SchedulingAvailabilityDay", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "Available on Monday" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Available on Monday" }));
     fireEvent.click(screen.getByRole("button", { name: "Add hours" }));
 
     expect(onEnabledChange).toHaveBeenCalledWith(false);

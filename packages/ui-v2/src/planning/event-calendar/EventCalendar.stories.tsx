@@ -1,26 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { calendarEvents } from "../story-events";
 import { EventCalendar } from "./EventCalendar";
-
-const days = [
-  { date: "7", events: [], weekday: "Mon" },
-  { date: "8", events: ["Leg day"], weekday: "Tue" },
-  { date: "9", events: ["Design review", "Project planning"], weekday: "Wed" },
-  { date: "10", events: [], weekday: "Thu" },
-  { date: "11", events: ["Focus time"], weekday: "Fri" },
-  { date: "12", events: [], weekday: "Sat" },
-  { date: "13", events: [], weekday: "Sun" },
-];
 
 const meta = {
   args: {
-    days,
-    footerContext: "Wednesday, 9 December · 2 events",
-    selectedIndex: 2,
-    title: "December 2026",
+    events: calendarEvents,
+    onAddEvent: () => {},
+    onOpenDay: () => {},
+    onOpenEvent: () => {},
+    selectedDate: "2026-12-09",
+    timezone: "Europe/Madrid",
+    today: "2026-12-06",
     view: "month",
   },
   argTypes: {
+    layout: { control: "inline-radio", options: ["wide", "compact"] },
     view: { control: "inline-radio", options: ["month", "week", "day"] },
   },
   component: EventCalendar,
@@ -33,7 +28,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-
-export const DayView: Story = {
-  args: { days: [days[2] as (typeof days)[number]], selectedIndex: 0, view: "day" },
+export const WeekView: Story = { args: { view: "week" } };
+export const DayView: Story = { args: { view: "day" } };
+export const Compact: Story = {
+  args: { layout: "compact" },
+  decorators: [
+    (Story) => (
+      <div className="max-w-sm">
+        <Story />
+      </div>
+    ),
+  ],
 };

@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 
 import { cn } from "cn";
+import { ChevronRight } from "lucide-react";
 
+import { IconButton } from "../../actions/icon-button";
+import { Badge } from "../../feedback/badge";
 import { Checkbox } from "../../forms/checkbox";
 
 export type SchedulingActivityRowLayout = "wide" | "compact";
@@ -11,7 +14,7 @@ export type SchedulingActivityRowProps = {
   /** Start time, shown in monospace. */
   time: string;
   title: string;
-  /** Secondary line, shown only in the wide layout. */
+  /** Secondary line under the title. */
   description?: string;
   /** Activity icon, rendered inside a muted tile. */
   icon?: ReactNode;
@@ -19,6 +22,10 @@ export type SchedulingActivityRowProps = {
   state?: SchedulingActivityRowState;
   /** Called with the next completed value when the completion control changes. */
   onCompletedChange?: (completed: boolean) => void;
+  /** Opens the activity. Hidden when omitted. */
+  onOpen?: () => void;
+  /** Badge shown on a completed activity in the wide layout. */
+  completedLabel?: string;
   className?: string;
 };
 
@@ -31,21 +38,23 @@ export function SchedulingActivityRow({
   layout = "wide",
   state = "pending",
   onCompletedChange,
+  onOpen,
+  completedLabel = "Done",
   className,
 }: SchedulingActivityRowProps) {
   const completed = state === "completed";
 
   return (
     <div
-      className={cn("flex items-center gap-(--spacing-s) py-(--spacing-xs)", className)}
+      className={cn("flex min-h-15 items-center gap-3 py-2", className)}
       data-layout={layout}
       data-slot="scheduling-activity-row"
       data-state={state}
     >
-      <span className="w-[54px] shrink-0 font-mono text-sm font-medium text-muted-foreground">
+      <span className="w-12 shrink-0 font-mono text-sm font-medium text-muted-foreground">
         {time}
       </span>
-      {icon ? (
+      {icon && layout === "wide" ? (
         <span
           aria-hidden="true"
           className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-primary [&_svg]:size-4"
@@ -54,25 +63,26 @@ export function SchedulingActivityRow({
         </span>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span
-          className={cn(
-            "truncate text-base font-semibold text-foreground",
-            completed && "text-muted-foreground line-through",
-          )}
-        >
+        <span className="truncate text-base font-semibold leading-tight text-foreground">
           {title}
         </span>
-        {layout === "wide" && description ? (
+        {description ? (
           <span className="truncate text-sm text-muted-foreground">{description}</span>
         ) : null}
       </div>
-      <span className="flex size-11 shrink-0 items-center justify-center">
+      {completed && layout === "wide" ? <Badge variant="outline">{completedLabel}</Badge> : null}
+      <span className="flex size-9 shrink-0 items-center justify-center">
         <Checkbox
           aria-label={`Mark ${title} complete`}
           checked={completed}
           onCheckedChange={(checked) => onCompletedChange?.(checked === true)}
         />
       </span>
+      {onOpen ? (
+        <IconButton aria-label={`Open details: ${title}`} onClick={onOpen} variant="ghost">
+          <ChevronRight />
+        </IconButton>
+      ) : null}
     </div>
   );
 }

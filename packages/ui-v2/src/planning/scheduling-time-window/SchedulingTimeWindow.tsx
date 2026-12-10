@@ -50,6 +50,7 @@ export function SchedulingTimeWindow({
         <Input
           aria-invalid={invalid || undefined}
           aria-label={startLabel}
+          className="w-28 flex-none"
           onChange={(event) => onStartTimeChange?.(event.currentTarget.value)}
           type="time"
           value={startTime}
@@ -58,6 +59,7 @@ export function SchedulingTimeWindow({
         <Input
           aria-invalid={invalid || undefined}
           aria-label={endLabel}
+          className="w-28 flex-none"
           onChange={(event) => onEndTimeChange?.(event.currentTarget.value)}
           type="time"
           value={endTime}

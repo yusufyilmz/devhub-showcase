@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
 import { cn } from "cn";
+import { Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Checkbox } from "../../forms/checkbox";
+import { Switch } from "../../forms/switch";
 
 export type SchedulingAvailabilityDayLayout = "wide" | "compact";
 export type SchedulingAvailabilityDayState = "available" | "split" | "unavailable" | "invalid";
@@ -38,38 +39,48 @@ export function SchedulingAvailabilityDay({
 }: SchedulingAvailabilityDayProps) {
   const isEnabled = enabled ?? state !== "unavailable";
 
+  const addButton =
+    onAddWindow && state !== "unavailable" ? (
+      <Button
+        className={cn("shrink-0", layout === "compact" && "ms-auto")}
+        onClick={onAddWindow}
+        size="sm"
+        variant="ghost"
+      >
+        <Plus aria-hidden />
+        {addLabel}
+      </Button>
+    ) : null;
+
   return (
     <div
       className={cn(
-        "flex items-start gap-(--spacing-m) rounded-lg",
-        layout === "wide" ? "w-full" : "w-auto",
-        state === "invalid" && "border border-destructive p-(--spacing-xs)",
+        "flex w-full min-w-0 py-4",
+        layout === "wide" ? "items-start gap-4" : "flex-col gap-3",
+        state === "invalid" && "rounded-lg border border-destructive px-3",
         className,
       )}
       data-layout={layout}
       data-slot="scheduling-availability-day"
       data-state={state}
     >
-      <div className="flex w-40 shrink-0 items-center gap-(--spacing-s)">
-        <Checkbox
+      <div className={cn("flex h-9 shrink-0 items-center gap-3", layout === "wide" && "w-36")}>
+        <Switch
           aria-label={`Available on ${day}`}
           checked={isEnabled}
-          onCheckedChange={(checked) => onEnabledChange?.(checked === true)}
+          onCheckedChange={(checked) => onEnabledChange?.(checked)}
         />
         <span className="text-sm font-medium text-foreground">{day}</span>
+        {layout === "compact" ? addButton : null}
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-s)">
-        {state === "unavailable" ? (
-          <span className="text-sm text-muted-foreground">{unavailableLabel}</span>
-        ) : (
-          <div className="flex flex-col gap-1">{children}</div>
-        )}
-        {onAddWindow && state !== "unavailable" ? (
-          <Button onClick={onAddWindow} size="sm" variant="ghost">
-            {addLabel}
-          </Button>
-        ) : null}
-      </div>
+      {state === "unavailable" ? (
+        <span className="flex min-h-9 items-center text-sm text-muted-foreground">
+          {unavailableLabel}
+        </span>
+      ) : (
+        <div className="flex min-w-0 flex-col gap-2">{children}</div>
+      )}
+      {layout === "wide" ? addButton : null}
     </div>
   );
 }

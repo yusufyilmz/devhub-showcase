@@ -1,118 +1,271 @@
+"use client";
+
 import type { ComponentProps } from "react";
 
+import { cn } from "cn";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+
 import { Button } from "../../actions/button";
-import { Card } from "../../cards/card";
-import { SchedulingDayCell, type SchedulingDayCellState } from "../scheduling-day-cell";
+import { IconButton } from "../../actions/icon-button";
+import { ToggleGroup } from "../../actions/toggle-group";
 import { SchedulingDayHeading } from "../scheduling-day-heading";
+import { DayAgenda } from "./DayAgenda";
+import { longDay, parseDate, periodTitle, WEEKDAYS, weekdayIndex, weekOf } from "./dates";
+import { MonthGrid } from "./MonthGrid";
+import { Timeline } from "./Timeline";
+import type { CalendarEvent, EventCalendarHandlers, EventCalendarView } from "./types";
 
-export type EventCalendarView = "month" | "week" | "day";
+export type { CalendarEvent, EventCalendarView } from "./types";
 
-export type EventCalendarDay = {
-  date: string;
-  weekday: string;
-  /** Titles of the events on this day. */
-  events: string[];
-  state?: SchedulingDayCellState;
-};
+export type EventCalendarProps = Omit<ComponentProps<"section">, "children"> &
+  EventCalendarHandlers & {
+    /** Any date inside the visible period, yyyy-mm-dd. */
+    selectedDate: string;
+    view?: EventCalendarView;
+    events?: CalendarEvent[];
+    /** `compact` suits a phone: small day cells with the selected day listed below. */
+    layout?: "compact" | "wide";
+    /** Replaces the heading worked out from the date and view. */
+    title?: string;
+    today?: string;
+    timezone?: string;
+    onViewChange?: (view: EventCalendarView) => void;
+    onNavigate?: (direction: "next" | "previous" | "today") => void;
+    /** Called when the user creates an event. Hidden when omitted. */
+    onAddEvent?: () => void;
+    /** Called to open the selected day from the month view. Hidden when omitted. */
+    onOpenDay?: (isoDate: string) => void;
+  };
 
-export type EventCalendarProps = Omit<ComponentProps<"section">, "children"> & {
-  /** Heading for the visible period, such as "December 2026". */
-  title: string;
-  /** Which view is active. */
+const viewOptions = [
+  { label: "Day", value: "day" },
+  { label: "Week", value: "week" },
+  { label: "Month", value: "month" },
+];
+
+type HeaderProps = Pick<
+  EventCalendarProps,
+  "onAddEvent" | "onNavigate" | "onViewChange" | "timezone"
+> & { compact: boolean; heading: string; view: EventCalendarView };
+
+function CalendarHeader({
+  compact,
+  heading,
+  onAddEvent,
+  onNavigate,
+  onViewChange,
+  timezone,
+  view,
+}: HeaderProps) {
+  return (
+    <header className="flex flex-col gap-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-semibold leading-tight tracking-tight">{heading}</h2>
+          {timezone ? <p className="text-xs text-muted-foreground">{timezone}</p> : null}
+        </div>
+        {onAddEvent ? (
+          <Button aria-label="New event" onClick={onAddEvent} size={compact ? "icon-lg" : "lg"}>
+            <Plus aria-hidden />
+            {compact ? null : "New event"}
+          </Button>
+        ) : null}
+      </div>
+      <div
+        className={cn(
+          "flex items-center justify-between gap-3",
+          compact && "flex-col items-stretch",
+        )}
+      >
+        <div className="flex items-center gap-1">
+          <IconButton
+            aria-label="Previous"
+            onClick={() => onNavigate?.("previous")}
+            variant="ghost"
+          >
+            <ChevronLeft />
+          </IconButton>
+          <IconButton aria-label="Next" onClick={() => onNavigate?.("next")} variant="ghost">
+            <ChevronRight />
+          </IconButton>
+          <Button onClick={() => onNavigate?.("today")} variant="outline">
+            Today
+          </Button>
+        </div>
+        <ToggleGroup
+          aria-label="Calendar view"
+          className={compact ? "flex" : undefined}
+          onValueChange={(value) => onViewChange?.(value as EventCalendarView)}
+          options={viewOptions}
+          value={view}
+        />
+      </div>
+    </header>
+  );
+}
+
+function WeekStrip({
+  onSelectDate,
+  selectedDate,
+}: Pick<EventCalendarProps, "onSelectDate" | "selectedDate">) {
+  return (
+    <div className="grid grid-cols-7">
+      {weekOf(selectedDate).map((iso) => (
+        <button
+          aria-label={longDay(iso)}
+          aria-pressed={iso === selectedDate}
+          className="cursor-pointer rounded-md py-1 focus-visible:outline-2 focus-visible:outline-ring"
+          key={iso}
+          onClick={() => onSelectDate?.(iso)}
+          type="button"
+        >
+          <SchedulingDayHeading
+            date={String(parseDate(iso).getUTCDate())}
+            state={iso === selectedDate ? "selected" : "default"}
+            weekday={(WEEKDAYS[weekdayIndex(parseDate(iso))] ?? "").slice(0, 1)}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+type BodyProps = EventCalendarHandlers & {
+  compact: boolean;
+  events: CalendarEvent[];
+  selectedDate: string;
+  today?: string;
   view: EventCalendarView;
-  /** Days to show, in order. A `day` view passes one day. */
-  days: EventCalendarDay[];
-  /** Index of the day the user has selected. */
-  selectedIndex?: number;
-  /** Called when the user switches view. */
-  onViewChange?: (view: EventCalendarView) => void;
-  /** Called with the index of a picked day. */
-  onSelectDay?: (index: number) => void;
-  /** Called when the user creates an event. Hidden when omitted. */
-  onNewEvent?: () => void;
-  /** Summary line for the selected day, shown in the footer. */
-  footerContext?: string;
 };
 
-const views: EventCalendarView[] = ["month", "week", "day"];
+function CalendarBody({ compact, events, selectedDate, today, view, ...handlers }: BodyProps) {
+  const agenda = (
+    <DayAgenda
+      events={events.filter((event) => event.date === selectedDate)}
+      onOpenEvent={handlers.onOpenEvent}
+      onToggleEvent={handlers.onToggleEvent}
+      selectedDate={selectedDate}
+    />
+  );
+  if (view === "month") {
+    return (
+      <>
+        <MonthGrid
+          compact={compact}
+          events={events}
+          onSelectDate={handlers.onSelectDate}
+          selectedDate={selectedDate}
+          today={today}
+        />
+        {compact ? agenda : null}
+      </>
+    );
+  }
+  if (view === "week" && compact) {
+    return (
+      <>
+        <WeekStrip onSelectDate={handlers.onSelectDate} selectedDate={selectedDate} />
+        {agenda}
+      </>
+    );
+  }
+  return (
+    <Timeline
+      days={view === "week" ? weekOf(selectedDate) : [selectedDate]}
+      events={events}
+      onOpenEvent={handlers.onOpenEvent}
+      selectedDate={selectedDate}
+    />
+  );
+}
 
-/**
- * Calendar of days with their events. The grid is laid out from the `days` the caller passes;
- * view switching and selection are reported through callbacks.
- */
+function CalendarFooter({
+  count,
+  onOpenDay,
+  selectedDate,
+  timezone,
+  view,
+}: Pick<EventCalendarProps, "onOpenDay" | "selectedDate" | "timezone"> & {
+  count: number;
+  view: EventCalendarView;
+}) {
+  if (view !== "month") {
+    return timezone ? (
+      <footer className="text-xs text-muted-foreground">All times in {timezone}</footer>
+    ) : null;
+  }
+  return (
+    <footer className="flex items-center justify-between gap-3">
+      <p className="text-xs text-muted-foreground">
+        {longDay(selectedDate)} · {count} {count === 1 ? "item" : "items"}
+      </p>
+      {onOpenDay ? (
+        <Button onClick={() => onOpenDay(selectedDate)} size="sm" variant="ghost">
+          Open day
+        </Button>
+      ) : null}
+    </footer>
+  );
+}
+
+/** Month, week and day calendar. The caller owns the date, the view and the events. */
 export function EventCalendar({
   className,
-  days,
-  footerContext,
-  onNewEvent,
-  onSelectDay,
+  events = [],
+  layout = "wide",
+  onAddEvent,
+  onNavigate,
+  onOpenDay,
+  onOpenEvent,
+  onSelectDate,
+  onToggleEvent,
   onViewChange,
-  selectedIndex,
+  selectedDate,
+  timezone,
   title,
-  view,
+  today,
+  view = "month",
   ...props
 }: EventCalendarProps) {
-  const columns = view === "day" ? 1 : 7;
+  const compact = layout === "compact";
   return (
-    <section className={className} data-slot="event-calendar" data-view={view} {...props}>
-      <Card className="flex flex-col gap-4 p-6">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-xl leading-7 font-semibold text-foreground">{title}</h2>
-          <div className="flex items-center gap-2">
-            <fieldset className="flex gap-1">
-              <legend className="sr-only">Calendar view</legend>
-              {views.map((option) => (
-                <Button
-                  aria-pressed={option === view}
-                  key={option}
-                  onClick={onViewChange ? () => onViewChange(option) : undefined}
-                  size="sm"
-                  variant={option === view ? "default" : "outline"}
-                >
-                  {option[0]?.toUpperCase()}
-                  {option.slice(1)}
-                </Button>
-              ))}
-            </fieldset>
-            {onNewEvent ? <Button onClick={onNewEvent}>New event</Button> : null}
-          </div>
-        </header>
-        <div
-          className="grid gap-2"
-          style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-        >
-          {view !== "day"
-            ? days
-                .slice(0, 7)
-                .map((day) => (
-                  <SchedulingDayHeading
-                    date={day.date}
-                    key={`h-${day.weekday}`}
-                    state="default"
-                    weekday={day.weekday}
-                  />
-                ))
-            : null}
-          {days.map((day, index) => (
-            <button
-              aria-pressed={index === selectedIndex}
-              className="contents"
-              key={`${day.weekday}-${day.date}`}
-              onClick={onSelectDay ? () => onSelectDay(index) : undefined}
-              type="button"
-            >
-              <SchedulingDayCell
-                date={day.date}
-                events={day.events}
-                state={index === selectedIndex ? "selected" : (day.state ?? "default")}
-              />
-            </button>
-          ))}
-        </div>
-        {footerContext ? (
-          <footer className="text-sm text-muted-foreground">{footerContext}</footer>
-        ) : null}
-      </Card>
+    <section
+      className={cn(
+        "flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card text-card-foreground",
+        compact ? "p-3" : "p-6",
+        className,
+      )}
+      data-layout={layout}
+      data-slot="event-calendar"
+      data-view={view}
+      {...props}
+    >
+      <CalendarHeader
+        compact={compact}
+        heading={title ?? periodTitle(view, selectedDate)}
+        onAddEvent={onAddEvent}
+        onNavigate={onNavigate}
+        onViewChange={onViewChange}
+        timezone={timezone}
+        view={view}
+      />
+      <CalendarBody
+        compact={compact}
+        events={events}
+        onOpenEvent={onOpenEvent}
+        onSelectDate={onSelectDate}
+        onToggleEvent={onToggleEvent}
+        selectedDate={selectedDate}
+        today={today}
+        view={view}
+      />
+      <CalendarFooter
+        count={events.filter((event) => event.date === selectedDate).length}
+        onOpenDay={onOpenDay}
+        selectedDate={selectedDate}
+        timezone={timezone}
+        view={view}
+      />
     </section>
   );
 }

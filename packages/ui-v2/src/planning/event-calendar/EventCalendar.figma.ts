@@ -9,7 +9,7 @@ const { renderProp } = figma.helpers.react;
 const view = instance.getEnum("view", { day: "day", month: "month", week: "week" });
 
 export default {
-  example: figma.code`<EventCalendar${renderProp("view", view)} title={title} days={days} />`,
+  example: figma.code`<EventCalendar${renderProp("view", view)} selectedDate={selectedDate} events={events} />`,
   id: "mydevstudio-v2-event-calendar",
   imports: ['import { EventCalendar } from "@shared/ui-v2/event-calendar";'],
   metadata: { nestable: true },

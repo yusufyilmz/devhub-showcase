@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 
 import { cn } from "cn";
+import { CalendarDays, ChevronRight } from "lucide-react";
 
-import { Button } from "../../actions/button";
+import { IconButton } from "../../actions/icon-button";
 import { Checkbox } from "../../forms/checkbox";
 
 export type SchedulingAgendaEntryState =
@@ -29,6 +30,13 @@ export type SchedulingAgendaEntryProps = {
   className?: string;
 };
 
+const stateNotes: Partial<Record<SchedulingAgendaEntryState, string>> = {
+  busy: "Saving…",
+  completed: "Completed",
+  "read-only": "Read only",
+  skipped: "Skipped",
+};
+
 /** One agenda item with a time, details, an optional completion control and an open action. */
 export function SchedulingAgendaEntry({
   time,
@@ -45,12 +53,13 @@ export function SchedulingAgendaEntry({
   className,
 }: SchedulingAgendaEntryProps) {
   const completed = state === "completed";
+  const note = stateLabel ?? stateNotes[state];
   const completionVisible = showCompletion && state !== "read-only";
 
   return (
     <div
       className={cn(
-        "flex w-full items-start gap-(--spacing-s) rounded-lg p-(--spacing-xs)",
+        "flex min-h-16 w-full items-center gap-3 rounded-lg py-2",
         state === "focus" && "ring-2 ring-ring",
         state === "skipped" && "opacity-60",
         className,
@@ -58,22 +67,18 @@ export function SchedulingAgendaEntry({
       data-slot="scheduling-agenda-entry"
       data-state={state}
     >
-      <span className="w-14 shrink-0 pt-0.5 text-xs text-muted-foreground tabular-nums">
-        {time}
+      <span className="w-14 shrink-0 text-xs text-muted-foreground tabular-nums">{time}</span>
+      <span
+        aria-hidden="true"
+        className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-primary [&_svg]:size-4"
+      >
+        {icon ?? <CalendarDays />}
       </span>
-      {icon ? (
-        <span
-          aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-primary [&_svg]:size-4"
-        >
-          {icon}
-        </span>
-      ) : null}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
           className={cn(
             "truncate text-sm font-medium text-foreground",
-            (completed || state === "skipped") && "text-muted-foreground line-through",
+            (completed || state === "skipped") && "text-muted-foreground",
           )}
         >
           {title}
@@ -81,10 +86,10 @@ export function SchedulingAgendaEntry({
         {showDetail && detail ? (
           <span className="truncate text-xs text-muted-foreground">{detail}</span>
         ) : null}
-        {stateLabel ? <span className="text-xs text-muted-foreground">{stateLabel}</span> : null}
+        {note ? <span className="text-xs text-muted-foreground">{note}</span> : null}
       </div>
       {completionVisible ? (
-        <span className="flex size-11 shrink-0 items-center justify-center">
+        <span className="flex size-9 shrink-0 items-center justify-center">
           <Checkbox
             aria-label={`Mark ${title} complete`}
             checked={completed}
@@ -94,9 +99,9 @@ export function SchedulingAgendaEntry({
         </span>
       ) : null}
       {onOpen ? (
-        <Button aria-label={`${openLabel}: ${title}`} onClick={onOpen} size="sm" variant="ghost">
-          {openLabel}
-        </Button>
+        <IconButton aria-label={`${openLabel}: ${title}`} onClick={onOpen} variant="ghost">
+          <ChevronRight />
+        </IconButton>
       ) : null}
     </div>
   );

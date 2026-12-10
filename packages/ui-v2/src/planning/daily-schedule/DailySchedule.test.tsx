@@ -24,6 +24,6 @@ describe("DailySchedule", () => {
 
   it("shows the empty label when there are no activities", () => {
     render(<DailySchedule activities={[]} title="Daily schedule" />);
-    expect(screen.getByText("Nothing planned yet.")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Nothing scheduled" })).toBeTruthy();
   });
 });
