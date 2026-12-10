@@ -46,6 +46,21 @@ describe("AccordionCollection", () => {
     expect(screen.getByText("03")).toBeTruthy();
   });
 
+  it("uses reveal cards in the reveal presentation, open from defaultOpenItemId", () => {
+    render(
+      <AccordionCollection
+        defaultOpenItemId="work"
+        items={items}
+        label="Questions"
+        presentation="reveal"
+      />,
+    );
+
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: "Show details" })).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Hide details" })).toBeTruthy();
+  });
+
   it("renders nothing without items", () => {
     const { container } = render(<AccordionCollection items={[]} label="Questions" />);
 

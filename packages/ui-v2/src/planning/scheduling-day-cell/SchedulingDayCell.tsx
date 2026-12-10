@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { type ComponentProps, Fragment } from "react";
 
 import { cn } from "cn";
 
@@ -14,6 +14,8 @@ export type SchedulingDayCellProps = Omit<ComponentProps<"button">, "children"> 
   events?: string[];
   /** Event count, shown in the compact presentation. */
   count?: number;
+  /** Extra context for the accessible name, such as the month. Read after the visible text. */
+  dateContext?: string;
   /** Overflow label. Worked out from the events when omitted. */
   moreLabel?: string;
   /** Selection handler; receives the button's click event. */
@@ -28,6 +30,7 @@ export function SchedulingDayCell({
   events = [],
   count,
   moreLabel,
+  dateContext,
   onSelect,
   onClick,
   className,
@@ -36,9 +39,20 @@ export function SchedulingDayCell({
   const isFull = presentation === "full";
   const overflow = moreLabel ?? (events.length > 2 ? `+${events.length - 2} more` : undefined);
 
+  const total = events.length || (isFull ? 0 : (count ?? 0));
+  // The accessible name starts with the visible text, in its visible order (WCAG 2.5.3).
+  const name = [
+    date,
+    ...(isFull ? [...events.slice(0, 2), overflow] : []),
+    total > 0 ? `${total} ${total === 1 ? "event" : "events"}` : undefined,
+    dateContext,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
   return (
     <button
-      aria-label={`${date}${events.length ? `, ${events.length} events` : ""}`}
+      aria-label={name}
       aria-pressed={state === "selected"}
       className={cn(
         "flex w-full min-w-0 cursor-pointer flex-col items-start gap-1 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
@@ -66,15 +80,15 @@ export function SchedulingDayCell({
       >
         {date}
       </span>
+      {/* The spaces keep the visible pieces separate words for assistive tech. */}{" "}
       {isFull ? (
         <>
           {events.slice(0, 2).map((title) => (
-            <span
-              className="w-full truncate rounded-md border-l-2 border-primary bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground"
-              key={title}
-            >
-              {title}
-            </span>
+            <Fragment key={title}>
+              <span className="w-full truncate rounded-md border-l-2 border-primary bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">
+                {title}
+              </span>{" "}
+            </Fragment>
           ))}
           {overflow ? <span className="text-xs text-primary">{overflow}</span> : null}
         </>

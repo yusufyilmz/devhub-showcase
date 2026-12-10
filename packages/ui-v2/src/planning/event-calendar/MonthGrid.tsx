@@ -39,9 +39,9 @@ export function MonthGrid({
             .map((event) => (event.time ? `${event.time} ${event.title}` : event.title));
           return (
             <SchedulingDayCell
-              aria-label={`${formatDate(cell.date, { day: "numeric", month: "long" })}${titles.length ? `, ${titles.length} events` : ""}`}
               count={titles.length}
               date={String(cell.day)}
+              dateContext={formatDate(cell.date, { month: "long" })}
               events={titles}
               key={cell.date}
               onSelect={() => onSelectDate?.(cell.date)}

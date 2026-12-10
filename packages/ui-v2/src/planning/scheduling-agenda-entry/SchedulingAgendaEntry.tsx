@@ -61,7 +61,6 @@ export function SchedulingAgendaEntry({
       className={cn(
         "flex min-h-16 w-full items-center gap-3 rounded-lg py-2",
         state === "focus" && "ring-2 ring-ring",
-        state === "skipped" && "opacity-60",
         className,
       )}
       data-slot="scheduling-agenda-entry"

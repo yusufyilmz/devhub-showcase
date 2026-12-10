@@ -32,4 +32,35 @@ describe("SchedulingDayCell", () => {
     fireEvent.click(cell);
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
+
+  it.each([
+    [[], "9, December"],
+    [["Standup"], "9, Standup, 1 event, December"],
+    [
+      ["Design review", "Planning", "Standup"],
+      "9, Design review, Planning, +1 more, 3 events, December",
+    ],
+  ])("names a day with its visible text first (%j)", (events, name) => {
+    render(<SchedulingDayCell date="9" dateContext="December" events={events} />);
+    expect(screen.getByRole("button", { name })).toBeTruthy();
+  });
+
+  it.each([
+    [0, "9"],
+    [1, "9, 1 event"],
+    [4, "9, 4 events"],
+  ])("words a compact count of %i", (count, name) => {
+    render(<SchedulingDayCell count={count} date="9" presentation="compact" />);
+    expect(screen.getByRole("button", { name })).toBeTruthy();
+  });
+
+  it("keeps a consumer's own accessible name", () => {
+    render(<SchedulingDayCell aria-label="9, launch day" date="9" />);
+    expect(screen.getByRole("button", { name: "9, launch day" })).toBeTruthy();
+  });
+
+  it("separates the visible pieces as words", () => {
+    render(<SchedulingDayCell count={1} date="9" presentation="compact" />);
+    expect(screen.getByRole("button").textContent).toBe("9 1");
+  });
 });

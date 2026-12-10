@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { SchedulingDayCell } from "./SchedulingDayCell";
 
@@ -40,6 +41,27 @@ export const Variants: Story = {
           count={2}
           presentation="compact"
           state={state}
+        />
+      ))}
+    </div>
+  ),
+};
+
+export const EventCounts: Story = {
+  play: async ({ canvas }) => {
+    for (const name of ["9, December", "9, 1 event, December", "9, 4 events, December"]) {
+      await expect(canvas.getByRole("button", { name })).toBeVisible();
+    }
+  },
+  render: () => (
+    <div className="grid w-80 grid-cols-3">
+      {[0, 1, 4].map((count) => (
+        <SchedulingDayCell
+          count={count}
+          date="9"
+          dateContext="December"
+          key={count}
+          presentation="compact"
         />
       ))}
     </div>

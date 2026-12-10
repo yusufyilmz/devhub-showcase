@@ -62,9 +62,9 @@ export function EditorToolbar({
   const phase = saveStatus[status];
   const row =
     size === "wide"
-      ? "flex-row items-center justify-between"
+      ? "flex-row flex-wrap items-center justify-between"
       : size === "auto"
-        ? "@min-[700px]:flex-row @min-[700px]:items-center @min-[700px]:justify-between"
+        ? "@min-[700px]:flex-row @min-[700px]:flex-wrap @min-[700px]:items-center @min-[700px]:justify-between"
         : undefined;
 
   return (
@@ -75,7 +75,14 @@ export function EditorToolbar({
       data-status={status}
     >
       <div className={cn("flex min-w-0 flex-col gap-sm", row)}>
-        <div className="flex min-w-0 items-center justify-between gap-sm">
+        <div
+          className={cn(
+            "flex min-w-0 items-center justify-between gap-sm",
+            // Wraps the controls below instead of squeezing the page name on a phone.
+            size === "wide" && "min-w-40",
+            size === "auto" && "@min-[700px]:min-w-40",
+          )}
+        >
           <span className="min-w-0 text-sm font-semibold wrap-anywhere">{pageName}</span>
           <span role="status">
             <Tag label={phase.label} variant={phase.tag} />

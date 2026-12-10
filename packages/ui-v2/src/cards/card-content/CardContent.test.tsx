@@ -68,4 +68,10 @@ describe("CardContent", () => {
     expect(card?.getAttribute("data-tone")).toBe("media");
     expect(card?.getAttribute("data-treatment")).toBe("solid");
   });
+
+  it("does not fade the copy on a solid surface", () => {
+    render(<CardContent description="A short summary" title="Case study" treatment="solid" />);
+    expect(screen.getByText("A short summary").className).toContain("text-primary-foreground");
+    expect(screen.getByText("A short summary").className).not.toContain("/85");
+  });
 });

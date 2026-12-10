@@ -35,7 +35,7 @@ describe("EventCalendar", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Week" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.click(screen.getByRole("button", { name: "10 December" }));
+    fireEvent.click(screen.getByRole("button", { name: "10, December" }));
     expect(onViewChange).toHaveBeenCalledWith("week");
     expect(onNavigate).toHaveBeenCalledWith("next");
     expect(onSelectDate).toHaveBeenCalledWith("2026-12-10");
@@ -82,5 +82,10 @@ describe("EventCalendar", () => {
     expect(slot("Call")?.left).toBe("50%");
     expect(slot("Review")?.left).toBe("50%");
     expect(slot("Lunch")?.width).toBe("100%");
+  });
+
+  it("starts week strip day names with the visible weekday and date", () => {
+    render(<EventCalendar layout="compact" selectedDate="2026-12-09" view="week" />);
+    expect(screen.getByRole("button", { name: "W 9, Wednesday, 9 December" })).toBeTruthy();
   });
 });

@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { type DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
+import { type DayButton, DayPicker, getDefaultClassNames, labelDayButton } from "react-day-picker";
 
 import { cn } from "cn";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
@@ -17,6 +17,7 @@ export function Calendar({
   captionLayout = "label",
   components,
   formatters,
+  labels,
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
@@ -128,6 +129,16 @@ export function Calendar({
       formatters={{
         formatMonthDropdown: (date) => date.toLocaleString("default", { month: "short" }),
         ...formatters,
+      }}
+      labels={{
+        // Starts the spoken name with the visible day number (WCAG 2.5.3).
+        labelDayButton: (date, modifiers, options, dateLib) => {
+          const visible = dateLib
+            ? (formatters?.formatDay?.(date, options, dateLib) ?? dateLib.format(date, "d"))
+            : date.getDate();
+          return `${visible}, ${labelDayButton(date, modifiers, options, dateLib)}`;
+        },
+        ...labels,
       }}
       showOutsideDays={showOutsideDays}
       {...props}

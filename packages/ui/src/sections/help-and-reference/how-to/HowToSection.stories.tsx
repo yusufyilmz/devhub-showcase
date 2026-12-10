@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { PortfolioStoryFrame } from "../../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../../storybook/section-story";
-import { HowToSection } from "./HowToSection";
+import { HowToSection, howToScrollOrbitLayout } from "./HowToSection";
 
 const meta = {
   args: sectionStory("how-to"),
@@ -22,3 +22,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Compact: Story = { args: sectionStory("how-to", "compact") };
+
+/** The same steps with the opt-in scroll orbit layout: pinned on a wide, tall viewport, a list otherwise. */
+export const ScrollOrbit: Story = {
+  args: (() => {
+    const base = sectionStory("how-to");
+    return {
+      ...base,
+      section: {
+        ...base.section,
+        options: { ...base.section.options, layout: howToScrollOrbitLayout },
+      },
+    };
+  })(),
+};

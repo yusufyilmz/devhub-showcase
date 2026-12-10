@@ -24,7 +24,7 @@ export function SchedulingDayHeading({
       data-slot="scheduling-day-heading"
       data-state={state}
     >
-      <span className="text-xs text-muted-foreground">{weekday}</span>
+      <span className="text-xs text-muted-foreground">{weekday}</span>{" "}
       <span
         className={cn(
           "flex size-7 items-center justify-center rounded-full text-sm font-medium text-foreground",

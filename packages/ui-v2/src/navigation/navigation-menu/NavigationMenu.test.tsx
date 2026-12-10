@@ -29,4 +29,20 @@ describe("NavigationMenu", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("Templates and pages")).toBeTruthy();
   });
+
+  it("drops an inline panel below the bar instead of widening the row", () => {
+    render(
+      <NavigationMenu aria-label="Main" viewport={false}>
+        <NavigationMenuNavbarItem label="Explore" value="explore">
+          <NavigationMenuPanel>
+            <p>Templates and pages</p>
+          </NavigationMenuPanel>
+        </NavigationMenuNavbarItem>
+      </NavigationMenu>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Explore" }));
+    const content = screen.getByText("Templates and pages").parentElement?.parentElement;
+    expect(content?.className).toContain("in-data-[viewport=false]:absolute");
+  });
 });

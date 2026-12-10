@@ -35,4 +35,10 @@ describe("Tag", () => {
       "success",
     );
   });
+
+  it("keeps the brand tint light enough for its label", () => {
+    render(<Tag label="Website" variant="brand" />);
+    const tag = screen.getByText("Website").closest("[data-slot='tag']");
+    expect(tag?.className).toContain("bg-primary/10");
+  });
 });

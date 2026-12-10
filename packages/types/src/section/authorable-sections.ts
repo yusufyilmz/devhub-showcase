@@ -169,6 +169,7 @@ const sectionLayouts = {
     { id: "hero-cover", label: "Full-width image" },
     { id: "hero-cinematic", label: "Cinematic background" },
   ],
+  "how-to": [{ id: "how-to-scroll-orbit", label: "Scroll orbit" }],
   plans: [{ id: "pricing-comparison", label: "Plan comparison" }],
   pricing: [{ id: "pricing-comparison", label: "Plan comparison" }],
   services: [

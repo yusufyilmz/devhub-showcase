@@ -24,4 +24,15 @@ describe("TrainingWeekDay", () => {
     expect(day.className).toContain("bg-primary");
     expect(screen.queryByText("Leg day")).toBeNull();
   });
+
+  it("keeps the selected weekday label at full strength", () => {
+    render(<TrainingWeekDay date="8" selected weekday="Tue" />);
+    expect(screen.getByText("Tue").className).toContain("text-primary-foreground");
+    expect(screen.getByText("Tue").className).not.toContain("/80");
+  });
+
+  it("separates the visible pieces as words", () => {
+    render(<TrainingWeekDay date="8" plan="Leg day" weekday="Tue" />);
+    expect(screen.getByRole("button").textContent).toBe("Tue 8 Leg day");
+  });
 });

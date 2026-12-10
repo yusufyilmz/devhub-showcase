@@ -46,7 +46,7 @@ export function SchedulingTimeWindow({
       data-slot="scheduling-time-window"
       data-state={state}
     >
-      <div className="flex items-center gap-(--spacing-s)">
+      <div className="flex flex-wrap items-center gap-(--spacing-s)">
         <Input
           aria-invalid={invalid || undefined}
           aria-label={startLabel}

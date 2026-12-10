@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { AvailabilitySchedule } from "./AvailabilitySchedule";
 
@@ -70,5 +71,39 @@ export const InvalidWindow: Story = {
         ],
       },
     ],
+  },
+};
+/** The default wide layout in a phone-sized container stacks instead of overlapping. */
+export const WideInNarrowContainer: Story = {
+  args: {
+    days: [
+      {
+        day: "Wednesday",
+        enabled: true,
+        windows: [
+          { endTime: "12:00", id: "n1", startTime: "09:00" },
+          {
+            endTime: "12:30",
+            id: "n2",
+            startTime: "13:00",
+            validationMessage: "End time must be after start time.",
+          },
+        ],
+      },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-[320px]">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const card = canvasElement.querySelector('[data-slot="availability-schedule"]') as HTMLElement;
+    const edge = card.getBoundingClientRect().right;
+    for (const control of card.querySelectorAll("input, button")) {
+      await expect(control.getBoundingClientRect().right).toBeLessThanOrEqual(edge);
+    }
   },
 };

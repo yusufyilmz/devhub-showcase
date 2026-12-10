@@ -350,6 +350,8 @@ These come from the Figma Palette Pilot reconciliation. The source is `packages/
 | White Light   | muted text, focus ring           | gray 400 `#595959`             |
 | White Dark    | accent foreground                | gray 200 `#151515`             |
 
+The 12 light palettes without a Figma mode (Aqua, Blue, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red, Yellow) use step 400 for primary, focus ring and muted text. Studio Light uses cyan 400 for muted text and focus ring. These values are in code only. `--info` fills take `--info-foreground`, which is black.
+
 Filled danger buttons read `--button-danger-fill` and `--button-danger-text`, not `--destructive`. White, Violet, Emerald, Sand and Slate Light fill with the deep red `#a82438` under white text, because white on red-600 is below 4.5:1.
 
 Gradients have two shared recipes in `tokens/appearance.css`, set with `data-gradient` and matched by the Figma paint styles of the same name: **Subtle** runs 180° from primary to secondary, and **Vivid** runs 120° through accent, primary and secondary. Appearance thumbnails preview these recipes.

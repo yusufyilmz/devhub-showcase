@@ -48,8 +48,11 @@ export function NavigationMenuNavbarItem({
           />
         ) : null}
       </NavigationMenuPrimitive.Trigger>
+      {/* Inline panels sit under the bar; without this they take space inside the row. */}
       {children ? (
-        <NavigationMenuPrimitive.Content>{children}</NavigationMenuPrimitive.Content>
+        <NavigationMenuPrimitive.Content className="in-data-[viewport=false]:absolute in-data-[viewport=false]:top-full in-data-[viewport=false]:left-0 in-data-[viewport=false]:z-50 in-data-[viewport=false]:mt-2">
+          {children}
+        </NavigationMenuPrimitive.Content>
       ) : null}
     </NavigationMenuPrimitive.Item>
   );

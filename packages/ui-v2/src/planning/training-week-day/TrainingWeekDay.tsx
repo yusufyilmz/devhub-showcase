@@ -43,7 +43,7 @@ export function TrainingWeekDay({
 }: TrainingWeekDayProps) {
   const resolvedSize = size ?? "wide";
   const isSelected = selected ?? false;
-  const muted = isSelected ? "text-primary-foreground/80" : "text-muted-foreground";
+  const muted = isSelected ? "text-primary-foreground" : "text-muted-foreground";
   return (
     <button
       aria-pressed={isSelected}
@@ -64,7 +64,7 @@ export function TrainingWeekDay({
         )}
       >
         {weekday}
-      </span>
+      </span>{" "}
       <span
         className={cn(
           "font-semibold",
@@ -73,7 +73,12 @@ export function TrainingWeekDay({
       >
         {date}
       </span>
-      {resolvedSize === "wide" && plan ? <span className="text-sm leading-5">{plan}</span> : null}
+      {resolvedSize === "wide" && plan ? (
+        <>
+          {" "}
+          <span className="text-sm leading-5">{plan}</span>
+        </>
+      ) : null}
     </button>
   );
 }

@@ -46,4 +46,9 @@ describe("SchedulingTimeWindow", () => {
     );
     expect(screen.getByRole("alert").textContent).toBe("End time must be after start time.");
   });
+
+  it("lets the time fields and remove action wrap", () => {
+    render(<SchedulingTimeWindow endTime="17:00" startTime="09:00" />);
+    expect(screen.getByLabelText("Start time").closest(".flex-wrap")).toBeTruthy();
+  });
 });

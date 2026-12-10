@@ -170,7 +170,7 @@ export function AvailabilitySchedule({
           <footer
             className={cn(
               "flex gap-4",
-              compact ? "flex-col items-stretch" : "items-center justify-between",
+              compact ? "flex-col items-stretch" : "flex-wrap items-center justify-between",
             )}
           >
             <span className="text-xs text-muted-foreground">{saveHelper}</span>

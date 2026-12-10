@@ -35,4 +35,13 @@ describe("SchedulingAvailabilityDay", () => {
     expect(onEnabledChange).toHaveBeenCalledWith(false);
     expect(onAddWindow).toHaveBeenCalledTimes(1);
   });
+
+  it("lays a wide day out as a row only when its container is wide enough", () => {
+    const { container } = render(<SchedulingAvailabilityDay day="Monday" />);
+    const wrapper = container.firstElementChild;
+    expect(wrapper?.className).toContain("@container");
+    const row = wrapper?.firstElementChild?.className.split(" ") ?? [];
+    expect(row).toContain("flex-col");
+    expect(row).toContain("@2xl:flex-row");
+  });
 });
