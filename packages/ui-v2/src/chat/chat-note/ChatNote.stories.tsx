@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { ChatNote } from "./ChatNote";
 
@@ -31,6 +31,8 @@ export const Interaction: Story = {
     const button = canvas.getByRole("button", { name: "More about this assistant" });
     await userEvent.click(button);
     await expect(button).toHaveAttribute("aria-expanded", "true");
-    await expect(canvas.getByText("Drafts stay private until you publish them.")).toBeVisible();
+    await waitFor(() =>
+      expect(canvas.getByText("Drafts stay private until you publish them.")).toBeVisible(),
+    );
   },
 };

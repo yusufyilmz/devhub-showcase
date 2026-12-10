@@ -5,7 +5,8 @@ import { getStudioButtonClass } from "./class";
 import type { ButtonColor, StudioButtonProps, StudioButtonVariant } from "./types";
 
 const solid: Record<ButtonColor, string> = {
-  danger: "border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90",
+  danger:
+    "border-[color:var(--button-danger-fill,var(--destructive))] bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90",
   info: "border-info bg-info text-info-foreground hover:bg-info/90",
   primary: "border-primary bg-primary text-primary-foreground hover:bg-primary/90",
   success: "border-success bg-success text-success-foreground hover:bg-success/90",

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { cardStoryImages } from "../story-images";
 import { RevealCard } from "./RevealCard";
 
 const media = (
@@ -22,6 +23,13 @@ const meta = {
     heading: "Case study",
   },
   component: RevealCard,
+  decorators: [
+    (Story) => (
+      <div className="max-w-sm">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI v2/Cards/RevealCard",
@@ -34,3 +42,23 @@ export const Compact: Story = {};
 export const Expanded: Story = { args: { defaultExpanded: true } };
 export const Rich: Story = { args: { media, mode: "rich" } };
 export const Quiet: Story = { args: { mode: "quiet" } };
+export const Feature: Story = {
+  args: {
+    backdrop: "accent",
+    brief: "A portfolio and a downloadable CV from the same details.",
+    details:
+      "Choose a layout and a CV format. One update keeps both ready, and nothing is public until you publish it.",
+    heading: "Your work. Your story.",
+  },
+};
+export const Project: Story = {
+  args: {
+    brief: "Build pages from sections, with a private draft until you publish.",
+    details: "A page builder with themes, reusable sections and live preview.",
+    heading: "PageForge",
+    // biome-ignore lint/performance/noImgElement: stories use inline artwork.
+    media: <img alt="PageForge preview" src={cardStoryImages.noon} />,
+    mode: "rich",
+    subtitle: "Product design and engineering",
+  },
+};

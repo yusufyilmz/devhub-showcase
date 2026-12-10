@@ -19,6 +19,7 @@ const presets = [
   "press",
   "lift",
   "shimmer",
+  "border-shimmer",
   "float",
   "pulse",
   "glow",

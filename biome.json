@@ -137,7 +137,12 @@
       "complexity": {
         "noAdjacentSpacesInRegex": "error",
         "noBannedTypes": "error",
-        "noExcessiveCognitiveComplexity": "warn",
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 20
+          }
+        },
         "noExtraBooleanCast": "error",
         "noForEach": "off",
         "noStaticOnlyClass": "error",

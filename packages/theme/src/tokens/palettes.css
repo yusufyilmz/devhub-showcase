@@ -11,13 +11,13 @@
   --secondary: var(--clr-gray-200);
   --secondary-foreground: var(--clr-gray-1000);
   --muted: var(--clr-gray-1100);
-  --muted-foreground: var(--clr-gray-500);
+  --muted-foreground: var(--clr-gray-400);
   --accent: var(--clr-gray-1000);
   --accent-foreground: var(--clr-gray-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-900);
-  --ring: var(--clr-gray-600);
+  --ring: var(--clr-gray-400);
   --sidebar: var(--clr-white);
   --sidebar-foreground: var(--clr-gray-200);
   --sidebar-primary: var(--clr-gray-100);
@@ -25,7 +25,7 @@
   --sidebar-accent: var(--clr-gray-1000);
   --sidebar-accent-foreground: var(--clr-gray-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-gray-600);
+  --sidebar-ring: var(--ring);
 }
 
 [data-theme="dark"]:not([data-brand]),
@@ -43,7 +43,7 @@
   --muted: var(--clr-gray-400);
   --muted-foreground: var(--clr-gray-800);
   --accent: var(--clr-gray-600);
-  --accent-foreground: var(--clr-white);
+  --accent-foreground: var(--clr-gray-200);
   --destructive: var(--clr-red-500);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-300);
@@ -243,26 +243,26 @@
   --card-foreground: var(--clr-slate-100);
   --popover: var(--clr-slate-1100);
   --popover-foreground: var(--clr-slate-100);
-  --primary: var(--clr-slate-600);
+  --primary: var(--clr-slate-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-slate-300);
   --secondary-foreground: var(--clr-slate-1000);
   --muted: var(--clr-slate-1000);
-  --muted-foreground: var(--clr-slate-500);
+  --muted-foreground: var(--clr-slate-400);
   --accent: var(--clr-slate-900);
   --accent-foreground: var(--clr-slate-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-slate-900);
-  --ring: var(--clr-slate-600);
+  --ring: var(--clr-slate-400);
   --sidebar: var(--clr-slate-1200);
   --sidebar-foreground: var(--clr-slate-300);
-  --sidebar-primary: var(--clr-slate-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-slate-900);
   --sidebar-accent-foreground: var(--clr-slate-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-slate-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="slate"] {
   --background: var(--clr-slate-100);
@@ -765,26 +765,26 @@
   --card-foreground: var(--clr-violet-100);
   --popover: var(--clr-violet-1100);
   --popover-foreground: var(--clr-violet-100);
-  --primary: var(--clr-violet-600);
+  --primary: var(--clr-violet-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-violet-300);
   --secondary-foreground: var(--clr-violet-1000);
   --muted: var(--clr-violet-1000);
-  --muted-foreground: var(--clr-violet-500);
+  --muted-foreground: var(--clr-violet-400);
   --accent: var(--clr-violet-900);
   --accent-foreground: var(--clr-violet-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-violet-900);
-  --ring: var(--clr-violet-600);
+  --ring: var(--clr-violet-400);
   --sidebar: var(--clr-violet-1200);
   --sidebar-foreground: var(--clr-violet-300);
-  --sidebar-primary: var(--clr-violet-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-violet-900);
   --sidebar-accent-foreground: var(--clr-violet-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-violet-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="violet"] {
   --background: var(--clr-violet-100);
@@ -939,26 +939,26 @@
   --card-foreground: var(--clr-emerald-100);
   --popover: var(--clr-emerald-1100);
   --popover-foreground: var(--clr-emerald-100);
-  --primary: var(--clr-emerald-600);
+  --primary: var(--clr-emerald-400);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-emerald-300);
   --secondary-foreground: var(--clr-emerald-1000);
   --muted: var(--clr-emerald-1000);
-  --muted-foreground: var(--clr-emerald-500);
+  --muted-foreground: var(--clr-emerald-450);
   --accent: var(--clr-emerald-900);
   --accent-foreground: var(--clr-emerald-200);
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-emerald-900);
-  --ring: var(--clr-emerald-600);
+  --ring: var(--clr-emerald-400);
   --sidebar: var(--clr-emerald-1200);
   --sidebar-foreground: var(--clr-emerald-300);
-  --sidebar-primary: var(--clr-emerald-600);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--clr-white);
   --sidebar-accent: var(--clr-emerald-900);
   --sidebar-accent-foreground: var(--clr-emerald-100);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-emerald-600);
+  --sidebar-ring: var(--ring);
 }
 [data-theme="dark"][data-brand="emerald"] {
   --background: var(--clr-emerald-100);
@@ -1362,7 +1362,15 @@
   --button-danger-text: var(--destructive-foreground);
 }
 
-[data-theme="light"][data-brand="white"] {
+/* White keeps the Page Default deep red. The other four cannot carry white on red-600, so their
+   filled danger actions use it too. Error and validation text still reads --destructive. */
+[data-theme="light"]:is(
+  [data-brand="white"],
+  [data-brand="violet"],
+  [data-brand="emerald"],
+  [data-brand="sand"],
+  [data-brand="slate"]
+) {
   --button-danger-fill: rgb(var(--clr-platform-light-destructive-rgb));
   --button-danger-text: var(--clr-white);
 }

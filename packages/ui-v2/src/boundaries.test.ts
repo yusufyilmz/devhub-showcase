@@ -38,6 +38,13 @@ describe("UI v2 package boundaries", () => {
     expect(shared.filter((name) => !allowedShared.test(name))).toEqual([]);
   });
 
+  it("lists each category once in the component catalog", async () => {
+    const catalog = await readFile(resolve(root, "UI-CATALOG.md"), "utf8");
+    // The entry template shows an example heading inside a code fence.
+    const headings: string[] = catalog.replace(/^```[\s\S]*?^```$/gm, "").match(/^## .+$/gm) ?? [];
+    expect(headings.filter((heading, index) => headings.indexOf(heading) !== index)).toEqual([]);
+  });
+
   it("exports files that exist", () => {
     const targets = Object.values(manifest.exports).map((entry) =>
       typeof entry === "string" ? entry : entry.default,

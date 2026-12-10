@@ -16,6 +16,8 @@
 - [UI v2 chat](#ui-v2-chat)
 - [UI v2 socials](#ui-v2-socials)
 - [UI v2 layout](#ui-v2-layout)
+- [UI v2 planning](#ui-v2-planning)
+- [UI v2 navigation](#ui-v2-navigation)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -4240,6 +4242,9 @@ Start Storybook with `pnpm storybook`.
 | [Press and lift](http://localhost:6006/?path=/story/ui-v2-foundations-motion--press-and-lift) | Click, hover, then Tab through. Try a touch device. | Press shrinks, hover and keyboard focus lift, the disabled button does neither, and touch does not stick lifted. |
 | [Presence](http://localhost:6006/?path=/story/ui-v2-foundations-motion--presence-exit) | Pick each preset, then Remove and Add. | Content animates both ways. |
 | [Preference none](http://localhost:6006/?path=/story/ui-v2-foundations-motion--preference-none) | Replay, Remove and Add. Repeat any motion story with the device's reduced motion on. | Nothing moves; content appears and leaves immediately. |
+| [Appearance options](http://localhost:6006/?path=/story/ui-theme-appearance-options--default&globals=brand:violet) | Compare the Gradient thumbnails with the page after choosing Subtle, then Vivid. | Each thumbnail matches the applied gradient and follows the brand colours. **Not run** by hand. |
+| [Destructive button](http://localhost:6006/?path=/story/ui-v2-actions-button--variants&globals=brand:violet) | Repeat with Emerald, Sand and Slate in light mode. | The filled destructive button is deep red with white text. Error text keeps its brighter red. **Not run** by hand. |
+| [Palette roles](http://localhost:6006/?path=/story/ui-v2-actions-button--default&globals=brand:emerald) | Tab to the button under Emerald, Violet, Slate and White in light mode. | Fill and focus ring are darker than before and labels stay readable. **Not run** by hand. |
 
 On December 10, 2026, Chromium confirmed the independent previews, entrance durations, the None preference and reduced-motion removal. Press, lift, touch, the portal surface and nested inheritance are **Not run** by hand.
 
@@ -4271,6 +4276,13 @@ Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:
 | 2 | [SectionCard](http://localhost:6006/?path=/story/ui-v2-cards-sectioncard--default&globals=brand:platform) | `/?path=/story/ui-v2-cards-sectioncard--default` | Compare Default, Glass, Gradient and Subtle with the Figma board in light mode. Tab through the card content. | Each surface matches the Card family. The title and description stay in order. | **Not run**. |
 | 3 | [RevealCard](http://localhost:6006/?path=/story/ui-v2-cards-revealcard--compact&globals=brand:platform) | `/?path=/story/ui-v2-cards-revealcard--compact` | Open Compact, then Tab to Show details and press Enter. Press Escape. Hover with a mouse, then tap on a touch device or emulator. | Details appear and the button says Hide details. Escape collapses and keeps focus on the button. Touch reveals only on tap. | **Not run**. |
 | 4 | [HoverOverlayCard](http://localhost:6006/?path=/story/ui-v2-cards-hoveroverlaycard--as-link&globals=brand:platform) | `/?path=/story/ui-v2-cards-hoveroverlaycard--as-link` | Hover the card with a mouse. Tab to it and check the hover image shows on focus. Compare Default and Hover with the Figma board. | The copy stays readable on both images. Focus shows the hover image and a visible outline. | **Not run**. |
+
+Card parts: open the Card, CardContent, CardGroup, CardProject, CardTextReveal and CardTools stories under **UI v2 / Cards**.
+
+| Do | Expected |
+| --- | --- |
+| Compare each story with its Figma frame in Light and Dark, including scrims, spotlight and pattern. | Layout and colours match. Not run. |
+| Hover and Tab through the hover effects, tools, reveal button and project links. Repeat with reduced motion on. | Keyboard focus shows the same effect as hover. Nothing tilts or floats with reduced motion. Not run. |
 
 Return to the [manual testing index](#index).
 
@@ -4396,6 +4408,12 @@ Return to the [manual testing index](#index).
 
 Start Storybook with `pnpm storybook` and open the [Chat catalog](../../packages/ui-v2/UI-CATALOG.md#chat). Open [ChatInput](http://localhost:6006/?path=/story/ui-v2-chat-chatinput--default&globals=brand:platform). Type a line, press Shift+Enter, then Enter: the line should break once, then the message should send and clear. Open [ChatStarters](http://localhost:6006/?path=/story/ui-v2-chat-chatstarters--default&globals=brand:platform) and Tab to a starter: the focus ring should show, and Enter should press it. Open [ChatTypingIndicator](http://localhost:6006/?path=/story/ui-v2-chat-chattypingindicator--default) and [ChatNote](http://localhost:6006/?path=/story/ui-v2-chat-chatnote--interaction): with reduced motion on, the dots should stop and the note's details should open and close with Escape. Check ChatMessageBubble and AgentAvatar in Light and Dark with the platform brand.
 
+| Do | Expected |
+| --- | --- |
+| In ChatComposer and ChatWindow, type, press Shift+Enter, then Enter. Open Generating and stop it. | The line breaks once, then the message sends. Stop keeps the draft and focus. Not run. |
+| In ChatWindow, pick a starter, then open Conversation. | The starter fills the draft and the thread scrolls on its own. Not run. |
+| Tab through AgentNotice, AgentCompanion, FeatureGuide, AIComposer, AISuggestionCard, the assistant proposal and feedback stories, and PublishedSources. | Every action has a visible focus ring and a clear label. Not run. |
+
 Return to the [manual testing index](#index).
 
 ---
@@ -4455,6 +4473,35 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-v2-planning
+
+Run `pnpm storybook` and open the stories under **UI v2 / Planning**.
+
+| Do | Expected |
+| --- | --- |
+| Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
+| Tab through the calendar, schedules and board cards. | Every action is reachable and labelled. Not run. |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-navigation
+
+Run `pnpm storybook` and open the stories under **UI v2 / Navigation**, listed in the [Navigation catalog](../../packages/ui-v2/UI-CATALOG.md#navigation).
+
+| Do | Expected |
+| --- | --- |
+| Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
+| Tab through the menus, switches, sidebar and pagination. Open ProfileMenu, TeamSwitcher and MobileMenu, then press Escape. | Focus is visible, the menu closes and focus returns to its trigger. Not run. |
+| Open Navbar, SiteHeader and SectionNavigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
+
+Return to the [manual testing index](#index).
+
+---
+
 ## ui-v2-typography
 
 Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-v2-typography-contenttext--default) and the other default stories in the [Typography catalog](../../packages/ui-v2/UI-CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--responsive-compositions&globals=brand:platform) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
+
+Open the [PageHeading examples](http://localhost:6006/?path=/story/ui-v2-typography-pageheading--examples&globals=brand:platform) and [SectionHeading examples](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--examples&globals=brand:platform) in Light and Dark and compare them with the [Figma heading examples](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2783-1256). Expected: Geist type, accent lines that fade into the theme colour, and filled plus text buttons on the marketing headings. Chromium confirmed title sizes, fonts and layout in Platform Light and Dark on 2026-12-10. Other brands are **Not run**.

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import {
   ContextMenu,
@@ -62,7 +62,7 @@ export const Interaction: Story = {
     const canvas = within(canvasElement);
     await userEvent.pointer({ keys: "[MouseRight]", target: canvas.getByText("Document canvas") });
     const menu = await within(document.body).findByRole("menu");
-    expect(menu).toBeVisible();
+    await waitFor(() => expect(menu).toBeVisible());
     await userEvent.click(within(menu).getByRole("menuitem", { name: /Rename/ }));
     expect(args.onRename).toHaveBeenCalledTimes(1);
   },

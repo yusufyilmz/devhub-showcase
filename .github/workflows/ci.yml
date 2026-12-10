@@ -198,6 +198,10 @@ jobs:
     # Build once, shard the e2e journeys and run screenshots in the pinned
     # Playwright image. Failures are reported without blocking `Verify`.
     uses: ./.github/workflows/e2e.yml
+    # The called workflow comments the results on the pull request.
+    permissions:
+      contents: read
+      pull-requests: write
     with:
       blocking: false
 

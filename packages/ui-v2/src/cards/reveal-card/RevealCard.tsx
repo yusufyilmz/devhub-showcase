@@ -11,16 +11,22 @@ import {
 } from "react";
 
 import { cn } from "cn";
-import { Minus, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-import { Button } from "../../actions/button";
+import { IconButton } from "../../actions/icon-button";
 import { Card } from "../card";
+
+/** Rows fold open and shut over the same curve as the v1 card. */
+const foldClass =
+  "grid transition-[grid-template-rows,opacity,visibility] ease-[cubic-bezier(0.22,1,0.36,1)] [transition-duration:calc(580ms*var(--motion-scale,1))]";
 
 export type RevealCardMode = "quiet" | "rich" | "standard";
 
 export type RevealCardProps = {
   /** Figma `Heading`. */
   heading: ReactNode;
+  /** Line under the heading, such as a role. */
+  subtitle?: ReactNode;
   /** Figma `Brief`, always visible. */
   brief?: ReactNode;
   /** Figma `Details`, shown when expanded. */
@@ -34,6 +40,10 @@ export type RevealCardProps = {
   /** Controlled expanded state. */
   expanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
+  /** Tinted wash from the top corner, as on the studio feature cards. */
+  backdrop?: "accent" | "none";
+  /** Circle an accent arc round the border. On by default outside `quiet`. */
+  shimmer?: boolean;
   className?: string;
 };
 
@@ -42,6 +52,7 @@ export type RevealCardProps = {
  * A click pins the state. Escape collapses and returns focus to the button. Touch uses the button.
  */
 export function RevealCard({
+  backdrop = "none",
   brief,
   className,
   defaultExpanded = false,
@@ -51,6 +62,8 @@ export function RevealCard({
   media,
   mode = "standard",
   onExpandedChange,
+  shimmer = true,
+  subtitle,
 }: RevealCardProps) {
   const detailsId = useId();
   const isControlled = expanded !== undefined;
@@ -105,18 +118,20 @@ export function RevealCard({
   };
 
   const showMedia = mode === "rich" && media != null;
+  const surfaced = mode !== "quiet";
 
   return (
     <Card
+      backdrop={backdrop}
       className={cn(
-        "w-full gap-2.5 rounded-xl p-4",
-        mode !== "quiet" && "border-border",
-        open && mode !== "quiet" && "border-primary",
+        "w-full rounded-xl p-5",
+        open && surfaced && "border-primary/60 before:[animation-play-state:paused]",
         className,
       )}
       data-mode={mode}
       data-slot="reveal-card"
       data-state={open ? "expanded" : "compact"}
+      interaction={surfaced ? "lift" : "static"}
       layout="stack"
       onBlurCapture={onBlurCapture}
       onFocusCapture={onFocusCapture}
@@ -124,34 +139,67 @@ export function RevealCard({
       onPointerDownCapture={onPointerDownCapture}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      type={mode === "quiet" ? "ghost" : "default"}
+      shimmer={shimmer && surfaced}
+      type={surfaced ? "default" : "ghost"}
     >
-      {showMedia ? (
-        <div className="min-w-0 overflow-hidden rounded-lg" data-slot="reveal-card-media">
-          {media}
+      <div className="flex min-w-0 flex-col wrap-anywhere">
+        {showMedia ? (
+          <div
+            className="mb-4 min-w-0 overflow-hidden rounded-lg [&_img]:aspect-video [&_img]:w-full [&_img]:object-cover"
+            data-slot="reveal-card-media"
+          >
+            {media}
+          </div>
+        ) : null}
+        <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground">
+          {heading}
+        </h3>
+        {subtitle ? <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p> : null}
+        {brief ? (
+          <div
+            aria-hidden={open}
+            className={cn(foldClass, open ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]")}
+            data-slot="reveal-card-brief"
+          >
+            <div className="min-h-0 overflow-hidden">
+              <p className="line-clamp-2 pt-3 text-sm leading-relaxed text-muted-foreground">
+                {brief}
+              </p>
+            </div>
+          </div>
+        ) : null}
+        <IconButton
+          aria-controls={detailsId}
+          aria-expanded={open}
+          aria-label={open ? "Hide details" : "Show details"}
+          className="mt-4 self-end text-foreground"
+          data-reveal-toggle=""
+          onClick={onToggle}
+          size="lg"
+          variant="ghost"
+        >
+          <ArrowUpRight
+            aria-hidden="true"
+            className={cn(
+              "transition-transform [transition-duration:calc(300ms*var(--motion-scale,1))]",
+              open && "rotate-90",
+            )}
+          />
+        </IconButton>
+        <div
+          aria-hidden={!open}
+          className={cn(
+            foldClass,
+            open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr] opacity-0",
+          )}
+          data-slot="reveal-card-details"
+          id={detailsId}
+          inert={!open}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="pt-3 text-sm leading-relaxed text-foreground">{details}</div>
+          </div>
         </div>
-      ) : null}
-      <h3 className="text-base font-semibold leading-tight text-foreground">{heading}</h3>
-      {brief ? <p className="text-sm leading-5 text-muted-foreground">{brief}</p> : null}
-      <Button
-        aria-controls={detailsId}
-        aria-expanded={open}
-        className="self-start text-muted-foreground"
-        data-reveal-toggle=""
-        onClick={onToggle}
-        size="sm"
-        variant="ghost"
-      >
-        {open ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
-        {open ? "Hide details" : "Show details"}
-      </Button>
-      <div
-        className={cn("text-sm leading-5 text-foreground", open && "motion-expand")}
-        data-slot="reveal-card-details"
-        hidden={!open}
-        id={detailsId}
-      >
-        {details}
       </div>
     </Card>
   );

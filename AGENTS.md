@@ -18,6 +18,27 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 - Tests: `pnpm test` (Turbo), `pnpm test:unit` (single Vitest run), `pnpm test:affected` (changed workspaces). One file: `pnpm exec vitest run --project <workspace-name> <file>`.
 - More commands and fixture builds: [development workflow](.agents/skills/mydevstudio-development/references/workflow.md). Workspace sanity check: `node .agents/skills/mydevstudio-development/scripts/check-workspace.mjs`.
 
+## Working notes
+
+- Commands: on macOS `sed -i` needs a suffix (`sed -i ''`). For multi-line edits, use the editor tool or a short Python script.
+- Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/ui-v2`, `@shared/cli`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
+- Typecheck: `cd packages/<pkg> && pnpm exec tsc --noEmit -p .`. Don't pipe it, or the exit code is lost.
+- Formatting: `pnpm exec biome check --write <paths>` rewrites files in place, so re-read any file you touched before editing it again.
+- New workspace dependency: run `pnpm install --offline` before typechecking.
+- Python subprocesses can't find `rg`. Walk the tree with `pathlib` instead.
+- Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. Provider components stay in `packages/ui/src/providers`.
+- Sections: everything lives in folders under `packages/ui/src/sections`. Each `*Section.tsx` file renders its view directly.
+- PageForge sections (`hero`/`text`/`cta`/`list`/`gallery`): change the zod schema in `packages/lib/src/schemas/page/pageforge.ts` together with the SQL `site_sections_document_check`, the variant check in `save_site_page`, and the renderer in `packages/ui/src/sections/pageforge`. Starters are in `services/pageforge/block-templates.ts` and use the helpers in `starter-kit.ts`.
+- Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.
+- Next.js: never call `notFound()` in `apps/my-dev-studio/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.
+- Spacing classes are hand-written in `packages/ui/src/styles/tokens/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
+- Storybook's `next/image` stand-in ignores `fill` positioning. Add `absolute inset-0 size-full` to `fill` images.
+- `lucide-react` 1.x has no brand icons (Instagram, YouTube, GitHub…). Use a generic glyph next to the platform name.
+- Views in `apps/my-dev-studio/views` can't import from `app/` (there's no `@/app` alias). Bind server actions in the route `page.tsx` and pass them down as props.
+- Usernames: new portfolio profiles get a `cv-<uuid>` placeholder from a DB default. Check `isPlaceholderUsername()` before linking to a public URL.
+- Add migrations under the owning app's `supabase/migrations` directory. Use the app-specific local database helpers in the [README](README.md#local-database-commands). Hosted migration changes require explicit approval.
+- Before debugging a red test, run `git status`. Uncommitted work in `packages/ui` (for example `google-import-review.tsx`) can break tests and typechecks.
+
 ## AI lookup guide — find relevant references
 
 For discovery, start with one bounded search, then open the matching source. For a known document, read the linked heading and its prerequisites. Use the [docs index](docs/README.md#current-studio-workflows) for exact manual checklist reads. Example:
@@ -85,7 +106,9 @@ Read the matching skills for affected apps and packages. Load a linked reference
 - Presentation: [Shared UI](.agents/skills/developing-ui-package/SKILL.md), [Interface localization](.agents/skills/developing-i18n-package/SKILL.md), [Configuration and templates](.agents/skills/developing-config-package/SKILL.md), [PDF rendering](.agents/skills/developing-cv-package/SKILL.md).
 - Services: [Persistence](.agents/skills/developing-lib-package/SKILL.md), [Authentication](.agents/skills/developing-auth-package/SKILL.md), [Assistant models and CV extraction](.agents/skills/developing-assistant-package/SKILL.md).
 - Client and utilities: [Browser hooks and stores](.agents/skills/developing-runtime-package/SKILL.md), [Utilities and logging](.agents/skills/developing-utils-package/SKILL.md), [Trello](.agents/skills/developing-trello-package/SKILL.md).
-- Explicit shortcuts: [Architecture](.agents/skills/repo-architecture/SKILL.md), [Implementation](.agents/skills/repo-development/SKILL.md), [UI review](.agents/skills/repo-ui/SKILL.md), [Checks](.agents/skills/repo-workflow/SKILL.md), [PR preparation](.agents/skills/repo-pr/SKILL.md).
+- Explicit shortcuts: [Architecture](.agents/skills/repo-architecture/SKILL.md), [Implementation](.agents/skills/repo-development/SKILL.md), [UI review](.agents/skills/repo-ui/SKILL.md), [Checks](.agents/skills/repo-workflow/SKILL.md), [PR preparation](.agents/skills/repo-pr/SKILL.md), [Code review](.agents/skills/repo-review/SKILL.md).
+
+When asked to review code, a diff or a pull request, follow [Code review](.agents/skills/repo-review/SKILL.md).
 
 ## Hard constraints
 

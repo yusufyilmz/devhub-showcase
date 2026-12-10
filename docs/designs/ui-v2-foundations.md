@@ -6,18 +6,34 @@ Baseline `a14674ad32a9bea4099e0fffcc88d6e2b7b5003d`. The catalog in `packages/ui
 
 ## Figma and runtime
 
-The [variable register](ui-v2-figma-variables.csv) contains all 340 local variables in 22 collections, expanded into 1,316 mode records on December 10, 2026. Preserve variable and mode IDs. Figma colors use 8-bit sRGB hex with optional alpha. Aliases retain the target ID. The web binding is the Figma author's literal code syntax. CSS source paths are relative to [the shared theme](../../packages/theme/src). A binding or a matching declaration name alone establishes no value parity.
+The [variable register](ui-v2-figma-variables.csv) was regenerated on December 10, 2026 after the token reconciliation. It holds all 358 local variables in 22 collections, expanded into 1,478 mode records. Since the first register, 18 variables were added (2 Platform input primitives and 16 derived recipe helpers), 24 were revised and none were removed. Preserve variable and mode IDs. Figma colors use 8-bit sRGB hex with optional alpha, aliases keep the target ID, and an alias with an opacity modifier is written as `<ID> opacity <percent>%`. The web binding is the Figma author's literal code syntax. CSS source paths are relative to [the shared theme](../../packages/theme/src). A binding or a matching declaration name alone establishes no value parity.
 
-The comparison applies the explicit Palette Pilot brand and Light/Dark role to the HTML root, compiles the shared foundation with Tailwind and resolves the resulting color in Chromium. It compares resolved sRGB values including alpha, following primitive aliases. Of 324 mapped brand/mode/role samples, 319 matched. Page Default, component recipes, and roles without an unambiguous counterpart remain unverified. The separate Mezatonline collection is recorded for inventory only.
+For parity, the shared foundation was compiled with Tailwind and each Palette Pilot role was resolved in Chromium with the matching `data-brand` and Light/Dark `data-theme`, including alpha. The derived recipe and border helpers were compared with their `color-mix` expression. All 477 compared brand/mode samples match, allowing one 8-bit step of rounding. Page Default, the Storybook collection, input surfaces, strong borders and component recipes have no unambiguous runtime counterpart and remain unverified. The separate Mezatonline collection is recorded for inventory only.
 
-| Role | Mode | Figma | Browser | Decision pending |
-| --- | --- | --- | --- | --- |
-| Muted foreground | Emerald light | `#0b765c` | `#0a8466` | Review text contrast on Emerald surfaces. |
-| Primary, ring | Emerald light | `#0c6551` | `#08a97c` | Review action fill with its foreground and focus ring with its adjacent background before changing the ramp. |
-| Input | Platform light | `#cfdce7` | `#7d8c9a` | Keep runtime field contrast pending design approval. |
-| Input | Platform dark | `#344c5e` | `#627685` | Keep runtime field contrast pending design approval. |
+The earlier result (340 variables, 1,316 records, 319 of 324 samples) is historical.
 
-Semantic bindings were present on all five foundation groups. Sample fills on Colors, Geometry, Visual Effects, Motion and Themes referenced Storybook background, foreground or muted foreground. The file also exposed 140 text styles and 13 effect styles. These are structural checks. No variable, mode or binding was edited.
+### Resolved color decisions
+
+| Role | Mode | Decision |
+| --- | --- | --- |
+| Primary, ring, muted text | Emerald light | `#0c6551`, `#0c6551`, `#0b765c`. The muted value is the new `--clr-emerald-450` primitive. |
+| Primary, ring, muted text | Violet and Slate light | Step 400 of each ramp. |
+| Muted text, ring | White light | `--clr-gray-400`. |
+| Accent foreground | White dark | `--clr-gray-200`. |
+| Sidebar primary and ring | Emerald, Violet, Slate light; White light ring | Follow `--primary` and `--ring`, which they already duplicated. |
+| Filled danger action | Violet, Emerald, Sand, Slate light | `--button-danger-fill` is `#a82438` with white. `--destructive` is unchanged for error and validation text. |
+| Input | Platform light and dark | Source mixes kept; Figma now matches them. |
+
+Filled danger buttons in both UI packages read the action roles. Appearance thumbnails for Subtle and Vivid use the shared `--gradient` recipes.
+
+### Open gaps
+
+- Figma has no Palette Pilot mode for Aqua, Blue, Burgundy, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red, Studio or Yellow. Do not import them as approved designs before their contrast is decided.
+- In light mode, 12 of those (all but Burgundy and Studio) fail on primary labels (about 3.0:1), focus rings (about 2.85:1) and filled danger buttons (2.99:1); all but Cyan also fail on muted text (about 4.4:1). Studio light narrowly fails muted text (4.47:1) and focus ring (2.86:1). Burgundy and every dark mode pass these four checks.
+- The Figma gradient paint styles scale with the shape, so exact CSS angles on rectangles need a visual check.
+- UI v2 Card has its own glass and gradient recipes. The six legacy gradient helpers do not prove Card parity.
+
+Semantic bindings were present on all five foundation groups. Sample fills on Colors, Geometry, Visual Effects, Motion and Themes referenced Storybook background, foreground or muted foreground. The file also exposed 140 text styles and 13 effect styles. These are structural checks from the first pass.
 
 ## Source and compatibility decisions
 
@@ -25,7 +41,7 @@ TypeScript preference keys and permitted values live in [config](../../packages/
 
 | Family | Reference values, source and precedence | Decision |
 | --- | --- | --- |
-| Colors, brands, modes | `tokens/primitives.css` → `platform.css` / generated `portfolio.css` → `palettes.css` → `theme-modes.css`. Palette selectors combine brand and mode. Portfolio defaults use RGB roles through `foundation/platform-rgb.css` and the v1 portfolio bundle. | Share existing sources. Five discrepancies above require review. |
+| Colors, brands, modes | `tokens/primitives.css` → `platform.css` / generated `portfolio.css` → `palettes.css` → `theme-modes.css`. Palette selectors combine brand and mode. Portfolio defaults use RGB roles through `foundation/platform-rgb.css` and the v1 portfolio bundle. | Share existing sources. The reconciled roles are listed above. |
 | Density and spacing | Figma Layout uses px. CSS uses rem. At 16px, `spacing/md` is 12 / 16 / 20px for Compact / Comfortable / Spacious. The eight comfortable steps are 4, 8, 12, 16, 24, 32, 48, 64px. `p-md` reads `--spacing-md`. | Keep `data-spacing`, including legacy spacious aliases. |
 | Radius | Base `radius/lg` (ID 365:322) and `rounded-lg` give 8px. Direct `--radius-lg` gives 12px. Legacy border and portfolio selectors override the direct value. Figma Pill is a fixed 9999px. Tailwind multiplies its base by the pill scale. | Keep current v1 output. Do not equate the raw variable and the utility during v2 component migration. |
 | Elevation | `--shadow-level` is 0, 1, 2 or 3 for None, Soft, Medium or Strong. Direct variables and inline Tailwind shadow expressions both consume it. | Preserve scoped utility evaluation and Tailwind shadow-color behavior. The single static inline Tailwind definition emits both public CSS variables and utility recipes. |
@@ -60,5 +76,6 @@ Run `pnpm --filter @shared/ui exec vitest run src/styles/tokens src/theme/theme-
 - Node 26.13.1 and pnpm 12.26.0. Frozen workspace installation, export and architecture checks, catalog generation and catalog verification passed.
 - The UI unit suite passed 21 targeted cases, including compilation through both public foundation exports. UI typecheck and build, the Studio fixture build and the static Storybook build ran successfully.
 - The desktop appearance journeys passed persistence/reset and palette swatches. All nine published-portfolio cases failed. Running those same nine cases in an independently installed and built checkout of the unmodified baseline reproduced the failures. The tests observed unexpected light mode or the Studio theme in place of the requested portfolio theme. Both executions used the same alternate Chromium binary because the pinned Playwright download was unavailable.
+- Token reconciliation: `pnpm exec vitest run --project @shared/ui packages/ui/src/styles/tokens` covers the approved roles and their contrast. `npx @google/design.md@0.4.0 lint DESIGN.md` (still the latest release) reported 0 errors and 19 warnings. The added warning is ghost-button text measured against a transparent background; on the white canvas it is 7:1. The md-design.io rendered review was not repeated.
 - The official DESIGN.md CLI 0.4.0 accepted the alpha schema and references. The rendered guideline was inspected in the md-design.io client viewer. The linter reported 0 errors and 18 warnings. Four contrast warnings apply to transparent surfaces, whose contrast depends on the backdrop; fourteen warnings identify palette tokens without a component reference. The White/Light destructive button documents its override from the palette, `#a82438` on the fill and white on the label.
 - Storybook's `storybook-themes--playground` rendered its controls at 1440px and 390px. The repository Markdown link check passed. The full formatting check reported the same two unrelated files on the untouched baseline: `docs/designs/figma-duplicate-component-audit.md` and `section-builder-requirements-and-epic-2026-12-09.md`.

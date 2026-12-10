@@ -58,3 +58,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+
+  comment:
+    name: Comment quality results
+    needs: [ quality, secrets ]
+    if: ${{ !cancelled() && needs.quality.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comment on the pull request
+        uses: ./.github/actions/pr-comment
+        with:
+          id: pr-quality
+          body: |
+            ## PR quality
+
+            | Check | Result |
+            | --- | --- |
+            | Code quality | ${{ needs.quality.result == 'success' && '✅ passed' || '❌ failed' }} |
+            | Secret scan | ${{ needs.secrets.result == 'success' && '✅ passed' || '❌ failed' }} |

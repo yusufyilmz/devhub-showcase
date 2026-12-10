@@ -36,7 +36,8 @@ export const studioButtonVariants = Object.assign(
         },
         variant: {
           default: "bg-primary text-primary-foreground hover:bg-primary/90",
-          destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          destructive:
+            "bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90",
           ghost: "text-muted-foreground hover:bg-muted hover:text-foreground",
           link: "px-0 text-primary underline-offset-4 hover:underline",
           outline: "border-border bg-background text-foreground hover:bg-muted",

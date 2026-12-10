@@ -1,7 +1,11 @@
 import { cn } from "cn";
 
 import { Eyebrow } from "../eyebrow";
-import { responsiveSectionHeadingSizes, sectionHeadingSizes } from "./styles";
+import {
+  responsiveSectionHeadingSizes,
+  sectionHeadingAccentStyles,
+  sectionHeadingSizes,
+} from "./styles";
 import type { SectionHeadingLevel, SectionHeadingProps } from "./types";
 
 const headingTags: Record<SectionHeadingLevel, "h1" | "h2" | "h3"> = { 1: "h1", 2: "h2", 3: "h3" };
@@ -23,6 +27,7 @@ export function SectionHeading({
   const editorial = variant === "library" || variant === "library-stat";
   const responsiveStat = layout === "responsive" && variant === "library-stat";
   const splitStat = responsiveStat && Boolean(stat);
+  const editorialColumn = editorial && layout === "responsive";
 
   return (
     <div
@@ -40,13 +45,9 @@ export function SectionHeading({
             : "contents"
         }
       >
-        <div className={responsiveStat ? "grid min-w-0 gap-[1.0625rem]" : "contents"}>
-          {eyebrow && (
-            <HeadingEyebrow editorial={editorial} responsiveStat={responsiveStat}>
-              {eyebrow}
-            </HeadingEyebrow>
-          )}
-          <div className={responsiveStat ? "contents" : "grid min-w-0 gap-sm"}>
+        <div className={editorialColumn ? "grid min-w-0 gap-[1.0625rem]" : "contents"}>
+          {eyebrow && <HeadingEyebrow editorial={editorial}>{eyebrow}</HeadingEyebrow>}
+          <div className={editorialColumn ? "contents" : "grid min-w-0 gap-sm"}>
             <Heading
               className={cn(
                 "m-0 text-balance font-semibold tracking-tight wrap-anywhere",
@@ -59,17 +60,16 @@ export function SectionHeading({
             >
               {title}
               {accent && (
-                <span className={cn("block", editorial ? "text-muted-foreground" : "text-primary")}>
-                  {accent}
-                </span>
+                <span className={cn("block", sectionHeadingAccentStyles[variant])}>{accent}</span>
               )}
             </Heading>
             {description && (
               <p
                 className={cn(
                   "m-0 max-w-prose text-pretty text-muted-foreground wrap-anywhere",
-                  responsiveStat &&
-                    "max-w-[31.875rem] pt-[3px] text-[13px] leading-[1.9] @min-[48rem]:text-sm @min-[48rem]:leading-[1.9]",
+                  editorialColumn &&
+                    "max-w-[31.875rem] text-[13px] leading-[1.9] @min-[33rem]:text-sm @min-[33rem]:leading-[1.9]",
+                  responsiveStat && "pt-[3px]",
                 )}
               >
                 {description}
@@ -86,21 +86,14 @@ export function SectionHeading({
   );
 }
 
-function HeadingEyebrow({
-  children,
-  editorial,
-  responsiveStat,
-}: {
-  children: string;
-  editorial: boolean;
-  responsiveStat: boolean;
-}) {
+function HeadingEyebrow({ children, editorial }: { children: string; editorial: boolean }) {
   return (
     <Eyebrow
       className={cn(
-        "wrap-anywhere",
-        editorial && "text-muted-foreground",
-        responsiveStat && "text-[10px] tracking-[0.13em] normal-case",
+        "text-muted-foreground normal-case wrap-anywhere",
+        editorial
+          ? "text-[10px] tracking-[0.13em]"
+          : "font-sans text-sm leading-normal tracking-normal",
       )}
     >
       {children}
