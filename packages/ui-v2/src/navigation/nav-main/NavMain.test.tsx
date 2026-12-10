@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { SidebarCollapsedContext } from "../sidebar-nav-row/SidebarNavRow";
 import { NavMain } from "./NavMain";
 
 const items = [
@@ -31,6 +32,20 @@ describe("NavMain", () => {
 
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByRole("link", { name: "History" }).getAttribute("href")).toBe(
+      "/playground/history",
+    );
+  });
+
+  it("keeps sub-links reachable from a menu in the icon rail", () => {
+    render(
+      <SidebarCollapsedContext.Provider value>
+        <NavMain items={items} label="Platform" />
+      </SidebarCollapsedContext.Provider>,
+    );
+
+    fireEvent.keyDown(screen.getByRole("button", { name: "Playground" }), { key: "Enter" });
+
+    expect(screen.getByRole("menuitem", { name: "History" }).getAttribute("href")).toBe(
       "/playground/history",
     );
   });

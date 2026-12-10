@@ -38,8 +38,11 @@ function failures(suite: Suite, read: ReadImage): string[] {
     spec.tests
       .filter((test) => test.status === "unexpected" || test.status === "flaky")
       .map((test) => {
-        // The last retry is the one that decided the status.
-        const attachments = test.results.at(-1)?.attachments ?? [];
+        // The latest attempt with comparison images: a flaky test's passing retry attaches none.
+        const compared = test.results.findLast((result) =>
+          result.attachments.some((item) => /-(expected|actual|diff)\.png$/.test(item.name)),
+        );
+        const attachments = compared?.attachments ?? [];
         const images = kinds.map(([kind, label]) => {
           const found = attachments.find((item) => item.name.endsWith(`-${kind}.png`));
           return found?.path ? figure(label, found.path, read) : "";

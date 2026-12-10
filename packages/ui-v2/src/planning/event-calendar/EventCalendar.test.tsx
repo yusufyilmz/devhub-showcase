@@ -62,4 +62,25 @@ describe("EventCalendar", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Mark Prepare release complete" }));
     expect(onToggleEvent).toHaveBeenCalledWith(events[1], true);
   });
+
+  it("puts overlapping events side by side and later ones back at full width", () => {
+    render(
+      <EventCalendar
+        events={[
+          { date: "2026-12-09", endHour: 12, hour: 9, id: "long", title: "Workshop" },
+          { date: "2026-12-09", hour: 10, id: "inner", title: "Call" },
+          { date: "2026-12-09", hour: 11, id: "next", title: "Review" },
+          { date: "2026-12-09", hour: 13, id: "alone", title: "Lunch" },
+        ]}
+        selectedDate="2026-12-09"
+        view="day"
+      />,
+    );
+    const slot = (title: string) => screen.getByText(title).closest("button")?.parentElement?.style;
+    expect(slot("Workshop")?.left).toBe("0%");
+    expect(slot("Workshop")?.width).toBe("50%");
+    expect(slot("Call")?.left).toBe("50%");
+    expect(slot("Review")?.left).toBe("50%");
+    expect(slot("Lunch")?.width).toBe("100%");
+  });
 });

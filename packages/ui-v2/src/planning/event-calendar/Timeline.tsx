@@ -23,6 +23,40 @@ function range(event: CalendarEvent) {
   return `${clock(hour)}–${clock(end)}`;
 }
 
+/**
+ * Places each timed event in a lane. Events that overlap, directly or through another event, share
+ * the column width; the rest keep all of it.
+ */
+function placeEvents(events: CalendarEvent[]) {
+  const timed = events
+    .flatMap((event) =>
+      event.hour === undefined
+        ? []
+        : [{ end: event.endHour ?? event.hour + 1, event, start: event.hour }],
+    )
+    .sort((a, b) => a.start - b.start || b.end - a.end);
+  const placed: ((typeof timed)[number] & { lane: number; lanes: number })[] = [];
+  let group: typeof placed = [];
+  let laneEnds: number[] = [];
+
+  function closeGroup() {
+    for (const item of group) item.lanes = laneEnds.length;
+    placed.push(...group);
+    group = [];
+    laneEnds = [];
+  }
+
+  for (const item of timed) {
+    if (laneEnds.length > 0 && item.start >= Math.max(...laneEnds)) closeGroup();
+    const free = laneEnds.findIndex((end) => end <= item.start);
+    const lane = free === -1 ? laneEnds.length : free;
+    laneEnds[lane] = item.end;
+    group.push({ ...item, lane, lanes: 1 });
+  }
+  closeGroup();
+  return placed;
+}
+
 function DayColumn({
   events,
   first,
@@ -36,36 +70,35 @@ function DayColumn({
   onOpenEvent?: (event: CalendarEvent) => void;
   single: boolean;
 }) {
-  const starts = [...new Set(events.flatMap((e) => (e.hour === undefined ? [] : [e.hour])))];
   return (
     <div className="relative min-w-0 border-l border-border">
       {hours.map((hour) => (
         <div className="h-11 border-t border-border" key={hour} />
       ))}
-      {starts.map((start) => {
-        const group = events.filter((event) => event.hour === start);
-        const length = Math.max(...group.map((event) => (event.endHour ?? start + 1) - start));
-        return (
+      <div className="absolute inset-x-1 top-0">
+        {placeEvents(events).map(({ end, event, lane, lanes, start }) => (
           <div
-            className="absolute inset-x-1 flex gap-1 py-0.5"
-            key={start}
-            style={{ height: `${length * HOUR_REM}rem`, top: `${(start - first) * HOUR_REM}rem` }}
+            className="absolute px-0.5 py-0.5"
+            key={event.id}
+            style={{
+              height: `${(end - start) * HOUR_REM}rem`,
+              left: `${(lane / lanes) * 100}%`,
+              top: `${(start - first) * HOUR_REM}rem`,
+              width: `${100 / lanes}%`,
+            }}
           >
-            {group.map((event) => (
-              <SchedulingEvent
-                className="h-full"
-                // A one-hour slot only has room for the title and time.
-                context={single && length > 1 ? event.description : undefined}
-                key={event.id}
-                onSelect={onOpenEvent ? () => onOpenEvent(event) : undefined}
-                presentation="block"
-                time={range(event)}
-                title={event.title}
-              />
-            ))}
+            <SchedulingEvent
+              className="h-full"
+              // A one-hour slot only has room for the title and time.
+              context={single && end - start > 1 ? event.description : undefined}
+              onSelect={onOpenEvent ? () => onOpenEvent(event) : undefined}
+              presentation="block"
+              time={range(event)}
+              title={event.title}
+            />
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }

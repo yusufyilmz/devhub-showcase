@@ -59,6 +59,8 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
 
   if (props.href !== undefined) {
     const { href, ...anchor } = rest as ComponentProps<"a"> & { href: string };
+    // A link cannot be disabled, so it loses its destination, handler and place in the tab order.
+    const disabled = state === "disabled";
     return (
       <a
         className={classes}
@@ -66,6 +68,13 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
         data-state={state}
         href={href}
         {...anchor}
+        {...(disabled && {
+          "aria-disabled": true,
+          href: undefined,
+          onClick: undefined,
+          role: "link",
+          tabIndex: undefined,
+        })}
       >
         {content}
       </a>

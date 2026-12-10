@@ -90,11 +90,20 @@ export function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       {...props}
     >
-      {icon}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
-      {shortcut ? (
-        <span className="ml-auto text-muted-foreground text-xs tracking-widest">{shortcut}</span>
-      ) : null}
+      {/* With asChild the child is the item itself, such as a link, so nothing wraps it. */}
+      {props.asChild ? (
+        children
+      ) : (
+        <>
+          {icon}
+          <span className="min-w-0 flex-1 truncate">{children}</span>
+          {shortcut ? (
+            <span className="ml-auto text-muted-foreground text-xs tracking-widest">
+              {shortcut}
+            </span>
+          ) : null}
+        </>
+      )}
     </DropdownMenuPrimitive.Item>
   );
 }

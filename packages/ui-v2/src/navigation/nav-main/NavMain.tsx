@@ -6,6 +6,12 @@ import { useContext, useState } from "react";
 import { cn } from "cn";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../../overlays/dropdown-menu";
 import { SidebarCollapsedContext, SidebarNavRow } from "../sidebar-nav-row/SidebarNavRow";
 
 export type NavMainLink = {
@@ -35,15 +41,34 @@ function NavMainGroup({ item, linkAs }: { item: NavMainItem; linkAs?: ElementTyp
   const [open, setOpen] = useState(subItems.some((sub) => sub.active));
 
   if (collapsed) {
+    // The rail has no room for sub-links, so they open in a menu. A parent destination leads it.
+    const links = item.href || item.onSelect ? [item, ...subItems] : subItems;
+    const Link: ElementType = linkAs ?? "a";
     return (
-      <SidebarNavRow
-        active={item.active}
-        href={item.href}
-        icon={item.icon}
-        label={item.title}
-        linkAs={linkAs}
-        onClick={item.onSelect}
-      />
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <SidebarNavRow
+            active={item.active || subItems.some((sub) => sub.active)}
+            icon={item.icon}
+            label={item.title}
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent label={item.title} side="right">
+          {links.map((link) =>
+            link.href ? (
+              <DropdownMenuItem asChild key={link.title} onSelect={link.onSelect}>
+                <Link aria-current={link.active ? "page" : undefined} href={link.href}>
+                  {link.title}
+                </Link>
+              </DropdownMenuItem>
+            ) : (
+              <DropdownMenuItem key={link.title} onSelect={link.onSelect}>
+                {link.title}
+              </DropdownMenuItem>
+            ),
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
     );
   }
 

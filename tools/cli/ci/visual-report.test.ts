@@ -55,4 +55,14 @@ describe("renderPage", () => {
   it("says when there is no report", () => {
     expect(renderPage(null, [], read)).toContain("No report was produced");
   });
+
+  it("keeps the screenshots of a failed attempt when the retry passes", () => {
+    const flaky = report("flaky", ["home-expected.png", "home-actual.png", "home-diff.png"]);
+    flaky.suites[0]?.specs[0]?.tests[0]?.results.reverse();
+
+    const html = renderPage(flaky, [], read);
+
+    expect(html).toContain("data:image/png;base64,AAAA");
+    expect(html).not.toContain("No screenshots");
+  });
 });
