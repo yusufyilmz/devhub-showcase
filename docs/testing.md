@@ -129,4 +129,4 @@ Distinguish local checks, GitHub `Verify`, deployed smoke checks and external-se
 
 The [UI v2 visual tests workflow](../.github/workflows/chromatic-ui-v2.yml) sends screenshots of the `packages/ui-v2` stories to Chromatic when UI v2 components, the theme or the Storybook setup change, and only for the affected stories (CSS changes capture all of them). Only one story per component is captured: `Default`, or the first one when there is none. Changes on `main` become the baseline; changes on other branches wait for review in Chromatic and do not fail the run. The run is skipped until the `CHROMATIC_PROJECT_TOKEN` repository secret exists.
 
-To build the same Storybook locally: `STORYBOOK_SCOPE=ui-v2 pnpm --filter storybook-app build-storybook`.
+To build the same Storybook locally: `pnpm --filter storybook-app build-storybook:ui-v2`. A manual `npx chromatic` run from `apps/storybook-app` uses that script through `chromatic.config.json`, so `@shared/ui` stories are not sent.

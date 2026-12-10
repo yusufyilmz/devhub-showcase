@@ -19,7 +19,8 @@ export type ProfileMenuItemProps =
   | (ComponentProps<"button"> & ProfileMenuItemCommon & { href?: undefined });
 
 const stateClass: Record<ProfileMenuItemState, string> = {
-  default: "text-foreground hover:bg-muted focus-visible:bg-muted",
+  default:
+    "text-foreground hover:bg-primary/12 hover:text-primary focus-visible:bg-primary/12 focus-visible:text-primary",
   destructive: "text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10",
   disabled: "pointer-events-none cursor-not-allowed text-muted-foreground opacity-50",
   focus: "bg-muted text-foreground ring-2 ring-ring",
@@ -38,8 +39,8 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
     ...rest
   } = props;
   const classes = cn(
-    "flex w-full min-w-0 items-center gap-2 rounded-md text-left text-sm font-medium no-underline outline-none cursor-pointer transition-colors duration-150 focus-visible:bg-muted",
-    density === "comfortable" ? "min-h-10 px-3 py-2" : "min-h-8 px-2 py-1.5",
+    "flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-[7px] text-left text-sm no-underline outline-none cursor-pointer transition-colors duration-150",
+    density === "comfortable" ? "min-h-11" : "min-h-10",
     stateClass[state],
     className,
   );
@@ -48,7 +49,7 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
       {showIcon && icon ? (
         <span
           aria-hidden="true"
-          className="inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-4"
+          className="inline-flex size-[17px] shrink-0 items-center justify-center [&_svg]:size-[17px]"
         >
           {icon}
         </span>

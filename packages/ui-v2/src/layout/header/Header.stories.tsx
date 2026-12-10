@@ -1,30 +1,29 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { MenuItems } from "../../navigation/menu-items";
+import { Wordmark } from "../../navigation/wordmark";
 import { Header } from "./Header";
 
-const brand = <span className="text-sm font-semibold text-foreground">Fictional Studio</span>;
+const brand = <Wordmark initials="Fictional Studio" />;
 
 const navigation = (
-  <nav aria-label="Primary" className="flex min-w-0 items-center gap-xs text-sm text-foreground">
-    <a className="rounded-lg px-sm py-xs" href="#examples">
-      Examples
-    </a>
-    <a className="rounded-lg px-sm py-xs" href="#themes">
-      Themes
-    </a>
-    <a className="rounded-lg px-sm py-xs" href="#sections">
-      Sections
-    </a>
-  </nav>
+  <MenuItems
+    aria-label="Primary"
+    items={[
+      { active: true, href: "#examples", label: "Examples" },
+      { href: "#themes", label: "Themes" },
+      { href: "#sections", label: "Sections" },
+    ]}
+  />
 );
 
 const actions = (
-  <>
-    <Button size="sm" variant="outline">
-      Sign in
-    </Button>
-  </>
+  <Button variant="outline">
+    My studio
+    <ArrowUpRight aria-hidden="true" />
+  </Button>
 );
 
 const meta = {

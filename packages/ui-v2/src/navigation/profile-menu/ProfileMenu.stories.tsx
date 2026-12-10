@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Briefcase, LogOut, Pencil } from "lucide-react";
+import { Bookmark, Briefcase, CreditCard, Folders, LogOut, Pencil } from "lucide-react";
 
 import { ProfileMenuItem } from "../profile-menu-item";
 import { ProfileMenu } from "./ProfileMenu";
+import { ProfileMenuGroup } from "./ProfileMenuGroup";
 
 const meta = {
   args: { handle: "@yusufyilmz", initials: "YY", name: "Yusuf Yılmaz" },
@@ -19,15 +20,32 @@ export const Desktop: Story = {
   args: {
     children: (
       <>
-        <ProfileMenuItem href="#" icon={<Pencil />}>
-          Edit profile
-        </ProfileMenuItem>
-        <ProfileMenuItem href="#" icon={<Briefcase />}>
-          My portfolio
-        </ProfileMenuItem>
-        <ProfileMenuItem icon={<LogOut />} state="destructive">
-          Sign out
-        </ProfileMenuItem>
+        <ProfileMenuGroup label="Portfolio">
+          <ProfileMenuItem href="#" icon={<Folders />}>
+            My portfolio
+          </ProfileMenuItem>
+          <ProfileMenuItem href="#" icon={<Pencil />}>
+            Edit profile
+          </ProfileMenuItem>
+        </ProfileMenuGroup>
+        <ProfileMenuGroup label="Jobs">
+          <ProfileMenuItem href="#" icon={<Briefcase />}>
+            Job Hunter
+          </ProfileMenuItem>
+          <ProfileMenuItem href="#" icon={<Bookmark />}>
+            Saved jobs
+          </ProfileMenuItem>
+        </ProfileMenuGroup>
+        <ProfileMenuGroup>
+          <ProfileMenuItem href="#" icon={<CreditCard />}>
+            Plan and billing
+          </ProfileMenuItem>
+        </ProfileMenuGroup>
+        <ProfileMenuGroup>
+          <ProfileMenuItem icon={<LogOut />} state="destructive">
+            Sign out
+          </ProfileMenuItem>
+        </ProfileMenuGroup>
       </>
     ),
   },

@@ -2,6 +2,7 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import { Tag } from "../../feedback/tag";
+import { barSurfaceClass } from "../header/surface";
 
 export const editorSaveStatuses = [
   "draft",
@@ -69,7 +70,7 @@ export function EditorToolbar({
 
   return (
     <div
-      className={cn("@container rounded-lg border border-border bg-card p-sm", className)}
+      className={cn("@container p-sm", barSurfaceClass, className)}
       data-size={size}
       data-slot="editor-toolbar"
       data-status={status}
@@ -92,11 +93,11 @@ export function EditorToolbar({
           <nav aria-label="Pages" className="flex shrink-0 gap-1">
             <Button
               aria-current="page"
-              className="flex-1 border-b-2 border-b-primary"
+              className="flex-1 bg-primary/12 text-primary hover:bg-primary/12 hover:text-primary"
               disabled={!onHome}
               onClick={onHome}
               size="sm"
-              variant="outline"
+              variant="ghost"
             >
               Home
             </Button>
