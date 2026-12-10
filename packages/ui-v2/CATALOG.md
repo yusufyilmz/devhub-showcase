@@ -36,7 +36,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `class-variance-authority`  | `^0.7.1`         | dependencies    |
 | `cn`                        | `^0.5.2`         | dependencies    |
 | `framer-motion`             | `^14.14.0`       | dependencies    |
-| `lucide-react`              | `^1.86.0`        | dependencies    |
+| `lucide-react`              | `^1.87.0`        | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@storybook/react-vite`     | `^11.0.2`        | devDependencies |

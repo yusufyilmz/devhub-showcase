@@ -49,7 +49,7 @@ No public package export map or main entry is declared.
 | `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
-| `lucide-react`              | `^1.86.0`        | dependencies    |
+| `lucide-react`              | `^1.87.0`        | dependencies    |
 | `next`                      | `16.4.6`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |

@@ -101,7 +101,7 @@ catalog:
   "@storybook/addon-vitest": ^11.0.2
   "@storybook/addon-a11y": ^11.0.2
   "cn": "^0.5.2"
-  "lucide-react": ^1.86.0
+  "lucide-react": ^1.87.0
   "short-uuid": "^6.0.3"
   "flat": "^6.0.1"
   "beautify-console-log": "^1.4.0"
