@@ -83,14 +83,20 @@ Run these from the repository root.
 | --- | --- |
 | `pnpm dev` | Start workspace development through Turborepo |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
-| `pnpm check` | Link, catalog, export, lint, docs, skill, and type checks |
+| `pnpm check:quick` | Combined Biome, complexity and export checks |
+| `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
+| `pnpm check` | Full static checks, including architecture and cycles |
+| `pnpm verify` / `pnpm verify:full` | Full verification / verification plus maintenance audits |
+| `pnpm audit:quality` | Package lint, duplicates and dependency hygiene |
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
 | `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
 | `pnpm test` / `pnpm test:watch` | Unit tests / watch mode |
 | `pnpm --filter mezatonline test` | Mezatonline unit tests |
 | `pnpm test:coverage` | V8 coverage for the configured source subset |
 | `pnpm build` | Full workspace production build |
-| `pnpm build:studio` / `pnpm --filter mezatonline build` | Production build for one app |
+| `pnpm build:studio` / `pnpm build:mezatonline` | Production build for one app |
+| `pnpm build:storybook` | Static Storybook build |
+| `pnpm test:db:mezatonline` | Marketplace database tests (local fixtures required) |
 | `pnpm test:e2e` / `pnpm --filter mezatonline test:e2e` | MyDevStudio / Mezatonline Playwright suites |
 | `pnpm test:e2e:report` | Open the Studio browser test report |
 | `pnpm storybook` | Storybook for shared UI on port 6006 |

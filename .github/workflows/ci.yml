@@ -93,19 +93,10 @@ jobs:
         run: pnpm check:types
       - name: Code quality
         if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-        run: pnpm check
+        run: pnpm check:ci
       - name: Full lint diagnostics on failure
         if: ${{ failure() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
         run: pnpm exec biome check . --diagnostic-level=error --max-diagnostics=none
-      - name: Circular dependencies
-        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-        run: pnpm check:circular
-      - name: Architecture boundaries
-        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-        run: pnpm check:architecture
-      - name: Dependency vulnerability audit
-        if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
-        run: pnpm check:security
 
   unit:
     if: ${{ github.event.repository.private == false }}
@@ -197,7 +188,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build Storybook
-        run: pnpm --filter storybook-app build-storybook
+        run: pnpm build:storybook
 
   browser-studio:
     if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
