@@ -1,25 +1,62 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { TrendingDown, TrendingUp } from "lucide-react";
 
-import { Card } from "../card";
+import { Badge } from "../../feedback/badge";
+import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "../card";
+import { cardStoryImages } from "../story-images";
 import { CardGroup } from "./CardGroup";
 
-const items = [
-  <Card description="Last 30 days" key="a" title="Visitors">
-    1,240
-  </Card>,
-  <Card description="Sent this month" key="b" title="Messages">
-    86
-  </Card>,
-  <Card description="Open this week" key="c" title="Bookings">
-    12
-  </Card>,
-  <Card description="Across all pages" key="d" title="Ratings">
-    4.8
-  </Card>,
+const metrics = [
+  {
+    change: "+12%",
+    label: "Total views",
+    trend: "Trending up this month",
+    up: true,
+    value: "12.4k",
+  },
+  { change: "+8%", label: "New leads", trend: "Steady growth", up: true, value: "248" },
+  { change: "-4%", label: "Avg. session", trend: "Slightly down", up: false, value: "3m 42s" },
+  { change: "+0.6%", label: "Conversion", trend: "Above target", up: true, value: "4.6%" },
+].map((metric) => (
+  <Card interaction="static" key={metric.label}>
+    <CardHeader>
+      <CardTitle className="text-2xl tabular-nums">{metric.value}</CardTitle>
+      <CardDescription>{metric.label}</CardDescription>
+      <CardAction>
+        <Badge>
+          {metric.up ? <TrendingUp aria-hidden /> : <TrendingDown aria-hidden />}
+          {metric.change}
+        </Badge>
+      </CardAction>
+    </CardHeader>
+    <CardFooter className="text-sm font-medium">{metric.trend}</CardFooter>
+  </Card>
+));
+
+const pictures = [
+  { src: cardStoryImages.morning, title: "Morning light" },
+  { src: cardStoryImages.evening, title: "Evening glow" },
+  { src: cardStoryImages.noon, title: "Studio desk" },
+].map((picture) => (
+  <Card className="gap-0 overflow-hidden p-0" interaction="static" key={picture.title}>
+    {/* biome-ignore lint/performance/noImgElement: stories use inline artwork. */}
+    <img alt="" className="aspect-video w-full object-cover" src={picture.src} />
+    <p className="px-4 py-3 font-medium">{picture.title}</p>
+  </Card>
+));
+
+const rows = [
+  {
+    content: "Short description and supporting detail shown when the row is expanded.",
+    id: "overview",
+    title: "Project overview",
+  },
+  { content: "Phases, owners and dates.", id: "process", title: "Process and timeline" },
+  { content: "What each package includes.", id: "pricing", title: "Pricing and packages" },
 ];
 
 const meta = {
-  args: { children: items, group: "metrics" },
+  args: { children: metrics, group: "metrics" },
   component: CardGroup,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
@@ -30,6 +67,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Metrics: Story = {};
-export const Focus: Story = { args: { group: "focus" } };
-export const Expandable: Story = { args: { group: "expandable" } };
-export const ExpandableOpen: Story = { args: { defaultOpen: true, group: "expandable" } };
+export const Focus: Story = { args: { children: pictures, group: "focus" } };
+export const Expandable: Story = { args: { group: "expandable", items: rows } };
+export const ExpandableOpen: Story = {
+  args: { defaultOpenId: "overview", group: "expandable", items: rows },
+};

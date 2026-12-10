@@ -117,6 +117,7 @@ export function RevealCard({
       data-mode={mode}
       data-slot="reveal-card"
       data-state={open ? "expanded" : "compact"}
+      interaction={mode === "quiet" ? "static" : "lift"}
       layout="stack"
       onBlurCapture={onBlurCapture}
       onFocusCapture={onFocusCapture}

@@ -1,22 +1,34 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { cardStoryImages } from "../story-images";
 import { CardProject } from "./CardProject";
 
-// Token-coloured placeholders stand in for project photography.
-const image = (key: string) => (
-  <div className="aspect-video w-full bg-gradient-to-br from-primary/40 to-accent" key={key} />
+const image = (src: string, alt: string) => (
+  // biome-ignore lint/performance/noImgElement: stories use inline artwork.
+  <img alt={alt} key={alt} src={src} />
 );
 
 const meta = {
   args: {
     caseStudyHref: "#case-study",
     description: "An editorial collection of landscapes and quiet observations.",
-    images: [image("a"), image("b"), image("c")],
+    images: [
+      image(cardStoryImages.morning, "Morning ridge"),
+      image(cardStoryImages.evening, "Evening ridge"),
+      image(cardStoryImages.noon, "Midday ridge"),
+    ],
     media: "single",
     projectHref: "#project",
     title: "Field photographs",
   },
   component: CardProject,
+  decorators: [
+    (Story) => (
+      <div className="max-w-sm">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI v2/Cards/CardProject",
@@ -27,7 +39,12 @@ type Story = StoryObj<typeof meta>;
 
 export const SingleImage: Story = {};
 export const Carousel: Story = {
-  args: { media: "carousel", showTeam: true, team: "Mina Chen, Sam Lee" },
+  args: {
+    avatars: [{ initials: "MC" }, { initials: "SL" }],
+    media: "carousel",
+    showTeam: true,
+    team: "Mina Chen, Sam Lee",
+  },
 };
 export const NoMedia: Story = { args: { media: "none" } };
 export const LinksHidden: Story = { args: { showCaseStudy: false, showProjectLink: false } };

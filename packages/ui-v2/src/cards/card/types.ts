@@ -20,6 +20,10 @@ export type CardProps = Omit<ComponentProps<"article">, "title"> & {
   appearance?: CardAppearance;
   /** Figma `Accent` (`position`): a bar on one edge. */
   accent?: CardAccent;
+  /** Replaces the accent bar's primary, secondary and accent gradient. */
+  accentGradient?: string;
+  /** Accent bar thickness in pixels. Default 4. */
+  accentSize?: number;
   /** Figma `pattern`: a dot or grid texture. */
   pattern?: CardPattern;
   /** Figma `backdrop`: a tinted wash behind the content. */
@@ -30,6 +34,15 @@ export type CardProps = Omit<ComponentProps<"article">, "title"> & {
   hoverEffect?: CardHoverEffect;
   /** Figma `Animation`: a src/motion preset on mount. */
   motion?: CardMotion;
+  /** `lift` tints the border and surface on hover and focus; `static` leaves the card still. */
+  interaction?: "lift" | "static";
+  /** Delay before the entrance or fade motion, in milliseconds. */
+  motionDelay?: number;
+  /** Give the card's surface to one caller-owned element, such as a link. */
+  asChild?: boolean;
+  /** Let content such as a popover spill past a decorated card. */
+  allowOverflow?: boolean;
+  fullWidth?: boolean;
   /** Stack adds padding and gap; plain leaves the content unpadded. */
   layout?: CardLayout;
   title?: ReactNode;

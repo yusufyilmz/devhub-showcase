@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PenTool, Wrench } from "lucide-react";
+import { Braces, Database, Layers, Terminal, Workflow } from "lucide-react";
 
 import { CardTools } from "./CardTools";
 
 const tools = [
-  { icon: <Wrench className="size-4" />, label: "Settings" },
-  { href: "#design", icon: <PenTool className="size-4" />, label: "Design" },
+  { icon: <Terminal className="size-5" />, label: "Terminal" },
+  { icon: <Braces className="size-5" />, label: "Code" },
+  { icon: <Layers className="size-5" />, label: "Layers" },
+  { href: "#workflow", icon: <Workflow className="size-5" />, label: "Workflow" },
+  { icon: <Database className="size-5" />, label: "Database" },
 ];
 
 const meta = {
@@ -15,6 +18,13 @@ const meta = {
     tools,
   },
   component: CardTools,
+  decorators: [
+    (Story) => (
+      <div className="max-w-sm">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI v2/Cards/CardTools",

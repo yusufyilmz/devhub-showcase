@@ -24,8 +24,7 @@ export type CardToolsProps = Omit<ComponentProps<"article">, "title"> & {
   tools: CardTool[];
 };
 
-const liftClass =
-  "[translate:0_-2px] transition-[translate] duration-200 motion-reduce:transition-none";
+const liftClass = "[translate:0_-4px]";
 
 /**
  * Titled card with a row of tool icons. The icons lift when the card is hovered or a tool is
@@ -40,53 +39,54 @@ export function CardTools({
   ...props
 }: CardToolsProps) {
   const iconClass = cn(
-    "flex size-9 items-center justify-center rounded-md border border-border bg-muted text-foreground transition-[translate] duration-200 motion-reduce:transition-none",
-    "group-hover:[translate:0_-2px] group-focus-within:[translate:0_-2px]",
+    "flex size-10 items-center justify-center rounded-md border border-border/60 bg-card text-primary transition-[translate] duration-200 motion-reduce:transition-none",
+    "group-hover:[translate:0_-4px] group-focus-within:[translate:0_-4px]",
     state === "hover" && liftClass,
   );
 
   return (
     <article
       className={cn(
-        "group flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground",
+        "group flex min-w-0 flex-col gap-4 rounded-xl border border-border/75 bg-card p-4 text-card-foreground",
         className,
       )}
       data-slot="card-tools"
       data-state={state}
       {...props}
     >
+      <ul className="flex flex-wrap justify-center gap-2 rounded-lg border border-border/60 bg-muted/60 px-3 py-4">
+        {tools.map((tool, index) => {
+          const style = { transitionDelay: `${index * 40}ms` };
+          return (
+            <li key={tool.label}>
+              {tool.href ? (
+                <a
+                  className={cn(iconClass, "focus-visible:outline-2 focus-visible:outline-ring")}
+                  href={tool.href}
+                  style={style}
+                >
+                  <span aria-hidden className="flex">
+                    {tool.icon}
+                  </span>
+                  <span className="sr-only">{tool.label}</span>
+                </a>
+              ) : (
+                <span aria-label={tool.label} className={iconClass} role="img" style={style}>
+                  <span aria-hidden className="flex">
+                    {tool.icon}
+                  </span>
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
       <header className="flex min-w-0 flex-col gap-1">
         <h3 className="text-base font-semibold leading-5">{title}</h3>
         {description ? (
           <p className="text-sm leading-5 text-muted-foreground">{description}</p>
         ) : null}
       </header>
-      <ul className="flex flex-wrap gap-2">
-        {tools.map((tool) => (
-          <li key={tool.label}>
-            {tool.href ? (
-              <a
-                className={cn(
-                  iconClass,
-                  "rounded-md focus-visible:outline-2 focus-visible:outline-ring",
-                )}
-                href={tool.href}
-              >
-                <span aria-hidden className="flex">
-                  {tool.icon}
-                </span>
-                <span className="sr-only">{tool.label}</span>
-              </a>
-            ) : (
-              <span aria-label={tool.label} className={iconClass} role="img">
-                <span aria-hidden className="flex">
-                  {tool.icon}
-                </span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
     </article>
   );
 }

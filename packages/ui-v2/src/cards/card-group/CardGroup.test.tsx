@@ -14,28 +14,31 @@ describe("CardGroup", () => {
     expect(group?.className).toContain("grid");
   });
 
-  it("gives the first card two columns in focus", () => {
+  it("dims the cards that are not hovered in focus", () => {
     const { container } = render(<CardGroup group="focus">{["a", "b", "c"]}</CardGroup>);
-    expect(container.querySelector("[data-slot='card-group']")?.className).toContain(
-      "[&>*:first-child]:md:col-span-2",
-    );
+    expect(container.querySelector("[data-slot='card-group']")?.className).toContain("opacity-70");
   });
 
-  it("folds expandable cards behind a toggle that reports aria-expanded", () => {
-    render(<CardGroup group="expandable">{["First", "Second"]}</CardGroup>);
-    const toggle = screen.getByRole("button", { name: "Show more" });
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    const region = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+  it("opens expandable rows from their own button", () => {
+    render(
+      <CardGroup
+        defaultOpenId="one"
+        group="expandable"
+        items={[
+          { content: "First notes", id: "one", title: "First" },
+          { content: "Second notes", id: "two", title: "Second" },
+        ]}
+      />,
+    );
+    const second = screen.getByRole("button", { name: "Second" });
+    const region = document.getElementById(second.getAttribute("aria-controls") ?? "");
+    expect(screen.getByRole("button", { name: "First" }).getAttribute("aria-expanded")).toBe(
+      "true",
+    );
     expect(region?.hasAttribute("hidden")).toBe(true);
 
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("button", { name: "Show less" })).toBeTruthy();
+    fireEvent.click(second);
+    expect(second.getAttribute("aria-expanded")).toBe("true");
     expect(region?.hasAttribute("hidden")).toBe(false);
-  });
-
-  it("does not render a toggle when there is only one expandable card", () => {
-    render(<CardGroup group="expandable">{["Only"]}</CardGroup>);
-    expect(screen.queryByRole("button")).toBeNull();
   });
 });

@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { cardStoryImages } from "../story-images";
 import { CardContent } from "./CardContent";
 
-// A token-coloured placeholder stands in for photography, so the scrim and copy can be checked.
-const media = <div className="size-full bg-gradient-to-br from-primary/40 to-accent" />;
+const media = (
+  // biome-ignore lint/performance/noImgElement: stories use inline artwork.
+  <img alt="" className="size-full object-cover" src={cardStoryImages.evening} />
+);
 
 const meta = {
   args: {
@@ -14,6 +17,13 @@ const meta = {
     title: "Field notes",
   },
   component: CardContent,
+  decorators: [
+    (Story) => (
+      <div className="max-w-md">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI v2/Cards/CardContent",

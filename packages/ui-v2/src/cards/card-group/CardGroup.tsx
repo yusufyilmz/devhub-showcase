@@ -3,84 +3,98 @@
 import { type ComponentProps, type ReactNode, useId, useState } from "react";
 
 import { cn } from "cn";
+import { ChevronDown } from "lucide-react";
 
 export type CardGroupVariant = "metrics" | "focus" | "expandable";
 
+export type CardGroupItem = {
+  id: string;
+  title: string;
+  content: ReactNode;
+  /** Small decorative image before the title. */
+  thumbnail?: string;
+};
+
 export type CardGroupProps = Omit<ComponentProps<"div">, "children"> & {
-  /** Figma `group`. Metrics is an even grid, focus gives the first card two columns, expandable folds the rest. */
+  /** Figma `group`. Metrics is an even grid, focus dims the cards you are not on, expandable is a list of rows. */
   group?: CardGroupVariant;
-  /** Cards to group. For expandable, the first card stays visible and the rest fold away. */
-  children: ReactNode[];
-  /** Label for the toggle that opens the folded cards (expandable only). */
-  expandLabel?: string;
-  /** Start with the folded cards open (expandable only). */
-  defaultOpen?: boolean;
+  /** Cards to lay out in metrics and focus. */
+  children?: ReactNode;
+  /** Rows for expandable. Each opens on its own. */
+  items?: readonly CardGroupItem[];
+  /** The row that starts open. */
+  defaultOpenId?: string;
 };
 
 const groupClasses: Record<CardGroupVariant, string> = {
-  expandable: "flex flex-col gap-4",
-  focus: "grid gap-4 md:grid-cols-3 [&>*:first-child]:md:col-span-2",
-  metrics: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
+  expandable: "flex flex-col gap-2",
+  focus:
+    "grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-3 [&>*]:motion-safe:transition-opacity [@media(hover:hover)_and_(pointer:fine)]:[&:has(>*:hover)>*:not(:hover)]:opacity-70",
+  metrics: "grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-3",
 };
 
-/**
- * Arranges a set of cards. Metrics, focus and expandable share one gap. Expandable uses a button
- * with `aria-expanded`, so keyboard and touch users open the same content as pointer users.
- */
+function ExpandableRow({ item, defaultOpen }: { item: CardGroupItem; defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const regionId = useId();
+  return (
+    <div className="min-w-0 rounded-xl border border-border/75 bg-card text-card-foreground">
+      <h3>
+        <button
+          aria-controls={regionId}
+          aria-expanded={open}
+          className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          onClick={() => setOpen((value) => !value)}
+          type="button"
+        >
+          {item.thumbnail ? (
+            // biome-ignore lint/performance/noImgElement: Cards accept portable image sources.
+            <img alt="" className="size-10 shrink-0 rounded-md object-cover" src={item.thumbnail} />
+          ) : null}
+          <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
+          <ChevronDown
+            aria-hidden
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground motion-safe:transition-transform",
+              open && "rotate-180",
+            )}
+          />
+        </button>
+      </h3>
+      <div
+        className={cn(
+          "mx-4 border-t border-border/60 pt-3 pb-4 text-sm leading-relaxed text-muted-foreground",
+          open && "motion-expand",
+        )}
+        hidden={!open}
+        id={regionId}
+      >
+        {item.content}
+      </div>
+    </div>
+  );
+}
+
+/** Arranges a set of cards, or lists rows that open one at a time or together. */
 export function CardGroup({
   children,
   className,
-  defaultOpen = false,
-  expandLabel = "Show more",
+  defaultOpenId,
   group = "metrics",
+  items = [],
   ...props
 }: CardGroupProps) {
-  const [open, setOpen] = useState(defaultOpen);
-  const regionId = useId();
-  const items = Array.isArray(children) ? children : [children];
-
-  if (group !== "expandable") {
-    return (
-      <div
-        className={cn(groupClasses[group], className)}
-        data-group={group}
-        data-slot="card-group"
-        {...props}
-      >
-        {items}
-      </div>
-    );
-  }
-
-  const [first, ...rest] = items;
   return (
     <div
-      className={cn(groupClasses.expandable, className)}
+      className={cn(groupClasses[group], className)}
       data-group={group}
       data-slot="card-group"
       {...props}
     >
-      {first}
-      {rest.length > 0 ? (
-        <>
-          <button
-            aria-controls={regionId}
-            aria-expanded={open}
-            className="self-start rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-            onClick={() => setOpen((value) => !value)}
-            type="button"
-          >
-            {open ? "Show less" : expandLabel}
-          </button>
-          <div
-            className={cn("flex flex-col gap-4", !open && "hidden")}
-            hidden={!open}
-            id={regionId}
-          >
-            {rest}
-          </div>
-        </>
-      ) : null}
+      {group === "expandable"
+        ? items.map((item) => (
+            <ExpandableRow defaultOpen={item.id === defaultOpenId} item={item} key={item.id} />
+          ))
+        : children}
     </div>
   );
 }

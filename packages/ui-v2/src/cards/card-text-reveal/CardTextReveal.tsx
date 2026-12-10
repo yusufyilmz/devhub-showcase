@@ -48,7 +48,7 @@ export function CardTextReveal({
       <button
         aria-controls={regionId}
         aria-expanded={open}
-        className="flex items-center justify-between gap-2 rounded-md text-left text-base font-semibold leading-6 focus-visible:outline-2 focus-visible:outline-ring"
+        className="flex items-center justify-between gap-2 min-h-9 cursor-pointer rounded-md text-left text-base font-semibold leading-6 focus-visible:outline-2 focus-visible:outline-ring"
         disabled={state !== undefined}
         onClick={() => setInternalOpen((value) => !value)}
         type="button"
@@ -62,7 +62,14 @@ export function CardTextReveal({
           )}
         />
       </button>
-      <div className="text-sm leading-5 text-muted-foreground" hidden={!open} id={regionId}>
+      <div
+        className={cn(
+          "border-t border-border/60 pt-3 text-sm leading-relaxed text-muted-foreground",
+          open && "motion-expand",
+        )}
+        hidden={!open}
+        id={regionId}
+      >
         {children}
       </div>
     </article>

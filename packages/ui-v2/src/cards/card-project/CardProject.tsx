@@ -2,6 +2,16 @@ import { Children, type ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { studioButtonVariants } from "../../actions/studio-button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselStatus,
+} from "../../displays/carousel";
+import { Avatar } from "../../feedback/avatar";
 import { Card, type CardProps } from "../card";
 
 export type CardProjectMedia = "none" | "single" | "carousel";
@@ -17,31 +27,96 @@ export type CardProjectProps = Omit<CardProps, "children" | "layout" | "title"> 
   showTeam?: boolean;
   /** Team members or roles shown under the copy. */
   team?: ReactNode;
+  /** Team avatars, shown as an overlapping group. */
+  avatars?: readonly { alt?: string; initials: string; src?: string }[];
   /** Figma `Show case study`. */
   showCaseStudy?: boolean;
   /** Link to the case study. */
   caseStudyHref?: string;
+  caseStudyLabel?: string;
   /** Figma `Show project link`. */
   showProjectLink?: boolean;
   /** Link to the live project. */
   projectHref?: string;
-  /** Figma `Media`: none, one image, or a scroll-snap carousel of images. */
+  projectLabel?: string;
+  /** Extra content under the actions. */
+  children?: ReactNode;
+  /** Figma `Media`: none, one image, or a carousel with previous and next controls. */
   media?: CardProjectMedia;
   /** Figma `Image` slot. `single` shows the first; `carousel` shows all. */
   images?: ReactNode[];
 };
 
+const frameClass = "aspect-video w-full overflow-hidden [&>*]:size-full [&_img]:object-cover";
+const controlClass = "absolute top-1/2 -translate-y-1/2 rounded-full bg-card/90";
+
+function ProjectMedia({ images, media }: { images: ReactNode[]; media: CardProjectMedia }) {
+  if (media === "none" || images.length === 0) return null;
+  if (media === "single") {
+    return (
+      <div className={frameClass} data-media={media}>
+        {images[0]}
+      </div>
+    );
+  }
+  return (
+    <Carousel aria-label="Project images" className="gap-0" data-media={media} tabIndex={0}>
+      <div className="relative">
+        <CarouselContent className="ml-0">
+          {Children.map(images, (image) => (
+            <CarouselItem className="pl-0">
+              <div className={frameClass}>{image}</div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        {images.length > 1 ? (
+          <>
+            <CarouselPrevious className={cn(controlClass, "left-2")} />
+            <CarouselNext className={cn(controlClass, "right-2")} />
+            <CarouselStatus className="absolute inset-x-0 bottom-2 justify-center [&>span]:sr-only" />
+          </>
+        ) : null}
+      </div>
+    </Carousel>
+  );
+}
+
+function ProjectActions({ links }: { links: { href: string; label: string; primary: boolean }[] }) {
+  if (links.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {links.map((link) => (
+        <a
+          className={studioButtonVariants({
+            appearance: "classic",
+            size: "sm",
+            variant: link.primary ? "primary" : "outline",
+          })}
+          href={link.href}
+          key={link.label}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 /**
- * Project summary on the Card family. Its links are plain anchors, so they keep the browser's
- * default focus and touch behaviour. The carousel scrolls natively and can be used with a keyboard.
+ * Project summary on the Card family: media on top, then the copy, the team and the actions. The
+ * actions are plain anchors that look like buttons, so they keep the browser's link behaviour.
  */
 export function CardProject({
+  avatars = [],
   caseStudyHref,
+  caseStudyLabel = "Read case study",
+  children,
   className,
   description,
   images = [],
   media = "none",
   projectHref,
+  projectLabel = "View project",
   showCaseStudy = true,
   showDescription = true,
   showProjectLink = true,
@@ -50,58 +125,41 @@ export function CardProject({
   title,
   ...props
 }: CardProjectProps) {
-  const visibleImages = media === "single" ? images.slice(0, 1) : images;
-  const hasLinks = (showCaseStudy && caseStudyHref) || (showProjectLink && projectHref);
+  const links = [
+    showCaseStudy && caseStudyHref
+      ? { href: caseStudyHref, label: caseStudyLabel, primary: false }
+      : null,
+    showProjectLink && projectHref
+      ? { href: projectHref, label: projectLabel, primary: true }
+      : null,
+  ].filter((link) => link !== null);
 
   return (
-    <Card
-      className={cn("gap-3", className)}
-      description={description}
-      layout="stack"
-      showDescription={showDescription}
-      title={title}
-      {...props}
-    >
-      <div className="flex flex-col gap-3" data-slot="card-project">
-        {media === "carousel" && visibleImages.length > 0 ? (
-          <section
-            aria-label="Project images"
-            className="flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
-            data-media={media}
-            // biome-ignore lint/a11y/noNoninteractiveTabindex: A scrollable region must take focus so keyboard users can scroll it (WCAG 2.1.1).
-            tabIndex={0}
-          >
-            {Children.map(visibleImages, (image) => (
-              <div className="w-full shrink-0 snap-start overflow-hidden rounded-lg">{image}</div>
-            ))}
-          </section>
-        ) : null}
-        {media === "single" && visibleImages.length > 0 ? (
-          <div className="overflow-hidden rounded-lg" data-media={media}>
-            {visibleImages}
-          </div>
-        ) : null}
-        {showTeam && team ? <p className="text-xs text-muted-foreground">{team}</p> : null}
-        {hasLinks ? (
-          <div className="flex flex-wrap gap-4 text-sm font-medium">
-            {showCaseStudy && caseStudyHref ? (
-              <a
-                className="text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                href={caseStudyHref}
-              >
-                Case study
-              </a>
-            ) : null}
-            {showProjectLink && projectHref ? (
-              <a
-                className="text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                href={projectHref}
-              >
-                View project
-              </a>
-            ) : null}
-          </div>
-        ) : null}
+    <Card {...props} className={cn("gap-0 overflow-hidden p-0", className)}>
+      <div className="flex flex-col" data-slot="card-project">
+        <ProjectMedia images={images} media={media} />
+        <div className="flex flex-col items-start gap-3 p-4 wrap-anywhere">
+          <h3 className="text-lg font-semibold leading-tight tracking-tight">{title}</h3>
+          {showDescription && description ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+          ) : null}
+          {avatars.length > 0 ? (
+            <div className="flex -space-x-2">
+              {avatars.map((avatar) => (
+                <Avatar
+                  alt={avatar.alt}
+                  className="ring-2 ring-card"
+                  initials={avatar.initials}
+                  key={avatar.src ?? avatar.initials}
+                  src={avatar.src}
+                />
+              ))}
+            </div>
+          ) : null}
+          {showTeam && team ? <p className="text-xs text-muted-foreground">{team}</p> : null}
+          <ProjectActions links={links} />
+          {children}
+        </div>
       </div>
     </Card>
   );

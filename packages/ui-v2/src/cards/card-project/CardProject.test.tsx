@@ -1,10 +1,24 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CardProject } from "./CardProject";
 
 afterEach(cleanup);
+
+// Embla observes layout and media queries; jsdom has neither.
+class ObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+vi.stubGlobal("IntersectionObserver", ObserverStub);
+vi.stubGlobal("ResizeObserver", ObserverStub);
+vi.stubGlobal("matchMedia", () => ({
+  addEventListener() {},
+  matches: false,
+  removeEventListener() {},
+}));
 
 const images = [
   <span aria-label="One" key="1" role="img" />,
@@ -23,7 +37,9 @@ describe("CardProject", () => {
     );
     expect(screen.getByRole("heading", { name: "Field photographs" })).toBeTruthy();
     expect(screen.getByText("An editorial collection.")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Case study" }).getAttribute("href")).toBe("/case");
+    expect(screen.getByRole("link", { name: "Read case study" }).getAttribute("href")).toBe(
+      "/case",
+    );
     expect(screen.getByRole("link", { name: "View project" }).getAttribute("href")).toBe(
       "/project",
     );
