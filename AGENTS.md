@@ -85,7 +85,9 @@ Read the matching skills for affected apps and packages. Load a linked reference
 - Presentation: [Shared UI](.agents/skills/developing-ui-package/SKILL.md), [Interface localization](.agents/skills/developing-i18n-package/SKILL.md), [Configuration and templates](.agents/skills/developing-config-package/SKILL.md), [PDF rendering](.agents/skills/developing-cv-package/SKILL.md).
 - Services: [Persistence](.agents/skills/developing-lib-package/SKILL.md), [Authentication](.agents/skills/developing-auth-package/SKILL.md), [Assistant models and CV extraction](.agents/skills/developing-assistant-package/SKILL.md).
 - Client and utilities: [Browser hooks and stores](.agents/skills/developing-runtime-package/SKILL.md), [Utilities and logging](.agents/skills/developing-utils-package/SKILL.md), [Trello](.agents/skills/developing-trello-package/SKILL.md).
-- Explicit shortcuts: [Architecture](.agents/skills/repo-architecture/SKILL.md), [Implementation](.agents/skills/repo-development/SKILL.md), [UI review](.agents/skills/repo-ui/SKILL.md), [Checks](.agents/skills/repo-workflow/SKILL.md), [PR preparation](.agents/skills/repo-pr/SKILL.md).
+- Explicit shortcuts: [Architecture](.agents/skills/repo-architecture/SKILL.md), [Implementation](.agents/skills/repo-development/SKILL.md), [UI review](.agents/skills/repo-ui/SKILL.md), [Checks](.agents/skills/repo-workflow/SKILL.md), [PR preparation](.agents/skills/repo-pr/SKILL.md), [Code review](.agents/skills/repo-review/SKILL.md).
+
+When asked to review code, a diff or a pull request, follow [Code review](.agents/skills/repo-review/SKILL.md).
 
 ## Hard constraints
 
