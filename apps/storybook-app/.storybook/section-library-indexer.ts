@@ -26,6 +26,8 @@ function libraryTitle(file: string, exportName: string) {
       }
     }
   }
+
+  return;
 }
 
 export function withSectionLibrary(indexers: Indexer[] = []): Indexer[] {

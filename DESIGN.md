@@ -13,7 +13,7 @@ colors:
   surface-studio-light: "#f6f8fb"
   ink-studio: "#eaf1f9"
   ink-studio-light: "#192a3d"
-  muted: "#757575"
+  muted: "#595959"
   muted-studio: "#a0b1c6"
   muted-studio-light: "#536981"
   hairline: "color-mix(in srgb, #0a0a0a 14%, transparent)"
@@ -29,7 +29,7 @@ colors:
   destructive: "#ff5f53"
   danger-studio: "#ff9499"
   danger-studio-light: "#a82438"
-  ring: "#959595"
+  ring: "#595959"
   card: "#f9f9f9"
   popover: "#ffffff"
 
@@ -274,20 +274,20 @@ Tailwind generates utilities only for folders listed with `@source` in `styles/f
 
 #### Reference palette
 
-The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive actions use the red-600 step, not the brand accent.
+The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive and validation text uses the red-600 step, not the brand accent.
 
 | Token                     | Value     | Use                                           |
 | ------------------------- | --------- | --------------------------------------------- |
 | `{colors.canvas}`         | `#ffffff` | Page and dialog background                    |
 | `{colors.ink}`            | `#0a0a0a` | Primary text and primary buttons              |
 | `{colors.surface}`        | `#f9f9f9` | Cards                                         |
-| `{colors.muted}`          | `#757575` | Secondary text                                |
+| `{colors.muted}`          | `#595959` | Secondary text                                |
 | `{colors.primary}`        | `#0a0a0a` | Default button, badge, selection              |
 | `{colors.on-primary}`     | `#ffffff` | Text on primary                               |
 | `{colors.secondary}`      | `#151515` | Secondary button                              |
 | `{colors.destructive}`    | `#ff5f53` | Destructive text and soft destructive buttons |
 | `{colors.hairline}`       | 14% ink   | Soft borders on cards, fields, and menus      |
-| `{colors.ring}`           | `#959595` | Focus ring                                    |
+| `{colors.ring}`           | `#595959` | Focus ring                                    |
 | `{colors.accent}`         | `#67d8e7` | Published-page accent on the dark canvas      |
 | `{colors.accent-light}`   | `#0d6e84` | Same accent when the published page is light  |
 | `{colors.canvas-studio}`  | `#090f1a` | Published page background                     |
@@ -297,6 +297,24 @@ The component theme defaults to a light gray scale. Brand color is a swap, not a
 Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Switching `data-brand` retints `--primary` and related surfaces. It does not change radii, type, or spacing.
 
 Dark mode inverts the component theme: background becomes `#0a0a0a` and primary becomes `#ffffff`. The published page has its own light theme through `data-theme="light"` on the studio RGB tokens.
+
+#### Roles that differ from the ramp default
+
+These come from the Figma Palette Pilot reconciliation. The source is `packages/theme/src/tokens/palettes.css`.
+
+| Palette       | Roles                            | Value                          |
+| ------------- | -------------------------------- | ------------------------------ |
+| Emerald Light | primary, focus ring / muted text | step 400 `#0c6551` / `#0b765c` |
+| Violet Light  | primary, focus ring, muted text  | step 400 `#7d04e4`             |
+| Slate Light   | primary, focus ring, muted text  | step 400 `#52586f`             |
+| White Light   | muted text, focus ring           | gray 400 `#595959`             |
+| White Dark    | accent foreground                | gray 200 `#151515`             |
+
+Filled danger buttons read `--button-danger-fill` and `--button-danger-text`, not `--destructive`. White, Violet, Emerald, Sand and Slate Light fill with the deep red `#a82438` under white text, because white on red-600 is below 4.5:1.
+
+Gradients have two shared recipes in `tokens/appearance.css`, set with `data-gradient` and matched by the Figma paint styles of the same name: **Subtle** runs 180° from primary to secondary, and **Vivid** runs 120° through accent, primary and secondary. Appearance thumbnails preview these recipes.
+
+Figma covers the Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora palettes. The other 14 exist only in source and are not approved designs. See the [foundation register](docs/designs/ui-v2-foundations.md) for their contrast gaps.
 
 #### Platform backdrop
 
@@ -329,6 +347,8 @@ Component type is Inter, loaded as `--font-heading`, `--font-body`, `--font-labe
 The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 19, 20, 24, and 30px. Section body copy uses `text-body` (`--text-body`, 15px); item titles use `text-item` (`--text-item`, 19px). Both follow the existing Small/Base/Large scale.
 
 `SectionHeading` separates semantic `level` (1/2/3) from visual `variant`. The default `standard` uses `text-section`, capped at 42px (`clamp(27px, 3vw, 42px)`). Approved editorial display headings are opt-in: `display-sm` caps at 52px, `display` at 60px, and `display-lg` at 64px. These viewport clamps do not multiply by the body text scale. Preserve intermediate approved Figma display sizes as art direction; they are not standard section headings or a claim that every composition ships in React. Published hero titles retain their own `clamp(52px, 7vw, 96px)`, weight 650, and tracking `-0.07em`.
+
+In `@shared/ui-v2`, `layout="responsive"` picks the Figma mobile, desktop or wide size from the width of the heading's own column. The `theme-accent` second line, and the PageHeading `cinematic` and `standard-accent` accent lines, fade from the text colour into the theme colour; `landing` uses a solid mix of the two.
 
 The shared Figma masters are [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332) and [StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103). StudioButton labels use Geist with linked `Code/Button/Medium` or `Code/Button/SemiBold` styles and `font/sans` + `text/sm` bindings. Portfolio display font overrides remain separate.
 
@@ -475,7 +495,7 @@ The recipes below are the pieces that define the look, in the same sense as Airb
 
 **`button-ghost`** — Transparent fill and muted text. Hover strengthens the text to `{colors.ink}`.
 
-**`button-destructive`** — White/Light uses `--button-danger-fill` (`{colors.danger-studio-light}`) and white text. Other modes resolve the same component roles through their palette. Hover mixes the fill to 90%.
+**`button-destructive`** — White, Violet, Emerald, Sand and Slate Light use `--button-danger-fill` (`{colors.danger-studio-light}`) and white text. Other modes resolve the same component roles through their palette. Hover mixes the fill to 90%.
 
 **`button-link`** — `{colors.ink}` text with an underline on hover.
 

@@ -147,6 +147,8 @@
   --clr-emerald-200: #081816;
   --clr-emerald-300: #0d483c;
   --clr-emerald-400: #0c6551;
+  /* Approved muted text for Emerald Light; no ramp step matches it. */
+  --clr-emerald-450: #0b765c;
   --clr-emerald-500: #0a8466;
   --clr-emerald-600: #08a97c;
   --clr-emerald-700: #01cb90;

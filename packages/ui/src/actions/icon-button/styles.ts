@@ -18,7 +18,7 @@ export const iconButtonVariants = cva(
         default:
           "border-primary bg-primary text-primary-foreground hover:bg-primary/90 data-[surface=portfolio]:border-border/75 data-[surface=portfolio]:bg-card data-[surface=portfolio]:text-card-foreground data-[surface=portfolio]:hover:border-border data-[surface=portfolio]:hover:bg-muted",
         destructive:
-          "border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:outline-destructive",
+          "border-[color:var(--button-danger-fill,var(--destructive))] bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90 focus-visible:outline-destructive",
         ghost: "text-muted-foreground hover:bg-muted hover:text-foreground",
         link: "text-foreground underline-offset-4 hover:underline",
         outline: "border-border/75 bg-background text-foreground hover:bg-muted",
@@ -50,7 +50,8 @@ export const colorSchemeClasses = {
   },
   error: {
     default: "text-muted-foreground hover:bg-destructive/10 hover:text-destructive",
-    filled: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+    filled:
+      "bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90",
     ghost: "text-destructive hover:bg-destructive/10",
     outlined: "border-destructive text-destructive hover:bg-destructive/10",
   },

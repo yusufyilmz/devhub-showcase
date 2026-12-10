@@ -136,15 +136,9 @@
   justify-self: center;
   width: calc(35% + var(--preview-rank) * 20%);
 }
-.appearance-sample[data-kind="gradient"][data-value="subtle"] {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--primary) 10%, transparent),
-    color-mix(in srgb, var(--primary) 35%, transparent)
-  );
-}
-.appearance-sample[data-kind="gradient"][data-value="vivid"] {
-  background: linear-gradient(135deg, var(--clr-violet-600), var(--clr-cyan-600));
+/* data-gradient picks up the shared --gradient recipe, so the thumbnail cannot drift from it. */
+.appearance-sample[data-kind="gradient"][data-gradient] {
+  background: var(--gradient);
 }
 .appearance-sample[data-kind="perspective"][data-value="normal"] {
   transform: perspective(80px) rotateY(20deg);

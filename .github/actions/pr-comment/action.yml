@@ -1,0 +1,53 @@
+name: PR comment
+description: Create or update one comment on the pull request. Does nothing without an open pull request.
+
+inputs:
+  id:
+    description: Stable name of the comment. A later run with the same id updates it.
+    required: true
+  body:
+    description: Markdown body
+    required: true
+  token:
+    description: Token with `pull-requests write`
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        COMMENT_ID: ${{ inputs.id }}
+        COMMENT_BODY: ${{ inputs.body }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        FROM_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        set -euo pipefail
+        # Fork pull requests only get a read token.
+        if [ "$FROM_FORK" = "true" ]; then
+          echo "Fork pull request; skipping the comment"
+          exit 0
+        fi
+        # Manual and scheduled runs: use the open pull request of this branch.
+        pr="$PR_NUMBER"
+        if [ -z "$pr" ]; then
+          pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" -f state=open \
+            --jq '.[0].number // empty')
+        fi
+        if [ -z "$pr" ]; then
+          echo "No open pull request; skipping the comment"
+          exit 0
+        fi
+        marker="<!-- pr-comment:$COMMENT_ID -->"
+        printf '%s\n%s\n\n[View run](%s)\n' "$marker" "$COMMENT_BODY" "$RUN_URL" > "$RUNNER_TEMP/pr-comment.md"
+        existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$pr/comments" \
+          --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" |
+          tail -n 1)
+        if [ -n "$existing" ]; then
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@"$RUNNER_TEMP/pr-comment.md" --silent
+        else
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -F body=@"$RUNNER_TEMP/pr-comment.md" --silent
+        fi

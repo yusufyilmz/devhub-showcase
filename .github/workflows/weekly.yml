@@ -19,6 +19,8 @@ jobs:
     name: Dependency and Code Health
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      summary: ${{ steps.findings.outputs.summary }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -92,6 +94,7 @@ jobs:
         run: pnpm check:coverage
 
       - name: Fail on actionable findings
+        id: findings
         if: always()
         env:
           UNUSED_FILES: ${{ steps.unused_files.outcome }}
@@ -105,6 +108,15 @@ jobs:
           SECURITY_PROD: ${{ steps.security_prod.outcome }}
           COVERAGE: ${{ steps.coverage.outcome }}
         run: |
+          {
+            echo 'summary<<END_SUMMARY'
+            echo '| Check | Result |'
+            echo '| --- | --- |'
+            for name in UNUSED_DEPS UNUSED_CODE UNUSED_NAMESPACES DUPLICATES DEPCHECK DEPCHECK_WORKSPACES UI_CATALOG SECURITY_PROD COVERAGE; do
+              if [ "${!name}" = success ]; then echo "| $name | ✅ passed |"; else echo "| $name | ❌ ${!name:-did not run} |"; fi
+            done
+            echo 'END_SUMMARY'
+          } >> "$GITHUB_OUTPUT"
           for result in "$UNUSED_FILES" "$UNUSED_DEPS" "$UNUSED_CODE" "$UNUSED_NAMESPACES" "$DUPLICATES" "$DEPCHECK" "$DEPCHECK_WORKSPACES" "$UI_CATALOG" "$SECURITY_PROD" "$COVERAGE"; do
             if [ "$result" != "success" ]; then
               echo "One or more health checks failed"
@@ -161,3 +173,28 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+
+  comment:
+    name: Comment code health results
+    needs: [ analysis, secrets ]
+    if: ${{ !cancelled() && needs.analysis.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comment on the pull request
+        uses: ./.github/actions/pr-comment
+        with:
+          id: code-health
+          body: |
+            ## Code health
+
+            ${{ needs.analysis.outputs.summary }}
+
+            Secret scan: ${{ needs.secrets.result == 'success' && '✅ passed' || '❌ failed' }}

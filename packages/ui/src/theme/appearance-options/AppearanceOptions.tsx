@@ -69,6 +69,7 @@ function PreferenceField({
             <span
               aria-hidden="true"
               className="appearance-sample"
+              data-gradient={preference === "gradient" && value ? value : undefined}
               data-kind={preference}
               data-preview-palette={preference === "brand" && value ? value : undefined}
               data-value={value}

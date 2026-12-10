@@ -146,6 +146,82 @@ export const ResponsiveCompositions: Story = {
   ),
 };
 
+const stepsStat = {
+  caption: "SELECT · ARRANGE · MAKE IT YOURS",
+  description: "A place for every part of your story.",
+  label: "section types",
+  value: "48",
+};
+const storyHeading = {
+  accent: "More ways to tell it.",
+  description:
+    "Choose from 48 section types. Mix galleries, timelines, services, FAQs, video and more. Reorder them, choose their layout or add a section of your own.",
+  eyebrow: "BUILD IT YOUR WAY",
+  stat: stepsStat,
+  title: "Your story.",
+  variant: "library-stat",
+} as const;
+const workDescription = "A closer look at the work, decisions, and outcomes.";
+
+const examples = [
+  {
+    accent: "Make it your own.",
+    description: "Choose from ready-to-use sections and make every part of your website yours.",
+    eyebrow: "BUILD YOUR WAY",
+    label: "Library · Wide",
+    title: "Start with a section.",
+    variant: "library",
+    width: 600,
+  },
+  {
+    description: workDescription,
+    eyebrow: "PROJECTS",
+    label: "Standard · Wide",
+    title: "Selected work",
+    variant: "standard",
+    width: 780,
+  },
+  {
+    accent: "Different worlds.",
+    description: "Find a starting point for your own website.",
+    eyebrow: "EXPLORE",
+    label: "Theme accent · Wide",
+    title: "Different ideas.",
+    variant: "theme-accent",
+    width: 780,
+  },
+  {
+    description: workDescription,
+    eyebrow: "PORTFOLIO",
+    label: "Display LG · Wide",
+    title: "Projects and case studies",
+    variant: "display-lg",
+    width: 780,
+  },
+  { ...storyHeading, label: "Library stat · Mobile", width: 343 },
+  { ...storyHeading, label: "Library stat · Desktop", width: 1000 },
+  { ...storyHeading, label: "Library stat · Wide", width: 1200 },
+] as const;
+
+/** The examples drawn in Figma, at the widths used there. */
+export const Examples: Story = {
+  render: () => (
+    <div className="grid gap-3xl">
+      {examples.map(({ label, width, ...heading }, index) => (
+        <section
+          aria-label={label}
+          className="grid w-full gap-md"
+          key={label}
+          style={{ maxWidth: width }}
+        >
+          <p className="text-sm text-muted-foreground">{label}</p>
+          <SectionHeading {...heading} id={`example-${index}`} layout="responsive" level={2} />
+        </section>
+      ))}
+    </div>
+  ),
+};
+
 export const MobileActions: Story = {
   render: (args) => (
     <div className="grid w-full max-w-[343px] gap-xl">
