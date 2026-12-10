@@ -30,6 +30,19 @@ export const Turkish: Story = {
   },
 };
 
+const libraryStat = {
+  accent: "Make it your own.",
+  description: "A closer look at the work, decisions, and outcomes.",
+  eyebrow: "Selected work",
+  stat: {
+    caption: "Select · Arrange · Make it yours",
+    description: "A place for every part of your story.",
+    label: "section types",
+    value: "42",
+  },
+  title: "Projects and case studies",
+};
+
 const variants = [
   "standard",
   "display-sm",
@@ -63,7 +76,7 @@ export const StandaloneVariants: Story = {
 export const ResponsiveCompositions: Story = {
   render: (args) => (
     <div className="grid gap-xl">
-      {[343, 760, 1120].map((width) => (
+      {[343, 1000, 1200].map((width) => (
         <div className="grid w-full gap-xl" key={width} style={{ maxWidth: width }}>
           {variants.map((variant) => (
             <SectionHeading
@@ -72,16 +85,7 @@ export const ResponsiveCompositions: Story = {
               id={`${variant}-${width}`}
               key={variant}
               layout="responsive"
-              stat={
-                variant === "library-stat"
-                  ? {
-                      caption: "Available in Studio",
-                      description: "Start with an editable layout.",
-                      label: "Ready sections",
-                      value: "42",
-                    }
-                  : undefined
-              }
+              {...(variant === "library-stat" ? libraryStat : undefined)}
               variant={variant}
             />
           ))}
