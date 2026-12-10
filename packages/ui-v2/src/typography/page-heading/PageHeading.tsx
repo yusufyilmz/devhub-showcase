@@ -27,21 +27,10 @@ export function PageHeading({
         </div>
       )}
       {role !== "off" && heading && (
-        <div
-          className={cn(
-            "grid min-w-0 gap-xs",
-            centered && "justify-items-center text-center",
-            marketing && "gap-sm",
+        <div className={cn("grid min-w-0 gap-sm", centered && "justify-items-center text-center")}>
+          {heading.eyebrow && (
+            <Eyebrow className="-mb-(--spacing-xs) wrap-anywhere">{heading.eyebrow}</Eyebrow>
           )}
-        >
-          {heading.eyebrow &&
-            (marketing ? (
-              <Eyebrow>{heading.eyebrow}</Eyebrow>
-            ) : (
-              <p className="text-xs leading-normal text-muted-foreground wrap-anywhere">
-                {heading.eyebrow}
-              </p>
-            ))}
           <Heading
             className={cn(
               "font-semibold tracking-tight text-balance wrap-anywhere",

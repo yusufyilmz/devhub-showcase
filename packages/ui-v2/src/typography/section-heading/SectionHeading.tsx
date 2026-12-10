@@ -95,22 +95,16 @@ function HeadingEyebrow({
   editorial: boolean;
   responsiveStat: boolean;
 }) {
-  if (editorial) {
-    return (
-      <Eyebrow
-        className={cn(
-          "text-muted-foreground",
-          responsiveStat && "text-[10px] tracking-[0.13em] normal-case",
-        )}
-      >
-        {children}
-      </Eyebrow>
-    );
-  }
   return (
-    <p className="eyebrow m-0 text-sm font-medium tracking-wide text-muted-foreground wrap-anywhere">
+    <Eyebrow
+      className={cn(
+        "wrap-anywhere",
+        editorial && "text-muted-foreground",
+        responsiveStat && "text-[10px] tracking-[0.13em] normal-case",
+      )}
+    >
       {children}
-    </p>
+    </Eyebrow>
   );
 }
 

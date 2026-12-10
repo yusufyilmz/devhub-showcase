@@ -2,9 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
-import { eyebrowClass } from "./eyebrow-class";
-
-export { eyebrowClass } from "./eyebrow-class";
+import { eyebrowClass } from "./styles";
 
 export function Eyebrow({
   as: Tag = "p",

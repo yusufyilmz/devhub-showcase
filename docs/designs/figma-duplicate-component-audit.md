@@ -15,7 +15,7 @@ ComponentQA now reports 391 similarity candidates on Icons, down from 392, and 3
 The fresh ComponentQA runs exposed all **432 current warning rows**. Navigation returned 41 rows, up from 38 in the previous scan. Each row’s listed comparisons were checked against render matches from the active masters on its page. The two scans listed 2,918 comparisons, including repeated pairings.
 
 | Page and warning group | Rows | Listed comparisons | Disposition |
-| --- | ---: | ---: | --- |
+| --- | --: | --: | --- |
 | Icons | 391 | 2,733 | Retain the distinct glyphs. None of the listed pairings matched in the render comparison. |
 | Navigation ProfileMenu icons | 9 | 81 | Retain the distinct artwork. |
 | Navigation states | 25 | 93 | Retain the state definitions in their owning masters. |

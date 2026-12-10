@@ -1,1 +1,2 @@
-export { Eyebrow, eyebrowClass } from "./Eyebrow";
+export { Eyebrow } from "./Eyebrow";
+export { eyebrowClass } from "./styles";
