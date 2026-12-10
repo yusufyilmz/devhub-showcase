@@ -35,7 +35,7 @@ const meta = {
       <AccordionCollection {...args} />
     </div>
   ),
-  title: "UI v2/Displays/AccordionCollection",
+  title: "UI V2/Displays/Accordion Collection",
 } satisfies Meta<typeof AccordionCollection>;
 
 export default meta;

@@ -27,7 +27,7 @@ const meta = {
   component: ScrollArea,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/ScrollArea",
+  title: "UI V2/Layout/Scroll Area",
 } satisfies Meta<typeof ScrollArea>;
 
 export default meta;

@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-export const skeletonVariants = cva("block bg-muted motion-pulse", {
+export const skeletonVariants = cva("block bg-muted motion-pulse [--motion-pulse-duration:1.5s]", {
   defaultVariants: { shape: "line" },
   variants: {
     shape: {

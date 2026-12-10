@@ -50,7 +50,7 @@ function ProjectFormExample() {
             required: "Enter a project name.",
           }}
         />
-        <div className="flex justify-end">
+        <div className="flex justify-start">
           <Button type="submit">Save changes</Button>
         </div>
         {saved ? <p className="text-sm text-foreground">Saved: {saved}</p> : null}
@@ -62,7 +62,7 @@ function ProjectFormExample() {
 const meta = {
   parameters: { globals: { brand: "platform" }, layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Form",
+  title: "UI V2/Forms/Form",
 } satisfies Meta;
 
 export default meta;

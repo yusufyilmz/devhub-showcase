@@ -192,7 +192,7 @@ export function CardContent({
       )}
       data-slot="card-content-text"
     >
-      {layout === "overlay" ? byline : null}
+      {layout === "split" ? null : byline}
       <div className={cn("flex flex-col", sizing.stack, layout === "overlay" && "mt-auto")}>
         {title ? (
           <h3 className={cn("font-semibold tracking-tight", sizing.title)}>{title}</h3>
@@ -202,7 +202,7 @@ export function CardContent({
         ) : null}
         {children}
       </div>
-      {layout === "overlay" ? null : byline}
+      {layout === "split" ? byline : null}
     </div>
   );
 

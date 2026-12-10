@@ -10,7 +10,7 @@ const meta = {
   component: Slider,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Slider",
+  title: "UI V2/Forms/Slider",
 } satisfies Meta<typeof Slider>;
 
 export default meta;

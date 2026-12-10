@@ -54,6 +54,8 @@ packages/ui-v2/
 
 Use the component folder's `index.ts` to export the component and its public types. Colocate its behavior tests and stories. Add `<Component>.figma.ts` when an approved Figma component or component set is available. Link to that node in both the [UI v2 component catalog](../packages/ui-v2/UI-CATALOG.md) and Code Connect metadata. When setting up Code Connect for UI v2, include its source tree in the applicable discovery configuration.
 
+Run `pnpm check:ui-v2-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and UI v1. Run `pnpm check:ui-v2-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/cli/checks/ui-v2-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/cli/checks/ui-v2-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-v2-figma-visual-parity).
+
 #### Public component imports
 
 Declare one explicit `./<component-name>` entry in `package.json` for each public component. Short subpaths match existing UI imports and let the component move between categories without changing consumer code. Keep public names unique across categories. Export package-wide styles under a dedicated subpath when consumers need them. Keep stories, tests, Code Connect templates and internal helpers outside the public export map.
@@ -102,6 +104,7 @@ Nothing animates by default. Use a CSS class first; use `MotionPresence` from `@
 | `motion-reveal` | Content entrance | Smooth, 400ms |
 | `motion-stagger` | Children enter 40ms apart, capped at 200ms | Slow, 500ms |
 | `motion-shimmer` | One light sweep | 1.1s |
+| `motion-shine` | Sweeps the host's `::after` paint on hover or focus | 800ms |
 | `motion-float`, `-pulse`, `-glow`, `-spin`, `-bounce`, `-ping`, `-wiggle` | Optional decorative loops | Per effect, 1–3s |
 
 The "None" transition preference stops functional motion, "None" animation stops decorative motion, and the device's reduced-motion setting stops both. Disabled controls drop decorative motion; show loading with a status indicator, not a decorative class. Content that is leaving is `inert`, so move focus before removing a focused element. Native timing comes from the [Figma motion board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2615-1402); Figma's decorative previews are not CSS timing specifications. UI v1 keeps its own keyframes.

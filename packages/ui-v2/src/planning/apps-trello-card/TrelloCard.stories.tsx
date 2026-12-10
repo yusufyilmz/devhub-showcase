@@ -11,7 +11,7 @@ const meta = {
   component: TrelloCard,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/TrelloCard",
+  title: "UI V2/Planning/Apps Trello Card/Trello Card",
 } satisfies Meta<typeof TrelloCard>;
 
 export default meta;

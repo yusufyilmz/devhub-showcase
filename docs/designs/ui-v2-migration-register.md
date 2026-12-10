@@ -101,3 +101,17 @@ Foundations (001–007), then Actions, Forms, Overlays, Feedback, Layout, Typogr
 Section Builder and Page Builder tickets keep their feature work. UI v2 supplies controls and layout to them and does not change saved documents.
 
 Merged: [#233](https://github.com/yusufyilmz/devhub-showcase/pull/233) section component refactor, [#234](https://github.com/yusufyilmz/devhub-showcase/pull/234) theme foundations and v2 Typography, [#235](https://github.com/yusufyilmz/devhub-showcase/pull/235) verification. No pull request was open when this was read. Uncommitted work is not counted as done.
+
+## Editors and Customizers
+
+The [UIV2-028 editor pass](https://app.notion.com/p/43131f7bdb5681468c14c335cd7f5465) reviewed the [Figma category](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) and used UI v1 to check existing editor behavior. The [UI v2 Editors catalog](../../packages/ui-v2/UI-CATALOG.md#editors) links the shared components to their Figma masters, stories, and local Code Connect sources.
+
+| Figma entries | UI v2 disposition |
+| --- | --- |
+| EditorTreeItem, InspectorPanel, EditorWorkspace, CatalogPicker, AppearanceDialog, DraftItemPicker, and AppearanceOptions | Shared editing surfaces. The first six use the current Figma names in code. The AppearanceOptions master maps to the controlled export. |
+| ComponentCustomizer, CustomizerField, CustomizerGroup, DraftRecovery, InlineEditor, LayoutPicker, LookPicker, MediaPicker, PalettePicker, PreviewFrame, PublishVisibilityRow, SearchFilterToolbar, SortableList, ThemeCustomizer, ThemePicker, and WizardStepper | Shared controls with host-owned values, slots, and callbacks. |
+| Wizard StepItem, Preview Thumbnail, MediaPicker MediaItem, LayoutPicker Option, ThemePickerOption, and the three CatalogPicker example parts | Rendered by the parent component or supplied through its preview, artwork, and content slots. |
+| CollectionEntryEditor, FieldVisibilityEditor, ImportReview, RevisionHistory, and PublicationControls | Current product owners retain validation, schema, recovery, publishing and permissions. Review the presentation for v2 adoption when each host migrates. |
+| ThemeLab, ThemeLab Homepage controls, and PortfolioPreview | The homepage and portfolio own the sample content and compose it with the shared theme and preview controls. |
+
+EditorToolbar and assistant components are shared UI v2 dependencies from their existing categories. The editor pass provides the components for the Section Builder and [UIV2-039](https://app.notion.com/p/43131f7bdb56813cabe9eba45dde5081) to adopt. The consumers still use their existing UI v1 paths. Code Connect templates are local, pending edit access to the Figma component library. See the [editor testing checklist](../testing/manual-testing.md#ui-v2-editors).

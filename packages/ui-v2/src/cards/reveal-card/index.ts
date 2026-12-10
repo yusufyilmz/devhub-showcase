@@ -1,1 +1,6 @@
-export { RevealCard, type RevealCardMode, type RevealCardProps } from "./RevealCard";
+export {
+  RevealCard,
+  type RevealCardHints,
+  type RevealCardMode,
+  type RevealCardProps,
+} from "./RevealCard";

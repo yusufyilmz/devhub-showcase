@@ -9,6 +9,7 @@ import { getPortfolioCopy, type PortfolioLanguage } from "@shared/types";
 
 import { buttonVariants } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";
+import { Spinner } from "../../feedback/spinner";
 
 export type LocationMapProps = Omit<ComponentProps<"div">, "title"> & {
   latitude: number;
@@ -21,6 +22,12 @@ export type LocationMapProps = Omit<ComponentProps<"div">, "title"> & {
 };
 
 type MapStatus = "idle" | "loading" | "ready";
+
+const loadingLabels: Record<PortfolioLanguage, string> = {
+  en: "Loading map…",
+  es: "Cargando mapa…",
+  tr: "Harita yükleniyor…",
+};
 
 /**
  * An OpenStreetMap embed that loads only after the visitor asks, so no third-party
@@ -75,56 +82,110 @@ function MapPreview({
   const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${Math.max(-180, longitude - 0.01)},${Math.max(-90, latitude - 0.01)},${Math.min(180, longitude + 0.01)},${Math.min(90, latitude + 0.01)}&layer=mapnik&marker=${latitude},${longitude}`;
   const viewUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`;
 
+  const loadingLabel = (language && loadingLabels[language]) || loadingLabels.en;
+
+  return (
+    <LocationMapSurface
+      className={className}
+      loadingLabel={loadingLabel}
+      loadLabel={loadLabel ?? text.loadMap}
+      onLoadMap={() => setStatus("loading")}
+      status={status}
+      title={title}
+      viewLabel={viewLabel ?? text.viewMap}
+      viewUrl={viewUrl}
+      {...props}
+    >
+      {status !== "idle" && (
+        <iframe
+          aria-hidden={status === "loading"}
+          className={cn(
+            "absolute inset-0 size-full border-0 transition-opacity motion-duration-fast",
+            status === "ready" ? "opacity-100 motion-fade" : "opacity-0",
+          )}
+          loading="lazy"
+          onLoad={() => setStatus("ready")}
+          referrerPolicy="no-referrer"
+          src={embedUrl}
+          title={title}
+        />
+      )}
+    </LocationMapSurface>
+  );
+}
+
+export function LocationMapSurface({
+  children,
+  className,
+  loadLabel,
+  loadingLabel,
+  onLoadMap,
+  status,
+  title,
+  viewLabel,
+  viewUrl,
+  ...props
+}: Omit<ComponentProps<"div">, "title"> & {
+  loadLabel: string;
+  loadingLabel: string;
+  onLoadMap: () => void;
+  status: MapStatus;
+  title: string;
+  viewLabel: string;
+  viewUrl: string;
+}) {
   return (
     <div
-      className={cn("grid min-w-0 justify-items-start gap-(--spacing-sm)", className)}
+      className={cn("grid min-w-0 gap-(--spacing-sm)", className)}
       data-slot="location-map"
       data-state={status}
       {...props}
     >
-      <div
-        aria-busy={status === "loading"}
-        className="relative h-[clamp(11rem,42vw,25rem)] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-sm"
-      >
-        {status !== "idle" && (
-          <iframe
-            className={cn(
-              "absolute inset-0 size-full border-0 transition-opacity duration-150",
-              status === "ready" ? "opacity-100 motion-fade" : "opacity-0",
-            )}
-            loading="lazy"
-            onLoad={() => setStatus("ready")}
-            referrerPolicy="no-referrer"
-            src={embedUrl}
-            title={title}
-          />
-        )}
+      <div className="relative aspect-video min-h-44 w-full overflow-hidden rounded-xl border border-border bg-muted shadow-sm">
+        {children}
         {status !== "ready" && (
           <div className="absolute inset-0 grid content-center justify-items-center gap-(--spacing-sm) px-(--spacing-md) text-center">
             <MapPin aria-hidden="true" className="size-7 text-primary" />
             <p className="font-medium text-foreground">{title}</p>
-            <StudioButton
-              className="h-auto min-h-10 min-w-0 max-w-full whitespace-normal"
-              disabled={status === "loading"}
-              loading={status === "loading"}
-              loadingLabel={text.loadMap}
-              onClick={() => setStatus("loading")}
-              startIcon={<MapPin />}
-              variant="primary"
+            {status === "idle" && (
+              <StudioButton
+                className="h-auto min-w-0 max-w-full whitespace-normal"
+                onClick={onLoadMap}
+                size="sm"
+                startIcon={<MapPin />}
+                type="button"
+                variant="primary"
+              >
+                {loadLabel}
+              </StudioButton>
+            )}
+            <div
+              className={cn(
+                "flex items-center gap-(--spacing-xs) text-sm text-muted-foreground",
+                status !== "loading" && "sr-only",
+              )}
+              role="status"
             >
-              {loadLabel ?? text.loadMap}
-            </StudioButton>
+              {status === "loading" && (
+                <>
+                  <span aria-hidden="true">
+                    <Spinner />
+                  </span>
+                  {loadingLabel}
+                </>
+              )}
+            </div>
           </div>
         )}
       </div>
       <a
         className={cn(
           buttonVariants({ variant: "link" }),
-          "h-auto min-h-10 min-w-0 max-w-full justify-start whitespace-normal",
+          "h-auto min-h-10 min-w-0 max-w-full justify-self-start justify-start whitespace-normal",
         )}
         href={viewUrl}
       >
-        {viewLabel ?? text.viewMap}
+        {viewLabel}
         <ArrowUpRight aria-hidden="true" />
       </a>
     </div>

@@ -29,7 +29,7 @@ const meta = {
   component: FeatureGuide,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/FeatureGuide",
+  title: "UI V2/Chat/Feature Guide",
 } satisfies Meta<typeof FeatureGuide>;
 
 export default meta;

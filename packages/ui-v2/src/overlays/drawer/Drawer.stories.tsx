@@ -13,14 +13,17 @@ const meta = {
   component: DrawerContent,
   decorators: [
     (Story, context) => (
-      <Drawer defaultOpen={context.name !== "Directions"} direction={context.args.direction}>
+      <Drawer
+        defaultOpen={context.name !== "Directions" && !context.parameters.startClosed}
+        direction={context.args.direction}
+      >
         <Story />
       </Drawer>
     ),
   ],
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Drawer",
+  title: "UI V2/Overlays/Drawer",
 } satisfies Meta<typeof DrawerContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -64,4 +67,32 @@ export const Interaction: Story = {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(within(document.body).queryByRole("dialog")).toBeNull());
   },
+};
+
+export const Compact: Story = {
+  globals: { viewport: { isRotated: false, value: "phone" } },
+  parameters: { startClosed: true },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "View display options" }));
+    await expect(
+      await within(document.body).findByRole("dialog", { name: "Display options" }),
+    ).toBeVisible();
+  },
+  render: () => (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button variant="outline">View display options</Button>
+      </DrawerTrigger>
+      <DrawerContent
+        actions={
+          <DrawerClose asChild>
+            <Button className="w-full">Done</Button>
+          </DrawerClose>
+        }
+        className="text-center"
+        description="Choose how this workspace looks."
+        title="Display options"
+      />
+    </Drawer>
+  ),
 };

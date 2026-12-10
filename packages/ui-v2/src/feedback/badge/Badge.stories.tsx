@@ -13,7 +13,7 @@ const meta = {
   component: Badge,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Badge",
+  title: "UI V2/Feedback/Badge",
 } satisfies Meta<typeof Badge>;
 
 export default meta;

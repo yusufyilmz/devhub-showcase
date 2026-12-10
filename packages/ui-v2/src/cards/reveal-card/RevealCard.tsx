@@ -13,12 +13,41 @@ import {
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { IconButton } from "../../actions/icon-button";
 import { Card } from "../card";
 
-/** Rows fold open and shut over the same curve as the v1 card. */
+/**
+ * Live reveal timing: rows open over 580ms on a soft spring curve while the text fades in 380ms.
+ * Both scale with the motion preference, so reduced motion is instant.
+ */
 const foldClass =
-  "grid transition-[grid-template-rows,opacity,visibility] ease-[cubic-bezier(0.22,1,0.36,1)] [transition-duration:calc(580ms*var(--motion-scale,1))]";
+  "grid transition-[grid-template-rows,opacity,visibility] ease-[cubic-bezier(0.22,1,0.36,1)] [transition-duration:calc(580ms*var(--motion-scale,1)),calc(380ms*var(--motion-scale,1)),calc(580ms*var(--motion-scale,1))]";
+
+/** Text styles for the details slot, matching the live description, project and credit lines. */
+const detailsTextClass =
+  "pt-3 text-sm leading-relaxed text-foreground [&_p]:text-[13px] [&_p]:leading-[1.8] [&_p]:whitespace-pre-line [&_p]:text-muted-foreground [&_:is(h4,h5)]:mt-4 [&_:is(h4,h5)]:mb-1.5 [&_:is(h4,h5)]:font-semibold [&_:is(h4,h5)]:text-foreground";
+
+/** Arrow on the disclosure button; turns when the card is open. */
+const arrowClass = "transition-transform [transition-duration:calc(300ms*var(--motion-scale,1))]";
+
+export type RevealCardHints = {
+  /** Shown to mouse users. */
+  hover?: string;
+  /** Shown on touch screens. */
+  touch?: string;
+  /** Shown while the button has keyboard focus. */
+  keyboard?: string;
+  /** Shown on touch screens while the card is open. */
+  close?: string;
+};
+
+const defaultHints: Required<RevealCardHints> = {
+  close: "Tap to close",
+  hover: "Hover to explore",
+  keyboard: "Show details",
+  touch: "Tap for details",
+};
 
 export type RevealCardMode = "quiet" | "rich" | "standard";
 
@@ -44,31 +73,32 @@ export type RevealCardProps = {
   backdrop?: "accent" | "none";
   /** Circle an accent arc round the border. On by default outside `quiet`. */
   shimmer?: boolean;
+  /**
+   * Show a text hint on the toggle that matches the input: hover with a mouse, tap on touch,
+   * and a keyboard hint while focused. `true` uses the English defaults.
+   */
+  hints?: boolean | RevealCardHints;
+  /** Small closing line under the details, such as a photo or project credit. */
+  credit?: ReactNode;
   className?: string;
 };
 
 /**
- * A card whose details reveal on hover (mouse only), keyboard focus, or the disclosure button.
- * A click pins the state. Escape collapses and returns focus to the button. Touch uses the button.
+ * Open state and the pointer, focus and Escape rules. A click pins the card open or closed;
+ * until then, a mouse hover or keyboard focus opens it and leaving closes it.
  */
-export function RevealCard({
-  backdrop = "none",
-  brief,
-  className,
-  defaultExpanded = false,
-  details,
+function useRevealState({
+  defaultExpanded,
   expanded,
-  heading,
-  media,
-  mode = "standard",
   onExpandedChange,
-  shimmer = true,
-  subtitle,
-}: RevealCardProps) {
-  const detailsId = useId();
+}: {
+  defaultExpanded: boolean;
+  expanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+}) {
   const isControlled = expanded !== undefined;
   const [innerOpen, setInnerOpen] = useState(defaultExpanded);
-  const open = isControlled ? expanded : innerOpen;
+  const open = expanded ?? innerOpen;
   const pinned = useRef(defaultExpanded);
   const pointerIntent = useRef(false);
 
@@ -117,6 +147,105 @@ export function RevealCard({
     pointerIntent.current = false;
   };
 
+  return {
+    cardEvents: {
+      onBlurCapture,
+      onFocusCapture,
+      onKeyDown,
+      onPointerDownCapture,
+      onPointerEnter,
+      onPointerLeave,
+    },
+    onToggle,
+    open,
+  };
+}
+
+function RevealToggle({
+  detailsId,
+  hints,
+  onToggle,
+  open,
+}: {
+  detailsId: string;
+  hints: boolean | RevealCardHints | undefined;
+  onToggle: () => void;
+  open: boolean;
+}) {
+  const label = open ? "Hide details" : "Show details";
+  const arrow = <ArrowUpRight aria-hidden="true" className={cn(arrowClass, open && "rotate-90")} />;
+
+  if (!hints) {
+    return (
+      <IconButton
+        aria-controls={detailsId}
+        aria-expanded={open}
+        aria-label={label}
+        className="mt-4 self-end text-foreground"
+        data-reveal-toggle=""
+        onClick={onToggle}
+        size="lg"
+        variant="ghost"
+      >
+        {arrow}
+      </IconButton>
+    );
+  }
+
+  const hintText = { ...defaultHints, ...(hints === true ? {} : hints) };
+
+  return (
+    <Button
+      aria-controls={detailsId}
+      aria-expanded={open}
+      aria-label={label}
+      className="group/reveal-toggle mt-4 min-h-9 gap-2 self-end px-3 text-xs text-foreground"
+      data-reveal-toggle=""
+      onClick={onToggle}
+      type="button"
+      variant="ghost"
+    >
+      <span aria-hidden="true" data-slot="reveal-card-hint">
+        <span className="pointer-coarse:hidden group-focus-visible/reveal-toggle:hidden">
+          {hintText.hover}
+        </span>
+        <span className="hidden pointer-coarse:inline group-focus-visible/reveal-toggle:hidden">
+          {open ? hintText.close : hintText.touch}
+        </span>
+        <span className="hidden group-focus-visible/reveal-toggle:inline">{hintText.keyboard}</span>
+      </span>
+      {arrow}
+    </Button>
+  );
+}
+
+/**
+ * A card whose details reveal on hover (mouse only), keyboard focus, or the disclosure button.
+ * A click pins the state. Escape collapses and returns focus to the button. Touch uses the button.
+ */
+export function RevealCard({
+  backdrop = "none",
+  brief,
+  className,
+  credit,
+  defaultExpanded = false,
+  details,
+  expanded,
+  heading,
+  hints,
+  media,
+  mode = "standard",
+  onExpandedChange,
+  shimmer = true,
+  subtitle,
+}: RevealCardProps) {
+  const detailsId = useId();
+  const { open, onToggle, cardEvents } = useRevealState({
+    defaultExpanded,
+    expanded,
+    onExpandedChange,
+  });
+
   const showMedia = mode === "rich" && media != null;
   const surfaced = mode !== "quiet";
 
@@ -133,12 +262,7 @@ export function RevealCard({
       data-state={open ? "expanded" : "compact"}
       interaction={surfaced ? "lift" : "static"}
       layout="stack"
-      onBlurCapture={onBlurCapture}
-      onFocusCapture={onFocusCapture}
-      onKeyDown={onKeyDown}
-      onPointerDownCapture={onPointerDownCapture}
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
+      {...cardEvents}
       shimmer={shimmer && surfaced}
       type={surfaced ? "default" : "ghost"}
     >
@@ -168,24 +292,7 @@ export function RevealCard({
             </div>
           </div>
         ) : null}
-        <IconButton
-          aria-controls={detailsId}
-          aria-expanded={open}
-          aria-label={open ? "Hide details" : "Show details"}
-          className="mt-4 self-end text-foreground"
-          data-reveal-toggle=""
-          onClick={onToggle}
-          size="lg"
-          variant="ghost"
-        >
-          <ArrowUpRight
-            aria-hidden="true"
-            className={cn(
-              "transition-transform [transition-duration:calc(300ms*var(--motion-scale,1))]",
-              open && "rotate-90",
-            )}
-          />
-        </IconButton>
+        <RevealToggle detailsId={detailsId} hints={hints} onToggle={onToggle} open={open} />
         <div
           aria-hidden={!open}
           className={cn(
@@ -197,7 +304,17 @@ export function RevealCard({
           inert={!open}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="pt-3 text-sm leading-relaxed text-foreground">{details}</div>
+            <div className={detailsTextClass}>
+              {details}
+              {credit ? (
+                <p
+                  className="mt-5 text-[11px] text-muted-foreground"
+                  data-slot="reveal-card-credit"
+                >
+                  {credit}
+                </p>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

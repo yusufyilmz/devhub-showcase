@@ -4,15 +4,9 @@ import { expect, fn } from "storybook/test";
 import { StudioButton } from "../../actions/studio-button";
 import { Cover } from "./Cover";
 
-const coverSrc =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><rect width="1200" height="600" fill="url(#g)"/></svg>',
-  );
-
 const meta = {
   args: {
-    coverSrc,
+    coverSrc: "/examples/blog-cover.svg",
     name: "Alex Rivera",
     onChangeCover: fn(),
     viewer: "owner",
@@ -26,7 +20,7 @@ const meta = {
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/Cover",
+  title: "UI V2/Displays/Cover",
 } satisfies Meta<typeof Cover>;
 
 export default meta;
@@ -58,3 +52,5 @@ export const Interaction: Story = {
     await expect(args.onChangeCover).toHaveBeenCalledOnce();
   },
 };
+
+export const WithoutCover: Story = { args: { coverSrc: undefined } };

@@ -7,7 +7,7 @@ const meta = {
   component: ChatTypingIndicator,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatTypingIndicator",
+  title: "UI V2/Chat/Chat Typing Indicator",
 } satisfies Meta<typeof ChatTypingIndicator>;
 
 export default meta;

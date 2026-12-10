@@ -12,7 +12,7 @@ const meta = {
   component: IconButton,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/IconButton",
+  title: "UI V2/Actions/Icon Button",
 } satisfies Meta<typeof IconButton>;
 
 export default meta;

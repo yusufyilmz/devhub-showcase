@@ -6,12 +6,12 @@ import { cn } from "cn";
 import { Avatar } from "../../feedback/avatar";
 
 export const activityItemVariants = cva(
-  "flex w-full min-w-0 items-center gap-(--spacing-sm) rounded-md p-(--spacing-s) text-left",
+  "flex w-full min-w-0 items-center gap-(--spacing-sm) rounded-md p-(--spacing-s) text-left transition-colors motion-duration-fast",
   {
     defaultVariants: { state: "unread" },
     variants: {
       state: {
-        read: "bg-card",
+        read: "bg-transparent",
         unread: "bg-primary/10",
       },
     },
@@ -32,6 +32,8 @@ export type ActivityItemProps = ActivityItemVariants & {
   avatarSrc?: string;
   /** Short initials for the avatar fallback. The avatar is decorative. */
   initials?: string;
+  /** Opt-in entrance for a newly received item. Existing history stays still. */
+  isNew?: boolean;
   /** Makes the item a button. Leave it out for a static row. */
   onClick?: () => void;
 };
@@ -47,6 +49,7 @@ export function ActivityItem({
   state = "unread",
   avatarSrc,
   initials = "",
+  isNew = false,
   onClick,
 }: ActivityItemProps) {
   const isUnread = state === "unread";
@@ -68,7 +71,12 @@ export function ActivityItem({
     </>
   );
 
-  const base = cn(activityItemVariants({ state }), className);
+  const base = cn(
+    activityItemVariants({ state }),
+    isNew &&
+      "motion-slide [--motion-y:6px] [animation-duration:calc(var(--transition-base)*var(--motion-scale,1))]",
+    className,
+  );
 
   if (onClick) {
     return (

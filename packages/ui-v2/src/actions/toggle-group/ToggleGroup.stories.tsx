@@ -15,7 +15,7 @@ const meta = {
   component: ToggleGroup,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/ToggleGroup",
+  title: "UI V2/Actions/Toggle Group",
 } satisfies Meta<typeof ToggleGroup>;
 
 export default meta;
@@ -37,6 +37,31 @@ export const Interaction: Story = {
     await expect(canvas.getByRole("button", { name: "Board" })).toHaveAttribute(
       "aria-pressed",
       "true",
+    );
+  },
+};
+
+export const AlignmentVariants: Story = {
+  render: () => {
+    const alignment = [
+      { label: "Left", value: "left" },
+      { label: "Center", value: "center" },
+      { label: "Right", value: "right" },
+    ];
+    return (
+      <div className="grid gap-md sm:grid-cols-3">
+        {[false, true].flatMap((disabled) =>
+          alignment.map(({ label, value }) => (
+            <ToggleGroup
+              aria-label={`Alignment: ${label}`}
+              defaultValue={value}
+              disabled={disabled}
+              key={`${value}-${disabled}`}
+              options={alignment}
+            />
+          )),
+        )}
+      </div>
     );
   },
 };

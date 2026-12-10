@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
 /** Uploads a hero photo and resolves with its public URL. The app supplies storage; the editor never calls it directly. */
@@ -22,5 +23,18 @@ export function isAllowedHeroImage(file: Pick<File, "type" | "size">): boolean {
   return (
     (heroImageLimits.accept as readonly string[]).includes(file.type) &&
     file.size <= heroImageLimits.maxBytes
+  );
+}
+
+/** Supplies the app's HeroImageUpload to the editors below it. */
+export function HeroImageUploadProvider({
+  upload,
+  children,
+}: {
+  upload: HeroImageUpload;
+  children: ReactNode;
+}) {
+  return (
+    <HeroImageUploadContext.Provider value={upload}>{children}</HeroImageUploadContext.Provider>
   );
 }

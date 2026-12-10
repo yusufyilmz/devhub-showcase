@@ -11,3 +11,11 @@ paths = [
   '''^\.agents/bundle-manifest\.json$''',
   '''^\.agents/plans/.*\.json$''',
 ]
+
+# Figma file keys in the UI v2 effects snapshot are identifiers, not secrets.
+[[allowlists]]
+description = "Figma file key in UI v2 effects snapshot"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^tools/cli/checks/ui-v2-effects/figma-snapshot\.json$''',
+]

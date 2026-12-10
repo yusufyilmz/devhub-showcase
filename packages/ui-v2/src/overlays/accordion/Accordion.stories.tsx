@@ -32,7 +32,7 @@ const meta = {
   parameters: { layout: "padded" },
   render: () => <Demo />,
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Accordion",
+  title: "UI V2/Overlays/Accordion",
 } satisfies Meta<typeof Demo>;
 export default meta;
 type Story = StoryObj<typeof meta>;

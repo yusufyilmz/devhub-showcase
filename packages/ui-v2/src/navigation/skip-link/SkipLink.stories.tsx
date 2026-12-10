@@ -7,7 +7,7 @@ const meta = {
   component: SkipLink,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/SkipLink",
+  title: "UI V2/Navigation/Skip Link",
 } satisfies Meta<typeof SkipLink>;
 
 export default meta;

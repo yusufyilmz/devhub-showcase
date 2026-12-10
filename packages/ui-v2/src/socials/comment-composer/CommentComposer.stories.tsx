@@ -16,7 +16,7 @@ const meta = {
   component: CommentComposer,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Socials/CommentComposer",
+  title: "UI V2/Socials/Comment Composer",
 } satisfies Meta<typeof CommentComposer>;
 
 export default meta;

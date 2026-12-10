@@ -10,7 +10,7 @@ const meta = {
   component: Banner,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Banner",
+  title: "UI V2/Feedback/Banner",
 } satisfies Meta<typeof Banner>;
 
 export default meta;

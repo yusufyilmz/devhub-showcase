@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
 import type { CvVariant } from "@shared/types";
@@ -20,4 +21,15 @@ export function useCvLibrary(): CvLibrary {
   const library = useContext(CvLibraryContext);
   if (!library) throw new Error("CvLibraryProvider is required for the CV version library.");
   return library;
+}
+
+/** Supplies the app's CvLibrary to the editors below it. */
+export function CvLibraryProvider({
+  library,
+  children,
+}: {
+  library: CvLibrary;
+  children: ReactNode;
+}) {
+  return <CvLibraryContext.Provider value={library}>{children}</CvLibraryContext.Provider>;
 }

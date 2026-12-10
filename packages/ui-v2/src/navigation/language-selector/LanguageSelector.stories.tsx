@@ -14,7 +14,7 @@ const meta = {
   component: LanguageSelector,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/LanguageSelector",
+  title: "UI V2/Navigation/Language Selector",
 } satisfies Meta<typeof LanguageSelector>;
 
 export default meta;

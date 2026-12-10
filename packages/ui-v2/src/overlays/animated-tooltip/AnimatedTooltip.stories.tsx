@@ -21,7 +21,7 @@ const meta = {
   ],
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/AnimatedTooltip",
+  title: "UI V2/Overlays/Animated Tooltip",
 } satisfies Meta<typeof AnimatedTooltip>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -54,9 +54,11 @@ export const Disabled: Story = {
   args: { disabled: true },
 };
 
-export const Interaction: Story = {
+export const Open: Story = {
   play: async () => {
     await userEvent.tab();
     expect(await within(document.body).findByRole("tooltip")).toHaveTextContent("Open the preview");
   },
 };
+
+export const Interaction: Story = { ...Open };

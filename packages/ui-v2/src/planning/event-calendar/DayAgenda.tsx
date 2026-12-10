@@ -5,11 +5,13 @@ import type { CalendarEvent, EventCalendarHandlers } from "./types";
 /** The selected day as a list, for narrow calendars where cells cannot hold titles. */
 export function DayAgenda({
   events,
+  limit,
   onOpenEvent,
   onToggleEvent,
   selectedDate,
 }: Omit<EventCalendarHandlers, "onSelectDate"> & {
   events: CalendarEvent[];
+  limit?: number;
   selectedDate: string;
 }) {
   return (
@@ -21,7 +23,7 @@ export function DayAgenda({
         </span>
       </div>
       <ul className="divide-y divide-border">
-        {events.map((event) => (
+        {events.slice(0, limit ?? events.length).map((event) => (
           <li key={event.id}>
             <SchedulingAgendaEntry
               detail={event.description}

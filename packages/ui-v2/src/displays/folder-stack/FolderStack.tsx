@@ -3,7 +3,7 @@
 import { type ComponentProps, type CSSProperties, type ReactNode, useId, useState } from "react";
 
 import { cn } from "cn";
-import { RotateCcw } from "lucide-react";
+import { Folder, RotateCcw } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button";
 
@@ -23,6 +23,8 @@ export type FolderStackProps = Omit<ComponentProps<"div">, "children"> & {
   /** Label for the button that restores the original order. */
   resetLabel: string;
   direction?: FolderStackDirection;
+  /** Plays a one-time entrance when the theme allows motion. */
+  animateIn?: boolean;
 };
 
 const tabHeight = "3.25rem";
@@ -33,6 +35,7 @@ const tabHeight = "3.25rem";
  */
 export function FolderStack({
   entries,
+  animateIn = false,
   label,
   resetLabel,
   direction = "vertical",
@@ -52,7 +55,7 @@ export function FolderStack({
 
   return (
     <div
-      className={cn("grid gap-(--spacing-sm)", className)}
+      className={cn("grid min-w-0 gap-(--spacing-sm)", animateIn && "motion-reveal", className)}
       data-direction={direction}
       data-slot="folder-stack"
       {...props}
@@ -163,7 +166,7 @@ export function FolderStackItem({
         className={cn(
           "pointer-events-auto",
           vertical
-            ? "absolute right-0 left-0 h-(--folder-tab-height) transition-[top,left,right] duration-300 motion-reduce:transition-none"
+            ? "absolute right-0 left-0 h-(--folder-tab-height) transition-[top,left,right] duration-[calc(var(--transition-medium)*var(--motion-scale,1))] ease-(--ease-in-out)"
             : "w-auto",
           vertical && !active && "right-2.5 left-2.5",
         )}
@@ -180,28 +183,52 @@ export function FolderStackItem({
           aria-controls={panelId ?? sheetId}
           aria-expanded={active}
           className={cn(
-            "flex h-full w-full items-center gap-(--spacing-sm) rounded-t-xl border px-(--spacing-md) text-left text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            active ? "border-primary/40 bg-card shadow-sm" : "border-border bg-muted hover:bg-card",
+            "flex h-full w-full items-center gap-(--spacing-sm) rounded-t-xl border px-(--spacing-md) text-left text-foreground outline-none transition-colors motion-duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            active ? "border-border bg-card shadow-sm" : "border-border bg-muted hover:bg-card",
+            vertical &&
+              active &&
+              "relative before:absolute before:inset-y-3 before:start-0 before:w-1 before:rounded-full before:bg-primary",
             !vertical && "h-auto min-h-12 px-(--spacing-md)",
           )}
           id={tabId}
           onClick={onActivate}
           type="button"
         >
-          <span className="min-w-0 flex-1 truncate font-medium">{entry.title}</span>
-          {entry.metadata && (
-            <span className="shrink-0 text-sm text-muted-foreground">{entry.metadata}</span>
-          )}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "grid size-7 shrink-0 place-items-center rounded-md",
+              active ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground",
+            )}
+          >
+            <Folder className="size-4" />
+          </span>
+          <span className={cn("flex min-w-0 flex-1", vertical ? "flex-col" : "flex-wrap gap-x-2")}>
+            <span className="truncate text-sm font-medium">{entry.title}</span>
+            {entry.metadata && (
+              <span className="truncate text-xs text-muted-foreground">{entry.metadata}</span>
+            )}
+          </span>
         </button>
       </div>
       {vertical && (
         <div
-          className="pointer-events-auto rounded-b-2xl rounded-tr-2xl border border-border bg-card p-(--spacing-md)"
+          className="pointer-events-auto rounded-b-xl border border-t-0 border-border bg-card p-(--spacing-md) shadow-sm"
           hidden={!active}
           id={sheetId}
           style={{ marginTop: "var(--folder-stack-top)" }}
         >
-          {active ? entry.content : null}
+          {active && (
+            <>
+              <div className="mb-(--spacing-sm) flex flex-wrap items-baseline justify-between gap-(--spacing-xs) border-b border-border pb-(--spacing-sm)">
+                <p className="font-semibold text-card-foreground">{entry.title}</p>
+                {entry.metadata && (
+                  <p className="text-xs text-muted-foreground">{entry.metadata}</p>
+                )}
+              </div>
+              {entry.content}
+            </>
+          )}
         </div>
       )}
     </li>

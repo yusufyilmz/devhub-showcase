@@ -40,7 +40,7 @@ const meta = {
   component: Sizes,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Icons/Icons",
+  title: "UI V2/Icons",
 } satisfies Meta<typeof Sizes>;
 
 export default meta;

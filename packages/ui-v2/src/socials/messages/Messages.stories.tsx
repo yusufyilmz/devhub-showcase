@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, screen, waitFor } from "storybook/test";
 
 import { type MessageItem, Messages } from "./Messages";
 
@@ -35,11 +35,12 @@ const meta = {
     onRetry: fn(),
     onSeeAll: fn(),
     onSettings: fn(),
+    presentation: "inline",
   },
   component: Messages,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Socials/Messages",
+  title: "UI V2/Socials/Messages",
 } satisfies Meta<typeof Messages>;
 
 export default meta;
@@ -85,20 +86,27 @@ export const LoadFailed: Story = {
 };
 
 export const Interaction: Story = {
-  args: { defaultOpen: false },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
+  args: { defaultOpen: false, presentation: "popover" },
+  play: async ({ args, canvas, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Messages, 2 unread" });
     await userEvent.click(trigger);
+    await expect(await screen.findByRole("dialog", { name: "Messages" })).toBeInTheDocument();
+    await expect(trigger).toHaveAccessibleName("Messages, 2 unread");
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await userEvent.click(canvas.getByRole("button", { name: /Great work on the new page/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: /Great work on the new page/ }),
+    );
     await expect(args.onItemClick).toHaveBeenCalledWith("alex");
     await userEvent.keyboard("{Escape}");
-    await expect(trigger).toHaveFocus();
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
   render: (args) => (
     <div className="flex w-[360px] max-w-full justify-end">
       <Messages {...args} />
     </div>
   ),
+};
+
+export const ClosedRead: Story = {
+  args: { defaultOpen: false, unreadCount: 0 },
 };

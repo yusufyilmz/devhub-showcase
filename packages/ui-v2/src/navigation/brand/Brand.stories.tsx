@@ -7,7 +7,7 @@ const meta = {
   component: Brand,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/Brand",
+  title: "UI V2/Navigation/Brand",
 } satisfies Meta<typeof Brand>;
 
 export default meta;

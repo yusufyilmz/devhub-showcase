@@ -1,12 +1,14 @@
 "use client";
 
+import "./mobile-menu.css";
+
 import type { ReactNode } from "react";
 
 import { cn } from "cn";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button";
-import { Popover, PopoverContent, PopoverTrigger } from "../../overlays/popover";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "../../overlays/popover";
 
 export type MobileMenuProps = {
   open: boolean;
@@ -30,13 +32,13 @@ export function MobileMenu({
   open,
   onOpenChange,
   label,
-  title,
+  title = "Menu",
   children,
   footer,
   className,
 }: MobileMenuProps) {
   return (
-    <Popover onOpenChange={onOpenChange} open={open}>
+    <Popover modal onOpenChange={onOpenChange} open={open}>
       <PopoverTrigger asChild>
         <IconButton aria-label={label} variant="outline">
           <Menu aria-hidden="true" />
@@ -44,9 +46,23 @@ export function MobileMenu({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className={cn("flex w-76 flex-col gap-4 p-4", className)}
+        className={cn(
+          "mobile-menu-presence relative flex max-h-[var(--radix-popover-content-available-height)] w-76 max-w-[calc(100vw-2*var(--spacing-md))] flex-col gap-md overflow-y-auto rounded-xl p-md",
+          "[&>p:first-child]:flex [&>p:first-child]:min-h-7 [&>p:first-child]:items-center [&>p:first-child]:pe-9 [&>p:first-child]:font-semibold",
+          className,
+        )}
         title={title}
       >
+        <PopoverClose asChild>
+          <IconButton
+            aria-label="Close menu"
+            className="absolute end-md top-md"
+            size="sm"
+            variant="outline"
+          >
+            <X aria-hidden="true" />
+          </IconButton>
+        </PopoverClose>
         {children}
         {footer ? <div className="flex flex-col gap-2 pt-2">{footer}</div> : null}
       </PopoverContent>

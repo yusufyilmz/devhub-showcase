@@ -6,7 +6,7 @@ const meta = {
   component: ThemeModeSwitch,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/ThemeModeSwitch",
+  title: "UI V2/Navigation/Theme Mode Switch",
 } satisfies Meta<typeof ThemeModeSwitch>;
 
 export default meta;

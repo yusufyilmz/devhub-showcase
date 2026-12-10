@@ -17,7 +17,7 @@ const meta = {
   component: ChatMessageBubble,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatMessageBubble",
+  title: "UI V2/Chat/Chat Message Bubble",
 } satisfies Meta<typeof ChatMessageBubble>;
 
 export default meta;

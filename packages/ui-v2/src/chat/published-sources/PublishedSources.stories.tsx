@@ -9,7 +9,7 @@ const meta = {
   component: PublishedSources,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/PublishedSources",
+  title: "UI V2/Chat/Published Sources",
 } satisfies Meta<typeof PublishedSources>;
 
 export default meta;

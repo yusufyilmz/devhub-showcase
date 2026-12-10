@@ -90,7 +90,8 @@ function ProjectActions({ links }: { links: { href: string; label: string; prima
           className={studioButtonVariants({
             appearance: "classic",
             size: "sm",
-            variant: link.primary ? "primary" : "outline",
+            // `default` is the compact filled type, so both links share one height.
+            variant: link.primary ? "default" : "outline",
           })}
           href={link.href}
           key={link.label}

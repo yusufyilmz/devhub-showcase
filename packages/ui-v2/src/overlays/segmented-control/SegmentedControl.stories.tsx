@@ -21,7 +21,7 @@ const meta = {
   component: SegmentedControl,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/SegmentedControl",
+  title: "UI V2/Overlays/Segmented Control",
 } satisfies Meta<typeof SegmentedControl>;
 export default meta;
 type Story = StoryObj<typeof meta>;

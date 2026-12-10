@@ -59,7 +59,7 @@ export function CommentComposer({
   const isControlled = controlledValue !== undefined;
   const value = isControlled ? controlledValue : internalValue;
   const trimmed = value.trim();
-  const canSubmit = trimmed.length > 0 && !submitting;
+  const canSubmit = Boolean(onSubmit) && trimmed.length > 0 && !submitting;
   const errorId = useId();
   const showEmoji = !compact && onAddEmoji !== undefined;
 

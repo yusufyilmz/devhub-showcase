@@ -18,7 +18,7 @@ const meta = {
   component: MenuItems,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/MenuItems",
+  title: "UI V2/Navigation/Menu Items",
 } satisfies Meta<typeof MenuItems>;
 
 export default meta;

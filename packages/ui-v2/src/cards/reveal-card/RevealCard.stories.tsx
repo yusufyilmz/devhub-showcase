@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { cardStoryImages } from "../story-images";
 import { RevealCard } from "./RevealCard";
@@ -32,7 +33,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/RevealCard",
+  title: "UI V2/Cards/Reveal Card",
 } satisfies Meta<typeof RevealCard>;
 
 export default meta;
@@ -61,4 +62,28 @@ export const Project: Story = {
     mode: "rich",
     subtitle: "Product design and engineering",
   },
+};
+
+export const DisclosureModes: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button", { name: "Show details" })[0];
+    if (!trigger) throw new Error("Missing disclosure control");
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard("{Escape}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+  render: (args) => (
+    <div className="grid gap-md md:grid-cols-3">
+      <RevealCard {...args} mode="standard" />
+      <RevealCard {...args} mode="quiet" />
+      <RevealCard {...args} media={media} mode="rich" />
+    </div>
+  ),
+};
+
+/** The live copy variant: the toggle says what to do for mouse, touch or keyboard. */
+export const WithHints: Story = {
+  args: { credit: "Photography: Fictional Studio, 2026", hints: true },
 };

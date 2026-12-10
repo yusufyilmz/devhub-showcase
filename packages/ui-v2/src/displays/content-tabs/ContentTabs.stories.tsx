@@ -34,7 +34,7 @@ const meta = {
       <ContentTabs {...args} />
     </div>
   ),
-  title: "UI v2/Displays/ContentTabs",
+  title: "UI V2/Displays/Content Tabs",
 } satisfies Meta<typeof ContentTabs>;
 
 export default meta;

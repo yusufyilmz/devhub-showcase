@@ -8,7 +8,7 @@ const meta = {
   component: Textarea,
   parameters: { globals: { brand: "platform" }, layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Textarea",
+  title: "UI V2/Forms/Textarea",
 } satisfies Meta<typeof Textarea>;
 
 export default meta;

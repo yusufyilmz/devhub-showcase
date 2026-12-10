@@ -15,7 +15,7 @@ const meta = {
       <DisclosureItem {...args} />
     </div>
   ),
-  title: "UI v2/Displays/DisclosureItem",
+  title: "UI V2/Displays/Disclosure Item",
 } satisfies Meta<typeof DisclosureItem>;
 
 export default meta;

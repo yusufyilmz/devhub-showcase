@@ -54,7 +54,7 @@ export function CardTools({
       data-state={state}
       {...props}
     >
-      <ul className="flex flex-wrap justify-center gap-2 rounded-lg border border-border/60 bg-muted/60 px-3 py-4">
+      <ul className="flex flex-wrap items-center gap-2">
         {tools.map((tool, index) => {
           const style = { transitionDelay: `${index * 40}ms` };
           return (

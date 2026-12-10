@@ -25,7 +25,7 @@ const meta = {
     ),
   ],
   tags: ["autodocs"],
-  title: "UI v2/Navigation/NavigationMenu-Destination",
+  title: "UI V2/Navigation/Navigation Menu Destination",
 } satisfies Meta<typeof NavigationMenuDestination>;
 
 export default meta;

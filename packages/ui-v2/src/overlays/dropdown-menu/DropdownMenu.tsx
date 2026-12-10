@@ -5,6 +5,13 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "cn";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 
+import {
+  menuDestructiveItemClass,
+  menuItemClass,
+  menuLabelClass,
+  menuPanelClass,
+  menuSeparatorClass,
+} from "../menu-styles";
 import { usePortalScope } from "../portal-scope";
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
@@ -34,11 +41,7 @@ export function DropdownMenuContent({
         {...props}
         {...portal.attributes}
         align={align}
-        className={cn(
-          "z-50 min-w-48 overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg motion-fade",
-          className,
-          portal.className,
-        )}
+        className={cn(menuPanelClass, "min-w-48", className, portal.className)}
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
       >
@@ -55,7 +58,7 @@ export function DropdownMenuLabel({
 }: ComponentProps<typeof DropdownMenuPrimitive.Label>) {
   return (
     <DropdownMenuPrimitive.Label
-      className={cn("px-2 py-1.5 font-medium text-muted-foreground text-xs", className)}
+      className={cn(menuLabelClass, className)}
       data-slot="dropdown-menu-label"
       {...props}
     />
@@ -82,11 +85,7 @@ export function DropdownMenuItem({
 }: DropdownMenuItemProps) {
   return (
     <DropdownMenuPrimitive.Item
-      className={cn(
-        "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0",
-        destructive && "text-destructive-text data-[highlighted]:text-destructive-text",
-        className,
-      )}
+      className={cn(menuItemClass, destructive && menuDestructiveItemClass, className)}
       data-slot="dropdown-menu-item"
       {...props}
     >
@@ -114,7 +113,7 @@ export function DropdownMenuSeparator({
 }: ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
   return (
     <DropdownMenuPrimitive.Separator
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn(menuSeparatorClass, className)}
       data-slot="dropdown-menu-separator"
       {...props}
     />

@@ -33,7 +33,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatComposer",
+  title: "UI V2/Chat/Chat Composer",
 } satisfies Meta<typeof ChatComposer>;
 
 export default meta;

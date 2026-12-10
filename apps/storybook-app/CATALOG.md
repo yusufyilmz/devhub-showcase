@@ -13,6 +13,7 @@ No public package export map or main entry is declared.
 | `build`                 | `tsc -b && vite build`                                                                                                                                                                                                                                                 |
 | `build-storybook`       | `storybook build`                                                                                                                                                                                                                                                      |
 | `build-storybook:ui-v2` | `STORYBOOK_SCOPE=ui-v2 storybook build`                                                                                                                                                                                                                                |
+| `chromatic`             | `chromatic`                                                                                                                                                                                                                                                            |
 | `dev`                   | `vite`                                                                                                                                                                                                                                                                 |
 | `format`                | `biome format --write .`                                                                                                                                                                                                                                               |
 | `format:check`          | `biome format .`                                                                                                                                                                                                                                                       |
@@ -30,6 +31,7 @@ No public package export map or main entry is declared.
 | Dependency                   | Declared version | Kind            |
 | ---------------------------- | ---------------- | --------------- |
 | `@shared/billing`            | `workspace:*`    | dependencies    |
+| `@shared/runtime`            | `workspace:*`    | dependencies    |
 | `@shared/ui`                 | `workspace:*`    | dependencies    |
 | `@shared/ui-v2`              | `workspace:*`    | dependencies    |
 | `react`                      | `19.3.1`         | dependencies    |

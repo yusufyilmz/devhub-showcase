@@ -46,7 +46,7 @@ export function PopoverContent({
         align={align}
         aria-label={title}
         className={cn(
-          "z-50 flex w-72 flex-col gap-(--spacing-sm) rounded-md border border-border bg-popover p-(--spacing-md) text-popover-foreground shadow-lg outline-none motion-fade",
+          "z-50 flex w-72 flex-col gap-(--spacing-sm) rounded-md border border-border bg-popover p-(--spacing-md) text-popover-foreground shadow-lg outline-none motion-anchored",
           className,
           portal.className,
         )}

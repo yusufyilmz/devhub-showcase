@@ -6,10 +6,14 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
-const selected = instance.getEnum("state", { default: false, empty: false, selected: true });
+const state = instance.getEnum("state", {
+  default: "default",
+  empty: "empty",
+  selected: "selected",
+});
 
 export default {
-  example: figma.code`<DataTable caption="Portfolio sections" columns={sectionColumns} data={sectionRows}${renderProp("selectedRowIds", selected ? ["toc"] : undefined)} />`,
+  example: figma.code`<DataTable caption="Portfolio sections" columns={sectionColumns} data={${state === "empty" ? "[]" : "sectionRows"}}${renderProp("selectedRowIds", state === "selected" ? ["cover"] : undefined)} />`,
   id: "mydevstudio-v2-data-table",
   imports: ['import { DataTable } from "@shared/ui-v2/data-table";'],
 };

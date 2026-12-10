@@ -28,7 +28,7 @@ const meta = {
   component: TrainingWeekSelector,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/TrainingWeekSelector",
+  title: "UI V2/Planning/Training Week Selector",
 } satisfies Meta<typeof TrainingWeekSelector>;
 
 export default meta;
@@ -36,4 +36,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Compact: Story = { args: { size: "compact" } };
+export const Compact: Story = {
+  args: { size: "compact" },
+  globals: { viewport: { isRotated: false, value: "phone" } },
+};

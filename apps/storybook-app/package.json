@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@shared/billing": "workspace:*",
+    "@shared/runtime": "workspace:*",
     "@shared/ui": "workspace:*",
     "@shared/ui-v2": "workspace:*",
     "react": "catalog:",

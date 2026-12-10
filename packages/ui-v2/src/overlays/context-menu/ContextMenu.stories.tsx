@@ -50,7 +50,7 @@ const meta = {
     </ContextMenu>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Overlays/ContextMenu",
+  title: "UI V2/Overlays/Context Menu",
 } satisfies Meta<{ onRename?: () => void }>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -65,5 +65,12 @@ export const Interaction: Story = {
     await waitFor(() => expect(menu).toBeVisible());
     await userEvent.click(within(menu).getByRole("menuitem", { name: /Rename/ }));
     expect(args.onRename).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const Open: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.pointer({ keys: "[MouseRight]", target: canvas.getByText("Document canvas") });
+    await expect(await within(document.body).findByRole("menu")).toBeVisible();
   },
 };

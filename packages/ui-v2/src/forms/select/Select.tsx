@@ -8,7 +8,10 @@ import { Select as SelectPrimitive } from "radix-ui";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
-export const SelectValue = SelectPrimitive.Value;
+
+export function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) {
+  return <SelectPrimitive.Value data-slot="select-value" {...props} />;
+}
 
 export type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   /** `default` is the 36px field; `sm` is the 32px field. */
@@ -31,7 +34,8 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       aria-invalid={isInvalid || undefined}
       className={cn(
-        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-(--spacing-xs) rounded-md border border-muted-foreground bg-card px-(--spacing-sm) text-sm leading-5 text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
+        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-(--spacing-xs) rounded-md border border-muted-foreground bg-card px-(--spacing-sm) text-sm leading-5 text-foreground outline-none transition-colors motion-duration-fast focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
+        "max-w-full [&>[data-slot=select-value]]:min-w-0 [&>[data-slot=select-value]]:truncate",
         size === "sm" ? "h-8" : "h-9",
         className,
       )}
@@ -43,7 +47,7 @@ export function SelectTrigger({
       <SelectPrimitive.Icon asChild>
         <ChevronDownIcon
           aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground opacity-50 transition-transform duration-150"
+          className="size-4 shrink-0 text-muted-foreground opacity-50"
         />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>

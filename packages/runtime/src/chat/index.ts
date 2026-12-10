@@ -6,3 +6,4 @@ export {
   useChatMessages,
   useChatState,
 } from "./chat-store";
+export { PortfolioChatProvider, PortfolioChatScope } from "./portfolio-chat-provider";

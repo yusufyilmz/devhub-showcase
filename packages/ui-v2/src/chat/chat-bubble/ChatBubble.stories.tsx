@@ -11,7 +11,7 @@ const meta = {
   component: ChatBubble,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatBubble",
+  title: "UI V2/Chat/Chat Bubble",
 } satisfies Meta<typeof ChatBubble>;
 
 export default meta;
@@ -39,6 +39,34 @@ export const Sizes: Story = {
           Size {size}: Your message goes here.
         </ChatBubble>
       ))}
+    </div>
+  ),
+};
+
+export const VariantMatrix: Story = {
+  render: (args) => (
+    <div className="grid max-w-5xl gap-md">
+      {(["received", "sent", "system"] as const).map((variant) => (
+        <div className="grid items-start gap-sm sm:grid-cols-3" key={variant}>
+          {(["sm", "md", "lg"] as const).map((size) => (
+            <ChatBubble className="m-0" key={size} size={size} variant={variant}>
+              {args.children}
+            </ChatBubble>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const LongMessage: Story = {
+  args: {
+    children:
+      "This conversation is narrow. Long words such as workspace-request-with-a-very-long-identifier still wrap.",
+  },
+  render: (args) => (
+    <div className="w-60">
+      <ChatBubble {...args} />
     </div>
   ),
 };

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { Button } from "../../actions/button";
 import { Flex } from "./Flex";
 
 const items = ["Overview", "Projects", "Writing"];
@@ -15,7 +16,7 @@ const meta = {
   component: Flex,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/Flex",
+  title: "UI V2/Layout/Flex",
 } satisfies Meta<typeof Flex>;
 
 export default meta;
@@ -49,6 +50,32 @@ export const Wrapping: Story = {
   render: (args) => (
     <div className="w-72">
       <Flex {...args}>{[...items, "Contact", "Resume", "Testimonials"].map(chip)}</Flex>
+    </div>
+  ),
+};
+
+const actionLayouts = [
+  { direction: "row", gap: "sm" },
+  { direction: "row", gap: "lg" },
+  { direction: "column", gap: "md" },
+] as const;
+
+export const ActionLayouts: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-start gap-(--spacing-lg)">
+      {actionLayouts.map(({ direction, gap }) => (
+        <div className="grid gap-(--spacing-sm)" key={`${direction}-${gap}`}>
+          <span className="text-muted-foreground text-xs capitalize">
+            {direction} · {gap}
+          </span>
+          <Flex className="items-start" direction={direction} gap={gap}>
+            <Button size="sm" variant="outline">
+              Secondary action
+            </Button>
+            <Button size="sm">Primary action</Button>
+          </Flex>
+        </div>
+      ))}
     </div>
   ),
 };

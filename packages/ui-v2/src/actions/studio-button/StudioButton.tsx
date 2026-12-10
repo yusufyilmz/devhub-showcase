@@ -8,6 +8,7 @@ import { studioButtonVariants } from "./styles";
 
 export type StudioButtonAppearance = "classic" | "signature" | "aurora" | "glass" | "luminous";
 export type StudioButtonEffect = "none" | "shimmer" | "spotlight";
+export type StudioButtonMotion = "none" | "lift" | "glow" | "sweep";
 
 export type StudioButtonProps = Omit<ComponentProps<"button">, "color"> & {
   variant?:
@@ -26,6 +27,8 @@ export type StudioButtonProps = Omit<ComponentProps<"button">, "color"> & {
   appearance?: StudioButtonAppearance;
   /** One-shot sweep or cursor spotlight. Only enabled, non-loading buttons animate. */
   effect?: StudioButtonEffect;
+  /** Hover and focus motion: a 2px lift, a soft halo or one light sweep. Enabled buttons only. */
+  motion?: StudioButtonMotion;
   loading?: boolean;
   loadingLabel?: string;
   startIcon?: ReactNode;
@@ -40,6 +43,7 @@ export function StudioButton({
   size = "md",
   appearance = "classic",
   effect = "none",
+  motion = "none",
   loading = false,
   loadingLabel,
   startIcon,
@@ -58,6 +62,7 @@ export function StudioButton({
   const animated = !unstyled && !isDisabled;
   const appearanceValue = decorated ? appearance : "classic";
   const effectValue = animated ? effect : "none";
+  const motionValue: StudioButtonMotion = animated ? motion : "none";
 
   const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
     onPointerMove?.(event);
@@ -77,11 +82,15 @@ export function StudioButton({
         unstyled
           ? className
           : studioButtonVariants({ appearance: appearanceValue, className, size, variant }),
+        unstyled && loading && "relative",
         !unstyled && !isDisabled && "motion-press",
+        studioButtonVariants.motionClass[motionValue],
         effectValue === "shimmer" && "motion-shimmer",
+        effectValue === "spotlight" && "group/studio",
       )}
       data-appearance={appearanceValue}
       data-effect={effectValue}
+      data-motion={motionValue}
       data-slot="studio-button"
       data-variant={variant}
       disabled={isDisabled}
@@ -99,7 +108,8 @@ export function StudioButton({
       {effectValue === "spotlight" && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/studio:opacity-100 hover:opacity-100 [background:radial-gradient(circle_at_var(--spot-x,50%)_var(--spot-y,50%),color-mix(in_srgb,var(--primary-foreground)_22%,transparent),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 [--studio-spotlight-opacity:8%] dark:[--studio-spotlight-opacity:40%] [background:radial-gradient(circle_3.25rem_at_var(--spot-x,50%)_var(--spot-y,50%),color-mix(in_srgb,var(--accent)_var(--studio-spotlight-opacity),transparent),transparent)] motion-safe:transition-opacity motion-safe:duration-[calc(150ms*var(--motion-scale,1))] group-focus-visible/studio:opacity-(--motion-decor) [@media(hover:hover)]:group-hover/studio:opacity-(--motion-decor) motion-reduce:hidden"
+          data-slot="studio-button-spotlight"
         />
       )}
       {loading ? (
@@ -112,8 +122,15 @@ export function StudioButton({
             <Spinner label={loadingLabel} />
           </span>
         </>
+      ) : unstyled ? (
+        // Unstyled buttons own their layout (grid tiles, rows), so children stay direct items.
+        <>
+          {startIcon}
+          {children}
+          {endIcon}
+        </>
       ) : (
-        <span className="relative inline-flex items-center gap-[inherit]">
+        <span className="relative z-10 inline-flex items-center gap-[inherit]">
           {startIcon}
           {children}
           {endIcon}

@@ -8,7 +8,7 @@ const meta = {
   component: QuickLinkItem,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/QuickLinkItem",
+  title: "UI V2/Navigation/Quick Link Item",
 } satisfies Meta<typeof QuickLinkItem>;
 
 export default meta;

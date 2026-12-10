@@ -46,6 +46,7 @@ function MediaContent({
   const video = youtubeId && youtubeIdPattern.test(youtubeId) ? youtubeId : null;
   const work = getSocialWork(sourceUrl ?? "");
   const image = Boolean(imageUrl && imageUrlPattern.test(imageUrl));
+  const socialWork = work && work.provider !== "youtube" ? work : null;
 
   return (
     <div className={cn("grid gap-(--spacing-sm)", className)} data-slot="work-media" {...props}>
@@ -53,7 +54,7 @@ function MediaContent({
         // biome-ignore lint/performance/noImgElement: the visitor's browser loads the caller's URL directly, never the app server.
         <img
           alt={title}
-          className="w-full rounded-2xl border border-border object-cover"
+          className="w-full rounded-2xl border border-border object-cover shadow-xs"
           height={600}
           loading="lazy"
           onError={() => setImageFailed(true)}
@@ -62,7 +63,7 @@ function MediaContent({
           width={800}
         />
       )}
-      {image && imageFailed && (
+      {(image ? imageFailed : !video && !socialWork) && (
         <div
           className="flex items-start gap-(--spacing-sm) rounded-2xl border border-border bg-muted p-(--spacing-md)"
           role="status"
@@ -75,7 +76,7 @@ function MediaContent({
               Media unavailable
             </p>
             <p className="text-sm text-muted-foreground">
-              Image unavailable: {title}. The description and original work remain available.
+              {imageFailed ? `Image unavailable: ${title}.` : title}
             </p>
           </div>
         </div>
@@ -83,10 +84,10 @@ function MediaContent({
       {video && (
         <VideoPanel loadLabel={loadLabel} title={title} unloadLabel={unloadLabel} video={video} />
       )}
-      {work && work.provider !== "youtube" && (
+      {socialWork && (
         <SourcePanel
-          href={`https://www.${work.provider}.com${work.id}`}
-          provider={work.provider === "instagram" ? "Instagram" : "Pinterest"}
+          href={`https://www.${socialWork.provider}.com${socialWork.id}`}
+          provider={socialWork.provider === "instagram" ? "Instagram" : "Pinterest"}
           title={title}
         />
       )}

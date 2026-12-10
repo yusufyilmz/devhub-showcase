@@ -11,6 +11,7 @@ import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 import { Button as LibraryButton } from "../../actions/button/Button";
 import { StudioButton } from "../../actions/studio-button";
 import { Alert, AlertDescription } from "../../core/alert";
+import { Background } from "../../layout/background/Background";
 import { Separator } from "../../layout/separator";
 import { Input as LibraryInput } from "../input/input";
 import { Label as LibraryLabel } from "../label/label";
@@ -91,6 +92,7 @@ export function LoginPanel({
   contentId = "auth-content",
   brand,
   brandActions,
+  backgroundMotion,
   localTestLogin = false,
   animateVisual = false,
   notice,
@@ -110,6 +112,8 @@ export function LoginPanel({
   contentId?: string;
   brand?: string;
   brandActions?: ReactNode;
+  /** Optional Orbs artwork behind the form, static or with a decorative float. */
+  backgroundMotion?: "static" | "float";
   localTestLogin?: boolean;
   animateVisual?: boolean;
   notice?: ReactNode;
@@ -124,10 +128,21 @@ export function LoginPanel({
     <main
       className={cn(
         "auth-login grid w-full min-w-0 content-start gap-md p-6 text-card-foreground md:p-xl",
+        backgroundMotion && "relative isolate overflow-hidden",
         !brand && "mx-auto my-lg max-w-md rounded-lg border border-border/75 bg-card shadow-sm",
       )}
       id={contentId}
     >
+      {backgroundMotion && (
+        <Background
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          data-login-background={backgroundMotion}
+          effect="orbs"
+          radius="none"
+          variant="transparent"
+        />
+      )}
       <div className={showHeading ? "grid gap-xs" : "sr-only"}>
         <p className="text-xs font-semibold tracking-wider text-muted-foreground">{eyebrow}</p>
         <h1 className="text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl">

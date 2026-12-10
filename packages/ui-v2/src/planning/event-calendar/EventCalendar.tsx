@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { IconButton } from "../../actions/icon-button";
-import { ToggleGroup } from "../../actions/toggle-group";
+import { SegmentedControl } from "../../overlays/segmented-control";
 import { SchedulingDayHeading } from "../scheduling-day-heading";
 import { DayAgenda } from "./DayAgenda";
 import { longDay, parseDate, periodTitle, WEEKDAYS, weekdayIndex, weekOf } from "./dates";
@@ -42,6 +42,8 @@ const viewOptions = [
   { label: "Week", value: "week" },
   { label: "Month", value: "month" },
 ];
+
+const compactMonthLimit = 2;
 
 type HeaderProps = Pick<
   EventCalendarProps,
@@ -92,9 +94,9 @@ function CalendarHeader({
             Today
           </Button>
         </div>
-        <ToggleGroup
+        <SegmentedControl
           aria-label="Calendar view"
-          className={compact ? "flex" : undefined}
+          className={compact ? "flex [&>[data-slot=segmented-item]]:flex-1" : undefined}
           onValueChange={(value) => onViewChange?.(value as EventCalendarView)}
           options={viewOptions}
           value={view}
@@ -136,16 +138,28 @@ function WeekStrip({
 
 type BodyProps = EventCalendarHandlers & {
   compact: boolean;
+  dayEvents: CalendarEvent[];
   events: CalendarEvent[];
+  previewLimit?: number;
   selectedDate: string;
   today?: string;
   view: EventCalendarView;
 };
 
-function CalendarBody({ compact, events, selectedDate, today, view, ...handlers }: BodyProps) {
+function CalendarBody({
+  compact,
+  dayEvents,
+  events,
+  previewLimit,
+  selectedDate,
+  today,
+  view,
+  ...handlers
+}: BodyProps) {
   const agenda = (
     <DayAgenda
-      events={events.filter((event) => event.date === selectedDate)}
+      events={dayEvents}
+      limit={previewLimit}
       onOpenEvent={handlers.onOpenEvent}
       onToggleEvent={handlers.onToggleEvent}
       selectedDate={selectedDate}
@@ -184,13 +198,17 @@ function CalendarBody({ compact, events, selectedDate, today, view, ...handlers 
 }
 
 function CalendarFooter({
+  compact,
   count,
   onOpenDay,
+  previewLimit,
   selectedDate,
   timezone,
   view,
 }: Pick<EventCalendarProps, "onOpenDay" | "selectedDate" | "timezone"> & {
+  compact: boolean;
   count: number;
+  previewLimit?: number;
   view: EventCalendarView;
 }) {
   if (view !== "month") {
@@ -198,13 +216,22 @@ function CalendarFooter({
       <footer className="text-xs text-muted-foreground">All times in {timezone}</footer>
     ) : null;
   }
+  if (compact && !onOpenDay) return null;
+
+  const remaining = Math.max(0, count - (previewLimit ?? count));
+  const summary = compact
+    ? remaining > 0 && `${remaining} more ${remaining === 1 ? "item" : "items"} in the day view`
+    : `${longDay(selectedDate)} · ${count} ${count === 1 ? "item" : "items"}`;
   return (
     <footer className="flex items-center justify-between gap-3">
-      <p className="text-xs text-muted-foreground">
-        {longDay(selectedDate)} · {count} {count === 1 ? "item" : "items"}
-      </p>
+      {summary ? <p className="text-xs text-muted-foreground">{summary}</p> : null}
       {onOpenDay ? (
-        <Button onClick={() => onOpenDay(selectedDate)} size="sm" variant="ghost">
+        <Button
+          className="ms-auto"
+          onClick={() => onOpenDay(selectedDate)}
+          size="sm"
+          variant="ghost"
+        >
           Open day
         </Button>
       ) : null}
@@ -232,6 +259,8 @@ export function EventCalendar({
   ...props
 }: EventCalendarProps) {
   const compact = layout === "compact";
+  const dayEvents = events.filter((event) => event.date === selectedDate);
+  const previewLimit = compact && view === "month" && onOpenDay ? compactMonthLimit : undefined;
   return (
     <section
       className={cn(
@@ -255,17 +284,21 @@ export function EventCalendar({
       />
       <CalendarBody
         compact={compact}
+        dayEvents={dayEvents}
         events={events}
         onOpenEvent={onOpenEvent}
         onSelectDate={onSelectDate}
         onToggleEvent={onToggleEvent}
+        previewLimit={previewLimit}
         selectedDate={selectedDate}
         today={today}
         view={view}
       />
       <CalendarFooter
-        count={events.filter((event) => event.date === selectedDate).length}
+        compact={compact}
+        count={dayEvents.length}
         onOpenDay={onOpenDay}
+        previewLimit={previewLimit}
         selectedDate={selectedDate}
         timezone={timezone}
         view={view}

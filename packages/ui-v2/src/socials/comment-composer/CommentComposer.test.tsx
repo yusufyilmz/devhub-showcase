@@ -7,6 +7,14 @@ import { CommentComposer } from "./CommentComposer";
 describe("CommentComposer", () => {
   afterEach(cleanup);
 
+  it("keeps a draft when there is no posting handler", () => {
+    render(<CommentComposer defaultValue="Keep my draft" />);
+    const button = screen.getByRole("button", { name: "Post comment" });
+    expect(button.hasAttribute("disabled")).toBe(true);
+    fireEvent.submit(button.closest("form")!);
+    expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe("Keep my draft");
+  });
+
   it("keeps the post button disabled while the text is blank", () => {
     render(<CommentComposer initials="AR" />);
     expect(

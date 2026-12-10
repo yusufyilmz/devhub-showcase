@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { Progress } from "./Progress";
+import { ProgressValueChange } from "./Progress.examples";
 
 const meta = {
   args: { label: "Upload progress", value: 50 },
@@ -14,7 +16,7 @@ const meta = {
   component: Progress,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Progress",
+  title: "UI V2/Feedback/Progress",
 } satisfies Meta<typeof Progress>;
 
 export default meta;
@@ -32,4 +34,16 @@ export const Values: Story = {
       <Progress indeterminate="animated" label="Syncing" />
     </div>
   ),
+};
+
+export const ValueChange: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const progress = canvas.getByRole("progressbar", { name: "Uploading draft" });
+    await expect(progress).toHaveAttribute("aria-valuenow", "25");
+    await userEvent.click(canvas.getByRole("button", { name: "Advance to 75%" }));
+    await expect(progress).toHaveAttribute("aria-valuenow", "75");
+    await userEvent.click(canvas.getByRole("button", { name: "Reset to 25%" }));
+    await expect(progress).toHaveAttribute("aria-valuenow", "25");
+  },
+  render: () => <ProgressValueChange />,
 };

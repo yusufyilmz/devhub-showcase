@@ -43,7 +43,7 @@ export function AgentNotice({
   return (
     <div
       className={cn(
-        "flex w-full items-start gap-1 rounded-2xl border border-border bg-card py-3 pr-1 pl-3.5 shadow-xs",
+        "flex w-full items-start gap-1 rounded-2xl border border-border bg-card py-3 pr-1 pl-3.5 shadow-md",
         className,
       )}
       data-slot="agent-notice"
@@ -56,7 +56,13 @@ export function AgentNotice({
         {message && <p className="text-xs leading-[18px] text-muted-foreground">{message}</p>}
         {showAction && actionLabel && (
           <div className="pt-1">
-            <Button onClick={onAction} size="sm" type="button" variant="outline">
+            <Button
+              className="h-auto min-h-7 px-0 underline underline-offset-4"
+              onClick={onAction}
+              size="sm"
+              type="button"
+              variant="link"
+            >
               {actionLabel}
             </Button>
           </div>

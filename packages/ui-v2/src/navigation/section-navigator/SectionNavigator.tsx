@@ -24,7 +24,7 @@ export function SectionNavigator({
       aria-label={title}
       className={cn(
         "flex flex-col gap-(--spacing-sm) rounded-lg border border-border bg-card p-(--spacing-sm) text-card-foreground",
-        state === "preview" && "shadow-sm",
+        state === "preview" && "shadow-md",
         className,
       )}
       data-slot="section-navigator"

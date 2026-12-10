@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
+import { MotionPresence } from "../../motion/presence";
 import { ActivityItemLoading } from "../activity-item-loading";
 import { CommentComposer } from "../comment-composer";
 import { CommentItem } from "../comment-item";
@@ -31,6 +32,8 @@ export type CommentsState = "ready" | "loading" | "error";
 
 export type CommentsProps = {
   className?: string;
+  /** Distinguishes this thread when several comment panels share a page. */
+  label?: string;
   /** Top-level comments from saved data, each with its replies. */
   comments?: CommentThreadEntry[];
   state?: CommentsState;
@@ -50,6 +53,13 @@ export type CommentsProps = {
   submitError?: string;
   /** Receives the trimmed text of a new top-level comment. */
   onSubmit?: (text: string) => void;
+  /** Controlled composer draft. Clear it after a successful save. */
+  draft?: string;
+  onDraftChange?: (text: string) => void;
+  /** Optional media action owned by the host. */
+  onAddMedia?: () => void;
+  /** Optional emoji action owned by the host. */
+  onAddEmoji?: () => void;
   /** Polite status such as "Comment posted." for screen readers. */
   announcement?: string;
   onLike?: (id: string) => void;
@@ -64,6 +74,7 @@ export type CommentsProps = {
  */
 export function Comments({
   className,
+  label = "Comments",
   comments = [],
   state = "ready",
   expanded: controlledExpanded,
@@ -75,6 +86,10 @@ export function Comments({
   submitting = false,
   submitError,
   onSubmit,
+  draft,
+  onDraftChange,
+  onAddMedia,
+  onAddEmoji,
   announcement,
   onLike,
   onReply,
@@ -84,8 +99,10 @@ export function Comments({
   const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
   const expanded = controlledExpanded ?? internalExpanded;
   const threadId = useId();
+  const panelRef = useRef<HTMLElement>(null);
   const hiddenCount = Math.max(comments.length - previewCount, 0);
-  const visible = expanded ? comments : comments.slice(0, previewCount);
+  const preview = comments.slice(0, previewCount);
+  const remaining = comments.slice(previewCount);
 
   function toggle() {
     const next = !expanded;
@@ -95,22 +112,28 @@ export function Comments({
 
   return (
     <section
-      aria-label="Comments"
+      aria-label={label}
       className={cn(
-        "motion-fade flex w-full max-w-[752px] flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-sm",
+        "flex w-full max-w-[752px] flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-sm",
         className,
       )}
       data-expanded={expanded || undefined}
       data-slot="comments"
       data-state={state}
+      ref={panelRef}
+      tabIndex={-1}
     >
       <CommentComposer
         avatarSrc={currentUser?.avatarSrc}
         compact={compact}
         error={submitError}
         initials={currentUser?.initials}
+        onAddEmoji={onAddEmoji}
+        onAddMedia={onAddMedia}
         onSubmit={onSubmit}
+        onValueChange={onDraftChange}
         submitting={submitting}
+        value={draft}
       />
 
       {state === "loading" ? (
@@ -124,7 +147,18 @@ export function Comments({
         </div>
       ) : null}
 
-      {state === "error" ? <CommentsError onRetry={onRetry} /> : null}
+      {state === "error" ? (
+        <CommentsError
+          onRetry={
+            onRetry
+              ? () => {
+                  panelRef.current?.focus({ preventScroll: true });
+                  onRetry();
+                }
+              : undefined
+          }
+        />
+      ) : null}
 
       {state === "ready" && comments.length === 0 ? (
         <p className="py-(--spacing-sm) text-sm text-muted-foreground">
@@ -134,14 +168,28 @@ export function Comments({
 
       {state === "ready" && comments.length > 0 ? (
         <>
-          <div id={threadId}>
-            <CommentThread
-              compact={compact}
-              entries={visible}
-              onLike={onLike}
-              onReply={onReply}
-              onShowReactions={onShowReactions}
-            />
+          <div className="grid gap-(--spacing-xs)" id={threadId}>
+            {preview.length > 0 ? (
+              <CommentThread
+                compact={compact}
+                entries={preview}
+                onLike={onLike}
+                onReply={onReply}
+                onShowReactions={onShowReactions}
+              />
+            ) : null}
+            {hiddenCount > 0 ? (
+              <MotionPresence preset="expand" show={expanded}>
+                <CommentThread
+                  compact={compact}
+                  entries={remaining}
+                  onLike={onLike}
+                  onReply={onReply}
+                  onShowReactions={onShowReactions}
+                  start={previewCount + 1}
+                />
+              </MotionPresence>
+            ) : null}
           </div>
           <CommentsToggle
             controlsId={threadId}
@@ -172,7 +220,7 @@ function CommentsToggle({
 }) {
   if (!visible) return null;
   return (
-    <div className="flex justify-start">
+    <div className="flex justify-center">
       <Button
         aria-controls={controlsId}
         aria-expanded={expanded}
@@ -206,6 +254,7 @@ function CommentThread({
   entries,
   compact,
   depth = 0,
+  start,
   onLike,
   onReply,
   onShowReactions,
@@ -213,6 +262,7 @@ function CommentThread({
   entries: CommentThreadEntry[];
   compact: boolean;
   depth?: number;
+  start?: number;
   onLike?: (id: string) => void;
   onReply?: (id: string) => void;
   onShowReactions?: (id: string) => void;
@@ -224,6 +274,7 @@ function CommentThread({
         depth > 0 && "ml-(--spacing-s) border-l border-border pl-(--spacing-sm)",
         depth > 0 && compact && "pl-(--spacing-s)",
       )}
+      start={start}
     >
       {entries.map((entry) => (
         <li className="flex flex-col" key={entry.id}>

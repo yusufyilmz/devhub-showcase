@@ -26,13 +26,14 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/CardContent",
+  title: "UI V2/Cards/Card Content",
 } satisfies Meta<typeof CardContent>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Stacked: Story = { args: { layout: "stacked" } };
+export const Stacked: Story = { args: { layout: "stacked", media: undefined } };
+export const StackedWithMedia: Story = { args: { layout: "stacked" } };
 export const Split: Story = { args: { layout: "split" } };
 export const OverlayLightScrim: Story = {
   args: { layout: "overlay", overlay: "light", tone: "media" },
@@ -46,3 +47,17 @@ export const OverlayGradientScrim: Story = {
 export const SolidTreatment: Story = { args: { layout: "stacked", treatment: "solid" } };
 export const Minimal: Story = { args: { layout: "stacked", size: "sm", treatment: "minimal" } };
 export const ExtraLarge: Story = { args: { size: "xl" } };
+
+export const LayoutsAndSizes: Story = {
+  render: (args) => (
+    <div className="grid gap-md">
+      {(["sm", "md", "lg", "xl"] as const).map((size) => (
+        <div className="grid gap-md" key={size}>
+          <CardContent {...args} layout="stacked" media={undefined} size={size} />
+          <CardContent {...args} layout="split" size={size} />
+          <CardContent {...args} layout="overlay" overlay="gradient" size={size} tone="media" />
+        </div>
+      ))}
+    </div>
+  ),
+};

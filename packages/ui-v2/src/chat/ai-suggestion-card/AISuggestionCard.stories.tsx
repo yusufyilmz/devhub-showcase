@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { AISuggestionCard } from "./AISuggestionCard";
 
@@ -13,7 +13,7 @@ const meta = {
   component: AISuggestionCard,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AISuggestionCard",
+  title: "UI V2/Chat/AI Suggestion Card",
 } satisfies Meta<typeof AISuggestionCard>;
 
 export default meta;
@@ -39,3 +39,18 @@ export const Selected: Story = {
     ),
   ],
 };
+
+export const Hover: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.hover(canvas.getByRole("button", { name: /Refine my summary/ }));
+  },
+};
+
+export const Focus: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: /Refine my summary/ })).toHaveFocus();
+  },
+};
+
+export const Disabled: Story = { args: { disabled: true } };

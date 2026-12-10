@@ -57,7 +57,7 @@ const meta = {
   component: ScrollProcess,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Displays/ScrollProcess",
+  title: "UI V2/Displays/Scroll Process",
 } satisfies Meta<typeof ScrollProcess>;
 
 export default meta;

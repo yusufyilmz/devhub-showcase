@@ -10,7 +10,7 @@ const meta = {
   component: SchedulingDayHeading,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Scheduling Day heading",
+  title: "UI V2/Planning/Scheduling Day Heading",
 } satisfies Meta<typeof SchedulingDayHeading>;
 
 export default meta;

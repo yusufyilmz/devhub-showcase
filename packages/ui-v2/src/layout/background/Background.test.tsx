@@ -44,6 +44,13 @@ describe("Background", () => {
     }
   });
 
+  it("lets light effects settle in once, but keeps linework still", () => {
+    const { container, rerender } = render(<Background effect="aurora">Content</Background>);
+    expect(layer(container, "effect")?.className).toContain("motion-wash-in");
+    rerender(<Background effect="grid">Content</Background>);
+    expect(layer(container, "effect")?.className).not.toContain("motion-wash-in");
+  });
+
   it("adds the animation class only to its own artwork layer", () => {
     const { container } = render(<Background animation="pulse">Content</Background>);
     expect(layer(container, "animation")?.className).toContain("motion-pulse");

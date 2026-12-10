@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Lightbox, type LightboxItem } from "./Lightbox";
@@ -65,18 +65,39 @@ describe("Lightbox", () => {
     expect(link.getAttribute("href")).toBe("https://example.com/harbour");
   });
 
+  it("keeps the previous media inert until the crossfade finishes", () => {
+    render(<Controlled initial={0} />);
+    const image = screen.getByText("Image A");
+    const stage = image.closest('[data-slot="lightbox-stage"]');
+    fireEvent.click(screen.getByRole("button", { name: "Next item" }));
+
+    const previous = image.closest("[inert]");
+    expect(previous).not.toBeNull();
+    expect(screen.getByText("Image B").closest('[data-slot="lightbox-stage"]')).toBe(stage);
+    expect(screen.getByRole("dialog", { name: "Harbour" })).toBeTruthy();
+    if (previous) {
+      // React may register the prefixed event when jsdom lacks AnimationEvent.
+      fireEvent.animationEnd(previous);
+      fireEvent(previous, new Event("webkitAnimationEnd", { bubbles: true }));
+    }
+    expect(screen.queryByText("Image A")).toBeNull();
+  });
+
   it("hides navigation and the counter for a single item", () => {
     render(<Controlled initial={0} list={items.slice(0, 1)} />);
     expect(screen.queryByRole("button", { name: "Next item" })).toBeNull();
     expect(screen.queryByText("01 / 01")).toBeNull();
   });
 
-  it("opens from a controlled index and closes on Escape", () => {
+  it("opens from a controlled index and returns focus to the external opener on Escape", async () => {
     render(<Controlled />);
-    fireEvent.click(screen.getByRole("button", { name: "Open gallery" }));
+    const opener = screen.getByRole("button", { name: "Open gallery" });
+    opener.focus();
+    fireEvent.click(opener);
     expect(screen.getByRole("dialog", { name: "Night altitude" })).toBeTruthy();
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(opener));
   });
 
   it("asks for the first item when its own trigger is pressed", () => {

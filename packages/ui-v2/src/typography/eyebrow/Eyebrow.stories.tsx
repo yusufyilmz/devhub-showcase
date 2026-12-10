@@ -7,7 +7,7 @@ const meta = {
   component: Eyebrow,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Typography/Eyebrow",
+  title: "UI V2/Typography/Eyebrow",
 } satisfies Meta<typeof Eyebrow>;
 
 export default meta;

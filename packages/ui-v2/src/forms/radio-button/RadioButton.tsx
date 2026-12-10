@@ -43,7 +43,7 @@ export function RadioButton({
     >
       <input
         checked={isChecked}
-        className="size-4 shrink-0 appearance-none rounded-full border border-muted-foreground bg-background outline-none cursor-pointer transition-colors duration-150 checked:border-primary checked:bg-primary checked:shadow-[inset_0_0_0_2px_var(--color-background)] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border forced-colors:appearance-auto"
+        className="size-4 shrink-0 appearance-none rounded-full border border-muted-foreground bg-background outline-none cursor-pointer transition-colors motion-duration-fast checked:border-primary checked:bg-primary checked:shadow-[inset_0_0_0_2px_var(--color-background)] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border forced-colors:appearance-auto"
         defaultChecked={isChecked === undefined ? defaultChecked : undefined}
         disabled={disabled}
         id={id}

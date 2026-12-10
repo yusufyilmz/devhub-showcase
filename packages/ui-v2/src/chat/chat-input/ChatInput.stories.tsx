@@ -17,7 +17,7 @@ const meta = {
   component: ChatInput,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatInput",
+  title: "UI V2/Chat/Chat Input",
 } satisfies Meta<typeof ChatInput>;
 
 export default meta;

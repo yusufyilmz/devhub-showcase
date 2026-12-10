@@ -7,7 +7,7 @@ const meta = {
   component: SearchField,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/SearchField",
+  title: "UI V2/Navigation/Search Field",
 } satisfies Meta<typeof SearchField>;
 
 export default meta;

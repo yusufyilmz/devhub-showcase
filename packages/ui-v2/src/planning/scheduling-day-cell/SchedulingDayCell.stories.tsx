@@ -20,7 +20,7 @@ const meta = {
   component: SchedulingDayCell,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Scheduling Day cell",
+  title: "UI V2/Planning/Scheduling Day Cell",
 } satisfies Meta<typeof SchedulingDayCell>;
 
 export default meta;

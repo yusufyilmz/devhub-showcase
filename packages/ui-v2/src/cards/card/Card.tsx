@@ -95,7 +95,7 @@ export function Card({
   description,
   fullWidth = false,
   hoverEffect = "none",
-  interaction = "lift",
+  interaction = "static",
   layout = "stack",
   motion = "none",
   motionDelay,
@@ -113,11 +113,16 @@ export function Card({
   const visibleDescription = showDescription && description ? description : null;
   const decorated =
     accent !== "off" || backdrop !== "none" || pattern !== "off" || spotlight !== "none";
+  const slotted = asChild && !decorated;
   const shell = {
+    "data-hover-effect": hoverEffect,
+    "data-interaction": interaction,
+    "data-motion": motion,
     ...props,
     className: cn(
       cardVariants({ layout, type }),
-      cardInteractionVariants({ interaction }),
+      cardInteractionVariants({ interaction, slotted }),
+      spotlight !== "none" && "group/card",
       cardAppearanceVariants({ appearance }),
       cardHoverEffectVariants({ hoverEffect }),
       cardMotionVariants({ motion }),
@@ -134,7 +139,7 @@ export function Card({
     style: motionDelay ? { animationDelay: `${motionDelay}ms`, ...style } : style,
   };
   // Decoration layers and the header are siblings of the content, so a slotted card has neither.
-  if (asChild && !decorated) {
+  if (slotted) {
     return (
       <Slot.Root data-slot="card" data-type={type} {...shell}>
         {children}
@@ -146,10 +151,7 @@ export function Card({
       data-accent={accent}
       data-appearance={appearance}
       data-backdrop={backdrop}
-      data-hover-effect={hoverEffect}
-      data-interaction={interaction}
       data-layout={layout}
-      data-motion={motion}
       data-pattern={pattern}
       data-shimmer={shimmer || undefined}
       data-slot="card"

@@ -2,14 +2,22 @@ export {
   type AssistantActionResult,
   type AssistantActions,
   AssistantActionsContext,
+  AssistantActionsProvider,
   type InterviewPrepInput,
   type InterviewPrepResult,
   useAssistantActions,
 } from "./assistant-actions";
-export { type CvLibrary, CvLibraryContext, type CvLibraryResult, useCvLibrary } from "./cv-library";
+export {
+  type CvLibrary,
+  CvLibraryContext,
+  CvLibraryProvider,
+  type CvLibraryResult,
+  useCvLibrary,
+} from "./cv-library";
 export {
   type HeroImageUpload,
   HeroImageUploadContext,
+  HeroImageUploadProvider,
   heroImageLimits,
   isAllowedHeroImage,
   useHeroImageUpload,
@@ -21,6 +29,7 @@ export {
   type GoogleSetupActionResult,
   type PortfolioActions,
   PortfolioActionsContext,
+  PortfolioActionsProvider,
   type ProfileActionResult,
   type ProfileSaveInput,
   type PublicationChangeInput,
@@ -31,12 +40,14 @@ export {
 export {
   type SectionLibrary,
   SectionLibraryContext,
+  SectionLibraryProvider,
   useSectionLibrary,
 } from "./section-library";
 export {
   defaultStudioRequest,
   type StudioRequest,
   StudioRequestContext,
+  StudioRequestProvider,
   useStudioRequest,
 } from "./studio-request";
 export { uploadHeroImage } from "./upload-hero-image";

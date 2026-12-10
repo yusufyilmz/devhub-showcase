@@ -18,4 +18,21 @@ describe("ProfileMenu", () => {
     expect(screen.getByRole("link", { name: "My portfolio" })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Sign out" })).toBeNull();
   });
+
+  it("keeps mobile account actions outside the scrolling destinations", () => {
+    const { container } = render(
+      <ProfileMenu
+        footer={<button type="button">Sign out</button>}
+        initials="YY"
+        name="Yusuf Yılmaz"
+        viewport="mobile"
+      >
+        <a href="/portfolio">My portfolio</a>
+      </ProfileMenu>,
+    );
+
+    const body = container.querySelector("[data-slot='profile-menu-body']");
+    expect(body?.contains(screen.getByRole("link", { name: "My portfolio" }))).toBe(true);
+    expect(body?.contains(screen.getByRole("button", { name: "Sign out" }))).toBe(false);
+  });
 });

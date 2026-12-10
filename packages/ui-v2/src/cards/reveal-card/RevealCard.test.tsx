@@ -85,4 +85,25 @@ describe("RevealCard", () => {
     rerender(<RevealCard {...copy} mode="quiet" />);
     expect(card()?.getAttribute("data-shimmer")).toBeNull();
   });
+
+  it("shows input-specific hints on the toggle when asked, keeping one accessible name", () => {
+    render(<RevealCard details="Details" heading="Atlas" hints />);
+    const toggle = screen.getByRole("button", { name: "Show details" });
+    expect(toggle.textContent).toContain("Hover to explore");
+    expect(toggle.textContent).toContain("Tap for details");
+  });
+
+  it("adds a credit line under the details", () => {
+    render(
+      <RevealCard
+        credit="Photo by Fictional Studio"
+        defaultExpanded
+        details="Details"
+        heading="Atlas"
+      />,
+    );
+    expect(screen.getByText("Photo by Fictional Studio").getAttribute("data-slot")).toBe(
+      "reveal-card-credit",
+    );
+  });
 });

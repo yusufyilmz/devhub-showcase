@@ -45,4 +45,28 @@ describe("EditorToolbar", () => {
     expect(name.parentElement?.className).toContain("min-w-40");
     expect(name.parentElement?.parentElement?.className).toContain("flex-wrap");
   });
+
+  it("places the compact save controls alongside the document status, before page navigation", () => {
+    render(
+      <EditorToolbar onSave={() => {}} pageName="Olive Kitchen" size="compact" status="unsaved" />,
+    );
+    const save = screen.getByRole("button", { name: "Save page" });
+    const status = screen.getByRole("status");
+    const pages = screen.getByRole("navigation", { name: "Pages" });
+
+    expect(status.textContent).toBe("Unsaved changes");
+    expect(status.parentElement?.parentElement?.contains(save)).toBe(true);
+    expect(status.parentElement?.parentElement?.contains(pages)).toBe(false);
+    expect(save.compareDocumentPosition(pages) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("shows compact preview only when the host supplies it", () => {
+    const onPreview = vi.fn();
+    const { rerender } = render(<EditorToolbar pageName="Olive Kitchen" size="compact" />);
+    expect(screen.queryByRole("button", { name: "Preview" })).toBeNull();
+
+    rerender(<EditorToolbar onPreview={onPreview} pageName="Olive Kitchen" size="compact" />);
+    fireEvent.click(screen.getByRole("button", { name: "Preview" }));
+    expect(onPreview).toHaveBeenCalledOnce();
+  });
 });

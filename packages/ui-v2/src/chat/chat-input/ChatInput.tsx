@@ -56,7 +56,7 @@ export function ChatInput({
   return (
     <div
       className={cn(
-        "flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-2.5 shadow-xs",
+        "flex flex-col gap-1.5 rounded-2xl border border-border bg-card/90 p-2.5 shadow-xs backdrop-blur-md has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-150",
         className,
       )}
       data-slot="chat-input"

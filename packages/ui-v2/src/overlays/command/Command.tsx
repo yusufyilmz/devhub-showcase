@@ -9,6 +9,7 @@ import { Search, X } from "lucide-react";
 
 import { useThemeScope } from "../../theme/theme-scope/context";
 import { menuSeparatorClass } from "../menu-styles";
+import { useReturnFocus } from "../return-focus";
 
 /** A searchable list of commands. Typing filters the items; arrow keys move and Enter selects. */
 export function Command({ className, ...props }: ComponentProps<typeof CommandPrimitive>) {
@@ -150,16 +151,19 @@ export function CommandDialog({
   children,
 }: CommandDialogProps) {
   const scope = useThemeScope();
+  const focus = useReturnFocus();
   return (
     <DialogPrimitive.Root onOpenChange={onOpenChange} open={open}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           {...scope}
-          className="fixed inset-0 z-50 bg-foreground/40 motion-fade"
+          className="fixed inset-0 z-50 bg-black/50 motion-modal-scrim"
         />
         <DialogPrimitive.Content
           {...scope}
-          className="fixed top-1/4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none motion-reveal"
+          {...focus}
+          aria-modal="true"
+          className="fixed top-1/4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none motion-modal-panel"
           data-slot="command-dialog"
         >
           <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>

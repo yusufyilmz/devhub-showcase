@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, within } from "storybook/test";
 
 import {
   Select,
@@ -31,7 +31,7 @@ function DensityOptions() {
 const meta = {
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Select",
+  title: "UI V2/Forms/Select",
 } satisfies Meta;
 
 export default meta;
@@ -114,5 +114,29 @@ export const Interaction: Story = {
       </SelectTrigger>
       <DensityOptions />
     </Select>
+  ),
+};
+
+export const NarrowLocalized: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("combobox", { name: "Görünüm yoğunluğu" });
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole("option", { name: "Kompakt" }));
+    await expect(trigger).toHaveTextContent("Kompakt");
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole("option", { name: /uluslararası portfolyo/i }));
+  },
+  render: () => (
+    <div className="w-49 max-w-full">
+      <Select defaultValue="comfortable">
+        <SelectTrigger aria-label="Görünüm yoğunluğu" className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="comfortable">Uluslararası portfolyo ve yayın ayarları</SelectItem>
+          <SelectItem value="compact">Kompakt</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
   ),
 };

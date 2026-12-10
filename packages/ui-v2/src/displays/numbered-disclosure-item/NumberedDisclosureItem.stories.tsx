@@ -15,7 +15,7 @@ const meta = {
       <NumberedDisclosureItem {...args} />
     </div>
   ),
-  title: "UI v2/Displays/NumberedDisclosureItem",
+  title: "UI V2/Displays/Numbered Disclosure Item",
 } satisfies Meta<typeof NumberedDisclosureItem>;
 
 export default meta;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { HoverOverlayCard } from "./HoverOverlayCard";
 
@@ -24,7 +25,7 @@ const meta = {
   component: HoverOverlayCard,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/HoverOverlayCard",
+  title: "UI V2/Cards/Hover Overlay Card",
 } satisfies Meta<typeof HoverOverlayCard>;
 
 export default meta;
@@ -35,3 +36,16 @@ export const Hover: Story = { args: { state: "hover" } };
 export const Single: Story = { args: { media: "single" } };
 export const SingleHover: Story = { args: { media: "single", state: "hover" } };
 export const AsLink: Story = { args: { href: "#frames" } };
+
+export const MediaModes: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("link", { name: "Two images" })).toHaveFocus();
+  },
+  render: (args) => (
+    <div className="grid gap-md sm:grid-cols-2">
+      <HoverOverlayCard {...args} href="#two-images" media="two" title="Two images" />
+      <HoverOverlayCard {...args} href="#single-image" media="single" title="Single image" />
+    </div>
+  ),
+};

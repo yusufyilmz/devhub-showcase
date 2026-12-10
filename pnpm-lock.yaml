@@ -879,6 +879,9 @@ importers:
       '@shared/billing':
         specifier: workspace:*
         version: link:../../packages/billing
+      '@shared/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
       '@shared/ui':
         specifier: workspace:*
         version: link:../../packages/ui

@@ -8,7 +8,7 @@ const meta = {
   component: Label,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Label",
+  title: "UI V2/Forms/Label",
 } satisfies Meta<typeof Label>;
 
 export default meta;

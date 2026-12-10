@@ -19,7 +19,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Typography/ContentText",
+  title: "UI V2/Typography/Content Text",
 } satisfies Meta<typeof ContentText>;
 export default meta;
 type Story = StoryObj<typeof meta>;

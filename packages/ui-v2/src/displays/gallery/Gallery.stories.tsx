@@ -4,19 +4,11 @@ import { Gallery } from "./Gallery";
 import { GalleryItem } from "./GalleryItem";
 
 const works = [
-  { index: "01 / 04", size: "feature", title: "Atlas interface" },
-  { index: "02 / 04", size: "tile", title: "Shop vase" },
-  { index: "03 / 04", size: "wide", title: "Services" },
-  { index: "04 / 04", size: "tile", title: "Journal" },
+  { image: "atlas-interface", size: "feature", title: "Atlas interface" },
+  { image: "orbit-brand", size: "wide", title: "Orbit identity" },
+  { image: "form-study", size: "tile", title: "Form study" },
+  { image: "signal-cover", size: "tile", title: "Signal cover" },
 ] as const;
-
-function Media({ label }: { label: string }) {
-  return (
-    <div className="flex size-full items-center justify-center bg-muted text-sm text-muted-foreground">
-      {label}
-    </div>
-  );
-}
 
 const meta = {
   args: { children: null, layout: "grid" },
@@ -28,16 +20,29 @@ const meta = {
   render: (args) => (
     <div className="mx-auto max-w-5xl">
       <Gallery {...args}>
-        {works.map((work) => (
-          <GalleryItem index={work.index} key={work.title} size={work.size} title={work.title}>
-            <Media label={work.title} />
+        {works.map((work, index) => (
+          <GalleryItem
+            href={
+              args.layout === "mosaic" || args.layout === "stack" ? `#${work.image}` : undefined
+            }
+            index={`0${index + 1} / 04`}
+            key={work.title}
+            size={args.layout === "mosaic" ? work.size : args.layout === "stack" ? "wide" : "tile"}
+            title={work.title}
+          >
+            {/* biome-ignore lint/performance/noImgElement: same-origin Storybook artwork */}
+            <img
+              alt=""
+              className="absolute inset-0 size-full object-cover"
+              src={`/examples/${work.image}.svg`}
+            />
           </GalleryItem>
         ))}
       </Gallery>
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/Gallery",
+  title: "UI V2/Displays/Gallery",
 } satisfies Meta<typeof Gallery>;
 
 export default meta;

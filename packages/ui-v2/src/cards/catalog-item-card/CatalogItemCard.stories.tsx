@@ -1,6 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 
-import { CatalogItemCard } from "./CatalogItemCard";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
+
+import { Button } from "../../actions/button";
+import { CatalogItemCard, type CatalogItemCardProps } from "./CatalogItemCard";
 
 const preview = (
   <div className="flex h-40 items-stretch gap-3 rounded-lg border border-border bg-card p-3">
@@ -32,7 +36,7 @@ const meta = {
   component: CatalogItemCard,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/CatalogItemCard",
+  title: "UI V2/Cards/Catalog Item Card",
 } satisfies Meta<typeof CatalogItemCard>;
 
 export default meta;
@@ -54,3 +58,36 @@ export const Content: Story = {
 };
 export const Selected: Story = { args: { state: "selected" } };
 export const Unavailable: Story = { args: { state: "unavailable" } };
+
+export const MediaZoom: Story = {
+  args: { zoomPreview: true },
+  render: (args) => (
+    <div className="max-w-96">
+      <CatalogItemCard {...args} />
+    </div>
+  ),
+};
+
+function CatalogSelection(args: CatalogItemCardProps) {
+  const [selected, setSelected] = useState(false);
+  return (
+    <div className="grid max-w-96 gap-s">
+      <CatalogItemCard
+        {...args}
+        state={selected ? "selected" : "default"}
+        statusLabel={selected ? "Selected" : "Ready"}
+      />
+      <Button onClick={() => setSelected(!selected)} variant="outline">
+        {selected ? "Clear selection" : "Select for demo"}
+      </Button>
+    </div>
+  );
+}
+
+export const SelectionPlayground: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Select for demo" }));
+    await expect(canvas.getByText("Selected")).toBeVisible();
+  },
+  render: (args) => <CatalogSelection {...args} />,
+};

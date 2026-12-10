@@ -17,7 +17,7 @@ const meta = {
   component: SchedulingAvailabilityDay,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Scheduling Availability day",
+  title: "UI V2/Planning/Scheduling Availability Day",
 } satisfies Meta<typeof SchedulingAvailabilityDay>;
 
 export default meta;

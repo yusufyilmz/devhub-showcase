@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { Tag } from "./Tag";
+import { RemovableTag } from "./Tag.examples";
 
 const meta = {
   args: { label: "Website", onRemove: fn(), size: "s", variant: "neutral" },
@@ -15,7 +16,7 @@ const meta = {
   component: Tag,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Tag",
+  title: "UI V2/Feedback/Tag",
 } satisfies Meta<typeof Tag>;
 
 export default meta;
@@ -31,4 +32,21 @@ export const Variants: Story = {
       ))}
     </div>
   ),
+};
+
+export const Shiny: Story = {
+  args: { label: "Featured", shiny: true, variant: "brand" },
+};
+
+export const RemovalAndRestoration: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Remove Portfolio" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.queryByText("Portfolio")).not.toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Restore tag" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Portfolio")).toBeVisible();
+  },
+  render: () => <RemovableTag />,
 };

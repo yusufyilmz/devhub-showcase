@@ -28,7 +28,7 @@ describe("Messages", () => {
     render(<Messages items={items} onOpenChange={onOpenChange} />);
     fireEvent.click(screen.getByRole("button", { name: "Messages, 1 unread" }));
     expect(onOpenChange).toHaveBeenCalledWith(true);
-    expect(screen.getByRole("region", { name: "Messages" })).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: "Messages" })).toBeTruthy();
   });
 
   it("shows message-specific empty copy", () => {

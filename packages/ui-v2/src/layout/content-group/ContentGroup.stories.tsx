@@ -19,7 +19,7 @@ const meta = {
   component: ContentGroup,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/ContentGroup",
+  title: "UI V2/Layout/Content Group",
 } satisfies Meta<typeof ContentGroup>;
 
 export default meta;

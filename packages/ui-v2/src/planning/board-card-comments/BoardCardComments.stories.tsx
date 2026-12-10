@@ -15,7 +15,7 @@ const meta = {
   component: BoardCardComments,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/BoardCardComments",
+  title: "UI V2/Planning/Board Card Comments",
 } satisfies Meta<typeof BoardCardComments>;
 
 export default meta;

@@ -14,7 +14,7 @@ const meta = {
     controls: { disable: true },
     layout: "fullscreen",
   },
-  title: "Foundations",
+  title: "Storybook/Guide/Foundations",
 } satisfies Meta;
 
 export default meta;

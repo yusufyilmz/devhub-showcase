@@ -14,8 +14,9 @@ describe("ProfileMenuBackdrop", () => {
     expect(backdrop?.className).toContain("pointer-events-none");
   });
 
-  it("keeps the glow faint behind the profile text", () => {
+  it("fades a theme wash from the top", () => {
     const { container } = render(<ProfileMenuBackdrop />);
-    expect(container.innerHTML).toContain("bg-primary/10");
+    expect(container.innerHTML).toContain("bg-radial-[ellipse_80%_100%_at_top]");
+    expect(container.innerHTML).toContain("from-primary/36");
   });
 });

@@ -45,7 +45,7 @@ const meta = {
   component: Agenda,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Agenda",
+  title: "UI V2/Planning/Agenda",
 } satisfies Meta<typeof Agenda>;
 
 export default meta;

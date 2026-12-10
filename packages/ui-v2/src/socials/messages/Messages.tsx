@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 
 import {
   ActivityPanel,
@@ -26,9 +26,9 @@ const copy: ActivityPanelCopy = {
 };
 
 /**
- * A mail trigger and its panel of recent conversations. The unread dot and the
+ * A message trigger and its panel of recent conversations. The unread dot and the
  * trigger's label both state the unread count.
  */
 export function Messages(props: MessagesProps) {
-  return <ActivityPanel {...props} copy={copy} icon={<Mail />} />;
+  return <ActivityPanel {...props} copy={copy} icon={<MessageSquare />} />;
 }

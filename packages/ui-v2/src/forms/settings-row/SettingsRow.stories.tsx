@@ -13,7 +13,7 @@ const meta = {
   component: SettingsRow,
   parameters: { globals: { brand: "platform" }, layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/SettingsRow",
+  title: "UI V2/Forms/Settings Row",
 } satisfies Meta<typeof SettingsRow>;
 
 export default meta;

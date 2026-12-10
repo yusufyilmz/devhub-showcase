@@ -8,7 +8,7 @@ const meta = {
   component: Switch,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Switch",
+  title: "UI V2/Forms/Switch",
 } satisfies Meta<typeof Switch>;
 
 export default meta;

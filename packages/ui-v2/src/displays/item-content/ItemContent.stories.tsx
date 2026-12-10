@@ -16,19 +16,19 @@ const meta = {
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/ItemContent",
+  title: "UI V2/Displays/Item Content",
 } satisfies Meta<typeof ItemContent>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Summary: Story = {};
 
 export const WithDetails: Story = {
   args: {
     details: ["Component library for three product teams", "Documented in Storybook"],
     href: "https://example.com/case-study",
-    linkLabel: "Read the case study",
+    linkLabel: "Open original",
   },
 };
 
@@ -43,3 +43,5 @@ export const Quote: Story = {
 export const MetadataHidden: Story = {
   args: { period: undefined, value: undefined },
 };
+
+export const Default: Story = { ...WithDetails };

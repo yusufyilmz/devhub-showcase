@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Notifications } from "./Notifications";
@@ -25,16 +25,26 @@ describe("Notifications", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(trigger);
     expect(onOpenChange).toHaveBeenCalledWith(true);
-    expect(screen.getByRole("region", { name: "Notifications" })).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: "Notifications" })).toBeTruthy();
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
   });
 
-  it("closes on Escape and returns focus to the trigger", () => {
+  it("anchors the default disclosure without putting the panel in the header flow", () => {
+    const { container } = render(<Notifications items={items} />);
+    const trigger = screen.getByRole("button", { name: "Notifications, 1 unread" });
+    fireEvent.click(trigger);
+    const panel = screen.getByRole("dialog", { name: "Notifications" });
+    expect(container.contains(panel)).toBe(false);
+    expect(trigger.getAttribute("aria-controls")).toBe(panel.id);
+    expect(trigger.getAttribute("aria-label")).toBe("Notifications, 1 unread");
+  });
+
+  it("closes on Escape and returns focus to the trigger", async () => {
     render(<Notifications defaultOpen items={items} />);
     const trigger = screen.getByRole("button", { name: "Notifications, 1 unread" });
-    fireEvent.keyDown(screen.getByRole("region", { name: "Notifications" }), { key: "Escape" });
-    expect(screen.queryByRole("region", { name: "Notifications" })).toBeNull();
-    expect(document.activeElement).toBe(trigger);
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Notifications" }), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Notifications" })).toBeNull());
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
   });
 
   it("shows an empty message when there are no notifications", () => {

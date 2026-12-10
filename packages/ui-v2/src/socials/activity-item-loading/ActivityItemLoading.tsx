@@ -26,10 +26,10 @@ export function ActivityItemLoading({
       data-slot="activity-item-loading"
       role="status"
     >
-      <Skeleton className="size-10 shrink-0" shape="circle" />
+      <Skeleton className="size-10 shrink-0 bg-border/35" shape="circle" />
       <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-s)">
-        <Skeleton className="h-3 w-full rounded-md" />
-        <Skeleton className="h-2 w-[100px] max-w-full rounded-md" />
+        <Skeleton className="h-3 w-full rounded-md bg-border/35" />
+        <Skeleton className="h-2 w-[100px] max-w-full rounded-md bg-border/35" />
       </div>
     </div>
   );

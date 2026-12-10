@@ -18,7 +18,7 @@ const meta = {
   component: ActionGroup,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/ActionGroup",
+  title: "UI V2/Actions/Action Group",
 } satisfies Meta<typeof ActionGroup>;
 
 export default meta;

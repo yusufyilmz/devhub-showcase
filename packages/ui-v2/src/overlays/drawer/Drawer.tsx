@@ -62,12 +62,12 @@ export function DrawerContent({
   return (
     <DrawerPrimitive.Portal>
       <DrawerPrimitive.Overlay
-        className={cn("fixed inset-0 z-50 bg-foreground/40 motion-fade", portal.className)}
+        className={cn("fixed inset-0 z-50 bg-black/50 motion-drawer", portal.className)}
         {...portal.attributes}
       />
       <DrawerPrimitive.Content
         className={cn(
-          "fixed z-50 flex flex-col gap-(--spacing-md) overflow-auto border-border bg-card p-(--spacing-lg) text-card-foreground shadow-lg outline-none",
+          "fixed z-50 flex flex-col gap-(--spacing-md) overflow-auto border-border bg-card p-(--spacing-lg) text-card-foreground shadow-lg outline-none motion-drawer",
           edgeClasses[direction],
           className,
           portal.className,

@@ -45,6 +45,16 @@ describe("ItemCollections", () => {
     expect(screen.getByText("Body two")).toBeTruthy();
   });
 
+  it("puts supplied gallery media ahead of the padded caption", () => {
+    const item = { ...items[0]!, media: <span aria-label="Atlas artwork" role="img" /> };
+    render(<ItemCollections items={[item]} label="Work" renderer="gallery" />);
+
+    const card = screen.getByRole("article");
+    expect(card.firstElementChild?.getAttribute("data-slot")).toBe("collection-media");
+    expect(within(card).getByRole("img", { name: "Atlas artwork" })).toBeTruthy();
+    expect(within(card).getByRole("heading", { name: item.title })).toBeTruthy();
+  });
+
   it("numbers the steps in order", () => {
     render(<ItemCollections items={items} label="Process" renderer="steps" />);
 

@@ -16,6 +16,7 @@ import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-reac
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button";
+import { useMotionPreference } from "../../motion/useMotionPreference";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -37,6 +38,7 @@ type CarouselContextValue = {
   orientation: "horizontal" | "vertical";
   scrollNext: () => void;
   scrollPrev: () => void;
+  scrollTo: (index: number) => void;
   selectedIndex: number;
   slideCount: number;
 };
@@ -49,10 +51,6 @@ function useCarousel() {
     throw new Error("Carousel parts must be used within <Carousel>.");
   }
   return context;
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /** A horizontal or vertical slide region. Use the controls and status parts inside it. */
@@ -70,6 +68,7 @@ export function Carousel({
     { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
     plugins,
   );
+  const { transitions } = useMotionPreference();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -84,12 +83,14 @@ export function Carousel({
   }, []);
 
   const scrollPrev = useCallback(() => {
-    api?.scrollPrev(prefersReducedMotion());
-  }, [api]);
+    api?.scrollPrev(!transitions);
+  }, [api, transitions]);
 
   const scrollNext = useCallback(() => {
-    api?.scrollNext(prefersReducedMotion());
-  }, [api]);
+    api?.scrollNext(!transitions);
+  }, [api, transitions]);
+
+  const scrollTo = (index: number) => api?.scrollTo(index, !transitions);
 
   useEffect(() => {
     if (api && setApi) setApi(api);
@@ -129,6 +130,7 @@ export function Carousel({
         orientation,
         scrollNext,
         scrollPrev,
+        scrollTo,
         selectedIndex,
         slideCount,
       }}
@@ -233,33 +235,37 @@ export function CarouselNext({
 
 /** Shows "current / total" and one indicator per slide. */
 export function CarouselStatus({ className, ...props }: ComponentProps<"div">) {
-  const { api, selectedIndex, slideCount } = useCarousel();
+  const { api, scrollTo, selectedIndex, slideCount } = useCarousel();
 
   return (
     <div
-      aria-live="polite"
       className={cn("flex items-center gap-(--spacing-sm)", className)}
       data-slot="carousel-status"
       {...props}
     >
-      <span className="font-mono text-xs text-muted-foreground">
+      <span
+        className="order-last whitespace-nowrap font-mono text-xs text-muted-foreground"
+        role="status"
+      >
         {slideCount > 0 ? `${selectedIndex + 1} / ${slideCount}` : "0 / 0"}
       </span>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         {(api?.scrollSnapList() ?? []).map((snap, index) => (
           <button
             aria-current={index === selectedIndex ? "true" : undefined}
             aria-label={`Go to slide ${index + 1}`}
             className={cn(
-              "h-2 rounded-full transition-all duration-150",
+              "grid min-h-6 min-w-3 cursor-pointer place-items-center rounded-sm outline-none transition-[width] motion-duration-fast focus-visible:outline-2 focus-visible:outline-ring",
               index === selectedIndex
-                ? "w-6 bg-primary"
-                : "w-2 bg-border hover:bg-muted-foreground",
+                ? "w-8 text-primary"
+                : "w-3 text-border hover:text-muted-foreground",
             )}
             key={snap}
-            onClick={() => api?.scrollTo(index)}
+            onClick={() => scrollTo(index)}
             type="button"
-          />
+          >
+            <span aria-hidden="true" className="h-1 w-full rounded-full bg-current" />
+          </button>
         ))}
       </div>
     </div>

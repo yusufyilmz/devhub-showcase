@@ -10,11 +10,26 @@ const meta = {
   component: ProfileMenu,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/ProfileMenu",
+  title: "UI V2/Navigation/Profile Menu",
 } satisfies Meta<typeof ProfileMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+const accountActions = (
+  <>
+    <ProfileMenuGroup>
+      <ProfileMenuItem href="#" icon={<CreditCard />}>
+        Plan and billing
+      </ProfileMenuItem>
+    </ProfileMenuGroup>
+    <ProfileMenuGroup>
+      <ProfileMenuItem icon={<LogOut />} state="destructive">
+        Sign out
+      </ProfileMenuItem>
+    </ProfileMenuGroup>
+  </>
+);
 
 export const Desktop: Story = {
   args: {
@@ -36,19 +51,14 @@ export const Desktop: Story = {
             Saved jobs
           </ProfileMenuItem>
         </ProfileMenuGroup>
-        <ProfileMenuGroup>
-          <ProfileMenuItem href="#" icon={<CreditCard />}>
-            Plan and billing
-          </ProfileMenuItem>
-        </ProfileMenuGroup>
-        <ProfileMenuGroup>
-          <ProfileMenuItem icon={<LogOut />} state="destructive">
-            Sign out
-          </ProfileMenuItem>
-        </ProfileMenuGroup>
       </>
     ),
+    footer: accountActions,
   },
 };
 
 export const Mobile: Story = { args: { ...Desktop.args, viewport: "mobile" } };
+
+export const MobileConstrained: Story = {
+  args: { ...Mobile.args, className: "h-72 max-w-72" },
+};

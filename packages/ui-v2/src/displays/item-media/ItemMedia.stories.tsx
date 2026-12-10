@@ -9,25 +9,22 @@ const meta = {
   parameters: { layout: "padded" },
   render: (args) => (
     <div className="max-w-md">
-      <ItemMedia {...args} />
+      <ItemMedia
+        {...args}
+        videoUrl={args.videoUrl && new URL(args.videoUrl, document.baseURI).href}
+      />
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/ItemMedia",
+  title: "UI V2/Displays/Item Media",
 } satisfies Meta<typeof ItemMedia>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Image: Story = {
-  args: {
-    imageUrl:
-      "data:image/svg+xml," +
-      encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#888"/></svg>',
-      ),
-  },
-};
+export const Image: Story = { args: { imageUrl: "/examples/atlas-interface.svg" } };
+
+export const MissingImage: Story = {};
 
 export const Video: Story = {
   args: {
@@ -46,7 +43,7 @@ export const NativeVideo: Story = {
   args: {
     title: "Walkthrough",
     type: "video",
-    videoUrl: "https://example.com/walkthrough.mp4",
+    videoUrl: "/walkthrough.mp4",
   },
 };
 

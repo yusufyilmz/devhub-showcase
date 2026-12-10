@@ -49,7 +49,7 @@ const meta = {
   component: DailySchedule,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/DailySchedule",
+  title: "UI V2/Planning/Daily Schedule",
 } satisfies Meta<typeof DailySchedule>;
 
 export default meta;

@@ -1,6 +1,7 @@
 import { type ReactNode, useLayoutEffect } from "react";
 
-import { NotificationProvider, StudioRequestProvider } from "@shared/ui/providers";
+import { StudioRequestProvider } from "@shared/runtime/studio";
+import { NotificationProvider } from "@shared/ui/providers";
 import { SPACING_STYLES } from "@shared/ui/theme";
 
 type ThemeGlobals = Record<string, unknown>;
@@ -13,7 +14,7 @@ function themeAttributes(globals: ThemeGlobals) {
       ? "spacious"
       : "comfortable");
   return {
-    "data-brand": String(globals.brand ?? "white"),
+    "data-brand": String(globals.brand ?? "platform"),
     "data-motion": globals.motion === "reduced" ? "reduced" : "system",
     "data-radius": String(globals.radius ?? "base"),
     "data-spacing": spacing,

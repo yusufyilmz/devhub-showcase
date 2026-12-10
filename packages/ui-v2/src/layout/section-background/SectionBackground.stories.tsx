@@ -10,7 +10,7 @@ const meta = {
   component: SectionBackground,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/SectionBackground",
+  title: "UI V2/Layout/Section Background",
 } satisfies Meta<typeof SectionBackground>;
 
 export default meta;

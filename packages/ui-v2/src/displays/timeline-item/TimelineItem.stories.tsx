@@ -18,7 +18,7 @@ const meta = {
       <TimelineItem {...args} />
     </Timeline>
   ),
-  title: "UI v2/Displays/TimelineItem",
+  title: "UI V2/Displays/Timeline Item",
 } satisfies Meta<typeof TimelineItem>;
 
 export default meta;

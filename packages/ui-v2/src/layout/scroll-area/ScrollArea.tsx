@@ -25,7 +25,7 @@ export function ScrollArea({ children, className, viewportLabel, ...props }: Scr
       )}
     >
       <div
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[inherit] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[inherit] outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be keyboard reachable so users can scroll them.
         tabIndex={0}
         {...(viewportLabel ? { "aria-label": viewportLabel, role: "region" } : {})}

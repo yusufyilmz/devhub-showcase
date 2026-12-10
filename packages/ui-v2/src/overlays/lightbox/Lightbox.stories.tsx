@@ -1,38 +1,42 @@
+// biome-ignore-all lint/performance/noImgElement: Storybook renders the original design fixtures.
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { Lightbox, type LightboxItem } from "./Lightbox";
 
-const fixtures: LightboxItem[] = [
+const fixtures = [
   {
-    content: <Scene label="Night altitude" />,
+    content: (
+      <Scene
+        src={
+          new URL(
+            "../../../../ui/src/sections/introduction-and-identity/hero/artwork/art-photo-peaks.svg?no-inline",
+            import.meta.url,
+          ).href
+        }
+      />
+    ),
     description: "Alpine silhouettes beneath a quiet sky.",
     id: "night-altitude",
     title: "Night altitude",
   },
   {
-    content: <Scene label="Harbour" />,
-    description: "Boats rest at the end of a long afternoon.",
-    href: "https://example.com/harbour",
-    id: "harbour",
-    title: "Harbour",
+    content: <Scene src={new URL("./evening-study.svg?no-inline", import.meta.url).href} />,
+    description: "A quiet evening landscape.",
+    href: "https://example.com/evening-study",
+    id: "evening-study",
+    title: "Evening study",
   },
-  {
-    content: <Scene label="Dunes" />,
-    description: "Wind lines the ridge at noon.",
-    id: "dunes",
-    title: "Dunes",
-  },
-];
+] satisfies [LightboxItem, LightboxItem];
 
-function Scene({ label }: { label: string }) {
+function Scene({ src }: { src: string }) {
   return (
-    <div className="flex size-full items-center justify-center bg-secondary text-secondary-foreground text-sm">
-      {label}
-    </div>
+    <picture className="size-full">
+      <img alt="" className="size-full object-cover" src={src} />
+    </picture>
   );
 }
 
@@ -72,7 +76,7 @@ const meta = {
   parameters: { layout: "fullscreen" },
   render: (args) => <LightboxDemo {...args} />,
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Lightbox",
+  title: "UI V2/Overlays/Lightbox",
 } satisfies Meta<typeof LightboxDemo>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -93,12 +97,35 @@ export const HiddenImageLabels: Story = {
 
 export const Interaction: Story = {
   args: { onIndexChange: fn() },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Open gallery" }));
-    const dialog = await within(document.body).findByRole("dialog", { name: "Night altitude" });
+  play: async ({ args, canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Open gallery" });
+    const portal = within(document.body);
+    await userEvent.click(trigger);
+    const dialog = within(await portal.findByRole("dialog", { name: "Night altitude" }));
+    await expect(dialog.getByRole("button", { name: "Previous item" })).toBeDisabled();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(dialog.getByText("01 / 02")).toBeVisible();
     await userEvent.keyboard("{ArrowRight}");
-    await waitFor(() => expect(within(dialog).getByText("02 / 03")).toBeVisible());
+    await expect(dialog.getByText("02 / 02")).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Next item" })).toBeDisabled();
+    await expect(dialog.getByRole("link", { name: "Open full page" })).toBeVisible();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(args.onIndexChange).toHaveBeenCalledTimes(2);
     await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(portal.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
+};
+
+export const Open: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open gallery" }));
+    await expect(await within(document.body).findByRole("dialog")).toBeVisible();
+  },
+};
+
+export const Mobile: Story = {
+  ...Open,
+  args: { items: [{ ...fixtures[0], href: "https://example.com/night-altitude" }] },
+  globals: { viewport: { isRotated: false, value: "phone" } },
 };

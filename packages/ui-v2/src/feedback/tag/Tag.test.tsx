@@ -7,6 +7,16 @@ import { Tag } from "./Tag";
 describe("Tag", () => {
   afterEach(cleanup);
 
+  it("draws the highlight sweep only when shiny", () => {
+    const { container, rerender } = render(<Tag label="Featured" shiny />);
+    const tag = () => container.querySelector("[data-slot='tag']");
+    expect(tag()?.className).toContain("motion-shine");
+    expect(tag()?.className).toContain("after:via-current/28");
+
+    rerender(<Tag label="Featured" />);
+    expect(tag()?.className).not.toContain("motion-shine");
+  });
+
   it("renders plain text when it is not interactive", () => {
     render(<Tag label="Website" />);
     expect(screen.queryByRole("button")).toBeNull();

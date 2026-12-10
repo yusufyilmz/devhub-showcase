@@ -8,7 +8,7 @@ const meta = {
   component: QuickLinks,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/QuickLinks",
+  title: "UI V2/Navigation/Quick Links",
 } satisfies Meta<typeof QuickLinks>;
 
 export default meta;

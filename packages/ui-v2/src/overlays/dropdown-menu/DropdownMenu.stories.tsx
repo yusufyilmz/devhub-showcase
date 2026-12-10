@@ -45,7 +45,7 @@ const meta = {
     </DropdownMenuContent>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Overlays/DropdownMenu",
+  title: "UI V2/Overlays/Dropdown Menu",
 } satisfies Meta<typeof DropdownMenuContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -60,5 +60,12 @@ export const Interaction: Story = {
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await userEvent.keyboard("{Escape}");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+export const Open: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Document actions" }));
+    await expect(await within(document.body).findByRole("menu")).toBeVisible();
   },
 };

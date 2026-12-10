@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react";
 
 import type { PortfolioActions } from "@shared/runtime/studio";
-import { PortfolioActionsProvider } from "@shared/ui/providers";
+import { PortfolioActionsProvider } from "@shared/runtime/studio";
 
 import { ManagedWorkspace } from "./management";
 import { PreviewContent } from "./PreviewContent";

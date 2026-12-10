@@ -9,6 +9,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselProps,
   CarouselStatus,
 } from "./Carousel";
 
@@ -24,9 +25,9 @@ class ObserverStub {
 vi.stubGlobal("IntersectionObserver", ObserverStub);
 vi.stubGlobal("ResizeObserver", ObserverStub);
 
-function renderCarousel(onKeyDown?: () => void) {
+function renderCarousel(onKeyDown?: () => void, setApi?: CarouselProps["setApi"]) {
   return render(
-    <Carousel aria-label="Projects" onKeyDown={onKeyDown}>
+    <Carousel aria-label="Projects" onKeyDown={onKeyDown} setApi={setApi}>
       <CarouselContent>
         <CarouselItem>First</CarouselItem>
         <CarouselItem>Second</CarouselItem>
@@ -70,6 +71,21 @@ describe("Carousel", () => {
 
     fireEvent.keyDown(screen.getByRole("region"), { key: "ArrowRight" });
     expect(onKeyDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("jumps when activating a slide indicator with theme motion disabled", () => {
+    const setApi = vi.fn<NonNullable<CarouselProps["setApi"]>>();
+    document.documentElement.dataset.transition = "none";
+    try {
+      renderCarousel(undefined, setApi);
+      const api = setApi.mock.lastCall?.[0];
+      if (!api) throw new Error("Missing carousel API");
+      const scrollTo = vi.spyOn(api, "scrollTo");
+      fireEvent.click(screen.getByRole("button", { name: "Go to slide 1" }));
+      expect(scrollTo).toHaveBeenCalledWith(0, true);
+    } finally {
+      delete document.documentElement.dataset.transition;
+    }
   });
 
   it("throws when a part is used outside the carousel", () => {

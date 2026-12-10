@@ -15,7 +15,7 @@ const meta = {
   component: Alert,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Alert",
+  title: "UI V2/Feedback/Alert",
 } satisfies Meta<typeof Alert>;
 
 export default meta;
@@ -29,4 +29,13 @@ export const Destructive: Story = {
 
 export const TitleOnly: Story = {
   args: { description: undefined, showDescription: false },
+};
+
+export const Variants: Story = {
+  render: (args) => (
+    <div className="grid w-[min(90vw,42rem)] gap-lg sm:grid-cols-2">
+      <Alert {...args} variant="default" />
+      <Alert {...args} variant="destructive" />
+    </div>
+  ),
 };

@@ -30,13 +30,13 @@ export type CardProps = Omit<ComponentProps<"article">, "title"> & {
   backdrop?: CardBackdrop;
   /** A thin accent arc that circles the border, as on the studio feature and project cards. */
   shimmer?: boolean;
-  /** Figma `spotlight`: a radial glow from the top edge. */
+  /** Figma `spotlight`: a pointer-following tint on fine-pointer hover. */
   spotlight?: CardSpotlight;
   /** Figma `Hover effect`: glow, tilt or both, on hover and keyboard focus. */
   hoverEffect?: CardHoverEffect;
   /** Figma `Animation`: a src/motion preset on mount. */
   motion?: CardMotion;
-  /** `lift` tints the border and surface on hover and focus; `static` leaves the card still. */
+  /** Opt in to lift and focus styling for actionable cards. The default is static. */
   interaction?: "lift" | "static";
   /** Delay before the entrance or fade motion, in milliseconds. */
   motionDelay?: number;

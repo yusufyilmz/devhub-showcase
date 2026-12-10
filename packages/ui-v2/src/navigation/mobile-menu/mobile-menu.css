@@ -1,0 +1,30 @@
+.mobile-menu-presence[data-state="open"] {
+  animation: mobile-menu-enter calc(var(--transition-medium) * var(--motion-scale, 1))
+    var(--ease-in-out) both;
+}
+
+.mobile-menu-presence[data-state="closed"] {
+  pointer-events: none;
+  animation: mobile-menu-exit calc(var(--transition-medium) * var(--motion-scale, 1))
+    var(--ease-in-out) both;
+}
+
+@keyframes mobile-menu-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes mobile-menu-exit {
+  to {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-presence[data-state] {
+    animation: none;
+  }
+}

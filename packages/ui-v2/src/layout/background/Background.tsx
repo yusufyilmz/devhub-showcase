@@ -36,6 +36,9 @@ import {
   surfaceText,
 } from "./styles";
 
+/** Effects whose light settles in once on load, as on the live site. */
+const washEffects = new Set<string>(["aurora", "mesh", "orbs", "spotlight"]);
+
 /** A structured gradient. Colours are semantic roles, so the theme decides the hue. */
 export type BackgroundCustomGradient = {
   type: BackgroundCustomGradientType;
@@ -173,7 +176,11 @@ export function Background({
       {effect ? (
         <div
           aria-hidden="true"
-          className={cn(layerBase, effectClass[effect])}
+          className={cn(
+            layerBase,
+            effectClass[effect],
+            washEffects.has(effect) && "motion-wash-in",
+          )}
           data-background-layer="effect"
         />
       ) : null}

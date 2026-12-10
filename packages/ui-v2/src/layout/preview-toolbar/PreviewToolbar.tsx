@@ -36,7 +36,7 @@ export function PreviewToolbar({
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-wrap items-center justify-between gap-sm rounded-lg border border-border bg-card p-sm",
+        "flex min-w-0 flex-wrap items-center justify-between gap-sm rounded-lg border border-border bg-card p-sm shadow-xs",
         className,
       )}
       data-slot="preview-toolbar"
@@ -80,7 +80,7 @@ function PreviewChoices<T extends PreviewDevice | PreviewAppearance>({
         return (
           <Button
             aria-pressed={isSelected}
-            className="h-auto min-h-7 max-w-full text-center whitespace-normal capitalize wrap-anywhere aria-pressed:border-b-2 aria-pressed:border-b-primary"
+            className="relative h-auto min-h-7 max-w-full text-center whitespace-normal capitalize wrap-anywhere after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-colors after:duration-[calc(var(--transition-fast)*var(--motion-scale,1))] aria-pressed:after:bg-primary"
             key={option}
             onClick={() => onChange(option)}
             size="sm"

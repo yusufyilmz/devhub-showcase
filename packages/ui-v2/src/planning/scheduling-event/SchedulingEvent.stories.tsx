@@ -17,7 +17,7 @@ const meta = {
   component: SchedulingEvent,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Scheduling Event",
+  title: "UI V2/Planning/Scheduling Event",
 } satisfies Meta<typeof SchedulingEvent>;
 
 export default meta;

@@ -14,7 +14,7 @@ const meta = {
   component: Code,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Displays/Code",
+  title: "UI V2/Displays/Code",
 } satisfies Meta<typeof Code>;
 
 export default meta;

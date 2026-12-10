@@ -14,7 +14,7 @@ export function ProfileMenuBackdrop({ className, ...props }: ComponentProps<"div
       data-slot="profile-menu-backdrop"
       {...props}
     >
-      <div className="absolute left-1/2 top-1/2 size-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl" />
+      <div className="size-full bg-radial-[ellipse_80%_100%_at_top] from-primary/36 to-transparent" />
     </div>
   );
 }

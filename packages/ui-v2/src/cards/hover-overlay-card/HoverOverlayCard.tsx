@@ -12,7 +12,7 @@ export type HoverOverlayCardProps = {
   hoverImage?: ReactNode;
   /** Figma `Media`. Defaults to `two` when a hover image is given. */
   media?: HoverOverlayMedia;
-  /** Figma `State`. `hover` forces the hover image, for previews and documentation. */
+  /** Figma `State`. `hover` previews the image swap or zoom. */
   state?: HoverOverlayState;
   /** Figma `title`. */
   title: ReactNode;
@@ -39,7 +39,7 @@ export function HoverOverlayCard({
   title,
 }: HoverOverlayCardProps) {
   const hasHover = (media ?? (hoverImage ? "two" : "single")) === "two" && hoverImage != null;
-  const forced = state === "hover" && hasHover;
+  const forced = state === "hover";
 
   return (
     <article
@@ -51,16 +51,27 @@ export function HoverOverlayCard({
       data-slot="hover-overlay-card"
       data-state={forced ? "hover" : "default"}
     >
-      <div className="absolute inset-0" data-slot="hover-overlay-image">
+      <div
+        className={cn(
+          "absolute inset-0",
+          !hasHover &&
+            "motion-safe:transition-transform motion-safe:duration-[calc(var(--transition-medium)*var(--motion-scale,1))]",
+          !hasHover &&
+            (forced
+              ? "motion-safe:[scale:calc(1_+_0.03*var(--motion-scale,1))]"
+              : "motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-hover:[scale:calc(1_+_0.03*var(--motion-scale,1))] motion-safe:group-focus-within:[scale:calc(1_+_0.03*var(--motion-scale,1))]"),
+        )}
+        data-slot="hover-overlay-image"
+      >
         {image}
       </div>
       {hasHover ? (
         <div
           className={cn(
-            "absolute inset-0 opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
+            "absolute inset-0 opacity-0 motion-safe:transition-opacity motion-safe:duration-[calc(var(--transition-medium)*var(--motion-scale,1))]",
             forced
               ? "opacity-100"
-              : "group-focus-within:opacity-100 motion-safe:[@media(hover:hover)]:group-hover:opacity-100",
+              : "group-focus-within:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100",
           )}
           data-slot="hover-overlay-hover-image"
         >
@@ -69,11 +80,11 @@ export function HoverOverlayCard({
       ) : null}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/20 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
         data-slot="hover-overlay-scrim"
       />
       <div
-        className="absolute inset-x-0 bottom-0 grid gap-1 p-4 text-background"
+        className="absolute inset-x-0 bottom-0 grid gap-1 p-4 text-white"
         data-slot="hover-overlay-copy"
       >
         <h3 className="text-base font-semibold leading-6">{title}</h3>

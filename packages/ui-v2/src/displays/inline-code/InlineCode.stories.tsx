@@ -7,7 +7,7 @@ const meta = {
   component: InlineCode,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Displays/InlineCode",
+  title: "UI V2/Displays/Inline Code",
 } satisfies Meta<typeof InlineCode>;
 
 export default meta;

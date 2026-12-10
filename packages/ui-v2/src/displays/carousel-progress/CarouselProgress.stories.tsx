@@ -7,7 +7,7 @@ const meta = {
   component: CarouselProgress,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Displays/CarouselProgress",
+  title: "UI V2/Displays/Carousel Progress",
 } satisfies Meta<typeof CarouselProgress>;
 
 export default meta;

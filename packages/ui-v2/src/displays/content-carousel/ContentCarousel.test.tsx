@@ -36,6 +36,20 @@ describe("ContentCarousel", () => {
     expect(screen.getByText("03 / 03")).toBeTruthy();
   });
 
+  it("links local artwork and keeps unsafe destinations as plain captions", () => {
+    const linkedItems = [
+      { content: "Artwork", href: "/work/atlas", id: "local", title: "Atlas work" },
+      { content: "Artwork", href: "/\t/example.com", id: "unsafe", title: "Unsafe destination" },
+    ];
+    render(<ContentCarousel items={linkedItems} label="Selected work" />);
+
+    expect(screen.getByRole("link", { name: "Atlas work" }).getAttribute("href")).toBe(
+      "/work/atlas",
+    );
+    expect(screen.getByRole("heading", { level: 3, name: "Atlas work" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Unsafe destination" })).toBeNull();
+  });
+
   it("shows previous and next controls by default", () => {
     render(<ContentCarousel items={items} label="Selected work" />);
 

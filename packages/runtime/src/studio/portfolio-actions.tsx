@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
 import type { GoogleProfileCategory } from "@shared/auth/providers";
@@ -100,4 +101,17 @@ export function usePortfolioActions(): PortfolioActions {
   if (!actions)
     throw new Error("PortfolioActionsProvider is required for publication and revision history.");
   return actions;
+}
+
+/** Supplies the app's PortfolioActions to the editors below it. */
+export function PortfolioActionsProvider({
+  actions,
+  children,
+}: {
+  actions: PortfolioActions;
+  children: ReactNode;
+}) {
+  return (
+    <PortfolioActionsContext.Provider value={actions}>{children}</PortfolioActionsContext.Provider>
+  );
 }

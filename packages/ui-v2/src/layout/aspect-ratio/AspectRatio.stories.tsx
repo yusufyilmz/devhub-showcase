@@ -7,7 +7,7 @@ const meta = {
   component: AspectRatio,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/AspectRatio",
+  title: "UI V2/Layout/Aspect Ratio",
 } satisfies Meta<typeof AspectRatio>;
 
 export default meta;

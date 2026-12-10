@@ -9,7 +9,7 @@ const meta = {
   component: ActivityItemLoading,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Socials/ActivityItemLoading",
+  title: "UI V2/Socials/Activity Item Loading",
 } satisfies Meta<typeof ActivityItemLoading>;
 
 export default meta;
