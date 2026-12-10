@@ -13,6 +13,10 @@ function Portal() {
   return <div data-testid="portal" {...useThemeScope()} />;
 }
 
+function PortalWithClasses() {
+  return <div className="rounded-md" data-testid="styled-portal" {...useThemeScope()} />;
+}
+
 describe("ThemeScope", () => {
   afterEach(() => {
     cleanup();
@@ -72,6 +76,15 @@ describe("ThemeScope", () => {
         element.dataset.spacing,
       ]).toEqual(["light", "emerald", "pill", "compact"]);
     }
+  });
+
+  it("does not replace a portal element's own classes", () => {
+    render(
+      <ThemeScope brand="blue" mode="dark">
+        <PortalWithClasses />
+      </ThemeScope>,
+    );
+    expect(screen.getByTestId("styled-portal").className).toBe("rounded-md");
   });
 
   it("takes the missing half of a color pair from the document root and follows it", async () => {

@@ -27,12 +27,11 @@ export function useThemeScopeValue() {
   return useContext(ThemeScopeContext);
 }
 
-/** Attributes for portal content, which mounts outside the scope's element. */
+/**
+ * Attributes for portal content, which mounts outside the scope's element. No `className`,
+ * so spreading them keeps the element's own classes; `data-theme` carries the mode.
+ */
 export function useThemeScope() {
   const scope = useContext(ThemeScopeContext);
-  if (!scope) return {};
-  return {
-    ...themeScopeAttributes(scope),
-    ...(scope.mode === "dark" && { className: "dark" }),
-  };
+  return scope ? themeScopeAttributes(scope) : {};
 }
