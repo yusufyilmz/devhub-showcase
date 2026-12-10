@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./HoverCard";
@@ -59,6 +59,7 @@ export const Interaction: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.hover(canvas.getByRole("button", { name: "Mina Chen" }));
-    expect(await within(document.body).findByText(/Designer and maintainer/)).toBeVisible();
+    const card = await within(document.body).findByText(/Designer and maintainer/);
+    await waitFor(() => expect(card).toBeVisible());
   },
 };

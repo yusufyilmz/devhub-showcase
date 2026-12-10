@@ -82,22 +82,24 @@ export function TeamSwitcher({
           <>
             <DropdownMenuLabel>Teams</DropdownMenuLabel>
             {teams.map((team) => (
-              <DropdownMenuItem className="gap-2" key={team.name} onSelect={team.onSelect}>
-                <span
-                  aria-hidden="true"
-                  className={cn(logoTile, "size-6 rounded-md [&_svg]:size-3.5")}
-                >
-                  {team.logo}
+              <DropdownMenuItem key={team.name} onSelect={team.onSelect}>
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className={cn(logoTile, "size-6 rounded-md [&_svg]:size-3.5")}
+                  >
+                    {team.logo}
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-sm leading-4">{team.name}</span>
+                    {team.plan ? (
+                      <span className="truncate text-xs leading-4 text-muted-foreground">
+                        {team.plan}
+                      </span>
+                    ) : null}
+                  </span>
+                  {team.active ? <Check aria-label="Current team" className="size-4" /> : null}
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm leading-4">{team.name}</span>
-                  {team.plan ? (
-                    <span className="truncate text-xs leading-4 text-muted-foreground">
-                      {team.plan}
-                    </span>
-                  ) : null}
-                </span>
-                {team.active ? <Check aria-label="Current team" className="size-4" /> : null}
               </DropdownMenuItem>
             ))}
             {children ? <DropdownMenuSeparator /> : null}

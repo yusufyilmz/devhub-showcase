@@ -1,10 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 
 import { NavigationMenuDestination } from "../navigation-menu-destination";
 import { NavigationMenuPanel } from "./NavigationMenuPanel";
 
 const meta = {
   component: NavigationMenuPanel,
+  decorators: [
+    (Story) => (
+      <NavigationMenuPrimitive.Root>
+        <NavigationMenuPrimitive.List>
+          <NavigationMenuPrimitive.Item>
+            <Story />
+          </NavigationMenuPrimitive.Item>
+        </NavigationMenuPrimitive.List>
+      </NavigationMenuPrimitive.Root>
+    ),
+  ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI v2/Navigation/NavigationMenu-Panel",

@@ -63,6 +63,58 @@ const scrimClasses: Record<Exclude<CardContentOverlay, "none">, string> = {
   medium: "bg-gradient-to-t from-background/60 to-transparent",
 };
 
+function CardContentMedia({
+  layout,
+  media,
+  overlay,
+}: {
+  layout: CardContentLayout;
+  media: ReactNode;
+  overlay: CardContentOverlay;
+}) {
+  return (
+    <div
+      className={cn(
+        "overflow-hidden",
+        layout === "overlay" && "absolute inset-0",
+        layout === "split" && "w-2/5 shrink-0",
+        layout === "stacked" && "aspect-video w-full",
+      )}
+      data-slot="card-content-media"
+    >
+      {media}
+      {layout === "overlay" && overlay !== "none" ? (
+        <span
+          aria-hidden
+          className={cn("absolute inset-0", scrimClasses[overlay])}
+          data-slot="card-content-scrim"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function CardContentByline({
+  author,
+  metadata,
+}: {
+  author?: CardContentProps["author"];
+  metadata?: ReactNode;
+}) {
+  if (!author && !metadata) return null;
+  return (
+    <footer className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      {author ? (
+        <span className="flex flex-col">
+          <span className="font-medium text-foreground">{author.name}</span>
+          {author.subtitle ? <span>{author.subtitle}</span> : null}
+        </span>
+      ) : null}
+      {metadata ? <span>{metadata}</span> : null}
+    </footer>
+  );
+}
+
 /**
  * Media-led content card. `layout` decides whether the copy sits over the media, beside it or
  * below it. The scrim keeps overlay copy readable, and the copy is always in the DOM, so no
@@ -87,30 +139,6 @@ export function CardContent({
   ...props
 }: CardContentProps) {
   const sizing = sizeClasses[size];
-  const hasScrim = layout === "overlay" && overlay !== "none" && Boolean(media);
-  const mediaSlot = media ? (
-    <div
-      className={cn(
-        "overflow-hidden",
-        layout === "overlay" && "absolute inset-0",
-        layout === "split" && "w-2/5 shrink-0",
-        layout === "stacked" && "aspect-video w-full",
-      )}
-      data-slot="card-content-media"
-    >
-      {media}
-      {hasScrim ? (
-        <span
-          aria-hidden
-          className={cn(
-            "absolute inset-0",
-            scrimClasses[overlay as Exclude<CardContentOverlay, "none">],
-          )}
-          data-slot="card-content-scrim"
-        />
-      ) : null}
-    </div>
-  ) : null;
 
   const text = (
     <div
@@ -127,17 +155,10 @@ export function CardContent({
         <p className="text-sm leading-5 text-muted-foreground">{description}</p>
       ) : null}
       {children}
-      {(showAuthor && author) || (showMetadata && metadata) ? (
-        <footer className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          {showAuthor && author ? (
-            <span className="flex flex-col">
-              <span className="font-medium text-foreground">{author.name}</span>
-              {author.subtitle ? <span>{author.subtitle}</span> : null}
-            </span>
-          ) : null}
-          {showMetadata && metadata ? <span>{metadata}</span> : null}
-        </footer>
-      ) : null}
+      <CardContentByline
+        author={showAuthor ? author : undefined}
+        metadata={showMetadata ? metadata : undefined}
+      />
     </div>
   );
 
@@ -159,7 +180,7 @@ export function CardContent({
       data-treatment={treatment}
       {...props}
     >
-      {mediaSlot}
+      {media ? <CardContentMedia layout={layout} media={media} overlay={overlay} /> : null}
       {text}
     </article>
   );

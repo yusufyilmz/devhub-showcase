@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { Lightbox, type LightboxItem } from "./Lightbox";
@@ -98,7 +98,7 @@ export const Interaction: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Open gallery" }));
     const dialog = await within(document.body).findByRole("dialog", { name: "Night altitude" });
     await userEvent.keyboard("{ArrowRight}");
-    expect(within(dialog).getByText("02 / 03")).toBeVisible();
+    await waitFor(() => expect(within(dialog).getByText("02 / 03")).toBeVisible());
     await userEvent.keyboard("{Escape}");
   },
 };

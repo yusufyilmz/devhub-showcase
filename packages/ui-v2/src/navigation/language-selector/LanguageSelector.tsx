@@ -56,8 +56,10 @@ export function LanguageSelector({
           const selected = option.value === value;
           return (
             <DropdownMenuItem key={option.value} onSelect={() => onValueChange?.(option.value)}>
-              <span className="flex-1">{option.label}</span>
-              {selected ? <Check aria-hidden="true" className="size-4 text-primary" /> : null}
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="flex-1">{option.label}</span>
+                {selected ? <Check aria-hidden="true" className="size-4 text-primary" /> : null}
+              </span>
             </DropdownMenuItem>
           );
         })}
