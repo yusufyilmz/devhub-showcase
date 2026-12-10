@@ -1,0 +1,20 @@
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=714-6418
+// source=packages/ui-v2/src/displays/cover/Cover.tsx
+// component=Cover
+
+import figma from "figma";
+
+const instance = figma.selectedInstance;
+const name = instance.getString("Name#714:0");
+const viewport = instance.getEnum("Viewport", {
+  Desktop: "desktop",
+  Mobile: "mobile",
+  Tablet: "tablet",
+});
+const viewer = instance.getEnum("Role", { Owner: "owner", Visitor: "visitor" });
+
+export default {
+  example: figma.code`<Cover name={${JSON.stringify(name)}} viewport=${JSON.stringify(viewport)} viewer=${JSON.stringify(viewer)} />`,
+  id: "mydevstudio-v2-cover",
+  imports: ['import { Cover } from "@shared/ui-v2/cover";'],
+};
