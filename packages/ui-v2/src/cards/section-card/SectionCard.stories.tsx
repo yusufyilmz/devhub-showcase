@@ -12,7 +12,7 @@ const meta = {
   component: SectionCard,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/SectionCard",
+  title: "UI V2/Cards/Section Card",
 } satisfies Meta<typeof SectionCard>;
 
 export default meta;

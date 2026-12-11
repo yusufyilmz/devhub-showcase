@@ -6,7 +6,7 @@ const meta = {
   component: ProfileMenuBackdrop,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/ProfileMenuBackdrop",
+  title: "UI V2/Navigation/Profile Menu Backdrop",
 } satisfies Meta<typeof ProfileMenuBackdrop>;
 
 export default meta;

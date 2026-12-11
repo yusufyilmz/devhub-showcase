@@ -9,7 +9,7 @@ const meta = {
   component: PageHeading,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Typography/PageHeading",
+  title: "UI V2/Typography/Page Heading",
 } satisfies Meta<typeof PageHeading>;
 
 export default meta;
@@ -24,7 +24,7 @@ const roles = [
   "app-page",
   "centered-page",
 ] as const;
-const breadcrumb = "Çalışma alanı / Uluslararası portfolyo projelerim";
+const breadcrumb = "Workspace / Portfolio projects";
 const heading = {
   description: "Manage and organize your projects in one place.",
   eyebrow: "WORKSPACE",

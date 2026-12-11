@@ -60,7 +60,7 @@ const meta = {
   component: CardGroup,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/CardGroup",
+  title: "UI V2/Cards/Card Group",
 } satisfies Meta<typeof CardGroup>;
 
 export default meta;
@@ -71,4 +71,15 @@ export const Focus: Story = { args: { children: pictures, group: "focus" } };
 export const Expandable: Story = { args: { group: "expandable", items: rows } };
 export const ExpandableOpen: Story = {
   args: { defaultOpenId: "overview", group: "expandable", items: rows },
+};
+
+export const CollectionReveal: Story = {
+  args: {
+    children: [
+      <Card description="Understand the problem." key="research" title="Research" />,
+      <Card description="Explore a clear solution." key="design" title="Design" />,
+      <Card description="Test and share the outcome." key="deliver" title="Deliver" />,
+    ],
+    reveal: true,
+  },
 };

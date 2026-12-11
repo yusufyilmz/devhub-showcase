@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import {
@@ -22,7 +22,7 @@ const meta = {
   },
   parameters: { layout: "padded" },
   render: ({ onSelect }) => (
-    <div className="w-96">
+    <div className="w-full max-w-96">
       <Command className="border border-border">
         <CommandInput placeholder="Type a command or search…" />
         <CommandList>
@@ -49,12 +49,20 @@ const meta = {
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Command",
+  title: "UI V2/Overlays/Command",
 } satisfies Meta<{ onSelect?: (value: string) => void }>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Query: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole("combobox"), "settings");
+    await expect(canvas.getByRole("option", { name: "Settings" })).toBeVisible();
+    await expect(canvas.queryByRole("option", { name: "Calendar" })).toBeNull();
+  },
+};
 
 export const Empty: Story = {
   play: async ({ canvasElement }) => {
@@ -108,4 +116,21 @@ function PaletteDemo({ onSelect }: { onSelect?: (value: string) => void }) {
 export const InDialog: Story = {
   parameters: { layout: "centered" },
   render: (args) => <PaletteDemo onSelect={args.onSelect} />,
+};
+
+export const DialogInteraction: Story = {
+  ...InDialog,
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Open command palette" });
+    const portal = within(document.body);
+    await userEvent.click(trigger);
+    const dialog = within(await portal.findByRole("dialog", { name: "Command palette" }));
+    const query = dialog.getByRole("combobox");
+    await expect(query).toHaveFocus();
+    await userEvent.type(query, "zzzz");
+    await expect(dialog.getByText("No results found.")).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(portal.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
 };

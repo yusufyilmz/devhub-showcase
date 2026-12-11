@@ -3,6 +3,7 @@ import { type ComponentType, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type { SectionLibrary } from "@shared/runtime/studio";
+import { SectionLibraryProvider } from "@shared/runtime/studio";
 import {
   type AuthorableSectionType,
   authorableSections,
@@ -13,7 +14,6 @@ import {
 
 import { EditSection } from "../../editors/editors";
 import { SelectField } from "../../forms";
-import { SectionLibraryProvider } from "../../providers";
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { sectionStory } from "../../storybook/section-story";
 import { HeroSettingsEditor } from "../introduction-and-identity/hero/hero-section";

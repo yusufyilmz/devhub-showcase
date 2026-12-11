@@ -19,7 +19,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/NavUser",
+  title: "UI V2/Navigation/Nav User",
 } satisfies Meta<typeof NavUser>;
 
 export default meta;

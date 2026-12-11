@@ -23,7 +23,7 @@ const stateClass: Record<ProfileMenuItemState, string> = {
     "text-foreground hover:bg-primary/12 hover:text-primary focus-visible:bg-primary/12 focus-visible:text-primary",
   destructive: "text-destructive-text hover:bg-destructive/10 focus-visible:bg-destructive/10",
   disabled: "pointer-events-none cursor-not-allowed text-muted-foreground opacity-50",
-  focus: "bg-muted text-foreground ring-2 ring-ring",
+  focus: "bg-primary/12 text-primary ring-2 ring-inset ring-ring",
   hover: "bg-muted text-foreground",
 };
 
@@ -39,8 +39,8 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
     ...rest
   } = props;
   const classes = cn(
-    "flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-[7px] text-left text-sm no-underline outline-none cursor-pointer transition-colors duration-150",
-    density === "comfortable" ? "min-h-11" : "min-h-10",
+    "flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-[7px] text-left text-sm no-underline outline-none cursor-pointer transition-colors motion-duration-fast focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+    density === "comfortable" ? "min-h-11" : "min-h-9",
     stateClass[state],
     className,
   );
@@ -54,7 +54,7 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
           {icon}
         </span>
       ) : null}
-      <span className="min-w-0 truncate">{children}</span>
+      <span className="min-w-0 wrap-anywhere">{children}</span>
     </>
   );
 

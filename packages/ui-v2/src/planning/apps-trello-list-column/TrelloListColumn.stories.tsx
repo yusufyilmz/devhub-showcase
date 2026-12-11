@@ -11,7 +11,7 @@ const meta = {
   component: TrelloListColumn,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/TrelloListColumn",
+  title: "UI V2/Planning/Apps Trello List Column/Trello List Column",
 } satisfies Meta<typeof TrelloListColumn>;
 
 export default meta;

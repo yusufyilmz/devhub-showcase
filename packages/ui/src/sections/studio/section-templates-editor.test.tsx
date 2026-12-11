@@ -2,9 +2,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { SectionLibrary } from "@shared/runtime/studio";
+import { SectionLibraryProvider } from "@shared/runtime/studio";
 import { type PortfolioProfile, profile, type SavedSectionTemplate } from "@shared/types";
 
-import { SectionLibraryProvider } from "../../providers";
 import { SectionTemplatesEditor } from "./section-templates-editor";
 
 const sampleProfile = profile as PortfolioProfile;

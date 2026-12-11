@@ -39,6 +39,23 @@ describe("Calendar", () => {
     expect(screen.getByText("January 2027")).toBeTruthy();
   });
 
+  it("crossfades month navigation and removes the outgoing month after the transition", () => {
+    render(<Calendar defaultMonth={new Date(2026, 11, 1)} mode="single" />);
+    const next = screen.getByRole("button", { name: /next month/i });
+    next.focus();
+    fireEvent.click(next);
+
+    const previousCaption = screen.getByText("December 2026");
+    expect(previousCaption.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(screen.getByText("January 2027").closest(".calendar-month-enter")).not.toBeNull();
+    expect(document.activeElement).toBe(next);
+
+    const previousCaptionAnimation = previousCaption.closest(".calendar-month-exit");
+    if (!previousCaptionAnimation) throw new Error("Expected the outgoing caption to animate");
+    fireEvent.animationEnd(previousCaptionAnimation);
+    expect(screen.queryByText("December 2026")).toBeNull();
+  });
+
   it("marks the selected day as selected", () => {
     render(
       <Calendar

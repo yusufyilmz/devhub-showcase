@@ -87,7 +87,8 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    brand: "white",
+    // Figma masters use the platform palette, so stories and Chromatic baselines start there.
+    brand: "platform",
     mode: "light",
     motion: "system",
     radius: "base",

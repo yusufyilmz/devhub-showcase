@@ -8,7 +8,7 @@ const meta = {
   component: ScrollButton,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/ScrollButton",
+  title: "UI V2/Actions/Scroll Button",
 } satisfies Meta<typeof ScrollButton>;
 
 export default meta;

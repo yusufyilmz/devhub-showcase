@@ -66,7 +66,7 @@ const meta = {
     </Menubar>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Menubar",
+  title: "UI V2/Overlays/Menubar",
 } satisfies Meta<{ onNewTab?: () => void }>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -81,5 +81,12 @@ export const Interaction: Story = {
     const menu = await within(document.body).findByRole("menu");
     await userEvent.click(within(menu).getByRole("menuitem", { name: /New tab/ }));
     expect(args.onNewTab).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const Open: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("menuitem", { name: "File" }));
+    await expect(await within(document.body).findByRole("menu")).toBeVisible();
   },
 };

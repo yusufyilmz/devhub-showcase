@@ -13,7 +13,7 @@ const meta = {
   component: SelectionActionBar,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/SelectionActionBar",
+  title: "UI V2/Actions/Selection Action Bar",
 } satisfies Meta<typeof SelectionActionBar>;
 
 export default meta;

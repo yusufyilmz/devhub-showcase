@@ -12,13 +12,13 @@ const meta = {
   component: EmptyState,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/EmptyState",
+  title: "UI V2/Feedback/Empty State",
 } satisfies Meta<typeof EmptyState>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const TextOnly: Story = {};
 
 export const WithIconAndAction: Story = {
   args: {
@@ -26,3 +26,5 @@ export const WithIconAndAction: Story = {
     icon: <FolderOpen />,
   },
 };
+
+export const Default: Story = { ...WithIconAndAction };

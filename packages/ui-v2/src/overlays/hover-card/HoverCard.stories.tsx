@@ -23,7 +23,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/HoverCard",
+  title: "UI V2/Overlays/Hover Card",
 } satisfies Meta<typeof HoverCardContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -61,5 +61,12 @@ export const Interaction: Story = {
     await userEvent.hover(canvas.getByRole("button", { name: "Mina Chen" }));
     const card = await within(document.body).findByText(/Designer and maintainer/);
     await waitFor(() => expect(card).toBeVisible());
+  },
+};
+
+export const Open: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.hover(canvas.getByRole("button", { name: "Mina Chen" }));
+    await expect(await within(document.body).findByText(/Designer and maintainer/)).toBeVisible();
   },
 };

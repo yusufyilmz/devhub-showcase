@@ -19,7 +19,7 @@ const meta = {
   component: AssistantProposal,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AssistantProposal",
+  title: "UI V2/Chat/Assistant Proposal",
 } satisfies Meta<typeof AssistantProposal>;
 
 export default meta;

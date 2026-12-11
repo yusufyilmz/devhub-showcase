@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "./PreviewToolbar";
 
@@ -14,7 +15,7 @@ const meta = {
   component: PreviewToolbar,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/PreviewToolbar",
+  title: "UI V2/Layout/Preview Toolbar",
 } satisfies Meta<typeof PreviewToolbar>;
 
 export default meta;
@@ -27,6 +28,14 @@ export const Dark: Story = { args: { appearance: "dark" } };
 export const Phone: Story = { args: { device: "phone" } };
 
 export const Interactive: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const phone = canvas.getByRole("button", { name: "Phone" });
+    const dark = canvas.getByRole("button", { name: "Dark" });
+    await userEvent.click(phone);
+    await userEvent.click(dark);
+    await expect(phone).toHaveAttribute("aria-pressed", "true");
+    await expect(dark).toHaveAttribute("aria-pressed", "true");
+  },
   render: () => {
     const [device, setDevice] = useState<PreviewDevice>("desktop");
     const [appearance, setAppearance] = useState<PreviewAppearance>("light");

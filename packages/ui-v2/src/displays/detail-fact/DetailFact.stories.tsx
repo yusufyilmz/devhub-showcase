@@ -14,7 +14,7 @@ const meta = {
       <DetailFact {...args} />
     </dl>
   ),
-  title: "UI v2/Displays/DetailFact",
+  title: "UI V2/Displays/Detail Fact",
 } satisfies Meta<typeof DetailFact>;
 
 export default meta;

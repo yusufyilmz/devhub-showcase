@@ -21,7 +21,7 @@ const meta = {
   ],
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Sheet",
+  title: "UI V2/Overlays/Sheet",
 } satisfies Meta<typeof SheetContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -31,7 +31,7 @@ export function EmptyState({
       {icon ? (
         <span
           aria-hidden="true"
-          className="grid size-14 shrink-0 place-items-center rounded-2xl border border-border bg-primary/10 p-3 text-primary [&_svg]:size-6"
+          className="grid size-14 shrink-0 place-items-center rounded-2xl border border-border bg-primary/10 p-3 text-primary shadow-sm [&_svg]:size-6"
           data-slot="empty-state-icon"
         >
           {icon}

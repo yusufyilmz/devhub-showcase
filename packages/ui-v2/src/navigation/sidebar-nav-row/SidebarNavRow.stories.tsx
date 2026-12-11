@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LayoutDashboard } from "lucide-react";
+import { expect } from "storybook/test";
 
 import { SidebarNavRow } from "./SidebarNavRow";
 
@@ -19,7 +20,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/SidebarNavRow",
+  title: "UI V2/Navigation/Sidebar Nav Row",
 } satisfies Meta<typeof SidebarNavRow>;
 
 export default meta;
@@ -32,3 +33,11 @@ export const Active: Story = { args: { active: true } };
 export const WithChevron: Story = { args: { showChevron: true } };
 
 export const IconOnly: Story = { args: { collapsed: true } };
+
+export const KeyboardFocus: Story = {
+  args: { collapsed: true },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("link", { name: "Playground" })).toHaveFocus();
+  },
+};

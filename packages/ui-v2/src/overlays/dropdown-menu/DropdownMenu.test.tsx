@@ -41,6 +41,18 @@ function openMenu(trigger: HTMLElement) {
 }
 
 describe("DropdownMenu", () => {
+  it("uses the live menu surface: rounded panel, top glow and primary-tinted highlight", async () => {
+    render(<Example />);
+    openMenu(screen.getByRole("button", { name: "Document actions" }));
+    const menu = await screen.findByRole("menu");
+    expect(menu.className).toContain("rounded-[26px]");
+    expect(menu.className).toContain("bg-radial-[ellipse_125%_225px_at_top]");
+    const item = screen.getByRole("menuitem", { name: "Archive" });
+    expect(item.className).toContain("min-h-10");
+    expect(item.className).toContain("data-highlighted:bg-primary/12");
+    expect(item.className).toContain("data-highlighted:text-primary");
+  });
+
   it("opens from the trigger and lists its items", async () => {
     render(<Example />);
     const trigger = screen.getByRole("button", { name: "Document actions" });

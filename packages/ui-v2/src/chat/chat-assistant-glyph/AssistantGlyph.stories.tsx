@@ -7,7 +7,7 @@ const meta = {
   component: AssistantGlyph,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AssistantGlyph",
+  title: "UI V2/Chat/Chat Assistant Glyph/Assistant Glyph",
 } satisfies Meta<typeof AssistantGlyph>;
 
 export default meta;

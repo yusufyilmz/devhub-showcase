@@ -7,7 +7,7 @@ const meta = {
   component: Wordmark,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/Wordmark",
+  title: "UI V2/Navigation/Wordmark",
 } satisfies Meta<typeof Wordmark>;
 
 export default meta;

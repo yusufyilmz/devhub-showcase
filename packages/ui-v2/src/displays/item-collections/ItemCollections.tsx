@@ -4,6 +4,7 @@ import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "rea
 
 import { cn } from "cn";
 
+import { Card } from "../../cards/card";
 import {
   Carousel,
   CarouselContent,
@@ -19,6 +20,8 @@ export type ItemCollectionEntry = {
   title: string;
   /** The item body, usually an ItemContent or ItemMedia composition. */
   content: ReactNode;
+  /** Optional edge-to-edge artwork above the caption in card-based renderers. */
+  media?: ReactNode;
 };
 
 export type ItemCollectionsRenderer =
@@ -35,12 +38,19 @@ export type ItemCollectionsRenderer =
 export type ItemCollectionsProps = {
   items: ItemCollectionEntry[];
   renderer?: ItemCollectionsRenderer;
+  /** Plays a staggered entrance for the cards renderer. */
+  animateIn?: boolean;
   /** Accessible name for the collection. */
   label: string;
 };
 
 /** Lays out a set of items as cards, a grid, a masonry, disclosures, tabs, a carousel, steps, a timeline or plain text. */
-export function ItemCollections({ items, renderer = "cards", label }: ItemCollectionsProps) {
+export function ItemCollections({
+  animateIn = false,
+  items,
+  renderer = "cards",
+  label,
+}: ItemCollectionsProps) {
   if (items.length === 0) return null;
 
   switch (renderer) {
@@ -74,7 +84,7 @@ export function ItemCollections({ items, renderer = "cards", label }: ItemCollec
           role="group"
         >
           {items.map((item) => (
-            <Card item={item} key={item.id} />
+            <CollectionCard item={item} key={item.id} />
           ))}
         </Masonry>
       );
@@ -139,12 +149,15 @@ export function ItemCollections({ items, renderer = "cards", label }: ItemCollec
           className={cn(
             "grid gap-(--spacing-md)",
             renderer === "gallery" ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2",
+            animateIn &&
+              renderer === "cards" &&
+              "motion-stagger [--motion-stagger-duration:var(--transition-smooth)] [--motion-stagger-step:60ms]",
           )}
           data-renderer={renderer}
           data-slot="item-collections"
         >
           {items.map((item) => (
-            <Card item={item} key={item.id} />
+            <CollectionCard elevated={renderer === "cards"} item={item} key={item.id} />
           ))}
         </section>
       );
@@ -160,12 +173,29 @@ function Entry({ item }: { item: ItemCollectionEntry }) {
   );
 }
 
-function Card({ item }: { item: ItemCollectionEntry }) {
+function CollectionCard({ elevated, item }: { elevated?: boolean; item: ItemCollectionEntry }) {
   return (
-    <article className="grid content-start gap-(--spacing-sm) rounded-2xl border border-border bg-card p-(--spacing-md) shadow-sm">
-      <h3 className="font-semibold text-foreground">{item.title}</h3>
-      {item.content}
-    </article>
+    <Card
+      asChild
+      className="gap-0 overflow-hidden rounded-xl"
+      layout="plain"
+      type={elevated ? "elevated" : "default"}
+    >
+      <article>
+        {item.media != null && (
+          <div
+            className="aspect-[3/2] w-full overflow-hidden [&>img]:size-full [&>img]:object-cover"
+            data-slot="collection-media"
+          >
+            {item.media}
+          </div>
+        )}
+        <div className="grid content-start gap-(--spacing-xs) px-(--spacing-md) py-(--spacing-sm)">
+          <h3 className="font-semibold text-foreground">{item.title}</h3>
+          {item.content}
+        </div>
+      </article>
+    </Card>
   );
 }
 

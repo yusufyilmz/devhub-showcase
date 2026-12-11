@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { Card } from "../../cards/card";
 import { Masonry } from "./Masonry";
 
 const cards = [
@@ -12,14 +13,14 @@ const cards = [
   { height: "h-40", title: "Publishing" },
 ];
 
-function Card({ height, title }: { height: string; title: string }) {
+function MasonryCard({ height, title }: { height: string; title: string }) {
   return (
-    <article
-      className={`grid content-start gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md) shadow-sm ${height}`}
-    >
-      <h3 className="text-base font-semibold text-foreground">{title}</h3>
-      <p className="text-sm text-muted-foreground">A fictional card to show column flow.</p>
-    </article>
+    <Card
+      className={height}
+      description="Explore this part of your workspace."
+      title={title}
+      type="gradient"
+    />
   );
 }
 
@@ -30,12 +31,12 @@ const meta = {
   render: (args) => (
     <Masonry {...args}>
       {cards.map((card) => (
-        <Card height={card.height} key={card.title} title={card.title} />
+        <MasonryCard height={card.height} key={card.title} title={card.title} />
       ))}
     </Masonry>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/Masonry",
+  title: "UI V2/Displays/Masonry",
 } satisfies Meta<typeof Masonry>;
 
 export default meta;
@@ -50,7 +51,7 @@ export const Variants: Story = {
         <h3 className="text-sm font-medium text-muted-foreground">Three columns</h3>
         <Masonry columns={3}>
           {cards.map((card) => (
-            <Card height={card.height} key={card.title} title={card.title} />
+            <MasonryCard height={card.height} key={card.title} title={card.title} />
           ))}
         </Masonry>
       </section>
@@ -58,7 +59,7 @@ export const Variants: Story = {
         <h3 className="text-sm font-medium text-muted-foreground">Single column</h3>
         <Masonry columns={1}>
           {cards.slice(0, 3).map((card) => (
-            <Card height={card.height} key={card.title} title={card.title} />
+            <MasonryCard height={card.height} key={card.title} title={card.title} />
           ))}
         </Masonry>
       </section>
@@ -71,3 +72,5 @@ export const Interaction: Story = {
     await expect(canvasElement.querySelectorAll('[data-slot="masonry-item"]')).toHaveLength(6);
   },
 };
+
+export const TwoColumns: Story = { args: { columns: 2 } };

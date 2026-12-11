@@ -35,7 +35,7 @@ const meta = {
   component: Background,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/Background",
+  title: "UI V2/Layout/Background",
 } satisfies Meta<typeof Background>;
 
 export default meta;

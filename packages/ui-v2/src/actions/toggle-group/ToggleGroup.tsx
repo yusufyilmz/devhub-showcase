@@ -86,13 +86,6 @@ export function ToggleGroup({
             type="button"
           >
             {option.label}
-            {isSelected && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary transition-opacity duration-300 [transition-duration:calc(300ms*var(--motion-scale,1))]"
-                data-slot="selection-bar"
-              />
-            )}
           </button>
         );
       })}

@@ -35,14 +35,13 @@ const splitLayouts: Record<ResizableSplit, Layout> = {
 const groupClass = "flex h-full w-full min-h-0 min-w-0 data-[orientation=vertical]:flex-col";
 
 const separatorClass = [
-  "relative flex shrink-0 items-center justify-center bg-border outline-none",
-  "after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2",
-  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
-  "data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
-  "data-[orientation=horizontal]:after:inset-x-0 data-[orientation=horizontal]:after:inset-y-auto",
-  "data-[orientation=horizontal]:after:h-2 data-[orientation=horizontal]:after:w-full",
-  "data-[orientation=horizontal]:after:-translate-y-1/2 data-[orientation=horizontal]:after:translate-x-0",
-  "data-[orientation=vertical]:w-px",
+  "relative flex shrink-0 items-center justify-center bg-card outline-none",
+  "before:pointer-events-none before:absolute before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 before:bg-border",
+  "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+  "data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-full",
+  "data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:inset-y-auto",
+  "data-[orientation=horizontal]:before:h-px data-[orientation=horizontal]:before:w-full",
+  "data-[orientation=horizontal]:before:translate-x-0 data-[orientation=vertical]:w-3",
 ].join(" ");
 
 /**
@@ -76,7 +75,7 @@ export function Resizable({
       orientation={orientation}
     >
       <Panel
-        className="min-h-0 min-w-0"
+        className="min-h-0 min-w-0 bg-muted"
         defaultSize={splitLayouts[split].first}
         id="first"
         minSize={10}
@@ -85,7 +84,7 @@ export function Resizable({
       </Panel>
       <Separator
         aria-label={handleLabel}
-        className={separatorClass}
+        className={cn(separatorClass, !disabled && "hover:before:bg-primary")}
         data-orientation={barOrientation}
         data-slot="resizable-handle"
         disabled={disabled}
@@ -93,7 +92,7 @@ export function Resizable({
         {withHandle ? (
           <span
             aria-hidden="true"
-            className="group z-10 flex h-4 w-3 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-4"
+            className="group z-10 flex h-[18px] w-3 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground shadow-xs data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-[18px]"
             data-orientation={barOrientation}
           >
             <GripVerticalIcon className="size-2.5 group-data-[orientation=horizontal]:rotate-90" />

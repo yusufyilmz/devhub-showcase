@@ -37,7 +37,7 @@ const meta = {
   component: ItemCollections,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Displays/ItemCollections",
+  title: "UI V2/Displays/Item Collections",
 } satisfies Meta<typeof ItemCollections>;
 
 export default meta;
@@ -73,3 +73,52 @@ export const Tabs: Story = {
 export const Carousel: Story = { args: { renderer: "carousel" } };
 
 export const Empty: Story = { args: { items: [] } };
+
+const reviewCards: ItemCollectionEntry[] = [
+  {
+    content: (
+      <ItemContent
+        body="Interviews, discovery notes and a clear picture of the problem."
+        period="Understand the people and context."
+      />
+    ),
+    id: "research",
+    title: "Research",
+  },
+  {
+    content: (
+      <ItemContent
+        body="Prototypes, experiments and a validated visual direction."
+        period="Explore and validate the direction."
+      />
+    ),
+    id: "design",
+    title: "Design",
+  },
+];
+
+const reviewGallery: ItemCollectionEntry[] = reviewCards.map((item, index) => ({
+  ...item,
+  media: (
+    // biome-ignore lint/performance/noImgElement: same-origin artwork shared by Storybook and Figma.
+    <img alt="" src={index === 0 ? "/examples/atlas-interface.svg" : "/examples/orbit-brand.svg"} />
+  ),
+}));
+
+export const MotionAndMedia: Story = {
+  render: () => (
+    <div className="grid max-w-3xl gap-lg">
+      <ItemCollections animateIn items={reviewCards} label="Elevated cards" />
+      <ItemCollections
+        items={reviewGallery}
+        label="Full-bleed media collection"
+        renderer="gallery"
+      />
+    </div>
+  ),
+};
+
+export const ReducedMotion: Story = {
+  ...MotionAndMedia,
+  globals: { mode: "dark", motion: "reduced" },
+};

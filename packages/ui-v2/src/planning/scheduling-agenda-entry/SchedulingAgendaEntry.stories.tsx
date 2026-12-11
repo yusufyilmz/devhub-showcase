@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 
 import { SchedulingAgendaEntry } from "./SchedulingAgendaEntry";
 
@@ -7,6 +8,7 @@ const states = ["pending", "completed", "read-only", "busy", "skipped", "focus"]
 const meta = {
   args: {
     detail: "Project Atlas · Studio",
+    onOpen: fn(),
     showCompletion: true,
     showDetail: true,
     state: "pending",
@@ -19,7 +21,7 @@ const meta = {
   component: SchedulingAgendaEntry,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Scheduling Agenda entry",
+  title: "UI V2/Planning/Scheduling Agenda Entry",
 } satisfies Meta<typeof SchedulingAgendaEntry>;
 
 export default meta;
@@ -29,7 +31,7 @@ export const Default: Story = {};
 
 export const Variants: Story = {
   render: (args) => (
-    <div className="flex w-[560px] flex-col gap-(--spacing-xs)">
+    <div className="flex w-[560px] max-w-full flex-col gap-(--spacing-xs)">
       {states.map((state) => (
         <SchedulingAgendaEntry key={state} {...args} state={state} stateLabel={state} />
       ))}

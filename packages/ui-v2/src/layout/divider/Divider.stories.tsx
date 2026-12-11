@@ -7,7 +7,7 @@ const meta = {
   component: Divider,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/Divider",
+  title: "UI V2/Layout/Divider",
 } satisfies Meta<typeof Divider>;
 
 export default meta;

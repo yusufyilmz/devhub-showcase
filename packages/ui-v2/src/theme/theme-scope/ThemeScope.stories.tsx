@@ -24,7 +24,7 @@ const meta = {
   component: ThemeScope,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Foundations/Theme Scope",
+  title: "UI V2/Theme/Theme Scope",
 } satisfies Meta<typeof ThemeScope>;
 
 export default meta;

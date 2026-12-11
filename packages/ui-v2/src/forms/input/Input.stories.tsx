@@ -8,7 +8,7 @@ const meta = {
   component: Input,
   parameters: { globals: { brand: "platform" }, layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Input",
+  title: "UI V2/Forms/Input",
 } satisfies Meta<typeof Input>;
 
 export default meta;

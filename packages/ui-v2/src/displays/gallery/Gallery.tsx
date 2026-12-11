@@ -17,7 +17,7 @@ const galleryVariants = cva("", {
   variants: {
     layout: {
       carousel: "",
-      grid: "grid grid-cols-1 gap-(--spacing-md) sm:grid-cols-2 lg:grid-cols-3",
+      grid: "grid grid-cols-1 gap-(--spacing-md) sm:grid-cols-2 lg:grid-cols-4",
       mosaic: "grid grid-cols-1 gap-(--spacing-md) auto-rows-[minmax(200px,auto)] md:grid-cols-4",
       stack: "flex flex-col gap-(--spacing-xl)",
     },
@@ -46,14 +46,17 @@ export function Gallery({
         className={className}
         data-layout="carousel"
         data-slot="gallery"
+        opts={{ align: "start" }}
         {...props}
       >
         <CarouselContent>
           {Children.map(children, (child) => (
-            <CarouselItem>{child}</CarouselItem>
+            <CarouselItem className="basis-[85%] sm:basis-[45%] lg:basis-[30%]">
+              {child}
+            </CarouselItem>
           ))}
         </CarouselContent>
-        <div className="flex items-center justify-between gap-(--spacing-md)">
+        <div className="flex items-center justify-center gap-(--spacing-md)">
           <CarouselPrevious />
           <CarouselStatus />
           <CarouselNext />

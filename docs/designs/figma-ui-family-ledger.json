@@ -2868,7 +2868,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/AssistantActionsProvider.tsx"],
+      "source": ["packages/runtime/src/studio/assistant-actions.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2880,7 +2880,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/CvLibraryProvider.tsx"],
+      "source": ["packages/runtime/src/studio/cv-library.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2892,7 +2892,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/HeroImageUploadProvider.tsx"],
+      "source": ["packages/runtime/src/studio/hero-image-upload.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2928,7 +2928,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/PortfolioActionsProvider.tsx"],
+      "source": ["packages/runtime/src/studio/portfolio-actions.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2940,9 +2940,9 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/PortfolioChatProvider.tsx"],
+      "source": ["packages/runtime/src/chat/portfolio-chat-provider.tsx"],
       "stories": [],
-      "tests": ["packages/ui/src/providers/PortfolioChatProvider.test.tsx"]
+      "tests": ["packages/runtime/src/chat/portfolio-chat-provider.test.tsx"]
     },
     {
       "classification": "excluded-non-visual",
@@ -2952,7 +2952,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/SectionLibraryProvider.tsx"],
+      "source": ["packages/runtime/src/studio/section-library.tsx"],
       "stories": [],
       "tests": []
     },
@@ -2964,7 +2964,7 @@
       "owner": "packages/ui",
       "publicExports": ["@shared/ui/providers"],
       "sharedPackageDeps": ["@shared/runtime"],
-      "source": ["packages/ui/src/providers/StudioRequestProvider.tsx"],
+      "source": ["packages/runtime/src/studio/studio-request.tsx"],
       "stories": [],
       "tests": []
     },

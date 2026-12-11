@@ -11,7 +11,7 @@ const meta = {
   component: Toast,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Toast",
+  title: "UI V2/Feedback/Toast",
 } satisfies Meta<typeof Toast>;
 
 export default meta;

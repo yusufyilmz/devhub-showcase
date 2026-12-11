@@ -8,7 +8,7 @@ const meta = {
   component: SectionNavigator,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/SectionNavigator",
+  title: "UI V2/Navigation/Section Navigator",
 } satisfies Meta<typeof SectionNavigator>;
 
 export default meta;

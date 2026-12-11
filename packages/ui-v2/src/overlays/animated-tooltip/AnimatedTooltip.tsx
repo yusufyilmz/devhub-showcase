@@ -5,6 +5,7 @@ import { type PointerEvent, type ReactElement, type ReactNode, useState } from "
 import { cn } from "cn";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 
+import { useMotionPreference } from "../../motion/useMotionPreference";
 import { useThemeScope } from "../../theme/theme-scope/context";
 
 export type AnimatedTooltipPlacement = "top" | "bottom" | "left" | "right";
@@ -48,7 +49,9 @@ export function AnimatedTooltip({
   className,
 }: AnimatedTooltipProps) {
   const scope = useThemeScope();
+  const { transitions } = useMotionPreference();
   const [alignOffset, setAlignOffset] = useState<number | null>(null);
+  const tracksPointer = followPointer && transitions && alignOffset !== null;
 
   if (
     disabled ||
@@ -76,17 +79,17 @@ export function AnimatedTooltip({
         <TooltipPrimitive.Trigger
           asChild
           onPointerLeave={followPointer ? () => setAlignOffset(null) : undefined}
-          onPointerMove={followPointer ? trackPointer : undefined}
+          onPointerMove={followPointer && transitions ? trackPointer : undefined}
         >
           {children}
         </TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             {...scope}
-            align={followPointer ? "start" : "center"}
-            alignOffset={followPointer && alignOffset !== null ? alignOffset : undefined}
+            align={tracksPointer ? "start" : "center"}
+            alignOffset={tracksPointer ? alignOffset : undefined}
             className={cn(
-              "z-50 rounded-md bg-foreground px-3 py-1.5 text-background text-xs motion-fade",
+              "z-50 rounded-md bg-foreground px-3 py-1.5 text-background text-xs motion-anchored",
               className,
             )}
             data-slot="animated-tooltip"

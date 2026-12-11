@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { X } from "lucide-react";
 
 export const tagVariants = cva(
-  "inline-flex max-w-full items-center gap-1 rounded-full border border-transparent font-medium whitespace-nowrap",
+  "inline-flex max-w-full items-center gap-1 rounded-full border font-medium whitespace-nowrap",
   {
     defaultVariants: { size: "s", variant: "neutral" },
     variants: {
@@ -15,12 +15,12 @@ export const tagVariants = cva(
         s: "h-5 px-2 text-xs leading-4",
       },
       variant: {
-        brand: "bg-primary/10 text-primary",
-        danger: "bg-destructive/15 text-destructive-text",
-        info: "bg-info/15 text-foreground",
-        neutral: "bg-muted text-foreground",
-        success: "bg-success/15 text-foreground",
-        warning: "bg-warning/20 text-foreground",
+        brand: "border-primary/30 bg-primary/10 text-primary",
+        danger: "border-destructive/35 bg-destructive/15 text-destructive-text",
+        info: "border-info/40 bg-info/15 text-foreground",
+        neutral: "border-border bg-muted text-foreground",
+        success: "border-success/35 bg-success/15 text-foreground",
+        warning: "border-warning/40 bg-warning/20 text-foreground",
       },
     },
   },
@@ -57,14 +57,22 @@ export function Tag({
   variant = "neutral",
   ...props
 }: TagProps) {
-  const content = <span className="min-w-0 wrap-anywhere">{label}</span>;
+  const content = (
+    <span className={cn("min-w-0 wrap-anywhere", selected && "underline underline-offset-2")}>
+      {label}
+    </span>
+  );
 
   return (
     <span
       className={cn(
         tagVariants({ size, variant }),
-        selected === false && "bg-transparent text-muted-foreground border-border",
+        selected === false && "bg-transparent",
+        selected === false && (variant === "neutral" || variant == null) && "text-muted-foreground",
+        selected !== undefined && "transition-colors motion-duration-fast",
         onClick && "cursor-pointer motion-press",
+        shiny &&
+          "motion-shine after:bg-linear-100 after:from-36% after:from-transparent after:via-current/28 after:to-64% after:to-transparent",
         className,
       )}
       data-shiny={shiny || undefined}

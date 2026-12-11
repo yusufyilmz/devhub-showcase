@@ -27,7 +27,7 @@ const meta = {
   ],
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Tooltip",
+  title: "UI V2/Overlays/Tooltip",
 } satisfies Meta<typeof TooltipContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -68,4 +68,13 @@ export const Interaction: Story = {
       <TooltipContent>Save for later</TooltipContent>
     </Tooltip>
   ),
+};
+
+export const Open: Story = {
+  ...Interaction,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Save for later" })).toHaveFocus();
+    await expect(await within(document.body).findByRole("tooltip")).toBeVisible();
+  },
 };

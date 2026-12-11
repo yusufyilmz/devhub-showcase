@@ -3,14 +3,8 @@ import { expect } from "storybook/test";
 
 import { WorkMedia } from "./WorkMedia";
 
-const cover =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#888"/><text x="40" y="300" font-size="48" fill="#fff">Atlas fixture artwork</text></svg>',
-  );
-
 const meta = {
-  args: { imageUrl: cover, title: "Atlas fixture" },
+  args: { imageUrl: "/examples/atlas-interface.svg", title: "Atlas fixture" },
   component: WorkMedia,
   parameters: { layout: "padded" },
   render: (args) => (
@@ -19,7 +13,7 @@ const meta = {
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/WorkMedia",
+  title: "UI V2/Displays/Work Media",
 } satisfies Meta<typeof WorkMedia>;
 
 export default meta;
@@ -50,5 +44,12 @@ export const SourceLink: Story = {
     imageUrl: undefined,
     sourceUrl: "https://www.instagram.com/p/ABC123/",
     title: "Ridgeline portfolio",
+  },
+};
+
+export const Unavailable: Story = {
+  args: { imageUrl: undefined },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("status")).toHaveTextContent("Media unavailable");
   },
 };

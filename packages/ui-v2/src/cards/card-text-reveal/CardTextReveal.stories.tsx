@@ -10,7 +10,7 @@ const meta = {
   component: CardTextReveal,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/CardTextReveal",
+  title: "UI V2/Cards/Card Text Reveal",
 } satisfies Meta<typeof CardTextReveal>;
 
 export default meta;

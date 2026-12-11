@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { CircleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 
 import { usePortalScope } from "../portal-scope";
@@ -17,7 +17,7 @@ export const AlertDialogCancel = AlertDialogPrimitive.Cancel;
 export const AlertDialogAction = AlertDialogPrimitive.Action;
 
 const contentVariants = cva(
-  "fixed top-1/2 left-1/2 z-50 flex max-h-[85vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-(--spacing-md) overflow-auto rounded-xl border border-border bg-card p-(--spacing-lg) text-card-foreground shadow-lg outline-none motion-reveal",
+  "fixed top-1/2 left-1/2 z-50 flex max-h-[85vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-(--spacing-md) overflow-auto rounded-xl border border-border bg-card p-(--spacing-lg) text-card-foreground shadow-lg outline-none motion-modal-panel",
   {
     defaultVariants: { size: "default" },
     variants: {
@@ -45,7 +45,7 @@ export type AlertDialogContentProps = VariantProps<typeof contentVariants> & {
 
 /**
  * A modal that interrupts to confirm a destructive or irreversible action. Radix keeps focus
- * inside, closes on Escape, and only closes through Cancel or Action, never on outside click.
+ * inside. Cancel, Escape or the confirming action dismiss it. The backdrop is inert.
  */
 export function AlertDialogContent({
   title,
@@ -61,10 +61,11 @@ export function AlertDialogContent({
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay
-        className={cn("fixed inset-0 z-50 bg-foreground/40 motion-fade", portal.className)}
+        className={cn("fixed inset-0 z-50 bg-black/50 motion-modal-scrim", portal.className)}
         {...portal.attributes}
       />
       <AlertDialogPrimitive.Content
+        aria-modal="true"
         className={cn(contentVariants({ size }), className, portal.className)}
         data-size={size ?? "default"}
         data-slot="alert-dialog-content"
@@ -73,7 +74,7 @@ export function AlertDialogContent({
         <div
           className={cn(
             "flex gap-(--spacing-lg)",
-            isSmall ? "flex-col items-start" : "items-start",
+            isSmall ? "flex-col items-center" : "items-start",
           )}
         >
           {showMedia ? (
@@ -81,7 +82,7 @@ export function AlertDialogContent({
               className="flex size-16 shrink-0 items-center justify-center rounded-md bg-muted text-foreground"
               data-slot="alert-dialog-media"
             >
-              {media ?? <CircleAlert aria-hidden className="size-8" />}
+              {media ?? <TriangleAlert aria-hidden className="size-8" />}
             </div>
           ) : null}
           <div
@@ -100,7 +101,10 @@ export function AlertDialogContent({
         </div>
         {children ? (
           <div
-            className={cn("flex gap-(--spacing-s)", isSmall ? "[&>*]:flex-1" : "justify-end")}
+            className={cn(
+              "flex flex-wrap gap-(--spacing-s)",
+              isSmall ? "[&>*]:flex-1" : "justify-end",
+            )}
             data-slot="alert-dialog-actions"
           >
             {children}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
 export type AssistantActionResult<T> =
@@ -34,4 +35,17 @@ export function useAssistantActions(): AssistantActions {
   const actions = useContext(AssistantActionsContext);
   if (!actions) throw new Error("AssistantActionsProvider is required for the studio assistant.");
   return actions;
+}
+
+/** Supplies the app's AssistantActions to the editors below it. */
+export function AssistantActionsProvider({
+  actions,
+  children,
+}: {
+  actions: AssistantActions;
+  children: ReactNode;
+}) {
+  return (
+    <AssistantActionsContext.Provider value={actions}>{children}</AssistantActionsContext.Provider>
+  );
 }

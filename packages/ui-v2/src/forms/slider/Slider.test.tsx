@@ -8,6 +8,7 @@ describe("Slider", () => {
   beforeAll(() => {
     Element.prototype.hasPointerCapture = vi.fn(() => false);
     Element.prototype.releasePointerCapture = vi.fn();
+    Element.prototype.setPointerCapture = vi.fn();
   });
 
   afterEach(cleanup);
@@ -45,6 +46,19 @@ describe("Slider", () => {
       "Price 1",
       "Price 2",
     ]);
+  });
+
+  it("enables position transitions for keyboard steps and clears them for pointer input", () => {
+    render(<Slider aria-label="Volume" defaultValue={[50]} />);
+    const thumb = screen.getByRole("slider", { name: "Volume" });
+    const slider = thumb.closest('[data-slot="slider"]');
+
+    fireEvent.keyDown(thumb, { key: "ArrowRight" });
+    expect(thumb.getAttribute("aria-valuenow")).toBe("51");
+    expect(slider?.getAttribute("data-keyboard-motion")).toBe("true");
+
+    fireEvent.pointerDown(thumb, { button: 0 });
+    expect(slider?.hasAttribute("data-keyboard-motion")).toBe(false);
   });
 
   it("ignores keys while disabled", () => {

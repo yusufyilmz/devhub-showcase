@@ -28,6 +28,10 @@ const presets = {
     duration: "medium",
     variants: { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } },
   },
+  toast: {
+    duration: "medium",
+    variants: { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } },
+  },
 } satisfies Record<string, { duration: keyof typeof motionDurations; variants: Variants }>;
 
 export type MotionPresenceProps = {

@@ -10,7 +10,7 @@ const meta = {
   component: ContentItem,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/ContentItem",
+  title: "UI V2/Cards/Content Item",
 } satisfies Meta<typeof ContentItem>;
 
 export default meta;

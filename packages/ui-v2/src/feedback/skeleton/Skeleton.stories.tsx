@@ -10,7 +10,7 @@ const meta = {
   component: Skeleton,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Skeleton",
+  title: "UI V2/Feedback/Skeleton",
 } satisfies Meta<typeof Skeleton>;
 
 export default meta;

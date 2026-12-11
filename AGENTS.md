@@ -26,7 +26,7 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 - Formatting: `pnpm exec biome check --write <paths>` rewrites files in place, so re-read any file you touched before editing it again.
 - New workspace dependency: run `pnpm install --offline` before typechecking.
 - Python subprocesses can't find `rg`. Walk the tree with `pathlib` instead.
-- Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. Provider components stay in `packages/ui/src/providers`.
+- Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. State providers live there too, next to their context (for example `@shared/runtime/studio`). `packages/ui/src/providers` keeps only providers that draw v1 UI (`NotificationProvider`, `PageProviders`).
 - Sections: everything lives in folders under `packages/ui/src/sections`. Each `*Section.tsx` file renders its view directly.
 - PageForge sections (`hero`/`text`/`cta`/`list`/`gallery`): change the zod schema in `packages/lib/src/schemas/page/pageforge.ts` together with the SQL `site_sections_document_check`, the variant check in `save_site_page`, and the renderer in `packages/ui/src/sections/pageforge`. Starters are in `services/pageforge/block-templates.ts` and use the helpers in `starter-kit.ts`.
 - Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.

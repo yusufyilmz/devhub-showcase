@@ -9,7 +9,7 @@ const meta = {
   component: AssistantFeedback,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AssistantFeedback",
+  title: "UI V2/Chat/Assistant Feedback",
 } satisfies Meta<typeof AssistantFeedback>;
 
 export default meta;

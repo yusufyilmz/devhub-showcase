@@ -51,7 +51,7 @@ export function FeatureGuide({
   return (
     <section
       className={cn(
-        "flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-xs",
+        "flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-md",
         className,
       )}
       data-slot="feature-guide"

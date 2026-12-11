@@ -43,6 +43,7 @@
     "check:strict": "pnpm exec biome ci --error-on-warnings . && pnpm lint:docs",
     "check:types": "pnpm typecheck",
     "check:ui-catalog": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/cli/scripts/generate-ui-catalog.mjs --check",
+    "check:ui-v2-effects": "node tools/cli/checks/ui-v2-effects.ts",
     "check:unit": "pnpm test",
     "check:unused": "knip --max-show-issues 5",
     "check:unused:all": "pnpm check:unused:deps && pnpm check:unused:code && pnpm check:duplicates && pnpm check:depcheck",

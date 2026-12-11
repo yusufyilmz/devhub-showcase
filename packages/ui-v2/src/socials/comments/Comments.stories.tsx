@@ -3,6 +3,11 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
+import {
+  ReviewCommentRetry,
+  SocialActivityReview,
+  SocialThemeReview,
+} from "../SocialsReview.examples";
 import { Comments, type CommentThreadEntry } from "./Comments";
 
 const thread: CommentThreadEntry[] = [
@@ -47,7 +52,7 @@ const meta = {
   component: Comments,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Socials/Comments",
+  title: "UI V2/Socials/Comments",
 } satisfies Meta<typeof Comments>;
 
 export default meta;
@@ -149,4 +154,26 @@ export const Interaction: Story = {
     await expect(await canvas.findByText("Thanks for the feedback")).toBeInTheDocument();
   },
   render: () => <PostingComments />,
+};
+
+export const ActivityReview: Story = {
+  parameters: { layout: "padded" },
+  render: () => <SocialActivityReview />,
+};
+
+export const ThemeReview: Story = {
+  parameters: { layout: "padded" },
+  render: () => <SocialThemeReview />,
+};
+
+export const RetryWithDraft: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const draft = canvas.getByRole("textbox", { name: "Write a comment" });
+    await userEvent.type(draft, "Keep this draft");
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
+    await expect(canvas.getByText("Loading comments", { exact: true })).toBeInTheDocument();
+    await expect(draft).toHaveValue("Keep this draft");
+    await expect(canvas.getByRole("region", { name: "Comments" })).toHaveFocus();
+  },
+  render: () => <ReviewCommentRetry />,
 };

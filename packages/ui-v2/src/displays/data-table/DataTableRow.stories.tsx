@@ -26,7 +26,7 @@ const meta = {
     </DataTableRow>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/DataTableRow",
+  title: "UI V2/Displays/Data Table/Data Table Row",
 } satisfies Meta<typeof DataTableRow>;
 
 export default meta;

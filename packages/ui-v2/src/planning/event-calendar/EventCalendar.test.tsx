@@ -33,7 +33,7 @@ describe("EventCalendar", () => {
         selectedDate="2026-12-09"
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Week" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Week" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "10, December" }));
     expect(onViewChange).toHaveBeenCalledWith("week");
@@ -61,6 +61,24 @@ describe("EventCalendar", () => {
     expect(screen.getByText("2 items")).toBeTruthy();
     fireEvent.click(screen.getByRole("checkbox", { name: "Mark Prepare release complete" }));
     expect(onToggleEvent).toHaveBeenCalledWith(events[1], true);
+  });
+
+  it("previews two entries in compact month when the full day can be opened", () => {
+    const onOpenDay = vi.fn();
+    render(
+      <EventCalendar
+        events={[...events, { date: "2026-12-09", id: "notes", title: "Send notes" }]}
+        layout="compact"
+        onOpenDay={onOpenDay}
+        selectedDate="2026-12-09"
+      />,
+    );
+
+    expect(screen.getByText("3 items")).toBeTruthy();
+    expect(screen.getByText("1 more item in the day view")).toBeTruthy();
+    expect(screen.queryByText("Send notes")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Open day" }));
+    expect(onOpenDay).toHaveBeenCalledWith("2026-12-09");
   });
 
   it("puts overlapping events side by side and later ones back at full width", () => {

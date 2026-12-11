@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
@@ -14,6 +16,8 @@ export type SchedulingTimeWindowProps = {
   onEndTimeChange?: (value: string) => void;
   onRemove?: () => void;
   state?: SchedulingTimeWindowState;
+  /** Field to flag when invalid. Defaults to both fields for a window-level error. */
+  invalidField?: "start" | "end" | "both";
   /** Shown under the fields when state is invalid. */
   validationMessage?: string;
   startLabel?: string;
@@ -31,6 +35,7 @@ export function SchedulingTimeWindow({
   onEndTimeChange,
   onRemove,
   state = "default",
+  invalidField = "both",
   validationMessage,
   startLabel = "Start time",
   endLabel = "End time",
@@ -39,6 +44,10 @@ export function SchedulingTimeWindow({
   className,
 }: SchedulingTimeWindowProps) {
   const invalid = state === "invalid";
+  const startInvalid = invalid && invalidField !== "end";
+  const endInvalid = invalid && invalidField !== "start";
+  const messageId = useId();
+  const descriptionId = invalid && validationMessage ? messageId : undefined;
 
   return (
     <div
@@ -48,18 +57,20 @@ export function SchedulingTimeWindow({
     >
       <div className="flex flex-wrap items-center gap-(--spacing-s)">
         <Input
-          aria-invalid={invalid || undefined}
+          aria-describedby={startInvalid ? descriptionId : undefined}
+          aria-invalid={startInvalid || undefined}
           aria-label={startLabel}
-          className="w-28 flex-none"
+          className="w-24 flex-none px-(--spacing-xs)"
           onChange={(event) => onStartTimeChange?.(event.currentTarget.value)}
           type="time"
           value={startTime}
         />
         <span className="text-xs text-muted-foreground">{separatorLabel}</span>
         <Input
-          aria-invalid={invalid || undefined}
+          aria-describedby={endInvalid ? descriptionId : undefined}
+          aria-invalid={endInvalid || undefined}
           aria-label={endLabel}
-          className="w-28 flex-none"
+          className="w-24 flex-none px-(--spacing-xs)"
           onChange={(event) => onEndTimeChange?.(event.currentTarget.value)}
           type="time"
           value={endTime}
@@ -71,7 +82,7 @@ export function SchedulingTimeWindow({
         ) : null}
       </div>
       {invalid && validationMessage ? (
-        <p className="text-xs text-destructive-text" role="alert">
+        <p className="text-xs text-destructive-text" id={descriptionId} role="alert">
           {validationMessage}
         </p>
       ) : null}

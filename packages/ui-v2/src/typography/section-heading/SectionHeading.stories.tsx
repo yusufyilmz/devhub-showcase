@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { ThemeScope } from "../../theme/theme-scope";
 import { SectionHeading } from "./SectionHeading";
+import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.examples";
 
 const meta = {
   args: {
@@ -14,7 +16,7 @@ const meta = {
   component: SectionHeading,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Typography/SectionHeading",
+  title: "UI V2/Typography/Section Heading",
 } satisfies Meta<typeof SectionHeading>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -241,5 +243,55 @@ export const MobileActions: Story = {
         />
       ))}
     </div>
+  ),
+};
+
+export const TypographyReview: Story = {
+  parameters: { chromatic: { viewports: [390, 1440] } },
+  play: async ({ canvas }) => {
+    for (const mode of ["Light", "Dark"]) {
+      const panel = within(canvas.getByRole("region", { name: `${mode} · Static appearance` }));
+      await expect(panel.getByRole("heading", { name: /My projects/ })).toBeVisible();
+      await expect(
+        panel.getAllByRole("heading", { name: /Projects and case studies/ }),
+      ).toHaveLength(3);
+      await expect(panel.getByRole("button", { name: "Open your studio" })).toBeVisible();
+      await expect(panel.getByRole("button", { name: "Explore examples" })).toBeVisible();
+      await expect(panel.getByText("A considered approach")).toBeVisible();
+    }
+  },
+  render: () => <TypographyAppearances />,
+};
+
+export const TextEntrances: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const titles = () => canvas.getAllByRole("heading", { name: "Projects and case studies" });
+    await expect(titles()).toHaveLength(5);
+    for (const title of titles()) await expect(title).toBeVisible();
+
+    const replay = canvas.getByRole("button", { name: "Replay entrances" });
+    if (replay.matches(":disabled")) return;
+    await userEvent.click(replay);
+    await expect(
+      within(canvas.getByRole("region", { name: "Static / reduced motion" })).getByRole("heading", {
+        level: 3,
+      }),
+    ).toBeVisible();
+    await expect(titles()).toHaveLength(5);
+  },
+  render: () => <TypographyEntrances />,
+};
+
+export const TextEntrancesReducedMotion: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Replay entrances" })).toBeDisabled();
+    const titles = canvas.getAllByRole("heading", { name: "Projects and case studies" });
+    await expect(titles).toHaveLength(5);
+    for (const title of titles) await expect(title).toBeVisible();
+  },
+  render: () => (
+    <ThemeScope appearance={{ transition: "none" }}>
+      <TypographyEntrances />
+    </ThemeScope>
   ),
 };

@@ -15,13 +15,14 @@ const meta = {
   component: CommentItem,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Socials/CommentItem",
+  title: "UI V2/Socials/Comment Item",
 } satisfies Meta<typeof CommentItem>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  args: { likeCount: 3, onLike: fn(), onReply: fn(), onShowReactions: fn() },
   render: (args) => (
     <div className="w-[672px] max-w-full">
       <CommentItem {...args} />

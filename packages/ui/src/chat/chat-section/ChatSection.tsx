@@ -4,12 +4,11 @@ import type React from "react";
 import { useState } from "react";
 
 import { portfolioVisitorFeatures } from "@shared/config";
-import { type ChatIdentity, useChatState } from "@shared/runtime/chat";
+import { type ChatIdentity, PortfolioChatProvider, useChatState } from "@shared/runtime/chat";
 import type { ChatMessage, ChatType } from "@shared/types";
 
 import { IconButton } from "../../actions/icon-button";
 import { ChatIcon, ReferralIcon } from "../../icons";
-import { PortfolioChatProvider } from "../../providers";
 import { AgentCompanion } from "../agent-companion/index";
 import { ChatPopupContainer } from "./ChatPopupContainer";
 

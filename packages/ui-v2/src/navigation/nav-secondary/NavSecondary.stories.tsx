@@ -20,7 +20,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/NavSecondary",
+  title: "UI V2/Navigation/Nav Secondary",
 } satisfies Meta<typeof NavSecondary>;
 
 export default meta;

@@ -76,7 +76,7 @@ jobs:
             "migration-qa--mixed-composition",
             "migration-qa--keyboard-actions",
             "migration-qa--reduced-motion",
-            "ui-v2-typography-sectionheading--responsive-compositions",
+            "ui-v2-typography-section-heading--responsive-compositions",
           ]) assert.equal(entries[id]?.type, "story", `Missing Storybook entry: ${id}`);
           NODE
 

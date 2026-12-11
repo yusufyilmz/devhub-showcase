@@ -3,10 +3,12 @@
 import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "react";
 
 import { cn } from "cn";
-import { List, Settings } from "lucide-react";
+import { ExternalLink, Settings } from "lucide-react";
+import { Popover } from "radix-ui";
 
 import { Button } from "../../actions/button";
 import { IconButton } from "../../actions/icon-button";
+import { usePortalScope } from "../../overlays/portal-scope";
 import { ActivityItem } from "../activity-item";
 import { ActivityItemLoading } from "../activity-item-loading";
 
@@ -17,6 +19,8 @@ export type ActivityPanelItem = {
   /** Relative time, such as "Just now". */
   time: string;
   read?: boolean;
+  /** Plays an entrance only when the host marks a newly received item. */
+  isNew?: boolean;
   avatarSrc?: string;
   /** Short initials for the avatar fallback. */
   initials?: string;
@@ -41,6 +45,8 @@ export type ActivityPanelProps = {
   className?: string;
   icon: ReactNode;
   copy: ActivityPanelCopy;
+  /** Distinguishes this panel when several appear together. Defaults to its heading. */
+  label?: string;
   /** Items from saved data, newest first. */
   items?: ActivityPanelItem[];
   /** Unread count shown on the trigger. Defaults to the unread items in `items`. */
@@ -49,6 +55,8 @@ export type ActivityPanelProps = {
   /** Panel visibility. Leave out to let the component keep its own state. */
   open?: boolean;
   defaultOpen?: boolean;
+  /** Anchored in headers by default. Inline is for embedded panels and previews. */
+  presentation?: "popover" | "inline";
   onOpenChange?: (open: boolean) => void;
   onItemClick?: (id: string) => void;
   /** Shows the "See all" action in the panel header when given. */
@@ -66,11 +74,13 @@ export function ActivityPanel({
   className,
   icon,
   copy,
+  label,
   items = [],
   unreadCount,
   state = "ready",
   open: controlledOpen,
   defaultOpen = false,
+  presentation = "popover",
   onOpenChange,
   onItemClick,
   onSeeAll,
@@ -81,6 +91,8 @@ export function ActivityPanel({
   const open = controlledOpen ?? internalOpen;
   const panelId = useId();
   const headingId = useId();
+  const portal = usePortalScope();
+  const inline = presentation === "inline";
   const triggerRef = useRef<HTMLButtonElement>(null);
   const unread = unreadCount ?? items.filter((item) => !item.read).length;
   const triggerLabel = unread > 0 ? `${copy.triggerLabel}, ${unread} unread` : copy.triggerLabel;
@@ -97,70 +109,131 @@ export function ActivityPanel({
     triggerRef.current?.focus();
   }
 
+  const trigger = (
+    <IconButton
+      {...(inline
+        ? {
+            "aria-controls": open ? panelId : undefined,
+            "aria-expanded": open,
+            onClick: () => setOpen(!open),
+          }
+        : {})}
+      aria-label={triggerLabel}
+      className="relative"
+      ref={triggerRef}
+      variant="outline"
+    >
+      {icon}
+      {unread > 0 ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 size-2 rounded-full bg-primary ring-2 ring-card"
+          data-slot="activity-panel-unread"
+        />
+      ) : null}
+    </IconButton>
+  );
+
+  const surface = (
+    <>
+      <ActivityPanelHeader
+        copy={copy}
+        headingId={headingId}
+        onSeeAll={onSeeAll}
+        onSettings={onSettings}
+      />
+      <ActivityPanelBody
+        copy={copy}
+        icon={icon}
+        items={items}
+        onItemClick={onItemClick}
+        onRetry={onRetry}
+        state={state}
+      />
+    </>
+  );
+
+  const panelClass =
+    "flex flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-md";
+
   return (
     <div
-      className={cn("flex w-[360px] max-w-full flex-col items-end gap-(--spacing-xs)", className)}
+      className={cn(
+        inline && "flex w-[360px] max-w-full flex-col items-end gap-(--spacing-xs)",
+        className,
+      )}
+      data-presentation={presentation}
       data-slot="activity-panel"
       data-state={state}
-      onKeyDown={handleKeyDown}
+      onKeyDown={inline ? handleKeyDown : undefined}
     >
-      <div className="relative size-11">
-        <IconButton
-          aria-controls={open ? panelId : undefined}
-          aria-expanded={open}
-          aria-label={triggerLabel}
-          onClick={() => setOpen(!open)}
-          ref={triggerRef}
-          variant="outline"
-        >
-          {icon}
-        </IconButton>
-        {unread > 0 ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[6px] right-[6px] size-2 rounded-full bg-primary ring-2 ring-card"
-            data-slot="activity-panel-unread"
-          />
-        ) : null}
-      </div>
-
-      {open ? (
-        <section
-          aria-labelledby={headingId}
-          className="motion-fade flex w-full flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-sm"
-          id={panelId}
-        >
-          <header className="flex items-center justify-between gap-(--spacing-s)">
-            <h2 className="text-2xl leading-[29px] font-semibold text-foreground" id={headingId}>
-              {copy.heading}
-            </h2>
-            {onSeeAll || onSettings ? (
-              <div className="flex items-center gap-(--spacing-xs)">
-                {onSeeAll ? (
-                  <IconButton aria-label={copy.seeAll} onClick={onSeeAll} variant="ghost">
-                    <List />
-                  </IconButton>
-                ) : null}
-                {onSettings ? (
-                  <IconButton aria-label={copy.settings} onClick={onSettings} variant="ghost">
-                    <Settings />
-                  </IconButton>
-                ) : null}
-              </div>
-            ) : null}
-          </header>
-
-          <ActivityPanelBody
-            copy={copy}
-            icon={icon}
-            items={items}
-            onItemClick={onItemClick}
-            onRetry={onRetry}
-            state={state}
-          />
-        </section>
-      ) : null}
+      {inline ? (
+        <>
+          {trigger}
+          {open ? (
+            <section
+              aria-label={label}
+              aria-labelledby={label ? undefined : headingId}
+              className={cn(panelClass, "w-full")}
+              id={panelId}
+            >
+              {surface}
+            </section>
+          ) : null}
+        </>
+      ) : (
+        <Popover.Root onOpenChange={setOpen} open={open}>
+          <Popover.Trigger asChild>{trigger}</Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content
+              align="end"
+              aria-label={label}
+              aria-labelledby={label ? undefined : headingId}
+              className={cn(
+                panelClass,
+                "motion-anchored z-50 max-h-(--radix-popper-available-height) w-[360px] max-w-(--radix-popper-available-width) overflow-y-auto outline-none",
+                portal.className,
+              )}
+              collisionPadding={12}
+              data-slot="activity-panel-popover"
+              sideOffset={6}
+              {...portal.attributes}
+            >
+              {surface}
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+      )}
     </div>
+  );
+}
+
+function ActivityPanelHeader({
+  copy,
+  headingId,
+  onSeeAll,
+  onSettings,
+}: Pick<ActivityPanelProps, "copy" | "onSeeAll" | "onSettings"> & { headingId: string }) {
+  return (
+    <header className="flex items-center justify-between gap-(--spacing-s)">
+      <h2 className="text-2xl leading-[29px] font-semibold text-foreground" id={headingId}>
+        {copy.heading}
+      </h2>
+      {onSeeAll || onSettings ? (
+        <div className="flex items-center gap-(--spacing-xs)">
+          {onSeeAll ? (
+            <IconButton aria-label={copy.seeAll} onClick={onSeeAll} size="sm" variant="ghost">
+              <ExternalLink />
+            </IconButton>
+          ) : null}
+          {onSettings ? (
+            <IconButton aria-label={copy.settings} onClick={onSettings} size="sm" variant="ghost">
+              <Settings />
+            </IconButton>
+          ) : null}
+        </div>
+      ) : null}
+    </header>
   );
 }
 
@@ -204,11 +277,8 @@ function ActivityPanelBody({
 
   if (!items || items.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-(--spacing-sm) py-(--spacing-lg) text-center">
-        <span
-          aria-hidden="true"
-          className="grid size-12 place-items-center rounded-2xl border border-border bg-primary/10 text-primary [&_svg]:size-6"
-        >
+      <div className="flex min-h-56 flex-col items-center justify-center gap-(--spacing-sm) px-sm text-center">
+        <span aria-hidden="true" className="grid place-items-center text-foreground [&_svg]:size-5">
           {icon}
         </span>
         <p className="text-base font-medium text-foreground">{copy.emptyTitle}</p>
@@ -224,6 +294,7 @@ function ActivityPanelBody({
           <ActivityItem
             avatarSrc={item.avatarSrc}
             initials={item.initials}
+            isNew={item.isNew}
             onClick={onItemClick ? () => onItemClick(item.id) : undefined}
             state={item.read ? "read" : "unread"}
             time={item.time}

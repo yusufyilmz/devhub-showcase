@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-export const chatBubbleVariants = cva("break-words", {
+export const chatBubbleVariants = cva("w-fit max-w-full wrap-anywhere", {
   defaultVariants: { size: "md", variant: "received" },
   variants: {
     size: {
@@ -12,9 +12,10 @@ export const chatBubbleVariants = cva("break-words", {
       sm: "px-3 py-2.5 text-sm leading-[21px]",
     },
     variant: {
-      received: "rounded-2xl border border-border bg-card text-card-foreground shadow-xs",
-      sent: "ml-auto rounded-2xl bg-primary text-primary-foreground shadow-xs",
-      system: "rounded-xl bg-muted text-center text-muted-foreground",
+      received:
+        "rounded-2xl border border-border bg-card text-card-foreground shadow-xs motion-lift",
+      sent: "ml-auto rounded-2xl bg-primary bg-linear-to-br from-primary to-primary/90 text-primary-foreground shadow-xs motion-lift",
+      system: "mx-auto rounded-xl bg-muted/60 backdrop-blur-sm text-center text-muted-foreground",
     },
   },
 });

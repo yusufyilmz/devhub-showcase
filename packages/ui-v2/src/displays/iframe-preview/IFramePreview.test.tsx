@@ -20,11 +20,24 @@ describe("IFramePreview", () => {
 
     const frame = container.querySelector("iframe");
     expect(frame?.getAttribute("sandbox")).toBe("allow-scripts");
-    expect(screen.getByText("Loading website…")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("Loading website…");
 
     fireEvent.load(frame as HTMLIFrameElement);
 
     expect(screen.queryByText("Loading website…")).toBeNull();
+  });
+
+  it("announces a frame error and keeps the original website link available", () => {
+    render(<IFramePreview url="https://example.com" />);
+    fireEvent.error(screen.getByTitle("Website preview"));
+
+    expect(screen.getByRole("status").textContent).toBe(
+      "Unable to load this preview. Open the website to view it.",
+    );
+    expect(screen.queryByTitle("Website preview")).toBeNull();
+    expect(screen.getByRole("link", { name: "Open website preview" }).getAttribute("href")).toBe(
+      "https://example.com",
+    );
   });
 
   it("scales the frame when the visitor picks another zoom level", () => {

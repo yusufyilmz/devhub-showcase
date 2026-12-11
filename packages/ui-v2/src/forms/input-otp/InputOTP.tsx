@@ -12,7 +12,7 @@ export type InputOTPProps = Omit<OTPInputProps, "maxLength" | "render" | "childr
 
 function slotClassName(slot: SlotProps, invalid: boolean) {
   return cn(
-    "relative flex h-9 w-8 items-center justify-center rounded-sm border bg-background text-sm leading-[18px] text-foreground transition-colors duration-150",
+    "relative flex h-9 w-8 items-center justify-center rounded-sm border bg-background text-sm leading-[18px] text-foreground transition-colors motion-duration-fast",
     invalid ? "border-destructive" : "border-muted-foreground",
     slot.isActive && "z-10 outline-2 -outline-offset-2 outline-solid",
     slot.isActive &&

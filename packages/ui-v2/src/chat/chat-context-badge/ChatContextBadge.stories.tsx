@@ -7,7 +7,7 @@ const meta = {
   component: ChatContextBadge,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatContextBadge",
+  title: "UI V2/Chat/Chat Context Badge",
 } satisfies Meta<typeof ChatContextBadge>;
 
 export default meta;

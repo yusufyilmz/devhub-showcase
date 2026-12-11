@@ -27,6 +27,15 @@ describe("Storybook theme isolation", () => {
     delete root.dataset.theme;
   });
 
+  it("defaults to the platform brand that the Figma masters use", () => {
+    render(
+      <ThemePreview globals={{}} themeDocument={false}>
+        <span>Default sample</span>
+      </ThemePreview>,
+    );
+    expect(screen.getByText("Default sample").parentElement?.dataset.brand).toBe("platform");
+  });
+
   it("keeps sibling previews independent and preserves the document theme", () => {
     const root = document.documentElement;
     const initialBrand = root.getAttribute("data-brand");

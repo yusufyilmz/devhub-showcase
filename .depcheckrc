@@ -1,6 +1,8 @@
 ignores:
   - "@babel/parser"
   - "@chromatic-com/storybook"
+  # Run as a CLI by apps/storybook-app scripts, not imported by the root workspace.
+  - "chromatic"
   - "@electric-sql/pglite"
   - "@fixtures/*"
   - "@playwright/test"

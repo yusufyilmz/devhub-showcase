@@ -35,4 +35,23 @@ describe("ContentGroup", () => {
       "md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
     );
   });
+
+  it("uses the shared Masonry renderer and keeps children in reading order", () => {
+    render(
+      <ContentGroup aria-label="Services" layout="masonry" role="group">
+        <p>Research</p>
+        <p>Design</p>
+        <p>Delivery</p>
+      </ContentGroup>,
+    );
+
+    const group = screen.getByRole("group", { name: "Services" });
+    expect(group.dataset.layout).toBe("masonry");
+    expect(group.dataset.slot).toBe("masonry");
+    expect(Array.from(group.children, (child) => child.textContent)).toEqual([
+      "Research",
+      "Design",
+      "Delivery",
+    ]);
+  });
 });

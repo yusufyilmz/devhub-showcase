@@ -16,7 +16,7 @@ const meta = {
   component: AgentNotice,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AgentNotice",
+  title: "UI V2/Chat/Agent Notice",
 } satisfies Meta<typeof AgentNotice>;
 
 export default meta;

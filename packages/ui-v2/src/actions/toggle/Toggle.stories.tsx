@@ -8,7 +8,7 @@ const meta = {
   component: Toggle,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/Toggle",
+  title: "UI V2/Actions/Toggle",
 } satisfies Meta<typeof Toggle>;
 
 export default meta;

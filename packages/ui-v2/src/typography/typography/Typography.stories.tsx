@@ -33,7 +33,7 @@ const meta = {
   component: Typography,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Typography/Typography",
+  title: "UI V2/Typography/Typography",
 } satisfies Meta<typeof Typography>;
 export default meta;
 type Story = StoryObj<typeof meta>;

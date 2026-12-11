@@ -54,7 +54,7 @@ const meta = {
   component: ChatStarters,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatStarters",
+  title: "UI V2/Chat/Chat Starters",
 } satisfies Meta<typeof ChatStarters>;
 
 export default meta;

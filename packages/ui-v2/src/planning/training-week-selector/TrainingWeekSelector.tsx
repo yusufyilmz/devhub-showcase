@@ -13,7 +13,7 @@ export type TrainingWeekSelectorDay = {
   plan?: string;
 };
 
-export type TrainingWeekSelectorProps = Omit<ComponentProps<"section">, "children"> & {
+export type TrainingWeekSelectorProps = Omit<ComponentProps<"section">, "children" | "onSelect"> & {
   /** The days of the training week, in order. */
   days: TrainingWeekSelectorDay[];
   /** Index of the selected day in `days`. */
@@ -64,12 +64,22 @@ export function TrainingWeekSelector({
           ) : null}
         </div>
       </div>
-      <fieldset className="flex flex-wrap gap-2.5">
+      <fieldset
+        className={cn(
+          "min-w-0",
+          size === "compact"
+            ? "grid max-w-sm grid-cols-7 gap-(--spacing-xs)"
+            : "flex flex-wrap gap-2.5",
+        )}
+      >
         <legend className="sr-only">{label}</legend>
         {days.map((day, index) => (
           <TrainingWeekDay
             aria-label={
               day.plan ? `${day.weekday} ${day.date}, ${day.plan}` : `${day.weekday} ${day.date}`
+            }
+            className={
+              size === "compact" ? "w-full min-w-0 items-center justify-center px-0" : undefined
             }
             date={day.date}
             key={`${day.weekday}-${day.date}`}

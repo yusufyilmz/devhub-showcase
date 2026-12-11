@@ -5,15 +5,15 @@ import { cn } from "cn";
 import { CircleAlert, CircleCheck, Info } from "lucide-react";
 
 export const bannerVariants = cva(
-  "flex w-full items-center gap-3 rounded-md border px-4 py-3 text-sm leading-5 text-foreground",
+  "flex w-full items-center gap-s rounded-xl border bg-card px-sm py-s text-sm leading-5 text-card-foreground shadow-xs",
   {
     defaultVariants: { tone: "default" },
     variants: {
       tone: {
-        default: "border-border bg-muted",
-        error: "border-destructive/40 bg-destructive/10",
-        info: "border-info/40 bg-info/10",
-        success: "border-success/40 bg-success/10",
+        default: "border-border",
+        error: "border-destructive/60 [&_svg]:text-destructive-text",
+        info: "border-info [&_svg]:text-info",
+        success: "border-success/60 [&_svg]:text-success",
       },
     },
   },

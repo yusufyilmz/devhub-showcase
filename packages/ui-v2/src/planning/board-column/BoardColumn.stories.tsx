@@ -13,7 +13,7 @@ const meta = {
   component: BoardColumn,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/BoardColumn",
+  title: "UI V2/Planning/Board Column",
 } satisfies Meta<typeof BoardColumn>;
 
 export default meta;

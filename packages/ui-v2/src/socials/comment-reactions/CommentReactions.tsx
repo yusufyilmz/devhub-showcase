@@ -3,7 +3,7 @@
 import { type KeyboardEvent, useId, useState } from "react";
 
 import { cn } from "cn";
-import { X } from "lucide-react";
+import { ThumbsUp, X } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { IconButton } from "../../actions/icon-button";
@@ -32,6 +32,8 @@ export type CommentReactionsProps = {
   state?: CommentReactionsState;
   /** Heading for the panel. */
   title?: string;
+  /** Distinguishes the panel when several appear together. Defaults to its title. */
+  label?: string;
   /** Selected filter. Leave out to let the panel keep its own filter. */
   filter?: CommentReactionsFilter;
   defaultFilter?: CommentReactionsFilter;
@@ -68,6 +70,7 @@ function ReactionFilters({
             size="default"
             variant={active ? "default" : "outline"}
           >
+            {key === "likes" ? <ThumbsUp aria-hidden="true" /> : null}
             {filterLabel[key]} {counts[key]}
           </Button>
         );
@@ -85,6 +88,7 @@ export function CommentReactions({
   reactions = [],
   state = "ready",
   title = "Reactions",
+  label,
   filter: controlledFilter,
   defaultFilter = "all",
   onFilterChange,
@@ -116,7 +120,8 @@ export function CommentReactions({
 
   return (
     <section
-      aria-labelledby={titleId}
+      aria-label={label}
+      aria-labelledby={label ? undefined : titleId}
       className={cn(
         "motion-fade flex w-full max-w-[344px] flex-col gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-md",
         className,

@@ -32,6 +32,26 @@ describe("LoginPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
     expect(password.getAttribute("type")).toBe("password");
   });
+  it("keeps the same decorative Orbs artwork when Float is switched off", () => {
+    const props = {
+      description: "Manage and publish your portfolio.",
+      sessionEndpoint: "/session",
+      successPath: "/studio",
+      title: "Open Studio",
+    };
+    const { container, rerender } = render(<LoginPanel {...props} backgroundMotion="float" />);
+    const artwork = container.querySelector('[data-background-effect="orbs"]');
+    expect(artwork?.closest('[data-login-background="float"]')?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+
+    rerender(<LoginPanel {...props} backgroundMotion="static" />);
+    expect(container.querySelector('[data-background-effect="orbs"]')).toBe(artwork);
+    expect(artwork?.closest('[data-login-background="static"]')).not.toBeNull();
+    expect(screen.getByRole("heading", { name: "Open Studio" })).toBeTruthy();
+    expect(screen.getByLabelText("Password")).toBeTruthy();
+  });
+
   it("submits password credentials to the configured app and retains an accessible error", async () => {
     const fetcher = vi.fn().mockResolvedValue({
       json: async () => ({ error: "Check your fitness account" }),

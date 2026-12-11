@@ -7,7 +7,7 @@ const meta = {
   component: ToggleButton,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/ToggleButton",
+  title: "UI V2/Actions/Toggle Button",
 } satisfies Meta<typeof ToggleButton>;
 
 export default meta;

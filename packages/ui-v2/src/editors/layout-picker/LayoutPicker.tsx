@@ -1,0 +1,65 @@
+"use client";
+
+import { type ReactNode, useId } from "react";
+
+import { cn } from "cn";
+
+import { type ChoiceTile, ChoiceTiles } from "../ChoiceTiles";
+
+export type EditorLayoutOption = ChoiceTile;
+
+export type LayoutPickerProps = {
+  title: string;
+  options: readonly EditorLayoutOption[];
+  value: string;
+  onValueChange?: (id: string) => void;
+  viewport?: "wide" | "compact";
+  relocationNotice?: string;
+  confirmationActions?: ReactNode;
+  className?: string;
+};
+
+export function LayoutPicker({
+  title,
+  options,
+  value,
+  onValueChange,
+  viewport = "wide",
+  relocationNotice,
+  confirmationActions,
+  className,
+}: LayoutPickerProps) {
+  const id = useId();
+  return (
+    <fieldset
+      className={cn(
+        "@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground",
+        className,
+      )}
+      data-slot="layout-picker"
+      data-viewport={viewport}
+    >
+      <legend className="float-left w-full text-lg font-semibold" id={`${id}-title`}>
+        {title}
+      </legend>
+      <ChoiceTiles
+        className={cn("grid-cols-2", viewport === "wide" && "@min-[36rem]:grid-cols-4")}
+        labelledBy={`${id}-title`}
+        onValueChange={onValueChange}
+        options={options}
+        value={value}
+      />
+      {(relocationNotice || confirmationActions) && (
+        <div
+          className="grid gap-sm rounded-lg border border-border bg-background p-md"
+          role="status"
+        >
+          {relocationNotice && <p className="text-sm">{relocationNotice}</p>}
+          {confirmationActions && (
+            <div className="flex flex-wrap gap-xs">{confirmationActions}</div>
+          )}
+        </div>
+      )}
+    </fieldset>
+  );
+}

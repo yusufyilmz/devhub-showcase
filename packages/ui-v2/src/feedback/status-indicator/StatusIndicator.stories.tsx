@@ -11,7 +11,7 @@ const meta = {
   component: StatusIndicator,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/StatusIndicator",
+  title: "UI V2/Feedback/Status Indicator",
 } satisfies Meta<typeof StatusIndicator>;
 
 export default meta;

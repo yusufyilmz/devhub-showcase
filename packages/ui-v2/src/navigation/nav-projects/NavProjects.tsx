@@ -38,11 +38,21 @@ function ItemMenu({ name, children }: { name: string; children: ReactNode }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <IconButton aria-label={`More actions for ${name}`} size="sm" variant="ghost">
+        <IconButton
+          aria-label={`More actions for ${name}`}
+          className="[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 [@media(hover:hover)]:group-focus-within/row:opacity-100 [@media(hover:hover)]:data-[state=open]:opacity-100"
+          size="sm"
+          variant="ghost"
+        >
           <Ellipsis aria-hidden="true" />
         </IconButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" side="right">
+      <DropdownMenuContent
+        align="start"
+        aria-label={`Actions for ${name}`}
+        className="rounded-lg"
+        side="right"
+      >
         {children}
       </DropdownMenuContent>
     </DropdownMenu>
@@ -77,7 +87,7 @@ export function NavProjects({
       </div>
       <ul className="flex flex-col gap-0.5">
         {items.map((item) => (
-          <li className="flex items-center gap-1" key={item.name}>
+          <li className="group/row flex items-center gap-1" key={item.name}>
             <SidebarNavRow
               active={item.active}
               className="flex-1"

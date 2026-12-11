@@ -8,7 +8,7 @@ const meta = {
   component: Tabs,
   parameters: { globals: { brand: "platform" }, layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Tabs",
+  title: "UI V2/Forms/Tabs",
 } satisfies Meta<typeof Tabs>;
 
 export default meta;

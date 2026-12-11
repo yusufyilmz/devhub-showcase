@@ -13,7 +13,7 @@ const meta = {
   decorators: [(Story) => <div className="w-[310px]">{Story()}</div>],
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/TextField",
+  title: "UI V2/Forms/Text Field",
 } satisfies Meta<typeof TextField>;
 
 export default meta;

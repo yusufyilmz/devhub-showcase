@@ -103,7 +103,7 @@ const meta = {
   parameters: { layout: "padded" },
   render: (args) => <InteractiveWindow {...args} />,
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatWindow",
+  title: "UI V2/Chat/Chat Window",
 } satisfies Meta<typeof ChatWindow>;
 
 export default meta;

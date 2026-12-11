@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { cn } from "cn";
 
@@ -15,6 +15,8 @@ export type MetricCardProps = Omit<ComponentProps<"article">, "title"> & {
   view?: MetricView;
   /** Optional period values for the mini chart, drawn only in the regular view. */
   series?: ReadonlyArray<{ label: string; value: number }>;
+  /** Optional geometry-only chart reveal on mount. */
+  revealChart?: boolean;
 };
 
 const trendClass: Record<MetricTrend, string> = {
@@ -27,6 +29,7 @@ export function MetricCard({
   change,
   className,
   label,
+  revealChart = false,
   series,
   trend = "flat",
   value,
@@ -40,8 +43,8 @@ export function MetricCard({
   return (
     <article
       className={cn(
-        "flex w-full min-w-0 items-center gap-5 rounded-md border border-border bg-card p-5 text-card-foreground",
-        view === "compact" && "w-auto",
+        "flex w-full min-w-0 max-w-85 items-center gap-5 rounded-md border border-border bg-card p-5 text-card-foreground",
+        view === "compact" && "max-w-62.5",
         className,
       )}
       data-slot="metric-card"
@@ -63,17 +66,23 @@ export function MetricCard({
           aria-label={`${typeof label === "string" ? label : "Trend"}: ${entries
             .map((entry) => `${entry.label} ${entry.value}`)
             .join(", ")}`}
-          className="flex h-14 w-28 items-end justify-end gap-1"
+          className={cn(
+            "flex h-14 w-28 items-end justify-end gap-1",
+            revealChart && "motion-chart-reveal",
+          )}
           role="img"
         >
           {entries.map((entry, index) => (
             <span
               className="w-3 rounded-sm bg-primary"
               key={entry.label}
-              style={{
-                height: `${maximum ? (entry.value / maximum) * 100 : 0}%`,
-                opacity: 0.38 + (0.5 * (index + 1)) / entries.length,
-              }}
+              style={
+                {
+                  "--motion-index": revealChart ? Math.min(index, 5) : undefined,
+                  height: `${maximum ? (entry.value / maximum) * 100 : 0}%`,
+                  opacity: 0.38 + (0.5 * (index + 1)) / entries.length,
+                } as CSSProperties
+              }
             />
           ))}
         </div>

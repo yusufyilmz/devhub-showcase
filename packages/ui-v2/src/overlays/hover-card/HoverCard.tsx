@@ -12,7 +12,7 @@ export const HoverCard = HoverCardPrimitive.Root;
 export const HoverCardTrigger = HoverCardPrimitive.Trigger;
 
 const contentVariants = cva(
-  "z-50 flex flex-col gap-(--spacing-s) rounded-xl border border-border bg-popover p-(--spacing-md) text-popover-foreground shadow-lg outline-none motion-fade",
+  "z-50 flex flex-col gap-(--spacing-s) rounded-xl border border-border bg-popover p-(--spacing-md) text-popover-foreground shadow-lg outline-none motion-anchored",
   {
     defaultVariants: { width: "default" },
     variants: {

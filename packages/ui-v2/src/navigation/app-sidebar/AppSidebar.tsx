@@ -35,7 +35,8 @@ export function AppSidebar({
     <SidebarCollapsedContext.Provider value={collapsed}>
       <aside
         className={cn(
-          "flex h-full min-h-0 flex-col gap-2 border-r border-border bg-background py-3",
+          "flex h-full min-h-0 shrink-0 flex-col gap-2 border-r border-border bg-background py-3",
+          "transition-[width] ease-in-out duration-[calc(var(--transition-medium)*var(--motion-scale,1))]",
           collapsed ? "w-12 items-center px-2" : "w-64 px-3",
           className,
         )}

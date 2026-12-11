@@ -21,7 +21,7 @@ const meta = {
   component: SiteHeader,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/SiteHeader",
+  title: "UI V2/Navigation/Site Header",
 } satisfies Meta<typeof SiteHeader>;
 
 export default meta;

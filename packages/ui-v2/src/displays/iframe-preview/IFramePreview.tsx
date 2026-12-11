@@ -1,9 +1,9 @@
 "use client";
 
-import { type CSSProperties, useId, useState } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useId, useState } from "react";
 
 import { cn } from "cn";
-import { ExternalLink } from "lucide-react";
+import { CircleAlert, ExternalLink } from "lucide-react";
 
 import { buttonVariants } from "../../actions/button";
 import { Spinner } from "../../feedback/spinner";
@@ -50,15 +50,66 @@ function PreviewFrame({
   scale,
   className,
 }: Required<Pick<IFramePreviewProps, "url" | "scale">> & { className?: string }) {
-  const selectId = useId();
   const [zoom, setZoom] = useState(scale);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const zoomLevels = [...new Set([0.5, 0.75, 1, scale])].sort((a, b) => a - b);
+  const attachFrame = useCallback((frame: HTMLIFrameElement | null) => {
+    if (!frame) return;
+    // React does not listen for non-bubbling error events on iframes.
+    const handleError = () => setStatus("error");
+    frame.addEventListener("error", handleError);
+    return () => frame.removeEventListener("error", handleError);
+  }, []);
   const frameStyle: CSSProperties = {
     height: `${100 / zoom}%`,
     transform: `scale(${zoom})`,
     width: `${100 / zoom}%`,
   };
+
+  return (
+    <IFramePreviewSurface
+      className={className}
+      onZoomChange={setZoom}
+      scale={scale}
+      status={status}
+      url={url}
+      zoom={zoom}
+    >
+      {status !== "error" && (
+        <iframe
+          aria-hidden={status === "loading"}
+          className="pointer-events-none block origin-top-left border-0"
+          onLoad={() => setStatus("ready")}
+          ref={attachFrame}
+          sandbox="allow-scripts"
+          src={url}
+          style={frameStyle}
+          tabIndex={-1}
+          title="Website preview"
+        />
+      )}
+    </IFramePreviewSurface>
+  );
+}
+
+export function IFramePreviewSurface({
+  children,
+  className,
+  onZoomChange,
+  scale = 1,
+  status,
+  url,
+  zoom,
+}: {
+  children?: ReactNode;
+  className?: string;
+  onZoomChange: (zoom: number) => void;
+  scale?: number;
+  status: "loading" | "ready" | "error";
+  url: string;
+  zoom: number;
+}) {
+  const selectId = useId();
+  const levels = [...new Set([0.5, 0.75, 1, scale])].sort((a, b) => a - b);
 
   return (
     <div
@@ -78,10 +129,10 @@ function PreviewFrame({
           <select
             className="h-9 rounded-md border border-border bg-card px-(--spacing-sm) text-sm text-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring"
             id={selectId}
-            onChange={(event) => setZoom(Number(event.target.value))}
+            onChange={(event) => onZoomChange(Number(event.target.value))}
             value={zoom}
           >
-            {zoomLevels.map((level) => (
+            {levels.map((level) => (
               <option key={level} value={level}>
                 {Math.round(level * 100)}%
               </option>
@@ -98,32 +149,32 @@ function PreviewFrame({
           <ExternalLink aria-hidden="true" />
         </a>
       </div>
-      <div
-        aria-busy={status === "loading"}
-        className="relative h-[clamp(240px,52vh,500px)] overflow-hidden bg-muted"
-      >
-        {status === "error" ? (
-          <p className="absolute inset-0 grid place-items-center p-(--spacing-md) text-center text-sm text-muted-foreground">
-            Unable to load this preview. Open the website to view it.
-          </p>
-        ) : (
-          <iframe
-            className="pointer-events-none block origin-top-left border-0"
-            onError={() => setStatus("error")}
-            onLoad={() => setStatus("ready")}
-            sandbox="allow-scripts"
-            src={url}
-            style={frameStyle}
-            tabIndex={-1}
-            title="Website preview"
-          />
-        )}
-        {status === "loading" && (
-          <div className="absolute inset-0 grid place-items-center gap-(--spacing-sm) bg-background/90 p-(--spacing-md) text-center text-sm text-muted-foreground">
-            <Spinner label="Loading website" />
-            <span>Loading website…</span>
-          </div>
-        )}
+      <div className="relative h-[clamp(240px,52vh,500px)] overflow-hidden bg-muted">
+        {children}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0 grid place-content-center justify-items-center gap-(--spacing-xs) p-(--spacing-md) text-center text-sm text-muted-foreground",
+            status === "loading" && "bg-muted",
+          )}
+          role="status"
+        >
+          {status === "loading" && (
+            <>
+              <span aria-hidden="true" className="text-primary">
+                <Spinner />
+              </span>
+              <span>Loading website…</span>
+            </>
+          )}
+          {status === "error" && (
+            <>
+              <CircleAlert aria-hidden="true" className="size-5 text-destructive-text" />
+              <span className="max-w-64">
+                Unable to load this preview. Open the website to view it.
+              </span>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

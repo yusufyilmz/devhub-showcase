@@ -1,7 +1,10 @@
+import { useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { IFramePreview } from "./IFramePreview";
+import { Button } from "../../actions/button";
+import { IFramePreview, IFramePreviewSurface } from "./IFramePreview";
 
 const meta = {
   args: { url: "https://example.com" },
@@ -13,7 +16,7 @@ const meta = {
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/IFramePreview",
+  title: "UI V2/Displays/Iframe Preview",
 } satisfies Meta<typeof IFramePreview>;
 
 export default meta;
@@ -33,4 +36,61 @@ export const Interaction: Story = {
 
 export const Invalid: Story = {
   args: { url: "javascript:alert(1)" },
+};
+
+function PreviewStatesExample() {
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [zoom, setZoom] = useState(1);
+  return (
+    <div className="grid max-w-[640px] gap-sm">
+      <IFramePreviewSurface
+        onZoomChange={setZoom}
+        status={status}
+        url="https://example.com"
+        zoom={zoom}
+      >
+        {status === "ready" && (
+          <div className="grid size-full place-items-center overflow-hidden p-md">
+            <article
+              className="grid w-full max-w-[450px] origin-center gap-sm rounded-md border border-border bg-card p-md text-card-foreground"
+              style={{ scale: zoom }}
+            >
+              <p className="border-b border-border pb-xs text-sm font-semibold">my space.</p>
+              <p className="font-mono text-xs text-primary">YOUR SITE</p>
+              <h2 className="text-xl font-semibold">Build your world</h2>
+              <p className="text-sm text-muted-foreground">Tell your story in your own style.</p>
+            </article>
+          </div>
+        )}
+      </IFramePreviewSurface>
+      <Button
+        className="w-fit"
+        onClick={() =>
+          setStatus(status === "loading" ? "ready" : status === "ready" ? "error" : "loading")
+        }
+        size="sm"
+        type="button"
+        variant="outline"
+      >
+        {status === "loading"
+          ? "Simulate ready"
+          : status === "ready"
+            ? "Simulate error"
+            : "Reset preview"}
+      </Button>
+    </div>
+  );
+}
+
+export const LoadingReview: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("status")).toHaveTextContent("Loading website");
+    await userEvent.click(canvas.getByRole("button", { name: "Simulate ready" }));
+    await expect(canvas.getByRole("heading", { name: "Build your world" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Simulate error" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent("Unable to load this preview.");
+    await expect(canvas.getByRole("link", { name: "Open website preview" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset preview" }));
+  },
+  render: () => <PreviewStatesExample />,
 };

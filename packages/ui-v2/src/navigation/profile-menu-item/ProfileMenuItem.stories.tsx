@@ -8,7 +8,7 @@ const meta = {
   component: ProfileMenuItem,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/ProfileMenuItem",
+  title: "UI V2/Navigation/Profile Menu Item",
 } satisfies Meta<typeof ProfileMenuItem>;
 
 export default meta;
@@ -23,3 +23,11 @@ export const Destructive: Story = {
 };
 
 export const Comfortable: Story = { args: { density: "comfortable" } };
+
+export const WrappedFocus: Story = {
+  args: {
+    children: "Manage portfolio visibility and account preferences",
+    className: "w-56",
+    state: "focus",
+  },
+};

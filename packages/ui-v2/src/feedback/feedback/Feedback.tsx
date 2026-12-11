@@ -11,20 +11,27 @@ const icons = {
   warning: TriangleAlert,
 } as const;
 
+const iconTones = {
+  danger: "bg-destructive/15 text-destructive-text",
+  info: "bg-info/15 text-info",
+  success: "bg-success/15 text-success",
+  warning: "bg-warning/20 text-warning",
+} as const;
+
 export const feedbackVariants = cva(
-  "relative flex w-full items-start gap-3 rounded-lg border p-4",
+  "relative flex w-full items-start gap-s rounded-xl border border-border bg-card p-sm text-card-foreground",
   {
     defaultVariants: { presentation: "inline", type: "info" },
     variants: {
       presentation: {
-        inline: "bg-background",
-        toast: "bg-popover text-popover-foreground shadow-lg",
+        inline: "shadow-xs",
+        toast: "shadow-lg",
       },
       type: {
-        danger: "border-destructive/40",
-        info: "border-info/40",
-        success: "border-success/40",
-        warning: "border-warning/50",
+        danger: "",
+        info: "",
+        success: "",
+        warning: "",
       },
     },
   },
@@ -76,9 +83,20 @@ export function Feedback({
       role={isDanger ? "alert" : "status"}
       {...props}
     >
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-foreground" />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "grid size-6 shrink-0 place-items-center rounded-md",
+          iconTones[type ?? "info"],
+        )}
+        data-slot="feedback-icon"
+      >
+        <Icon className="size-4" />
+      </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="font-medium text-foreground text-sm leading-[18px]">{title}</p>
+        <p className="font-medium text-sm leading-[18px]" data-slot="feedback-title">
+          {title}
+        </p>
         {showDescription && description ? (
           <p className="text-muted-foreground text-sm leading-[18px]">{description}</p>
         ) : null}
@@ -86,7 +104,8 @@ export function Feedback({
       {showClose ? (
         <button
           aria-label={closeLabel}
-          className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          data-slot="feedback-dismiss"
           onClick={onClose}
           type="button"
         >

@@ -21,7 +21,7 @@ const meta = {
   component: AgentAvatar,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AgentAvatar",
+  title: "UI V2/Chat/Agent Avatar",
 } satisfies Meta<typeof AgentAvatar>;
 
 export default meta;

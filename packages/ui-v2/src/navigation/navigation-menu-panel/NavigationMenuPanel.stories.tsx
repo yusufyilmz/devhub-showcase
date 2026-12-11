@@ -19,7 +19,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/NavigationMenu-Panel",
+  title: "UI V2/Navigation/Navigation Menu Panel",
 } satisfies Meta<typeof NavigationMenuPanel>;
 
 export default meta;

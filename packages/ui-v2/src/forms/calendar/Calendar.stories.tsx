@@ -10,7 +10,7 @@ const meta = {
   component: Calendar,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Calendar",
+  title: "UI V2/Forms/Calendar",
 } satisfies Meta<typeof Calendar>;
 
 export default meta;
@@ -47,3 +47,6 @@ export const Interaction: Story = {
     await expect(canvas.getByText("January 2027")).toBeInTheDocument();
   },
 };
+
+export const OutsideDays: Story = { args: { showOutsideDays: true } };
+export const MonthAndYearDropdowns: Story = { args: { captionLayout: "dropdown" } };

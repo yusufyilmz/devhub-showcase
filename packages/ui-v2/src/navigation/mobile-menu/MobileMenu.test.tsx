@@ -36,4 +36,17 @@ describe("MobileMenu", () => {
     );
     expect(screen.getByRole("link", { name: "About" })).toBeTruthy();
   });
+
+  it("names the panel and offers an explicit close action", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <MobileMenu label="Open menu" onOpenChange={onOpenChange} open>
+        <a href="/about">About</a>
+      </MobileMenu>,
+    );
+
+    expect(screen.getByRole("dialog", { name: "Menu" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Close menu" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
 });

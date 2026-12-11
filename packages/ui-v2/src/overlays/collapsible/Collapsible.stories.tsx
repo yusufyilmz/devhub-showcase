@@ -23,7 +23,7 @@ const meta = {
     </Collapsible>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Collapsible",
+  title: "UI V2/Overlays/Collapsible",
 } satisfies Meta<typeof Collapsible>;
 export default meta;
 type Story = StoryObj<typeof meta>;

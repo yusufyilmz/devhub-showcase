@@ -122,7 +122,7 @@ function Presence() {
 const meta = {
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Foundations/Motion",
+  title: "UI V2/Motion",
 } satisfies Meta;
 
 export default meta;

@@ -16,13 +16,18 @@ const meta = {
   component: SchedulingTimeWindow,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/Scheduling Time window",
+  title: "UI V2/Planning/Scheduling Time Window",
 } satisfies Meta<typeof SchedulingTimeWindow>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const EndTimeError: Story = {
+  args: { endTime: "08:00", invalidField: "end", state: "invalid" },
+  globals: { viewport: { isRotated: false, value: "phone" } },
+};
 
 export const Variants: Story = {
   render: (args) => (

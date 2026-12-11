@@ -29,7 +29,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "w-full min-w-0 rounded-md border border-muted-foreground bg-background px-(--spacing-sm) text-sm leading-[18px] text-foreground outline-none transition-[color,border-color,box-shadow] duration-150 selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+        "w-full min-w-0 rounded-md border border-muted-foreground bg-background px-(--spacing-sm) text-sm leading-[18px] text-foreground outline-none transition-[color,border-color,box-shadow] motion-duration-fast selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
         density === "comfortable" ? "h-11" : "h-9",
         size === "portfolio" &&
           "h-[59px] rounded-2xl bg-card px-(--spacing-md) text-base leading-[25px]",

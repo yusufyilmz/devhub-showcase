@@ -11,7 +11,7 @@ const meta = {
   component: Paper,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/Paper",
+  title: "UI V2/Layout/Paper",
 } satisfies Meta<typeof Paper>;
 
 export default meta;
@@ -41,4 +41,15 @@ export const WithoutTitle: Story = {
       <Paper {...args} />
     </div>
   ),
+};
+
+export const Highlighted: Story = {
+  args: {
+    children: (
+      <a className="underline" href="#settings">
+        Open settings
+      </a>
+    ),
+    highlight: true,
+  },
 };

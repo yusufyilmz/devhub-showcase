@@ -9,7 +9,7 @@ const meta = {
   component: Pagination,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/Pagination",
+  title: "UI V2/Navigation/Pagination",
 } satisfies Meta<typeof Pagination>;
 
 export default meta;

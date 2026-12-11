@@ -10,7 +10,7 @@ const meta = {
   component: RadioButton,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/RadioButton",
+  title: "UI V2/Forms/Radio Button",
 } satisfies Meta<typeof RadioButton>;
 
 export default meta;

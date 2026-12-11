@@ -6,8 +6,9 @@ import { VideoPlayer } from "./VideoPlayer";
 const meta = {
   args: {
     caption: "A closer look at the work.",
+    poster: "/examples/signal-cover.svg",
     source: "native",
-    src: "https://example.com/walkthrough.mp4",
+    src: "/walkthrough.mp4",
     title: "Walkthrough",
     viewport: "wide",
   },
@@ -15,11 +16,15 @@ const meta = {
   parameters: { layout: "padded" },
   render: (args) => (
     <div className="max-w-4xl">
-      <VideoPlayer {...args} />
+      <VideoPlayer
+        {...args}
+        poster={args.poster && new URL(args.poster, document.baseURI).href}
+        src={args.src && new URL(args.src, document.baseURI).href}
+      />
     </div>
   ),
   tags: ["autodocs"],
-  title: "UI v2/Displays/VideoPlayer",
+  title: "UI V2/Displays/Video Player",
 } satisfies Meta<typeof VideoPlayer>;
 
 export default meta;

@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { cn } from "cn";
+
 import { ChatStarter, type ChatStarterIcon } from "../chat-starter";
 
 export type AISuggestionCardProps = Omit<ComponentProps<"button">, "children" | "title"> & {
@@ -18,6 +20,12 @@ export type AISuggestionCardProps = Omit<ComponentProps<"button">, "children" | 
  * A pressable AI suggestion. It is a ChatStarter with the Figma names: the description is the
  * one-line detail, and hover comes from the card itself.
  */
-export function AISuggestionCard({ description, ...props }: AISuggestionCardProps) {
-  return <ChatStarter detail={description} {...props} />;
+export function AISuggestionCard({ description, className, ...props }: AISuggestionCardProps) {
+  return (
+    <ChatStarter
+      className={cn("enabled:hover:shadow-md", className)}
+      detail={description}
+      {...props}
+    />
+  );
 }

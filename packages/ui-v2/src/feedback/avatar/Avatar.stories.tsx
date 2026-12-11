@@ -10,7 +10,7 @@ const meta = {
   component: Avatar,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Avatar",
+  title: "UI V2/Feedback/Avatar",
 } satisfies Meta<typeof Avatar>;
 
 export default meta;

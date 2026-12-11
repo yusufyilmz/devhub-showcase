@@ -35,6 +35,15 @@ describe("LocationMap", () => {
     expect(frame?.getAttribute("title")).toBe("Barcelona, Spain");
   });
 
+  it("announces loading and removes the fallback once the frame is ready", () => {
+    render(<LocationMap latitude={41.39} longitude={2.17} title="Barcelona, Spain" />);
+    fireEvent.click(screen.getByRole("button", { name: "Load location map" }));
+
+    expect(screen.getByRole("status").textContent).toBe("Loading map…");
+    fireEvent.load(screen.getByTitle("Barcelona, Spain"));
+    expect(screen.queryByText("Loading map…")).toBeNull();
+  });
+
   it("links to the full map on OpenStreetMap", () => {
     render(<LocationMap latitude={41.39} longitude={2.17} title="Barcelona, Spain" />);
 

@@ -41,4 +41,30 @@ describe("Section", () => {
     const layer = container.querySelector("[aria-hidden='true']");
     expect(layer?.textContent).toBe("Glow");
   });
+
+  it("places the accessible Cover after the header and before the body", () => {
+    render(
+      <Section
+        aria-label="Services"
+        background={<span>Glow</span>}
+        cover={<figure aria-label="Selected work">Cover</figure>}
+        footer={<footer>Footer</footer>}
+        header={<h2>Services</h2>}
+      >
+        <p>Body</p>
+      </Section>,
+    );
+
+    const section = screen.getByRole("region", { name: "Services" });
+    expect(Array.from(section.children, (child) => child.textContent)).toEqual([
+      "Glow",
+      "Services",
+      "Cover",
+      "Body",
+      "Footer",
+    ]);
+    expect(
+      screen.getByRole("figure", { name: "Selected work" }).closest("[aria-hidden]"),
+    ).toBeNull();
+  });
 });

@@ -1,6 +1,14 @@
 "use client";
 
-import { type ComponentProps, type ReactNode, useId, useState } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
@@ -24,6 +32,8 @@ export type CardGroupProps = Omit<ComponentProps<"div">, "children"> & {
   items?: readonly CardGroupItem[];
   /** The row that starts open. */
   defaultOpenId?: string;
+  /** Reveals a metrics or focus collection once when it enters the viewport. */
+  reveal?: boolean;
 };
 
 const groupClasses: Record<CardGroupVariant, string> = {
@@ -81,14 +91,52 @@ export function CardGroup({
   defaultOpenId,
   group = "metrics",
   items = [],
+  onFocusCapture,
+  reveal = false,
+  ref,
   ...props
 }: CardGroupProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const [revealState, setRevealState] = useState<"pending" | "playing" | "complete">("pending");
+  const canReveal = reveal && group !== "expandable";
+  useImperativeHandle(ref, () => root.current as HTMLDivElement, []);
+
+  useEffect(() => {
+    const element = root.current;
+    if (
+      !canReveal ||
+      !element ||
+      revealState !== "pending" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      setRevealState((state) => (state === "pending" ? "playing" : state));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [canReveal, revealState]);
+
   return (
     <div
-      className={cn(groupClasses[group], className)}
+      className={cn(
+        groupClasses[group],
+        canReveal &&
+          revealState === "playing" &&
+          "motion-stagger [--motion-stagger-duration:var(--transition-smooth)] [--motion-stagger-step:75ms]",
+        className,
+      )}
       data-group={group}
       data-slot="card-group"
+      onFocusCapture={(event) => {
+        if (canReveal) setRevealState("complete");
+        onFocusCapture?.(event);
+      }}
       {...props}
+      ref={root}
     >
       {group === "expandable"
         ? items.map((item) => (

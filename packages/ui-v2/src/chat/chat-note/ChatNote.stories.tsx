@@ -8,7 +8,7 @@ const meta = {
   component: ChatNote,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatNote",
+  title: "UI V2/Chat/Chat Note",
 } satisfies Meta<typeof ChatNote>;
 
 export default meta;

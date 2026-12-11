@@ -45,6 +45,25 @@ describe("Card", () => {
     expect(container.querySelector("[data-slot='card-spotlight']")).toBeNull();
   });
 
+  it("keeps an ordinary card static until interaction is requested", () => {
+    render(<Card title="Project overview" />);
+    expect(screen.getByRole("article").getAttribute("data-interaction")).toBe("static");
+  });
+
+  it("keeps an interactive card link native and marks it for the optional press treatment", () => {
+    render(
+      <Card asChild interaction="lift">
+        <a href="/project">Explore the project</a>
+      </Card>,
+    );
+    const link = screen.getByRole("link", { name: "Explore the project" });
+    expect(link.getAttribute("href")).toBe("/project");
+    expect(link.className).toContain(
+      "motion-safe:active:[scale:calc(1_-_0.03*var(--motion-scale,1))]",
+    );
+    expect(link.getAttribute("data-interaction")).toBe("lift");
+  });
+
   it("adds an accent bar, pattern, backdrop and spotlight layer when asked, hidden from assistive tech", () => {
     const { container } = render(
       <Card accent="left" backdrop="accent" pattern="grid" spotlight="primary" title="Decorated" />,

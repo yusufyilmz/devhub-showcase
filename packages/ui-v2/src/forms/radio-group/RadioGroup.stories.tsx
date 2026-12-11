@@ -9,7 +9,7 @@ const meta = {
   component: RadioGroup,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/RadioGroup",
+  title: "UI V2/Forms/Radio Group",
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;

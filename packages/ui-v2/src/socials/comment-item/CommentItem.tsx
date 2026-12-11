@@ -55,7 +55,7 @@ export function CommentItem({
     <article
       className={cn(
         "flex w-full min-w-0 items-start gap-(--spacing-sm) rounded-md p-(--spacing-s)",
-        isNew && "motion-fade [animation-duration:var(--transition-base)]",
+        isNew && "motion-fade [--motion-fade-duration:var(--transition-base)]",
         className,
       )}
       data-new={isNew || undefined}
@@ -108,7 +108,7 @@ function CommentItemActions({
       {onLike ? (
         <Button
           aria-pressed={liked}
-          className="text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary"
+          className="text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary transition-colors motion-duration-fast"
           onClick={onLike}
           variant="ghost"
         >

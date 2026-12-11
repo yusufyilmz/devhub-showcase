@@ -10,7 +10,7 @@ const meta = {
   component: InputOTP,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/InputOTP",
+  title: "UI V2/Forms/Input OTP",
 } satisfies Meta<typeof InputOTP>;
 
 export default meta;

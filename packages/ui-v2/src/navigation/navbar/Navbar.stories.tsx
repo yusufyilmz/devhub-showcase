@@ -28,7 +28,7 @@ const meta = {
   component: Navbar,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/Navbar",
+  title: "UI V2/Navigation/Navbar",
 } satisfies Meta<typeof Navbar>;
 
 export default meta;

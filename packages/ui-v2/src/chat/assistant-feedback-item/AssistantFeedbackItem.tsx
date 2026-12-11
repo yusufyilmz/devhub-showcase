@@ -35,7 +35,10 @@ export function AssistantFeedbackItem({
 
   return (
     <li
-      className={cn("flex flex-col gap-3 rounded-2xl border border-border bg-card p-4", className)}
+      className={cn(
+        "flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-xs",
+        className,
+      )}
       data-resolution={resolution}
       data-slot="assistant-feedback-item"
       {...props}

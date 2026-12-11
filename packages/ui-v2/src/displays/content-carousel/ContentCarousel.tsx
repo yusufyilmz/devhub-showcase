@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 
+import { safeLink } from "@shared/utils";
+
 import {
   Carousel,
   CarouselContent,
@@ -10,6 +12,7 @@ import {
   CarouselPrevious,
   CarouselStatus,
 } from "../carousel";
+import { GalleryItem } from "../gallery/GalleryItem";
 
 export type ContentCarouselItem = {
   id: string;
@@ -17,6 +20,8 @@ export type ContentCarouselItem = {
   title: ReactNode;
   /** The media shown above the caption, such as an image or preview. */
   content: ReactNode;
+  /** Optional destination for the captioned work. */
+  href?: string;
 };
 
 export type ContentCarouselProps = {
@@ -48,17 +53,19 @@ export function ContentCarousel({
       <CarouselContent>
         {items.map((item, index) => (
           <CarouselItem className="basis-[85%] md:basis-1/3" key={item.id}>
-            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-md">
-              <div className="aspect-[320/168] w-full overflow-hidden">{item.content}</div>
-              <div className="flex flex-col gap-(--spacing-xs) px-(--spacing-lg) py-3">
-                <h3 className="text-xl leading-[26px] font-semibold text-foreground">
-                  {item.title}
-                </h3>
-                <p className="font-mono text-xs leading-[17px] font-medium text-muted-foreground">
-                  {`${pad(index + 1)} / ${pad(items.length)}`}
-                </p>
-              </div>
-            </article>
+            <GalleryItem
+              className="h-full [&_[data-slot=gallery-item-media]]:aspect-[320/168]"
+              href={
+                item.href && (safeLink(item.href) || /^\/(?!\/)[^\\\t\n\r]*$/.test(item.href))
+                  ? item.href
+                  : undefined
+              }
+              index={`${pad(index + 1)} / ${pad(items.length)}`}
+              title={item.title}
+              titleAs="h3"
+            >
+              {item.content}
+            </GalleryItem>
           </CarouselItem>
         ))}
       </CarouselContent>

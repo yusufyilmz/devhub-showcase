@@ -102,3 +102,21 @@
     transform: rotate(9deg);
   }
 }
+
+/* The login form stays in place while the optional Orbs artwork moves behind it. */
+[data-login-background] [data-background-effect="orbs"]::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-login-background="float"]:not([data-animation="none"] *)
+    [data-background-effect="orbs"]::before {
+    animation: login-background-float 2s var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes login-background-float {
+  75% {
+    translate: 0 -12px;
+  }
+}

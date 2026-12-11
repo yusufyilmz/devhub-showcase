@@ -1,4 +1,7 @@
+import { useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { Chip } from "./Chip";
 
@@ -15,7 +18,7 @@ const meta = {
   component: Chip,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Feedback/Chip",
+  title: "UI V2/Feedback/Chip",
 } satisfies Meta<typeof Chip>;
 
 export default meta;
@@ -31,4 +34,27 @@ export const States: Story = {
       <Chip focused label="Focused" onClick={() => undefined} />
     </div>
   ),
+};
+
+export const Shiny: Story = {
+  args: { label: "Featured", shiny: true, variant: "brand" },
+};
+
+function ChipSelection() {
+  const [selected, setSelected] = useState(false);
+  return <Chip label="Design" onClick={() => setSelected(!selected)} selected={selected} />;
+}
+
+export const Selection: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const chip = canvas.getByRole("button", { name: "Design" });
+    await userEvent.tab();
+    await expect(chip).toHaveFocus();
+    await expect(chip).toHaveAttribute("aria-pressed", "false");
+    await userEvent.keyboard(" ");
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    await userEvent.keyboard(" ");
+    await expect(chip).toHaveAttribute("aria-pressed", "false");
+  },
+  render: () => <ChipSelection />,
 };

@@ -9,6 +9,8 @@ import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
 import { useThemeScope } from "../../theme/theme-scope/context";
 import {
   menuItemClass as itemClass,
+  menuDestructiveItemClass,
+  menuIndicatorItemClass,
   menuLabelClass,
   menuSeparatorClass,
   menuPanelClass as panelClass,
@@ -72,7 +74,7 @@ export function ContextMenuItem({
       className={cn(
         itemClass,
         inset && "pl-8",
-        variant === "destructive" && "text-destructive-text data-highlighted:text-destructive-text",
+        variant === "destructive" && menuDestructiveItemClass,
         className,
       )}
       data-slot="context-menu-item"
@@ -89,7 +91,7 @@ export function ContextMenuCheckboxItem({
 }: ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>) {
   return (
     <ContextMenuPrimitive.CheckboxItem
-      className={cn(itemClass, "pl-8", className)}
+      className={cn(itemClass, menuIndicatorItemClass, className)}
       data-slot="context-menu-checkbox-item"
       {...props}
     >
@@ -110,7 +112,7 @@ export function ContextMenuRadioItem({
 }: ComponentProps<typeof ContextMenuPrimitive.RadioItem>) {
   return (
     <ContextMenuPrimitive.RadioItem
-      className={cn(itemClass, "pl-8", className)}
+      className={cn(itemClass, menuIndicatorItemClass, className)}
       data-slot="context-menu-radio-item"
       {...props}
     >

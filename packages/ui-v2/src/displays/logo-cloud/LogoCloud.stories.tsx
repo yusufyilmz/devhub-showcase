@@ -22,7 +22,7 @@ const meta = {
   component: LogoCloud,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Displays/LogoCloud",
+  title: "UI V2/Displays/Logo Cloud",
 } satisfies Meta<typeof LogoCloud>;
 
 export default meta;

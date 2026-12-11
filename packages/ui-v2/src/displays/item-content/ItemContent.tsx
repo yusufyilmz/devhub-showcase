@@ -46,7 +46,7 @@ export function ItemContent({
 
   return (
     <div className={cn("grid gap-(--spacing-sm)", className)} data-slot="item-content" {...props}>
-      {value && <p className="text-lg font-semibold text-foreground">{value}</p>}
+      {value && <p className="text-lg font-semibold text-primary">{value}</p>}
       {period && <p className="text-sm text-muted-foreground">{period}</p>}
       {quote ? (
         <blockquote className="border-l-2 border-border pl-(--spacing-sm) italic">

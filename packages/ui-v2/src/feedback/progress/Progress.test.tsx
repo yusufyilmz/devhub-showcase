@@ -17,6 +17,8 @@ describe("Progress", () => {
     render(<Progress indeterminate="animated" label="Syncing" />);
     const bar = screen.getByRole("progressbar", { name: "Syncing" });
     expect(bar.hasAttribute("aria-valuenow")).toBe(false);
+    expect(bar.querySelector('[data-slot="progress-stripes"]')).not.toBeNull();
+    expect(bar.querySelector('[data-slot="progress-static-mark"]')).not.toBeNull();
   });
 
   it("sets the fill width from the value", () => {

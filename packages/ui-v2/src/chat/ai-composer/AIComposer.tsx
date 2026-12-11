@@ -63,7 +63,7 @@ export function AIComposer({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-3xl border border-border bg-card p-4 shadow-xs",
+        "flex flex-col gap-3 rounded-3xl border border-border bg-card p-4 shadow-xs has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-150",
         className,
       )}
       data-slot="ai-composer"

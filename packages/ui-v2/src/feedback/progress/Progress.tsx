@@ -6,8 +6,8 @@ export type ProgressProps = Omit<ComponentProps<"div">, "role"> & {
   /** Completed share from 0 to 100. Ignored while indeterminate. */
   value?: number;
   /**
-   * Shows unknown progress. "animated" slides a pattern (stops under reduced
-   * motion); "static" shows striped marks that never move.
+   * Shows unknown progress. "animated" slides stripes when motion is enabled.
+   * "static" and reduced motion show a stationary ellipsis.
    */
   indeterminate?: "animated" | "static";
   /** Accessible name for the bar. Required so the state is announced. */
@@ -30,6 +30,9 @@ export function Progress({ className, value = 0, indeterminate, label, ...props 
       aria-valuenow={isIndeterminate ? undefined : clamped}
       className={cn(
         "relative h-2 w-[260px] max-w-full overflow-hidden rounded-full bg-primary/20",
+        // Unknown progress without motion keeps the live hatching, standing still.
+        indeterminate === "static" &&
+          "bg-[repeating-linear-gradient(135deg,color-mix(in_srgb,var(--primary)_45%,transparent)_0_2px,transparent_2px_6px)]",
         className,
       )}
       data-indeterminate={indeterminate}
@@ -38,21 +41,29 @@ export function Progress({ className, value = 0, indeterminate, label, ...props 
       {...props}
     >
       {isIndeterminate ? (
-        indeterminate === "static" ? (
+        <>
+          {indeterminate === "animated" ? (
+            <span
+              aria-hidden="true"
+              className="motion-progress-stripes absolute inset-0 opacity-(--motion-decor)"
+              data-slot="progress-stripes"
+            />
+          ) : null}
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,var(--color-primary)_0_4px,transparent_4px_8px)]"
-          />
-        ) : (
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-2/5 rounded-full bg-primary motion-slide"
-          />
-        )
+            className={cn(
+              "absolute inset-0 grid place-items-center text-primary text-[10px] leading-none",
+              indeterminate === "animated" && "opacity-[calc(1_-_var(--motion-decor,1))]",
+            )}
+            data-slot="progress-static-mark"
+          >
+            •••
+          </span>
+        </>
       ) : (
         <span
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-300"
+          className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] [transition-duration:calc(var(--transition-medium)*var(--motion-scale,1))]"
           style={{ width: `${clamped}%` }}
         />
       )}

@@ -6,19 +6,23 @@
 
 - [UI v2 typography](#ui-v2-typography)
 - [UI v2 Storybook and migration QA](#ui-v2-storybook-qa)
+- [UI v2 Figma visual parity](#ui-v2-figma-visual-parity)
 - [UI v2 theme scopes and motion](#ui-v2-foundations)
 - [UI v2 actions](#ui-v2-actions)
 - [UI v2 cards](#ui-v2-cards)
-- [UI v2 displays](#ui-v2-displays)
+- [UI v2 displays and interaction review](#ui-v2-displays)
+- [UI v2 editors and customizers](#ui-v2-editors)
 - [UI v2 feedback](#ui-v2-feedback)
-- [UI v2 forms](#ui-v2-forms)
+- [UI v2 forms, interaction and motion](#ui-v2-forms)
 - [UI v2 overlays](#ui-v2-overlays)
+- [UI v2 interaction and theme review](#ui-v2-interaction-and-theme-review)
 - [UI v2 chat](#ui-v2-chat)
 - [UI v2 socials](#ui-v2-socials)
 - [UI v2 layout](#ui-v2-layout)
 - [UI v2 icons](#ui-v2-icons)
 - [UI v2 scroll process](#ui-v2-scroll-process)
 - [UI v2 planning](#ui-v2-planning)
+- [UI v2 planning interaction and theme review](#ui-v2-planning-interaction-and-theme-review)
 - [UI v2 navigation](#ui-v2-navigation)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
@@ -106,6 +110,7 @@
 - [Reviewed scheduled publication — task 16](#scheduled-publication)
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
+- [PageForge Services composition fixture](#pageforge-services-composition)
 - [Features Bento and Walkthrough](#section-library-features)
 - [Section Library layout reconciliation](#section-library-layouts)
 - [Private section templates and reviewed JSON import/export](#section-templates)
@@ -230,6 +235,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
+| PageForge Services composition fixture | Local Storybook and a serialized Services document | [Open guide](#pageforge-services-composition) |
 | Features Bento and Walkthrough | Local Storybook and portfolio section editor | [Open guide](#section-library-features) |
 | Section Library layout reconciliation | Local Storybook and portfolio section options | [Open guide](#section-library-layouts) |
 | Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
@@ -1754,6 +1760,23 @@ Return to the [manual testing index](#index).
 | 4 | [Numbered editorial](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--editorial) | `/?path=/story/ui-sections-services-section--editorial` | Review desktop and phone in light mode, then switch to Copper Dark. | Desktop puts the number, title and description in one row. Phone stacks those fields and retains the list rules and reading order. | Chromium checked 1440 and 375 px, and the story test confirmed heading order. |
 | 5 | [Live Section Preview](http://127.0.0.1:6006/?path=/story/ui-sections-live-section-preview--services) | `/?path=/story/ui-sections-live-section-preview--services` | Open the Services preview and switch to Compact. | The selected renderer fits the constrained preview. | Shared preview story and focused unit tests passed. |
 | 6 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Switch a fixture Services section to Editorial list, save and reload. | Authored text and the selected layout persist. | Not run |
+
+Return to the [manual testing index](#index).
+
+---
+
+## pageforge-services-composition
+
+**Scope and prerequisites** — Run `pnpm storybook`. The PFG-129 fixture starts from a fictional PageForge v1 Services list. Its controls save and reload JSON in memory for the active story. Database and published-path acceptance belong to the downstream integration.
+
+The [Figma section master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1413) provides the outer layout and slots. The cover uses [MediaFigure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2572-3215). Accordion and Tabs can be placed inside SectionContent alongside CollectionGrid, Flex and ContentGroup.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Inherited theme](http://127.0.0.1:6006/?path=/story/migration-qa-services-composition--inherited-theme) | `/?path=/story/migration-qa-services-composition--inherited-theme` | Compare 390 and 1440 px, then change the theme from the toolbar. | The three service cards remain in source order. The grid stacks on the phone and uses three columns on desktop. | Local Chromium confirmed layout and source order. Manual toolbar switching was not run. |
+| 2 | [Independent dark preview](http://127.0.0.1:6006/?path=/story/migration-qa-services-composition--independent-dark-preview) | `/?path=/story/migration-qa-services-composition--independent-dark-preview` | Open with the Storybook theme set to Light. | The section keeps its Sand Dark appearance and readable heading and card text. | Local Chromium confirmed the Sand Dark scope in a Light story. |
+| 3 | [Save and reload](http://127.0.0.1:6006/?path=/story/migration-qa-services-composition--save-and-reload) | `/?path=/story/migration-qa-services-composition--save-and-reload` | Enable Masonry and Cover, select Save fixture, disable both controls, and select Reload saved fixture. | Masonry and the foreground image return, with the original service IDs and order. The image is between the heading and services. | The Storybook play test and local Chromium confirmed cover loading and restoration, service IDs and responsive Masonry columns. |
+| 4 | [Composed section](http://127.0.0.1:6006/?path=/story/ui-v2-layout-section--composed-section) | `/?path=/story/ui-v2-layout-section--composed-section` | Compare 390 and 1440 px. Focus Services, press Right Arrow, focus Research and press Enter twice. | The grid stacks on the phone, Process becomes selected, Research opens and closes, and the footer stays below the body. | Local Chromium confirmed keyboard operation, slot order and responsive columns at 390, 768 and 1440 px. |
 
 Return to the [manual testing index](#index).
 
@@ -4231,6 +4254,25 @@ Return to the [manual testing index](#index).
 
 ---
 
+## ui-v2-figma-visual-parity
+
+Use Node from `.nvmrc` and run `pnpm storybook` from the repository root. Start in Platform Light, repeat in Platform Dark and Sand Light, and check a 360 px viewport and the reduced-motion setting. Open the linked Figma master through each component's Code Connect entry.
+
+| Open | Action | Expected result | Actual result |
+| --- | --- | --- | --- |
+| [StudioButton variants](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--variants) and [motion presets](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--motion-presets) | Compare all types, sizes, icons, loading and disabled samples. Hover and Tab through the motion samples. | Only enabled controls animate. The chosen treatment stays legible in both modes. | Not run in the browser. |
+| [Gallery](http://localhost:6006/?path=/story/ui-v2-displays-gallery--grid) and [GalleryItem](http://localhost:6006/?path=/story/ui-v2-displays-galleryitem--linked-focus) | Compare Grid, Mosaic, Carousel and Stack. Inspect all four item sizes and hover and focus states. | Local artwork fills the media frame, the caption and index stay attached, and the optional link has visible focus. | Figma masters inspected. Storybook browser comparison not run. |
+| [DataTable](http://localhost:6006/?path=/story/ui-v2-displays-datatable--default) | Compare populated, selected and empty states. Select rows, hide a column, move a row through its menu and change page size. | Selection and pagination counts follow the visible data, and the table scrolls horizontally on narrow screens. | Figma master inspected. Storybook browser comparison not run. |
+| [WorkMedia](http://localhost:6006/?path=/story/ui-v2-displays-workmedia--cover) and [VideoPlayer](http://localhost:6006/?path=/story/ui-v2-displays-videoplayer--default) | Inspect cover, unavailable, poster, native playback and the YouTube consent state. | Local media is visible, invalid or failed media shows a status, and opening an embed requires an action. | WorkMedia behavior covered in unit tests. Storybook browser checks not run. |
+| [Open dropdown](http://localhost:6006/?path=/story/ui-v2-overlays-dropdownmenu--open) and [open popover](http://localhost:6006/?path=/story/ui-v2-overlays-popover--open) | Compare the open menu, tooltip, hover card, dialog, lightbox, and social activity panels. Use Escape and reopen by keyboard where applicable. | Panels inherit the story theme, elevation stays visible, and supported keyboard interactions work. | Shortcuts and hover playback not run in the browser. |
+| [ChatBubble matrix](http://localhost:6006/?path=/story/ui-v2-chat-chatbubble--variant-matrix), [Alert variants](http://localhost:6006/?path=/story/ui-v2-feedback-alert--variants), and [Resizable keyboard](http://localhost:6006/?path=/story/ui-v2-layout-resizable--keyboard-resize) | Compare all bubble sizes and directions, both alert variants, and both resize orientations and splits. | Text wraps inside the bubble, alert icons use their variant colors, and arrows resize the focused panel separator. | Figma masters inspected. Storybook browser comparison not run. |
+
+Run `pnpm check:ui-v2-effects` to compare declarations against the dated Figma snapshot and the UI v1 sources. Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
+
+Return to the [manual testing index](#index).
+
+---
+
 ## ui-v2-foundations
 
 Start Storybook with `pnpm storybook`.
@@ -4262,7 +4304,10 @@ Start Storybook with `pnpm storybook`. Use the keyboard only for the first colum
 | --- | --- | --- |
 | [Button](http://localhost:6006/?path=/story/ui-v2-actions-button--keyboard) | Tab to the button and press Enter or Space. Then open Loading. | Focus shows a visible ring. The action runs once. Loading keeps the label width, shows a spinner and blocks clicks. |
 | [ToggleGroup](http://localhost:6006/?path=/story/ui-v2-actions-togglegroup--interaction) | Tab into the group, press the arrow keys, then press Enter on another option. | Arrow keys move focus only. Enter selects one option, the selection bar slides in over 300ms, and the previous option is no longer pressed. |
-| [StudioButton](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--effects) | Hover, then press and hold each Effect button. Turn on Reduce motion in the OS. | Shimmer sweeps once. Spotlight follows the pointer. With reduced motion, neither moves. |
+| [StudioButton appearances](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--appearances-and-effects&globals=mode:dark) and [backdrop comparison](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--glass-and-luminous-on-backdrop&globals=mode:dark) | Compare Glass and Luminous in Light and Dark. On the patterned backdrop, inspect the area behind both buttons. | Glass shows a translucent card tint, a thin edge and blurred artwork behind the label. Luminous shows a gradient outline with the original surface and foreground. |
+| [StudioButton effects](http://localhost:6006/?path=/story/ui-v2-actions-studiobutton--effects) | Reload the story to replay Shimmer. Move the pointer across Spotlight, then Tab to it. Repeat with Reduce Motion on. | Shimmer sweeps once. Spotlight follows the pointer and shows a static wash on keyboard focus. Reduced motion suppresses the animated effects. |
+
+Local browser verification on December 10, 2026 confirmed the Glass blur and Luminous gradient outline in both modes, the dark patterned backdrop comparison, and Spotlight's pointer and keyboard states. Shimmer's computed animation ran once at 1.1 seconds. Storybook's reduced-motion setting hid Spotlight and set Shimmer's animation duration to zero.
 
 Return to the [manual testing index](#index).
 
@@ -4278,6 +4323,15 @@ Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:
 | 2 | [SectionCard](http://localhost:6006/?path=/story/ui-v2-cards-sectioncard--default&globals=brand:platform) | `/?path=/story/ui-v2-cards-sectioncard--default` | Compare Default, Glass, Gradient and Subtle with the Figma board in light mode. Tab through the card content. | Each surface matches the Card family. The title and description stay in order. | **Not run**. |
 | 3 | [RevealCard](http://localhost:6006/?path=/story/ui-v2-cards-revealcard--compact&globals=brand:platform) | `/?path=/story/ui-v2-cards-revealcard--compact` | Open Compact, then Tab to Show details and press Enter. Press Escape. Hover with a mouse, then tap on a touch device or emulator. | Details appear and the button says Hide details. Escape collapses and keeps focus on the button. Touch reveals only on tap. | **Not run**. |
 | 4 | [HoverOverlayCard](http://localhost:6006/?path=/story/ui-v2-cards-hoveroverlaycard--as-link&globals=brand:platform) | `/?path=/story/ui-v2-cards-hoveroverlaycard--as-link` | Hover the card with a mouse. Tab to it and check the hover image shows on focus. Compare Default and Hover with the Figma board. | The copy stays readable on both images. Focus shows the hover image and a visible outline. | **Not run**. |
+
+For the [Figma interaction and motion board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2647-2373), use these comparison stories.
+
+| Open | Action | Expected |
+| --- | --- | --- |
+| [Interactive surface](http://localhost:6006/?path=/story/ui-v2-cards-card--interactive-surface), [hover effects](http://localhost:6006/?path=/story/ui-v2-cards-card--hover-effects), and [effect recipes](http://localhost:6006/?path=/story/ui-v2-cards-card--effects) | Compare rest, pointer hover, focus and press. Move the pointer across the Spotlight examples. Switch to reduced motion. | The actionable surface lifts 2 px on hover, shows a focus ring and presses to 97%. Spotlight tints the area under the pointer. The effect recipes remain optional. |
+| [Motion presets](http://localhost:6006/?path=/story/ui-v2-cards-card--motion-presets), [collection reveal](http://localhost:6006/?path=/story/ui-v2-cards-cardgroup--collection-reveal), and [chart reveal](http://localhost:6006/?path=/story/ui-v2-cards-metriccard--chart-reveal) | Reload each story, then repeat with reduced motion. | The collection reveals once with a 75 ms stagger. Only the chart bars animate in MetricCard. Static content and metric values stay available. |
+| [Catalog selection](http://localhost:6006/?path=/story/ui-v2-cards-catalogitemcard--selection-playground) and [media zoom](http://localhost:6006/?path=/story/ui-v2-cards-catalogitemcard--media-zoom) | Select and clear the card. Hover over the preview image, then hover over the copy. | Selection has a text label and a primary border. Only the preview zooms with a fine pointer. |
+| [Disclosure modes](http://localhost:6006/?path=/story/ui-v2-cards-revealcard--disclosure-modes), [overlay media](http://localhost:6006/?path=/story/ui-v2-cards-hoveroverlaycard--media-modes), and [narrow light and dark](http://localhost:6006/?path=/story/ui-v2-cards-card--narrow-themes) | Toggle each disclosure, Tab through both media cards, and check the narrow compositions. | All modes retain readable content. Two-image overlays swap media and single-image overlays zoom the image only. |
 
 Card parts: open the Card, CardContent, CardGroup, CardProject, CardTextReveal and CardTools stories under **UI v2 / Cards**.
 
@@ -4313,7 +4367,21 @@ Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fic
 
 AccordionCollection reveal: open [Reveal](http://localhost:6006/?path=/story/ui-v2-displays-accordioncollection--reveal&globals=brand:platform;mode:dark) beside the [home page questions](https://mydevstudio.vercel.app/#questions). Hover, Tab to and click a card arrow. Expected: bold question, gradient edge and an arrow that opens the answer, as on the home page. Dark Platform opening by click was checked on 2026-12-10; hover, keyboard, Light and phone width are **Not run**.
 
-Return to the [manual testing index](#index).
+### Displays interaction and theme review
+
+Start Storybook with `pnpm storybook`. Use the fixture stories below in Platform Light and Dark at 375 px and 1440 px, then check an alternate palette. Repeat the motion checks with **Motion → Reduced**. The map and iframe review controls simulate the states using local fixtures. [Figma review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2716-7085)
+
+| Step | Story | Action | Expected | Manual result |
+| --- | --- | --- | --- | --- |
+| 1 | [Copy code](http://localhost:6006/?path=/story/ui-v2-displays-codeblock--copy-code) | Copy the sample, then Tab into the code area in Long Lines. | The exact source is copied, the confirmation is announced, and keyboard focus reaches the scrolling code. | Not run |
+| 2 | [Map loading](http://localhost:6006/?path=/story/ui-v2-displays-locationmap--loading-review) | Select Simulate ready, then Reset preview. | The loading state announces its status, the preview replaces it, and View map remains available. The fixture makes no map request. | Not run |
+| 3 | [Website preview states](http://localhost:6006/?path=/story/ui-v2-displays-iframepreview--loading-review) | Select Simulate ready, Simulate error, then Reset preview. Change zoom while ready. | The preview scales. The error is announced and Open website preview stays usable. | Not run |
+| 4 | [Dark Displays](http://localhost:6006/?path=/story/ui-v2-displays-datatable--dark-review) | Select a row, customize columns, then switch folders and inspect the media cards. | Counts and the selected sheet update. Video requires explicit consent, and social and unavailable media show their respective fallbacks. | Not run |
+| 5 | [Compact light](http://localhost:6006/?path=/story/ui-v2-displays-contentcarousel--compact-review) | Move to the next slide using the arrow and indicator. Compare with Compact Dark Review. | Selection is immediate in reduced motion. The artwork reaches the card edges, linked captions remain legible, and the video caption stays below the player. | Not run |
+| 6 | [Folder entrance](http://localhost:6006/?path=/story/ui-v2-displays-folderstack--entrance) | Reload, choose Sign designs, then select Reset order. Repeat in Reduced Motion. | The entrance runs once and selection brings the chosen folder to the front. Under reduced motion the same sheet opens immediately. | Not run |
+| 7 | [Collections](http://localhost:6006/?path=/story/ui-v2-displays-itemcollections--motion-and-media) | Reload and inspect the two cards and the full-bleed gallery. Repeat in Reduced Motion. | Cards reveal in order when motion is enabled. Artwork sits flush with the rounded edge and the captions stay padded. | Not run |
+
+Vitest passed 126 Displays tests and the focused Storybook build succeeded. Browser reviews are **Not run** because the local environment blocked the test server port.
 
 Return to the [manual testing index](#index).
 
@@ -4334,6 +4402,18 @@ Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../package
 | [StatusIndicator](http://localhost:6006/?path=/story/ui-v2-feedback-statusindicator--default) | Compare green, gray, red and blue in Light and Dark. | Every colour has text beside it. |
 
 Status: **Not run** by hand. Visual comparison with the Figma PNGs has not been done for these components.
+
+### Feedback interaction and theme review
+
+Compare the [Figma review board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2743-2962) with the stories below. Use the Motion toolbar to repeat the interactions with reduced motion.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Interaction review](http://localhost:6006/?path=/story/ui-v2-feedback-feedback--interaction-review) | Dismiss and show the toast, remove and restore the tag, then advance progress from 25% to 75% and reset. | The toast fades and moves by 8 px when motion is enabled. Focus returns to the restore controls after dismissal or removal. The visible percentage and progressbar value update together. |
+| [Theme comparison](http://localhost:6006/?path=/story/ui-v2-feedback-feedback--theme-comparison) | Toggle chips with Space and Tab to the dismiss controls. Compare all four panels. | The selected chip stays underlined and shows its pressed state. Info, success and error are readable with semantic icons. The destructive badge has a text label. |
+| [Loading motion](http://localhost:6006/?path=/story/ui-v2-feedback-feedback--loading-motion) | Compare the motion and reduced-motion panels. Hover or focus the Portfolio tag. | The animated panel shows a spinner, striped progress and a skeleton pulse. The reduced-motion panel keeps its loading label and static progress marks. Only the live status dot pulses, and the optional Tag shine sweeps once. |
+
+Browser checks confirmed toast dismissal and reopening, focus return after dismissal and tag removal, progress updating to 75%, keyboard Chip selection, all four theme panels rendering, and static progress marks in the reduced-motion panel. Timing and visual parity across all device sizes were **Not run**.
 
 Return to the [manual testing index](#index).
 
@@ -4370,9 +4450,36 @@ Start Storybook with `pnpm storybook` and compare the stories in the [Forms cata
 
 Manual result **Not run**. Automated behaviour tests live beside each component under `packages/ui-v2/src/forms`.
 
+### Interactive forms and Login background review
+
+Start Storybook with `pnpm storybook`. These stories use local fixtures and require no account. Compare the [Figma review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2645-5167) in Platform Light, Platform Dark and Sand Light at 375 px and 1440 px. Repeat with **Motion → Reduced** and with the OS preference enabled.
+
+| Step | Open | Action | Expected | Manual result |
+| --- | --- | --- | --- | --- |
+| 1 | [Selection](http://localhost:6006/?path=/story/ui-v2-src-forms-formsreview--selection) | Select Public or Unlisted, change the pill and swatch selections, and choose Compact from Display density. Repeat with the keyboard. | One value is selected per group. Disabled options are skipped. The Select closes and focus returns to its trigger. | Not run |
+| 2 | [Field states](http://localhost:6006/?path=/story/ui-v2-src-forms-formsreview--field-states) | Focus each field, use Show error and Clear error, fill and reset the code, then choose a local fixture PDF and reset the file. | Focus is visible, the error is announced immediately, and the code and filename update through the controls. | Not run |
+| 3 | [Calendar and sliders](http://localhost:6006/?path=/story/ui-v2-src-forms-formsreview--direct-manipulation) | Navigate months, select a day and try the unavailable date. Step both range thumbs with the keyboard and drag them. | The month crossfades. The slider follows the pointer directly and eases between keyboard steps. Reduced motion makes changes instant while retaining the same focus and values. | Not run |
+| 4 | [Theme and narrow fields](http://localhost:6006/?path=/story/ui-v2-src-forms-formsreview--theme-and-narrow-fields), [Localized Select](http://localhost:6006/?path=/story/ui-v2-forms-select--narrow-localized), [Native Select](http://localhost:6006/?path=/story/ui-src-forms-native-select-nativeselect--narrow-localized) | Change themes and narrow the viewport. Switch tabs and toggle the enabled controls. Open the localized Select and change the native language selection. | Labels and errors wrap. The long filename and Select value fit their fields, and the long menu option remains readable. Disabled controls stay inactive. | Not run |
+| 5 | [Login background](http://localhost:6006/?path=/story/ui-forms-site-login-login-panel--background-motion) | Compare Static and Float. Enable reduced motion, then focus Email and Password. | Both show Orbs, and Float moves only the artwork. Reduced motion keeps the artwork still and the form stays usable. | Not run |
+
+Automated evidence. The focused Storybook build passed. Vitest passed 100 tests across the UI v2 forms and motion helpers, the foundation CSS, and the shared login panel.
+
 Return to the [manual testing index](#index).
 
 ---
+
+## ui-v2-interaction-and-theme-review
+
+Start Storybook with `pnpm storybook`. Use the Platform palette in Light and Dark at desktop width and 390 px. Use the Copper story for the alternate theme and the Motion toolbar or the OS setting for reduced motion. The specimens come from the [Figma interaction and theme review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2672-6097).
+
+| Step | Story and route | Action | Expected | Manual result |
+| --- | --- | --- | --- | --- |
+| 1 | [Flex Action layouts](http://localhost:6006/?path=/story/ui-v2-layout-flex--action-layouts), `/?path=/story/ui-v2-layout-flex--action-layouts`. [Copper Dialog](http://localhost:6006/?path=/story/ui-v2-overlays-dialog--copper), `/?path=/story/ui-v2-overlays-dialog--copper`. | Compare the three Flex examples and inspect Dialog at phone width. | The row and column gaps follow the selected sizes. The dialog content and actions fit the Copper panel. | Not run |
+| 2 | [Dialog Interaction](http://localhost:6006/?path=/story/ui-v2-overlays-dialog--interaction), `/?path=/story/ui-v2-overlays-dialog--interaction`. [AlertDialog Interaction](http://localhost:6006/?path=/story/ui-v2-overlays-alertdialog--interaction), `/?path=/story/ui-v2-overlays-alertdialog--interaction`. | Replay the interaction, reopen, Tab through the panel, and click the scrim. Dismiss AlertDialog with Cancel. | The scrim fades separately and the panel scales around its center. The AlertDialog scrim leaves the confirmation open. Focus returns to the opener after dismissal. | Not run |
+| 3 | [Lightbox Interaction](http://localhost:6006/?path=/story/ui-v2-overlays-lightbox--interaction), `/?path=/story/ui-v2-overlays-lightbox--interaction`. [Lightbox Mobile](http://localhost:6006/?path=/story/ui-v2-overlays-lightbox--mobile), `/?path=/story/ui-v2-overlays-lightbox--mobile`. | Open the gallery. Use the arrow keys to reach both ends, then press Escape. Check Mobile in Light and Dark. | The images crossfade in place, the boundary arrow stays visible and disabled, the optional link appears for its item, and focus returns to the opener. The compact panel fits the viewport. | Not run |
+| 4 | [Command Query](http://localhost:6006/?path=/story/ui-v2-overlays-command--query), `/?path=/story/ui-v2-overlays-command--query`. [Command Dialog interaction](http://localhost:6006/?path=/story/ui-v2-overlays-command--dialog-interaction), `/?path=/story/ui-v2-overlays-command--dialog-interaction`. | Replay with a matching and an unmatched query, then use Escape. | Filtering, selection, and the empty state update immediately. The modal uses the shared panel motion and restores focus. | Not run |
+| 5 | [Tooltip Sides](http://localhost:6006/?path=/story/ui-v2-overlays-tooltip--sides), `/?path=/story/ui-v2-overlays-tooltip--sides`. [DropdownMenu Interaction](http://localhost:6006/?path=/story/ui-v2-overlays-dropdownmenu--interaction), `/?path=/story/ui-v2-overlays-dropdownmenu--interaction`. | Hover close to a viewport edge. Open the menu and move through its enabled items with the arrow keys. | The overlay moves toward its resolved anchor, with the trigger fixed. Focus and item highlights update immediately. | Not run |
+| 6 | [AnimatedTooltip Follows pointer](http://localhost:6006/?path=/story/ui-v2-overlays-animatedtooltip--follows-pointer), `/?path=/story/ui-v2-overlays-animatedtooltip--follows-pointer`. [Drawer Compact](http://localhost:6006/?path=/story/ui-v2-overlays-drawer--compact), `/?path=/story/ui-v2-overlays-drawer--compact`. [SegmentedControl Interaction](http://localhost:6006/?path=/story/ui-v2-overlays-segmentedcontrol--interaction), `/?path=/story/ui-v2-overlays-segmentedcontrol--interaction`. | Enable reduced motion. Move across the tooltip trigger, open and close the Drawer, and select Drafts. | The tooltip stays anchored, the Drawer opens and closes without sliding, and the selection indicator changes immediately while keyboard behavior remains available. | Not run |
 
 ## ui-v2-overlays
 
@@ -4437,6 +4544,36 @@ Start Storybook with `pnpm storybook`.
 | [Notifications](http://localhost:6006/?path=/story/ui-v2-socials-notifications--interaction&globals=brand:platform) | Open the panel, click an item, then press Escape. Check Loading, Empty and LoadFailed. | The trigger label states the unread count and its dot shows. Escape closes the panel and returns focus to the bell. Empty and LoadFailed show their copy; Loading announces "Loading notifications". |
 | [Messages](http://localhost:6006/?path=/story/ui-v2-socials-messages--interaction&globals=brand:platform) | Open the panel, click a conversation, then press Escape. Check Empty and LoadFailed. | Same behaviour as Notifications with mail copy: "No messages yet" and "We could not load your messages." Escape returns focus to the mail trigger. |
 
+### Socials interaction and theme review
+
+Compare the [Figma Socials board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2760-12614) in Storybook at a wide viewport and at 390 px.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Activity and panels](http://localhost:6006/?path=/story/ui-v2-socials-comments--activity-review) | Mark the row read, restore unread, then open Notifications and Messages. Close with Escape and an outside click. | The row tint and marker follow the read state. The popovers anchor to their triggers without moving the header. Opening preserves the unread count. Escape returns focus. |
+| [Themes and motion](http://localhost:6006/?path=/story/ui-v2-socials-comments--theme-review) | Replay activity in both panels, compare the loading row, expand and collapse the comment thread, and open the reactions filter. | Only new activity animates once in the motion-enabled panel. Skeletons stay still in the static panel. The thread controls expose expansion state and the layouts fit the viewport. |
+| [Retry with a draft](http://localhost:6006/?path=/story/ui-v2-socials-comments--retry-with-draft) | Type a draft, then select Try again. | The thread announces loading, focus stays in the comments panel, and the draft stays in the composer. |
+
+Browser checks confirmed anchored panels, keyboard and outside dismissal, unread state, thread disclosure, focus and draft preservation on retry, motion preferences and narrow layout. Backend actions were **Not run**. These stories use local sample data.
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-v2-editors
+
+Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) with the [UI v2 Editors catalog](../../packages/ui-v2/UI-CATALOG.md#editors) in light, dark and phone-width views.
+
+| Open | Do | Expected |
+| --- | --- | --- |
+| [Desktop workspace](http://localhost:6006/?path=/story/ui-v2-editors-editorworkspace--section-desktop) and [mobile workspace](http://localhost:6006/?path=/story/ui-v2-editors-editorworkspace--mobile) | Edit the headline, switch to Preview, then return to Edit. | Desktop shows the three panes. The narrow workspace shows one at a time and retains edits across switches. |
+| [Catalog picker](http://localhost:6006/?path=/story/ui-v2-editors-catalogpicker--compact) and [layout picker](http://localhost:6006/?path=/story/ui-v2-editors-layoutpicker--choose) | Search for a missing type, clear the filter, choose Gallery, then use the layout picker to select Split Scroll. | The search announces the empty state, Gallery updates the preview, and layout selection updates the checked option. |
+| [Sortable list](http://localhost:6006/?path=/story/ui-v2-editors-sortablelist--ready) | Focus a reorder handle and press an arrow key. Drag another handle to a new position. | The order changes, the new position is announced, and keyboard focus stays on its handle. |
+| [Independent appearance scopes](http://localhost:6006/?path=/story/ui-v2-editors-themecustomizer--independent-scopes) and [compact dialog](http://localhost:6006/?path=/story/ui-v2-editors-appearancedialog--compact-dark) | Set Monospace in the section, then reset it. Open the dialog and close with Escape. | The section preview changes independently of the page and root. The dark dialog keeps its theme and returns focus to the trigger. |
+| [Publish visibility](http://localhost:6006/?path=/story/ui-v2-editors-publishvisibilityrow--compact) and [wizard](http://localhost:6006/?path=/story/ui-v2-editors-wizardstepper--all-variants) | Compare public, unlisted, private and changed rows, then compare the steps at desktop and mobile widths. | Page visibility and menu visibility have separate controls. Wizard progress identifies the current step and any errors. |
+
+Browser checks passed for mobile panel switching and draft preservation at the tested narrow widths, native radio arrow-key selection, pointer and keyboard reorder, and dialog theme and focus. The editor stories passed their automated interaction and accessibility checks. App integration, saved-data flows and live Figma Dev Mode verification are **Not run**. These stories use local sample data.
+
 Return to the [manual testing index](#index).
 
 ---
@@ -4474,6 +4611,16 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/
 | [Divider](http://localhost:6006/?path=/story/ui-v2-layout-divider--default) and [Separator](http://localhost:6006/?path=/story/ui-v2-layout-separator--default) | Compare decorative and announced variants with a screen reader. | Decorative rules are hidden from assistive technology. Announced rules are read as separators. |
 
 Header and EditorToolbar glass bar: open the [Header](http://localhost:6006/?path=/story/ui-v2-layout-header--default&globals=brand:platform;mode:dark) and [EditorToolbar](http://localhost:6006/?path=/story/ui-v2-layout-editortoolbar--default&globals=brand:platform;mode:dark) stories beside the [live header](https://mydevstudio.vercel.app). Expected: translucent bar with a soft shadow and a thin accent line, centred header links, and a tinted current page. Check Light, Dark and 375 px. **Not run**.
+
+The [Figma responsive and motion review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2751-9544) uses Storybook fixtures. No account or saved site is required.
+
+| Step | Open | Route | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Responsive Review](http://localhost:6006/?path=/story/ui-v2-layout-section--responsive-review) | `/?path=/story/ui-v2-layout-section--responsive-review` | Compare the wide and compact panels. Replay the section reveal, switch Phone to Desktop, then choose Dark. Repeat with device reduced motion enabled. | The wide section shows two cards per row and the compact section stacks. The reveal takes 400 ms and is opt-in. The device and appearance controls work independently. Reduced motion keeps the section static. | Local DOM checks passed for independent device and theme controls. Browser **Not run**. |
+| 2 | [Surface Patterns](http://localhost:6006/?path=/story/ui-v2-layout-section--surface-patterns) | `/?path=/story/ui-v2-layout-section--surface-patterns` | Focus the Copper viewport, scroll with End, then use Return to top. Drag each separator and repeat with the arrow keys. | The viewport focus ring stays visible inside the frame. Scrolling and resizing track the input directly. Both separators stay keyboard reachable and the grips do not overlap panel content. | Local DOM checks passed for scroll reset and both named separators. Browser **Not run**. |
+| 3 | [Reviewed Save States](http://localhost:6006/?path=/story/ui-v2-layout-editortoolbar--reviewed-save-states) | `/?path=/story/ui-v2-layout-editortoolbar--reviewed-save-states` | Compare the five save states in light and dark. | Save stays beside the document status and page navigation is on its own row. Saving, saved, and stale disable Save. Failed offers Retry. | Local toolbar tests passed. Browser **Not run**. |
+| 4 | [Save Lifecycle](http://localhost:6006/?path=/story/ui-v2-layout-editortoolbar--save-lifecycle) | `/?path=/story/ui-v2-layout-editortoolbar--save-lifecycle` | Use Save, Fail, Retry, Succeed, and Edit again. | The fixture host controls the status. Saving waits for an explicit outcome, and success disables Save until another edit. | Local DOM checks passed for the full lifecycle. Browser **Not run**. |
+| 5 | [Sticky Elevation](http://localhost:6006/?path=/story/ui-v2-layout-header--sticky-elevation) | `/?path=/story/ui-v2-layout-header--sticky-elevation` | Click Simulate scroll and then Back to top. | Only elevation changes. The header keeps its height and position within the preview. | Browser **Not run**. |
 
 Return to the [manual testing index](#index).
 
@@ -4513,6 +4660,18 @@ Return to the [manual testing index](#index).
 | 7 | [How To scroll orbit](http://localhost:6006/?path=/story/ui-sections-how-to-section--scroll-orbit) | Check the default steps, then the orbit at a wide and a narrow width. | Default steps are a list. The orbit pins only when wide and tall, and falls back to a list otherwise. | Not run |
 | 8 | Studio section editor, How To section | Open the layout choices. | "Scroll orbit" appears. Choosing it keeps the step text, media and order, and saving and reloading keeps the choice. | Not run |
 
+## ui-v2-planning-interaction-and-theme-review
+
+Start Storybook with `pnpm storybook`. The examples use fictional schedules, board cards and fitness data. Use a phone viewport at 375 px and a desktop viewport to compare the [Figma planning review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2774-7074).
+
+| Step | Story and route | Action | Expected | Manual result |
+| --- | --- | --- | --- | --- |
+| 1 | [Calendar Views](http://localhost:6006/?path=/story/ui-v2-planning-review--calendar-views), `/?path=/story/ui-v2-planning-review--calendar-views` | Open Month, select December 10, switch to Week and Day, then return to Month. On December 9, use Open day. | Switching views preserves the selected date. The compact month shows at most two entries and offers Open day for the rest. | Not run |
+| 2 | [Board Pickup](http://localhost:6006/?path=/story/ui-v2-planning-review--board-pickup), `/?path=/story/ui-v2-planning-review--board-pickup` | Choose Show focus, Pick up card, and Cancel pickup. | The specimen shows the focused and moving states in order and returns to the focus state after cancellation. | Not run |
+| 3 | [Availability Windows](http://localhost:6006/?path=/story/ui-v2-planning-review--availability-windows), `/?path=/story/ui-v2-planning-review--availability-windows` | Choose Add hours, remove the second window, then edit the remaining end time to 08:00. | The added field row reflows without overlap. The invalid time remains visible and the explanation is associated with its end field. | Not run |
+| 4 | [Theme Light](http://localhost:6006/?path=/story/ui-v2-planning-review--theme-light), `/?path=/story/ui-v2-planning-review--theme-light`, and [Theme Dark](http://localhost:6006/?path=/story/ui-v2-planning-review--theme-dark), `/?path=/story/ui-v2-planning-review--theme-dark` | Compare the calendar, agenda, board column, invalid time window, fitness metrics and training strip in both themes. | The same content and states are readable in both themes. All seven training days fit on one row at phone width. | Not run |
+| 5 | [Reduced Motion](http://localhost:6006/?path=/story/ui-v2-planning-review--reduced-motion), `/?path=/story/ui-v2-planning-review--reduced-motion` | Choose Log 250 ml and select another training day. Tab through the controls and inspect the invalid end time. | The progress value and selected training day update immediately. Focus and validation remain visible. | Not run |
+
 ## ui-v2-planning
 
 Run `pnpm storybook` and open the stories under **UI v2 / Planning**.
@@ -4543,6 +4702,15 @@ Run `pnpm storybook` and open the stories under **UI v2 / Navigation**, listed i
 
 ProfileMenu: open [Desktop](http://localhost:6006/?path=/story/ui-v2-navigation-profilemenu--desktop&globals=brand:platform;mode:dark) beside the account menu on the [live site](https://mydevstudio.vercel.app). Expected: large avatar, rounded panel with a soft top glow, labelled groups with rules, tinted item on hover and focus. Check Light, Dark, an alternate palette and 375 px. **Not run**.
 
+The [Figma interaction and theme review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2771-5123) uses fictional workspace and portfolio fixtures. No account is required.
+
+| Step | Open | Route | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Interaction Review](http://localhost:6006/?path=/story/ui-v2-navigation-appsidebar--interaction-review) | `/?path=/story/ui-v2-navigation-appsidebar--interaction-review` | Hide and show the account panel, collapse and expand the sidebar, then Tab to each review row's More actions trigger and open it. Press Escape. | Account presence uses a short fade and rise. The sidebar rail retains named icons. Project and document menus use the shared overlay and Escape restores trigger focus. | Local DOM checks passed for presence, sidebar collapse and both action menus. Browser **Not run**. |
+| 2 | [Responsive Surfaces](http://localhost:6006/?path=/story/ui-v2-navigation-appsidebar--responsive-surfaces) | `/?path=/story/ui-v2-navigation-appsidebar--responsive-surfaces` | Compare Light and Dark at 390 px and 1280 px. Open the light and dark mobile menus. Press Close, reopen, then press Escape. Repeat using device reduced motion. | Close is visible, the panel fits the viewport and focus returns to its trigger. The light panel uses a 300 ms entrance with the standard motion preference. The dark fixture and device reduced motion remove spatial motion. | Local DOM checks passed for theme and reduced-motion propagation, close and focus return. Browser **Not run**. |
+| 3 | [Mobile Constrained](http://localhost:6006/?path=/story/ui-v2-navigation-profilemenu--mobile-constrained) | `/?path=/story/ui-v2-navigation-profilemenu--mobile-constrained` | Scroll the profile destinations and tab to Plan and billing and Sign out. | Destination rows scroll independently and the account actions stay in view. | Local DOM checks passed for the separate scrolling body and account actions. Browser **Not run**. |
+| 4 | [Dark Mode Review](http://localhost:6006/?path=/story/ui-v2-navigation-appsidebar--dark-mode-review) | `/?path=/story/ui-v2-navigation-appsidebar--dark-mode-review` | Use Tab to focus Skip to content and Enter to jump to the contents. Open the globe menu and select Türkçe. | The skip link appears immediately. The selected language is announced and the globe trigger updates to TR. | Local DOM checks passed for the skip target, active marker, and controlled and uncontrolled locale selection. Browser **Not run**. |
+
 Return to the [manual testing index](#index).
 
 ---
@@ -4552,3 +4720,11 @@ Return to the [manual testing index](#index).
 Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-v2-typography-contenttext--default) and the other default stories in the [Typography catalog](../../packages/ui-v2/UI-CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--responsive-compositions&globals=brand:platform) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
 
 Open the [PageHeading examples](http://localhost:6006/?path=/story/ui-v2-typography-pageheading--examples&globals=brand:platform) and [SectionHeading examples](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--examples&globals=brand:platform) in Light and Dark and compare them with the [Figma heading examples](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2783-1256). Expected: Geist type, accent lines that fade into the theme colour, and filled plus text buttons on the marketing headings. Chromium confirmed title sizes, fonts and layout in Platform Light and Dark on 2026-12-10. Other brands are **Not run**.
+
+Compare these Storybook fixtures with the [Figma typography review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2783-1257). No account or app data is required.
+
+| Step | Open | Route | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Typography Review](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--typography-review) | `/?path=/story/ui-v2-typography-sectionheading--typography-review` | Compare the Light and Dark panels at 390 px and 1440 px, then change the Brand toolbar option to Blue. | The mobile heading actions stack, the numbered metric stacks at mobile width and sits alongside the title at wide width, and all five typography families render as static content using the selected brand. | Local DOM checks passed for the light and dark scopes and specimen content. Browser layout and brand comparison **Not run**. |
+| 2 | [Text Entrances](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--text-entrances) | `/?path=/story/ui-v2-typography-sectionheading--text-entrances` | Activate **Replay entrances** with Enter. | Fade runs for 200 ms, fade plus an 8 px rise and blur from 8 px each run for 400 ms, and the four words enter in order over 500 ms. The static sample stays visible. | Local DOM checks passed for replay and the static sample. Browser motion and keyboard check **Not run**. |
+| 3 | [Text Entrances Reduced Motion](http://localhost:6006/?path=/story/ui-v2-typography-sectionheading--text-entrances-reduced-motion) | `/?path=/story/ui-v2-typography-sectionheading--text-entrances-reduced-motion` | Inspect the five specimens. Also return to **Text Entrances** with browser reduced motion enabled. | All five titles are immediately visible and the replay button is disabled. | Local DOM checks passed for device and theme reduced motion. Browser check **Not run**. |

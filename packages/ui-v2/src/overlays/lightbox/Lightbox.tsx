@@ -1,14 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "cn";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
-import { buttonVariants } from "../../actions/button/styles";
 import { IconButton } from "../../actions/icon-button";
+import { studioButtonVariants } from "../../actions/studio-button/styles";
 import { useThemeScope } from "../../theme/theme-scope/context";
+import { useReturnFocus } from "../return-focus";
 
 export type LightboxItem = {
   id: string;
@@ -44,15 +45,14 @@ function pad(value: number) {
 
 const controlClass = "rounded-full bg-card text-foreground shadow-sm";
 
-function LightboxNav({ index, total, onMove }: { index: number; total: number; onMove: Move }) {
+function LightboxNav({ index, ids, onMove }: { index: number; ids: string[]; onMove: Move }) {
   return (
     <nav
       aria-label="Gallery navigation"
-      className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-(--spacing-md)"
+      className="flex items-center justify-between gap-(--spacing-sm) px-(--spacing-md) pb-(--spacing-md)"
     >
       <IconButton
         aria-label="Previous item"
-        className={controlClass}
         disabled={index === 0}
         onClick={() => onMove(-1)}
         size="lg"
@@ -60,10 +60,10 @@ function LightboxNav({ index, total, onMove }: { index: number; total: number; o
       >
         <ArrowLeft aria-hidden />
       </IconButton>
+      <LightboxProgress ids={ids} index={index} />
       <IconButton
         aria-label="Next item"
-        className={controlClass}
-        disabled={index === total - 1}
+        disabled={index === ids.length - 1}
         onClick={() => onMove(1)}
         size="lg"
         variant="ghost"
@@ -77,7 +77,7 @@ function LightboxNav({ index, total, onMove }: { index: number; total: number; o
 function LightboxProgress({ ids, index }: { ids: string[]; index: number }) {
   return (
     <div
-      className="flex shrink-0 flex-col items-end gap-(--spacing-xs)"
+      className="flex shrink-0 flex-col items-center gap-(--spacing-xs)"
       data-slot="lightbox-progress"
     >
       <div aria-hidden className="flex items-center gap-(--spacing-s)">
@@ -101,29 +101,77 @@ function LightboxProgress({ ids, index }: { ids: string[]; index: number }) {
 type LightboxPanelProps = {
   item: LightboxItem;
   index: number;
-  items: LightboxItem[];
+  ids: string[];
   label?: string;
   showImageLabels: boolean;
   className?: string;
   onMove: Move;
+  hasTrigger: boolean;
+  hasActions: boolean;
 };
+
+function LightboxStage({ item }: { item: LightboxItem }) {
+  const [media, setMedia] = useState<{ current: LightboxItem; previous?: LightboxItem }>({
+    current: item,
+  });
+  if (media.current !== item) {
+    setMedia({
+      current: item,
+      previous: media.current.id === item.id ? media.previous : media.current,
+    });
+  }
+
+  return (
+    <div className="absolute inset-0" data-slot="lightbox-stage">
+      {(media.previous ? [media.previous, item] : [item]).map((entry) => {
+        const previous = entry.id !== item.id;
+        return (
+          <div
+            aria-hidden={previous || undefined}
+            className={cn(
+              "absolute inset-0 flex items-center justify-center overflow-hidden [&>img]:size-full [&>img]:object-contain",
+              previous && "motion-lightbox-exit",
+              !previous && media.previous && "motion-fade",
+            )}
+            inert={previous || undefined}
+            key={entry.id}
+            onAnimationEnd={
+              previous
+                ? (event) => {
+                    if (event.target === event.currentTarget) setMedia({ current: item });
+                  }
+                : undefined
+            }
+          >
+            {entry.content}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function LightboxPanel({
   item,
   index,
-  items,
+  ids,
   label,
   showImageLabels,
   className,
   onMove,
-}: LightboxPanelProps) {
+  hasTrigger,
+  hasActions,
+  ref,
+}: LightboxPanelProps & Pick<ComponentProps<typeof DialogPrimitive.Content>, "ref">) {
   const scope = useThemeScope();
-  const total = items.length;
+  const focus = useReturnFocus();
   return (
     <DialogPrimitive.Content
       {...scope}
+      {...(hasTrigger ? {} : focus)}
+      aria-modal="true"
       className={cn(
-        "fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-180 -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-lg outline-none motion-reveal",
+        "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-180 -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto rounded-2xl border border-border bg-card text-card-foreground shadow-lg outline-none motion-modal-panel",
         className,
       )}
       data-slot="lightbox"
@@ -134,33 +182,29 @@ function LightboxPanel({
           onMove(event.key === "ArrowLeft" ? -1 : 1);
         }
       }}
+      ref={ref}
     >
-      <div className="relative aspect-video bg-muted max-sm:aspect-4/3">
-        <div
-          className="flex size-full items-center justify-center overflow-hidden [&>img]:size-full [&>img]:object-contain"
-          data-slot="lightbox-stage"
-          key={item.id}
-        >
-          {item.content}
-        </div>
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-(--spacing-sm) p-(--spacing-md)">
+      <div className="relative aspect-video shrink-0 bg-muted max-sm:aspect-4/3">
+        <LightboxStage item={item} />
+        <div className="absolute inset-x-0 top-0 flex items-center justify-center gap-(--spacing-sm) p-(--spacing-md)">
           {label ? (
             <span className="rounded-full bg-card px-3 py-1.5 font-mono text-foreground text-xs">
               {label}
             </span>
-          ) : (
-            <span />
-          )}
+          ) : null}
           <DialogPrimitive.Close asChild>
-            <IconButton aria-label="Close" className={controlClass} variant="ghost">
+            <IconButton
+              aria-label="Close"
+              className={cn("absolute top-(--spacing-md) right-(--spacing-md)", controlClass)}
+              variant="ghost"
+            >
               <X aria-hidden />
             </IconButton>
           </DialogPrimitive.Close>
         </div>
-        {total > 1 ? <LightboxNav index={index} onMove={onMove} total={total} /> : null}
       </div>
 
-      <div className="flex items-end justify-between gap-(--spacing-lg) p-(--spacing-lg)">
+      <div className="px-(--spacing-md) py-(--spacing-md)">
         <div className="flex min-w-0 flex-col gap-(--spacing-s)">
           <DialogPrimitive.Title
             className={cn("font-semibold text-foreground text-xl", !showImageLabels && "sr-only")}
@@ -175,22 +219,22 @@ function LightboxPanel({
           >
             {item.description ?? label ?? item.title}
           </DialogPrimitive.Description>
-          {item.href ? (
-            <a
-              className={cn(
-                buttonVariants({ size: "sm", variant: "outline" }),
-                "mt-(--spacing-xs) self-start",
-              )}
-              href={item.href}
-            >
-              {item.actionLabel ?? "Open full page"}
-              <ArrowUpRight aria-hidden />
-            </a>
+          {hasActions ? (
+            <div className="mt-(--spacing-xs) flex min-h-8 justify-center">
+              {item.href ? (
+                <a
+                  className={studioButtonVariants({ size: "sm", variant: "outline" })}
+                  href={item.href}
+                >
+                  {item.actionLabel ?? "Open full page"}
+                  <ArrowUpRight aria-hidden />
+                </a>
+              ) : null}
+            </div>
           ) : null}
         </div>
-
-        {total > 1 ? <LightboxProgress ids={items.map((entry) => entry.id)} index={index} /> : null}
       </div>
+      {ids.length > 1 ? <LightboxNav ids={ids} index={index} onMove={onMove} /> : null}
     </DialogPrimitive.Content>
   );
 }
@@ -211,6 +255,10 @@ export function Lightbox({
 }: LightboxProps) {
   const scope = useThemeScope();
   const active = index === null ? undefined : items[index];
+  const [last, setLast] = useState<{ item: LightboxItem; index: number }>();
+  if (active && index !== null && (last?.item !== active || last.index !== index)) {
+    setLast({ index, item: active });
+  }
   const move: Move = (direction) => {
     if (index === null) return;
     const next = index + direction;
@@ -229,14 +277,16 @@ export function Lightbox({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           {...scope}
-          className="fixed inset-0 z-50 bg-foreground/40 motion-fade"
+          className="fixed inset-0 z-50 bg-black/50 motion-modal-scrim"
         />
-        {active && index !== null ? (
+        {last ? (
           <LightboxPanel
             className={className}
-            index={index}
-            item={active}
-            items={items}
+            hasActions={items.some((entry) => Boolean(entry.href))}
+            hasTrigger={Boolean(trigger)}
+            ids={items.map((entry) => entry.id)}
+            index={last.index}
+            item={last.item}
             label={label}
             onMove={move}
             showImageLabels={showImageLabels}

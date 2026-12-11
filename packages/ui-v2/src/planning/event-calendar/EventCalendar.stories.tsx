@@ -21,7 +21,7 @@ const meta = {
   component: EventCalendar,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/EventCalendar",
+  title: "UI V2/Planning/Event Calendar",
 } satisfies Meta<typeof EventCalendar>;
 
 export default meta;
@@ -40,3 +40,6 @@ export const Compact: Story = {
     ),
   ],
 };
+
+export const CompactDay: Story = { ...Compact, args: { layout: "compact", view: "day" } };
+export const CompactWeek: Story = { ...Compact, args: { layout: "compact", view: "week" } };

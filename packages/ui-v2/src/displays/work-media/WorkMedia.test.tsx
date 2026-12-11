@@ -8,6 +8,13 @@ import { WorkMedia } from "./WorkMedia";
 describe("WorkMedia", () => {
   afterEach(cleanup);
 
+  it("explains when there is no supported media to display", () => {
+    render(<WorkMedia imageUrl="data:image/svg+xml,fixture" title="Atlas interface" />);
+
+    expect(screen.getByRole("status").textContent).toContain("Media unavailable");
+    expect(screen.queryByRole("img")).toBeNull();
+  });
+
   it("explains when the cover image fails to load and keeps the description", () => {
     const { container } = render(
       <WorkMedia imageUrl="https://example.com/cover.jpg" title="Ridgeline portfolio" />,

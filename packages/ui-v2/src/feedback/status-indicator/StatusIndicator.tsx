@@ -26,6 +26,8 @@ export type StatusIndicatorProps = Omit<ComponentProps<"span">, "color"> &
     mode?: "decorative" | "semantic";
     /** Status text. Required for "semantic"; shown beside the dot in both modes when set. */
     label?: string;
+    /** Pulses the dot when it represents a live condition. */
+    pulse?: boolean;
   };
 
 /** A small coloured dot that marks a state. Colour is never the only signal: pair it with text. */
@@ -34,9 +36,15 @@ export function StatusIndicator({
   color = "green",
   mode = "decorative",
   label,
+  pulse = false,
   ...props
 }: StatusIndicatorProps) {
-  const dot = <span className={statusDotVariants({ color })} data-slot="status-dot" />;
+  const dot = (
+    <span
+      className={cn(statusDotVariants({ color }), pulse && "motion-pulse")}
+      data-slot="status-dot"
+    />
+  );
 
   if (mode === "decorative") {
     return (

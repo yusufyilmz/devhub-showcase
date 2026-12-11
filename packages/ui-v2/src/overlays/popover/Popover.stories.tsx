@@ -27,7 +27,7 @@ const meta = {
   ],
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Popover",
+  title: "UI V2/Overlays/Popover",
 } satisfies Meta<typeof PopoverContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -72,5 +72,13 @@ export const Interaction: Story = {
     await expect(within(document.body).findByText("Reading view")).resolves.toBeTruthy();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(within(document.body).queryByText("Reading view")).toBeNull());
+  },
+};
+
+export const Open: Story = {
+  ...Default,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "View options" }));
+    await expect(await within(document.body).findByText("Reading view")).toBeVisible();
   },
 };

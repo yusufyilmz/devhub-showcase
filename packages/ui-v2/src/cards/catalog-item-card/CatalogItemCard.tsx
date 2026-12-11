@@ -26,6 +26,8 @@ export type CatalogItemCardProps = {
   metadata?: string;
   /** Figma `Preview media` slot. */
   preview?: ReactNode;
+  /** Opt-in fine-pointer zoom for the preview media. */
+  zoomPreview?: boolean;
   /** Optional first action (Figma `Primary action`). */
   primaryAction?: CatalogItemAction;
   /** Optional second action (Figma `Preview action`). */
@@ -59,6 +61,7 @@ export function CatalogItemCard({
   statusLabel = stateLabels[state],
   summary,
   title,
+  zoomPreview = false,
 }: CatalogItemCardProps) {
   const unavailable = state === "unavailable";
   return (
@@ -89,7 +92,20 @@ export function CatalogItemCard({
           </span>
         ) : null}
       </div>
-      {preview ? <div className="min-w-0 overflow-hidden rounded-lg">{preview}</div> : null}
+      {preview ? (
+        <div
+          className="group/preview min-w-0 overflow-hidden rounded-lg"
+          data-slot="catalog-item-preview"
+        >
+          {zoomPreview && !unavailable ? (
+            <div className="motion-safe:transition-transform motion-safe:duration-[calc(var(--transition-medium)*var(--motion-scale,1))] motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-hover/preview:[scale:calc(1_+_0.03*var(--motion-scale,1))]">
+              {preview}
+            </div>
+          ) : (
+            preview
+          )}
+        </div>
+      ) : null}
       <div className="grid min-w-0 gap-1 wrap-anywhere">
         <h3 className="text-base font-semibold leading-tight text-foreground">{title}</h3>
         {summary ? <p className="text-sm leading-5 text-muted-foreground">{summary}</p> : null}

@@ -18,7 +18,7 @@ const meta = {
   component: Button,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Actions/Button",
+  title: "UI V2/Actions/Button",
 } satisfies Meta<typeof Button>;
 
 export default meta;

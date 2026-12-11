@@ -27,7 +27,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Cards/CardTools",
+  title: "UI V2/Cards/Card Tools",
 } satisfies Meta<typeof CardTools>;
 
 export default meta;

@@ -9,6 +9,8 @@ import { Menubar as MenubarPrimitive } from "radix-ui";
 import { useThemeScope } from "../../theme/theme-scope/context";
 import {
   menuItemClass as itemClass,
+  menuDestructiveItemClass,
+  menuIndicatorItemClass,
   menuLabelClass,
   menuSeparatorClass,
   menuPanelClass as panelClass,
@@ -106,7 +108,7 @@ export function MenubarItem({
       className={cn(
         itemClass,
         inset && "pl-8",
-        variant === "destructive" && "text-destructive-text data-highlighted:text-destructive-text",
+        variant === "destructive" && menuDestructiveItemClass,
         className,
       )}
       data-slot="menubar-item"
@@ -123,7 +125,7 @@ export function MenubarCheckboxItem({
 }: ComponentProps<typeof MenubarPrimitive.CheckboxItem>) {
   return (
     <MenubarPrimitive.CheckboxItem
-      className={cn(itemClass, "pl-8", className)}
+      className={cn(itemClass, menuIndicatorItemClass, className)}
       data-slot="menubar-checkbox-item"
       {...props}
     >
@@ -144,7 +146,7 @@ export function MenubarRadioItem({
 }: ComponentProps<typeof MenubarPrimitive.RadioItem>) {
   return (
     <MenubarPrimitive.RadioItem
-      className={cn(itemClass, "pl-8", className)}
+      className={cn(itemClass, menuIndicatorItemClass, className)}
       data-slot="menubar-radio-item"
       {...props}
     >

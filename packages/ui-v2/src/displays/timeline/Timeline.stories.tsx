@@ -18,7 +18,7 @@ const meta = {
   },
   component: Timeline,
   parameters: { layout: "padded" },
-  title: "UI v2/Displays/Timeline",
+  title: "UI V2/Displays/Timeline",
 } satisfies Meta<typeof Timeline>;
 
 export default meta;

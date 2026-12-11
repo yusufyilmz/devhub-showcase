@@ -31,7 +31,7 @@ export function BoardColumn({
     <section
       aria-busy={state === "loading"}
       className={cn(
-        "flex w-[284px] max-w-full flex-col gap-(--spacing-sm) rounded-lg border border-border bg-muted p-(--spacing-sm)",
+        "flex w-[284px] max-w-full flex-col gap-(--spacing-sm) rounded-lg border border-border bg-muted p-(--spacing-sm) shadow-sm",
         className,
       )}
       data-slot="board-column"

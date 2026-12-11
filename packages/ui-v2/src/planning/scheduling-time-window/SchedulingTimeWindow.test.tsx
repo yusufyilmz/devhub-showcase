@@ -51,4 +51,20 @@ describe("SchedulingTimeWindow", () => {
     render(<SchedulingTimeWindow endTime="17:00" startTime="09:00" />);
     expect(screen.getByLabelText("Start time").closest(".flex-wrap")).toBeTruthy();
   });
+
+  it("associates an end-time error with the field that needs correction", () => {
+    render(
+      <SchedulingTimeWindow
+        endTime="08:00"
+        invalidField="end"
+        startTime="09:00"
+        state="invalid"
+        validationMessage="End time must be after start time."
+      />,
+    );
+    const end = screen.getByLabelText("End time");
+    expect(end.getAttribute("aria-describedby")).toBe(screen.getByRole("alert").id);
+    expect(end.getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByLabelText("Start time").getAttribute("aria-invalid")).toBeNull();
+  });
 });

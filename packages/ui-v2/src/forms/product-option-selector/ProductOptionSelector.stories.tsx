@@ -19,7 +19,7 @@ const meta = {
   component: ProductOptionSelector,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/ProductOptionSelector",
+  title: "UI V2/Forms/Product Option Selector",
 } satisfies Meta<typeof ProductOptionSelector>;
 
 export default meta;

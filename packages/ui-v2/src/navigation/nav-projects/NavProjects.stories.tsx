@@ -1,24 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Map as MapIcon, PieChart, SquareDashed } from "lucide-react";
+import { ArrowUpRight, FolderOpen, Map as MapIcon, PieChart, SquareDashed, X } from "lucide-react";
+import { expect, screen, waitFor } from "storybook/test";
 
+import { DropdownMenuItem, DropdownMenuSeparator } from "../../overlays/dropdown-menu";
 import { NavProjects } from "./NavProjects";
 
 const menu = (
   <>
-    <button
-      className="flex w-full items-center rounded-md px-2 py-1.5 text-sm hover:bg-muted"
-      role="menuitem"
-      type="button"
-    >
-      Rename
-    </button>
-    <button
-      className="flex w-full items-center rounded-md px-2 py-1.5 text-sm hover:bg-muted"
-      role="menuitem"
-      type="button"
-    >
-      Delete
-    </button>
+    <DropdownMenuItem icon={<FolderOpen />}>View Project</DropdownMenuItem>
+    <DropdownMenuItem icon={<ArrowUpRight />}>Share Project</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem destructive icon={<X />}>
+      Delete Project
+    </DropdownMenuItem>
   </>
 );
 
@@ -42,10 +36,21 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/NavProjects",
+  title: "UI V2/Navigation/Nav Projects",
 } satisfies Meta<typeof NavProjects>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const KeyboardActions: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "More actions for Design Engineering" });
+    trigger.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(screen.getByRole("menuitem", { name: "View Project" })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};

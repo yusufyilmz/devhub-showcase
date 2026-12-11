@@ -11,7 +11,7 @@ const meta = {
   component: ChatTyping,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/ChatTyping",
+  title: "UI V2/Chat/Chat Typing",
 } satisfies Meta<typeof ChatTyping>;
 
 export default meta;

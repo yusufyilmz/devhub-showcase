@@ -19,6 +19,7 @@ const presets = [
   "press",
   "lift",
   "shimmer",
+  "shine",
   "border-shimmer",
   "float",
   "pulse",
@@ -78,5 +79,18 @@ describe("motion foundation", () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*--motion-scale: 0 !important/);
     expect(css).toContain("(hover: hover)");
     expect(css).toContain(":focus-visible");
+  });
+
+  it("uses distinct enter and exit animations so Radix can hold overlays through dismissal", async () => {
+    const css = await build(["motion-modal-panel", "motion-modal-scrim", "motion-anchored"]);
+    expect(css).toContain("animation-name: motion-modal-panel-in");
+    expect(css).toContain("animation-name: motion-modal-panel-out");
+    expect(css).toContain("animation-name: motion-modal-scrim-in");
+    expect(css).toContain("animation-name: motion-modal-scrim-out");
+    expect(css).toContain("var(--transition-base)");
+    expect(css).toContain("var(--transition-fast)");
+    expect(css).toContain("var(--radix-popper-transform-origin, center)");
+    expect(css).toContain('data-state="closed"');
+    expect(css).toContain('data-side="right"');
   });
 });

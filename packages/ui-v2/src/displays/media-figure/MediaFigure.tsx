@@ -13,7 +13,7 @@ export type MediaFigureProps = Omit<ComponentProps<"figure">, "children"> & {
 export function MediaFigure({ children, caption, className, ...props }: MediaFigureProps) {
   return (
     <figure
-      className={cn("grid min-w-0 gap-(--spacing-sm)", className)}
+      className={cn("grid min-w-0 gap-(--spacing-sm) rounded-2xl shadow-sm", className)}
       data-slot="media-figure"
       {...props}
     >

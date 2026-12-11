@@ -14,7 +14,7 @@ const meta = {
   },
   component: List,
   parameters: { layout: "padded" },
-  title: "UI v2/Displays/List",
+  title: "UI V2/Displays/List",
 } satisfies Meta<typeof List>;
 
 export default meta;

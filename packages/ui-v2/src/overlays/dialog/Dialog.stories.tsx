@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
@@ -12,8 +12,8 @@ const meta = {
   },
   component: DialogContent,
   decorators: [
-    (Story) => (
-      <Dialog defaultOpen>
+    (Story, { parameters }) => (
+      <Dialog defaultOpen={!parameters.startClosed}>
         <DialogTrigger asChild>
           <Button variant="outline">Open dialog</Button>
         </DialogTrigger>
@@ -23,7 +23,7 @@ const meta = {
   ],
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI v2/Overlays/Dialog",
+  title: "UI V2/Overlays/Dialog",
 } satisfies Meta<typeof DialogContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -33,7 +33,9 @@ const actions = (
     <DialogClose asChild>
       <Button variant="outline">Cancel</Button>
     </DialogClose>
-    <Button>Save</Button>
+    <DialogClose asChild>
+      <Button>Save changes</Button>
+    </DialogClose>
   </>
 );
 
@@ -45,13 +47,7 @@ export const Default: Story = {
 };
 
 export const Variants: Story = {
-  render: (args) => (
-    <div className="flex flex-col gap-(--spacing-lg) p-(--spacing-lg)">
-      {(["sm", "md", "lg"] as const).map((size) => (
-        <DialogContent key={size} {...args} actions={actions} size={size} title={`Size ${size}`} />
-      ))}
-    </div>
-  ),
+  args: { ...Default.args, size: "md" },
 };
 
 export const NoDescription: Story = {
@@ -60,9 +56,29 @@ export const NoDescription: Story = {
 
 export const Interaction: Story = {
   args: { actions, children: "Draft · Website homepage" },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  parameters: { startClosed: true },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Open dialog" });
+    const portal = within(document.body);
+    await userEvent.click(trigger);
+    const dialog = within(await portal.findByRole("dialog", { name: "Save changes?" }));
+    await expect(dialog.getByRole("button", { name: "Close" })).toHaveFocus();
     await userEvent.keyboard("{Escape}");
-    await expect(canvas.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(portal.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
+};
+
+export const Small: Story = { args: { ...Default.args, size: "sm" } };
+export const Large: Story = { args: { ...Default.args, size: "lg" } };
+
+export const Compact: Story = {
+  ...Small,
+  globals: { viewport: { isRotated: false, value: "phone" } },
+};
+
+export const Copper: Story = {
+  ...Compact,
+  args: { actions, size: "sm" },
+  globals: { ...Compact.globals, brand: "copper", mode: "light" },
 };

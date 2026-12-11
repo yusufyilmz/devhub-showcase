@@ -11,7 +11,7 @@ const meta = {
   component: TrainingWeekDay,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Planning/TrainingWeekDay",
+  title: "UI V2/Planning/Training Week Day",
 } satisfies Meta<typeof TrainingWeekDay>;
 
 export default meta;

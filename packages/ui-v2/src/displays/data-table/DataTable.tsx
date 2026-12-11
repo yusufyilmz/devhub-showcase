@@ -28,6 +28,8 @@ export type DataTableProps<TData extends RowData> = {
   getRowId?: (row: TData, index: number) => string;
   /** Ids of rows to show as selected. The caller owns the selection state. */
   selectedRowIds?: readonly string[];
+  /** Caller-owned pagination and selection summary below the table. */
+  footer?: ReactNode;
   /** Controls above the table, such as view tabs and actions. */
   toolbar?: ReactNode;
 };
@@ -38,6 +40,7 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
   emptyMessage = "No results.",
+  footer,
   getRowId,
   selectedRowIds,
   toolbar,
@@ -49,7 +52,7 @@ export function DataTable<TData extends RowData>({
   return (
     <div className={cn("flex flex-col gap-(--spacing-md)", className)} data-slot="data-table">
       {toolbar}
-      <div className="overflow-x-auto rounded-lg border border-border bg-card">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
         <table className="w-full border-collapse text-left">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
@@ -95,6 +98,7 @@ export function DataTable<TData extends RowData>({
           </tbody>
         </table>
       </div>
+      {footer}
     </div>
   );
 }

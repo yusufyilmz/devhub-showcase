@@ -9,10 +9,10 @@ import type {
   ProfileActionResult,
   ProfileSaveInput,
 } from "@shared/runtime/studio";
+import { AssistantActionsProvider } from "@shared/runtime/studio";
 import type { ProfileSnapshot } from "@shared/types";
 import { editCvPath } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { AssistantActionsProvider } from "@shared/ui/providers";
 
 import { AiAssistantEditor } from "../studio/ai-assistant-editor";
 

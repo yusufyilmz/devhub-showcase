@@ -7,7 +7,7 @@ const meta = {
   component: Separator,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Layout/Separator",
+  title: "UI V2/Layout/Separator",
 } satisfies Meta<typeof Separator>;
 
 export default meta;

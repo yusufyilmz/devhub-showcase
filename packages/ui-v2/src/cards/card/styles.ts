@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
 export const cardVariants = cva(
-  "relative flex min-w-0 flex-col rounded-xl border text-card-foreground inset-shadow-[0_1px_0_color-mix(in_srgb,var(--card-foreground)_5%,transparent)] transition-[background-color,box-shadow,border-color] duration-200",
+  "relative flex min-w-0 flex-col rounded-xl border text-card-foreground inset-shadow-[0_1px_0_color-mix(in_srgb,var(--card-foreground)_5%,transparent)] motion-safe:transition-[background-color,box-shadow,border-color,translate,scale,transform] motion-safe:duration-[calc(var(--transition-fast)*var(--motion-scale,1))]",
   {
     defaultVariants: { layout: "stack", type: "default" },
     variants: {
@@ -22,14 +22,22 @@ export const cardVariants = cva(
   },
 );
 
-/** Hover and keyboard focus tint the border and surface. It never moves the card. */
+/** Actionable cards get a visible focus ring and optional elevation. */
 export const cardInteractionVariants = cva("", {
-  defaultVariants: { interaction: "lift" },
+  compoundVariants: [
+    {
+      className: "motion-safe:active:[scale:calc(1_-_0.03*var(--motion-scale,1))]",
+      interaction: "lift",
+      slotted: true,
+    },
+  ],
+  defaultVariants: { interaction: "static" },
   variants: {
     interaction: {
-      lift: "focus-within:border-[color-mix(in_srgb,var(--primary)_22%,var(--border))] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[color-mix(in_srgb,var(--primary)_22%,var(--border))] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))]",
+      lift: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [@media(hover:hover)_and_(pointer:fine)]:hover:border-primary/40 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:[translate:0_calc(-2px*var(--motion-scale,1))]",
       static: "",
     },
+    slotted: { false: "", true: "" },
   },
 });
 
@@ -92,44 +100,48 @@ export const cardBackdropVariants = cva("pointer-events-none absolute inset-0 -z
   },
 });
 
-/** Figma `spotlight`. A radial glow that rests on the top edge and follows a fine pointer. */
-export const cardSpotlightVariants = cva("pointer-events-none absolute inset-0 -z-10", {
-  defaultVariants: { spotlight: "none" },
-  variants: {
-    spotlight: {
-      accent:
-        "bg-[radial-gradient(220px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),color-mix(in_srgb,var(--accent)_45%,transparent),transparent_75%)]",
-      none: "hidden",
-      primary:
-        "bg-[radial-gradient(220px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),color-mix(in_srgb,var(--primary)_25%,transparent),transparent_75%)]",
-    },
-  },
-});
-
-/** Figma `Hover effect`. Hover and keyboard focus both trigger it; reduced motion drops the tilt. */
-export const cardHoverEffectVariants = cva(
-  "transition-[border-color,box-shadow,transform] duration-200 motion-reduce:transform-none",
+/** Figma `spotlight`. A tint layer clipped to the Card, visible on fine-pointer hover. */
+export const cardSpotlightVariants = cva(
+  "pointer-events-none absolute inset-0 -z-10 opacity-0 motion-safe:transition-opacity motion-safe:duration-[calc(var(--transition-fast)*var(--motion-scale,1))] motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-hover/card:opacity-(--motion-decor)",
   {
-    defaultVariants: { hoverEffect: "none" },
+    defaultVariants: { spotlight: "none" },
     variants: {
-      hoverEffect: {
-        glow: "hover:border-primary/40 hover:shadow-lg focus-within:border-primary/40 focus-within:shadow-lg",
-        "glow-and-tilt":
-          "hover:border-primary/40 hover:shadow-lg hover:[transform:perspective(800px)_rotateX(2deg)_rotateY(-2deg)] focus-within:border-primary/40 focus-within:shadow-lg focus-within:[transform:perspective(800px)_rotateX(2deg)_rotateY(-2deg)]",
-        none: "",
-        tilt: "hover:[transform:perspective(800px)_rotateX(2deg)_rotateY(-2deg)] focus-within:[transform:perspective(800px)_rotateX(2deg)_rotateY(-2deg)]",
+      spotlight: {
+        accent:
+          "bg-[radial-gradient(circle_96px_at_var(--spot-x,50%)_var(--spot-y,50%),color-mix(in_srgb,var(--accent)_45%,transparent),transparent_75%)]",
+        none: "hidden",
+        primary:
+          "bg-[radial-gradient(circle_220px_at_var(--spot-x,50%)_var(--spot-y,50%),color-mix(in_srgb,var(--primary)_15%,transparent),transparent_75%)]",
       },
     },
   },
 );
+
+const hoverGlow =
+  "[@media(hover:hover)_and_(pointer:fine)]:hover:border-primary/40 motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_16px_--alpha(var(--primary)/18%)] focus-within:border-primary/40 motion-safe:focus-within:shadow-[0_0_16px_--alpha(var(--primary)/18%)]";
+const hoverTilt =
+  "motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:[transform:perspective(900px)_rotateX(calc(3deg*var(--motion-scale,1)))_rotateY(calc(-3deg*var(--motion-scale,1)))] motion-safe:focus-within:[transform:perspective(900px)_rotateX(calc(3deg*var(--motion-scale,1)))_rotateY(calc(-3deg*var(--motion-scale,1)))]";
+
+/** Figma `Hover effect`. Pointer hover and keyboard focus share the treatment. */
+export const cardHoverEffectVariants = cva("", {
+  defaultVariants: { hoverEffect: "none" },
+  variants: {
+    hoverEffect: {
+      glow: hoverGlow,
+      "glow-and-tilt": `${hoverGlow} ${hoverTilt}`,
+      none: "",
+      tilt: hoverTilt,
+    },
+  },
+});
 
 /** Figma `Animation`. Uses the src/motion presets, which follow the motion preferences. */
 export const cardMotionVariants = cva("", {
   defaultVariants: { motion: "none" },
   variants: {
     motion: {
-      entrance: "motion-reveal",
-      "fade-in": "motion-fade",
+      entrance: "motion-reveal [--motion-reveal-duration:var(--transition-medium)]",
+      "fade-in": "motion-fade [--motion-fade-duration:var(--transition-smooth)]",
       float: "motion-float",
       none: "",
       pulse: "motion-pulse",

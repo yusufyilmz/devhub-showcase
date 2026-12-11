@@ -21,7 +21,7 @@ const meta = {
   component: CommentReactions,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Socials/CommentReactions",
+  title: "UI V2/Socials/Comment Reactions",
 } satisfies Meta<typeof CommentReactions>;
 
 export default meta;

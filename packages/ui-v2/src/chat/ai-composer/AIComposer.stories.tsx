@@ -18,7 +18,7 @@ const meta = {
   component: AIComposer,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI v2/Chat/AIComposer",
+  title: "UI V2/Chat/AI Composer",
 } satisfies Meta<typeof AIComposer>;
 
 export default meta;

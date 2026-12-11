@@ -8,7 +8,7 @@ const meta = {
   component: Checkbox,
   parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Forms/Checkbox",
+  title: "UI V2/Forms/Checkbox",
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

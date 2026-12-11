@@ -26,7 +26,7 @@ const line = "fill-none stroke-primary";
 
 /**
  * The assistant robot. It is decorative: the name of the assistant must be visible nearby.
- * Colours come from the theme's primary token, so the avatar follows the active theme.
+ * Colours are mixed from the theme's primary token (light body, dark face, light eyes), as on the live site.
  */
 export function AgentAvatar({
   agent = "studio",
@@ -40,6 +40,7 @@ export function AgentAvatar({
       className={cn("size-full overflow-visible", className)}
       data-activity={activity}
       data-agent={agent}
+      data-part="body"
       data-slot="agent-avatar"
       viewBox="0 0 88 88"
       {...props}
@@ -57,7 +58,7 @@ export function AgentAvatar({
         <path className={line} d="M9 41h8m54 0h8M11 35v12m66-12v12" strokeWidth={3} />
       )}
       <rect
-        className="fill-primary/60 stroke-primary"
+        className="fill-[color-mix(in_srgb,var(--primary)_62%,white)] stroke-primary"
         height="22"
         rx="10"
         strokeWidth={2}
@@ -65,9 +66,9 @@ export function AgentAvatar({
         x="26"
         y="55"
       />
-      <path className={line} d="m29 60-7 7M36 74v5m16-5v5" strokeLinecap="round" strokeWidth={3} />
+      <path className={line} d="m29 60-7 7M36 74v5m16-5v5" strokeLinecap="round" strokeWidth={4} />
       <rect
-        className="fill-primary/60 stroke-primary"
+        className="fill-[color-mix(in_srgb,var(--primary)_62%,white)] stroke-primary"
         height="40"
         rx="17"
         strokeWidth={2}
@@ -75,50 +76,73 @@ export function AgentAvatar({
         x="17"
         y="20"
       />
-      <rect className="fill-primary" height="27" rx="11" width="42" x="23" y="27" />
+      <rect
+        className="fill-[color-mix(in_srgb,var(--primary)_35%,black)]"
+        height="27"
+        rx="11"
+        width="42"
+        x="23"
+        y="27"
+      />
       <path
-        className="fill-none stroke-primary-foreground"
+        className="fill-none stroke-[color-mix(in_srgb,var(--primary)_28%,white)]"
         d={eyePaths[activity]}
+        data-part="eyes"
         strokeLinecap="round"
         strokeWidth={3}
       />
       {activity === "thinking" && (
-        <g className="fill-none stroke-primary" strokeWidth={2}>
+        <g className="fill-none stroke-primary" data-part="thoughts" strokeWidth={2}>
           <circle cx="66" cy="21" r="2" />
           <circle cx="73" cy="15" r="3" />
           <circle cx="81" cy="8" r="4" />
         </g>
       )}
       {activity === "writing" && (
-        <path className={line} d="m62 58 10 13m-12-13 3-2 11 14-4 2Z" strokeWidth={3} />
+        <path
+          className={line}
+          d="m62 58 10 13m-12-13 3-2 11 14-4 2Z"
+          data-part="pencil"
+          strokeWidth={3}
+        />
       )}
       {activity === "happy" && (
         <path className={line} d="M73 22v10m-5-5h10" strokeLinecap="round" strokeWidth={3} />
       )}
       {activity === "error" && (
         <path
-          className="fill-none stroke-primary-foreground"
+          className="fill-none stroke-[color-mix(in_srgb,var(--primary)_28%,white)]"
           d="M38 49q6-5 12 0"
           strokeLinecap="round"
           strokeWidth={3}
         />
       )}
       {agent === "studio" && (
-        <path className={line} d="m35 64 4 3-4 3m9 0h8" strokeLinecap="round" strokeWidth={3} />
+        <path
+          className="fill-none stroke-[color-mix(in_srgb,var(--primary)_35%,black)]"
+          d="m35 64 4 3-4 3m9 0h8"
+          strokeLinecap="round"
+          strokeWidth={2}
+        />
       )}
       {agent === "portfolio" && (
-        <path className={line} d="M38 64h12m-12 5h8" strokeLinecap="round" strokeWidth={3} />
+        <path
+          className="fill-none stroke-[color-mix(in_srgb,var(--primary)_35%,black)]"
+          d="M38 64h12m-12 5h8"
+          strokeLinecap="round"
+          strokeWidth={2}
+        />
       )}
       {agent === "fitness" && (
         <path
-          className={line}
+          className="fill-none stroke-[color-mix(in_srgb,var(--primary)_35%,black)]"
           d="M33 67h5l3-4 4 8 3-4h7"
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth={3}
+          strokeWidth={2}
         />
       )}
-      <path className={line} d="m59 60 7 7" strokeLinecap="round" strokeWidth={3} />
+      <path className={line} d="m59 60 7 7" data-part="arm" strokeLinecap="round" strokeWidth={4} />
     </svg>
   );
 }

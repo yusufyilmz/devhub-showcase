@@ -7,7 +7,7 @@ const meta = {
   component: UserMenuTrigger,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI v2/Navigation/UserMenuTrigger",
+  title: "UI V2/Navigation/User Menu Trigger",
 } satisfies Meta<typeof UserMenuTrigger>;
 
 export default meta;
