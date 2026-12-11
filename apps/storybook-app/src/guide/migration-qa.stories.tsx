@@ -10,7 +10,7 @@ import { ThemeScope } from "@shared/ui-v2/theme-scope";
 
 const meta = {
   parameters: { a11y: { test: "error" }, layout: "fullscreen" },
-  title: "Storybook/Guide/Migration Qa",
+  title: "Migration QA",
 } satisfies Meta;
 
 export default meta;

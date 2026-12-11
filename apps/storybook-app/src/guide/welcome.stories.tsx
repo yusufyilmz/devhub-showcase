@@ -9,7 +9,7 @@ const meta = {
     controls: { disable: true },
     layout: "fullscreen",
   },
-  title: "Storybook/Guide/Welcome",
+  title: "Introduction",
 } satisfies Meta;
 
 export default meta;
