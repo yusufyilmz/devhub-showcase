@@ -882,6 +882,9 @@ importers:
       '@shared/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
+      '@shared/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       '@shared/ui':
         specifier: workspace:*
         version: link:../../packages/ui

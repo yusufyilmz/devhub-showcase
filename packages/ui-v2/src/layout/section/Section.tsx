@@ -8,6 +8,8 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
   /** Optional decorative layer behind the section content. */
   background?: ReactNode;
   children?: ReactNode;
+  /** Optional foreground media rendered between the header and the body. */
+  cover?: ReactNode;
   /** Usually a SectionFooter. Rendered after the content. */
   footer?: ReactNode;
   /** Usually a SectionHeader. Rendered before the content. */
@@ -31,6 +33,7 @@ export function Section({
   background,
   children,
   className,
+  cover,
   footer,
   header,
   layout = "contained",
@@ -48,6 +51,7 @@ export function Section({
         </div>
       )}
       {header}
+      {cover}
       {children}
       {footer}
     </section>

@@ -32,6 +32,7 @@ No public package export map or main entry is declared.
 | ---------------------------- | ---------------- | --------------- |
 | `@shared/billing`            | `workspace:*`    | dependencies    |
 | `@shared/runtime`            | `workspace:*`    | dependencies    |
+| `@shared/types`              | `workspace:*`    | dependencies    |
 | `@shared/ui`                 | `workspace:*`    | dependencies    |
 | `@shared/ui-v2`              | `workspace:*`    | dependencies    |
 | `react`                      | `19.3.1`         | dependencies    |

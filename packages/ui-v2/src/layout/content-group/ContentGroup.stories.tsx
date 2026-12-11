@@ -3,16 +3,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Paper } from "../paper";
 import { ContentGroup } from "./ContentGroup";
 
-const blocks = (
-  <>
-    <Paper title="Research" titleLevel={3}>
-      <p className="m-0 text-sm text-muted-foreground">Interviews shaped the onboarding.</p>
-    </Paper>
-    <Paper title="Identity" titleLevel={3}>
-      <p className="m-0 text-sm text-muted-foreground">A calmer palette and clearer type.</p>
-    </Paper>
-  </>
-);
+const blocks = [
+  <Paper key="research" title="Research" titleLevel={3}>
+    <p className="m-0 text-sm text-muted-foreground">Interviews shaped the onboarding.</p>
+  </Paper>,
+  <Paper key="identity" title="Identity" titleLevel={3}>
+    <p className="m-0 text-sm text-muted-foreground">A calmer palette and clearer type.</p>
+  </Paper>,
+];
 
 const meta = {
   args: { children: blocks, layout: "stack" },
@@ -38,4 +36,19 @@ export const Variants: Story = {
       ))}
     </div>
   ),
+};
+
+export const Masonry: Story = {
+  args: {
+    children: [
+      ...blocks,
+      <Paper key="publishing" title="Publishing" titleLevel={3}>
+        <p className="m-0 text-sm text-muted-foreground">
+          Reusable sections kept the editorial team independent. An accessible component library
+          gave them more room to experiment.
+        </p>
+      </Paper>,
+    ],
+    layout: "masonry",
+  },
 };

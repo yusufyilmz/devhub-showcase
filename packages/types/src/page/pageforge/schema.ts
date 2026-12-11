@@ -166,7 +166,7 @@ const menu = z.strictObject({
   currency: z.enum(["EUR", "GBP", "USD", "TRY"]),
 });
 
-const listItem = z.strictObject({
+export const pageForgeListItemSchema = z.strictObject({
   body: z.string().max(pageForgeListLimits.body).optional(),
   highlight: z.boolean().optional(),
   icon: z.enum(pageForgeListIcons).optional(),
@@ -175,7 +175,7 @@ const listItem = z.strictObject({
   url: httpsUrl.optional(),
 });
 
-const galleryImage = z.strictObject({
+export const pageForgeGalleryImageSchema = z.strictObject({
   alt: z.string().max(pageForgeGalleryLimits.alt),
   assetId: pageForgeIdSchema,
   caption: z.string().max(pageForgeGalleryLimits.caption).optional(),
@@ -206,14 +206,14 @@ const sectionV1 = z.discriminatedUnion("kind", [
   z.strictObject({
     body: z.string().max(3000).optional(),
     heading: title.optional(),
-    items: z.array(listItem).max(pageForgeListLimits.items),
+    items: z.array(pageForgeListItemSchema).max(pageForgeListLimits.items),
     kind: z.literal("list"),
     schemaVersion: z.literal(1),
   }),
   z.strictObject({
     body: z.string().max(3000).optional(),
     heading: title.optional(),
-    images: z.array(galleryImage).max(pageForgeGalleryLimits.images),
+    images: z.array(pageForgeGalleryImageSchema).max(pageForgeGalleryLimits.images),
     kind: z.literal("gallery"),
     schemaVersion: z.literal(1),
   }),

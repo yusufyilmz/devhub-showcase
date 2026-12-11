@@ -2,6 +2,22 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { MediaFigure } from "../../displays/media-figure";
+import { WorkMedia } from "../../displays/work-media";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../forms/tabs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../../overlays/accordion";
+import { CollectionGrid } from "../collection-grid";
+import { Flex } from "../flex";
+import { Paper } from "../paper";
+import { SectionBackground } from "../section-background";
+import { SectionContent } from "../section-content";
+import { SectionFooter } from "../section-footer";
+import { SectionHeader } from "../section-header";
 import { LayoutSurfacePatterns, ResponsiveLayoutReview } from "./LayoutReview.examples";
 import { Section } from "./Section";
 
@@ -41,20 +57,108 @@ export const WithHeaderAndFooter: Story = {
   args: {
     "aria-labelledby": "selected-work-heading",
     footer: (
-      <footer className="flex flex-wrap items-center justify-between gap-lg border-t border-border pt-lg">
-        <p className="m-0 text-sm text-muted-foreground">Have something in mind?</p>
-        <Button variant="outline">Get in touch</Button>
-      </footer>
+      <SectionFooter
+        actions={<Button variant="outline">Get in touch</Button>}
+        supportingText="Have something in mind?"
+      />
     ),
     header: (
-      <div className="flex flex-col gap-s">
-        <h2 className="m-0 text-section font-semibold" id="selected-work-heading">
-          Selected work
-        </h2>
-        <p className="m-0 text-muted-foreground">Projects that made things clearer.</p>
-      </div>
+      <SectionHeader
+        description="Projects that made things clearer."
+        id="selected-work-heading"
+        level={2}
+        title="Selected work"
+      />
     ),
   },
+};
+
+export const ComposedSection: Story = {
+  parameters: {
+    chromatic: { viewports: [390, 1440] },
+    docs: {
+      description: {
+        story:
+          "Section provides the layout and slots. MediaFigure fills the cover slot. SectionContent holds the shared Tabs, Accordion, CollectionGrid and Flex components.",
+      },
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const section = within(canvas.getByRole("region", { name: "Design services" }));
+    await expect(
+      section.getByRole("img", { name: "Illustrated research field notes" }),
+    ).toBeVisible();
+    const services = section.getByRole("tab", { name: "Services" });
+    services.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(section.getByRole("tab", { name: "Process" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    const research = section.getByRole("button", { name: "Research" });
+    research.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(research).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      section.getByText("We interview customers and test the main flows."),
+    ).toBeVisible();
+    await userEvent.keyboard("{Enter}");
+    await expect(research).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(services);
+    await expect(section.getByRole("heading", { name: "Product design" })).toBeVisible();
+  },
+  render: () => (
+    <Section
+      aria-labelledby="design-services-heading"
+      background={<SectionBackground className="h-full" surface="muted" />}
+      cover={
+        <MediaFigure caption="Field notes from a design research project">
+          <WorkMedia imageUrl="/masonry/field-notes.svg" title="Illustrated research field notes" />
+        </MediaFigure>
+      }
+      footer={<SectionFooter supportingText="Each project starts with a discovery session." />}
+      header={<SectionHeader id="design-services-heading" level={2} title="Design services" />}
+    >
+      <SectionContent>
+        <Tabs defaultValue="services">
+          <TabsList aria-label="Design services information" variant="line">
+            <TabsTrigger value="services">Services</TabsTrigger>
+            <TabsTrigger value="process">Process</TabsTrigger>
+          </TabsList>
+          <TabsContent value="services">
+            <CollectionGrid columns={2}>
+              <Paper title="Product design" titleLevel={3}>
+                <Flex gap="sm" wrap>
+                  <span>Flows</span>
+                  <span>Prototypes</span>
+                </Flex>
+              </Paper>
+              <Paper title="Design systems" titleLevel={3}>
+                <Flex gap="sm" wrap>
+                  <span>Tokens</span>
+                  <span>Components</span>
+                </Flex>
+              </Paper>
+            </CollectionGrid>
+          </TabsContent>
+          <TabsContent value="process">
+            <Accordion collapsible type="single">
+              <AccordionItem value="research">
+                <AccordionTrigger>Research</AccordionTrigger>
+                <AccordionContent>We interview customers and test the main flows.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="delivery">
+                <AccordionTrigger>Delivery</AccordionTrigger>
+                <AccordionContent>
+                  We hand over tested components and usage guides.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </TabsContent>
+        </Tabs>
+      </SectionContent>
+    </Section>
+  ),
 };
 
 export const ResponsiveReview: Story = {

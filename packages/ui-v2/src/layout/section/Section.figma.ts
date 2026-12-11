@@ -12,9 +12,10 @@ const layout = instance.getEnum("Layout", {
   Contained: "contained",
   Reading: "reading",
 });
+const cover = instance.getBoolean("Show cover#2910:0") ? instance.getSlot("Cover") : undefined;
 
 export default {
-  example: figma.code`<Section${renderProp("layout", layout)}>{/* SectionContent */}</Section>`,
+  example: figma.code`<Section${renderProp("layout", layout)}${cover?.length ? figma.code` cover={<>${cover}</>}` : ""}>{/* SectionContent */}</Section>`,
   id: "mydevstudio-v2-section",
   imports: ['import { Section } from "@shared/ui-v2/section";'],
   metadata: { nestable: true },

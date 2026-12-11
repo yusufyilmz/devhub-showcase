@@ -110,6 +110,7 @@
 - [Reviewed scheduled publication — task 16](#scheduled-publication)
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
+- [PageForge Services composition fixture](#pageforge-services-composition)
 - [Features Bento and Walkthrough](#section-library-features)
 - [Section Library layout reconciliation](#section-library-layouts)
 - [Private section templates and reviewed JSON import/export](#section-templates)
@@ -234,6 +235,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
+| PageForge Services composition fixture | Local Storybook and a serialized Services document | [Open guide](#pageforge-services-composition) |
 | Features Bento and Walkthrough | Local Storybook and portfolio section editor | [Open guide](#section-library-features) |
 | Section Library layout reconciliation | Local Storybook and portfolio section options | [Open guide](#section-library-layouts) |
 | Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
@@ -1758,6 +1760,23 @@ Return to the [manual testing index](#index).
 | 4 | [Numbered editorial](http://127.0.0.1:6006/?path=/story/ui-sections-services-section--editorial) | `/?path=/story/ui-sections-services-section--editorial` | Review desktop and phone in light mode, then switch to Copper Dark. | Desktop puts the number, title and description in one row. Phone stacks those fields and retains the list rules and reading order. | Chromium checked 1440 and 375 px, and the story test confirmed heading order. |
 | 5 | [Live Section Preview](http://127.0.0.1:6006/?path=/story/ui-sections-live-section-preview--services) | `/?path=/story/ui-sections-live-section-preview--services` | Open the Services preview and switch to Compact. | The selected renderer fits the constrained preview. | Shared preview story and focused unit tests passed. |
 | 6 | [Portfolio editor](http://localhost:3100/desktop-library-owner/edit) | `/desktop-library-owner/edit` | Switch a fixture Services section to Editorial list, save and reload. | Authored text and the selected layout persist. | Not run |
+
+Return to the [manual testing index](#index).
+
+---
+
+## pageforge-services-composition
+
+**Scope and prerequisites** — Run `pnpm storybook`. The PFG-129 fixture starts from a fictional PageForge v1 Services list. Its controls save and reload JSON in memory for the active story. Database and published-path acceptance belong to the downstream integration.
+
+The [Figma section master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1413) provides the outer layout and slots. The cover uses [MediaFigure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2572-3215). Accordion and Tabs can be placed inside SectionContent alongside CollectionGrid, Flex and ContentGroup.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Inherited theme](http://127.0.0.1:6006/?path=/story/migration-qa-services-composition--inherited-theme) | `/?path=/story/migration-qa-services-composition--inherited-theme` | Compare 390 and 1440 px, then change the theme from the toolbar. | The three service cards remain in source order. The grid stacks on the phone and uses three columns on desktop. | Local Chromium confirmed layout and source order. Manual toolbar switching was not run. |
+| 2 | [Independent dark preview](http://127.0.0.1:6006/?path=/story/migration-qa-services-composition--independent-dark-preview) | `/?path=/story/migration-qa-services-composition--independent-dark-preview` | Open with the Storybook theme set to Light. | The section keeps its Sand Dark appearance and readable heading and card text. | Local Chromium confirmed the Sand Dark scope in a Light story. |
+| 3 | [Save and reload](http://127.0.0.1:6006/?path=/story/migration-qa-services-composition--save-and-reload) | `/?path=/story/migration-qa-services-composition--save-and-reload` | Enable Masonry and Cover, select Save fixture, disable both controls, and select Reload saved fixture. | Masonry and the foreground image return, with the original service IDs and order. The image is between the heading and services. | The Storybook play test and local Chromium confirmed cover loading and restoration, service IDs and responsive Masonry columns. |
+| 4 | [Composed section](http://127.0.0.1:6006/?path=/story/ui-v2-layout-section--composed-section) | `/?path=/story/ui-v2-layout-section--composed-section` | Compare 390 and 1440 px. Focus Services, press Right Arrow, focus Research and press Enter twice. | The grid stacks on the phone, Process becomes selected, Research opens and closes, and the footer stays below the body. | Local Chromium confirmed keyboard operation, slot order and responsive columns at 390, 768 and 1440 px. |
 
 Return to the [manual testing index](#index).
 
