@@ -6,7 +6,7 @@ import { type FC, useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import { Button } from "@shared/ui/button";
-import { Typography } from "@shared/ui/typography";
+import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { type CommentReply, commentsStore, useCommentStore } from "../../stores/commentStore";

@@ -1,18 +1,120 @@
+// @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Button } from "./Button";
 
 describe("Button", () => {
   afterEach(cleanup);
-  it("styles the slotted link itself without nesting interactive controls", () => {
+
+  it("renders a native button with type=button by default", () => {
+    render(<Button>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.tagName).toBe("BUTTON");
+    expect(button.getAttribute("type")).toBe("button");
+  });
+
+  it("uses the press motion class only when enabled and not loading", () => {
+    const { rerender } = render(<Button>Save</Button>);
+    expect(screen.getByRole("button").classList.contains("motion-press")).toBe(true);
+
+    rerender(<Button disabled>Save</Button>);
+    expect(screen.getByRole("button").classList.contains("motion-press")).toBe(false);
+
+    rerender(<Button loading>Save</Button>);
+    expect(screen.getByRole("button").classList.contains("motion-press")).toBe(false);
+  });
+
+  it("keeps its label in place and shows a spinner while loading", () => {
     render(
-      <Button asChild variant="outline">
-        <a href="/demo">View work</a>
+      <Button loading loadingLabel="Saving">
+        Save
       </Button>,
     );
-    const link = screen.getByRole("link", { name: "View work" });
-    expect(link.dataset.slot).toBe("button");
-    expect(screen.queryByRole("button")).toBeNull();
+    const button = screen.getByRole("button", { name: "Saving" });
+    expect(button.getAttribute("aria-busy")).toBe("true");
+    expect(button.hasAttribute("disabled")).toBe(true);
+    expect(screen.getByText("Save")).toBeTruthy();
+    expect(screen.getByRole("status")).toBeTruthy();
+  });
+
+  it("does not fire clicks while loading", () => {
+    const onClick = vi.fn();
+    render(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    );
+    screen.getByRole("button").click();
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("drops the decorative press class when unstyled", () => {
+    render(<Button unstyled>Raw</Button>);
+    const button = screen.getByRole("button");
+    expect(button.classList.contains("motion-press")).toBe(false);
+    expect(button.getAttribute("data-variant")).toBeNull();
+  });
+
+  it("exposes variant and size as data attributes", () => {
+    render(
+      <Button size="sm" variant="outline">
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    expect(button.getAttribute("data-variant")).toBe("outline");
+    expect(button.getAttribute("data-size")).toBe("sm");
+  });
+
+  it("supports the compact icon-control dimensions and accessible loading state", () => {
+    const { rerender } = render(
+      <Button
+        aria-label="Save changes"
+        presentation="icon"
+        size="xs"
+        type="submit"
+        variant="outline"
+      >
+        <span aria-hidden="true">+</span>
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Save changes" });
+    expect(button.getAttribute("type")).toBe("submit");
+    expect(button.className).toContain("size-6");
+    expect(button.className).toContain("rounded-md");
+    expect(button.className).toContain("border-border ");
+
+    rerender(
+      <Button
+        aria-label="Save changes"
+        loading
+        loadingLabel="Saving"
+        presentation="icon"
+        type="submit"
+      >
+        <span aria-hidden="true">+</span>
+      </Button>,
+    );
+    expect(button.getAttribute("aria-busy")).toBe("true");
+    expect(button.hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("status", { name: "Saving" })).toBeTruthy();
+  });
+
+  it("supports expressive sizing, icons and appearance on the Button API", () => {
+    render(
+      <Button
+        appearance="glass"
+        presentation="expressive"
+        startIcon={<span aria-hidden="true">+</span>}
+      >
+        Create project
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Create project" });
+    expect(button.getAttribute("data-slot")).toBe("button");
+    expect(button.getAttribute("data-appearance")).toBe("glass");
+    expect(button.className).toContain("min-h-[46px]");
+    expect(button.textContent).toBe("+Create project");
   });
 });

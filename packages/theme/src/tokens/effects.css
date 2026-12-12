@@ -5,12 +5,25 @@
  * them, so components without an effect look exactly as before. Pick a level
  * with data-effect-intensity on any scope; Balanced is the default.
  * "none" removes decoration only, never content, outlines or keyboard focus.
- * Motion, scroll and spring values follow Figma "Proposals / Effect intensity"; the
- * multipliers below follow "Proposals / Motion accessibility".
+ * Motion, scroll and spring values follow Figma "Effects / Intensity"; the
+ * multipliers below follow "Motion / Accessibility".
  */
+/* Resolve colour aliases where a nested theme sets its palette. */
 :root,
+[data-theme],
+[data-brand],
+[data-accent],
 [data-effect-intensity="balanced"] {
   --effect-glow-color: var(--primary);
+  --effect-glass-color: var(--card);
+  --effect-gradient-start: var(--primary);
+  --effect-gradient-end: var(--accent);
+  --effect-shine-color: var(--primary-foreground);
+  --effect-glass-border-color: var(--border);
+}
+
+:root,
+[data-effect-intensity="balanced"] {
   --effect-glow-opacity: 40%;
   --effect-glow-blur: 20px;
   --effect-glow-spread: 0px;
@@ -20,7 +33,6 @@
   --effect-ambient-shadow-y: 20px;
   --effect-ambient-shadow-spread: -8px;
 
-  --effect-glass-color: var(--card);
   --effect-glass-opacity: 30%;
   --effect-frosted-opacity: 68%;
   --effect-translucent-opacity: 40%;
@@ -28,21 +40,27 @@
   --effect-frosted-blur: 16px;
   --effect-glass-border-opacity: 40%;
 
-  --effect-gradient-start: var(--primary);
-  --effect-gradient-end: var(--accent);
   --effect-gradient-opacity: 100%;
 
   --effect-border-width: 2px;
   --effect-beam-width: 3px;
   --effect-beam-intensity: 100%;
   --effect-shine-opacity: 100%;
+  --effect-beam-duration: 4s;
+  --effect-beam-track-opacity: 18%;
+  --effect-beam-rest-angle: 220deg;
+  --effect-shine-angle: 105deg;
+  --effect-shine-strength: 36%;
+  --effect-shine-duration: 1.1s;
+  --effect-shine-easing: var(--ease-out-expo);
+  --effect-reflective-opacity: 100%;
+  --effect-iridescent-angle: 120deg;
 
   --effect-pattern-size: 24px;
   --effect-pattern-gap: 22px;
   --effect-pattern-opacity: 32%;
 
   --effect-gradient-angle: 135deg;
-  --effect-glass-border-color: var(--border);
 
   --effect-mask-size: 65%;
   --effect-mask-position: 50%;
@@ -85,6 +103,15 @@
   --effect-beam-width: 0px;
   --effect-beam-intensity: 0%;
   --effect-shine-opacity: 0%;
+  --effect-beam-duration: 4s;
+  --effect-beam-track-opacity: 0%;
+  --effect-beam-rest-angle: 220deg;
+  --effect-shine-angle: 105deg;
+  --effect-shine-strength: 0%;
+  --effect-shine-duration: 1.1s;
+  --effect-shine-easing: var(--ease-out-expo);
+  --effect-reflective-opacity: 0%;
+  --effect-iridescent-angle: 120deg;
   --effect-pattern-size: 24px;
   --effect-pattern-gap: 22px;
   --effect-pattern-opacity: 0%;
@@ -127,6 +154,15 @@
   --effect-beam-width: 2px;
   --effect-beam-intensity: 55%;
   --effect-shine-opacity: 55%;
+  --effect-beam-duration: 6s;
+  --effect-beam-track-opacity: 10%;
+  --effect-beam-rest-angle: 220deg;
+  --effect-shine-angle: 105deg;
+  --effect-shine-strength: 36%;
+  --effect-shine-duration: 1.1s;
+  --effect-shine-easing: var(--ease-out-expo);
+  --effect-reflective-opacity: 55%;
+  --effect-iridescent-angle: 120deg;
   --effect-pattern-size: 16px;
   --effect-pattern-gap: 32px;
   --effect-pattern-opacity: 15%;
@@ -169,6 +205,15 @@
   --effect-beam-width: 3px;
   --effect-beam-intensity: 100%;
   --effect-shine-opacity: 100%;
+  --effect-beam-duration: 3s;
+  --effect-beam-track-opacity: 24%;
+  --effect-beam-rest-angle: 220deg;
+  --effect-shine-angle: 105deg;
+  --effect-shine-strength: 36%;
+  --effect-shine-duration: 1.1s;
+  --effect-shine-easing: var(--ease-out-expo);
+  --effect-reflective-opacity: 100%;
+  --effect-iridescent-angle: 120deg;
   --effect-pattern-size: 32px;
   --effect-pattern-gap: 16px;
   --effect-pattern-opacity: 50%;
@@ -192,8 +237,99 @@
   --effect-spring-mass: 1;
 }
 
+/* Individual values override the preset on this element and inherit down its subtree.
+ * Keep the preset in browsers without typed attr(). Motion overrides live in motion.css. */
+@supports (opacity: attr(data-effect-glow-opacity type(<percentage>))) {
+  [data-effect-glow-color] {
+    --effect-glow-color: attr(data-effect-glow-color type(<color>), inherit);
+  }
+  [data-effect-glow-opacity] {
+    --effect-glow-opacity: attr(data-effect-glow-opacity type(<percentage>), inherit);
+  }
+  [data-effect-glow-blur] {
+    --effect-glow-blur: attr(data-effect-glow-blur type(<length>), inherit);
+  }
+  [data-effect-glow-spread] {
+    --effect-glow-spread: attr(data-effect-glow-spread type(<length>), inherit);
+  }
+  [data-effect-ambient-shadow-opacity] {
+    --effect-ambient-shadow-opacity: attr(
+      data-effect-ambient-shadow-opacity
+      type(<percentage>),
+      inherit
+    );
+  }
+  [data-effect-ambient-shadow-blur] {
+    --effect-ambient-shadow-blur: attr(data-effect-ambient-shadow-blur type(<length>), inherit);
+  }
+  [data-effect-ambient-shadow-y] {
+    --effect-ambient-shadow-y: attr(data-effect-ambient-shadow-y type(<length>), inherit);
+  }
+  [data-effect-ambient-shadow-spread] {
+    --effect-ambient-shadow-spread: attr(data-effect-ambient-shadow-spread type(<length>), inherit);
+  }
+  [data-effect-glass-opacity] {
+    --effect-glass-opacity: attr(data-effect-glass-opacity type(<percentage>), inherit);
+  }
+  [data-effect-frosted-opacity] {
+    --effect-frosted-opacity: attr(data-effect-frosted-opacity type(<percentage>), inherit);
+  }
+  [data-effect-translucent-opacity] {
+    --effect-translucent-opacity: attr(data-effect-translucent-opacity type(<percentage>), inherit);
+  }
+  [data-effect-glass-blur] {
+    --effect-glass-blur: attr(data-effect-glass-blur type(<length>), inherit);
+  }
+  [data-effect-frosted-blur] {
+    --effect-frosted-blur: attr(data-effect-frosted-blur type(<length>), inherit);
+  }
+  [data-effect-glass-border-opacity] {
+    --effect-glass-border-opacity: attr(
+      data-effect-glass-border-opacity
+      type(<percentage>),
+      inherit
+    );
+  }
+  [data-effect-gradient-angle] {
+    --effect-gradient-angle: attr(data-effect-gradient-angle type(<angle>), inherit);
+  }
+  [data-effect-gradient-opacity] {
+    --effect-gradient-opacity: attr(data-effect-gradient-opacity type(<percentage>), inherit);
+  }
+  [data-effect-border-width] {
+    --effect-border-width: attr(data-effect-border-width type(<length>), inherit);
+  }
+  [data-effect-beam-width] {
+    --effect-beam-width: attr(data-effect-beam-width type(<length>), inherit);
+  }
+  [data-effect-beam-intensity] {
+    --effect-beam-intensity: attr(data-effect-beam-intensity type(<percentage>), inherit);
+  }
+  [data-effect-shine-opacity] {
+    --effect-shine-opacity: attr(data-effect-shine-opacity type(<percentage>), inherit);
+  }
+  [data-effect-pattern-size] {
+    --effect-pattern-size: attr(data-effect-pattern-size type(<length>), inherit);
+  }
+  [data-effect-pattern-gap] {
+    --effect-pattern-gap: attr(data-effect-pattern-gap type(<length>), inherit);
+  }
+  [data-effect-pattern-opacity] {
+    --effect-pattern-opacity: attr(data-effect-pattern-opacity type(<percentage>), inherit);
+  }
+  [data-effect-mask-size] {
+    --effect-mask-size: attr(data-effect-mask-size type(<percentage>), inherit);
+  }
+  [data-effect-mask-position] {
+    --effect-mask-position: attr(data-effect-mask-position type(<percentage>), inherit);
+  }
+  [data-effect-mask-feather] {
+    --effect-mask-feather: attr(data-effect-mask-feather type(<percentage>), inherit);
+  }
+}
+
 /*
- * Motion accessibility (Figma "Proposals / Motion accessibility"). 1 allows, 0 blocks.
+ * Motion accessibility (Figma "Motion / Accessibility"). 1 allows, 0 blocks.
  * Multiply durations and distances by the multipliers so reduced motion lands on the final state.
  * Continuous loops stay off unless a feature turns them on with a pause control.
  */
@@ -206,10 +342,57 @@
   --effect-distance-multiplier: 1;
 }
 
-[data-transition="none"],
-[data-animation="none"] {
+/* A local opt-in cannot undo reduced motion or enable pointer effects on touch. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-effect-allow-motion="1"] {
+    --effect-allow-motion: 1;
+  }
+  [data-effect-allow-parallax="1"] {
+    --effect-allow-parallax: 1;
+  }
+  [data-effect-allow-continuous="1"] {
+    --effect-allow-continuous: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-effect-allow-pointer-effects="1"] {
+      --effect-allow-pointer-effects: 1;
+    }
+  }
+
+  @supports (opacity: attr(data-effect-glow-opacity type(<percentage>))) {
+    [data-effect-duration-multiplier] {
+      --effect-duration-multiplier: attr(data-effect-duration-multiplier type(<number>), inherit);
+    }
+    [data-effect-distance-multiplier] {
+      --effect-distance-multiplier: attr(data-effect-distance-multiplier type(<number>), inherit);
+    }
+  }
+}
+
+[data-effect-allow-parallax="0"] {
+  --effect-allow-parallax: 0;
+}
+[data-effect-allow-pointer-effects="0"] {
+  --effect-allow-pointer-effects: 0;
+}
+[data-effect-allow-continuous="0"] {
+  --effect-allow-continuous: 0;
+}
+
+/* Disable the whole scope, including descendants trying to re-enable individual effects. */
+:is([data-transition="none"], [data-animation="none"], [data-effect-allow-motion="0"]),
+:is([data-transition="none"], [data-animation="none"], [data-effect-allow-motion="0"])
+  :is(
+    [data-effect-allow-motion],
+    [data-effect-allow-parallax],
+    [data-effect-allow-pointer-effects],
+    [data-effect-allow-continuous],
+    [data-effect-duration-multiplier],
+    [data-effect-distance-multiplier]
+  ) {
   --effect-allow-motion: 0;
   --effect-allow-parallax: 0;
+  --effect-allow-pointer-effects: 0;
   --effect-allow-continuous: 0;
   --effect-duration-multiplier: 0;
   --effect-distance-multiplier: 0;
@@ -231,4 +414,215 @@
   :root {
     --effect-allow-pointer-effects: 0;
   }
+}
+
+/*
+ * Effect presets, like palettes.css does for data-brand: each data attribute value sets its own
+ * values under shared names, and the recipe next to the component reads only those names.
+ * These do not follow the effect intensity (Figma "Effects / Surfaces"); shadow opacities still
+ * scale with --shadow-level in the recipe.
+ */
+
+/* data-material="floating": the glass bar of the public site header (effect-recipes.css). */
+[data-material="floating"] {
+  --floating-glass-opacity: 65%;
+  --floating-glass-blur: 80px;
+  --floating-glass-border-opacity: 7%;
+  --floating-glass-shadow-y: 8px;
+  --floating-glass-shadow-blur: 30px;
+  --floating-glass-shadow-spread: -12px;
+  --floating-glass-shadow-opacity: 18%;
+  --floating-glass-highlight-opacity: 15%;
+}
+
+/* data-motion="glow": primary halo on hover and focus (effect-recipes.css). */
+[data-motion="glow"] {
+  --button-glow-blur: 8px;
+  --button-glow-spread: 2px;
+  --button-glow-opacity: 36%;
+  --button-glow-pressed-opacity: 12%;
+}
+
+/*
+ * data-background-effect (effect-recipes.css). tint is the main glow, tint-soft a second glow,
+ * tint-fade the colour a glow fades through, detail the dots, lines or texture.
+ */
+[data-background-effect] {
+  --pattern-dot-spacing: 22px;
+  --pattern-dot-size: 0.75px;
+  --pattern-grid-spacing: 32px;
+  --pattern-line-width: 1px;
+  --background-effect-wash-duration: 1.35s;
+}
+
+[data-background-effect="aurora"] {
+  --background-effect-tint: 20%;
+  --background-effect-tint-soft: 10%;
+  --background-effect-detail: 23%;
+}
+
+[data-background-effect="mesh"] {
+  --background-effect-tint: 21%;
+  --background-effect-tint-soft: 17%;
+  --background-effect-detail: 7%;
+}
+
+[data-background-effect="orbs"] {
+  --background-effect-tint: 21%;
+  --background-effect-tint-soft: 13%;
+  --background-effect-tint-fade: 8%;
+}
+
+[data-background-effect="grid"] {
+  --background-effect-detail: 15%;
+}
+
+[data-background-effect="spotlight"] {
+  --background-effect-tint: 26%;
+  --background-effect-tint-fade: 8%;
+}
+
+[data-background-effect="waves"] {
+  --background-effect-tint: 17%;
+  --background-effect-detail: 38%;
+}
+
+[data-background-effect="grain"] {
+  --background-effect-tint: 14%;
+  --background-effect-detail: 12%;
+}
+
+[data-background-effect="milky-way"] {
+  --background-effect-detail: 28%;
+}
+
+[data-background-effect="platform"],
+[data-background-effect="login-orbit"] {
+  --background-effect-tint: 22%;
+  --background-effect-tint-fade: 12%;
+}
+
+/* data-background-image (effect-recipes.css): tint strength and loop length per artwork. */
+[data-background-image="topo"] {
+  --image-background-opacity: 16%;
+  --image-background-duration: 30s;
+}
+
+[data-background-image="constellation"] {
+  --image-background-opacity: 55%;
+  --image-background-duration: 4s;
+}
+
+[data-background-image="triangles"] {
+  --image-background-opacity: 45%;
+  --image-background-duration: 90s;
+}
+
+[data-background-image="circuit"] {
+  --image-background-opacity: 40%;
+  --image-background-duration: 16s;
+}
+
+[data-background-image="rings"] {
+  --image-background-opacity: 60%;
+  --image-background-duration: 8s;
+}
+
+[data-background-image="blobs"] {
+  --image-background-opacity: 26%;
+  --image-background-duration: 12s;
+}
+
+/* Keep the artwork's own pitch and tint unless a pattern value is explicitly supplied. */
+@supports (opacity: attr(data-effect-pattern-opacity type(<percentage>))) {
+  [data-background-effect="grid"]:is([data-effect-pattern-size], [data-effect-pattern-size] *) {
+    --pattern-grid-spacing: var(--effect-pattern-size);
+  }
+  :is([data-background-effect="aurora"], [data-background-effect="milky-way"]):is(
+    [data-effect-pattern-gap],
+    [data-effect-pattern-gap] *
+  ) {
+    --pattern-dot-spacing: var(--effect-pattern-gap);
+  }
+  :is(
+    [data-background-effect="grid"],
+    [data-background-effect="aurora"],
+    [data-background-effect="milky-way"]
+  ):is([data-effect-pattern-opacity], [data-effect-pattern-opacity] *) {
+    --background-effect-detail: var(--effect-pattern-opacity);
+  }
+}
+
+/* Resolve derived values on the consuming element so nested overrides take effect. */
+:is([data-hover], [data-pointer], [data-reveal], [data-text-effect], [data-transition-effect]) {
+  --recipe-duration: calc(var(--effect-motion-duration) * var(--effect-duration-multiplier));
+}
+
+:is([data-reveal], [data-text-effect="word-in"]) {
+  --recipe-delay: calc(
+    (var(--effect-motion-delay) + var(--stagger-index, 0) * var(--effect-motion-stagger)) *
+    var(--effect-duration-multiplier)
+  );
+}
+
+[data-reveal] {
+  --recipe-distance: calc(var(--effect-reveal-distance) * var(--effect-distance-multiplier));
+}
+
+[data-hover="lift"] {
+  --recipe-translate: calc(var(--effect-motion-translate) * var(--effect-distance-multiplier));
+  --recipe-scale: calc(
+    (var(--effect-motion-scale) - 1) *
+    var(--effect-distance-multiplier) *
+    var(--effect-allow-motion)
+  );
+}
+
+[data-pointer] {
+  --recipe-pointer: calc(var(--effect-allow-pointer-effects) * var(--effect-distance-multiplier));
+}
+
+:is([data-border-effect="beam"], [data-text-effect="gradient"], [data-marquee]) {
+  --recipe-loop: calc(var(--effect-duration-multiplier) * var(--effect-allow-continuous));
+}
+
+[data-text-effect="gradient"] {
+  --text-gradient-duration: 4s;
+}
+
+[data-marquee] {
+  --marquee-duration: 18s;
+}
+
+[data-transition-effect="crossfade"] {
+  --crossfade-duration: 400ms;
+}
+
+[data-mask="diagonal"] {
+  --mask-solid: 54%;
+  --mask-clear: 55%;
+}
+
+[data-mask="radial-reveal"] {
+  --mask-solid: 35%;
+  --mask-clear: 67%;
+}
+
+[data-lighting="ambient"] {
+  --lighting-strength: 45%;
+  --lighting-falloff: 34%;
+}
+
+[data-lighting="directional"] {
+  --lighting-strength: 45%;
+  --lighting-falloff: 17%;
+}
+
+[data-lighting="accent"] {
+  --lighting-strength: 55%;
+  --lighting-falloff: 26%;
+}
+
+[data-lighting="edge"] {
+  --lighting-strength: 60%;
 }

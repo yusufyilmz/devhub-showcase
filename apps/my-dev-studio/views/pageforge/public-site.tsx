@@ -3,8 +3,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { isLocale, localeNames } from "@shared/i18n";
 import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
-import { PageForgeCollectionList, PageForgePageComposition } from "@shared/ui/pageforge";
-import { StudioButton } from "@shared/ui/studio-button";
+import { PageForgeCollectionList, PageForgePageComposition } from "@shared/ui_old/pageforge";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { publicAssetPath, publicSitePath } from "@/services/pageforge/builder-paths";
 import { getPageForgeCustomOrigin, pageForgePublicUrl } from "@/services/pageforge/domain-routing";

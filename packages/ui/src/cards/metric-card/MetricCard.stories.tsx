@@ -1,13 +1,36 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { cn } from "cn";
 
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { MetricCard } from "./MetricCard";
-import type { MetricCardProps } from "./types";
+
+const risingSeries = [
+  { label: "Jan", value: 17 },
+  { label: "Feb", value: 24 },
+  { label: "Mar", value: 21 },
+  { label: "Apr", value: 34 },
+  { label: "May", value: 29 },
+  { label: "Jun", value: 44 },
+];
+
+const seriesByTrend = {
+  down: risingSeries.map((point, index) => ({
+    ...point,
+    value: [44, 37, 35, 29, 21, 16][index] ?? point.value,
+  })),
+  flat: risingSeries.map((point) => ({ ...point, value: 22 })),
+  up: risingSeries,
+};
 
 const meta = {
-  args: { label: "Monthly activity", value: 128 },
+  args: {
+    change: "+12.4%",
+    label: "Monthly activity",
+    series: risingSeries,
+    trend: "up",
+    value: "128",
+  },
   component: MetricCard,
-  parameters: { layout: "fullscreen", pageCanvas: true },
+  parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Cards/Metric Card",
 } satisfies Meta<typeof MetricCard>;
@@ -15,41 +38,69 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const trends = [
-  ["up", "+12.4%", [17, 24, 21, 34, 29, 44]],
-  ["down", "−4.1%", [44, 38, 29, 32, 24, 17]],
-  ["flat", "0.0%", [27, 28, 27, 26, 28, 27]],
-] as const;
+export const Up: Story = {};
+export const Down: Story = { args: { change: "-4.1%", series: seriesByTrend.down, trend: "down" } };
+export const Flat: Story = { args: { change: "0.0%", series: seriesByTrend.flat, trend: "flat" } };
+export const Compact: Story = { args: { view: "compact" } };
 
-function metricVariants(view: MetricCardProps["view"]): Story {
-  return {
-    render: (args) => (
-      <div className="grid min-h-screen place-items-center p-lg">
-        <div
-          className={cn(
-            "grid w-full justify-items-center gap-sm sm:grid-cols-3",
-            view === "compact" ? "max-w-[48.375rem]" : "max-w-[65.25rem]",
-          )}
-        >
-          {trends.map(([trend, change, values]) => (
-            <MetricCard
-              {...args}
-              bars={{
-                label: "Activity by week",
-                series: values.map((value, index) => ({ label: `Week ${index + 1}`, value })),
-              }}
-              change={change}
-              className={view === "compact" ? "max-w-[250px]" : "max-w-[340px]"}
-              key={trend}
-              trend={trend}
-              view={view}
-            />
-          ))}
-        </div>
-      </div>
-    ),
-  };
-}
+export const VariantMatrix: Story = {
+  render: (args) => (
+    <div className="grid gap-md md:grid-cols-3">
+      {(["regular", "compact"] as const).flatMap((view) =>
+        (
+          [
+            ["up", "+12.4%"],
+            ["down", "-4.1%"],
+            ["flat", "0.0%"],
+          ] as const
+        ).map(([trend, change]) => (
+          <MetricCard
+            {...args}
+            change={change}
+            key={`${view}-${trend}`}
+            series={seriesByTrend[trend]}
+            trend={trend}
+            view={view}
+          />
+        )),
+      )}
+    </div>
+  ),
+};
 
-export const Regular: Story = metricVariants("regular");
-export const Compact: Story = metricVariants("compact");
+export const ChartReveal: Story = { args: { revealChart: true } };
+
+export const AllVariants: Story = {
+  render: (args) => (
+    <VariantGallery
+      variants={[
+        ...(["regular", "compact"] as const).flatMap((view) =>
+          (
+            [
+              ["up", "+12.4%"],
+              ["down", "-4.1%"],
+              ["flat", "0.0%"],
+            ] as const
+          ).map(
+            ([trend, change]) =>
+              [
+                `${view} · ${trend}`,
+                <MetricCard
+                  key={`${view} · ${trend}`}
+                  {...args}
+                  change={change}
+                  series={seriesByTrend[trend]}
+                  trend={trend}
+                  view={view}
+                />,
+              ] as const,
+          ),
+        ),
+        [
+          "Chart on hover or focus",
+          <MetricCard key="Chart on hover or focus" {...args} revealChart />,
+        ],
+      ]}
+    />
+  ),
+};

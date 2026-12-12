@@ -3,9 +3,9 @@
   "aliases": {
     "components": "@/components",
     "hooks": "@/hooks",
-    "lib": "@shared/ui/lib",
-    "ui": "@shared/ui/core",
-    "utils": "@shared/ui/lib/utils"
+    "lib": "@shared/ui_old/lib",
+    "ui": "@shared/ui_old/core",
+    "utils": "@shared/ui_old/lib/utils"
   },
   "iconLibrary": "lucide",
   "rsc": true,
@@ -13,7 +13,7 @@
   "tailwind": {
     "baseColor": "neutral",
     "config": "",
-    "css": "packages/ui/src/styles/foundation.css",
+    "css": "packages/ui_old/src/styles/foundation.css",
     "cssVariables": true,
     "prefix": ""
   },

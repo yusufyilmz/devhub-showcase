@@ -1,96 +1,123 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CreditCard, Folders, Pencil } from "lucide-react";
-import { expect, within } from "storybook/test";
+import { Bookmark, Briefcase, CreditCard, Folders, LogOut, Pencil } from "lucide-react";
+import { expect } from "storybook/test";
 
-import { avatarStoryImage } from "../../storybook/avatar-story-image";
-import { ProfileMenu, ProfileMenuIdentity } from "./ProfileMenu";
-
-const groups = [
-  {
-    id: "portfolio",
-    items: [
-      { href: "/portfolio", icon: Folders, label: "My portfolio" },
-      { href: "/edit", icon: Pencil, label: "Edit profile" },
-    ],
-    label: "Portfolio",
-  },
-  {
-    id: "billing",
-    items: [{ href: "/billing", icon: CreditCard, label: "Plan and billing" }],
-  },
-];
-
-function Example({ layout, width = 560 }: { layout?: "compact" | "full"; width?: number }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "flex-end",
-        maxWidth: width,
-        padding: 24,
-        width: "100%",
-      }}
-    >
-      <ProfileMenu
-        groups={groups}
-        initials="AY"
-        layout={layout}
-        signOut={{ onSignOut: () => undefined }}
-        subtitle="@ada"
-        title="My profile"
-      />
-    </div>
-  );
-}
+import { MenuItem } from "../../overlays/menu-item";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { ProfileMenu } from "./ProfileMenu";
+import { ProfileMenuGroup } from "./ProfileMenuGroup";
 
 const meta = {
-  component: Example,
+  args: { handle: "@yusufyilmz", initials: "YY", name: "Yusuf Yılmaz" },
+  component: ProfileMenu,
+  parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Navigation/Profile Menu",
-} satisfies Meta<typeof Example>;
+} satisfies Meta<typeof ProfileMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Default: Story = {};
-export const Narrow: Story = { args: { width: 320 } };
-export const Wide: Story = { args: { width: 960 } };
-export const FullTrigger: Story = { args: { layout: "full" } };
 
-export const ImageAndFallback: Story = {
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    const trigger = canvas.getByRole("button", { name: "Compact account" });
-    await userEvent.click(trigger);
-    const menu = within(canvasElement.ownerDocument.body).getByRole("menu");
-    await expect(within(menu).getByText("Alex Morgan")).toBeVisible();
-    await userEvent.keyboard("{Escape}");
-    await expect(trigger).toHaveFocus();
+const accountActions = (
+  <>
+    <ProfileMenuGroup>
+      <MenuItem href="#" icon={<CreditCard />} presentation="rounded">
+        Plan and billing
+      </MenuItem>
+    </ProfileMenuGroup>
+    <ProfileMenuGroup>
+      <MenuItem icon={<LogOut />} presentation="rounded" state="destructive">
+        Sign out
+      </MenuItem>
+    </ProfileMenuGroup>
+  </>
+);
+
+export const Desktop: Story = {
+  args: {
+    children: (
+      <>
+        <ProfileMenuGroup label="Portfolio">
+          <MenuItem href="#" icon={<Folders />} presentation="rounded">
+            My portfolio
+          </MenuItem>
+          <MenuItem href="#" icon={<Pencil />} presentation="rounded">
+            Edit profile
+          </MenuItem>
+        </ProfileMenuGroup>
+        <ProfileMenuGroup label="Jobs">
+          <MenuItem href="#" icon={<Briefcase />} presentation="rounded">
+            Job Hunter
+          </MenuItem>
+          <MenuItem href="#" icon={<Bookmark />} presentation="rounded">
+            Saved jobs
+          </MenuItem>
+        </ProfileMenuGroup>
+      </>
+    ),
+    footer: accountActions,
   },
-  render: () => (
-    <div className="flex flex-wrap items-start gap-md">
-      <ProfileMenu
-        avatarSrc={avatarStoryImage}
-        groups={groups}
-        initials="AY"
-        layout="full"
-        menuLabel="Full account"
-        subtitle="Pro plan"
-        title="Alex Morgan"
-      />
-      <ProfileMenu
-        avatarSrc={avatarStoryImage}
-        groups={groups}
-        initials="AY"
-        menuLabel="Compact account"
-        subtitle="Pro plan"
-        title="Alex Morgan"
-      />
-      <ProfileMenuIdentity
-        avatarSrc={avatarStoryImage}
-        initials="AY"
-        subtitle="Pro plan"
-        title="Alex Morgan"
-      />
-      <ProfileMenuIdentity initials="AY" subtitle="Pro plan" title="Alex Morgan" />
-    </div>
+};
+
+export const Mobile: Story = {
+  args: { ...Desktop.args, className: "max-w-72", viewport: "mobile" },
+};
+
+export const MobileConstrained: Story = {
+  args: { ...Mobile.args, className: "h-72 max-w-72" },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Saved jobs" });
+    const body = link.closest('[data-slot="profile-menu-body"]');
+    if (!body) throw new Error("Missing scrollable menu");
+    await expect(body.clientHeight).toBeGreaterThanOrEqual(44);
+    const footer = canvas.getByText("Sign out");
+    const top = footer.getBoundingClientRect().top;
+    link.focus();
+    await expect(link).toHaveFocus();
+    await expect(link.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      body.getBoundingClientRect().bottom + 1,
+    );
+    await expect(footer.getBoundingClientRect().top).toBe(top);
+  },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: (args) => (
+    <VariantGallery
+      variants={[
+        [
+          "Desktop",
+          <ProfileMenu
+            key="desktop"
+            {...args}
+            {...Desktop.args}
+            aria-label="Desktop profile menu"
+          />,
+        ],
+        [
+          "Mobile",
+          <ProfileMenu
+            key="mobile"
+            {...args}
+            {...Desktop.args}
+            aria-label="Mobile profile menu"
+            className="max-w-80"
+            viewport="mobile"
+          />,
+        ],
+        [
+          "Constrained mobile",
+          <ProfileMenu
+            key="constrained-mobile"
+            {...args}
+            {...Desktop.args}
+            aria-label="Constrained mobile profile menu"
+            className="h-72 max-w-72"
+            viewport="mobile"
+          />,
+        ],
+      ]}
+    />
   ),
 };

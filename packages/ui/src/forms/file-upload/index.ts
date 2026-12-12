@@ -1,2 +1,1 @@
-export { FileUpload } from "./FileUpload";
-export type { FileUploadProps } from "./types";
+export { FileUpload, type FileUploadProps } from "./FileUpload";

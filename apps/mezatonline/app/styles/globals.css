@@ -12,4 +12,5 @@
 @import "./reveal-card.css";
 
 @source "../";
-@source "../../../../packages/ui/src/core";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/ui_old/src/core";

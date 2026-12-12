@@ -3,7 +3,7 @@ import { cache } from "react";
 
 import { urls } from "@shared/config";
 import type { PortfolioProfile } from "@shared/types";
-import { createPageMetadata, createStructuredData } from "@shared/ui/seo";
+import { createPageMetadata, createStructuredData } from "@shared/ui_old/seo";
 
 import { createProfileStructuredData } from "@/services/portfolio/profile-structured-data";
 

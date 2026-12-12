@@ -1,4 +1,4 @@
-import "@shared/ui/globals.css";
+import "@shared/ui_old/globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -8,7 +8,7 @@ import { cache } from "react";
 import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
 import { LocaleProvider } from "@shared/i18n/react";
-import { StudioCompanion } from "@shared/ui/chat/studio-companion";
+import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
 import { readAccountPreferences } from "@/services/account/account-preferences-data";

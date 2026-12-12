@@ -1,5 +1,5 @@
 import { getNameInitials, urls } from "@shared/config";
-import { createShareImage } from "@shared/ui/seo";
+import { createShareImage } from "@shared/ui_old/seo";
 
 import { getUsernameProfile } from "@/services/portfolio/get-profile";
 import { brandColor } from "@/services/portfolio/portfolio-branding";

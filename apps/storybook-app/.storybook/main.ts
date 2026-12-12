@@ -13,15 +13,15 @@ const nextFontGoogle = `${storybookDir}next-font-google.ts`;
 const nextImage = `${storybookDir}next-image.tsx`;
 const nextLink = `${storybookDir}next-link.tsx`;
 const nextNavigation = `${storybookDir}next-navigation.ts`;
-const visualTests = process.env.STORYBOOK_SCOPE === "ui-v2";
+const visualTests = process.env.STORYBOOK_SCOPE === "ui";
 const guideOrder = [
-  "introduction--welcome",
-  "foundations--overview",
-  "foundations--colors",
-  "foundations--geometry",
-  "foundations--visual-effects",
-  "foundations--motion",
-  "foundations--themes",
+  "storybook-guide-welcome--welcome",
+  "storybook-guide-foundations--overview",
+  "storybook-guide-foundations--colors",
+  "storybook-guide-foundations--geometry",
+  "storybook-guide-foundations--visual-effects",
+  "storybook-guide-foundations--motion",
+  "storybook-guide-foundations--themes",
 ];
 
 function guideRank(id: string) {
@@ -45,9 +45,9 @@ const config: StorybookConfig = {
   experimental_indexers: withSectionLibrary,
   framework: getAbsolutePath("@storybook/react-vite"),
   staticDirs: [{ from: "../../my-dev-studio/public/examples", to: "/examples" }],
-  // STORYBOOK_SCOPE=ui-v2 builds only the UI v2 stories, one snapshot each, for visual tests on CI.
+  // STORYBOOK_SCOPE=ui builds only the UI v2 stories, one snapshot each, for visual tests on CI.
   stories: visualTests
-    ? ["../../../packages/ui-v2/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"]
+    ? ["../../../packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"]
     : [
         "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
         "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",

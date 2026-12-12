@@ -52,7 +52,7 @@ Local selection previews do not deploy anything:
 ```sh
 node tools/cli/ci/changes.ts --paths apps/my-dev-studio/app/layout.tsx
 node tools/cli/ci/changes.ts --paths apps/mezatonline/app/layout.tsx
-node tools/cli/ci/changes.ts --paths packages/ui/src/example.tsx
+node tools/cli/ci/changes.ts --paths packages/ui_old/src/example.tsx
 node tools/cli/ci/changes.ts --paths docs/example.md
 ```
 

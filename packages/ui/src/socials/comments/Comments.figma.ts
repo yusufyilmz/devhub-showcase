@@ -5,6 +5,11 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
+const viewport = instance.getEnum("Viewport", {
+  Desktop: "desktop",
+  Mobile: "mobile",
+});
 const state = instance.getEnum("State", {
   Collapsed: "ready",
   Empty: "ready",
@@ -12,15 +17,17 @@ const state = instance.getEnum("State", {
   Expanded: "ready",
   Loading: "loading",
 });
-const expanded = instance.getEnum("State", { Expanded: true });
-const hasComments = instance.getEnum("State", { Collapsed: true, Expanded: true });
-const error = state === "error" ? figma.code` onRetry={retryComments}` : null;
-const comments = hasComments ? figma.code` comments={comments}` : null;
-const { renderProp } = figma.helpers.react;
-const props = figma.code`${renderProp("state", state)}${renderProp("defaultExpanded", expanded)}`;
+const expanded = instance.getEnum("State", {
+  Collapsed: false,
+  Empty: false,
+  Error: false,
+  Expanded: true,
+  Loading: false,
+});
 
 export default {
-  example: figma.code`<Comments${props}${comments}${error} onSubmit={sendComment} />`,
-  id: "mydevstudio-comments",
-  imports: ['import { Comments } from "@shared/ui/socials";'],
+  example: figma.code`<Comments${renderProp("compact", viewport === "mobile")}${renderProp("expanded", expanded)}${renderProp("state", state)} comments={[]} />`,
+  id: "mydevstudio-v2-comments",
+  imports: ['import { Comments } from "@shared/ui/comments";'],
+  metadata: { nestable: true },
 };

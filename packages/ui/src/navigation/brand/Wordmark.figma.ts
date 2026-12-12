@@ -5,11 +5,12 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const size = instance.getEnum("size", { lg: "lg", md: "md" });
 const { renderProp } = figma.helpers.react;
+const size = instance.getEnum("size", { lg: "lg", md: "md" });
 
 export default {
-  example: figma.code`<Wordmark name="Alex Rivera"${renderProp("size", size)} />`,
-  id: "mydevstudio-wordmark",
-  imports: ['import { Wordmark } from "@shared/ui/navigation";'],
+  example: figma.code`<Wordmark${renderProp("size", size)}${renderProp("initials", instance.getString("Initials#952:6"))} />`,
+  id: "mydevstudio-v2-wordmark",
+  imports: ['import { Wordmark } from "@shared/ui/brand";'],
+  metadata: { nestable: true },
 };

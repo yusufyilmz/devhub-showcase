@@ -3,10 +3,10 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { StudioButton } from "@shared/ui/studio-button";
-import { SectionHeading as LegacySectionHeading } from "@shared/ui/typography";
-import { SectionHeading } from "@shared/ui-v2/section-heading";
-import { ThemeScope } from "@shared/ui-v2/theme-scope";
+import { SectionHeading } from "@shared/ui/section-heading";
+import { ThemeScope } from "@shared/ui/theme-scope";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { SectionHeading as LegacySectionHeading } from "@shared/ui_old/typography";
 
 const meta = {
   parameters: { a11y: { test: "error" }, layout: "fullscreen" },

@@ -1,30 +1,121 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./Dialog";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
 
-function Example({ width = 560 }: { width?: number }) {
-  return (
-    <div style={{ maxWidth: width, padding: 24, width: "100%" }}>
-      <Dialog>
-        <DialogTrigger asChild>
-          <Button variant="outline">Open radix-dialog</Button>
-        </DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Review your changes</DialogTitle>
-          <DialogDescription>Your draft stays private until you publish.</DialogDescription>
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
-}
 const meta = {
-  component: Example,
+  args: {
+    description: "Review the changes before saving this draft.",
+    size: "md",
+    title: "Save changes?",
+  },
+  component: DialogContent,
+  decorators: [
+    (Story, { parameters }) =>
+      parameters.variantGallery ? (
+        <Story />
+      ) : (
+        <Dialog defaultOpen={!parameters.startClosed}>
+          <DialogTrigger asChild>
+            <Button variant="outline">Open dialog</Button>
+          </DialogTrigger>
+          <Story />
+        </Dialog>
+      ),
+  ],
+  parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
   title: "UI/Overlays/Dialog",
-} satisfies Meta<typeof Example>;
+} satisfies Meta<typeof DialogContent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Default: Story = {};
-export const Narrow: Story = { args: { width: 320 } };
-export const Wide: Story = { args: { width: 960 } };
+
+const actions = (
+  <>
+    <DialogClose asChild>
+      <Button variant="outline">Cancel</Button>
+    </DialogClose>
+    <DialogClose asChild>
+      <Button>Save changes</Button>
+    </DialogClose>
+  </>
+);
+
+export const Default: Story = {
+  args: {
+    actions,
+    children: "Draft · Website homepage",
+  },
+};
+
+export const Variants: Story = {
+  args: { ...Default.args, size: "md" },
+};
+
+export const NoDescription: Story = {
+  args: { actions, children: "Draft · Website homepage", showDescription: false },
+};
+
+export const Interaction: Story = {
+  args: { actions, children: "Draft · Website homepage" },
+  parameters: { startClosed: true },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Open dialog" });
+    const portal = within(document.body);
+    await userEvent.click(trigger);
+    const dialog = within(await portal.findByRole("dialog", { name: "Save changes?" }));
+    await expect(dialog.getByRole("button", { name: "Close" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(portal.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+export const Small: Story = { args: { ...Default.args, size: "sm" } };
+export const Large: Story = { args: { ...Default.args, size: "lg" } };
+
+export const Compact: Story = {
+  ...Small,
+  globals: { viewport: { isRotated: false, value: "phone" } },
+};
+
+export const Copper: Story = {
+  ...Compact,
+  args: { actions, size: "sm" },
+  globals: { ...Compact.globals, brand: "copper", mode: "light" },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded", variantGallery: true },
+  render: (args) => (
+    <VariantGallery
+      variants={(
+        [
+          ["Small", "sm", true, true],
+          ["Medium", "md", true, true],
+          ["Large", "lg", true, true],
+          ["Description visually hidden", "md", false, true],
+          ["Without close button", "md", true, false],
+        ] as const
+      ).map(([label, size, showDescription, showCloseButton]) => [
+        label,
+        <Dialog key={label}>
+          <DialogTrigger asChild>
+            <Button variant="outline">{`Open · ${label}`}</Button>
+          </DialogTrigger>
+          <DialogContent
+            {...args}
+            actions={actions}
+            showCloseButton={showCloseButton}
+            showDescription={showDescription}
+            size={size}
+          >
+            Draft · Website homepage
+          </DialogContent>
+        </Dialog>,
+      ])}
+    />
+  ),
+};

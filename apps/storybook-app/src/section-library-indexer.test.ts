@@ -17,7 +17,7 @@ async function titleFor(file: string) {
 
 describe("withSectionLibrary", () => {
   it("moves a listed v1 story and leaves the v2 story with the same path alone", async () => {
-    expect(await titleFor(`/repo/packages/ui/${relative}`)).toContain("Section Library/");
-    expect(await titleFor(`/repo/packages/ui-v2/${relative}`)).toBe("Original");
+    expect(await titleFor(`/repo/packages/ui_old/${relative}`)).toContain("Section Library/");
+    expect(await titleFor(`/repo/packages/ui/${relative}`)).toBe("Original");
   });
 });

@@ -3,6 +3,7 @@
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { effectOptions } from "@shared/config/theme";
 import { companionStorage } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
 
@@ -33,6 +34,30 @@ describe("Studio account preference sync", () => {
     expect(useThemeStore.getState().activeMode).toBe("dark");
     expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
     expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
+  });
+
+  it("saves a full reset of effects and appearance within the request limit", async () => {
+    const preferences = {
+      ...saved.preferences,
+      ...Object.fromEntries(
+        Object.entries(effectOptions).map(([key, choices]) => [`theme:${key}`, choices[0]]),
+      ),
+      "theme:effect-intensity": "expressive",
+      "theme:spacing": "compact",
+    };
+    const requests: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", async (_url: string, options: RequestInit) => {
+      const body = JSON.parse(String(options.body));
+      requests.push(body.preferences);
+      return Response.json({ saved: true });
+    });
+    render(<AccountPreferences initial={{ accountId, preferences }} />);
+    await act(async () => useThemeStore.setState({ themePreferences: {} }));
+    expect(requests.every((patch) => Object.keys(patch).length <= 48)).toBe(true);
+    const resets = Object.keys(preferences).filter((key) => key.startsWith("theme:"));
+    expect(Object.assign({}, ...requests)).toEqual(
+      Object.fromEntries(resets.map((key) => [key, null])),
+    );
   });
 
   it("keeps a theme change when an older refresh finishes after the save", async () => {

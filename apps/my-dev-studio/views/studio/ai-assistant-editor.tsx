@@ -13,13 +13,13 @@ import {
   applyAiEdit,
 } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/cards";
-import { StudioChatScreen } from "@shared/ui/chat";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { AssistantFeedback, AssistantTools, ProposalComparison } from "@shared/ui/portfolio";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea as LibraryTextarea } from "@shared/ui/textarea";
+import { Card } from "@shared/ui_old/cards";
+import { StudioChatScreen } from "@shared/ui_old/chat";
+import { AssistantFeedback, AssistantTools, ProposalComparison } from "@shared/ui_old/portfolio";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { applyAccountPreferenceCommand } from "./account-preference-command";
 

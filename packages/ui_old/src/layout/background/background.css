@@ -1,0 +1,105 @@
+/* The data-background-effect and data-background-image recipes live in theme effect-recipes.css
+ * (loaded with @shared/ui_old/foundation.css). This file keeps the v1 layer frame and layers. */
+
+@keyframes background-wiggle {
+  25% {
+    rotate: -2deg;
+  }
+
+  75% {
+    rotate: 2deg;
+  }
+}
+
+/* The decorative layers paint in DOM order over the surface and below the content. */
+[data-slot="background"]:has(
+  > :is(
+      [data-background-effect],
+      [data-background-image],
+      [data-background-pattern],
+      [data-background-layers],
+      [data-background-overlay]
+    )
+) {
+  isolation: isolate;
+}
+
+[data-background-effect],
+[data-background-image],
+[data-background-pattern],
+[data-background-layers],
+[data-background-layer],
+[data-background-overlay] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-background-effect],
+[data-background-image],
+[data-background-pattern],
+[data-background-layers],
+[data-background-overlay] {
+  z-index: -1;
+  border-radius: inherit;
+}
+
+[data-background-layers] {
+  overflow: hidden;
+}
+
+[data-background-mask] {
+  mask-image: radial-gradient(
+    ellipse var(--background-mask-radius, 70%) var(--background-mask-radius, 70%) at
+      var(--background-cursor-x, var(--background-mask-x, 50%))
+      var(--background-cursor-y, var(--background-mask-y, 50%)),
+    black,
+    transparent
+  );
+}
+
+[data-background-layer="gradient"] {
+  background-image: radial-gradient(
+    ellipse var(--background-width, 70%) var(--background-height, 100%) at var(--background-x, 50%)
+      var(--background-y, 50%),
+    var(--background-color-start, color-mix(in srgb, var(--primary) 36%, transparent)),
+    var(--background-color-end, transparent)
+  );
+}
+
+[data-background-gradient="linear"] {
+  background-image: linear-gradient(
+    var(--background-angle, 135deg),
+    var(--background-color-start, color-mix(in srgb, var(--primary) 36%, transparent)),
+    var(--background-color-end, transparent)
+  );
+}
+
+[data-background-layer="grid"] {
+  --background-ink: var(--background-color, color-mix(in srgb, currentColor 14%, transparent));
+  --background-stroke: var(--background-thickness, 1px);
+
+  background-image:
+    linear-gradient(var(--background-ink) var(--background-stroke), transparent 0),
+    linear-gradient(90deg, var(--background-ink) var(--background-stroke), transparent 0);
+  background-size: var(--background-width, 32px) var(--background-height, 32px);
+}
+
+[data-background-layer="lines"] {
+  background-image: repeating-linear-gradient(
+    var(--background-angle, 135deg),
+    var(--background-color, color-mix(in srgb, currentColor 14%, transparent)) 0
+      var(--background-thickness, 1px),
+    transparent var(--background-thickness, 1px) var(--background-size, 16px)
+  );
+}
+
+[data-background-layer="dots"] {
+  background-image: radial-gradient(
+    circle at center,
+    var(--background-color, color-mix(in srgb, currentColor 20%, transparent))
+      var(--background-thickness, 1px),
+    transparent calc(var(--background-thickness, 1px) + 0.5px)
+  );
+  background-size: var(--background-size, 16px) var(--background-size, 16px);
+}

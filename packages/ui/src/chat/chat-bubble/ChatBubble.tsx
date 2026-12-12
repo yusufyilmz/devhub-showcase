@@ -1,88 +1,45 @@
-"use client";
-
-import React from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-import { Card } from "../../cards";
-import { convertSystemProps, extractSystemProps, type SystemProps } from "../../utils";
-
-const chatBubbleVariants = cva(
-  "break-words shadow-[0_0.25rem_0.75rem_rgb(0_0_0/0.12)] transition-all",
-  {
-    defaultVariants: {
-      size: "md",
-      variant: "received",
+export const chatBubbleVariants = cva("w-fit max-w-full wrap-anywhere", {
+  defaultVariants: { size: "md", variant: "received" },
+  variants: {
+    size: {
+      lg: "px-4 py-3.5 text-lg leading-7",
+      md: "px-4 py-3 text-base leading-6",
+      sm: "px-3 py-2.5 text-sm leading-[21px]",
     },
-    variants: {
-      size: {
-        lg: "text-lg",
-        md: "text-base",
-        sm: "text-sm",
-      },
-      variant: {
-        received: "bg-card border-border",
-        sent: "ml-auto bg-gradient-to-br from-primary to-primary/90 text-primary-foreground shadow-md",
-        system: "bg-accent/30 text-accent-foreground text-center italic backdrop-blur-sm",
-      },
+    variant: {
+      received:
+        "rounded-2xl border border-border bg-card text-card-foreground shadow-xs motion-lift",
+      sent: "ml-auto rounded-2xl bg-primary bg-linear-to-br from-primary to-primary/90 text-primary-foreground shadow-xs motion-lift",
+      system: "mx-auto rounded-xl bg-muted/60 backdrop-blur-sm text-center text-muted-foreground",
     },
   },
-);
+});
 
-export interface ChatBubbleProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof chatBubbleVariants>,
-    SystemProps {
-  /** Enable glow effect on hover */
-  enableGlow?: boolean;
-  /** Enable hover effects */
-  enableHover?: boolean;
-  /** Show glass morphism effect */
-  glassEffect?: boolean;
-  /** Maximum width of the bubble */
-  maxWidth?: string;
+export type ChatBubbleProps = Omit<ComponentProps<"div">, "children"> &
+  VariantProps<typeof chatBubbleVariants> & {
+    /** The message text. Keep it as plain text or inline markup, not block layout. */
+    children: ReactNode;
+  };
+
+/**
+ * One message in a conversation. `received` comes from the other person, `sent` from the
+ * current user and `system` marks a status line such as a saved change.
+ */
+export function ChatBubble({ children, className, size, variant, ...props }: ChatBubbleProps) {
+  return (
+    <div
+      className={cn(chatBubbleVariants({ size, variant }), className)}
+      data-size={size ?? "md"}
+      data-slot="chat-bubble"
+      data-variant={variant ?? "received"}
+      {...props}
+    >
+      {children}
+    </div>
+  );
 }
-
-export const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
-  (
-    {
-      className,
-      variant,
-      size,
-      enableHover = true,
-      enableGlow = false,
-      maxWidth = "75%",
-      glassEffect = false,
-      ...props
-    },
-    ref,
-  ) => {
-    const [systemProps, otherProps] = extractSystemProps(props);
-    const systemStyles = convertSystemProps(systemProps);
-
-    return (
-      <Card
-        appearance={variant === "system" ? "subtle" : "default"}
-        className={cn(
-          chatBubbleVariants({ size, variant }),
-          "rounded-2xl border-0! px-4 py-3",
-          className,
-        )}
-        data-slot="chat-bubble-enhanced"
-        hoverScale={1.01}
-        hoverTranslateY={-1}
-        ref={ref}
-        style={{
-          ...systemStyles,
-          maxWidth,
-        }}
-        transitionDuration={200}
-        withGlow={enableGlow}
-        withHover={enableHover && variant !== "system"}
-        {...otherProps}
-      />
-    );
-  },
-);
-ChatBubble.displayName = "ChatBubble";

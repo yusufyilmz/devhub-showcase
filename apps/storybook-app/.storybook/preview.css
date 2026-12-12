@@ -1,8 +1,6 @@
-@import "@shared/ui/foundation.css";
-/* UI v2 shares the foundation above. Only its motion presets are added. */
-@import "@shared/ui-v2/motion.css";
+@import "@shared/ui_old/foundation.css";
 
-@source "../../../packages/ui-v2/src";
+@source "../../../packages/ui/src";
 
 /* The app loads Geist with next/font. Storybook loads the same files, so type matches. */
 @font-face {

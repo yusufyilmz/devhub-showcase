@@ -1,8 +1,2 @@
-export const radioButtonStyles = {
-  element1:
-    "size-4 shrink-0 appearance-none rounded-full border border-muted-foreground checked:border-primary checked:bg-primary checked:shadow-[inset_0_0_0_2px_var(--background)] disabled:border-input forced-colors:appearance-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-} as const;
-
-export function radioButtonClassName(...values: unknown[]): string {
-  return `inline-flex max-w-full items-center gap-s text-sm wrap-anywhere ${values[0]}`;
-}
+export const radioControlClassName =
+  "size-4 shrink-0 cursor-pointer rounded-full border border-muted-foreground bg-background outline-none transition-[border-color,background-color,box-shadow] motion-duration-fast focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border aria-invalid:border-destructive";

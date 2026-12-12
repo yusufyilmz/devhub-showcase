@@ -1,45 +1,102 @@
 "use client";
 
+import { type FormEvent, useId } from "react";
+
 import { cn } from "cn";
-import { Pencil } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { Input } from "../../forms/input";
 
 export type InlineEditorProps = {
-  className?: string;
-  currentText: string;
+  label: string;
+  value: string;
+  state: "selected" | "editing" | "read-only";
+  draft?: string;
+  error?: string;
+  pending?: boolean;
   onEdit?: () => void;
-  state?: "read-only" | "selected";
+  onDraftChange?: (value: string) => void;
+  onSave?: (value: string) => void;
+  onCancel?: () => void;
+  className?: string;
 };
 
 export function InlineEditor({
-  className,
-  currentText,
+  label,
+  value,
+  state,
+  draft = value,
+  error,
+  pending,
   onEdit,
-  state = "read-only",
+  onDraftChange,
+  onSave,
+  onCancel,
+  className,
 }: InlineEditorProps) {
+  const id = useId();
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!pending) onSave?.(draft);
+  }
+  if (state !== "editing") {
+    return (
+      <div
+        className={cn(
+          "flex min-w-0 items-center justify-between gap-sm rounded-lg border border-border bg-card p-sm",
+          className,
+        )}
+        data-slot="inline-editor"
+        data-state={state}
+      >
+        <p className="min-w-0 text-sm wrap-anywhere">{value}</p>
+        {state === "selected" && onEdit && (
+          <Button
+            aria-label={`Edit ${label}`}
+            onClick={onEdit}
+            size="sm"
+            type="button"
+            variant="ghost"
+          >
+            Edit
+          </Button>
+        )}
+      </div>
+    );
+  }
   return (
-    <div
-      className={cn(
-        "grid w-full max-w-[440px] min-w-0 gap-sm rounded-xl border border-border bg-card p-md",
-        state === "selected" && "border-primary",
-        className,
-      )}
+    <form
+      className={cn("grid min-w-0 gap-s rounded-lg border border-border bg-card p-sm", className)}
       data-slot="inline-editor"
+      data-state={state}
+      onSubmit={submit}
     >
-      <p className="whitespace-pre-wrap text-sm wrap-anywhere">{currentText}</p>
-      {state === "selected" ? (
-        <Button
-          className="justify-self-start"
-          disabled={!onEdit}
-          onClick={onEdit}
-          type="button"
-          variant="outline"
-        >
-          <Pencil aria-hidden="true" />
-          Edit text
+      <label className="text-sm font-medium" htmlFor={id}>
+        {label}
+      </label>
+      <Input
+        aria-describedby={error ? `${id}-error` : undefined}
+        aria-invalid={Boolean(error) || undefined}
+        id={id}
+        onChange={(event) => onDraftChange?.(event.target.value)}
+        readOnly={pending || !onDraftChange}
+        value={draft}
+      />
+      {error && (
+        <p className="text-sm text-destructive-text" id={`${id}-error`} role="alert">
+          {error}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-s">
+        <Button disabled={pending || !onSave} size="sm" type="submit">
+          {pending ? "Saving…" : "Save"}
         </Button>
-      ) : null}
-    </div>
+        {onCancel && (
+          <Button disabled={pending} onClick={onCancel} size="sm" type="button" variant="outline">
+            Cancel
+          </Button>
+        )}
+      </div>
+    </form>
   );
 }

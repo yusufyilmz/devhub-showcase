@@ -1,0 +1,369 @@
+// biome-ignore-all lint/a11y/useSemanticElements: a carousel slide keeps role="group", the shared carousel contract.
+"use client";
+
+import {
+  type ComponentProps,
+  createContext,
+  type FocusEvent,
+  type KeyboardEvent,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
+import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+
+import { Button } from "../../actions/button";
+import { ProgressSegment } from "../../feedback/progress/Progress";
+import { useMotionPreference } from "../../motion/useMotionPreference";
+import { cn } from "../../theme/cn";
+
+type CarouselApi = UseEmblaCarouselType[1];
+type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
+type CarouselOptions = UseCarouselParameters[0];
+type CarouselPlugin = UseCarouselParameters[1];
+
+/** Time between slides when `autoplay` is just `true`. */
+export const defaultAutoplayInterval = 5000;
+
+export type CarouselProps = ComponentProps<"div"> & {
+  /**
+   * Slides on its own: `true` waits 5 seconds between slides, a number sets the wait in
+   * milliseconds. It pauses on hover and keyboard focus, loops back to the first slide, and
+   * stays still when the theme or device asks for reduced motion.
+   */
+  autoplay?: boolean | number;
+  opts?: CarouselOptions;
+  orientation?: "horizontal" | "vertical";
+  plugins?: CarouselPlugin;
+  setApi?: (api: CarouselApi) => void;
+};
+
+type CarouselContextValue = {
+  api: CarouselApi;
+  /** Whether the carousel can slide on its own, and whether the user has paused it. */
+  autoplay: { enabled: boolean; paused: boolean; toggle: () => void };
+  canScrollNext: boolean;
+  canScrollPrev: boolean;
+  carouselRef: UseEmblaCarouselType[0];
+  orientation: "horizontal" | "vertical";
+  scrollNext: () => void;
+  scrollPrev: () => void;
+  scrollTo: (index: number) => void;
+  selectedIndex: number;
+  slideCount: number;
+};
+
+const CarouselContext = createContext<CarouselContextValue | null>(null);
+
+function useCarousel() {
+  const context = useContext(CarouselContext);
+  if (!context) {
+    throw new Error("Carousel parts must be used within <Carousel>.");
+  }
+  return context;
+}
+
+/** A horizontal or vertical slide region. Use the controls and status parts inside it. */
+export function Carousel({
+  autoplay = false,
+  children,
+  className,
+  opts,
+  orientation = "horizontal",
+  plugins,
+  setApi,
+  onBlur,
+  onFocus,
+  onKeyDown,
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: CarouselProps) {
+  const [carouselRef, api] = useEmblaCarousel(
+    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
+    plugins,
+  );
+  const { transitions } = useMotionPreference();
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [slideCount, setSlideCount] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const interval = autoplay === true ? defaultAutoplayInterval : autoplay || 0;
+  const enabled = interval > 0 && transitions;
+  const playing = enabled && !userPaused && !hovered && !focused;
+
+  const syncState = useCallback((emblaApi: CarouselApi) => {
+    if (!emblaApi) return;
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+    setSlideCount(emblaApi.scrollSnapList().length);
+  }, []);
+
+  const scrollPrev = useCallback(() => {
+    api?.scrollPrev(!transitions);
+  }, [api, transitions]);
+
+  const scrollNext = useCallback(() => {
+    api?.scrollNext(!transitions);
+  }, [api, transitions]);
+
+  const scrollTo = (index: number) => api?.scrollTo(index, !transitions);
+
+  // One timer per slide, so choosing a slide by hand restarts the wait.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: selectedIndex restarts the timer.
+  useEffect(() => {
+    if (!api || !playing) return;
+    const timer = setTimeout(() => {
+      if (api.canScrollNext()) api.scrollNext();
+      else api.scrollTo(0);
+    }, interval);
+    return () => clearTimeout(timer);
+  }, [api, interval, playing, selectedIndex]);
+
+  useEffect(() => {
+    if (api && setApi) setApi(api);
+  }, [api, setApi]);
+
+  useEffect(() => {
+    if (!api) return;
+    syncState(api);
+    api.on("reInit", syncState);
+    api.on("select", syncState);
+    return () => {
+      api.off("select", syncState).off("reInit", syncState);
+    };
+  }, [api, syncState]);
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+    // Form fields keep their own arrow-key behaviour.
+    if (
+      event.target instanceof Element &&
+      event.target.closest(
+        "input, select, textarea, [contenteditable=true], [role=tablist], [role=slider], [role=radiogroup]",
+      )
+    )
+      return;
+    const vertical = orientation === "vertical";
+    if (event.key === (vertical ? "ArrowUp" : "ArrowLeft")) {
+      event.preventDefault();
+      scrollPrev();
+    } else if (event.key === (vertical ? "ArrowDown" : "ArrowRight")) {
+      event.preventDefault();
+      scrollNext();
+    }
+  }
+
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    onFocus?.(event);
+    // Only keyboard focus pauses; a mouse click on a control must not freeze the carousel.
+    if (event.target.matches(":focus-visible")) setFocused(true);
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    onBlur?.(event);
+    if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+  }
+
+  return (
+    <CarouselContext.Provider
+      value={{
+        api,
+        autoplay: { enabled, paused: userPaused, toggle: () => setUserPaused((paused) => !paused) },
+        canScrollNext,
+        canScrollPrev,
+        carouselRef,
+        orientation,
+        scrollNext,
+        scrollPrev,
+        scrollTo,
+        selectedIndex,
+        slideCount,
+      }}
+    >
+      <div
+        aria-roledescription="carousel"
+        className={cn("relative flex flex-col gap-md", className)}
+        data-autoplay={enabled ? (playing ? "playing" : "paused") : undefined}
+        data-orientation={orientation}
+        data-slot="carousel"
+        onBlur={handleBlur}
+        onFocus={handleFocus}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={(event) => {
+          onMouseEnter?.(event);
+          setHovered(true);
+        }}
+        onMouseLeave={(event) => {
+          onMouseLeave?.(event);
+          setHovered(false);
+        }}
+        role="region"
+        {...props}
+      >
+        {children}
+      </div>
+    </CarouselContext.Provider>
+  );
+}
+
+/** The viewport that clips and drags the slides. */
+export function CarouselContent({ className, ...props }: ComponentProps<"div">) {
+  const { carouselRef, orientation } = useCarousel();
+
+  return (
+    <div
+      className={cn("overflow-hidden", orientation === "horizontal" && "-my-(--spacing-s) py-s")}
+      data-slot="carousel-content"
+      ref={carouselRef}
+    >
+      <div
+        className={cn(
+          "flex",
+          orientation === "horizontal"
+            ? "-ml-(--spacing-md) touch-pan-y"
+            : "-mt-(--spacing-md) flex-col touch-pan-x",
+          className,
+        )}
+        {...props}
+      />
+    </div>
+  );
+}
+
+/** One slide. Each slide is a labelled group inside the carousel. */
+export function CarouselItem({ className, ...props }: ComponentProps<"div">) {
+  const { orientation } = useCarousel();
+
+  return (
+    <div
+      aria-roledescription="slide"
+      className={cn(
+        "min-w-0 shrink-0 grow-0 basis-full",
+        orientation === "horizontal" ? "pl-(--spacing-md)" : "pt-md",
+        className,
+      )}
+      data-slot="carousel-item"
+      role="group"
+      {...props}
+    />
+  );
+}
+
+export function CarouselPrevious({
+  className,
+  ...props
+}: Omit<
+  Extract<ComponentProps<typeof Button>, { presentation: "icon" }>,
+  "presentation" | "aria-label" | "children"
+>) {
+  const { canScrollPrev, scrollPrev } = useCarousel();
+
+  return (
+    <Button
+      aria-label="Previous slide"
+      className={cn("size-12 rounded-full border-transparent bg-card [&_svg]:size-5", className)}
+      data-slot="carousel-previous"
+      disabled={!canScrollPrev}
+      onClick={scrollPrev}
+      presentation="icon"
+      size="sm"
+      variant="outline"
+      {...props}
+    >
+      <ArrowLeft />
+    </Button>
+  );
+}
+
+export function CarouselNext({
+  className,
+  ...props
+}: Omit<
+  Extract<ComponentProps<typeof Button>, { presentation: "icon" }>,
+  "presentation" | "aria-label" | "children"
+>) {
+  const { canScrollNext, scrollNext } = useCarousel();
+
+  return (
+    <Button
+      aria-label="Next slide"
+      className={cn("size-12 rounded-full border-transparent bg-card [&_svg]:size-5", className)}
+      data-slot="carousel-next"
+      disabled={!canScrollNext}
+      onClick={scrollNext}
+      presentation="icon"
+      size="sm"
+      variant="outline"
+      {...props}
+    >
+      <ArrowRight />
+    </Button>
+  );
+}
+
+/** Shows "current / total" and one indicator per slide. */
+export function CarouselStatus({ className, ...props }: ComponentProps<"div">) {
+  const { api, scrollTo, selectedIndex, slideCount } = useCarousel();
+
+  return (
+    <div
+      className={cn("flex items-center gap-sm", className)}
+      data-slot="carousel-status"
+      {...props}
+    >
+      <span className="order-last whitespace-nowrap text-sm text-muted-foreground" role="status">
+        {slideCount > 0 ? `${selectedIndex + 1} / ${slideCount}` : "0 / 0"}
+      </span>
+      <div className="flex flex-wrap items-center gap-s">
+        {(api?.scrollSnapList() ?? []).map((snap, index) => (
+          <button
+            aria-current={index === selectedIndex ? "true" : undefined}
+            aria-label={`Go to slide ${index + 1}`}
+            className="grid min-h-6 cursor-pointer place-items-center rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-ring"
+            key={snap}
+            onClick={() => scrollTo(index)}
+            type="button"
+          >
+            <ProgressSegment active={index === selectedIndex} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Pauses or resumes autoplay. Renders nothing unless the carousel can slide on its own. */
+export function CarouselAutoplayToggle({
+  className,
+  ...props
+}: Omit<
+  Extract<ComponentProps<typeof Button>, { presentation: "icon" }>,
+  "presentation" | "aria-label" | "children"
+>) {
+  const { autoplay } = useCarousel();
+  if (!autoplay.enabled) return null;
+
+  return (
+    <Button
+      aria-label={autoplay.paused ? "Start autoplay" : "Pause autoplay"}
+      className={className}
+      data-slot="carousel-autoplay-toggle"
+      onClick={autoplay.toggle}
+      presentation="icon"
+      size="sm"
+      variant="outline"
+      {...props}
+    >
+      {autoplay.paused ? <Play /> : <Pause />}
+    </Button>
+  );
+}

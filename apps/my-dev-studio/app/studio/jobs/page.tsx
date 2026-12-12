@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { applicationStatuses } from "@shared/lib/services/jobs";
 import { ProfileAccessError } from "@shared/lib/services/profile";
-import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/cards";
+import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui_old/cards";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { chatgptImportEnabled } from "@/services/jobs/get-config";

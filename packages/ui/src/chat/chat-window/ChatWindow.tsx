@@ -1,73 +1,39 @@
 "use client";
 
-import { useId } from "react";
+import { type ReactNode, type Ref, useId } from "react";
 
 import { cn } from "cn";
-import { ArrowUpRight, PanelsTopLeft, PenLine, Sparkles, TextAlignStart } from "lucide-react";
 
-import { Button } from "../../actions/button";
-import { ChatComposer } from "../chat-composer/ChatComposer";
-import { ChatNote } from "./ChatNote";
-import { OrbitBackdrop } from "./OrbitBackdrop";
-import { chatWindowStyles } from "./styles";
-import type { ChatStarter, ChatStarterIcon, ChatWindowProps } from "./types";
+import { AssistantGlyph } from "../chat-assistant-glyph";
+import { ChatComposer, type ChatComposerProps } from "../chat-composer";
+import { ChatContextBadge } from "../chat-context-badge";
+import { ChatNote } from "../chat-note";
+import { type ChatStarterOption, ChatStarters } from "../chat-starters";
 
-const starterIcons = {
-  layout: PanelsTopLeft,
-  lines: TextAlignStart,
-  pen: PenLine,
-} satisfies Record<ChatStarterIcon, unknown>;
-
-function ChatStarters({
-  label,
-  onPick,
-  starters,
-  value,
-}: {
-  label: string;
-  onPick: (prompt: string) => void;
-  starters: readonly ChatStarter[];
-  value: string;
-}) {
-  const headingId = useId();
-  return (
-    <section aria-labelledby={headingId} className={chatWindowStyles.starters}>
-      <h2 className={chatWindowStyles.starterHeading} id={headingId}>
-        {label}
-      </h2>
-      <div className={chatWindowStyles.starterGrid}>
-        {starters.map(({ detail, icon, prompt, title }) => {
-          const Icon = starterIcons[icon];
-          return (
-            <Button
-              aria-pressed={value === prompt}
-              className={chatWindowStyles.starter}
-              key={title}
-              onClick={() => onPick(prompt)}
-              type="button"
-              variant="ghost"
-            >
-              <span aria-hidden="true" className={chatWindowStyles.starterIcon}>
-                <Icon size={16} strokeWidth={1.65} />
-              </span>
-              <span aria-hidden="true" className={chatWindowStyles.starterArrow}>
-                <ArrowUpRight size={15} strokeWidth={1.65} />
-              </span>
-              <span className={chatWindowStyles.starterTitle}>{title}</span>
-              <span className={chatWindowStyles.starterDetail}>{detail}</span>
-            </Button>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-const defaultBadge = (
-  <>
-    <Sparkles aria-hidden="true" /> Studio
-  </>
-);
+export type ChatWindowProps = {
+  title: ReactNode;
+  titleAccent?: ReactNode;
+  eyebrow?: ReactNode;
+  description?: ReactNode;
+  headingLevel?: 1 | 2;
+  headingId?: string;
+  context?: "studio" | "portfolio";
+  composer: Omit<ChatComposerProps, "layout">;
+  starters?: readonly ChatStarterOption[];
+  startersLabel?: string;
+  note?: ReactNode;
+  footer?: ReactNode;
+  detailsLabel?: string;
+  started?: boolean;
+  children?: ReactNode;
+  /** Host-provided status or error content, such as a retry action. */
+  status?: ReactNode;
+  /** Fit the conversation to the parent's height and scroll the thread independently. */
+  fit?: boolean;
+  threadRef?: Ref<HTMLElement>;
+  threadLabel?: string;
+  className?: string;
+};
 
 const defaultHint = (
   <>
@@ -75,105 +41,137 @@ const defaultHint = (
   </>
 );
 
-function ChatIntro({
-  description,
-  eyebrow,
-  headingId,
-  headingLevel,
+function ChatWindowIntro({
   title,
   titleAccent,
+  eyebrow,
+  description,
+  headingLevel,
+  titleId,
+  context,
 }: Pick<
   ChatWindowProps,
-  "description" | "eyebrow" | "headingId" | "headingLevel" | "title" | "titleAccent"
->) {
+  "title" | "titleAccent" | "eyebrow" | "description" | "headingLevel" | "context"
+> & {
+  titleId: string;
+}) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
-    <div className={chatWindowStyles.intro}>
-      <div aria-hidden="true" className={chatWindowStyles.emblem} data-slot="chat-window-emblem">
-        <Sparkles strokeWidth={1.65} />
+    <header className="flex flex-col items-center gap-4 text-center">
+      <div className="grid size-16.5 place-items-center rounded-2xl border border-border bg-card shadow-sm">
+        <AssistantGlyph size={32} />
       </div>
       {eyebrow && (
-        <p className={chatWindowStyles.eyebrow} data-slot="chat-window-eyebrow">
-          <span
-            aria-hidden="true"
-            className={chatWindowStyles.eyebrowDot}
-            data-slot="chat-window-eyebrow-dot"
-          />
+        <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
           {eyebrow}
         </p>
       )}
-      <Heading className={chatWindowStyles.title} data-slot="chat-window-title" id={headingId}>
+      <Heading
+        className={cn(
+          "text-4xl leading-tight font-bold tracking-tight text-balance wrap-anywhere",
+          context === "studio" ? "@min-[600px]:text-[4rem]" : "@min-[600px]:text-5xl",
+        )}
+        id={titleId}
+      >
         {title}
         {titleAccent && (
           <>
             {" "}
-            <span className={chatWindowStyles.titleAccent} data-slot="chat-window-title-accent">
-              {titleAccent}
-            </span>
+            <span className="block text-primary">{titleAccent}</span>
           </>
         )}
       </Heading>
-      {description && (
-        <p className={chatWindowStyles.description} data-slot="chat-window-description">
-          {description}
-        </p>
-      )}
-    </div>
+      {description && <p className="text-sm text-muted-foreground">{description}</p>}
+    </header>
   );
 }
 
-/**
- * Reusable assistant window: emblem, eyebrow, two-line title, composer, starter cards and a
- * note. The Studio chat page passes the conversation as `children` once it has started; the
- * homepage shows only the intro and sends the first message on to the chat page. With `fit`
- * the window fills its parent's height without scrolling: the intro shrinks to short screens
- * and, once started, only the conversation (`threadRef`) scrolls.
- */
+/** Composes a welcome or a conversation around the same controlled composer. */
 export function ChatWindow({
+  title,
+  titleAccent,
+  eyebrow,
+  description,
+  headingLevel = 1,
+  headingId,
+  context = "studio",
   composer,
   starters = [],
-  startersLabel = "Or try a starter",
+  startersLabel,
   note,
   footer,
-  detailsLabel = "More about this assistant",
-  fit = false,
-  threadRef,
+  detailsLabel,
   started = false,
   children,
   status,
+  fit = false,
+  threadRef,
+  threadLabel = "Conversation",
   className,
-  headingLevel = 1,
-  ...intro
 }: ChatWindowProps) {
+  const defaultHeadingId = useId();
+  const titleId = headingId ?? defaultHeadingId;
+  const contextLabel = context === "studio" ? "Studio" : "Portfolio";
+  const {
+    badge = <ChatContextBadge label={contextLabel} />,
+    hint = defaultHint,
+    className: composerClassName,
+    ...composerProps
+  } = composer;
+
   return (
-    <div
-      className={cn(chatWindowStyles.root, fit && chatWindowStyles.rootFit, className)}
-      data-fit={fit || undefined}
+    <section
+      aria-labelledby={started ? undefined : titleId}
+      className={cn(
+        "@container mx-auto w-full max-w-[774px] min-w-0 rounded-2xl border border-border bg-background text-foreground",
+        fit && "h-full min-h-0 overflow-y-auto",
+        className,
+      )}
+      data-context={context}
+      data-slot="chat-window"
       data-started={started}
     >
-      <OrbitBackdrop />
-      <div className={cn(chatWindowStyles.content, fit && chatWindowStyles.contentFit)}>
+      <div
+        className={cn("flex min-w-0 flex-col gap-6 px-4 py-6 @min-[600px]:px-6", fit && "h-full")}
+      >
         {started ? (
-          <div
-            className={cn(chatWindowStyles.conversation, fit && chatWindowStyles.conversationFit)}
+          <section
+            aria-label={threadLabel}
+            className={cn(
+              "grid min-w-0 content-start gap-3",
+              fit && "min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1",
+            )}
+            data-slot="chat-window-thread"
             ref={threadRef}
+            tabIndex={fit ? 0 : undefined}
           >
             {children}
-          </div>
+          </section>
         ) : (
-          <ChatIntro headingLevel={headingLevel} {...intro} />
-        )}
-        <div className={chatWindowStyles.composer} data-slot="chat-window-composer">
-          <ChatComposer
-            {...composer}
-            badge={composer.badge ?? defaultBadge}
-            hint={composer.hint ?? defaultHint}
-            layout="stacked"
+          <ChatWindowIntro
+            context={context}
+            description={description}
+            eyebrow={eyebrow}
+            headingLevel={headingLevel}
+            title={title}
+            titleAccent={titleAccent}
+            titleId={titleId}
           />
-        </div>
-        {status && <div className={chatWindowStyles.status}>{status}</div>}
-        {!started && starters.length > 0 && (
+        )}
+
+        <ChatComposer
+          {...composerProps}
+          badge={badge}
+          className={cn("shrink-0", composerClassName)}
+          hint={hint}
+          layout="stacked"
+        />
+
+        {status && <div className="shrink-0 text-center text-sm">{status}</div>}
+        {!started && (
           <ChatStarters
+            context={context}
+            disabled={composer.disabled || composer.busy}
             label={startersLabel}
             onPick={composer.onChange}
             starters={starters}
@@ -181,11 +179,18 @@ export function ChatWindow({
           />
         )}
         {note ? (
-          <ChatNote details={footer} detailsLabel={detailsLabel} note={note} />
+          <ChatNote
+            className="mx-auto shrink-0"
+            details={footer}
+            detailsLabel={detailsLabel}
+            note={note}
+          />
         ) : (
-          footer && <div className={chatWindowStyles.footer}>{footer}</div>
+          footer && (
+            <div className="shrink-0 text-center text-xs text-muted-foreground">{footer}</div>
+          )
         )}
       </div>
-    </div>
+    </section>
   );
 }

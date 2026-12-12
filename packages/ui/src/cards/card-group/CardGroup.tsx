@@ -1,157 +1,149 @@
 "use client";
 
-import { cn } from "cn";
-import { ChevronDown, TrendingDown, TrendingUp } from "lucide-react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
-import { Button } from "../../actions/button";
-import { Badge } from "../../core/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../core/collapsible";
-import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "../card/Card";
-import { collapsibleMotionClassName, disclosureCardStyles } from "../styles";
-import { CardBase } from "./CardBase";
-import type { CardGroupProps, ExpandableItem, FocusItem, MetricItem } from "./types";
+import { ChevronDown } from "lucide-react";
 
-export function CardGroup({ className, withExpandable, withFocus, withMetrics }: CardGroupProps) {
-  if (withExpandable) {
-    return <ExpandableGroup className={className} withExpandable={withExpandable} />;
-  }
-  if (withFocus) return <FocusGroup className={className} withFocus={withFocus} />;
-  if (withMetrics) return <MetricsGroup className={className} withMetrics={withMetrics} />;
-  return null;
-}
+import { cn } from "../../theme/cn";
 
-function FocusGroup({
-  className,
-  withFocus,
-}: {
-  className?: string;
-  withFocus: readonly FocusItem[];
-}) {
+export type CardGroupVariant = "metrics" | "focus" | "expandable";
+
+export type CardGroupItem = {
+  id: string;
+  title: string;
+  content: ReactNode;
+  /** Small decorative image before the title. */
+  thumbnail?: string;
+};
+
+export type CardGroupProps = Omit<ComponentProps<"div">, "children"> & {
+  /** Figma `group`. Metrics is an even grid, focus dims the cards you are not on, expandable is a list of rows. */
+  group?: CardGroupVariant;
+  /** Cards to lay out in metrics and focus. */
+  children?: ReactNode;
+  /** Rows for expandable. Each opens on its own. */
+  items?: readonly CardGroupItem[];
+  /** The row that starts open. */
+  defaultOpenId?: string;
+  /** Reveals a metrics or focus collection once when it enters the viewport. */
+  reveal?: boolean;
+};
+
+const groupClasses: Record<CardGroupVariant, string> = {
+  expandable: "flex flex-col gap-s",
+  focus:
+    "grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-sm [&>*]:motion-safe:transition-opacity [&>*]:motion-duration-fast [@media(hover:hover)_and_(pointer:fine)]:[&:has(>*:hover)>*:not(:hover)]:opacity-70",
+  metrics: "grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-sm",
+};
+
+function ExpandableRow({ item, defaultOpen }: { item: CardGroupItem; defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const regionId = useId();
   return (
-    <div className={cn("@container min-w-0", className)}>
-      <ul className="group/focus-cards grid min-w-0 grid-cols-1 gap-sm @min-[492px]:grid-cols-2 @min-[744px]:grid-cols-3">
-        {withFocus.map((card) => (
-          <li
-            className="min-w-0 motion-safe:transition-opacity motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-has-[li:hover]/focus-cards:not-hover:opacity-75"
-            key={card.src}
-          >
-            <CardBase
-              className="overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)]"
-              interaction="static"
-              layout="plain"
-            >
-              <figure>
-                {/* biome-ignore lint/performance/noImgElement: This component supports arbitrary caller-supplied images. */}
-                <img
-                  alt={card.alt ?? card.title}
-                  className="aspect-video w-full object-cover"
-                  loading="lazy"
-                  src={card.src}
-                />
-                <figcaption className="border-t border-border/60 px-md py-sm text-sm font-medium wrap-anywhere">
-                  {card.title}
-                </figcaption>
-              </figure>
-            </CardBase>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ExpandableGroup({
-  className,
-  withExpandable,
-}: {
-  className?: string;
-  withExpandable: readonly ExpandableItem[];
-}) {
-  return (
-    <ul className={cn("grid min-w-0 grid-cols-1 gap-2", className)}>
-      {withExpandable.map((card) => (
-        <li className="min-w-0" key={card.id}>
-          <ExpandableRow card={card} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ExpandableRow({ card }: { card: ExpandableItem }) {
-  return (
-    <CardBase asChild interaction="static" layout="plain">
-      <Collapsible>
-        <h3 className="rounded-[inherit]">
-          <CollapsibleTrigger asChild>
-            <Button
-              aria-label={`View ${card.title}`}
-              className={disclosureCardStyles.trigger}
-              type="button"
-              variant="ghost"
-            >
-              {card.thumbnail ? (
-                // biome-ignore lint/performance/noImgElement: Cards accept portable image sources.
-                <img
-                  alt=""
-                  className="size-10 shrink-0 rounded-md object-cover"
-                  src={card.thumbnail}
-                />
-              ) : null}
-              <span className="min-w-0 flex-1 font-medium wrap-anywhere">{card.title}</span>
-              <ChevronDown aria-hidden="true" className={disclosureCardStyles.chevron} />
-            </Button>
-          </CollapsibleTrigger>
-        </h3>
-        <CollapsibleContent className={collapsibleMotionClassName}>
-          <div className={disclosureCardStyles.body}>
-            {card.description ? <p className="font-medium">{card.description}</p> : null}
-            <div className="text-muted-foreground">{card.content}</div>
-          </div>
-        </CollapsibleContent>
-      </Collapsible>
-    </CardBase>
-  );
-}
-
-function MetricsGroup({
-  className,
-  withMetrics,
-}: {
-  className?: string;
-  withMetrics: readonly MetricItem[];
-}) {
-  return (
-    <div className={cn("@container", className)}>
-      <div className="grid grid-cols-1 gap-sm @min-[412px]:grid-cols-2 @min-[836px]:grid-cols-4">
-        {withMetrics.map((metric) => (
-          <MetricCard key={metric.label} metric={metric} />
-        ))}
+    <div className="min-w-0 rounded-lg border border-border/75 bg-card text-card-foreground">
+      <h3>
+        <button
+          aria-controls={regionId}
+          aria-expanded={open}
+          className="flex min-h-11 w-full cursor-pointer items-center gap-sm rounded-lg px-md py-sm text-left text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          onClick={() => setOpen((value) => !value)}
+          type="button"
+        >
+          {item.thumbnail ? (
+            // biome-ignore lint/performance/noImgElement: Cards accept portable image sources.
+            <img alt="" className="size-10 shrink-0 rounded-md object-cover" src={item.thumbnail} />
+          ) : null}
+          <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
+          <ChevronDown
+            aria-hidden
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-duration-fast",
+              open && "rotate-180",
+            )}
+          />
+        </button>
+      </h3>
+      <div
+        className={cn(
+          "mx-md border-t border-border/60 pt-sm pb-md text-sm leading-relaxed text-muted-foreground",
+          open && "motion-expand",
+        )}
+        hidden={!open}
+        id={regionId}
+      >
+        {item.content}
       </div>
     </div>
   );
 }
 
-function MetricCard({ metric }: { metric: MetricItem }) {
-  const Icon = metric.direction === "down" ? TrendingDown : TrendingUp;
+/** Arranges a set of cards, or lists rows that open one at a time or together. */
+export function CardGroup({
+  children,
+  className,
+  defaultOpenId,
+  group = "metrics",
+  items = [],
+  onFocusCapture,
+  reveal = false,
+  ref,
+  ...props
+}: CardGroupProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const [revealState, setRevealState] = useState<"pending" | "playing" | "complete">("pending");
+  const canReveal = reveal && group !== "expandable";
+  useImperativeHandle(ref, () => root.current as HTMLDivElement, []);
+
+  useEffect(() => {
+    const element = root.current;
+    if (
+      !canReveal ||
+      !element ||
+      revealState !== "pending" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      setRevealState((state) => (state === "pending" ? "playing" : state));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [canReveal, revealState]);
+
   return (
-    <Card className="gap-sm" withHover={false}>
-      <CardHeader>
-        <CardDescription className="min-w-0 wrap-anywhere">{metric.label}</CardDescription>
-        <CardTitle className="text-2xl font-semibold tracking-tight tabular-nums">
-          {metric.value}
-        </CardTitle>
-        <CardAction>
-          <Badge>
-            <Icon aria-hidden="true" />
-            {metric.change}
-          </Badge>
-        </CardAction>
-      </CardHeader>
-      <CardFooter className="flex-col items-start gap-1 text-sm leading-relaxed wrap-anywhere">
-        <div className="font-medium">{metric.trend}</div>
-        <div className="text-muted-foreground">{metric.detail}</div>
-      </CardFooter>
-    </Card>
+    <div
+      className={cn(
+        groupClasses[group],
+        canReveal &&
+          revealState === "playing" &&
+          "motion-stagger [--motion-stagger-duration:var(--transition-smooth)] [--motion-stagger-step:var(--effect-motion-stagger)]",
+        className,
+      )}
+      data-group={group}
+      data-slot="card-group"
+      onFocusCapture={(event) => {
+        if (canReveal) setRevealState("complete");
+        onFocusCapture?.(event);
+      }}
+      {...props}
+      ref={root}
+    >
+      {group === "expandable"
+        ? items.map((item) => (
+            <ExpandableRow defaultOpen={item.id === defaultOpenId} item={item} key={item.id} />
+          ))
+        : children}
+    </div>
   );
 }

@@ -6,10 +6,10 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { Button } from "@shared/ui/button";
-import { Flex, FlexCol } from "@shared/ui/flex";
-import { IconButton } from "@shared/ui/icon-button";
-import { TextField } from "@shared/ui/text-field";
-import { Typography } from "@shared/ui/typography";
+import { Flex, FlexCol } from "@shared/ui_old/flex";
+import { IconButton } from "@shared/ui_old/icon-button";
+import { TextField } from "@shared/ui_old/text-field";
+import { Typography } from "@shared/ui_old/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard } from "../../types";

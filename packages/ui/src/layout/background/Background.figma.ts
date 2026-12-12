@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=398-8978
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=740-8082
 // source=packages/ui/src/layout/background/Background.tsx
 // component=Background
 
@@ -6,57 +6,123 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
-const starterVariant = instance.getEnum("Type", {
+
+/** Each decorative layer is a swapped instance; its own variant enum carries the value. */
+const layer = (name: string) => {
+  const swap = instance.getInstanceSwap(name);
+  return swap?.type === "INSTANCE" ? swap : undefined;
+};
+
+const surface = layer("Surface")?.getEnum("Type", {
+  accent: "accent",
   card: "card",
   default: "default",
+  destructive: "destructive",
+  info: "info",
   muted: "muted",
+  popover: "popover",
+  primary: "primary",
+  secondary: "secondary",
+  success: "success",
   transparent: "transparent",
-});
-const surface = instance.getInstanceSwap("Surface");
-const variant =
-  surface?.type === "INSTANCE"
-    ? (surface.getEnum("Type", {
-        accent: "accent",
-        card: "card",
-        default: "default",
-        destructive: "destructive",
-        info: "info",
-        muted: "muted",
-        popover: "popover",
-        primary: "primary",
-        secondary: "secondary",
-        success: "success",
-        transparent: "transparent",
-        warning: "warning",
-      }) ?? starterVariant)
-    : starterVariant;
-const layered = figma.code` gradient={{ height: 95, width: 75, x: 50, y: 20 }} grid={{ height: 72, opacity: 0.5, width: 72 }} lines={{ angle: 35, opacity: 0.35, size: 18 }} dots={{ opacity: 0.65, radius: 1.5, size: 24 }}`;
-const treatment = instance.getEnum("effect", {
-  aurora: figma.code` effect="aurora"`,
-  dots: figma.code` dots={{ radius: 1.5, size: 18 }}`,
-  grain: figma.code` effect="grain"`,
-  grid:
-    starterVariant === "card"
-      ? figma.code` grid={{ height: 24, width: 36 }}`
-      : figma.code` effect="grid"`,
-  // These recipes also use ornaments provided by the owning hero compositions.
-  "home-orbit": figma.code` effect="aurora"`,
-  layered,
-  "layered-spotlight": figma.code`${layered} mask={{ cursor: true, radius: 80, x: 50, y: 30 }}`,
-  "linear-gradient": figma.code` gradient={{ angle: 135, type: "linear" }}`,
-  lines: figma.code` lines={{ angle: 35, size: 14 }}`,
-  mesh: figma.code` effect="mesh"`,
-  none: undefined,
-  orbs: figma.code` effect="orbs"`,
-  "portfolio-halo": figma.code` effect="aurora"`,
-  "radial-gradient": figma.code` gradient={{ x: 25, y: 0 }}`,
-  spotlight: figma.code` effect="spotlight"`,
-  waves: figma.code` effect="waves"`,
+  warning: "warning",
 });
 
+const gradient = layer("Gradient")?.getEnum("gradient", {
+  accent: "accent",
+  cosmic: "cosmic",
+  earth: "earth",
+  fire: "fire",
+  forest: "forest",
+  ice: "ice",
+  ocean: "ocean",
+  platform: "platform",
+  primary: "primary",
+  rainbow: "rainbow",
+  secondary: "secondary",
+  sky: "sky",
+  sunset: "sunset",
+});
+
+const effect = layer("Effect")?.getEnum("effect", {
+  aurora: "aurora",
+  grain: "grain",
+  grid: "grid",
+  "login-orbit": "login-orbit",
+  mesh: "mesh",
+  "milky-way": "milky-way",
+  orbs: "orbs",
+  platform: "platform",
+  spotlight: "spotlight",
+  waves: "waves",
+});
+
+const image = layer("Image mask")?.getEnum("image", {
+  blobs: "blobs",
+  circuit: "circuit",
+  constellation: "constellation",
+  rings: "rings",
+  topo: "topo",
+  triangles: "triangles",
+});
+
+const pattern = layer("Pattern")?.getEnum("pattern", {
+  diagonal: "diagonal",
+  dots: "dots",
+  grid: "grid",
+  noise: "noise",
+  stripes: "stripes",
+  waves: "waves",
+});
+
+const overlay = layer("Overlay")?.getEnum("overlay", {
+  accent: "accent",
+  gradient: "gradient",
+  medium: "medium",
+  primary: "primary",
+  strong: "strong",
+  subtle: "subtle",
+});
+
+const blur = layer("Backdrop blur")?.getEnum("blur", {
+  "2xl": "2xl",
+  "3xl": "3xl",
+  lg: "lg",
+  md: "md",
+  sm: "sm",
+  xl: "xl",
+});
+
+const dots = layer("Dots")?.getEnum("dots", { fine: "fine", wide: "wide" });
+const grid = layer("Grid")?.getEnum("grid", { regular: "regular", wide: "wide" });
+const lines = layer("Lines")?.getEnum("lines", { regular: "regular", wide: "wide" });
+const mask = layer("Mask")?.getEnum("mask", {
+  "cursor-spotlight": "cursor-spotlight",
+  "fixed-spotlight": "fixed-spotlight",
+});
+const animation = layer("Animation")?.getEnum("animation", {
+  bounce: "bounce",
+  float: "float",
+  glow: "glow",
+  ping: "ping",
+  pulse: "pulse",
+  spin: "spin",
+  wiggle: "wiggle",
+});
+
+/** Structured gradient is the alternative to the named gradient, so it only appears without one. */
+const customGradient = gradient
+  ? undefined
+  : layer("Custom gradient")?.getEnum("gradient", {
+      "layered-radial": figma.code` customGradient={{ type: "layered-radial", x: 50, y: 20 }}`,
+      linear: figma.code` customGradient={{ type: "linear" }}`,
+      radial: figma.code` customGradient={{ type: "radial", x: 25, y: 0 }}`,
+      "spotlight-preview": figma.code` customGradient={{ type: "spotlight-preview", x: 50, y: 30 }}`,
+    });
+
 export default {
-  example: figma.code`<Background${renderProp("variant", variant)}${treatment ?? ""} />`,
-  id: "mydevstudio-background",
-  imports: ['import { Background } from "@shared/ui/layout";'],
+  example: figma.code`<Background${renderProp("surface", surface)}${renderProp("gradient", gradient)}${renderProp("pattern", pattern)}${renderProp("effect", effect)}${renderProp("image", image)}${renderProp("overlay", overlay)}${renderProp("blur", blur)}${renderProp("dots", dots)}${renderProp("grid", grid)}${renderProp("lines", lines)}${renderProp("mask", mask)}${renderProp("animation", animation)}${customGradient ?? ""} />`,
+  id: "mydevstudio-v2-background",
+  imports: ['import { Background } from "@shared/ui/background";'],
   metadata: { nestable: true },
 };

@@ -28,7 +28,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/lib`               | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
-| `@shared/ui`                | `workspace:*`    | dependencies    |
+| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@babel/parser`             | `^8.1.5`         | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@turbo/gen`                | `2.11.13`        | devDependencies |

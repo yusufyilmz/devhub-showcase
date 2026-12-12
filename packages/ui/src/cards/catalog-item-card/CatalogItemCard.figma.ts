@@ -5,20 +5,22 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
 const kind = instance.getEnum("kind", {
   app: "app",
   content: "content",
   page: "page",
   template: "template",
 });
-const state = instance.getEnum("state", { selected: "selected", unavailable: "unavailable" });
-const media = instance.getInstanceSwap("Preview media");
-const preview = media?.type === "INSTANCE" ? media.executeTemplate().example : null;
-const { renderProp } = figma.helpers.react;
-const previewProp = preview ? figma.code` preview={${preview}}` : null;
+const state = instance.getEnum("state", {
+  default: "default",
+  selected: "selected",
+  unavailable: "unavailable",
+});
 
 export default {
-  example: figma.code`<CatalogItemCard${renderProp("kind", kind ?? "template")}${renderProp("state", state)}${renderProp("title", instance.getString("Title") ?? "")}${renderProp("summary", instance.getString("Summary"))}${renderProp("metadata", instance.getString("Metadata"))}${previewProp} />`,
-  id: "mydevstudio-catalog-item-card",
+  example: figma.code`<CatalogItemCard${renderProp("kind", kind)}${renderProp("state", state)} title=${instance.getString("Title#865:13")} summary=${instance.getString("Summary#865:26")} metadata=${instance.getString("Metadata#865:39")} />`,
+  id: "mydevstudio-v2-catalog-item-card",
   imports: ['import { CatalogItemCard } from "@shared/ui/catalog-item-card";'],
+  metadata: { nestable: false },
 };

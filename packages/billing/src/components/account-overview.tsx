@@ -1,4 +1,4 @@
-import { Card } from "@shared/ui/cards";
+import { Card } from "@shared/ui_old/cards";
 
 import { type BillingSummary, premiumFeatureStatus } from "../schemas/premium-status";
 

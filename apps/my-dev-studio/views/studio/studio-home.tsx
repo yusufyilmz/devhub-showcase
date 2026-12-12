@@ -1,5 +1,5 @@
 import { format, getMessages, type Locale } from "@shared/i18n";
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { newPagePath, newSitePath, sitePath, sitesPath } from "@/services/pageforge/builder-paths";
 

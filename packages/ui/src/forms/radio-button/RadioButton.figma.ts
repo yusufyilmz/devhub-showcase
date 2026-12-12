@@ -5,22 +5,14 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const defaultChecked = instance.getEnum("state", {
-  checked: true,
-  disabled: undefined,
-  unchecked: undefined,
-});
-const disabled = instance.getEnum("state", {
-  checked: undefined,
-  disabled: true,
-  unchecked: undefined,
-});
-const label = instance.getString("Label");
+const label = instance.getString("Label#240:10");
+const state = instance.getPropertyValue("state");
 const value = label.trim().toLowerCase().replace(/\s+/gu, "-");
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<RadioButton${renderProp("label", label)} name="visibility"${renderProp("value", value)}${renderProp("defaultChecked", defaultChecked)}${renderProp("disabled", disabled)} />`,
-  id: "mydevstudio-radio-button",
+  example: figma.code`<RadioButton${renderProp("name", "visibility")}${renderProp("value", value)}${renderProp("label", label)}${renderProp("defaultChecked", state === "checked" ? true : undefined)}${renderProp("disabled", state === "disabled" || undefined)} />`,
+  id: "mydevstudio-v2-radio-button",
   imports: ['import { RadioButton } from "@shared/ui/radio-button";'],
+  metadata: { nestable: true },
 };

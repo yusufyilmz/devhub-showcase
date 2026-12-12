@@ -1,50 +1,110 @@
 "use client";
 
-import * as ResizablePrimitive from "react-resizable-panels";
+import type { ReactNode } from "react";
+import { Group, type Layout, Panel, Separator } from "react-resizable-panels";
 
 import { cn } from "cn";
 import { GripVerticalIcon } from "lucide-react";
 
-function ResizablePanelGroup({ className, ...props }: ResizablePrimitive.GroupProps) {
-  return (
-    <ResizablePrimitive.Group
-      className={cn("flex h-full w-full aria-[orientation=vertical]:flex-col", className)}
-      data-slot="resizable-panel-group"
-      {...props}
-    />
-  );
-}
+export type ResizableOrientation = "horizontal" | "vertical";
+/** `default` gives the first panel a narrow share; `resized` splits the space evenly. */
+export type ResizableSplit = "default" | "resized";
 
-function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
-  return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
-}
-
-function ResizableHandle({
-  withHandle,
-  appearance = "divider",
-  className,
-  ...props
-}: ResizablePrimitive.SeparatorProps & {
+export type ResizableProps = {
+  className?: string;
+  /** Content of the first panel: a sidebar, navigation or the left column. */
+  first: ReactNode;
+  /** Content of the second panel. */
+  second: ReactNode;
+  /** Accessible name for the drag separator. Required, because it is a focusable control. */
+  handleLabel: string;
+  disabled?: boolean;
+  /** Shows the grip on the separator. Default: true. */
   withHandle?: boolean;
-  appearance?: "divider" | "track";
-}) {
+  orientation?: ResizableOrientation;
+  split?: ResizableSplit;
+  /** Called with the new percentage layout while the separator moves. */
+  onLayoutChange?: (layout: Layout) => void;
+};
+
+const splitLayouts: Record<ResizableSplit, Layout> = {
+  default: { first: 33, second: 67 },
+  resized: { first: 50, second: 50 },
+};
+
+const groupClass = "flex h-full w-full min-h-0 min-w-0 data-[orientation=vertical]:flex-col";
+
+/* Keep the 1px rail centered within the larger pointer target. */
+const separatorClass = [
+  "relative flex shrink-0 items-center justify-center bg-card outline-none transition-colors motion-duration-fast before:absolute before:bg-border before:pointer-events-none",
+  "data-[orientation=vertical]:before:h-full data-[orientation=vertical]:before:w-px data-[orientation=horizontal]:before:h-px data-[orientation=horizontal]:before:w-full",
+  "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+  "data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-3",
+].join(" ");
+
+/**
+ * Two panels with a draggable separator. Keyboard arrows move the separator too.
+ * The first panel keeps its content visible at narrow widths.
+ */
+export function Resizable({
+  className,
+  first,
+  second,
+  handleLabel,
+  disabled = false,
+  withHandle = true,
+  orientation = "horizontal",
+  split = "default",
+  onLayoutChange,
+}: ResizableProps) {
+  /** The bar runs across the panels: a vertical group has horizontal bars. */
+  const barOrientation: ResizableOrientation =
+    orientation === "horizontal" ? "vertical" : "horizontal";
+
   return (
-    <ResizablePrimitive.Separator
-      className={cn(
-        "relative flex w-px items-center justify-center bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:outline-hidden aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
-        appearance === "track" && "w-3 bg-muted aria-[orientation=horizontal]:h-3",
-        className,
-      )}
-      data-slot="resizable-handle"
-      {...props}
+    <Group
+      className={cn(groupClass, className)}
+      data-orientation={orientation}
+      data-slot="resizable"
+      data-split={split}
+      defaultLayout={splitLayouts[split]}
+      disabled={disabled}
+      onLayoutChange={onLayoutChange}
+      orientation={orientation}
     >
-      {withHandle && (
-        <div className="z-10 flex h-4 w-3 items-center justify-center rounded-xs border bg-border">
-          <GripVerticalIcon className="size-2.5" />
-        </div>
-      )}
-    </ResizablePrimitive.Separator>
+      <Panel
+        className="min-h-0 min-w-0"
+        defaultSize={splitLayouts[split].first}
+        id="first"
+        minSize={10}
+      >
+        {first}
+      </Panel>
+      <Separator
+        aria-label={handleLabel}
+        className={cn(separatorClass, !disabled && "hover:bg-primary/15")}
+        data-orientation={barOrientation}
+        data-slot="resizable-handle"
+        disabled={disabled}
+      >
+        {withHandle ? (
+          <span
+            aria-hidden="true"
+            className="group z-10 flex h-4.5 w-3 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground shadow-xs data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-4.5"
+            data-orientation={barOrientation}
+          >
+            <GripVerticalIcon className="size-2.5 group-data-[orientation=horizontal]:rotate-90" />
+          </span>
+        ) : null}
+      </Separator>
+      <Panel
+        className="min-h-0 min-w-0"
+        defaultSize={splitLayouts[split].second}
+        id="second"
+        minSize={10}
+      >
+        {second}
+      </Panel>
+    </Group>
   );
 }
-
-export { ResizableHandle, ResizablePanel, ResizablePanelGroup };

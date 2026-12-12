@@ -1,16 +1,5 @@
 {
-  "compilerOptions": {
-    "moduleResolution": "bundler",
-    "paths": {
-      "@/env": ["../../apps/my-dev-studio/env.ts"],
-      "@/services/*": ["../../apps/my-dev-studio/services/*"],
-      "@/views/*": ["../../apps/my-dev-studio/views/*"],
-      "@shared/ui/*": ["./src/*"]
-    },
-    "resolvePackageJsonImports": true,
-    "types": ["node"]
-  },
-  "exclude": ["node_modules", "dist", "src/**/*.figma.ts"],
+  "exclude": ["node_modules", "src/**/*.figma.ts"],
   "extends": "@shared/typescript-config/react-library.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

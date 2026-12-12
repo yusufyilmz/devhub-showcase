@@ -1,37 +1,50 @@
 "use client";
 
-import type * as React from "react";
+import type { ComponentProps, KeyboardEvent } from "react";
 
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { TextField } from "../../forms/text-field";
-import { FlexCol, FlexRow } from "../../layout/flex";
-import { Typography } from "../../typography";
-import { chatInputStyles } from "../styles";
-import type { ChatInputProps } from "../types";
 
+export type ChatInputProps = Omit<ComponentProps<"div">, "onChange" | "children"> & {
+  value: string;
+  onChange: (value: string) => void;
+  /** Called with Enter, or with a click on Send, when there is text to send. */
+  onSend: () => void;
+  /** Called after the text is cleared with the Clear button. */
+  onClear?: () => void;
+  placeholder?: string;
+  /** Longest message allowed. The counter shows `length/maxLength` once there is text. */
+  maxLength?: number;
+  disabled?: boolean;
+  /** Accessible name of the message field. */
+  label?: string;
+};
+
+/**
+ * The message field of an assistant. Enter sends the message, Shift+Enter starts a new line
+ * and the field grows with its text. Send stays muted until there is text to send.
+ */
 export function ChatInput({
   value,
   onChange,
   onSend,
-  onKeyPress,
+  onClear,
   placeholder = "Type a message...",
   maxLength = 1000,
   disabled = false,
-  showCharacterCount = true,
-  showClearButton = true,
-  onClear,
-  fullWidth,
+  label = "Message",
   className,
+  ...props
 }: ChatInputProps) {
-  const canSend = value.trim().length > 0 && !disabled;
+  const hasText = value.trim().length > 0;
+  const canSend = hasText && !disabled;
+  const hasValue = value.length > 0;
+  const state = disabled ? "disabled" : hasValue ? "filled" : "empty";
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
-    if (event.defaultPrevented) return;
     event.preventDefault();
-    onKeyPress?.(event);
     if (canSend) onSend();
   };
 
@@ -42,63 +55,47 @@ export function ChatInput({
 
   return (
     <div
-      className={cn(chatInputStyles.chatInput, fullWidth && chatInputStyles.chatInput2, className)}
+      className={cn(
+        "flex flex-col gap-1.5 rounded-2xl border border-border bg-card/90 p-2.5 shadow-xs backdrop-blur-md has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-150",
+        className,
+      )}
+      data-slot="chat-input"
+      data-state={state}
+      {...props}
     >
-      {/* Subtle background pattern */}
-      <div className={chatInputStyles.element1} />
-      <FlexCol className={chatInputStyles.element2} gap="sm">
-        <FlexRow align="end" gap="sm">
-          <TextField
-            aria-label="Message"
-            className={chatInputStyles.element3}
-            disabled={disabled}
-            fullWidth
-            maxLength={maxLength}
-            onChange={(e) => onChange(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onKeyPress={onKeyPress}
-            placeholder={placeholder}
-            value={value}
-          />
-          <Button
-            className={chatInputStyles.element4}
-            disabled={!canSend}
-            onClick={onSend}
-            size="lg"
-            type="button"
-          >
-            <Typography className={chatInputStyles.element5} variant="body2">
-              Send
-            </Typography>
+      <div className="flex items-end gap-2">
+        <textarea
+          aria-label={label}
+          className="field-sizing-content max-h-40 min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 py-0.5 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60"
+          disabled={disabled}
+          maxLength={maxLength}
+          onChange={(event) => onChange(event.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          rows={1}
+          value={value}
+        />
+        <Button
+          className={cn("shrink-0", !canSend && "bg-muted text-muted-foreground hover:bg-muted")}
+          disabled={!canSend}
+          onClick={onSend}
+          size="sm"
+          type="button"
+          variant={canSend ? "default" : "ghost"}
+        >
+          Send
+        </Button>
+      </div>
+      {hasValue && (
+        <div className="flex items-center justify-between gap-2 px-1">
+          <span className="text-xs text-muted-foreground tabular-nums">
+            {value.length}/{maxLength}
+          </span>
+          <Button disabled={disabled} onClick={handleClear} size="xs" type="button" variant="ghost">
+            Clear
           </Button>
-        </FlexRow>
-
-        {value && (
-          <FlexRow align="center" justify="between">
-            {showCharacterCount && (
-              <Typography className={chatInputStyles.element6} variant="caption">
-                {value.length}/{maxLength}
-              </Typography>
-            )}
-            {showClearButton && (
-              <FlexRow gap="xs">
-                <Button
-                  className={chatInputStyles.element7}
-                  disabled={disabled}
-                  onClick={handleClear}
-                  size="sm"
-                  type="button"
-                  variant="ghost"
-                >
-                  <Typography variant="caption">Clear</Typography>
-                </Button>
-              </FlexRow>
-            )}
-          </FlexRow>
-        )}
-      </FlexCol>
+        </div>
+      )}
     </div>
   );
 }
-
-export type { ChatInputProps } from "../types";

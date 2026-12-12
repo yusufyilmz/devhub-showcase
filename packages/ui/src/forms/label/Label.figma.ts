@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=240-4103
-// source=packages/ui/src/forms/label/label.tsx
+// source=packages/ui/src/forms/label/Label.tsx
 // component=Label
 
 import figma from "figma";
@@ -11,6 +11,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<Label${renderProp("required", required)}>{${JSON.stringify(label)}}</Label>`,
-  id: "mydevstudio-label",
+  id: "mydevstudio-v2-label",
   imports: ['import { Label } from "@shared/ui/label";'],
 };

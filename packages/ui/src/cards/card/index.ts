@@ -1,27 +1,12 @@
+export { Card } from "./Card";
 export {
-  Card,
   CardAction,
   CardBody,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./Card";
-export type {
-  AccentConfig,
-  CardAppearance,
-  CardMode,
-  CardPattern,
-  CardV2Props,
-  CardVariant,
-  ContentOptions,
-  HoverCardOptions,
-  HoverOverlayOptions,
-  ProjectOptions,
-  RevealLabels,
-  RevealOptions,
-  SpotlightOptions,
-  TextRevealOptions,
-  ToolsOptions,
-} from "./types";
+} from "./CardParts";
+export { SectionCard, type SectionCardProps } from "./SectionCard";
+export { cardVariants } from "./styles";
+export type { CardLayout, CardProps, CardType } from "./types";

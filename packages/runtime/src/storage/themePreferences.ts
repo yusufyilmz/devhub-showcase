@@ -1,6 +1,6 @@
-import { themeOptions } from "@shared/config/theme";
+import { type AppearanceKey, isAppearanceKey, isAppearanceValue } from "@shared/config/theme";
 
-export type ThemePreferences = Partial<Record<keyof typeof themeOptions, string>>;
+export type ThemePreferences = Partial<Record<AppearanceKey, string>>;
 
 export const themePreferenceAliases: Record<string, Record<string, string>> = {
   animation: { base: "smooth", elastic: "bouncy" },
@@ -24,11 +24,6 @@ export function cleanThemePreferences(value: unknown): ThemePreferences {
               : entry,
           ] as const,
       )
-      .filter(
-        ([key, entry]) =>
-          Object.hasOwn(themeOptions, key) &&
-          typeof entry === "string" &&
-          (themeOptions[key as keyof typeof themeOptions] as readonly string[]).includes(entry),
-      ),
+      .filter(([key, entry]) => isAppearanceKey(key) && isAppearanceValue(key, entry)),
   );
 }

@@ -1,38 +1,53 @@
-import { cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "ui-button group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150 outline-none select-none pointer-coarse:min-h-11 pointer-coarse:min-w-11 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none aria-disabled:pointer-events-none disabled:border-transparent disabled:bg-muted disabled:text-muted-foreground aria-disabled:border-transparent aria-disabled:bg-muted aria-disabled:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/30 cursor-pointer [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap border border-transparent font-medium outline-none select-none cursor-pointer transition-colors motion-duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
-    defaultVariants: {
-      size: "default",
-      variant: "default",
-    },
+    defaultVariants: { size: "default", variant: "default" },
     variants: {
       size: {
-        default:
-          "h-8 gap-xs px-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-lg": "size-9",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        lg: "h-9 gap-xs px-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        default: "h-8 rounded-lg px-3 text-sm",
+        icon: "size-8 rounded-lg",
+        "icon-lg": "size-9 rounded-lg",
+        "icon-sm": "size-7 rounded-md",
+        "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
+        lg: "h-9 rounded-lg px-3 text-sm",
+        sm: "h-7 rounded-md px-2.5 text-[calc(0.8125rem*var(--text-scale))]",
+        xs: "h-6 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
       },
       variant: {
-        default: "border-primary bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "border-[color:var(--button-danger-fill,var(--destructive))] bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90 focus-visible:outline-destructive",
-        ghost:
-          "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90",
+        ghost: "text-muted-foreground hover:bg-muted hover:text-foreground",
         link: "text-foreground underline-offset-4 hover:underline",
-        outline:
-          "border-border/75 bg-background hover:border-border hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
-        secondary:
-          "border-border/75 bg-transparent text-foreground hover:border-border hover:bg-foreground/5 aria-expanded:bg-foreground/5",
+        outline: "border-border/75 bg-background hover:bg-muted hover:text-foreground",
+        secondary: "border-border/75 bg-transparent text-foreground hover:bg-foreground/5",
       },
     },
   },
 );
+
+export type ButtonVariants = VariantProps<typeof buttonVariants>;
+
+export const iconButtonVariants = cva(
+  "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent outline-none cursor-pointer transition-colors motion-duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    defaultVariants: { size: "default", variant: "default" },
+    variants: {
+      size: {
+        default: "size-9",
+        lg: "size-10",
+        sm: "size-7",
+        xs: "size-6 [&_svg:not([class*='size-'])]:size-3",
+      },
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        ghost: "text-muted-foreground hover:bg-muted hover:text-foreground",
+        outline: "border-border bg-background text-foreground hover:bg-muted",
+      },
+    },
+  },
+);
+
+export type IconButtonVariants = VariantProps<typeof iconButtonVariants>;

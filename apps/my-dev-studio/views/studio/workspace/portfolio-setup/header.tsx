@@ -3,8 +3,8 @@ import { type Ref, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@shared/ui/button";
-import { DialogDescription, DialogTitle } from "@shared/ui/dialog";
-import { Eyebrow } from "@shared/ui/typography";
+import { DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
+import { Eyebrow } from "@shared/ui_old/typography";
 
 import { progressSteps, type SetupPosition, sections, stages } from "./steps";
 

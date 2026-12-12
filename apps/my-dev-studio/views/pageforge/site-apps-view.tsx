@@ -1,4 +1,4 @@
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 const appNames = ["Tasks", "Fitness", "Calendar", "Boards", "Assistant", "Jobs"];
 

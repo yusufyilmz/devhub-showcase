@@ -4,6 +4,9 @@ import { pathToMetaTitle, rewriteStoryTitle } from "./rewrite-titles.ts";
 
 describe("pathToMetaTitle", () => {
   it("names UI stories from the package, area, and component", () => {
+    expect(pathToMetaTitle("packages/ui_old/src/layout/flex/Flex.stories.tsx")).toBe(
+      "UI Old/Layout/Flex",
+    );
     expect(pathToMetaTitle("packages/ui/src/layout/flex/Flex.stories.tsx")).toBe("UI/Layout/Flex");
     expect(pathToMetaTitle("packages/ui/src/cards/project-card/ProjectCard.stories.tsx")).toBe(
       "UI/Cards/Project Card",

@@ -1,19 +1,58 @@
 "use client";
 
+import type * as React from "react";
+import type { ComponentProps } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { Input } from "../input/input";
-import { Label } from "../label/label";
-import type { FileUploadProps } from "./types";
+import { Label } from "../label";
+
+export type FileUploadProps = Pick<
+  ComponentProps<"input">,
+  "accept" | "disabled" | "id" | "name" | "onChange"
+> & {
+  /** Text on the browse button. */
+  browseLabel?: string;
+  className?: string;
+  /** Text shown while no file is chosen. */
+  emptyLabel?: string;
+  /** Error copy. Shown in place of the helper text and announced when it appears. */
+  error?: string;
+  /** Display name of an existing attachment, shown until a new file is selected. */
+  filename?: string;
+  /** Format and size guidance shown below the field. */
+  helperText?: string;
+  label: string;
+};
+
+/** Empties the file input when its form resets, unless the reset was prevented. */
+function useClearOnFormReset(
+  inputRef: React.RefObject<HTMLInputElement | null>,
+  onCleared: () => void,
+) {
+  useEffect(() => {
+    const input = inputRef.current;
+    const form = input?.form;
+    const onReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (!event.defaultPrevented && input) {
+          input.value = "";
+          onCleared();
+        }
+      });
+    };
+    form?.addEventListener("reset", onReset);
+    return () => form?.removeEventListener("reset", onReset);
+  }, [inputRef, onCleared]);
+}
 
 export function FileUpload({
   accept,
   browseLabel = "Choose file",
   className,
-  disabled,
+  disabled = false,
   emptyLabel = "No file selected",
   error,
   filename,
@@ -30,40 +69,32 @@ export function FileUpload({
   const filenameId = `${inputId}-filename`;
   const message = error || helperText;
   const messageId = message ? `${inputId}-message` : undefined;
+  const isInvalid = Boolean(error);
   const inputRef = useRef<HTMLInputElement>(null);
   const [pickedFilename, setPickedFilename] = useState<string>();
   const visibleFilename = pickedFilename ?? filename ?? emptyLabel;
 
-  useEffect(() => {
-    const input = inputRef.current;
-    const form = input?.form;
-    const onReset = (event: Event) => {
-      queueMicrotask(() => {
-        if (!event.defaultPrevented && input) {
-          input.value = "";
-          setPickedFilename(undefined);
-        }
-      });
-    };
-    form?.addEventListener("reset", onReset);
-    return () => form?.removeEventListener("reset", onReset);
-  }, []);
+  useClearOnFormReset(inputRef, () => setPickedFilename(undefined));
 
   return (
-    <div className={cn("grid w-full min-w-0 gap-1", className)} data-slot="file-upload">
-      <Label className="font-semibold leading-tight" htmlFor={inputId} id={labelId}>
+    <div
+      className={cn("grid w-full min-w-0 gap-(--spacing-xs)", className)}
+      data-slot="file-upload"
+    >
+      <Label className="leading-tight font-semibold" htmlFor={inputId} id={labelId}>
         {label}
       </Label>
       <div
         className={cn(
-          "flex min-w-0 items-center gap-3 rounded-md border border-border bg-background p-1 text-sm",
-          error && "border-destructive",
+          "flex min-w-0 items-center gap-(--spacing-sm) rounded-md border border-border bg-background p-(--spacing-xs) text-sm text-foreground",
+          isInvalid && "border-destructive",
+          disabled && "opacity-50",
         )}
       >
-        <Input
+        <input
           accept={accept}
           aria-describedby={messageId}
-          aria-invalid={Boolean(error) || undefined}
+          aria-invalid={isInvalid || undefined}
           disabled={disabled}
           hidden
           id={inputId}
@@ -78,11 +109,10 @@ export function FileUpload({
         <Button
           aria-describedby={messageId ? `${filenameId} ${messageId}` : filenameId}
           aria-labelledby={`${buttonId} ${labelId}`}
-          className="shrink-0 border-muted-foreground disabled:border-transparent"
+          className="h-8 shrink-0 rounded-lg border-input bg-background px-sm text-foreground hover:bg-muted"
           disabled={disabled}
           id={buttonId}
           onClick={() => inputRef.current?.click()}
-          size="sm"
           type="button"
           variant="outline"
         >
@@ -90,25 +120,29 @@ export function FileUpload({
         </Button>
         <span
           aria-live="polite"
-          className="min-w-0 truncate text-muted-foreground"
+          className={cn(
+            "min-w-0 truncate",
+            "text-muted-foreground data-[filled=true]:text-foreground",
+          )}
+          data-filled={Boolean(pickedFilename ?? filename)}
           id={filenameId}
           title={visibleFilename}
         >
           {visibleFilename}
         </span>
       </div>
-      {message && (
+      {message ? (
         <p
           className={cn(
-            "text-xs leading-normal text-muted-foreground",
-            error && "text-destructive-text",
+            "text-xs leading-4.5 text-muted-foreground",
+            isInvalid && "text-destructive-text",
           )}
           id={messageId}
-          role={error ? "alert" : undefined}
+          role={isInvalid ? "alert" : undefined}
         >
           {message}
         </p>
-      )}
+      ) : null}
     </div>
   );
 }

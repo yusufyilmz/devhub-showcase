@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { type ComponentProps, useEffect, useState } from "react";
 
-import { PageShell } from "@shared/ui/page-shell";
+import { PageShell } from "@shared/ui_old/page-shell";
 
 import { getRouteAppearance } from "@/services/site/site-paths";
 

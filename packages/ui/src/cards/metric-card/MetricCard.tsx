@@ -1,74 +1,97 @@
-import { cn } from "cn";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
-import { Badge } from "../../core/badge";
-import { Card } from "../card";
-import type { MetricCardProps } from "./types";
+import { cn } from "../../theme/cn";
 
-const trendVariants = { down: "destructive", flat: "secondary", up: "default" } as const;
+export type MetricTrend = "up" | "down" | "flat";
+export type MetricView = "regular" | "compact";
+
+export type MetricCardProps = Omit<ComponentProps<"article">, "title"> & {
+  label: ReactNode;
+  value: ReactNode;
+  /** Optional change text, for example "+12.4%". */
+  change?: ReactNode;
+  trend?: MetricTrend;
+  /** Regular shows the chart; compact omits it. Matches the Figma `view` property. */
+  view?: MetricView;
+  /** Optional period values for the mini chart, drawn only in the regular view. */
+  series?: ReadonlyArray<{ label: string; value: number }>;
+  /** Optional geometry-only chart reveal on mount. */
+  revealChart?: boolean;
+};
+
+const trendClass: Record<MetricTrend, string> = {
+  down: "bg-destructive text-destructive-foreground",
+  flat: "bg-muted text-muted-foreground",
+  up: "bg-primary text-primary-foreground",
+};
 
 export function MetricCard({
-  bars,
   change,
   className,
   label,
+  revealChart = false,
+  series,
   trend = "flat",
-  trendLabel,
   value,
   view = "regular",
+  ...props
 }: MetricCardProps) {
+  const entries = (series ?? []).filter(({ value: point }) => Number.isFinite(point) && point >= 0);
+  const maximum = entries.reduce((highest, { value: point }) => Math.max(highest, point), 0);
+  const showChart = view === "regular" && entries.length > 0;
+
   return (
-    <Card
-      asChild
+    <article
       className={cn(
-        "flex min-h-[8.75rem] w-full items-center gap-[1.125rem] rounded-md border-border p-5 inset-shadow-none",
+        "flex w-full min-w-0 max-w-85 items-center gap-4.5 rounded-md border border-border bg-card p-5 text-card-foreground shadow-md",
+        view === "compact" && "max-w-62.5",
         className,
       )}
-      interaction="static"
-      layout="plain"
+      data-slot="metric-card"
+      data-trend={trend}
+      data-view={view}
+      {...props}
     >
-      <article data-trend={trend} data-view={view}>
-        <dl className="grid min-w-0 flex-1 justify-items-start gap-s wrap-anywhere">
-          <dt className="text-sm text-muted-foreground">{label}</dt>
-          <dd className="text-[2rem] font-semibold leading-tight tabular-nums">{value}</dd>
-          {change ? (
-            <dd>
-              <Badge
-                aria-label={trendLabel}
-                className={trend === "flat" ? "bg-muted text-muted-foreground" : undefined}
-                variant={trendVariants[trend]}
-              >
-                {change}
-              </Badge>
-            </dd>
-          ) : null}
-        </dl>
-        {view === "regular" && bars ? <MetricBars {...bars} /> : null}
-      </article>
-    </Card>
-  );
-}
-
-function MetricBars({ label, series }: NonNullable<MetricCardProps["bars"]>) {
-  const entries = series.filter(({ value }) => Number.isFinite(value) && value >= 0);
-  if (!entries.length) return null;
-  const maximum = entries.reduce((highest, { value }) => Math.max(highest, value), 0);
-  const values = entries.map((entry) => `${entry.label} ${entry.value}`).join(", ");
-  return (
-    <div
-      aria-label={`${label}: ${values}`}
-      className="flex h-11 w-[min(34%,6.875rem)] items-end gap-[clamp(2px,1vw,5px)]"
-      role="img"
-    >
-      {entries.map(({ label: period, value }, index) => (
-        <span
-          className="w-full min-w-0 max-w-3 rounded-sm bg-primary"
-          key={period}
-          style={{
-            height: `${maximum ? (value / maximum) * 100 : 0}%`,
-            opacity: 0.38 + (0.5 * (index + 1)) / entries.length,
-          }}
-        />
-      ))}
-    </div>
+      <dl className="grid min-w-0 flex-1 justify-items-start gap-s">
+        <dt className="text-sm leading-5.25 text-muted-foreground">{label}</dt>
+        <dd className="text-3xl font-semibold leading-tight tabular-nums">{value}</dd>
+        {change ? (
+          <dd
+            className={cn(
+              "rounded-full px-s py-0.5 text-xs leading-4.5 font-medium",
+              trendClass[trend],
+            )}
+          >
+            {change}
+          </dd>
+        ) : null}
+      </dl>
+      {showChart ? (
+        <div
+          aria-label={`${typeof label === "string" ? label : "Trend"}: ${entries
+            .map((entry) => `${entry.label} ${entry.value}`)
+            .join(", ")}`}
+          className={cn(
+            "flex h-14.5 w-27.5 items-end justify-center pt-3.5 gap-1.25",
+            revealChart && "motion-chart-reveal",
+          )}
+          role="img"
+        >
+          {entries.map((entry, index) => (
+            <span
+              className="w-3 rounded-sm bg-primary"
+              key={entry.label}
+              style={
+                {
+                  "--motion-index": revealChart ? Math.min(index, 5) : undefined,
+                  height: `${maximum ? (entry.value / maximum) * 100 : 0}%`,
+                  opacity: 0.38 + (0.5 * (index + 1)) / entries.length,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      ) : null}
+    </article>
   );
 }

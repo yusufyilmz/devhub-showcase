@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { Background } from "@shared/ui/background";
+import { Background } from "@shared/ui_old/background";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { getAccountMenu } from "@/services/home/get-account-menu";

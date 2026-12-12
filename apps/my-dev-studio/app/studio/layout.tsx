@@ -4,10 +4,10 @@ import { headers } from "next/headers";
 import { getMessages } from "@shared/i18n";
 import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@shared/types";
-import { StudioCompanion } from "@shared/ui/chat/studio-companion";
-import { StudioShell } from "@shared/ui/portfolio";
-import { StudioButton } from "@shared/ui/studio-button";
-import { ThemeToggle } from "@shared/ui/theme";
+import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
+import { StudioShell } from "@shared/ui_old/portfolio";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { ThemeToggle } from "@shared/ui_old/theme";
 
 import { saveStudioLocaleAction } from "@/services/account/save-account-locale";
 import { getAccountMenu } from "@/services/home/get-account-menu";

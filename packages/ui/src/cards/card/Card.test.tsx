@@ -1,211 +1,169 @@
-import { createRef } from "react";
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { Card } from "./Card";
+import { CardAction, CardDescription, CardHeader, CardTitle } from "./CardParts";
 
-import { Card, CardHeader, CardTitle } from "./Card";
+afterEach(cleanup);
 
-describe("Card v2", () => {
-  afterEach(cleanup);
-
-  it("renders a plain surface and does not leak feature props onto the DOM", () => {
-    render(<Card aria-label="Plain card">Body</Card>);
-    const card = screen.getByLabelText("Plain card");
-    expect(card.dataset.slot).toBe("card");
-    expect(card.textContent).toContain("Body");
-    expect(card.hasAttribute("type")).toBe(false);
-    expect(card.hasAttribute("withSpotlight")).toBe(false);
-    expect(card.hasAttribute("animated")).toBe(false);
+describe("Card", () => {
+  it.each([
+    ["default", "shadow-md"],
+    ["gradient", "shadow-md"],
+    ["outline", "shadow-md"],
+    ["subtle", "shadow-md"],
+    ["elevated", "shadow-lg"],
+    ["glass", "shadow-lg"],
+    ["ghost", undefined],
+  ] as const)("uses the resting shadow for %s", (type, shadow) => {
+    render(<Card type={type} />);
+    const classes = Array.from(screen.getByRole("article").classList);
+    expect(classes.filter((name) => name.startsWith("shadow-"))).toEqual(shadow ? [shadow] : []);
   });
 
-  it.each([undefined, "plain"] as const)(
-    "keeps both children in the surface layout with layout=%s",
-    (layout) => {
-      render(
-        <Card aria-label="Newsletter" className="grid grid-cols-2" layout={layout}>
-          <h2>Get updates</h2>
-          <a href="/subscribe">Subscribe</a>
-        </Card>,
-      );
-      const card = screen.getByLabelText("Newsletter");
-      expect(Array.from(card.children)).toEqual([
-        screen.getByRole("heading", { name: "Get updates" }),
-        screen.getByRole("link", { name: "Subscribe" }),
-      ]);
-    },
-  );
+  it("allows the appearance or consumer to remove the default shadow", () => {
+    const { rerender } = render(<Card appearance="none" />);
+    const card = screen.getByRole("article");
+    expect(card.classList.contains("shadow-md")).toBe(false);
+    rerender(<Card className="shadow-none" />);
+    expect(card.classList.contains("shadow-md")).toBe(false);
+    expect(card.classList.contains("shadow-none")).toBe(true);
+  });
 
-  it("follows the pointer with a spotlight layer and ignores touch", () => {
+  it("lets a flush composition remove the default padding and gap", () => {
+    render(<Card className="gap-0 p-0" />);
+    const classes = Array.from(screen.getByRole("article").classList);
+    expect(classes.filter((name) => name.startsWith("gap-"))).toEqual(["gap-0"]);
+    expect(classes.filter((name) => name.startsWith("p-"))).toEqual(["p-0"]);
+  });
+
+  it("uses only the requested density utilities when overriding stack spacing", () => {
+    render(<Card className="gap-xs p-sm" />);
+    const classes = Array.from(screen.getByRole("article").classList);
+    expect(classes.filter((name) => name.startsWith("gap-"))).toEqual(["gap-xs"]);
+    expect(classes.filter((name) => name.startsWith("p-"))).toEqual(["p-sm"]);
+  });
+
+  it("places custom content directly on the surface without body typography", () => {
     render(
-      <Card aria-label="Spot" spotlight>
-        Body
+      <Card layout="custom">
+        <button type="button">Open case study</button>
       </Card>,
     );
-    const card = screen.getByLabelText("Spot");
-    const spotlight = card.querySelector("[data-card-spotlight]");
-    expect(spotlight).toBeTruthy();
-    fireEvent.pointerMove(card, { clientX: 30, clientY: 16, pointerType: "mouse" });
-    fireEvent.pointerMove(card, { clientX: 4, clientY: 4, pointerType: "touch" });
-    expect(document.querySelectorAll('[data-slot="card"]')).toHaveLength(1);
+    expect(screen.getByRole("button").parentElement).toBe(screen.getByRole("article"));
   });
-
-  it("opens reveal details and pins them until a second activation or Escape", () => {
+  it("renders title, description and body", () => {
     render(
-      <Card
-        reveal={{
-          brief: "Overview",
-          heading: <h3>Project</h3>,
-          title: "Project",
-        }}
-      >
-        Details
+      <Card description="Overview" title="Case study">
+        Body copy
       </Card>,
     );
-    const toggle = screen.getByRole("button", { name: "Show details for Project" });
-    expect(toggle.textContent).toBe("↗");
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.focus(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.pointerDown(toggle);
-    fireEvent.click(toggle);
-    fireEvent.blur(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText("Details")).toBeTruthy();
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.focus(toggle);
-    fireEvent.click(toggle);
-    fireEvent.keyDown(toggle, { key: "Escape" });
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(document.querySelectorAll('[data-slot="card"]')).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Case study" })).toBeTruthy();
+    expect(screen.getByText("Overview")).toBeTruthy();
+    expect(screen.getByText("Body copy")).toBeTruthy();
   });
 
-  it("marks animated and tilt independently and keeps article semantics with asChild", () => {
-    const { rerender } = render(
-      <Card animated aria-label="Animated">
-        Project
-      </Card>,
-    );
-    expect(screen.getByLabelText("Animated").dataset.animated).toBe("true");
-    expect(screen.getByLabelText("Animated").dataset.tilt).toBeUndefined();
-    rerender(
-      <Card asChild withTilt>
-        <article aria-label="Tilt card">Project</article>
-      </Card>,
-    );
-    const article = screen.getByRole("article", { name: "Tilt card" });
-    expect(article.dataset.slot).toBe("card");
-    expect(article.dataset.tilt).toBe("true");
-    expect(article.parentElement?.querySelectorAll("article")).toHaveLength(1);
-  });
-
-  it("renders hover overlay, tools, text reveal, content and project from props", () => {
-    const { rerender } = render(
-      <Card
-        hoverOverlay={{
-          description: "A second frame",
-          hoverImage: "/hover.jpg",
-          image: "/rest.jpg",
-          title: "Frames",
-        }}
-      />,
-    );
-    expect(screen.getByRole("heading", { name: "Frames" })).toBeTruthy();
-    expect(document.querySelectorAll("img")).toHaveLength(2);
-
-    rerender(<Card tools={{ description: "Editor stack", title: "Tools" }} />);
-    expect(screen.getByRole("heading", { name: "Tools" })).toBeTruthy();
-    expect(screen.getByText("Editor stack")).toBeTruthy();
-
-    rerender(<Card textReveal={{ revealText: "Hidden copy", text: "Summary" }} />);
-    const disclosure = screen.getByRole("button", { name: "Summary" });
-    expect(disclosure.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(disclosure);
-    expect(disclosure.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText("Hidden copy")).toBeTruthy();
-
-    rerender(<Card contentOptions={{ description: "A content card", title: "Story" }} />);
-    expect(screen.getByText("Story")).toBeTruthy();
-    expect(screen.getByText("A content card")).toBeTruthy();
-
-    rerender(<Card project={{ description: "Notes", projectHref: "/demo", title: "Demo" }} />);
-    expect(screen.getByRole("link", { name: "View project" }).getAttribute("href")).toBe("/demo");
-  });
-
-  it("applies appearance, variant, glow and pattern on the same surface", () => {
+  it("hides the description and body when their show flags are false", () => {
     render(
-      <Card accent appearance="muted" aria-label="Styled" pattern="dots" variant="glass" withGlow>
-        Body
+      <Card description="Hidden" showBody={false} showDescription={false} title="Shown">
+        Hidden body
       </Card>,
     );
-    const card = screen.getByLabelText("Styled");
-    expect(card.className).toContain("bg-gradient");
-    expect(card.className).toContain("backdrop-blur");
-    expect(card.dataset.glow).toBe("true");
-    expect(card.querySelector("[data-card-accent]")).toBeTruthy();
-    expect(card.querySelector("[data-card-pattern]")).toBeTruthy();
+    expect(screen.queryByText("Hidden")).toBeNull();
+    expect(screen.queryByText("Hidden body")).toBeNull();
+    expect(screen.getByText("Shown")).toBeTruthy();
   });
 
-  it("wraps a hover trigger without adding another card", () => {
+  it("exposes type and layout as data attributes", () => {
+    const { container } = render(<Card layout="plain" type="glass" />);
+    const card = container.querySelector("[data-slot='card']");
+    expect(card?.getAttribute("data-type")).toBe("glass");
+    expect(card?.getAttribute("data-layout")).toBe("plain");
+    expect(card?.getAttribute("data-material")).toBe("glass");
+    expect(card?.classList.contains("shadow-lg")).toBe(true);
+  });
+
+  it("renders no decoration layers by default", () => {
+    const { container } = render(<Card title="Plain" />);
+    expect(container.querySelector("[data-slot='card-accent']")).toBeNull();
+    expect(container.querySelector("[data-slot='card-pattern']")).toBeNull();
+    expect(container.querySelector("[data-slot='card-backdrop']")).toBeNull();
+    expect(container.querySelector("[data-slot='card-spotlight']")).toBeNull();
+  });
+
+  it("keeps an ordinary card static until interaction is requested", () => {
+    render(<Card title="Project overview" />);
+    expect(screen.getByRole("article").getAttribute("data-interaction")).toBe("static");
+    expect(screen.getByRole("article").hasAttribute("data-hover")).toBe(false);
+    expect(screen.getByRole("article").hasAttribute("data-material")).toBe(false);
+  });
+
+  it("keeps an interactive card link native and marks it for the optional press treatment", () => {
     render(
-      <Card hoverCard={{ open: true, trigger: <a href="/project">Project preview</a> }}>
-        More details
+      <Card asChild interaction="lift">
+        <a href="/project">Explore the project</a>
       </Card>,
     );
-    expect(screen.getByRole("link", { name: "Project preview" }).getAttribute("data-slot")).toBe(
-      "hover-card-trigger",
-    );
-    expect(screen.getByText("More details")).toBeTruthy();
+    const link = screen.getByRole("link", { name: "Explore the project" });
+    expect(link.getAttribute("href")).toBe("/project");
+    expect(link.getAttribute("data-hover")).toBe("lift");
+    expect(link.getAttribute("data-interaction")).toBe("lift");
   });
 
-  it("opens and closes the default hover preview through pointer events", async () => {
-    const onPointerEnter = vi.fn();
-    const ref = createRef<HTMLDivElement>();
+  it("adds an accent bar, pattern, backdrop and spotlight layer when asked, hidden from assistive tech", () => {
+    const { container } = render(
+      <Card accent="left" backdrop="accent" pattern="grid" spotlight="primary" title="Decorated" />,
+    );
+    for (const slot of ["card-accent", "card-pattern", "card-backdrop", "card-spotlight"]) {
+      const layer = container.querySelector(`[data-slot='${slot}']`);
+      expect(layer?.getAttribute("aria-hidden")).toBe("true");
+    }
+    expect(screen.getByRole("heading", { name: "Decorated" })).toBeTruthy();
+  });
+
+  it("exposes appearance, hover effect, motion and accent as data attributes", () => {
+    const { container } = render(
+      <Card accent="top" appearance="header" hoverEffect="glow-and-tilt" motion="float" />,
+    );
+    const card = container.querySelector("[data-slot='card']");
+    expect(card?.getAttribute("data-appearance")).toBe("header");
+    expect(card?.getAttribute("data-hover-effect")).toBe("glow-and-tilt");
+    expect(card?.getAttribute("data-motion")).toBe("float");
+    expect(card?.getAttribute("data-accent")).toBe("top");
+  });
+
+  it("moves the spotlight with a mouse and leaves it for touch", () => {
+    const { container } = render(<Card spotlight="primary" title="Glow" />);
+    const card = container.querySelector<HTMLElement>("[data-slot='card']") as HTMLElement;
+    fireEvent.pointerMove(card, { clientX: 40, clientY: 12, pointerType: "mouse" });
+    expect(card.style.getPropertyValue("--spot-x")).toBe("40px");
+    fireEvent.pointerMove(card, { clientX: 90, clientY: 12, pointerType: "touch" });
+    expect(card.style.getPropertyValue("--spot-x")).toBe("40px");
+  });
+
+  it("lends its surface to a link with asChild", () => {
     render(
-      <Card
-        aria-label="Project preview"
-        hoverCard={{ closeDelay: 0, content: "More details", openDelay: 0 }}
-        onPointerEnter={onPointerEnter}
-        ref={ref}
-      >
-        Project
+      <Card asChild>
+        <a href="/work">Selected work</a>
       </Card>,
     );
-    const card = screen.getByLabelText("Project preview");
-    const measureAnchor = vi.spyOn(card, "getBoundingClientRect");
-    expect(ref.current).toBe(card);
-    expect(card.hasAttribute("hovercard")).toBe(false);
-    expect(screen.queryByText("More details")).toBeNull();
-    fireEvent.pointerEnter(card, { pointerType: "mouse" });
-    expect(onPointerEnter).toHaveBeenCalledOnce();
-    expect(await screen.findByText("More details")).toBeTruthy();
-    await waitFor(() => expect(measureAnchor).toHaveBeenCalled());
-    expect(card.dataset.state).toBe("open");
-    fireEvent.pointerLeave(card, { pointerType: "mouse" });
-    await waitFor(() => expect(screen.queryByText("More details")).toBeNull());
-    expect(card.dataset.state).toBe("closed");
+    const link = screen.getByRole("link", { name: "Selected work" });
+    expect(link.getAttribute("data-slot")).toBe("card");
+    expect(link.className).toContain("rounded-xl");
   });
 
-  it("opens the default hover preview when the surface receives focus", async () => {
-    render(
-      <Card aria-label="Project preview" hoverCard={{ content: "More details", openDelay: 0 }}>
-        Project
-      </Card>,
-    );
-    const card = screen.getByLabelText("Project preview");
-    act(() => card.focus());
-    expect(document.activeElement).toBe(card);
-    expect(await screen.findByText("More details")).toBeTruthy();
-  });
-
-  it("exposes the shared header slots", () => {
+  it("composes a header with an action from its parts", () => {
     render(
       <Card>
         <CardHeader>
-          <CardTitle>Title</CardTitle>
+          <CardTitle>Visitors</CardTitle>
+          <CardDescription>Last 30 days</CardDescription>
+          <CardAction>+12%</CardAction>
         </CardHeader>
       </Card>,
     );
-    expect(screen.getByText("Title").dataset.slot).toBe("card-title");
+    expect(screen.getByRole("heading", { name: "Visitors" })).toBeTruthy();
+    expect(screen.getByText("+12%").getAttribute("data-slot")).toBe("card-action");
   });
 });

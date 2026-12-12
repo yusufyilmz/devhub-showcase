@@ -5,7 +5,8 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const variant = instance.getEnum("Type", {
+const { renderProp } = figma.helpers.react;
+const type = instance.getEnum("Type", {
   default: "default",
   elevated: "elevated",
   ghost: "ghost",
@@ -14,27 +15,20 @@ const variant = instance.getEnum("Type", {
   outline: "outline",
   subtle: "subtle",
 });
-const layout = instance.getEnum("layout", { plain: "plain", stack: "stack" });
-const title = JSON.stringify(instance.getString("Title") ?? "");
-const description = instance.getBoolean("Show description")
-  ? figma.code`
-    <CardDescription>{${JSON.stringify(instance.getString("Description") ?? "")}}</CardDescription>`
-  : null;
-const body = instance.getBoolean("Show body")
-  ? figma.code`
-  <CardContent>{${JSON.stringify(instance.getString("Body") ?? "")}}</CardContent>`
-  : null;
-
-const { renderProp } = figma.helpers.react;
+const layout = instance.getEnum("layout", {
+  custom: "custom",
+  plain: "plain",
+  stack: "stack",
+});
+const showDescription = instance.getBoolean("Show description");
+const showBody = instance.getBoolean("Show body");
 
 export default {
-  example: figma.code`<Card${renderProp("variant", variant)}${renderProp("layout", layout)}>
-  <CardHeader>
-    <CardTitle>{${title}}</CardTitle>${description}
-  </CardHeader>${body}
-</Card>`,
-  id: "mydevstudio-card",
-  imports: [
-    'import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@shared/ui/cards";',
-  ],
+  example:
+    layout === "custom"
+      ? figma.code`<Card${renderProp("type", type)} layout="custom">${instance.getSlot("Content#3380:65")}</Card>`
+      : figma.code`<Card${renderProp("type", type)}${renderProp("layout", layout)}${renderProp("showDescription", showDescription)}${renderProp("showBody", showBody)} title=${instance.getString("Title")} description=${instance.getString("Description")}>${instance.getString("Body")}</Card>`,
+  id: "mydevstudio-v2-card",
+  imports: ['import { Card } from "@shared/ui/card";'],
+  metadata: { nestable: true },
 };

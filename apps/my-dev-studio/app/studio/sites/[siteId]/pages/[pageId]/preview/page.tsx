@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageForgePageComposition } from "@shared/ui/pageforge";
+import { PageForgePageComposition } from "@shared/ui_old/pageforge";
 
 import { draftAssetPath, previewPath } from "@/services/pageforge/builder-paths";
 import { readPageForgeBuilderPage } from "@/services/pageforge/read-builder-page";

@@ -1,24 +1,30 @@
-"use client";
-
-import { cn } from "cn";
-
 import { Button } from "../../actions/button";
+import { Toolbar } from "../../actions/toolbar";
+import { cn } from "../../theme/cn";
 
-export type PreviewDevice = "desktop" | "phone";
-export type PreviewAppearance = "light" | "dark";
+export const previewDevices = ["desktop", "phone"] as const;
+export const previewAppearances = ["light", "dark"] as const;
+export type PreviewDevice = (typeof previewDevices)[number];
+export type PreviewAppearance = (typeof previewAppearances)[number];
+
 export type PreviewToolbarProps = {
   appearance: PreviewAppearance;
   className?: string;
   device: PreviewDevice;
+  /** Visible labels, for translation. Defaults to English. */
   labels?: Partial<Record<PreviewDevice | PreviewAppearance, string>>;
   onAppearanceChange: (appearance: PreviewAppearance) => void;
   onDeviceChange: (device: PreviewDevice) => void;
 };
 
-const defaultLabels = { dark: "Dark", desktop: "Desktop", light: "Light", phone: "Phone" };
-const devices = ["desktop", "phone"] as const;
-const appearances = ["light", "dark"] as const;
+const defaultLabels: Record<PreviewDevice | PreviewAppearance, string> = {
+  dark: "Dark",
+  desktop: "Desktop",
+  light: "Light",
+  phone: "Phone",
+};
 
+/** Chooses the device width and the website appearance for the editor preview. */
 export function PreviewToolbar({
   appearance,
   className,
@@ -28,28 +34,22 @@ export function PreviewToolbar({
   onDeviceChange,
 }: PreviewToolbarProps) {
   return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-wrap items-center justify-between gap-sm rounded-lg border border-border bg-card p-sm",
-        className,
-      )}
-      data-slot="preview-toolbar"
-    >
+    <Toolbar className={cn("justify-between p-s", className)} data-slot="preview-toolbar">
       <PreviewChoices
         label="Preview device"
         labels={labels}
         onChange={onDeviceChange}
-        options={devices}
+        options={previewDevices}
         selected={device}
       />
       <PreviewChoices
         label="Website appearance"
         labels={labels}
         onChange={onAppearanceChange}
-        options={appearances}
+        options={previewAppearances}
         selected={appearance}
       />
-    </div>
+    </Toolbar>
   );
 }
 
@@ -67,21 +67,23 @@ function PreviewChoices<T extends PreviewDevice | PreviewAppearance>({
   selected: T;
 }) {
   return (
-    <fieldset className="m-0 flex min-w-0 flex-wrap items-center gap-1 border-0 p-0">
+    <fieldset className="m-0 flex min-w-0 flex-wrap items-center gap-xs border-0 p-0">
       <legend className="sr-only">{label}</legend>
-      {options.map((option) => (
-        <Button
-          aria-pressed={option === selected}
-          className="h-auto min-h-8 max-w-full whitespace-normal text-center capitalize wrap-anywhere aria-pressed:border-b-2 aria-pressed:border-b-primary"
-          key={option}
-          onClick={() => onChange(option)}
-          size="sm"
-          type="button"
-          variant={option === selected ? "outline" : "ghost"}
-        >
-          {labels?.[option] ?? defaultLabels[option]}
-        </Button>
-      ))}
+      {options.map((option) => {
+        const isSelected = option === selected;
+        return (
+          <Button
+            aria-pressed={isSelected}
+            className="relative h-auto min-h-7 max-w-full text-center whitespace-normal capitalize wrap-anywhere after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-colors after:motion-duration-fast aria-pressed:border-border aria-pressed:bg-primary/8 aria-pressed:after:bg-primary"
+            key={option}
+            onClick={() => onChange(option)}
+            size="sm"
+            variant={isSelected ? "outline" : "ghost"}
+          >
+            {labels?.[option] ?? defaultLabels[option]}
+          </Button>
+        );
+      })}
     </fieldset>
   );
 }

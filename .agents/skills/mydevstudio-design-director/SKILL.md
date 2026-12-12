@@ -54,7 +54,7 @@ For a staged library review, follow the active plan in order: **Design Library â
 
 ## Reuse and organization
 
-Start each component or section review with the [UI component catalog](../../../docs/designs/figma-ui-catalog.md). Compare existing masters for the roles in the design, link the appropriate instances, and improve a shared source when the improvement applies across consumers. At category handoff, organize the live canvas by family, layout and viewport, with supporting parts next to their owner. Inspect both the folder overview and the actual desktop and phone examples.
+Find the requested role in the [live Figma index](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1840-903). Use a [bounded lookup](../../../docs/designs/figma-ledgers.md#look-up-a-record) for local candidates. Read only the matching plan section and rows by ID. Avoid loading entire registers, snapshots or plans. Compare existing masters for the roles in the design, link the appropriate instances, and improve a shared source when the improvement applies across consumers. At category handoff, organize the live canvas by family, layout and viewport, with supporting parts next to their owner. Inspect both the folder overview and the actual desktop and phone examples.
 
 For cross-app work, classify each candidate as **reuse unchanged**, **compose/adapt**, **extend shared**, or **app-specific**. Verify the public export, props, nested dependencies and Figma master before claiming reuse. Reuse suitable whole sections as well as controls; an auction bid panel is not interchangeable with a generic commerce purchase button. Record the smallest missing capability instead of cloning an entire library.
 
@@ -63,8 +63,8 @@ For cross-app work, classify each candidate as **reuse unchanged**, **compose/ad
 - Cover owns navigation and guides. Tokens & Themes and Typography own foundations. UI categories own reusable masters. Assets owns shared artwork. Customizers owns value-selection controls.
 - Sections consume foundations and shared UI. Platform owns Marketing, Studio and Library compositions. User Websites and User Applications consume existing masters. Prototype copies stay linked; archive pointers stay historical.
 - Mezatonline owns a separate product page group in the same requested Figma file. Its marketplace screens are not Studio screens or PageForge user-app templates. Reuse `01`/`02` foundations/UI and suitable `03` sections; verify current destinations before adding or moving pages. Keep the category register and task links in the active Mezatonline plan.
-- Start UI and Section Library folder work in the [UI Review Master Plan](../../plans/2026-12-08-ui-review-master-plan.md). Follow the active folder plan for inventory, review and evidence. Record verified handoffs in the [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md).
-- Use the [Design Library plan](../../plans/2026-12-08-figma-design-library-plan.md) for native library additions and the [Design Review plan](../../plans/2026-12-08-figma-design-review-plan.md) for foundations, broader Section Library guidance and the later Pages review. Use the [UI Implementation and Code Connect plan](../../plans/2026-12-08-ui-implementation-and-code-connect-plan.md) for React implementation, mappings and publication. Transfer the reviewed family record at handoff.
+- Start UI and Section Library folder work in the [master UI audit](../../../docs/designs/ui-token-effect-audit.md#active-ui-plans). Choose Design Library, Sections, Chat, Socials or Planning by master ownership. Check reuse first and record evidence in the owning plan. Record verified handoffs in the [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md).
+- Use the [Design Library plan](../../plans/2026-12-12-ui-design-library.md) for native library additions and the [page review order](../../plans/mydevstudio-page-creation-and-editing-plan.md#page-review-order) for Pages. Use the [Storybook and Code Connect workflow](../../../docs/designs/ui-storybook-qa.md#code-connect-migration) for React implementation, mappings and publication. Transfer the reviewed family record at handoff.
 
 ## Safeguards
 
@@ -78,7 +78,7 @@ For cross-app work, classify each candidate as **reuse unchanged**, **compose/ad
 
 ## Tool routing
 
-Load the official Figma skill for the operation: `figma-use` for native read and write (required before any `use_figma` call), `figma-generate-design` for visible edits, and `figma-generate-library` for reusable components or library construction. Obey current tool prerequisites. Component reviews can inspect existing Code Connect mappings. Use the [Code Connect phase](../../plans/2026-12-08-ui-implementation-and-code-connect-plan.md#code-connect) for mapping changes and publication. A native handoff grants no mapping publication authority. Never invent node IDs or substitute screenshots for editable objects.
+Load the official Figma skill for the operation: `figma-use` for native read and write (required before any `use_figma` call), `figma-generate-design` for visible edits, and `figma-generate-library` for reusable components or library construction. Obey current tool prerequisites. Component reviews can inspect existing Code Connect mappings. Use the [Code Connect phase](../../../docs/designs/ui-storybook-qa.md#code-connect-migration) for mapping changes and publication. A native handoff grants no mapping publication authority. Never invent node IDs or substitute screenshots for editable objects.
 
 For agents working in a connected Figma file, choose tools by the decision at hand.
 

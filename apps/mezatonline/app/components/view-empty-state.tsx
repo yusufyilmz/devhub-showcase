@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@shared/ui/empty";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@shared/ui_old/empty";
 import { cn } from "cn";
 import { Inbox } from "lucide-react";
 

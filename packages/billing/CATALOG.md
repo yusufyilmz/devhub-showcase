@@ -55,7 +55,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/auth`              | `workspace:*`    | dependencies    |
 | `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/env`               | `workspace:*`    | dependencies    |
-| `@shared/ui`                | `workspace:*`    | dependencies    |
+| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `stripe`                    | `23.2.0`         | dependencies    |

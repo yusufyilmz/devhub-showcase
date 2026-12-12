@@ -4,11 +4,11 @@ import { cn } from "cn";
 import { Search } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Chip } from "../../feedback/tag";
-import { Input } from "../../forms/input/input";
+import { Chip } from "../../feedback/chip";
+import { Input } from "../../forms/input";
 
 export type SearchFilterToolbarProps = {
-  categories: string[];
+  categories: readonly string[];
   className?: string;
   layout?: "wide" | "compact";
   loading?: boolean;
@@ -43,14 +43,21 @@ export function SearchFilterToolbar({
       data-slot="search-filter-toolbar"
       data-state={state}
     >
-      <div className={cn("flex gap-3.5", layout === "compact" ? "flex-col" : "items-center")}>
-        <div className={cn("relative", layout === "compact" ? "w-full" : "w-[310px]")}>
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-foreground" />
+      <div
+        className={cn("flex gap-3.5", layout === "compact" ? "flex-col" : "flex-wrap items-center")}
+      >
+        <div className={cn("relative", layout === "compact" ? "w-full" : "w-full max-w-[310px]")}>
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-foreground"
+          />
           <Input
             aria-label="Search"
             className="h-10 pl-9"
             onChange={(event) => onQueryChange?.(event.target.value)}
             placeholder="Search"
+            readOnly={!onQueryChange}
+            type="search"
             value={query}
           />
         </div>
@@ -59,7 +66,7 @@ export function SearchFilterToolbar({
             <Chip
               key={category}
               label={category}
-              onClick={() => onCategoryChange?.(category)}
+              onClick={onCategoryChange ? () => onCategoryChange(category) : undefined}
               selected={category === selectedCategory}
             />
           ))}

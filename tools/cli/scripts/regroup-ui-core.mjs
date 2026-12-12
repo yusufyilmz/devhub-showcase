@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createConsoleUI } from "../shared/logger/console-ui.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const uiSrc = path.join(root, "packages/ui/src");
+const uiSrc = path.join(root, "packages/ui_old/src");
 const coreDir = path.join(uiSrc, "core");
 
 const GROUPS = {
@@ -167,7 +167,7 @@ async function writeComponentsBarrel() {
 }
 
 async function updatePackageExports() {
-  const pkgPath = path.join(root, "packages/ui/package.json");
+  const pkgPath = path.join(root, "packages/ui_old/package.json");
   const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
   const exportsField = { ...pkg.exports };
 
@@ -207,7 +207,7 @@ async function replaceImportsInTree(dir) {
         [`../../core/${folder}`, `../../${group}/${folder}`],
         [`../core/${folder}`, `../${group}/${folder}`],
         [`./core/${folder}`, `./${group}/${folder}`],
-        [`from "@shared/ui/core/${folder}`, `from "@shared/ui/${folder}`],
+        [`from "@shared/ui_old/core/${folder}`, `from "@shared/ui_old/${folder}`],
       ];
       for (const [from, to] of patterns) {
         if (text.includes(from)) {

@@ -1,1 +1,1 @@
-export { ScrollButton } from "./ScrollButton";
+export { ScrollButton, type ScrollButtonProps } from "./ScrollButton";

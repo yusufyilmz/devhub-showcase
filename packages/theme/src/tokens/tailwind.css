@@ -85,8 +85,8 @@
   --radius-2xl: calc(1rem * var(--radius-scale));
 }
 
-/* Emit the CSS variables for direct consumers and inline recipes for Tailwind shadow colors. */
-@theme static inline {
+/* Inline recipes preserve Tailwind shadow colors. appearance.css exposes them to plain CSS. */
+@theme inline {
   --shadow-xs: 0 0.5px 1px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
   --shadow-sm: 0 1px 2px rgb(0 0 0 / calc(0.05 * var(--shadow-level)));
   --shadow-md: 0 2px 4px rgb(0 0 0 / calc(0.08 * var(--shadow-level)));

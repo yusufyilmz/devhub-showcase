@@ -50,72 +50,72 @@ import {
   portfolioTypes,
 } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/cards";
-import { AgentCompanion } from "@shared/ui/chat";
-import { studioEditorGuide } from "@shared/ui/chat/guides";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { DraftPreviewPane } from "@shared/ui/portfolio/draft-preview-pane";
-import { DraftRecovery } from "@shared/ui/portfolio/draft-recovery";
-import { EditorGuidance } from "@shared/ui/portfolio/editor-guidance";
-import { EditorWorkspace } from "@shared/ui/portfolio/editor-workspace";
-import { ResponsivePortfolioPreview } from "@shared/ui/portfolio/preview";
-import { ProfileFields } from "@shared/ui/portfolio/profile-fields";
-import type { SetupStep } from "@shared/ui/portfolio/recovery-types";
-import { StudioHeading } from "@shared/ui/portfolio/studio-heading";
-import { useDraftRecovery } from "@shared/ui/portfolio/use-draft-recovery";
-import { usePortfolioHistory } from "@shared/ui/portfolio/use-portfolio-history";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Card } from "@shared/ui_old/cards";
+import { AgentCompanion } from "@shared/ui_old/chat";
+import { studioEditorGuide } from "@shared/ui_old/chat/guides";
+import { DraftPreviewPane } from "@shared/ui_old/portfolio/draft-preview-pane";
+import { DraftRecovery } from "@shared/ui_old/portfolio/draft-recovery";
+import { EditorGuidance } from "@shared/ui_old/portfolio/editor-guidance";
+import { EditorWorkspace } from "@shared/ui_old/portfolio/editor-workspace";
+import { ResponsivePortfolioPreview } from "@shared/ui_old/portfolio/preview";
+import { ProfileFields } from "@shared/ui_old/portfolio/profile-fields";
+import type { SetupStep } from "@shared/ui_old/portfolio/recovery-types";
+import { StudioHeading } from "@shared/ui_old/portfolio/studio-heading";
+import { useDraftRecovery } from "@shared/ui_old/portfolio/use-draft-recovery";
+import { usePortfolioHistory } from "@shared/ui_old/portfolio/use-portfolio-history";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import type { SetupPosition } from "./portfolio-setup";
 
 // Keep the initial Profile editor lightweight; inactive tab bodies are separate chunks.
 const CustomSectionsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.CustomSectionsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.CustomSectionsEditor),
   { loading: () => null },
 );
 const EducationEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.EducationEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.EducationEditor),
   { loading: () => null },
 );
 const ExperienceEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.ExperienceEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.ExperienceEditor),
   { loading: () => null },
 );
 const LanguagesEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.LanguagesEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.LanguagesEditor),
   { loading: () => null },
 );
 const ProjectsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.ProjectsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.ProjectsEditor),
   { loading: () => null },
 );
 const SectionOrderEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionOrderEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionOrderEditor),
   { loading: () => null },
 );
 const SectionSettingsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionSettingsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionSettingsEditor),
   { loading: () => null },
 );
 const SectionTemplatesEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionTemplatesEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionTemplatesEditor),
   { loading: () => null },
 );
 const SkillsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SkillsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SkillsEditor),
   { loading: () => null },
 );
 const SectionsSettings = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionsSettings),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionsSettings),
   { loading: () => null },
 );
 const GoogleImportEditor = dynamic(
-  () => import("@shared/ui/google-import").then((module) => module.GoogleImportEditor),
+  () => import("@shared/ui_old/google-import").then((module) => module.GoogleImportEditor),
   { loading: () => null },
 );
 const AppearanceEditor = dynamic(
-  () => import("@shared/ui/theme/studio").then((module) => module.AppearanceEditor),
+  () => import("@shared/ui_old/theme/studio").then((module) => module.AppearanceEditor),
   { loading: () => null },
 );
 const AiAssistantEditor = dynamic(
@@ -131,7 +131,7 @@ const CvImportEditor = dynamic(
   { loading: () => null },
 );
 const CvSettingsEditor = dynamic(
-  () => import("@shared/ui/studio").then((module) => module.CvSettingsEditor),
+  () => import("@shared/ui_old/studio").then((module) => module.CvSettingsEditor),
   { loading: () => null },
 );
 const PrivateCvVersions = dynamic(
@@ -152,18 +152,20 @@ const PortfolioSetup = dynamic(
 );
 const FieldVisibilityEditor = dynamic(
   () =>
-    import("@shared/ui/portfolio/field-visibility").then((module) => module.FieldVisibilityEditor),
+    import("@shared/ui_old/portfolio/field-visibility").then(
+      (module) => module.FieldVisibilityEditor,
+    ),
   { loading: () => null },
 );
 const LanguageSettingsEditor = dynamic(
   () =>
-    import("@shared/ui/portfolio/language-settings").then(
+    import("@shared/ui_old/portfolio/language-settings").then(
       (module) => module.LanguageSettingsEditor,
     ),
   { loading: () => null },
 );
 const LayoutEditor = dynamic(
-  () => import("@shared/ui/studio").then((module) => module.LayoutEditor),
+  () => import("@shared/ui_old/studio").then((module) => module.LayoutEditor),
   { loading: () => null },
 );
 

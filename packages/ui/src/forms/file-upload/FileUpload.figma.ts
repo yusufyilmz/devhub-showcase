@@ -5,14 +5,19 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const state = instance.getPropertyValue("State");
-const label = instance.getString("Label");
-const filename = instance.getString("Filename");
-const message = instance.getString("Help or error");
+const state = instance.getEnum("State", {
+  Disabled: "disabled",
+  Empty: undefined,
+  Invalid: "invalid",
+  Selected: "selected",
+});
+const label = instance.getString("Label#1334:15");
+const filename = instance.getString("Filename#1334:20");
+const helpOrError = instance.getString("Help or error#1334:25");
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<FileUpload${renderProp("label", label)}${renderProp(state === "Selected" || state === "Invalid" ? "filename" : "emptyLabel", filename)}${renderProp(state === "Invalid" ? "error" : "helperText", message)}${renderProp("disabled", state === "Disabled" || undefined)} />`,
-  id: "mydevstudio-file-upload",
+  example: figma.code`<FileUpload${renderProp("label", label)} name="cv"${renderProp("filename", state === "selected" ? filename : undefined)}${renderProp("disabled", state === "disabled" ? true : undefined)}${state === "invalid" ? renderProp("error", helpOrError) : renderProp("helperText", helpOrError)} />`,
+  id: "mydevstudio-v2-file-upload",
   imports: ['import { FileUpload } from "@shared/ui/file-upload";'],
 };

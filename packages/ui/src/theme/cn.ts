@@ -1,0 +1,6 @@
+import { createCn } from "cn/config";
+
+// Match the density utilities in @shared/theme so caller spacing overrides win.
+export const cn = createCn({
+  extend: { theme: { spacing: ["xs", "s", "sm", "md", "lg", "xl", "2xl", "3xl"] } },
+});

@@ -3,8 +3,8 @@
 import { useRef } from "react";
 
 import { isMemberUsername } from "@shared/mezatonline-lib/services/marketplace";
-import { DropdownMenuItem } from "@shared/ui/dropdown-menu";
 import { Input } from "@shared/ui/input";
+import { DropdownMenuItem } from "@shared/ui_old/dropdown-menu";
 import { Bookmark, Gavel, LogOut, Settings, ShieldCheck, Store, UserRound } from "lucide-react";
 
 import type { Locale, Messages } from "@mezatonline/i18n";

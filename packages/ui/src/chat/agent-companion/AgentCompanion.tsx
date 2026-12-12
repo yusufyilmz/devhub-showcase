@@ -2,282 +2,205 @@
 
 import "./agent-companion.css";
 
-import { type CSSProperties, type RefObject, useMemo, useRef, useState } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { cn } from "cn";
-import { ArrowLeftRight, MoveDiagonal, X } from "lucide-react";
+import { ArrowLeftRight, MoveDiagonal } from "lucide-react";
 
-import { StudioButton } from "../../actions/studio-button";
-import { ChatBubble } from "../chat-bubble/index";
-import { AgentAvatar } from "./AgentAvatar";
-import { FeatureAction, FeatureGuide } from "./FeatureGuide";
-import type { AgentCompanionProps, AgentFeature, AgentGuide, AgentNotice } from "./types";
+import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 import { useCompanionDock } from "./use-companion-dock";
-import { useFeatureProgress } from "./use-feature-progress";
-import { useFeatureTips } from "./use-feature-tips";
 
-function NoticeBubble({
+export type AgentCompanionProps = Omit<ComponentProps<"div">, "children"> & {
+  agent?: AgentAvatarAgent;
+  /** Name shown on hover and read by assistive technology. Defaults from `agent`. */
+  name?: string;
+  /**
+   * `floating` sits in a corner of the screen and can be dragged, docked and resized;
+   * `inline` sits in the flow; `composer` is a still picture beside a composer.
+   */
+  placement?: "floating" | "inline" | "composer";
+  /** What the assistant is doing. Changes the pose and the animation. */
+  activity?: AgentAvatarActivity;
+  /** A tip or notification (usually an `AgentNotice`) shown as a speech bubble above the robot. */
+  notice?: ReactNode;
+  /** Called when the robot is pressed to open the assistant. */
+  onOpen?: () => void;
+  /** Launcher size in pixels. Figma uses 60 and 84; the live default is 134 (60 beside a composer). */
+  size?: number;
+  /** Side a floating companion starts on before the visitor moves it. */
+  defaultSide?: "left" | "right";
+  /** Show the dock and resize controls under a floating companion. */
+  controls?: boolean;
+  /** Extra controls, such as a feature guide trigger, shown after the dock and resize buttons. */
+  extraControls?: ReactNode;
+};
+
+const names = {
+  fitness: "Fitness assistant",
+  portfolio: "Portfolio assistant",
+  studio: "Studio assistant",
+} as const;
+
+type Dock = ReturnType<typeof useCompanionDock>;
+
+function companionStyle(
+  dock: Dock,
+  floating: boolean,
+  launcherSize: number | undefined,
+  style: CSSProperties | undefined,
+) {
+  const { x, y, size } = dock.current;
+  const sizeVar = launcherSize ? { "--agent-launcher-size": `${launcherSize}px` } : {};
+  const position = floating
+    ? { "--agent-custom-size": size ? `${size}px` : undefined, "--agent-x": x, "--agent-y": y }
+    : {};
+  return { ...sizeVar, ...position, ...style } as CSSProperties;
+}
+
+function Launcher({
+  activity,
+  agent,
+  composer,
+  dock,
+  label,
   notice,
-  dismiss,
-  tip,
-  bubble,
+  onOpen,
 }: {
-  notice: AgentNotice | AgentFeature;
-  dismiss: () => void;
-  tip: boolean;
-  bubble: RefObject<HTMLDivElement | null>;
+  activity: AgentAvatarActivity;
+  agent: AgentAvatarAgent;
+  composer: boolean;
+  dock: Dock;
+  label: string;
+  notice: boolean;
+  onOpen?: () => void;
 }) {
+  const avatar = <AgentAvatar activity={activity} agent={agent} />;
+  if (composer) {
+    return (
+      <span aria-label={`${label}: ${activity}`} data-slot="agent-companion-launcher" role="img">
+        {avatar}
+      </span>
+    );
+  }
   return (
-    <ChatBubble
-      className="agent-notice"
-      enableHover={false}
-      maxWidth="none"
-      ref={bubble}
-      size="sm"
-      variant="received"
-    >
-      <div
-        className="agent-notice-copy"
-        role={
-          !tip && ("announce" in notice ? notice.announce !== false : true) ? "status" : undefined
-        }
-      >
-        {tip && <span className="agent-tip-kicker">Feature tip</span>}
-        <strong>{notice.title}</strong>
-        <p>{notice.message}</p>
-      </div>
-      {notice.action && (
-        <FeatureAction action={notice.action} onSelect={tip ? dismiss : undefined} />
-      )}
-      <StudioButton
-        aria-label={tip ? "Dismiss feature tip" : "Dismiss notification"}
-        className="agent-notice-dismiss"
-        onClick={dismiss}
-        type="button"
-        variant="unstyled"
-      >
-        <X aria-hidden="true" size={16} />
-      </StudioButton>
-    </ChatBubble>
-  );
-}
-
-const noFeatures: readonly AgentFeature[] = [];
-
-function useAgentGuide(guide: AgentGuide | undefined, blocked: boolean) {
-  const [guideOpen, setGuideOpen] = useState(false);
-  const bubble = useRef<HTMLDivElement>(null);
-  const progress = useFeatureProgress(guide);
-  const localFeatures = guide?.features ?? noFeatures;
-  const features = useMemo(() => {
-    if (!progress.features.length) return localFeatures;
-    const local = new Map(localFeatures.map((feature) => [feature.id, feature]));
-    return progress.features.map((feature) => ({
-      ...local.get(feature.id),
-      ...feature,
-      action: local.get(feature.id)?.action,
-    }));
-  }, [localFeatures, progress.features]);
-  const done =
-    features.length > 0 && features.every((feature) => progress.completed.includes(feature.id));
-  const suggestions = useMemo(
-    () => [...(guide?.suggestions ?? []), ...(done ? (guide?.followUps ?? []) : [])],
-    [done, guide?.followUps, guide?.suggestions],
-  );
-  const tips = useFeatureTips({
-    blocked:
-      blocked || guideOpen || Boolean(guide?.progressHref && !progress.loaded && !progress.error),
-    bubble,
-    completed: progress.completed,
-    guide: guide && {
-      ...guide,
-      features,
-      id: progress.scope ? `${guide.id}:${progress.scope}` : guide.id,
-      suggestions,
-    },
-  });
-  return { bubble, features, guideOpen, progress, setGuideOpen, tips };
-}
-
-function CompanionResize({ dock }: { dock: ReturnType<typeof useCompanionDock> }) {
-  return (
-    <StudioButton
-      aria-label="Resize companion"
-      className="agent-resize-toggle"
+    <button
+      aria-label={`Open ${label}`}
+      data-slot="agent-companion-launcher"
+      draggable={false}
       onClick={(event) => {
-        if (!dock.suppressDragClick(event)) dock.resizeBy(16);
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
-        event.preventDefault();
-        dock.resizeBy(event.key === "ArrowUp" ? 16 : -16);
+        if (!dock.suppressDragClick(event)) onOpen?.();
       }}
       onLostPointerCapture={dock.cancel}
       onPointerCancel={dock.cancel}
-      onPointerDown={(event) => dock.start(event, true)}
+      onPointerDown={(event) => dock.start(event)}
       onPointerMove={dock.move}
       onPointerUp={dock.finish}
-      title="Drag up to enlarge or down to shrink. Use Up and Down arrow keys to resize."
       type="button"
-      variant="unstyled"
     >
-      <MoveDiagonal aria-hidden="true" size={15} />
-    </StudioButton>
+      {avatar}
+      {notice ? (
+        <span aria-hidden="true" data-slot="agent-companion-dot" />
+      ) : (
+        <span aria-hidden="true" data-slot="agent-companion-label">
+          {label}
+        </span>
+      )}
+    </button>
   );
 }
 
-function floatingPosition(floating: boolean, dock: ReturnType<typeof useCompanionDock>) {
-  if (!floating) return {};
-  const { size, x, y } = dock.current;
-  return {
-    "data-side": dock.side,
-    "data-upper": y < 0.45 ? "" : undefined,
-    style: {
-      "--agent-custom-size": size && `${size}px`,
-      "--agent-x": x,
-      "--agent-y": y,
-    } as CSSProperties,
-  };
-}
-
-type GuideState = ReturnType<typeof useAgentGuide>;
-
-function CompanionControls({
-  dock,
-  floating,
-  guide,
-  guideOpen,
-  features,
-  progress,
-  setGuideOpen,
-  tips,
-}: {
-  dock: ReturnType<typeof useCompanionDock>;
-  floating: boolean;
-  guide: AgentGuide | undefined;
-  guideOpen: GuideState["guideOpen"];
-  features: GuideState["features"];
-  progress: GuideState["progress"];
-  setGuideOpen: GuideState["setGuideOpen"];
-  tips: GuideState["tips"];
-}) {
+function Controls({ dock, extra }: { dock: Dock; extra?: ReactNode }) {
   const opposite = dock.side === "left" ? "right" : "left";
   return (
-    <div className="agent-companion-controls">
-      {floating && (
-        <StudioButton
-          aria-label={`Move companion to the ${opposite}`}
-          className="agent-dock-toggle"
-          onClick={() => dock.dock(opposite)}
-          title={`Move companion to the ${opposite}`}
-          type="button"
-          variant="unstyled"
-        >
-          <ArrowLeftRight aria-hidden="true" size={15} />
-        </StudioButton>
-      )}
-      {floating && <CompanionResize dock={dock} />}
-      {guide && (
-        <FeatureGuide
-          completed={progress.completed}
-          enabled={tips.enabled}
-          error={progress.error}
-          features={features}
-          guide={guide}
-          loaded={progress.loaded}
-          onComplete={progress.complete}
-          open={guideOpen}
-          retry={progress.retry}
-          setEnabled={tips.setEnabled}
-          setOpen={setGuideOpen}
-        />
-      )}
+    <div data-slot="agent-companion-controls">
+      <button
+        aria-label={`Move companion to the ${opposite}`}
+        data-control="dock"
+        data-slot="agent-companion-control"
+        onClick={() => dock.dock(opposite)}
+        title={`Move companion to the ${opposite}`}
+        type="button"
+      >
+        <ArrowLeftRight aria-hidden="true" className="size-[15px]" />
+      </button>
+      <button
+        aria-label="Resize companion"
+        data-control="resize"
+        data-slot="agent-companion-control"
+        onClick={(event) => {
+          if (!dock.suppressDragClick(event)) dock.resizeBy(16);
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+          event.preventDefault();
+          dock.resizeBy(event.key === "ArrowUp" ? 16 : -16);
+        }}
+        onLostPointerCapture={dock.cancel}
+        onPointerCancel={dock.cancel}
+        onPointerDown={(event) => dock.start(event, true)}
+        onPointerMove={dock.move}
+        onPointerUp={dock.finish}
+        title="Drag up to enlarge or down to shrink. Use the Up and Down arrow keys to resize."
+        type="button"
+      >
+        <MoveDiagonal aria-hidden="true" className="size-[15px]" />
+      </button>
+      {extra}
     </div>
   );
 }
 
+/**
+ * The assistant robot. It floats in a corner (or sits inline), shows tips and notifications as
+ * a speech bubble, and opens the conversation when pressed.
+ */
 export function AgentCompanion({
-  agent,
+  agent = "studio",
+  name,
+  placement = "floating",
   activity = "idle",
-  className,
-  href,
-  guide,
-  label,
   notice,
   onOpen,
-  placement = "floating",
-  defaultSide,
-  autoTips = true,
+  size,
+  defaultSide = "right",
+  controls = true,
+  extraControls,
+  className,
+  style,
+  ...props
 }: AgentCompanionProps) {
-  const [dismissedId, setDismissedId] = useState<string>();
   const floating = placement === "floating";
   const dock = useCompanionDock(agent, floating, defaultSide);
-  const visibleNotice = notice && notice.id !== dismissedId ? notice : undefined;
-  const { bubble, features, guideOpen, progress, setGuideOpen, tips } = useAgentGuide(
-    guide,
-    Boolean(visibleNotice) || !autoTips,
-  );
-  const currentBubble = visibleNotice ?? tips.tip;
+  const launcherSize = size ?? (placement === "composer" ? 60 : undefined);
 
   return (
     <div
-      className={cn("agent-companion", className)}
+      className={cn(className)}
       data-activity={activity}
       data-agent={agent}
       data-dragging={dock.moving || undefined}
       data-placement={placement}
-      {...floatingPosition(floating, dock)}
+      data-side={floating ? dock.side : defaultSide}
+      data-slot="agent-companion"
+      data-upper={floating && dock.current.y < 0.45 ? "" : undefined}
       ref={dock.container}
+      style={companionStyle(dock, floating, launcherSize, style)}
+      {...props}
     >
-      {currentBubble && (
-        <NoticeBubble
-          bubble={bubble}
-          dismiss={visibleNotice ? () => setDismissedId(visibleNotice.id) : tips.dismiss}
-          key={currentBubble.id}
-          notice={currentBubble}
-          tip={!visibleNotice}
-        />
-      )}
-      {placement === "composer" ? (
-        <span aria-label={`${label}: ${activity}`} className="agent-launcher" role="img">
-          <AgentAvatar activity={activity} agent={agent} />
-        </span>
-      ) : (
-        <StudioButton
-          aria-label={label}
-          className="agent-launcher"
-          draggable={false}
-          href={href}
-          onClick={(event) => {
-            if (!dock.suppressDragClick(event)) onOpen?.();
-          }}
-          onLostPointerCapture={dock.cancel}
-          onPointerCancel={dock.cancel}
-          onPointerDown={(event) => dock.start(event)}
-          onPointerMove={dock.move}
-          onPointerUp={dock.finish}
-          type={href ? undefined : "button"}
-          variant="unstyled"
-        >
-          <AgentAvatar activity={activity} agent={agent} />
-          {currentBubble && <span aria-hidden="true" className="agent-notice-dot" />}
-          {!currentBubble && (
-            <span aria-hidden="true" className="agent-launcher-label">
-              {label}
-            </span>
-          )}
-        </StudioButton>
-      )}
-      <CompanionControls
+      {notice ? <div data-slot="agent-companion-notice">{notice}</div> : null}
+      <Launcher
+        activity={activity}
+        agent={agent}
+        composer={placement === "composer"}
         dock={dock}
-        features={features}
-        floating={floating}
-        guide={guide}
-        guideOpen={guideOpen}
-        progress={progress}
-        setGuideOpen={setGuideOpen}
-        tips={tips}
+        label={name ?? names[agent]}
+        notice={Boolean(notice)}
+        onOpen={onOpen}
       />
+      {floating && controls ? <Controls dock={dock} extra={extraControls} /> : null}
+      {floating && !controls && extraControls ? (
+        <div data-slot="agent-companion-controls">{extraControls}</div>
+      ) : null}
     </div>
   );
 }

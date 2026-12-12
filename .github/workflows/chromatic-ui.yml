@@ -1,0 +1,84 @@
+name: UI v2 visual tests
+
+# Chromatic compares screenshots of the packages/ui stories only. It runs on push, which
+# keeps baselines tied to real commits, and only when something that changes their look changed.
+# TurboSnap (onlyChanged) then captures just the stories those files affect.
+on:
+  push:
+    paths:
+      - "packages/ui/src/**"
+      - "!packages/ui/src/**/*.test.ts"
+      - "!packages/ui/src/**/*.test.tsx"
+      - "!packages/ui/src/**/*.figma.ts"
+      - "!packages/ui/src/**/*.md"
+      - "packages/theme/src/**"
+      - "apps/storybook-app/.storybook/**"
+      - ".github/workflows/chromatic-ui.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chromatic-ui-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  chromatic:
+    name: Chromatic (UI v2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: ${{ github.event.repository.private == false }}
+
+    env:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+      STORYBOOK_SCOPE: ui
+
+    steps:
+      - name: Report missing token
+        if: env.CHROMATIC_PROJECT_TOKEN == ''
+        run: echo "Skipped. Add the CHROMATIC_PROJECT_TOKEN repository secret." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkout
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up pnpm
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: false
+
+      - name: Set up Node
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the UI v2 Storybook
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        run: pnpm --filter storybook-app build-storybook --stats-json
+
+      - name: Run Chromatic
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        uses: chromaui/action@a6d3f08fb757fd5a502e94ef3a5c61453ddf842c # v18.19.0
+        with:
+          projectToken: ${{ env.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: apps/storybook-app/storybook-static
+          storybookBaseDir: apps/storybook-app
+          onlyChanged: true
+          # CSS pulled in with @import is outside the story import graph, so capture everything.
+          externals: |
+            packages/theme/src/**/*.css
+            packages/ui/src/**/*.css
+          autoAcceptChanges: main
+          exitZeroOnChanges: true

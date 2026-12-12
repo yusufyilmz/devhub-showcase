@@ -1,0 +1,48 @@
+"use client";
+
+import { type ComponentProps, createContext } from "react";
+
+import { cn } from "cn";
+import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
+
+import { radioControlClassName } from "../radio-button/styles";
+
+// A labelled RadioButton uses the same Radix item as custom group content.
+export const RadioGroupContext = createContext<Pick<RadioGroupProps, "aria-invalid"> | null>(null);
+
+export type RadioGroupProps = ComponentProps<typeof RadioGroupPrimitive.Root>;
+
+export function RadioGroup({ className, ...props }: RadioGroupProps) {
+  return (
+    <RadioGroupContext.Provider value={{ "aria-invalid": props["aria-invalid"] }}>
+      <RadioGroupPrimitive.Root
+        className={cn("grid gap-sm", className)}
+        data-slot="radio-group"
+        {...props}
+      />
+    </RadioGroupContext.Provider>
+  );
+}
+
+export type RadioGroupItemProps = ComponentProps<typeof RadioGroupPrimitive.Item>;
+
+export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
+  return (
+    <RadioGroupPrimitive.Item
+      className={cn(
+        radioControlClassName,
+        "peer relative disabled:opacity-50 data-[state=checked]:border-primary",
+        className,
+      )}
+      data-slot="radio-group-item"
+      {...props}
+    >
+      <RadioGroupPrimitive.Indicator
+        className="absolute inset-0 flex items-center justify-center"
+        data-slot="radio-group-indicator"
+      >
+        <span className="size-2 rounded-full bg-primary forced-colors:bg-[CanvasText]" />
+      </RadioGroupPrimitive.Indicator>
+    </RadioGroupPrimitive.Item>
+  );
+}

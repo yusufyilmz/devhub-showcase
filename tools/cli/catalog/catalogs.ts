@@ -48,7 +48,7 @@ function sharedCatalogSource(pkg: WorkspacePackage, existing: string | undefined
   const rootPrefix = "../".repeat(depth);
   const guidance = packageGuidance(existing);
   const renderedGuidance =
-    pkg.manifest.name === "@shared/ui"
+    pkg.manifest.name === "@shared/ui_old"
       ? guidance
           .replace(
             /^\| Attribute +\| Values +\|\n(?:\|[^\n]*\n)*?\| Portfolio accents [^\n]*\n/m,
@@ -292,8 +292,8 @@ function renderTemplate(
     return render();
   });
   if (rendered.includes("<!-- registry:")) {
-    if (pkg.manifest.name !== "@shared/ui")
-      throw new Error(`Registry markers are only supported in @shared/ui: ${pkg.relative}`);
+    if (pkg.manifest.name !== "@shared/ui_old")
+      throw new Error(`Registry markers are only supported in @shared/ui_old: ${pkg.relative}`);
     rendered = renderUiCatalogMarkers(rendered);
   }
   if (/<!--\s*(?:catalog|registry):/.test(rendered))

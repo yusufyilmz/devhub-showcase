@@ -1,70 +1,109 @@
 "use client";
 
-import type React from "react";
 import { useEffect, useState } from "react";
 
-import { ArrowDownwardIcon } from "../../icons/Icons";
-import { IconButton } from "../icon-button/IconButton";
-import { scrollButtonStyles } from "./styles";
-import type { ScrollButtonProps } from "./types";
+import { cn } from "cn";
+import { ArrowDown, ArrowUp } from "lucide-react";
 
-export const ScrollButton: React.FC<ScrollButtonProps> = ({ sectionIds }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+import { useMotionPreference } from "../../motion/useMotionPreference";
+import { Button } from "../button";
 
-  const scrollToNextSection = () => {
-    const nextIndex = currentIndex + 1;
+type ScrollControlProps = {
+  /** Defaults to "Scroll to top" or "Scroll to next section". */
+  "aria-label"?: string;
+  className?: string;
+};
 
-    if (nextIndex < sectionIds.length && sectionIds[nextIndex]) {
-      const nextSection = document.getElementById(sectionIds[nextIndex]);
-      if (nextSection) {
-        nextSection.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-        });
-        setCurrentIndex(nextIndex);
+export type ScrollButtonProps = ScrollControlProps &
+  (
+    | {
+        /** Show the fixed next button until the last section reaches the viewport midpoint. */
+        sectionIds: readonly string[];
+        direction?: "down";
+        onClick?: never;
       }
-    }
-  };
+    | {
+        sectionIds?: never;
+        direction?: "up" | "down";
+        onClick: () => void;
+      }
+  );
+
+function SectionScrollButton({
+  sectionIds,
+  className,
+  "aria-label": label = "Scroll to next section",
+}: ScrollControlProps & { sectionIds: readonly string[] }) {
+  const [currentId, setCurrentId] = useState(sectionIds[0]);
+  const { transitions } = useMotionPreference();
 
   useEffect(() => {
-    const handleScroll = () => {
-      for (let i = 0; i < sectionIds.length; i++) {
-        const section = document.getElementById(sectionIds[i] as string);
-        if (section) {
-          const rect = section.getBoundingClientRect();
-          const top = rect.top;
-          const bottom = rect.bottom;
-          const windowHeight = window.innerHeight;
-
-          if (top <= windowHeight / 2 && bottom >= windowHeight / 2) {
-            setCurrentIndex(i);
-            break;
-          }
+    const trackSection = () => {
+      const midpoint = window.innerHeight / 2;
+      for (const id of sectionIds) {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        if (rect && rect.top <= midpoint && rect.bottom >= midpoint) {
+          setCurrentId(id);
+          break;
         }
       }
     };
-
-    window.addEventListener("scroll", handleScroll);
-
+    trackSection();
+    window.addEventListener("scroll", trackSection, { passive: true });
+    window.addEventListener("resize", trackSection);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", trackSection);
+      window.removeEventListener("resize", trackSection);
     };
   }, [sectionIds]);
 
-  if (currentIndex >= sectionIds.length - 1) return null;
+  const currentIndex = Math.max(0, sectionIds.indexOf(currentId ?? ""));
+  const nextId = sectionIds[currentIndex + 1];
+  if (!nextId) return null;
+
+  const scrollToNextSection = () => {
+    const target = document.getElementById(nextId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: transitions ? "smooth" : "instant" });
+    setCurrentId(nextId);
+  };
 
   return (
-    <div className={scrollButtonStyles.element1}>
-      <IconButton
-        aria-label="Scroll to next section"
-        className={scrollButtonStyles.element2}
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(var(--spacing-md),env(safe-area-inset-bottom))] z-50 flex justify-center">
+      <Button
+        aria-label={label}
+        className={cn(
+          "pointer-events-auto size-9 rounded-lg border-border/75 bg-card text-card-foreground shadow-sm hover:bg-muted pointer-coarse:size-11 [&_svg]:size-4",
+          className,
+        )}
+        data-slot="scroll-button"
         onClick={scrollToNextSection}
+        presentation="icon"
         size="sm"
         variant="outline"
       >
-        <ArrowDownwardIcon />
-      </IconButton>
+        <ArrowDown aria-hidden="true" />
+      </Button>
     </div>
   );
-};
+}
+
+export function ScrollButton(props: ScrollButtonProps) {
+  if (props.sectionIds) return <SectionScrollButton {...props} />;
+  const { direction = "down", onClick, className } = props;
+  const Icon = direction === "up" ? ArrowUp : ArrowDown;
+  const label =
+    props["aria-label"] ?? (direction === "up" ? "Scroll to top" : "Scroll to next section");
+  return (
+    <Button
+      aria-label={label}
+      className={cn("size-9 rounded-lg bg-card", className)}
+      data-slot="scroll-button"
+      onClick={onClick}
+      presentation="icon"
+      variant="outline"
+    >
+      <Icon aria-hidden="true" />
+    </Button>
+  );
+}

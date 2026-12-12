@@ -6,8 +6,8 @@ import {
   pageForgeTemplateKey,
 } from "@shared/lib/services/pageforge-templates";
 import { pageForgePageContentSchema } from "@shared/types";
-import { PageForgePageComposition } from "@shared/ui/pageforge";
-import { StudioButton } from "@shared/ui/studio-button";
+import { PageForgePageComposition } from "@shared/ui_old/pageforge";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitesPath } from "@/services/pageforge/builder-paths";

@@ -6,44 +6,65 @@ import { ChatComposer } from "./ChatComposer";
 
 describe("ChatComposer", () => {
   afterEach(cleanup);
-  it("listens on input focus and returns to idle after blur or stopping", () => {
-    const props = {
-      companion: { agent: "fitness" as const },
-      onChange: vi.fn(),
-      onSubmit: vi.fn(),
-      value: "",
-    };
+
+  it("only sends a nonblank draft and leaves the draft under host control", () => {
+    const onSubmit = vi.fn();
+    const props = { onChange: vi.fn(), onSubmit };
+    const { rerender } = render(<ChatComposer {...props} value="   " />);
+    const field = screen.getByRole("textbox", { name: "Your message" });
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(screen.getByRole("button", { name: "Send message" })).toHaveProperty("disabled", true);
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    rerender(<ChatComposer {...props} value="Refine my summary" />);
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(field).toHaveProperty("value", "Refine my summary");
+    expect(props.onChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps Enter for IME composition and Shift+Enter for another line", () => {
+    const onSubmit = vi.fn();
+    render(<ChatComposer onChange={vi.fn()} onSubmit={onSubmit} value="A message" />);
+    const field = screen.getByRole("textbox");
+    expect(fireEvent.keyDown(field, { isComposing: true, key: "Enter" })).toBe(true);
+    expect(fireEvent.keyDown(field, { key: "Enter", shiftKey: true })).toBe(true);
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    expect(fireEvent.keyDown(field, { key: "Enter" })).toBe(false);
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it("keeps focus and draft through generation and lets the host stop", () => {
+    const onStop = vi.fn();
+    const props = { onChange: vi.fn(), onStop, onSubmit: vi.fn(), value: "Keep my draft" };
     const { rerender } = render(<ChatComposer {...props} />);
-    const input = screen.getByRole("textbox");
-    fireEvent.focus(input);
-    expect(screen.getByRole("img", { name: "Assistant: listening" })).toBeTruthy();
-    fireEvent.blur(input);
-    expect(screen.getByRole("img", { name: "Assistant: idle" })).toBeTruthy();
-    rerender(<ChatComposer {...props} busy onStop={vi.fn()} />);
-    expect(screen.getByRole("img", { name: "Assistant: thinking" })).toBeTruthy();
-    rerender(<ChatComposer {...props} />);
-    expect(screen.getByRole("img", { name: "Assistant: idle" })).toBeTruthy();
-  });
-  it("uses an accessible icon action and keeps Shift+Enter for multiline messages", () => {
-    const submit = vi.fn();
-    render(<ChatComposer onChange={vi.fn()} onSubmit={submit} value="Refine my summary" />);
-    const input = screen.getByRole("textbox", { name: "Your message" });
-    fireEvent.keyDown(input, { key: "Enter", shiftKey: true });
-    expect(submit).not.toHaveBeenCalled();
-    fireEvent.keyDown(input, { key: "Enter" });
-    expect(submit).toHaveBeenCalledOnce();
-    expect(screen.getByRole("button", { name: "Send message" }).textContent).toBe("");
-  });
-  it("does not submit when allowance is disabled and exposes a working stop action", () => {
-    const submit = vi.fn();
-    const stop = vi.fn();
-    const { rerender } = render(
-      <ChatComposer disabled onChange={vi.fn()} onSubmit={submit} value="Question" />,
-    );
-    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
-    expect(submit).not.toHaveBeenCalled();
-    rerender(<ChatComposer busy onChange={vi.fn()} onStop={stop} onSubmit={submit} value="" />);
+    const field = screen.getByRole("textbox");
+    field.focus();
+
+    rerender(<ChatComposer {...props} busy />);
+    expect(document.activeElement).toBe(field);
+    expect(field).toHaveProperty("readOnly", true);
+    fireEvent.keyDown(field, { key: "Enter" });
     fireEvent.click(screen.getByRole("button", { name: "Stop generating" }));
-    expect(stop).toHaveBeenCalledOnce();
+    expect(onStop).toHaveBeenCalledOnce();
+    expect(props.onSubmit).not.toHaveBeenCalled();
+
+    rerender(<ChatComposer {...props} />);
+    expect(field).toHaveProperty("readOnly", false);
+    expect(field).toHaveProperty("value", "Keep my draft");
+  });
+
+  it("exposes no active send action when disabled or cancel action without a handler", () => {
+    const props = { onChange: vi.fn(), onSubmit: vi.fn(), value: "A draft" };
+    const { rerender } = render(<ChatComposer {...props} disabled />);
+    expect(screen.getByRole("textbox")).toHaveProperty("disabled", true);
+    expect(screen.getByRole("button", { name: "Send message" })).toHaveProperty("disabled", true);
+
+    rerender(<ChatComposer {...props} busy />);
+    expect(screen.getByRole("button", { name: "Stop generating" })).toHaveProperty(
+      "disabled",
+      true,
+    );
   });
 });

@@ -1,84 +1,98 @@
-"use client";
-
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
-import { ImageIcon, Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
 
-export type MediaPickerAsset = {
-  alt: string;
+export type MediaPickerItem = {
   id: string;
-  src: string;
-  title: string;
+  label: string;
+  preview?: ReactNode;
+  disabled?: boolean;
 };
-
 export type MediaPickerProps = {
-  assets: readonly MediaPickerAsset[];
-  className?: string;
-  description: string;
-  emptyMessage?: string;
-  onAdd: (assetId: string) => void;
   title: string;
+  description?: string;
+  items?: readonly MediaPickerItem[];
+  state?: "images" | "browse" | "empty" | "needs-approval";
+  selected?: string;
+  onSelect?: (id: string) => void;
+  onUpload?: () => void;
+  onBrowse?: () => void;
+  status?: ReactNode;
+  className?: string;
 };
 
 export function MediaPicker({
-  assets,
-  className,
-  description,
-  emptyMessage = "Upload images to your site’s asset library to add them here.",
-  onAdd,
   title,
+  description,
+  items = [],
+  state = "images",
+  selected,
+  onSelect,
+  onUpload,
+  onBrowse,
+  status,
+  className,
 }: MediaPickerProps) {
-  const titleId = useId();
+  const headingId = useId();
   return (
     <section
-      aria-labelledby={titleId}
+      aria-labelledby={headingId}
       className={cn(
-        "grid w-full max-w-[480px] gap-sm rounded-xl border border-border bg-card p-md",
+        "grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground",
         className,
       )}
       data-slot="media-picker"
+      data-state={state}
     >
-      <div>
-        <h2 className="font-semibold" id={titleId}>
+      <header className="grid gap-xs">
+        <h2 className="text-lg font-semibold" id={headingId}>
           {title}
         </h2>
-        <p className="text-sm text-muted-foreground wrap-anywhere">{description}</p>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </header>
+      <div className="flex flex-wrap gap-s">
+        {onUpload && (
+          <Button onClick={onUpload} size="sm" type="button">
+            Upload image
+          </Button>
+        )}
+        {onBrowse && (
+          <Button onClick={onBrowse} size="sm" type="button" variant="outline">
+            Browse assets
+          </Button>
+        )}
       </div>
-      {assets.length ? (
-        <ul className="grid gap-xs">
-          {assets.map((asset) => (
-            <li
-              className="flex min-w-0 items-center gap-sm rounded-lg border border-border p-xs"
-              key={asset.id}
-            >
-              {/* biome-ignore lint/performance/noImgElement: This shared picker accepts caller-owned image URLs. */}
-              <img
-                alt={asset.alt}
-                className="size-12 shrink-0 rounded-md object-cover"
-                src={asset.src}
-              />
-              <span className="min-w-0 flex-1 text-sm wrap-anywhere">{asset.title}</span>
-              <Button
-                aria-label={`Add ${asset.title}`}
-                onClick={() => onAdd(asset.id)}
-                size="sm"
+      {state === "needs-approval" && (
+        <p className="text-sm text-muted-foreground" role="status">
+          Approve this asset before publishing it.
+        </p>
+      )}
+      {items.length > 0 ? (
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-s">
+          {items.map((item) => (
+            <li className="min-w-0" key={item.id}>
+              <button
+                aria-pressed={selected === item.id}
+                className="grid w-full min-w-0 gap-xs rounded-lg border border-border p-xs text-start text-sm wrap-anywhere aria-pressed:border-primary aria-pressed:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60"
+                disabled={!onSelect || item.disabled}
+                onClick={() => onSelect?.(item.id)}
                 type="button"
-                variant="outline"
               >
-                <Plus aria-hidden="true" />
-                Add
-              </Button>
+                {item.preview}
+                <span>{item.label}</span>
+              </button>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="flex items-start gap-sm rounded-lg border border-border p-sm text-sm text-muted-foreground">
-          <ImageIcon aria-hidden="true" className="size-4 shrink-0" />
-          {emptyMessage}
-        </p>
+        <p className="text-sm text-muted-foreground">No images yet.</p>
+      )}
+      {status && (
+        <div className="text-sm text-muted-foreground" role="status">
+          {status}
+        </div>
       )}
     </section>
   );

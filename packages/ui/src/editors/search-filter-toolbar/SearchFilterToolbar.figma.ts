@@ -5,13 +5,12 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
-const loading = instance.getEnum("state", { filtered: false, idle: false, loading: true });
 const { renderProp } = figma.helpers.react;
-const props = figma.code`${renderProp("layout", layout)}${renderProp("loading", loading)}`;
+const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
+const state = instance.getEnum("state", { filtered: "filtered", idle: "idle", loading: "loading" });
 
 export default {
-  example: figma.code`<SearchFilterToolbar${props} categories={categories} query="" selectedCategory="All" />`,
-  id: "mydevstudio-search-filter-toolbar",
-  imports: ['import { SearchFilterToolbar } from "@shared/ui/editors";'],
+  example: figma.code`<SearchFilterToolbar${renderProp("layout", layout)}${state === "loading" ? " loading" : ""}${state === "filtered" ? " onReset={clearFilters}" : ""} categories={categories} query={query} selectedCategory={category} onQueryChange={setQuery} onCategoryChange={setCategory} />`,
+  id: "mydevstudio-v2-search-filter-toolbar",
+  imports: ['import { SearchFilterToolbar } from "@shared/ui/search-filter-toolbar";'],
 };

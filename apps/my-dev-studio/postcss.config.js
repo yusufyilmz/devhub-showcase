@@ -1,1 +1,1 @@
-module.exports = require("@shared/ui/postcss.config");
+module.exports = require("@shared/ui_old/postcss.config");

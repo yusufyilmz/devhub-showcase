@@ -1,31 +1,19 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=199-2228
-// source=packages/ui/src/forms/input/input.tsx
+// source=packages/ui/src/forms/input/Input.tsx
 // component=Input
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const invalid = instance.getEnum("state", {
-  default: undefined,
-  disabled: undefined,
-  filled: undefined,
-  focused: undefined,
-  invalid: true,
-});
-const disabled = instance.getEnum("state", {
-  default: undefined,
-  disabled: true,
-  filled: undefined,
-  focused: undefined,
-  invalid: undefined,
-});
-const size = instance.getEnum("size", { default: undefined, portfolio: "portfolio" });
 const text = instance.getString("Text");
-const textProp = instance.getPropertyValue("state") === "filled" ? "defaultValue" : "placeholder";
+const state = instance.getPropertyValue("state");
+const size = instance.getPropertyValue("size");
 const { renderProp } = figma.helpers.react;
+const hasValue = state === "filled" || state === "focused" || state === "invalid";
 
 export default {
-  example: figma.code`<Input${renderProp("aria-invalid", invalid)}${renderProp("disabled", disabled)}${renderProp("size", size)}${renderProp(textProp, text)} />`,
-  id: "mydevstudio-input",
+  example: figma.code`<Input${renderProp("aria-label", text)}${renderProp("aria-invalid", state === "invalid" || undefined)}${renderProp("disabled", state === "disabled" || undefined)}${renderProp("density", size === "comfortable" ? "comfortable" : undefined)}${renderProp("size", size === "portfolio" ? "portfolio" : undefined)}${renderProp(hasValue ? "defaultValue" : "placeholder", text)} />`,
+  id: "mydevstudio-v2-input",
   imports: ['import { Input } from "@shared/ui/input";'],
+  metadata: { nestable: true },
 };

@@ -76,15 +76,19 @@
   --radius-scale: 9999;
 }
 
-/* Tailwind inlines these into rounded-* and does not emit them, so plain CSS reads these.
-   Same values as rounded-xs, rounded, rounded-lg and rounded-xl (Figma radius/lg 8, radius/xl 12).
-   Declared again on every [data-radius] scope so each scope uses its own scale. */
+/* Expand the same recipes Tailwind uses at each scope. Inherited custom properties
+   would otherwise keep the scale of the element where they were defined. */
 :root,
 [data-radius] {
-  --radius-xs: calc(0.125rem * var(--radius-scale));
-  --radius: calc(0.375rem * var(--radius-scale));
-  --radius-lg: calc(0.5rem * var(--radius-scale));
-  --radius-xl: calc(0.75rem * var(--radius-scale));
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --radius-xs: --theme(--radius-xs);
+  --radius-sm: --theme(--radius-sm);
+  --radius: --theme(--radius);
+  --radius-md: --theme(--radius-md);
+  --radius-lg: --theme(--radius-lg);
+  --radius-xl: --theme(--radius-xl);
+  --radius-2xl: --theme(--radius-2xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
 }
 
 /* === Shadow (scales box-shadow) === */
@@ -104,6 +108,19 @@
   --shadow-level: 3;
 }
 
+:root,
+:host,
+[data-shadow] {
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --shadow-xs: --theme(--shadow-xs);
+  --shadow-sm: --theme(--shadow-sm);
+  --shadow-md: --theme(--shadow-md);
+  --shadow-lg: --theme(--shadow-lg);
+  --shadow-xl: --theme(--shadow-xl);
+  --shadow-2xl: --theme(--shadow-2xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
+}
+
 /* === Scale (scales text, sizes, etc.) === */
 [data-scale="small"] {
   --text-scale: 0.875;
@@ -117,15 +134,19 @@
   --text-scale: 1.125;
 }
 
-/* Tailwind inlines these into text-* and does not emit them, so plain CSS reads these.
-   Same values as text-body, text-xl, text-2xl and text-3xl.
-   Declared again on every [data-scale] scope so each scope uses its own scale. */
 :root,
 [data-scale] {
-  --text-body: calc(0.9375rem * var(--text-scale));
-  --text-xl: calc(1.25rem * var(--text-scale));
-  --text-2xl: calc(1.5rem * var(--text-scale));
-  --text-3xl: calc(1.875rem * var(--text-scale));
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --text-xs: --theme(--text-xs);
+  --text-sm: --theme(--text-sm);
+  --text-body: --theme(--text-body);
+  --text-base: --theme(--text-base);
+  --text-lg: --theme(--text-lg);
+  --text-item: --theme(--text-item);
+  --text-xl: --theme(--text-xl);
+  --text-2xl: --theme(--text-2xl);
+  --text-3xl: --theme(--text-3xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
 }
 
 /* Fixed Tailwind step for plain CSS; same value as p-10 and gap-10. */
@@ -313,6 +334,7 @@
 /* === Animation === */
 [data-animation="none"] {
   --anim-speed: 0s;
+  --anim-ease: linear;
 }
 
 [data-animation="smooth"] {

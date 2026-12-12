@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { billingErrorMessage } from "../constants/messages";
 import { useBillingRequest } from "../provider/billing-context";

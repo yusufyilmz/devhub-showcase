@@ -9,16 +9,16 @@ import {
   type PageForgeSectionComposition,
   pageForgeSectionCompositionSchema,
 } from "@shared/types/page";
-import { Button } from "@shared/ui-v2/button";
-import { CollectionGrid } from "@shared/ui-v2/collection-grid";
-import { ContentGroup } from "@shared/ui-v2/content-group";
-import { Media } from "@shared/ui-v2/media";
-import { Section } from "@shared/ui-v2/section";
-import { SectionBackground } from "@shared/ui-v2/section-background";
-import { SectionCard } from "@shared/ui-v2/section-card";
-import { SectionContent } from "@shared/ui-v2/section-content";
-import { SectionHeader } from "@shared/ui-v2/section-header";
-import { ThemeScope } from "@shared/ui-v2/theme-scope";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { CollectionGrid } from "@shared/ui/collection-grid";
+import { ContentGroup } from "@shared/ui/content-group";
+import { Media } from "@shared/ui/media";
+import { Section } from "@shared/ui/section";
+import { SectionBackground } from "@shared/ui/section-background";
+import { SectionContent } from "@shared/ui/section-content";
+import { SectionHeader } from "@shared/ui/section-header";
+import { ThemeScope } from "@shared/ui/theme-scope";
 
 const legacyServices = {
   body: "A focused set of services for teams building useful digital products.",
@@ -68,14 +68,14 @@ type ContentNode = PageForgeSectionComposition["document"]["content"][number];
 function ServiceContent({ node }: { node: ContentNode }) {
   if (node.kind === "service") {
     return (
-      <SectionCard
+      <Card
         data-service-id={node.id}
         description={node.item.meta}
         interaction="static"
         title={node.item.title}
       >
         {node.item.body && <p className="m-0 text-sm">{node.item.body}</p>}
-      </SectionCard>
+      </Card>
     );
   }
 

@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { sitesPath } from "@/services/pageforge/builder-paths";
 import type { TransferReview } from "@/services/pageforge/transfer-source";

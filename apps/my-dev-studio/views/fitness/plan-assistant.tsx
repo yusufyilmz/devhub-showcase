@@ -18,11 +18,11 @@ import {
   type WorkoutProposal,
   workoutProposalSchema,
 } from "@shared/types/fitness";
-import { Alert, AlertDescription } from "@shared/ui/alert";
+import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
-import { ChatComposer } from "@shared/ui/chat";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
+import { ChatComposer } from "@shared/ui_old/chat";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { NotificationNow, ShoppingDraft } from "./assistant-utilities";
 import { TrainingProposal } from "./training-proposal";
@@ -462,11 +462,7 @@ function Conversation({
         </p>
       )}
       {pending && <p role="status">Preparing your proposal…</p>}
-      {error && (
-        <Alert role="alert" variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
+      {error && <Alert title={error} variant="destructive" />}
       <div ref={tail} />
     </div>
   );

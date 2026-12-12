@@ -1,0 +1,47 @@
+/* Media's cover and preview share the same 200ms Smart Animate transition. */
+[data-slot="media"] {
+  --media-stroke: color-mix(in srgb, var(--border) 75%, transparent);
+  --media-active: 0;
+  --media-motion: calc(var(--media-active) * var(--motion-scale, 1) * var(--motion-decor, 1));
+  --media-duration: calc(var(--transition-base) * var(--motion-scale, 1));
+
+  :where([data-theme="dark"]) & {
+    --media-stroke: var(--border);
+  }
+
+  :where([data-theme="dark"][data-brand="platform"]) & {
+    --media-stroke: var(--clr-platform-dark-border-strong);
+  }
+
+  &:has(> [data-slot="media-cover"]) {
+    transition-timing-function: ease-out;
+    transition-duration: var(--media-duration);
+
+    &:is([data-state="cover-hover"], :has(:focus-visible)) {
+      --media-active: 1;
+      --media-stroke: var(--primary);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        --media-active: 1;
+        --media-stroke: var(--primary);
+      }
+    }
+  }
+
+  & > [data-slot="media-cover"] > img {
+    scale: calc(1 + 0.06 * var(--media-motion));
+    transition: scale var(--media-duration) ease-out;
+  }
+
+  & > [data-slot="media-details"] [data-slot="media-arrow"] {
+    translate: calc(0.25rem * var(--media-motion)) 0;
+    transition: translate var(--media-duration) ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --media-motion: 0;
+    --media-duration: 0ms;
+  }
+}

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { themeOptions } from "@shared/config/theme";
+import { isAppearanceKey, isAppearanceValue } from "@shared/config/theme";
 import { isLocale } from "@shared/i18n";
 import { readAccountPreferenceRows } from "@shared/lib/services/account-preferences";
 
@@ -23,12 +23,7 @@ export function validAccountPreference(key: string, value: unknown) {
   if (key === "tips:studio" || key === "tips:portfolio") return typeof value === "boolean";
   if (!key.startsWith("theme:")) return false;
   const name = key.slice(6);
-  if (!Object.hasOwn(themeOptions, name)) return false;
-  return (
-    value === null ||
-    (typeof value === "string" &&
-      (themeOptions[name as keyof typeof themeOptions] as readonly string[]).includes(value))
-  );
+  return isAppearanceKey(name) && (value === null || isAppearanceValue(name, value));
 }
 
 /** Saved preferences for the signed-in account, or null for guests. Only valid entries are returned. */

@@ -1,60 +1,44 @@
+// @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { CardGroup } from "./CardGroup";
 
-describe("CardGroup v2", () => {
-  afterEach(cleanup);
+afterEach(cleanup);
 
-  it("dims sibling focus cards from a withFocus list", () => {
-    render(
-      <CardGroup
-        withFocus={[
-          { src: "/one.jpg", title: "First" },
-          { src: "/two.jpg", title: "Second" },
-        ]}
-      />,
-    );
-    expect(screen.getByRole("list")).toBeTruthy();
-    expect(screen.getByRole("img", { name: "First" })).toBeTruthy();
-    expect(screen.getByText("Second")).toBeTruthy();
-    expect(document.querySelectorAll('[data-slot="card"]')).toHaveLength(2);
+describe("CardGroup", () => {
+  it("lays metrics out as an even grid and tags the variant", () => {
+    const { container } = render(<CardGroup group="metrics">{["a", "b"]}</CardGroup>);
+    const group = container.querySelector("[data-slot='card-group']");
+    expect(group?.getAttribute("data-group")).toBe("metrics");
+    expect(group?.className).toContain("grid");
   });
 
-  it("expands a row from withExpandable", () => {
-    render(
-      <CardGroup
-        withExpandable={[
-          { content: "Full notes", id: "a", title: "Alpha" },
-          { content: "Other notes", id: "b", title: "Beta" },
-        ]}
-      />,
-    );
-    const toggle = screen.getByRole("button", { name: "View Alpha" });
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText("Full notes")).toBeTruthy();
+  it("dims the cards that are not hovered in focus", () => {
+    const { container } = render(<CardGroup group="focus">{["a", "b", "c"]}</CardGroup>);
+    expect(container.querySelector("[data-slot='card-group']")?.className).toContain("opacity-70");
   });
 
-  it("renders metric cards from withMetrics", () => {
+  it("opens expandable rows from their own button", () => {
     render(
       <CardGroup
-        withMetrics={[
-          {
-            change: "+4%",
-            detail: "Meets the target",
-            direction: "up",
-            label: "Growth",
-            trend: "Steady",
-            value: "4%",
-          },
+        defaultOpenId="one"
+        group="expandable"
+        items={[
+          { content: "First notes", id: "one", title: "First" },
+          { content: "Second notes", id: "two", title: "Second" },
         ]}
       />,
     );
-    expect(screen.getByText("Growth")).toBeTruthy();
-    expect(screen.getByText("4%")).toBeTruthy();
-    expect(screen.getByText("+4%")).toBeTruthy();
-    expect(screen.getByText("Steady")).toBeTruthy();
+    const second = screen.getByRole("button", { name: "Second" });
+    const region = document.getElementById(second.getAttribute("aria-controls") ?? "");
+    expect(screen.getByRole("button", { name: "First" }).getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+    expect(region?.hasAttribute("hidden")).toBe(true);
+
+    fireEvent.click(second);
+    expect(second.getAttribute("aria-expanded")).toBe("true");
+    expect(region?.hasAttribute("hidden")).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import type { AuctionInvestigation } from "@shared/mezatonline-lib/repositories/auction-investigation";
 import { investigationFindings } from "@shared/mezatonline-lib/repositories/auction-investigation";
 import { Input as SharedInput } from "@shared/ui/input";
-import { NativeSelect } from "@shared/ui/native-select";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import type { Locale, Messages } from "@mezatonline/i18n";
 

@@ -32,7 +32,7 @@ For a create or update request, compose the real editable frame, inspect its ren
 
 ## Workflow and quality gate
 
-For a UI or Section Library folder batch, take the target and evidence requirements from the [UI Review Master Plan](../../../plans/2026-12-08-ui-review-master-plan.md) and its linked folder plan when the repository is accessible. Otherwise, return exact Figma node links and observed evidence to the repository agent for that folder. The [Figma UI Ready log](../../../../docs/designs/figma-ui-ready.md) records verified handoffs.
+For a UI or Section Library folder batch, take the target and evidence requirements from the [master UI audit](../../../../docs/designs/ui-token-effect-audit.md#active-ui-plans) and its linked UI plan when the repository is accessible. Otherwise, return exact Figma node links and observed evidence to the repository agent for that folder. The [Figma UI Ready log](../../../../docs/designs/figma-ui-ready.md) records verified handoffs.
 
 For Mezatonline, use its category register and task acceptance. Keep code presence, native design coverage and runtime verification separate. Inventory existing frames before creating an editable design from a coded page or a confirmed product gap; unknown access is Not verified, not Missing. Use [app design planning](../workflows/app-design-planning.md) when the request is to create the work plan. A category may hand off its accepted scope while unrelated library work remains open.
 

@@ -19,8 +19,8 @@ import {
   FoldersIcon,
   LinkedInIcon,
   SettingsIcon,
-} from "@shared/ui/icons";
-import { type ProfileMenuGroup, ProfileMenu as ProfileMenuView } from "@shared/ui/profile-menu";
+} from "@shared/ui_old/icons";
+import { type ProfileMenuGroup, ProfileMenu as ProfileMenuView } from "@shared/ui_old/profile-menu";
 
 export function ProfileMenu({
   canAccessTrello,

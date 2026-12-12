@@ -1,9 +1,6 @@
-export type {
-  CommentComposerProps,
-  CommentData,
-  CommentItemProps,
-  CommentReactionsProps,
-  CommentsProps,
-  Reaction,
+export {
+  Comments,
+  type CommentsProps,
+  type CommentsState,
+  type CommentThreadEntry,
 } from "./Comments";
-export { CommentComposer, CommentItem, CommentReactions, Comments } from "./Comments";

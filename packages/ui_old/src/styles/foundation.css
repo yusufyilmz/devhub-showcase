@@ -1,0 +1,44 @@
+/* Tailwind + token themes. Use alone in Storybook; app loads via app.css. */
+@import "@shared/theme/foundation.css";
+@import "./foundation/motion.css";
+@import "./foundation/theme-aliases.css";
+@import "../cards/surfaces.css";
+
+/* Resolve legacy product names where a page or preview selects its semantic palette. */
+:root,
+:where([data-theme], [data-brand], [data-portfolio-theme]) {
+  --bg: var(--background);
+  --surface: var(--card);
+  --surface-soft: var(--secondary);
+  --ink: var(--foreground);
+  --line: var(--border);
+  --accent-soft: var(--secondary);
+  --on-primary: var(--primary-foreground);
+  --green: var(--primary);
+  --hero: var(--card);
+  --hero-ink: var(--foreground);
+  --hero-muted: var(--muted-foreground);
+  --ring-fill: var(--primary);
+  --ring-track: var(--border);
+  --focus-ring: var(--ring);
+  --shadow-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --overlay: color-mix(in srgb, var(--background) 50%, transparent);
+  --success-soft: var(--secondary);
+  --warning-soft: var(--secondary);
+  --danger: var(--destructive);
+  --danger-soft: var(--secondary);
+  --violet: var(--primary);
+  --violet-soft: var(--secondary);
+  --glow: transparent;
+}
+
+@source "../../../../apps/my-dev-studio/app";
+@source "../../../../apps/my-dev-studio/views";
+@source "../../../../apps/my-dev-studio/services";
+@source "../../../../apps/storybook-app/src";
+@source "..";
+@source "../../../ui/src";
+@source "../../../assistant/src";
+@source "../../../billing/src";
+@source "../../../trello/src";
+@source "../../../calendar/src";

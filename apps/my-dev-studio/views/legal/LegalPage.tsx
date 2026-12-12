@@ -1,10 +1,10 @@
 import type { Locale } from "@shared/i18n";
 import { getMessages } from "@shared/i18n";
-import { Button } from "@shared/ui/button";
-import { HomeFooter } from "@shared/ui/home-section";
-import { Brand, SkipLink } from "@shared/ui/navigation";
-import { SectionFrame, SectionHeading } from "@shared/ui/sections/section";
-import { ThemeToggle } from "@shared/ui/theme";
+import { buttonVariants } from "@shared/ui/button";
+import { HomeFooter } from "@shared/ui_old/home-section";
+import { Brand, SkipLink } from "@shared/ui_old/navigation";
+import { SectionFrame, SectionHeading } from "@shared/ui_old/sections/section";
+import { ThemeToggle } from "@shared/ui_old/theme";
 
 export function LegalPage({
   policy,
@@ -22,9 +22,9 @@ export function LegalPage({
         <Brand />
         <div className="flex items-center gap-sm">
           <ThemeToggle />
-          <Button asChild variant="outline">
-            <a href="/login">{legal.signIn}</a>
-          </Button>
+          <a className={buttonVariants({ variant: "outline" })} href="/login">
+            {legal.signIn}
+          </a>
         </div>
       </header>
       <main className="px-md py-xl sm:py-2xl" id="legal-content">

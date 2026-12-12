@@ -4,8 +4,8 @@ import {
   PageForgeCollectionDetail,
   PageForgeCollectionList,
   PageForgePageComposition,
-} from "@shared/ui/pageforge";
-import { StudioButton } from "@shared/ui/studio-button";
+} from "@shared/ui_old/pageforge";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { publicSitePath } from "@/services/pageforge/builder-paths";
 import { pageForgePublicUrl } from "@/services/pageforge/domain-routing";

@@ -1,201 +1,175 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowRight, Mail, Plus } from "lucide-react";
-import { expect } from "storybook/test";
+import { Plus } from "lucide-react";
+import { expect, fn, userEvent, within } from "storybook/test";
 
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Button } from "./Button";
 
-const meta: Meta<typeof Button> = {
-  args: {
-    children: "Button",
-    disabled: false,
-    size: "default",
-    variant: "default",
-  },
+const compactSizes = ["xs", "sm", "default", "lg"] as const;
+const compactIconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
+const compactVariants = [
+  "default",
+  "secondary",
+  "outline",
+  "ghost",
+  "destructive",
+  "link",
+] as const;
+
+const meta = {
+  args: { children: "Save changes", onClick: fn() },
   argTypes: {
-    children: {
-      control: "text",
-    },
-    disabled: {
-      control: "boolean",
-    },
     size: {
       control: "select",
-      options: ["default", "xs", "sm", "lg", "icon-xs", "icon-sm", "icon", "icon-lg"],
+      options: ["default", "lg", "sm", "xs", "icon", "icon-lg", "icon-sm", "icon-xs"],
     },
     variant: {
       control: "select",
-      options: ["default", "destructive", "outline", "secondary", "ghost", "link"],
+      options: compactVariants,
     },
   },
   component: Button,
-  parameters: {
-    layout: "centered",
-  },
+  parameters: { layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Actions/Button",
 } satisfies Meta<typeof Button>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
-/**
- * The default form of the button, used for primary actions and commands.
- */
-export const Default: Story = {};
+export const Default: Story = { args: { children: "Button" } };
 
-/**
- * Use the `outline` button to reduce emphasis on secondary actions, such as
- * canceling or dismissing a dialog.
- */
-export const Outline: Story = {
-  args: {
-    variant: "outline",
-  },
-};
-
-/**
- * Use the `ghost` button is minimalistic and subtle, for less intrusive
- * actions.
- */
-export const Ghost: Story = {
-  args: {
-    variant: "ghost",
-  },
-};
-
-/**
- * Use the `secondary` button to call for less emphasized actions, styled to
- * complement the primary button while being less conspicuous.
- */
-export const Secondary: Story = {
-  args: {
-    variant: "secondary",
-  },
-};
-
-/**
- * Use the `destructive` button to indicate errors, alerts, or the need for
- * immediate attention.
- */
-export const Destructive: Story = {
-  args: {
-    variant: "destructive",
-  },
-};
-
-/**
- * Use the `link` button to reduce emphasis on tertiary actions, such as
- * hyperlink or navigation, providing a text-only interactive element.
- */
-export const Link: Story = {
-  args: {
-    variant: "link",
-  },
-};
-
-/**
- * Add an icon element to a button to enhance visual communication and
- * providing additional context for the action.
- */
-export const WithIcon: Story = {
-  args: {
-    ...Secondary.args,
-  },
-  render: (args) => (
-    <Button {...args}>
-      <Mail data-icon="inline-start" />
-      Login with Email Button
-    </Button>
+export const Variants: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      {compactVariants.map((variant) => (
+        <Button key={variant} variant={variant}>
+          {variant}
+        </Button>
+      ))}
+    </div>
   ),
 };
 
-export const WithTrailingIcon: Story = {
-  render: (args) => (
-    <Button {...args}>
-      Continue
-      <ArrowRight aria-hidden="true" data-icon="inline-end" />
-    </Button>
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="xs">xs</Button>
+      <Button size="sm">sm</Button>
+      <Button size="default">default</Button>
+      <Button size="lg">lg</Button>
+    </div>
   ),
 };
 
-/**
- * Use the `sm` size for a smaller button, suitable for interfaces needing
- * compact elements without sacrificing usability.
- */
-export const Small: Story = {
-  args: {
-    size: "sm",
-  },
+export const Disabled: Story = { args: { disabled: true } };
+
+export const Loading: Story = {
+  args: { loading: true, loadingLabel: "Saving changes" },
 };
 
-/**
- * Use the `lg` size for a larger button, offering better visibility and
- * easier interaction for users.
- */
-export const Large: Story = {
-  args: {
-    size: "lg",
-  },
-};
-
-/**
- * Use the "icon" size for a button with only an icon.
- */
-export const Icon: Story = {
-  args: { "aria-label": "Add", size: "icon" },
-  play: async ({ canvas, userEvent }) => {
+export const IconControl: Story = {
+  play: async ({ args, canvas, userEvent }) => {
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Add" })).toHaveFocus();
+    const button = canvas.getByRole("button", { name: "Add project" });
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledOnce();
   },
-  render: (args) => (
-    <Button {...args}>
+  render: ({ onClick }) => (
+    <Button aria-label="Add project" onClick={onClick} presentation="icon" variant="outline">
       <Plus aria-hidden="true" />
     </Button>
   ),
 };
 
-export const DisabledIcon: Story = {
-  ...Icon,
-  args: { ...Icon.args, disabled: true },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Add" })).toBeDisabled();
+export const Expressive: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Create project" }));
+    await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+  render: ({ onClick }) => (
+    <Button
+      appearance="glass"
+      effect="spotlight"
+      motion="lift"
+      onClick={onClick}
+      presentation="expressive"
+      startIcon={<Plus aria-hidden="true" />}
+      variant="subtle"
+    >
+      Create project
+    </Button>
+  ),
+};
+
+export const Keyboard: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Save changes" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalled();
   },
 };
 
-/**
- * Add the `disabled` prop to prevent interactions with the button.
- */
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-  },
-};
-
-export const ApprovedVariants: Story = {
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
   render: () => (
-    <div className="grid w-full gap-sm">
-      {(["default", "destructive", "ghost", "link", "outline", "secondary"] as const).map(
-        (variant) => (
-          <div className="flex flex-wrap gap-s" key={variant}>
-            {(
-              ["default", "lg", "sm", "xs", "icon", "icon-lg", "icon-sm", "icon-xs"] as const
-            ).flatMap((size) =>
-              [false, true].map((disabled) => (
-                <Button
-                  aria-label={`${variant} ${size}${disabled ? " disabled" : ""}`}
-                  disabled={disabled}
-                  key={`${size}-${disabled}`}
-                  size={size}
-                  variant={variant}
-                >
-                  {size.startsWith("icon") ? <Plus aria-hidden="true" /> : "Continue"}
-                </Button>
-              )),
-            )}
-          </div>
+    <VariantGallery
+      variants={[
+        ...compactVariants.map(
+          (variant) =>
+            [
+              `Variant · ${variant}`,
+              <Button key={`Variant · ${variant}`} variant={variant}>
+                Save changes
+              </Button>,
+            ] as const,
         ),
-      )}
-    </div>
+        ...compactSizes.map(
+          (size) =>
+            [
+              `Size · ${size}`,
+              <Button key={`Size · ${size}`} size={size}>
+                Save changes
+              </Button>,
+            ] as const,
+        ),
+        ...compactIconSizes.map(
+          (size) =>
+            [
+              `Size · ${size}`,
+              <Button aria-label={`Add project (${size})`} key={`Size · ${size}`} size={size}>
+                <Plus aria-hidden="true" />
+              </Button>,
+            ] as const,
+        ),
+        [
+          "Disabled",
+          <Button disabled key="Disabled">
+            Save changes
+          </Button>,
+        ],
+        [
+          "Loading",
+          <Button key="Loading" loading loadingLabel="Saving changes">
+            Save changes
+          </Button>,
+        ],
+        [
+          "Start icon",
+          <Button key="Start icon" startIcon={<Plus aria-hidden="true" />}>
+            Add project
+          </Button>,
+        ],
+        [
+          "Unstyled",
+          <Button key="Unstyled" unstyled>
+            Save changes
+          </Button>,
+        ],
+      ]}
+    />
   ),
 };

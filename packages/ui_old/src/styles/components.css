@@ -1,0 +1,4 @@
+/* Standalone document styles for existing @shared/ui_old/components.css consumers. */
+@import "@shared/theme/platform.css";
+@import "./foundation/platform-rgb.css";
+@import "./foundation/document.css";

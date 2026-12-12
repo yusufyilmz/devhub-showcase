@@ -4,7 +4,7 @@ import {
   NativeSelectOptGroup,
   NativeSelectOption,
   NativeSelect as SharedNativeSelect,
-} from "@shared/ui/native-select";
+} from "@shared/ui_old/native-select";
 import { cn } from "cn";
 
 function NativeSelect({

@@ -1,0 +1,43 @@
+import type { ComponentPropsWithoutRef } from "react";
+
+import type { AppearanceValue, EffectPreference } from "@shared/config/theme";
+import type { ThemePreferences } from "@shared/runtime/storage";
+
+export type ThemeScopeMode = "light" | "dark";
+export type ThemeScopeBrand = AppearanceValue<"brand">;
+
+/** Saved appearance preferences that CSS can apply to any element. */
+export type ThemeScopeAppearance = Pick<
+  ThemePreferences,
+  | EffectPreference
+  | "animation"
+  | "blur"
+  | "border"
+  | "container"
+  | "font"
+  | "gradient"
+  | "opacity"
+  | "perspective"
+  | "radius"
+  | "scale"
+  | "shadow"
+  | "spacing"
+  | "tracking"
+  | "transition"
+  | "weight"
+>;
+
+export type ThemeScopeValue = {
+  mode?: ThemeScopeMode;
+  brand?: ThemeScopeBrand;
+  appearance: ThemeScopeAppearance;
+};
+
+export type ThemeScopeProps = ComponentPropsWithoutRef<"div"> & {
+  /** Leave out to inherit. A device-following "system" mode belongs to the document root. */
+  mode?: ThemeScopeMode;
+  /** Leave out to inherit. */
+  brand?: ThemeScopeBrand;
+  /** Overrides the inherited appearance key by key. Remove a key to reset it. */
+  appearance?: ThemeScopeAppearance;
+};

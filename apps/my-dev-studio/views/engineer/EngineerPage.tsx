@@ -4,10 +4,10 @@ import type { ComponentProps, ReactNode } from "react";
 
 import type { PageResources } from "@shared/types";
 import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/types";
-import { Footer, FooterPlatform } from "@shared/ui/footer";
-import { Header } from "@shared/ui/header";
-import { HeroSurface } from "@shared/ui/layout";
-import { ScrollButton } from "@shared/ui/scroll-button";
+import { Footer, FooterPlatform } from "@shared/ui_old/footer";
+import { Header } from "@shared/ui_old/header";
+import { HeroSurface } from "@shared/ui_old/layout";
+import { ScrollButton } from "@shared/ui_old/scroll-button";
 import {
   AboutMeSection,
   EducationsSection,
@@ -16,8 +16,8 @@ import {
   ReferralSection,
   SkillSection,
   SummarySection,
-} from "@shared/ui/sections";
-import { ThemeToggle } from "@shared/ui/theme";
+} from "@shared/ui_old/sections";
+import { ThemeToggle } from "@shared/ui_old/theme";
 
 import {
   type ArrangePortfolioSections,

@@ -18,4 +18,4 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 
 Keep UI callbacks and fixtures independent of request credentials. Bind session, navigation and transport in the app.
 
-Other package owners include `auth` (identity and sessions), `billing` (Stripe and entitlements), `env` (validated settings), `notifications` (web push), `config` (URLs, templates and appearance), `runtime` (browser hooks and client state), `trello` (board integrations) and `utils` (generic helpers and logging). Storybook discovers stories in workspace source and Studio views. The homepage composes `@shared/ui/home-section` in `apps/my-dev-studio/views/home/HomePage.tsx`.
+Other package owners include `auth` (identity and sessions), `billing` (Stripe and entitlements), `env` (validated settings), `notifications` (web push), `config` (URLs, templates and appearance), `runtime` (browser hooks and client state), `trello` (board integrations) and `utils` (generic helpers and logging). Storybook discovers stories in workspace source and Studio views. The homepage composes `@shared/ui_old/home-section` in `apps/my-dev-studio/views/home/HomePage.tsx`.

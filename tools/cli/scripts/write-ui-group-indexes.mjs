@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createConsoleUI } from "../shared/logger/console-ui.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const uiSrc = path.join(root, "packages/ui/src");
+const uiSrc = path.join(root, "packages/ui_old/src");
 
 /** @type {Record<string, { skip?: string[]; extra?: string[] }>} */
 const GROUPS = {

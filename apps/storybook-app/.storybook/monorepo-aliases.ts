@@ -34,6 +34,7 @@ function exportAliases(folder: string, options: { cssOnly?: boolean; packageName
 export function getMonorepoAliases() {
   return [
     ...exportAliases("config").sort((a, b) => b.find.length - a.find.length),
+    ...exportAliases("ui_old", { cssOnly: true }).sort((a, b) => b.find.length - a.find.length),
     ...exportAliases("ui", { cssOnly: true }).sort((a, b) => b.find.length - a.find.length),
   ];
 }

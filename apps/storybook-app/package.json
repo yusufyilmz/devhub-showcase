@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc -b && vite build",
     "build-storybook": "storybook build",
-    "build-storybook:ui-v2": "STORYBOOK_SCOPE=ui-v2 storybook build",
+    "build-storybook:ui": "STORYBOOK_SCOPE=ui storybook build",
     "chromatic": "chromatic",
     "dev": "vite",
     "format": "biome format --write .",
@@ -27,7 +27,7 @@
     "@shared/runtime": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*",
-    "@shared/ui-v2": "workspace:*",
+    "@shared/ui_old": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

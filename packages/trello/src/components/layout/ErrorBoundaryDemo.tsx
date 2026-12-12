@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "@shared/ui/button";
-import { Typography } from "@shared/ui/typography";
+import { Typography } from "@shared/ui_old/typography";
 
 import { TrelloErrorBoundary } from "./TrelloErrorBoundary";
 

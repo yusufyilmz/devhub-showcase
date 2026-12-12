@@ -3,9 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { chatStorage, type VisitorMessage } from "@shared/runtime/storage";
-import { ChatPanel } from "@shared/ui/chat";
-import { PublishedSources } from "@shared/ui/portfolio";
-import { StudioButton } from "@shared/ui/studio-button";
+import { ChatPanel } from "@shared/ui_old/chat";
+import { PublishedSources } from "@shared/ui_old/portfolio";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 export type PortfolioChatProps = {
   sources?: { label: string; href: string }[];

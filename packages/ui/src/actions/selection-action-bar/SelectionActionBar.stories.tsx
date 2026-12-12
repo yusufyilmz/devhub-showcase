@@ -1,57 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
 
-import { Button } from "../button";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { Button } from "../button/Button";
 import { SelectionActionBar } from "./SelectionActionBar";
-
-const onChangeTemplate = fn();
 
 const meta = {
   args: {
-    action: (
-      <Button onClick={onChangeTemplate} size="sm" variant="ghost">
-        Choose a different template
-      </Button>
-    ),
-    detail: "2 pages · you can change everything later",
-    title: "Olive & Ember selected",
+    action: <Button size="sm">Archive</Button>,
+    detail: "Changes apply to every selected project.",
+    title: "3 projects selected",
   },
+  argTypes: { layout: { control: "select", options: ["inline", "stacked"] } },
   component: SelectionActionBar,
+  parameters: { layout: "padded" },
+  tags: ["autodocs"],
   title: "UI/Actions/Selection Action Bar",
 } satisfies Meta<typeof SelectionActionBar>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Inline: Story = {
-  decorators: [
-    (Story) => (
-      <div className="w-full max-w-[860px]">
-        <Story />
-      </div>
-    ),
-  ],
-};
+export const Inline: Story = {};
 
-export const Stacked: Story = {
-  args: { layout: "stacked" },
-  decorators: [
-    (Story) => (
-      <div className="w-full max-w-[343px]">
-        <Story />
-      </div>
-    ),
-  ],
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Choose a different template" })).toHaveFocus();
-    await userEvent.keyboard("{Enter}");
-    await expect(onChangeTemplate).toHaveBeenCalled();
-  },
-};
+export const Stacked: Story = { args: { layout: "stacked" }, parameters: { layout: "centered" } };
 
-export const WithoutAction: Story = {
-  ...Stacked,
-  args: { action: undefined, layout: "stacked" },
-  play: undefined,
+export const AllVariants: Story = {
+  render: (args) => (
+    <VariantGallery
+      variants={[
+        ["Inline", <SelectionActionBar {...args} key="Inline" layout="inline" />],
+        ["Stacked", <SelectionActionBar {...args} key="Stacked" layout="stacked" />],
+        ["Title only", <SelectionActionBar icon={null} key="Title only" title={args.title} />],
+      ]}
+    />
+  ),
 };

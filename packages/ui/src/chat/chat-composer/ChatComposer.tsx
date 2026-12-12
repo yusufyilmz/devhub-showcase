@@ -1,162 +1,182 @@
 "use client";
 
-import "../studio-chat.css";
-
-import { type FormEvent, type KeyboardEvent, type ReactNode, useId, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useState } from "react";
 
 import { cn } from "cn";
 import { ArrowUp, Square } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Label as LibraryLabel } from "../../forms/label";
 import { Textarea } from "../../forms/textarea";
-import { AgentCompanion } from "../agent-companion/AgentCompanion";
-import { chatComposerStyles } from "../styles";
-import type { ChatComposerOptions } from "../types";
+import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 
-function composerActivity(
-  busy: boolean,
-  focused: boolean,
-  activity: ChatComposerOptions["companion"],
-) {
-  if (busy) return activity?.activity === "writing" ? "writing" : "thinking";
-  if (focused) return "listening";
-  return activity?.activity ?? "idle";
-}
-
-function SendButton({
-  busy,
-  className,
-  disabled,
-  onStop,
-}: {
-  busy: boolean;
-  className: string;
-  disabled: boolean;
+export type ChatComposerProps = {
+  value: string;
+  onChange: (value: string) => void;
+  onSubmit: () => void;
   onStop?: () => void;
-}) {
-  return (
-    <Button
-      aria-label={busy ? "Stop generating" : "Send message"}
-      className={className}
-      disabled={busy ? !onStop : disabled}
-      onClick={busy ? onStop : undefined}
-      type={busy ? "button" : "submit"}
-    >
-      {busy ? <Square aria-hidden="true" size={16} /> : <ArrowUp aria-hidden="true" size={20} />}
-    </Button>
-  );
+  busy?: boolean;
+  disabled?: boolean;
+  layout?: "inline" | "stacked";
+  /** A context badge beside the send action in the stacked layout. */
+  badge?: ReactNode;
+  /** A keyboard hint beside Send on pointer devices. Hidden while generating. */
+  hint?: ReactNode;
+  controls?: ReactNode;
+  /** Optional assistant avatar. Guide, docking and workflow actions belong to the host. */
+  companion?: { agent: AgentAvatarAgent; activity?: AgentAvatarActivity };
+  maxLength?: number;
+  placeholder?: string;
+  label?: string;
+  sendLabel?: string;
+  stopLabel?: string;
+  className?: string;
+};
+
+function companionActivity(
+  activity: AgentAvatarActivity,
+  focused: boolean,
+  busy: boolean,
+): AgentAvatarActivity {
+  if (busy) return activity === "writing" ? "writing" : "thinking";
+  return focused ? "listening" : activity;
 }
 
-/** Stacked layout: badge and extra controls at the start, hint and send at the end. */
-function StackedToolbar({
+function ComposerActions({
+  stacked,
   badge,
   controls,
   hint,
-  send,
-}: Pick<ChatComposerOptions, "badge" | "controls" | "hint"> & { send: ReactNode }) {
+  busy,
+  canSend,
+  onStop,
+  sendLabel,
+  stopLabel,
+}: Pick<ChatComposerProps, "badge" | "controls" | "hint" | "onStop"> & {
+  stacked: boolean;
+  busy: boolean;
+  canSend: boolean;
+  sendLabel: string;
+  stopLabel: string;
+}) {
+  const toolbarBadge = stacked ? badge : undefined;
+  const showHint = stacked && hint && !busy;
   return (
-    <div className={chatComposerStyles.toolbar}>
-      <div className={chatComposerStyles.toolbarStart}>
-        {badge && <span className={chatComposerStyles.badge}>{badge}</span>}
-        {controls}
-      </div>
-      <div className={chatComposerStyles.toolbarEnd}>
-        {hint && <span className={chatComposerStyles.hint}>{hint}</span>}
-        {send}
-      </div>
+    <div className={cn("ms-auto flex min-w-0 items-end gap-2", stacked && "ms-0")}>
+      {(toolbarBadge || controls) && (
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          {toolbarBadge}
+          {controls}
+        </div>
+      )}
+      {showHint && (
+        <span className="ms-auto self-center text-xs text-muted-foreground [@media(hover:none)]:hidden [&_kbd]:font-sans [&_kbd]:font-semibold [&_kbd]:text-foreground">
+          {hint}
+        </span>
+      )}
+      <Button
+        aria-label={busy ? stopLabel : sendLabel}
+        className="ms-auto [@media(hover:none)]:size-11 motion-reduce:transition-none"
+        disabled={busy ? !onStop : !canSend}
+        onClick={busy ? onStop : undefined}
+        size={stacked ? "icon-lg" : "icon"}
+        type={busy ? "button" : "submit"}
+      >
+        {busy ? <Square aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}
+      </Button>
     </div>
   );
 }
 
-function InlineControls({ controls, send }: { controls?: ReactNode; send: ReactNode }) {
-  return (
-    <>
-      {controls && (
-        <div className="studio-chat-composer-controls [display:flex] [flex-wrap:wrap] [gap:var(--spacing-xs)] [align-items:center] [min-width:0]">
-          {controls}
-        </div>
-      )}
-      {send}
-    </>
-  );
-}
-
+/** A controlled draft and send/stop action. The host owns messages and request state. */
 export function ChatComposer({
-  badge,
-  companion,
-  controls,
-  hint,
-  layout = "inline",
-  maxLength = 4000,
   value,
   onChange,
   onSubmit,
+  onStop,
   busy = false,
   disabled = false,
-  onStop,
+  layout = "inline",
+  badge,
+  hint,
+  controls,
+  companion,
+  maxLength = 4000,
   placeholder = "Ask Studio to help with your portfolio…",
-}: ChatComposerOptions) {
-  const id = useId();
+  label = "Your message",
+  sendLabel = "Send message",
+  stopLabel = "Stop generating",
+  className,
+}: ChatComposerProps) {
   const [focused, setFocused] = useState(false);
-  const activity = composerActivity(busy, focused, companion);
   const stacked = layout === "stacked";
-  const submit = () => {
-    if (!busy && !disabled && value.trim()) onSubmit();
-  };
-  const send = (
-    <SendButton
-      busy={busy}
-      className={stacked ? chatComposerStyles.stackedSend : chatComposerStyles.element3}
-      disabled={disabled || !value.trim()}
-      onStop={onStop}
-    />
-  );
+  const canSend = !busy && !disabled && value.trim().length > 0;
+  const activity = companionActivity(companion?.activity ?? "idle", focused, busy);
+  const inlineControls = !stacked && controls;
+
+  function submit() {
+    if (canSend) onSubmit();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    submit();
+  }
+
   return (
-    <div className={companion ? "studio-chat-composer-row" : undefined}>
+    <div className={cn("flex w-full min-w-0 items-end gap-2", className)} data-slot="chat-composer">
       {companion && (
-        <AgentCompanion
+        <AgentAvatar
           activity={activity}
           agent={companion.agent}
-          label="Assistant"
-          placement="composer"
+          className="hidden size-11 shrink-0 sm:block"
         />
       )}
       <form
-        className={stacked ? chatComposerStyles.stacked : chatComposerStyles.element1}
+        className={cn(
+          "flex min-w-0 flex-1 items-end gap-2 rounded-2xl border border-border bg-card p-2.5 shadow-sm focus-within:border-ring motion-safe:transition-colors motion-safe:duration-150",
+          stacked && "flex-col items-stretch gap-2.5 px-4 py-3",
+          inlineControls && "flex-wrap",
+        )}
         data-busy={busy || undefined}
-        data-has-controls={controls && !stacked ? true : undefined}
-        onSubmit={(event: FormEvent) => {
+        data-layout={layout}
+        onSubmit={(event) => {
           event.preventDefault();
           submit();
         }}
       >
-        <LibraryLabel className={chatComposerStyles.element2} htmlFor={id}>
-          Your message
-        </LibraryLabel>
         <Textarea
-          className={cn(stacked && chatComposerStyles.stackedInput)}
-          disabled={busy}
-          id={id}
+          aria-label={label}
+          className={cn(
+            "field-sizing-content max-h-44 min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60",
+            stacked && "min-h-13 w-full flex-none",
+            inlineControls && "basis-full",
+          )}
+          disabled={disabled}
           maxLength={maxLength}
           onBlur={() => setFocused(false)}
-          onChange={(event) => onChange(event.target.value)}
-          onFocus={() => setFocused(true)}
-          onKeyDown={(event: KeyboardEvent<HTMLTextAreaElement>) => {
-            if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-              event.preventDefault();
-              submit();
-            }
+          onChange={(event) => {
+            if (!busy && !disabled) onChange(event.target.value);
           }}
+          onFocus={() => setFocused(true)}
+          onKeyDown={handleKeyDown}
           placeholder={placeholder}
+          readOnly={busy}
           rows={stacked ? 2 : 1}
+          unstyled
           value={value}
         />
-        {stacked ? (
-          <StackedToolbar badge={badge} controls={controls} hint={hint} send={send} />
-        ) : (
-          <InlineControls controls={controls} send={send} />
-        )}
+        <ComposerActions
+          badge={badge}
+          busy={busy}
+          canSend={canSend}
+          controls={controls}
+          hint={hint}
+          onStop={onStop}
+          sendLabel={sendLabel}
+          stacked={stacked}
+          stopLabel={stopLabel}
+        />
       </form>
     </div>
   );

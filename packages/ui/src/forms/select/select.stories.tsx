@@ -1,126 +1,208 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import {
   Select,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "./index";
 
-const longLabel = "Geniş aralık ve daha rahat okunabilen görünüm ayarları";
-
-function DensitySelect({
-  name = "Display density",
-  defaultValue,
-  open = false,
-  size = "default",
-  disabled,
-  invalid,
-  wide,
-}: {
-  name?: string;
-  defaultValue?: string;
-  open?: boolean;
-  size?: "default" | "sm";
-  disabled?: boolean;
-  invalid?: boolean;
-  wide?: boolean;
-}) {
+function DensityOptions() {
   return (
-    <Select defaultOpen={open} defaultValue={defaultValue} disabled={disabled}>
-      <SelectTrigger
-        aria-invalid={invalid}
-        aria-label={name}
-        className={wide ? "w-[240px]" : "w-[196px]"}
-        size={size}
-      >
-        <SelectValue placeholder="Select a density" />
-      </SelectTrigger>
-      <SelectContent align="start" position="popper">
-        <SelectGroup>
-          <SelectLabel>Display density</SelectLabel>
-          <SelectItem value="comfortable">Comfortable</SelectItem>
-          <SelectItem value="compact">Compact</SelectItem>
-          <SelectItem disabled value="extra-compact">
-            Extra compact
-          </SelectItem>
-          {defaultValue === "long" ? <SelectItem value="long">{longLabel}</SelectItem> : null}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>Display density</SelectLabel>
+        <SelectItem value="comfortable">Comfortable</SelectItem>
+        <SelectItem value="compact">Compact</SelectItem>
+        <SelectSeparator />
+        <SelectItem disabled value="extra-compact">
+          Extra compact
+        </SelectItem>
+      </SelectGroup>
+    </SelectContent>
   );
 }
 
 const meta = {
-  component: DensitySelect,
-  parameters: {
-    design: {
-      type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=209-2428",
-    },
-  },
+  parameters: { globals: { brand: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Select",
-} satisfies Meta<typeof DensitySelect>;
+} satisfies Meta;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ApprovedTriggers: Story = {
+export const Placeholder: Story = {
   render: () => (
-    <div className="grid gap-md">
-      {(["default", "sm"] as const).map((size) => (
-        <div className="flex flex-wrap gap-sm" key={size}>
-          <DensitySelect name={`${size} placeholder`} size={size} />
-          <DensitySelect defaultValue="comfortable" name={`${size} selected`} size={size} />
-          <DensitySelect defaultValue="long" name={`${size} long selection`} size={size} />
-        </div>
-      ))}
+    <Select>
+      <SelectTrigger aria-label="Display density">
+        <SelectValue placeholder="Select a density" />
+      </SelectTrigger>
+      <DensityOptions />
+    </Select>
+  ),
+};
+
+export const Selected: Story = {
+  render: () => (
+    <Select defaultValue="comfortable">
+      <SelectTrigger aria-label="Display density">
+        <SelectValue placeholder="Select a density" />
+      </SelectTrigger>
+      <DensityOptions />
+    </Select>
+  ),
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-(--spacing-s)">
+      <Select>
+        <SelectTrigger aria-label="Default size">
+          <SelectValue placeholder="Select a density" />
+        </SelectTrigger>
+        <DensityOptions />
+      </Select>
+      <Select defaultValue="compact">
+        <SelectTrigger aria-label="Small size" size="sm">
+          <SelectValue placeholder="Select a density" />
+        </SelectTrigger>
+        <DensityOptions />
+      </Select>
     </div>
   ),
 };
 
-export const OpenDefault: Story = { args: { defaultValue: "comfortable", open: true } };
-export const OpenSmall: Story = { args: { ...OpenDefault.args, size: "sm" } };
-
-export const MigratedTriggerStates: Story = {
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("combobox", { name: "Disabled" })).toBeDisabled();
-    await expect(canvas.getByRole("combobox", { name: "Invalid" })).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
-  },
+export const Invalid: Story = {
   render: () => (
-    <div className="grid gap-sm">
-      <DensitySelect defaultValue="comfortable" name="Closed" wide />
-      <DensitySelect defaultValue="comfortable" disabled name="Disabled" wide />
-      <DensitySelect defaultValue="comfortable" invalid name="Invalid" wide />
-    </div>
+    <Select>
+      <SelectTrigger aria-label="Display density" invalid>
+        <SelectValue placeholder="Select a density" />
+      </SelectTrigger>
+      <DensityOptions />
+    </Select>
   ),
 };
 
-export const Keyboard: Story = {
-  args: { defaultValue: "comfortable" },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    const body = within(canvasElement.ownerDocument.body);
+export const Disabled: Story = {
+  render: () => (
+    <Select disabled>
+      <SelectTrigger aria-label="Display density">
+        <SelectValue placeholder="Select a density" />
+      </SelectTrigger>
+      <DensityOptions />
+    </Select>
+  ),
+};
+
+export const Interaction: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
     const trigger = canvas.getByRole("combobox", { name: "Display density" });
-    await userEvent.tab();
-    await expect(trigger).toHaveFocus();
-    await userEvent.keyboard("{Enter}");
-    await expect(body.getByRole("listbox")).toBeVisible();
-    await waitFor(() => expect(body.getByRole("option", { name: "Comfortable" })).toHaveFocus());
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-    await expect(body.getByRole("option", { name: /^Compact$/ })).toHaveFocus();
-    await userEvent.keyboard("{Enter}");
-    await waitFor(() => expect(trigger).toHaveFocus());
-    await expect(trigger).toHaveTextContent("Compact");
-
-    await userEvent.keyboard("{Enter}{Escape}");
-    await waitFor(() => expect(trigger).toHaveFocus());
-    await expect(body.queryByRole("listbox")).not.toBeInTheDocument();
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
   },
+  render: () => (
+    <Select>
+      <SelectTrigger aria-label="Display density">
+        <SelectValue placeholder="Select a density" />
+      </SelectTrigger>
+      <DensityOptions />
+    </Select>
+  ),
 };
+
+export const NarrowLocalized: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("combobox", { name: "Görünüm yoğunluğu" });
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole("option", { name: "Kompakt" }));
+    await expect(trigger).toHaveTextContent("Kompakt");
+    // Radix releases pointer events when the closing menu unmounts.
+    await waitFor(() => expect(getComputedStyle(trigger).pointerEvents).not.toBe("none"));
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole("option", { name: /uluslararası portfolyo/i }));
+    await expect(trigger).toHaveTextContent("Uluslararası portfolyo ve yayın ayarları");
+    await waitFor(() => expect(getComputedStyle(trigger).pointerEvents).not.toBe("none"));
+  },
+  render: () => <LocalizedDensitySelect />,
+};
+
+function LocalizedDensitySelect() {
+  return (
+    <div className="w-49 max-w-full">
+      <Select defaultValue="comfortable">
+        <SelectTrigger aria-label="Görünüm yoğunluğu" className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="comfortable">Uluslararası portfolyo ve yayın ayarları</SelectItem>
+          <SelectItem value="compact">Kompakt</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <VariantGallery
+      variants={[
+        ["Placeholder", <DensitySelect key="Placeholder" label="Display density" />],
+        [
+          "Selected",
+          <DensitySelect
+            defaultValue="comfortable"
+            key="Selected"
+            label="Selected display density"
+          />,
+        ],
+        [
+          "Small",
+          <DensitySelect
+            defaultValue="compact"
+            key="Small"
+            label="Small display density"
+            size="sm"
+          />,
+        ],
+        ["Invalid", <DensitySelect invalid key="Invalid" label="Required display density" />],
+        ["Disabled", <DensitySelect disabled key="Disabled" label="Locked display density" />],
+        [
+          "Long labels at narrow width",
+          <LocalizedDensitySelect key="Long labels at narrow width" />,
+        ],
+      ]}
+    />
+  ),
+};
+
+function DensitySelect({
+  defaultValue,
+  disabled,
+  invalid,
+  label,
+  size = "default",
+}: {
+  defaultValue?: string;
+  disabled?: boolean;
+  invalid?: boolean;
+  label: string;
+  size?: "default" | "sm";
+}) {
+  return (
+    <Select defaultValue={defaultValue} disabled={disabled}>
+      <SelectTrigger aria-label={label} invalid={invalid} size={size}>
+        <SelectValue placeholder="Select a density" />
+      </SelectTrigger>
+      <DensityOptions />
+    </Select>
+  );
+}

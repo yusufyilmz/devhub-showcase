@@ -1,5 +1,3 @@
-import { urls } from "@shared/config/urls";
-
 import { openEditor, selectEditorSection, showEditorPreview } from "../../support/editor";
 import { expect, signInAs, test } from "../../support/fixture-owners";
 import { confirmPublication } from "../../support/publication";
@@ -115,9 +113,7 @@ test("an administrator creates, edits, publishes, hides and transfers an importe
   await expect(page).toHaveURL("/studio/portfolios");
   await expect(page.getByRole("link", { name: "Edit portfolio" })).toHaveCount(0);
   expect((await page.request.get(`${editorUrl}/cv.pdf`)).status()).toBe(403);
-  const managedId = new URL(editorUrl).pathname.split("/").at(-1);
-  if (!managedId) throw new Error("Missing portfolio ID");
-  expect((await page.request.get(urls.studio.managedPortfolio(managedId))).status()).toBe(403);
+  expect((await page.goto(editorUrl))?.status()).toBe(404);
   await context.clearCookies();
   await signInAs(context, recipient);
   await page.goto(`/managed-portfolio-${n}/edit`);
