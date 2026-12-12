@@ -12,14 +12,13 @@ import {
 import { Button } from "@shared/ui-v2/button";
 import { CollectionGrid } from "@shared/ui-v2/collection-grid";
 import { ContentGroup } from "@shared/ui-v2/content-group";
-import { MediaFigure } from "@shared/ui-v2/media-figure";
+import { Media } from "@shared/ui-v2/media";
 import { Section } from "@shared/ui-v2/section";
 import { SectionBackground } from "@shared/ui-v2/section-background";
 import { SectionCard } from "@shared/ui-v2/section-card";
 import { SectionContent } from "@shared/ui-v2/section-content";
 import { SectionHeader } from "@shared/ui-v2/section-header";
 import { ThemeScope } from "@shared/ui-v2/theme-scope";
-import { WorkMedia } from "@shared/ui-v2/work-media";
 
 const legacyServices = {
   body: "A focused set of services for teams building useful digital products.",
@@ -94,13 +93,7 @@ function ServicesPreview({ composition }: { composition: PageForgeSectionComposi
     <Section
       aria-labelledby={header?.title ? headingId : undefined}
       background={<SectionBackground className="h-full" surface="muted" />}
-      cover={
-        image && cover ? (
-          <MediaFigure caption={cover.caption}>
-            <WorkMedia imageUrl={image} title={cover.alt} />
-          </MediaFigure>
-        ) : undefined
-      }
+      cover={image && cover ? <Media imageUrl={image} title={cover.alt} /> : undefined}
       header={
         header?.title ? (
           <SectionHeader

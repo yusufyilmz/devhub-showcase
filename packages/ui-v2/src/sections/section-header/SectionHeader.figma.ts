@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=2540-1371
-// source=packages/ui-v2/src/layout/section-header/SectionHeader.tsx
+// source=packages/ui-v2/src/sections/section-header/SectionHeader.tsx
 // component=SectionHeader
 
 import figma from "figma";

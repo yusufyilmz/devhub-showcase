@@ -11,7 +11,7 @@ describe("pathToMetaTitle", () => {
     expect(pathToMetaTitle("packages/ui/src/layout/hero/hero-surface.stories.tsx")).toBe(
       "UI/Layout/Hero/Hero Surface",
     );
-    expect(pathToMetaTitle("packages/ui/src/layout/section/SectionGrid.stories.tsx")).toBe(
+    expect(pathToMetaTitle("packages/ui/src/sections/section/SectionGrid.stories.tsx")).toBe(
       "UI/Layout/Section/Section Grid",
     );
     expect(
