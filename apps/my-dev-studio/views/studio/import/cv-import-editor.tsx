@@ -13,12 +13,12 @@ import {
 import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/runtime/studio";
 import type { PortfolioProfile } from "@shared/types";
 import { cvExtractionSchema } from "@shared/types/cv";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 import { Checkbox } from "@shared/ui/checkbox";
+import { Eyebrow } from "@shared/ui/eyebrow";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { Card } from "@shared/ui_old/cards";
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { Eyebrow } from "@shared/ui_old/typography";
 
 import { CvImportReview } from "./cv-import-review";
 
@@ -82,7 +82,7 @@ export function CvImportEditor({
     }
   }
   return (
-    <Card asChild layout="plain" surface="portfolio">
+    <Card asChild layout="plain">
       <section
         aria-label={embedded ? "CV upload" : undefined}
         aria-labelledby={embedded ? undefined : "cv-import-title"}
@@ -137,26 +137,28 @@ export function CvImportEditor({
           result for mistakes before saving.
         </p>
         <div className="cv-import-actions [display:flex] [flex-wrap:wrap] [gap:1rem] [&_button]:[min-height:44px]">
-          <StudioButton
+          <Button
             disabled={!enabled || !file || !consent || busy}
             onClick={extract}
+            presentation="expressive"
             type="button"
           >
             {busy ? "Reading your CV…" : "Process CV"}
-          </StudioButton>
+          </Button>
           {(busy || candidate) && (
-            <StudioButton
+            <Button
               onClick={() => {
                 pending.current?.abort();
                 setBusy(false);
                 setCandidate(null);
                 setMessage("Import cancelled. Your draft is unchanged.");
               }}
+              presentation="expressive"
               type="button"
               variant="subtle"
             >
               Cancel import
-            </StudioButton>
+            </Button>
           )}
         </div>
         {busy && (

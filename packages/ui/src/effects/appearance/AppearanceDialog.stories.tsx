@@ -82,6 +82,7 @@ export const CompactDark: Story = {
     await userEvent.click(option);
     await expect(option).toHaveAttribute("aria-pressed", "true");
     const dialog = screen.getByRole("dialog");
+    await expect(dialog).toHaveStyle({ scrollbarWidth: "thin" });
     await userEvent.click(screen.getByRole("button", { name: "Effect intensity: Expressive" }));
     await expect(dialog).toHaveAttribute("data-effect-intensity", "expressive");
     await userEvent.click(screen.getByRole("button", { name: "Materials" }));

@@ -7,13 +7,14 @@ import { VariantGallery } from "../../story-helpers/VariantGallery";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./DropdownMenu";
 
 const documentActions = (
-  <>
+  <DropdownMenuGroup>
     <DropdownMenuItem icon={<Copy aria-hidden />} shortcut="⌘D">
       Duplicate
     </DropdownMenuItem>
@@ -22,7 +23,7 @@ const documentActions = (
     <DropdownMenuItem destructive disabled icon={<Trash2 aria-hidden />}>
       Delete
     </DropdownMenuItem>
-  </>
+  </DropdownMenuGroup>
 );
 
 const meta = {

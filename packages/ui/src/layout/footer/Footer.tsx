@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 import { Separator } from "../separator";
 
 export type FooterViewport = "desktop" | "mobile";
@@ -59,7 +60,13 @@ export function Footer({
     <div className="flex min-w-0 flex-wrap items-center gap-md">{settings}</div>
   ) : null;
   const copyrightLine = copyright ? (
-    <p className="m-0 text-xs text-muted-foreground wrap-anywhere">{copyright}</p>
+    <Typography
+      as="p"
+      className="m-0 text-xs text-muted-foreground wrap-anywhere"
+      variant="inherit"
+    >
+      {copyright}
+    </Typography>
   ) : null;
   const bottom =
     settings || copyright ? (

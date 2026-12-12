@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { AssistantProposal } from "./AssistantProposal";
 
@@ -33,6 +33,14 @@ export const Default: Story = {
       </div>
     ),
   ],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Apply to draft" }));
+    await expect(args.onApply).toHaveBeenCalledOnce();
+    await userEvent.click(canvas.getByRole("button", { name: "Edit first" }));
+    await expect(args.onEdit).toHaveBeenCalledOnce();
+    await userEvent.click(canvas.getByRole("button", { name: "Discard" }));
+    await expect(args.onDiscard).toHaveBeenCalledOnce();
+  },
 };
 
 export const StackedComparison: Story = {

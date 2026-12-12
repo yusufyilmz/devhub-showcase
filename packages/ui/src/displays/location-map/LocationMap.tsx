@@ -9,6 +9,7 @@ import { getPortfolioCopy, type PortfolioLanguage } from "@shared/types";
 import { Button, buttonVariants } from "../../actions/button";
 import { Spinner } from "../../feedback/spinner";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type LocationMapProps = Omit<ComponentProps<"div">, "title"> & {
   latitude: number;
@@ -145,7 +146,13 @@ export function LocationMapSurface({
         {status !== "ready" && (
           <div className="absolute inset-0 grid content-center justify-items-center gap-sm px-md text-center">
             <MapPin aria-hidden="true" className="size-7 text-primary" />
-            <p className="font-medium wrap-anywhere text-foreground">{title}</p>
+            <Typography
+              as="p"
+              className="font-medium wrap-anywhere text-foreground"
+              variant="inherit"
+            >
+              {title}
+            </Typography>
             {status === "idle" && (
               <Button
                 className="h-auto min-h-10 min-w-0 max-w-full whitespace-normal"

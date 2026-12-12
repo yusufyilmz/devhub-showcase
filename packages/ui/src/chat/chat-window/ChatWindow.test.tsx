@@ -39,6 +39,7 @@ describe("ChatWindow", () => {
     expect(screen.getByText("Answers use published work.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Featured projects/ }));
     expect(composer.onChange).toHaveBeenCalledWith("Show me projects.");
+    expect(document.activeElement).toBe(screen.getByRole("textbox"));
     expect(composer.onSubmit).not.toHaveBeenCalled();
   });
 

@@ -1,0 +1,29 @@
+/* Only the host knows which items are new. Stable message keys keep streaming updates still. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    [data-slot="chat-bubble"],
+    [data-slot="chat-message-bubble"],
+    [data-slot="agent-notice"]
+  )[data-arriving] {
+    --motion-y: 6px;
+    animation: motion-slide
+      calc(var(--transition-base) * var(--motion-decor, 1) * var(--motion-scale, 1))
+      var(--ease-in-out);
+  }
+
+  [data-slot="chat-typing"] > span {
+    animation: chat-typing-rise calc(2s * var(--motion-decor, 1)) var(--ease-in-out) infinite;
+  }
+}
+
+/* The 2s Figma timeline rises for 225ms, returns by 450ms, then rests. */
+@keyframes chat-typing-rise {
+  0%,
+  22.5%,
+  100% {
+    translate: 0 0;
+  }
+  11.25% {
+    translate: 0 -50%;
+  }
+}

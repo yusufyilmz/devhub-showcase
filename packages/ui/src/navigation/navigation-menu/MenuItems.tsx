@@ -1,5 +1,6 @@
 import type { ComponentProps, ElementType, ReactNode } from "react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
 
 export type MenuItemsItem = {
@@ -69,14 +70,15 @@ export function MenuItems({
                   {content}
                 </Link>
               ) : (
-                <button
+                <Button
                   aria-current={item.active ? "page" : undefined}
                   className={cn(itemClass, "cursor-pointer")}
                   onClick={item.onSelect}
                   type="button"
+                  unstyled
                 >
                   {content}
-                </button>
+                </Button>
               )}
             </li>
           );

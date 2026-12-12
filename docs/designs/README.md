@@ -6,13 +6,14 @@ Start with the [MyDevStudio design system](../../DESIGN.md), [repository instruc
 
 ## Current UI work
 
-Start with the [master UI audit and five active plans](ui-token-effect-audit.md#active-ui-plans). Check the Design Library for reusable parts before editing. [Notion](https://app.notion.com/p/43131f7bdb5681de8a07e2d7fa3dfa8f) owns task status and dependencies.
+Start with the [master UI audit and six active plans](ui-token-effect-audit.md#active-ui-plans). Check the Design Library for reusable parts before editing. [Notion](https://app.notion.com/p/43131f7bdb5681de8a07e2d7fa3dfa8f) owns task status and dependencies.
 
 | Need | Use |
 | --- | --- |
 | Family, current task or blocker | [Migration register](ui-migration-register.csv) · Filter by `record=family` for current evidence or `record=v1 baseline` for the legacy snapshot. |
-| Approved design scope | [Figma UI Ready](figma-ui-ready.md) · [Inventory lookup](figma-ledgers.md) |
-| Tokens and visual effects | [Foundations](ui-foundations.md) · [Live Figma lookup](../../packages/ui/tools/design-library.md#look-up-one-variable-or-frame) · [Theme values](../../DESIGN.md#effects-and-motion-variables) |
+| Verify a design handoff | [Figma UI handoff](figma-ui-ready.md) · [Inventory lookup](figma-ledgers.md) |
+| Theme rules and token usage | [Theme and token foundations](../../DESIGN.md#03-theme-and-token-foundations) · [Effects and motion](../../DESIGN.md#effects-and-motion-variables) |
+| Foundation migration and Figma gaps | [Foundation register](ui-foundations.md) · [Live Figma lookup](../../packages/ui/tools/design-library.md#look-up-one-variable-or-frame) |
 | Browser evidence and associations | [Storybook and Code Connect QA](ui-storybook-qa.md) · [Replay the pilot](../../packages/ui/tools/design-library.md#replay-the-pilot-in-chromium) |
 
 ## Figma library

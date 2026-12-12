@@ -1,10 +1,11 @@
 "use client";
 
-import type { ComponentProps, KeyboardEvent } from "react";
+import { type ComponentProps, type KeyboardEvent, useRef } from "react";
 
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
+import { Textarea } from "../../forms/textarea";
 
 export type ChatInputProps = Omit<ComponentProps<"div">, "onChange" | "children"> & {
   value: string;
@@ -37,6 +38,7 @@ export function ChatInput({
   className,
   ...props
 }: ChatInputProps) {
+  const field = useRef<HTMLTextAreaElement>(null);
   const hasText = value.trim().length > 0;
   const canSend = hasText && !disabled;
   const hasValue = value.length > 0;
@@ -49,6 +51,7 @@ export function ChatInput({
   };
 
   const handleClear = () => {
+    field.current?.focus({ preventScroll: true });
     onChange("");
     onClear?.();
   };
@@ -64,7 +67,7 @@ export function ChatInput({
       {...props}
     >
       <div className="flex items-end gap-2">
-        <textarea
+        <Textarea
           aria-label={label}
           className="field-sizing-content max-h-40 min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 py-0.5 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60"
           disabled={disabled}
@@ -72,13 +75,18 @@ export function ChatInput({
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
+          ref={field}
           rows={1}
+          unstyled
           value={value}
         />
         <Button
           className={cn("shrink-0", !canSend && "bg-muted text-muted-foreground hover:bg-muted")}
           disabled={!canSend}
-          onClick={onSend}
+          onClick={() => {
+            field.current?.focus({ preventScroll: true });
+            onSend();
+          }}
           size="sm"
           type="button"
           variant={canSend ? "default" : "ghost"}

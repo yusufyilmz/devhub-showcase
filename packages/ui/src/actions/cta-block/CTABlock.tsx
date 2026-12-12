@@ -2,6 +2,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export type CTABlockProps = Omit<ComponentProps<"section">, "title"> & {
   title: ReactNode;
   headingId: string;
@@ -107,10 +109,19 @@ export function CTABlock({
       data-variant={variant}
       {...props}
     >
-      {eyebrow && <p className={eyebrowClass(landing)}>{eyebrow}</p>}
-      <h2 className={headingClass(landing, compact)} id={headingId}>
+      {eyebrow && (
+        <Typography as="p" className={eyebrowClass(landing)} variant="inherit">
+          {eyebrow}
+        </Typography>
+      )}
+      <Typography
+        as="h2"
+        className={headingClass(landing, compact)}
+        id={headingId}
+        variant="inherit"
+      >
         {title}
-      </h2>
+      </Typography>
       {description && <div className={descriptionClass(landing, compact)}>{description}</div>}
       {actions && <div className={actionsClass(landing, compact)}>{actions}</div>}
       {note && <div className={noteClass(landing)}>{note}</div>}

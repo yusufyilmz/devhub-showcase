@@ -57,9 +57,11 @@ describe("shared effect tokens", async () => {
   const balanced = blocks.get("balanced") ?? new Map<string, string>();
 
   it("makes Balanced the default on :root", () => {
-    // Only the motion accessibility switches live on a bare :root; intensity values do not.
+    // The derived colour and accessibility switches are independent of numeric presets.
     const root = [...(blocks.get("root")?.keys() ?? [])];
-    expect(root.every((name) => /allow|multiplier/.test(name))).toBe(true);
+    expect(root.filter((name) => !/allow|multiplier/.test(name))).toEqual([
+      "--effect-ambient-shadow-color",
+    ]);
     expect(balanced.get("--effect-glow-opacity")).toBe("40%");
   });
 
@@ -136,6 +138,20 @@ describe("shared effect tokens", async () => {
     expect(balanced.get("--effect-glow-color")).toBe("var(--primary)");
     expect(balanced.get("--effect-glass-color")).toBe("var(--card)");
     expect([...balanced.values()].some((value) => value.startsWith("#"))).toBe(false);
+  });
+
+  it("applies ambient shadow opacity once across the three elevation recipes", async () => {
+    const recipes = await readFile(
+      resolve(import.meta.dirname, "../../../theme/src/tokens/effect-recipes.css"),
+      "utf8",
+    );
+    const color = blocks.get("root")?.get("--effect-ambient-shadow-color");
+    expect(color).toContain("var(--foreground) var(--effect-ambient-shadow-opacity)");
+    for (const elevation of ["ambient", "directional", "inset"]) {
+      const rule = recipes.split(`[data-elevation="${elevation}"] {`)[1]?.split("}")[0];
+      expect(rule).toContain("var(--effect-ambient-shadow-color)");
+      expect(rule).not.toContain("--effect-ambient-shadow-opacity");
+    }
   });
 
   it("draws every recipe from tokens declared in effects.css", async () => {

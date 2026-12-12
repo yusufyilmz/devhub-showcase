@@ -26,7 +26,7 @@ colors:
   accent: "#67d8e7"
   accent-light: "#0d6e84"
   accent-brand: "#049ee2"
-  destructive: "#ff5f53"
+  destructive: "#a94139"
   danger-studio: "#ff9499"
   danger-studio-light: "#a82438"
   ring: "#595959"
@@ -99,13 +99,13 @@ typography:
     lineHeight: 1.5
     letterSpacing: 0
   eyebrow:
-    fontFamily: "Geist Mono, var(--font-geist-mono), ui-monospace, monospace"
+    fontFamily: "var(--font-mono, ui-monospace), monospace"
     fontSize: 11px
     fontWeight: 500
     lineHeight: 1.6
     letterSpacing: 0.15em
   code:
-    fontFamily: "var(--font-mono), ui-monospace, monospace"
+    fontFamily: "var(--font-mono, ui-monospace), monospace"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
@@ -162,27 +162,30 @@ components:
     height: 32px
     padding: 0 10px
   icon-button:
+    # Default variant of presentation="icon". Compact icon sizes are documented below.
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-    size: 40px
+    size: 36px
   badge:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.caption}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.pill}"
-    padding: 2px 8px
+    height: 22px
+    padding: 0 8px
   card:
     backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
-    padding: 24px 0
+    padding: 16px
   input:
+    # Default input uses shadow-xs and a 2px focus ring with a ring-colored border.
+    # Portfolio size uses the card surface and rounded.2xl.
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     height: 36px
-    padding: 4px 12px
+    padding: 0 12px
   textarea:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
@@ -202,9 +205,12 @@ components:
     rounded: "{rounded.2xl}"
     height: 56px
   dialog:
-    backgroundColor: "{colors.canvas}"
+    # 145deg gradient from 8.5% primary mixed into card to card at 75%.
+    # shadow-lg, max-w-lg by default (sm: max-w-sm, lg: max-w-2xl).
+    # The close control is inset by spacing.md from the top and right.
+    backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.2xl}"
     padding: 24px
   section-card:
     backgroundColor: "{colors.surface-studio}"
@@ -215,9 +221,9 @@ components:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.canvas-studio}"
     typography: "{typography.body-sm}"
-    rounded: 9px
+    rounded: "{rounded.lg}"
     height: 46px
-    padding: 12px 20px
+    padding: 12px 24px
   platform-page:
     backgroundColor: "{colors.platform-canvas}"
     textColor: "{colors.platform-ink}"
@@ -242,9 +248,11 @@ components:
 
 ## Overview
 
+Use [packages/ui](packages/ui/UI-CATALOG.md) for shared components and [packages/theme](packages/theme/src/tokens/index.css) for design tokens. Run `pnpm storybook` to review the [current library](http://localhost:6006/?path=/story/storybook-guide-welcome--welcome). Use `pnpm storybook:old` on port 6007 for existing legacy consumers only.
+
 Published portfolios read as a dark studio: navy canvas, one cyan accent, Geist for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
 
-The YAML describes the White/Light reference UI at comfortable density and base radius. Studio and portfolio entries describe named surfaces. Resolve other brands, modes and preferences through the shared theme. Update this document alongside changes to canonical values. The [foundation register](docs/designs/ui-foundations.md) records Figma bindings, compatibility differences and outstanding decisions.
+The YAML describes the White/Light reference UI at comfortable density and base radius. Studio and portfolio entries describe named surfaces. Resolve other brands, modes and preferences through the shared theme. Update this document alongside changes to canonical values. See the [foundation register](docs/designs/ui-foundations.md) for Figma gaps, migration decisions and verification results.
 
 ### AI lookup guide
 
@@ -271,6 +279,66 @@ See the [AI quick start](.agents/README.md) and [full CLI usage](tools/cli/READM
 | Where are designs and plans? | [`docs/designs/README.md`](docs/designs/README.md) |
 
 Principles: one accent per page; components consume semantic tokens and never invent a second palette; brand swaps retint but never reshape; flat surfaces by default; visual polish never changes behavior.
+
+### 02 Stylesheet architecture and mandatory styling policy
+
+Keep tokens and generic foundations in `packages/theme/src`. The current library owns component recipes, composition and Tailwind source discovery in `packages/ui/src`. Load one foundation per document.
+
+#### Styling policy (mandatory)
+
+All component and page styling MUST use Tailwind CSS utilities and existing design tokens by default.
+
+1. Prefer Tailwind utilities for layouts, spacing, typography, colors, responsive behavior, hover states, transitions and animations.
+2. Do NOT create CSS files, CSS modules, styled-jsx or custom CSS classes when Tailwind can achieve the same result.
+3. Custom CSS is allowed ONLY when Tailwind cannot reasonably implement the required behavior.
+4. Exceptions include global resets, theme definitions, design tokens, font declarations, unavoidable third-party overrides and unsupported CSS behavior.
+5. Before introducing CSS, evaluate Tailwind utilities, variants, arbitrary values and existing shared components.
+6. All colors, spacing, typography, shadows and radii MUST respect existing theme tokens.
+7. Do not introduce hardcoded colors or duplicate Tailwind utilities in custom CSS.
+8. Document the technical justification for every new CSS exception.
+9. When modifying existing components, prefer migrating component-specific CSS to Tailwind where practical. Existing CSS does not require immediate removal.
+10. Prefer Tailwind transitions and animations. Use Framer Motion when more advanced interaction or animation orchestration is required.
+
+These rules apply to all apps, packages, shared components, page builders and Storybook examples.
+
+Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-brand`, `data-theme`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
+
+#### Entry points
+
+| Import | Loads |
+| --- | --- |
+| `@shared/ui/foundation.css` | [Current UI entry](packages/ui/src/styles/foundation.css) for Storybook on port 6006 and standalone hosts. Loads the shared theme and scans the UI source. |
+| `@shared/theme/foundation.css` | [Shared foundation](packages/theme/src/foundation.css) for the shared packages. Includes tokens, Tailwind utilities, RGB adapters and sidebar styles. |
+
+Load one UI foundation per document. Hosts can also opt into [document defaults](packages/theme/src/foundation/document.css).
+
+#### Repository layout
+
+```tree
+packages/ui/src/
+  styles/foundation.css   Shared theme import and UI source discovery
+  theme/theme-scope/      Local appearance overrides
+  chat/                   Chat components and motion
+  sections/               Section primitives and compositions
+packages/theme/src/
+  tokens/                 Primitives, palettes, preferences and utilities
+  foundation/             Browser, document, sidebar and RGB rules
+  foundation.css          Shared entry point
+```
+
+Keep component styles beside their React source. Use [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx) for local overrides.
+
+#### Where to edit
+
+| Change | File |
+| --- | --- |
+| New brand or mode token | `packages/theme/src/tokens/` |
+| Shadcn semantic token | `packages/theme/src/tokens/palettes.css` |
+| Document defaults | `packages/theme/src/foundation/document.css` |
+| Section layout | [Section](packages/ui/src/sections/section/Section.tsx) |
+| Site header or nav | [Header](packages/ui/src/layout/header/Header.tsx) and [navigation](packages/ui/UI-CATALOG.md#navigation) |
+
+Platform and portfolio colors share semantic roles. Use [platform primitives](packages/theme/src/tokens/platform.css) for Platform-specific values. Published portfolio accent pairs and defaults come from `@shared/types/portfolio/themes`. Preserve the existing portfolio adapter when working on those consumers.
 
 ## Colors
 
@@ -301,12 +369,15 @@ Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts)
 | `shadow` | `data-shadow` | `none`, `soft`, `medium`, `strong` | `--shadow-level` and [elevation](#elevation--depth) |
 | `blur` | `data-blur` | `none`, `soft`, `medium`, `strong`, `extra`, `huge`, `gigantic` | `--blur-level` |
 | `opacity` | `data-opacity` | `none`, `soft`, `medium`, `strong` | `--opacity-level` |
-| `animation` | `data-animation` | `none`, `base`, `smooth`, `bouncy`, `elastic` | `--anim-speed` and `--anim-ease` |
-| `transition` | `data-transition` | `none`, `base`, `smooth`, `bouncy`, `elastic` | `--transition-duration` and `--transition-ease` |
+| `animation` | `data-animation` | `none`, `smooth`, `bouncy` after normalization. Older preferences also accept `base` and `elastic`. | `--anim-speed`, `--anim-ease`, `--motion-decor` |
+| `transition` | `data-transition` | `none`, `base`, `smooth`, `bouncy` after normalization. Older preferences also accept `elastic`. | `--transition-duration`, `--transition-ease`, `--motion-scale` |
+| `ease` | `data-ease` | `standard`, `emphasized` | `--ease-in-out` |
 | `perspective` | `data-perspective` | `flat`, `normal`, `dramatic` | `--perspective` |
 | `effect-intensity` | `data-effect-intensity` | `none`, `subtle`, `balanced`, `expressive` | [Effect presets](#effects-and-motion-variables). Balanced is the default. |
 
 Use the mode and brand props on [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx). Use its `appearance` prop for local overrides such as spacing, intensity or glow. The dialog forwards the scope to its portal. Font size and line height use root selectors. The companion and portfolio preferences also need the document provider to apply their variables.
+
+Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](packages/theme/src/tokens/appearance.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
 
 [Preference normalization](packages/runtime/src/storage/themePreferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
 
@@ -318,18 +389,18 @@ Tailwind generates utilities only for folders listed with `@source` in `styles/f
 
 #### Reference palette
 
-The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Destructive and validation text uses the red-600 step, not the brand accent. Known gap: `#ff5f53` on white is about 3:1, below the 4.5:1 minimum for normal text.
+The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Shared form validation uses `--destructive-text` (`text-destructive-text`), a mix of 65% `--destructive` and 35% `--foreground` in sRGB. Use `--destructive` for accents such as invalid borders and tints.
 
 | Token                     | Value     | Use                                           |
 | ------------------------- | --------- | --------------------------------------------- |
-| `{colors.canvas}`         | `#ffffff` | Page and dialog background                    |
+| `{colors.canvas}`         | `#ffffff` | Page background                               |
 | `{colors.ink}`            | `#0a0a0a` | Primary text and primary buttons              |
 | `{colors.surface}`        | `#f9f9f9` | Cards                                         |
 | `{colors.muted}`          | `#595959` | Secondary text                                |
 | `{colors.primary}`        | `#0a0a0a` | Default button, badge, selection              |
 | `{colors.on-primary}`     | `#ffffff` | Text on primary                               |
 | `{colors.secondary}`      | `#151515` | Secondary button                              |
-| `{colors.destructive}`    | `#ff5f53` | Destructive text and soft destructive buttons |
+| `{colors.destructive}`    | `#a94139` | Destructive and validation text (White Light) |
 | `{colors.hairline}`       | 14% ink   | Soft borders on cards, fields, and menus      |
 | `{colors.ring}`           | `#595959` | Focus ring                                    |
 | `{colors.accent}`         | `#67d8e7` | Published-page accent on the dark canvas      |
@@ -375,11 +446,20 @@ These come from the Figma Palette Pilot reconciliation. The source is `packages/
 
 The 12 light palettes without a Figma mode (Aqua, Blue, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red, Yellow) use step 400 for primary, focus ring and muted text. Studio Light uses cyan 400 for muted text and focus ring. These values are in code only. `--info` fills take `--info-foreground`, which is black.
 
-Filled danger buttons read `--button-danger-fill` and `--button-danger-text`, not `--destructive`. White, Violet, Emerald, Sand and Slate Light fill with the deep red `#a82438` under white text, because white on red-600 is below 4.5:1.
+Filled danger buttons read `--button-danger-fill` and `--button-danger-text`. White and the other standard Light brand palettes use `#a82438` under white text, because white on red-600 is below 4.5:1.
+
+| White palette role                     | Light     | Dark      |
+| -------------------------------------- | --------- | --------- |
+| `--destructive-text` (validation text) | `#a94139` | `#f15d5e` |
+| `--destructive` (raw danger color)     | `#ff5f53` | `#e90507` |
+| `--button-danger-fill`                 | `#a82438` | `#ff9499` |
+| `--button-danger-text`                 | `#ffffff` | `#0b111b` |
+
+The Figma White brand variables match the validation text and filled danger button colors above. **Known gap.** The destructive `Typography` variant and some legacy text styles still read the raw `--destructive` token, so they can render `#ff5f53` in White Light.
 
 Gradients have two shared recipes in `tokens/appearance.css`, set with `data-gradient` and matched by the Figma paint styles of the same name: **Subtle** runs 180° from primary to secondary, and **Vivid** runs 120° through accent, primary and secondary. Appearance thumbnails preview these recipes.
 
-Figma covers the Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora palettes. The other 14 exist only in source and are not approved designs. See the [foundation register](docs/designs/ui-foundations.md) for their contrast gaps.
+Figma covers the Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora palettes. The other 14 exist only in source and are not approved designs. See the [foundation register](docs/designs/ui-foundations.md#open-gaps) for sampled contrast results and remaining Figma gaps.
 
 #### Platform backdrop
 
@@ -387,14 +467,13 @@ MyDevStudio platform pages start with the Platform palette in dark mode. Saved v
 
 Platform controls use a distinct focus ring and popover surface in Dark. Input borders use the Platform palette with more contrast than the decorative borders. Success and warning retain their green and orange fills across brands. Use the paired foreground on filled controls and the status text tokens on plain or tinted surfaces.
 
-Use `gradient="platform"` on `Background` for the radial glow and add `effect="milky-way"` when a surface needs the static dot field and orbit artwork. See the [Background component
-guide](packages/ui_old/src/layout/background/README.md).
+Use `gradient="platform"` on `Background` for the radial glow and add `effect="milky-way"` when a surface needs the static dot field and orbit artwork. See the [Background implementation](packages/ui/src/layout/background/Background.tsx).
 
 ## Typography
 
 ### 04 Typography, spacing, shapes and elevation
 
-Component and body type is Geist, loaded by the app root layout as `--font-geist-sans`. Geist Mono (`--font-geist-mono`) is used for eyebrows and the scroll hint. Inter is not loaded.
+Component and body type is Geist, loaded by the app root layout as `--font-geist-sans`. Eyebrows and code use `font-mono` (`--font-mono`). Storybook points it at Geist Mono; the Studio app uses the default monospace stack and loads Geist Mono as `--font-geist-mono` for monospace accents. Inter is not loaded.
 
 | Style | Size | Weight | Line height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
@@ -410,9 +489,9 @@ Component and body type is Geist, loaded by the app root layout as `--font-geist
 | `{typography.eyebrow}` | 11px | 500 | 1.6 | 0.15em | Section labels, uppercase |
 | `{typography.code}` | 14px | 400 | 1.5 | 0 | Inline code on `{colors.muted}` surface |
 
-The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 19, 20, 24, and 30px. Section body copy uses `text-body` (`--text-body`, 15px); item titles use `text-item` (`--text-item`, 19px). Both follow the existing Small/Base/Large scale.
+The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 19, 20, 24, and 30px. The 11px eyebrow and 36px display sizes are fixed and are not multiplied. Section body copy uses `text-body` (`--text-body`, 15px); item titles use `text-item` (`--text-item`, 19px). Both follow the existing Small/Base/Large scale.
 
-`SectionHeading` separates semantic `level` (1/2/3) from visual `variant`. The default `standard` uses `text-section`, capped at 42px (`clamp(27px, 3vw, 42px)`). Approved editorial display headings are opt-in: `display-sm` caps at 52px, `display` at 60px, and `display-lg` at 64px. These viewport clamps do not multiply by the body text scale. Preserve intermediate approved Figma display sizes as art direction; they are not standard section headings or a claim that every composition ships in React. Published hero titles retain their own `clamp(52px, 7vw, 96px)`, weight 650, and tracking `-0.07em`.
+`SectionHeading` separates semantic `level` (1/2/3) from visual `variant`. The default `standard` uses `text-section`, capped at 42px (`clamp(27px, 3vw, 42px)`). Approved editorial display headings are opt-in: `display-sm` caps at 52px, `display` at 60px, and `display-lg` at 64px. These viewport clamps do not multiply by the body text scale. Preserve intermediate approved Figma display sizes as art direction; they are not standard section headings or a claim that every composition ships in React. Published portfolio hero titles have their own `clamp(54px, 7vw, 110px)`, weight 600, and tracking `-0.07em` (other portfolio types use smaller clamps; see [PortfolioLayout](apps/my-dev-studio/views/published/PortfolioLayout.tsx)).
 
 In `@shared/ui`, `layout="responsive"` picks the Figma mobile, desktop or wide size from the width of the heading's own column. The `theme-accent` second line, and the PageHeading `cinematic` and `standard-accent` accent lines, fade from the text colour into the theme colour; `landing` uses a solid mix of the two.
 
@@ -435,256 +514,201 @@ Comfortable is the default. The appearance controls offer Compact, Comfortable, 
 | `{spacing.2xl}` | 32px    | 48px        | 56px     |
 | `{spacing.3xl}` | 48px    | 64px        | 72px     |
 
+The Figma binding `spacing/section-gutter-compact` maps to `--spacing-section-gutter-compact` at 1rem, 1.25rem and 1.5rem (16/20/24px at the default root size). Keep `spacing/lg` on the [Compact Section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1414).
+
 Saved Relaxed, Cozy, Wide, and Extra preferences resolve to Spacious.
 
 Fixed 40px spacing uses Tailwind's existing ten-unit step (`spacing/10` in Figma, `--spacing-10 = 10 × --spacing` in code). It remains 40px across density modes. Use `spacing/xl` for density-aware 24/32/40px spacing; do not bind a fixed Comfortable 40px padding to its 32px default. Invariant pill rounding uses the existing `--radius-full: 9999px`, mapped to `radius/full` in every Figma radius mode.
 
-Published sections use a wider rhythm: 40px page padding, 82px section padding, and a 64px gap between the sticky heading column and the content. The content column starts at 1200px max width. The floating site header is at least 56px tall inside the 1280px content width (see Navigation and page chrome).
+Published portfolios ([PortfolioLayout](apps/my-dev-studio/views/published/PortfolioLayout.tsx)) are at most 1440px wide with 56px side padding (28px below 900px, 20px below 600px). Standard published `.folio-section` blocks use 56px vertical padding (38px below 600px). See [Published page chrome](#published-page-chrome) for heading and layout variants.
 
-### 02 Stylesheet architecture and mandatory styling policy
-
-Keep canonical tokens and generic foundations in `packages/theme/src`. UI v1 owns composition, source discovery, compatibility names and component recipes. Global bundles load tokens, themes, layout rules and resets. The Storybook demo shell lives with the Storybook app.
-
-#### Styling policy (mandatory)
-
-All component and page styling MUST use Tailwind CSS utilities and existing design tokens by default.
-
-1. Prefer Tailwind utilities for layouts, spacing, typography, colors, responsive behavior, hover states, transitions and animations.
-2. Do NOT create CSS files, CSS modules, styled-jsx or custom CSS classes when Tailwind can achieve the same result.
-3. Custom CSS is allowed ONLY when Tailwind cannot reasonably implement the required behavior.
-4. Exceptions include global resets, theme definitions, design tokens, font declarations, unavoidable third-party overrides and unsupported CSS behavior.
-5. Before introducing CSS, evaluate Tailwind utilities, variants, arbitrary values and existing shared components.
-6. All colors, spacing, typography, shadows and radii MUST respect existing theme tokens.
-7. Do not introduce hardcoded colors or duplicate Tailwind utilities in custom CSS.
-8. Document the technical justification for every new CSS exception.
-9. When modifying existing components, prefer migrating component-specific CSS to Tailwind where practical. Existing CSS does not require immediate removal.
-10. Prefer Tailwind transitions and animations. Use Framer Motion when more advanced interaction or animation orchestration is required.
-
-These rules apply to all apps, packages, shared components, page builders and Storybook examples.
-
-Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-brand`, `data-theme`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
-
-#### Entry points
-
-| Import | Loads |
-| --- | --- |
-| `@shared/ui/foundation.css` | Shared tokens, Tailwind utilities and RGB adapters for standalone v2 hosts. A host that already loads v1 foundation can use both component packages with that single import. |
-| `@shared/ui/foundation.css` | Tailwind, design tokens, shared surfaces. **Storybook.** |
-| `@shared/ui_old/app.css` | Foundation, document defaults and portfolio bundle. **MyDevStudio root layout.** |
-| `@shared/ui_old/globals.css` | Same file as `app.css`. |
-
-Lazy or partial loads: `@shared/ui_old/portfolio/bundle.css` (portfolio CSS without the foundation `@source` setup), `@shared/ui_old/examples.css` (example carousel pages).
-
-#### Repository layout
-
-```tree
-packages/ui_old/src/styles/
-  app.css                 Full app (foundation + portfolio bundle)
-  foundation.css          Tailwind + tokens + shared surfaces
-  tokens/index.css        Compatibility entry for @shared/ui/shadcn.css
-  foundation/             UI v1 adapters, product aliases and motion
-packages/theme/src/
-  tokens/                 Primitives, generated palettes, preferences and utilities
-  foundation/             Browser, document, sidebar and RGB rules
-  foundation.css          Shared entry point for both UI versions
-```
-
-Component styles sit beside their components. Portfolio layout, presets, and the RGB-to-semantic mapping live in `packages/ui_old/src/styles/portfolio/`. Chat styles live in `packages/ui/src/chat`; section sheets live in `packages/ui/src/sections`. Public names such as `@shared/ui_old/components.css`, `@shared/ui_old/sections.css`, and `@shared/ui_old/surfaces.css` still resolve to those files.
-
-#### Where to edit
-
-| Change                  | File                                         |
-| ----------------------- | -------------------------------------------- |
-| New brand or mode token | `packages/theme/src/tokens/`                 |
-| Shadcn semantic token   | `packages/theme/src/tokens/palettes.css`     |
-| Document defaults       | `packages/theme/src/foundation/document.css` |
-| Section layout          | `sections/section/section-presentation.css`  |
-| Portfolio theme preset  | `styles/portfolio/presets.css`               |
-| Site header or nav      | `navigation/header/`                         |
-
-Platform and portfolio colors share the same semantic roles. Edit Platform-specific primitives in `tokens/platform.css`. The published portfolio accent pairs and default surfaces come from `@shared/types/portfolio/themes`; `pnpm --filter @shared/ui generate:portfolio-tokens` projects them into CSS.
-
-Implementation detail for contributors: [packages/ui_old/src/styles/STYLES.md](packages/ui_old/src/styles/STYLES.md) mirrors this section and links back here.
+Disclosure indicators stay 44px and carousel controls 48px at every density.
 
 ## Elevation & Depth
 
-The [default v2 Card](packages/ui/src/cards/card/styles.ts) uses `shadow-md` with a 1px inside border at 75% and no inset highlight. Elevated and Glass use `shadow-lg`. Glass uses 24px backdrop blur unless an ancestor selects an effect intensity. The Gallery collection uses `shadow-md` on carousel items and `shadow-lg` on Grid, Mosaic and Stack. Use the actual variant when comparing depth.
+Surfaces are mostly flat. `lg` is the usual maximum; only floating navigation and the lightbox use `xl`.
 
-In [Collections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3374-22068), keep elevation on the individual surfaces. Entry cards use an inside ring so the stroke preserves the media width. The padded cover owns `shadow-lg` and the nested Media stays flat. Folder tabs, logo tiles and the table frame use `shadow-sm`. Masonry leaves elevation to its children.
+| Token | Offset Y | Blur | Light | Dark | Use |
+| --- | --- | --- | --- | --- | --- |
+| `xs` | 0.5px | 1px | 5% | 20.8% | Small chrome |
+| `sm` | 1px | 2px | 5% | 20.8% | Tags, chips, folder tabs, logo tiles, table frames |
+| `md` | 2px | 4px | 8% | 33.3% | Cards, carousel items, avatar, alert, select, inline toast |
+| `lg` | 5px | 10px | 12% | 50% | Dialogs, elevated and glass cards, media, menus, tooltips, pickers, floating toast |
+| `xl` | 8px | 16px | 16% | 66.7% | Floating navigation panels, lightbox |
+| `2xl` | 16px | 32px | 20% | 83.3% | Not used |
 
-At Comfortable density, Gallery uses `gap-lg` (24px), LogoCloud uses `gap-md` (16px) and Masonry uses `gap-sm` (12px). FolderStack subtracts the small gap from each 64px tab to create the overlap. Keep the 44px numbered disclosure indicators and 48px carousel controls independent of density.
+The percentages are Soft opacity. Values live in the [theme recipes](packages/theme/src/tokens/tailwind.css).
 
-The [theme recipes](packages/theme/src/tokens/tailwind.css) define the Tailwind utilities. [Appearance scopes](packages/theme/src/tokens/appearance.css) expand the same recipes for direct CSS consumers at each `data-shadow`, `data-radius` and `data-scale` boundary. Figma `shadow/xs…2xl` styles represent Soft. The `shadow-level` variable scales opacity by 0 for None, 1 for Soft (default), 2 for Medium and 3 for Strong. The unqualified Figma `shadow` on floating menus uses a separate 4px offset, 6px blur and 9% opacity.
+| Setting | Values | Sets |
+| --- | --- | --- |
+| `data-shadow` | none, soft (default), medium, strong | `--shadow-level` (0, 1, 2, 3), which multiplies opacity |
+| `--elevation-color` | Light: black. Dark: 32% brand, 68% black | Shadow tint |
 
-[Floating Navigation panels](packages/ui/src/navigation/menu-styles.ts) share one `shadow-xl` on the outer surface. The 8px vertical offset and 16px blur stay constant. At Soft, the black shadow uses 16% opacity on light canvases and 32% on dark canvases. Both follow `--shadow-level`, including None. Nested rows and tab indicators keep their own treatments.
+Put one shadow on the outer surface and keep nested frames flat.
 
-[Card hover glow](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2662-2957) uses the primary color at 20% behind the surface and preserves its border. The CSS filter blurs the card silhouette by 16px with a 150ms standard transition. Disable the glow under reduced motion, disabled decorative animation or None shadow strength. Keep stronger elevation settings from increasing glow intensity.
+### Surfaces and states
 
-| Token | Value at level 1                |
-| ----- | ------------------------------- |
-| `xs`  | `0 0.5px 1px rgb(0 0 0 / 0.05)` |
-| `sm`  | `0 1px 2px rgb(0 0 0 / 0.05)`   |
-| `md`  | `0 2px 4px rgb(0 0 0 / 0.08)`   |
-| `lg`  | `0 5px 10px rgb(0 0 0 / 0.12)`  |
-| `xl`  | `0 8px 16px rgb(0 0 0 / 0.16)`  |
-| `2xl` | `0 16px 32px rgb(0 0 0 / 0.2)`  |
+| Element | Treatment |
+| --- | --- |
+| Default card | `shadow-md`, 1px inside border at 75% |
+| Glass card | `shadow-lg`, 24px backdrop blur |
+| Published card | `0 6px 26px rgb(0 0 0 / 0.05)` |
+| Site header | Floating glass: 65% card fill, `backdrop-blur-2xl`, hairline, soft shadow |
+| Dialog | Card fill, 145° primary-to-card gradient, hairline, `{rounded.2xl}`, `p-lg`, `shadow-lg` |
+| Field | Background fill, `shadow-xs` and `{rounded.md}` by default. Portfolio fields use card fill and `{rounded.2xl}`. |
+| Focus | Buttons use a 2px outline. Fields use `ring-2 ring-ring` and `border-ring`. Both use the `ring` color. |
+| Published focus | 2px `{colors.accent}` outline, 4px offset |
+| Disabled | Muted fill and text. Published pages fade to 48% |
 
-Fields have no inner shadow. In light mode they are `{colors.canvas}` with a border mixed toward `{colors.ink}`. In dark mode the fill is a 6% foreground wash. Dialogs and menus are flat panels with `{rounded.xl}` and a hairline. Published cards keep `0 6px 26px rgb(0 0 0 / 0.05)`. The site header is a floating glass bar: 65% card fill, `backdrop-blur-2xl`, a hairline, and a soft diffuse shadow. It is the one deliberate exception to the flat-surface rule.
+### Scrollbars
 
-Focus is a 2px ring at 40% `{colors.ring}` on components. A focused field also darkens its border to `{colors.ink}`. The published page keeps a 2px `{colors.accent}` outline with 4px offset. Disabled solid controls switch to the muted fill and muted text. They do not fade to 50% opacity. Published pages still fade disabled controls to 48%.
+Every scrolling area gets a thin, trackless scrollbar tinted from `--foreground` ([base styles](packages/theme/src/tokens/base.css)). Hide one with `[scrollbar-width:none]`.
 
-Motion is short. Cards wash their background on hover over 160ms and stay in place. Dialogs fade and scale from 95% over 200ms. The easing curve is `cubic-bezier(0.4, 0, 0.2, 1)`.
+### Motion
+
+| Motion | Timing | Detail |
+| --- | --- | --- |
+| Card hover | 150ms card transition | Static cards have no interaction-driven lift. `interaction="lift"` adds a theme-controlled lift, stronger hover border and `shadow-lg`. |
+| Card hover glow | 150ms | Primary at 20%, 16px blur. Off with reduced motion or None shadows |
+| Dialog open | 200ms | Fade and scale from 95% |
+| Tabs indicator | 150ms | `--transition-fast` |
+| Button lift and sweep | 200–400ms | `--transition-base`, `--transition-smooth` |
+| Media crop | 200ms ease-out | Scale to 1.06 |
+| Card entrance | 300–400ms | 8px reveal |
+| Card float and pulse | 2s loop | −12px, or 0.55 opacity |
+| Animated background | 3s | `--primary` at 18% and 10% |
+
+Ambient artwork reads `--motion-decor` and functional motion reads `--motion-scale`. Reduced motion sets both to zero.
+
+| Token                 | Value                          |
+| --------------------- | ------------------------------ |
+| `--transition-fast`   | 150ms                          |
+| `--transition-base`   | 200ms                          |
+| `--transition-medium` | 300ms                          |
+| `--transition-smooth` | 400ms                          |
+| `--transition-slow`   | 500ms                          |
+| `--ease-in-out`       | `cubic-bezier(0.4, 0, 0.2, 1)` |
+
+| Attribute | Values | Sets |
+| --- | --- | --- |
+| `data-transition` | none, base, smooth, bouncy | `--transition-duration`, `--transition-ease`, `--motion-scale` |
+| `data-animation` | none, smooth, bouncy (after [normalization](packages/runtime/src/storage/themePreferences.ts)) | `--anim-speed`, `--anim-ease`, `--motion-decor` |
+| `data-ease` | standard, emphasized | `--ease-in-out` |
+| `data-perspective` | flat (300px), normal (800px), dramatic (1200px) | `--perspective` |
 
 ### Effects and motion variables
 
-[Effects](packages/theme/src/tokens/effects.css) defines the four intensity presets, semantic colors and motion preferences. [Motion](packages/theme/src/tokens/motion.css) handles individual timing, scroll and spring inputs. [Effect recipes](packages/theme/src/tokens/effect-recipes.css) draw the selected treatment. The [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default) lists the 46 Figma group variables, their attributes and their computed values.
+Sources: [presets](packages/theme/src/tokens/effects.css), [motion inputs](packages/theme/src/tokens/motion.css) and [recipes](packages/theme/src/tokens/effect-recipes.css). Live values: [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default).
 
-Choose `data-effect-intensity` on any scope. The default is Balanced. For an individual value, replace the leading `--` in a showcase variable with `data-`. A local attribute wins over a preset on the same element. Descendants inherit the resolved value until they set their own value or preset. Remove the attribute to return to the preset. The attributes are local styling inputs and do not write user preferences.
+| To set | Write |
+| --- | --- |
+| A preset for a scope | `data-effect-intensity`: none, subtle, balanced (default), expressive |
+| One value | `data-effect-glow-blur="14px"`; it wins over the preset and is inherited |
+| A recipe | An attribute from the table below, on the element |
+| Card and Background | `material`, `borderEffect`, `lighting`, `effect`, `composition` props |
+| Headings | `textEffect="gradient"` on `SectionHeading` and `PageHeading` |
+| Scrolling | `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop`, `scrollButton` |
+| A saved preference | [Lists](packages/config/src/theme/index.ts) in `@shared/config/theme`, editor in `@shared/ui/appearance` |
 
-```tsx
-<div data-effect-intensity="subtle" data-effect-glow-blur="14px">
-  <div data-elevation="glow" data-material="glass" data-effect-glass-blur="18px">
-    Preview
-  </div>
-  <div className="h-16" data-fill="gradient" data-effect-gradient-angle="90deg" />
-</div>;
-```
+| Recipe attribute | Values |
+| --- | --- |
+| `data-material` | glass, frosted, translucent, metallic, iridescent, floating |
+| `data-border-effect` | gradient, beam, reflective, shine |
+| `data-elevation` | ambient, directional, inset, glow |
+| `data-lighting` | ambient, directional, accent, edge |
+| `data-fill` | gradient |
+| `data-mask` | fade-right, fade-bottom, feathered, clip, diagonal, radial-reveal |
+| `data-background-effect` | aurora, mesh, orbs, grid, spotlight, waves, grain, milky-way, platform, login-orbit |
+| `data-background-image` | topo, constellation, triangles, circuit, rings, blobs |
+| `data-text-effect` | gradient, word-in |
+| `data-hover` | lift |
+| `data-pointer` | magnetic, tilt |
 
-For saved preferences, use the [shared lists](packages/config/src/theme/index.ts) from `@shared/config/theme`. Each key has a readonly list and a matching literal type. The [Appearance editor](packages/ui/src/effects/appearance/index.ts) exposes these through `@shared/ui/appearance` alongside the dialog and controls. The original component imports still work.
-
-```tsx
-import {
-  appearanceOptions,
-  type AppearanceValue,
-  type AppearanceValues,
-} from "@shared/config/theme";
-
-const glowChoices = appearanceOptions["effect-glow-blur"];
-const blur: AppearanceValue<"effect-glow-blur"> = "8px";
-const preview = {
-  "effect-glow-blur": blur,
-  "effect-intensity": "balanced",
-} satisfies AppearanceValues;
-```
-
-Use `section="Effects"` to show just the effect controls or `includeOtherPreferences={false}` for the original five groups. The controlled editor sends `undefined` to clear a preference. Pass its values to `ThemeScope` for a local preview. The personal editor uses the existing theme store and account validation. Default follows the inherited preset, while None explicitly selects its zero-decoration values. A saved override takes precedence over that preset. The lists include optional manual choices such as 90° and 180° for the gradient and additional mask positions and spring masses. These do not change the Figma presets. Device motion restrictions still apply.
-
-Use CSS units as shown below. Durations and delays accept `ms` or `s`, angles accept `deg`, sizes accept lengths, and opacity and mask dimensions take percentages. Pass a CSS color for glow and a CSS timing function for easing. Spring parameters, multipliers, scale and parallax speed are unitless. The four permission switches take `"0"` or `"1"`. Browsers without typed CSS `attr()` keep the preset values and still support the switches. Use a scoped CSS declaration such as `--effect-glow-blur: 14px` for a cross-browser override.
-
-Only a recipe that reads a token paints or moves. Pattern size changes the masked grid pitch, gap changes Aurora and Milky Way dot spacing, and opacity changes their pattern tint when explicitly supplied. Artwork keeps its own defaults otherwise. Spring parameters are available to animation drivers and rotation to transforms. Neither starts an animation on its own.
-
-The [Figma effects library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3168-35248) provided 172 mode values across the 46 settings below. [Check current bindings by ID](packages/ui/tools/design-library.md#look-up-one-variable-or-frame). Each Figma path maps to the CSS variable on its row. The **Saved choices** column lists explicit overrides. Leaving a setting unset preserves its preset or inherited value. Mask fractions use percentages in CSS and motion switches use `0` and `1`.
-
-The first ten groups use **Effects / Intensity**. Balanced is the default. Durations and curves show their base values. Subtle, Balanced and Expressive durations reference `--transition-fast`, `--transition-medium` and `--transition-slow` respectively. Subtle and Balanced easing reference `--ease-in-out`. Perspective follows `var(--perspective, 800px)` in every mode. Glow inherits the active `--primary` color unless overridden.
+The tables below list each preset. Swap the leading `data-` for `--` to get the CSS variable. Durations take `ms` or `s`; unitless numbers stay unitless.
 
 #### Glow
 
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-glow-color` | `data-effect-glow-color` | `visual/glow/color` | `var(--primary)` | `var(--primary)` | `var(--primary)` | `var(--primary)` | `currentColor`, `transparent` |
-| `--effect-glow-opacity` | `data-effect-glow-opacity` | `visual/glow/intensity` | `0%` | `15%` | `40%` | `75%` | `0%`, `15%`, `40%`, `75%` |
-| `--effect-glow-blur` | `data-effect-glow-blur` | `visual/glow/radius` | `0px` | `8px` | `20px` | `38px` | `0px`, `8px`, `20px`, `38px` |
-| `--effect-glow-spread` | `data-effect-glow-spread` | `visual/glow/spread` | `0px` | `0px` | `0px` | `2px` | `0px`, `2px` |
+| Attribute | None | Subtle | Balanced | Expressive |
+| --- | --- | --- | --- | --- |
+| `data-effect-glow-color` | `var(--primary)` | `var(--primary)` | `var(--primary)` | `var(--primary)` |
+| `data-effect-glow-opacity` | `0%` | `15%` | `40%` | `75%` |
+| `data-effect-glow-blur` | `0px` | `8px` | `20px` | `38px` |
+| `data-effect-glow-spread` | `0px` | `0px` | `0px` | `2px` |
 
 #### Ambient shadow
 
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-ambient-shadow-opacity` | `data-effect-ambient-shadow-opacity` | `visual/shadow/opacity` | `0%` | `8%` | `13%` | `20%` | `0%`, `8%`, `13%`, `20%` |
-| `--effect-ambient-shadow-blur` | `data-effect-ambient-shadow-blur` | `visual/shadow/blur` | `0px` | `18px` | `45px` | `60px` | `0px`, `18px`, `45px`, `60px` |
-| `--effect-ambient-shadow-y` | `data-effect-ambient-shadow-y` | `visual/shadow/offset-y` | `0px` | `6px` | `20px` | `28px` | `0px`, `6px`, `20px`, `28px` |
-| `--effect-ambient-shadow-spread` | `data-effect-ambient-shadow-spread` | `visual/shadow/spread` | `0px` | `-3px` | `-8px` | `-12px` | `-12px`, `-8px`, `-3px`, `0px` |
+| Attribute                            | None  | Subtle | Balanced | Expressive |
+| ------------------------------------ | ----- | ------ | -------- | ---------- |
+| `data-effect-ambient-shadow-opacity` | `0%`  | `8%`   | `13%`    | `20%`      |
+| `data-effect-ambient-shadow-blur`    | `0px` | `18px` | `45px`   | `60px`     |
+| `data-effect-ambient-shadow-y`       | `0px` | `6px`  | `20px`   | `28px`     |
+| `data-effect-ambient-shadow-spread`  | `0px` | `-3px` | `-8px`   | `-12px`    |
+
+The color is `--foreground` mixed with transparent at the shadow opacity.
 
 #### Materials
 
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-glass-opacity` | `data-effect-glass-opacity` | `visual/glass/opacity` | `0%` | `20%` | `30%` | `45%` | `0%`, `20%`, `30%`, `45%` |
-| `--effect-frosted-opacity` | `data-effect-frosted-opacity` | `visual/glass/frosted-opacity` | `0%` | `45%` | `68%` | `82%` | `0%`, `45%`, `68%`, `82%` |
-| `--effect-translucent-opacity` | `data-effect-translucent-opacity` | `visual/glass/translucent-opacity` | `0%` | `25%` | `40%` | `55%` | `0%`, `25%`, `40%`, `55%` |
-| `--effect-glass-blur` | `data-effect-glass-blur` | `visual/glass/backdrop-blur` | `0px` | `4px` | `12px` | `24px` | `0px`, `4px`, `12px`, `24px` |
-| `--effect-frosted-blur` | `data-effect-frosted-blur` | `visual/glass/frosted-blur` | `0px` | `12px` | `16px` | `40px` | `0px`, `12px`, `16px`, `40px` |
-| `--effect-glass-border-opacity` | `data-effect-glass-border-opacity` | `visual/glass/border-opacity` | `0%` | `20%` | `40%` | `60%` | `0%`, `20%`, `40%`, `60%` |
+| Attribute                          | None  | Subtle | Balanced | Expressive |
+| ---------------------------------- | ----- | ------ | -------- | ---------- |
+| `data-effect-glass-opacity`        | `0%`  | `20%`  | `30%`    | `45%`      |
+| `data-effect-frosted-opacity`      | `0%`  | `45%`  | `68%`    | `82%`      |
+| `data-effect-translucent-opacity`  | `0%`  | `25%`  | `40%`    | `55%`      |
+| `data-effect-glass-blur`           | `0px` | `4px`  | `12px`   | `24px`     |
+| `data-effect-frosted-blur`         | `0px` | `12px` | `16px`   | `40px`     |
+| `data-effect-glass-border-opacity` | `0%`  | `20%`  | `40%`    | `60%`      |
 
-#### Gradient
+#### Gradient, border and pattern
 
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-gradient-angle` | `data-effect-gradient-angle` | `runtime/gradient/angle` | `135deg` | `135deg` | `135deg` | `135deg` | `90deg`, `135deg`, `180deg` |
-| `--effect-gradient-opacity` | `data-effect-gradient-opacity` | `visual/gradient/opacity` | `0%` | `55%` | `100%` | `100%` | `0%`, `55%`, `100%` |
-
-#### Border
-
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-border-width` | `data-effect-border-width` | `visual/border/width` | `0px` | `1px` | `2px` | `3px` | `0px`, `1px`, `2px`, `3px` |
-| `--effect-beam-width` | `data-effect-beam-width` | `visual/border/beam-width` | `0px` | `2px` | `3px` | `3px` | `0px`, `2px`, `3px` |
-| `--effect-beam-intensity` | `data-effect-beam-intensity` | `visual/border/beam-intensity` | `0%` | `55%` | `100%` | `100%` | `0%`, `55%`, `100%` |
-| `--effect-shine-opacity` | `data-effect-shine-opacity` | `visual/border/shine-opacity` | `0%` | `55%` | `100%` | `100%` | `0%`, `55%`, `100%` |
-
-#### Pattern
-
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-pattern-size` | `data-effect-pattern-size` | `visual/pattern/size` | `24px` | `16px` | `24px` | `32px` | `16px`, `24px`, `32px` |
-| `--effect-pattern-gap` | `data-effect-pattern-gap` | `visual/pattern/spacing` | `22px` | `32px` | `22px` | `16px` | `16px`, `22px`, `32px` |
-| `--effect-pattern-opacity` | `data-effect-pattern-opacity` | `visual/pattern/opacity` | `0%` | `15%` | `32%` | `50%` | `0%`, `15%`, `32%`, `50%` |
-
-#### Mask
-
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-mask-size` | `data-effect-mask-size` | `runtime/mask/size` | `100%` | `85%` | `65%` | `55%` | `55%`, `65%`, `85%`, `100%` |
-| `--effect-mask-position` | `data-effect-mask-position` | `runtime/mask/position` | `50%` | `50%` | `50%` | `50%` | `0%`, `25%`, `50%`, `75%`, `100%` |
-| `--effect-mask-feather` | `data-effect-mask-feather` | `runtime/mask/feather` | `0%` | `20%` | `35%` | `55%` | `0%`, `20%`, `35%`, `55%` |
+| Attribute                      | None     | Subtle   | Balanced | Expressive |
+| ------------------------------ | -------- | -------- | -------- | ---------- |
+| `data-effect-gradient-angle`   | `135deg` | `135deg` | `135deg` | `135deg`   |
+| `data-effect-gradient-opacity` | `0%`     | `55%`    | `100%`   | `100%`     |
+| `data-effect-border-width`     | `0px`    | `1px`    | `2px`    | `3px`      |
+| `data-effect-beam-width`       | `0px`    | `2px`    | `3px`    | `3px`      |
+| `data-effect-beam-intensity`   | `0%`     | `55%`    | `100%`   | `100%`     |
+| `data-effect-shine-opacity`    | `0%`     | `55%`    | `100%`   | `100%`     |
+| `data-effect-pattern-size`     | `24px`   | `16px`   | `24px`   | `32px`     |
+| `data-effect-pattern-gap`      | `22px`   | `32px`   | `22px`   | `16px`     |
+| `data-effect-pattern-opacity`  | `0%`     | `15%`    | `32%`    | `50%`      |
+| `data-effect-mask-size`        | `100%`   | `85%`    | `65%`    | `55%`      |
+| `data-effect-mask-position`    | `50%`    | `50%`    | `50%`    | `50%`      |
+| `data-effect-mask-feather`     | `0%`     | `20%`    | `35%`    | `55%`      |
 
 #### Motion settings
 
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-motion-duration` | `data-effect-motion-duration` | `runtime/motion/duration` | `0ms` | `150ms` | `300ms` | `500ms` | `0ms`, `150ms`, `300ms`, `500ms` |
-| `--effect-motion-easing` | `data-effect-motion-easing` | `runtime/motion/easing` | `linear` | `cubic-bezier(0.4, 0, 0.2, 1)` | `cubic-bezier(0.4, 0, 0.2, 1)` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | `linear`, `cubic-bezier(0.4, 0, 0.2, 1)`, `cubic-bezier(0.34, 1.56, 0.64, 1)` |
-| `--effect-motion-delay` | `data-effect-motion-delay` | `runtime/motion/delay` | `0ms` | `0ms` | `60ms` | `100ms` | `0ms`, `60ms`, `100ms` |
-| `--effect-motion-stagger` | `data-effect-motion-stagger` | `runtime/motion/stagger-delay` | `0ms` | `40ms` | `80ms` | `120ms` | `0ms`, `40ms`, `80ms`, `120ms` |
-| `--effect-motion-translate` | `data-effect-motion-translate` | `runtime/motion/translate` | `0px` | `2px` | `6px` | `12px` | `0px`, `2px`, `6px`, `12px` |
-| `--effect-motion-scale` | `data-effect-motion-scale` | `runtime/motion/scale` | `1` | `1.01` | `1.03` | `1.06` | `1`, `1.01`, `1.03`, `1.06` |
-| `--effect-motion-rotate` | `data-effect-motion-rotate` | `runtime/motion/rotate` | `0deg` | `1deg` | `3deg` | `6deg` | `0deg`, `1deg`, `3deg`, `6deg` |
-| `--effect-motion-tilt` | `data-effect-motion-tilt` | `runtime/motion/tilt` | `0deg` | `3deg` | `8deg` | `12deg` | `0deg`, `3deg`, `8deg`, `12deg` |
-| `--effect-motion-perspective` | `data-effect-motion-perspective` | `runtime/motion/perspective` | `800px` | `800px` | `800px` | `800px` | `300px`, `800px`, `1200px` |
-
-#### Scroll
-
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-parallax-speed` | `data-effect-parallax-speed` | `runtime/scroll/parallax-speed` | `0` | `0.12` | `0.25` | `0.4` | `0`, `0.12`, `0.25`, `0.4` |
-| `--effect-reveal-distance` | `data-effect-reveal-distance` | `runtime/scroll/reveal-distance` | `0px` | `12px` | `24px` | `40px` | `0px`, `12px`, `24px`, `40px` |
-
-#### Spring
-
-| CSS variable | Attribute | Figma path | None | Subtle | Balanced | Expressive | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `--effect-spring-stiffness` | `data-effect-spring-stiffness` | `runtime/spring/stiffness` | `180` | `220` | `180` | `140` | `140`, `180`, `220` |
-| `--effect-spring-damping` | `data-effect-spring-damping` | `runtime/spring/damping` | `22` | `28` | `22` | `14` | `14`, `22`, `28` |
-| `--effect-spring-mass` | `data-effect-spring-mass` | `runtime/spring/mass` | `1` | `1` | `1` | `1` | `0.5`, `1`, `1.5` |
+| Attribute | None | Subtle | Balanced | Expressive |
+| --- | --- | --- | --- | --- |
+| `data-effect-motion-duration` | `0ms` | `150ms` | `300ms` | `500ms` |
+| `data-effect-motion-easing` | `linear` | `cubic-bezier(0.4, 0, 0.2, 1)` | `cubic-bezier(0.4, 0, 0.2, 1)` | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `data-effect-motion-delay` | `0ms` | `0ms` | `60ms` | `100ms` |
+| `data-effect-motion-stagger` | `0ms` | `40ms` | `80ms` | `120ms` |
+| `data-effect-motion-translate` | `0px` | `2px` | `6px` | `12px` |
+| `data-effect-motion-scale` | `1` | `1.01` | `1.03` | `1.06` |
+| `data-effect-motion-rotate` | `0deg` | `1deg` | `3deg` | `6deg` |
+| `data-effect-motion-tilt` | `0deg` | `3deg` | `8deg` | `12deg` |
+| `data-effect-motion-perspective` | `800px` | `800px` | `800px` | `800px` |
+| `data-effect-parallax-speed` | `0` | `0.12` | `0.25` | `0.4` |
+| `data-effect-reveal-distance` | `0px` | `12px` | `24px` | `40px` |
+| `data-effect-spring-stiffness` | `180` | `220` | `180` | `140` |
+| `data-effect-spring-damping` | `22` | `28` | `22` | `14` |
+| `data-effect-spring-mass` | `1` | `1` | `1` | `1` |
 
 #### Motion accessibility
 
-The **Motion / Accessibility** collection applies independently of intensity. Reduced motion, `data-transition="none"`, `data-animation="none"` and `data-effect-allow-motion="0"` disable motion, including nested opt-ins. The touch column shows full-motion defaults with a coarse pointer or no hover. Continuous effects require a visible pause or stop control.
+| Attribute                           | Full motion | Reduced motion | Touch |
+| ----------------------------------- | ----------- | -------------- | ----- |
+| `data-effect-allow-motion`          | `1`         | `0`            | `1`   |
+| `data-effect-allow-parallax`        | `1`         | `0`            | `1`   |
+| `data-effect-allow-pointer-effects` | `1`         | `0`            | `0`   |
+| `data-effect-allow-continuous`      | `0`         | `0`            | `0`   |
+| `data-effect-duration-multiplier`   | `1`         | `0`            | `1`   |
+| `data-effect-distance-multiplier`   | `1`         | `0`            | `1`   |
 
-| CSS variable | Attribute | Figma path | Full motion | Reduced motion | Touch default | Saved choices |
-| --- | --- | --- | --- | --- | --- | --- |
-| `--effect-allow-motion` | `data-effect-allow-motion` | `runtime/allow-motion` | `1` | `0` | `1` | `0`, `1` |
-| `--effect-allow-parallax` | `data-effect-allow-parallax` | `runtime/allow-parallax` | `1` | `0` | `1` | `0`, `1` |
-| `--effect-allow-pointer-effects` | `data-effect-allow-pointer-effects` | `runtime/allow-pointer-effects` | `1` | `0` | `0` | `0`, `1` |
-| `--effect-allow-continuous` | `data-effect-allow-continuous` | `runtime/allow-continuous` | `0` | `0` | `0` | `0`, `1` |
-| `--effect-duration-multiplier` | `data-effect-duration-multiplier` | `runtime/duration-multiplier` | `1` | `0` | `1` | `0`, `0.5`, `1`, `1.5` |
-| `--effect-distance-multiplier` | `data-effect-distance-multiplier` | `runtime/distance-multiplier` | `1` | `0` | `1` | `0`, `0.5`, `1`, `1.5` |
-
-Use them as `calc(var(--effect-motion-duration) * var(--effect-duration-multiplier))` and `calc(var(--effect-reveal-distance) * var(--effect-distance-multiplier))`. Beam borders, gradient text and marquees require `data-effect-allow-continuous="1"` and a pause or stop control. Reveal and word timing use the base delay plus the stagger index times the stagger interval, scaled by the duration multiplier. Use the elevation assigned to the surface. Changing intensity leaves the `data-shadow` preference intact.
+Reduced motion, `data-transition="none"` or `data-animation="none"` stops motion, including nested opt-ins. Continuous effects need `data-effect-allow-continuous="1"` and a pause control.
 
 #### Shared recipe values
 
-These additional variables belong to [effect recipes](packages/theme/src/tokens/effect-recipes.css). Color aliases resolve against the active palette. The remaining values come from the intensity preset. They have no individual saved preference.
+These come from the preset and have no saved setting.
 
 | CSS variable                  | None                        | Subtle | Balanced | Expressive |
 | ----------------------------- | --------------------------- | ------ | -------- | ---------- |
@@ -703,54 +727,21 @@ These additional variables belong to [effect recipes](packages/theme/src/tokens/
 | `--effect-reflective-opacity` | 0%                          | 55%    | 100%     | 100%       |
 | `--effect-iridescent-angle`   | 120deg                      | 120deg | 120deg   | 120deg     |
 
-#### Motion base variables
-
-`tokens/primitives.css` sets `--transition-fast` 150ms, `--transition-base` 200ms, `--transition-medium` 300ms, `--transition-smooth` 400ms, `--transition-slow` 500ms and `--ease-in-out` `cubic-bezier(0.4, 0, 0.2, 1)`. The [appearance rules](packages/theme/src/tokens/appearance.css) and [motion rules](packages/theme/src/tokens/motion.css) resolve these attributes after preference normalization. Apply `data-ease` directly for a scoped easing choice.
-
-| Attribute | Values | Sets |
-| --- | --- | --- |
-| `data-transition` | none, base, smooth, bouncy | `--transition-duration`, `--transition-ease` and `--motion-scale` |
-| `data-animation` | none, smooth, bouncy | `--anim-speed`, `--anim-ease` and `--motion-decor` |
-| `data-ease` | standard, emphasized | `--ease-in-out` |
-| `data-perspective` | flat (300px), normal (800px), dramatic (1200px) | `--perspective` |
-
-#### Design Library motion and effects
-
-The [December 12 handoff](packages/ui/tools/design-library.md) uses [shared theme values](packages/theme/src/tokens/index.css) and [shared motion utilities](packages/theme/src/tokens/motion.css). Use `--easing-standard` for the Figma curve (0.4, 0, 0.2, 1). The base `--easing-emphasized` is (0.4, 0, 0.6, 1). Background artwork uses CSS ease-in-out (0.42, 0, 0.58, 1) except for linear spin and the ping reset.
-
-| Source | Runtime mapping | Verification |
-| --- | --- | --- |
-| Tabs indicator | `--transition-fast` | 150ms at base speed |
-| Expressive Button lift, press, glow and sweep | `--transition-base` and `--transition-smooth` | 200ms and 400ms |
-| Media crop | `--transition-base` with ease-out | 1.06 scale over 200ms |
-| [Media](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=950-18612) and valid IFramePreview | One `shadow-lg` on the outer surface | Keep nested frames flat. Captions share the frame or sit below it. |
-| [Lightbox](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=729-8044) | Borderless panel with `shadow-xl` | 720×405 desktop image, 4∶3 phone crop |
-| FolderStack and Masonry | `shadow-lg` on the sheet and Masonry cards | Tabs use `shadow-md`. Keep the columns flat and let shadows extend past their edges. |
-| Feedback | `shadow-sm` on Tag and Chip, `shadow-md` on Avatar, Alert and inline Toast | Floating and compact Toast use `shadow-lg`. |
-| [Calendar](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=801-16789) | Picker uses `shadow-lg`, schedule uses `shadow-md` | Both intentionally increase Figma’s `shadow/sm`. Keep the shadow on the outer surface. Use `shadow-none` when a parent already supplies elevation. |
-| [VideoPlayer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2572-3245) | Native and embedded players use `shadow-lg` by request | Figma still specifies `shadow/sm` for these four player frames. |
-| Card entrance and fade-in | `--transition-medium` and `--transition-smooth` | 8px reveal over 300ms or 400ms |
-| Card float and pulse | Component timing on the 2s Figma playback timeline | −12px or 0.55 opacity at 1.5s |
-| Animated Background | Two radial alpha masks over `--primary` at 18% and 10% | 3s artwork timeline, 8px default radius |
-| Cover | Platform dark background RGB at 56% desktop and 16% stacked, dark foreground RGB over media | 12px corners, 16px action inset at Comfortable |
-
-Functional motion reads `--motion-scale`. Ambient artwork reads `--motion-decor`. OS reduced motion sets both to zero. Reserve `data-animation` for the appearance preference and use `data-background-animation` to identify a Background preset. Keep masks, layer order and timeline keyframes with the recipe. A 30% card tint over filled Glass buttons needs label contrast against the composite fill. Browsers supporting `contrast-color()` resolve it directly. Verify fallback text in other engines.
-
 ## Shapes
 
 Figma `radius/lg` and `radius/xl` map to `var(--radius-lg)` and `var(--radius-xl)`. In Base mode they are 8px and 12px, the same as `rounded-lg` and `rounded-xl`, and `data-radius` scales both. Published portfolios set them to the owner's portfolio radius. The following utility scale is multiplied by `--radius-scale` (default 1). Controls stay small. Cards are the roundest component surface.
 
-| Token            | Value  | Use                          |
-| ---------------- | ------ | ---------------------------- |
-| `{rounded.xs}`   | 2px    | Close control                |
-| `{rounded.sm}`   | 4px    | Tight chrome                 |
-| `{rounded.md}`   | 6px    | Inputs, badges, icon buttons |
-| `{rounded.lg}`   | 8px    | Buttons, dialogs             |
-| `{rounded.xl}`   | 12px   | Cards                        |
-| `{rounded.2xl}`  | 16px   | Large shells                 |
-| `{rounded.pill}` | 9999px | Theme toggle, status dot     |
+| Token | Value | Use |
+| --- | --- | --- |
+| `{rounded.xs}` | 2px | Smallest chrome |
+| `{rounded.sm}` | 4px | Tight chrome |
+| `{rounded.md}` | 6px | Standard inputs, `presentation="icon"`, compact `sm`/`xs` and `icon-sm`/`icon-xs` |
+| `{rounded.lg}` | 8px | Compact `default`, `lg`, `icon` and `icon-lg` buttons. Studio buttons use this token too. |
+| `{rounded.xl}` | 12px | Cards |
+| `{rounded.2xl}` | 16px | Dialogs, portfolio fields, large shells |
+| `{rounded.pill}` | 9999px | Badges, dialog close, theme toggle, status dot |
 
-Published section cards use 14px. Studio buttons use 9px. Those are fixed radii, not the scale above.
+Published chrome includes fixed 10px navigation and language triggers. Studio buttons use `rounded-lg`, which follows the active radius token, including portfolio theme overrides.
 
 ## Components
 
@@ -762,61 +753,79 @@ The recipes below are the pieces that define the look, in the same sense as Airb
 
 `packages/ui/src/actions/button`
 
-**`button-primary`** — Background `{colors.primary}`, text `{colors.on-primary}`, a 1px top inset highlight, `{typography.button}`, radius `{rounded.lg}`, height 32px, horizontal padding 10px. Hover mixes the background to 90% opacity. This is the default action.
+Use [Button](packages/ui/src/actions/button/Button.tsx) from `@shared/ui/button`. Compact buttons support `default`, `secondary`, `outline`, `ghost`, `destructive` and `link`. The primary action uses the primary fill and its paired foreground. Secondary is transparent with a hairline. Outline uses the background fill. For the text variant, use `presentation="expressive" variant="text"`.
 
-**`button-secondary`** — Transparent fill, `{colors.ink}` text, and a hairline border. Hover washes 5% foreground over the fill. It keeps the inset highlight.
-
-**`button-outline`** — Transparent fill and a transparent border. Hover draws the hairline. It has no inset.
-
-**`button-ghost`** — Transparent fill and muted text. Hover strengthens the text to `{colors.ink}`.
-
-**`button-destructive`** — White, Violet, Emerald, Sand and Slate Light use `--button-danger-fill` (`{colors.danger-studio-light}`) and white text. Other modes resolve the same component roles through their palette. Hover mixes the fill to 90%.
-
-**`button-link`** — `{colors.ink}` text with an underline on hover.
-
-The `text` variant belongs to `StudioButton` (`packages/ui_old/src/actions/studio-button`), not `Button`.
-
-Sizes: `xs` 24px, `sm` 28px, default 32px, `lg` 36px. Icon-only sizes match those heights and are square. Icons inside a label are 16px, 14px at `sm`, and 12px at `xs`.
+Compact sizes are 24px (`xs`), 28px (`sm`), 32px (default) and 36px (`lg`). The compact icon sizes are `icon-xs` (24px), `icon-sm` (28px), `icon` (32px) and `icon-lg` (36px). See [button styles](packages/ui/src/actions/button/styles.ts) for hover, focus and disabled states.
 
 #### Icon button
 
-`packages/ui_old/src/actions/icon-button`
+Use `Button` with `presentation="icon"` and a descriptive `aria-label`. The square sizes are 24px (`xs`), 28px (`sm`), 36px (default) and 40px (`lg`). All use `rounded-md`. The `default` variant uses `bg-primary` and `text-primary-foreground`. Use `outline` for a border and background fill, or `ghost` for a transparent button at rest.
 
-40px square at the default size, 36px small, 44px large. Radius `{rounded.lg}`. Variants match the button set: solid default, transparent secondary, border-on-hover outline, text-only ghost, and a solid destructive fill. The published theme toggle is the circular exception: 40px, full pill, surface fill, hairline border, accent border on hover.
+#### Icons & quick actions
+
+Use Lucide icons through `@shared/ui/icons`, which re-exports `lucide-react`. Do not create a separate icon registry or duplicate existing icons.
+
+[Figma icon reference](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3144-3738)
+
+Prefer shared `IconButton` or Button's icon-only variants for recognizable, compact actions.
+
+| Action                 | Preferred icon |
+| ---------------------- | -------------- |
+| Send message           | ArrowUp        |
+| Submit input           | ArrowRight     |
+| Clear / Close / Cancel | X              |
+| Add                    | Plus           |
+| Confirm                | Check          |
+| Edit                   | Pencil         |
+| Delete                 | Trash2         |
+| Search                 | Search         |
+| Stop generation        | Square         |
+| Retry / Refresh        | RefreshCw      |
+| More actions           | Ellipsis       |
+| Copy                   | Copy           |
+| Download               | Download       |
+| Upload                 | Upload         |
+| Reorder                | GripVertical   |
+
+**Rules:**
+
+- Check existing shared components and Lucide exports before creating any action control.
+- Prefer icon-only actions in inputs, composers, toolbars, cards, editors, headers and compact layouts.
+- Use text or icon-and-text buttons when the action is ambiguous or represents an important workflow decision.
+- Provide accessible names and tooltips for icon-only actions.
+- Preserve semantic colors, sizing, disabled, hover, focus, pressed and loading states.
+- Use existing theme tokens and shared component variants.
+- Match the approved Figma icon and interaction behavior.
+- Do not use custom SVGs when an appropriate Lucide icon exists.
+- Review action consistency across Light and Dark themes and desktop and mobile layouts.
 
 #### Badge
 
-`packages/ui_old/src/core/badge.tsx`
-
-`{typography.caption}`, medium weight, full pill, padding 2px 8px. Default is a quiet foreground wash with a hairline. Secondary is a 12% primary wash. Outline is transparent with a hairline. Destructive is a 12% destructive wash with destructive text. The published status dot is separate: 6px, accent fill, and a 4px accent ring at 9% opacity.
+[Badge](packages/ui/src/feedback/badge/Badge.tsx) from `@shared/ui/badge` is a non-interactive pill. Use `default` for primary emphasis, `secondary` for muted emphasis or `destructive` for danger. The other variants are `outline`, `ghost` and `link`. Pair color with a meaningful label.
 
 #### Card
 
-`@shared/ui_old/cards` · [implementation](packages/ui/src/cards/card/Card.tsx)
+Use [Card](packages/ui/src/cards/card/Card.tsx) from `@shared/ui/card`. Select a surface with `type`. The default `stack` layout uses `p-md` and `gap-md`. `SectionCard` uses the same surface with optional title and description slots.
 
-Background `{colors.card}`, text `{colors.ink}`, 1px border, radius `{rounded.xl}`, vertical padding `{spacing.md}`, column layout with a `{spacing.md}` gap. Header and footer pad horizontally by `{spacing.md}`. The title is 16px semibold. Description is 14px muted. Hover washes 4% foreground over the fill. `interaction="lift"` swaps that wash for an 8% accent tint and a stronger accent border. The card does not move.
+| `type`     | Surface                             | Shadow      |
+| ---------- | ----------------------------------- | ----------- |
+| `default`  | Card fill and 75% border            | `shadow-md` |
+| `elevated` | Solid lead panel                    | `shadow-lg` |
+| `glass`    | Translucent fill and backdrop blur  | `shadow-lg` |
+| `gradient` | Primary through card to accent      | `shadow-md` |
+| `subtle`   | Muted fill with a softer border     | `shadow-md` |
+| `ghost`    | Transparent fill and border         | None        |
+| `outline`  | Transparent fill and visible border | `shadow-md` |
 
-**`section-card`** is the published version. Background `{colors.surface-studio}`, 14px radius, 24px padding, and the soft shadow above. Hover shifts the border toward the accent.
-
-| `variant` | Surface | Use |
-| --- | --- | --- |
-| `default` | Solid card fill without a shadow | Ordinary content and repeated panels |
-| `elevated` | Solid fill with a small shadow (`shadow-sm`) | A lead panel that needs more depth |
-| `glass` | Translucent fill with backdrop blur | Cards over visible media or decorative backgrounds |
-| `gradient` | Theme primary and accent tones over the card fill | A highlighted group, such as portfolio skills |
-| `subtle` | Muted fill with a softer border | Secondary or nested content |
-| `ghost` | Transparent fill and border, no shadow | Quiet grouping that inherits the page surface |
-| `outline` | Transparent fill, `border-border`, no shadow | Bordered panels on a tinted surface |
-
-Set the surface with `variant`, then choose `layout` and `interaction` separately. The Skills grid uses `variant="gradient"`, `layout="plain"`, and `interaction="static"`. The category stays stationary while each skill tag handles its own hover effect. For cards built with `contentOptions`, set `contentOptions.variant` instead. The `appearance` prop adds another fill treatment, so combine it with `variant` only when the intended composition uses both.
-
-Compare the [Card Variants story](http://127.0.0.1:6006/?path=/story/ui-old-cards-v2-card--variants) in light and dark before using glass or gradient for text-heavy content.
+`interaction` defaults to `static`, which adds no movement. Opt in to `lift` for actionable cards. It applies the theme's lift recipe on hover or keyboard focus, strengthens the border on fine-pointer hover and uses `shadow-lg` on hover or keyboard focus. `appearance` can override the fill and border. The `none` appearance removes the shadow. Compare [Default](http://localhost:6006/?path=/story/ui-cards-card--default) and [Elevated](http://localhost:6006/?path=/story/ui-cards-card--elevated) in both themes.
 
 #### Input and textarea
 
 `packages/ui/src/forms/input` and `packages/ui/src/forms/textarea`
 
-Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="portfolio"`. The portfolio size uses the card surface and a larger radius. Enabled fields use a muted-foreground border, and invalid fields use the destructive border. Keyboard focus draws a 2px ring. Disabled fields use a subdued border and reduced opacity. Input shows an ellipsis for long text at rest and scrolls the text while editing. Textarea grows from a 64px minimum, or 107px for the portfolio size.
+Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="portfolio"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-xs` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
+
+Styled Input accepts a decorative `leadingIcon`. It uses a 16px icon, the muted foreground token and the shared spacing scale. The icon shares the field's height. Header, CatalogPicker and SearchFilterToolbar use [SearchField](packages/ui/src/navigation/search-field/SearchField.tsx) for the search icon. SearchFilterToolbar can show optional categories, reset and result status.
 
 #### Settings row and file upload
 
@@ -828,7 +837,7 @@ Single-line fields are 36px by default, 44px with `density="comfortable"`, and 5
 
 `packages/ui/src/overlays/dialog`
 
-Centered overlay at 40% black. The panel is `{colors.canvas}`, radius `{rounded.xl}`, a hairline, padding `{spacing.md}`, no drop shadow, max width 32rem. It fades and scales in over 200ms. The title is 18px semibold. The close control sits 16px from the top and right. Description text is 14px muted. Menus and popovers use the same flat panel.
+The centered panel sits over a 50% black overlay with a small backdrop blur. It uses `bg-card` and a 145° gradient from an 8.5% primary mix to card at the 75% stop, a hairline, `rounded-2xl` (16px at Base), `p-lg` (24px at Comfortable) and `shadow-lg`. The default `md` size caps width at `max-w-lg`. Use `max-w-sm` with `sm` or `max-w-2xl` with `lg`. It fades and scales in over 200ms. The title is 20px semibold and the description is 14px muted. The close control sits `--spacing-md` from the top and right. See [modal styles](packages/ui/src/overlays/modal-styles.ts) and [Dialog](packages/ui/src/overlays/dialog/Dialog.tsx).
 
 #### Typography component
 
@@ -840,60 +849,55 @@ Use the named variants instead of setting size by hand. `h1`–`h6` map to the t
 
 `packages/ui/src/layout/flex`
 
-`Flex` is the layout primitive. Direction, gap, and alignment use the spacing scale (`xs` through `3xl`). `FlexRow`, `FlexCol`, and `FlexStack` are the row, column, and stacked column. Gap defaults to `{spacing.md}` when a stack does not set one. Published pages still use the two-column section grid: 250px sticky heading and a fluid content column.
+`Flex` is the layout primitive. Direction, gap, and alignment use the spacing scale (`xs` through `3xl`). `FlexRow`, `FlexCol`, and `FlexStack` are the row, column, and stacked column. Gap defaults to `{spacing.md}` when a stack does not set one.
 
 ### 06 Navigation and page chrome
 
-In [UI v2 Navigation](packages/ui/UI-CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@shared/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
+In [Navigation](packages/ui/UI-CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@shared/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
 
 #### Header
 
-`packages/ui_old/src/navigation/header`
-
-A floating glass bar, not a traditional full-width strip. The shell is `sticky top-0` with top padding, and the bar inside is at least 56px tall (`min-h-14`) with `{rounded.2xl}` corners, a hairline, a 65% card fill, `backdrop-blur-2xl`, and a soft diffuse shadow. Navigation links are 13px with `-0.01em` tracking, `{rounded.lg}`, and 55% foreground text. The active link takes a 9% primary wash, medium weight, and a primary-tinted label. The header CTA and menu trigger are 36px with 10px radius. Below 760px (container query) the CTA hides and gaps tighten; long navigation moves into a menu.
+[Header](packages/ui/src/layout/header/Header.tsx) from `@shared/ui/header` accepts leading content, navigation, search, settings and actions. Choose the `public`, `studio` or `portfolio` context and a viewport preset. The host owns sticky positioning and menu behavior.
 
 #### Footer
 
-`packages/ui_old/src/navigation/footer`
-
-A top hairline on a card fill, hidden in print. The main area is a responsive grid: two columns on narrow screens and a 12-column grid from 48rem, with `{spacing.lg}` column gaps and `{spacing.xl}` row gaps. Group headings are 12px, semibold, uppercase, with 0.08em tracking. Links are 14px muted with a 32px minimum tap height, underline on hover, and a visible outline on focus. Spacing uses semantic tokens only, and the last row clears the fixed assistant and navigation on narrow screens.
+[Footer](packages/ui/src/layout/footer/Footer.tsx) from `@shared/ui/footer` arranges brand, navigation, settings and copyright in desktop rows or mobile stacks. Keep the final row clear of floating actions.
 
 #### Published page chrome
 
 The published page is not a second component library. It is the same type and accent, applied to a dark canvas.
 
-- The header is the floating glass bar above, not a 78px bar. Sticky behavior and the published theme tokens are unchanged.
-- The hero title uses the display clamp. One accent-colored period is the only decorative color in the headline.
-- The supporting line is `clamp(21px, 2.6vw, 32px)`, weight 450, muted.
-- Intro copy is 15px with line height 1.85, max 680px.
-- Primary and secondary studio buttons are 46px tall, 13px semibold, 9px radius. Primary is accent fill with studio-canvas text. Secondary is surface fill with a hairline.
-- Sections stack with a top hairline, 82px vertical padding, and a sticky 30px heading.
+- The published header uses a floating glass bar with a minimum height of 56px. Sticky behavior and the published theme tokens are unchanged.
+- The hero title uses the portfolio hero clamp (see Typography). One accent-colored period is the only decorative color in the headline.
+- The role line is `clamp(22px, 3vw, 38px)`; the summary is 17px with line height 1.8, max 720px, muted.
+- Studio buttons (`md`) are at least 46px tall, 14px semibold, `{rounded.lg}`. `primary` uses the primary fill; `subtle` uses the card fill with a hairline.
+- Standard published `.folio-section` blocks stack with a top hairline and 56px vertical padding (38px below 600px). In `PortfolioLayout`, the default h2 uses `clamp(27px, 3vw, 42px)` with a 30px bottom margin and scrolls with the page. Minimal uses 36px vertical padding and a 28px h2. The first Consultant section omits its top border and top padding.
 
-Navigation links follow the header recipe (13px). The language switch and profile menu reuse the same 13px, 10px-radius trigger.
+Published navigation links use 13px type. The mobile navigation trigger and language switch use a fixed 10px radius.
 
 ### 07 Display and media components
 
 #### FolderStack
 
-`packages/ui_old/src/display/folder-stack`
+[FolderStack](packages/ui/src/collections/folder-stack/FolderStack.tsx) from `@shared/ui/folder-stack`
 
 Layered folder tabs. Selecting a tab brings its layer forward and dims the rest. Hover previews a tab without selecting it. A reset control (with an accessible `resetLabel`) clears the selection and returns the stack to its resting layers. Selection and reset must be reachable by keyboard.
 
 #### Timeline
 
-`packages/ui_old/src/display/timeline` and `section-timeline`
+[Timeline](packages/ui/src/collections/timeline/Timeline.tsx) from `@shared/ui/timeline` with `@shared/ui/timeline-item` children
 
 A left connector line with one marker per entry. Markers are small filled dots on the connector. The active or current entry takes the accent marker and stronger text. Items keep 16px padding and vertical rhythm. Connectors use the hairline color, never the accent.
 
 #### Media
 
-`packages/ui_old/src/display/media`, `iframe-preview`, `map`
+`@shared/ui/media`, `@shared/ui/iframe-preview` and `@shared/ui/location-map`
 
 Every external or embedded source defines five states: **preview** (stable aspect ratio, reserved height), **consent** (explain the third-party source and ask before loading), **loading**, **error** (message and safe retry or a link out), and **external source** (label the origin). Never stretch or crop screenshots until the UI becomes misleading. Map frames use the 400px, 12px-radius frame. Do not show blurred private screenshots in public cards.
 
 #### Data display
 
-`packages/ui_old/src/display/data-table`, `collection-view`, `layout/list`
+`@shared/ui/data-table`, `@shared/ui/collection-grid` and `@shared/ui/list`
 
 Tables use semantic tokens with a hairline header, tabular numerals, and a sticky header when scrolling. Filters sit above the data and show active filters as removable tags. Lists reuse Card or Item rows. Every collection defines its **empty state**: an explanation, a clear action if allowed, and no fabricated records.
 
@@ -901,32 +905,24 @@ Tables use semantic tokens with a hairline header, tabular numerals, and a stick
 
 `packages/ui/src/chat`
 
-The homepage composer sits beneath the capabilities strip at a maximum width of 800px. Use ChatComposer, a single rounded surface with one icon-only arrow action; its accessible name is Send message. Do not nest the old chat textarea panel in the homepage hero. StudioChatScreen provides the full-page conversation layout: a quiet workspace sidebar, a centered empty state, and a bottom composer once the conversation starts. Use semantic background, card, foreground, border and muted tokens, shared spacing and radius tokens, and a flat hairline surface. The mobile layout replaces the sidebar with an explicit workspace disclosure.
-
-HeroSurface supplies the shared low-contrast orbit treatment when no image or video is configured. Authored media keeps its existing overlay behavior. Example gallery previews are rendered portfolio content, not lazy iframes.
-
-Use `@shared/ui_old/cards`, `@shared/ui/button`, `@shared/ui/input` and `@shared/ui/textarea` in product compositions. Elevation and focus styling live in `packages/ui_old/src/cards/surfaces.css`, loaded with the foundation bundle. Cards use `interaction="lift"` by default for an accent-tinted hover wash and a stronger border. Use `interaction="static"` for a preview frame or nested surface that should stay on the plain card fill. Hover is limited to fine pointers, with matching focus-within border color. Reduced motion removes the hover wash and transitions.
-
-Use `Card asChild layout="plain"` around an existing section or article to keep its semantics and page layout. Existing published palettes use the explicit `surface="portfolio"` adapter, which maps local card tokens without overwriting root shadcn tokens. New semantic screens use the default surface.
+Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@shared/ui/chat-composer` and `@shared/ui/chat-starters`. Keep requests, permissions and persistence with the host. Existing Studio and visitor screens still use legacy chat contracts.
 
 #### Chat contracts
 
-- **Composer** (`chat-composer`): one rounded, flat hairline surface, an auto-growing field, and a single icon-only send action named "Send message". Disabled while sending.
-- **Starters**: short prompt chips above or inside the empty state. They fill the composer. They do not send.
-- **Bubbles** (`chat-bubble`, `chat-message`): user bubbles are right-aligned on a primary or card tint, assistant messages are left-aligned on the card fill. Show source and status labels honestly.
-- **Typing and progress states** (`chat-indicator`): a quiet three-dot indicator that is announced to screen readers. Reduced motion shows a static indicator.
-- **Companion** (`agent-companion`, `chat-launcher`): a floating launcher that opens the window. It never covers the footer's last row or primary actions on mobile.
-- **Screen** (`studio-chat-screen`): sidebar, centered empty state, bottom composer once a conversation starts.
+- **Composer** supports inline and stacked layouts. Enter sends, Shift+Enter adds a line and Stop returns focus to the draft. A starter fills the draft without submitting.
+- **Messages** use `@shared/ui/chat-bubble` or `@shared/ui/chat-message-bubble`. Set `arriving` only for new items. Keep keys stable during streaming. History stays still.
+- **Motion** uses a 200ms fade and 6px rise for new messages and notices. Respect reduced motion for entrances and the dots in `@shared/ui/chat-typing`.
+- **Companion** uses `@shared/ui/agent-companion` and `@shared/ui/agent-notice`. The notice carries `shadow-md`. Keep the wrapper transparent.
 
 ### 09 Sections and page compositions
 
 #### Section library
 
-UI v2 keeps the nine [section primitives](packages/ui/UI-CATALOG.md#sections) in `packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
+Find the [section primitives](packages/ui/UI-CATALOG.md#sections) in `packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
 
-Portfolio sections share one frame, `.library-section`, styled in `packages/ui_old/src/sections/section/sections.css`. A section does not invent its own palette. It uses the studio canvas, hairline, and accent.
+Use `@shared/ui/section` for new compositions. The frame owns width and spacing and accepts background, header, cover, content and footer. Existing legacy sections retain the following `.library-section` contract ([stylesheet](packages/ui_old/src/sections/section/section-presentation.css)). The published portfolio page chrome is described under Published page chrome.
 
-**`library-section`** — Top hairline in `{colors.hairline-studio}`, 56px vertical padding. The heading is `clamp(28px, 3vw, 44px)` with line height 1.15. Body copy is muted with line height 1.8. Links are `{colors.accent}`. Alignment is left unless `data-alignment` is `center` or `right`. The content grid defaults to 3 columns and can be set to 1, 2, or 4 with `data-columns`. Below 700px the grid and masonry collapse to one column.
+**Legacy `.library-section`.** The base stylesheet applies a top `--border` hairline and `3.5rem` (56px) vertical padding. An unvarianted direct h2 uses `clamp(27px, 3vw, 42px)`, line height 1.15 and a `1.5rem` bottom margin. Body copy is muted with line height 1.8. Links use `--foreground`. Use `data-alignment` for centered or right alignment. The content grid defaults to 3 columns and accepts 1, 2 or 4 with `data-columns`. At 700px and narrower, the gallery and section-view grids collapse to one column.
 
 **Services** — The standard Cards layout places the introduction beside stacked cards from a 64rem section width, uses a two-card row from 32rem, and stacks the introduction and cards below 32rem. Gallery and compact use the same cards. Numbered editorial uses a ruled list with inline number, title and description from 48rem, and stacks the three elements at narrower widths. Breakpoints follow the section container in both the portfolio and its preview.
 
@@ -951,6 +947,8 @@ Portfolio sections share one frame, `.library-section`, styled in `packages/ui_o
 **Video** — Native video is full width, at most 600px tall, with 12px radius.
 
 #### Functional sections
+
+Fitness and Jobs entries are future UI targets.
 
 Sections that carry data or tools share the library-section frame and add behavior without a new palette. Each defines loading, empty, error and permission-denied states.
 
@@ -1011,11 +1009,13 @@ These are **targets for future UI changes**, not claims that every illustrated s
 
 #### Website templates
 
-Templates are editorial compositions assembled from reusable sections. Each template has its own **independent brand identity** (palette, type pairing, imagery), expressed through `data-portfolio-theme` and section settings, not by forking shared components. A template never copies a shared control: it composes `packages/ui` components and sections, and it adds only a layout and art direction. Template starters live in `services/pageforge/block-templates.ts`.
+Templates are editorial compositions assembled from reusable sections. Each template has its own **independent brand identity** (palette, type pairing, imagery), expressed through `data-portfolio-theme` and section settings, not by forking shared components. A template never copies a shared control: it composes `packages/ui` components and sections, and it adds only a layout and art direction. Template starters live in `packages/lib/src/services/pageforge/block-templates.ts`.
 
 The [Editorial Portfolio starter](packages/lib/src/services/pageforge/portfolio-starter.ts) uses PageForge's cover, split and flow layouts. The Split layout keeps the aside in view while the main content scrolls when the page container is at least 48rem wide. Below that width, the aside follows the main content in reading order.
 
 #### App templates
+
+The Fitness OS composition is a future UI target.
 
 | Surface        | Composition                                                           |
 | -------------- | --------------------------------------------------------------------- |
@@ -1023,15 +1023,14 @@ The [Editorial Portfolio starter](packages/lib/src/services/pageforge/portfolio-
 | Fitness OS     | Agenda or calendar, task rows, detail drill-down                      |
 | Marketing home | The V12 order in the experience hierarchy above                       |
 
-#### Using it
+## Do's and Don'ts
 
 - Reach for `packages/ui` components before adding a one-off control.
+- Reuse icons from [the shared icons folder](packages/ui/src/icons) via `@shared/ui/icons`, or import standard glyphs directly from `lucide-react`. Use the shared exports for brand icons.
 - Keep one accent on a page. Cyan is the product accent. Red is for contrast marks and destructive actions.
-- Use the spacing and radius tokens. Do not invent a third radius for a button.
-- Keep cards, dialogs, and menus flat. Solid buttons use the inset highlight; text, ghost, and outline actions stay flat.
+- Use the spacing and radius tokens for new controls. Published Studio buttons follow the portfolio radius via `rounded-lg`. The published navigation and language triggers keep their fixed 10px radius.
+- Apply the documented shadow to the outer surface. Dialogs use `shadow-lg`. Floating navigation and the lightbox can use `shadow-xl`.
 - Swap brand with `data-brand` and theme with `data-theme`. Do not hard-code a new hex for a one-off screen.
-
-## Do's and Don'ts
 
 ### 11 Responsive, accessibility and interaction rules
 
@@ -1046,15 +1045,15 @@ Use existing breakpoints and available CSS variables as the source of truth. For
 | 1024–1279px | 32px | Side navigation + workspace, bounded content |
 | >=1280px | 40px | Limit reading/content width to ~1200–1280px; avoid infinitely stretched text |
 
-Maintain the existing **4px base scale and Compact / Comfortable / Spacious presets**; do not replace them with an incompatible 8px-only spacing model. Composition gaps should generally use multiples of 8px, with 4px for small icon/label alignment. Desktop marketing sections may use the existing 82px published-page rhythm. Prefer 44px usable touch targets for primary mobile interactions; the 24–36px compact controls documented above remain appropriate in dense desktop toolbars when their tap targets are enlarged on touch layouts. Use tabular numerals for hours, workout reps, prices and analytics.
+Maintain the existing **4px base scale and Compact / Comfortable / Spacious presets**; do not replace them with an incompatible 8px-only spacing model. Composition gaps should generally use multiples of 8px, with 4px for small icon/label alignment. Desktop marketing sections may use the existing 56px published-section rhythm. Prefer 44px usable touch targets for primary mobile interactions; the 24–36px compact controls documented above remain appropriate in dense desktop toolbars when their tap targets are enlarged on touch layouts. Use tabular numerals for hours, workout reps, prices and analytics.
 
 Image handling: avatar 1:1, portfolio/feature preview 16:9 or contained original ratio, card preview 4:3 or 16:9 consistently within its grid; never stretch or crop screenshots to the point that their UI becomes misleading. Reserve media height before loading. Do not show blurred private screenshots in public gallery cards.
 
 #### Motion and interaction language
 
-The established quiet 160ms hover wash and 200ms dialog animation remain the default. **Framer Motion is already a workspace dependency**, but is optional per screen. Use motion sparingly:
+The established quiet 150ms hover transition and 200ms dialog animation remain the default. **Framer Motion is already a workspace dependency**, but is optional per screen. Use motion sparingly:
 
-- Card hover: background/border accent and, when warranted, an additional subtle 2px visual lift over 160–220ms. Keep nested buttons independently reachable; avoid combined hover effects that obscure labels.
+- Card hover: static cards have no interaction-driven lift. `interaction="lift"` uses the active motion recipe for movement, strengthens the border on fine-pointer hover and uses `shadow-lg`. Keep nested buttons independently reachable and avoid combined hover effects that obscure labels.
 - Section entrance: opacity + 8–12px translation over 220–320ms, once when relevant; no page-wide cascade of dozens of animated controls.
 - Dialogs/drawers: focus trapped and restored; no animation that delays interaction. Keyboard Escape closes dismissible overlays.
 - Theme switching: no flash of incorrect appearance across route changes; changing palette must not silently reset density or radius settings.
@@ -1065,7 +1064,7 @@ Use the existing component and palette semantics from the sections above, not ne
 
 #### Theme and state matrix
 
-Test these as _independent_ dimensions: foundation appearance (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [style architecture](packages/ui_old/src/styles/STYLES.md) before editing the token pipeline.
+Test these as _independent_ dimensions: foundation appearance (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [shared token entry](packages/theme/src/tokens/index.css) before editing the token pipeline.
 
 Every major block must define:
 
@@ -1083,9 +1082,9 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 
 #### Component ownership and reuse
 
-1. Look up [`packages/ui/CATALOG.md`](packages/ui/CATALOG.md), then inspect the matching exports in `packages/ui/package.json`. Prefer existing controls such as `@shared/ui/button`, `@shared/ui_old/cards`, `@shared/ui_old/page-shell`, `@shared/ui/site-header`, `@shared/ui/carousel`, `@shared/ui/empty-state`, `@shared/ui/skeleton`, `@shared/ui/dialog` and `@shared/ui_old/theme`.
-2. Build new shared primitives under `packages/ui_old/src/{actions,cards,core,forms,feedback,layout,navigation,display,overlays,chat,sections}` as appropriate. Put token definitions under `packages/theme/src/tokens`; do not duplicate global styles in apps.
-3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/views/<domain>`, Studio assistant/published section composition in `packages/assistant` when shared. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
+1. Search the [UI catalog](packages/ui/CATALOG.md) and check [public exports](packages/ui/package.json). Prefer `@shared/ui/button`, `@shared/ui/card`, `@shared/ui/header`, `@shared/ui/carousel`, `@shared/ui/empty-state`, `@shared/ui/skeleton`, `@shared/ui/dialog` and `@shared/ui/theme-scope`.
+2. Build shared primitives under the owning family in `packages/ui/src`. Put token definitions in `packages/theme/src/tokens`. Keep global styles shared.
+3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/views/<domain>`, shared sections and published compositions in `packages/ui/src/sections`. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
 4. Storybook must cover default, hover/focus, disabled, loading, error and dark states for new shared controls. Keep examples fictional, accessible and independent of live provider credentials.
 5. For reusable compositional inspiration, use [Once UI blocks](https://docs.once-ui.com/basics/structure) conceptually, adapting to the current shared UI system rather than introducing a competing component library.
 

@@ -4,8 +4,11 @@ import { expect, fn } from "storybook/test";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Toggle } from "./Toggle";
 
-const meta = {
+const toggleStory = {
   args: { "aria-label": "Bold", children: "B", onPressedChange: fn() },
+} satisfies Meta<typeof Toggle>;
+
+const meta = {
   component: Toggle,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
@@ -13,16 +16,26 @@ const meta = {
 } satisfies Meta<typeof Toggle>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+type ToggleStory = StoryObj<typeof toggleStory & { component: typeof Toggle }>;
 
-export const Pressed: Story = { args: { defaultPressed: true } };
+export const Default: ToggleStory = {
+  ...toggleStory,
+};
 
-export const Disabled: Story = { args: { disabled: true } };
+export const Pressed: ToggleStory = {
+  ...toggleStory,
+  args: { ...toggleStory.args, defaultPressed: true },
+};
 
-export const Label: Story = {
-  args: { "aria-label": undefined, children: "Weekly", presentation: "label" },
+export const Disabled: ToggleStory = {
+  ...toggleStory,
+  args: { ...toggleStory.args, disabled: true },
+};
+
+export const Label: ToggleStory = {
+  ...toggleStory,
+  args: { ...toggleStory.args, "aria-label": undefined, children: "Weekly", presentation: "label" },
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole("button", { name: "Weekly" });
     await userEvent.tab();
@@ -33,7 +46,8 @@ export const Label: Story = {
   },
 };
 
-export const AllVariants: Story = {
+export const AllVariants: ToggleStory = {
+  ...toggleStory,
   parameters: { layout: "padded" },
   render: () => (
     <VariantGallery
@@ -71,6 +85,56 @@ export const AllVariants: Story = {
         [
           "Label · disabled",
           <Toggle disabled key="Label · disabled" presentation="label">
+            Yearly
+          </Toggle>,
+        ],
+      ]}
+    />
+  ),
+};
+
+const toggleLabelStory = {
+  args: { children: "Weekly", presentation: "label" },
+  render: (args) => <Toggle {...args} />,
+} satisfies Meta<typeof Toggle>;
+
+type ToggleLabelStory = StoryObj<typeof toggleLabelStory & { component: typeof Toggle }>;
+
+export const ToggleLabelDefault: ToggleLabelStory = {
+  ...toggleLabelStory,
+};
+
+export const ToggleLabelSelected: ToggleLabelStory = {
+  ...toggleLabelStory,
+  args: { ...toggleLabelStory.args, pressed: true },
+};
+
+export const ToggleLabelDisabled: ToggleLabelStory = {
+  ...toggleLabelStory,
+  args: { ...toggleLabelStory.args, disabled: true },
+};
+
+export const ToggleLabelAllVariants: ToggleLabelStory = {
+  ...toggleLabelStory,
+  parameters: { layout: "padded" },
+  render: () => (
+    <VariantGallery
+      variants={[
+        [
+          "Default",
+          <Toggle key="Default" presentation="label">
+            Weekly
+          </Toggle>,
+        ],
+        [
+          "Selected",
+          <Toggle defaultPressed key="Selected" presentation="label">
+            Monthly
+          </Toggle>,
+        ],
+        [
+          "Disabled",
+          <Toggle disabled key="Disabled" presentation="label">
             Yearly
           </Toggle>,
         ],

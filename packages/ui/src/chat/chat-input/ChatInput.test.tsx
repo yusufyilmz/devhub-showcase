@@ -38,6 +38,16 @@ describe("ChatInput", () => {
     expect(screen.getByRole("button", { name: "Send" }).hasAttribute("disabled")).toBe(true);
   });
 
+  it("returns focus to the field after Clear without sending", () => {
+    const { field, props } = renderInput({ onClear: vi.fn(), value: "Hello" });
+    const clear = screen.getByRole("button", { name: "Clear" });
+    clear.focus();
+    fireEvent.click(clear);
+    expect(document.activeElement).toBe(field);
+    expect(props.onClear).toHaveBeenCalledOnce();
+    expect(props.onSend).not.toHaveBeenCalled();
+  });
+
   it("reports typing through onChange", () => {
     const { field, props } = renderInput();
     fireEvent.change(field, { target: { value: "Hi" } });

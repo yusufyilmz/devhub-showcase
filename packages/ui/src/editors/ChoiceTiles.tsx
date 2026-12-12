@@ -3,6 +3,9 @@ import { type ReactNode, useId } from "react";
 import { cn } from "cn";
 import { Check } from "lucide-react";
 
+import { Input } from "../forms/input";
+import { Label } from "../forms/label";
+
 export type ChoiceTile = {
   id: string;
   label: string;
@@ -54,15 +57,16 @@ export function ChoiceTiles({
       role="radiogroup"
     >
       {options.map((option) => (
-        <label
+        <Label
           className={cn(
             "group/tile relative grid min-w-0 rounded-lg border border-border bg-card p-s transition-colors hover:border-primary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring has-[:not(:disabled)]:cursor-pointer has-[:disabled]:opacity-60",
             row ? "grid-cols-[auto_minmax(0,1fr)] items-center gap-s" : "content-start gap-xs",
           )}
           data-slot="choice-tile"
           key={option.id}
+          unstyled
         >
-          <input
+          <Input
             aria-describedby={option.description ? `${name}-${option.id}-description` : undefined}
             aria-labelledby={`${name}-${option.id}-label`}
             checked={value === option.id}
@@ -71,6 +75,7 @@ export function ChoiceTiles({
             name={name}
             onChange={() => onValueChange?.(option.id)}
             type="radio"
+            unstyled
             value={option.id}
           />
           {option.preview && (
@@ -98,7 +103,7 @@ export function ChoiceTiles({
             )}
           </span>
           {row && <CheckBadge className="absolute -top-2 -right-2 ring-2 ring-card" />}
-        </label>
+        </Label>
       ))}
     </div>
   );

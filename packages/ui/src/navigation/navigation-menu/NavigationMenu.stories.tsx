@@ -9,6 +9,7 @@ import {
   Rocket,
   Wand2,
 } from "lucide-react";
+import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
@@ -16,14 +17,14 @@ import { Card } from "../../cards/card";
 import { Background } from "../../layout/background";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Eyebrow } from "../../typography/eyebrow";
+import { MenuItems } from "./MenuItems";
 import { NavigationMenu } from "./NavigationMenu";
 import { NavigationMenuDestination } from "./NavigationMenuDestination";
 import { NavigationMenuNavbarItem } from "./NavigationMenuNavbarItem";
 import { NavigationMenuPanel } from "./NavigationMenuPanel";
 
-const meta = {
+const navigationMenuStory = {
   args: { "aria-label": "Main", viewport: true },
-  component: NavigationMenu,
   decorators: [
     (Story) => (
       <div className="p-s">
@@ -32,12 +33,25 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen" },
+} satisfies Meta<typeof NavigationMenu>;
+
+const meta = {
+  component: NavigationMenu,
+  subcomponents: {
+    MenuItems,
+    NavigationMenuDestination,
+    NavigationMenuNavbarItem,
+    NavigationMenuPanel,
+  },
   tags: ["autodocs"],
   title: "UI/Navigation/Navigation Menu",
 } satisfies Meta<typeof NavigationMenu>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+
+type NavigationMenuStory = StoryObj<
+  typeof navigationMenuStory & { component: typeof NavigationMenu }
+>;
 
 const build = [
   { description: "Start with a complete page.", icon: <LayoutTemplate />, title: "Templates" },
@@ -45,12 +59,14 @@ const build = [
   { description: "Browse the shared UI library.", icon: <Boxes />, title: "Components" },
   { description: "See how components fit together.", icon: <Puzzle />, title: "Patterns" },
 ];
+
 const resources = [
   { description: "Go from idea to your first page.", icon: <Rocket />, title: "Getting started" },
   { description: "Guides and practical examples.", icon: <BookOpen />, title: "Documentation" },
   { description: "Explore what others are making.", icon: <Compass />, title: "Showcase" },
   { description: "The latest additions to the studio.", icon: <Wand2 />, title: "What’s new" },
 ];
+
 const slug = (title: string) => `#${title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
 function ExplorePanel() {
@@ -107,7 +123,8 @@ function ExplorePanel() {
   );
 }
 
-export const Default: Story = {
+export const Default: NavigationMenuStory = {
+  ...navigationMenuStory,
   render: (args) => (
     <NavigationMenu {...args}>
       <NavigationMenuNavbarItem label="Overview" value="overview" />
@@ -119,7 +136,8 @@ export const Default: Story = {
   ),
 };
 
-export const OpenPanel: Story = {
+export const OpenPanel: NavigationMenuStory = {
+  ...navigationMenuStory,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Explore" }));
     // The panel fades in, so it reads as hidden for the first frame.
@@ -141,8 +159,9 @@ export const OpenPanel: Story = {
   render: Default.render,
 };
 
-export const InlinePanels: Story = {
-  args: { viewport: false },
+export const InlinePanels: NavigationMenuStory = {
+  ...navigationMenuStory,
+  args: { ...navigationMenuStory.args, viewport: false },
   render: Default.render,
 };
 
@@ -169,7 +188,8 @@ function MenuExample({ viewport }: { viewport: boolean }) {
   );
 }
 
-export const AllVariants: Story = {
+export const AllVariants: NavigationMenuStory = {
+  ...navigationMenuStory,
   play: async ({ canvas, userEvent }) => {
     const menu = canvas.getByRole("navigation", { name: "Shared viewport menu" });
     const trigger = within(menu).getByRole("button", { name: "Explore" });
@@ -193,5 +213,252 @@ export const AllVariants: Story = {
         ["Inline panel", <MenuExample key="inline-panel" viewport={false} />],
       ]}
     />
+  ),
+};
+
+const menuItemsStory = {
+  args: {
+    "aria-label": "Portfolio sections",
+    items: [
+      { active: true, href: "#about", label: "About" },
+      { href: "#experience", label: "Experience" },
+      { href: "#projects", label: "Projects" },
+      { href: "#skills", label: "Skills" },
+      { href: "#education", label: "Education" },
+      { href: "#testimonials", label: "Testimonials" },
+    ],
+    layout: "horizontal",
+  },
+  parameters: { layout: "padded" },
+  render: (args) => <MenuItems {...args} />,
+} satisfies Meta<typeof MenuItems>;
+
+type MenuItemsStory = StoryObj<typeof menuItemsStory & { component: typeof MenuItems }>;
+
+export const MenuItemsHorizontal: MenuItemsStory = {
+  ...menuItemsStory,
+};
+
+export const MenuItemsVertical: MenuItemsStory = {
+  ...menuItemsStory,
+  args: { ...menuItemsStory.args, layout: "vertical" },
+};
+
+export const MenuItemsAllVariants: MenuItemsStory = {
+  ...menuItemsStory,
+  parameters: { ...menuItemsStory.parameters, layout: "padded" },
+  render: (args) => (
+    <VariantGallery
+      variants={[
+        [
+          "Horizontal",
+          <MenuItems key="horizontal" {...args} aria-label="Horizontal portfolio sections" />,
+        ],
+        [
+          "Vertical",
+          <MenuItems
+            key="vertical"
+            {...args}
+            aria-label="Vertical portfolio sections"
+            layout="vertical"
+          />,
+        ],
+      ]}
+      wide
+    />
+  ),
+};
+
+const navigationMenuDestinationStory = {
+  args: {
+    description: "Start with a complete page.",
+    href: "#templates",
+    presentation: "prominent",
+    title: "Templates",
+  },
+  render: (args) => (
+    <NavigationMenu aria-label="Main" defaultValue="open" viewport={false}>
+      <NavigationMenuNavbarItem label="Explore" value="open">
+        <NavigationMenuPanel className="w-80">
+          <NavigationMenuDestination {...args} />
+        </NavigationMenuPanel>
+      </NavigationMenuNavbarItem>
+    </NavigationMenu>
+  ),
+} satisfies Meta<typeof NavigationMenuDestination>;
+
+type NavigationMenuDestinationStory = StoryObj<
+  typeof navigationMenuDestinationStory & { component: typeof NavigationMenuDestination }
+>;
+
+export const NavigationMenuDestinationProminent: NavigationMenuDestinationStory = {
+  ...navigationMenuDestinationStory,
+};
+
+export const NavigationMenuDestinationQuiet: NavigationMenuDestinationStory = {
+  ...navigationMenuDestinationStory,
+  args: { ...navigationMenuDestinationStory.args, presentation: "quiet" },
+};
+
+export const NavigationMenuDestinationAllVariants: NavigationMenuDestinationStory = {
+  ...navigationMenuDestinationStory,
+  parameters: { layout: "padded" },
+  render: (args) => (
+    <NavigationMenuPrimitive.Root aria-label="Destination examples">
+      <VariantGallery
+        variants={[
+          [
+            "Prominent",
+            <NavigationMenuDestination key="prominent" {...args} presentation="prominent" />,
+          ],
+          ["Quiet", <NavigationMenuDestination key="quiet" {...args} presentation="quiet" />],
+        ]}
+        wide
+      />
+    </NavigationMenuPrimitive.Root>
+  ),
+};
+
+const navigationMenuNavbarItemStory = {
+  args: { label: "Explore", showChevron: false, value: "explore" },
+  render: (args) => (
+    <NavigationMenu aria-label="Main">
+      <NavigationMenuNavbarItem {...args} />
+    </NavigationMenu>
+  ),
+} satisfies Meta<typeof NavigationMenuNavbarItem>;
+
+type NavigationMenuNavbarItemStory = StoryObj<
+  typeof navigationMenuNavbarItemStory & { component: typeof NavigationMenuNavbarItem }
+>;
+
+export const NavigationMenuNavbarItemDefault: NavigationMenuNavbarItemStory = {
+  ...navigationMenuNavbarItemStory,
+};
+
+export const NavigationMenuNavbarItemActive: NavigationMenuNavbarItemStory = {
+  ...navigationMenuNavbarItemStory,
+  args: { ...navigationMenuNavbarItemStory.args, active: true },
+};
+
+export const NavigationMenuNavbarItemWithChevron: NavigationMenuNavbarItemStory = {
+  ...navigationMenuNavbarItemStory,
+  args: { ...navigationMenuNavbarItemStory.args, showChevron: true },
+};
+
+export const NavigationMenuNavbarItemAllVariants: NavigationMenuNavbarItemStory = {
+  ...navigationMenuNavbarItemStory,
+  parameters: { layout: "padded" },
+  render: (args) => (
+    <VariantGallery
+      variants={[
+        [
+          "Default",
+          <NavigationMenu aria-label="Default navigation item" key="default">
+            <NavigationMenuNavbarItem {...args} value="default" />
+          </NavigationMenu>,
+        ],
+        [
+          "Active",
+          <NavigationMenu aria-label="Active navigation item" key="active">
+            <NavigationMenuNavbarItem {...args} active value="active" />
+          </NavigationMenu>,
+        ],
+        [
+          "With chevron",
+          <NavigationMenu aria-label="Navigation item with chevron" key="with-chevron">
+            <NavigationMenuNavbarItem {...args} showChevron value="chevron">
+              <NavigationMenuPanel>Explore the UI library.</NavigationMenuPanel>
+            </NavigationMenuNavbarItem>
+          </NavigationMenu>,
+        ],
+      ]}
+    />
+  ),
+};
+
+const navigationMenuPanelStory = {
+  parameters: { layout: "padded" },
+  render: (args) => <NavigationMenuPanel {...args} />,
+} satisfies Meta<typeof NavigationMenuPanel>;
+
+type NavigationMenuPanelStory = StoryObj<
+  typeof navigationMenuPanelStory & { component: typeof NavigationMenuPanel }
+>;
+
+const destinations = (
+  <div className="flex flex-col gap-s">
+    <p className="text-xs font-medium text-muted-foreground">Destinations</p>
+    <NavigationMenuDestination
+      description="Start with a complete page."
+      href="#templates"
+      title="Templates"
+    />
+  </div>
+);
+
+const navigationMenuPanelResources = (
+  <div className="flex flex-col gap-s">
+    <p className="text-xs font-medium text-muted-foreground">Resources</p>
+    <NavigationMenuDestination
+      description="Read the guides."
+      href="#guides"
+      presentation="quiet"
+      title="Guides"
+    />
+  </div>
+);
+
+const featured = (
+  <div className="flex flex-col gap-s">
+    <p className="text-xs font-medium text-muted-foreground">Featured</p>
+    <p className="text-sm text-foreground">Sample content for the featured column.</p>
+  </div>
+);
+
+export const NavigationMenuPanelThreeColumns: NavigationMenuPanelStory = {
+  ...navigationMenuPanelStory,
+  render: (args) => (
+    <NavigationMenuPrimitive.Root>
+      <NavigationMenuPanel {...args}>
+        {destinations}
+        {navigationMenuPanelResources}
+        {featured}
+      </NavigationMenuPanel>
+    </NavigationMenuPrimitive.Root>
+  ),
+};
+
+export const NavigationMenuPanelAllVariants: NavigationMenuPanelStory = {
+  ...navigationMenuPanelStory,
+  render: (args) => (
+    <NavigationMenuPrimitive.Root aria-label="Panel examples">
+      <VariantGallery
+        variants={[
+          [
+            "One column",
+            <NavigationMenuPanel key="one-column" {...args}>
+              {destinations}
+            </NavigationMenuPanel>,
+          ],
+          [
+            "Two columns",
+            <NavigationMenuPanel key="two-columns" {...args}>
+              {destinations}
+              {navigationMenuPanelResources}
+            </NavigationMenuPanel>,
+          ],
+          [
+            "Three columns",
+            <NavigationMenuPanel key="three-columns" {...args}>
+              {destinations}
+              {navigationMenuPanelResources}
+              {featured}
+            </NavigationMenuPanel>,
+          ],
+        ]}
+        wide
+      />
+    </NavigationMenuPrimitive.Root>
   ),
 };

@@ -9,6 +9,8 @@ import { getMessages } from "@mezatonline/i18n";
 
 import { SellerItemsPage } from "@/app/views/seller-items/seller-items-page";
 
+import { chooseOption, openOptions } from "./select-field.mjs";
+
 const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh }),
@@ -64,21 +66,24 @@ describe("seller listings", () => {
     const { saveItem } = renderSellerItems();
     const category = screen.getByLabelText("Category", { exact: true });
     const subcategory = screen.getByLabelText("Subcategory", { exact: true });
-    expect(category.required).toBe(true);
-    expect(subcategory.required).toBe(true);
+    expect(category.getAttribute("aria-required")).toBe("true");
+    expect(subcategory.getAttribute("aria-required")).toBe("true");
     expect(subcategory.disabled).toBe(true);
 
-    fireEvent.change(category, { target: { value: "antiques-and-collectibles" } });
-    expect(within(subcategory).queryByRole("option", { name: /archaeological/i })).toBeNull();
-    fireEvent.change(subcategory, { target: { value: "clocks-and-watches" } });
+    chooseOption(category, "antiques-and-collectibles");
+    expect(
+      within(openOptions(subcategory)).queryByRole("option", { name: /archaeological/i }),
+    ).toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    chooseOption(subcategory, "clocks-and-watches");
     expect(screen.getByText("Standard review")).toBeTruthy();
-    fireEvent.change(subcategory, { target: { value: "coins-and-medals" } });
+    chooseOption(subcategory, "coins-and-medals");
     expect(screen.getByText("Documentation required")).toBeTruthy();
 
-    fireEvent.change(category, { target: { value: "electronics" } });
+    chooseOption(category, "electronics");
     expect(subcategory.value).toBe("");
     expect(screen.queryByText("Documentation required")).toBeNull();
-    fireEvent.change(subcategory, { target: { value: "phones" } });
+    chooseOption(subcategory, "phones");
     fireEvent.change(screen.getByLabelText("Item title"), { target: { value: "Used phone" } });
     saveItem.mockResolvedValue({ error: "" });
     fireEvent.submit(category.form);

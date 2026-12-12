@@ -14,6 +14,7 @@ import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { Typography } from "../../typography/typography";
 import { Card } from "../card";
 
 /** Let opacity settle before the row finishes opening. */
@@ -267,10 +268,18 @@ export function RevealCard({
             {media}
           </div>
         ) : null}
-        <h3 className="text-xl font-semibold leading-6.5 tracking-tight text-foreground">
+        <Typography
+          as="h3"
+          className="text-xl font-semibold leading-6.5 tracking-tight text-foreground"
+          variant="inherit"
+        >
           {heading}
-        </h3>
-        {subtitle ? <p className="mt-xs text-sm text-muted-foreground">{subtitle}</p> : null}
+        </Typography>
+        {subtitle ? (
+          <Typography as="p" className="mt-xs text-sm text-muted-foreground" variant="inherit">
+            {subtitle}
+          </Typography>
+        ) : null}
         {brief ? (
           <div
             aria-hidden={open}
@@ -278,7 +287,13 @@ export function RevealCard({
             data-slot="reveal-card-brief"
           >
             <div className="min-h-0 overflow-hidden">
-              <p className="line-clamp-2 pt-2.5 text-sm leading-5 text-muted-foreground">{brief}</p>
+              <Typography
+                as="p"
+                className="line-clamp-2 pt-2.5 text-sm leading-5 text-muted-foreground"
+                variant="inherit"
+              >
+                {brief}
+              </Typography>
             </div>
           </div>
         ) : null}
@@ -297,9 +312,14 @@ export function RevealCard({
             <div className={detailsTextClass}>
               {details}
               {credit ? (
-                <p className="mt-5 text-xs text-muted-foreground" data-slot="reveal-card-credit">
+                <Typography
+                  as="p"
+                  className="mt-5 text-xs text-muted-foreground"
+                  data-slot="reveal-card-credit"
+                  variant="inherit"
+                >
                   {credit}
-                </p>
+                </Typography>
               ) : null}
             </div>
           </div>

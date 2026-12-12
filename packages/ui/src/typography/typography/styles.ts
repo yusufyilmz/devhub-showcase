@@ -1,8 +1,7 @@
 import { cva } from "class-variance-authority";
 
-export const typographyVariants = cva("font-normal text-foreground", {
+export const typographyVariants = cva("", {
   defaultVariants: {
-    align: "left",
     decoration: "none",
     truncate: "none",
     variant: "body1",
@@ -60,6 +59,7 @@ export const typographyVariants = cva("font-normal text-foreground", {
       h5: "text-lg font-semibold leading-tight tracking-tight",
       h6: "text-base font-semibold leading-tight tracking-tight",
       info: "text-sm leading-[1.4] text-[color:color-mix(in_srgb,var(--info)_50%,var(--foreground))]",
+      inherit: "",
       large: "text-lg leading-relaxed",
       lead: "text-lg leading-relaxed font-medium",
       muted: "text-sm leading-[1.4] text-muted-foreground",

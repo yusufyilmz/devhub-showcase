@@ -1,9 +1,8 @@
 import type { ComponentProps } from "react";
 
-import { safeLink } from "@shared/utils";
-
 import { cn } from "../../theme/cn";
 import { Media } from "../media/Media";
+import { isNativeVideo } from "../media/sources";
 
 export type VideoPlayerProps = Omit<ComponentProps<"figure">, "children" | "title"> & {
   /** `native` plays a file directly. `embed` loads a YouTube video after the visitor consents. */
@@ -23,8 +22,6 @@ export type VideoPlayerProps = Omit<ComponentProps<"figure">, "children" | "titl
   unloadLabel?: string;
 };
 
-const nativeVideo = /\.(mp4|webm|ogg|ogv)(?:[?#]|$)/i;
-
 /** A video with an optional caption. Native files play directly; embeds wait for consent. */
 export function VideoPlayer({
   source = "native",
@@ -41,12 +38,16 @@ export function VideoPlayer({
   ...props
 }: VideoPlayerProps) {
   const narrow = viewport === "narrow";
-  const nativeSource = Boolean(src && safeLink(src) && nativeVideo.test(src));
-  const posterSource = poster && safeLink(poster) ? poster : undefined;
+  const nativeSource = isNativeVideo(src);
 
   return (
-    <figure
-      className={cn("grid min-w-0 gap-sm", narrow ? "max-w-[20.5rem]" : "w-full", className)}
+    <Media
+      caption={caption}
+      className={cn(
+        "grid min-w-0 gap-sm rounded-none border-0 bg-transparent p-0 shadow-none [&>figcaption]:px-0 [&>figcaption]:leading-normal",
+        narrow ? "max-w-[20.5rem]" : "w-full",
+        className,
+      )}
       data-slot="video-player"
       data-source={source}
       data-viewport={viewport}
@@ -63,28 +64,14 @@ export function VideoPlayer({
           />
         ) : null
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg [[data-slot=media]_&]:shadow-none [[data-slot=collection-media]_&]:shadow-none">
-          {/* biome-ignore lint/a11y/useMediaCaption: captions are rendered whenever the caller supplies a captions file. */}
-          <video
-            aria-label={title}
-            className="aspect-video w-full bg-muted object-cover"
-            controls
-            playsInline
-            poster={posterSource}
-            preload="none"
-            src={src}
-          >
-            {captionsUrl && safeLink(captionsUrl) && (
-              <track default kind="captions" label="Captions" src={captionsUrl} />
-            )}
-          </video>
-        </div>
+        <Media
+          captionsUrl={captionsUrl}
+          className="gap-0 overflow-hidden rounded-2xl border-border p-0 [[data-slot=media]_&]:shadow-none [&>video]:rounded-none [&>video]:object-cover [&>video]:ring-0"
+          imageUrl={poster}
+          title={title}
+          videoUrl={src}
+        />
       )}
-      {caption && (
-        <figcaption className="text-base leading-normal wrap-anywhere text-muted-foreground">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
+    </Media>
   );
 }

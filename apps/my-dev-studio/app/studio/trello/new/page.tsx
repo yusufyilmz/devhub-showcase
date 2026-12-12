@@ -2,11 +2,11 @@ import { notFound } from "next/navigation";
 
 import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import { TrelloBoardCreateForm } from "@shared/trello/pages";
-import { Feedback } from "@shared/ui_old/feedback";
-import { StudioHeading } from "@shared/ui_old/portfolio";
-import { StudioButton } from "@shared/ui_old/studio-button";
+import { Button } from "@shared/ui/button";
+import { Toast } from "@shared/ui/toast";
 
 import { trelloConfig } from "@/services/trello/get-config";
+import { StudioPageHeading } from "@/views/studio/studio-page-heading";
 
 import { createTrelloBoard } from "./actions";
 
@@ -21,7 +21,7 @@ export default async function CreateTrelloBoardPage() {
       className="studio mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 sm:px-8"
       id="admin-content"
     >
-      <StudioHeading
+      <StudioPageHeading
         description="The board will be created under the Trello account connected to this Studio."
         eyebrow="Trello boards"
         title="Create a Trello board"
@@ -29,15 +29,20 @@ export default async function CreateTrelloBoardPage() {
       {trelloConfig() ? (
         <TrelloBoardCreateForm action={createTrelloBoard} boardsHref="/studio/trello" />
       ) : (
-        <Feedback
-          description="Configure server-side Trello credentials before creating boards."
+        <Toast
+          description={
+            <>
+              Configure server-side Trello credentials before creating boards.
+              <span className="mt-xs block">
+                <Button href="/studio/trello" presentation="expressive" variant="subtle">
+                  Back to boards
+                </Button>
+              </span>
+            </>
+          }
           title="Trello is not connected"
-          variant="info"
-        >
-          <StudioButton href="/studio/trello" variant="subtle">
-            Back to boards
-          </StudioButton>
-        </Feedback>
+          type="info"
+        />
       )}
     </main>
   );

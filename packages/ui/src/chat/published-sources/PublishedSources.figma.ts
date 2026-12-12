@@ -4,9 +4,11 @@
 
 import figma from "figma";
 
+const instance = figma.selectedInstance;
+
 export default {
   example: figma.code`<PublishedSources>
-  {${figma.children("Source links#1346:212")}}
+  ${instance.getSlot("Source links")}
 </PublishedSources>`,
   id: "mydevstudio-v2-published-sources",
   imports: ['import { PublishedSources } from "@shared/ui/published-sources";'],

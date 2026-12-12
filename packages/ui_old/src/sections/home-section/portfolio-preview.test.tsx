@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { PortfolioPreview } from "./portfolio-preview";
@@ -7,18 +7,23 @@ describe("PortfolioPreview", () => {
   afterEach(() => {
     cleanup();
   });
-  it("switches the example between portfolio and PDF with labelled tabs and keyboard navigation", () => {
+  it("switches the example between portfolio and PDF with labelled tabs and keyboard navigation", async () => {
     render(<PortfolioPreview />);
     const portfolio = screen.getByRole("tab", { name: "Portfolio" });
     const cv = screen.getByRole("tab", { name: "CV" });
+    const portfolioPanel = screen.getByRole("tabpanel");
+    const portfolioPanelId = portfolioPanel.id;
+    expect(portfolio.getAttribute("aria-controls")).toBe(portfolioPanelId);
+    expect(cv.getAttribute("aria-controls")).not.toBe(portfolioPanelId);
     expect(portfolio.getAttribute("aria-selected")).toBe("true");
+    portfolio.focus();
     fireEvent.keyDown(portfolio, { key: "ArrowRight" });
-    expect(cv.getAttribute("aria-selected")).toBe("true");
+    await waitFor(() => expect(cv.getAttribute("aria-selected")).toBe("true"));
     expect(document.activeElement).toBe(cv);
     expect(screen.getByRole("tabpanel").getAttribute("aria-labelledby")).toBe(cv.id);
     expect(screen.getByText("YOUR DOWNLOADABLE CV")).toBeTruthy();
     fireEvent.keyDown(cv, { key: "Home" });
-    expect(portfolio.getAttribute("aria-selected")).toBe("true");
+    await waitFor(() => expect(portfolio.getAttribute("aria-selected")).toBe("true"));
     expect(document.activeElement).toBe(portfolio);
     fireEvent.click(screen.getByRole("button", { name: /Preview your CV/ }));
     expect(cv.getAttribute("aria-selected")).toBe("true");

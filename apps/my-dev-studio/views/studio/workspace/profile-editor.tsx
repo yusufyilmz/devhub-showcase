@@ -50,9 +50,9 @@ import {
   portfolioTypes,
 } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { Card } from "@shared/ui_old/cards";
 import { AgentCompanion } from "@shared/ui_old/chat";
 import { studioEditorGuide } from "@shared/ui_old/chat/guides";
 import { DraftPreviewPane } from "@shared/ui_old/portfolio/draft-preview-pane";
@@ -62,10 +62,10 @@ import { EditorWorkspace } from "@shared/ui_old/portfolio/editor-workspace";
 import { ResponsivePortfolioPreview } from "@shared/ui_old/portfolio/preview";
 import { ProfileFields } from "@shared/ui_old/portfolio/profile-fields";
 import type { SetupStep } from "@shared/ui_old/portfolio/recovery-types";
-import { StudioHeading } from "@shared/ui_old/portfolio/studio-heading";
 import { useDraftRecovery } from "@shared/ui_old/portfolio/use-draft-recovery";
 import { usePortfolioHistory } from "@shared/ui_old/portfolio/use-portfolio-history";
-import { StudioButton } from "@shared/ui_old/studio-button";
+
+import { StudioPageHeading } from "@/views/studio/studio-page-heading";
 
 import type { SetupPosition } from "./portfolio-setup";
 
@@ -426,9 +426,9 @@ export function ProfileEditor({
   const view = workspaceView;
   const editorActions = (
     <>
-      <StudioButton disabled={!canSave} type="submit">
+      <Button disabled={!canSave} presentation="expressive" type="submit">
         {busy ? "Saving…" : "Save changes"}
-      </StudioButton>
+      </Button>
       <Button
         disabled={busy}
         onClick={() => {
@@ -497,35 +497,37 @@ export function ProfileEditor({
             items: group.items.filter((item) => availableTabs.includes(item)),
           }))}
           heading={
-            <StudioHeading
+            <StudioPageHeading
               actions={
                 <>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <StudioButton
+                    <Button
                       disabled={editorDisabled}
                       onClick={arrangeLayout}
+                      presentation="expressive"
                       type="button"
                       variant="subtle"
                     >
                       Arrange layout
-                    </StudioButton>
-                    <StudioButton
+                    </Button>
+                    <Button
                       disabled={editorDisabled}
                       onClick={
                         saved.profile.templateChosen === false
                           ? () => setStep("template")
                           : startFromScratch
                       }
+                      presentation="expressive"
                       type="button"
                       variant="subtle"
                     >
                       {saved.profile.templateChosen === false
                         ? "Resume setup"
                         : "Start from scratch"}
-                    </StudioButton>
-                    <StudioButton href="/studio/billing" variant="subtle">
+                    </Button>
+                    <Button href="/studio/billing" presentation="expressive" variant="subtle">
                       Plan and usage
-                    </StudioButton>
+                    </Button>
                   </div>
                   <div
                     className="studio-editor-actions [display:flex] [flex-wrap:wrap] [gap:10px] [align-items:center] [&[hidden]]:[display:none]"
@@ -550,7 +552,7 @@ export function ProfileEditor({
                 <span>{dirty ? "You have unsaved changes" : "All changes saved"}</span>
                 <span className="border-l border-border pl-3.5">Revision {saved.revision}</span>
               </div>
-            </StudioHeading>
+            </StudioPageHeading>
           }
           notice={workspaceNotice(recovery, busy, message)}
           onNavigate={(next) => {
@@ -645,7 +647,7 @@ export function ProfileEditor({
             <p>
               Save your draft to update your CV. Publish separately to update the public version.
             </p>
-            <StudioButton
+            <Button
               disabled={!canSave}
               onClick={() => {
                 if (window.confirm("Discard unpublished changes?")) {
@@ -659,11 +661,12 @@ export function ProfileEditor({
                   setMessage("");
                 }
               }}
+              presentation="expressive"
               type="button"
               variant="subtle"
             >
               Discard changes
-            </StudioButton>
+            </Button>
           </footer>
           <details className="editor-draft-tools [padding-top:20px] [margin-top:28px] [border-top:1px_solid_var(--border)] [&_>_summary]:[font-size:13px] [color:var(--muted-foreground)] [cursor:pointer] [&[open]_>_summary]:[margin-bottom:16px]">
             <summary>Draft tools · checklist, undo & recovery</summary>
@@ -816,7 +819,7 @@ function SharingSettings({
   managed: boolean;
 }) {
   return (
-    <Card asChild layout="plain" surface="portfolio">
+    <Card asChild layout="plain">
       <div className="editor-card mb-[18px] rounded-[14px] border border-border bg-card p-7 max-[767px]:p-[18px] studio-sharing my-6 flex flex-wrap items-center gap-4 [&_label]:flex [&_label]:items-center [&_label]:gap-2.5 [&_input]:w-auto [&_p]:w-full [&_p]:text-[13px] [&_p]:text-muted-foreground">
         <LibraryLabel htmlFor="cv-username">Username</LibraryLabel>
         <Input
@@ -837,9 +840,9 @@ function SharingSettings({
           The public link changes only when you publish the saved username.
         </p>
         {publication}
-        <StudioButton href={downloadHref} variant="subtle">
+        <Button href={downloadHref} presentation="expressive" variant="subtle">
           Download my saved CV
-        </StudioButton>
+        </Button>
       </div>
     </Card>
   );

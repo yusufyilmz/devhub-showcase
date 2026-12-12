@@ -11,15 +11,18 @@ import type {
 } from "@shared/types";
 import { layoutSupportsRegion, pageRegionIds } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import {
+  type PreviewAppearance,
+  type PreviewDevice,
+  PreviewToolbar,
+} from "@shared/ui/preview-toolbar";
 import { Switch } from "@shared/ui/switch";
-import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui_old/layout";
 import { NativeSelect } from "@shared/ui_old/native-select";
 import {
   PageForgeLayoutPicker,
   PageForgePageComposition,
   useSystemPageForgeTheme,
 } from "@shared/ui_old/pageforge";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import {
   draftAssetPath,
@@ -135,30 +138,32 @@ export function PageBuilder({
     >
       <div className="flex flex-wrap items-start justify-between gap-sm">
         <div>
-          <StudioButton href={sitePath(siteId)} variant="link">
+          <Button href={sitePath(siteId)} presentation="expressive" variant="link">
             Site settings
-          </StudioButton>
+          </Button>
           <h1 className="text-3xl font-semibold tracking-tight">
             Edit {editor.draft.document.title}
           </h1>
         </div>
         <div className="flex flex-wrap gap-sm">
           {active && !editor.hasEdits && !dirty && !locked && (
-            <StudioButton
+            <Button
               href={pageForgeSectionAssistantPath(siteId, pageId, active.id)}
+              presentation="expressive"
               variant="outline"
             >
               Revise selected section with AI
-            </StudioButton>
+            </Button>
           )}
-          <StudioButton
+          <Button
             href={previewPath(siteId, pageId)}
+            presentation="expressive"
             rel="noopener"
             target="_blank"
             variant="outline"
           >
             Open saved preview
-          </StudioButton>
+          </Button>
           <Button
             disabled={editor.busy || editor.conflict || !editor.hasEdits}
             onClick={editor.save}

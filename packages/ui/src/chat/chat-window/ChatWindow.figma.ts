@@ -16,12 +16,11 @@ function text(name: string) {
 }
 
 const noteLayer = instance.findInstance("Chat privacy note");
-const note = noteLayer.type === "INSTANCE" ? noteLayer.getString("Note#990:23") : undefined;
+const note = noteLayer.type === "INSTANCE" ? noteLayer.getString("Note") : undefined;
 const composerLayer = instance.findInstance("Chat composer");
 const messageField =
   composerLayer.type === "INSTANCE" ? composerLayer.findInstance("Message field") : undefined;
-const placeholder =
-  messageField?.type === "INSTANCE" ? messageField.getString("Text#199:6") : undefined;
+const placeholder = messageField?.type === "INSTANCE" ? messageField.getString("Text") : undefined;
 const composer = placeholder
   ? figma.code` composer={{ ...composer, placeholder: ${JSON.stringify(placeholder)} }}`
   : figma.code` composer={composer}`;
@@ -29,7 +28,7 @@ const starters = !started ? figma.code` starters={starters}` : undefined;
 const thread = started ? figma.code`>{messages}</ChatWindow>` : " />";
 
 export default {
-  example: figma.code`<ChatWindow${renderProp("context", context)}${renderProp("started", started || undefined)}${renderProp("title", text("Title") ?? "")}${renderProp("titleAccent", text("Accent title"))}${renderProp("eyebrow", text("Assistant eyebrow"))}${renderProp("description", text("Description"))}${renderProp("note", note)}${composer}${starters}${thread}`,
+  example: figma.code`<ChatWindow${renderProp("context", context)}${renderProp("started", started || undefined)}${started ? figma.code` title={title}` : renderProp("title", text("Title"))}${renderProp("titleAccent", text("Accent title"))}${renderProp("eyebrow", text("Assistant eyebrow"))}${renderProp("description", text("Description"))}${renderProp("note", note)}${composer}${starters}${thread}`,
   id: "mydevstudio-v2-chat-window",
   imports: ['import { ChatWindow } from "@shared/ui/chat-window";'],
   metadata: { nestable: true },

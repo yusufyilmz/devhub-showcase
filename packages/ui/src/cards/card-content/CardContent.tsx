@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "cn";
 
 import { Avatar } from "../../feedback/avatar";
+import { Typography } from "../../typography/typography";
 
 export type CardContentLayout = "overlay" | "split" | "stacked";
 export type CardContentSize = "sm" | "md" | "lg" | "xl";
@@ -196,17 +197,25 @@ export function CardContent({
       {layout === "split" ? null : byline}
       <div className={cn("flex flex-col gap-s", layout === "overlay" && "mt-auto")}>
         {title ? (
-          <h3 className={cn("font-semibold tracking-tight", sizing.title)}>{title}</h3>
+          <Typography
+            as="h3"
+            className={cn("font-semibold tracking-tight", sizing.title)}
+            variant="inherit"
+          >
+            {title}
+          </Typography>
         ) : null}
         {showDescription && description ? (
-          <p
+          <Typography
+            as="p"
             className={cn(
               size === "sm" ? "text-xs leading-4" : "text-sm leading-4.5",
               colors.muted,
             )}
+            variant="inherit"
           >
             {description}
-          </p>
+          </Typography>
         ) : null}
         {children}
       </div>

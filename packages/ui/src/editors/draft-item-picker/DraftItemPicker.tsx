@@ -1,6 +1,7 @@
 import { cn } from "cn";
 
 import { Switch } from "../../forms/switch";
+import { Typography } from "../../typography/typography";
 
 export type DraftItemOption = {
   id: string;
@@ -40,8 +41,14 @@ export function DraftItemPicker({
             key={item.id}
           >
             <div className="min-w-0 wrap-anywhere">
-              <p className="text-sm font-medium">{item.label}</p>
-              {item.detail && <p className="text-xs text-muted-foreground">{item.detail}</p>}
+              <Typography as="p" className="text-sm font-medium" variant="inherit">
+                {item.label}
+              </Typography>
+              {item.detail && (
+                <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
+                  {item.detail}
+                </Typography>
+              )}
             </div>
             {item.showSwitch !== false && (
               <Switch

@@ -1,22 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Activity, Briefcase, CreditCard, LayoutGrid } from "lucide-react";
+import { Activity, Briefcase, CreditCard, Globe, LayoutGrid } from "lucide-react";
 import { expect } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { QuickLinkItem } from "./QuickLinkItem";
 import { QuickLinks } from "./QuickLinks";
 
-const meta = {
+const quickLinksStory = {
   args: { "aria-label": "Quick links", layout: "row" },
   argTypes: { layout: { control: "inline-radio", options: ["row", "grid", "column"] } },
-  component: QuickLinks,
   parameters: { layout: "fullscreen" },
+} satisfies Meta<typeof QuickLinks>;
+
+const meta = {
+  component: QuickLinks,
+  subcomponents: { QuickLinkItem },
   tags: ["autodocs"],
   title: "UI/Navigation/Quick Links",
 } satisfies Meta<typeof QuickLinks>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+
+type QuickLinksStory = StoryObj<typeof quickLinksStory & { component: typeof QuickLinks }>;
 
 const destinations = [
   { description: "Drafts and published", href: "#sites", Icon: LayoutGrid, title: "All sites" },
@@ -30,7 +35,8 @@ const items = destinations.map(({ Icon, description, href, title }) => (
 ));
 
 /** Four across when the container is wide, two across when medium, one when narrow. */
-export const Row: Story = {
+export const Row: QuickLinksStory = {
+  ...quickLinksStory,
   play: async ({ canvas }) => {
     const group = canvas.getByRole("navigation", { name: "Quick links" });
     await expect(group.scrollWidth).toBeLessThanOrEqual(group.clientWidth);
@@ -45,8 +51,9 @@ export const Row: Story = {
   ),
 };
 
-export const Grid: Story = {
-  args: { layout: "grid" },
+export const Grid: QuickLinksStory = {
+  ...quickLinksStory,
+  args: { ...quickLinksStory.args, layout: "grid" },
   render: (args) => (
     <QuickLinks {...args} className="max-w-full" style={{ width: 704 }}>
       {items}
@@ -54,8 +61,9 @@ export const Grid: Story = {
   ),
 };
 
-export const Column: Story = {
-  args: { layout: "column" },
+export const Column: QuickLinksStory = {
+  ...quickLinksStory,
+  args: { ...quickLinksStory.args, layout: "column" },
   render: (args) => (
     <QuickLinks {...args} className="max-w-full" style={{ width: 343 }}>
       {items}
@@ -63,8 +71,9 @@ export const Column: Story = {
   ),
 };
 
-export const AllVariants: Story = {
-  parameters: { layout: "padded" },
+export const AllVariants: QuickLinksStory = {
+  ...quickLinksStory,
+  parameters: { ...quickLinksStory.parameters, layout: "padded" },
   render: (args) => (
     <VariantGallery
       variants={[
@@ -109,6 +118,59 @@ export const AllVariants: Story = {
         ],
       ]}
       wide
+    />
+  ),
+};
+
+const quickLinkItemStory = {
+  args: { description: "Drafts and published", href: "#", title: "All sites" },
+  parameters: { layout: "centered" },
+  render: (args) => <QuickLinkItem {...args} />,
+} satisfies Meta<typeof QuickLinkItem>;
+
+type QuickLinkItemStory = StoryObj<typeof quickLinkItemStory & { component: typeof QuickLinkItem }>;
+
+export const QuickLinkItemDefault: QuickLinkItemStory = {
+  ...quickLinkItemStory,
+  args: { ...quickLinkItemStory.args, icon: <Globe /> },
+};
+
+export const QuickLinkItemWithBadge: QuickLinkItemStory = {
+  ...quickLinkItemStory,
+  args: {
+    ...quickLinkItemStory.args,
+    badge: <span className="text-xs text-primary">New</span>,
+    icon: <Globe />,
+  },
+};
+
+export const QuickLinkItemDisabled: QuickLinkItemStory = {
+  ...quickLinkItemStory,
+  args: { ...quickLinkItemStory.args, disabled: true, href: undefined },
+};
+
+export const QuickLinkItemAllVariants: QuickLinkItemStory = {
+  ...quickLinkItemStory,
+  parameters: { ...quickLinkItemStory.parameters, layout: "padded" },
+  render: (args) => (
+    <VariantGallery
+      variants={[
+        ["Default", <QuickLinkItem key="default" {...args} icon={<Globe />} />],
+        [
+          "With badge",
+          <QuickLinkItem
+            key="with-badge"
+            {...args}
+            badge={<span className="text-xs text-primary">New</span>}
+            icon={<Globe />}
+          />,
+        ],
+        [
+          "Without indicator",
+          <QuickLinkItem key="without-indicator" {...args} icon={<Globe />} indicator={null} />,
+        ],
+        ["Disabled", <QuickLinkItem key="disabled" {...args} disabled href={undefined} />],
+      ]}
     />
   ),
 };

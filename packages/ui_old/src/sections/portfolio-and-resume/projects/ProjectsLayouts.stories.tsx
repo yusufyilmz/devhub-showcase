@@ -26,11 +26,8 @@ export const FeaturedAndAsymmetric: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-app1.svg?no-inline", import.meta.url).href}
-            />
-            <img alt="" src={new URL("./artwork/art-pf-app.svg?no-inline", import.meta.url).href} />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-app1.svg" />
+            <img alt="" src="/artwork/projects/art-pf-app.svg" />
           </picture>
         ),
         detail: "App · 2026",
@@ -40,14 +37,8 @@ export const FeaturedAndAsymmetric: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-posters1.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-pf-posters.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-posters1.svg" />
+            <img alt="" src="/artwork/projects/art-pf-posters.svg" />
           </picture>
         ),
         detail: "Print · 2025",
@@ -57,14 +48,8 @@ export const FeaturedAndAsymmetric: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-dashboard1.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-pf-dashboard.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-dashboard1.svg" />
+            <img alt="" src="/artwork/projects/art-pf-dashboard.svg" />
           </picture>
         ),
         detail: "Web · 2025",
@@ -74,14 +59,8 @@ export const FeaturedAndAsymmetric: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-identity1.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-pf-identity.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-identity1.svg" />
+            <img alt="" src="/artwork/projects/art-pf-identity.svg" />
           </picture>
         ),
         detail: "Identity · 2024",
@@ -104,14 +83,8 @@ export const CaseIndex: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-identity3.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-pf-identity2.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-identity3.svg" />
+            <img alt="" src="/artwork/projects/art-pf-identity2.svg" />
           </picture>
         ),
         detail: "Identity, packaging · 2026",
@@ -121,14 +94,8 @@ export const CaseIndex: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-mellow-signal1.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-mellow-signal.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-mellow-signal1.svg" />
+            <img alt="" src="/artwork/projects/art-mellow-signal.svg" />
           </picture>
         ),
         detail: "Campaign system · 2025",
@@ -138,14 +105,8 @@ export const CaseIndex: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-dashboard3.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-pf-dashboard2.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-dashboard3.svg" />
+            <img alt="" src="/artwork/projects/art-pf-dashboard2.svg" />
           </picture>
         ),
         detail: "Product design · 2025",
@@ -155,14 +116,8 @@ export const CaseIndex: Story = {
       {
         artwork: (
           <picture>
-            <source
-              media="(max-width: 40rem)"
-              srcSet={new URL("./artwork/art-pf-posters3.svg?no-inline", import.meta.url).href}
-            />
-            <img
-              alt=""
-              src={new URL("./artwork/art-pf-posters2.svg?no-inline", import.meta.url).href}
-            />
+            <source media="(max-width: 40rem)" srcSet="/artwork/projects/art-pf-posters3.svg" />
+            <img alt="" src="/artwork/projects/art-pf-posters2.svg" />
           </picture>
         ),
         detail: "Wayfinding, print · 2024",

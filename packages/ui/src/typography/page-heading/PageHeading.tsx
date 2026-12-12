@@ -1,6 +1,8 @@
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
 import { Eyebrow } from "../eyebrow";
+import { headingTextEffect, textEffectClass } from "../heading-styles";
 import {
   pageHeadingAccentStyles,
   pageHeadingGaps,
@@ -16,10 +18,14 @@ export function PageHeading({
   actions,
   children,
   className,
+  textEffect = "none",
 }: PageHeadingProps) {
   const centered = role === "centered-page";
   const marketing = role === "cinematic" || role === "landing";
   const Heading = `h${heading?.level ?? 2}` as const;
+  const painted = headingTextEffect(textEffect);
+  // With an accent line, only that line is painted.
+  const titleEffect = heading?.accent ? undefined : painted;
 
   return (
     <header
@@ -59,24 +65,33 @@ export function PageHeading({
             className={cn(
               "font-semibold tracking-tight text-balance wrap-anywhere",
               pageHeadingTitleStyles[role],
+              titleEffect && textEffectClass,
             )}
+            {...titleEffect}
           >
             {heading.title}
             {heading.accent && (
-              <span className={cn("block", pageHeadingAccentStyles[role])}>{heading.accent}</span>
+              <span
+                className={cn("block", pageHeadingAccentStyles[role], painted && textEffectClass)}
+                {...painted}
+              >
+                {heading.accent}
+              </span>
             )}
           </Heading>
           {heading.description && (
-            <p
+            <Typography
+              as="p"
               className={cn(
                 "max-w-prose text-sm leading-normal text-muted-foreground wrap-anywhere",
                 centered && "leading-[1.625] @min-[36rem]:text-base @min-[36rem]:leading-[1.625]",
                 role === "landing" &&
                   "max-w-[26.25rem] leading-[1.9] @min-[27rem]:text-[0.9375rem] @min-[27rem]:leading-[1.9]",
               )}
+              variant="inherit"
             >
               {heading.description}
-            </p>
+            </Typography>
           )}
         </div>
       )}

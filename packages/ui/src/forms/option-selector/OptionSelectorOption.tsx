@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 
+import { Input } from "../../forms/input";
 import { Label } from "../label";
 
 export type OptionSelectorOptionProps = {
@@ -44,7 +45,7 @@ export function OptionSelectorOption({
       data-slot="product-option"
       unstyled
     >
-      <input
+      <Input
         checked={checked}
         className="peer sr-only"
         defaultChecked={defaultChecked}
@@ -57,6 +58,7 @@ export function OptionSelectorOption({
         }}
         required={required}
         type="radio"
+        unstyled
         value={value}
       />
       <span className="inline-flex min-h-[43px] w-full min-w-0 cursor-pointer items-center justify-center gap-(--spacing-s) rounded-lg border border-border bg-card px-sm py-(--spacing-s) text-center text-sm leading-5 text-card-foreground transition-[color,border-color,box-shadow] motion-duration-fast peer-checked:border-primary peer-checked:bg-linear-to-b peer-checked:from-primary/20 peer-checked:to-primary/10 peer-checked:shadow-xs peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-disabled:cursor-not-allowed peer-disabled:border-border peer-disabled:text-muted-foreground">

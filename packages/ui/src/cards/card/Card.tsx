@@ -4,7 +4,11 @@ import type { CSSProperties, PointerEvent } from "react";
 
 import { Slot } from "radix-ui";
 
+import { LightingLayer } from "../../effects/surface/LightingLayer";
+import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
+import { EffectLayer } from "../../layout/background/EffectLayers";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 import {
   cardAccentVariants,
   cardAppearanceVariants,
@@ -40,7 +44,8 @@ function accentStyle(
 }
 
 type CardLayersProps = Pick<CardProps, "accentGradient" | "accentSize"> &
-  Required<Pick<CardProps, "accent" | "backdrop" | "pattern" | "spotlight">>;
+  Required<Pick<CardProps, "accent" | "backdrop" | "pattern" | "spotlight">> &
+  Pick<ReturnType<typeof resolveSurface>, "effect" | "lighting">;
 
 /** Decoration only, painted behind the content and hidden from assistive tech. */
 function CardLayers({
@@ -48,11 +53,14 @@ function CardLayers({
   accentGradient,
   accentSize,
   backdrop,
+  effect,
+  lighting,
   pattern,
   spotlight,
 }: CardLayersProps) {
   return (
     <>
+      {effect !== "none" ? <EffectLayer effect={effect} /> : null}
       {backdrop !== "none" ? (
         <span
           aria-hidden
@@ -60,6 +68,7 @@ function CardLayers({
           data-slot="card-backdrop"
         />
       ) : null}
+      <LightingLayer data-slot="card-lighting" lighting={lighting} />
       {spotlight !== "none" ? (
         <span
           aria-hidden
@@ -82,14 +91,36 @@ function CardLayers({
   );
 }
 
-function hasDecoration({ accent, backdrop, pattern, spotlight }: CardLayersProps) {
-  return accent !== "off" || backdrop !== "none" || pattern !== "off" || spotlight !== "none";
+function hasDecoration(layers: CardLayersProps) {
+  const { accent, backdrop, effect, lighting, pattern, spotlight } = layers;
+  return (
+    accent !== "off" ||
+    backdrop !== "none" ||
+    effect !== "none" ||
+    (lighting !== "none" && lighting !== "edge") ||
+    pattern !== "off" ||
+    spotlight !== "none"
+  );
 }
 
-function surfaceEffects({ interaction, type }: Pick<CardProps, "interaction" | "type">) {
+function cardSurface(
+  surface: ReturnType<typeof resolveSurface>,
+  layers: CardLayersProps,
+  { interaction, shimmer, type }: Pick<CardProps, "interaction" | "shimmer" | "type">,
+) {
+  const effects = surfaceAttributes(surface);
+  const decorated = hasDecoration(layers);
   return {
-    "data-hover": interaction === "lift" ? "lift" : undefined,
-    "data-material": type === "glass" ? "glass" : undefined,
+    attributes: {
+      ...effects,
+      "data-hover": interaction === "lift" ? "lift" : undefined,
+      "data-material": effects["data-material"] ?? (type === "glass" ? "glass" : undefined),
+    },
+    // The shine sweep travels past the edge.
+    clipped: decorated || surface.borderEffect === "shine",
+    decorated,
+    // The shimmer draws on the same ::before as the border effects.
+    shimmering: shimmer && surface.borderEffect === "none",
   };
 }
 
@@ -101,17 +132,22 @@ export function Card({
   appearance = "default",
   asChild = false,
   backdrop = "none",
+  borderEffect,
   children,
   className,
   description,
+  effect,
   fullWidth = false,
   hoverEffect = "none",
   interaction = "static",
   layout = "stack",
+  lighting,
+  material,
   motion = "none",
   motionDelay,
   onPointerMove,
   pattern = "off",
+  composition,
   showBody = true,
   shimmer = false,
   showDescription = true,
@@ -122,10 +158,25 @@ export function Card({
   ...props
 }: CardProps) {
   const visibleDescription = showDescription && description ? description : null;
-  const decorated = hasDecoration({ accent, backdrop, pattern, spotlight });
+  const surface = resolveSurface({ borderEffect, composition, effect, lighting, material });
+  const layers = {
+    accent,
+    accentGradient,
+    accentSize,
+    backdrop,
+    effect: surface.effect,
+    lighting: surface.lighting,
+    pattern,
+    spotlight,
+  };
+  const { attributes, clipped, decorated, shimmering } = cardSurface(surface, layers, {
+    interaction,
+    shimmer,
+    type,
+  });
   const slotted = asChild && !decorated;
   const shell = {
-    ...surfaceEffects({ interaction, type }),
+    ...attributes,
     "data-hover-effect": hoverEffect,
     "data-interaction": interaction,
     "data-motion": motion,
@@ -138,8 +189,8 @@ export function Card({
       cardHoverEffectVariants({ hoverEffect }),
       cardMotionVariants({ motion }),
       decorated && "isolate",
-      shimmer && "motion-border-shimmer",
-      decorated && !allowOverflow && "overflow-hidden",
+      shimmering && "motion-border-shimmer",
+      clipped && !allowOverflow && "overflow-hidden",
       fullWidth && "w-full",
       className,
     ),
@@ -166,25 +217,28 @@ export function Card({
       data-backdrop={backdrop}
       data-layout={layout}
       data-pattern={pattern}
-      data-shimmer={shimmer || undefined}
+      data-shimmer={shimmering || undefined}
       data-slot="card"
       data-spotlight={spotlight}
       data-type={type}
       {...shell}
     >
-      <CardLayers
-        accent={accent}
-        accentGradient={accentGradient}
-        accentSize={accentSize}
-        backdrop={backdrop}
-        pattern={pattern}
-        spotlight={spotlight}
-      />
+      <CardLayers {...layers} />
       {title || visibleDescription ? (
         <header className="flex min-w-0 flex-col gap-xs">
-          {title ? <h3 className="text-base font-semibold leading-5">{title}</h3> : null}
+          {title ? (
+            <Typography as="h3" className="text-base font-semibold leading-5" variant="inherit">
+              {title}
+            </Typography>
+          ) : null}
           {visibleDescription ? (
-            <p className="text-sm leading-5 text-muted-foreground">{visibleDescription}</p>
+            <Typography
+              as="p"
+              className="text-sm leading-5 text-muted-foreground"
+              variant="inherit"
+            >
+              {visibleDescription}
+            </Typography>
           ) : null}
         </header>
       ) : null}

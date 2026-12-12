@@ -23,7 +23,14 @@ export const InteractionAndMotion: Story = {
     await expect(canvas.getAllByDisplayValue("Help me organize my portfolio.")[0]).toBeVisible();
 
     await userEvent.click(canvas.getByRole("button", { name: "Simulate error" }));
-    await expect(canvas.getByText("The request failed. Your prompt is saved.")).toBeVisible();
+    await expect(canvas.getByRole("alert")).toHaveTextContent(
+      "The request failed. Your prompt is saved.",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Retry" }));
+    const prompt = canvas.getByRole("textbox", { name: "Prompt" });
+    await expect(prompt).toHaveFocus();
+    await expect(prompt).toHaveValue("Polish the hero copy for my portfolio");
+    await expect(canvas.getByText("Generating…")).toBeVisible();
   },
   render: () => <ChatInteractionReview />,
 };

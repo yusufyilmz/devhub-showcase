@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { PortfolioStoryFrame } from "../../storybook/portfolio-story-frame";
 import { LibraryPicker } from "./library-picker";
@@ -40,5 +41,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
-export const Narrow: Story = { args: { width: 360 } };
+export const Narrow: Story = {
+  args: { width: 360 },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Timeline" }));
+    await userEvent.type(canvas.getByRole("searchbox"), "no matches");
+    await expect(canvas.getByRole("status")).toBeVisible();
+    await expect(canvas.getByRole("region", { name: "Timeline section example" })).toBeVisible();
+  },
+};
 export const Wide: Story = { args: { width: 1440 } };

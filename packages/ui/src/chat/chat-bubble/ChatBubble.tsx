@@ -1,3 +1,5 @@
+import "../chat-motion.css";
+
 import type { ComponentProps, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
@@ -14,7 +16,7 @@ export const chatBubbleVariants = cva("w-fit max-w-full wrap-anywhere", {
     variant: {
       received:
         "rounded-2xl border border-border bg-card text-card-foreground shadow-xs motion-lift",
-      sent: "ml-auto rounded-2xl bg-primary bg-linear-to-br from-primary to-primary/90 text-primary-foreground shadow-xs motion-lift",
+      sent: "ml-auto rounded-2xl bg-primary text-primary-foreground shadow-xs motion-lift",
       system: "mx-auto rounded-xl bg-muted/60 backdrop-blur-sm text-center text-muted-foreground",
     },
   },
@@ -22,7 +24,8 @@ export const chatBubbleVariants = cva("w-fit max-w-full wrap-anywhere", {
 
 export type ChatBubbleProps = Omit<ComponentProps<"div">, "children"> &
   VariantProps<typeof chatBubbleVariants> & {
-    /** The message text. Keep it as plain text or inline markup, not block layout. */
+    /** Set only on a newly inserted message. Keep its key stable while streaming. */
+    arriving?: boolean;
     children: ReactNode;
   };
 
@@ -30,10 +33,18 @@ export type ChatBubbleProps = Omit<ComponentProps<"div">, "children"> &
  * One message in a conversation. `received` comes from the other person, `sent` from the
  * current user and `system` marks a status line such as a saved change.
  */
-export function ChatBubble({ children, className, size, variant, ...props }: ChatBubbleProps) {
+export function ChatBubble({
+  arriving,
+  children,
+  className,
+  size,
+  variant,
+  ...props
+}: ChatBubbleProps) {
   return (
     <div
       className={cn(chatBubbleVariants({ size, variant }), className)}
+      data-arriving={arriving || undefined}
       data-size={size ?? "md"}
       data-slot="chat-bubble"
       data-variant={variant ?? "received"}

@@ -1,8 +1,15 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
+import {
+  effectCompositionNames,
+  surfaceBorderEffects,
+  surfaceMaterials,
+} from "../../effects/surface/surface";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { DemoSections, demoSectionIds, ScrollDemo } from "../../story-helpers/ScrollDemo";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Background } from "./Background";
 import {
@@ -42,7 +49,7 @@ const meta = {
     surface: { control: "select", options: [...backgroundSurfaces] },
   },
   component: Background,
-  parameters: { layout: "padded" },
+  parameters: { design: figmaDesign("740:8082"), layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Layout/Background",
 } satisfies Meta<typeof Background>;
@@ -680,5 +687,105 @@ export const AllVariants: Story = {
       ]}
       wide
     />
+  ),
+};
+
+/** A material is the surface itself, so there is no extra fill layer. */
+export const Materials: Story = {
+  render: () => (
+    <Background className="p-lg" effect="aurora" radius="xl">
+      <div className="grid gap-md sm:grid-cols-3">
+        {surfaceMaterials.map((material) => (
+          <Background
+            className="grid min-h-28 content-end p-lg"
+            key={material}
+            material={material}
+            radius="xl"
+          >
+            {material}
+          </Background>
+        ))}
+      </div>
+    </Background>
+  ),
+};
+
+export const BorderEffects: Story = {
+  render: () => (
+    <div className="grid gap-md sm:grid-cols-3">
+      {surfaceBorderEffects.map((borderEffect) => (
+        <Background
+          borderEffect={borderEffect}
+          className="grid min-h-28 content-end p-lg"
+          key={borderEffect}
+          radius="xl"
+          surface="card"
+        >
+          {borderEffect}
+        </Background>
+      ))}
+    </div>
+  ),
+};
+
+export const Compositions: Story = {
+  parameters: { design: figmaDesign("3936:111859") },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("[data-background-effect]")).toHaveLength(5);
+  },
+  render: () => (
+    <VariantGallery
+      variants={effectCompositionNames.map((composition) => [
+        composition,
+        <Background
+          className="grid min-h-40 content-end p-lg"
+          composition={composition}
+          key={composition}
+          radius="xl"
+        >
+          Project overview
+        </Background>,
+      ])}
+    />
+  ),
+};
+
+/** Every scroll effect as a prop: progress, parallax, reveal, next section and back to top. */
+export const ScrollEffects: Story = {
+  parameters: { layout: "padded" },
+  play: async ({ canvas, canvasElement }) => {
+    const box = canvas.getByTestId("scroll-demo");
+    box.scrollTop = box.scrollHeight;
+    const card = canvas.getByText("Revealed on scroll").closest<HTMLElement>("[data-reveal]");
+    await waitFor(() => expect(card).not.toHaveAttribute("data-seen"));
+    await waitFor(() =>
+      expect(
+        canvasElement
+          .querySelector<HTMLElement>("[data-scroll-progress]")
+          ?.style.getPropertyValue("--scroll-progress"),
+      ).toBe("1"),
+    );
+    // One floating control, which is back to top by the end.
+    await expect(await canvas.findByRole("button", { name: "Scroll to top" })).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Scroll to next section" })).toBeNull();
+  },
+  render: () => (
+    <ScrollDemo>
+      <Background
+        effect="aurora"
+        parallax
+        radius="none"
+        scrollButton={demoSectionIds}
+        scrollProgress
+        scrollToTop
+      >
+        <DemoSections />
+        <div className="p-lg">
+          <Background className="border border-border p-lg" effect="mesh" reveal>
+            <p className="font-semibold">Revealed on scroll</p>
+          </Background>
+        </div>
+      </Background>
+    </ScrollDemo>
   ),
 };

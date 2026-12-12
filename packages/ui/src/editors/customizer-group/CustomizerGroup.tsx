@@ -2,6 +2,8 @@ import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export type CustomizerGroupName = "color" | "font" | "size" | "surface" | "motion";
 
 const groups: Record<CustomizerGroupName, [string, string]> = {
@@ -41,10 +43,12 @@ export function CustomizerGroup({
       data-slot="customizer-group"
     >
       <header className="grid gap-1">
-        <h3 className="text-lg font-semibold" id={headingId}>
+        <Typography as="h3" className="text-lg font-semibold" id={headingId} variant="inherit">
           {title ?? groups[group][0]}
-        </h3>
-        <p className="text-sm text-muted-foreground">{description ?? groups[group][1]}</p>
+        </Typography>
+        <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+          {description ?? groups[group][1]}
+        </Typography>
       </header>
       {children}
       {selectFields}

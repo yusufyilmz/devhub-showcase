@@ -1,6 +1,6 @@
-import { SchedulingDayHeading } from "../scheduling-day-heading";
-import { SchedulingEvent } from "../scheduling-event";
 import { parseDate, WEEKDAYS, weekdayIndex } from "./dates";
+import { SchedulingDayHeading } from "./SchedulingDayHeading";
+import { SchedulingEvent } from "./SchedulingEvent";
 import type { CalendarEvent } from "./types";
 
 /** 08:00 to 17:00, stretched to hold earlier or later events. */
@@ -107,11 +107,13 @@ export function Timeline({
   events,
   onOpenEvent,
   selectedDate,
+  timezoneLabel,
 }: {
   days: string[];
   events: CalendarEvent[];
   onOpenEvent?: (event: CalendarEvent) => void;
   selectedDate: string;
+  timezoneLabel?: string;
 }) {
   const visible = events.filter((event) => days.includes(event.date));
   const hours = visibleHours(visible);
@@ -124,7 +126,9 @@ export function Timeline({
     <div className="min-w-0" data-slot="event-calendar-timeline">
       {days.length > 1 ? (
         <div className="grid min-h-16 items-center" style={columns}>
-          <span />
+          <span className="text-center text-xs text-muted-foreground wrap-anywhere">
+            {timezoneLabel}
+          </span>
           {days.map((iso) => (
             <SchedulingDayHeading
               date={String(parseDate(iso).getUTCDate())}

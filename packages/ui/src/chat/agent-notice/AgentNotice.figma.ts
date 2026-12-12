@@ -7,10 +7,10 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const type = instance.getEnum("type", { notification: "notification", tip: "tip" });
-const showAction = instance.getBoolean("Show action#994:9");
+const showAction = instance.getBoolean("Show action");
 
 export default {
-  example: figma.code`<AgentNotice${renderProp("type", type)}${renderProp("title", instance.getString("Title#994:0"))}${renderProp("message", instance.getString("Message#994:3"))}${renderProp("actionLabel", instance.getString("Action#994:6"))}${renderProp("showAction", showAction)} onAction={openWorkspace} onDismiss={dismiss} />`,
+  example: figma.code`<AgentNotice${renderProp("type", type)}${renderProp("title", instance.getString("Title"))}${renderProp("message", instance.getString("Message"))}${renderProp("actionLabel", instance.getString("Action"))}${renderProp("showAction", showAction)} onAction={openWorkspace} onDismiss={dismiss} />`,
   id: "mydevstudio-v2-agent-notice",
   imports: ['import { AgentNotice } from "@shared/ui/agent-notice";'],
   metadata: { nestable: true },

@@ -1,5 +1,7 @@
 "use client";
 
+import { animate } from "framer-motion";
+
 import {
   type EffectVariable,
   effectGroups,
@@ -14,6 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../../collections/accordion";
+import { Typography } from "../../typography/typography";
 import type { ControlledAppearanceOptionsProps } from "./AppearanceOptions";
 import { appearanceLabel, effectRecipe } from "./styles";
 
@@ -28,6 +31,53 @@ function choiceLabel(key: EffectVariable, value: string) {
   return value;
 }
 
+function playSpring(button: HTMLButtonElement) {
+  const target = button.querySelector<HTMLElement>('[data-slot="effect-spring-target"]');
+  if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const styles = getComputedStyle(target);
+  if (Number(styles.getPropertyValue("--effect-allow-motion")) !== 1) return;
+
+  const stiffness = Number(styles.getPropertyValue("--effect-spring-stiffness"));
+  const damping = Number(styles.getPropertyValue("--effect-spring-damping"));
+  const mass = Number(styles.getPropertyValue("--effect-spring-mass"));
+  const distance = Number(styles.getPropertyValue("--effect-distance-multiplier"));
+  if (!(stiffness > 0 && damping > 0 && mass > 0 && distance > 0)) return;
+
+  animate(
+    target,
+    { x: [-target.offsetWidth * distance, 0] },
+    { damping, mass, stiffness, type: "spring" },
+  );
+}
+
+function EffectPreview({ effect, value }: { effect: EffectVariable; value?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="v2-effect-preview"
+      data-kind={effect}
+      data-value={value}
+      style={value === undefined ? undefined : { [`--${effect}`]: value }}
+    >
+      {effect === "effect-motion-stagger" ? (
+        <span
+          className="v2-effect-stagger motion-safe:group-hover/effect:motion-stagger motion-safe:group-focus-visible/effect:motion-stagger"
+          data-slot="effect-stagger-preview"
+        >
+          <i />
+          <i />
+          <i />
+        </span>
+      ) : (
+        <i
+          data-slot={effect.startsWith("effect-spring-") ? "effect-spring-target" : undefined}
+          {...effectRecipe(effect)}
+        />
+      )}
+    </span>
+  );
+}
+
 /**
  * One tile per value, each drawing that value on a small chip. Controls mount only for expanded
  * groups. A missing value follows the surrounding preset (the "Default" tile).
@@ -36,8 +86,27 @@ export function EffectOverrides({
   values,
   onValueChange,
 }: Pick<ControlledAppearanceOptionsProps, "values" | "onValueChange">) {
+  const intensity = values["effect-intensity"];
+  const allowMotion = values["effect-allow-motion"];
   return (
-    <Accordion className="@container" type="multiple">
+    <Accordion
+      className="@container"
+      data-effect-allow-motion={
+        isAppearanceValue("effect-allow-motion", allowMotion) ? allowMotion : undefined
+      }
+      data-effect-intensity={
+        isAppearanceValue("effect-intensity", intensity) ? intensity : undefined
+      }
+      type="multiple"
+    >
+      <Typography
+        as="p"
+        className="v2-effect-fallback text-xs text-muted-foreground"
+        variant="inherit"
+      >
+        Some page effects follow the intensity preset in this browser. You can still compare
+        individual choices here.
+      </Typography>
       {effectGroups.map(([group, keys]) => {
         const count = keys.filter((key) => values[key] !== undefined).length;
         return (
@@ -58,24 +127,26 @@ export function EffectOverrides({
                         <Button
                           aria-label={`${label}: ${value === undefined ? "Default" : choiceLabel(key, value)}`}
                           aria-pressed={values[key] === value}
-                          className="v2-appearance-choice v2-effect-field"
+                          className="group/effect v2-appearance-choice v2-effect-field"
                           key={value ?? "default"}
-                          onClick={() => {
+                          onClick={(event) => {
+                            if (key.startsWith("effect-spring-")) playSpring(event.currentTarget);
                             if (value === undefined) onValueChange(key, undefined);
                             else if (isAppearanceValue(key, value)) onValueChange(key, value);
+                          }}
+                          onFocus={(event) => {
+                            if (event.currentTarget.matches(":focus-visible")) {
+                              playSpring(event.currentTarget);
+                            }
+                          }}
+                          onPointerEnter={(event) => {
+                            if (event.pointerType === "mouse") playSpring(event.currentTarget);
                           }}
                           presentation="expressive"
                           type="button"
                           variant="unstyled"
                         >
-                          <span
-                            aria-hidden="true"
-                            className="v2-effect-preview"
-                            data-kind={key}
-                            style={value === undefined ? undefined : { [`--${key}`]: value }}
-                          >
-                            <i {...effectRecipe(key)} />
-                          </span>
+                          <EffectPreview effect={key} value={value} />
                           <span className="v2-appearance-label">
                             {value === undefined ? "Default" : choiceLabel(key, value)}
                           </span>

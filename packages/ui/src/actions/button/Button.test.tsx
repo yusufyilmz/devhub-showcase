@@ -117,4 +117,25 @@ describe("Button", () => {
     expect(button.className).toContain("min-h-[46px]");
     expect(button.textContent).toBe("+Create project");
   });
+
+  it("uses a native anchor for expressive navigation, including a new-tab destination", () => {
+    render(
+      <Button
+        href="/studio/sites"
+        presentation="expressive"
+        rel="noopener"
+        startIcon={<span aria-hidden="true">↗</span>}
+        target="_blank"
+        variant="outline"
+      >
+        Open site
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Open site" });
+    expect(link.getAttribute("href")).toBe("/studio/sites");
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener");
+    expect(link.getAttribute("data-variant")).toBe("outline");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
 });

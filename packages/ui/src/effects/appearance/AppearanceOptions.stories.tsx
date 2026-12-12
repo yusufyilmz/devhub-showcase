@@ -5,6 +5,8 @@ import { expect } from "storybook/test";
 
 import type { AppearanceValues } from "@shared/config/theme";
 
+import { Button } from "../../actions/button";
+import { CardGroup } from "../../cards/card-group";
 import { ThemeScope } from "../../theme/theme-scope";
 import { AppearanceOptions, ControlledAppearanceOptions } from "./AppearanceOptions";
 
@@ -35,6 +37,7 @@ export const Default: Story = {
 
 function EffectsPreview() {
   const [values, setValues] = useState<AppearanceValues>({ "effect-intensity": "subtle" });
+  const [replay, setReplay] = useState(0);
   return (
     <div className="mx-auto grid max-w-xl gap-lg p-md">
       <ThemeScope
@@ -47,6 +50,36 @@ function EffectsPreview() {
       >
         <p className="font-semibold">Glass and glow</p>
         <div className="h-12 rounded-md" data-fill="gradient" />
+        <div
+          aria-label="Grid pattern preview"
+          className="relative isolate h-14 overflow-hidden rounded-md border border-border bg-card"
+          data-background-effect="grid"
+          role="img"
+        />
+        <Button
+          className="justify-self-start"
+          onClick={() => setReplay((current) => current + 1)}
+          size="sm"
+          variant="outline"
+        >
+          Replay stagger
+        </Button>
+        <CardGroup
+          aria-label="Stagger preview"
+          className="grid-cols-3 [--motion-scale:calc(var(--effect-allow-motion)*var(--effect-duration-multiplier))]"
+          key={replay}
+          reveal
+          role="group"
+        >
+          {["Design", "Build", "Review"].map((stage) => (
+            <div
+              className="rounded-md border border-border bg-card p-xs text-center text-xs"
+              key={stage}
+            >
+              {stage}
+            </div>
+          ))}
+        </CardGroup>
       </ThemeScope>
       <ControlledAppearanceOptions
         onModeChange={() => undefined}
@@ -71,6 +104,15 @@ export const Effects: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Glow blur: Default" }));
     await expect(preview).not.toHaveAttribute("data-effect-glow-blur");
     await expect(getComputedStyle(preview).boxShadow).toContain("8px");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Pattern" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Pattern size: 24px" }));
+    const grid = canvas.getByRole("img", { name: "Grid pattern preview" });
+    await expect(getComputedStyle(grid, "::before").backgroundSize).toBe(
+      typed ? "24px 24px" : "32px 32px",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Pattern size: Default" }));
+    await expect(getComputedStyle(grid, "::before").backgroundSize).toBe("32px 32px");
   },
   render: () => <EffectsPreview />,
 };

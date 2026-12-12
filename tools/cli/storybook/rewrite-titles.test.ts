@@ -3,11 +3,16 @@ import { describe, expect, it } from "vitest";
 import { pathToMetaTitle, rewriteStoryTitle } from "./rewrite-titles.ts";
 
 describe("pathToMetaTitle", () => {
-  it("names UI stories from the package, area, and component", () => {
-    expect(pathToMetaTitle("packages/ui_old/src/layout/flex/Flex.stories.tsx")).toBe(
-      "UI Old/Layout/Flex",
+  it.each([
+    ["ui", "UI"],
+    ["ui_old", "UI Old"],
+  ])("keeps the %s library title distinct for matching story paths", (folder, title) => {
+    expect(pathToMetaTitle(`packages/${folder}/src/layout/flex/Flex.stories.tsx`)).toBe(
+      `${title}/Layout/Flex`,
     );
-    expect(pathToMetaTitle("packages/ui/src/layout/flex/Flex.stories.tsx")).toBe("UI/Layout/Flex");
+  });
+
+  it("names UI stories from the package, area, and component", () => {
     expect(pathToMetaTitle("packages/ui/src/cards/project-card/ProjectCard.stories.tsx")).toBe(
       "UI/Cards/Project Card",
     );
@@ -54,7 +59,9 @@ describe("pathToMetaTitle", () => {
     expect(pathToMetaTitle("apps/storybook-app/src/stories/BillingPage.stories.tsx")).toBe(
       "Storybook/Billing Page",
     );
-    expect(pathToMetaTitle("apps/storybook-app/src/themes.stories.tsx")).toBe("Storybook/Themes");
+    expect(pathToMetaTitle("apps/storybook-app/src/stories/themes.stories.tsx")).toBe(
+      "Storybook/Themes",
+    );
   });
 });
 

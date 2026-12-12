@@ -51,4 +51,11 @@ export type ExpressiveButtonProps = ButtonContentProps & {
   motion?: ExpressiveButtonMotion;
 };
 
-export type ButtonProps = CompactButtonProps | IconButtonProps | ExpressiveButtonProps;
+type ExpressiveLinkProps = ComponentProps<"a"> &
+  Pick<ExpressiveButtonProps, "presentation" | "variant" | "size" | "startIcon" | "endIcon"> & {
+    href: string;
+  };
+
+export type ButtonProps =
+  | ((CompactButtonProps | IconButtonProps | ExpressiveButtonProps) & { href?: never })
+  | ExpressiveLinkProps;

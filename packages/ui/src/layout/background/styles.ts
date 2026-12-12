@@ -2,6 +2,22 @@ import type { CSSProperties } from "react";
 
 import { cva } from "class-variance-authority";
 
+import type {
+  BackgroundAnimation,
+  BackgroundBlur,
+  BackgroundDots,
+  BackgroundDotsOptions,
+  BackgroundGradient,
+  BackgroundGrid,
+  BackgroundGridOptions,
+  BackgroundLines,
+  BackgroundLinesOptions,
+  BackgroundOverlay,
+  BackgroundPattern,
+  BackgroundSurface,
+  LayerTuning,
+} from "./types";
+
 /** Every value below comes from the approved Figma Background variants. Excluded: Eclipse, Folded Light and the hero recipes (artwork only). */
 export const backgroundSurfaces = [
   "default",
@@ -111,21 +127,6 @@ export const backgroundColorTokens = [
   "background",
 ] as const;
 
-export type BackgroundSurface = (typeof backgroundSurfaces)[number];
-export type BackgroundGradient = (typeof backgroundGradients)[number];
-export type BackgroundPattern = (typeof backgroundPatterns)[number];
-export type BackgroundEffect = (typeof backgroundEffects)[number];
-export type BackgroundImage = (typeof backgroundImages)[number];
-export type BackgroundOverlay = (typeof backgroundOverlays)[number];
-export type BackgroundBlur = (typeof backgroundBlurs)[number];
-export type BackgroundDots = (typeof backgroundDots)[number];
-export type BackgroundGrid = (typeof backgroundGrids)[number];
-export type BackgroundLines = (typeof backgroundLines)[number];
-export type BackgroundMask = (typeof backgroundMasks)[number];
-export type BackgroundAnimation = (typeof backgroundAnimations)[number];
-export type BackgroundColorToken = (typeof backgroundColorTokens)[number];
-export type BackgroundCustomGradientType = (typeof backgroundCustomGradientTypes)[number];
-
 export const surfaceFill = {
   accent: "bg-accent",
   card: "bg-card",
@@ -208,34 +209,6 @@ export const blurClass = {
 
 /** Mask instances scale the 400 × 200 regular grid with their artwork. */
 export const maskGrid = "background-v2-grid background-v2-mask-grid opacity-[0.14]";
-
-/** Optional tuning shared by the dots, grid and lines layers. */
-type LayerTuning = {
-  /** Layer opacity from 0 to 1. */
-  opacity?: number;
-  /** Colour role for the marks. Defaults to a soft tint of the text colour. */
-  color?: BackgroundColorToken;
-};
-
-/** Sizes are CSS pixels. */
-export type BackgroundDotsOptions = LayerTuning & { size?: number; radius?: number };
-export type BackgroundGridOptions = LayerTuning & {
-  width?: number;
-  height?: number;
-  thickness?: number;
-};
-export type BackgroundLinesOptions = LayerTuning & {
-  angle?: number;
-  size?: number;
-  thickness?: number;
-};
-/** Position and radius are percentages. `cursor` makes the window follow the mouse. */
-export type BackgroundMaskOptions = {
-  cursor?: boolean;
-  x?: number;
-  y?: number;
-  radius?: number;
-};
 
 // The masters add a centered 1px stroke to 3px dots and 1px filled paths.
 export const dotsPresets = {

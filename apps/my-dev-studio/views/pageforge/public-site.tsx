@@ -3,8 +3,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { isLocale, localeNames } from "@shared/i18n";
 import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
+import { Button } from "@shared/ui/button";
 import { PageForgeCollectionList, PageForgePageComposition } from "@shared/ui_old/pageforge";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { publicAssetPath, publicSitePath } from "@/services/pageforge/builder-paths";
 import { getPageForgeCustomOrigin, pageForgePublicUrl } from "@/services/pageforge/domain-routing";
@@ -146,27 +146,29 @@ export default async function PublicSitePage(props: Props) {
         settings={{ ...release.settings, language: release.locale ?? release.settings.language }}
       >
         {ownerSite && (
-          <StudioButton
+          <Button
             className="w-fit"
             href={pageForgePublicUrl(release.handle, "studio")}
+            presentation="expressive"
             variant="outline"
           >
             Edit in Studio
-          </StudioButton>
+          </Button>
         )}
         {switchLinks.length > 0 && (
           <nav aria-label={release.locale === "tr" ? "Sayfa dili" : "Page language"}>
             {switchLinks.map(
               ([locale, path]) =>
                 isLocale(locale) && (
-                  <StudioButton
+                  <Button
                     href={pageForgePublicUrl(release.handle, path, origin)}
                     key={locale}
                     lang={locale}
+                    presentation="expressive"
                     variant="link"
                   >
                     {localeNames[locale]}
-                  </StudioButton>
+                  </Button>
                 ),
             )}
           </nav>

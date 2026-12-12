@@ -3,8 +3,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { TimelineBody, TimelineHeader, TimelineItem } from "../timeline-item";
 import { Timeline } from "./Timeline";
+import { TimelineBody, TimelineHeader, TimelineItem } from "./TimelineItem";
 
 afterEach(cleanup);
 

@@ -30,6 +30,21 @@ describe("AIComposer", () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps the draft and keyboard focus when retry replaces the error", () => {
+    const props = { onChange: vi.fn(), onRetry: vi.fn(), onSubmit: vi.fn(), value: "Try again" };
+    const { rerender } = render(<AIComposer {...props} status="error" />);
+    const retry = screen.getByRole("button", { name: "Retry" });
+    retry.focus();
+    fireEvent.click(retry);
+    rerender(<AIComposer {...props} status="generating" />);
+    const field = screen.getByRole("textbox");
+    expect(document.activeElement).toBe(field);
+    expect(field).toHaveProperty("value", "Try again");
+    expect(field).toHaveProperty("readOnly", true);
+    expect(props.onRetry).toHaveBeenCalledOnce();
+    expect(props.onSubmit).not.toHaveBeenCalled();
+  });
+
   it("disables Send and shows the generating status while a request runs", () => {
     render(<AIComposer onChange={vi.fn()} onSubmit={vi.fn()} status="generating" value="Hi" />);
     expect(screen.getByRole("button", { name: "Send" }).hasAttribute("disabled")).toBe(true);

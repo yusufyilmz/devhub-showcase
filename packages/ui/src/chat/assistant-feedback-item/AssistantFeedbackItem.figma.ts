@@ -10,10 +10,10 @@ const resolution = instance.getEnum("Resolution", {
   "Needs input": "needs-input",
   Supported: "supported",
 });
-const showEditAction = instance.getBoolean("Show edit action#1346:198");
+const showEditAction = instance.getBoolean("Show edit action");
 
 export default {
-  example: figma.code`<AssistantFeedbackItem${renderProp("field", instance.getString("Field#1346:201"))}${renderProp("issue", instance.getString("Issue#1346:204"))}${renderProp("recommendation", instance.getString("Recommendation#1346:207"))}${renderProp("resolution", resolution)}${renderProp("showEditAction", showEditAction)} onEdit={edit} />`,
+  example: figma.code`<AssistantFeedbackItem${renderProp("field", instance.getString("Field"))}${renderProp("issue", instance.getString("Issue"))}${renderProp("recommendation", instance.getString("Recommendation"))}${renderProp("resolution", resolution)}${renderProp("showEditAction", showEditAction)} onEdit={edit} />`,
   id: "mydevstudio-v2-assistant-feedback-item",
   imports: ['import { AssistantFeedbackItem } from "@shared/ui/assistant-feedback-item";'],
   metadata: { nestable: true },

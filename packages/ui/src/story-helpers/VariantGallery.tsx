@@ -18,7 +18,7 @@ export function VariantGallery({ variants, wide }: VariantGalleryProps) {
       )}
     >
       {variants.map(([label, sample]) => (
-        <div className="grid min-w-0 grid-cols-1 gap-sm" key={label}>
+        <div className="grid min-w-0 grid-cols-1 gap-sm" data-story-variant={label} key={label}>
           <div className="border-b border-border pb-2 font-mono text-xs font-medium text-muted-foreground">
             {label}
           </div>

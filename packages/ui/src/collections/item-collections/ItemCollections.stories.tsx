@@ -4,8 +4,9 @@ import { expect } from "storybook/test";
 import { Button } from "../../actions/button";
 import { Media } from "../../displays/media";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
-import { ItemContent } from "../item-content/ItemContent";
-import { type ItemCollectionEntry, ItemCollections } from "./ItemCollections";
+import type { ItemCollectionEntry } from "./ItemCollections";
+import { ItemCollections } from "./ItemCollections";
+import { ItemContent } from "./ItemContent";
 
 const items: ItemCollectionEntry[] = [
   {
@@ -35,20 +36,30 @@ const items: ItemCollectionEntry[] = [
   },
 ];
 
-const meta = {
+const itemCollectionsStory = {
   args: { items, label: "Selected work", renderer: "cards" },
+} satisfies Meta<typeof ItemCollections>;
+
+const meta = {
   component: ItemCollections,
   parameters: { layout: "padded" },
+  subcomponents: { ItemContent },
   tags: ["autodocs"],
   title: "UI/Collections/Item Collections",
 } satisfies Meta<typeof ItemCollections>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+type ItemCollectionsStory = StoryObj<
+  typeof itemCollectionsStory & { component: typeof ItemCollections }
+>;
 
-export const Renderers: Story = {
+export const Default: ItemCollectionsStory = {
+  ...itemCollectionsStory,
+};
+
+export const Renderers: ItemCollectionsStory = {
+  ...itemCollectionsStory,
   render: () => (
     <div className="grid gap-xl">
       {(["cards", "gallery", "masonry", "accordion", "steps", "timeline", "text"] as const).map(
@@ -63,8 +74,9 @@ export const Renderers: Story = {
   ),
 };
 
-export const Tabs: Story = {
-  args: { renderer: "tabs" },
+export const Tabs: ItemCollectionsStory = {
+  ...itemCollectionsStory,
+  args: { ...itemCollectionsStory.args, renderer: "tabs" },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("tab", { name: "Case study" }));
     await expect(canvas.getByRole("tabpanel")).toHaveTextContent(
@@ -73,9 +85,15 @@ export const Tabs: Story = {
   },
 };
 
-export const Carousel: Story = { args: { renderer: "carousel" } };
+export const Carousel: ItemCollectionsStory = {
+  ...itemCollectionsStory,
+  args: { ...itemCollectionsStory.args, renderer: "carousel" },
+};
 
-export const Empty: Story = { args: { items: [] } };
+export const Empty: ItemCollectionsStory = {
+  ...itemCollectionsStory,
+  args: { ...itemCollectionsStory.args, items: [] },
+};
 
 const reviewCards: ItemCollectionEntry[] = [
   {
@@ -108,7 +126,8 @@ const reviewGallery: ItemCollectionEntry[] = reviewCards.map((item, index) => ({
   ),
 }));
 
-export const MotionAndMedia: Story = {
+export const MotionAndMedia: ItemCollectionsStory = {
+  ...itemCollectionsStory,
   render: () => (
     <div className="grid max-w-3xl gap-lg">
       <ItemCollections animateIn items={reviewCards} label="Elevated cards" />
@@ -121,7 +140,8 @@ export const MotionAndMedia: Story = {
   ),
 };
 
-export const ReducedMotion: Story = {
+export const ReducedMotion: ItemCollectionsStory = {
+  ...itemCollectionsStory,
   ...MotionAndMedia,
   globals: { mode: "dark", motion: "reduced" },
 };
@@ -148,10 +168,19 @@ const entries: ItemCollectionEntry[] = items.map((item, index) => ({
   metadata: `/work/${item.id}`,
   status: index === 1 ? "Draft" : "Published",
 }));
-export const EntryGrid: Story = { args: { items: entries, presentation: "entries-grid" } };
-export const EntryStack: Story = { args: { items: entries, presentation: "entries-stack" } };
 
-export const AllVariants: Story = {
+export const EntryGrid: ItemCollectionsStory = {
+  ...itemCollectionsStory,
+  args: { ...itemCollectionsStory.args, items: entries, presentation: "entries-grid" },
+};
+
+export const EntryStack: ItemCollectionsStory = {
+  ...itemCollectionsStory,
+  args: { ...itemCollectionsStory.args, items: entries, presentation: "entries-stack" },
+};
+
+export const AllVariants: ItemCollectionsStory = {
+  ...itemCollectionsStory,
   render: () => (
     <VariantGallery
       variants={[
@@ -230,6 +259,82 @@ export const AllVariants: Story = {
         ],
       ]}
       wide
+    />
+  ),
+};
+
+const itemContentStory = {
+  args: {
+    body: "A concise description of the work, approach and outcome.",
+    period: "2025 — present",
+    value: "Design systems",
+  },
+  render: (args) => (
+    <div className="max-w-md">
+      <ItemContent {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof ItemContent>;
+
+type ItemContentStory = StoryObj<typeof itemContentStory & { component: typeof ItemContent }>;
+
+export const ItemContentSummary: ItemContentStory = {
+  ...itemContentStory,
+};
+
+export const ItemContentWithDetails: ItemContentStory = {
+  ...itemContentStory,
+  args: {
+    ...itemContentStory.args,
+    details: ["Component library for three product teams", "Documented in Storybook"],
+    href: "https://example.com/case-study",
+    linkLabel: "Open original",
+  },
+};
+
+export const ItemContentQuote: ItemContentStory = {
+  ...itemContentStory,
+  args: {
+    ...itemContentStory.args,
+    body: "The handover was clear and the team kept shipping.\n\nWe reused the system across every new screen.",
+    quote: true,
+    value: "Client feedback",
+  },
+};
+
+export const ItemContentMetadataHidden: ItemContentStory = {
+  ...itemContentStory,
+  args: { ...itemContentStory.args, period: undefined, value: undefined },
+};
+
+export const ItemContentDefault: ItemContentStory = {
+  ...itemContentStory,
+  ...ItemContentWithDetails,
+};
+
+export const ItemContentAllVariants: ItemContentStory = {
+  ...itemContentStory,
+  render: () => (
+    <VariantGallery
+      variants={[
+        ["Summary", <ItemContent key="summary" {...itemContentStory.args} />],
+        [
+          "With details and link",
+          <ItemContent
+            key="with-details-and-link"
+            {...itemContentStory.args}
+            {...ItemContentWithDetails.args}
+          />,
+        ],
+        [
+          "Quote",
+          <ItemContent key="quote" {...itemContentStory.args} {...ItemContentQuote.args} />,
+        ],
+        [
+          "Metadata hidden",
+          <ItemContent body={itemContentStory.args.body} key="metadata-hidden" />,
+        ],
+      ]}
     />
   ),
 };

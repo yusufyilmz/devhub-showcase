@@ -4,6 +4,7 @@ import { type ReactNode, useContext } from "react";
 
 import { ChevronsUpDown } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -52,7 +53,7 @@ export function NavUser({
   return (
     <DropdownMenu defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
       <DropdownMenuTrigger asChild>
-        <button
+        <Button
           className={cn(
             "flex w-full min-w-0 cursor-pointer items-center gap-s rounded-lg min-h-12 px-s text-left outline-none transition-colors motion-duration-fast hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:bg-muted",
             collapsed && "justify-center px-0",
@@ -60,6 +61,7 @@ export function NavUser({
           )}
           data-slot="nav-user"
           type="button"
+          unstyled
         >
           <AccountIdentity
             avatar={{ initials, showBadge, src }}
@@ -75,7 +77,7 @@ export function NavUser({
               />
             }
           />
-        </button>
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"

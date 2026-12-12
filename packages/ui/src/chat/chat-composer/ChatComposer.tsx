@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, type ReactNode, useState } from "react";
+import { type KeyboardEvent, type ReactNode, type RefObject, useRef, useState } from "react";
 
 import { cn } from "cn";
 import { ArrowUp, Square } from "lucide-react";
@@ -24,6 +24,8 @@ export type ChatComposerProps = {
   controls?: ReactNode;
   /** Optional assistant avatar. Guide, docking and workflow actions belong to the host. */
   companion?: { agent: AgentAvatarAgent; activity?: AgentAvatarActivity };
+  /** Lets the host return focus to the draft after choosing a starter. */
+  inputRef?: RefObject<HTMLTextAreaElement | null>;
   maxLength?: number;
   placeholder?: string;
   label?: string;
@@ -75,7 +77,10 @@ function ComposerActions({
       )}
       <Button
         aria-label={busy ? stopLabel : sendLabel}
-        className="ms-auto [@media(hover:none)]:size-11 motion-reduce:transition-none"
+        className={cn(
+          "ms-auto [@media(hover:none)]:size-11 motion-reduce:transition-none",
+          stacked && "size-[39px] @max-[600px]/composer:size-11",
+        )}
         disabled={busy ? !onStop : !canSend}
         onClick={busy ? onStop : undefined}
         size={stacked ? "icon-lg" : "icon"}
@@ -100,6 +105,7 @@ export function ChatComposer({
   hint,
   controls,
   companion,
+  inputRef,
   maxLength = 4000,
   placeholder = "Ask Studio to help with your portfolio…",
   label = "Your message",
@@ -107,6 +113,8 @@ export function ChatComposer({
   stopLabel = "Stop generating",
   className,
 }: ChatComposerProps) {
+  const localRef = useRef<HTMLTextAreaElement>(null);
+  const field = inputRef ?? localRef;
   const [focused, setFocused] = useState(false);
   const stacked = layout === "stacked";
   const canSend = !busy && !disabled && value.trim().length > 0;
@@ -114,7 +122,9 @@ export function ChatComposer({
   const inlineControls = !stacked && controls;
 
   function submit() {
-    if (canSend) onSubmit();
+    if (!canSend) return;
+    field.current?.focus({ preventScroll: true });
+    onSubmit();
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -134,8 +144,9 @@ export function ChatComposer({
       )}
       <form
         className={cn(
-          "flex min-w-0 flex-1 items-end gap-2 rounded-2xl border border-border bg-card p-2.5 shadow-sm focus-within:border-ring motion-safe:transition-colors motion-safe:duration-150",
-          stacked && "flex-col items-stretch gap-2.5 px-4 py-3",
+          "flex min-w-0 flex-1 items-end gap-2 rounded-2xl border border-border bg-card p-2 shadow-sm focus-within:border-ring motion-safe:transition-colors motion-safe:duration-150",
+          stacked &&
+            "@container/composer flex-col items-stretch gap-[9px] rounded-3xl border-2 border-transparent px-[15px] pt-3.5 pb-[13px] focus-within:ring-2 focus-within:ring-ring/50 [background:linear-gradient(var(--card),var(--card))_padding-box,linear-gradient(to_right,var(--primary),color-mix(in_srgb,var(--accent)_40%,transparent),color-mix(in_srgb,var(--primary)_35%,transparent))_border-box]",
           inlineControls && "flex-wrap",
         )}
         data-busy={busy || undefined}
@@ -149,7 +160,7 @@ export function ChatComposer({
           aria-label={label}
           className={cn(
             "field-sizing-content max-h-44 min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60",
-            stacked && "min-h-13 w-full flex-none",
+            stacked && "min-h-13 w-full flex-none text-sm leading-6",
             inlineControls && "basis-full",
           )}
           disabled={disabled}
@@ -162,6 +173,7 @@ export function ChatComposer({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           readOnly={busy}
+          ref={field}
           rows={stacked ? 2 : 1}
           unstyled
           value={value}
@@ -172,7 +184,13 @@ export function ChatComposer({
           canSend={canSend}
           controls={controls}
           hint={hint}
-          onStop={onStop}
+          onStop={
+            onStop &&
+            (() => {
+              field.current?.focus({ preventScroll: true });
+              onStop();
+            })
+          }
           sendLabel={sendLabel}
           stacked={stacked}
           stopLabel={stopLabel}

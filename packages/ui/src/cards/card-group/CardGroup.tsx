@@ -12,7 +12,9 @@ import {
 
 import { ChevronDown } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type CardGroupVariant = "metrics" | "focus" | "expandable";
 
@@ -49,13 +51,14 @@ function ExpandableRow({ item, defaultOpen }: { item: CardGroupItem; defaultOpen
   const regionId = useId();
   return (
     <div className="min-w-0 rounded-lg border border-border/75 bg-card text-card-foreground">
-      <h3>
-        <button
+      <Typography as="h3" variant="inherit">
+        <Button
           aria-controls={regionId}
           aria-expanded={open}
           className="flex min-h-11 w-full cursor-pointer items-center gap-sm rounded-lg px-md py-sm text-left text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           onClick={() => setOpen((value) => !value)}
           type="button"
+          unstyled
         >
           {item.thumbnail ? (
             // biome-ignore lint/performance/noImgElement: Cards accept portable image sources.
@@ -69,8 +72,8 @@ function ExpandableRow({ item, defaultOpen }: { item: CardGroupItem; defaultOpen
               open && "rotate-180",
             )}
           />
-        </button>
-      </h3>
+        </Button>
+      </Typography>
       <div
         className={cn(
           "mx-md border-t border-border/60 pt-sm pb-md text-sm leading-relaxed text-muted-foreground",

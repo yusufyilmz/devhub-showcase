@@ -64,4 +64,27 @@ describe("AppearanceOptions", () => {
       );
     }
   });
+
+  it("uses a grid, sequenced items, and a spring target to preview effect choices", () => {
+    render(
+      <ControlledAppearanceOptions
+        onModeChange={vi.fn()}
+        onValueChange={vi.fn()}
+        section="Effects"
+        values={{}}
+      />,
+    );
+    for (const name of ["Pattern", "Motion", "Spring"]) {
+      fireEvent.click(screen.getByRole("button", { name }));
+    }
+
+    const pattern = screen.getByRole("button", { name: "Pattern size: 32px" });
+    expect(pattern.querySelector('[data-background-effect="grid"]')).toBeTruthy();
+
+    const stagger = screen.getByRole("button", { name: "Motion stagger: 120ms" });
+    expect(stagger.querySelector('[data-slot="effect-stagger-preview"]')?.children).toHaveLength(3);
+
+    const spring = screen.getByRole("button", { name: "Spring mass: 1.5" });
+    expect(spring.querySelector('[data-slot="effect-spring-target"]')).toBeTruthy();
+  });
 });

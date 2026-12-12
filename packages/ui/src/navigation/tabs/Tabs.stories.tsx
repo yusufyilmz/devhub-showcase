@@ -1,19 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
+import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { ContentTabs } from "./ContentTabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./index";
 
-const meta = {
+const tabsStory = {
   args: { defaultValue: "account" },
-  component: Tabs,
   parameters: { globals: { brand: "platform" }, layout: "padded" },
+} satisfies Meta<typeof Tabs>;
+
+const meta = {
+  component: Tabs,
+  parameters: { design: figmaDesign("209:2521") },
+  subcomponents: { ContentTabs },
   tags: ["autodocs"],
   title: "UI/Navigation/Tabs",
 } satisfies Meta<typeof Tabs>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+
+type TabsStory = StoryObj<typeof tabsStory & { component: typeof Tabs }>;
 
 function SettingsTabs({
   defaultValue = "account",
@@ -65,11 +73,18 @@ function SettingsTabs({
   );
 }
 
-export const Default: Story = { render: () => <SettingsTabs /> };
+export const Default: TabsStory = {
+  ...tabsStory,
+  render: () => <SettingsTabs />,
+};
 
-export const SecondTabSelected: Story = { render: () => <SettingsTabs defaultValue="security" /> };
+export const SecondTabSelected: TabsStory = {
+  ...tabsStory,
+  render: () => <SettingsTabs defaultValue="security" />,
+};
 
-export const LineVariant: Story = {
+export const LineVariant: TabsStory = {
+  ...tabsStory,
   play: async ({ canvas, userEvent }) => {
     const first = canvas.getByRole("tab", { name: "Account" });
     const second = canvas.getByRole("tab", { name: "Security" });
@@ -87,9 +102,13 @@ export const LineVariant: Story = {
   render: () => <SettingsTabs variant="line" />,
 };
 
-export const Vertical: Story = { render: () => <SettingsTabs orientation="vertical" /> };
+export const Vertical: TabsStory = {
+  ...tabsStory,
+  render: () => <SettingsTabs orientation="vertical" />,
+};
 
-export const VerticalLine: Story = {
+export const VerticalLine: TabsStory = {
+  ...tabsStory,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("tab", { name: "Account" }));
     await userEvent.keyboard("{ArrowDown}");
@@ -100,7 +119,8 @@ export const VerticalLine: Story = {
   render: () => <SettingsTabs orientation="vertical" variant="line" />,
 };
 
-export const LongLabel: Story = {
+export const LongLabel: TabsStory = {
+  ...tabsStory,
   render: () => (
     <Tabs defaultValue="one">
       <TabsList aria-label="Long labels">
@@ -117,7 +137,8 @@ export const LongLabel: Story = {
   ),
 };
 
-export const Interaction: Story = {
+export const Interaction: TabsStory = {
+  ...tabsStory,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const account = canvas.getByRole("tab", { name: "Account" });
@@ -131,8 +152,9 @@ export const Interaction: Story = {
   render: () => <SettingsTabs />,
 };
 
-export const AllVariants: Story = {
-  parameters: { layout: "padded" },
+export const AllVariants: TabsStory = {
+  ...tabsStory,
+  parameters: { ...tabsStory.parameters, layout: "padded" },
   render: () => (
     <VariantGallery
       variants={[
@@ -179,4 +201,111 @@ export const AllVariants: Story = {
       ]}
     />
   ),
+};
+
+const items = [
+  {
+    content:
+      "Understand the people you are designing for, test the important assumptions and agree what to build next.",
+    description: "Make a confident start.",
+    heading: "Design research",
+    id: "research",
+    title: "Research",
+  },
+  {
+    content:
+      "Explore clear flows and useful interfaces, then refine the details your team needs to implement them.",
+    description: "Turn a direction into an experience.",
+    heading: "Product design",
+    id: "product",
+    title: "Product",
+  },
+  {
+    content:
+      "Build reusable components, document meaningful patterns and make the next product decision easier.",
+    description: "Keep the experience coherent.",
+    heading: "Design systems",
+    id: "systems",
+    title: "Systems",
+  },
+];
+
+const contentTabsStory = {
+  args: {
+    defaultSelectedId: "research",
+    items,
+    label: "Work areas",
+  },
+  parameters: { layout: "padded" },
+  render: (args) => (
+    <div className="max-w-[1080px]">
+      <ContentTabs {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof ContentTabs>;
+
+type ContentTabsStory = StoryObj<typeof contentTabsStory & { component: typeof ContentTabs }>;
+
+export const ContentTabsDefault: ContentTabsStory = {
+  ...contentTabsStory,
+  parameters: { ...contentTabsStory.parameters, design: figmaDesign("2542:1797") },
+};
+
+export const ContentTabsSecondSelected: ContentTabsStory = {
+  ...contentTabsStory,
+  args: { ...contentTabsStory.args, defaultSelectedId: "product" },
+  parameters: { ...contentTabsStory.parameters, design: figmaDesign("2542:1815") },
+};
+
+export const ContentTabsNarrow: ContentTabsStory = {
+  ...contentTabsStory,
+  parameters: { ...contentTabsStory.parameters, design: figmaDesign("2542:1851") },
+  render: (args) => (
+    <div className="max-w-[327px]">
+      <ContentTabs {...args} />
+    </div>
+  ),
+};
+
+export const ContentTabsSystemsSelected: ContentTabsStory = {
+  ...contentTabsStory,
+  args: { ...contentTabsStory.args, defaultSelectedId: "systems" },
+  parameters: { ...contentTabsStory.parameters, design: figmaDesign("2542:1833") },
+};
+
+export const ContentTabsAllVariants: ContentTabsStory = {
+  ...contentTabsStory,
+  render: (args) => (
+    <VariantGallery
+      variants={(["Wide", "Narrow"] as const).flatMap((layout) =>
+        items.map(
+          ({ id, title }) =>
+            [
+              `${layout} · ${title}`,
+              <ContentTabs
+                {...args}
+                className={layout === "Wide" ? "max-w-[1080px]" : "max-w-[327px]"}
+                defaultSelectedId={id}
+                key={`${layout} · ${title}`}
+                label={`Work areas, ${layout}, ${title}`}
+              />,
+            ] as const,
+        ),
+      )}
+      wide
+    />
+  ),
+};
+
+export const ContentTabsDisabledMiddle: ContentTabsStory = {
+  ...contentTabsStory,
+  args: {
+    ...contentTabsStory.args,
+    items: items.map((item) => ({ ...item, disabled: item.id === "product" })),
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("tab", { name: "Research" }));
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(canvas.getByRole("tabpanel", { name: "Systems" })).toBeVisible());
+  },
 };

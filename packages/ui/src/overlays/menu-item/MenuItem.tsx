@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
 import {
   type MenuItemDensity,
@@ -108,15 +109,16 @@ export function MenuItem(props: MenuItemProps) {
   }
 
   return (
-    <button
+    <Button
       className={classes}
       data-slot="menu-item"
       data-state={state}
       type="button"
+      unstyled
       {...(rest as ComponentProps<"button">)}
       disabled={state === "disabled" || (rest as ComponentProps<"button">).disabled}
     >
       {content}
-    </button>
+    </Button>
   );
 }

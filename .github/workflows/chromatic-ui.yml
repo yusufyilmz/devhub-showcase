@@ -10,6 +10,8 @@ on:
       - "!packages/ui/src/**/*.test.ts"
       - "!packages/ui/src/**/*.test.tsx"
       - "!packages/ui/src/**/*.figma.ts"
+      - "!packages/ui/src/**/*.figma.batch.ts"
+      - "!packages/ui/src/**/*.figma.batch.json"
       - "!packages/ui/src/**/*.md"
       - "packages/theme/src/**"
       - "apps/storybook-app/.storybook/**"

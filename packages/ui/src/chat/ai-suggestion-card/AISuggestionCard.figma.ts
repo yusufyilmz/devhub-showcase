@@ -8,7 +8,7 @@ const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<AISuggestionCard${renderProp("title", instance.getString("Title#868:8"))}${renderProp("description", instance.getString("Description#868:11"))} onClick={pick} />`,
+  example: figma.code`<AISuggestionCard${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))} onClick={pick} />`,
   id: "mydevstudio-v2-ai-suggestion-card",
   imports: ['import { AISuggestionCard } from "@shared/ui/ai-suggestion-card";'],
   metadata: { nestable: true },

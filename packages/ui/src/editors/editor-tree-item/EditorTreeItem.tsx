@@ -66,16 +66,17 @@ export function EditorTreeItem({
     >
       {handle}
       {onSelect ? (
-        <button
+        <Button
           aria-pressed={selected ?? false}
           className={cn(
             "flex min-w-0 flex-1 items-center gap-s rounded-sm text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           )}
           onClick={onSelect}
           type="button"
+          unstyled
         >
           {identity}
-        </button>
+        </Button>
       ) : (
         <div
           aria-current={selected || undefined}

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Avatar } from "./Avatar";
@@ -34,11 +34,19 @@ export const Sizes: Story = {
   ),
 };
 
-const portrait =
-  "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23b7cfe0'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%236b8aa3'/%3E%3Cpath d='M6 40c2-10 9-14 14-14s12 4 14 14z' fill='%236b8aa3'/%3E%3C/svg%3E";
+const portrait = new URL("/artwork/socials/social-review-avatar.png", import.meta.url).href;
 
 export const Image: Story = {
   args: { alt: "Ada Lovelace", src: portrait },
+};
+
+export const BrokenImage: Story = {
+  args: { alt: "Ada Lovelace", src: "/missing-portrait.png" },
+  play: async ({ canvas }) => {
+    await waitFor(() =>
+      expect(canvas.getByRole("img", { name: "Ada Lovelace" })).toHaveTextContent("AL"),
+    );
+  },
 };
 
 export const Appearances: Story = {

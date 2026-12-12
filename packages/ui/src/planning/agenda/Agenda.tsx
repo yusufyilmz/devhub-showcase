@@ -5,8 +5,9 @@ import { Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
+import { Typography } from "../../typography/typography";
 import { PlanningEmpty } from "../PlanningEmpty";
-import { SchedulingAgendaEntry, type SchedulingAgendaEntryState } from "../scheduling-agenda-entry";
+import { SchedulingAgendaEntry, type SchedulingAgendaEntryState } from "./SchedulingAgendaEntry";
 
 export type AgendaEntry = {
   id: string;
@@ -64,11 +65,15 @@ export function Agenda({
   const compact = layout === "compact";
   return (
     <section className={className} data-layout={layout} data-slot="agenda" {...props}>
-      <Card className={cn("gap-3", compact ? "p-3" : "p-6")} interaction="static">
-        <header className="flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="text-2xl font-semibold leading-tight text-foreground">{title}</h2>
-            <p className="text-sm leading-5 text-muted-foreground">{date}</p>
+      <Card className={cn("gap-md rounded-2xl", compact ? "p-md" : "p-lg")} interaction="static">
+        <header className="flex items-center justify-between gap-md">
+          <div className="grid min-w-0 gap-xs">
+            <Typography as="h2" className="tracking-normal" variant="h3">
+              {title}
+            </Typography>
+            <Typography as="p" color="muted" variant="small">
+              {date}
+            </Typography>
           </div>
           {onNewEvent ? (
             <Button aria-label="New event" onClick={onNewEvent} size={compact ? "icon-lg" : "lg"}>
@@ -103,10 +108,10 @@ export function Agenda({
           </ul>
         )}
         {timezone || onViewCalendar ? (
-          <footer className="flex items-center justify-between gap-4 pt-2">
+          <footer className="flex items-center justify-between gap-md">
             <span className="text-xs text-muted-foreground">{timezone}</span>
             {onViewCalendar ? (
-              <Button onClick={onViewCalendar} variant="ghost">
+              <Button className="h-10" onClick={onViewCalendar} variant="ghost">
                 View calendar
               </Button>
             ) : null}

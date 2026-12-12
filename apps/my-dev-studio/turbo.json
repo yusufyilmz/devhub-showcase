@@ -16,6 +16,7 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/ui/src/assets/**",
         "!**/*.md",
         "!**/*.mdx",
         "!**/*.test.ts",

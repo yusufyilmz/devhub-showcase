@@ -2,6 +2,8 @@ import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export type InspectorState = "editing" | "read-only" | "empty";
 
 export type InspectorPanelProps = {
@@ -37,10 +39,19 @@ export function InspectorPanel({
       data-state={state}
     >
       <header className="grid gap-xs border-b border-border pb-sm">
-        <h2 className="text-lg font-semibold wrap-anywhere" id={headingId}>
+        <Typography
+          as="h2"
+          className="text-lg font-semibold wrap-anywhere"
+          id={headingId}
+          variant="inherit"
+        >
           {title}
-        </h2>
-        {state === "read-only" && <p className="text-xs text-muted-foreground">Read only</p>}
+        </Typography>
+        {state === "read-only" && (
+          <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
+            Read only
+          </Typography>
+        )}
       </header>
       {state === "empty" ? (
         <div className="text-sm text-muted-foreground">{emptyMessage}</div>

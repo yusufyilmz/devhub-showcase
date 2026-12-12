@@ -4,6 +4,7 @@ import { type ReactNode, useContext } from "react";
 
 import { Check, ChevronsUpDown } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -60,7 +61,7 @@ export function TeamSwitcher({
   return (
     <DropdownMenu defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
       <DropdownMenuTrigger asChild>
-        <button
+        <Button
           className={cn(
             "flex w-full min-w-0 cursor-pointer items-center gap-s rounded-lg min-h-12 px-s text-left outline-none transition-colors motion-duration-fast hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:bg-muted",
             collapsed && "justify-center px-0",
@@ -68,6 +69,7 @@ export function TeamSwitcher({
           )}
           data-slot="team-switcher"
           type="button"
+          unstyled
         >
           <span aria-hidden="true" className={logoTile}>
             {logo}
@@ -81,7 +83,7 @@ export function TeamSwitcher({
           {!collapsed && (
             <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           )}
-        </button>
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"

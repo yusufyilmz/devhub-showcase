@@ -1,3 +1,5 @@
+import "../chat-motion.css";
+
 import type { ComponentProps } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
@@ -14,7 +16,7 @@ const typingVariants = cva("inline-flex items-center rounded-lg", {
   },
 });
 
-const dotVariants = cva("rounded-full bg-muted-foreground motion-pulse", {
+const dotVariants = cva("rounded-full bg-muted-foreground", {
   defaultVariants: { size: "md" },
   variants: {
     size: {
@@ -25,7 +27,7 @@ const dotVariants = cva("rounded-full bg-muted-foreground motion-pulse", {
   },
 });
 
-/* The three dots fade out in turn; the opacity is the Figma dot ramp. */
+/* Keep the opacity ramp constant as each dot rises. */
 const dotTone = ["opacity-100", "opacity-70", "opacity-50"] as const;
 
 export type ChatTypingProps = Omit<ComponentProps<"span">, "children"> &
@@ -35,7 +37,7 @@ export type ChatTypingProps = Omit<ComponentProps<"span">, "children"> &
   };
 
 /**
- * Three pulsing dots that show someone is composing a reply. The dots are decorative; pair
+ * Three staggered dots that show someone is composing a reply. The dots are decorative; pair
  * them with `ChatTypingIndicator` when screen reader users need the status as text.
  */
 export function ChatTyping({ bubble = false, className, size = "md", ...props }: ChatTypingProps) {

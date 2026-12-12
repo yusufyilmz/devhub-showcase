@@ -43,6 +43,8 @@ Make **Template** and **Custom** choices available where they have meaning. The 
 
 ## What the editor can select
 
+Use the [Editors plan](2026-12-12-ui-editors.md) for shared controls, appearance inheritance and layout confirmation.
+
 | Selection | Controls it owns | Example |
 | --- | --- | --- |
 | Page | Title and SEO, default spacing, content width, canvas background and initial arrangement. | Give the whole page comfortable spacing and a sand background. |

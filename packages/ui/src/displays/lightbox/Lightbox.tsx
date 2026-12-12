@@ -186,7 +186,12 @@ function LightboxPanel({
       )}
       data-slot="lightbox"
       onKeyDown={(event) => {
-        if (event.defaultPrevented) return;
+        if (
+          event.defaultPrevented ||
+          (event.target instanceof Element &&
+            event.target.closest("input, textarea, select, [role='tablist'], [contenteditable]"))
+        )
+          return;
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
           onMove(event.key === "ArrowLeft" ? -1 : 1);

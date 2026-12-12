@@ -3,8 +3,8 @@
 import { useRef } from "react";
 
 import { isMemberUsername } from "@shared/mezatonline-lib/services/marketplace";
+import { DropdownMenuItem } from "@shared/ui/dropdown-menu";
 import { Input } from "@shared/ui/input";
-import { DropdownMenuItem } from "@shared/ui_old/dropdown-menu";
 import { Bookmark, Gavel, LogOut, Settings, ShieldCheck, Store, UserRound } from "lucide-react";
 
 import type { Locale, Messages } from "@mezatonline/i18n";
@@ -119,13 +119,14 @@ export function MarketplaceAccountControls({
         <form action={signOut} ref={form}>
           <Input name="locale" type="hidden" unstyled value={locale} />
           <DropdownMenuItem
+            data-variant="destructive"
+            destructive
+            icon={<DecorativeIcon icon={LogOut} />}
             onSelect={(event) => {
               event.preventDefault();
               form.current?.requestSubmit();
             }}
-            variant="destructive"
           >
-            <DecorativeIcon icon={LogOut} />
             {messages.common.signOut}
           </DropdownMenuItem>
         </form>

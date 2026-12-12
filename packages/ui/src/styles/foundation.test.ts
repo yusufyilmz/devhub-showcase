@@ -46,7 +46,12 @@ describe("UI foundation entry points", () => {
       const output = compiler.build([
         "p-md",
         "rounded-lg",
+        "shadow-xs",
+        "shadow-sm",
         "shadow-md",
+        "shadow-lg",
+        "shadow-xl",
+        "shadow-2xl",
         "dark:block",
         "bg-primary",
       ]);
@@ -55,11 +60,27 @@ describe("UI foundation entry points", () => {
       expect(output).toContain("background-color: var(--primary)");
       expect(output).toContain('[data-theme="dark"]');
       expect(output).toContain('[data-spacing="spacious"]');
+      for (const [density, gutter] of [
+        ["compact", "1rem"],
+        ["comfortable", "1.25rem"],
+        ["spacious", "1.5rem"],
+      ]) {
+        const scope = output.split(`[data-spacing="${density}"]`)[1]?.split("}")[0];
+        expect(scope).toContain(`--spacing-section-gutter-compact: ${gutter};`);
+      }
       expect(output.match(/--clr-sand-100:/g)).toHaveLength(1);
       expect(output.match(/--shadow-md:/g)).toHaveLength(1);
+      expect(output).toContain("--elevation-contrast: 1;");
+      expect(output).toContain("--elevation-contrast: calc(0.5 / 0.12);");
+      expect(output).toContain("--elevation-color: var(--clr-black);");
       expect(output).toContain(
-        "var(--tw-shadow-color, rgb(0 0 0 / calc(0.08 * var(--shadow-level))))",
+        "--elevation-color: color-mix(in srgb, var(--primary) 32%, var(--clr-black));",
       );
+      const compact = output.replace(/\s+/g, "");
+      for (const opacity of [0.05, 0.08, 0.12, 0.16, 0.2]) {
+        const recipe = `rgb(from var(--elevation-color) r g b / calc(${opacity} * var(--shadow-level) * var(--elevation-contrast)))`;
+        expect(compact).toContain(`var(--tw-shadow-color,${recipe.replace(/\s+/g, "")})`);
+      }
       // Direct CSS consumers must resolve at the same scope as inline Tailwind utilities.
       for (const [attribute, token, sizes] of [
         ["shadow", "shadow", ["xs", "sm", "md", "lg", "xl", "2xl"]],

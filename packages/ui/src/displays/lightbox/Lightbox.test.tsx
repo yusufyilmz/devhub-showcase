@@ -59,6 +59,17 @@ describe("Lightbox", () => {
     expect(screen.getByText("02 / 03")).toBeTruthy();
   });
 
+  it("leaves arrow keys to an input inside the preview", () => {
+    const list = [
+      { content: <input aria-label="Preview input" />, id: "form", title: "Form preview" },
+      ...items.slice(0, 1),
+    ];
+    render(<Controlled initial={0} list={list} />);
+
+    expect(fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowRight" })).toBe(true);
+    expect(screen.getByRole("dialog", { name: "Form preview" })).toBeTruthy();
+  });
+
   it("shows a link only for items with an address", () => {
     render(<Controlled initial={1} />);
     const link = screen.getByRole("link", { name: "Open full page" });

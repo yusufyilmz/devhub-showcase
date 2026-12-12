@@ -5,7 +5,7 @@ import { type ComponentProps, createContext } from "react";
 import { cn } from "cn";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 
-import { radioControlClassName } from "../radio-button/styles";
+import { radioControlClassName } from "./styles";
 
 // A labelled RadioButton uses the same Radix item as custom group content.
 export const RadioGroupContext = createContext<Pick<RadioGroupProps, "aria-invalid"> | null>(null);

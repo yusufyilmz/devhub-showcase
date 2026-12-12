@@ -4,9 +4,12 @@ import type React from "react";
 import { useEffect, useState } from "react";
 
 import { ArrowDownwardIcon } from "../../icons/Icons";
-import { IconButton } from "../icon-button/IconButton";
+import { IconButton } from "../icon-button";
 import { scrollButtonStyles } from "./styles";
-import type { ScrollButtonProps } from "./types";
+
+export type ScrollButtonProps = {
+  sectionIds: string[];
+};
 
 export const ScrollButton: React.FC<ScrollButtonProps> = ({ sectionIds }) => {
   const [currentIndex, setCurrentIndex] = useState(0);

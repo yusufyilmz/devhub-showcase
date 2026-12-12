@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, screen } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
@@ -34,8 +34,9 @@ export const Interaction: Story = {
     if (!frame) throw new Error("Missing preview frame");
     await expect(getComputedStyle(frame).boxShadow).toContain("0px 5px 10px");
     await expect(zoom).toHaveClass("px-sm");
-    await userEvent.selectOptions(zoom, "0.5");
-    await expect(zoom).toHaveValue("0.5");
+    await userEvent.click(zoom);
+    await userEvent.click(await screen.findByRole("option", { name: "50%" }));
+    await expect(zoom).toHaveTextContent("50%");
   },
 };
 

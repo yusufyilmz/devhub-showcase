@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { CircleAlert, Info } from "lucide-react";
 
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export const alertVariants = cva(
   "relative flex w-full items-start gap-sm rounded-xl border px-md py-sm shadow-md",
@@ -63,9 +64,17 @@ export function Alert({
         <Icon className="size-4" />
       </span>
       <div className="flex min-w-0 flex-col gap-xs">
-        <p className="text-sm leading-4.5 font-medium">{title}</p>
+        <Typography as="p" className="text-sm leading-4.5 font-medium" variant="inherit">
+          {title}
+        </Typography>
         {showDescription && description ? (
-          <p className="text-muted-foreground text-sm leading-4.5">{description}</p>
+          <Typography
+            as="p"
+            className="text-muted-foreground text-sm leading-4.5"
+            variant="inherit"
+          >
+            {description}
+          </Typography>
         ) : null}
       </div>
     </div>

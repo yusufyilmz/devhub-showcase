@@ -292,7 +292,7 @@ function renderTemplate(
     return render();
   });
   if (rendered.includes("<!-- registry:")) {
-    if (pkg.manifest.name !== "@shared/ui_old")
+    if (pkg.manifest.name !== "@shared/ui")
       throw new Error(`Registry markers are only supported in @shared/ui_old: ${pkg.relative}`);
     rendered = renderUiCatalogMarkers(rendered);
   }

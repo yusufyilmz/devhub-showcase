@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { cn } from "cn";
 import { LayoutTemplate } from "lucide-react";
 
+import { Typography } from "../../typography/typography";
+
 export type SelectionActionBarProps = {
   title: ReactNode;
   detail?: ReactNode;
@@ -42,8 +44,14 @@ export function SelectionActionBar({
           </span>
         )}
         <div className="grid min-w-0 gap-1 wrap-anywhere" role="status">
-          <p className="text-lg leading-tight font-semibold">{title}</p>
-          {detail && <p className="text-sm leading-normal text-muted-foreground">{detail}</p>}
+          <Typography as="p" className="text-lg leading-tight font-semibold" variant="inherit">
+            {title}
+          </Typography>
+          {detail && (
+            <Typography as="p" color="muted" variant="small">
+              {detail}
+            </Typography>
+          )}
         </div>
       </div>
       {action && <div className="min-w-0 max-w-full">{action}</div>}

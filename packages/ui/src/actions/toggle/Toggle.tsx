@@ -5,6 +5,8 @@ import { useState } from "react";
 
 import { cn } from "cn";
 
+import { Button } from "../../actions/button";
+
 export type ToggleProps = Omit<ComponentProps<"button">, "onChange"> & {
   presentation?: "icon" | "label";
   pressed?: boolean;
@@ -27,7 +29,7 @@ export function Toggle({
   const isPressed = pressed ?? internal;
 
   return (
-    <button
+    <Button
       aria-pressed={isPressed}
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-md text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:bg-muted disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
@@ -46,6 +48,7 @@ export function Toggle({
         onPressedChange?.(!isPressed);
       }}
       type={type}
+      unstyled
       {...props}
     />
   );

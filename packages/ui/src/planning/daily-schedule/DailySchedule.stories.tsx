@@ -1,9 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Coffee, Droplet, Dumbbell, Utensils } from "lucide-react";
+import { fn } from "storybook/test";
 
 import { DailySchedule } from "./DailySchedule";
+import { SchedulingActivityRow } from "./SchedulingActivityRow";
 
 const meta = {
+  component: DailySchedule,
+  parameters: { layout: "padded" },
+  subcomponents: { SchedulingActivityRow },
+  tags: ["autodocs"],
+  title: "UI/Planning/Daily Schedule",
+} satisfies Meta<typeof DailySchedule>;
+
+export default meta;
+
+const dailyScheduleStory = {
   args: {
     activities: [
       {
@@ -46,18 +58,14 @@ const meta = {
   argTypes: {
     layout: { control: "inline-radio", options: ["wide", "compact"] },
   },
-  component: DailySchedule,
-  parameters: { layout: "padded" },
-  tags: ["autodocs"],
-  title: "UI/Planning/Daily Schedule",
 } satisfies Meta<typeof DailySchedule>;
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+type DailyScheduleStory = StoryObj<typeof dailyScheduleStory & { component: typeof DailySchedule }>;
 
-export const Default: Story = {};
-export const Compact: Story = {
-  args: { layout: "compact" },
+export const Default: DailyScheduleStory = { ...dailyScheduleStory };
+export const Compact: DailyScheduleStory = {
+  ...dailyScheduleStory,
+  args: { ...dailyScheduleStory.args, layout: "compact" },
   decorators: [
     (Story) => (
       <div className="max-w-sm">
@@ -66,4 +74,42 @@ export const Compact: Story = {
     ),
   ],
 };
-export const Empty: Story = { args: { activities: [] } };
+export const Empty: DailyScheduleStory = {
+  ...dailyScheduleStory,
+  args: { ...dailyScheduleStory.args, activities: [] },
+};
+
+const activityRowStory = {
+  args: {
+    description: "Chicken & quinoa bowl",
+    icon: <Utensils />,
+    layout: "wide",
+    onOpen: fn(),
+    state: "pending",
+    time: "13:00",
+    title: "Lunch",
+  },
+  argTypes: {
+    layout: { control: "inline-radio", options: ["wide", "compact"] },
+    state: { control: "inline-radio", options: ["pending", "completed"] },
+  },
+  render: (args) => <SchedulingActivityRow {...args} />,
+} satisfies Meta<typeof SchedulingActivityRow>;
+
+type ActivityRowStory = StoryObj<
+  typeof activityRowStory & { component: typeof SchedulingActivityRow }
+>;
+
+export const ActivityRow: ActivityRowStory = { ...activityRowStory };
+
+export const ActivityRowVariants: ActivityRowStory = {
+  ...activityRowStory,
+  render: (args) => (
+    <div className="flex w-[640px] max-w-full flex-col gap-s">
+      <SchedulingActivityRow {...args} layout="wide" state="pending" />
+      <SchedulingActivityRow {...args} layout="wide" state="completed" />
+      <SchedulingActivityRow {...args} layout="compact" state="pending" />
+      <SchedulingActivityRow {...args} layout="compact" state="completed" />
+    </div>
+  ),
+};

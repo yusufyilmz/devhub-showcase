@@ -4,6 +4,7 @@ import { Upload } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type CoverProps = Omit<ComponentProps<"div">, "children"> & {
   name: string;
@@ -122,16 +123,18 @@ export function Cover({
                 "@4xl/cover:flex-row @4xl/cover:gap-md @4xl/cover:pt-1.25 @4xl/cover:text-left",
             )}
           >
-            <h1
+            <Typography
+              as="h1"
               className={cn(
                 "max-w-full text-2xl leading-[1.8125rem] font-semibold tracking-[-0.03em] wrap-anywhere text-foreground",
                 tablet && "@2xl/cover:text-[2.125rem] @2xl/cover:leading-[2.4375rem]",
                 desktop &&
                   "@4xl/cover:truncate @4xl/cover:text-[rgb(var(--clr-platform-dark-foreground-rgb))]",
               )}
+              variant="inherit"
             >
               {name}
-            </h1>
+            </Typography>
             {actions}
           </div>
         </div>

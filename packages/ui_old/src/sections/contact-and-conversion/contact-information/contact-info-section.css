@@ -191,7 +191,7 @@
   height: 1.75rem;
   content: "";
   background: var(--primary);
-  mask: url("./location-map-pin.svg") center no-repeat;
+  mask: url("/artwork/contact-information/location-map-pin.svg") center no-repeat;
 }
 
 .contact-visit-map [aria-busy] > div > svg {

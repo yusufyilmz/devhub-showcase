@@ -5,26 +5,30 @@
 ## Contents
 
 - [UI v2 component families and section imports](#ui-component-families)
+- [MyDevStudio shared UI migration](#mydevstudio-shared-ui-migration)
 - [UI v2 typography](#ui-typography)
-- [UI package promotion, Design Library pilot, Display & Media, Collections, Feedback shadows, Background motion, Feedback, Navigation, Appearance controls, effect variables, scoped theme, overlay elevation and spacing](#ui-design-library-pilot)
-- [UI v2 Storybook and migration QA](#ui-storybook-qa)
+- [UI package promotion, Design Library pilot, Display & Media, Collections, Feedback shadows, Background motion, Feedback, Navigation, Appearance controls, effect variables, scoped theme, shadow contrast, overlay elevation and spacing](#ui-design-library-pilot)
+- [Current and legacy Storybook checks and component catalogue](#ui-storybook-qa)
 - [UI v2 Figma visual parity](#ui-figma-visual-parity)
 - [UI v2 theme scopes and motion](#ui-foundations)
 - [UI v2 actions](#ui-actions)
 - [UI v2 cards](#ui-cards)
 - [UI v2 displays and interaction review](#ui-displays)
-- [UI v2 editors and customizers](#ui-editors)
+- [UI v2 editors, sources, site previews and scoped effects](#ui-editors)
 - [UI v2 feedback](#ui-feedback)
 - [UI v2 forms, interaction and motion](#ui-forms) · [Calendar](#calendar-picker-and-schedule)
 - [UI v2 overlays](#ui-overlays)
 - [UI v2 interaction and theme review](#ui-interaction-and-theme-review)
-- [UI v2 chat](#ui-chat)
+- [Shared UI chat and assistant](#ui-chat)
 - [UI v2 socials](#ui-socials)
 - [UI v2 layout](#ui-layout)
+- [Surface effects, gradient headings and marquee](#ui-surface-effects)
 - [UI v2 icons](#ui-icons)
 - [UI v2 scroll process](#ui-scroll-process)
-- [UI v2 planning](#ui-planning)
-- [UI v2 planning interaction and theme review](#ui-planning-interaction-and-theme-review)
+- [UI v2 navigator](#ui-navigator)
+- [UI v2 scroll effects](#ui-scroll-effects)
+- [Scheduling and planning](#ui-planning)
+- [Scheduling, Board scrolling, selection, moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
 - [UI v2 navigation and sidebar controls](#ui-navigation)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
@@ -577,7 +581,7 @@ Run on 5 December 2026 in the selected `devhub-showcase` checkout. Component and
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| `pnpm exec vitest run --project @shared/ui --project my-dev-studio --project @shared/i18n apps/my-dev-studio/services/site/get-site.test.ts packages/ui_old/src/forms/site-login packages/i18n/src/messages.test.ts` | Pass | Four files, 14 tests; includes platform routing, policy links with and without Google, login behavior and locale catalog parity. |
+| `pnpm exec vitest run --project @shared/ui --project my-dev-studio --project @shared/i18n apps/my-dev-studio/services/site/get-site.test.ts packages/ui/src/forms/site-login packages/i18n/src/messages.test.ts` | Pass | Four files, 14 tests; includes platform routing, policy links with and without Google, login behavior and locale catalog parity. |
 | `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
 | Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |
@@ -1242,7 +1246,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 ### Related evidence and detail
 
 - [Figma design](https://www.figma.com/design/kUZPyqUNjpMnUpwFATHp45?node-id=3-223).
-- [Collection editor tests](../../packages/ui_old/src/editors/collection-editor/collection-editor.test.tsx).
+- [Collection editor tests](../../packages/ui/src/editors/collection-editor/collection-editor.test.tsx).
 - [Editor browser checks](../../apps/my-dev-studio/uitests/e2e/edit/editor-workspace.spec.ts).
 - [Existing recovery guide](#draft-recovery) and [publication guide](#publication).
 
@@ -1775,9 +1779,9 @@ The [Figma section master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/m
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Inherited theme](http://127.0.0.1:6006/?path=/story/storybook-guide-services-composition--inherited-theme) | `/?path=/story/storybook-guide-services-composition--inherited-theme` | Compare 390 and 1440 px, then change the theme from the toolbar. | The three service cards remain in source order. The grid stacks on the phone and uses three columns on desktop. | Local Chromium confirmed layout and source order. Manual toolbar switching was not run. |
-| 2 | [Independent dark preview](http://127.0.0.1:6006/?path=/story/storybook-guide-services-composition--independent-dark-preview) | `/?path=/story/storybook-guide-services-composition--independent-dark-preview` | Open with the Storybook theme set to Light. | The section keeps its Sand Dark appearance and readable heading and card text. | Local Chromium confirmed the Sand Dark scope in a Light story. |
-| 3 | [Save and reload](http://127.0.0.1:6006/?path=/story/storybook-guide-services-composition--save-and-reload) | `/?path=/story/storybook-guide-services-composition--save-and-reload` | Enable Masonry and Cover, select Save fixture, disable both controls, and select Reload saved fixture. | Masonry and the foreground image return, with the original service IDs and order. The image is between the heading and services. | The Storybook play test and local Chromium confirmed cover loading and restoration, service IDs and responsive Masonry columns. |
+| 1 | [Inherited theme](http://127.0.0.1:6006/?path=/story/storybook-services-composition--inherited-theme) | `/?path=/story/storybook-services-composition--inherited-theme` | Compare 390 and 1440 px, then change the theme from the toolbar. | The three service cards remain in source order. The grid stacks on the phone and uses three columns on desktop. | Local Chromium confirmed layout and source order. Manual toolbar switching was not run. |
+| 2 | [Independent dark preview](http://127.0.0.1:6006/?path=/story/storybook-services-composition--independent-dark-preview) | `/?path=/story/storybook-services-composition--independent-dark-preview` | Open with the Storybook theme set to Light. | The section keeps its Sand Dark appearance and readable heading and card text. | Local Chromium confirmed the Sand Dark scope in a Light story. |
+| 3 | [Save and reload](http://127.0.0.1:6006/?path=/story/storybook-services-composition--save-and-reload) | `/?path=/story/storybook-services-composition--save-and-reload` | Enable Masonry and Cover, select Save fixture, disable both controls, and select Reload saved fixture. | Masonry and the foreground image return, with the original service IDs and order. The image is between the heading and services. | The Storybook play test and local Chromium confirmed cover loading and restoration, service IDs and responsive Masonry columns. |
 | 4 | [Composed section](http://127.0.0.1:6006/?path=/story/ui-sections-section--composed-section) | `/?path=/story/ui-sections-section--composed-section` | Compare 390 and 1440 px. Focus Services, press Right Arrow, focus Research and press Enter twice. | The grid stacks on the phone, Process becomes selected, Research opens and closes, and the footer stays below the body. | Local Chromium confirmed keyboard operation, slot order and responsive columns at 390, 768 and 1440 px. |
 
 Return to the [manual testing index](#index).
@@ -2023,7 +2027,7 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 ### Related evidence
 
 - Shared transport/worker/browser/sender tests: `packages/notifications/src/*.test.ts`.
-- Reusable settings UI and stories: `packages/ui_old/src/forms/notification-preferences/`.
+- Reusable settings UI and stories: `packages/ui/src/forms/notification-preferences/`.
 - Optional operator-run scheduler: `apps/my-dev-studio/supabase/setup/fitness-notification-cron.sql`.
 - Automated browser checks, configuration and execution results are recorded in the PR. These use local fictional data and do not contact a live push service.
 
@@ -2155,9 +2159,9 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 ### Related evidence and detail
 
 - Schema and limits: `packages/lib/src/schemas/page/pageforge.ts`; database checks, the gallery image approval gate and the public image allowlist: `apps/my-dev-studio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
-- Gallery rendering and editing: `packages/ui_old/src/pageforge/gallery/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
+- Gallery rendering and editing: `packages/ui/src/pageforge/gallery/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
 - Starters: `packages/lib/src/services/pageforge/block-templates.ts`, shared helpers in `starter-kit.ts`.
-- Rendering and editing: `packages/ui_old/src/pageforge/list/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
+- Rendering and editing: `packages/ui/src/pageforge/list/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
 - Automated: `block-templates.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
 - The AI assistant still proposes hero, text and CTA sections only.
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
@@ -2332,7 +2336,7 @@ When a candidate has evidence, record its decision, accountable owner, data rete
 
 ### Contract and automated checks
 
-- Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui_old/src/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
+- Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui/src/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
 - Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
 
 ---
@@ -2678,7 +2682,7 @@ Local automated validation on 2026-11-07 in the primary checkout, using Node 26.
 - Real queries for symbols, catalogs, skills, docs and design: returned results with independently verified final stdout token counts. One UI catalog match used 240 tokens versus 7983 for the complete source catalog; the spacing design match used 586 versus 6505. These were first pages with more matches available, not complete-file replacements or billed-token measurements.
 - Full `pnpm check` remains blocked by existing repository lint/format findings. Full `pnpm test` cannot load the root Vitest config because it references removed `packages/lib/package.json`. The broader CLI package typecheck reports the existing null-profile error at `tools/cli/generators/config.ts:22`; the isolated lookup typecheck passes. No application build or deployed checks were needed for this CLI-only change.
 
-The AI lookup guide is linked from root `AGENTS.md`, `DESIGN.md`, all current package catalogs and [.agents/README.md](../../.agents/README.md). The UI catalog guidance is maintained in `packages/ui_old/catalog.template.md` and regenerated. A regression fixture verifies that a README-only `.ai` directory preserves native symbol, catalog and design lookups. Recheck the generated catalog with `pnpm check:ui-catalog` and run `pnpm --filter @shared/cli test:lookup` after changing guide placement or bundle selection.
+The AI lookup guide is linked from root `AGENTS.md`, `DESIGN.md`, all current package catalogs and [.agents/README.md](../../.agents/README.md). The UI catalog guidance is maintained in `packages/ui/catalog.template.md` and regenerated. A regression fixture verifies that a README-only `.ai` directory preserves native symbol, catalog and design lookups. Recheck the generated catalog with `pnpm check:ui-catalog` and run `pnpm --filter @shared/cli test:lookup` after changing guide placement or bundle selection.
 
 ---
 
@@ -3055,7 +3059,7 @@ Open the Actions, Cards, Forms, and Layout stories in local Storybook at `http:/
 
 ## shared-typography-headings
 
-Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark at phone and desktop widths. The [Typography implementation record](../designs/figma-ui-ready.md#typography-implementation-checks) lists the automated checks.
+Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark at phone and desktop widths. Check current Typography evidence by [master ID](../designs/figma-ledgers.md#look-up-a-record).
 
 1. Open [Approved typography roles](http://127.0.0.1:6006/?path=/story/ui-old-typography--approved-roles) at `/?path=/story/ui-old-typography--approved-roles`. Compare heading weights, code and overline. Expect the visual h4 sample to expose heading level 2. Manual result **Not run**.
 2. Open [Responsive section headings](http://127.0.0.1:6006/?path=/story/ui-old-typography-section-heading--responsive-compositions) at `/?path=/story/ui-old-typography-section-heading--responsive-compositions`. Resize from phone to desktop and inspect the library-stat example. Expect its stat and accent to wrap with the title. Manual result **Not run**.
@@ -3071,7 +3075,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ## forms-library-implementation
 
-Start `pnpm storybook` locally. Use the fictional story data and switch between light, dark and Copper Light. Use Platform Dark for sign-in and the selected-file example. Review at phone and wider viewport sizes. The [Forms batch record](../designs/figma-ui-ready.md#forms-batch-checks) lists the automated results. Manual replay remains **Not run**.
+Start `pnpm storybook` locally. Use the fictional story data and switch between light, dark and Copper Light. Use Platform Dark for sign-in and the selected-file example. Review at phone and wider viewport sizes. Check current Forms evidence by [master ID](../designs/figma-ledgers.md#look-up-a-record). Manual replay remains **Not run**.
 
 1. In [Input](http://127.0.0.1:6006/?path=/story/ui-old-forms-input--approved-states) and [Textarea](http://127.0.0.1:6006/?path=/story/ui-old-forms-textarea--approved-states), use `/?path=/story/ui-old-forms-input--approved-states` and `/?path=/story/ui-old-forms-textarea--approved-states`. Tab through both sizes, edit the long input value and add a line to the textarea. Expect a visible focus ring, editable single-line input and a growing textarea. Manual result **Not run**.
 2. In [Form](http://127.0.0.1:6006/?path=/story/ui-old-forms-form--approved-layout) at `/?path=/story/ui-old-forms-form--approved-layout`, enter a fictional name and activate **Save changes**. Expect the submitted name in the output and the action below the field. Manual result **Not run**.
@@ -3084,7 +3088,7 @@ Start `pnpm storybook` locally. Use the fictional story data and switch between 
 
 ## actions-selection-and-cta
 
-Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark. Automated results are in the [Actions record](../designs/figma-ui-ready.md#actions-implementation-checks).
+Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark. Check current Actions evidence by [master ID](../designs/figma-ledgers.md#look-up-a-record).
 
 1. Open [Selection Action Bar](http://127.0.0.1:6006/?path=/story/ui-old-actions-selection-action-bar--stacked) at `/?path=/story/ui-old-actions-selection-action-bar--stacked`. Tab to **Choose a different template** and press Enter. Expect the fixture callback to fire and the selection copy to stay visible. Manual result **Not run**.
 2. Open [Compact CTA](http://127.0.0.1:6006/?path=/story/ui-old-actions-cta-block--compact) at `/?path=/story/ui-old-actions-cta-block--compact`. Inspect both 343 px specimens. Expect long Turkish labels to wrap within each button and both buttons to fit the content rail. Manual result **Not run**.
@@ -3124,13 +3128,13 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
 | [buttons/button](../../packages/ui/src/actions/button) | `@shared/ui/button` | UI/Buttons/Button | Checked |
-| [buttons/icon-button](../../packages/ui_old/src/actions/icon-button) | `@shared/ui_old/icon-button` | UI/Buttons/Icon Button | Checked |
+| [buttons/icon-button](../../packages/ui/src/actions/icon-button) | `@shared/ui/icon-button` | UI/Buttons/Icon Button | Checked |
 | [buttons/segmented-control](../../packages/ui/src/actions/segmented-control) | `@shared/ui/segmented-control` | UI/Buttons/Segmented Control | Checked |
-| [buttons/studio-button](../../packages/ui_old/src/actions/studio-button) | `@shared/ui_old/studio-button` | UI/Buttons/Studio Button | Pending |
-| [buttons/switch](../../packages/ui_old/src/actions/switch) | `@shared/ui/switch` | UI/Buttons/Switch | Checked |
+| [buttons/studio-button](../../packages/ui/src/actions/studio-button) | `@shared/ui/studio-button` | UI/Buttons/Studio Button | Pending |
+| [buttons/switch](../../packages/ui/src/actions/switch) | `@shared/ui/switch` | UI/Buttons/Switch | Checked |
 | [buttons/toggle](../../packages/ui/src/actions/toggle) | `@shared/ui/toggle` | UI/Buttons/Toggle | Checked |
-| [buttons/toggle-button](../../packages/ui_old/src/actions/toggle-button) | `@shared/ui_old/toggle-button` | UI/Buttons/Toggle Button | Checked |
-| [buttons/toggle-group](../../packages/ui_old/src/actions/toggle-group) | `@shared/ui_old/toggle-group` | UI/Buttons/Toggle Group | Checked |
+| [buttons/toggle-button](../../packages/ui/src/actions/toggle-button) | `@shared/ui/toggle-button` | UI/Buttons/Toggle Button | Checked |
+| [buttons/toggle-group](../../packages/ui/src/actions/toggle-group) | `@shared/ui/toggle-group` | UI/Buttons/Toggle Group | Checked |
 
 ### Forms
 
@@ -3138,24 +3142,24 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [forms](../../packages/ui/src/forms) | `@shared/ui_old/forms` | Find consuming story | Checked |
+| [forms](../../packages/ui/src/forms) | `@shared/ui/forms` | Find consuming story | Checked |
 | [forms/calendar](../../packages/ui/src/forms/calendar) | `@shared/ui/calendar` | UI/Forms/Calendar | Today, selection, and keyboard focus. Arrow keys moved focus and Space selected a date. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/datePicker) |
 | [forms/checkbox](../../packages/ui/src/forms/checkbox) | `@shared/ui/checkbox` | UI/Forms/Checkbox | Six states across three themes, keyboard focus and invalid description. [Chrome checks](#checkbox-and-radio-controls). |
-| [forms/contact-form](../../packages/ui_old/src/forms/contact-form) | `@shared/ui_old/contact-form` | UI/Forms/Contact Form | Checked |
-| [forms/field](../../packages/ui_old/src/core/field.tsx) | See group exports | UI/Forms/Field | Token-based label spacing and linked hint. [Chrome checks](#labeled-fields). |
+| [forms/contact-form](../../packages/ui/src/forms/contact-form) | `@shared/ui/contact-form` | UI/Forms/Contact Form | Checked |
+| [forms/field](../../packages/ui/src/core/field.tsx) | See group exports | UI/Forms/Field | Token-based label spacing and linked hint. [Chrome checks](#labeled-fields). |
 | [forms/form](../../packages/ui/src/forms/form) | `@shared/ui/form` | UI/Forms/Form | Checked |
 | [forms/input](../../packages/ui/src/forms/input) | `@shared/ui/input` | UI/Forms/Input | Soft shared border and preset padding. [Chrome checks](#input). |
 | [forms/input-otp](../../packages/ui/src/forms/input-otp) | `@shared/ui/input-otp` | UI/Forms/Input OTP | Active and invalid cell styles. Six typed digits reached the input. The invalid story rendered with the invalid state. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/otpInput) |
 | [forms/label](../../packages/ui/src/forms/label) | `@shared/ui/label` | UI/Forms/Label | Checked |
-| [forms/lines-field](../../packages/ui_old/src/forms/lines-field) | See group exports | UI/Forms/Lines Field | Checked |
-| [forms/login-form](../../packages/ui_old/src/forms/login-form) | `@shared/ui_old/login-form` | UI/Forms/Login Form | Checked |
-| [forms/native-select](../../packages/ui_old/src/forms/native-select) | `@shared/ui_old/native-select` | UI/Forms/Native Select | Shared field states and spacing. Focus measured 2px and the value changed. Invalid, disabled, and grouped stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/select) |
-| [forms/notification-preferences](../../packages/ui_old/src/forms/notification-preferences) | `@shared/ui_old/notification-preferences` | UI/Forms/Notification Preferences | Checked |
+| [forms/lines-field](../../packages/ui/src/forms/lines-field) | See group exports | UI/Forms/Lines Field | Checked |
+| [forms/login-form](../../packages/ui/src/forms/login-form) | `@shared/ui/login-form` | UI/Forms/Login Form | Checked |
+| [forms/native-select](../../packages/ui/src/forms/native-select) | `@shared/ui/native-select` | UI/Forms/Native Select | Shared field states and spacing. Focus measured 2px and the value changed. Invalid, disabled, and grouped stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/select) |
+| [forms/notification-preferences](../../packages/ui/src/forms/notification-preferences) | `@shared/ui/notification-preferences` | UI/Forms/Notification Preferences | Checked |
 | [forms/radio-button](../../packages/ui/src/forms/radio-button) | `@shared/ui/radio-button` | UI/Forms/Radio Button | Theme accent and visible keyboard outline. [Chrome checks](#checkbox-and-radio-controls). |
 | [forms/radio-group](../../packages/ui/src/forms/radio-group) | `@shared/ui/radio-group` | UI/Forms/Radio Group | Shared border, hover and spacing tokens. [Chrome checks](#checkbox-and-radio-controls). |
 | [forms/select](../../packages/ui/src/forms/select) | `@shared/ui/select` | UI/Forms/Select | Checked |
-| [forms/select-field](../../packages/ui_old/src/forms/select-field) | See group exports | UI/Forms/Select Field | Token-based label spacing and chevron inset. [Chrome checks](#labeled-fields). |
-| [forms/site-login](../../packages/ui_old/src/forms/site-login) | `@shared/ui_old/site-login` | UI/Forms/Site Login/Login Panel<br>UI/Forms/Site Login/Sign In Page | Checked |
+| [forms/select-field](../../packages/ui/src/forms/select-field) | See group exports | UI/Forms/Select Field | Token-based label spacing and chevron inset. [Chrome checks](#labeled-fields). |
+| [forms/site-login](../../packages/ui/src/forms/site-login) | `@shared/ui/site-login` | UI/Forms/Site Login/Login Panel<br>UI/Forms/Site Login/Sign In Page | Checked |
 | [forms/slider](../../packages/ui/src/forms/slider) | `@shared/ui/slider` | UI/Forms/Slider | Softer track and thumb focus. Arrow keys changed the value and focus measured 2px. Vertical and disabled stories rendered. [Chrome checks](#shared-ui-styles). [Reference](https://docs.once-ui.com/form-controls/slider) |
 | [forms/text-field](../../packages/ui/src/forms/text-field) | `@shared/ui/text-field` | UI/Forms/Text Field | Shared border and state colors, including a one-pixel focused border. [Chrome checks](#labeled-fields). |
 | [forms/textarea](../../packages/ui/src/forms/textarea) | `@shared/ui/textarea` | UI/Forms/Textarea | Shared border, spacing and focus styles. [Chrome checks](#textarea). |
@@ -3166,19 +3170,19 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [feedback/alert](../../packages/ui_old/src/core/alert.tsx) | `@shared/ui/alert` | UI/Feedback/Alert | Shared inset and severity icon treatment. [Chrome checks](#alert-severity-and-layout). |
-| [feedback/alert-dialog](../../packages/ui_old/src/core/alert-dialog.tsx) | `@shared/ui/alert-dialog` | UI/Feedback/Alert Dialog | Shared panel and action spacing. [Chrome checks](#alert-dialog). |
-| [feedback/badge](../../packages/ui_old/src/core/badge.tsx) | `@shared/ui/badge` | UI/Feedback/Badge | Shared pill spacing, visible link focus, and consistent numeric badges. [Chrome checks](#badge). |
+| [feedback/alert](../../packages/ui/src/core/alert.tsx) | `@shared/ui/alert` | UI/Feedback/Alert | Shared inset and severity icon treatment. [Chrome checks](#alert-severity-and-layout). |
+| [feedback/alert-dialog](../../packages/ui/src/core/alert-dialog.tsx) | `@shared/ui/alert-dialog` | UI/Feedback/Alert Dialog | Shared panel and action spacing. [Chrome checks](#alert-dialog). |
+| [feedback/badge](../../packages/ui/src/core/badge.tsx) | `@shared/ui/badge` | UI/Feedback/Badge | Shared pill spacing, visible link focus, and consistent numeric badges. [Chrome checks](#badge). |
 | [feedback/banner](../../packages/ui/src/feedback/banner) | `@shared/ui/banner` | UI/Feedback/Banner | Shared spacing and narrow action layout. [Chrome checks](#banner-spacing-and-action). |
-| [feedback/empty-state](../../packages/ui_old/src/core/empty.tsx) | `@shared/ui/empty-state` | UI/Feedback/Empty State | Compact icon surface, readable message, and wrapping actions. [Chrome checks](#empty-state). |
-| [feedback/error-boundary](../../packages/ui_old/src/feedback/error-boundary) | `@shared/ui_old/error-boundary` | Empty export | Checked |
-| [feedback/feedback](../../packages/ui_old/src/feedback/feedback) | `@shared/ui_old/feedback` | UI/Feedback/Feedback | Checked |
-| [feedback/not-found](../../packages/ui_old/src/feedback/not-found) | `@shared/ui_old/not-found` | UI/Feedback/Not Found | Checked |
-| [feedback/notification](../../packages/ui_old/src/feedback/notification) | `@shared/ui_old/notification` | UI/Feedback/Notification | Checked |
-| [feedback/progress](../../packages/ui_old/src/core/progress.tsx) | `@shared/ui/progress` | UI/Feedback/Progress | Static pattern for unknown progress. [Chrome checks](#progress-states). |
-| [feedback/skeleton](../../packages/ui_old/src/core/skeleton.tsx) | `@shared/ui/skeleton` | UI/Feedback/Skeleton | Responsive loading styles and reduced-motion support. [Chrome checks](#loading-feedback). |
-| [feedback/sonner](../../packages/ui_old/src/core/sonner.tsx) | `@shared/ui_old/sonner` | UI/Feedback/Sonner | Shared toast spacing and close focus. [Chrome checks](#toast-and-sonner). |
-| [feedback/spinner](../../packages/ui_old/src/core/spinner.tsx) | `@shared/ui/spinner` | UI/Feedback/Spinner | Responsive loading styles and reduced-motion support. [Chrome checks](#loading-feedback). |
+| [feedback/empty-state](../../packages/ui/src/core/empty.tsx) | `@shared/ui/empty-state` | UI/Feedback/Empty State | Compact icon surface, readable message, and wrapping actions. [Chrome checks](#empty-state). |
+| [feedback/error-boundary](../../packages/ui/src/feedback/error-boundary) | `@shared/ui/error-boundary` | Empty export | Checked |
+| [feedback/feedback](../../packages/ui/src/feedback/feedback) | `@shared/ui/feedback` | UI/Feedback/Feedback | Checked |
+| [feedback/not-found](../../packages/ui/src/feedback/not-found) | `@shared/ui/not-found` | UI/Feedback/Not Found | Checked |
+| [feedback/notification](../../packages/ui/src/feedback/notification) | `@shared/ui/notification` | UI/Feedback/Notification | Checked |
+| [feedback/progress](../../packages/ui/src/core/progress.tsx) | `@shared/ui/progress` | UI/Feedback/Progress | Static pattern for unknown progress. [Chrome checks](#progress-states). |
+| [feedback/skeleton](../../packages/ui/src/core/skeleton.tsx) | `@shared/ui/skeleton` | UI/Feedback/Skeleton | Responsive loading styles and reduced-motion support. [Chrome checks](#loading-feedback). |
+| [feedback/sonner](../../packages/ui/src/core/sonner.tsx) | `@shared/ui/sonner` | UI/Feedback/Sonner | Shared toast spacing and close focus. [Chrome checks](#toast-and-sonner). |
+| [feedback/spinner](../../packages/ui/src/core/spinner.tsx) | `@shared/ui/spinner` | UI/Feedback/Spinner | Responsive loading styles and reduced-motion support. [Chrome checks](#loading-feedback). |
 | [feedback/status-indicator](../../packages/ui/src/feedback/status-indicator) | `@shared/ui/status-indicator` | UI/Feedback/Status Indicator | Mode-aware colors and fixed dot sizes. [Chrome checks](#status-indicator). |
 | [feedback/tag](../../packages/ui/src/feedback/tag) | `@shared/ui/tag` | UI/Feedback/Tag | Status tones, selection, removal and shine. [Guide](#tag-selection-and-shine). |
 | [feedback/toast](../../packages/ui/src/feedback/toast) | `@shared/ui/toast` | UI/Feedback/Toast | Shared toast spacing and close focus. [Chrome checks](#toast-and-sonner). |
@@ -3189,20 +3193,20 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [overlays](../../packages/ui/src/overlays) | `@shared/ui_old/overlays` | Find consuming story | Checked |
-| [overlays/animated-tooltip](../../packages/ui_old/src/overlays/animated-tooltip) | See group exports | UI/Overlays/Animated Tooltip | Working pointer alignment and reduced-motion fallback. [Chrome checks](#animated-tooltip). |
-| [overlays/command](../../packages/ui_old/src/core/command.tsx) | `@shared/ui/command` | UI/Overlays/Command | Shared search spacing and a tinted selected row. [Chrome checks](#command). |
-| [overlays/context-menu](../../packages/ui_old/src/core/context-menu.tsx) | `@shared/ui/context-menu` | UI/Overlays/Context Menu | Shared menu surface and standard keyboard shortcut. [Chrome checks](#context-menu). |
+| [overlays](../../packages/ui/src/overlays) | `@shared/ui/overlays` | Find consuming story | Checked |
+| [overlays/animated-tooltip](../../packages/ui/src/overlays/animated-tooltip) | See group exports | UI/Overlays/Animated Tooltip | Working pointer alignment and reduced-motion fallback. [Chrome checks](#animated-tooltip). |
+| [overlays/command](../../packages/ui/src/core/command.tsx) | `@shared/ui/command` | UI/Overlays/Command | Shared search spacing and a tinted selected row. [Chrome checks](#command). |
+| [overlays/context-menu](../../packages/ui/src/core/context-menu.tsx) | `@shared/ui/context-menu` | UI/Overlays/Context Menu | Shared menu surface and standard keyboard shortcut. [Chrome checks](#context-menu). |
 | [overlays/dialog](../../packages/ui/src/overlays/dialog/Dialog.tsx) | `@shared/ui/dialog` | UI/Overlays/Dialog | Shared spacing, scrollable panel, and close focus. [Chrome checks](#dialog). |
-| [overlays/drawer](../../packages/ui_old/src/core/drawer.tsx) | `@shared/ui/drawer` | UI/Overlays/Drawer | Shared panel spacing and a compact drag handle. [Chrome checks](#drawer). |
-| [overlays/dropdown-menu](../../packages/ui_old/src/core/dropdown-menu.tsx) | `@shared/ui/dropdown-menu` | UI/Overlays/Dropdown Menu | Viewport-aware submenu sizing and wrapping labels. [Chrome checks](#dropdown-menu). |
-| [overlays/gallery-lightbox](../../packages/ui_old/src/overlays/gallery-lightbox) | See group exports | UI/Overlays/Gallery Lightbox | Checked |
-| [overlays/menubar](../../packages/ui_old/src/navigation/menubar/menubar.tsx) | `@shared/ui/menubar` | UI/Overlays/Menubar | Shared menu surface, wrapping labels and visible trigger focus. [Chrome checks](#menubar). |
-| [overlays/navigation-menu](../../packages/ui_old/src/navigation/navigation-menu/navigation-menu.tsx) | `@shared/ui/navigation-menu` | UI/Overlays/Navigation Menu | Neutral panel, shared spacing, and visible link focus. [Chrome checks](#navigation-menu). |
-| [overlays/popover](../../packages/ui_old/src/core/popover.tsx) | `@shared/ui/popover` | UI/Overlays/Popover | Viewport-aware width and shared panel spacing. [Chrome checks](#popover). |
+| [overlays/drawer](../../packages/ui/src/core/drawer.tsx) | `@shared/ui/drawer` | UI/Overlays/Drawer | Shared panel spacing and a compact drag handle. [Chrome checks](#drawer). |
+| [overlays/dropdown-menu](../../packages/ui/src/core/dropdown-menu.tsx) | `@shared/ui/dropdown-menu` | UI/Overlays/Dropdown Menu | Viewport-aware submenu sizing and wrapping labels. [Chrome checks](#dropdown-menu). |
+| [overlays/gallery-lightbox](../../packages/ui/src/overlays/gallery-lightbox) | See group exports | UI/Overlays/Gallery Lightbox | Checked |
+| [overlays/menubar](../../packages/ui/src/navigation/menubar/menubar.tsx) | `@shared/ui/menubar` | UI/Overlays/Menubar | Shared menu surface, wrapping labels and visible trigger focus. [Chrome checks](#menubar). |
+| [overlays/navigation-menu](../../packages/ui/src/navigation/navigation-menu/navigation-menu.tsx) | `@shared/ui/navigation-menu` | UI/Overlays/Navigation Menu | Neutral panel, shared spacing, and visible link focus. [Chrome checks](#navigation-menu). |
+| [overlays/popover](../../packages/ui/src/core/popover.tsx) | `@shared/ui/popover` | UI/Overlays/Popover | Viewport-aware width and shared panel spacing. [Chrome checks](#popover). |
 | [overlays/radix-dialog](../../packages/ui/src/overlays/dialog) | `@shared/ui/radix-dialog` | UI/Overlays/Radix Dialog | Shared Dialog surface and keyboard focus. [Chrome checks](#radix-dialog). |
-| [overlays/sheet](../../packages/ui_old/src/core/sheet.tsx) | `@shared/ui/sheet` | UI/Overlays/Sheet | Shared spacing, visible close focus, and reduced motion. [Chrome checks](#sheet). |
-| [overlays/tooltip](../../packages/ui_old/src/core/tooltip.tsx) | `@shared/ui/tooltip` | UI/Overlays/Tooltip | Explicit variant text colors, shared spacing, and reduced motion. [Chrome checks](#tooltip). |
+| [overlays/sheet](../../packages/ui/src/core/sheet.tsx) | `@shared/ui/sheet` | UI/Overlays/Sheet | Shared spacing, visible close focus, and reduced motion. [Chrome checks](#sheet). |
+| [overlays/tooltip](../../packages/ui/src/core/tooltip.tsx) | `@shared/ui/tooltip` | UI/Overlays/Tooltip | Explicit variant text colors, shared spacing, and reduced motion. [Chrome checks](#tooltip). |
 
 ### Layout
 
@@ -3210,29 +3214,29 @@ Follow the [review plan](#shared-ui-review-plan) and see the [manual review note
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [layout](../../packages/ui/src/layout) | `@shared/ui_old/layout` | Find consuming story | Checked |
-| [layout/accordion](../../packages/ui_old/src/core/accordion.tsx) | `@shared/ui/accordion` | UI/Layout/Accordion | Checked |
+| [layout](../../packages/ui/src/layout) | `@shared/ui/layout` | Find consuming story | Checked |
+| [layout/accordion](../../packages/ui/src/core/accordion.tsx) | `@shared/ui/accordion` | UI/Layout/Accordion | Checked |
 | [layout/aspect-ratio](../../packages/ui/src/layout/aspect-ratio) | `@shared/ui/aspect-ratio` | UI/Layout/Aspect Ratio | Checked |
 | [layout/background](../../packages/ui/src/layout/background) | `@shared/ui/background` | UI/Layout/Background | Checked |
-| [layout/collapsible](../../packages/ui_old/src/core/collapsible.tsx) | `@shared/ui/collapsible` | UI/Layout/Collapsible | Checked |
-| [layout/divider](../../packages/ui_old/src/layout/divider) | `@shared/ui_old/divider` | UI/Layout/Divider | Checked |
+| [layout/collapsible](../../packages/ui/src/core/collapsible.tsx) | `@shared/ui/collapsible` | UI/Layout/Collapsible | Checked |
+| [layout/divider](../../packages/ui/src/layout/divider) | `@shared/ui/divider` | UI/Layout/Divider | Checked |
 | [layout/flex](../../packages/ui/src/layout/flex) | `@shared/ui/flex` | UI/Layout/Flex | Checked |
-| [layout/hero](../../packages/ui_old/src/layout/hero) | See group exports | UI/Layout/Hero/Hero Surface | Checked |
-| [layout/masonry-grid](../../packages/ui_old/src/layout/masonry-grid) | See group exports | Find consuming story | Checked |
-| [layout/page-shell](../../packages/ui_old/src/layout/page-shell) | `@shared/ui_old/page-shell` | UI/Layout/Page Shell | Checked |
-| [layout/page-variants](../../packages/ui_old/src/layout/page-variants) | No package export | UI/Layout/Page Variants/Recovery Pages | Checked |
+| [layout/hero](../../packages/ui/src/layout/hero) | See group exports | UI/Layout/Hero/Hero Surface | Checked |
+| [layout/masonry-grid](../../packages/ui/src/layout/masonry-grid) | See group exports | Find consuming story | Checked |
+| [layout/page-shell](../../packages/ui/src/layout/page-shell) | `@shared/ui/page-shell` | UI/Layout/Page Shell | Checked |
+| [layout/page-variants](../../packages/ui/src/layout/page-variants) | No package export | UI/Layout/Page Variants/Recovery Pages | Checked |
 | [layout/paper](../../packages/ui/src/layout/paper) | `@shared/ui/paper` | UI/Layout/Paper | Checked |
 | [layout/resizable](../../packages/ui/src/layout/resizable) | `@shared/ui/resizable` | UI/Layout/Resizable | Checked |
-| [actions/scroll-button](../../packages/ui/src/actions/scroll-button) | `@shared/ui/scroll-button` | UI/Layout/Scroll Button | Checked |
-| [actions/scroll-to-top](../../packages/ui_old/src/actions/scroll-to-top) | `@shared/ui_old/scroll-to-top` | UI/Layout/Scroll To Top | Checked |
-| [layout/scrollable-container](../../packages/ui_old/src/layout/scrollable-container) | `@shared/ui_old/scrollable-container` | UI/Layout/Scrollable Container | Checked |
-| [layout/section](../../packages/ui/src/sections/section) | `@shared/ui_old/sections` | UI/Layout/Section<br>UI/Layout/Section/Section Accordion<br>UI/Layout/Section/Section Carousel<br>UI/Layout/Section/Section Grid<br>UI/Layout/Section/Section Header<br>UI/Layout/Section/Section Tabs<br>UI/Layout/Section/Spacing Contract | Spacing contract reviewed in Storybook on Sand, light and dark, at 320 and 1440, for compact, comfortable, and spacious. About, Text, Careers openings, Work experience, and Awards were reviewed on the shared frame. Remaining families stay in the section layout inventory. |
-| [layout/seperator](../../packages/ui/src/layout/separator) | `@shared/ui_old/seperator` | UI/Layout/Seperator | Checked |
-| [layout/tabs](../../packages/ui_old/src/forms/tabs) | `@shared/ui/tabs` | UI/Layout/Tabs | Checked |
+| [effects/scroll-button](../../packages/ui/src/effects/scroll-button) | `@shared/ui/scroll-button` | UI/Effects/Scroll Button | [Scroll effects](#ui-scroll-effects) |
+| [effects/scroll-to-top](../../packages/ui/src/effects/scroll-to-top) | `@shared/ui/scroll-to-top` | UI/Effects/Scroll To Top | [Scroll effects](#ui-scroll-effects) |
+| [layout/scrollable-container](../../packages/ui/src/layout/scrollable-container) | `@shared/ui/scrollable-container` | UI/Layout/Scrollable Container | Checked |
+| [layout/section](../../packages/ui/src/sections/section) | `@shared/ui/sections` | UI/Layout/Section<br>UI/Layout/Section/Section Accordion<br>UI/Layout/Section/Section Carousel<br>UI/Layout/Section/Section Grid<br>UI/Layout/Section/Section Header<br>UI/Layout/Section/Section Tabs<br>UI/Layout/Section/Spacing Contract | Spacing contract reviewed in Storybook on Sand, light and dark, at 320 and 1440, for compact, comfortable, and spacious. About, Text, Careers openings, Work experience, and Awards were reviewed on the shared frame. Remaining families stay in the section layout inventory. |
+| [layout/seperator](../../packages/ui/src/layout/separator) | `@shared/ui/seperator` | UI/Layout/Seperator | Checked |
+| [layout/tabs](../../packages/ui/src/forms/tabs) | `@shared/ui/tabs` | UI/Layout/Tabs | Checked |
 
 ### Section renderers and editors
 
-The section folders under [packages/ui/src/sections](../../packages/ui/src/sections) (`@shared/ui_old/sections`) are reviewed in the [built-in sections guide](#built-in-sections), [custom sections](#custom-sections) and [live section preview](#live-section-preview), not in this inventory.
+The section folders under [packages/ui/src/sections](../../packages/ui/src/sections) (`@shared/ui/sections`) are reviewed in the [built-in sections guide](#built-in-sections), [custom sections](#custom-sections) and [live section preview](#live-section-preview), not in this inventory.
 
 ### Navigation
 
@@ -3240,19 +3244,19 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [navigation](../../packages/ui/src/navigation) | `@shared/ui_old/navigation` | Find consuming story | Checked |
-| [navigation/app-sidebar](../../packages/ui_old/src/navigation/app-sidebar) | `@shared/ui_old/app-sidebar` | UI/Navigation/App Sidebar | Checked |
+| [navigation](../../packages/ui/src/navigation) | `@shared/ui/navigation` | Find consuming story | Checked |
+| [navigation/app-sidebar](../../packages/ui/src/navigation/app-sidebar) | `@shared/ui/app-sidebar` | UI/Navigation/App Sidebar | Checked |
 | [navigation/brand](../../packages/ui/src/navigation/brand) | `@shared/ui/brand` | UI/Navigation/Brand | Checked |
-| [navigation/breadcrumb](../../packages/ui_old/src/core/breadcrumb.tsx) | `@shared/ui_old/breadcrumb` | UI/Navigation/Breadcrumb | Checked |
-| [navigation/footer](../../packages/ui_old/src/navigation/footer) | `@shared/ui/footer` | UI/Navigation/Footer | Checked |
-| [navigation/header](../../packages/ui_old/src/navigation/header) | `@shared/ui/header` | UI/Navigation/Header | Prior review covered Navbar and Site Header. Current stories cover Platform and User variants; visual revalidation pending. |
-| [navigation/nav](../../packages/ui_old/src/navigation/nav) | `@shared/ui_old/nav` | UI/Navigation/Nav/Nav Main | Checked |
-| [layout/page-header](../../packages/ui_old/src/layout/page-header) | `@shared/ui_old/page-header` | UI/Layout/Page Header | Checked |
-| [navigation/pagination](../../packages/ui_old/src/core/pagination.tsx) | `@shared/ui/pagination` | UI/Navigation/Pagination | Checked |
+| [navigation/breadcrumb](../../packages/ui/src/core/breadcrumb.tsx) | `@shared/ui/breadcrumb` | UI/Navigation/Breadcrumb | Checked |
+| [navigation/footer](../../packages/ui/src/navigation/footer) | `@shared/ui/footer` | UI/Navigation/Footer | Checked |
+| [navigation/header](../../packages/ui/src/navigation/header) | `@shared/ui/header` | UI/Navigation/Header | Prior review covered Navbar and Site Header. Current stories cover Platform and User variants; visual revalidation pending. |
+| [navigation/nav](../../packages/ui/src/navigation/nav) | `@shared/ui/nav` | UI/Navigation/Nav/Nav Main | Checked |
+| [layout/page-header](../../packages/ui/src/layout/page-header) | `@shared/ui/page-header` | UI/Layout/Page Header | Checked |
+| [navigation/pagination](../../packages/ui/src/core/pagination.tsx) | `@shared/ui/pagination` | UI/Navigation/Pagination | Checked |
 | [navigation/profile-menu](../../packages/ui/src/navigation/profile-menu) | `@shared/ui/profile-menu` | UI/Navigation/Profile Menu | Pending |
-| [navigation/section-navigator](../../packages/ui/src/navigation/section-navigator) | `@shared/ui/section-navigator` | UI/Navigation/Section Navigator | Checked |
-| [navigation/sidebar](../../packages/ui_old/src/core/sidebar.tsx) | `@shared/ui/sidebar` | UI/Navigation/Sidebar | Checked |
-| [navigation/team-switcher](../../packages/ui_old/src/navigation/team-switcher) | `@shared/ui/team-switcher` | UI/Navigation/Team Switcher | Checked |
+| [effects/navigator](../../packages/ui/src/effects/navigator) | `@shared/ui/navigator` | UI/Effects/Navigator | Checked |
+| [navigation/sidebar](../../packages/ui/src/core/sidebar.tsx) | `@shared/ui/sidebar` | UI/Navigation/Sidebar | Checked |
+| [navigation/team-switcher](../../packages/ui/src/navigation/team-switcher) | `@shared/ui/team-switcher` | UI/Navigation/Team Switcher | Checked |
 
 ### Content
 
@@ -3260,24 +3264,24 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [display](../../packages/ui_old/src/display) | `@shared/ui_old/display` | Find consuming story | Pending |
-| [display/avatar](../../packages/ui_old/src/core/avatar.tsx) | `@shared/ui/avatar` | UI/Display/Avatar | Pending |
-| [display/avatar-group](../../packages/ui_old/src/core/avatar.tsx) | `AvatarGroup` from `@shared/ui/avatar` | UI/Display/Avatar Group | Pending |
-| [display/carousel](../../packages/ui_old/src/core/carousel.tsx) | `@shared/ui/carousel` | UI/Display/Carousel | Pending |
-| [display/chart](../../packages/ui_old/src/core/chart.tsx) | `@shared/ui_old/chart` | UI/Display/Chart/Chart Area Interactive | Pending |
-| [display/code](../../packages/ui_old/src/display/code) | `@shared/ui/code` | UI/Display/Code | Pending |
-| [display/data-table](../../packages/ui_old/src/display/data-table) | `@shared/ui/data-table` | UI/Display/Data Table | Pending |
-| [display/folder-stack](../../packages/ui_old/src/display/folder-stack) | `@shared/ui/folder-stack` | UI/Display/Folder Stack | Pending |
+| [display](../../packages/ui/src/display) | `@shared/ui/display` | Find consuming story | Pending |
+| [display/avatar](../../packages/ui/src/core/avatar.tsx) | `@shared/ui/avatar` | UI/Display/Avatar | Pending |
+| [display/avatar-group](../../packages/ui/src/core/avatar.tsx) | `AvatarGroup` from `@shared/ui/avatar` | UI/Display/Avatar Group | Pending |
+| [display/carousel](../../packages/ui/src/core/carousel.tsx) | `@shared/ui/carousel` | UI/Display/Carousel | Pending |
+| [display/chart](../../packages/ui/src/core/chart.tsx) | `@shared/ui/chart` | UI/Display/Chart/Chart Area Interactive | Pending |
+| [display/code](../../packages/ui/src/display/code) | `@shared/ui/code` | UI/Display/Code | Pending |
+| [display/data-table](../../packages/ui/src/display/data-table) | `@shared/ui/data-table` | UI/Display/Data Table | Pending |
+| [display/folder-stack](../../packages/ui/src/display/folder-stack) | `@shared/ui/folder-stack` | UI/Display/Folder Stack | Pending |
 | [icons](../../packages/ui/src/icons) | `@shared/ui/icons` | UI/Icons | Pending |
-| [display/iframe-preview](../../packages/ui_old/src/display/iframe-preview) | `@shared/ui/iframe-preview` | UI/Display/Iframe Preview | Pending |
-| [display/inline-code](../../packages/ui_old/src/display/inline-code) | `@shared/ui_old/inline-code` | UI/Display/Inline Code | Pending |
-| [display/kbd](../../packages/ui_old/src/core/kbd.tsx) | `@shared/ui_old/kbd` | UI/Display/Kbd | Pending |
-| [display/list](../../packages/ui_old/src/layout/list) | `@shared/ui/list` | UI/Display/List | Pending |
-| [display/logo-cloud](../../packages/ui_old/src/display/logo-cloud) | `@shared/ui/logo-cloud` | UI/Display/Logo Cloud | Pending |
-| [display/map](../../packages/ui_old/src/display/map) | `@shared/ui_old/map` | UI/Display/Map | Pending |
-| [display/media](../../packages/ui_old/src/display/media) | See group exports | UI/Display/Media/Work Media | Pending |
-| [display/table](../../packages/ui_old/src/core/table.tsx) | `@shared/ui_old/table` | UI/Display/Table | Pending |
-| [display/timeline](../../packages/ui_old/src/display/timeline) | `@shared/ui/timeline` | UI/Display/Timeline | Pending |
+| [display/iframe-preview](../../packages/ui/src/display/iframe-preview) | `@shared/ui/iframe-preview` | UI/Display/Iframe Preview | Pending |
+| [display/inline-code](../../packages/ui/src/display/inline-code) | `@shared/ui/inline-code` | UI/Display/Inline Code | Pending |
+| [display/kbd](../../packages/ui/src/core/kbd.tsx) | `@shared/ui/kbd` | UI/Display/Kbd | Pending |
+| [display/list](../../packages/ui/src/layout/list) | `@shared/ui/list` | UI/Display/List | Pending |
+| [display/logo-cloud](../../packages/ui/src/display/logo-cloud) | `@shared/ui/logo-cloud` | UI/Display/Logo Cloud | Pending |
+| [display/map](../../packages/ui/src/display/map) | `@shared/ui/map` | UI/Display/Map | Pending |
+| [display/media](../../packages/ui/src/display/media) | See group exports | UI/Display/Media/Work Media | Pending |
+| [display/table](../../packages/ui/src/core/table.tsx) | `@shared/ui/table` | UI/Display/Table | Pending |
+| [display/timeline](../../packages/ui/src/display/timeline) | `@shared/ui/timeline` | UI/Display/Timeline | Pending |
 | [typography](../../packages/ui/src/typography) | `@shared/ui/typography` | UI/Typography | Pending |
 
 ### Cards
@@ -3286,10 +3290,10 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [cards](../../packages/ui/src/cards) | `@shared/ui_old/cards` | Find consuming story | Checked |
+| [cards](../../packages/ui/src/cards) | `@shared/ui/cards` | Find consuming story | Checked |
 | [cards/card](../../packages/ui/src/cards/card) | See group exports | UI/Cards v2/Card | Softer shared border and restored accent backdrop. [Chrome checks](#card-and-card-spotlight). |
 | [cards/card-group](../../packages/ui/src/cards/card-group) | See group exports | UI/Cards v2/Card Group | Pending |
-| [cards/hover-card](../../packages/ui_old/src/cards/hover-card) | `@shared/ui/hover-card` | UI/Overlays/Hover Card | Shared inset and viewport-aware preview width. [Chrome checks](#hover-card-preview). |
+| [cards/hover-card](../../packages/ui/src/cards/hover-card) | `@shared/ui/hover-card` | UI/Overlays/Hover Card | Shared inset and viewport-aware preview width. [Chrome checks](#hover-card-preview). |
 
 ### Customization
 
@@ -3297,10 +3301,10 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [customizers/component-customizer](../../packages/ui_old/src/customizers/component-customizer) | See group exports | UI/Customizers/Component Customizer | Checked |
-| [customizers/customizers](../../packages/ui_old/src/customizers/customizers) | `@shared/ui_old/customizers` | Find consuming story | Checked |
-| [customizers/mouse-circle](../../packages/ui_old/src/customizers/mouse-circle) | `@shared/ui_old/mouse-circle` | UI/Customizers/Mouse Circle | Checked |
-| [customizers/theme-customizer](../../packages/ui_old/src/customizers/theme-customizer) | `@shared/ui/theme-customizer` | UI/Customizers/Theme Customizer | Checked |
+| [customizers/component-customizer](../../packages/ui/src/customizers/component-customizer) | See group exports | UI/Customizers/Component Customizer | Checked |
+| [customizers/customizers](../../packages/ui/src/customizers/customizers) | `@shared/ui/customizers` | Find consuming story | Checked |
+| [customizers/mouse-circle](../../packages/ui/src/customizers/mouse-circle) | `@shared/ui/mouse-circle` | UI/Customizers/Mouse Circle | Checked |
+| [customizers/theme-customizer](../../packages/ui/src/customizers/theme-customizer) | `@shared/ui/theme-customizer` | UI/Customizers/Theme Customizer | Checked |
 
 ### Theme
 
@@ -3308,8 +3312,8 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [theme](../../packages/ui/src/theme) | `@shared/ui_old/theme` | Find consuming story | Pending |
-| [theme/studio](../../packages/ui_old/src/theme/studio) | `@shared/ui_old/theme/studio` | Find consuming story | Checked |
+| [theme](../../packages/ui/src/theme) | `@shared/ui/theme` | Find consuming story | Pending |
+| [theme/studio](../../packages/ui/src/theme/studio) | `@shared/ui/theme/studio` | Find consuming story | Checked |
 
 ### Providers
 
@@ -3317,7 +3321,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [providers](../../packages/ui_old/src/providers) | `@shared/ui_old/providers` | Find consuming story | Pending |
+| [providers](../../packages/ui/src/providers) | `@shared/ui/providers` | Find consuming story | Pending |
 
 ### Import
 
@@ -3325,7 +3329,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [display/google-import](../../packages/ui_old/src/display/google-import) | `@shared/ui_old/google-import` | Find consuming story | Pending |
+| [display/google-import](../../packages/ui/src/display/google-import) | `@shared/ui/google-import` | Find consuming story | Pending |
 
 ### Share previews
 
@@ -3333,7 +3337,7 @@ The section folders under [packages/ui/src/sections](../../packages/ui/src/secti
 
 | Component family | Public import | Storybook title | Review evidence |
 | --- | --- | --- | --- |
-| [seo](../../packages/ui_old/src/seo) | `@shared/ui_old/seo`, `@shared/ui_old/seo/image` | Find consuming story | Pending |
+| [seo](../../packages/ui/src/seo) | `@shared/ui/seo`, `@shared/ui/seo/image` | Find consuming story | Pending |
 
 ---
 
@@ -3910,7 +3914,7 @@ On November 6, 2026, the production app and Storybook built locally. The Tooltip
 ### Related evidence and detail
 
 - [Homepage browser checks](../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts)
-- [Tooltip keyboard test](../../packages/ui_old/src/core/tooltip.test.tsx)
+- [Tooltip keyboard test](../../packages/ui/src/core/tooltip.test.tsx)
 - [packages/ui/src/cards/card/Card.stories.tsx](../../packages/ui/src/cards/card/Card.stories.tsx)
 - [e2e/portfolio/section-library.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/section-library.spec.ts)
 
@@ -3925,8 +3929,8 @@ Run `pnpm storybook` with local fixtures. Use [the catalog](../../packages/ui/UI
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Radio Group](http://localhost:6006/?path=/story/ui-forms-radio-group--interaction) | `/?path=/story/ui-forms-radio-group--interaction` | Tab to Public and press Arrow Down. | Unlisted receives focus and selection. Password protected stays disabled. | Passed in Chromium at both widths with a 100ms keypress. Immediate key release timed out. |
-| 2 | [Content Tabs](http://localhost:6006/?path=/story/ui-navigation-tabs-content-tabs--disabled-middle) | `/?path=/story/ui-navigation-tabs-content-tabs--disabled-middle` | Press Right Arrow on the first tab. | Selection skips the disabled tab. | Story interaction passed. |
-| 3 | [Drawer sheet](http://localhost:6006/?path=/story/ui-overlays-drawer-sheet--interaction) | `/?path=/story/ui-overlays-drawer-sheet--interaction` | Open the sheet and press Escape. | Focus returns to the opener. | Story interaction passed. |
+| 2 | [Content Tabs](http://localhost:6006/?path=/story/ui-navigation-tabs--content-tabs-disabled-middle) | `/?path=/story/ui-navigation-tabs--content-tabs-disabled-middle` | Press Right Arrow on the first tab. | Selection skips the disabled tab. | Story interaction passed. |
+| 3 | [Drawer sheet](http://localhost:6006/?path=/story/ui-overlays-drawer--sheet-interaction) | `/?path=/story/ui-overlays-drawer--sheet-interaction` | Open the sheet and press Escape. | Focus returns to the opener. | Story interaction passed. |
 | 4 | [Section heading](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions) | `/?path=/story/ui-sections-section-heading--responsive-compositions` | Resize the preview. | The document fits the available width. | No horizontal overflow in Chromium at either width. |
 
 ## ui-design-library-pilot
@@ -3938,16 +3942,17 @@ Run `pnpm storybook` with the local fixtures. Use Platform Light and Comfortable
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Background](http://localhost:6006/?path=/story/ui-layout-background--animated) | `/?path=/story/ui-layout-background--animated` | Pause Float and Bounce at 1.5s and Spin at 0.75s. Move over [Cursor Spotlight](http://localhost:6006/?path=/story/ui-layout-background--cursor-spotlight) and enable reduced motion. | Offsets are −12px and −24px. Spin reaches 90° on a square. The spotlight returns to center. | Passed. All seven tracks sampled. Full mask combinations **Not run**. |
-| 2 | [Button motion](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--motion-presets) | `/?path=/story/ui-actions-button-expressive-button--motion-presets` | Hover Lift, hold it, release, then hover Sweep. Repeat with reduced motion. Check [Glass](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--appearances). | Lift by 2px, press to 97%, sweep in 400ms. Movement stops with reduced motion. Glass labels stay readable. | Passed. Glass rest contrast passed in 18 palette samples. Other browser engines **Not run**. |
+| 2 | [Button motion](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-motion-presets) | `/?path=/story/ui-actions-button--expressive-button-motion-presets` | Hover Lift, hold it, release, then hover Sweep. Repeat with reduced motion. Check [Glass](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-appearances). | Lift by 2px, press to 97%, sweep in 400ms. Movement stops with reduced motion. Glass labels stay readable. | Passed. Glass rest contrast passed in 18 palette samples. Other browser engines **Not run**. |
 | 3 | [Card](http://localhost:6006/?path=/story/ui-cards-card--motion-presets) | `/?path=/story/ui-cards-card--motion-presets` | Inspect Float and Pulse at 75% of each cycle. Enable reduced motion. | −12px and 0.55 opacity at 1.5s. No looping under reduced motion. | Passed. Full effect matrix **Not run**. |
-| 4 | [Tabs](http://localhost:6006/?path=/story/ui-navigation-tabs--line-variant) | `/?path=/story/ui-navigation-tabs--line-variant` | Use Right Arrow twice, then tap Security. Try Down Arrow and Home on Vertical Line. Check [content layouts](http://localhost:6006/?path=/story/ui-navigation-tabs-content-tabs--all-variants). | Selection follows focus and skips Billing. The line transition lasts 150ms at base speed. Narrow content fits 327px. | Keyboard, touch and narrow layout passed. Full visual sign-off **Not run**. |
+| 4 | [Tabs](http://localhost:6006/?path=/story/ui-navigation-tabs--line-variant) | `/?path=/story/ui-navigation-tabs--line-variant` | Use Right Arrow twice, then tap Security. Try Down Arrow and Home on Vertical Line. Check [content layouts](http://localhost:6006/?path=/story/ui-navigation-tabs--content-tabs-all-variants). | Selection follows focus and skips Billing. The line transition lasts 150ms at base speed. Narrow content fits 327px. | Keyboard, touch and narrow layout passed. Full visual sign-off **Not run**. |
 | 5 | [Media](http://localhost:6006/?path=/story/ui-displays-media--cover) | `/?path=/story/ui-displays-media--cover` | At 360px component width inspect the inset and hover. Repeat with reduced motion. | 328px crop at 16px inset, 106% scale over 200ms with ease-out and no zoom with reduced motion. | Passed for geometry and hover. Atlas lettering differs. |
 | 6 | [Cover](http://localhost:6006/?path=/story/ui-displays-cover--mobile) | `/?path=/story/ui-displays-cover--mobile` | Compare Mobile, Tablet and Without Cover. Use Change cover in Interaction, then open Visitor. | Widths 375, 768 and 992px yield heights 374, 462 and 438px. The owner action fires once and stays hidden from visitors. | All six role and viewport sizes and the owner action passed. Initials replace the avatar fixture. |
 | 7 | [Table tabs](http://localhost:6006/?path=/story/ui-collections-data-table--interaction) | `/?path=/story/ui-collections-data-table--interaction` | From Outline press Right Arrow, Home, select a row and change page. | The selected tab controls the named panel. Selection and paging work after returning. | Passed. Five invalid panel warnings cleared. |
 | 8 | [Language selector](http://localhost:6006/?path=/story/ui-navigation-language-selector--compact) | `/?path=/story/ui-navigation-language-selector--compact` | Inspect the accessible name, press Enter, select a language and check focus. | The name includes the visible code once. The trigger is 36px tall and regains focus. | Passed for compact controlled and uncontrolled cases. |
 | 9 | [Resizable](http://localhost:6006/?path=/story/ui-layout-resizable--horizontal) | `/?path=/story/ui-layout-resizable--horizontal` | Inspect the rail and grip. In Keyboard Resize tab to the separator and press Right Arrow. | 1px rail, 18px grip with shadow/xs. Focus is visible and the split changes. | Grip geometry, shadow and keyboard change passed in Chromium. |
-| 10 | [Account](http://localhost:6006/?path=/story/ui-navigation-sidebar-nav-user--open) and [team](http://localhost:6006/?path=/story/ui-navigation-sidebar-team-switcher--open) | `/?path=/story/ui-navigation-sidebar-nav-user--open` and `/?path=/story/ui-navigation-sidebar-team-switcher--open` | Inspect the open menus at default elevation. Dismiss and check focus. | Both menus use shadow/xl with 8px vertical offset and 16px blur. | Computed shadows passed. Both open samples reported hidden focus warnings. Manual focus review **Not run**. |
+| 10 | [Account](http://localhost:6006/?path=/story/ui-navigation-sidebar--nav-user-open) and [team](http://localhost:6006/?path=/story/ui-navigation-sidebar--team-switcher-open) | `/?path=/story/ui-navigation-sidebar--nav-user-open` and `/?path=/story/ui-navigation-sidebar--team-switcher-open` | Inspect the open menus at default elevation. Dismiss and check focus. | Both menus use shadow/xl with 8px vertical offset and 16px blur. | Computed shadows passed. Both open samples reported hidden focus warnings. Manual focus review **Not run**. |
 | 11 | [Scoped tokens](http://localhost:6006/?path=/story/ui-theme-theme-scope--scoped-tokens) | `/?path=/story/ui-theme-theme-scope--scoped-tokens` | Compare the four pairs in Light and Dark on desktop and at 375px. | Utility and CSS copies have matching shadow, type size and radius in each pair. None removes elevation. | Passed. The compiled matrix matched 96 shadow, 120 radius and 324 text cases. |
+| 11a | [Shadow contrast](http://localhost:6006/?path=/story/ui-theme-theme-scope--shadow-contrast) | `/?path=/story/ui-theme-theme-scope--shadow-contrast` | Switch between None, Soft, Medium and Strong at desktop and 375px. Compare each utility with its CSS variable. Switch brands. | Pairs match. Soft shadow-lg uses black at 12% in light mode and a brand tint at 50% in dark mode. Other sizes scale proportionally up to 100% with the same offset and blur. None removes elevation in both modes. | Passed in Chromium at 1110px and 375px across 96 pairs. Also checked nested themes and Platform, Emerald, Sand and Violet tints. |
 | 12 | [Card glow](http://localhost:6006/?path=/story/ui-cards-card--hover-effects) | `/?path=/story/ui-cards-card--hover-effects` | Hover Glow, then Tab to its link. Repeat with reduced motion. | No default inset. The 16px primary glow reaches 20% in 150ms without changing the border. Reduced motion suppresses it. | Passed in Chromium. |
 | 13 | [Reveal hints](http://localhost:6006/?path=/story/ui-cards-reveal-card--with-hints) | `/?path=/story/ui-cards-reveal-card--with-hints` | Compare the visible button with its accessible name. Tab, press Escape, then open and close by tapping. | One accessible name follows the visible hint and the expanded state changes. | Passed with keyboard and 390px touch in Light and Dark. |
 | 14 | [Gallery collection](http://localhost:6006/?path=/story/ui-collections-gallery--all-variants) | `/?path=/story/ui-collections-gallery--all-variants` | Inspect an item in each layout with Soft elevation. | Carousel uses 2px y offset and 4px blur at 8%. Grid, Mosaic and Stack use 5px and 10px at 12%. | All four passed in Chromium. |
@@ -3959,37 +3964,60 @@ Run `pnpm storybook` with the local fixtures. Use Platform Light and Comfortable
 | 20 | [Alert](http://localhost:6006/?path=/story/ui-feedback-alert--variants) and [Banner](http://localhost:6006/?path=/story/ui-feedback-banner--tones) | `/?path=/story/ui-feedback-alert--variants` and `/?path=/story/ui-feedback-banner--tones` | Inspect both icon tiles and Banner text. Narrow the viewport to 320px. | Icon backgrounds use 14% tint. Banner text uses 18px line height. Alert wraps without horizontal scrolling. | Passed locally. |
 | 21 | [Open panel](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--open-panel) and [inline panels](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--inline-panels) | `/?path=/story/ui-navigation-navigation-menu--open-panel` | Compare desktop at 1280px to 390px dark compact with reduced motion and 320px Indigo spacious. Scroll to Browse templates, focus Templates and press Escape. | Desktop panel measures 960×448px. Narrow layouts stack without horizontal scrolling. Explore regains focus. | Passed locally. Open Panel still reports a hidden focus target. |
 | 22 | [Profile menu](http://localhost:6006/?path=/story/ui-navigation-profile-menu--mobile-constrained) and [icon rail](http://localhost:6006/?path=/story/ui-navigation-sidebar--icon-rail) | `/?path=/story/ui-navigation-profile-menu--mobile-constrained` | Tab to the final link in the short menu. Inspect the collapsed team and account buttons. | Links remain reachable above the footer. Buttons retain accessible names without overflowing the rail. | Passed locally. Sidebar landmark warnings cleared. |
-| 23 | [Mobile menu](http://localhost:6006/?path=/story/ui-navigation-mobile-menu--closed) | `/?path=/story/ui-navigation-mobile-menu--closed` | Tap Open menu and Close menu. Check the footer gap at comfortable density and inspect all four shadow strengths. | One 16px gap above Create CV. XL shadow alpha goes from 0% to 16%, 32% and 48% in light mode and 0% to 32%, 64% and 96% in dark mode. Focus returns to Open menu. | Passed locally. |
+| 23 | [Mobile menu](http://localhost:6006/?path=/story/ui-navigation-mobile-menu--closed) | `/?path=/story/ui-navigation-mobile-menu--closed` | Tap Open menu and Close menu. Check the footer gap at comfortable density and inspect all four shadow strengths. | One 16px gap above Create CV. XL shadow alpha goes from 0% to 16%, 32% and 48% in light mode and 0% to 66.7%, 100% and 100% in dark mode. Focus returns to Open menu. | Passed locally. |
 | 24 | [Effect variables](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default) and [scoped overrides](http://localhost:6006/?path=/story/ui-effects-effects-showcase--scoped-overrides) | `/?path=/story/ui-effects-effects-showcase--scoped-overrides` | Compare Subtle and Custom in a browser with typed CSS attributes. Try a new `data-effect-glass-blur` value on Custom, then remove it. Switch intensities in the main story. | Custom starts at 18px glass blur and 14px glow. Subtle stays at 4px and 8px. Removing a local attribute restores the inherited value. | All 46 attribute mappings and sibling isolation passed in Chromium at 320px, 390px and 1280px. In Firefox 141 the compiled CSS kept the 4px preset and applied a direct 23px override. |
 | 25 | [Motion off](http://localhost:6006/?path=/story/ui-effects-effects-showcase--motion-off) | `/?path=/story/ui-effects-effects-showcase--motion-off` | Play beams and gradient text in Default, then in Motion Off and with reduced motion. Try pointer effects on touch. | The loop control works under normal motion. Disabled motion keeps the duration and distance multipliers at zero. Touch keeps pointer effects off. | Passed in local Chromium with touch and reduced motion emulated. |
 | 26 | [Effect controls](http://localhost:6006/?path=/story/ui-effects-appearance-appearance-options--effects) and [dialog](http://localhost:6006/?path=/story/ui-effects-appearance-appearance-dialog--wide-light) | `/?path=/story/ui-effects-appearance-appearance-dialog--wide-light` | Select Subtle, expand Glow and choose 38px for Glow blur. Choose Default in the preview. Reset the dialog and press Escape. Repeat at 320px and with reduced motion. | The scoped blur changes from 8px to 38px and returns to 8px on Default. Reset removes the overrides. Focus returns to the opener and the root keeps its values. | Chromium passed the scoped override, reset and focus checks at 320px, 390px and 1280px. Hosted account sync **Not run**. |
 | 24 | [Navigation Menu](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--all-variants) | `/?path=/story/ui-navigation-navigation-menu--all-variants` | Open Explore in both examples at desktop width in Platform Light and Dark. Repeat step 21 at 320×568px. | Two destinations fit without a scrollbar. Exactly one XL shadow per panel. Long menus still scroll to the final action. | Passed locally. |
 | 27 | [Video Player](http://localhost:6006/?path=/story/ui-displays-video-player--all-variants) and [Inside Media](http://localhost:6006/?path=/story/ui-displays-video-player--inside-media) | `/?path=/story/ui-displays-video-player--all-variants` and `/?path=/story/ui-displays-video-player--inside-media` | Compare native and embedded frames, then switch shadow strength from None to Strong. | One large shadow per standalone surface. Nested frames and captions add none. | Nested player passed in Chromium. Media shadow strength passed at four levels. |
 | 28 | [Lightbox](http://localhost:6006/?path=/story/ui-displays-lightbox--open) | `/?path=/story/ui-displays-lightbox--open` | Open at 1000px, 375px and 320px. Advance with ArrowRight and close with Escape. | Desktop arrows overlay the image. Phone arrows sit below it. Controls measure 48px. The counter updates and focus returns. | Passed at all three widths. The borderless xl panel measured 720×499px on desktop. |
-| 29 | [Code block](http://localhost:6006/?path=/story/ui-displays-code-block--default) and [Code sizes](http://localhost:6006/?path=/story/ui-displays-code--sizes) | `/?path=/story/ui-displays-code-block--default` and `/?path=/story/ui-displays-code--sizes` | Switch density and narrow the viewport. | Code chips wrap as a group. The two-line block uses 18px line height with density-aware padding and a small shadow. | Block and code sizes fit at all three densities. |
+| 29 | [Code block](http://localhost:6006/?path=/story/ui-displays-code--code-block-default) and [Code sizes](http://localhost:6006/?path=/story/ui-displays-code--sizes) | `/?path=/story/ui-displays-code--code-block-default` and `/?path=/story/ui-displays-code--sizes` | Switch density and narrow the viewport. | Code chips wrap as a group. The two-line block uses 18px line height with density-aware padding and a small shadow. | Block and code sizes fit at all three densities. |
 | 30 | [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) and [Carousel](http://localhost:6006/?path=/story/ui-collections-gallery--carousel) | `/?path=/story/ui-collections-gallery--grid` | Give the gallery 1080px in Platform Light, Comfortable. Compare the cards and controls. | Four 252px grid items with lg shadows, 320px slides with md shadows and 48px controls. | Passed in local Chromium. Both use a 24px gap. |
-| 31 | [Entry card](http://localhost:6006/?path=/story/ui-collections-collection-entry-card--default) and [numbered questions](http://localhost:6006/?path=/story/ui-collections-accordion-accordion-collection--numbered) | `/?path=/story/ui-collections-collection-entry-card--default` | At desktop width click Edit. Open a numbered question, then press ArrowDown. | The 434px card keeps a 410px cover. Focus moves to the next question. | Passed in local Chromium. The indicator measured 44px. |
+| 31 | [Entry card](http://localhost:6006/?path=/story/ui-collections-collection-entry-card--default) and [numbered questions](http://localhost:6006/?path=/story/ui-collections-accordion--accordion-collection-numbered) | `/?path=/story/ui-collections-collection-entry-card--default` | At desktop width click Edit. Open a numbered question, then press ArrowDown. | The 434px card keeps a 410px cover. Focus moves to the next question. | Passed in local Chromium. The indicator measured 44px. |
 | 32 | [Table](http://localhost:6006/?path=/story/ui-collections-data-table--default) | `/?path=/story/ui-collections-data-table--default` | Use a 320px Indigo Spacious viewport and 390px Platform Dark Compact with reduced motion. | Toolbar buttons wrap and only the table scrolls sideways. | Passed in local Chromium at both widths. |
-| 33 | [Horizontal folders](http://localhost:6006/?path=/story/ui-collections-folder-stack--horizontal) and [Collapsible](http://localhost:6006/?path=/story/ui-collections-disclosure-item-collapsible--default) | `/?path=/story/ui-collections-folder-stack--horizontal` | Select Reading room plans with Enter on desktop and tap it at 320px. Reset the order. Check Collapsible in Indigo Spacious. | The sheet shows the selected title and June date, then returns to May. The disclosure fits the page. | Passed in local Chromium. Horizontal folders measured 808×248 at the design width. |
+| 33 | [Horizontal folders](http://localhost:6006/?path=/story/ui-collections-folder-stack--horizontal) and [Collapsible](http://localhost:6006/?path=/story/ui-collections-disclosure-item--collapsible-default) | `/?path=/story/ui-collections-folder-stack--horizontal` | Select Reading room plans with Enter on desktop and tap it at 320px. Reset the order. Check Collapsible in Indigo Spacious. | The sheet shows the selected title and June date, then returns to May. The disclosure fits the page. | Passed in local Chromium. Horizontal folders measured 808×248 at the design width. |
 | 34 | [Masonry](http://localhost:6006/?path=/story/ui-collections-masonry--default) and [website preview](http://localhost:6006/?path=/story/ui-displays-iframe-preview--loading-review) | `/?path=/story/ui-collections-masonry--default` | Compare with horizontal folders at 320px, 375px and 1000px. | Individual cards, valid previews and folder sheets use lg. Folder tabs use md. | Passed in local Chromium. |
 | 35 | [Tag and Chip](http://localhost:6006/?path=/story/ui-feedback-tag--selectable) and [Avatar](http://localhost:6006/?path=/story/ui-feedback-avatar--appearances) | `/?path=/story/ui-feedback-tag--selectable` | Use Tab, Space and Enter to select and remove. Compare the image and initials with Alert. | Selection and removal work independently. Tags and chips use sm. Both Avatar and Alert use md. | Passed in local Chromium. |
 
 The pilot runner passed 119 stories without accessibility warnings. The wider Design Library run covered 805 stories in 133 files and includes the pilot. All component tests passed. Sixteen stories reported accessibility warnings on the rerun after fixing RevealCard. The register lists exact stories and rules. The two section navigation story files were deferred. Hosted visual approval and Dev Mode readback are **Not run**.
 
+## mydevstudio-shared-ui-migration
+
+This pass switches MyDevStudio call sites to the canonical shared UI. The app still loads the legacy package for native selects, portfolio and PageForge workflows, and shared layouts and styles that those screens use.
+
+Use the [local Studio browser fixtures](#before-you-start) with a fictional signed-in owner. Use an administrator fixture for Trello. Start the current Storybook for shared components. Run the checks at desktop and phone widths, then repeat in light, dark and Sand.
+
+Studio and shared UI typechecks passed. The focused run passed 26 tests. The current and combined Storybooks built. Local browser verification was blocked by the environment's port permissions. The broader verification stopped at the checkout's existing missing `@shared/ui/motion-presence` export target.
+
+| Step | Open | Route | Action | Expected | Actual |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Expressive Link](http://localhost:6006/?path=/story/ui-actions-button--expressive-link) | `/?path=/story/ui-actions-button--expressive-link` | Tab to Open preview and press Enter. | The control is a focusable link with its own destination. | Native anchor verified in Vitest. Browser **Not run**. |
+| 2 | [Studio sites](http://localhost:3100/studio/sites) | `/studio/sites` | Open a fixture site's page editor and choose Open saved preview. | The saved page preview opens in a new tab. | **Not run**. |
+| 3 | [Job Hunter](http://localhost:3100/studio/jobs) | `/studio/jobs` | Open Profile menu with Enter, choose Job settings, reopen the menu and press Escape. | Job settings opens. Escape returns focus to the trigger. Administrator-only destinations stay hidden for a standard account. | **Not run**. |
+| 4 | [Sample portfolio](http://localhost:3100/portfolios/examples/maya-chen) | `/portfolios/examples/maya-chen` | Tab to the skip link and activate it. Open a project from the portfolio. | The skip link takes focus past the header and the project remains reachable. | **Not run**. |
+| 5 | [Trello boards](http://localhost:3100/studio/trello) | `/studio/trello` | Open the page as an administrator with fixture Trello credentials omitted. | The connection notice explains that Trello is unavailable. | **Not run**. |
+| 6 | [Lightbox](http://localhost:6006/?path=/story/ui-displays-lightbox--default) | `/?path=/story/ui-displays-lightbox--default` | Open the gallery, press Right Arrow and then Escape. | The gallery advances and focus returns to Open gallery. Arrow keys inside an editable preview control stay with that control. | Keyboard navigation, focus restoration and editable input behavior passed in Vitest. Browser **Not run**. |
+
 ## ui-storybook-qa
 
-Start Storybook with `pnpm storybook` on port 6006. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../designs/ui-storybook-qa.md).
+Run `pnpm storybook` on port 6006 and `pnpm storybook:old` on 6007. Compare [current Card](http://localhost:6006/?path=/story/ui-cards-card--default) with [legacy Button](http://localhost:6007/?path=/story/ui-old-actions-button--default). Choose Sand, Dark and Compact in each. Check the sidebar and the document theme. Each should show only its own package stories with the selected settings. Passed locally in Chromium using 6039 for current UI because 6006 was occupied. Legacy links elsewhere in this guide that start with `ui-old-` use port 6007.
+
+For the mixed migration fixtures in steps 5–7, use the combined build or run `pnpm --filter storybook-app exec storybook dev -p 6008`. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../designs/ui-storybook-qa.md).
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Storybook home](http://localhost:6006/) | `/` | Open with a fresh browser session. Follow **Explore foundations** and open each of the five groups. | Welcome comes first. The overview, Colors, Geometry, Visual Effects, Motion and Themes load and link to Figma. | The static index passed the Welcome ordering and route checks. Browser navigation **Not run**. |
-| 2 | [Colors](http://localhost:6006/?path=/story/storybook-guide-foundations--colors) | `/?path=/story/storybook-guide-foundations--colors` | Toggle White, Sand and Aqua in Light and Dark. | Semantic swatches update. Primitive swatches preserve their color. | **Not run**. |
-| 3 | [Geometry](http://localhost:6006/?path=/story/storybook-guide-foundations--geometry) | `/?path=/story/storybook-guide-foundations--geometry` | Change Density from Compact to Comfortable and Spacious. Try Phone, Tablet and Desktop. | The spacing bars grow with density. Specimens remain within the canvas. | **Not run**. |
+| 2 | [Colors](http://localhost:6006/?path=/story/storybook-foundations--colors) | `/?path=/story/storybook-foundations--colors` | Toggle White, Sand and Aqua in Light and Dark. | Semantic swatches update. Primitive swatches preserve their color. | **Not run**. |
+| 3 | [Geometry](http://localhost:6006/?path=/story/storybook-foundations--geometry) | `/?path=/story/storybook-foundations--geometry` | Change Density from Compact to Comfortable and Spacious. Try Phone, Tablet and Desktop. | The spacing bars grow with density. Specimens remain within the canvas. | **Not run**. |
 | 4 | [Responsive SectionHeading](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions) | `/?path=/story/ui-sections-section-heading--responsive-compositions` | Open the three width groups at Phone and Desktop. Check Library stat beside or below its heading. | Each group has seven labeled variants. The stat stacks when space is narrow. | **Not run**. |
-| 5 | [Mixed composition](http://localhost:6006/?path=/story/storybook-guide-migration-qa--mixed-composition) | `/?path=/story/storybook-guide-migration-qa--mixed-composition` | Compare the two Sand Light examples and the Aqua Dark example. Change the toolbar theme. | Same-theme v1/v2 samples share color roles. The Aqua sample keeps its own colors and density. | **Not run** in the browser. The preview scope unit test passed. |
-| 6 | [Keyboard actions](http://localhost:6006/?path=/story/storybook-guide-migration-qa--keyboard-actions) | `/?path=/story/storybook-guide-migration-qa--keyboard-actions` | Tab to **Save example** and press Enter. Inspect **Unavailable** and **Saving example**. | Focus is visible, the save result is announced, and disabled/loading actions cannot be activated. | **Not run**. |
-| 7 | [Reduced motion](http://localhost:6006/?path=/story/storybook-guide-migration-qa--reduced-motion) | `/?path=/story/storybook-guide-migration-qa--reduced-motion` | Inspect the loading action and confirm its indicator is still. | The indicator remains visible and the button remains busy. | **Not run**. |
+| 5 | [Mixed composition](http://localhost:6008/?path=/story/storybook-guide-migration-qa--mixed-composition) | `/?path=/story/storybook-guide-migration-qa--mixed-composition` | Compare the two Sand Light examples and the Aqua Dark example. Change the toolbar theme. | Same-theme v1/v2 samples share color roles. The Aqua sample keeps its own colors and density. | **Not run** in the browser. The preview scope unit test passed. |
+| 6 | [Keyboard actions](http://localhost:6008/?path=/story/storybook-guide-migration-qa--keyboard-actions) | `/?path=/story/storybook-guide-migration-qa--keyboard-actions` | Tab to **Save example** and press Enter. Inspect **Unavailable** and **Saving example**. | Focus is visible, the save result is announced, and disabled/loading actions cannot be activated. | **Not run**. |
+| 7 | [Reduced motion](http://localhost:6008/?path=/story/storybook-guide-migration-qa--reduced-motion) | `/?path=/story/storybook-guide-migration-qa--reduced-motion` | Inspect the loading action and confirm its indicator is still. | The indicator remains visible and the button remains busy. | **Not run**. |
 | 8 | [Figma SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) | `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332` | In Dev Mode, compare the live connection with the parsed v2 candidate and check the responsive variant and action slots. | The v2 candidate points to the canonical master and its real public source. The active v1 connection remains until cutover. | The live master and existing React snippets were read. Both configs parsed successfully. v2 Dev Mode readback **Not run** pending publication authorization. |
+| 9 | [Component catalogue](http://localhost:6006/?path=/story/storybook-components--component-catalogue) | `/?path=/story/storybook-components--component-catalogue` | Start Storybook with the current config. Search for `118:856`, expand Button and follow **Variant States**. | The entry links to the Button master, React source path and exact story. | Index validation passed. Catalogue interaction **Not run** because the existing server used the previous story scope. |
+| 10 | [Button Variant States](http://localhost:6006/?path=/story/ui-actions-button--variant-states) | `/?path=/story/ui-actions-button--variant-states` | Compare compact text and icon sizes, including disabled cells. Open the expressive matrix. | The compact matrix has 96 labeled samples and the expressive matrix has 120. | Both counts and rendered controls verified in Chrome. |
+| 11 | [Compact comments error](http://localhost:6006/?path=/story/ui-socials-comment-comments--compact-load-failed) | `/?path=/story/ui-socials-comment-comments--compact-load-failed` | Open the story at Phone and check the draft and retry control. | The alert and retry control render, with the draft field available. | Chrome rendered the field, alert and retry control. Phone sizing **Not run**. |
+| 12 | [WeekSelector variants](http://localhost:6006/?path=/story/ui-planning-week-selector--all-variants) | `/?path=/story/ui-planning-week-selector--all-variants` | Check each selected day in the wide and compact examples. | The selected date, plan and pressed state match across 14 examples. | Chrome rendered 14 examples. Verification of every pressed state **Not run**. |
 
 The static build and focused unit tests ran locally. The Storybook browser runner could not bind a local port in the managed environment. The existing Storybook workflow now runs these browser fixtures before publishing. Initial Chromatic baseline approval is pending.
 
@@ -4320,8 +4348,8 @@ Use Node from `.nvmrc` and run `pnpm storybook` from the repository root. Start 
 
 | Open | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
-| [StudioButton variants](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--variants) and [motion presets](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--motion-presets) | Compare all types, sizes, icons, loading and disabled samples. Hover and Tab through the motion samples. | Only enabled controls animate. The chosen treatment stays legible in both modes. | Not run in the browser. |
-| [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) and [GalleryItem](http://localhost:6006/?path=/story/ui-collections-gallery-gallery-item--linked-focus) | Compare Grid, Mosaic, Carousel and Stack. Inspect all four item sizes and hover and focus states. | Local artwork fills the media frame, the caption and index stay attached, and the optional link has visible focus. | Figma masters inspected. Storybook browser comparison not run. |
+| [StudioButton variants](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-variants) and [motion presets](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-motion-presets) | Compare all types, sizes, icons, loading and disabled samples. Hover and Tab through the motion samples. | Only enabled controls animate. The chosen treatment stays legible in both modes. | Not run in the browser. |
+| [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) and [GalleryItem](http://localhost:6006/?path=/story/ui-collections-gallery--gallery-item-linked-focus) | Compare Grid, Mosaic, Carousel and Stack. Inspect all four item sizes and hover and focus states. | Local artwork fills the media frame, the caption and index stay attached, and the optional link has visible focus. | Figma masters inspected. Storybook browser comparison not run. |
 | [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default) | Compare populated, selected and empty states. Select rows, hide a column, move a row through its menu and change page size. | Selection and pagination counts follow the visible data, and the table scrolls horizontally on narrow screens. | Figma master inspected. Storybook browser comparison not run. |
 | [WorkMedia](http://localhost:6006/?path=/story/ui-displays-workmedia--cover) and [VideoPlayer](http://localhost:6006/?path=/story/ui-displays-video-player--default) | Inspect cover, unavailable, poster, native playback and the YouTube consent state. | Local media is visible, invalid or failed media shows a status, and opening an embed requires an action. | WorkMedia behavior covered in unit tests. Storybook browser checks not run. |
 | [Open dropdown](http://localhost:6006/?path=/story/ui-overlays-dropdown-menu--open) and [open popover](http://localhost:6006/?path=/story/ui-overlays-popover--open) | Compare the open menu, tooltip, hover card, dialog, lightbox, and social activity panels. Use Escape and reopen by keyboard where applicable. | Panels inherit the story theme, elevation stays visible, and supported keyboard interactions work. | Shortcuts and hover playback not run in the browser. |
@@ -4363,9 +4391,9 @@ Start Storybook with `pnpm storybook`. Use the keyboard only for the first colum
 | Open | Do | Expected |
 | --- | --- | --- |
 | [Button](http://localhost:6006/?path=/story/ui-actions-button--keyboard) | Tab to the button and press Enter or Space. Then open Loading. | Focus shows a visible ring. The action runs once. Loading keeps the label width, shows a spinner and blocks clicks. |
-| [ToggleGroup](http://localhost:6006/?path=/story/ui-actions-segmented-control-segmented-toggle-group--interaction) | Tab into the group, press the arrow keys, then press Enter on another option. | Arrow keys move focus only. Enter selects one option, the selection bar slides in over 300ms, and the previous option is no longer pressed. |
-| [StudioButton appearances](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--appearances-and-effects&globals=mode:dark) and [backdrop comparison](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--glass-and-luminous-on-backdrop&globals=mode:dark) | Compare Glass and Luminous in Light and Dark. On the patterned backdrop, inspect the area behind both buttons. | Glass shows a translucent card tint, a thin edge and blurred artwork behind the label. Luminous shows a gradient outline with the original surface and foreground. |
-| [StudioButton effects](http://localhost:6006/?path=/story/ui-actions-button-expressive-button--effects) | Reload the story to replay Shimmer. Move the pointer across Spotlight, then Tab to it. Repeat with Reduce Motion on. | Shimmer sweeps once. Spotlight follows the pointer and shows a static wash on keyboard focus. Reduced motion suppresses the animated effects. |
+| [ToggleGroup](http://localhost:6006/?path=/story/ui-actions-segmented-control--segmented-toggle-group-interaction) | Tab into the group, press the arrow keys, then press Enter on another option. | Arrow keys move focus only. Enter selects one option, the selection bar slides in over 300ms, and the previous option is no longer pressed. |
+| [StudioButton appearances](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-appearances-and-effects&globals=mode:dark) and [backdrop comparison](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-glass-and-luminous-on-backdrop&globals=mode:dark) | Compare Glass and Luminous in Light and Dark. On the patterned backdrop, inspect the area behind both buttons. | Glass shows a translucent card tint, a thin edge and blurred artwork behind the label. Luminous shows a gradient outline with the original surface and foreground. |
+| [StudioButton effects](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-effects) | Reload the story to replay Shimmer. Move the pointer across Spotlight, then Tab to it. Repeat with Reduce Motion on. | Shimmer sweeps once. Spotlight follows the pointer and shows a static wash on keyboard focus. Reduced motion suppresses the animated effects. |
 
 Local browser verification on December 10, 2026 confirmed the Glass blur and Luminous gradient outline in both modes, the dark patterned backdrop comparison, and Spotlight's pointer and keyboard states. Shimmer's computed animation ran once at 1.1 seconds. Storybook's reduced-motion setting hid Spotlight and set Shimmer's animation duration to zero.
 
@@ -4380,7 +4408,7 @@ Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [CatalogItemCard states](http://localhost:6006/?path=/story/ui-cards-catalog-item-card--selected&globals=brand:platform) | `/?path=/story/ui-cards-catalog-item-card--selected` | Compare Template, Page, App and Content with the Figma board in light mode. Tab to each action and press Enter. Open Unavailable. | The primary border shows on Selected. Unavailable actions are disabled and cannot be activated. Focus is visible on every action. | **Not run**. |
-| 2 | [SectionCard](http://localhost:6006/?path=/story/ui-cards-card-section-card--default&globals=brand:platform) | `/?path=/story/ui-cards-card-section-card--default` | Compare Default, Glass, Gradient and Subtle with the Figma board in light mode. Tab through the card content. | Each surface matches the Card family. The title and description stay in order. | **Not run**. |
+| 2 | [SectionCard](http://localhost:6006/?path=/story/ui-cards-card--section-card-default&globals=brand:platform) | `/?path=/story/ui-cards-card--section-card-default` | Compare Default, Glass, Gradient and Subtle with the Figma board in light mode. Tab through the card content. | Each surface matches the Card family. The title and description stay in order. | **Not run**. |
 | 3 | [RevealCard](http://localhost:6006/?path=/story/ui-cards-reveal-card--compact&globals=brand:platform) | `/?path=/story/ui-cards-reveal-card--compact` | Open Compact, then Tab to Show details and press Enter. Press Escape. Hover with a mouse, then tap on a touch device or emulator. | Details appear and the button says Hide details. Escape collapses and keeps focus on the button. Touch reveals only on tap. | **Not run**. |
 | 4 | [HoverOverlayCard](http://localhost:6006/?path=/story/ui-cards-hover-overlay-card--as-link&globals=brand:platform) | `/?path=/story/ui-cards-hover-overlay-card--as-link` | Hover the card with a mouse. Tab to it and check the hover image shows on focus. Compare Default and Hover with the Figma board. | The copy stays readable on both images. Focus shows the hover image and a visible outline. | **Not run**. |
 
@@ -4412,20 +4440,20 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 
 | Open | Do | Expected |
 | --- | --- | --- |
-| [AccordionCollection](http://localhost:6006/?path=/story/ui-collections-accordion-accordion-collection--plain) | Open two questions, then switch to Numbered. | Each question opens on its own, and the numbered cards keep their open state. |
-| [ContentCarousel](http://localhost:6006/?path=/story/ui-collections-carousel-content-carousel--default) | Use the arrows and the Narrow story. | The slider moves one card at a time, and the position reads "01 / 04" on the first card. |
-| [ContentTabs](http://localhost:6006/?path=/story/ui-navigation-tabs-content-tabs--default) | Click a tab, then use the arrow, Home and End keys. | Only the selected tab's panel shows, and focus follows the keys. |
+| [AccordionCollection](http://localhost:6006/?path=/story/ui-collections-accordion--accordion-collection-plain) | Open two questions, then switch to Numbered. | Each question opens on its own, and the numbered cards keep their open state. |
+| [ContentCarousel](http://localhost:6006/?path=/story/ui-collections-carousel--content-carousel-default) | Use the arrows and the Narrow story. | The slider moves one card at a time, and the position reads "01 / 04" on the first card. |
+| [ContentTabs](http://localhost:6006/?path=/story/ui-navigation-tabs--content-tabs-default) | Click a tab, then use the arrow, Home and End keys. | Only the selected tab's panel shows, and focus follows the keys. |
 | [DetailFact](http://localhost:6006/?path=/story/ui-displays-detailfact--group) | Compare the grouped facts. | The label is muted and the value is foreground, with even spacing. |
 | [DisclosureItem](http://localhost:6006/?path=/story/ui-collections-disclosure-item--closed) | Press the row, then Tab to it and press Enter. | The answer opens and the chevron turns. A focus ring shows on keyboard focus. |
 | [List](http://localhost:6006/?path=/story/ui-collections-list--default) | Compare Default, Divided, Compact and Decimal. | Disc markers show in Default, dividers in Divided, and tighter text in Compact. |
-| [ListItem](http://localhost:6006/?path=/story/ui-collections-list-item--clickable) | Click the clickable item and Tab to it. | The click fires and the focus ring shows. |
+| [ListItem](http://localhost:6006/?path=/story/ui-collections-list--list-item-clickable) | Click the clickable item and Tab to it. | The click fires and the focus ring shows. |
 | [NumberedDisclosureItem](http://localhost:6006/?path=/story/ui-displays-numbereddisclosureitem--closed) | Hover, Tab to the card and press Enter. | The border turns primary on hover and focus. The toggle fills and the answer opens. |
 | [Timeline](http://localhost:6006/?path=/story/ui-collections-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. |
-| [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline-item--current) | Compare Current and Past. | Only Current uses the primary marker. |
+| [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline--timeline-item-current) | Compare Current and Past. | Only Current uses the primary marker. |
 
-Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../packages/ui/UI-CATALOG.md#displays) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it. | [LogoCloud](http://localhost:6006/?path=/story/ui-collections-logo-cloud--default) | Compare Default, Linked and Image at phone and desktop widths. | Two columns on phone, six on desktop. Linked tiles open their site. Empty renders nothing. | | [LocationMap](http://localhost:6006/?path=/story/ui-displays-location-map--interaction) | Read the map placeholder, then select Load location map. | No map request before the click. After it, the OpenStreetMap embed loads and the View link opens OpenStreetMap. | | [IFramePreview](http://localhost:6006/?path=/story/ui-displays-iframe-preview--default) | Change the zoom, then open the invalid story. | Zoom scales the frame. The invalid story shows the message and no frame. | | [WorkMedia](http://localhost:6006/?path=/story/ui-displays-workmedia--video-loaded) | Select Load YouTube video, then Unload video. Open the Source link story. | The embed appears only after the click and goes away on unload. The source link opens in a new tab. | | [ItemMedia](http://localhost:6006/?path=/story/ui-displays-itemmedia--native-video) | Open the Image, Video, Native video and Social stories. | Native video shows controls with preload off. Social shows an open-original link only. | | [ItemContent](http://localhost:6006/?path=/story/ui-collections-item-content--with-details) | Compare the Default, With details, Quote and hidden metadata stories. | Blank lines split paragraphs. Hidden fields leave no empty rows. Unsafe links are not shown. | | [ItemCollections](http://localhost:6006/?path=/story/ui-collections-item-collections--renderers) | Scan the renderers, then open the Tabs story and press Right arrow. | Each renderer lists all items. Arrow keys move between tabs and the panel updates. | | [Cover](http://localhost:6006/?path=/story/ui-displays-cover--variants) | Compare the three viewports. Open the Visitor story. | Desktop places the name on a dark scrim; tablet and mobile stack it. Only the owner sees Change cover. | | [VideoPlayer](http://localhost:6006/?path=/story/ui-displays-video-player--embed-interaction) | Play the native story, then load the embed. Compare Narrow. | Native video plays with controls. Embed loads after consent. Narrow stays near phone width. | | [MediaFigure](http://localhost:6006/?path=/story/ui-displays-mediafigure--default) | Compare with and without the caption. | The caption sits under the media and is absent when omitted. | | [Masonry](http://localhost:6006/?path=/story/ui-collections-masonry--variants) | Resize from wide to phone width. | Three columns on large screens, one column on phone, with reading order kept per column. | | [FolderStack](http://localhost:6006/?path=/story/ui-collections-folder-stack--interaction) | Select a folder, then Reset order. Open Horizontal. | The chosen folder comes to the front and shows its sheet. Reset restores the order. | | [CarouselProgress](http://localhost:6006/?path=/story/ui-displays-carouselprogress--variants) | Compare 2 to 5 slides and the last-slide story. | The active segment is the long one. Screen readers hear "Slide n of m". |
+Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../packages/ui/UI-CATALOG.md#displays) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it. | [LogoCloud](http://localhost:6006/?path=/story/ui-collections-logo-cloud--default) | Compare Default, Linked and Image at phone and desktop widths. | Two columns on phone, six on desktop. Linked tiles open their site. Empty renders nothing. | | [LocationMap](http://localhost:6006/?path=/story/ui-displays-location-map--interaction) | Read the map placeholder, then select Load location map. | No map request before the click. After it, the OpenStreetMap embed loads and the View link opens OpenStreetMap. | | [IFramePreview](http://localhost:6006/?path=/story/ui-displays-iframe-preview--default) | Change the zoom, then open the invalid story. | Zoom scales the frame. The invalid story shows the message and no frame. | | [WorkMedia](http://localhost:6006/?path=/story/ui-displays-workmedia--video-loaded) | Select Load YouTube video, then Unload video. Open the Source link story. | The embed appears only after the click and goes away on unload. The source link opens in a new tab. | | [ItemMedia](http://localhost:6006/?path=/story/ui-displays-itemmedia--native-video) | Open the Image, Video, Native video and Social stories. | Native video shows controls with preload off. Social shows an open-original link only. | | [ItemContent](http://localhost:6006/?path=/story/ui-collections-item-collections--item-content-with-details) | Compare the Default, With details, Quote and hidden metadata stories. | Blank lines split paragraphs. Hidden fields leave no empty rows. Unsafe links are not shown. | | [ItemCollections](http://localhost:6006/?path=/story/ui-collections-item-collections--renderers) | Scan the renderers, then open the Tabs story and press Right arrow. | Each renderer lists all items. Arrow keys move between tabs and the panel updates. | | [Cover](http://localhost:6006/?path=/story/ui-displays-cover--variants) | Compare the three viewports. Open the Visitor story. | Desktop places the name on a dark scrim; tablet and mobile stack it. Only the owner sees Change cover. | | [VideoPlayer](http://localhost:6006/?path=/story/ui-displays-video-player--embed-interaction) | Play the native story, then load the embed. Compare Narrow. | Native video plays with controls. Embed loads after consent. Narrow stays near phone width. | | [MediaFigure](http://localhost:6006/?path=/story/ui-displays-mediafigure--default) | Compare with and without the caption. | The caption sits under the media and is absent when omitted. | | [Masonry](http://localhost:6006/?path=/story/ui-collections-masonry--variants) | Resize from wide to phone width. | Three columns on large screens, one column on phone, with reading order kept per column. | | [FolderStack](http://localhost:6006/?path=/story/ui-collections-folder-stack--interaction) | Select a folder, then Reset order. Open Horizontal. | The chosen folder comes to the front and shows its sheet. Reset restores the order. | | [CarouselProgress](http://localhost:6006/?path=/story/ui-displays-carouselprogress--variants) | Compare 2 to 5 slides and the last-slide story. | The active segment is the long one. Screen readers hear "Slide n of m". |
 
-AccordionCollection reveal: open [Reveal](http://localhost:6006/?path=/story/ui-collections-accordion-accordion-collection--reveal&globals=brand:platform;mode:dark) beside the [home page questions](https://mydevstudio.vercel.app/#questions). Hover, Tab to and click a card arrow. Expected: bold question, gradient edge and an arrow that opens the answer, as on the home page. Dark Platform opening by click was checked on 2026-12-10; hover, keyboard, Light and phone width are **Not run**.
+AccordionCollection reveal: open [Reveal](http://localhost:6006/?path=/story/ui-collections-accordion--accordion-collection-reveal&globals=brand:platform;mode:dark) beside the [home page questions](https://mydevstudio.vercel.app/#questions). Hover, Tab to and click a card arrow. Expected: bold question, gradient edge and an arrow that opens the answer, as on the home page. Dark Platform opening by click was checked on 2026-12-10; hover, keyboard, Light and phone width are **Not run**.
 
 ### Displays interaction and theme review
 
@@ -4433,11 +4461,11 @@ Start Storybook with `pnpm storybook`. Use the fixture stories below in Platform
 
 | Step | Story | Action | Expected | Manual result |
 | --- | --- | --- | --- | --- |
-| 1 | [Copy code](http://localhost:6006/?path=/story/ui-displays-code-block--copy-code) | Copy the sample, then Tab into the code area in Long Lines. | The exact source is copied, the confirmation is announced, and keyboard focus reaches the scrolling code. | Not run |
+| 1 | [Copy code](http://localhost:6006/?path=/story/ui-displays-code--code-block-copy-code) | Copy the sample, then Tab into the code area in Long Lines. | The exact source is copied, the confirmation is announced, and keyboard focus reaches the scrolling code. | Not run |
 | 2 | [Map loading](http://localhost:6006/?path=/story/ui-displays-location-map--loading-review) | Select Simulate ready, then Reset preview. | The loading state announces its status, the preview replaces it, and View map remains available. The fixture makes no map request. | Not run |
 | 3 | [Website preview states](http://localhost:6006/?path=/story/ui-displays-iframe-preview--loading-review) | Select Simulate ready, Simulate error, then Reset preview. Change zoom while ready. | The preview scales. The error is announced and Open website preview stays usable. | Not run |
 | 4 | [Dark Displays](http://localhost:6006/?path=/story/ui-collections-data-table--dark-review) | Select a row, customize columns, then switch folders and inspect the media cards. | Counts and the selected sheet update. Video requires explicit consent, and social and unavailable media show their respective fallbacks. | Not run |
-| 5 | [Compact light](http://localhost:6006/?path=/story/ui-collections-carousel-content-carousel--compact-review) | Move to the next slide using the arrow and indicator. Compare with Compact Dark Review. | Selection is immediate in reduced motion. The artwork reaches the card edges, linked captions remain legible, and the video caption stays below the player. | Not run |
+| 5 | [Compact light](http://localhost:6006/?path=/story/ui-collections-carousel--content-carousel-compact-review) | Move to the next slide using the arrow and indicator. Compare with Compact Dark Review. | Selection is immediate in reduced motion. The artwork reaches the card edges, linked captions remain legible, and the video caption stays below the player. | Not run |
 | 6 | [Folder entrance](http://localhost:6006/?path=/story/ui-collections-folder-stack--entrance) | Reload, choose Sign designs, then select Reset order. Repeat in Reduced Motion. | The entrance runs once and selection brings the chosen folder to the front. Under reduced motion the same sheet opens immediately. | Not run |
 | 7 | [Collections](http://localhost:6006/?path=/story/ui-collections-item-collections--motion-and-media) | Reload and inspect the two cards and the full-bleed gallery. Repeat in Reduced Motion. | Cards reveal in order when motion is enabled. Artwork sits flush with the rounded edge and the captions stay padded. | Not run |
 
@@ -4481,7 +4509,7 @@ Return to the [manual testing index](#index).
 
 ## ui-forms
 
-Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-button--default). Use the [Forms catalog](../../packages/ui/UI-CATALOG.md#forms) for the Figma links.
+Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../packages/ui/UI-CATALOG.md#forms) for the Figma links.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4517,7 +4545,7 @@ Start Storybook with `pnpm storybook`. Use Platform, default spacing and the Dec
 1. Compare the [picker](http://localhost:6006/?path=/story/ui-forms-calendar--default) in Light and Dark. The 240 × 235px card has one large shadow and a 30 × 27px selection on the 5th. In [Controlled](http://localhost:6006/?path=/story/ui-forms-calendar--controlled), focus the 5th, press Right Arrow and Enter. Selection moves to the 6th.
 2. Compare the [compact month](http://localhost:6006/?path=/story/ui-planning-event-calendar--compact) and [wide month](http://localhost:6006/?path=/story/ui-planning-event-calendar--default) at component widths of 375px and 1080px. Look for one medium shadow, six rows and an unclipped footer. In [Week](http://localhost:6006/?path=/story/ui-planning-event-calendar--week-view) and [Day](http://localhost:6006/?path=/story/ui-planning-event-calendar--day-view), check that timed events line up with the 56px hour rows.
 
-Chromium verified the light and dark picker, keyboard selection, February 29 in the 2028 dropdown selection and all six schedule frame sizes. The 09:00 event started 56px below 08:00. With reduced motion at 320px, tapping Week, Day and Month in the [compact schedule](http://localhost:6006/?path=/story/ui-planning-event-calendar--compact-week) switched views without horizontal overflow in Platform Dark and Copper Light.
+Chromium verified the light and dark picker, keyboard selection, February 29 in the 2028 dropdown selection and all six schedule frame sizes. The 09:00 event started 56px below 08:00. With reduced motion at 320px, tapping Week, Day and Month in the [compact schedule](http://localhost:6006/?path=/story/ui-planning-event-calendar--compact-week) switched views without horizontal overflow in Platform Dark and Copper Light. On December 12, Chromium matched the month, week and day heights at 1080px (930, 870, 806px) and 375px (802, 672, 842px) in Platform Light, Platform Dark and Copper Light with reduced motion. Check the wide week for CET and the [interactive weekly overview](http://localhost:6006/?path=/story/ui-planning-weekly-overview-interaction) for date changes.
 
 ### Interactive forms and Login background review
 
@@ -4558,11 +4586,11 @@ Start Storybook with `pnpm storybook`. Open each default story from the [Overlay
 | --- | --- | --- |
 | [AlertDialog](http://localhost:6006/?path=/story/ui-overlays-alert-dialog--default) | Open it, press Escape, reopen, then click outside. Tab through Cancel and Delete. | Escape and Cancel close it and focus returns to the trigger. An outside click does not close it. Focus stays inside while open. |
 | [Drawer](http://localhost:6006/?path=/story/ui-overlays-drawer--default) | Open it, check the grab handle, then press Escape. Open Directions and try each edge. | Bottom shows the handle; the other edges do not. Each slides from its edge. Escape closes and focus returns. |
-| [Sheet](http://localhost:6006/?path=/story/ui-overlays-drawer-sheet--default) | Open it, use the close button, then reopen and press Escape. Check Sides. | The close button closes it. Each side slides from its edge. Escape closes and focus returns. |
+| [Sheet](http://localhost:6006/?path=/story/ui-overlays-drawer--sheet-default) | Open it, use the close button, then reopen and press Escape. Check Sides. | The close button closes it. Each side slides from its edge. Escape closes and focus returns. |
 | [Popover](http://localhost:6006/?path=/story/ui-overlays-popover--default) | Open it, Tab into the panel, press Escape. Click outside to reopen and close it. | Focus moves into the panel. Escape and an outside click close it. |
 | [Tooltip](http://localhost:6006/?path=/story/ui-overlays-tooltip--interaction) | Tab onto the icon button, then press Escape. Hover it with a mouse. | The label shows on focus and hover. Escape hides it. |
 | [Accordion](http://localhost:6006/?path=/story/ui-collections-accordion--default) | Press a heading, then press another. Use Arrow keys, Home and End between headings. | One section opens at a time in Default and several in Multiple. Arrow keys move focus between headings. |
-| [Collapsible](http://localhost:6006/?path=/story/ui-collections-disclosure-item-collapsible--default) | Press the label, then press it again. | The content shows and hides. The chevron turns when open. |
+| [Collapsible](http://localhost:6006/?path=/story/ui-collections-disclosure-item--collapsible-default) | Press the label, then press it again. | The content shows and hides. The chevron turns when open. |
 | [DropdownMenu](http://localhost:6006/?path=/story/ui-overlays-dropdown-menu--default) | Open the menu, use Arrow keys, press Escape. Check the disabled Delete item. | Arrow keys move through enabled items. Disabled items cannot be chosen. Escape closes and focus returns to the trigger. |
 
 Reduced motion: turn on the device setting, then open a Drawer and an Accordion. The panel should appear without sliding and the chevron should turn without a transition. Status: **Not run** by hand. Verification so far is automated behaviour tests only.
@@ -4586,13 +4614,15 @@ Return to the [manual testing index](#index).
 
 ## ui-chat
 
-Start Storybook with `pnpm storybook` and open the [Chat catalog](../../packages/ui/UI-CATALOG.md#chat). Open [ChatInput](http://localhost:6006/?path=/story/ui-chat-chat-input--default&globals=brand:platform). Type a line, press Shift+Enter, then Enter: the line should break once, then the message should send and clear. Open [ChatStarters](http://localhost:6006/?path=/story/ui-chat-chat-starters--default&globals=brand:platform) and Tab to a starter: the focus ring should show, and Enter should press it. Open [ChatTypingIndicator](http://localhost:6006/?path=/story/ui-chat-chat-typing-indicator--default) and [ChatNote](http://localhost:6006/?path=/story/ui-chat-chat-note--interaction): with reduced motion on, the dots should stop and the note's details should open and close with Escape. Check ChatMessageBubble and AgentAvatar in Light and Dark with the platform brand.
+Run `pnpm storybook` with the fictional [Chat fixtures](../../packages/ui/UI-CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) still uses the legacy full screen and needs a separate app test.
 
-| Do | Expected |
-| --- | --- |
-| In ChatComposer and ChatWindow, type, press Shift+Enter, then Enter. Open Generating and stop it. | The line breaks once, then the message sends. Stop keeps the draft and focus. Not run. |
-| In ChatWindow, pick a starter, then open Conversation. | The starter fills the draft and the thread scrolls on its own. Not run. |
-| Tab through AgentNotice, AgentCompanion, FeatureGuide, AIComposer, AISuggestionCard, the assistant proposal and feedback stories, and PublishedSources. | Every action has a visible focus ring and a clear label. Not run. |
+| Story and action | Expected | Result |
+| --- | --- | --- |
+| In [ChatInput](http://localhost:6006/?path=/story/ui-chat-chat-input--interaction), type two lines with Shift+Enter and press Clear. In [Cancellation](http://localhost:6006/?path=/story/ui-chat-chat-composer--cancellation), send with Enter, stop and type another line. | Clear focuses the empty field and disables Send. Stop preserves the draft and focus. Shift+Enter never submits. | Passed |
+| Pick a [starter](http://localhost:6006/?path=/story/ui-chat-chat-window--starter-to-conversation) by keyboard or touch and send. In [Streaming](http://localhost:6006/?path=/story/ui-chat-chat-window--streaming), scroll up and append a token. | The starter fills and focuses the field. The reply keeps its position and previous messages stay still. | Passed |
+| In [Interaction and motion](http://localhost:6006/?path=/story/ui-chat-review--interaction-and-motion), simulate an error and retry. Compare light desktop and dark compact. Enable reduced motion and repeat. | Retry retains the prompt and restores focus. New messages rise 6px over 200ms. Reduced motion stops the entrance and typing dots. | Passed on the review fixtures, including a 320px overflow check. |
+| In [Proposal](http://localhost:6006/?path=/story/ui-chat-assistant-proposal--default), apply, edit and discard. In [Feedback](http://localhost:6006/?path=/story/ui-chat-assistant-feedback-item--default), open the editor. Inspect the [floating companion](http://localhost:6006/?path=/story/ui-chat-agent-companion--floating). | Each action fires once. Only the notice casts a shadow. | Passed |
+| Tab through [sources](http://localhost:6006/?path=/story/ui-chat-review--assistant-review-sources), FeatureGuide and suggestions. Open [note details](http://localhost:6006/?path=/story/ui-chat-chat-note--interaction) and press Escape. Check starter focus, avatars and message metadata in both themes. | Focus is visible, links open the intended destinations and details close. | Full manual sequence not run. |
 
 Return to the [manual testing index](#index).
 
@@ -4604,18 +4634,18 @@ Start Storybook with `pnpm storybook`.
 
 | Open | Do | Expected |
 | --- | --- | --- |
-| [ActivityItem](http://localhost:6006/?path=/story/ui-socials-activity-item--variants&globals=brand:platform) | Compare Unread and Read rows. Tab to an unread row and press Enter in Interaction. | Unread rows have a tint, a dot and a screen-reader "Unread" label; read rows have neither. Focus shows a ring and Enter triggers the click. |
-| [ActivityItemLoading](http://localhost:6006/?path=/story/ui-socials-activity-item-loading--list&globals=brand:platform) | Open the List story. Turn on the device's reduced motion and reload. | Three rows of grey placeholders keep the row size. They pulse normally and stay still with reduced motion. |
-| [CommentComposer](http://localhost:6006/?path=/story/ui-socials-comment-composer--interaction&globals=brand:platform) | Tab to the field, type text, then press Enter. Open Submitting and WithError. | The post button stays disabled while the field is blank. Enter posts and clears the field. Submitting blocks input and says "Posting comment" to screen readers. The error shows under the field and is linked to it. |
-| [CommentItem](http://localhost:6006/?path=/story/ui-socials-comment-item--interaction&globals=brand:platform) | Tab to Like and press Enter, then press again. Check Variants with the device's reduced motion on. | Like shows a pressed tint and the count changes by one each press. Reply and count are hidden when no handler is given. Entrance motion only plays for new rows. |
-| [CommentReactions](http://localhost:6006/?path=/story/ui-socials-comment-reactions--interaction&globals=brand:platform) | Click Likes, then press Escape. Open Empty, Loading and LoadFailed. | The filter pressed state and list update. Escape closes the panel. Empty says "No reactions yet"; Loading and LoadFailed announce their status or alert. |
+| [ActivityItem](http://localhost:6006/?path=/story/ui-socials-activity--variants&globals=brand:platform) | Compare Unread and Read rows. Tab to an unread row and press Enter in Interaction. | Unread rows have a tint, a dot and a screen-reader "Unread" label; read rows have neither. Focus shows a ring and Enter triggers the click. |
+| [ActivityItemLoading](http://localhost:6006/?path=/story/ui-socials-activity--loading-list&globals=brand:platform) | Open Loading List. Turn on the device's reduced motion and reload. | Three rows of grey placeholders keep the row size. They pulse normally and stay still with reduced motion. |
+| [CommentComposer](http://localhost:6006/?path=/story/ui-socials-comments--composer-interaction&globals=brand:platform) | Tab to the field, type text, then press Enter. Open Composer Submitting and Composer With Error. | The post button stays disabled while the field is blank. Enter posts and clears the field. Submitting blocks input and says "Posting comment" to screen readers. The error shows under the field and is linked to it. |
+| [CommentItem](http://localhost:6006/?path=/story/ui-socials-comments--item-interaction&globals=brand:platform) | Tab to Like and press Enter, then press again. Check Item Variants with the device's reduced motion on. | Like shows a pressed tint and the count changes by one each press. Reply and count are hidden when no handler is given. Entrance motion only plays for new rows. |
+| [CommentReactions](http://localhost:6006/?path=/story/ui-socials-comments--reactions-interaction&globals=brand:platform) | Click Likes, then press Escape. Open Reactions Empty, Reactions Loading and Reactions Load Failed. | The filter pressed state and list update. Escape closes the panel. Empty says "No reactions yet"; Loading and LoadFailed announce their status or alert. |
 | [Comments](http://localhost:6006/?path=/story/ui-socials-comments--interaction&globals=brand:platform) | Type a comment and press Enter. Open View more comments, then Show fewer comments. Open Compact at a phone width. | The new comment appears at the top and "Comment posted." is announced. The toggle changes its label and aria-expanded state. Compact hides the emoji button and narrows the replies indent. |
 | [Notifications](http://localhost:6006/?path=/story/ui-socials-notifications--interaction&globals=brand:platform) | Open the panel, click an item, then press Escape. Check Loading, Empty and LoadFailed. | The trigger label states the unread count and its dot shows. Escape closes the panel and returns focus to the bell. Empty and LoadFailed show their copy; Loading announces "Loading notifications". |
 | [Messages](http://localhost:6006/?path=/story/ui-socials-messages--interaction&globals=brand:platform) | Open the panel, click a conversation, then press Escape. Check Empty and LoadFailed. | Same behaviour as Notifications with mail copy: "No messages yet" and "We could not load your messages." Escape returns focus to the mail trigger. |
 
 ### Socials interaction and theme review
 
-Compare the [Figma Socials board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2760-12614) in Storybook at a wide viewport and at 390 px.
+Compare the [Figma Socials masters](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20898) in Storybook at a wide viewport and at 390 px.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4636,12 +4666,22 @@ Start Storybook with `pnpm storybook`. Use the default Platform theme and compar
 | Open | Do | Expected |
 | --- | --- | --- |
 | [Desktop workspace](http://localhost:6006/?path=/story/ui-editors-editor-workspace--section-desktop) and [mobile workspace](http://localhost:6006/?path=/story/ui-editors-editor-workspace--mobile) | Edit the headline, switch to Preview, then return to Edit. | Desktop shows the three panes. The narrow workspace shows one at a time and retains edits across switches. |
-| [Catalog picker](http://localhost:6006/?path=/story/ui-editors-catalog-picker--compact) and [layout picker](http://localhost:6006/?path=/story/ui-editors-layout-picker--choose) | Search for a missing type, clear the filter, choose Gallery, then use the layout picker to select Split Scroll. | The search announces the empty state, Gallery updates the preview, and layout selection updates the checked option. |
+| [Catalog picker](http://localhost:6006/?path=/story/ui-editors-catalog-picker--compact) and [layout picker](http://localhost:6006/?path=/story/ui-editors-layout-picker--choose) | Search for a missing type, clear the filter, choose Gallery, then use the layout picker to select Split Scroll. | Search announces no matches while the current preview stays visible. Gallery updates the preview. Layout selection updates the checked option. |
+| [Source picker](http://localhost:6006/?path=/story/ui-editors-source-picker--own-content) | Tab to Own content, arrow to Projects, uncheck an item, restore All current and future items, then return to Own content. | The radio stays in the focus order, item rows update and manual content hides the source controls. |
+| [Site preview](http://localhost:6006/?path=/story/ui-editors-site-preview--wide) | Use ArrowRight to open CV, then Home to return to Portfolio. Check [Compact](http://localhost:6006/?path=/story/ui-editors-site-preview--compact-portfolio) in Dark and Aqua. | Focus follows the active tab and the original artwork fits inside the preview. |
+| [Layout confirmation](http://localhost:6006/?path=/story/ui-editors-layout-picker--confirm-move) | Choose Flow from Split Scroll. Cancel once, then choose Flow again and confirm. | Cancel returns focus and selection to Split Scroll. Confirmation selects and focuses Flow. |
+| [Search field](http://localhost:6006/?path=/story/ui-navigation-search-field--clear-search) and [search-only toolbar](http://localhost:6006/?path=/story/ui-editors-search-filter-toolbar--search-only) | In light and dark, tab into search and type. Clear the first field with its clear button. Compare the search-only toolbar with [the filtered toolbar](http://localhost:6006/?path=/story/ui-editors-search-filter-toolbar--filtered). | The icon stays inside Input and takes no keyboard stop. Clear empties the field. The toolbar can show search alone or include categories and result status. |
+| [Homepage Section Library](http://localhost:6007/?path=/story/ui-old-sections-home-section-library--wide) and [Theme Lab](http://localhost:6007/?path=/story/ui-old-sections-home-section-portfolio-preview--theme-lab) | Run `pnpm storybook:old`. Compare wide and phone widths in light and dark. Search for a missing section, clear the field and select a different section. In Theme Lab, switch to CV and compare Soft and None shadow settings. | The homepage keeps its thumbnail list and live preview. Theme Lab switches views and its preview shadow follows the setting. |
 | [Sortable list](http://localhost:6006/?path=/story/ui-editors-sortable-list--ready) | Focus a reorder handle and press an arrow key. Drag another handle to a new position. | The order changes, the new position is announced, and keyboard focus stays on its handle. |
+| [Effects](http://localhost:6006/?path=/story/ui-effects-appearance-appearance-options--effects) | Start at Subtle. Select glow blur 38px, glass blur 24px and gradient angle 90°. Change Pattern size and Motion stagger, then replay. Open Spring and enable system reduced motion. Reset to Default. | Grid pitch changes, cards stagger, and spring samples move. Reduced motion stops them. Defaults follow the preset and only the preview changes. |
 | [Independent appearance scopes](http://localhost:6006/?path=/story/ui-editors-theme-customizer--independent-scopes) and [compact dialog](http://localhost:6006/?path=/story/ui-effects-appearance-appearance-dialog--compact-dark) | Set Monospace in the section, then reset it. Open the dialog and close with Escape. | The section preview changes independently of the page and root. The dark dialog keeps its theme and returns focus to the trigger. |
 | [Publish visibility](http://localhost:6006/?path=/story/ui-editors-publish-visibility-row--compact) and [wizard](http://localhost:6006/?path=/story/ui-editors-wizard-stepper--all-variants) | Compare public, unlisted, private and changed rows, then compare the steps at desktop and mobile widths. | Page visibility and menu visibility have separate controls. Wizard progress identifies the current step and any errors. |
 
-Browser checks passed for mobile panel switching and draft preservation at the tested narrow widths, native radio arrow-key selection, pointer and keyboard reorder, and dialog theme and focus. The editor stories passed their automated interaction and accessibility checks. App integration, saved-data flows and live Figma Dev Mode verification are **Not run**. These stories use local sample data.
+December 12 · Chromium changed and reset all 46 effect variables locally. [Editor integration](../../.agents/plans/2026-12-12-ui-editors.md) save and reload checks for scoped effects are **Not run**.
+
+Browser checks passed for mobile panel switching and draft preservation at the tested narrow widths, native radio arrow-key selection, pointer and keyboard reorder, and dialog theme and focus. The editor stories passed their automated interaction and accessibility checks. PageForge passed ten fixture-backed desktop and mobile cases covering the existing layout, save/reload and publication flows. The PFG-138 Services, Gallery and FAQ journey and authored effects persistence are **Not run**. These stories and browser tests use local sample data.
+
+The SourcePicker adapter tests cover all, selected, none and manual content. PageForge's LayoutPicker adapter tests cover cancel, focus and explicit relocation. The current [LayoutPicker](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-24476) and [EditorWorkspace](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1344-3205) React snippets were verified on Figma variants. SourcePicker and SitePreview templates are local.
 
 Return to the [manual testing index](#index).
 
@@ -4720,37 +4760,74 @@ Return to the [manual testing index](#index).
 
 | Step | Clickable URL | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- |
-| 1 | [Full page](http://localhost:6006/?path=/story/ui-displays-scroll-process--full-page) | Scroll slowly through the process at 1440 by 900. | The stage stays at the top while Select, Arrange and Make it yours take turns. Content after the process appears once the stage releases. | Not run manually. Headless Chromium at 1440 by 900 kept the stage at top 0 at four scroll positions and the active step followed each. |
-| 2 | [Full page](http://localhost:6006/?path=/story/ui-displays-scroll-process--full-page) | Scroll back up from the last step. | The steps reverse in order and the stage releases at the top boundary. | Not run |
-| 3 | [Full page](http://localhost:6006/?path=/story/ui-displays-scroll-process--full-page) at 375 by 800 | Scroll the section. | Every step is listed in order with its media, and there is no horizontal overflow. | Headless Chromium confirmed static mode with no horizontal overflow. Not run manually. |
-| 4 | [Playable](http://localhost:6006/?path=/story/ui-displays-scroll-process--playable) | Press Arrange in the navigator. | The Arrange text shows, Arrange is marked as the current step, and the page scrolls to it. | Storybook play test passed. Not run manually. |
-| 5 | [Nested scroll root](http://localhost:6006/?path=/story/ui-displays-scroll-process--nested-scroll-root) and [Two nested previews](http://localhost:6006/?path=/story/ui-displays-scroll-process--two-nested-previews) | Scroll each box separately. | Each process follows its own box and keeps its own selection. | Not run |
-| 6 | [Reduced motion](http://localhost:6006/?path=/story/ui-displays-scroll-process--full-page) with the operating system setting on | Reload the page. | Static list, no navigator and no extra scroll distance. | Not run |
+| 1 | [Full page](http://localhost:6006/?path=/story/ui-effects-scroll-process--full-page) | Scroll slowly through the process at 1440 by 900. | The stage stays at the top while Select, Arrange and Make it yours take turns. Content after the process appears once the stage releases. | Not run manually. Headless Chromium at 1440 by 900 kept the stage at top 0 at four scroll positions and the active step followed each. |
+| 2 | [Full page](http://localhost:6006/?path=/story/ui-effects-scroll-process--full-page) | Scroll back up from the last step. | The steps reverse in order and the stage releases at the top boundary. | Not run |
+| 3 | [Full page](http://localhost:6006/?path=/story/ui-effects-scroll-process--full-page) at 375 by 800 | Scroll the section. | Every step is listed in order with its media, and there is no horizontal overflow. | Headless Chromium confirmed static mode with no horizontal overflow. Not run manually. |
+| 4 | [Playable](http://localhost:6006/?path=/story/ui-effects-scroll-process--playable) | Press Arrange in the navigator. | The Arrange text shows, Arrange is marked as the current step, and the page scrolls to it. | Storybook play test passed. Not run manually. |
+| 5 | [Nested scroll root](http://localhost:6006/?path=/story/ui-effects-scroll-process--nested-scroll-root) and [Two nested previews](http://localhost:6006/?path=/story/ui-effects-scroll-process--two-nested-previews) | Scroll each box separately. | Each process follows its own box and keeps its own selection. | Not run |
+| 6 | [Reduced motion](http://localhost:6006/?path=/story/ui-effects-scroll-process--full-page) with the operating system setting on | Reload the page. | Static list, no navigator and no extra scroll distance. | Not run |
 | 7 | [How To scroll orbit](http://localhost:6006/?path=/story/ui-old-sections-how-to-section--scroll-orbit) | Check the default steps, then the orbit at a wide and a narrow width. | Default steps are a list. The orbit pins only when wide and tall, and falls back to a list otherwise. | Not run |
 | 8 | Studio section editor, How To section | Open the layout choices. | "Scroll orbit" appears. Choosing it keeps the step text, media and order, and saving and reloading keeps the choice. | Not run |
+| 9 | [Nested scroll root](http://localhost:6006/?path=/story/ui-effects-scroll-process--nested-scroll-root) | Make the browser shorter or taller without reloading. | The stage keeps the height of its box. A box that changes size on its own is re-measured too. | Unit test covers the box-only resize. Not run manually. |
+
+## ui-navigator
+
+**Scope/status:** `@shared/ui/navigator` (was `section-navigator`) is a fixed rail of markers for the sections of a page, or for any entries the host passes or selects. Studio's public pages still use the legacy `ui_old` copy, and Mezatonline keeps its own.
+
+**Prerequisites:** Run `pnpm storybook`.
+
+| Step | Clickable URL | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- |
+| 1 | [Automatic](http://localhost:6006/?path=/story/ui-effects-navigator--automatic) | Press the second marker, then scroll to the bottom. | The page jumps to that section and the marker for the section in view is highlighted. | Headless Chromium before the move followed the click and the bottom of the page. Not run manually. |
+| 2 | [Automatic](http://localhost:6006/?path=/story/ui-effects-navigator--automatic) | Tab to a marker, then hover another. | A card shows that section's title and first paragraph; focus is visible. | Headless Chromium before the move showed the card on keyboard focus. Not run manually. |
+| 3 | [Custom Selector](http://localhost:6006/?path=/story/ui-effects-navigator--custom-selector) | Scroll the chapters. | The rail is named Chapters, links read "Read …" and the current chapter is marked. | Not run |
+| 4 | [Single Section](http://localhost:6006/?path=/story/ui-effects-navigator--single-section) | Open the story. | No rail is shown. | Not run |
+| 5 | [Automatic](http://localhost:6006/?path=/story/ui-effects-navigator--automatic) at 375 wide | Scroll the page. | The rail does not cover text or cause sideways scrolling. | Not run |
+
+## ui-scroll-effects
+
+**Scope/status:** `@shared/ui/scroll-button`, `@shared/ui/scroll-to-top`, `@shared/ui/scroll-progress` and the `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop` and `scrollButton`. Controls follow the nearest scrolling box, or the page. Studio's public pages still use the legacy `ui_old` scroll controls, and the Figma ScrollButton set still shows the outline style.
+
+**Prerequisites:** Run `pnpm storybook`.
+
+| Step | Clickable URL | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- |
+| 1 | [Background scroll effects](http://localhost:6006/?path=/story/ui-layout-background--scroll-effects) | Scroll the box down, then up. | A progress bar fills at the top, sections fade in, the decoration moves slower than the text, one faint metallic round button bounces: down while there is a next section, up on the last one. | Headless browser showed the bar, next button, back to top and moving decoration. |
+| 2 | [Scroll Button](http://localhost:6006/?path=/story/ui-effects-scroll-button--floating) | Press the round button until the last section. | Each press reaches the next section. The button is hidden on the last one and returns when scrolling up. | Not run |
+| 3 | [Scroll To Top](http://localhost:6006/?path=/story/ui-effects-scroll-to-top--default) and [With Label](http://localhost:6006/?path=/story/ui-effects-scroll-to-top--with-label) | Scroll down, then press the button. | The button appears after the offset and returns the box to the top. At the end of the content it is a bouncing round arrow, also in With Label. While hidden it cannot be focused. | Not run |
+| 4 | [Scroll Progress](http://localhost:6006/?path=/story/ui-effects-scroll-progress--in-a-scrolling-box) | Scroll to the bottom. | The bar grows from empty to full width. | Not run |
+| 5 | [Scroll effects](http://localhost:6006/?path=/story/ui-effects-effects--effects) at 375 wide | In section 08 Scroll, scroll its box. Repeat with reduced motion. | Content is visible, nothing causes sideways scrolling, and reduced motion shows everything with no bounce. | Not run |
+| 6 | [Appearance dialog, dark](http://localhost:6006/?path=/story/ui-effects-appearance-appearance-dialog--compact-dark) and [light](http://localhost:6006/?path=/story/ui-effects-appearance-appearance-dialog--wide-light) | Open appearance and scroll the settings. Then open a Studio page that scrolls. | Scrollbars are thin, have no track and stay visible against the surface in every theme. | Headless Chromium showed the thin bar in dark. Studio not run |
 
 ## ui-planning-interaction-and-theme-review
 
-Start Storybook with `pnpm storybook`. The examples use fictional schedules, board cards and fitness data. Use a phone viewport at 375 px and a desktop viewport to compare the [Figma planning review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2774-7074).
+Start Storybook with `pnpm storybook`. Use the fictional fixtures and the [Scheduling & Planning masters](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20897). The hidden review frames are examples.
 
 | Step | Story and route | Action | Expected | Manual result |
 | --- | --- | --- | --- | --- |
-| 1 | [Calendar Views](http://localhost:6006/?path=/story/ui-planning-review--calendar-views), `/?path=/story/ui-planning-review--calendar-views` | Open Month, select December 10, switch to Week and Day, then return to Month. On December 9, use Open day. | Switching views preserves the selected date. The compact month shows at most two entries and offers Open day for the rest. | Not run |
-| 2 | [Board Pickup](http://localhost:6006/?path=/story/ui-planning-review--board-pickup), `/?path=/story/ui-planning-review--board-pickup` | Choose Show focus, Pick up card, and Cancel pickup. | The specimen shows the focused and moving states in order and returns to the focus state after cancellation. | Not run |
-| 3 | [Availability Windows](http://localhost:6006/?path=/story/ui-planning-review--availability-windows), `/?path=/story/ui-planning-review--availability-windows` | Choose Add hours, remove the second window, then edit the remaining end time to 08:00. | The added field row reflows without overlap. The invalid time remains visible and the explanation is associated with its end field. | Not run |
-| 4 | [Theme Light](http://localhost:6006/?path=/story/ui-planning-review--theme-light), `/?path=/story/ui-planning-review--theme-light`, and [Theme Dark](http://localhost:6006/?path=/story/ui-planning-review--theme-dark), `/?path=/story/ui-planning-review--theme-dark` | Compare the calendar, agenda, board column, invalid time window, fitness metrics and training strip in both themes. | The same content and states are readable in both themes. All seven training days fit on one row at phone width. | Not run |
-| 5 | [Reduced Motion](http://localhost:6006/?path=/story/ui-planning-review--reduced-motion), `/?path=/story/ui-planning-review--reduced-motion` | Choose Log 250 ml and select another training day. Tab through the controls and inspect the invalid end time. | The progress value and selected training day update immediately. Focus and validation remain visible. | Not run |
+| 1 | [Calendar Views](http://localhost:6006/?path=/story/ui-planning-review--calendar-views), `/?path=/story/ui-planning-review--calendar-views` | Open Month, select December 10, switch to Week and Day, then return to Month. On December 9, use Open day. | Switching views preserves the selected date. The compact month shows at most two entries and offers Open day for the rest. | December 10 persisted from Month through Day. Open day showed December 9 in the compact fixture. |
+| 2 | [Board Pickup](http://localhost:6006/?path=/story/ui-planning-review--board-pickup), `/?path=/story/ui-planning-review--board-pickup` | Choose Show focus, Pick up card, and Cancel pickup. | The specimen shows the focused and moving states in order and returns to the focus state after cancellation. | Passed with touch and keyboard at 320px. |
+| 3 | [Availability Windows](http://localhost:6006/?path=/story/ui-planning-review--availability-windows), `/?path=/story/ui-planning-review--availability-windows` | Choose Add hours, remove the second window, then edit the remaining end time to 08:00. | The added field row reflows without overlap. The invalid time remains visible and the explanation is associated with its end field. | Passed at 320px. Changing the end back to 17:00 cleared the error. |
+| 4 | [Theme Light](http://localhost:6006/?path=/story/ui-planning-review--theme-light), `/?path=/story/ui-planning-review--theme-light`, and [Theme Dark](http://localhost:6006/?path=/story/ui-planning-review--theme-dark), `/?path=/story/ui-planning-review--theme-dark` | Compare the calendar, agenda, board column, invalid time window, fitness metrics and training strip in both themes. | The same content and states are readable in both themes. All seven training days fit on one row at phone width. | Both themes rendered without page overflow at 375px. Full visual sign-off pending. |
+| 5 | [Reduced Motion](http://localhost:6006/?path=/story/ui-planning-review--reduced-motion), `/?path=/story/ui-planning-review--reduced-motion` | Choose Log 250 ml and select another training day. Tab through the controls and inspect the invalid end time. | The progress value and selected training day update immediately. Focus and validation remain visible. | Hydration reached 50%. Keyboard focus stayed visible with a 0ms day transition. |
+| 6 | [WeekSelector](http://localhost:6006/?path=/story/ui-planning-week-selector--default) and [Compact](http://localhost:6006/?path=/story/ui-planning-week-selector--compact) | Use Space at 1440px and tap at 375px. Select each day. | One day is pressed and the heading follows it. | All 14 selections passed. |
+| 7 | [Events on this page](http://localhost:6006/?path=/story/ui-planning-agenda--events-on-this-page) and [Empty](http://localhost:6006/?path=/story/ui-planning-agenda--event-list-empty) | Compare with the [public events panel](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=464-7846) in Dark. Check dates, times and venues, then open Empty. | Only public event details appear. Empty shows the fallback. | Chromium measured 884 × 412px at desktop. Both stories passed. |
+| 8 | [Board](http://localhost:6006/?path=/story/ui-planning-board-board-column--default) and [Compact column](http://localhost:6006/?path=/story/ui-planning-board-board-column--compact-column) | Compare both at comfortable density. Press Add card and check the compact count. | Both use the same Board components. Compact shows three cards and a count of 3. | Chromium measured 284 × 261 and 256 × 331px. The compact add callback passed. |
+| 9 | [Interactive Board](http://localhost:6006/?path=/story/ui-planning-board-board-column--interactive-board) | Check Send confirmation, move the card to Done, then add a card. Try a blank title and Escape. | Progress stays at 2/2, counts update and focus follows the move. Blank titles cannot be saved. Escape cancels. Reload resets the example. | Keyboard and touch passed. Chromium showed no overflow at 1080px Light, 375px Dark or 320px Copper with reduced motion. |
+| 10 | [Move options](http://localhost:6006/?path=/story/ui-planning-board-board-column--move-open) and [Interactive Board](http://localhost:6006/?path=/story/ui-planning-board-board-column--interactive-board) | Use the arrow icon beside the labels to open Move, then cancel. Drag the last Done card into Doing, then drag a card into Done. | The current list is disabled. Cancel returns focus to Move. Empty columns show a dashed target during a drag. | Cancel and both drops passed. The inline panel used 150ms ease-in-out and no transition under reduced motion. |
+| 11 | [Column states](http://localhost:6006/?path=/story/ui-planning-board-board-column--column-states) | Compare filled, empty, loading, creation with and without cards, and drop feedback in all three layouts. | Creation replaces Add card with a title field and actions. Loading and drop targets have no add action. | Chromium matched the dimensions of all 18 variants. |
+| 12 | [Project board](http://localhost:6006/?path=/story/ui-planning-board-board-column--project-board), [Selection](http://localhost:6006/?path=/story/ui-planning-board-board-column--selection) and [Comments](http://localhost:6006/?path=/story/ui-planning-board-board-column--board-card-comments-variants) | Hover a card, toggle its title with Space, then repeat with reduced motion. At 375px, focus the columns and press Right, then swipe left. Compare all four comment states. | Selection works by keyboard. Reduced motion stops shimmer. Only the columns scroll sideways, without a visible scrollbar. | Chromium matched the 934 × 625px board and four comment sizes. Selection, arrow keys and swiping passed. The hover transition changed from 150ms to 0ms. |
 
 ## ui-planning
 
-Run `pnpm storybook` and open the stories under **UI v2 / Planning**.
+Run `pnpm storybook` and open the stories under **UI / Planning**. The original 63 planning stories rendered without page overflow in Chromium at 320, 375 and 1440px. The remaining manual checks follow.
 
 | Do | Expected |
 | --- | --- |
 | Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
 | Tab through the calendar, schedules and board cards. | Every action is reachable and labelled. Not run. |
 | Open AvailabilitySchedule **Wide In Narrow Container**, then **Default** at 320px and 375px. | Rows stack; no field or button overlaps or is cut off. Not run. |
-| Open the skipped agenda entry, the moving board card and the selected training day in Light, Dark and another brand. | Text stays readable; the moving card has a dashed border. Not run. |
+| Open the skipped agenda entry, the moving board card and the selected training day in Light, Dark and another brand. | Text remains readable while the card surface fades and its shadow grows. Check reduced motion and disabled transitions separately. |
 | Use a screen reader on a month day with 0, 1 and several events, and on a calendar day. | The name starts with what is shown and says "1 event" or "2 events". Not run. |
 
 Return to the [manual testing index](#index).
@@ -4768,7 +4845,7 @@ Run `pnpm storybook` and open the local fixtures under **UI v2 / Navigation**, l
 | --- | --- |
 | Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
 | Tab through the menus, switches, sidebar and pagination. Open ProfileMenu, TeamSwitcher and MobileMenu, then press Escape. | Focus is visible, the menu closes and focus returns to its trigger. Not run. |
-| Open Navbar, SiteHeader and SectionNavigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
+| Open Navbar, SiteHeader and Navigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
 | Open NavigationMenu **Inline Panels** and choose Explore, on desktop and at 375px. | The panel drops below the bar; Overview and Docs do not move; the column divider is straight. Not run. |
 | Open ProfileMenu and EditorToolbar **Wide** at 320px; open Tag, CardContent **Solid Treatment**, Code **Types** and ChatStarters in Light, Dark and another brand. | The page name stays on one line, Preview and Save stay reachable, and text is readable, including red text such as Delete, Sign out, error alerts and danger tags. Not run. |
 
@@ -4800,3 +4877,17 @@ Compare these Storybook fixtures with the [Figma typography review](https://www.
 | 1 | [Typography Review](http://localhost:6006/?path=/story/ui-sections-section-heading--typography-review) | `/?path=/story/ui-sections-section-heading--typography-review` | Compare the Light and Dark panels at 390 px and 1440 px, then change the Brand toolbar option to Blue. | The mobile heading actions stack, the numbered metric stacks at mobile width and sits alongside the title at wide width, and all five typography families render as static content using the selected brand. | Local DOM checks passed for the light and dark scopes and specimen content. Browser layout and brand comparison **Not run**. |
 | 2 | [Text Entrances](http://localhost:6006/?path=/story/ui-sections-section-heading--text-entrances) | `/?path=/story/ui-sections-section-heading--text-entrances` | Activate **Replay entrances** with Enter. | Fade runs for 200 ms, fade plus an 8 px rise and blur from 8 px each run for 400 ms, and the four words enter in order over 500 ms. The static sample stays visible. | Local DOM checks passed for replay and the static sample. Browser motion and keyboard check **Not run**. |
 | 3 | [Text Entrances Reduced Motion](http://localhost:6006/?path=/story/ui-sections-section-heading--text-entrances-reduced-motion) | `/?path=/story/ui-sections-section-heading--text-entrances-reduced-motion` | Inspect the five specimens. Also return to **Text Entrances** with browser reduced motion enabled. | All five titles are immediately visible and the replay button is disabled. | Local DOM checks passed for device and theme reduced motion. Browser check **Not run**. |
+
+<a id="ui-surface-effects"></a>
+
+## Surface effects, gradient headings and marquee
+
+Status: implemented in `@shared/ui`, local Storybook only. Prerequisite: `pnpm storybook` on port 6006. Automated story and unit tests do not replace these manual steps.
+
+1. [Story](http://localhost:6006/?path=/story/ui-cards-card--materials), route `/?path=/story/ui-cards-card--materials`. Open Materials. Expected: Six cards show glass, frosted, translucent, metallic, iridescent and floating surfaces with readable text in light and dark. Actual: **Not run** manually.
+2. [Story](http://localhost:6006/?path=/story/ui-cards-card--border-effects), route `/?path=/story/ui-cards-card--border-effects`. Open Border effects, then hover the shine card. Expected: Gradient and reflective rings are still, the beam moves, the shine sweeps once. Actual: **Not run** manually.
+3. [Story](http://localhost:6006/?path=/story/ui-cards-card--compositions), route `/?path=/story/ui-cards-card--compositions`. Open Compositions. Expected: Editorial, Studio glass, Premium beam, Ambient spotlight and Iridescent accent look distinct. Actual: **Not run** manually.
+4. [Story](http://localhost:6006/?path=/story/ui-layout-background--compositions), route `/?path=/story/ui-layout-background--compositions`. Open the Background Compositions story. Expected: The same five compositions render behind the content and do not capture the pointer. Actual: **Not run** manually.
+5. [Story](http://localhost:6006/?path=/story/ui-sections-section-heading--gradient-text), route `/?path=/story/ui-sections-section-heading--gradient-text`. Open it, then [PageHeading gradient text](http://localhost:6006/?path=/story/ui-typography-page-heading--gradient-text), route `/?path=/story/ui-typography-page-heading--gradient-text`. Expected: The accent line, or the whole title without one, is a readable moving gradient. Actual: **Not run** manually.
+6. [Story](http://localhost:6006/?path=/story/ui-effects-marquee--default), route `/?path=/story/ui-effects-marquee--default`. Open the Marquee story. Hover it, Tab into it, then use the pause button. Expected: The strip loops without a gap, pauses on hover and focus, and the button holds and resumes it. Actual: **Not run** manually.
+7. [Story](http://localhost:6006/?path=/story/ui-effects-marquee--default), route `/?path=/story/ui-effects-marquee--default`. Turn on reduced motion in the system settings and reload. Expected: One wrapped, still copy shows, with no pause button and no beam or gradient movement. Actual: **Not run** manually.

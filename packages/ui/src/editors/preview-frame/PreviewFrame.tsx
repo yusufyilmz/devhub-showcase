@@ -4,6 +4,7 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import { Badge } from "../../feedback/badge";
+import { Typography } from "../../typography/typography";
 
 export type PreviewFrameProps = {
   address: string;
@@ -56,7 +57,11 @@ export function PreviewFrame({
       </div>
       {(footerNote || onOpenPreview) && (
         <footer className="flex flex-wrap items-center justify-between gap-s border-t border-border p-sm">
-          {footerNote && <p className="text-xs text-muted-foreground">{footerNote}</p>}
+          {footerNote && (
+            <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
+              {footerNote}
+            </Typography>
+          )}
           {onOpenPreview && (
             <Button onClick={onOpenPreview} size="sm" type="button" variant="outline">
               Open preview

@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-const artwork = new URL("../artwork/olive-ember.svg?no-inline", import.meta.url).href;
+const artwork = "/artwork/editorial/olive-ember.svg";
 
 export function OliveEmberTableArtwork({
   className,

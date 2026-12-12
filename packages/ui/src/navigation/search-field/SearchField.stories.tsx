@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { SearchField } from "./SearchField";
@@ -20,6 +21,17 @@ export const Default: Story = {};
 
 export const Filled: Story = {
   args: { onChange: () => {}, onClear: () => {}, value: "Design system" },
+};
+
+export const ClearSearch: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole("searchbox", { name: "Search templates" });
+    await userEvent.type(field, "Services");
+    await userEvent.click(canvas.getByRole("button", { name: "Clear search" }));
+    await expect(field).toHaveValue("");
+    await expect(canvas.queryByRole("button", { name: "Clear search" })).toBeNull();
+  },
+  render: () => <SearchExample label="Search templates" />,
 };
 
 function SearchExample({ label, initialValue = "" }: { label: string; initialValue?: string }) {

@@ -115,14 +115,11 @@ export const PhotographyMosaic: Story = {
       ...gallery,
       items: (
         [
-          ["Dunes", new URL("../artwork/gallery-dunes.svg?no-inline", import.meta.url).href],
-          ["Portrait", new URL("../artwork/gallery-portrait.svg?no-inline", import.meta.url).href],
-          ["Coast", new URL("../artwork/gallery-coast.svg?no-inline", import.meta.url).href],
-          ["Forest", new URL("../artwork/gallery-forest.svg?no-inline", import.meta.url).href],
-          [
-            "City after dusk",
-            new URL("../artwork/gallery-city.svg?no-inline", import.meta.url).href,
-          ],
+          ["Dunes", "/artwork/editorial/gallery-dunes.svg"],
+          ["Portrait", "/artwork/editorial/gallery-portrait.svg"],
+          ["Coast", "/artwork/editorial/gallery-coast.svg"],
+          ["Forest", "/artwork/editorial/gallery-forest.svg"],
+          ["City after dusk", "/artwork/editorial/gallery-city.svg"],
         ] as const
       ).map(([title, imageUrl]) => ({ body: "", id: title, imageUrl, title, url: "" })),
       options: {
@@ -151,28 +148,12 @@ export const PhotographyMosaic: Story = {
 };
 
 const collection = [
-  [
-    "Ember chair",
-    "Wool, steel",
-    new URL("../artwork/gallery-chair.svg?no-inline", import.meta.url).href,
-  ],
-  ["Dome lamp", "Enamel", new URL("../artwork/gallery-lamp.svg?no-inline", import.meta.url).href],
-  [
-    "Moon study",
-    "Brass, glass",
-    new URL("../artwork/gallery-moon.svg?no-inline", import.meta.url).href,
-  ],
-  [
-    "Wave vessel",
-    "Glazed clay",
-    new URL("../artwork/gallery-vase.svg?no-inline", import.meta.url).href,
-  ],
-  ["Orbit tray", "Lacquer", new URL("../artwork/gallery-tray.svg?no-inline", import.meta.url).href],
-  [
-    "Studio cup",
-    "Stoneware",
-    new URL("../artwork/gallery-cup.svg?no-inline", import.meta.url).href,
-  ],
+  ["Ember chair", "Wool, steel", "/artwork/editorial/gallery-chair.svg"],
+  ["Dome lamp", "Enamel", "/artwork/editorial/gallery-lamp.svg"],
+  ["Moon study", "Brass, glass", "/artwork/editorial/gallery-moon.svg"],
+  ["Wave vessel", "Glazed clay", "/artwork/editorial/gallery-vase.svg"],
+  ["Orbit tray", "Lacquer", "/artwork/editorial/gallery-tray.svg"],
+  ["Studio cup", "Stoneware", "/artwork/editorial/gallery-cup.svg"],
 ] as const;
 
 export const CollectionShowcase: Story = {

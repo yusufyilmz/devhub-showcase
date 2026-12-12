@@ -1,6 +1,8 @@
-export {
-  Background,
-  type BackgroundCustomGradient,
-  type BackgroundGradientChoice,
-  type BackgroundProps,
-} from "./Background";
+export type {
+  EffectComposition,
+  SurfaceBorderEffect,
+  SurfaceLighting,
+  SurfaceMaterial,
+} from "../../effects/surface/types";
+export { Background } from "./Background";
+export type * from "./types";

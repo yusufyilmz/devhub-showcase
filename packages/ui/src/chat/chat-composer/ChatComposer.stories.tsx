@@ -4,6 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ChatContextBadge } from "../chat-context-badge";
 import { ChatComposer, type ChatComposerProps } from "./ChatComposer";
 
@@ -31,7 +33,7 @@ const meta = {
       </div>
     ),
   ],
-  parameters: { layout: "padded" },
+  parameters: { design: figmaDesign("990:20361"), layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Chat/Chat Composer",
 } satisfies Meta<typeof ChatComposer>;
@@ -83,6 +85,37 @@ export const Generating: Story = {
   args: { busy: true, onStop: fn(), value: "Help me refine my summary." },
 };
 
+export const AllVariants: Story = {
+  render: (args) => (
+    <VariantGallery
+      variants={(
+        [
+          ["desktop", 726],
+          ["mobile", 390],
+        ] as const
+      ).flatMap(([viewport, width]) =>
+        (["stacked", "inline"] as const).flatMap((layout) =>
+          (["empty", "filled", "generating"] as const).map((state) => {
+            const label = `${layout} · ${viewport} · ${state}`;
+            return [
+              label,
+              <div className="w-full" key={label} style={{ maxWidth: width }}>
+                <InteractiveComposer
+                  {...args}
+                  busy={state === "generating"}
+                  layout={layout}
+                  value={state === "empty" ? "" : "Help me refine my summary."}
+                />
+              </div>,
+            ] as const;
+          }),
+        ),
+      )}
+      wide
+    />
+  ),
+};
+
 export const Cancellation: Story = {
   args: { onStop: fn(), value: "Help me refine my summary." },
   globals: { mode: "dark", viewport: { isRotated: false, value: "phone" } },
@@ -94,7 +127,12 @@ export const Cancellation: Story = {
     await expect(field).toHaveFocus();
     await userEvent.click(canvas.getByRole("button", { name: "Stop generating" }));
     await expect(args.onStop).toHaveBeenCalledOnce();
-    await expect(field).toHaveValue("Help me refine my summary.");
+    await expect(field).toHaveFocus();
+    await userEvent.keyboard("{Shift>}{Enter}{/Shift}Next line");
+    await expect(field).toHaveValue("Help me refine my summary.\nNext line");
+    await expect(args.onSubmit).toHaveBeenCalledOnce();
+    await userEvent.clear(field);
+    await expect(canvas.getByRole("button", { name: "Send message" })).toBeDisabled();
   },
   render: (args) => <InteractiveComposer {...args} />,
 };

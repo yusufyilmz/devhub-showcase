@@ -1,5 +1,4 @@
 import { Input as SharedInput } from "@shared/ui/input";
-import { NativeSelect } from "@shared/ui_old/native-select";
 
 import type { Locale, Messages } from "@mezatonline/i18n";
 
@@ -8,6 +7,7 @@ import { Button } from "../../components/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/card";
 import { Input } from "../../components/input";
 import { Label } from "../../components/label";
+import { SelectField, SelectOption } from "../../components/select-field";
 import { Textarea } from "../../components/textarea";
 
 export function MarketplaceTrustForm({
@@ -45,18 +45,18 @@ export function MarketplaceTrustForm({
           <SharedInput name="locale" type="hidden" unstyled value={locale} />
           <SharedInput name="lot" type="hidden" unstyled value={lot} />
           <Label htmlFor="trust-operation">{labels.action}</Label>
-          <NativeSelect
+          <SelectField
             className="min-h-11 rounded-lg border bg-background px-2"
+            defaultValue={Object.keys(labels.operations)[0]}
             id="trust-operation"
             name="operation"
-            unstyled
           >
             {Object.entries(labels.operations).map(([value, label]) => (
-              <option key={value} value={value}>
+              <SelectOption key={value} value={value}>
                 {label}
-              </option>
+              </SelectOption>
             ))}
-          </NativeSelect>
+          </SelectField>
           <Label htmlFor="trust-subject">{labels.subject}</Label>
           <Input id="trust-subject" maxLength={80} name="subject" required />
           <Label htmlFor="trust-note">{labels.reason}</Label>

@@ -60,14 +60,8 @@ export const SplitImage: Story = {
     ),
     artwork: (
       <picture>
-        <source
-          media="(max-width: 40rem)"
-          srcSet={new URL("./artwork/art-trainer-run1.svg?no-inline", import.meta.url).href}
-        />
-        <img
-          alt=""
-          src={new URL("./artwork/art-trainer-run.svg?no-inline", import.meta.url).href}
-        />
+        <source media="(max-width: 40rem)" srcSet="/artwork/landscapes/art-trainer-run1.svg" />
+        <img alt="" src="/artwork/landscapes/art-trainer-run.svg" />
       </picture>
     ),
     description: "Coaching for people who sit too much and want to keep up.",
@@ -79,14 +73,8 @@ export const Photography: Story = {
   args: {
     artwork: (
       <picture>
-        <source
-          media="(max-width: 40rem)"
-          srcSet={new URL("./artwork/art-photo-peaks1.svg?no-inline", import.meta.url).href}
-        />
-        <img
-          alt=""
-          src={new URL("./artwork/art-photo-peaks.svg?no-inline", import.meta.url).href}
-        />
+        <source media="(max-width: 40rem)" srcSet="/artwork/landscapes/art-photo-peaks1.svg" />
+        <img alt="" src="/artwork/landscapes/art-photo-peaks.svg" />
       </picture>
     ),
     description: "2025 · 18 photographs",

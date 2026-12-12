@@ -2,7 +2,7 @@
 
 [Migration plan](../../.agents/plans/2026-12-12-ui-design-library.md) · [Figma foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1173-1040) · [Token reconciliation](https://app.notion.com/p/43131f7bdb568126acc6e335451aa23f) · [Shared theme extraction](https://app.notion.com/p/43131f7bdb568183884cd58966b2b6f7)
 
-December 12, 2026 · Design Library at `e2ed5844` plus local work. The [migration register](ui-migration-register.csv) tracks acceptance. The historical decisions below remain in force unless superseded by current measurements.
+December 12, 2026 · Design Library at `e2ed5844` plus local work. The [migration register](ui-migration-register.csv) tracks acceptance. Use [DESIGN.md](../../DESIGN.md#03-theme-and-token-foundations) for current theme rules and [effects and motion](../../DESIGN.md#effects-and-motion-variables). This register records the Figma comparison, migration decisions and checks.
 
 ## Figma and runtime
 
@@ -49,21 +49,12 @@ Filled danger buttons in both UI packages read the action roles. Appearance thum
 
 Semantic bindings were present on all five foundation groups. Sample fills on Colors, Geometry, Visual Effects, Motion and Themes referenced Storybook background, foreground or muted foreground. The file also exposed 140 text styles and 13 effect styles. These are structural checks from the first pass.
 
-## Source and compatibility decisions
+## Compatibility follow-up
 
-TypeScript preference keys and permitted values live in [config](../../packages/config/src/theme/index.ts). Browser persistence stays in the existing runtime and provider. Portfolio palette and accent data belong to [types](../../packages/types/src/portfolio/themes.ts). The v1 generator writes to the shared CSS asset through its declared export. Import either UI foundation once per document. A mixed v1/v2 host can keep its current v1 import.
-
-| Family | Reference values, source and precedence | Decision |
-| --- | --- | --- |
-| Colors, brands, modes | `tokens/primitives.css` → `platform.css` / generated `portfolio.css` → `palettes.css` → `theme-modes.css`. Palette selectors combine brand and mode. Portfolio defaults use RGB roles through `foundation/platform-rgb.css` and the v1 portfolio bundle. | Share existing sources. The reconciled roles are listed above. |
-| Density and spacing | Figma Layout uses px. CSS uses rem. At 16px, `spacing/md` is 12 / 16 / 20px for Compact / Comfortable / Spacious. The eight comfortable steps are 4, 8, 12, 16, 24, 32, 48, 64px. `p-md` reads `--spacing-md`. | Keep `data-spacing`, including legacy spacious aliases. |
-| Radius | Base `radius/lg` (ID 365:322), `rounded-lg` and `var(--radius-lg)` all give 8px; `data-radius` scales them. Published portfolios override the direct variables with the owner's radius. Figma Pill is a fixed 9999px. Tailwind multiplies its base by the pill scale. | Use `rounded-*` in components. Plain CSS may read `var(--radius-lg)` and `var(--radius-xl)`. |
-| Elevation | `--shadow-level` is 0, 1, 2 or 3 for None, Soft, Medium or Strong. Direct variables and inline Tailwind shadow expressions both consume it. | Keep one recipe per size. Expand it with Tailwind's `--theme()` at each scope to preserve local evaluation and utility shadow colors. |
-| Type and scale | Root type preference spans 12–24px. Body/item utilities start at 15/19px at scale 1. Section headings use `clamp(27px, 3vw, 42px)`. CSS owns responsive clamps. Figma type styles are specimens. | Keep font, weight, tracking, line-height and scale preferences. Root-only selectors and preview inheritance belong to UIV2-004. |
-| Borders, focus, layout | Border width None / Thin / Base / Thick is 0 / 1 / 2 / 3px. Tailwind maps ring and border to semantic roles. Document focus uses a 2px outline with a 4px offset. Containers are expressed in rem and CSS breakpoints control responsive layout. | Keep existing roles. Check the config `container` preference against the CSS `data-container-size` selector before changing persisted behavior. |
-| Blur and opacity | Canonical blur steps are 0, 4, 12, 16, 24, 40, 64px. Opacity is unitless, default 1, steps 0 / .25 / .5 / .75. Legacy `--blur` soft is 8px while `--blur-level` soft is 4px. Legacy medium `--opacity` is .8 while `--opacity-level` is .5. | Keep both legacy meanings. New components use the level role. |
-| Motion | Fast / Medium / Slow are 150 / 300 / 500ms. Transition preference None / Base / Smooth / Bouncy maps to 0 / 200 / 400 / 500ms. Smooth/Bouncy animation uses 400/600ms. Figma durations are ms. CSS accepts s or ms. | Keep timing roles separate. Compare emphasized easing in context: interaction and bouncy preferences use different curves. |
-| Gradients, perspective and effects | CSS defines subtle/vivid gradient recipes from semantic colors. Flat / Normal / Dramatic perspective is 300 / 800 / 1200px. | Keep the appearance options. Aurora, reveal, shimmer and per-component animations remain owner recipes. |
+- Figma Layout uses px. CSS uses rem. Compare density values at a 16px root using the [spacing reference](../../DESIGN.md#spacing).
+- Figma Pill uses a fixed 9999px. Tailwind scales the base pill radius, so the browser comparison uses the visually clamped radius.
+- Legacy Soft blur was 8px versus 4px for `--blur-level`. Legacy medium opacity was 0.8 versus 0.5 for `--opacity-level`. See the [theming pipeline](../../DESIGN.md#theming-pipeline) for current usage.
+- UIV2-004 tracks root-only typography selectors and preview inheritance. Verify that the config `container` preference reaches `data-container-size` before changing persisted behavior.
 
 ## Stylesheet disposition
 
@@ -83,32 +74,19 @@ Paths in the left column refer to the original `packages/ui/src/styles/` directo
 
 The fixture comparison compiled foundation and full-app CSS from the original checkout before edits, then compared them with the updated entries in Chromium. Across 23 brands × 2 modes × 3 densities (138 combinations per entry), 24 semantic roles and rendered text, fill, padding, radius, shadow and dark display matched their original v1 values. The standalone v2 foundation matched v1 for the same probes. This matrix covers explicit brand hosts. Published pages that omit the brand use a separate adapter and release gate.
 
-Run `pnpm --filter @shared/ui_old exec vitest run src/styles/tokens src/theme/theme-provider/store.test.ts` for generated palette freshness, contrast and provider tests. Run `pnpm --filter @shared/ui test` to compile the v1 and v2 public CSS exports. Build the fixture app with `pnpm --filter my-dev-studio build:e2e` and run the appearance and published-portfolio Playwright suites before cutover. Keep UIV2-002 open for palette decisions and the remaining unverified mappings. Keep UIV2-003 open until the dependency and published-page gates are resolved. See the [consumer rollback procedure](../conventions.md#adopting-ui-v2-beside-ui-v1).
+Run `pnpm --filter @shared/ui exec vitest run src/styles/tokens src/theme/theme-provider/store.test.ts` for generated palette freshness, contrast and provider tests. Run `pnpm --filter @shared/ui test` to compile the v1 and v2 public CSS exports. Build the fixture app with `pnpm --filter my-dev-studio build:e2e` and run the appearance and published-portfolio Playwright suites before cutover. Keep UIV2-002 open for palette decisions and the remaining unverified mappings. Keep UIV2-003 open until the dependency and published-page gates are resolved. See the [consumer rollback procedure](../conventions.md#adopting-ui-v2-beside-ui-v1).
 
 ### Recorded checks
 
 - Node 26.13.1 and pnpm 12.26.0. Frozen workspace installation, export and architecture checks, catalog generation and catalog verification passed.
 - The UI unit suite passed 21 targeted cases, including compilation through both public foundation exports. UI typecheck and build, the Studio fixture build and the static Storybook build ran successfully.
 - The desktop appearance journeys passed persistence/reset and palette swatches. All nine published-portfolio cases failed. Running those same nine cases in an independently installed and built checkout of the unmodified baseline reproduced the failures. The tests observed unexpected light mode or the Studio theme in place of the requested portfolio theme. Both executions used the same alternate Chromium binary because the pinned Playwright download was unavailable.
-- Token reconciliation: `pnpm exec vitest run --project @shared/ui packages/ui_old/src/styles/tokens` covers the approved roles and their contrast. `npx @google/design.md@0.4.0 lint DESIGN.md` (still the latest release) reported 0 errors and 19 warnings. The added warning is ghost-button text measured against a transparent background; on the white canvas it is 7:1. The md-design.io rendered review was not repeated.
+- Token reconciliation: `pnpm exec vitest run --project @shared/ui packages/ui/src/styles/tokens` covers the approved roles and their contrast. `npx @google/design.md@0.4.0 lint DESIGN.md` (still the latest release) reported 0 errors and 19 warnings. The added warning is ghost-button text measured against a transparent background; on the white canvas it is 7:1. The md-design.io rendered review was not repeated.
 - The official DESIGN.md CLI 0.4.0 accepted the alpha schema and references. The rendered guideline was inspected in the md-design.io client viewer. The linter reported 0 errors and 18 warnings. Four contrast warnings apply to transparent surfaces, whose contrast depends on the backdrop; fourteen warnings identify palette tokens without a component reference. The White/Light destructive button documents its override from the palette, `#a82438` on the fill and white on the label.
 - Storybook's `storybook-themes--playground` rendered its controls at 1440px and 390px. The repository Markdown link check passed. The full formatting check reported the same two unrelated files on the untouched baseline: `docs/designs/figma-duplicate-component-audit.md` and `section-builder-requirements-and-epic-2026-12-09.md`.
 
-## Effect intensity tokens (UIV2-044, December 11, 2026)
+## Effect intensity reconciliation (UIV2-044)
 
-Source: Figma Effects / Intensity. Implemented once in `packages/theme/src/tokens/effects.css` (imported from `tokens/index.css`). Pick a level with `data-effect-intensity="none | subtle | balanced | expressive"`; Balanced is the default. The recipes that read them live in [effect-recipes.css](../../packages/theme/src/tokens/effect-recipes.css), so any element can carry them without a component: `data-material`, `data-border-effect`, `data-elevation`, `data-fill`, `data-mask`, `data-lighting`, `data-hover`, `data-pointer`, `data-reveal`, `data-parallax`, `data-scroll-progress`, `data-text-effect`, `data-marquee`, `data-transition-effect`, `data-motion="glow"`, `data-background-effect` and `data-background-image`. Fixed values per effect are presets in `effects.css`. In Figma each preset family is a collection whose modes are the attribute values: Effects / Background effect (`data-background-effect`; Platform and Login orbit share one mode because they share one rule), Effects / Background image (`data-background-image`), Effects / Lighting (`data-lighting`) and Effects / Mask (`data-mask`). Single-value presets (floating glass, button glow, pattern, wash, text-gradient, marquee and crossfade durations) sit in Effects / Surfaces. Durations are stored in ms; a 0 in a Background effect or Lighting mode means that recipe does not read the value. None removes decoration while keeping content, outlines and focus.
-
-| Candidate | Disposition | Owner |
-| --- | --- | --- |
-| Glow opacity, blur, spread | Shared token (`--effect-glow-*`, colour aliases `--primary`) | `effects.css` |
-| Ambient shadow opacity, blur, y, spread | Shared token (`--effect-ambient-shadow-*`); x is always 0; separate from canonical elevation | `effects.css` |
-| Glass, frosted, translucent opacity; glass and frosted blur; glass border opacity | Shared token (`--effect-glass-*`, `--effect-frosted-*`, `--effect-translucent-*`); colour aliases `--card` | `effects.css` |
-| Gradient opacity | Shared token; start `--primary`, end `--accent`; subtle/vivid gradient recipes unchanged | `effects.css` |
-| Decorative border width, beam width and intensity, shine opacity | Shared token (`--effect-border-width`, `--effect-beam-*`, `--effect-shine-opacity`) | `effects.css` |
-| Pattern size, gap, opacity | Shared token (`--effect-pattern-*`) | `effects.css` |
-| Duration, delay, easing | Existing equivalent (`--transition-*`, `--ease-in-out`, `--motion-scale`) | `appearance.css`, `motion.css` |
-| Perspective | Existing equivalent (`--perspective`) | `appearance.css` |
-| Displacement, scale, rotate, tilt, parallax, reveal distance, mask, spring | Component recipe; promote only when a real consumer needs a scalar | UI v2 feature |
-| Preview-only Booleans and accessibility gates | Design-only / runtime preference (`resolveMotion`, OS setting) | `preference.ts` |
+The Figma intensity modes map to the [shared effect presets](../../DESIGN.md#effects-and-motion-variables). Figma has separate preset collections for Background effect, Background image, Lighting and Mask. Platform and Login orbit share one mode and CSS rule. Effects / Surfaces holds single-value presets for floating glass, button glow, pattern, wash, text gradient, marquee and crossfade. A zero duration in a Background effect or Lighting mode marks an unused input for that recipe.
 
 The December 12 refresh covers the variable inventory and raw intensity values. Full visual checks of combinations, missing brand modes and publication remain open. See [token tests](../../packages/ui/src/motion/effect-tokens.test.ts) and the [browser checklist](../testing/manual-testing.md#ui-design-library-pilot).

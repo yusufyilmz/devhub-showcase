@@ -51,7 +51,7 @@ Import `@shared/ui/foundation.css` once at the app root and add `@source` direct
 Use declared entrypoints, listed in `packages/ui/package.json`:
 
 ```tsx
-import { CollectionEditor, SortableList } from "@shared/ui_old/editors";
+import { CollectionEditor, SortableList } from "@shared/ui/editors";
 ```
 
 Both controls leave persistence to the caller. `SortableList` takes uniquely identified items and an accessible label, and reports the new order through `onChange`.

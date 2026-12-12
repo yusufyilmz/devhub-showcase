@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { ContentTabs } from "../../navigation/tabs";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 import { AccordionCollection } from "../accordion";
 import {
   Carousel,
@@ -15,8 +16,7 @@ import {
 } from "../carousel/Carousel";
 import { CollectionEntryCard } from "../collection-entry-card";
 import { Masonry } from "../masonry/Masonry";
-import { Timeline } from "../timeline";
-import { TimelineHeader, TimelineItem } from "../timeline-item";
+import { Timeline, TimelineHeader, TimelineItem } from "../timeline";
 
 export type ItemCollectionEntry = {
   id: string;
@@ -126,7 +126,9 @@ export function ItemCollections({
                 {index + 1}
               </span>
               <div className="grid gap-xs">
-                <h3 className="font-semibold text-foreground">{item.title}</h3>
+                <Typography as="h3" className="font-semibold text-foreground" variant="inherit">
+                  {item.title}
+                </Typography>
                 {item.content}
               </div>
             </li>
@@ -139,7 +141,9 @@ export function ItemCollections({
           {items.map((item) => (
             <TimelineItem key={item.id}>
               <TimelineHeader>
-                <h3>{item.title}</h3>
+                <Typography as="h3" variant="inherit">
+                  {item.title}
+                </Typography>
               </TimelineHeader>
               {item.content}
             </TimelineItem>
@@ -194,7 +198,9 @@ export function ItemCollections({
 function Entry({ item }: { item: ItemCollectionEntry }) {
   return (
     <article className="grid gap-sm">
-      <h3 className="font-semibold text-foreground">{item.title}</h3>
+      <Typography as="h3" className="font-semibold text-foreground" variant="inherit">
+        {item.title}
+      </Typography>
       {item.content}
     </article>
   );

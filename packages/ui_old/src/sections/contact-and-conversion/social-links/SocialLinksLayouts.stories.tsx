@@ -5,19 +5,19 @@ import { SocialLinksLayouts, type SocialLinksLayoutsProps } from "./SocialLinksL
 
 const artwork = {
   business: {
-    feature: new URL("./artwork/business-feature.svg", import.meta.url).href,
-    narrow: new URL("./artwork/business-feature-narrow.svg", import.meta.url).href,
-    portrait: new URL("./artwork/business-portrait.svg", import.meta.url).href,
+    feature: "/artwork/social-links/business-feature.svg",
+    narrow: "/artwork/social-links/business-feature-narrow.svg",
+    portrait: "/artwork/social-links/business-portrait.svg",
   },
   creator: {
-    feature: new URL("./artwork/creator-feature.svg", import.meta.url).href,
-    narrow: new URL("./artwork/creator-feature-narrow.svg", import.meta.url).href,
-    portrait: new URL("./artwork/creator-portrait.svg", import.meta.url).href,
+    feature: "/artwork/social-links/creator-feature.svg",
+    narrow: "/artwork/social-links/creator-feature-narrow.svg",
+    portrait: "/artwork/social-links/creator-portrait.svg",
   },
   musician: {
-    feature: new URL("./artwork/musician-feature.svg", import.meta.url).href,
-    narrow: new URL("./artwork/musician-feature-narrow.svg", import.meta.url).href,
-    portrait: new URL("./artwork/musician-portrait.svg", import.meta.url).href,
+    feature: "/artwork/social-links/musician-feature.svg",
+    narrow: "/artwork/social-links/musician-feature-narrow.svg",
+    portrait: "/artwork/social-links/musician-portrait.svg",
   },
 };
 

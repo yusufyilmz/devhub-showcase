@@ -2,6 +2,7 @@ import { type ReactNode, useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
 import { Input, type InputProps } from "../input/Input";
 import { Label } from "../label/Label";
 
@@ -51,7 +52,8 @@ export function TextField({
         required={required}
       />
       {message ? (
-        <p
+        <Typography
+          as="p"
           className={cn(
             "text-xs leading-4.5",
             hasError ? "text-destructive-text" : "text-muted-foreground",
@@ -60,9 +62,10 @@ export function TextField({
           data-slot="text-field-message"
           id={messageId}
           role={hasError ? "alert" : undefined}
+          variant="inherit"
         >
           {message}
-        </p>
+        </Typography>
       ) : null}
     </div>
   );

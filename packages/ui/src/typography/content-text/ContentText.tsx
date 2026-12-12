@@ -1,5 +1,7 @@
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export interface ContentTextProps {
   body: string;
   className?: string;
@@ -15,9 +17,23 @@ export function ContentText({ title, body, closing, className }: ContentTextProp
         className,
       )}
     >
-      {title && <p className="m-0 text-sm leading-normal font-medium">{title}</p>}
-      <p className="m-0 text-base leading-normal">{body}</p>
-      {closing && <p className="m-0 text-base leading-normal text-muted-foreground">{closing}</p>}
+      {title && (
+        <Typography as="p" className="m-0 text-sm leading-normal font-medium" variant="inherit">
+          {title}
+        </Typography>
+      )}
+      <Typography as="p" className="m-0 text-base leading-normal" variant="inherit">
+        {body}
+      </Typography>
+      {closing && (
+        <Typography
+          as="p"
+          className="m-0 text-base leading-normal text-muted-foreground"
+          variant="inherit"
+        >
+          {closing}
+        </Typography>
+      )}
     </div>
   );
 }

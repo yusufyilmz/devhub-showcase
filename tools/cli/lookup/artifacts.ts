@@ -402,6 +402,7 @@ function familyRecords(artifact: string, content: string): LookupRecord[] {
     "export",
     "source",
     "stories",
+    "storybook_gap",
     "code_connect",
     "task",
   ];

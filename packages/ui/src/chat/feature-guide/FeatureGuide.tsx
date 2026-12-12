@@ -7,6 +7,7 @@ import { cn } from "cn";
 import { Button } from "../../actions/button";
 import { Badge } from "../../feedback/badge";
 import { Toast } from "../../feedback/toast";
+import { Typography } from "../../typography/typography";
 import { AgentAvatar, type AgentAvatarAgent } from "../agent-avatar";
 
 export type FeatureGuideStep = {
@@ -60,8 +61,14 @@ export function FeatureGuide({
       <header className="flex items-start gap-3">
         <AgentAvatar agent={agent} className="size-10 shrink-0" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h2 className="text-base font-semibold text-foreground">{title}</h2>
-          {description && <p className="text-sm text-muted-foreground">{description}</p>}
+          <Typography as="h2" className="text-base font-semibold text-foreground" variant="inherit">
+            {title}
+          </Typography>
+          {description && (
+            <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+              {description}
+            </Typography>
+          )}
         </div>
         {onDisableTips && (
           <Button onClick={onDisableTips} size="xs" type="button" variant="ghost">

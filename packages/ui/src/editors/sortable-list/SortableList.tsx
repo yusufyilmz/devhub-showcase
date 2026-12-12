@@ -3,6 +3,7 @@
 import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "../../actions/button";
+import { Typography } from "../../typography/typography";
 import { sortableListStyles } from "./styles";
 
 export type SortableListItem = { id: string; label: string };
@@ -184,7 +185,7 @@ export function SortableList({
   }
   return (
     <div className={sortableListStyles.root} data-slot="sortable-list">
-      <p id={helpId}>
+      <Typography as="p" id={helpId} variant="inherit">
         {status ??
           (items.length < 2
             ? items.length === 0
@@ -193,7 +194,7 @@ export function SortableList({
             : renderContent
               ? "Drag an item by its handle, or use the move buttons and arrow keys. Press Escape to cancel a drag."
               : "Drag anywhere on a row to reorder. You can also use the move buttons or focus a handle and use the arrow keys. Press Escape to cancel a drag.")}
-      </p>
+      </Typography>
       <ol
         aria-label={label}
         className={sortableListStyles.list}
@@ -291,9 +292,15 @@ export function SortableList({
           );
         })}
       </ol>
-      <p aria-live="polite" className={sortableListStyles.announcement} role="status">
+      <Typography
+        aria-live="polite"
+        as="p"
+        className={sortableListStyles.announcement}
+        role="status"
+        variant="inherit"
+      >
         {announcement}
-      </p>
+      </Typography>
     </div>
   );
 }

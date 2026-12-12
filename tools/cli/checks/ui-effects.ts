@@ -15,7 +15,7 @@ type Snapshot = {
 };
 
 const dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "ui-effects");
-const ignored = /\.(test|stories|figma)\.tsx?$/;
+const ignored = /\.(test|stories|figma(?:\.batch)?)\.tsx?$/;
 const source = /\.(tsx?|css)$/;
 
 /** Live sources that name matching cannot find: the v1 folder only exposes them through an index. */
@@ -142,6 +142,25 @@ function liveIndex(root: string) {
   return byName;
 }
 
+type BatchGroup = { components: { component: string; source: string; url: string }[] };
+
+function mappings(file: string, repo: string, root: string) {
+  const text = fs.readFileSync(file, "utf8");
+  if (file.endsWith(".figma.ts")) {
+    return [{ dir: path.dirname(file), name: path.basename(file, ".figma.ts"), url: text }];
+  }
+  const batch: BatchGroup | BatchGroup[] = JSON.parse(text);
+  return [batch].flat().flatMap(({ components }) =>
+    components.map(({ component, source, url }) => {
+      const dir = path.dirname(path.resolve(repo, source));
+      if (dir !== root && !dir.startsWith(root + path.sep)) {
+        throw new Error(`Code Connect source outside packages/ui/src: ${source}`);
+      }
+      return { dir, name: component, url };
+    }),
+  );
+}
+
 export function audit(repo: string) {
   const v2 = path.join(repo, "packages/ui/src");
   const v1 = path.join(repo, "packages/ui_old/src");
@@ -154,14 +173,13 @@ export function audit(repo: string) {
   const byName = liveIndex(v1);
   const nodeIds: string[] = [];
   const rows = walk(v2)
-    .filter((file) => file.endsWith(".figma.ts"))
+    .filter((file) => file.endsWith(".figma.ts") || file.endsWith(".figma.batch.json"))
     .sort()
-    .map((file) => {
-      const dir = path.dirname(file);
-      const name = path.basename(file, ".figma.ts");
+    .flatMap((file) => mappings(file, repo, v2))
+    .map(({ dir, name, url }) => {
       const folder = path.relative(v2, dir);
       const component = `${folder}${folder.endsWith(`/${kebab(name)}`) ? "" : `:${name}`}`;
-      const id = /node-id=(\d+)-(\d+)/.exec(fs.readFileSync(file, "utf8"));
+      const id = /node-id=(\d+)-(\d+)/.exec(url);
       const nodeId = id ? `${id[1]}:${id[2]}` : "";
       if (nodeId) nodeIds.push(nodeId);
       const text = componentText(dir, v2);

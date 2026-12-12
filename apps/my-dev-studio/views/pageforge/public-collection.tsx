@@ -5,7 +5,6 @@ import {
   PageForgeCollectionList,
   PageForgePageComposition,
 } from "@shared/ui_old/pageforge";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { publicSitePath } from "@/services/pageforge/builder-paths";
 import { pageForgePublicUrl } from "@/services/pageforge/domain-routing";
@@ -53,9 +52,9 @@ export function PublicCollectionView({
     >
       {entry ? (
         <>
-          <StudioButton className="w-fit" href={index} variant="link">
+          <Button className="w-fit" href={index} presentation="expressive" variant="link">
             Back to {collection.title}
-          </StudioButton>
+          </Button>
           <PageForgeCollectionDetail
             entry={entry}
             kind={collection.kind}
@@ -94,14 +93,22 @@ export function PublicCollectionView({
           />
           <nav aria-label="Collection pages" className="flex flex-wrap gap-sm">
             {collection.page > 1 && (
-              <StudioButton href={pageLink(collection.page - 1)} variant="outline">
+              <Button
+                href={pageLink(collection.page - 1)}
+                presentation="expressive"
+                variant="outline"
+              >
                 Previous page
-              </StudioButton>
+              </Button>
             )}
             {collection.total > collection.page * 12 && (
-              <StudioButton href={pageLink(collection.page + 1)} variant="outline">
+              <Button
+                href={pageLink(collection.page + 1)}
+                presentation="expressive"
+                variant="outline"
+              >
                 Next page
-              </StudioButton>
+              </Button>
             )}
           </nav>
         </>

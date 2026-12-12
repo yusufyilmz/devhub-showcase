@@ -309,3 +309,11 @@ export const WithoutEyebrow: Story = { args: { eyebrow: undefined } };
 export const WithoutDescription: Story = { args: { description: undefined } };
 export const LevelOne: Story = { args: { level: 1 } };
 export const LevelThree: Story = { args: { level: 3 } };
+
+/** Figma `textEffect`: the accent line, or the whole title without one. */
+export const GradientText: Story = {
+  args: { accent: "that move", textEffect: "gradient", title: "Ideas" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("that move")).toHaveAttribute("data-text-effect", "gradient");
+  },
+};

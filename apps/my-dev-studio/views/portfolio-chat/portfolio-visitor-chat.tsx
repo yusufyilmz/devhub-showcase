@@ -6,7 +6,8 @@ import { streamPortfolioAnswer } from "@shared/assistant/stream-client";
 import type { ChatIdentity } from "@shared/runtime/chat";
 import { chatStorage, type VisitorMessage } from "@shared/runtime/storage";
 import { StudioChatScreen } from "@shared/ui_old/chat";
-import { PublishedSources } from "@shared/ui_old/portfolio";
+
+import { PortfolioSources } from "./portfolio-sources";
 
 export function PortfolioVisitorChat({
   identity,
@@ -111,7 +112,7 @@ export function PortfolioVisitorChat({
           <p>
             AI can make mistakes. Questions are sent to OpenAI. Avoid sharing sensitive information.
           </p>
-          <PublishedSources sources={sources} />
+          <PortfolioSources sources={sources} />
         </>
       }
       onMessageChange={setQuestion}

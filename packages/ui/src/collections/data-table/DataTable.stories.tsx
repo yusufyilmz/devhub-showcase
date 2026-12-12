@@ -30,7 +30,10 @@ import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { FolderStack } from "../folder-stack/FolderStack";
 import { reviewFolders } from "../folder-stack/FolderStack.examples";
 import { ReviewTimeline } from "../timeline/Timeline.examples";
-import { DataTable, type DataTableFeatures, type DataTableProps } from "./DataTable";
+import type { DataTableFeatures, DataTableProps } from "./DataTable";
+import { DataTable } from "./DataTable";
+import type { DataTableRowProps } from "./DataTableRow";
+import { DataTableRow } from "./DataTableRow";
 
 type Section = {
   id: string;
@@ -41,6 +44,7 @@ type Section = {
   title: string;
   type: string;
 };
+
 type SectionColumn = ColumnDef<DataTableFeatures, Section>;
 
 const basicColumns: SectionColumn[] = [
@@ -93,6 +97,7 @@ const views = ["Outline", "Past Performance", "Key Personnel", "Focus Documents"
   // Radix derives IDs from values. Spaces would split the aria-controls reference.
   value: name.replaceAll(" ", "-"),
 }));
+
 const fields = [
   { id: "type", label: "Section Type" },
   { id: "status", label: "Status" },
@@ -404,24 +409,30 @@ function ReviewTable({ data, selectedRowIds = [], ...props }: DataTableProps<Sec
   );
 }
 
-const meta = {
+const dataTableStory = {
   args: {
     caption: "Portfolio sections",
     columns: basicColumns,
     data: rows,
     getRowId: (row: Section) => row.id,
   },
+  render: (args) => <ReviewTable {...args} />,
+} satisfies Meta<typeof DataTable<Section>>;
+
+const meta = {
   component: DataTable<Section>,
   parameters: { layout: "padded" },
-  render: (args) => <ReviewTable {...args} />,
+  subcomponents: { DataTableRow },
   tags: ["autodocs"],
   title: "UI/Collections/Data Table",
 } satisfies Meta<typeof DataTable<Section>>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+type DataTableStory = StoryObj<typeof dataTableStory & { component: typeof DataTable<Section> }>;
+
+export const Default: DataTableStory = {
+  ...dataTableStory,
   play: async ({ canvas }) => {
     const table = canvas.getByRole("table");
     const views = canvas.getByRole("tablist").parentElement;
@@ -429,13 +440,28 @@ export const Default: Story = {
     await expect(views?.scrollWidth).toBeLessThanOrEqual(views?.clientWidth ?? 0);
   },
 };
-export const Selected: Story = { args: { selectedRowIds: ["cover"] } };
-export const Empty: Story = { args: { data: [] } };
-export const WithToolbar: Story = {
-  args: { toolbar: <p className="text-sm text-muted-foreground">{rows.length} sections</p> },
+
+export const Selected: DataTableStory = {
+  ...dataTableStory,
+  args: { ...dataTableStory.args, selectedRowIds: ["cover"] },
+};
+
+export const Empty: DataTableStory = {
+  ...dataTableStory,
+  args: { ...dataTableStory.args, data: [] },
+};
+
+export const WithToolbar: DataTableStory = {
+  ...dataTableStory,
+  args: {
+    ...dataTableStory.args,
+    toolbar: <p className="text-sm text-muted-foreground">{rows.length} sections</p>,
+  },
   render: (args) => <DataTable<Section> {...args} />,
 };
-export const Interaction: Story = {
+
+export const Interaction: DataTableStory = {
+  ...dataTableStory,
   play: async ({ canvas, userEvent }) => {
     const outline = canvas.getByRole("tab", { name: "Outline" });
     const panel = canvas.getByRole("tabpanel", { name: "Outline" });
@@ -459,7 +485,8 @@ export const Interaction: Story = {
   },
 };
 
-export const DarkReview: Story = {
+export const DarkReview: DataTableStory = {
+  ...dataTableStory,
   globals: { brand: "platform", mode: "dark" },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select Cover page" }));
@@ -487,35 +514,114 @@ export const DarkReview: Story = {
   ),
 };
 
-export const AllVariants: Story = {
+export const AllVariants: DataTableStory = {
+  ...dataTableStory,
   render: () => (
     <VariantGallery
       variants={[
-        ["Default", <DataTable key="default" {...meta.args} />],
+        ["Default", <DataTable key="default" {...dataTableStory.args} />],
         [
           "Selected row",
           <DataTable
             key="selected-row"
-            {...meta.args}
+            {...dataTableStory.args}
             caption="Selected portfolio sections"
             selectedRowIds={["cover"]}
           />,
         ],
         [
           "Empty",
-          <DataTable key="empty" {...meta.args} caption="Empty portfolio sections" data={[]} />,
+          <DataTable
+            key="empty"
+            {...dataTableStory.args}
+            caption="Empty portfolio sections"
+            data={[]}
+          />,
         ],
         [
           "With toolbar",
           <DataTable
             key="with-toolbar"
-            {...meta.args}
+            {...dataTableStory.args}
             caption="Portfolio sections with toolbar"
             toolbar={<p className="text-sm text-muted-foreground">{rows.length} sections</p>}
           />,
         ],
       ]}
       wide
+    />
+  ),
+};
+
+function TableRowExample({ state, ...props }: DataTableRowProps) {
+  return (
+    <table className="w-full border-collapse">
+      {state === "header" ? (
+        <thead>
+          <DataTableRow {...props} state="header">
+            <th className="px-sm" scope="col">
+              Section
+            </th>
+            <th className="px-sm" scope="col">
+              Status
+            </th>
+            <th className="px-sm" scope="col">
+              Owner
+            </th>
+          </DataTableRow>
+        </thead>
+      ) : (
+        <tbody>
+          <DataTableRow {...props} state={state}>
+            <td className="px-sm">Cover page</td>
+            <td className="px-sm">In process</td>
+            <td className="px-sm">Eddie Lake</td>
+          </DataTableRow>
+        </tbody>
+      )}
+    </table>
+  );
+}
+
+const dataTableRowStory = {
+  args: { state: "default" },
+  argTypes: {
+    state: { control: "select", options: ["default", "selected", "dragging", "header"] },
+  },
+  render: (args) => <TableRowExample {...args} />,
+} satisfies Meta<typeof DataTableRow>;
+
+type DataTableRowStory = StoryObj<typeof dataTableRowStory & { component: typeof DataTableRow }>;
+
+export const DataTableRowDefault: DataTableRowStory = {
+  ...dataTableRowStory,
+};
+
+export const DataTableRowSelected: DataTableRowStory = {
+  ...dataTableRowStory,
+  args: { ...dataTableRowStory.args, state: "selected" },
+};
+
+export const DataTableRowDragging: DataTableRowStory = {
+  ...dataTableRowStory,
+  args: { ...dataTableRowStory.args, state: "dragging" },
+};
+
+export const DataTableRowHeader: DataTableRowStory = {
+  ...dataTableRowStory,
+  args: { ...dataTableRowStory.args, state: "header" },
+};
+
+export const DataTableRowAllVariants: DataTableRowStory = {
+  ...dataTableRowStory,
+  render: () => (
+    <VariantGallery
+      variants={[
+        ["Default", <TableRowExample key="default" state="default" />],
+        ["Selected", <TableRowExample key="selected" state="selected" />],
+        ["Dragging", <TableRowExample key="dragging" state="dragging" />],
+        ["Header", <TableRowExample key="header" state="header" />],
+      ]}
     />
   ),
 };

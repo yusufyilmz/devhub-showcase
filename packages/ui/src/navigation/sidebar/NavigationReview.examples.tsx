@@ -26,17 +26,18 @@ import {
 } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { NavigatorItem } from "../../effects/navigator";
 import { Header } from "../../layout/header";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { DropdownMenuItem, DropdownMenuSeparator } from "../../overlays/dropdown-menu";
 import { MenuItem } from "../../overlays/menu-item";
 import { ThemeScope, type ThemeScopeMode } from "../../theme/theme-scope";
+import { Typography } from "../../typography/typography";
 import { Brand, Wordmark } from "../brand";
 import { LanguageSelector } from "../language-selector";
 import { MobileMenu } from "../mobile-menu";
 import { MenuItems } from "../navigation-menu";
 import { ProfileMenu, ProfileMenuGroup } from "../profile-menu";
-import { SectionNavigatorItem } from "../section-navigator";
 import { SkipLink } from "../skip-link";
 import { ThemeModeSwitch } from "../theme-mode-switch";
 import { NavMain } from "./NavMain";
@@ -144,7 +145,9 @@ function AccountPresence() {
 
   return (
     <section aria-label="Profile menu presence" className="grid min-w-0 content-start gap-md">
-      <h2 className="text-lg font-semibold">Profile menu presence</h2>
+      <Typography as="h2" className="text-lg font-semibold" variant="inherit">
+        Profile menu presence
+      </Typography>
       <Button
         aria-expanded={visible}
         className="w-fit"
@@ -223,7 +226,9 @@ function SidebarCollapse() {
   const [collapsed, setCollapsed] = useState(false);
   return (
     <section aria-label="Sidebar collapse" className="grid min-w-0 content-start gap-md">
-      <h2 className="text-lg font-semibold">Sidebar collapse</h2>
+      <Typography as="h2" className="text-lg font-semibold" variant="inherit">
+        Sidebar collapse
+      </Typography>
       <Button
         aria-expanded={!collapsed}
         className="w-fit"
@@ -257,9 +262,9 @@ function RowActions({ documents = false }: { documents?: boolean }) {
       aria-label={documents ? "Document actions" : "Project actions"}
       className="grid min-w-0 content-start gap-md"
     >
-      <h2 className="text-lg font-semibold">
+      <Typography as="h2" className="text-lg font-semibold" variant="inherit">
         {documents ? "Document actions" : "Project actions"}
-      </h2>
+      </Typography>
       <SidebarNavigationList
         items={items}
         label={documents ? "Documents" : "Projects"}
@@ -295,7 +300,9 @@ function PortfolioMenu({ label = "Open mobile menu" }: { label?: string }) {
 export function NavigationInteractionReview() {
   return (
     <main className="grid gap-xl p-md" id="navigation-review-content" tabIndex={-1}>
-      <h1 className="text-2xl font-semibold">Navigation interaction review</h1>
+      <Typography as="h1" className="text-2xl font-semibold" variant="inherit">
+        Navigation interaction review
+      </Typography>
       <div className="grid gap-xl sm:grid-cols-2 xl:grid-cols-4">
         <AccountPresence />
         <SidebarCollapse />
@@ -309,7 +316,9 @@ export function NavigationInteractionReview() {
 export function NavigationResponsiveSurfaces() {
   return (
     <main className="grid gap-lg p-md" id="navigation-review-content" tabIndex={-1}>
-      <h1 className="text-2xl font-semibold">Responsive navigation surfaces</h1>
+      <Typography as="h1" className="text-2xl font-semibold" variant="inherit">
+        Responsive navigation surfaces
+      </Typography>
       <div className="grid gap-lg sm:grid-cols-2">
         {(["light", "dark"] as const).map((mode) => (
           <ThemeScope
@@ -318,9 +327,9 @@ export function NavigationResponsiveSurfaces() {
             key={mode}
             mode={mode}
           >
-            <h2 className="text-lg font-semibold">
+            <Typography as="h2" className="text-lg font-semibold" variant="inherit">
               {mode === "light" ? "Light · motion specimen" : "Dark · static appearance"}
-            </h2>
+            </Typography>
             <div className="flex flex-wrap items-start gap-md">
               <div className="w-full max-w-72">
                 <AccountPanel compact label={`${mode} profile menu`} />
@@ -328,7 +337,9 @@ export function NavigationResponsiveSurfaces() {
               <PortfolioMenu label={`Open ${mode} mobile menu`} />
             </div>
             <div className="grid w-full max-w-72 gap-s">
-              <p className="text-sm text-muted-foreground">Profile row · focus state</p>
+              <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                Profile row · focus state
+              </Typography>
               <MenuItem
                 href="#navigation-review-content"
                 icon={<Folders />}
@@ -352,7 +363,9 @@ export function NavigationDarkReview() {
     <ThemeScope brand="platform" className="rounded-xl border border-border p-md" mode={mode}>
       <SkipLink href="#navigation-review-content" />
       <main className="grid gap-lg" id="navigation-review-content" tabIndex={-1}>
-        <h1 className="text-2xl font-semibold">Dark mode navigation</h1>
+        <Typography as="h1" className="text-2xl font-semibold" variant="inherit">
+          Dark mode navigation
+        </Typography>
         <div className="flex flex-wrap items-start gap-lg">
           <ReviewSidebar />
           <div className="grid min-w-0 flex-1 basis-72 gap-lg">
@@ -374,7 +387,7 @@ export function NavigationDarkReview() {
               <div className="flex items-center gap-s">
                 <ul aria-label="Section markers" className="m-0 p-0">
                   {portfolioItems.slice(0, 5).map(({ label }) => (
-                    <SectionNavigatorItem
+                    <NavigatorItem
                       aria-label={label}
                       className="min-h-6 justify-center bg-transparent px-xs focus-visible:ring-inset"
                       href="#navigation-review-content"
@@ -385,7 +398,7 @@ export function NavigationDarkReview() {
                         aria-hidden="true"
                         className={`h-0.5 rounded-full ${label === "Projects" ? "w-6 bg-primary" : "w-2.5 bg-muted-foreground"}`}
                       />
-                    </SectionNavigatorItem>
+                    </NavigatorItem>
                   ))}
                 </ul>
               </div>
@@ -398,9 +411,13 @@ export function NavigationDarkReview() {
               aria-label="Documents toolbar"
               className="flex flex-wrap items-center justify-between gap-md border-y border-border py-md"
             >
-              <h2 className="inline-flex items-center gap-s font-semibold">
+              <Typography
+                as="h2"
+                className="inline-flex items-center gap-s font-semibold"
+                variant="inherit"
+              >
                 <PanelsTopLeft aria-hidden="true" className="size-4" /> Documents
-              </h2>
+              </Typography>
               <div className="flex flex-wrap gap-s">
                 <Button size="sm" variant="outline">
                   Filter

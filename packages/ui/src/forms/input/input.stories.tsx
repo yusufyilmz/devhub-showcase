@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Search } from "lucide-react";
 import { expect, fn, userEvent } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
@@ -23,6 +24,16 @@ export const Default: Story = {
       </div>
     ),
   ],
+};
+
+export const LeadingIcon: Story = {
+  args: { "aria-label": "Find a project", leadingIcon: <Search />, placeholder: "Find a project" },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole("textbox", { name: "Find a project" });
+    await userEvent.type(field, "Services");
+    await expect(field).toHaveFocus();
+    await expect(field).toHaveValue("Services");
+  },
 };
 
 export const Variants: Story = {

@@ -15,6 +15,7 @@ import {
 import { cn } from "cn";
 import { Slot } from "radix-ui";
 
+import { Typography } from "../../typography/typography";
 import { Label } from "../label";
 
 /** Wraps `useForm()` results so the fields below can read their state. */
@@ -108,20 +109,26 @@ export function FormControl(props: React.ComponentProps<typeof Slot.Root>) {
   );
 }
 
-export function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
+export function FormDescription({ className, ...props }: Omit<React.ComponentProps<"p">, "color">) {
   const { formDescriptionId } = useFormField();
 
   return (
-    <p
+    <Typography
+      as="p"
       className={cn("text-xs leading-4.5 text-muted-foreground", className)}
       data-slot="form-description"
       id={formDescriptionId}
+      variant="inherit"
       {...props}
     />
   );
 }
 
-export function FormMessage({ className, children, ...props }: React.ComponentProps<"p">) {
+export function FormMessage({
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<"p">, "color">) {
   const { error, formMessageId } = useFormField();
   const body = error ? String(error.message ?? "") : children;
 
@@ -130,14 +137,16 @@ export function FormMessage({ className, children, ...props }: React.ComponentPr
   }
 
   return (
-    <p
+    <Typography
+      as="p"
       className={cn("text-xs leading-4.5 text-destructive-text", className)}
       data-slot="form-message"
       id={formMessageId}
       role={error ? "alert" : undefined}
+      variant="inherit"
       {...props}
     >
       {body}
-    </p>
+    </Typography>
   );
 }

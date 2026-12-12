@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { Avatar } from "./Avatar";
@@ -35,5 +35,35 @@ describe("Avatar", () => {
     expect(container.querySelector("[data-slot='avatar-badge']")).toBeNull();
     rerender(<Avatar initials="AL" showBadge />);
     expect(container.querySelector("[data-slot='avatar-badge']")).not.toBeNull();
+  });
+
+  it("loads the image lazily without sending a referrer", () => {
+    render(<Avatar alt="Ada Lovelace" initials="AL" src="https://example.com/ada.png" />);
+    const image = screen.getByRole("img", { name: "Ada Lovelace" });
+    expect(image.getAttribute("loading")).toBe("lazy");
+    expect(image.getAttribute("referrerpolicy")).toBe("no-referrer");
+  });
+
+  it.each(["javascript:alert(1)", "data:image/svg+xml,x", "//example.com/ada.png"])(
+    "shows initials for the unsupported source %s",
+    (src) => {
+      const { container } = render(<Avatar initials="AL" src={src} />);
+      expect(container.querySelector("img")).toBeNull();
+      expect(screen.getByText("AL")).toBeTruthy();
+    },
+  );
+
+  it("falls back to named initials when the image fails, and retries a new source", () => {
+    const { container, rerender } = render(
+      <Avatar alt="Ada Lovelace" initials="AL" src="/missing.png" />,
+    );
+    fireEvent.error(screen.getByRole("img"));
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByRole("img", { name: "Ada Lovelace" }).textContent).toBe("AL");
+    expect(container.querySelector("[data-slot='avatar']")?.getAttribute("data-appearance")).toBe(
+      "fallback",
+    );
+    rerender(<Avatar alt="Ada Lovelace" initials="AL" src="/ada.png" />);
+    expect(screen.getByRole("img").getAttribute("src")).toBe("/ada.png");
   });
 });

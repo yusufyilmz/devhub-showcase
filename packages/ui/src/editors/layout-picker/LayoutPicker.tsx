@@ -1,9 +1,10 @@
 "use client";
 
-import { type ReactNode, useId } from "react";
+import { type ReactNode, type Ref, useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
 import { type ChoiceTile, ChoiceTiles } from "../ChoiceTiles";
 
 export type EditorLayoutOption = ChoiceTile;
@@ -17,6 +18,7 @@ export type LayoutPickerProps = {
   relocationNotice?: string;
   confirmationActions?: ReactNode;
   className?: string;
+  ref?: Ref<HTMLFieldSetElement>;
 };
 
 export function LayoutPicker({
@@ -28,6 +30,7 @@ export function LayoutPicker({
   relocationNotice,
   confirmationActions,
   className,
+  ref,
 }: LayoutPickerProps) {
   const id = useId();
   return (
@@ -38,6 +41,7 @@ export function LayoutPicker({
       )}
       data-slot="layout-picker"
       data-viewport={viewport}
+      ref={ref}
     >
       <legend className="float-left w-full text-lg font-semibold" id={`${id}-title`}>
         {title}
@@ -50,11 +54,12 @@ export function LayoutPicker({
         value={value}
       />
       {(relocationNotice || confirmationActions) && (
-        <div
-          className="grid gap-sm rounded-lg border border-border bg-background p-md"
-          role="status"
-        >
-          {relocationNotice && <p className="text-sm">{relocationNotice}</p>}
+        <div className="grid gap-sm rounded-lg border border-border bg-background p-md">
+          {relocationNotice && (
+            <Typography as="p" className="text-sm" role="status" variant="inherit">
+              {relocationNotice}
+            </Typography>
+          )}
           {confirmationActions && (
             <div className="flex flex-wrap gap-xs">{confirmationActions}</div>
           )}

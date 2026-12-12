@@ -27,7 +27,7 @@ After reviewing the diff, merge the approved files into the canonical directory.
 | Polish | Review Studio & editor and improve styles only where useful. |
 | Design | Create a new reusable Board template or redesign an approved screen as a separate proposal. |
 
-For continuation, use the [start prompt](workflows/start.md) to select the relevant plan and family evidence. The [master UI audit](../../../docs/designs/ui-token-effect-audit.md#active-ui-plans) links the five current plans. The [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md) records verified handoffs. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
+For continuation, use the [start prompt](workflows/start.md) to select the relevant plan and family evidence. The [master UI audit](../../../docs/designs/ui-token-effect-audit.md#active-ui-plans) links the active plans. The [Figma UI handoff](../../../docs/designs/figma-ui-ready.md) explains where to record evidence. The skill defaults to the narrowest authorized mode. A design that already works can receive Keep unchanged. A recoverable baseline is required for substantial edits, and shared-master changes must account for consumers before mutation. The full ten-step workflow applies to substantial design work, not every review or minor polish.
 
 ## Files
 

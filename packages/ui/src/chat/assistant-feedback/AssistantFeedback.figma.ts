@@ -7,8 +7,8 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 
 export default {
-  example: figma.code`<AssistantFeedback heading={${instance.getString("Heading#1346:210")}}>
-  {${figma.children("Feedback entries#1346:211")}}
+  example: figma.code`<AssistantFeedback${figma.helpers.react.renderProp("heading", instance.getString("Heading"))}>
+  ${instance.getSlot("Feedback entries")}
 </AssistantFeedback>`,
   id: "mydevstudio-v2-assistant-feedback",
   imports: ['import { AssistantFeedback } from "@shared/ui/assistant-feedback";'],

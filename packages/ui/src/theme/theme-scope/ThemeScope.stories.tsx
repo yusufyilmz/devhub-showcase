@@ -3,6 +3,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { appearanceOptions } from "@shared/config/theme";
+
+import { SegmentedControl } from "../../actions/segmented-control";
 import { Eyebrow } from "../../typography/eyebrow";
 import { Body2, Heading3 } from "../../typography/typography";
 import { ThemeScope, useThemeScope } from "./index";
@@ -108,6 +111,80 @@ export const ScopedTokens: Story = {
       ))}
     </ThemeScope>
   ),
+};
+
+const elevations = ["shadow-xs", "shadow-sm", "shadow-md", "shadow-lg", "shadow-xl", "shadow-2xl"];
+
+function ShadowComparison() {
+  const [strength, setStrength] = useState("soft");
+  return (
+    <div className="grid max-w-5xl gap-md">
+      <SegmentedControl
+        aria-label="Shadow strength"
+        className="justify-self-center"
+        onValueChange={setStrength}
+        options={appearanceOptions.shadow.map((value) => ({
+          label: value.charAt(0).toUpperCase() + value.slice(1),
+          value,
+        }))}
+        value={strength}
+      />
+      <div className="grid md:grid-cols-2" data-shadow={strength}>
+        {(["light", "dark"] as const).map((mode) => (
+          <ThemeScope
+            className="grid min-w-0 gap-xl overflow-clip p-md sm:p-xl"
+            key={mode}
+            mode={mode}
+          >
+            <h2 className="text-xl font-semibold">{mode === "light" ? "Light" : "Dark"}</h2>
+            {elevations.map((token) => (
+              <fieldset
+                aria-label={`${mode} ${token}`}
+                className="grid min-w-0 grid-cols-2 gap-md text-center font-mono text-xs last:mb-lg sm:text-sm"
+                key={token}
+              >
+                <div className={`rounded-lg bg-card py-md text-card-foreground ${token}`}>
+                  {token}
+                </div>
+                <div
+                  className="rounded-lg bg-card py-md text-card-foreground"
+                  style={{ boxShadow: `var(--${token})` }}
+                >
+                  --{token}
+                </div>
+              </fieldset>
+            ))}
+          </ThemeScope>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Compare the same elevation as a Tailwind utility and a CSS variable on each canvas. */
+export const ShadowContrast: Story = {
+  play: async ({ canvas, userEvent }) => {
+    for (const name of ["None", "Medium", "Strong", "Soft"]) {
+      await userEvent.click(canvas.getByRole("radio", { name }));
+      for (const pair of canvas.getAllByRole("group")) {
+        const [utility, direct] = Array.from(pair.children, (node) => getComputedStyle(node));
+        if (!utility || !direct) throw new Error("Missing shadow sample");
+        await expect(utility.boxShadow.endsWith(direct.boxShadow)).toBe(true);
+      }
+      const [light, dark] = canvas
+        .getAllByText("--shadow-lg")
+        .map((el) => getComputedStyle(el).boxShadow);
+      if (name === "None") {
+        await expect(light).toContain(" / 0)");
+        await expect(dark).toContain(" / 0)");
+      } else if (name === "Soft") {
+        await expect(light).toContain("color(srgb 0 0 0 / 0.12)");
+        await expect(dark).toContain(" / 0.5)");
+        await expect(dark).not.toContain("color(srgb 0 0 0 ");
+      }
+    }
+  },
+  render: () => <ShadowComparison />,
 };
 
 export const NestedInheritance: Story = {

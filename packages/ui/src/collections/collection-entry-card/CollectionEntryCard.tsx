@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ActionGroup } from "../../actions/action-group";
 import { Card } from "../../cards/card";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type CollectionEntryCardProps = {
   title: ReactNode;
@@ -55,14 +56,16 @@ export function CollectionEntryCard({
         ) : (
           status
         )}
-        <h3
+        <Typography
+          as="h3"
           className={cn(
             "min-w-0 font-semibold wrap-anywhere text-foreground",
             !flush && "text-2xl leading-[1.2] tracking-tight",
           )}
+          variant="inherit"
         >
           {title}
-        </h3>
+        </Typography>
         {metadata != null && (
           <div
             className={cn(

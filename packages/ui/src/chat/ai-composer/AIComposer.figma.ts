@@ -14,7 +14,7 @@ const state = instance.getEnum("state", {
 });
 
 export default {
-  example: figma.code`<AIComposer${renderProp("status", state)}${renderProp("value", state === "idle" ? "" : "Polish the hero copy for my portfolio")} onChange={setValue} onSubmit={submit} onRetry={retry} />`,
+  example: figma.code`<AIComposer${renderProp("status", state)} value={value} onChange={setValue} onSubmit={submit} onRetry={retry} />`,
   id: "mydevstudio-v2-ai-composer",
   imports: ['import { AIComposer } from "@shared/ui/ai-composer";'],
   metadata: { nestable: true },

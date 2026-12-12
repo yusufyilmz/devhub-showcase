@@ -3,9 +3,13 @@
 import { useEffect, useState } from "react";
 
 import type { PageForgePageContent } from "@shared/types";
-import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui_old/layout";
+import { Button } from "@shared/ui/button";
+import {
+  type PreviewAppearance,
+  type PreviewDevice,
+  PreviewToolbar,
+} from "@shared/ui/preview-toolbar";
 import { PageForgePageComposition, useSystemPageForgeTheme } from "@shared/ui_old/pageforge";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 type PreviewPage = { content: PageForgePageContent; id: string; key: string };
 
@@ -50,22 +54,23 @@ export function TemplateLivePreview({
     <main className="w-full" id="admin-content" tabIndex={-1}>
       <header className="flex flex-col items-center justify-between gap-xs border-border border-b bg-card px-sm py-xs lg:flex-row lg:flex-wrap lg:gap-md lg:px-lg">
         <div className="flex flex-wrap items-center justify-center gap-xs">
-          <StudioButton href={backHref} size="sm" variant="ghost">
+          <Button href={backHref} presentation="expressive" size="sm" variant="ghost">
             Back
-          </StudioButton>
+          </Button>
           <h1 className="font-medium text-sm">{label}</h1>
         </div>
         <nav aria-label="Preview pages" className="flex flex-wrap justify-center gap-xs">
           {pages.map(({ id, key }) => (
-            <StudioButton
+            <Button
               aria-current={page.id === id ? "page" : undefined}
               href={pageHash(key)}
               key={id}
+              presentation="expressive"
               size="sm"
               variant={page.id === id ? "outline" : "ghost"}
             >
               {navigationLabels[id]}
-            </StudioButton>
+            </Button>
           ))}
         </nav>
         <div className="flex flex-wrap items-center justify-center gap-xs">
@@ -76,9 +81,9 @@ export function TemplateLivePreview({
             onAppearanceChange={setAppearance}
             onDeviceChange={setDevice}
           />
-          <StudioButton href={`${backHref}#apply-template`} size="sm">
+          <Button href={`${backHref}#apply-template`} presentation="expressive" size="sm">
             Use template
-          </StudioButton>
+          </Button>
         </div>
       </header>
       <section

@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { VideoPlayer } from "../../displays/video-player/VideoPlayer";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { ReviewTimeline } from "../timeline/Timeline.examples";
+import type { CarouselProps } from "./Carousel";
 import {
   Carousel,
   CarouselAutoplayToggle,
@@ -9,9 +12,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  type CarouselProps,
   CarouselStatus,
 } from "./Carousel";
+import { ContentCarousel } from "./ContentCarousel";
 
 const slides = [
   {
@@ -64,27 +67,36 @@ function CarouselExample(args: CarouselProps) {
   );
 }
 
-const meta = {
+const carouselStory = {
   args: { "aria-label": "Featured projects" },
+  render: (args) => <CarouselExample {...args} />,
+} satisfies Meta<typeof Carousel>;
+
+const meta = {
   component: Carousel,
   parameters: { layout: "padded" },
-  render: (args) => <CarouselExample {...args} />,
+  subcomponents: { ContentCarousel },
   tags: ["autodocs"],
   title: "UI/Collections/Carousel",
 } satisfies Meta<typeof Carousel>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+type CarouselStory = StoryObj<typeof carouselStory & { component: typeof Carousel }>;
 
-export const Vertical: Story = {
-  args: { orientation: "vertical" },
+export const Default: CarouselStory = {
+  ...carouselStory,
+};
+
+export const Vertical: CarouselStory = {
+  ...carouselStory,
+  args: { ...carouselStory.args, orientation: "vertical" },
 };
 
 /** Slides on its own, pauses on hover or keyboard focus, and can be paused with the toggle. */
-export const Autoplay: Story = {
-  args: { autoplay: 1500 },
+export const Autoplay: CarouselStory = {
+  ...carouselStory,
+  args: { ...carouselStory.args, autoplay: 1500 },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole("status")).toHaveTextContent("1 / 3");
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("2 / 3"), {
@@ -100,7 +112,8 @@ export const Autoplay: Story = {
   },
 };
 
-export const AllVariants: Story = {
+export const AllVariants: CarouselStory = {
+  ...carouselStory,
   render: () => (
     <VariantGallery
       variants={[
@@ -111,6 +124,121 @@ export const AllVariants: Story = {
         ],
         ["Autoplay", <CarouselExample aria-label="Autoplay projects" autoplay key="autoplay" />],
       ]}
+    />
+  ),
+};
+
+const tile = (name: string) => (
+  // biome-ignore lint/performance/noImgElement: same-origin Storybook artwork
+  <img alt="" className="size-full object-cover" src={`/examples/${name}.svg`} />
+);
+
+const items = [
+  { content: tile("atlas-interface"), id: "atlas", title: "Atlas interface" },
+  { content: tile("orbit-brand"), id: "editorial", title: "Editorial direction" },
+  { content: tile("form-study"), id: "shared", title: "A shared design language" },
+  { content: tile("signal-cover"), id: "quiet", title: "A quieter workspace" },
+];
+
+const contentCarouselStory = {
+  args: {
+    items,
+    label: "Selected work",
+  },
+  render: (args) => (
+    <div className="max-w-[1080px]">
+      <ContentCarousel {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof ContentCarousel>;
+
+type ContentCarouselStory = StoryObj<
+  typeof contentCarouselStory & { component: typeof ContentCarousel }
+>;
+
+export const ContentCarouselDefault: ContentCarouselStory = {
+  ...contentCarouselStory,
+};
+
+export const ContentCarouselWithoutControls: ContentCarouselStory = {
+  ...contentCarouselStory,
+  args: { ...contentCarouselStory.args, showControls: false },
+};
+
+export const ContentCarouselNarrow: ContentCarouselStory = {
+  ...contentCarouselStory,
+  render: (args) => (
+    <div className="max-w-[320px]">
+      <ContentCarousel {...args} />
+    </div>
+  ),
+};
+
+const reviewItems = items.map((item, index) => ({
+  ...item,
+  href: `/examples/${["atlas-interface", "orbit-brand", "form-study", "signal-cover"][index]}.svg`,
+}));
+
+export const ContentCarouselCompactReview: ContentCarouselStory = {
+  ...contentCarouselStory,
+  globals: { mode: "light", motion: "reduced", spacing: "compact" },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("link", { name: "Atlas interface" })).toHaveAttribute(
+      "href",
+      "/examples/atlas-interface.svg",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Next slide" }));
+    await expect(canvas.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Previous slide" }));
+  },
+  render: () => (
+    <div className="grid w-full max-w-[320px] gap-sm">
+      <ContentCarousel items={reviewItems} label="Selected work" />
+      <VideoPlayer
+        caption="A closer look at the work."
+        poster={new URL("/examples/signal-cover.svg", document.baseURI).href}
+        src={new URL("/walkthrough.mp4", document.baseURI).href}
+        title="Studio reel"
+        viewport="narrow"
+      />
+      <ReviewTimeline />
+    </div>
+  ),
+};
+
+export const ContentCarouselCompactDarkReview: ContentCarouselStory = {
+  ...contentCarouselStory,
+  ...ContentCarouselCompactReview,
+  globals: { ...ContentCarouselCompactReview.globals, mode: "dark" },
+};
+
+export const ContentCarouselAllVariants: ContentCarouselStory = {
+  ...contentCarouselStory,
+  render: () => (
+    <VariantGallery
+      variants={[
+        [
+          "With controls",
+          <ContentCarousel items={items} key="with-controls" label="Selected work with controls" />,
+        ],
+        [
+          "Without controls",
+          <ContentCarousel
+            items={items}
+            key="without-controls"
+            label="Selected work without controls"
+            showControls={false}
+          />,
+        ],
+        [
+          "Linked captions",
+          <ContentCarousel items={reviewItems} key="linked-captions" label="Linked work samples" />,
+        ],
+      ]}
+      wide
     />
   ),
 };

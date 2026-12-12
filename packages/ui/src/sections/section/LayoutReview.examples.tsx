@@ -13,15 +13,14 @@ import {
 
 import { ActionGroup } from "../../actions/action-group";
 import { Button } from "../../actions/button";
-import { ScrollButton } from "../../actions/scroll-button";
 import { Card } from "../../cards/card";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../../collections/disclosure-item";
-import { List } from "../../collections/list";
-import { ListItem } from "../../collections/list-item";
+import { List, ListItem } from "../../collections/list";
+import { ScrollButton } from "../../effects/scroll-button";
 import { AspectRatio } from "../../layout/aspect-ratio";
 import { Background } from "../../layout/background";
 import { Footer } from "../../layout/footer";
@@ -41,6 +40,7 @@ import { LanguageSelector } from "../../navigation/language-selector";
 import { QuickLinkItem, QuickLinks } from "../../navigation/quick-links";
 import { type ThemeMode, ThemeModeSwitch } from "../../navigation/theme-mode-switch";
 import { ThemeScope } from "../../theme/theme-scope";
+import { Typography } from "../../typography/typography";
 import { CollectionGrid } from "../collection-grid";
 import { SectionBackground } from "../section-background";
 import { SectionContent } from "../section-content";
@@ -115,7 +115,9 @@ function ServicesExample({ compact }: { compact: boolean }) {
   return (
     <div className="grid gap-md">
       <div className="flex flex-wrap items-center justify-between gap-sm">
-        <h3 className="font-semibold">Section · optional footer and actions</h3>
+        <Typography as="h3" className="font-semibold" variant="inherit">
+          Section · optional footer and actions
+        </Typography>
         {!compact && (
           <Button
             disabled={!transitions}
@@ -151,7 +153,9 @@ function ServicesExample({ compact }: { compact: boolean }) {
             <CollectionGrid className="[&>*:last-child]:col-span-full" columns={compact ? 1 : 2}>
               {services.map(({ body, ...card }) => (
                 <Card {...card} key={card.title} type="default">
-                  <p className="text-sm">{body}</p>
+                  <Typography as="p" className="text-sm" variant="inherit">
+                    {body}
+                  </Typography>
                 </Card>
               ))}
             </CollectionGrid>
@@ -249,7 +253,9 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
       className="grid min-w-0 gap-md"
       id={id}
     >
-      <h3 className="font-semibold">Preview · device and appearance</h3>
+      <Typography as="h3" className="font-semibold" variant="inherit">
+        Preview · device and appearance
+      </Typography>
       <PreviewToolbar
         appearance={appearance}
         className="max-w-[375px]"
@@ -294,9 +300,9 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
           brand={
             <div className="grid min-w-0 content-start gap-s">
               <Brand href={`#${id}`} />
-              <p className="text-sm text-muted-foreground">
+              <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
                 Build something that feels like you, and manage it all in one place.
-              </p>
+              </Typography>
             </div>
           }
           copyright="© 2026 MyDevStudio"
@@ -307,7 +313,13 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
             >
               {footerGroups.map(({ label, links }) => (
                 <div className="grid content-start gap-s" key={label}>
-                  <h4 className="text-xs font-semibold tracking-wide uppercase">{label}</h4>
+                  <Typography
+                    as="h4"
+                    className="text-xs font-semibold tracking-wide uppercase"
+                    variant="inherit"
+                  >
+                    {label}
+                  </Typography>
                   {links.map((link) => (
                     <a
                       className="text-muted-foreground hover:text-foreground"
@@ -337,7 +349,9 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
 export function ResponsiveLayoutReview() {
   return (
     <main className="grid gap-lg p-md">
-      <h1 className="text-2xl font-semibold">Layout · responsive and motion review</h1>
+      <Typography as="h1" className="text-2xl font-semibold" variant="inherit">
+        Layout · responsive and motion review
+      </Typography>
       <div className="grid items-start gap-lg min-[80rem]:grid-cols-[minmax(0,808px)_minmax(0,407px)]">
         {(["wide", "compact"] as const).map((layout) => {
           const compact = layout === "compact";
@@ -348,9 +362,9 @@ export function ResponsiveLayoutReview() {
               key={layout}
               mode={compact ? "dark" : "light"}
             >
-              <h2 className="text-lg font-semibold">
+              <Typography as="h2" className="text-lg font-semibold" variant="inherit">
                 {compact ? "Compact · 375px" : "Wide · 760px"}
-              </h2>
+              </Typography>
               <Section
                 background={
                   <SectionBackground
@@ -364,17 +378,25 @@ export function ResponsiveLayoutReview() {
                 className="min-h-72 justify-start"
                 layout={compact ? "compact" : "contained"}
               >
-                <h3 className="text-xl font-semibold">Build something worth sharing.</h3>
-                <p className="max-w-prose text-sm text-muted-foreground">
+                <Typography as="h3" className="text-xl font-semibold" variant="inherit">
+                  Build something worth sharing.
+                </Typography>
+                <Typography
+                  as="p"
+                  className="max-w-prose text-sm text-muted-foreground"
+                  variant="inherit"
+                >
                   Decorative layers fill the canvas while the foreground stays readable.
-                </p>
+                </Typography>
                 <Button className="w-fit" size="sm" variant="outline">
                   Start creating
                 </Button>
               </Section>
               <ServicesExample compact={compact} />
               <div className="grid gap-sm">
-                <h3 className="font-semibold">Resizable and scroll viewport</h3>
+                <Typography as="h3" className="font-semibold" variant="inherit">
+                  Resizable and scroll viewport
+                </Typography>
                 <div className={`flex gap-md ${compact ? "flex-col" : "flex-wrap"}`}>
                   <ResizeExample
                     label={`Resize ${layout} navigation`}
@@ -418,7 +440,9 @@ const patterns = [
 export function LayoutSurfacePatterns() {
   return (
     <main className="grid gap-lg p-md">
-      <h1 className="text-2xl font-semibold">Layout and surface patterns</h1>
+      <Typography as="h1" className="text-2xl font-semibold" variant="inherit">
+        Layout and surface patterns
+      </Typography>
       <div className="flex flex-wrap items-start gap-md">
         {patterns.map(({ brand, label, mode }) => (
           <ThemeScope
@@ -427,7 +451,9 @@ export function LayoutSurfacePatterns() {
             key={label}
             mode={mode}
           >
-            <h2 className="font-semibold">{label}</h2>
+            <Typography as="h2" className="font-semibold" variant="inherit">
+              {label}
+            </Typography>
             <Separator className="opacity-70" />
             <AspectRatio>
               <div className="grid h-full place-items-center text-sm text-muted-foreground">
@@ -442,7 +468,9 @@ export function LayoutSurfacePatterns() {
               <CollapsibleContent>Manage additional page settings.</CollapsibleContent>
             </Collapsible>
             <Paper title="Workspace settings">
-              <p className="text-sm text-muted-foreground">Manage your pages and preferences.</p>
+              <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                Manage your pages and preferences.
+              </Typography>
             </Paper>
             <Background
               className="grid place-items-center p-md text-sm"

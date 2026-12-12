@@ -3,8 +3,8 @@ import { type Ref, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@shared/ui/button";
+import { Eyebrow } from "@shared/ui/eyebrow";
 import { DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
-import { Eyebrow } from "@shared/ui_old/typography";
 
 import { progressSteps, type SetupPosition, sections, stages } from "./steps";
 
@@ -92,7 +92,7 @@ function SetupProgress({ active }: { active: number }) {
       </Button>
       <ol
         aria-label="Setup progress"
-        className="m-0 flex w-full list-none flex-nowrap overflow-x-auto px-3 [&::-webkit-scrollbar]:hidden"
+        className="m-0 flex w-full list-none flex-nowrap overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onScroll={readEdges}
         ref={list}
       >

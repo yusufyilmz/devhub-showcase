@@ -7,6 +7,7 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { cn } from "cn";
 import { ArrowLeftRight, MoveDiagonal } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 import { useCompanionDock } from "./use-companion-dock";
 
@@ -83,7 +84,7 @@ function Launcher({
     );
   }
   return (
-    <button
+    <Button
       aria-label={`Open ${label}`}
       data-slot="agent-companion-launcher"
       draggable={false}
@@ -96,6 +97,7 @@ function Launcher({
       onPointerMove={dock.move}
       onPointerUp={dock.finish}
       type="button"
+      unstyled
     >
       {avatar}
       {notice ? (
@@ -105,7 +107,7 @@ function Launcher({
           {label}
         </span>
       )}
-    </button>
+    </Button>
   );
 }
 
@@ -113,17 +115,18 @@ function Controls({ dock, extra }: { dock: Dock; extra?: ReactNode }) {
   const opposite = dock.side === "left" ? "right" : "left";
   return (
     <div data-slot="agent-companion-controls">
-      <button
+      <Button
         aria-label={`Move companion to the ${opposite}`}
         data-control="dock"
         data-slot="agent-companion-control"
         onClick={() => dock.dock(opposite)}
         title={`Move companion to the ${opposite}`}
         type="button"
+        unstyled
       >
         <ArrowLeftRight aria-hidden="true" className="size-[15px]" />
-      </button>
-      <button
+      </Button>
+      <Button
         aria-label="Resize companion"
         data-control="resize"
         data-slot="agent-companion-control"
@@ -142,9 +145,10 @@ function Controls({ dock, extra }: { dock: Dock; extra?: ReactNode }) {
         onPointerUp={dock.finish}
         title="Drag up to enlarge or down to shrink. Use the Up and Down arrow keys to resize."
         type="button"
+        unstyled
       >
         <MoveDiagonal aria-hidden="true" className="size-[15px]" />
-      </button>
+      </Button>
       {extra}
     </div>
   );

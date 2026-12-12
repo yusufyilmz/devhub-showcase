@@ -1,6 +1,8 @@
 import { cn } from "cn";
 
 import { Eyebrow } from "../../typography/eyebrow";
+import { headingTextEffect, textEffectClass } from "../../typography/heading-styles";
+import { Typography } from "../../typography/typography";
 import {
   responsiveSectionHeadingSizes,
   sectionHeadingAccentStyles,
@@ -21,6 +23,7 @@ export function SectionHeading({
   accent,
   actions,
   stat,
+  textEffect = "none",
   className,
 }: SectionHeadingProps) {
   const Heading = headingTags[level];
@@ -28,6 +31,9 @@ export function SectionHeading({
   const responsiveStat = layout === "responsive" && variant === "library-stat";
   const splitStat = responsiveStat && Boolean(stat);
   const editorialColumn = editorial && layout === "responsive";
+  const painted = headingTextEffect(textEffect);
+  // With an accent line, only that line is painted.
+  const titleEffect = accent ? undefined : painted;
 
   return (
     <div
@@ -54,26 +60,39 @@ export function SectionHeading({
                 layout === "responsive"
                   ? responsiveSectionHeadingSizes[variant]
                   : sectionHeadingSizes[variant],
+                titleEffect && textEffectClass,
               )}
+              {...titleEffect}
               data-heading-variant={variant}
               id={id}
             >
               {title}
               {accent && (
-                <span className={cn("block", sectionHeadingAccentStyles[variant])}>{accent}</span>
+                <span
+                  className={cn(
+                    "block",
+                    sectionHeadingAccentStyles[variant],
+                    painted && textEffectClass,
+                  )}
+                  {...painted}
+                >
+                  {accent}
+                </span>
               )}
             </Heading>
             {description && (
-              <p
+              <Typography
+                as="p"
                 className={cn(
                   "m-0 max-w-prose text-pretty text-muted-foreground wrap-anywhere",
                   editorialColumn &&
                     "max-w-[31.875rem] text-[13px] leading-[1.9] @min-[33rem]:text-sm @min-[33rem]:leading-[1.9]",
                   responsiveStat && "pt-[3px]",
                 )}
+                variant="inherit"
               >
                 {description}
-              </p>
+              </Typography>
             )}
           </div>
         </div>
@@ -118,40 +137,50 @@ function HeadingStat({
       )}
     >
       <div className="flex flex-wrap items-baseline gap-x-[var(--spacing-md)] gap-y-1">
-        <p
+        <Typography
+          as="p"
           className={cn(
             "m-0 text-[4rem] leading-none tabular-nums text-primary",
             responsive
               ? "font-medium tracking-[-0.07em] @min-[48rem]:text-7xl @min-[72rem]:text-8xl"
               : "font-semibold tracking-tight",
           )}
+          variant="inherit"
         >
           {stat.value}
-        </p>
-        <p className={cn("m-0 text-sm leading-normal", responsive && "font-medium")}>
+        </Typography>
+        <Typography
+          as="p"
+          className={cn("m-0 text-sm leading-normal", responsive && "font-medium")}
+          variant="inherit"
+        >
           {stat.label}
-        </p>
+        </Typography>
       </div>
       {stat.description && (
-        <p
+        <Typography
+          as="p"
           className={cn(
             "m-0 text-sm text-muted-foreground",
             responsive &&
               "max-w-[15.3125rem] py-[0.625rem] text-[15px] leading-[1.6] text-foreground @min-[48rem]:pt-[var(--spacing-md)] @min-[48rem]:pb-[var(--spacing-lg)] @min-[48rem]:text-lg @min-[48rem]:leading-[1.6]",
           )}
+          variant="inherit"
         >
           {stat.description}
-        </p>
+        </Typography>
       )}
       {stat.caption && (
-        <p
+        <Typography
+          as="p"
           className={cn(
             "m-0 font-mono text-[10px] tracking-wide text-muted-foreground uppercase",
             responsive && "text-[9px] leading-normal tracking-[0.12em]",
           )}
+          variant="inherit"
         >
           {stat.caption}
-        </p>
+        </Typography>
       )}
     </div>
   );

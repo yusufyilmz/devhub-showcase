@@ -22,6 +22,24 @@
   --effect-glass-border-color: var(--border);
 }
 
+/* Figma visual/shadow/color includes alpha. Resolve again on the painted layer
+ * so a nested palette or an inline opacity on a preview chip takes effect. */
+:where(
+  :root,
+  [data-theme],
+  [data-brand],
+  [data-accent],
+  [data-effect-intensity],
+  [data-effect-ambient-shadow-opacity],
+  [data-elevation]
+) {
+  --effect-ambient-shadow-color: color-mix(
+    in oklab,
+    var(--foreground) var(--effect-ambient-shadow-opacity),
+    transparent
+  );
+}
+
 :root,
 [data-effect-intensity="balanced"] {
   --effect-glow-opacity: 40%;
@@ -376,6 +394,10 @@
   --effect-allow-pointer-effects: 0;
 }
 [data-effect-allow-continuous="0"] {
+  --effect-allow-continuous: 0;
+}
+/* Continuous loops switched off for a scope stay off inside it. */
+[data-effect-allow-continuous="0"] [data-effect-allow-continuous="1"] {
   --effect-allow-continuous: 0;
 }
 

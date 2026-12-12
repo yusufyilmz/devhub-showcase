@@ -1,3 +1,4 @@
+export { RadioButton, type RadioButtonProps } from "./RadioButton";
 export {
   RadioGroup,
   RadioGroupItem,

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { applicationStatuses } from "@shared/lib/services/jobs";
 import { ProfileAccessError } from "@shared/lib/services/profile";
-import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui_old/cards";
+import { Card, CardBody, CardHeader, CardTitle } from "@shared/ui/card";
 
 import { requireWorkspace } from "@/services/admin/get-auth";
 import { chatgptImportEnabled } from "@/services/jobs/get-config";
@@ -43,11 +43,11 @@ export default async function JobsPage({
   } catch (error) {
     if (error instanceof ProfileAccessError) redirect("/login");
     return (
-      <Card>
+      <Card className="gap-md p-md" layout="custom">
         <CardHeader>
           <CardTitle>Job Hunter</CardTitle>
         </CardHeader>
-        <CardContent>Job Hunter is unavailable. Try again shortly.</CardContent>
+        <CardBody>Job Hunter is unavailable. Try again shortly.</CardBody>
       </Card>
     );
   }

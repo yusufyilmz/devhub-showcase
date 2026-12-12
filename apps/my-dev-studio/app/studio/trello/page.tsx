@@ -4,9 +4,9 @@ import { Suspense } from "react";
 import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import { TrelloBoardDirectory } from "@shared/trello/pages";
 import { TrelloService } from "@shared/trello/service";
+import { Button } from "@shared/ui/button";
 import { Skeleton } from "@shared/ui/skeleton";
-import { Feedback } from "@shared/ui_old/feedback";
-import { StudioButton } from "@shared/ui_old/studio-button";
+import { Toast } from "@shared/ui/toast";
 
 import { trelloConfig } from "@/services/trello/get-config";
 
@@ -29,15 +29,20 @@ async function ConnectedBoards({
   }
 
   return (
-    <Feedback
-      description="Check the connection and the Trello token’s permissions."
+    <Toast
+      description={
+        <>
+          Check the connection and the Trello token’s permissions.
+          <span className="mt-xs block">
+            <Button href="/studio/trello" presentation="expressive" variant="subtle">
+              Try again
+            </Button>
+          </span>
+        </>
+      }
       title="Could not load Trello boards"
-      variant="danger"
-    >
-      <StudioButton href="/studio/trello" variant="subtle">
-        Try again
-      </StudioButton>
-    </Feedback>
+      type="danger"
+    />
   );
 }
 
@@ -71,9 +76,9 @@ export default async function TrelloBoardsPage() {
           </p>
         </div>
         {config && (
-          <StudioButton href="/studio/trello/new" variant="default">
+          <Button href="/studio/trello/new" presentation="expressive" variant="default">
             Create board
-          </StudioButton>
+          </Button>
         )}
       </header>
       {config ? (
@@ -81,10 +86,10 @@ export default async function TrelloBoardsPage() {
           <ConnectedBoards config={config} />
         </Suspense>
       ) : (
-        <Feedback
+        <Toast
           description="Configure server-side Trello credentials to connect this workspace."
           title="Trello is not connected"
-          variant="info"
+          type="info"
         />
       )}
     </main>

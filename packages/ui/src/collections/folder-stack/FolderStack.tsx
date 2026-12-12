@@ -6,6 +6,7 @@ import { Folder, RotateCcw } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type FolderStackDirection = "vertical" | "horizontal";
 
@@ -194,7 +195,7 @@ export function FolderStackItem({
             : undefined
         }
       >
-        <button
+        <Button
           aria-controls={panelId ?? sheetId}
           aria-expanded={active}
           className={cn(
@@ -209,6 +210,7 @@ export function FolderStackItem({
           id={tabId}
           onClick={onActivate}
           type="button"
+          unstyled
         >
           <span
             aria-hidden="true"
@@ -228,7 +230,7 @@ export function FolderStackItem({
               <span className="truncate text-xs text-muted-foreground">{entry.metadata}</span>
             )}
           </span>
-        </button>
+        </Button>
       </div>
       {vertical && (
         <div
@@ -248,10 +250,18 @@ function FolderSheet({ entry }: { entry: FolderStackEntry }) {
   return (
     <>
       <div className="mb-sm flex flex-wrap items-baseline justify-between gap-xs border-b border-border pb-sm">
-        <p className="text-xl leading-[1.3] font-semibold wrap-anywhere text-card-foreground">
+        <Typography
+          as="p"
+          className="text-xl leading-[1.3] font-semibold wrap-anywhere text-card-foreground"
+          variant="inherit"
+        >
           {entry.title}
-        </p>
-        {entry.metadata && <p className="text-xs text-muted-foreground">{entry.metadata}</p>}
+        </Typography>
+        {entry.metadata && (
+          <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
+            {entry.metadata}
+          </Typography>
+        )}
       </div>
       {entry.content}
     </>

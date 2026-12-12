@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { ChevronDown } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { RevealCard } from "../../cards/reveal-card";
 import { cn } from "../../theme/cn";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
@@ -97,7 +98,7 @@ export function DisclosureItem({
     >
       {/* The card's padding and chevron shrink with the card, not the screen. */}
       <div className={cn(numbered && "p-md @sm:p-xl")}>
-        <button
+        <Button
           aria-controls={`${id}-panel`}
           aria-expanded={isOpen}
           className={cn(
@@ -110,6 +111,7 @@ export function DisclosureItem({
           id={`${id}-trigger`}
           onClick={toggle}
           type="button"
+          unstyled
         >
           {numbered && number ? (
             <span className="shrink-0 font-mono text-xs leading-[17px] font-medium text-primary">
@@ -122,7 +124,7 @@ export function DisclosureItem({
             className={disclosureIndicator}
             data-slot="disclosure-indicator"
           />
-        </button>
+        </Button>
         {isOpen ? (
           <section
             aria-labelledby={`${id}-trigger`}

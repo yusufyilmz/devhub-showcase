@@ -32,14 +32,13 @@ function CatalogFixture({
   const [query, setQuery] = useState(initial);
   const [item, setItem] = useState("Services");
   const results = types.filter((type) => type.toLowerCase().includes(query.trim().toLowerCase()));
-  const selected = results.includes(item) ? item : results[0];
   return (
     <CatalogPicker
       filterLabel="Find a section"
       onQueryChange={setQuery}
       preview={
         <PreviewFrame address="portfolio.example/library">
-          <p>{selected} preview</p>
+          <p>{item} preview</p>
         </PreviewFrame>
       }
       query={query}
@@ -50,7 +49,7 @@ function CatalogFixture({
         <EditorTreeItem
           key={type}
           onSelect={() => setItem(type)}
-          selected={selected === type}
+          selected={item === type}
           title={type}
         />
       ))}
@@ -70,6 +69,7 @@ export const Compact: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole("searchbox", { name: "Find a section" }), "missing");
     await expect(canvas.getByRole("status")).toHaveTextContent("No matches.");
+    await expect(canvas.getByText("Services preview")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Clear filter" }));
     await userEvent.click(canvas.getByRole("button", { name: "Gallery" }));
     await expect(canvas.getByText("Gallery preview")).toBeVisible();

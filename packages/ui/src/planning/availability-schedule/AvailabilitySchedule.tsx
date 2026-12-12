@@ -5,11 +5,12 @@ import { Clock } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
+import { Typography } from "../../typography/typography";
 import {
   SchedulingAvailabilityDay,
   type SchedulingAvailabilityDayState,
-} from "../scheduling-availability-day";
-import { SchedulingTimeWindow } from "../scheduling-time-window";
+} from "./SchedulingAvailabilityDay";
+import { SchedulingTimeWindow } from "./SchedulingTimeWindow";
 
 export type AvailabilityWindow = {
   id: string;
@@ -134,22 +135,34 @@ export function AvailabilitySchedule({
       data-slot="availability-schedule"
       {...props}
     >
-      <Card className={cn("gap-5", compact ? "p-3" : "p-6")} interaction="static">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-2xl font-semibold leading-tight text-foreground">{title}</h2>
+      <Card
+        className={cn("gap-lg rounded-2xl", compact ? "px-sm py-md" : "p-lg")}
+        interaction="static"
+      >
+        <div className="flex flex-col gap-lg">
+          <div className="flex flex-col gap-xs">
+            <Typography as="h2" className="tracking-normal" variant="h3">
+              {title}
+            </Typography>
             {description ? (
-              <p className="text-sm leading-5 text-muted-foreground">{description}</p>
+              <Typography as="p" color="muted" variant="small">
+                {description}
+              </Typography>
             ) : null}
           </div>
           {timezone ? (
-            <p className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+            <Typography
+              as="p"
+              className="flex flex-wrap items-center gap-sm leading-4"
+              color="muted"
+              variant="caption"
+            >
               Time zone
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-4 py-2 text-sm font-medium text-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-md py-s text-sm font-medium text-foreground">
                 <Clock aria-hidden className="size-4" />
                 {timezone}
               </span>
-            </p>
+            </Typography>
           ) : null}
         </div>
         <div className="flex flex-col divide-y divide-border border-b border-border">
@@ -169,7 +182,7 @@ export function AvailabilitySchedule({
         {onSave || saveHelper ? (
           <footer
             className={cn(
-              "flex gap-4",
+              "flex gap-md",
               compact ? "flex-col items-stretch" : "flex-wrap items-center justify-between",
             )}
           >

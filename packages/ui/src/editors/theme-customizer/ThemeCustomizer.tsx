@@ -9,6 +9,7 @@ import {
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
 } from "../../effects/appearance/AppearanceOptions";
+import { Typography } from "../../typography/typography";
 
 export type ThemeCustomizerProps = ControlledAppearanceOptionsProps & {
   title: string;
@@ -38,8 +39,14 @@ export function ThemeCustomizer({
       data-slot="theme-customizer"
     >
       <header className="grid gap-xs">
-        <h2 className="text-lg font-semibold wrap-anywhere">{title}</h2>
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        <Typography as="h2" className="text-lg font-semibold wrap-anywhere" variant="inherit">
+          {title}
+        </Typography>
+        {description && (
+          <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+            {description}
+          </Typography>
+        )}
       </header>
       <div
         className={cn(

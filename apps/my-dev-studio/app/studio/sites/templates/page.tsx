@@ -6,8 +6,8 @@ import {
   pageForgeTemplateKey,
 } from "@shared/lib/services/pageforge-templates";
 import { pageForgePageContentSchema } from "@shared/types";
+import { Button } from "@shared/ui/button";
 import { PageForgePageComposition } from "@shared/ui_old/pageforge";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { requirePageForgeBuilder } from "@/services/pageforge/builder-access";
 import { sitesPath } from "@/services/pageforge/builder-paths";
@@ -53,9 +53,9 @@ export default async function PageForgeTemplates({
       tabIndex={-1}
     >
       <div>
-        <StudioButton href={sitesPath} variant="link">
+        <Button href={sitesPath} presentation="expressive" variant="link">
           All sites
-        </StudioButton>
+        </Button>
         <h1 className="text-3xl font-semibold">{label}</h1>
       </div>
       <nav aria-label="Site starters" className="grid gap-md">
@@ -66,23 +66,24 @@ export default async function PageForgeTemplates({
             </h2>
             <div className="flex flex-wrap gap-xs">
               {entries.map((entry) => (
-                <StudioButton
+                <Button
                   aria-current={entry.id === starter.id ? "page" : undefined}
                   href={`${sitesPath}/templates?starter=${entry.id}`}
                   key={entry.id}
+                  presentation="expressive"
                   variant={entry.id === starter.id ? "default" : "outline"}
                 >
                   {entry.label}
-                </StudioButton>
+                </Button>
               ))}
             </div>
           </div>
         ))}
       </nav>
       <div>
-        <StudioButton href={`${detailHref}&preview=1`} variant="outline">
+        <Button href={`${detailHref}&preview=1`} presentation="expressive" variant="outline">
           Open live preview
-        </StudioButton>
+        </Button>
       </div>
       <div id="apply-template">
         <StarterApplyForm

@@ -1,7 +1,11 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { type ComponentProps, useState } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+
+import { isMediaUrl } from "../../displays/media/sources";
 
 export const avatarVariants = cva(
   "relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-full bg-muted font-normal text-muted-foreground shadow-md select-none",
@@ -35,7 +39,7 @@ export type AvatarProps = Omit<ComponentProps<"span">, "children"> &
   AvatarVariants & {
     /** Initials shown when no image is given. Keep them short, such as "AL". */
     initials: string;
-    /** Profile image. When set, the image replaces the initials. */
+    /** Profile image. Only http(s) and same-origin paths render; otherwise the initials show. */
     src?: string;
     /** Describes the image. Use an empty string when the initials already name the person. */
     alt?: string;
@@ -53,17 +57,33 @@ export function Avatar({
   showBadge = false,
   ...props
 }: AvatarProps) {
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const showImage = isMediaUrl(src) && src !== failedSrc;
+  // Initials that stand in for an unusable image keep its description.
+  const fallbackLabel = src && alt ? alt : undefined;
+
   return (
     <span
       className={cn(avatarVariants({ size }), className)}
-      data-appearance={src ? "image" : "fallback"}
+      data-appearance={showImage ? "image" : "fallback"}
       data-size={size}
       data-slot="avatar"
       {...props}
     >
-      {src ? (
+      {showImage ? (
         // biome-ignore lint/performance/noImgElement: user profile URLs are not build-time assets, so next/image optimisation does not apply
-        <img alt={alt} className="size-full rounded-full object-cover" src={src} />
+        <img
+          alt={alt}
+          className="size-full rounded-full object-cover"
+          loading="lazy"
+          onError={() => setFailedSrc(src)}
+          referrerPolicy="no-referrer"
+          src={src}
+        />
+      ) : fallbackLabel ? (
+        <span aria-label={fallbackLabel} className="uppercase" role="img">
+          {initials}
+        </span>
       ) : (
         <span aria-hidden={alt ? undefined : "true"} className="uppercase">
           {initials}

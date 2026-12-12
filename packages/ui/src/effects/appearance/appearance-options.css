@@ -55,6 +55,10 @@
 .v2-appearance-choice:hover {
   background: var(--secondary);
 }
+.v2-appearance-choice:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 .v2-appearance-choice[aria-pressed="true"] {
   color: var(--foreground);
   background: color-mix(in srgb, var(--primary) 14%, transparent);
@@ -237,6 +241,14 @@
  * data-fill, data-border-effect, data-mask) from effect-recipes.css, so it follows the active
  * preset. An explicit choice sets the --effect-* variable on the chip.
  */
+.v2-effect-fallback {
+  margin-bottom: var(--spacing-s);
+}
+@supports (opacity: attr(data-effect-glow-opacity type(<percentage>))) {
+  .v2-effect-fallback {
+    display: none;
+  }
+}
 .v2-effect-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 76px), 1fr));
@@ -305,8 +317,16 @@
   background: transparent;
   border-radius: 5px;
 }
-/* Pattern: dots at the chosen size, gap and opacity. */
-.v2-effect-preview[data-kind^="effect-pattern-"] {
+/* Grid pitch uses the same recipe as a page background. Gap and opacity use a dot swatch. */
+.v2-effect-preview > [data-background-effect="grid"] {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.v2-effect-preview[data-value] > [data-background-effect="grid"] {
+  --pattern-grid-spacing: var(--effect-pattern-size);
+}
+.v2-effect-preview:is([data-kind="effect-pattern-gap"], [data-kind="effect-pattern-opacity"]) {
   background-image: radial-gradient(
     circle,
     color-mix(in srgb, var(--foreground) var(--effect-pattern-opacity), transparent) 1.5px,
@@ -314,14 +334,28 @@
   );
   background-size: calc(var(--effect-pattern-gap) / 2) calc(var(--effect-pattern-gap) / 2);
 }
-.v2-effect-preview[data-kind^="effect-pattern-"] > i {
+.v2-effect-preview:is([data-kind="effect-pattern-gap"], [data-kind="effect-pattern-opacity"]) > i {
   display: none;
+}
+
+.v2-effect-stagger {
+  --motion-scale: calc(var(--effect-allow-motion) * var(--effect-duration-multiplier));
+  --motion-stagger-duration: var(--effect-motion-duration);
+  --motion-stagger-step: var(--effect-motion-stagger);
+  display: flex;
+  gap: var(--spacing-xs);
+}
+.v2-effect-stagger > *,
+.v2-effect-preview > [data-slot="effect-spring-target"] {
+  width: var(--spacing-s);
+  height: var(--spacing-s);
+  background: var(--primary);
+  border-radius: var(--radius-full);
 }
 
 /* Unitless motion settings scale the bar directly. */
 .v2-effect-preview:is(
     [data-kind$="-multiplier"],
-    [data-kind^="effect-spring-"],
     [data-kind="effect-parallax-speed"],
     [data-kind^="effect-allow-"]
   )
@@ -335,15 +369,6 @@
 }
 .v2-effect-preview[data-kind="effect-distance-multiplier"] > i {
   width: calc(var(--effect-distance-multiplier, 1) * 66%);
-}
-.v2-effect-preview[data-kind="effect-spring-stiffness"] > i {
-  width: calc(var(--effect-spring-stiffness) / 220 * 100%);
-}
-.v2-effect-preview[data-kind="effect-spring-damping"] > i {
-  width: calc(var(--effect-spring-damping) / 28 * 100%);
-}
-.v2-effect-preview[data-kind="effect-spring-mass"] > i {
-  width: calc(var(--effect-spring-mass) / 1.5 * 100%);
 }
 .v2-effect-preview[data-kind="effect-parallax-speed"] > i {
   width: 60%;
@@ -366,7 +391,7 @@
   opacity: calc(0.25 + var(--effect-allow-continuous) * 0.75);
 }
 
-/* Motion: hovering the row plays the chip with the chosen values. */
+/* Motion: hovering or focusing the row plays the chip with the chosen values. */
 .v2-effect-preview:is([data-kind^="effect-motion-"], [data-kind="effect-reveal-distance"]) > i {
   width: 40%;
   height: 40%;
@@ -381,15 +406,18 @@
     transition: transform var(--effect-motion-duration) var(--effect-motion-easing)
       var(--effect-motion-delay);
   }
-  .v2-effect-field:hover .v2-effect-preview[data-kind^="effect-motion-"] > i {
+  .v2-effect-field:is(:hover, :focus-visible) .v2-effect-preview[data-kind^="effect-motion-"] > i {
     transform: translateX(var(--effect-motion-translate)) scale(var(--effect-motion-scale))
       rotate(var(--effect-motion-rotate));
   }
-  .v2-effect-field:hover .v2-effect-preview[data-kind="effect-motion-tilt"] > i,
-  .v2-effect-field:hover .v2-effect-preview[data-kind="effect-motion-perspective"] > i {
+  .v2-effect-field:is(:hover, :focus-visible)
+    .v2-effect-preview:is([data-kind="effect-motion-tilt"], [data-kind="effect-motion-perspective"])
+    > i {
     transform: perspective(var(--effect-motion-perspective)) rotateY(var(--effect-motion-tilt));
   }
-  .v2-effect-field:hover .v2-effect-preview[data-kind="effect-reveal-distance"] > i {
+  .v2-effect-field:is(:hover, :focus-visible)
+    .v2-effect-preview[data-kind="effect-reveal-distance"]
+    > i {
     transform: translateY(0);
   }
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "cn";
 
 import { Separator } from "../../layout/separator";
+import { Typography } from "../../typography/typography";
 
 export type SectionFooterLayout = "inline" | "stacked";
 
@@ -40,14 +41,16 @@ export function SectionFooter({
       {(supportingText || actions) && (
         <div className={cn("flex min-w-0 gap-lg", rowClasses[layout])}>
           {supportingText && (
-            <p
+            <Typography
+              as="p"
               className={cn(
                 "m-0 min-w-0 text-base leading-6 text-muted-foreground wrap-anywhere",
                 inline && "flex-1",
               )}
+              variant="inherit"
             >
               {supportingText}
-            </p>
+            </Typography>
           )}
           {actions && <div className="flex min-w-0 flex-wrap items-center gap-sm">{actions}</div>}
         </div>

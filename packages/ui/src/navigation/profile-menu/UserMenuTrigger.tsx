@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 
 import { ChevronDown } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
 import { AccountIdentity } from "../account-identity";
 
@@ -36,7 +37,7 @@ export function UserMenuTrigger({
   const centered = layout === "centered";
 
   return (
-    <button
+    <Button
       className={cn(
         "inline-flex min-w-0 max-w-full items-center gap-s rounded-lg px-s py-xs text-left text-foreground outline-none cursor-pointer transition-colors motion-duration-fast hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted disabled:pointer-events-none disabled:opacity-50",
         centered && "flex-col rounded-none p-sm text-center",
@@ -45,6 +46,7 @@ export function UserMenuTrigger({
       data-layout={layout}
       data-slot="user-menu-trigger"
       type={type}
+      unstyled
       {...props}
     >
       <AccountIdentity
@@ -60,6 +62,6 @@ export function UserMenuTrigger({
           )
         }
       />
-    </button>
+    </Button>
   );
 }

@@ -10,7 +10,7 @@ const state = instance.getEnum("state", { empty: "empty", populated: "populated"
 const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
 
 export default {
-  example: figma.code`<DailySchedule${renderProp("title", instance.getString("Title#828:0"))}${renderProp("date", instance.getBoolean("Show date#828:10") ? instance.getString("Date#828:5") : undefined)}${renderProp("layout", layout)} activities={${state === "empty" ? "[]" : "activities"}} />`,
+  example: figma.code`<DailySchedule${renderProp("title", instance.getString("Title"))}${renderProp("date", instance.getBoolean("Show date") ? instance.getString("Date") : undefined)}${renderProp("layout", layout)} activities={${state === "empty" ? "[]" : "activities"}} onAddActivity={onAddActivity} onOpenActivity={onOpenActivity} onToggleActivity={onToggleActivity} />`,
   id: "mydevstudio-v2-daily-schedule",
   imports: ['import { DailySchedule } from "@shared/ui/daily-schedule";'],
   metadata: { nestable: true },

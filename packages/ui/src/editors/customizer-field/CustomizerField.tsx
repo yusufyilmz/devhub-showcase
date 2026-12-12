@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { Label } from "../../forms/label";
+
 export type CustomizerFieldProps = {
   label: string;
   controlId?: string;
@@ -24,9 +26,9 @@ export function CustomizerField({
       data-slot="customizer-field"
     >
       {controlId ? (
-        <label className="text-sm font-semibold" htmlFor={controlId}>
+        <Label className="text-sm font-semibold" htmlFor={controlId} unstyled>
           {label}
-        </label>
+        </Label>
       ) : (
         <span className="text-sm font-semibold">{label}</span>
       )}

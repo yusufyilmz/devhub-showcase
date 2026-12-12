@@ -1,14 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import {
   AvailabilitySpecimen,
   BoardPickupSpecimen,
+  BoardReorderSpecimen,
   CalendarSpecimen,
+  FitnessStatus,
   ThemeSpecimens,
 } from "./PlanningReview.examples";
 
-const meta = { id: "ui-planning-review", parameters: { layout: "padded" } } satisfies Meta;
+const meta = {
+  decorators: [
+    (Story) => (
+      <div className="p-md">
+        <Story />
+      </div>
+    ),
+  ],
+  id: "ui-planning-review",
+  parameters: { layout: "fullscreen", pageCanvas: true },
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -24,7 +36,7 @@ export const CalendarViews: Story = {
       canvas.getByRole("button", { name: "T 10, Thursday, 10 December" }),
     ).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(canvas.getByRole("radio", { name: "Day" }));
-    await expect(canvas.getByRole("heading", { name: "Thursday, 10 December" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Thursday, 10 Dec" })).toBeVisible();
   },
   render: () => <CalendarSpecimen />,
 };
@@ -40,6 +52,22 @@ export const BoardPickup: Story = {
     await expect(card).toHaveAttribute("data-state", "focused");
   },
   render: () => <BoardPickupSpecimen />,
+};
+
+export const BoardReorder: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const handle = canvas.getByRole("button", { name: "Reorder Confirm Friday booking" });
+    handle.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(canvas.getAllByRole("article")[0]).toHaveTextContent("Review availability");
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "Confirm Friday booking moved to position 2 of 2.",
+    );
+    await waitFor(() => expect(handle).toHaveFocus());
+    await userEvent.click(canvas.getByRole("button", { name: "Move Confirm Friday booking up" }));
+    await expect(canvas.getAllByRole("article")[0]).toHaveTextContent("Confirm Friday booking");
+  },
+  render: () => <BoardReorderSpecimen />,
 };
 
 export const AvailabilityWindows: Story = {
@@ -62,6 +90,24 @@ export const ThemeLight: Story = {
 export const ThemeDark: Story = {
   ...ThemeLight,
   globals: { brand: "platform", mode: "dark" },
+};
+
+export const Fitness: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const lunch = canvas.getByRole("button", { name: "View lunch" });
+    await userEvent.click(lunch);
+    const body = within(canvasElement.ownerDocument.body);
+    const dialog = await body.findByRole("dialog", { name: "Chicken & quinoa bowl" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(lunch).toHaveFocus());
+    await userEvent.click(canvas.getByRole("button", { name: "Log 250 ml" }));
+    await expect(canvas.getByRole("progressbar", { name: "Hydration" })).toHaveAttribute(
+      "aria-valuenow",
+      "50",
+    );
+  },
+  render: () => <FitnessStatus />,
 };
 
 export const ReducedMotion: Story = {

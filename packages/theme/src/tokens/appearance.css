@@ -27,6 +27,7 @@
   --spacing-xl: 1.5rem;
   --spacing-2xl: 2rem;
   --spacing-3xl: 3rem;
+  --spacing-section-gutter-compact: 1rem;
 }
 
 [data-spacing="comfortable"] {
@@ -38,6 +39,7 @@
   --spacing-xl: 2rem;
   --spacing-2xl: 3rem;
   --spacing-3xl: 4rem;
+  --spacing-section-gutter-compact: 1.25rem;
 }
 
 [data-spacing="spacious"],
@@ -53,6 +55,7 @@
   --spacing-xl: 2.5rem;
   --spacing-2xl: 3.5rem;
   --spacing-3xl: 4.5rem;
+  --spacing-section-gutter-compact: 1.5rem;
 }
 
 /* === Radius (scales border-radius) === */
@@ -91,7 +94,22 @@
   /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
 }
 
-/* === Shadow (scales box-shadow) === */
+/* Keep the selected strength independent of the canvas contrast. */
+:root,
+:host,
+.light,
+[data-theme="light"] {
+  --elevation-color: var(--clr-black);
+  --elevation-contrast: 1;
+}
+
+.dark:not([data-theme]),
+[data-theme="dark"] {
+  --elevation-color: color-mix(in srgb, var(--primary) 32%, var(--clr-black));
+  /* Anchor Soft shadow-lg at 50% in dark mode, preserving the ratios between sizes. */
+  --elevation-contrast: calc(0.5 / 0.12);
+}
+
 [data-shadow="none"] {
   --shadow-level: 0;
 }
@@ -110,6 +128,9 @@
 
 :root,
 :host,
+.light,
+.dark,
+[data-theme],
 [data-shadow] {
   /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
   --shadow-xs: --theme(--shadow-xs);

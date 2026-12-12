@@ -58,7 +58,7 @@
   height: 1rem;
   content: "";
   background: currentColor;
-  mask: url("./artwork/arrow-up-right.svg") center no-repeat;
+  mask: url("/artwork/social-links/arrow-up-right.svg") center no-repeat;
 }
 
 .social-link-row:focus-visible {

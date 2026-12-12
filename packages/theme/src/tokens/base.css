@@ -1,6 +1,9 @@
 @layer base {
+  /* Thin, trackless scrollbars whose thumb follows the text colour of each theme scope. */
   * {
     @apply border-border outline-ring/50;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 45%, transparent) transparent;
+    scrollbar-width: thin;
   }
 
   html {

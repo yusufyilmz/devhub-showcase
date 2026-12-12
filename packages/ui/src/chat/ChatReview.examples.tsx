@@ -1,7 +1,8 @@
 import { type ReactNode, useState } from "react";
 
-import { Button } from "../actions/button";
+import { Button, buttonVariants } from "../actions/button";
 import { ThemeScope } from "../theme/theme-scope";
+import { Typography } from "../typography/typography";
 import { AgentCompanion } from "./agent-companion";
 import { AgentNotice } from "./agent-notice";
 import { AIComposer, type AIComposerStatus } from "./ai-composer";
@@ -27,13 +28,16 @@ import { PublishedSources } from "./published-sources";
 
 const proposal = {
   currentCopy: "Seasonal plates and a table worth lingering over.",
+  draftNote: "Nothing is published or saved automatically.",
   suggestedCopy: "Pull up a chair. We cook what the season brings, and there is no rush to leave.",
 };
 
 function Column({ children, title }: { children: ReactNode; title: string }) {
   return (
     <section className="grid content-start gap-md">
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+      <Typography as="h3" className="text-sm font-semibold text-foreground" variant="inherit">
+        {title}
+      </Typography>
       {children}
     </section>
   );
@@ -112,7 +116,7 @@ function PromptGeneration() {
         onChange={setValue}
         onRetry={() => setStatus("generating")}
         onSubmit={() => setStatus("generating")}
-        scope={studioBadge}
+        scope="Studio"
         status={status}
         value={value}
       />
@@ -139,6 +143,7 @@ function NoticePresence() {
       {open ? (
         <AgentNotice
           actionLabel="Open workspace"
+          arriving
           message="Want to work on your portfolio? Open your workspace to edit your profile and CV in one place."
           onDismiss={() => setOpen(false)}
           title="Your private workspace"
@@ -155,71 +160,113 @@ function NoticePresence() {
 
 function Conversation({ compact = false }: { compact?: boolean }) {
   const [value, setValue] = useState("");
+  const [messages, setMessages] = useState<{ id: number; text: string }[]>([]);
   return (
-    <div className="grid gap-md">
-      <ChatBubble size="sm" variant="sent">
+    <ChatWindow
+      className="mx-0"
+      composer={{
+        hint: compact ? null : undefined,
+        label: "Continue the conversation",
+        onChange: setValue,
+        onSubmit: () => {
+          setMessages((items) => [...items, { id: items.length, text: value }]);
+          setValue("");
+        },
+        placeholder: "Continue the conversation…",
+        value,
+      }}
+      note="You review every change before it is saved."
+      started
+      threadLabel={compact ? "Compact conversation" : "Desktop conversation"}
+      title="Conversation"
+    >
+      <ChatBubble className="w-full max-w-80" variant="sent">
         Could you help me polish my summary?
       </ChatBubble>
-      <ChatBubble size="sm" variant="received">
+      <ChatBubble className="w-full max-w-80" variant="received">
         Of course. We can work from your existing experience.
       </ChatBubble>
-      <ChatTyping bubble />
-      <ChatComposer
-        badge={studioBadge}
-        hint={compact ? undefined : "Enter to send"}
-        label="Continue the conversation"
-        onChange={setValue}
-        onSubmit={() => setValue("")}
-        placeholder="Continue the conversation…"
-        value={value}
-      />
-      <ChatNote note="You review every change before it is saved." />
-    </div>
+      {messages.map((message) => (
+        <ChatBubble arriving className="w-full max-w-80" key={message.id} variant="sent">
+          {message.text}
+        </ChatBubble>
+      ))}
+      <ChatTyping bubble className="justify-self-start" />
+    </ChatWindow>
   );
 }
 
 /* 07 · The same conversation in Light desktop and Dark compact. */
-function ThemedConversations() {
+function ReviewProposal({ compact = false }: { compact?: boolean }) {
+  const [status, setStatus] = useState("Not applied");
   return (
-    <div className="grid items-start gap-lg lg:grid-cols-[2fr_1fr]">
-      <ThemeScope className="grid gap-md rounded-xl bg-background p-md" mode="light">
-        <span className="text-sm font-semibold text-foreground">Light · desktop</span>
+    <AssistantProposal
+      {...proposal}
+      className={compact ? "w-full max-w-[352px]" : undefined}
+      layout={compact ? "stacked-comparison" : "comparison"}
+      onApply={() => setStatus("Applied to draft")}
+      onDiscard={() => setStatus("Discarded")}
+      onEdit={() => setStatus("Editing draft")}
+      status={<span role="status">{status}</span>}
+    />
+  );
+}
+
+function ThemedConversations() {
+  const [reviewing, setReviewing] = useState(false);
+  const [showNotice, setShowNotice] = useState(true);
+  return (
+    <div className="grid min-w-0 grid-cols-1 items-start gap-lg min-[1440px]:grid-cols-[minmax(0,934px)_440px]">
+      <ThemeScope
+        className="grid w-full max-w-[934px] min-w-0 grid-cols-1 gap-5 rounded-2xl border border-border bg-background p-3 text-foreground sm:p-6"
+        mode="light"
+      >
+        <span className="text-lg leading-[26px] font-semibold text-foreground">
+          Light · desktop
+        </span>
         <Conversation />
-        <AssistantProposal
-          {...proposal}
-          layout="comparison"
-          status="Not applied"
-          title="Proposed change"
-        />
-        <AssistantFeedbackItem
-          field="Summary"
-          issue="No audience supplied"
-          recommendation="Describe who benefits from your work."
-          resolution="needs-input"
-          showEditAction
-        />
+        <ReviewProposal />
+        <ul className="w-full max-w-[468px]">
+          <AssistantFeedbackItem
+            field="Summary"
+            issue="No audience supplied"
+            onEdit={() => setReviewing(true)}
+            recommendation="Describe who benefits from your work."
+            resolution="needs-input"
+          />
+        </ul>
+        {reviewing && (
+          <Typography as="p" role="status" variant="inherit">
+            Reviewing summary
+          </Typography>
+        )}
       </ThemeScope>
-      <ThemeScope className="grid max-w-sm gap-md rounded-xl bg-background p-md" mode="dark">
-        <span className="text-sm font-semibold text-foreground">Dark · compact</span>
+      <ThemeScope
+        className="grid w-full max-w-[440px] min-w-0 grid-cols-1 gap-5 rounded-2xl border border-border bg-background p-3 text-foreground sm:p-6"
+        mode="dark"
+      >
+        <span className="text-lg leading-[26px] font-semibold text-foreground">Dark · compact</span>
         <Conversation compact />
         <AISuggestionCard
+          className="min-h-[66px] w-full max-w-[358px]"
           description="Find the right words."
           icon="pen"
           layout="row"
+          selected
           title="Refine my summary"
         />
-        <AssistantProposal
-          {...proposal}
-          layout="stacked-comparison"
-          status="Not applied"
-          title="Proposed change"
-        />
-        <AgentNotice
-          actionLabel="Open workspace"
-          message="Want to work on your portfolio? Open your workspace to edit your profile and CV in one place."
-          title="Your private workspace"
-          type="notification"
-        />
+        <ReviewProposal compact />
+        {showNotice && (
+          <AgentNotice
+            actionLabel="Open workspace"
+            className="max-w-[280px]"
+            message="Want to work on your portfolio? Open your workspace to edit your profile and CV in one place."
+            onAction={() => setReviewing(true)}
+            onDismiss={() => setShowNotice(false)}
+            title="Your private workspace"
+            type="notification"
+          />
+        )}
       </ThemeScope>
     </div>
   );
@@ -228,11 +275,12 @@ function ThemedConversations() {
 function NewContent() {
   return (
     <>
-      <ChatMessageBubble initials="AL" sender="Alex" status="online" time="10:24 AM">
+      <ChatMessageBubble arriving initials="AL" sender="Alex" status="online" time="10:24 AM">
         Of course. We can work from your existing experience.
       </ChatMessageBubble>
       <AgentNotice
         actionLabel="Open workspace"
+        arriving
         message="Want to work on your portfolio? Open your workspace to edit your profile and CV in one place."
         title="Your private workspace"
         type="tip"
@@ -252,9 +300,9 @@ function ContentMotion() {
         <Column title="Reduced motion: static status">
           <ChatTypingIndicator label="Assistant is typing…" users={["Assistant"]} />
           <NewContent />
-          <p className="text-xs text-muted-foreground">
+          <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
             Motion preference is independent of theme. Keep text, focus and status visible.
-          </p>
+          </Typography>
         </Column>
       </div>
     </div>
@@ -265,11 +313,13 @@ export function ChatInteractionReview() {
   return (
     <div className="grid gap-xl text-foreground">
       <div className="grid gap-xs">
-        <h2 className="text-lg font-semibold">Chat · state, visual and motion review</h2>
-        <p className="text-xs text-muted-foreground">
+        <Typography as="h2" className="text-lg font-semibold" variant="inherit">
+          Chat · state, visual and motion review
+        </Typography>
+        <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
           Simulations show user intent only; actual generation, cancellation, delivery, draft
           persistence and approval remain host-owned.
-        </p>
+        </Typography>
       </div>
       <div className="grid items-start gap-lg md:grid-cols-3">
         <ComposerSendStop />
@@ -292,18 +342,18 @@ const feedbackSummary = (
   />
 );
 
-function Sources() {
+function Sources({ label = "Published sources" }: { label?: string }) {
   return (
-    <PublishedSources label="Published sources">
-      <Button size="sm" variant="outline">
-        Projects
-      </Button>
-      <Button size="sm" variant="outline">
-        Skills
-      </Button>
-      <Button size="sm" variant="outline">
-        Experience
-      </Button>
+    <PublishedSources label={label}>
+      {["Projects", "Skills", "Experience"].map((label) => (
+        <a
+          className={buttonVariants({ size: "sm", variant: "outline" })}
+          href={`https://example.com/portfolio#${label.toLowerCase()}`}
+          key={label}
+        >
+          {label}
+        </a>
+      ))}
     </PublishedSources>
   );
 }
@@ -312,7 +362,7 @@ function Sources() {
 export function AssistantReviewAndSources() {
   return (
     <div className="grid gap-lg text-foreground">
-      <div className="grid items-start gap-md xl:grid-cols-[2fr_1fr_1.2fr]">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-md xl:grid-cols-[2fr_1fr_1.2fr]">
         <AssistantProposal
           {...proposal}
           layout="comparison"
@@ -333,21 +383,23 @@ export function AssistantReviewAndSources() {
           title="Proposed change"
         />
       </div>
-      <div className="grid items-start gap-md lg:grid-cols-3">
-        {feedbackSummary}
-        <AssistantFeedbackItem
-          field="Summary"
-          issue="No audience supplied"
-          recommendation="Describe who benefits from your work."
-          resolution="supported"
-          showEditAction
-        />
+      <div className="grid min-w-0 grid-cols-1 items-start gap-md lg:grid-cols-3">
+        <ul>{feedbackSummary}</ul>
+        <ul>
+          <AssistantFeedbackItem
+            field="Summary"
+            issue="No audience supplied"
+            recommendation="Describe who benefits from your work."
+            resolution="supported"
+            showEditAction
+          />
+        </ul>
         <div className="grid gap-md">
           <AssistantFeedback heading="Feedback by section">{feedbackSummary}</AssistantFeedback>
           <Sources />
         </div>
       </div>
-      <div className="grid items-start gap-md lg:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-md lg:grid-cols-3">
         <ThemeScope className="rounded-xl bg-background p-md" mode="dark">
           <Panel label="Comparison · Platform Dark">
             <AssistantProposal
@@ -382,7 +434,7 @@ export function AssistantReviewAndSources() {
           </Panel>
         </ThemeScope>
       </div>
-      <div className="grid items-start gap-md lg:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-md lg:grid-cols-3">
         <ThemeScope brand="cyan" className="rounded-xl bg-background p-md" mode="light">
           <Panel label="Review content · Cyan">
             <AssistantProposal
@@ -407,7 +459,7 @@ export function AssistantReviewAndSources() {
         </Panel>
         <ThemeScope className="rounded-xl bg-background p-md" mode="dark">
           <Panel label="Published sources · Platform Dark">
-            <Sources />
+            <Sources label="Published sources in dark mode" />
           </Panel>
         </ThemeScope>
       </div>
@@ -459,7 +511,12 @@ function ThemedWindow({
         eyebrow="Studio assistant"
         note="You review every change before it is saved."
         starters={[...starters]}
-        title="Where would you"
+        startersLabel={`Or try a starter · ${label}`}
+        title={
+          <>
+            <span className="sr-only">{label} · </span>Where would you
+          </>
+        }
         titleAccent="like to start?"
       />
       <div className="flex justify-end pt-36">
@@ -483,7 +540,7 @@ function ThemedWindow({
 /* 06 · Chat theme review: the same chat in Light, Dark and Cyan. */
 export function ChatThemeReview() {
   return (
-    <div className="grid items-start gap-md lg:grid-cols-3">
+    <div className="grid min-w-0 grid-cols-1 items-start gap-md lg:grid-cols-3">
       <ThemedWindow label="Light · Chat" mode="light" />
       <ThemedWindow label="Dark · Chat" mode="dark" />
       <ThemedWindow brand="cyan" label="Cyan · Chat" mode="light" />

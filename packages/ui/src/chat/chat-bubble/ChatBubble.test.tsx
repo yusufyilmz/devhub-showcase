@@ -22,6 +22,16 @@ describe("ChatBubble", () => {
     expect(screen.getByText("Saved").className).toContain("bg-muted");
   });
 
+  it("opts in to arrival motion without remounting during streaming", () => {
+    const { rerender } = render(<ChatBubble>History</ChatBubble>);
+    expect(screen.getByText("History").hasAttribute("data-arriving")).toBe(false);
+    rerender(<ChatBubble arriving>New</ChatBubble>);
+    const message = screen.getByText("New");
+    expect(message.hasAttribute("data-arriving")).toBe(true);
+    rerender(<ChatBubble arriving>New text</ChatBubble>);
+    expect(screen.getByText("New text")).toBe(message);
+  });
+
   it("passes size and extra attributes through", () => {
     render(
       <ChatBubble data-testid="bubble" size="lg">

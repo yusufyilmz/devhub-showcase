@@ -1,1 +1,7 @@
-export { Calendar, CalendarDayButton, type CalendarProps } from "./Calendar";
+export {
+  Calendar,
+  CalendarDayButton,
+  type CalendarProps,
+  DatePicker,
+  type DatePickerProps,
+} from "./DatePicker";

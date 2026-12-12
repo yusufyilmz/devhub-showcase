@@ -1,19 +1,20 @@
 import { useState } from "react";
 
-import { Droplet, Plus } from "lucide-react";
+import { ChevronRight, Droplet, Plus, Utensils } from "lucide-react";
 
 import { Button } from "../actions/button";
 import { Card } from "../cards/card";
+import { SortableList } from "../editors/sortable-list";
 import { Progress } from "../feedback/progress";
+import { Dialog, DialogContent, DialogTrigger } from "../overlays/dialog";
+import { Typography } from "../typography/typography";
 import { Agenda, type AgendaEntry } from "./agenda";
-import { BoardCard } from "./board-card";
-import { BoardColumn } from "./board-column";
+import { SchedulingAvailabilityDay, SchedulingTimeWindow } from "./availability-schedule";
+import { BoardCard, BoardColumn } from "./board";
 import { type CalendarEvent, EventCalendar, type EventCalendarView } from "./event-calendar";
 import { formatDate, longDay, parseDate, toIso } from "./event-calendar/dates";
-import { SchedulingAvailabilityDay } from "./scheduling-availability-day";
-import { SchedulingTimeWindow } from "./scheduling-time-window";
 import { calendarEvents } from "./story-events";
-import { TrainingWeekSelector } from "./training-week-selector";
+import { WeekSelector } from "./week-selector";
 
 const selected = "2026-12-09";
 const today = "2026-12-06";
@@ -61,15 +62,61 @@ export function CalendarSpecimen({ initialView = "day" }: { initialView?: EventC
 }
 
 const booking = { meta: "Due Friday · 2 comments", title: "Confirm Friday booking" };
+const availability = { meta: "Due Monday · 1 comment", title: "Review availability" };
+
+export function BoardReorderSpecimen() {
+  const [cards, setCards] = useState([
+    { ...booking, id: "booking" },
+    { ...availability, id: "availability" },
+  ]);
+  return (
+    <div className="flex flex-wrap items-start gap-lg">
+      <BoardColumn
+        onAddCard={() =>
+          setCards((current) => [
+            ...current,
+            {
+              id: String(current.length),
+              meta: "No due date",
+              title: `Task ${current.length + 1}`,
+            },
+          ])
+        }
+        title="Doing"
+      >
+        {cards.map(({ id, ...card }) => (
+          <BoardCard {...card} key={id} />
+        ))}
+      </BoardColumn>
+      <div className="w-full max-w-md">
+        <SortableList
+          items={cards.map(({ id, title }) => ({ id, label: title }))}
+          label="Card order"
+          onChange={(ids) => {
+            const byId = new Map(cards.map((card) => [card.id, card]));
+            setCards(ids.flatMap((id) => byId.get(id) ?? []));
+          }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function BoardPickupSpecimen() {
   const [focused, setFocused] = useState(false);
   const [moving, setMoving] = useState(false);
 
   return (
-    <div className="grid justify-items-start gap-(--spacing-md)">
-      <div className="flex flex-wrap gap-(--spacing-xs)">
-        <Button onClick={() => setMoving(!moving)} size="sm" variant="outline">
+    <div className="grid justify-items-start gap-md">
+      <div className="flex flex-wrap gap-xs">
+        <Button
+          onClick={() => {
+            if (moving) setFocused(false);
+            setMoving(!moving);
+          }}
+          size="sm"
+          variant="outline"
+        >
           {moving ? "Drop card" : "Pick up card"}
         </Button>
         <Button
@@ -80,11 +127,7 @@ export function BoardPickupSpecimen() {
           {moving ? "Cancel pickup" : focused ? "Clear focus" : "Show focus"}
         </Button>
       </div>
-      <BoardCard
-        {...booking}
-        className={moving ? "opacity-60" : undefined}
-        state={moving ? "moving" : focused ? "focused" : "default"}
-      />
+      <BoardCard {...booking} state={moving ? "moving" : focused ? "focused" : "default"} />
     </div>
   );
 }
@@ -153,47 +196,92 @@ export function AvailabilitySpecimen({ initialError = false }: { initialError?: 
   );
 }
 
-function FitnessStatus() {
+const fitnessCard = "w-full max-w-[330px] gap-sm rounded-2xl border-border p-md shadow-sm";
+const fitnessBody = "text-[0.9375rem] leading-[1.8] text-muted-foreground";
+const metric = "text-2xl font-semibold leading-[1.8125rem] tracking-tight text-foreground";
+
+export function FitnessStatus() {
   const [water, setWater] = useState(0.75);
   return (
-    <>
-      <Card className="p-(--spacing-md)" interaction="static">
-        <div className="grid gap-(--spacing-sm)">
-          <div className="flex items-center justify-between gap-(--spacing-sm)">
-            <h3 className="text-sm text-muted-foreground">Daily progress</h3>
-            <p className="font-semibold text-xl">15%</p>
-          </div>
-          <Progress className="w-full" label="Daily progress" value={15} />
-          <p className="text-sm text-muted-foreground">2 of 13 tasks complete · 0 skipped</p>
-          <p className="text-xs text-muted-foreground">Includes individual workout sets.</p>
+    <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,20.625rem),1fr))] items-start gap-md">
+      <Card className={fitnessCard} interaction="static" layout="custom">
+        <div className="flex flex-wrap items-center justify-between gap-s">
+          <Typography as="h3" color="muted" variant="small" weight="medium">
+            Daily progress
+          </Typography>
+          <Typography as="p" className={metric} variant="inherit">
+            15%
+          </Typography>
         </div>
+        <Progress className="w-full bg-muted" label="Daily progress" value={15} />
+        <Typography as="p" className={fitnessBody} variant="inherit">
+          2 of 13 tasks complete · 0 skipped
+        </Typography>
+        <Typography as="p" color="muted" variant="small">
+          Includes individual workout sets.
+        </Typography>
       </Card>
-      <Card className="p-(--spacing-md)" interaction="static">
-        <div className="grid gap-(--spacing-sm)">
-          <h3 className="flex items-center gap-(--spacing-xs) font-medium text-sm">
-            <Droplet aria-hidden className="size-4 text-primary" />
-            Hydration
-          </h3>
-          <p className="text-muted-foreground text-sm">
-            <strong className="font-semibold text-foreground text-xl">{water} L</strong> of 2 L
-          </p>
-          <Progress
-            aria-valuetext={`${water} litres of 2 litres`}
-            className="w-full [&>span]:transition-none"
-            label="Hydration"
-            value={(water / 2) * 100}
-          />
-          <Button
-            onClick={() => setWater((current) => current + 0.25)}
-            presentation="expressive"
-            size="sm"
-            startIcon={<Plus aria-hidden />}
-          >
-            Log 250 ml
-          </Button>
+      <Card className={fitnessCard} interaction="static" layout="custom">
+        <Typography
+          as="h3"
+          className="flex items-center gap-s font-semibold leading-5"
+          variant="inherit"
+        >
+          <Droplet aria-hidden className="size-4.5 text-primary" />
+          Hydration
+        </Typography>
+        <Typography as="p" className={fitnessBody} variant="inherit">
+          <strong className={metric}>{water} L</strong> of 2 L
+        </Typography>
+        <Progress
+          aria-valuetext={`${water} litres of 2 litres`}
+          className="w-full bg-muted [&>span]:transition-none"
+          label="Hydration"
+          value={(water / 2) * 100}
+        />
+        <Button
+          onClick={() => setWater((current) => current + 0.25)}
+          presentation="expressive"
+          size="md"
+          startIcon={<Plus aria-hidden />}
+        >
+          Log 250 ml
+        </Button>
+      </Card>
+      <Card className={fitnessCard} interaction="static" layout="custom">
+        <div className="flex flex-wrap items-center justify-between gap-s text-sm font-medium leading-normal text-muted-foreground">
+          <span className="flex items-center gap-s">
+            <Utensils aria-hidden className="size-4 text-primary" />
+            Next meal
+          </span>
+          <time className="font-mono" dateTime="13:00">
+            13:00
+          </time>
         </div>
+        <Typography as="h3" className="text-[1.1875rem] font-semibold leading-6" variant="inherit">
+          Chicken &amp; quinoa bowl
+        </Typography>
+        <Typography as="p" className={fitnessBody} variant="inherit">
+          Chicken, quinoa, mixed greens and lemon dressing.
+        </Typography>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button
+              className="my-px self-start"
+              endIcon={<ChevronRight aria-hidden />}
+              presentation="expressive"
+              size="md"
+              variant="subtle"
+            >
+              View lunch
+            </Button>
+          </DialogTrigger>
+          <DialogContent description="Lunch · 13:00" title="Chicken &amp; quinoa bowl">
+            Chicken, quinoa, mixed greens and lemon dressing.
+          </DialogContent>
+        </Dialog>
       </Card>
-    </>
+    </div>
   );
 }
 
@@ -233,8 +321,8 @@ export function ThemeSpecimens() {
   const [index, setIndex] = useState(1);
   const day = trainingWeek[index];
   return (
-    <div className="grid max-w-[770px] gap-(--spacing-lg)">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,21rem),1fr))] items-start gap-(--spacing-lg)">
+    <div className="grid min-w-0 max-w-[770px] grid-cols-1 gap-lg">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,21rem),1fr))] items-start gap-lg">
         <CalendarSpecimen initialView="month" />
         <Agenda
           className={compactWidth}
@@ -249,15 +337,13 @@ export function ThemeSpecimens() {
         />
         <BoardColumn onAddCard={noop} title="Doing">
           <BoardCard {...booking} className="w-full" />
-          <BoardCard className="w-full" meta="Due Monday · 1 comment" title="Review availability" />
+          <BoardCard {...availability} className="w-full" />
         </BoardColumn>
         <AvailabilitySpecimen initialError />
       </div>
-      <div className="grid max-w-[680px] grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] items-start gap-(--spacing-md)">
-        <FitnessStatus />
-      </div>
+      <FitnessStatus />
       {day ? (
-        <TrainingWeekSelector
+        <WeekSelector
           className={compactWidth}
           days={trainingWeek}
           description={day.plan}

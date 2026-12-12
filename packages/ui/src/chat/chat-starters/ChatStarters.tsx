@@ -4,6 +4,7 @@ import { useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
 import { ChatStarter, type ChatStarterIcon } from "../chat-starter";
 
 export type ChatStarterOption = {
@@ -56,12 +57,14 @@ export function ChatStarters({
       data-slot="chat-starters"
     >
       <div className="flex items-center gap-3">
-        <h2
+        <Typography
+          as="h2"
           className="font-mono text-[11px] leading-4 font-bold tracking-[0.12em] whitespace-nowrap text-muted-foreground uppercase"
           id={headingId}
+          variant="inherit"
         >
           {label ?? defaultLabel[context]}
-        </h2>
+        </Typography>
         <span aria-hidden="true" className="h-px flex-1 bg-border" />
       </div>
       <div

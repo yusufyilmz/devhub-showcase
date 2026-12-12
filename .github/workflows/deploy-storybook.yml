@@ -33,6 +33,7 @@ jobs:
 
     env:
       STORYBOOK_DISABLE_TELEMETRY: "1"
+      STORYBOOK_SCOPE: combined
 
     steps:
       - name: Checkout

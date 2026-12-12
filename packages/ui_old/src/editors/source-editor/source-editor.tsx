@@ -1,88 +1,36 @@
 "use client";
 
-import "../editor-controls.css";
+import { Briefcase } from "lucide-react";
 
 import { authorableSections, type SectionSourceField } from "@shared/types";
+import { SourcePicker } from "@shared/ui/source-picker";
 
-import { SelectField } from "../../forms";
-import { Checkbox } from "../../forms/checkbox/checkbox";
-import { Label as LibraryLabel } from "../../forms/label/label";
-import { editorPanelStyles } from "../styles";
 import type { SourceEditorOptions } from "../types";
 
 export function SourceEditor({ section, type, onChange, sourceItems }: SourceEditorOptions) {
-  const fields: readonly string[] = authorableSections[type].sources;
-  if (!fields.length) return null;
+  const fields: readonly SectionSourceField[] = authorableSections[type].sources;
   const source = section.source;
-  const choices = source ? (sourceItems?.[source.field] ?? []) : [];
   return (
-    <fieldset className={editorPanelStyles.panel}>
-      <legend className={editorPanelStyles.legend}>Content source</legend>
-      <p className={editorPanelStyles.description}>
-        Write content for this section or reuse a saved profile field.
-      </p>
-      <SelectField
-        label="Use content from"
-        onChange={(field) =>
-          onChange({
-            ...section,
-            source: field ? { field: field as SectionSourceField, type: "profile" } : undefined,
-          })
-        }
-        value={source?.field ?? ""}
-      >
-        <option value="">Own content</option>
-        {fields.map((field) => (
-          <option key={field} value={field}>
-            {field.charAt(0).toUpperCase() + field.slice(1)}
-          </option>
-        ))}
-      </SelectField>
-      {source && (
-        <>
-          <LibraryLabel className={editorPanelStyles.choice}>
-            <Checkbox
-              checked={!source.itemIds}
-              className={editorPanelStyles.checkbox}
-              onCheckedChange={(checked) =>
-                onChange({
-                  ...section,
-                  source: {
-                    ...source,
-                    itemIds: checked === true ? undefined : [],
-                  },
-                })
-              }
-            />
-            <span className="min-w-0">All current and future items</span>
-          </LibraryLabel>
-          {choices.map((item) => (
-            <LibraryLabel className={editorPanelStyles.choice} key={item.id}>
-              <Checkbox
-                checked={source.itemIds?.includes(item.id) ?? true}
-                className={editorPanelStyles.checkbox}
-                onCheckedChange={(checked) => {
-                  const selected = source.itemIds ?? choices.map(({ id }) => id);
-                  onChange({
-                    ...section,
-                    source: {
-                      ...source,
-                      itemIds:
-                        checked === true
-                          ? [...selected, item.id]
-                          : selected.filter((id) => id !== item.id),
-                    },
-                  });
-                }}
-              />
-              <span className="min-w-0">{item.title}</span>
-            </LibraryLabel>
-          ))}
-          <p className={editorPanelStyles.description}>
-            Sources use this profile’s saved fields. Private projects stay excluded publicly.
-          </p>
-        </>
-      )}
-    </fieldset>
+    <SourcePicker
+      itemIds={source?.itemIds}
+      items={source ? sourceItems?.[source.field] : undefined}
+      note={
+        source?.field === "projects"
+          ? "Private projects stay hidden on your public page."
+          : undefined
+      }
+      onItemIdsChange={(itemIds) => {
+        if (source) onChange({ ...section, source: { ...source, itemIds } });
+      }}
+      onSourceChange={(field) =>
+        onChange({ ...section, source: field ? { field, type: "profile" } : undefined })
+      }
+      options={fields.map((field) => ({
+        icon: field === "projects" ? <Briefcase /> : undefined,
+        id: field,
+        label: field.charAt(0).toUpperCase() + field.slice(1),
+      }))}
+      source={source?.field}
+    />
   );
 }

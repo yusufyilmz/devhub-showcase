@@ -32,6 +32,9 @@ describe("PageForge layout picker", () => {
       />,
     );
 
+    expect(screen.getByRole("group", { name: "Page layout" }).getAttribute("data-slot")).toBe(
+      "layout-picker",
+    );
     fireEvent.click(screen.getByRole("radio", { name: "Gallery" }));
     expect(onChange).toHaveBeenCalledWith({
       layout: "gallery",

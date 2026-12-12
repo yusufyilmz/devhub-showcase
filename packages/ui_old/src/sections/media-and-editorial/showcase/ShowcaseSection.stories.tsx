@@ -10,7 +10,7 @@ const showcaseArgs = sectionStory("showcase");
 
 const templates = [
   {
-    art: new URL("../artwork/olive-ember.svg?no-inline", import.meta.url).href,
+    art: "/artwork/editorial/olive-ember.svg",
     body: "Seasonal dishes and the people behind the menu.",
     id: "olive-and-ember",
     title: "Olive & Ember",

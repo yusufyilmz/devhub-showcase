@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 /** Title and description, with an optional action in the top corner. */
 export function CardHeader({ className, ...props }: ComponentProps<"div">) {
@@ -16,21 +17,25 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export function CardTitle({ className, ...props }: ComponentProps<"h3">) {
+export function CardTitle({ className, ...props }: Omit<ComponentProps<"h3">, "color">) {
   return (
-    <h3
+    <Typography
+      as="h3"
       className={cn("text-base font-semibold leading-5 wrap-anywhere", className)}
       data-slot="card-title"
+      variant="inherit"
       {...props}
     />
   );
 }
 
-export function CardDescription({ className, ...props }: ComponentProps<"p">) {
+export function CardDescription({ className, ...props }: Omit<ComponentProps<"p">, "color">) {
   return (
-    <p
+    <Typography
+      as="p"
       className={cn("text-sm leading-5 text-muted-foreground wrap-anywhere", className)}
       data-slot="card-description"
+      variant="inherit"
       {...props}
     />
   );

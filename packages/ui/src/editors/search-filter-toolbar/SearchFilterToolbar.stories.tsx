@@ -28,6 +28,15 @@ export const Idle: Story = {
     await expect(args.onCategoryChange).toHaveBeenCalledWith("Media");
   },
 };
+export const SearchOnly: Story = {
+  args: { categories: undefined, selectedCategory: undefined },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.queryByRole("group", { name: "Categories" })).toBeNull();
+    await expect(canvas.queryByRole("status")).toBeNull();
+    await userEvent.type(canvas.getByRole("searchbox", { name: "Search" }), "a");
+    await expect(args.onQueryChange).toHaveBeenCalledWith("a");
+  },
+};
 export const Filtered: Story = {
   args: {
     onReset: fn(),

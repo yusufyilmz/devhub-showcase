@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { StudioHeading } from "@shared/ui_old/portfolio";
 import { ReviewSection } from "@shared/ui_old/sections";
 
 import {
   getModeratedPortfolioUsername,
   loadPendingPortfolioReviews,
 } from "@/services/review/get-service";
+import { StudioPageHeading } from "@/views/studio/studio-page-heading";
 
 import { handleSubmitReviewAction } from "../../actions";
 
@@ -32,7 +32,7 @@ export default async function PortfolioReviewPage({
       className="studio [max-width:1160px] [padding:var(--studio-top,_36px)_40px_var(--studio-bottom,_80px)] [margin:auto] max-[767px]:[padding:var(--studio-top,_20px)_18px_var(--studio-bottom,_50px)] [&.studio-editor]:[max-width:none] [padding:0_32px_96px_0] max-[767px]:[&.studio-editor]:[padding:20px_16px_104px] [--studio-bottom:0px]"
       id="admin-content"
     >
-      <StudioHeading
+      <StudioPageHeading
         description="Review referrals submitted for your portfolio."
         eyebrow="Portfolio moderation"
         title="Pending reviews"

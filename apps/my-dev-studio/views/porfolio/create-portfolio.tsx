@@ -8,10 +8,10 @@ import {
   type PortfolioType,
   portfolioTypes,
 } from "@shared/types";
+import { Button } from "@shared/ui/button";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { NativeSelect as LibraryNativeSelect } from "@shared/ui_old/native-select";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 function errorMessage(reason: unknown) {
   return reason instanceof Error ? reason.message : "Could not process the portfolio.";
@@ -142,13 +142,18 @@ export function CreatePortfolio({
             New portfolios are private. A missing email uses pending@example.com until you replace
             it. Review imported contact details before publishing.
           </p>
-          <StudioButton type="submit">
+          <Button presentation="expressive" type="submit">
             {busy ? "Creating…" : "Create private portfolio"}
-          </StudioButton>
+          </Button>
           {imported && (
-            <StudioButton onClick={() => setImported(null)} type="button" variant="subtle">
+            <Button
+              onClick={() => setImported(null)}
+              presentation="expressive"
+              type="button"
+              variant="subtle"
+            >
               Clear imported content
-            </StudioButton>
+            </Button>
           )}
         </fieldset>
         {error && (

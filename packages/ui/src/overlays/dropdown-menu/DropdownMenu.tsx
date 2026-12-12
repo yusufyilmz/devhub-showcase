@@ -18,6 +18,7 @@ import {
 import { usePortalScope } from "../portal-scope";
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
+export const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 
 const DropdownMenuItemPresentation = createContext<MenuItemPresentation>("standard");

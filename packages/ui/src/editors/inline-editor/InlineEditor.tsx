@@ -6,6 +6,8 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";
+import { Label } from "../../forms/label";
+import { Typography } from "../../typography/typography";
 
 export type InlineEditorProps = {
   label: string;
@@ -49,7 +51,9 @@ export function InlineEditor({
         data-slot="inline-editor"
         data-state={state}
       >
-        <p className="min-w-0 text-sm wrap-anywhere">{value}</p>
+        <Typography as="p" className="min-w-0 text-sm wrap-anywhere" variant="inherit">
+          {value}
+        </Typography>
         {state === "selected" && onEdit && (
           <Button
             aria-label={`Edit ${label}`}
@@ -71,9 +75,9 @@ export function InlineEditor({
       data-state={state}
       onSubmit={submit}
     >
-      <label className="text-sm font-medium" htmlFor={id}>
+      <Label className="text-sm font-medium" htmlFor={id} unstyled>
         {label}
-      </label>
+      </Label>
       <Input
         aria-describedby={error ? `${id}-error` : undefined}
         aria-invalid={Boolean(error) || undefined}
@@ -83,9 +87,15 @@ export function InlineEditor({
         value={draft}
       />
       {error && (
-        <p className="text-sm text-destructive-text" id={`${id}-error`} role="alert">
+        <Typography
+          as="p"
+          className="text-sm text-destructive-text"
+          id={`${id}-error`}
+          role="alert"
+          variant="inherit"
+        >
           {error}
-        </p>
+        </Typography>
       )}
       <div className="flex flex-wrap gap-s">
         <Button disabled={pending || !onSave} size="sm" type="submit">

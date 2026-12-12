@@ -6,6 +6,8 @@ import { useId, useState } from "react";
 import { cn } from "cn";
 import { Info, ShieldCheck } from "lucide-react";
 
+import { Button } from "../../actions/button";
+
 export type ChatNoteProps = Omit<ComponentProps<"div">, "children"> & {
   /** The one-line reassurance, such as how changes are saved. */
   note: ReactNode;
@@ -42,7 +44,7 @@ export function ChatNote({
         <ShieldCheck aria-hidden="true" className="shrink-0 text-primary" size={14} />
         <span>{note}</span>
         {details && (
-          <button
+          <Button
             aria-controls={detailsId}
             aria-expanded={open}
             aria-label={detailsLabel}
@@ -50,9 +52,10 @@ export function ChatNote({
             onClick={() => setOpen((current) => !current)}
             onKeyDown={handleKeyDown}
             type="button"
+            unstyled
           >
             <Info aria-hidden="true" size={14} />
-          </button>
+          </Button>
         )}
       </div>
       {details && open && (

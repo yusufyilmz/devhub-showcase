@@ -1,26 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { RidgeArtwork } from "../../icons/artwork";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { HoverOverlayCard } from "./HoverOverlayCard";
-
-const ridge = (fill: string, sky: string) => (
-  <svg
-    aria-hidden="true"
-    className="block size-full"
-    preserveAspectRatio="none"
-    viewBox="0 0 100 60"
-  >
-    <rect className={sky} height="60" width="100" />
-    <path className={fill} d="M0 60 L20 20 L36 36 L60 22 L100 46 L100 60 Z" />
-  </svg>
-);
 
 const meta = {
   args: {
     description: "A quiet mountain ridgeline under an open sky.",
-    hoverImage: ridge("fill-primary", "fill-primary/20"),
-    image: ridge("fill-muted-foreground/60", "fill-muted"),
+    hoverImage: <RidgeArtwork fill="fill-primary" sky="fill-primary/20" />,
+    image: <RidgeArtwork fill="fill-muted-foreground/60" sky="fill-muted" />,
     title: "Frames",
   },
   component: HoverOverlayCard,

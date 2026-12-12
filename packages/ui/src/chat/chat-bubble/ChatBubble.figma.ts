@@ -10,7 +10,7 @@ const variant = instance.getEnum("Type", { received: "received", sent: "sent", s
 const size = instance.getEnum("size", { lg: "lg", md: "md", sm: "sm" });
 
 export default {
-  example: figma.code`<ChatBubble${renderProp("variant", variant)}${renderProp("size", size)}>${instance.getString("Message#995:0")}</ChatBubble>`,
+  example: figma.code`<ChatBubble${renderProp("variant", variant)}${renderProp("size", size)}>{${JSON.stringify(instance.getString("Message"))}}</ChatBubble>`,
   id: "mydevstudio-v2-chat-bubble",
   imports: ['import { ChatBubble } from "@shared/ui/chat-bubble";'],
   metadata: { nestable: true },

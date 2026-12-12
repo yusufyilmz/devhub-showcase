@@ -7,6 +7,13 @@ import { AgentNotice } from "./AgentNotice";
 describe("AgentNotice", () => {
   afterEach(cleanup);
 
+  it("animates only when the host marks a notice as new", () => {
+    const { container, rerender } = render(<AgentNotice title="Tip" />);
+    expect(container.firstElementChild?.hasAttribute("data-arriving")).toBe(false);
+    rerender(<AgentNotice arriving title="Tip" />);
+    expect(container.firstElementChild?.hasAttribute("data-arriving")).toBe(true);
+  });
+
   it("runs the action and the dismiss handler, and hides the action when asked", () => {
     const onAction = vi.fn();
     const onDismiss = vi.fn();

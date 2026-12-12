@@ -208,3 +208,11 @@ export const AllVariants: Story = {
     />
   ),
 };
+
+/** Figma `textEffect`: the accent line, or the whole title without one. */
+export const GradientText: Story = {
+  args: { heading, textEffect: "gradient" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading")).toHaveAttribute("data-text-effect", "gradient");
+  },
+};

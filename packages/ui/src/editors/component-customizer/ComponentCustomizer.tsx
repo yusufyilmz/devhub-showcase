@@ -5,7 +5,9 @@ import { type ReactNode, useId } from "react";
 import { cn } from "cn";
 
 import { Input } from "../../forms/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
 import { Switch } from "../../forms/switch";
+import { Typography } from "../../typography/typography";
 import { CustomizerField } from "../customizer-field";
 
 type FieldBase = { id: string; label: string; disabled?: boolean };
@@ -15,6 +17,7 @@ export type ComponentCustomizerField =
   | (FieldBase & {
       type: "select";
       value: string;
+      /** Option values must not be empty strings. */
       options: readonly { label: string; value: string }[];
     });
 
@@ -46,8 +49,14 @@ export function ComponentCustomizer({
       data-viewport={viewport}
     >
       <header className="grid gap-xs">
-        <h2 className="text-lg font-semibold wrap-anywhere">{title}</h2>
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        <Typography as="h2" className="text-lg font-semibold wrap-anywhere" variant="inherit">
+          {title}
+        </Typography>
+        {description && (
+          <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+            {description}
+          </Typography>
+        )}
       </header>
       <div
         className={cn(
@@ -85,19 +94,18 @@ function FieldControl({
       break;
     case "select":
       input = (
-        <select
-          className="min-w-0 rounded-md border border-border bg-background px-sm py-s text-sm focus-visible:outline-2 focus-visible:outline-ring"
-          disabled={disabled}
-          id={id}
-          onChange={(event) => change(event.target.value)}
-          value={field.value}
-        >
-          {field.options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <Select disabled={disabled} onValueChange={change} value={field.value}>
+          <SelectTrigger className="w-full" id={id}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent aria-label={field.label}>
+            {field.options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       );
       break;
     default:

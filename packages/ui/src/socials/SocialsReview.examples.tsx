@@ -2,14 +2,18 @@ import { useState } from "react";
 
 import { Button } from "../actions/button";
 import { ThemeScope } from "../theme/theme-scope";
-import { ActivityItem } from "./activity-item";
-import { ActivityItemLoading } from "./activity-item-loading";
-import { type CommentReaction, CommentReactions } from "./comment-reactions";
-import { Comments, type CommentThreadEntry } from "./comments";
-import { type MessageItem, Messages } from "./messages";
+import { Typography } from "../typography/typography";
+import { ActivityItem, ActivityItemLoading } from "./activity";
+import {
+  type CommentReaction,
+  CommentReactions,
+  Comments,
+  type CommentThreadEntry,
+} from "./comment";
+import { type MessageItem, Messages } from "./message";
 import { type NotificationItem, Notifications } from "./notifications";
 
-const avatarSrc = new URL("./social-review-avatar.png", import.meta.url).href;
+const avatarSrc = new URL("/artwork/socials/social-review-avatar.png", import.meta.url).href;
 const activity = { avatarSrc, time: "Just now", title: "Alex Rivera shared a new update" };
 
 const notifications: NotificationItem[] = [
@@ -108,11 +112,15 @@ export function SocialActivityReview() {
   return (
     <div className="grid max-w-6xl gap-lg lg:grid-cols-3">
       <section className="grid content-start gap-sm">
-        <h3 className="font-medium">Read state</h3>
+        <Typography as="h3" className="font-medium" variant="inherit">
+          Read state
+        </Typography>
         <ActivityReadReview />
       </section>
       <section className="grid content-start gap-sm">
-        <h3 className="font-medium">Notifications panel</h3>
+        <Typography as="h3" className="font-medium" variant="inherit">
+          Notifications panel
+        </Typography>
         <div className="flex items-center justify-between gap-sm rounded-lg border bg-card p-sm">
           <span className="text-sm">Portfolio workspace</span>
           <Notifications
@@ -123,7 +131,9 @@ export function SocialActivityReview() {
         </div>
       </section>
       <section className="grid content-start gap-sm">
-        <h3 className="font-medium">Messages panel</h3>
+        <Typography as="h3" className="font-medium" variant="inherit">
+          Messages panel
+        </Typography>
         <div className="flex items-center justify-between gap-sm rounded-lg border bg-card p-sm">
           <span className="text-sm">Portfolio workspace</span>
           <Messages items={messages} onSeeAll={fixtureAction} onSettings={fixtureAction} />
@@ -235,9 +245,9 @@ function ThemePanel({ reduced = false }: { reduced?: boolean }) {
       mode={reduced ? "dark" : "light"}
     >
       <div className="grid justify-items-start gap-s">
-        <h3 className="font-medium">
+        <Typography as="h3" className="font-medium" variant="inherit">
           {reduced ? "Dark · static appearance" : "Light · motion enabled"}
-        </h3>
+        </Typography>
         <Button onClick={() => setSequence((value) => value + 1)} size="sm" variant="outline">
           Replay new activity
         </Button>

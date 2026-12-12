@@ -325,16 +325,17 @@ export function CarouselStatus({ className, ...props }: ComponentProps<"div">) {
       </span>
       <div className="flex flex-wrap items-center gap-s">
         {(api?.scrollSnapList() ?? []).map((snap, index) => (
-          <button
+          <Button
             aria-current={index === selectedIndex ? "true" : undefined}
             aria-label={`Go to slide ${index + 1}`}
             className="grid min-h-6 cursor-pointer place-items-center rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-ring"
             key={snap}
             onClick={() => scrollTo(index)}
             type="button"
+            unstyled
           >
             <ProgressSegment active={index === selectedIndex} />
-          </button>
+          </Button>
         ))}
       </div>
     </div>

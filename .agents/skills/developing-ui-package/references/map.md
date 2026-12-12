@@ -1,18 +1,14 @@
-# UI source map
+# Shared UI source map
 
-Start with the [public export map](../../../../packages/ui/package.json). New work uses `@shared/ui`. Consult the [legacy exports](../../../../packages/ui_old/package.json) for remaining v1 consumers.
+Start with the [component index](../../../../packages/ui/UI-CATALOG.md) and check the [public export](../../../../packages/ui/package.json). Folder names and import paths can differ.
 
-| Work area | Entry point |
+| Work | Source |
 | --- | --- |
-| Buttons and generic actions | [Action controls](../../../../packages/ui/src/actions) |
-| Theme context and appearance options | [Theme](../../../../packages/ui/src/theme) |
-| Foundation CSS, tokens and Tailwind source globs | [Foundation stylesheet](../../../../packages/ui/src/styles/foundation.css) |
-| App-level provider components | [Providers](../../../../packages/ui_old/src/providers/index.ts) |
-| Chat presentation and companion controls | [Chat](../../../../packages/ui/src/chat) |
-| Portfolio editor and preview surfaces | [Portfolio](../../../../packages/ui_old/src/portfolio) |
-| Studio and PageForge surfaces | [Studio](../../../../packages/ui_old/src/studio) and [PageForge](../../../../packages/ui_old/src/pageforge) |
-| Section primitives and legacy renderers | [Primitives](../../../../packages/ui/src/sections) and [renderers](../../../../packages/ui_old/src/sections) |
-| Authorable section editor selection | [Editors](../../../../packages/ui_old/src/editors/editors.tsx) |
-| Google import review | [Review component](../../../../packages/ui_old/src/display/google-import/google-import-review.tsx) |
+| Controls and surfaces | [Actions](../../../../packages/ui/src/actions), [forms](../../../../packages/ui/src/forms), [cards](../../../../packages/ui/src/cards) and [overlays](../../../../packages/ui/src/overlays) |
+| Theme and effects | [Shared tokens](../../../../packages/theme/src/tokens), [UI entry](../../../../packages/ui/src/styles/foundation.css), [ThemeScope](../../../../packages/ui/src/theme/theme-scope) and [appearance controls](../../../../packages/ui/src/effects/appearance) |
+| Collections and media | [Collections](../../../../packages/ui/src/collections) and [displays](../../../../packages/ui/src/displays) |
+| Product UI | [Chat](../../../../packages/ui/src/chat), [planning](../../../../packages/ui/src/planning), [socials](../../../../packages/ui/src/socials) and [editors](../../../../packages/ui/src/editors) |
+| Sections | [Primitives](../../../../packages/ui/src/sections) and [saved document workflow](../../mydevstudio-sections/SKILL.md) |
+| Context and stores | [Runtime](../../../../packages/runtime/src) |
 
-Look up stylesheet imports in the same manifest. The [app layout](../../../../apps/my-dev-studio/app/layout.tsx) and [Storybook preview](../../../../apps/storybook-app/.storybook/preview.tsx) show which bundles each host loads.
+Use the [current Storybook preview](../../../../apps/storybook-app/.storybook/preview.tsx). For a legacy screen, trace the actual app import first. Keep its saved data, providers and callbacks intact.

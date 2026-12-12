@@ -5,6 +5,8 @@ import { expect, test } from "@playwright/test";
 import { playwrightTestSettings, requireTestSupabaseAdminKey } from "@shared/env/mezatonline-test";
 import { createClient } from "@supabase/supabase-js";
 
+import { chooseOption } from "./select-field.mjs";
+
 test("a member can create and edit a draft and manage private photos without a seller application", async ({
   browser,
   page,
@@ -30,21 +32,30 @@ test("a member can create and edit a draft and manage private photos without a s
     await page.goto(`/en/auth/callback?${query}`);
     await page.goto("/en/account/items");
     await page.getByLabel("Item title").fill("Draft clock");
-    await page.getByLabel("Category", { exact: true }).selectOption("antiques-and-collectibles");
+    await chooseOption(page.getByLabel("Category", { exact: true }), "antiques-and-collectibles");
     const subcategory = page.getByLabel("Subcategory", { exact: true });
-    await expect(subcategory.locator('option[value="archaeological-material"]')).toHaveCount(0);
-    await subcategory.selectOption("coins-and-medals");
+    await subcategory.click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await expect(
+      page.getByRole("listbox").locator('[data-value="archaeological-material"]'),
+    ).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await chooseOption(subcategory, "coins-and-medals");
     await expect(page.getByText("Documentation required", { exact: true })).toBeVisible();
-    await page.getByLabel("Subcategory", { exact: true }).selectOption("clocks-and-watches");
+    await chooseOption(page.getByLabel("Subcategory", { exact: true }), "clocks-and-watches");
     await expect(page.getByText("Standard review", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Save draft" }).click();
     await expect(page.getByRole("status")).toHaveText("Draft saved.");
     itemId = new URL(page.url()).searchParams.get("item");
     expect(itemId).toBeTruthy();
-    await expect(page.getByLabel("Category", { exact: true })).toHaveValue(
+    await expect(page.getByLabel("Category", { exact: true })).toHaveAttribute(
+      "value",
       "antiques-and-collectibles",
     );
-    await expect(page.getByLabel("Subcategory", { exact: true })).toHaveValue("clocks-and-watches");
+    await expect(page.getByLabel("Subcategory", { exact: true })).toHaveAttribute(
+      "value",
+      "clocks-and-watches",
+    );
     await page.getByLabel("Item title").fill("Updated clock");
     await page.getByRole("button", { name: "Save draft" }).click();
     await expect(page.getByRole("link", { name: "Updated clock" })).toBeVisible();
@@ -162,8 +173,8 @@ test("a reviewer can request changes and approve an updated seller submission", 
     const title = `Review clock ${sellerId}`;
     await page.goto("/en/account/items");
     await page.getByLabel("Item title").fill(title);
-    await page.getByLabel("Category", { exact: true }).selectOption("antiques-and-collectibles");
-    await page.getByLabel("Subcategory", { exact: true }).selectOption("clocks-and-watches");
+    await chooseOption(page.getByLabel("Category", { exact: true }), "antiques-and-collectibles");
+    await chooseOption(page.getByLabel("Subcategory", { exact: true }), "clocks-and-watches");
     await page.getByRole("button", { name: "Save draft" }).click();
     await expect(page.getByRole("status")).toHaveText("Draft saved.");
     await page.getByRole("button", { name: "Submit for review" }).click();

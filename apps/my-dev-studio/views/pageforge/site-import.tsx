@@ -5,7 +5,6 @@ import { useActionState } from "react";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { sitesPath } from "@/services/pageforge/builder-paths";
 import type { TransferReview } from "@/services/pageforge/transfer-source";
@@ -121,9 +120,9 @@ export function SiteImportView({
       tabIndex={-1}
     >
       <div>
-        <StudioButton href={sitesPath} variant="link">
+        <Button href={sitesPath} presentation="expressive" variant="link">
           All sites
-        </StudioButton>
+        </Button>
         <h1 className="text-3xl font-semibold">Import a site</h1>
       </div>
       {error && Object.hasOwn(errors, error) && (

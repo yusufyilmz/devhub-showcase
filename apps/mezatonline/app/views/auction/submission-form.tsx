@@ -12,14 +12,13 @@ import { Banner } from "../../components/banner";
 import { Button } from "../../components/button";
 import { Input } from "../../components/input";
 import { Label } from "../../components/label";
-import { NativeSelect, NativeSelectOption } from "../../components/native-select";
+import { SelectField, SelectOption } from "../../components/select-field";
 
 type Labels = Messages["auctionSubmissions"];
 type Action = (form: FormData) => Promise<void>;
 type Item = { id: string; title: string };
 
-const stageClassName =
-  "grid min-w-0 gap-3 rounded-xl border bg-secondary/25 px-4 pb-4 [&_[data-slot=native-select-wrapper]]:w-full";
+const stageClassName = "grid min-w-0 gap-3 rounded-xl border bg-secondary/25 px-4 pb-4";
 
 function lira(amount?: number | null) {
   return amount == null ? "" : (amount / 100).toFixed(2);
@@ -74,22 +73,20 @@ export function SubmissionForm({
               <SharedInput name="itemId" type="hidden" unstyled value={selected.item_id} />
             </>
           ) : (
-            <NativeSelect
+            <SelectField
               className="min-h-11"
               defaultValue={itemId ?? ""}
               id="auction-item"
               name="itemId"
+              placeholder={labels.chooseItem}
               required
             >
-              <NativeSelectOption disabled value="">
-                {labels.chooseItem}
-              </NativeSelectOption>
               {items.map((item) => (
-                <NativeSelectOption key={item.id} value={item.id}>
+                <SelectOption key={item.id} value={item.id}>
                   {item.title}
-                </NativeSelectOption>
+                </SelectOption>
               ))}
-            </NativeSelect>
+            </SelectField>
           )}
         </div>
       </Stage>

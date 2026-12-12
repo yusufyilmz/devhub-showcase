@@ -3,6 +3,7 @@ import { type ReactNode, useId } from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
+import { Typography } from "../../typography/typography";
 
 export type MediaPickerItem = {
   id: string;
@@ -47,10 +48,14 @@ export function MediaPicker({
       data-state={state}
     >
       <header className="grid gap-xs">
-        <h2 className="text-lg font-semibold" id={headingId}>
+        <Typography as="h2" className="text-lg font-semibold" id={headingId} variant="inherit">
           {title}
-        </h2>
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        </Typography>
+        {description && (
+          <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+            {description}
+          </Typography>
+        )}
       </header>
       <div className="flex flex-wrap gap-s">
         {onUpload && (
@@ -65,29 +70,37 @@ export function MediaPicker({
         )}
       </div>
       {state === "needs-approval" && (
-        <p className="text-sm text-muted-foreground" role="status">
+        <Typography
+          as="p"
+          className="text-sm text-muted-foreground"
+          role="status"
+          variant="inherit"
+        >
           Approve this asset before publishing it.
-        </p>
+        </Typography>
       )}
       {items.length > 0 ? (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-s">
           {items.map((item) => (
             <li className="min-w-0" key={item.id}>
-              <button
+              <Button
                 aria-pressed={selected === item.id}
                 className="grid w-full min-w-0 gap-xs rounded-lg border border-border p-xs text-start text-sm wrap-anywhere aria-pressed:border-primary aria-pressed:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60"
                 disabled={!onSelect || item.disabled}
                 onClick={() => onSelect?.(item.id)}
                 type="button"
+                unstyled
               >
                 {item.preview}
                 <span>{item.label}</span>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">No images yet.</p>
+        <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+          No images yet.
+        </Typography>
       )}
       {status && (
         <div className="text-sm text-muted-foreground" role="status">

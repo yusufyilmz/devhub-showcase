@@ -46,7 +46,10 @@ describe("ChatComposer", () => {
     expect(document.activeElement).toBe(field);
     expect(field).toHaveProperty("readOnly", true);
     fireEvent.keyDown(field, { key: "Enter" });
-    fireEvent.click(screen.getByRole("button", { name: "Stop generating" }));
+    const stop = screen.getByRole("button", { name: "Stop generating" });
+    stop.focus();
+    fireEvent.click(stop);
+    expect(document.activeElement).toBe(field);
     expect(onStop).toHaveBeenCalledOnce();
     expect(props.onSubmit).not.toHaveBeenCalled();
 

@@ -1,41 +1,48 @@
-import type { ComponentProps } from "react";
-
 import { cn } from "cn";
 import { Search, X } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Input } from "../../forms/input";
+import { Input, type InputProps } from "../../forms/input";
 
-export type SearchFieldProps = Omit<ComponentProps<"input">, "type" | "size"> & {
+export type SearchFieldProps = Omit<InputProps, "type" | "leadingIcon" | "unstyled"> & {
   /** Required: the search field needs a name for assistive technology. */
   "aria-label": string;
   /** Shows a clear button while the field has a value. */
   onClear?: () => void;
+  /** Styles the input without changing the enclosing search region. */
+  inputClassName?: string;
 };
 
 /** A search box with a leading glyph and an optional clear action. */
-export function SearchField({ className, onClear, value, ...props }: SearchFieldProps) {
-  const hasValue = value !== undefined && value !== "";
+export function SearchField({
+  className,
+  inputClassName,
+  onClear,
+  value,
+  ...props
+}: SearchFieldProps) {
+  const showClear = Boolean(value && onClear && !props.disabled && !props.readOnly);
 
   return (
     <search
       className={cn("relative flex w-full min-w-0 items-center", className)}
       data-slot="search-field"
     >
-      <Search
-        aria-hidden="true"
-        className="pointer-events-none absolute left-(--spacing-sm) size-6 text-muted-foreground"
-      />
       <Input
-        className="pl-[calc(var(--spacing-sm)+1.5rem+var(--spacing-s))] pr-9 [&::-webkit-search-cancel-button]:appearance-none"
+        className={cn(
+          "[&::-webkit-search-cancel-button]:appearance-none",
+          showClear && "pe-9",
+          inputClassName,
+        )}
+        leadingIcon={<Search />}
         type="search"
         value={value}
         {...props}
       />
-      {hasValue && onClear ? (
+      {showClear ? (
         <Button
           aria-label="Clear search"
-          className="absolute right-1 text-muted-foreground"
+          className="absolute end-1 text-muted-foreground"
           onClick={onClear}
           presentation="icon"
           size="xs"

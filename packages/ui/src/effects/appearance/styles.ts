@@ -75,6 +75,7 @@ export function effectRecipe(key: string): EffectRecipe | undefined {
   if (key === "effect-border-width") return { "data-border-effect": "gradient" };
   if (key.startsWith("effect-beam-")) return { "data-border-effect": "beam" };
   if (key === "effect-shine-opacity") return { "data-border-effect": "shine" };
+  if (key === "effect-pattern-size") return { "data-background-effect": "grid" };
   if (key.startsWith("effect-mask-")) return { "data-mask": "feathered" };
   return undefined;
 }

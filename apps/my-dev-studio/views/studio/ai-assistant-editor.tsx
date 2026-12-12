@@ -13,13 +13,12 @@ import {
   applyAiEdit,
 } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { Textarea as LibraryTextarea } from "@shared/ui/textarea";
-import { Card } from "@shared/ui_old/cards";
 import { StudioChatScreen } from "@shared/ui_old/chat";
 import { AssistantFeedback, AssistantTools, ProposalComparison } from "@shared/ui_old/portfolio";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { applyAccountPreferenceCommand } from "./account-preference-command";
 
@@ -93,7 +92,7 @@ function AssistantNotice({ availability }: { availability: Availability | null }
 export function AiAssistantEditor(props: Props) {
   if (props.managed)
     return (
-      <Card asChild layout="plain" surface="portfolio">
+      <Card asChild layout="plain">
         <section className="editor-card min-w-0 rounded-xl border-0! bg-card p-md">
           <h2>Private AI assistant</h2>
           <p>This assistant is available only in your own portfolio workspace.</p>
@@ -264,7 +263,7 @@ function AssistantWorkspace({
       />
     );
   return (
-    <Card asChild layout="plain" surface="portfolio">
+    <Card asChild layout="plain">
       <section className="editor-card min-w-0 rounded-xl border-0! bg-card p-md">
         <h2>Private AI assistant</h2>
         <p>
@@ -308,13 +307,14 @@ function AssistantWorkspace({
           rows={4}
           value={message}
         />
-        <StudioButton
+        <Button
           disabled={!availability?.enabled || !canGenerate(profileId, message, task, busy)}
           onClick={generate}
+          presentation="expressive"
           type="button"
         >
           {busy ? "Preparing proposal…" : "Generate proposal"}
-        </StudioButton>
+        </Button>
         {busy && <p role="status">Reviewing your draft…</p>}
         {error && <p role="alert">{error}</p>}
         {status && <p role="status">{status}</p>}
@@ -331,18 +331,19 @@ function AssistantWorkspace({
           />
         )}
         {undo && (
-          <StudioButton
+          <Button
             disabled={busy || undo.after !== current}
             onClick={() => {
               onChange(undo.before);
               setUndo(null);
               setStatus("AI changes undone in your draft.");
             }}
+            presentation="expressive"
             type="button"
             variant="subtle"
           >
             Undo AI changes
-          </StudioButton>
+          </Button>
         )}
       </section>
     </Card>
@@ -421,12 +422,17 @@ function ProposalReview({
           <ProposalComparison after={JSON.parse(change.value)} before={profile[change.field]} />
         </div>
       ))}
-      <StudioButton disabled={stale || selected.length === 0} onClick={apply} type="button">
+      <Button
+        disabled={stale || selected.length === 0}
+        onClick={apply}
+        presentation="expressive"
+        type="button"
+      >
         Apply selected changes to draft
-      </StudioButton>{" "}
-      <StudioButton onClick={discard} type="button" variant="subtle">
+      </Button>{" "}
+      <Button onClick={discard} presentation="expressive" type="button" variant="subtle">
         Discard proposal
-      </StudioButton>
+      </Button>
     </section>
   );
 }

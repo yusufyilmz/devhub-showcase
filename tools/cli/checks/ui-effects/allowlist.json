@@ -70,9 +70,9 @@
     "reason": "QuickLinkItem carries the hover transition."
   },
   {
-    "component": "navigation/section-navigator",
+    "component": "effects/navigator",
     "effect": "motion",
-    "reason": "SectionNavigatorItem carries the hover transition."
+    "reason": "NavigatorItem carries the hover transition."
   },
   {
     "component": "overlays/context-menu",
@@ -205,7 +205,7 @@
     "reason": "Keep the existing in-page value; The Figma update is pending."
   },
   {
-    "component": "socials/comments",
+    "component": "socials/comment:Comments",
     "effect": "shadow-xs",
     "reason": "Keep the existing in-page value; The Figma update is pending."
   },

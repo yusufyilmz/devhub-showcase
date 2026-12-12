@@ -1,7 +1,7 @@
 import { type ComponentProps, useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { ChatInput } from "./ChatInput";
 
@@ -77,12 +77,15 @@ export const Disabled: Story = {
 };
 
 export const Interaction: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole("textbox", { name: "Message" });
     await userEvent.type(field, "Hello{Shift>}{Enter}{/Shift}there");
     await expect(field).toHaveValue("Hello\nthere");
-    await userEvent.type(field, "{Enter}");
+    await userEvent.click(canvas.getByRole("button", { name: "Clear" }));
+    await expect(field).toHaveFocus();
+    await expect(field).toHaveValue("");
+    await expect(canvas.getByRole("button", { name: "Send" })).toBeDisabled();
+    await userEvent.keyboard("Ready{Enter}");
     await expect(field).toHaveValue("");
   },
   render: (args) => <ControlledInput {...args} />,

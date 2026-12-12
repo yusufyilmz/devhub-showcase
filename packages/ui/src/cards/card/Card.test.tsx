@@ -166,4 +166,37 @@ describe("Card", () => {
     expect(screen.getByRole("heading", { name: "Visitors" })).toBeTruthy();
     expect(screen.getByText("+12%").getAttribute("data-slot")).toBe("card-action");
   });
+
+  it("paints a material and a border effect on its own surface, also when slotted", () => {
+    render(
+      <Card asChild borderEffect="beam" material="metallic">
+        <a href="/work">Selected work</a>
+      </Card>,
+    );
+    const link = screen.getByRole("link", { name: "Selected work" });
+    expect(link.getAttribute("data-material")).toBe("metallic");
+    expect(link.getAttribute("data-border-effect")).toBe("beam");
+    expect(link.getAttribute("data-effect-allow-continuous")).toBe("1");
+  });
+
+  it("draws a composition as atmosphere, light, material and border", () => {
+    const { container } = render(<Card composition="studio-glass" title="Glass" />);
+    const card = screen.getByRole("article");
+    expect(card.getAttribute("data-material")).toBe("glass");
+    expect(card.getAttribute("data-border-effect")).toBe("gradient");
+    expect(card.className).toContain("overflow-hidden");
+    const effect = container.querySelector("[data-background-effect='mesh']");
+    expect(effect?.getAttribute("aria-hidden")).toBe("true");
+    const light = container.querySelector("[data-slot='card-lighting']");
+    expect(light?.getAttribute("data-lighting")).toBe("directional");
+    expect(light?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("keeps edge light on the surface and drops the shimmer when a border effect owns it", () => {
+    const { container } = render(<Card composition="premium-beam" shimmer />);
+    const card = screen.getByRole("article");
+    expect(card.getAttribute("data-lighting")).toBe("edge");
+    expect(card.className).not.toContain("motion-border-shimmer");
+    expect(container.querySelector("[data-slot='card-lighting']")).toBeNull();
+  });
 });

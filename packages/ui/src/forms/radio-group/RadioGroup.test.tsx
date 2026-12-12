@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Label } from "../label/Label";
-import { RadioButton } from "../radio-button";
+import { RadioButton } from "./RadioButton";
 import { RadioGroup, RadioGroupItem } from "./RadioGroup";
 
 function Visibility({ onValueChange }: { onValueChange?: (value: string) => void }) {

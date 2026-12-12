@@ -1,5 +1,5 @@
-import { TimelineBody, TimelineHeader, TimelineItem } from "../timeline-item";
 import { Timeline } from "./Timeline";
+import { TimelineBody, TimelineHeader, TimelineItem } from "./TimelineItem";
 
 export function ReviewTimeline() {
   return (

@@ -24,9 +24,11 @@ describe("ChatTyping", () => {
     expect(root()?.className).toContain("bg-muted");
   });
 
-  it("staggers the dot animation so they pulse in turn", () => {
+  it("staggers the vertical movement without changing the opacity ramp", () => {
     const { container } = render(<ChatTyping />);
     const dots = container.querySelectorAll("[data-slot='chat-typing'] > span");
+    expect(dots.item(0).className).not.toContain("motion-pulse");
+    expect(dots.item(1).className).toContain("opacity-70");
     expect((dots[0] as HTMLElement).style.animationDelay).toBe("0ms");
     expect((dots[2] as HTMLElement).style.animationDelay).toBe("300ms");
   });

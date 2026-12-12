@@ -12,6 +12,7 @@ import {
   CarouselStatus,
 } from "../../collections/carousel";
 import { Avatar } from "../../feedback/avatar";
+import { Typography } from "../../typography/typography";
 import { Card, type CardProps } from "../card";
 
 export type CardProjectMedia = "none" | "single" | "carousel";
@@ -140,9 +141,21 @@ export function CardProject({
       <div className="flex flex-col" data-slot="card-project">
         <ProjectMedia images={images} media={media} />
         <div className="flex flex-col items-start gap-sm p-md wrap-anywhere">
-          <h3 className="text-lg font-semibold leading-5 tracking-tight">{title}</h3>
+          <Typography
+            as="h3"
+            className="text-lg font-semibold leading-5 tracking-tight"
+            variant="inherit"
+          >
+            {title}
+          </Typography>
           {showDescription && description ? (
-            <p className="text-sm leading-5 text-muted-foreground">{description}</p>
+            <Typography
+              as="p"
+              className="text-sm leading-5 text-muted-foreground"
+              variant="inherit"
+            >
+              {description}
+            </Typography>
           ) : null}
           {avatars.length > 0 ? (
             <div className="flex -space-x-2">
@@ -157,7 +170,11 @@ export function CardProject({
               ))}
             </div>
           ) : null}
-          {showTeam && team ? <p className="text-xs text-muted-foreground">{team}</p> : null}
+          {showTeam && team ? (
+            <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
+              {team}
+            </Typography>
+          ) : null}
           <ProjectActions links={links} />
           {children}
         </div>

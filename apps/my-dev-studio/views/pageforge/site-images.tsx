@@ -2,7 +2,6 @@ import type { PageForgeAsset } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { draftAssetPath } from "@/services/pageforge/builder-paths";
 
@@ -60,14 +59,15 @@ export function SiteImages({
               {asset.label} · {asset.status}
             </span>
             {asset.status !== "revoked" && (
-              <StudioButton
+              <Button
                 href={draftAssetPath(siteId, asset.id)}
+                presentation="expressive"
                 rel="noopener"
                 target="_blank"
                 variant="link"
               >
                 Inspect image
-              </StudioButton>
+              </Button>
             )}
             <form action={setApproval.bind(null, asset.id, asset.status !== "approved")}>
               <Button type="submit" variant="outline">

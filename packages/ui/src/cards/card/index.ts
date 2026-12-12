@@ -1,3 +1,9 @@
+export type {
+  EffectComposition,
+  SurfaceBorderEffect,
+  SurfaceLighting,
+  SurfaceMaterial,
+} from "../../effects/surface/types";
 export { Card } from "./Card";
 export {
   CardAction,

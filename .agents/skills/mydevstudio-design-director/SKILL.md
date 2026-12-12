@@ -63,7 +63,7 @@ For cross-app work, classify each candidate as **reuse unchanged**, **compose/ad
 - Cover owns navigation and guides. Tokens & Themes and Typography own foundations. UI categories own reusable masters. Assets owns shared artwork. Customizers owns value-selection controls.
 - Sections consume foundations and shared UI. Platform owns Marketing, Studio and Library compositions. User Websites and User Applications consume existing masters. Prototype copies stay linked; archive pointers stay historical.
 - Mezatonline owns a separate product page group in the same requested Figma file. Its marketplace screens are not Studio screens or PageForge user-app templates. Reuse `01`/`02` foundations/UI and suitable `03` sections; verify current destinations before adding or moving pages. Keep the category register and task links in the active Mezatonline plan.
-- Start UI and Section Library folder work in the [master UI audit](../../../docs/designs/ui-token-effect-audit.md#active-ui-plans). Choose Design Library, Sections, Chat, Socials or Planning by master ownership. Check reuse first and record evidence in the owning plan. Record verified handoffs in the [Figma UI Ready log](../../../docs/designs/figma-ui-ready.md).
+- Start UI and Section Library folder work in the [master UI audit](../../../docs/designs/ui-token-effect-audit.md#active-ui-plans). Choose Design Library, Sections, Editors & Customizers, Chat, Socials or Planning by master ownership. Check reuse first and record evidence in the owning plan. Follow the [Figma UI handoff](../../../docs/designs/figma-ui-ready.md).
 - Use the [Design Library plan](../../plans/2026-12-12-ui-design-library.md) for native library additions and the [page review order](../../plans/mydevstudio-page-creation-and-editing-plan.md#page-review-order) for Pages. Use the [Storybook and Code Connect workflow](../../../docs/designs/ui-storybook-qa.md#code-connect-migration) for React implementation, mappings and publication. Transfer the reviewed family record at handoff.
 
 ## Safeguards
@@ -87,7 +87,7 @@ For agents working in a connected Figma file, choose tools by the decision at ha
 - For usage, read an existing Component Tracker report in the canvas. Follow an instance to its main component, inspect the actual variants, and check consumers on active pages. Exclude archives and generated report previews from active usage counts. Record the scope of any figure used to prioritize a change.
 - For contrast, inspect the resolved foreground and background for the selected theme and state, then calculate the contrast ratio for solid colors. For gradients or imagery, check the rendered area behind the text. Record checks actually performed. A Figma Community plugin such as Stark or Component Tracker needs its own callable integration for an agent to run it directly.
 
-For React UI, follow [Storybook integration](references/storybook-integration.md). Upstream `/ui-review` reviews implemented stories, not Figma; keep it separate and unchanged, and do not claim it ran unless it was invoked and evidenced.
+For React UI, match the master ID to [current exports](../../../packages/ui/package.json), [theme tokens](../../../packages/theme/src/tokens) and the colocated story. Follow [Storybook integration](references/storybook-integration.md). Upstream `/ui-review` reviews implemented stories, not Figma; keep it separate and unchanged, and do not claim it ran unless it was invoked and evidenced.
 
 ## Verification and handoff
 

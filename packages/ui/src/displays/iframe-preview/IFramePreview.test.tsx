@@ -1,11 +1,17 @@
 // @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { IFramePreview } from "./IFramePreview";
 
 describe("IFramePreview", () => {
+  beforeAll(() => {
+    Element.prototype.scrollIntoView = vi.fn();
+    Element.prototype.hasPointerCapture = vi.fn(() => false);
+    Element.prototype.releasePointerCapture = vi.fn();
+  });
+
   afterEach(cleanup);
 
   it("shows the invalid message instead of a frame for an unsafe URL", () => {
@@ -43,7 +49,9 @@ describe("IFramePreview", () => {
   it("scales the frame when the visitor picks another zoom level", () => {
     const { container } = render(<IFramePreview scale={1} url="https://example.com" />);
 
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0.5" } });
+    const zoom = screen.getByRole("combobox", { name: "Zoom" });
+    fireEvent.keyDown(zoom, { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("option", { name: "50%" }), { key: "Enter" });
 
     const frame = container.querySelector("iframe") as HTMLIFrameElement;
     expect(frame.style.transform).toBe("scale(0.5)");

@@ -5,7 +5,7 @@ import { BlogPost } from "./BlogPost";
 
 const cover = {
   alt: "An illustrated view through a window over a field",
-  src: new URL("../artwork/article-window.svg?no-inline", import.meta.url).href,
+  src: "/artwork/editorial/article-window.svg",
 };
 
 const meta = {
@@ -16,7 +16,7 @@ const meta = {
       bylineImageSrc: new URL("../artwork/article-avatar.png?no-inline", import.meta.url).href,
       initials: "MO",
       name: "Mira Okafor",
-      portraitSrc: new URL("../artwork/article-portrait.svg?no-inline", import.meta.url).href,
+      portraitSrc: "/artwork/editorial/article-portrait.svg",
     },
     blocks: [
       {
@@ -92,12 +92,12 @@ export const Carousel: Story = {
         {
           alt: "Illustrated coast",
           id: "research",
-          src: new URL("../artwork/blog-coast.svg?no-inline", import.meta.url).href,
+          src: "/artwork/editorial/blog-coast.svg",
         },
         {
           alt: "Illustrated forest",
           id: "forest",
-          src: new URL("../artwork/blog-forest.svg?no-inline", import.meta.url).href,
+          src: "/artwork/editorial/blog-forest.svg",
         },
       ],
       kind: "carousel",

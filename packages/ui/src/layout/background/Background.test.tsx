@@ -2,6 +2,7 @@
 import { cleanup, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { fakeScrollBox } from "../../effects/scroll/testing";
 import { Background, customGradientImage } from "./Background";
 
 function layer(container: HTMLElement, name: string) {
@@ -160,8 +161,10 @@ describe("Background", () => {
     ["wide", "wide", 24, 72, 72, 18, 0.13, 0.07, 0.049],
   ] as const)(
     "matches %s dots and %s grid and line masters",
-    (dots, preset, step, width, height, pitch, dotAlpha, gridAlpha, lineAlpha) => {
-      const { container } = render(<Background dots={dots} grid={preset} lines={preset} />);
+    (dots, composition, step, width, height, pitch, dotAlpha, gridAlpha, lineAlpha) => {
+      const { container } = render(
+        <Background dots={dots} grid={composition} lines={composition} />,
+      );
       const d = (layer(container, "dots") as HTMLElement).style;
       const g = (layer(container, "grid") as HTMLElement).style;
       const l = (layer(container, "lines") as HTMLElement).style;
@@ -194,5 +197,111 @@ describe("Background", () => {
     expect(mask.style.getPropertyValue("--background-mask-x")).toBe("40%");
     expect(mask.style.getPropertyValue("--background-mask-y")).toBe("20%");
     expect(mask.style.getPropertyValue("--background-mask-radius")).toBe("80%");
+  });
+
+  it("puts a material on the surface itself instead of behind a fill layer", () => {
+    const { container } = render(<Background material="iridescent">Content</Background>);
+    const root = container.querySelector('[data-slot="background"]');
+
+    expect(root?.getAttribute("data-material")).toBe("iridescent");
+    expect(layer(container, "surface")).toBeNull();
+  });
+
+  it("draws a composition and lets one prop override it", () => {
+    const { container } = render(
+      <Background composition="premium-beam" effect="waves">
+        Content
+      </Background>,
+    );
+    const root = container.querySelector('[data-slot="background"]');
+
+    expect(root?.getAttribute("data-effect")).toBe("waves");
+    expect(root?.getAttribute("data-border-effect")).toBe("beam");
+    expect(root?.getAttribute("data-material")).toBe("frosted");
+    expect(root?.getAttribute("data-lighting")).toBe("edge");
+  });
+
+  it("paints non-edge light on its own hidden layer", () => {
+    const { container } = render(<Background lighting="accent">Content</Background>);
+
+    expect(layer(container, "lighting")?.getAttribute("data-lighting")).toBe("accent");
+    expect(layer(container, "lighting")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("adds no scroll controls unless asked", () => {
+    const { container } = render(<Background>Content</Background>);
+    expect(container.children).toHaveLength(1);
+    expect(screen.queryByRole("button", { hidden: true })).toBeNull();
+  });
+
+  it("adds the scroll controls around the surface", () => {
+    const { container } = render(
+      <>
+        <section id="one" />
+        <section id="two" />
+        <Background scrollButton={["one", "two"]} scrollProgress scrollToTop>
+          Content
+        </Background>
+      </>,
+    );
+    expect(container.querySelector('[data-slot="scroll-progress"]')).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Scroll to next section" })).toBeTruthy();
+    // One control at a time: the next button turns into back to top instead of adding a second one.
+    expect(container.querySelector('[data-slot="scroll-to-top"]')).toBeNull();
+  });
+
+  it("adds its own back to top when there is no next button", () => {
+    const { container } = render(<Background scrollToTop>Content</Background>);
+    expect(container.querySelector('[data-slot="scroll-to-top"]')).toBeTruthy();
+  });
+
+  it("holds a revealing surface back until it is scrolled to, even when jumped past", () => {
+    const box = document.createElement("div");
+    box.style.overflowY = "auto";
+    document.body.append(box);
+    const scrollTo = fakeScrollBox(box);
+    let position = 600;
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = () => new DOMRect(0, position, 300, 100);
+    box.getBoundingClientRect = () => new DOMRect(0, 0, 300, 200);
+    render(<Background reveal>Content</Background>, { container: box });
+    const root = box.querySelector<HTMLElement>('[data-slot="background"]');
+    expect(root?.hasAttribute("data-reveal")).toBe(true);
+    expect(root?.dataset.seen).toBe("false");
+
+    position = -500;
+    scrollTo(900);
+    expect(root?.hasAttribute("data-seen")).toBe(false);
+
+    position = 600;
+    scrollTo(0);
+    expect(root?.hasAttribute("data-seen")).toBe(false);
+    HTMLElement.prototype.getBoundingClientRect = original;
+    box.remove();
+  });
+
+  it("feeds the scroll distance to parallax layers", () => {
+    const box = document.createElement("div");
+    box.style.overflowY = "auto";
+    document.body.append(box);
+    const scrollTo = fakeScrollBox(box);
+    let position = 0;
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = () => new DOMRect(0, position, 300, 400);
+    box.getBoundingClientRect = () => new DOMRect(0, 0, 300, 200);
+    render(
+      <Background effect="aurora" parallax>
+        Content
+      </Background>,
+      { container: box },
+    );
+    const root = box.querySelector<HTMLElement>('[data-slot="background"]');
+    expect(root?.querySelector("[data-parallax] [data-layer]")).toBeTruthy();
+
+    position = -120;
+    scrollTo(120);
+    expect(root?.style.getPropertyValue("--scroll-top")).toBe("120");
+    HTMLElement.prototype.getBoundingClientRect = original;
+    box.remove();
   });
 });

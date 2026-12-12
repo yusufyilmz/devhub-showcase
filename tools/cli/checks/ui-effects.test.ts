@@ -1,11 +1,40 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
 
-import { codeFlags, figmaGaps, liveFlags, liveGaps, unlisted } from "./ui-effects.ts";
+import { audit, codeFlags, figmaGaps, liveFlags, liveGaps, unlisted } from "./ui-effects.ts";
 
 describe("scoped Figma export", () => {
+  it("includes each shared template entry under its source folder alongside standalone mappings", () => {
+    const repo = mkdtempSync(join(tmpdir(), "ui-effects-"));
+    try {
+      const src = join(repo, "packages/ui/src");
+      mkdirSync(join(repo, "packages/ui_old/src"), { recursive: true });
+      mkdirSync(join(src, "socials/activity"), { recursive: true });
+      writeFileSync(
+        join(src, "Other.figma.ts"),
+        "// url=https://figma.com/design/test?node-id=1-3",
+      );
+      const components = ["ActivityItem", "ActivityItemLoading"].map((component, index) => ({
+        component,
+        source: `packages/ui/src/socials/activity/${component}.tsx`,
+        url: `https://figma.com/design/test?node-id=1-${index + 1}`,
+      }));
+      writeFileSync(
+        join(src, "socials/activity/Activity.figma.batch.json"),
+        JSON.stringify({ components, templateFile: "./Activity.figma.batch.ts" }),
+      );
+      const { nodeIds, rows } = audit(repo);
+      expect(nodeIds).toEqual(["1:1", "1:2", "1:3"]);
+      expect(rows.map((row) => row.component)).toContain("socials/activity:ActivityItemLoading");
+    } finally {
+      rmSync(repo, { force: true, recursive: true });
+    }
+  });
+
   it("reads only mapped nodes on the selected page and keeps native and prototype motion", async () => {
     const script = readFileSync(new URL("./ui-effects/figma-export.js", import.meta.url), "utf8");
     const nodes = [

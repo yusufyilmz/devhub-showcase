@@ -1,6 +1,6 @@
 # Sections · structure and templates
 
-Use the [master UI audit](../../docs/designs/ui-token-effect-audit.md) for every category, including reused Design Library controls. Follow the [December 12 Section Builder contract](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [existing board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752). Keep a single registry, renderer and editing path.
+Use the [master UI audit](../../docs/designs/ui-token-effect-audit.md) for every category, including reused Design Library controls. Follow the [December 12 Section Builder contract](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [existing board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752). Keep a single registry, renderer and editing path. Use the [Editors plan](2026-12-12-ui-editors.md) for the controls and the PFG-137 handoff.
 
 ## Current evidence
 

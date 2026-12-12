@@ -10,9 +10,10 @@ Choose the plan that owns the master. Use this same audit for every plan. Each p
 | --- | --- |
 | [Design Library](../../.agents/plans/2026-12-12-ui-design-library.md) | Shared foundations, controls, effects, assets and reusable components |
 | [Sections](../../.agents/plans/2026-12-12-ui-sections.md) | Structure, compositions, templates and Section Builder handoff |
+| [Editors & Customizers](../../.agents/plans/2026-12-12-ui-editors.md) | Appearance, layout choices, outline, canvas, inspectors and builder integration |
 | [Chat and AI](../../.agents/plans/2026-12-12-ui-chat.md) | Conversation, composer, assistant and companion presentation |
 | [Socials](../../.agents/plans/2026-12-12-ui-socials.md) | Activity, comments, reactions, notifications and messages |
-| [Planning](../../.agents/plans/2026-12-12-ui-planning.md) | Scheduling, availability, boards and fitness components |
+| [Planning](../../.agents/plans/2026-12-12-ui-planning.md) | Calendar, week selection, availability, boards and Fitness examples |
 
 ## 0. Define the scope
 
@@ -135,7 +136,7 @@ Check only relevant recipes. A Figma WEB binding alone does not establish a save
 | Motion / Timing scale and Easing preference | `--transition-fast`, `--transition-base`, `--transition-medium`, `--transition-smooth`, `--transition-slow` (150, 200, 300, 400, 500ms), `--easing-standard`, `--easing-emphasized`, `data-ease` and `--ease-in-out` |
 | Motion / Transition preference and Animation preference | `data-transition`, `--transition-duration`, `--transition-ease`, `--motion-scale` for functional motion. `data-animation`, `--anim-speed`, `--anim-ease`, `--motion-decor` for decoration. The transform scale `--effect-motion-scale` serves a different purpose. |
 
-**December 12 reconciliation.** Live Figma contained 56 intensity and nine accessibility variables. Besides the 46 settings and 14 recipe values, four lacked WEB bindings (shadow X offset, reduced-motion flag and two preview switches). The fifth, `visual/shadow/color`, names `--effect-ambient-shadow-color`. The current ambient recipe mixes `--foreground` with opacity instead. The live spacing binding `--spacing-section-gutter-compact` also lacked a declaration in the shared token files. Recheck these against the live source before use. Flag missing register entries and unsupported bindings without inventing utilities or double-applying alpha.
+**December 12 reconciliation.** The 56 intensity and nine accessibility variables include 46 editable settings and 15 other WEB bindings. Four have no WEB binding (shadow X offset, reduced-motion flag and two preview switches). The shared [ambient color](../../DESIGN.md#ambient-shadow) resolves foreground and opacity once. `--spacing-section-gutter-compact` follows density at 16/20/24px. Use it only where Figma binds that gutter. The Compact Section master uses `spacing/lg`.
 
 ## 4. Effects in code
 
@@ -148,7 +149,7 @@ Check only relevant recipes. A Figma WEB binding alone does not establish a save
 
 1. Inspect the complete effect stack, including inherited effects, instance overrides, inner and drop shadows, background and layer blur, glow and lighting. Group raw effects without `effectStyleId` by type, colour, alpha, offset, blur, spread, blend mode, visibility and order.
 2. Match existing `shadow/xs` through `shadow/lg`, directional `shadow/panel/<edge>` and `Background/blur/*` styles to the **whole** treatment. Preserve gradients, overlays, patterns, textures, clipping masks and shaders. Never replace a composite stack with a shadow alone. Report a missing composite style or unsupported field. Leave `Proposed Effects` unpromoted.
-3. Inspect the style's own bindings and compare resolved layers across modes. On December 12 the standard and panel shadow layers exposed no direct variable bindings. Matching the Soft values does not prove a response to shadow strength. Record static, responsive or unverified behaviour separately for Figma and CSS.
+3. Inspect the style's own bindings and compare resolved layers across modes. The December 12 Editors check confirmed that Figma `shadow/xs` through `shadow/lg` follow strength in Light and Dark. All 32 combinations matched the bound color opacity, including zero at None. The four directional panel styles still have no direct color bindings. Check CSS separately.
 4. The approved master governs the design. Document intentional runtime differences, including Navigation, Calendar and VideoPlayer. Keep those masters intact. Lightbox uses `shadow/xl` in both sources.
 
 ## 6. Which components need a shadow
@@ -161,7 +162,7 @@ Keep layout wrappers, backgrounds, full-bleed artwork, editorial text and inline
 | --- | --- |
 | Input, textarea, select trigger, checkbox, unchecked radio, OTP digit, date dropdown | `xs` |
 | Slider thumb, switch thumb, resize handle | `sm` (resize handle `xs`) |
-| [Calendar](../../packages/ui/src/forms/calendar/Calendar.tsx) | Picker `lg`, [schedule](../../packages/ui/src/planning/event-calendar/EventCalendar.tsx) `md` by request. Figma uses `sm`. The inner dropdown controls keep `xs`. |
+| [DatePicker](../../packages/ui/src/forms/calendar/DatePicker.tsx) | Picker `lg`, [schedule](../../packages/ui/src/planning/event-calendar/EventCalendar.tsx) `md` by request. Figma uses `sm`. The inner dropdown controls keep `xs`. |
 | Standalone cards, including metric, project and all surfaced catalogue states | `md` |
 | Standalone Media, VideoPlayer and valid IFramePreview | One `lg` on the visible surface. Keep nested media and captions flat. VideoPlayer overrides the smaller design shadow by request. |
 | CodeBlock and LocationMap viewport | `sm` |

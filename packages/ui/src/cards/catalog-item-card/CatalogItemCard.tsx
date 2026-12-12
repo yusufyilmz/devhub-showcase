@@ -2,6 +2,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 
 import { Button, buttonVariants } from "../../actions/button";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 import { Card } from "../card";
 
 export type CatalogItemKind = "app" | "content" | "page" | "template";
@@ -106,9 +107,31 @@ export function CatalogItemCard({
         </div>
       ) : null}
       <div className="grid min-w-0 gap-s wrap-anywhere">
-        <h3 className="text-2xl font-semibold leading-7.25 text-foreground">{title}</h3>
-        {summary ? <p className="text-base leading-6 text-muted-foreground">{summary}</p> : null}
-        {metadata ? <p className="text-xs leading-4.5 text-muted-foreground">{metadata}</p> : null}
+        <Typography
+          as="h3"
+          className="text-2xl font-semibold leading-7.25 text-foreground"
+          variant="inherit"
+        >
+          {title}
+        </Typography>
+        {summary ? (
+          <Typography
+            as="p"
+            className="text-base leading-6 text-muted-foreground"
+            variant="inherit"
+          >
+            {summary}
+          </Typography>
+        ) : null}
+        {metadata ? (
+          <Typography
+            as="p"
+            className="text-xs leading-4.5 text-muted-foreground"
+            variant="inherit"
+          >
+            {metadata}
+          </Typography>
+        ) : null}
       </div>
       {primaryAction || secondaryAction ? (
         <div className="flex flex-wrap items-center justify-between gap-s">

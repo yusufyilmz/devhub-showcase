@@ -20,8 +20,8 @@ import {
 } from "@shared/types/fitness";
 import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
+import { ChatComposer } from "@shared/ui/chat-composer";
 import { Label } from "@shared/ui/label";
-import { ChatComposer } from "@shared/ui_old/chat";
 import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { NotificationNow, ShoppingDraft } from "./assistant-utilities";

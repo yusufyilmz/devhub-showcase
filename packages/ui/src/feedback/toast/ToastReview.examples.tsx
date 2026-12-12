@@ -3,8 +3,9 @@ import { useRef, useState } from "react";
 import { FolderOpen } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { MotionPresence } from "../../motion/presence";
+import { MotionPresence } from "../../motion";
 import { ThemeScope } from "../../theme/theme-scope";
+import { Typography } from "../../typography/typography";
 import { Badge } from "../badge";
 import { Banner } from "../banner";
 import { Chip } from "../chip";
@@ -53,15 +54,21 @@ export function ToastReviewExamples() {
   return (
     <div className="grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
       <section className="grid content-start gap-sm">
-        <h3 className="font-medium">Toast dismissal and restoration</h3>
+        <Typography as="h3" className="font-medium" variant="inherit">
+          Toast dismissal and restoration
+        </Typography>
         <ToastLifecycleExample />
       </section>
       <section className="grid content-start gap-sm">
-        <h3 className="font-medium">Tag removal and restoration</h3>
+        <Typography as="h3" className="font-medium" variant="inherit">
+          Tag removal and restoration
+        </Typography>
         <RemovableTag />
       </section>
       <section className="grid content-start gap-sm">
-        <h3 className="font-medium">Progress value change</h3>
+        <Typography as="h3" className="font-medium" variant="inherit">
+          Progress value change
+        </Typography>
         <ProgressValueChange />
       </section>
     </div>
@@ -132,18 +139,26 @@ export function SelectionAndDismissal() {
           mode={mode}
           {...theme}
         >
-          <h3 className="font-medium">{label}</h3>
-          <p className="text-sm">Selection</p>
+          <Typography as="h3" className="font-medium" variant="inherit">
+            {label}
+          </Typography>
+          <Typography as="p" className="text-sm" variant="inherit">
+            Selection
+          </Typography>
           <ChipPair />
           <ChipPair focused />
-          <p className="text-sm">Toast dismissal</p>
+          <Typography as="p" className="text-sm" variant="inherit">
+            Toast dismissal
+          </Typography>
           {messages.map((entry) => (
             <div className="grid gap-s" key={entry.severity}>
               <DismissalSample {...entry} />
               <DismissalSample {...entry} focused />
             </div>
           ))}
-          <p className="text-sm">Destructive status</p>
+          <Typography as="p" className="text-sm" variant="inherit">
+            Destructive status
+          </Typography>
           <Badge variant="destructive">Publish failed</Badge>
         </ThemeScope>
       ))}
@@ -161,9 +176,9 @@ function LoadingPanel({ reduceMotion = false }: { reduceMotion?: boolean }) {
       className="grid content-start gap-md rounded-xl bg-muted p-md text-foreground"
       mode={reduceMotion ? "dark" : "light"}
     >
-      <h3 className="font-medium">
+      <Typography as="h3" className="font-medium" variant="inherit">
         {reduceMotion ? "Dark · reduced motion" : "Light · motion enabled"}
-      </h3>
+      </Typography>
       <div className="grid items-start gap-s lg:grid-cols-2">
         <Toast description="Review your draft before publishing." title="Private until published" />
         <Toast
@@ -182,12 +197,16 @@ function LoadingPanel({ reduceMotion = false }: { reduceMotion?: boolean }) {
         {tag && <Tag label="Portfolio" onRemove={() => setTag(false)} shiny variant="brand" />}
       </div>
       <div className="grid gap-s">
-        <p className="flex items-center gap-s text-muted-foreground text-sm">
+        <Typography
+          as="p"
+          className="flex items-center gap-s text-muted-foreground text-sm"
+          variant="inherit"
+        >
           <span aria-hidden="true" className="inline-flex text-primary">
             <Spinner />
           </span>
           Loading workspace…
-        </p>
+        </Typography>
         <Progress indeterminate="animated" label="Loading workspace" />
         <div className="flex items-center gap-s">
           <Skeleton className="bg-border/35" shape="circle" />

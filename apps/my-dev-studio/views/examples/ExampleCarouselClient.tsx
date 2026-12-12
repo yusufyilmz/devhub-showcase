@@ -4,9 +4,9 @@ import "@shared/ui_old/examples.css";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { type PortfolioType, portfolioTypes } from "@shared/types";
-import { Card } from "@shared/ui_old/cards";
-import { GalleryLightbox } from "@shared/ui_old/overlays";
-import { StudioButton } from "@shared/ui_old/studio-button";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { Lightbox } from "@shared/ui/lightbox";
 
 import { examplePath, type PortfolioExample } from "@/services/examples/data";
 
@@ -93,63 +93,68 @@ export function ExampleCarouselClient({
       </div>
       <div className="example-toolbar">
         <fieldset aria-label="Filter portfolio examples" className="example-filters">
-          <StudioButton
+          <Button
             aria-pressed={filter === "all"}
             onClick={() => choose("all")}
+            presentation="expressive"
             type="button"
             variant="unstyled"
           >
             All layouts
-          </StudioButton>
+          </Button>
           {portfolioTypes.map((type) => (
-            <StudioButton
+            <Button
               aria-pressed={filter === type.id}
               key={type.id}
               onClick={() => choose(type.id)}
+              presentation="expressive"
               type="button"
               variant="unstyled"
             >
               {type.name}
-            </StudioButton>
+            </Button>
           ))}
         </fieldset>
         <div className="example-controls">
           {count > 1 && (
-            <StudioButton
+            <Button
               aria-controls={id}
               aria-label={autoplayPaused ? "Play portfolio examples" : "Pause portfolio examples"}
               onClick={() => setAutoplayPaused((paused) => !paused)}
+              presentation="expressive"
               type="button"
               variant="unstyled"
             >
               <span aria-hidden="true">{autoplayPaused ? "▶" : "Ⅱ"}</span>
-            </StudioButton>
+            </Button>
           )}
         </div>
       </div>
       <div className="example-stage">
-        <StudioButton
+        <Button
           aria-controls={id}
           aria-label="Previous portfolio examples"
           className="example-nav example-nav-previous"
           disabled={position === 0}
           onClick={() => move(-1)}
+          presentation="expressive"
           type="button"
           variant="unstyled"
         >
           <span aria-hidden="true">←</span>
-        </StudioButton>
-        <StudioButton
+        </Button>
+        <Button
           aria-controls={id}
           aria-label="Next portfolio examples"
           className="example-nav example-nav-next"
           disabled={atEnd}
           onClick={() => move(1)}
+          presentation="expressive"
           type="button"
           variant="unstyled"
         >
           <span aria-hidden="true">→</span>
-        </StudioButton>
+        </Button>
         <ul
           aria-label="Portfolio examples carousel"
           className="example-track"
@@ -158,7 +163,7 @@ export function ExampleCarouselClient({
           ref={track}
         >
           {examples.map((item, itemIndex) => (
-            <Card asChild key={item.slug} layout="plain" surface="portfolio">
+            <Card asChild key={item.slug} layout="plain">
               <li className="example-card">
                 <a
                   aria-label={`Explore ${item.profile.name}'s ${item.profile.portfolioType} example`}
@@ -194,16 +199,18 @@ export function ExampleCarouselClient({
           ))}
         </ul>
       </div>
-      <GalleryLightbox
+      <Lightbox
         index={activeExample}
         items={examples.map((item) => ({
-          content: item.preview,
+          content: (
+            <div className="h-full w-full [&>.example-preview-viewport]:h-full">{item.preview}</div>
+          ),
           description: `${item.profile.portfolioType} · Fictional portfolio example`,
           href: examplePath(item.slug),
           id: item.slug,
-          thumbnail: <ExampleThumbnail item={item} />,
           title: item.profile.name,
         }))}
+        label="Gallery preview"
         onIndexChange={setActiveExample}
       />
       <div className="example-caption">

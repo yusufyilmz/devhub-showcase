@@ -27,6 +27,18 @@ function Example({ className }: { className?: string }) {
 }
 
 describe("Popover", () => {
+  it("names a search panel without rendering a visible title", async () => {
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Search</PopoverTrigger>
+        <PopoverContent aria-label="Search auctions" collisionPadding={12}>
+          <input aria-label="Keywords" />
+        </PopoverContent>
+      </Popover>,
+    );
+    expect(await screen.findByRole("dialog", { name: "Search auctions" })).toBeTruthy();
+  });
+
   it("uses density spacing and lets callers remove spacing and elevation", () => {
     const { rerender } = render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "View options" }));

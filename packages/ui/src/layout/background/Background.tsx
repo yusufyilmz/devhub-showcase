@@ -1,31 +1,20 @@
 import "./background.css";
 
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 
+import { ScrollButton } from "../../effects/scroll-button";
+import { ScrollProgress } from "../../effects/scroll-progress";
+import { ScrollToTop } from "../../effects/scroll-to-top";
+import { LightingLayer } from "../../effects/surface/LightingLayer";
+import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
+import type { SurfaceMaterial } from "../../effects/surface/types";
 import { cn } from "../../theme/cn";
 import { CursorSpotlight } from "./CursorSpotlight";
 import { EffectLayer, ImageLayer } from "./EffectLayers";
+import { ScrollMotion } from "./ScrollMotion";
 import {
   animationArtwork,
   animationClass,
-  type BackgroundAnimation,
-  type BackgroundBlur,
-  type BackgroundColorToken,
-  type BackgroundCustomGradientType,
-  type BackgroundDots,
-  type BackgroundDotsOptions,
-  type BackgroundEffect,
-  type BackgroundGradient,
-  type BackgroundGrid,
-  type BackgroundGridOptions,
-  type BackgroundImage,
-  type BackgroundLines,
-  type BackgroundLinesOptions,
-  type BackgroundMask,
-  type BackgroundMaskOptions,
-  type BackgroundOverlay,
-  type BackgroundPattern,
-  type BackgroundSurface,
   backgroundRoot,
   blurClass,
   dotsLayer,
@@ -43,52 +32,12 @@ import {
   surfaceFill,
   surfaceText,
 } from "./styles";
-
-/** A structured gradient. Colours are semantic roles, so the theme decides the hue. */
-export type BackgroundCustomGradient = {
-  type: BackgroundCustomGradientType;
-  /** Linear only, in degrees. Defaults to 135. */
-  angle?: number;
-  /** Start colour role. Defaults to `primary`. */
-  from?: BackgroundColorToken;
-  /** Optional second colour. Omit for the single-colour Figma wash. */
-  to?: BackgroundColorToken;
-  /** Radial centre, 0 to 100 percent. */
-  x?: number;
-  y?: number;
-};
-
-/** A gradient is either the named string or the structured object, never both. */
-export type BackgroundGradientChoice =
-  | { gradient?: BackgroundGradient; customGradient?: never }
-  | { gradient?: never; customGradient: BackgroundCustomGradient };
-
-export type BackgroundProps = Omit<ComponentProps<"div">, "children"> &
-  BackgroundGradientChoice & {
-    children?: ReactNode;
-    /** Solid fill and matching text colour. Default: `default`. */
-    surface?: BackgroundSurface;
-    pattern?: BackgroundPattern;
-    effect?: BackgroundEffect;
-    /** Monochrome artwork layer. It does not mask the foreground. */
-    image?: BackgroundImage;
-    /** Sits in front of the other decorative layers. */
-    overlay?: BackgroundOverlay;
-    /** Blurs what is behind the Background. */
-    blur?: BackgroundBlur;
-    /** A preset, or options for the dot size, radius, colour role and opacity. */
-    dots?: BackgroundDots | BackgroundDotsOptions;
-    /** A preset, or options for the cell size, line thickness, colour role and opacity. */
-    grid?: BackgroundGrid | BackgroundGridOptions;
-    /** A preset, or options for the angle, spacing, thickness, colour role and opacity. */
-    lines?: BackgroundLines | BackgroundLinesOptions;
-    /** Reveals a grid artwork inside a window that follows the pointer or stays centred. */
-    mask?: BackgroundMask | BackgroundMaskOptions;
-    /** Decorative motion on its own artwork layer. Reduced motion stops it. */
-    animation?: BackgroundAnimation;
-    radius?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "full";
-    shadow?: "none" | "xs" | "sm" | "md" | "lg";
-  };
+import type {
+  BackgroundColorToken,
+  BackgroundCustomGradient,
+  BackgroundMaskOptions,
+  BackgroundProps,
+} from "./types";
 
 const radiusDefault = "lg";
 const colorVar = (token: BackgroundColorToken | undefined, fallback: BackgroundColorToken) =>
@@ -142,67 +91,44 @@ function CustomGradientLayer({ customGradient }: { customGradient: BackgroundCus
   );
 }
 
-/**
- * Decorative page or section background. Every layer is optional and off by default,
- * sits behind the children, never captures the pointer and leaves the foreground unmasked.
- */
-export function Background({
-  children,
-  className,
-  style,
-  surface = "default",
-  gradient,
+/** A material is the surface itself, so no fill layer covers it. */
+function FillLayer({
+  material,
+  surface,
+}: {
+  material: SurfaceMaterial;
+  surface: NonNullable<BackgroundProps["surface"]>;
+}) {
+  if (material !== "none") return null;
+  return (
+    <div aria-hidden="true" className={cn(layerBase, surfaceFill[surface])} data-layer="surface" />
+  );
+}
+
+type DecorativeLayersProps = Pick<
+  BackgroundProps,
+  "animation" | "customGradient" | "dots" | "grid" | "image" | "lines" | "pattern"
+> & {
+  atmosphere: Exclude<BackgroundProps["effect"], "none">;
+  lighting: ReturnType<typeof resolveSurface>["lighting"];
+};
+
+/** The artwork between the surface fill and the pointer and overlay layers. */
+function DecorativeLayers({
+  animation,
+  atmosphere,
   customGradient,
-  pattern,
-  effect,
-  image,
-  overlay,
-  blur,
   dots,
   grid,
+  image,
+  lighting,
   lines,
-  mask,
-  animation,
-  radius = radiusDefault,
-  shadow = "none",
-  ...props
-}: BackgroundProps) {
-  const gradientClassName = gradient ? gradientClass[gradient] : undefined;
-  const maskOptions: BackgroundMaskOptions | undefined =
-    mask === "cursor-spotlight" ? { cursor: true } : mask === "fixed-spotlight" ? {} : mask;
-  const maskX = `${clampPercent(maskOptions?.x, 50)}%`;
-  const maskY = `${clampPercent(maskOptions?.y, 50)}%`;
-  const maskRadius = `${clampPercent(maskOptions?.radius, 35)}%`;
-
+  pattern,
+}: DecorativeLayersProps) {
   return (
-    <div
-      className={cn(backgroundRoot({ radius, shadow }), surfaceText[surface], className)}
-      data-background-animation={animation}
-      data-effect={effect}
-      data-image={image}
-      data-overlay={overlay}
-      data-pattern={pattern}
-      data-slot="background"
-      data-surface={surface}
-      style={style}
-      {...props}
-    >
-      {blur ? (
-        <div aria-hidden="true" className={cn(layerBase, blurClass[blur])} data-layer="blur" />
-      ) : null}
-      <div
-        aria-hidden="true"
-        className={cn(layerBase, surfaceFill[surface])}
-        data-layer="surface"
-      />
-      {gradientClassName ? (
-        <div
-          aria-hidden="true"
-          className={cn(layerBase, gradientClassName)}
-          data-layer="gradient"
-        />
-      ) : null}
-      {effect ? <EffectLayer effect={effect} /> : null}
+    <>
+      {atmosphere ? <EffectLayer effect={atmosphere} /> : null}
+      <LightingLayer data-layer="lighting" lighting={lighting} />
       {image ? <ImageLayer image={image} /> : null}
       {pattern ? (
         <div
@@ -243,6 +169,116 @@ export function Background({
           data-layer="animation"
         />
       ) : null}
+    </>
+  );
+}
+
+/** The scroll controls sit beside the surface, which clips its own content and may be transformed. */
+function WithScrollControls({
+  children,
+  scrollButton,
+  scrollProgress,
+  scrollToTop,
+}: Pick<BackgroundProps, "children" | "scrollButton" | "scrollProgress" | "scrollToTop">) {
+  return (
+    <>
+      {scrollProgress ? <ScrollProgress /> : null}
+      {children}
+      {scrollButton ? <ScrollButton backToTop={scrollToTop} sectionIds={scrollButton} /> : null}
+      {scrollToTop && !scrollButton ? <ScrollToTop /> : null}
+    </>
+  );
+}
+
+/**
+ * Decorative page or section background. Every layer is optional and off by default,
+ * sits behind the children, never captures the pointer and leaves the foreground unmasked.
+ */
+export function Background({
+  children,
+  className,
+  style,
+  surface = "default",
+  gradient,
+  customGradient,
+  pattern,
+  effect,
+  composition,
+  lighting,
+  material,
+  borderEffect,
+  image,
+  overlay,
+  blur,
+  dots,
+  grid,
+  lines,
+  mask,
+  animation,
+  radius = radiusDefault,
+  shadow = "none",
+  reveal = false,
+  parallax = false,
+  scrollProgress = false,
+  scrollToTop = false,
+  scrollButton,
+  ...props
+}: BackgroundProps) {
+  const gradientClassName = gradient ? gradientClass[gradient] : undefined;
+  const maskOptions: BackgroundMaskOptions | undefined =
+    mask === "cursor-spotlight" ? { cursor: true } : mask === "fixed-spotlight" ? {} : mask;
+  const maskX = `${clampPercent(maskOptions?.x, 50)}%`;
+  const maskY = `${clampPercent(maskOptions?.y, 50)}%`;
+  const maskRadius = `${clampPercent(maskOptions?.radius, 35)}%`;
+  const effects = resolveSurface({ borderEffect, composition, effect, lighting, material });
+  const atmosphere = effects.effect === "none" ? undefined : effects.effect;
+
+  const layers = (
+    <DecorativeLayers
+      animation={animation}
+      atmosphere={atmosphere}
+      customGradient={customGradient}
+      dots={dots}
+      grid={grid}
+      image={image}
+      lighting={effects.lighting}
+      lines={lines}
+      pattern={pattern}
+    />
+  );
+  const surfaceElement = (
+    <div
+      className={cn(backgroundRoot({ radius, shadow }), surfaceText[surface], className)}
+      data-background-animation={animation}
+      data-effect={atmosphere}
+      data-image={image}
+      data-overlay={overlay}
+      data-pattern={pattern}
+      data-reveal={reveal ? "" : undefined}
+      data-slot="background"
+      data-surface={surface}
+      style={style}
+      {...surfaceAttributes(effects)}
+      {...props}
+    >
+      {blur ? (
+        <div aria-hidden="true" className={cn(layerBase, blurClass[blur])} data-layer="blur" />
+      ) : null}
+      <FillLayer material={effects.material} surface={surface} />
+      {gradientClassName ? (
+        <div
+          aria-hidden="true"
+          className={cn(layerBase, gradientClassName)}
+          data-layer="gradient"
+        />
+      ) : null}
+      {parallax ? (
+        <div aria-hidden="true" className={layerBase} data-parallax="">
+          {layers}
+        </div>
+      ) : (
+        layers
+      )}
       {maskOptions?.cursor ? (
         <CursorSpotlight radius={maskRadius} x={maskX} y={maskY} />
       ) : maskOptions ? (
@@ -268,6 +304,17 @@ export function Background({
         />
       ) : null}
       {children}
+      {parallax || reveal ? <ScrollMotion parallax={parallax} reveal={reveal} /> : null}
     </div>
+  );
+
+  return (
+    <WithScrollControls
+      scrollButton={scrollButton}
+      scrollProgress={scrollProgress}
+      scrollToTop={scrollToTop}
+    >
+      {surfaceElement}
+    </WithScrollControls>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Popover as PopoverPrimitive } from "radix-ui";
 
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 import { menuShadow } from "../menu-styles";
 import { usePortalScope } from "../portal-scope";
 
@@ -12,7 +13,10 @@ export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 export const PopoverClose = PopoverPrimitive.Close;
 
-export type PopoverContentProps = {
+export type PopoverContentProps = Pick<
+  ComponentProps<typeof PopoverPrimitive.Content>,
+  "aria-label" | "collisionPadding"
+> & {
   /** Optional heading inside the panel. */
   title?: string;
   /** Optional supporting text under the heading. */
@@ -32,6 +36,8 @@ export type PopoverContentProps = {
  * an outside click, and returns focus to the trigger. Portal content spreads the theme scope.
  */
 export function PopoverContent({
+  "aria-label": ariaLabel,
+  collisionPadding,
   title,
   description,
   side = "bottom",
@@ -45,20 +51,33 @@ export function PopoverContent({
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         align={align}
-        aria-label={title}
+        aria-label={ariaLabel ?? title}
         className={cn(
           "z-50 flex w-72 flex-col gap-sm rounded-md border border-border bg-popover p-md text-popover-foreground outline-none motion-anchored",
           menuShadow,
           className,
           portal.className,
         )}
+        collisionPadding={collisionPadding}
         data-slot="popover-content"
         side={side}
         sideOffset={sideOffset}
         {...portal.attributes}
       >
-        {title ? <p className="font-medium text-sm text-popover-foreground">{title}</p> : null}
-        {description ? <p className="text-muted-foreground text-sm">{description}</p> : null}
+        {title ? (
+          <Typography
+            as="p"
+            className="font-medium text-sm text-popover-foreground"
+            variant="inherit"
+          >
+            {title}
+          </Typography>
+        ) : null}
+        {description ? (
+          <Typography as="p" className="text-muted-foreground text-sm" variant="inherit">
+            {description}
+          </Typography>
+        ) : null}
         {children}
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>

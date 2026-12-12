@@ -10,22 +10,13 @@ import { Lightbox, type LightboxItem } from "./Lightbox";
 
 const fixtures = [
   {
-    content: (
-      <Scene
-        src={
-          new URL(
-            "../../../../ui_old/src/sections/introduction-and-identity/hero/artwork/art-photo-peaks.svg?no-inline",
-            import.meta.url,
-          ).href
-        }
-      />
-    ),
+    content: <Scene src="/artwork/landscapes/art-photo-peaks.svg" />,
     description: "Alpine silhouettes beneath a quiet sky.",
     id: "night-altitude",
     title: "Night altitude",
   },
   {
-    content: <Scene src={new URL("./evening-study.svg?no-inline", import.meta.url).href} />,
+    content: <Scene src="/artwork/landscapes/evening-study.svg" />,
     description: "A quiet evening landscape.",
     href: "https://example.com/evening-study",
     id: "evening-study",

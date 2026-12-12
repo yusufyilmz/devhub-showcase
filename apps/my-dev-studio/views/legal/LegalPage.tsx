@@ -1,9 +1,11 @@
 import type { Locale } from "@shared/i18n";
 import { getMessages } from "@shared/i18n";
+import { Brand } from "@shared/ui/brand";
 import { buttonVariants } from "@shared/ui/button";
+import { SectionHeading } from "@shared/ui/section-heading";
+import { SkipLink } from "@shared/ui/skip-link";
 import { HomeFooter } from "@shared/ui_old/home-section";
-import { Brand, SkipLink } from "@shared/ui_old/navigation";
-import { SectionFrame, SectionHeading } from "@shared/ui_old/sections/section";
+import { SectionFrame } from "@shared/ui_old/sections/section";
 import { ThemeToggle } from "@shared/ui_old/theme";
 
 export function LegalPage({
@@ -19,7 +21,7 @@ export function LegalPage({
     <div className="min-h-screen bg-background text-foreground">
       <SkipLink href="#legal-content">{document.title}</SkipLink>
       <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-md px-md py-lg">
-        <Brand />
+        <Brand aria-label="MyDevStudio home" href="/" />
         <div className="flex items-center gap-sm">
           <ThemeToggle />
           <a className={buttonVariants({ variant: "outline" })} href="/login">

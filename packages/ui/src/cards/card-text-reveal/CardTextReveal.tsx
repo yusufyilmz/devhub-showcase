@@ -4,6 +4,7 @@ import { type ComponentProps, type ReactNode, useId, useState } from "react";
 
 import { ChevronDown } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
 
 export type CardTextRevealState = "closed" | "open";
@@ -46,13 +47,14 @@ export function CardTextReveal({
       data-state={resolvedState}
       {...props}
     >
-      <button
+      <Button
         aria-controls={regionId}
         aria-expanded={open}
         className="flex items-center justify-between gap-s cursor-pointer rounded-lg px-sm py-s text-left text-sm font-medium leading-4.5 focus-visible:outline-2 focus-visible:outline-ring"
         disabled={state !== undefined}
         onClick={() => setInternalOpen((value) => !value)}
         type="button"
+        unstyled
       >
         {title}
         <ChevronDown
@@ -62,7 +64,7 @@ export function CardTextReveal({
             open && "rotate-180",
           )}
         />
-      </button>
+      </Button>
       <div
         className={cn(
           "-mt-(--spacing-s) px-sm pb-(--spacing-s) text-sm leading-4.5 text-muted-foreground",

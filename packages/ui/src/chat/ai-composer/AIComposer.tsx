@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
+import { type ComponentProps, type KeyboardEvent, type ReactNode, useRef } from "react";
 
 import { cn } from "cn";
 
@@ -51,6 +51,10 @@ export function AIComposer({
   className,
   ...props
 }: AIComposerProps) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  function focusPrompt() {
+    field.current?.focus({ preventScroll: true });
+  }
   const busy = status === "generating";
   const canSubmit = value.trim().length > 0 && !busy;
 
@@ -73,11 +77,14 @@ export function AIComposer({
       <Textarea
         aria-label="Prompt"
         className="field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
-        disabled={busy}
         maxLength={maxLength}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => {
+          if (!busy) onChange(event.target.value);
+        }}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
+        readOnly={busy}
+        ref={field}
         rows={2}
         unstyled
         value={value}
@@ -87,7 +94,10 @@ export function AIComposer({
           {prompts.map((prompt) => (
             <Button
               key={prompt}
-              onClick={() => onPickPrompt?.(prompt)}
+              onClick={() => {
+                focusPrompt();
+                onPickPrompt?.(prompt);
+              }}
               size="xs"
               type="button"
               variant="outline"
@@ -101,7 +111,15 @@ export function AIComposer({
         <div className="flex flex-col items-start gap-2">
           <Toast description={errorMessage} title="Request failed" type="danger" />
           {onRetry && (
-            <Button onClick={onRetry} size="xs" type="button" variant="outline">
+            <Button
+              onClick={() => {
+                focusPrompt();
+                onRetry();
+              }}
+              size="xs"
+              type="button"
+              variant="outline"
+            >
               Retry
             </Button>
           )}
@@ -116,7 +134,10 @@ export function AIComposer({
         </div>
         <Button
           disabled={!canSubmit}
-          onClick={onSubmit}
+          onClick={() => {
+            focusPrompt();
+            onSubmit();
+          }}
           size="sm"
           type="button"
           variant={canSubmit ? "default" : "ghost"}

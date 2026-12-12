@@ -4,6 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { cn } from "cn";
 import { expect, fn } from "storybook/test";
 
+import { Button } from "../../actions/button";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { ChatBubble } from "../chat-bubble";
 import type { ChatStarterOption } from "../chat-starters";
 import { ChatWindow, type ChatWindowProps } from "./ChatWindow";
@@ -51,8 +53,8 @@ const portfolioQuestions: ChatStarterOption[] = [
 
 function InteractiveWindow(args: ChatWindowProps) {
   const [value, setValue] = useState(args.composer.value);
-  const [sent, setSent] = useState("");
-  const started = Boolean(args.started || sent);
+  const [sent, setSent] = useState<{ id: number; text: string }[]>([]);
+  const started = Boolean(args.started || sent.length);
 
   return (
     <div className={cn("mx-auto w-full", args.fit && "h-[460px]")}>
@@ -66,7 +68,7 @@ function InteractiveWindow(args: ChatWindowProps) {
           },
           onSubmit() {
             args.composer.onSubmit();
-            setSent(value);
+            setSent((messages) => [...messages, { id: messages.length, text: value }]);
             setValue("");
           },
           value,
@@ -74,11 +76,11 @@ function InteractiveWindow(args: ChatWindowProps) {
         started={started}
       >
         {args.children}
-        {sent && (
-          <ChatBubble className="max-w-3/4" variant="sent">
-            {sent}
+        {sent.map((message) => (
+          <ChatBubble arriving className="max-w-3/4" key={message.id} variant="sent">
+            {message.text}
           </ChatBubble>
-        )}
+        ))}
       </ChatWindow>
     </div>
   );
@@ -100,7 +102,7 @@ const meta = {
     titleAccent: "like to start?",
   },
   component: ChatWindow,
-  parameters: { layout: "padded" },
+  parameters: { design: figmaDesign("998:21007"), layout: "padded" },
   render: (args) => <InteractiveWindow {...args} />,
   tags: ["autodocs"],
   title: "UI/Chat/Chat Window",
@@ -109,7 +111,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+const phone = { isRotated: false, value: "phone" };
+
+export const Default: Story = { parameters: { design: figmaDesign("998:21008") } };
+
+export const StudioCompact: Story = {
+  globals: { viewport: phone },
+  parameters: { design: figmaDesign("998:21088") },
+};
 
 export const PortfolioCompact: Story = {
   args: {
@@ -122,7 +131,14 @@ export const PortfolioCompact: Story = {
     title: "What would you like to know",
     titleAccent: "about Alex?",
   },
-  globals: { mode: "dark", viewport: { isRotated: false, value: "phone" } },
+  globals: { mode: "dark", viewport: phone },
+  parameters: { design: figmaDesign("998:21242") },
+};
+
+export const PortfolioWide: Story = {
+  args: PortfolioCompact.args,
+  globals: { mode: "dark" },
+  parameters: { design: figmaDesign("998:21162") },
 };
 
 export const Conversation: Story = {
@@ -142,6 +158,37 @@ export const Conversation: Story = {
     fit: true,
     started: true,
   },
+  parameters: { design: figmaDesign("1690:3110") },
+};
+
+export const PortfolioConversationCompact: Story = {
+  ...Conversation,
+  globals: { viewport: phone },
+  parameters: { design: figmaDesign("1690:3145") },
+};
+
+export const StudioConversation: Story = {
+  args: {
+    children: (
+      <>
+        <ChatBubble className="max-w-3/4" variant="sent">
+          Help me refine my summary.
+        </ChatBubble>
+        <ChatBubble className="max-w-3/4 justify-self-start">
+          Start with the problem you solve and name a recent project that shows how you work.
+        </ChatBubble>
+      </>
+    ),
+    fit: true,
+    started: true,
+  },
+  parameters: { design: figmaDesign("998:21316") },
+};
+
+export const StudioConversationCompact: Story = {
+  ...StudioConversation,
+  globals: { viewport: phone },
+  parameters: { design: figmaDesign("998:21354") },
 };
 
 export const StarterToConversation: Story = {
@@ -149,11 +196,54 @@ export const StarterToConversation: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /Refine my summary/ }));
     const field = canvas.getByRole("textbox", { name: "Your message" });
     await expect(field).toHaveValue("Help me refine my summary.");
-    await userEvent.click(field);
+    await expect(field).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("region", { name: "Conversation" })).toHaveTextContent(
       "Help me refine my summary.",
     );
     await expect(field).toHaveFocus();
   },
+};
+
+const history = Array.from({ length: 12 }, (_, i) => `Earlier message ${i + 1}`);
+
+function StreamingThread(args: ChatWindowProps) {
+  const [reply, setReply] = useState("");
+  return (
+    <InteractiveWindow
+      {...args}
+      fit
+      started
+      status={
+        <Button
+          onClick={() => setReply((text) => (text ? `${text} experience` : "Relevant"))}
+          type="button"
+        >
+          Simulate token
+        </Button>
+      }
+    >
+      {history.map((text) => (
+        <ChatBubble key={text}>{text}</ChatBubble>
+      ))}
+      {reply && <ChatBubble arriving>{reply}</ChatBubble>}
+    </InteractiveWindow>
+  );
+}
+
+export const Streaming: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const thread = canvas.getByRole("region", { name: "Conversation" });
+    const next = canvas.getByRole("button", { name: "Simulate token" });
+    const historyItem = canvas.getByText("Earlier message 1");
+    await expect(historyItem).not.toHaveAttribute("data-arriving");
+    await userEvent.click(next);
+    const reply = canvas.getByText("Relevant");
+    await expect(reply).toHaveAttribute("data-arriving");
+    thread.scrollTop = 42;
+    await userEvent.click(next);
+    await expect(canvas.getByText("Relevant experience")).toBe(reply);
+    await expect(thread.scrollTop).toBe(42);
+  },
+  render: (args) => <StreamingThread {...args} />,
 };

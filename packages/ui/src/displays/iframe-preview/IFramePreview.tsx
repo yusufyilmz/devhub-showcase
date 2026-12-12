@@ -6,7 +6,10 @@ import { CircleAlert, ExternalLink } from "lucide-react";
 
 import { buttonVariants } from "../../actions/button";
 import { Spinner } from "../../feedback/spinner";
+import { Label } from "../../forms/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type IFramePreviewProps = {
   url: string;
@@ -28,9 +31,14 @@ export function IFramePreview({
 }: IFramePreviewProps) {
   if (!safeUrl.test(url)) {
     return (
-      <p className={cn("text-sm text-muted-foreground", className)} data-slot="iframe-preview">
+      <Typography
+        as="p"
+        className={cn("text-sm text-muted-foreground", className)}
+        data-slot="iframe-preview"
+        variant="inherit"
+      >
         {invalidMessage}
-      </p>
+      </Typography>
     );
   }
 
@@ -121,24 +129,23 @@ export function IFramePreviewSurface({
       data-state={status}
     >
       <div className="flex flex-wrap items-center justify-between gap-sm border-b border-border p-s">
-        <label
-          className="flex items-center gap-xs text-sm text-muted-foreground"
-          htmlFor={selectId}
-        >
-          <span>Zoom</span>
-          <select
-            className="h-9 rounded-md border border-border bg-card px-sm text-sm text-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring"
-            id={selectId}
-            onChange={(event) => onZoomChange(Number(event.target.value))}
-            value={zoom}
-          >
-            {levels.map((level) => (
-              <option key={level} value={level}>
-                {Math.round(level * 100)}%
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="flex items-center gap-xs text-sm text-muted-foreground">
+          <Label htmlFor={selectId} unstyled>
+            Zoom
+          </Label>
+          <Select onValueChange={(value) => onZoomChange(Number(value))} value={String(zoom)}>
+            <SelectTrigger className="text-foreground" id={selectId}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent aria-label="Zoom">
+              {levels.map((level) => (
+                <SelectItem key={level} value={String(level)}>
+                  {Math.round(level * 100)}%
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         <a
           className={buttonVariants({ size: "default", variant: "outline" })}
           href={url}

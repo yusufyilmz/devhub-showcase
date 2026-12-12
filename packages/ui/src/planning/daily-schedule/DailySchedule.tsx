@@ -5,8 +5,9 @@ import { Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
+import { Typography } from "../../typography/typography";
 import { PlanningEmpty } from "../PlanningEmpty";
-import { SchedulingActivityRow, type SchedulingActivityRowState } from "../scheduling-activity-row";
+import { SchedulingActivityRow, type SchedulingActivityRowState } from "./SchedulingActivityRow";
 
 export type DailyScheduleActivity = {
   id: string;
@@ -60,11 +61,20 @@ export function DailySchedule({
   const empty = activities.length === 0;
   return (
     <section className={className} data-layout={layout} data-slot="daily-schedule" {...props}>
-      <Card className={cn("gap-3", layout === "compact" ? "p-3" : "p-6")} interaction="static">
-        <header className="flex items-center justify-between gap-4">
+      <Card
+        className={cn("gap-md rounded-2xl", layout === "compact" ? "p-md" : "p-lg")}
+        interaction="static"
+      >
+        <header className="flex items-center justify-between gap-md">
           <div className="min-w-0">
-            <h2 className="text-2xl font-semibold leading-tight text-foreground">{title}</h2>
-            {date ? <p className="text-sm leading-5 text-muted-foreground">{date}</p> : null}
+            <Typography as="h2" className="tracking-normal" variant="h3">
+              {title}
+            </Typography>
+            {date ? (
+              <Typography as="p" className="leading-5" color="muted" variant="small">
+                {date}
+              </Typography>
+            ) : null}
           </div>
           {onAddActivity && !empty ? (
             <Button onClick={onAddActivity} size="lg">

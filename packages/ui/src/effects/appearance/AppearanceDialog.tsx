@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from "react";
 
 import { Button } from "../../actions/button";
 import { Dialog, DialogContent, DialogTrigger } from "../../overlays/dialog";
+import { Typography } from "../../typography/typography";
 
 export type AppearanceDialogProps = {
   trigger: ReactElement;
@@ -45,7 +46,11 @@ export function AppearanceDialog({
         size={viewport === "compact" ? "sm" : "lg"}
         title={title}
       >
-        {guide && <p className="mb-sm text-xs text-muted-foreground">{guide}</p>}
+        {guide && (
+          <Typography as="p" className="mb-sm text-xs text-muted-foreground" variant="inherit">
+            {guide}
+          </Typography>
+        )}
         {children}
       </DialogContent>
     </Dialog>

@@ -1,37 +1,57 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import {
+  effectCompositionNames,
+  surfaceBorderEffects,
+  surfaceMaterials,
+} from "../../effects/surface/surface";
+import { Background } from "../../layout/background";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { MetricCard } from "../metric-card/MetricCard";
 import { RevealCard } from "../reveal-card/RevealCard";
 import { Card } from "./Card";
+import { SectionCard } from "./SectionCard";
 import type { CardAppearance, CardMotion, CardProps, CardType } from "./types";
 
-const meta = {
+const cardStory = {
   args: {
     children: "Summarize the decisions and outcomes you want readers to take away.",
     description: "A short overview of the challenge and approach.",
     title: "Project case study",
   },
+} satisfies Meta<typeof Card>;
+
+const meta = {
   component: Card,
-  parameters: { layout: "padded" },
+  parameters: { design: figmaDesign("117:474"), layout: "padded" },
+  subcomponents: { SectionCard },
   tags: ["autodocs"],
   title: "UI/Cards/Card",
 } satisfies Meta<typeof Card>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+type CardStory = StoryObj<typeof cardStory & { component: typeof Card }>;
+
+export const Default: CardStory = {
+  ...cardStory,
   play: async ({ canvas }) => {
     const surface = getComputedStyle(canvas.getByRole("article"));
     await expect(surface.boxShadow).toContain("0px 2px 4px 0px");
   },
 };
-export const Elevated: Story = { args: { type: "elevated" } };
-export const Glass: Story = {
-  args: { type: "glass" },
+
+export const Elevated: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "elevated" },
+};
+
+export const Glass: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "glass" },
   play: async ({ canvas }) => {
     const card = canvas.getByRole("article");
     const surface = getComputedStyle(card);
@@ -40,22 +60,79 @@ export const Glass: Story = {
     await expect(surface.boxShadow).not.toBe("none");
   },
 };
-export const Gradient: Story = { args: { type: "gradient" } };
-export const Subtle: Story = { args: { type: "subtle" } };
-export const Ghost: Story = { args: { type: "ghost" } };
-export const Outline: Story = { args: { type: "outline" } };
-export const Plain: Story = { args: { layout: "plain" } };
-export const WithoutDescription: Story = { args: { showDescription: false } };
-export const Appearance: Story = { args: { appearance: "header" } };
-export const Accent: Story = { args: { accent: "top" } };
-export const Pattern: Story = { args: { pattern: "dots" } };
-export const Backdrop: Story = { args: { backdrop: "accent" } };
-export const Spotlight: Story = { args: { spotlight: "primary" } };
-export const HoverEffect: Story = { args: { hoverEffect: "glow-and-tilt" } };
-export const Motion: Story = { args: { motion: "float" } };
-export const Shimmer: Story = { args: { backdrop: "accent", shimmer: true } };
 
-export const HoverEffects: Story = {
+export const Gradient: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "gradient" },
+};
+
+export const Subtle: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "subtle" },
+};
+
+export const Ghost: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "ghost" },
+};
+
+export const Outline: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "outline" },
+};
+
+export const Plain: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, layout: "plain" },
+};
+
+export const WithoutDescription: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, showDescription: false },
+};
+
+export const Appearance: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, appearance: "header" },
+};
+
+export const Accent: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, accent: "top" },
+};
+
+export const Pattern: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, pattern: "dots" },
+};
+
+export const Backdrop: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, backdrop: "accent" },
+};
+
+export const Spotlight: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, spotlight: "primary" },
+};
+
+export const HoverEffect: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, hoverEffect: "glow-and-tilt" },
+};
+
+export const Motion: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, motion: "float" },
+};
+
+export const Shimmer: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, backdrop: "accent", shimmer: true },
+};
+
+export const HoverEffects: CardStory = {
+  ...cardStory,
   play: async ({ canvas, userEvent }) => {
     const [plain, glow] = canvas.getAllByRole("article");
     if (!plain || !glow) throw new Error("Missing hover examples");
@@ -90,6 +167,7 @@ export const HoverEffects: Story = {
 };
 
 const appearances: CardAppearance[] = ["default", "header", "muted", "subtle", "none"];
+
 const variants: CardType[] = [
   "default",
   "elevated",
@@ -100,11 +178,18 @@ const variants: CardType[] = [
   "outline",
 ];
 
-export const PatternDots: Story = { args: { children: "Dotted pattern.", pattern: "dots" } };
+export const PatternDots: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, children: "Dotted pattern.", pattern: "dots" },
+};
 
-export const PatternGrid: Story = { args: { children: "Grid pattern.", pattern: "grid" } };
+export const PatternGrid: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, children: "Grid pattern.", pattern: "grid" },
+};
 
-export const Appearances: Story = {
+export const Appearances: CardStory = {
+  ...cardStory,
   render: () => (
     <div className="grid max-w-4xl gap-lg sm:grid-cols-2">
       {appearances.map((appearance) => (
@@ -116,7 +201,8 @@ export const Appearances: Story = {
   ),
 };
 
-export const Variants: Story = {
+export const Variants: CardStory = {
+  ...cardStory,
   render: () => (
     <div className="">
       <div className="grid max-w-4xl gap-lg sm:grid-cols-2">
@@ -144,7 +230,8 @@ const effects = [
   ["Combined", { accent: "top", backdrop: "accent", pattern: "dots", spotlight: "primary" }],
 ] as const satisfies readonly (readonly [string, Partial<CardProps>])[];
 
-export const Effects: Story = {
+export const Effects: CardStory = {
+  ...cardStory,
   render: (args) => (
     <div className="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
       {effects.map(([label, recipe]) => (
@@ -157,7 +244,8 @@ export const Effects: Story = {
   ),
 };
 
-export const MotionPresets: Story = {
+export const MotionPresets: CardStory = {
+  ...cardStory,
   play: async ({ canvas }) => {
     for (const card of canvas.getAllByRole("article")) {
       const style = getComputedStyle(card);
@@ -178,7 +266,8 @@ export const MotionPresets: Story = {
   ),
 };
 
-export const InteractiveSurface: Story = {
+export const InteractiveSurface: CardStory = {
+  ...cardStory,
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     const link = canvas.getByRole("link", { name: /Explore the project/ });
@@ -198,7 +287,8 @@ export const InteractiveSurface: Story = {
   ),
 };
 
-export const NarrowThemes: Story = {
+export const NarrowThemes: CardStory = {
+  ...cardStory,
   render: (args) => (
     <div className="flex flex-wrap gap-md">
       {(["light", "dark"] as const).map((mode) => (
@@ -239,8 +329,10 @@ export const NarrowThemes: Story = {
   ),
 };
 
-export const CustomContent: Story = {
+export const CustomContent: CardStory = {
+  ...cardStory,
   args: {
+    ...cardStory.args,
     children: <div className="p-lg">Project brief</div>,
     description: undefined,
     layout: "custom",
@@ -248,7 +340,8 @@ export const CustomContent: Story = {
   },
 };
 
-export const AllVariants: Story = {
+export const AllVariants: CardStory = {
+  ...cardStory,
   render: (args) => (
     <VariantGallery
       variants={[
@@ -307,6 +400,122 @@ export const AllVariants: Story = {
           </Card>,
         ],
       ]}
+    />
+  ),
+};
+
+export const SurfaceLayouts: CardStory = {
+  ...cardStory,
+  render: (args) => (
+    <VariantGallery
+      variants={variants.flatMap((type) =>
+        (["stack", "plain", "custom"] as const).map(
+          (layout) =>
+            [
+              `${type} · ${layout}`,
+              <Card
+                {...(layout === "custom" ? CustomContent.args : args)}
+                key={`${type} · ${layout}`}
+                layout={layout}
+                type={type}
+              />,
+            ] as const,
+        ),
+      )}
+    />
+  ),
+};
+
+const sectionCardStory = {
+  args: {
+    children:
+      "Interviews, synthesis and usability tests that turn assumptions into a clear direction.",
+    description: "Understand your audience.",
+    title: "Design research",
+  },
+  render: (args) => <SectionCard {...args} />,
+} satisfies Meta<typeof SectionCard>;
+
+type SectionCardStory = StoryObj<typeof sectionCardStory & { component: typeof SectionCard }>;
+
+export const SectionCardDefault: SectionCardStory = {
+  ...sectionCardStory,
+};
+
+export const SectionCardGlass: SectionCardStory = {
+  ...sectionCardStory,
+  args: { ...sectionCardStory.args, type: "glass" },
+};
+
+export const SectionCardGradient: SectionCardStory = {
+  ...sectionCardStory,
+  args: { ...sectionCardStory.args, type: "gradient" },
+};
+
+export const SectionCardSubtle: SectionCardStory = {
+  ...sectionCardStory,
+  args: { ...sectionCardStory.args, type: "subtle" },
+};
+
+/** Figma `material`: what the card's own surface is made of. */
+export const Materials: CardStory = {
+  play: async ({ canvas }) => {
+    const metallic = canvas.getByRole("article", { name: "metallic" });
+    await expect(getComputedStyle(metallic).backgroundImage).toContain("linear-gradient");
+    const floating = canvas.getByRole("article", { name: "floating" });
+    await expect(getComputedStyle(floating).backdropFilter).toContain("blur(");
+  },
+  render: () => (
+    <Background className="p-lg" effect="aurora" radius="xl">
+      <div className="grid gap-md sm:grid-cols-3">
+        {surfaceMaterials.map((material) => (
+          <Card aria-label={material} key={material} material={material} title={material}>
+            Content stays on its own layer.
+          </Card>
+        ))}
+      </div>
+    </Background>
+  ),
+};
+
+/** Figma `borderEffect`. The beam keeps moving; the shine sweeps on load, hover and focus. */
+export const BorderEffects: CardStory = {
+  play: async ({ canvas }) => {
+    const beam = canvas.getByRole("article", { name: "beam" });
+    await expect(getComputedStyle(beam, "::before").content).toBe('""');
+  },
+  render: () => (
+    <div className="grid gap-md sm:grid-cols-3">
+      {surfaceBorderEffects.map((borderEffect) => (
+        <Card
+          aria-label={borderEffect}
+          borderEffect={borderEffect}
+          key={borderEffect}
+          title={borderEffect}
+        >
+          One prop on the card.
+        </Card>
+      ))}
+    </div>
+  ),
+};
+
+/** Figma `composition`: atmosphere, light, material and border from one prop. */
+export const Compositions: CardStory = {
+  parameters: { design: figmaDesign("3936:99778") },
+  render: () => (
+    <VariantGallery
+      variants={effectCompositionNames.map((composition) => [
+        composition,
+        <Card
+          className="min-h-40 justify-end"
+          composition={composition}
+          key={composition}
+          title="Project overview"
+        >
+          Review the surface, border and lighting together.
+        </Card>,
+      ])}
     />
   ),
 };

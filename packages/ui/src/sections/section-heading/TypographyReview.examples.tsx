@@ -52,7 +52,9 @@ function NumberedHeading({ id }: { id: string }) {
 export function TypographyAppearances() {
   return (
     <main className="grid gap-lg">
-      <h1 className="text-2xl font-semibold tracking-tight">Typography review</h1>
+      <Typography as="h1" className="text-2xl font-semibold tracking-tight" variant="inherit">
+        Typography review
+      </Typography>
       <div className="grid gap-lg min-[2576px]:grid-cols-2">
         {(["light", "dark"] as const).map((mode) => (
           <ThemeScope
@@ -61,15 +63,19 @@ export function TypographyAppearances() {
             mode={mode}
           >
             <section aria-labelledby={`typography-review-${mode}`} className="grid min-w-0 gap-lg">
-              <h2
+              <Typography
+                as="h2"
                 className="text-2xl font-semibold tracking-tight"
                 id={`typography-review-${mode}`}
+                variant="inherit"
               >
                 {mode === "light" ? "Light" : "Dark"} · Static appearance
-              </h2>
+              </Typography>
               <div className="grid items-start gap-xl grid-cols-[repeat(auto-fit,minmax(min(100%,343px),343px))]">
                 <div className="grid min-w-0 gap-sm">
-                  <p className="text-sm text-muted-foreground">PageHeading · Mobile</p>
+                  <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                    PageHeading · Mobile
+                  </Typography>
                   <PageHeading
                     actions={
                       <div className="grid justify-items-start gap-s">
@@ -94,18 +100,24 @@ export function TypographyAppearances() {
                   />
                 </div>
                 <div className="grid min-w-0 gap-sm">
-                  <p className="text-sm text-muted-foreground">SectionHeading · Mobile</p>
+                  <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                    SectionHeading · Mobile
+                  </Typography>
                   <NumberedHeading id={`typography-review-${mode}-mobile`} />
                 </div>
                 <div className="grid min-w-0 gap-sm">
-                  <p className="text-sm text-muted-foreground">Typography + Eyebrow</p>
+                  <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                    Typography + Eyebrow
+                  </Typography>
                   <Eyebrow>{eyebrow}</Eyebrow>
                   <Typography variant="body1">Body one — readable content</Typography>
                   <Typography variant="caption">Body one — readable content</Typography>
                 </div>
               </div>
               <div className="grid min-w-0 max-w-[780px] gap-lg">
-                <p className="text-sm text-muted-foreground">SectionHeading · Standard / Wide</p>
+                <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                  SectionHeading · Standard / Wide
+                </Typography>
                 <SectionHeading
                   description={description}
                   eyebrow={eyebrow}
@@ -116,11 +128,15 @@ export function TypographyAppearances() {
                 />
               </div>
               <div className="grid min-w-0 max-w-[1200px] gap-lg">
-                <p className="text-sm text-muted-foreground">SectionHeading · Numbered / Wide</p>
+                <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                  SectionHeading · Numbered / Wide
+                </Typography>
                 <NumberedHeading id={`typography-review-${mode}-wide`} />
               </div>
               <div className="grid min-w-0 max-w-[680px] gap-lg">
-                <p className="text-sm text-muted-foreground">ContentText</p>
+                <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+                  ContentText
+                </Typography>
                 <ContentText
                   body="We start with the people who will use the product. Their goals shape the content, the interactions and the details."
                   closing="Clear structure leaves room for your story."
@@ -194,7 +210,9 @@ function EntranceSpecimens({ motionEnabled }: { motionEnabled: boolean }) {
 
   return (
     <main className="grid gap-lg">
-      <h1 className="text-2xl font-semibold tracking-tight">Optional text entrances</h1>
+      <Typography as="h1" className="text-2xl font-semibold tracking-tight" variant="inherit">
+        Optional text entrances
+      </Typography>
       <Button
         className="w-fit"
         disabled={!motionEnabled}
@@ -207,9 +225,13 @@ function EntranceSpecimens({ motionEnabled }: { motionEnabled: boolean }) {
       <div className="grid gap-lg grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),23rem))]">
         {entrances.map(({ label, note, from, to, duration }) => (
           <section aria-label={label} className={tileClass} key={label}>
-            <h2 className="text-2xl font-semibold tracking-tight">{label}</h2>
-            <p className="text-sm text-muted-foreground">{note}</p>
-            <h3 className={specimenClass}>
+            <Typography as="h2" className="text-2xl font-semibold tracking-tight" variant="inherit">
+              {label}
+            </Typography>
+            <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+              {note}
+            </Typography>
+            <Typography as="h3" className={specimenClass} variant="inherit">
               {playing ? (
                 <motion.span
                   animate={to}
@@ -223,20 +245,30 @@ function EntranceSpecimens({ motionEnabled }: { motionEnabled: boolean }) {
               ) : (
                 title
               )}
-            </h3>
+            </Typography>
           </section>
         ))}
         <section aria-label="Word stagger · 500ms" className={tileClass}>
-          <h2 className="text-2xl font-semibold tracking-tight">Word stagger · 500ms</h2>
-          <p className="text-sm text-muted-foreground">Left to right, with an 8px rise</p>
-          <h3 aria-label={title} className={specimenClass}>
+          <Typography as="h2" className="text-2xl font-semibold tracking-tight" variant="inherit">
+            Word stagger · 500ms
+          </Typography>
+          <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+            Left to right, with an 8px rise
+          </Typography>
+          <Typography aria-label={title} as="h3" className={specimenClass} variant="inherit">
             {playing ? <StaggeredTitle key={replay} /> : title}
-          </h3>
+          </Typography>
         </section>
         <section aria-label="Static / reduced motion" className={tileClass}>
-          <h2 className="text-2xl font-semibold tracking-tight">Static / reduced motion</h2>
-          <p className="text-sm text-muted-foreground">Immediately visible</p>
-          <h3 className={specimenClass}>{title}</h3>
+          <Typography as="h2" className="text-2xl font-semibold tracking-tight" variant="inherit">
+            Static / reduced motion
+          </Typography>
+          <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+            Immediately visible
+          </Typography>
+          <Typography as="h3" className={specimenClass} variant="inherit">
+            {title}
+          </Typography>
         </section>
       </div>
     </main>

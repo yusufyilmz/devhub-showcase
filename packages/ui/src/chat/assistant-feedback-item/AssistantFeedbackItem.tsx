@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { Badge } from "../../feedback/badge";
+import { Typography } from "../../typography/typography";
 
 export type AssistantFeedbackItemProps = Omit<ComponentProps<"li">, "children"> & {
   /** Name of the section the feedback is about, such as "Summary". */
@@ -36,24 +36,35 @@ export function AssistantFeedbackItem({
   return (
     <li
       className={cn(
-        "flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-xs",
+        "flex min-w-0 flex-col gap-2 rounded-xl wrap-anywhere bg-card p-4 shadow-xs inset-ring inset-ring-border",
         className,
       )}
       data-resolution={resolution}
       data-slot="assistant-feedback-item"
       {...props}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-foreground">{field}</span>
-        <Badge variant={needsInput ? "outline" : "default"}>
-          {needsInput ? "Needs your facts or decision" : "Supported improvement"}
-        </Badge>
-      </div>
-      <p className="text-sm text-foreground">{issue}</p>
-      <p className="text-sm text-muted-foreground">{recommendation}</p>
+      <span className="text-lg leading-tight font-semibold text-foreground">{field}</span>
+      <Typography
+        as="p"
+        className="text-sm leading-tight font-semibold text-foreground"
+        variant="inherit"
+      >
+        {issue}
+      </Typography>
+      <Typography as="p" className="text-sm leading-normal text-foreground" variant="inherit">
+        {recommendation}
+      </Typography>
+      <Typography as="p" color="muted" variant="small">
+        {needsInput ? "Needs your facts or decision" : "Supported improvement"}
+      </Typography>
       {showEditAction && onEdit && (
         <div>
-          <Button onClick={onEdit} size="sm" type="button" variant="outline">
+          <Button
+            className="h-auto min-h-8 max-w-full whitespace-normal"
+            onClick={onEdit}
+            type="button"
+            variant="outline"
+          >
             Open editor to review {field.toLowerCase()}
           </Button>
         </div>

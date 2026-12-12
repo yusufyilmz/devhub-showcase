@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export type HoverOverlayMedia = "single" | "two";
 export type HoverOverlayState = "default" | "hover";
 
@@ -87,8 +89,14 @@ export function HoverOverlayCard({
         className="absolute inset-x-0 bottom-0 grid gap-xs p-md text-(color:--clr-white)"
         data-slot="hover-overlay-copy"
       >
-        <h3 className="text-lg font-semibold leading-6">{title}</h3>
-        {description ? <p className="text-sm leading-5 opacity-90">{description}</p> : null}
+        <Typography as="h3" className="text-lg font-semibold leading-6" variant="inherit">
+          {title}
+        </Typography>
+        {description ? (
+          <Typography as="p" className="text-sm leading-5 opacity-90" variant="inherit">
+            {description}
+          </Typography>
+        ) : null}
       </div>
       {href ? (
         <a

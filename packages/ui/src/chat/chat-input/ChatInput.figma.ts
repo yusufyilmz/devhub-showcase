@@ -9,7 +9,7 @@ const { renderProp } = figma.helpers.react;
 const state = instance.getEnum("state", { disabled: "disabled", empty: "empty", filled: "filled" });
 
 export default {
-  example: figma.code`<ChatInput${renderProp("value", state === "empty" ? "" : "Hello! Could you help me?")}${renderProp("disabled", state === "disabled")} onChange={setValue} onSend={send} />`,
+  example: figma.code`<ChatInput value={value}${renderProp("disabled", state === "disabled")} onChange={setValue} onSend={send} />`,
   id: "mydevstudio-v2-chat-input",
   imports: ['import { ChatInput } from "@shared/ui/chat-input";'],
   metadata: { nestable: true },

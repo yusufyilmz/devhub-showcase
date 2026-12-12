@@ -46,13 +46,13 @@ export function formatDate(iso: string, options: Intl.DateTimeFormatOptions) {
   return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...options }).format(parseDate(iso));
 }
 
-export function longDay(iso: string) {
-  return `${formatDate(iso, { weekday: "long" })}, ${formatDate(iso, { day: "numeric", month: "long" })}`;
+export function longDay(iso: string, month: "short" | "long" = "long") {
+  return `${formatDate(iso, { weekday: "long" })}, ${formatDate(iso, { day: "numeric", month })}`;
 }
 
 /** Heading for the visible period: a month, a week range or one day. */
 export function periodTitle(view: "day" | "month" | "week", iso: string, compact = false) {
-  if (view === "day") return longDay(iso);
+  if (view === "day") return longDay(iso, compact ? "short" : "long");
   if (view === "month") return formatDate(iso, { month: "long", year: "numeric" });
   const week = weekOf(iso);
   const start = week[0] ?? iso;

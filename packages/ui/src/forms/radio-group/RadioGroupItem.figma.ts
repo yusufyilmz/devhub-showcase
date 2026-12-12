@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=232-3888
-// source=packages/ui/src/forms/radio-button/RadioButton.tsx
+// source=packages/ui/src/forms/radio-group/RadioButton.tsx
 // component=RadioButton
 
 import figma from "figma";

@@ -1,33 +1,43 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
 import { DisclosureItem } from "./DisclosureItem";
 
-const meta = {
+const disclosureItemStory = {
   args: {
     children:
       "Yes. Start with one clear goal, such as a research sprint or a key product flow. We can agree the scope and deliverables before expanding the work.",
     title: "Can we start with a small project?",
   },
-  component: DisclosureItem,
-  parameters: { layout: "padded" },
   render: (args) => (
     <div className="max-w-[720px]">
       <DisclosureItem {...args} />
     </div>
   ),
+} satisfies Meta<typeof DisclosureItem>;
+
+const meta = {
+  component: DisclosureItem,
+  parameters: { layout: "padded" },
+  subcomponents: { Collapsible },
   title: "UI/Collections/Disclosure Item",
 } satisfies Meta<typeof DisclosureItem>;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type DisclosureItemStory = StoryObj<
+  typeof disclosureItemStory & { component: typeof DisclosureItem }
+>;
 
-export const Closed: Story = {};
+export const Closed: DisclosureItemStory = {
+  ...disclosureItemStory,
+};
 
-export const Open: Story = {
-  args: { defaultOpen: true },
+export const Open: DisclosureItemStory = {
+  ...disclosureItemStory,
+  args: { ...disclosureItemStory.args, defaultOpen: true },
 };
 
 const numbered = {
@@ -36,8 +46,13 @@ const numbered = {
   title: "How long does a project take?",
 } as const;
 
-export const Numbered: Story = {
-  args: { ...numbered, children: "A focused design sprint usually takes two weeks." },
+export const Numbered: DisclosureItemStory = {
+  ...disclosureItemStory,
+  args: {
+    ...disclosureItemStory.args,
+    ...numbered,
+    children: "A focused design sprint usually takes two weeks.",
+  },
   render: (args) => (
     <div className="max-w-[744px]">
       <DisclosureItem {...args} />
@@ -45,10 +60,15 @@ export const Numbered: Story = {
   ),
 };
 
-export const NumberedOpen: Story = { ...Numbered, args: { ...Numbered.args, defaultOpen: true } };
+export const NumberedOpen: DisclosureItemStory = {
+  ...disclosureItemStory,
+  ...Numbered,
+  args: { ...disclosureItemStory.args, ...Numbered.args, defaultOpen: true },
+};
 
 /** In a narrow column the card's padding and chevron shrink with the card. */
-export const NumberedNarrow: Story = {
+export const NumberedNarrow: DisclosureItemStory = {
+  ...disclosureItemStory,
   ...NumberedOpen,
   render: (args) => (
     <div className="max-w-[320px]">
@@ -58,8 +78,9 @@ export const NumberedNarrow: Story = {
 };
 
 /** Hover, focus or the arrow opens a card, as in the questions on the home page. */
-export const Reveal: Story = {
-  args: { presentation: "reveal" },
+export const Reveal: DisclosureItemStory = {
+  ...disclosureItemStory,
+  args: { ...disclosureItemStory.args, presentation: "reveal" },
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Show details" });
     await userEvent.tab();
@@ -68,18 +89,30 @@ export const Reveal: Story = {
   },
 };
 
-export const Chapter: Story = {
+export const Chapter: DisclosureItemStory = {
+  ...disclosureItemStory,
   args: {
+    ...disclosureItemStory.args,
     children: "Drag a section into place or use the move buttons.",
     number: "02",
     presentation: "chapter",
     title: "Arrange your sections",
   },
 };
-export const Editorial: Story = { args: { presentation: "editorial" } };
-export const Compact: Story = { args: { presentation: "compact" } };
-export const Standalone: Story = {
-  args: { presentation: "standalone" },
+
+export const Editorial: DisclosureItemStory = {
+  ...disclosureItemStory,
+  args: { ...disclosureItemStory.args, presentation: "editorial" },
+};
+
+export const Compact: DisclosureItemStory = {
+  ...disclosureItemStory,
+  args: { ...disclosureItemStory.args, presentation: "compact" },
+};
+
+export const Standalone: DisclosureItemStory = {
+  ...disclosureItemStory,
+  args: { ...disclosureItemStory.args, presentation: "standalone" },
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole("button");
     await userEvent.click(trigger);
@@ -87,12 +120,16 @@ export const Standalone: Story = {
   },
 };
 
-export const AllVariants: Story = {
+export const AllVariants: DisclosureItemStory = {
+  ...disclosureItemStory,
   render: () => (
     <VariantGallery
       variants={[
-        ["Plain, closed", <DisclosureItem key="plain-closed" {...meta.args} />],
-        ["Plain, open", <DisclosureItem key="plain-open" {...meta.args} defaultOpen />],
+        ["Plain, closed", <DisclosureItem key="plain-closed" {...disclosureItemStory.args} />],
+        [
+          "Plain, open",
+          <DisclosureItem key="plain-open" {...disclosureItemStory.args} defaultOpen />,
+        ],
         [
           "Compact",
           <DisclosureItem
@@ -115,7 +152,15 @@ export const AllVariants: Story = {
             New essays are published every month.
           </DisclosureItem>,
         ],
-        ["Chapter", <DisclosureItem key="chapter" {...meta.args} {...Chapter.args} defaultOpen />],
+        [
+          "Chapter",
+          <DisclosureItem
+            key="chapter"
+            {...disclosureItemStory.args}
+            {...Chapter.args}
+            defaultOpen
+          />,
+        ],
         [
           "Standalone",
           <DisclosureItem
@@ -129,7 +174,12 @@ export const AllVariants: Story = {
         ],
         [
           "Numbered",
-          <DisclosureItem key="numbered" {...meta.args} {...Numbered.args} defaultOpen />,
+          <DisclosureItem
+            key="numbered"
+            {...disclosureItemStory.args}
+            {...Numbered.args}
+            defaultOpen
+          />,
         ],
         [
           "Reveal",
@@ -143,6 +193,72 @@ export const AllVariants: Story = {
           </DisclosureItem>,
         ],
       ]}
+    />
+  ),
+};
+
+const collapsibleStory = {
+  args: {
+    defaultOpen: false,
+  },
+  decorators: [
+    (Story, context) =>
+      context.parameters.variantGallery ? (
+        <Story />
+      ) : (
+        <div className="mx-auto w-full max-w-60">
+          <Story />
+        </div>
+      ),
+  ],
+  render: (args) => (
+    <Collapsible {...args}>
+      <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+      <CollapsibleContent>Manage additional page settings.</CollapsibleContent>
+    </Collapsible>
+  ),
+} satisfies Meta<typeof Collapsible>;
+
+type CollapsibleStory = StoryObj<typeof collapsibleStory & { component: typeof Collapsible }>;
+
+export const CollapsibleDefault: CollapsibleStory = {
+  ...collapsibleStory,
+};
+
+export const CollapsibleOpen: CollapsibleStory = {
+  ...collapsibleStory,
+  args: { ...collapsibleStory.args, defaultOpen: true },
+};
+
+export const CollapsibleInteraction: CollapsibleStory = {
+  ...collapsibleStory,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("button", { name: "Advanced settings" });
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(canvas.getByText("Manage additional page settings.")).toBeVisible();
+  },
+};
+
+export const CollapsibleAllVariants: CollapsibleStory = {
+  ...collapsibleStory,
+  parameters: { layout: "padded", variantGallery: true },
+  render: () => (
+    <VariantGallery
+      variants={(
+        [
+          ["Closed", false, false],
+          ["Open", true, false],
+          ["Disabled", false, true],
+        ] as const
+      ).map(([label, defaultOpen, disabled]) => [
+        label,
+        <Collapsible defaultOpen={defaultOpen} disabled={disabled} key={label}>
+          <CollapsibleTrigger>{`Advanced settings · ${label}`}</CollapsibleTrigger>
+          <CollapsibleContent>Manage additional page settings.</CollapsibleContent>
+        </Collapsible>,
+      ])}
     />
   ),
 };

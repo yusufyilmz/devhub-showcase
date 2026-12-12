@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { ThemeScope } from "../theme/theme-scope";
-import { MotionPresence, type MotionPresenceProps } from "./presence";
+import { MotionPresence, type MotionPresenceProps } from "./MotionPresence";
 import { useMotionPreference } from "./useMotionPreference";
 
 const control = "w-fit rounded-md border bg-card px-sm py-s text-card-foreground";

@@ -7,9 +7,13 @@ description: "Use when adding or changing portfolio sections, PageForge site
 
 # MyDevStudio sections
 
-Identify which document the editor saves before changing a renderer.
+Start with [shared section primitives](../../../packages/ui/src/sections) and the [Sections plan](../../plans/2026-12-12-ui-sections.md). Check [public exports](../../../packages/ui/package.json) before adding a component. Use `Section` for the frame, `SectionBackground` for decoration and the existing header, content, group and footer slots. Keep authored content and identifiers independent of layout.
 
-- **Portfolio profile sections** use [the section registry and schemas](../../../packages/types/src/section), the renderer under `packages/ui_old/src/sections/renderers` and the editor dispatcher under `packages/ui/src/editors`. Follow the [portfolio section workflow](references/workflow.md) for stable IDs, ordering, visibility, media and older profiles.
-- **PageForge site page blocks** use [PageForge contracts](../../../packages/types/src/page/pageforge) with an editor and published composition in [the PageForge UI](../../../packages/ui_old/src/pageforge). Trace the affected block from the editor through the draft save service to the public renderer. For a new stored kind, variant or asset field, check the SQL document constraint, `save_site_page` validation and `private.pageforge_section_asset_ids` in the migrations. Keep draft-only placeholders out of published output.
+Trace the document the editor saves before changing a renderer.
 
-Verify the default, existing documents, rejected inputs and the affected preview and published views. Keep the owner's content independent from its layout. Check mobile layout and safe media handling for the changed family.
+- **Portfolio profiles** use the [section registry and schemas](../../../packages/types/src/section). Follow the [profile workflow](references/workflow.md) for order, visibility, media and older profiles.
+- **PageForge sites** use the [page contracts](../../../packages/types/src/page/pageforge). Trace the editor, draft save service and published composition. Check SQL validation, `save_site_page` and `private.pageforge_section_asset_ids` for new stored kinds, variants or assets.
+
+Existing consumers still use the [legacy profile renderers](../../../packages/ui_old/src/sections/renderers), [editor dispatcher](../../../packages/ui_old/src/editors/editors.tsx) and [PageForge composition](../../../packages/ui_old/src/pageforge). Preserve those integrations until each consumer migrates. Avoid parallel registries, editors and schemas.
+
+Run `pnpm storybook` and review [Services](http://localhost:6006/?path=/story/storybook-guide-services-composition--inherited-theme) at desktop and phone widths. Verify editing, serialization, rejected inputs, old documents and published output separately.

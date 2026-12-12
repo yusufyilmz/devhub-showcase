@@ -244,16 +244,6 @@
   animation: agent-appear calc(380ms * var(--motion-decor, 1)) ease-out both;
 }
 
-[data-slot="agent-companion"] > [data-slot="agent-companion-notice"] {
-  transform-origin: bottom right;
-  animation: agent-notice-in calc(420ms * var(--motion-decor, 1)) cubic-bezier(0.2, 0.8, 0.25, 1)
-    both;
-}
-
-[data-side="left"] > [data-slot="agent-companion-notice"] {
-  transform-origin: bottom left;
-}
-
 [data-slot="agent-companion"][data-activity="idle"] [data-slot="agent-avatar"] {
   animation: agent-float calc(3.6s * var(--motion-decor, 1)) ease-in-out infinite;
 }
@@ -311,14 +301,6 @@
   from {
     opacity: 0;
     translate: 0 6px;
-  }
-}
-
-@keyframes agent-notice-in {
-  from {
-    opacity: 0;
-    scale: 0.94;
-    translate: 0 8px;
   }
 }
 

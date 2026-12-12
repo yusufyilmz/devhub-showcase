@@ -5,6 +5,7 @@ import { useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
 import { Switch } from "../switch";
 
 type SettingsRowBase = {
@@ -53,13 +54,23 @@ export function SettingsRow(props: SettingsRowProps) {
         </span>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs) wrap-anywhere">
-        <p className="text-sm leading-4.5 font-semibold text-foreground" id={titleId}>
+        <Typography
+          as="p"
+          className="text-sm leading-4.5 font-semibold text-foreground"
+          id={titleId}
+          variant="inherit"
+        >
           {title}
-        </p>
+        </Typography>
         {descriptionId ? (
-          <p className="text-xs leading-4.5 text-muted-foreground" id={descriptionId}>
+          <Typography
+            as="p"
+            className="text-xs leading-4.5 text-muted-foreground"
+            id={descriptionId}
+            variant="inherit"
+          >
             {description}
-          </p>
+          </Typography>
         ) : null}
       </div>
       {props.variant === "switch" ? (

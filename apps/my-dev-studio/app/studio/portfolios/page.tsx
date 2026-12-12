@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
 import { listManagedPortfolios } from "@shared/lib/services/managed-portfolios";
-import { StudioHeading } from "@shared/ui_old/portfolio";
-import { StudioButton } from "@shared/ui_old/studio-button";
+import { Button } from "@shared/ui/button";
 
 import { CreatePortfolioDialog } from "@/views/porfolio/CreatePortfolioDialog";
+import { StudioPageHeading } from "@/views/studio/studio-page-heading";
 
 import { createManagedPortfolioAction } from "./actions";
 
@@ -21,11 +21,11 @@ export default async function PortfolioManager({
       className="studio [max-width:1160px] [padding:var(--studio-top,_36px)_40px_var(--studio-bottom,_80px)] [margin:auto] max-[767px]:[padding:var(--studio-top,_20px)_18px_var(--studio-bottom,_50px)] [&.studio-editor]:[max-width:none] [padding:0_32px_96px_0] max-[767px]:[&.studio-editor]:[padding:20px_16px_104px] [--studio-bottom:0px] grid gap-8 [--studio-heading-gap:0px]"
       id="admin-content"
     >
-      <StudioHeading
+      <StudioPageHeading
         actions={
-          <StudioButton href="/studio" variant="subtle">
+          <Button href="/studio" presentation="expressive" variant="subtle">
             My portfolio
-          </StudioButton>
+          </Button>
         }
         description="Create temporary portfolios, import content and manage publishing."
         eyebrow="Platform administration"

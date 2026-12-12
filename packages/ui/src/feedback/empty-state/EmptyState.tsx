@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
   /** Optional symbol shown in a tinted tile. Decorative: the title carries the meaning. */
@@ -38,9 +39,21 @@ export function EmptyState({
         </span>
       ) : null}
       <div className="flex flex-col gap-s">
-        <h3 className="font-medium text-foreground text-lg leading-5.75">{title}</h3>
+        <Typography
+          as="h3"
+          className="font-medium text-foreground text-lg leading-5.75"
+          variant="inherit"
+        >
+          {title}
+        </Typography>
         {description ? (
-          <p className="text-muted-foreground text-sm leading-4.5">{description}</p>
+          <Typography
+            as="p"
+            className="text-muted-foreground text-sm leading-4.5"
+            variant="inherit"
+          >
+            {description}
+          </Typography>
         ) : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-s">{actions}</div> : null}

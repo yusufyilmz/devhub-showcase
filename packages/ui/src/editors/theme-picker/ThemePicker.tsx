@@ -7,6 +7,7 @@ import { RotateCcw } from "lucide-react";
 import { type PortfolioTheme, portfolioThemes } from "@shared/types";
 
 import { appearancePreviewStyle } from "../../effects/appearance/styles";
+import { Typography } from "../../typography/typography";
 import { ChoiceTiles } from "../ChoiceTiles";
 
 export type ThemePickerProps = {
@@ -42,9 +43,14 @@ export function ThemePicker({
         {title}
       </legend>
       {description && (
-        <p className="text-sm text-muted-foreground" id={`${id}-description`}>
+        <Typography
+          as="p"
+          className="text-sm text-muted-foreground"
+          id={`${id}-description`}
+          variant="inherit"
+        >
           {description}
-        </p>
+        </Typography>
       )}
       <ChoiceTiles
         className="grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))]"

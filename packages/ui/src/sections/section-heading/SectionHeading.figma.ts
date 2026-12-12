@@ -22,6 +22,7 @@ const responsiveType = typeof authored === "string" && /-(mobile|desktop|wide)$/
 const type = typeof authored === "string" ? authored.replace(/-(mobile|desktop|wide)$/u, "") : "";
 const variant = variants.includes(type) ? type : undefined;
 const layout = variant && responsiveType ? "responsive" : undefined;
+const textEffect = instance.getEnum("textEffect", { gradient: "gradient" });
 const title = instance.getString("title");
 const eyebrow = instance.getBoolean("Show eyebrow") ? instance.getString("eyebrow") : undefined;
 const description = instance.getBoolean("Show description")
@@ -52,7 +53,7 @@ const actionCode = instance.getBoolean("Show actions")
 const actions = actionCode.length ? figma.code` actions={<>${actionCode}</>}` : undefined;
 
 export default {
-  example: figma.code`<SectionHeading${renderProp("id", id)}${renderProp("level", level)}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("title", title)}${renderProp("eyebrow", eyebrow)}${renderProp("description", description)}${renderProp("accent", accent)}${stat ? figma.code` stat={${JSON.stringify(stat)}}` : undefined}${actions} />`,
+  example: figma.code`<SectionHeading${renderProp("id", id)}${renderProp("level", level)}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("textEffect", textEffect)}${renderProp("title", title)}${renderProp("eyebrow", eyebrow)}${renderProp("description", description)}${renderProp("accent", accent)}${stat ? figma.code` stat={${JSON.stringify(stat)}}` : undefined}${actions} />`,
   id: "mydevstudio-section-heading",
   imports: ['import { SectionHeading } from "@shared/ui/section-heading";'],
   metadata: { nestable: true },

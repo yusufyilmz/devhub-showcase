@@ -20,7 +20,7 @@ module.exports = {
       name: "no-ui-importing-v1-or-domain",
       severity: "error",
       to: {
-        path: "^packages/(ui_old|lib|assistant|trello|billing|auth|notifications|mezatonline-lib|mezatonline-i18n)/",
+        path: "^packages/(ui|lib|assistant|trello|billing|auth|notifications|mezatonline-lib|mezatonline-i18n)/",
       },
     },
     {

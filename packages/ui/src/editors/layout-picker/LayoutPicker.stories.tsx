@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
@@ -35,7 +35,7 @@ const options = [
   },
   {
     description: "Main and aside",
-    id: "split",
+    id: "split-scroll",
     label: "Split Scroll",
     preview: (
       <Window>
@@ -121,17 +121,61 @@ export const Compact: Story = {
   ),
 };
 export const ConfirmMove: Story = {
-  args: {
-    confirmationActions: (
-      <>
-        <Button size="sm">Move and switch</Button>
-        <Button size="sm" variant="outline">
-          Cancel
-        </Button>
-      </>
-    ),
-    relocationNotice: "1 section will move from Aside to Main.",
-    value: "flow",
-    viewport: "compact",
+  play: async ({ canvas, userEvent }) => {
+    const split = canvas.getByRole("radio", { name: "Split Scroll" });
+    const flow = canvas.getByRole("radio", { name: "Flow" });
+    await userEvent.click(canvas.getByText("Flow"));
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "1 section will move from Aside to Main.",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }));
+    await expect(split).toBeChecked();
+    await expect(split).toHaveFocus();
+    await userEvent.click(canvas.getByText("Flow"));
+    await userEvent.click(canvas.getByRole("button", { name: "Move and switch" }));
+    await expect(flow).toBeChecked();
+    await expect(flow).toHaveFocus();
+    await expect(canvas.queryByRole("status")).toBeNull();
+  },
+  render: function Relocation() {
+    const [layout, setLayout] = useState("split-scroll");
+    const [pending, setPending] = useState<string>();
+    const root = useRef<HTMLFieldSetElement>(null);
+
+    function finish(next: string) {
+      setLayout(next);
+      setPending(undefined);
+      const inputs = root.current?.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+      Array.from(inputs ?? [])
+        .find((input) => input.value === next)
+        ?.focus();
+    }
+
+    return (
+      <LayoutPicker
+        confirmationActions={
+          pending && (
+            <>
+              <Button onClick={() => finish(pending)} size="sm">
+                Move and switch
+              </Button>
+              <Button onClick={() => finish(layout)} size="sm" variant="outline">
+                Cancel
+              </Button>
+            </>
+          )
+        }
+        onValueChange={(next) => {
+          if (layout === "split-scroll" && next !== layout) setPending(next);
+          else finish(next);
+        }}
+        options={options}
+        ref={root}
+        relocationNotice={pending ? "1 section will move from Aside to Main." : undefined}
+        title="Page layout"
+        value={pending ?? layout}
+        viewport="compact"
+      />
+    );
   },
 };

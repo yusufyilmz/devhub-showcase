@@ -10,7 +10,7 @@ const context = instance.getEnum("context", { portfolio: "portfolio", studio: "s
 const viewport = instance.getEnum("viewport", { desktop: "desktop", mobile: "mobile" });
 
 export default {
-  example: figma.code`<ChatStarters${renderProp("context", context)}${renderProp("layout", viewport === "mobile" ? "row" : "stacked")} starters={[]} />`,
+  example: figma.code`<ChatStarters${renderProp("context", context)}${renderProp("layout", viewport === "mobile" ? "row" : "stacked")} starters={starters} onPick={setDraft} />`,
   id: "mydevstudio-v2-chat-starters",
   imports: ['import { ChatStarters } from "@shared/ui/chat-starters";'],
   metadata: { nestable: true },

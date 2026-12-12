@@ -2,8 +2,9 @@ import { CalendarDays, ChevronRight } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Checkbox } from "../../forms/checkbox";
-import { SchedulingAgendaEntry } from "../scheduling-agenda-entry";
-import { formatDate, longDay } from "./dates";
+import { Typography } from "../../typography/typography";
+import { SchedulingAgendaEntry } from "../agenda/SchedulingAgendaEntry";
+import { longDay } from "./dates";
 import type { CalendarEvent, EventCalendarHandlers } from "./types";
 
 function agendaTime({ time, hour }: CalendarEvent) {
@@ -16,34 +17,38 @@ function WeekAgendaRow({
   onToggleEvent,
 }: Omit<EventCalendarHandlers, "onSelectDate"> & { event: CalendarEvent }) {
   return (
-    <li className="grid min-h-19 grid-cols-[3.75rem_2rem_minmax(0,1fr)_auto_auto] items-center gap-s px-xs">
-      <span className="text-xs text-muted-foreground wrap-anywhere">{agendaTime(event)}</span>
+    <li className="flex min-h-19 items-center gap-s px-xs">
+      <span className="w-14 shrink-0 text-xs text-muted-foreground wrap-anywhere">
+        {agendaTime(event)}
+      </span>
       <span
         aria-hidden="true"
-        className="grid size-8 place-items-center rounded-lg bg-accent text-primary"
+        className="grid size-8 shrink-0 place-items-center rounded-xl bg-muted text-primary"
       >
         <CalendarDays className="size-4" />
       </span>
-      <div className="grid min-w-0 gap-xs wrap-anywhere">
+      <div className="grid min-w-0 flex-1 gap-xs wrap-anywhere">
         <span className="text-sm font-medium">{event.title}</span>
         {event.description && (
           <span className="text-xs text-muted-foreground">{event.description}</span>
         )}
       </div>
       {event.completed !== undefined && (
-        <Checkbox
-          aria-label={`Complete ${event.title}`}
-          checked={event.completed}
-          disabled={!onToggleEvent}
-          onCheckedChange={(next) => onToggleEvent?.(event, next === true)}
-        />
+        <span className="flex h-11 w-10 shrink-0 items-center justify-center">
+          <Checkbox
+            aria-label={`Complete ${event.title}`}
+            checked={event.completed}
+            disabled={!onToggleEvent}
+            onCheckedChange={(next) => onToggleEvent?.(event, next === true)}
+          />
+        </span>
       )}
       {onOpenEvent && (
         <Button
           aria-label={`Open ${event.title}`}
-          className="col-end-6"
+          className="h-11 w-10"
           onClick={() => onOpenEvent(event)}
-          size="icon-xs"
+          presentation="icon"
           variant="ghost"
         >
           <ChevronRight aria-hidden="true" />
@@ -70,11 +75,9 @@ export function DayAgenda({
   return (
     <div className="grid gap-xs" data-slot="event-calendar-agenda">
       <div className="flex items-center justify-between gap-s">
-        <h3 className="text-base leading-5 font-semibold">
-          {weekly
-            ? formatDate(selectedDate, { day: "numeric", month: "long", weekday: "long" })
-            : longDay(selectedDate)}
-        </h3>
+        <Typography as="h3" className="leading-5 tracking-normal" variant="h6">
+          {longDay(selectedDate)}
+        </Typography>
         <span className="shrink-0 rounded-full bg-accent px-s py-0.5 text-xs leading-4.5">
           {events.length} {events.length === 1 ? "item" : "items"}
         </span>

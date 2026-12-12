@@ -12,6 +12,23 @@ const events = [
 describe("EventCalendar", () => {
   afterEach(cleanup);
 
+  it("shows a host-supplied time zone abbreviation only above the wide week", () => {
+    const props = { selectedDate: "2026-12-09", timezone: "Europe/Madrid", timezoneLabel: "CET" };
+    const { rerender } = render(<EventCalendar {...props} view="week" />);
+    expect(screen.getByText("CET")).toBeTruthy();
+    expect(screen.getByText("All times in Europe/Madrid")).toBeTruthy();
+    rerender(<EventCalendar {...props} layout="compact" view="week" />);
+    expect(screen.queryByText("CET")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Wednesday, 9 December" })).toBeTruthy();
+    rerender(<EventCalendar {...props} layout="compact" view="day" />);
+    expect(screen.queryByText("CET")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Wednesday, 9 Dec" })).toBeTruthy();
+    rerender(<EventCalendar {...props} today={props.selectedDate} />);
+    const selected = screen.getByRole("button", { name: /^9, December$/ });
+    expect(selected.getAttribute("aria-current")).toBe("date");
+    expect(selected.getAttribute("aria-pressed")).toBe("true");
+  });
+
   it("keeps the card elevation when switching between compact and wide layouts", () => {
     const { rerender } = render(<EventCalendar layout="compact" selectedDate="2026-12-09" />);
     const card = () => screen.getByRole("heading", { name: "December 2026" }).closest("section");

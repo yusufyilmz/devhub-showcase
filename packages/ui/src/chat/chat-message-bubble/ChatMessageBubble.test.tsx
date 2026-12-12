@@ -7,6 +7,16 @@ import { ChatMessageBubble } from "./ChatMessageBubble";
 describe("ChatMessageBubble", () => {
   afterEach(cleanup);
 
+  it("moves the sender and text together only on arrival", () => {
+    const { container } = render(
+      <ChatMessageBubble arriving sender="Alex" time="10:24">
+        Hello
+      </ChatMessageBubble>,
+    );
+    expect(container.firstElementChild?.hasAttribute("data-arriving")).toBe(true);
+    expect(screen.getByText("Hello").hasAttribute("data-arriving")).toBe(false);
+  });
+
   it("shows the sender, status, time and message for received messages", () => {
     render(
       <ChatMessageBubble

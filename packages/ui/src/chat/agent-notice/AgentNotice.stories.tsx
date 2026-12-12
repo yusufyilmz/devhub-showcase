@@ -22,6 +22,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Arrival: Story = { args: { arriving: true } };
+
 export const Default: Story = {
   decorators: [
     (Story) => (

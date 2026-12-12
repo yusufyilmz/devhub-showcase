@@ -3,7 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 const icons = {
   danger: CircleAlert,
@@ -98,21 +100,29 @@ export function Toast({
         <Icon className="size-4" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p
+        <Typography
+          as="p"
           className={cn(
             "wrap-anywhere",
             compact ? "text-sm leading-4.5" : "text-base leading-5.25 font-medium",
           )}
           data-slot="toast-title"
+          variant="inherit"
         >
           {title}
-        </p>
+        </Typography>
         {!compact && showDescription && description ? (
-          <p className="text-muted-foreground text-xs leading-4 wrap-anywhere">{description}</p>
+          <Typography
+            as="p"
+            className="text-muted-foreground text-xs leading-4 wrap-anywhere"
+            variant="inherit"
+          >
+            {description}
+          </Typography>
         ) : null}
       </div>
       {showClose ? (
-        <button
+        <Button
           aria-label={closeLabel}
           className={cn(
             "grid size-7 shrink-0 cursor-pointer place-items-center text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
@@ -121,9 +131,10 @@ export function Toast({
           data-slot="toast-dismiss"
           onClick={onClose}
           type="button"
+          unstyled
         >
           <X aria-hidden="true" className="size-4" />
-        </button>
+        </Button>
       ) : null}
     </div>
   );

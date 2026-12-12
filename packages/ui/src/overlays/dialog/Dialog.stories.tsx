@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
 
@@ -25,7 +26,7 @@ const meta = {
         </Dialog>
       ),
   ],
-  parameters: { layout: "fullscreen" },
+  parameters: { design: figmaDesign("173:978"), layout: "fullscreen" },
   tags: ["autodocs"],
   title: "UI/Overlays/Dialog",
 } satisfies Meta<typeof DialogContent>;
@@ -48,6 +49,7 @@ export const Default: Story = {
     actions,
     children: "Draft · Website homepage",
   },
+  parameters: { design: figmaDesign("173:979") },
 };
 
 export const Variants: Story = {
@@ -73,8 +75,14 @@ export const Interaction: Story = {
   },
 };
 
-export const Small: Story = { args: { ...Default.args, size: "sm" } };
-export const Large: Story = { args: { ...Default.args, size: "lg" } };
+export const Small: Story = {
+  args: { ...Default.args, size: "sm" },
+  parameters: { design: figmaDesign("173:995") },
+};
+export const Large: Story = {
+  args: { ...Default.args, size: "lg" },
+  parameters: { design: figmaDesign("173:1011") },
+};
 
 export const Compact: Story = {
   ...Small,

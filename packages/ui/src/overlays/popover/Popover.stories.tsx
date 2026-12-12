@@ -66,18 +66,22 @@ export const Sides: Story = {
 
 export const Interaction: Story = {
   args: {
+    "aria-label": "Reading preferences",
     children: (
       <Button size="sm" variant="ghost">
         Compact
       </Button>
     ),
+    collisionPadding: 12,
+    title: undefined,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "View options" }));
-    await expect(within(document.body).findByText("Reading view")).resolves.toBeTruthy();
+    const panel = await within(document.body).findByRole("dialog", { name: "Reading preferences" });
+    await waitFor(() => expect(panel).toBeVisible());
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(within(document.body).queryByText("Reading view")).toBeNull());
+    await waitFor(() => expect(within(document.body).queryByRole("dialog")).toBeNull());
   },
 };
 
@@ -108,7 +112,11 @@ export const Appearance: Story = {
       const style = getComputedStyle(panel);
       await expect(style.padding).toBe(padding);
       await expect(style.gap).toBe(gap);
-      await expect(style.boxShadow).toContain(`rgba(0, 0, 0, ${alpha}) 0px 5px 10px`);
+      const dark = panel.closest("[data-theme]")?.getAttribute("data-theme") === "dark";
+      const opacity = dark ? Math.min(1, (alpha * 0.5) / 0.12) : alpha;
+      const elevation = style.boxShadow.match(/color\(srgb ([^)]*)\) 0px 5px 10px 0px/);
+      await expect(elevation).not.toBeNull();
+      await expect(Number(elevation?.[1]?.split(" / ")[1] ?? 1)).toBeCloseTo(opacity);
       await userEvent.keyboard("{Escape}");
       await waitFor(() => expect(portal.queryByRole("dialog")).toBeNull());
     }

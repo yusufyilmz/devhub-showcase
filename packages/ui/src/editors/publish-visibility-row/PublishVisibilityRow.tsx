@@ -4,6 +4,7 @@ import { cn } from "cn";
 
 import { Badge } from "../../feedback/badge";
 import { Switch } from "../../forms/switch";
+import { Typography } from "../../typography/typography";
 
 export type PublishVisibilityRowProps = {
   changed?: boolean;
@@ -46,12 +47,20 @@ export function PublishVisibilityRow({
     >
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-center gap-2">
-          <p className="text-base leading-tight font-semibold text-foreground wrap-anywhere">
+          <Typography
+            as="p"
+            className="text-base leading-tight font-semibold text-foreground wrap-anywhere"
+            variant="inherit"
+          >
             {pageTitle}
-          </p>
+          </Typography>
           {changed ? <Badge>Changes</Badge> : null}
         </div>
-        {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+        {description ? (
+          <Typography as="p" className="text-xs text-muted-foreground" variant="inherit">
+            {description}
+          </Typography>
+        ) : null}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-sm">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">

@@ -33,4 +33,18 @@ describe("Typography", () => {
     expect(code.classList.contains("font-medium")).toBe(true);
     expect(screen.getByRole("heading").classList.contains("font-normal")).toBe(true);
   });
+
+  it("adds no size, colour or weight for the inherit variant", () => {
+    render(
+      <Typography as="h3" className="mt-sm" variant="inherit">
+        Plain
+      </Typography>,
+    );
+    expect(screen.getByRole("heading", { level: 3 }).className).not.toMatch(/text-|font-/);
+  });
+
+  it("inherits the parent alignment unless one is passed", () => {
+    render(<Typography>Inherited</Typography>);
+    expect(screen.getByText("Inherited").classList.contains("text-left")).toBe(false);
+  });
 });

@@ -15,6 +15,7 @@ import { useThemeStore } from "@shared/runtime/user";
 import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/types";
 
 import { Button } from "../../actions/button";
+import { Typography } from "../../typography/typography";
 import { EffectOverrides } from "./EffectOverrides";
 import {
   type AppearancePreference,
@@ -132,7 +133,11 @@ export function ControlledAppearanceOptions({
     <div className="v2-appearance-visual-options">
       {sections.map((section) => (
         <section className="v2-appearance-section" key={section.label}>
-          {!only && <h3>{section.label}</h3>}
+          {!only && (
+            <Typography as="h3" variant="inherit">
+              {section.label}
+            </Typography>
+          )}
           {section.label === "Color" ? (
             <fieldset className="v2-appearance-group">
               <legend>Color mode</legend>

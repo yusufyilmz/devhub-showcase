@@ -2,7 +2,6 @@ import type { PageForgeDomainClaim } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { publicSitePath, sitePath } from "@/services/pageforge/builder-paths";
 
@@ -44,14 +43,19 @@ export function DomainView({
       tabIndex={-1}
     >
       <div>
-        <StudioButton href={sitePath(siteId)} variant="link">
+        <Button href={sitePath(siteId)} presentation="expressive" variant="link">
           Site settings
-        </StudioButton>
+        </Button>
         <h1 className="text-3xl font-semibold">Custom domain</h1>
       </div>
-      <StudioButton className="w-fit" href={publicSitePath(handle)} variant="outline">
+      <Button
+        className="w-fit"
+        href={publicSitePath(handle)}
+        presentation="expressive"
+        variant="outline"
+      >
         Hosted site URL
-      </StudioButton>
+      </Button>
       {result && Object.hasOwn(results, result) && (
         <p role="status">{results[result as keyof typeof results]}</p>
       )}

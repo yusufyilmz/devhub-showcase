@@ -36,7 +36,6 @@ No public package export map or main entry is declared.
 | `@shared/mezatonline-lib`   | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
-| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
 | `class-variance-authority`  | `^0.7.1`         | dependencies    |

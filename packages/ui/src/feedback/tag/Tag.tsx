@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 
+import { Button } from "../../actions/button";
 import { cn } from "../../theme/cn";
 
 export const tagVariants = cva(
@@ -89,26 +90,28 @@ export function Tag({
       {...props}
     >
       {onClick ? (
-        <button
+        <Button
           aria-pressed={selected}
           className="min-w-0 cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
           onClick={onClick}
           type="button"
+          unstyled
         >
           {content}
-        </button>
+        </Button>
       ) : (
         content
       )}
       {onRemove ? (
-        <button
+        <Button
           aria-label={removeLabel ?? `Remove ${typeof label === "string" ? label : "tag"}`}
           className="grid size-4 shrink-0 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
           onClick={onRemove}
           type="button"
+          unstyled
         >
           <X aria-hidden="true" className="size-3" />
-        </button>
+        </Button>
       ) : null}
     </span>
   );

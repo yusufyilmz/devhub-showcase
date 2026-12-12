@@ -2,10 +2,10 @@
 
 import { type ReactNode, useId, useRef, useState } from "react";
 
+import { CatalogPicker } from "@shared/ui/catalog-picker";
+
 import { Button } from "../../actions";
 import { Card } from "../../cards";
-import { Input, Label } from "../../forms";
-import { libraryPickerStyles } from "./library-picker-styles";
 
 export type LibraryPickerOptions = {
   items: {
@@ -72,53 +72,27 @@ export function LibraryPicker({
       </span>
     </Button>
   ));
-  return (
-    <Card
-      className={
-        editor
-          ? "grid min-w-0 items-start gap-4 p-3 md:grid-cols-[minmax(10rem,13rem)_minmax(0,1fr)] md:gap-5 md:p-4"
-          : libraryPickerStyles.element1
-      }
-      interaction="static"
-      layout="plain"
-      surface="portfolio"
-    >
-      <div className="min-w-0 self-start">
-        {!editor && (
-          <div className="grid min-w-0 gap-xs px-sm pt-sm">
-            <Label htmlFor={`${panelId}-filter`}>Filter live section examples</Label>
-            <Input
-              id={`${panelId}-filter`}
-              onChange={(event) => setQuery(event.target.value)}
-              type="search"
-              value={query}
-            />
-          </div>
-        )}
-        <fieldset className={editor ? "grid min-w-0 border-0 p-0" : libraryPickerStyles.element2}>
-          <legend
-            className={editor ? "mb-2 px-2 text-sm font-semibold" : libraryPickerStyles.element3}
-          >
-            {editor ? "Preview sections" : "Section examples"}
-          </legend>
-          <div className={editor ? "grid min-w-0 gap-1 p-1" : "home-library-scroll"}>
-            {buttons.length ? (
-              buttons
-            ) : (
-              <p className="p-s text-sm text-muted-foreground">No examples match your search.</p>
-            )}
-          </div>
-        </fieldset>
-      </div>
-      {active && (
-        <section
-          aria-label={`${active.title} section ${editor ? "settings" : "example"}`}
-          className={editor ? "min-w-0" : libraryPickerStyles.element5}
-          id={panelId}
-          ref={panelRef}
-        >
-          {!editor && (
-            <div className={libraryPickerStyles.element6}>
+  if (!editor) {
+    return (
+      <Card
+        asChild
+        className="home-library-demo"
+        interaction="static"
+        layout="plain"
+        surface="portfolio"
+      >
+        <CatalogPicker
+          emptyMessage="No examples match your search."
+          filterLabel="Filter live section examples"
+          footer={
+            <p className="home-sample-note">
+              Fictional content. These are the same section renderers used in portfolios.
+            </p>
+          }
+          onQueryChange={setQuery}
+          preview={active && <div className="home-library-preview-content">{active.content}</div>}
+          previewHeader={
+            <div className="home-library-preview-bar">
               <span>
                 <i />
                 <i />
@@ -126,14 +100,46 @@ export function LibraryPicker({
               </span>
               <span>LIVE SECTION PREVIEW</span>
             </div>
-          )}
-          <div className={editor ? "min-w-0" : libraryPickerStyles.element7}>{active.content}</div>
+          }
+          previewProps={{
+            "aria-label": active && `${active.title} section example`,
+            className: "home-library-preview",
+            id: panelId,
+            ref: panelRef,
+          }}
+          query={query}
+          resultsLabel="Section examples"
+          showClearFilter={false}
+          state={buttons.length ? "results" : "empty"}
+        >
+          <div className="home-library-scroll">{buttons}</div>
+        </CatalogPicker>
+      </Card>
+    );
+  }
+
+  return (
+    <Card
+      className="grid min-w-0 items-start gap-4 p-3 md:grid-cols-[minmax(10rem,13rem)_minmax(0,1fr)] md:gap-5 md:p-4"
+      interaction="static"
+      layout="plain"
+      surface="portfolio"
+    >
+      <div className="min-w-0 self-start">
+        <fieldset className="grid min-w-0 border-0 p-0">
+          <legend className="mb-2 px-2 text-sm font-semibold">Preview sections</legend>
+          <div className="grid min-w-0 gap-1 p-1">{buttons}</div>
+        </fieldset>
+      </div>
+      {active && (
+        <section
+          aria-label={`${active.title} section settings`}
+          className="min-w-0"
+          id={panelId}
+          ref={panelRef}
+        >
+          <div className="min-w-0">{active.content}</div>
         </section>
-      )}
-      {!editor && (
-        <p className={libraryPickerStyles.element8}>
-          Fictional content. These are the same section renderers used in portfolios.
-        </p>
       )}
     </Card>
   );

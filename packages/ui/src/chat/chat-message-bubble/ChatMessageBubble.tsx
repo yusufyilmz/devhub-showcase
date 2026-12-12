@@ -1,3 +1,5 @@
+import "../chat-motion.css";
+
 import type { ReactNode } from "react";
 
 import { cn } from "cn";
@@ -7,6 +9,8 @@ import { Avatar } from "../../feedback/avatar";
 import { ChatBubble } from "../chat-bubble";
 
 export type ChatMessageBubbleProps = {
+  /** Animate only a newly inserted item. Omit for restored history. */
+  arriving?: boolean;
   /** `received` shows the sender's avatar and status. `sent` shows the delivery line. */
   variant?: "received" | "sent";
   /** Display name of the sender. */
@@ -44,6 +48,7 @@ export function ChatMessageBubble({
   dateTime,
   delivery,
   children,
+  arriving,
   className,
 }: ChatMessageBubbleProps) {
   const isSent = variant === "sent";
@@ -52,6 +57,7 @@ export function ChatMessageBubble({
   return (
     <div
       className={cn("flex w-full flex-col gap-1.5", isSent && "items-end", className)}
+      data-arriving={arriving || undefined}
       data-role={variant}
       data-slot="chat-message-bubble"
     >

@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 
 import { lotSlug } from "@shared/mezatonline-lib/services/auction";
 import { listingCategories } from "@shared/mezatonline-lib/services/listing-policy";
-import { Label } from "@shared/ui/label";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,8 +14,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@shared/ui_old/dropdown-menu";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui_old/popover";
+} from "@shared/ui/dropdown-menu";
+import { Label } from "@shared/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { cn } from "cn";
 import { Menu, Palette, Search } from "lucide-react";
 
@@ -387,7 +387,7 @@ function AuctionSearch({
       <PopoverContent
         align="end"
         aria-label={label}
-        className={cn("max-w-[calc(100vw-1.5rem)]", overlayClassName)}
+        className={cn("max-w-[calc(100vw-1.5rem)] p-4", overlayClassName)}
         collisionPadding={12}
         sideOffset={8}
       >

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { HeadingTextEffect } from "../../typography/heading-styles";
+
 export type SectionHeadingLevel = 1 | 2 | 3;
 
 export type SectionHeadingVariant =
@@ -20,6 +22,8 @@ export type SectionHeadingProps = {
   variant?: SectionHeadingVariant;
   layout?: "standalone" | "responsive";
   accent?: string;
+  /** `gradient` pans the theme gradient across the accent line, or the whole title without one. */
+  textEffect?: HeadingTextEffect;
   actions?: ReactNode;
   stat?: { value: string; label: string; description?: string; caption?: string };
   className?: string;

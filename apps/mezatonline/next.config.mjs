@@ -11,7 +11,6 @@ const nextConfig = {
     "@shared/mezatonline-lib",
     "@shared/runtime",
     "@shared/ui",
-    "@shared/ui_old",
     "@shared/utils",
   ],
 };

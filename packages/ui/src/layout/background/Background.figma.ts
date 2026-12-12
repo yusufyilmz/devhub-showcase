@@ -110,6 +110,29 @@ const animation = layer("Animation")?.getEnum("animation", {
   wiggle: "wiggle",
 });
 
+const material = layer("Material")?.getEnum("Material", {
+  Floating: "floating",
+  Frosted: "frosted",
+  Glass: "glass",
+  Iridescent: "iridescent",
+  Metallic: "metallic",
+  Translucent: "translucent",
+});
+const lighting = layer("Lighting")?.getEnum("Lighting", {
+  Accent: "accent",
+  Ambient: "ambient",
+  Directional: "directional",
+  "Edge glow": "edge",
+});
+const borderEffect = layer("Border effect")?.getEnum("Effect", {
+  "Beam end": "beam",
+  "Beam start": "beam",
+  Gradient: "gradient",
+  Reflective: "reflective",
+  "Shine end": "shine",
+  "Shine start": "shine",
+});
+
 /** Structured gradient is the alternative to the named gradient, so it only appears without one. */
 const customGradient = gradient
   ? undefined
@@ -121,7 +144,7 @@ const customGradient = gradient
     });
 
 export default {
-  example: figma.code`<Background${renderProp("surface", surface)}${renderProp("gradient", gradient)}${renderProp("pattern", pattern)}${renderProp("effect", effect)}${renderProp("image", image)}${renderProp("overlay", overlay)}${renderProp("blur", blur)}${renderProp("dots", dots)}${renderProp("grid", grid)}${renderProp("lines", lines)}${renderProp("mask", mask)}${renderProp("animation", animation)}${customGradient ?? ""} />`,
+  example: figma.code`<Background${renderProp("surface", surface)}${renderProp("gradient", gradient)}${renderProp("pattern", pattern)}${renderProp("effect", effect)}${renderProp("material", material)}${renderProp("lighting", lighting)}${renderProp("borderEffect", borderEffect)}${renderProp("image", image)}${renderProp("overlay", overlay)}${renderProp("blur", blur)}${renderProp("dots", dots)}${renderProp("grid", grid)}${renderProp("lines", lines)}${renderProp("mask", mask)}${renderProp("animation", animation)}${customGradient ?? ""} />`,
   id: "mydevstudio-v2-background",
   imports: ['import { Background } from "@shared/ui/background";'],
   metadata: { nestable: true },

@@ -3,9 +3,9 @@ import "./public-page-unavailable.css";
 import { House, Lock, LogIn } from "lucide-react";
 
 import { getMessages, type Locale } from "@shared/i18n";
-import { Card } from "@shared/ui_old/cards";
-import { Background } from "@shared/ui_old/layout";
-import { StudioButton } from "@shared/ui_old/studio-button";
+import { Background } from "@shared/ui/background";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 
 export function PublicPageUnavailable({
   locale,
@@ -30,11 +30,12 @@ export function PublicPageUnavailable({
         className="public-page-unavailable-spotlight pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26.25rem] max-h-full sm:h-full"
         effect="spotlight"
         radius="none"
+        surface="transparent"
       />
       <Card
         className="grid w-full max-w-[32.5rem] justify-items-center gap-4 rounded-lg border-border px-6 py-8 text-center shadow-lg"
         interaction="static"
-        layout="plain"
+        layout="custom"
       >
         <span className="grid size-11 place-items-center rounded-lg bg-primary text-primary-foreground">
           <Lock aria-hidden="true" className="size-[1.375rem]" />
@@ -47,24 +48,25 @@ export function PublicPageUnavailable({
           {copy.title}
         </h1>
         <p className="text-base leading-normal text-muted-foreground">{copy.message}</p>
-        <StudioButton
-          fullWidth
+        <Button
+          className="w-full"
           href={platformOrigin ? new URL(home, platformOrigin).href : home}
+          presentation="expressive"
           startIcon={<House aria-hidden="true" />}
           variant="primary"
         >
           {copy.goHome}
-        </StudioButton>
-        <StudioButton
-          className="min-h-[46px]"
-          fullWidth
+        </Button>
+        <Button
+          className="min-h-[46px] w-full"
           href={platformOrigin ? new URL("/login", platformOrigin).href : "/login"}
+          presentation="expressive"
           size="lg"
           startIcon={<LogIn aria-hidden="true" />}
           variant="outline"
         >
           {copy.signIn}
-        </StudioButton>
+        </Button>
       </Card>
     </main>
   );

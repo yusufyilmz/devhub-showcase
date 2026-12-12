@@ -66,4 +66,20 @@ describe("Homepage section picker", () => {
     expect(within(list).getAllByRole("button")).toHaveLength(3);
     expect(screen.getByRole("region", { name: "Languages section example" })).toBeTruthy();
   });
+
+  it("uses the shared picker and keeps the selected preview when the filter has no matches", () => {
+    const { container } = render(
+      <LibraryPicker
+        items={[{ content: <p>Services preview</p>, id: "services", title: "Services" }]}
+      />,
+    );
+    const picker = container.querySelector('[data-slot="catalog-picker"]');
+    expect(picker?.getAttribute("data-state")).toBe("results");
+    fireEvent.change(screen.getByRole("searchbox", { name: "Filter live section examples" }), {
+      target: { value: "no match" },
+    });
+    expect(picker?.getAttribute("data-state")).toBe("empty");
+    expect(screen.getByRole("status").textContent).toBe("No examples match your search.");
+    expect(screen.getByRole("region", { name: "Services section example" })).toBeTruthy();
+  });
 });

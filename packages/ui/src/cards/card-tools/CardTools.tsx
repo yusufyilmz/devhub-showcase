@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 
 export type CardToolsState = "rest" | "hover";
 
@@ -79,9 +80,13 @@ export function CardTools({
         ))}
       </ul>
       <header className="flex min-w-0 flex-col gap-s">
-        <h3 className="text-base font-semibold leading-5">{title}</h3>
+        <Typography as="h3" className="text-base font-semibold leading-5" variant="inherit">
+          {title}
+        </Typography>
         {description ? (
-          <p className="text-sm leading-5 text-muted-foreground">{description}</p>
+          <Typography as="p" className="text-sm leading-5 text-muted-foreground" variant="inherit">
+            {description}
+          </Typography>
         ) : null}
       </header>
     </article>

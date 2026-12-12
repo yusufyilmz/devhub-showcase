@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 
-const figmaFile = "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio";
-export const repository = "https://github.com/yusufyilmz/devhub-showcase";
-export const figmaNode = (id: string) => `${figmaFile}?node-id=${id}`;
+import { figmaNode, storyHref } from "../links";
+
+export const guideParameters = {
+  chromatic: { disableSnapshot: true },
+  controls: { disable: true },
+  layout: "fullscreen",
+} as const;
 
 export const foundations = [
   {
@@ -41,7 +45,7 @@ export function StoryLink({ id, children }: { id: string; children: ReactNode })
   return (
     <a
       className="font-medium text-primary underline underline-offset-4"
-      href={`./?path=/story/${id}`}
+      href={storyHref(id)}
       target="_parent"
     >
       {children}

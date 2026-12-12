@@ -9,7 +9,7 @@ const { renderProp } = figma.helpers.react;
 const details = instance.getEnum("details", { false: false, true: true });
 
 export default {
-  example: figma.code`<ChatNote${renderProp("note", instance.getString("Note#990:23"))}${details ? figma.code` details="Sources and data use"` : undefined} />`,
+  example: figma.code`<ChatNote${renderProp("note", instance.getString("Note"))}${details ? figma.code` details="Sources and data use"` : undefined} />`,
   id: "mydevstudio-v2-chat-note",
   imports: ['import { ChatNote } from "@shared/ui/chat-note";'],
   metadata: { nestable: true },

@@ -1,5 +1,7 @@
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export type WizardStep = { title: string };
 export type WizardStepState = "complete" | "current" | "upcoming" | "error";
 
@@ -92,12 +94,14 @@ export function WizardStepper({
           return <WizardStepItem key={step.title} state={state} title={step.title} />;
         })}
       </ol>
-      <p
+      <Typography
+        as="p"
         className={cn("text-xs", error ? "text-destructive-text" : "text-muted-foreground")}
         role={error ? "alert" : undefined}
+        variant="inherit"
       >
         {error && errorMessage ? errorMessage : `Step ${current} of ${steps.length}`}
-      </p>
+      </Typography>
     </nav>
   );
 }

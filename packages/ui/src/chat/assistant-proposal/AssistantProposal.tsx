@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { Badge } from "../../feedback/badge";
+import { Typography } from "../../typography/typography";
 
 export type AssistantProposalLayout = "comparison" | "stacked-comparison" | "review-content";
 
@@ -52,23 +52,43 @@ export function AssistantProposal({
   className,
   ...props
 }: AssistantProposalProps) {
+  const comparison = layout === "comparison";
+  const panel = cn(
+    "flex min-w-0 flex-col gap-3 rounded-xl border p-4",
+    comparison && "@min-[640px]:min-h-[220px] @min-[640px]:p-6",
+  );
+  const copy = cn(
+    "text-lg leading-[1.28] font-semibold tracking-tight text-foreground",
+    comparison && "@min-[640px]:text-2xl @min-[640px]:leading-[1.2]",
+  );
   const hasActions = onApply || onEdit || onDiscard;
 
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-xs",
+        "@container flex min-w-0 flex-col gap-3 rounded-2xl bg-card p-4 wrap-anywhere shadow-xs inset-ring inset-ring-border",
+        layout !== "stacked-comparison" && "sm:p-6",
         className,
       )}
       data-layout={layout}
       data-slot="assistant-proposal"
       {...props}
     >
-      <header className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-        <Badge variant="outline">{status}</Badge>
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <Typography
+          as="h3"
+          className="text-2xl leading-[1.2] font-semibold tracking-tight text-foreground"
+          variant="inherit"
+        >
+          {title}
+        </Typography>
+        <span className="text-sm leading-normal font-medium text-primary">{status}</span>
       </header>
-      {summary && <p className="text-sm text-muted-foreground">{summary}</p>}
+      {summary && (
+        <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+          {summary}
+        </Typography>
+      )}
       {facts.length > 0 && (
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-medium text-muted-foreground">Facts to confirm</span>
@@ -87,32 +107,46 @@ export function AssistantProposal({
       {layout === "review-content" ? (
         reviewContent
       ) : (
-        <div className={cn("grid gap-3", layout === "comparison" && "md:grid-cols-2")}>
-          <div className="flex flex-col gap-1 rounded-xl bg-muted/50 p-3">
-            <span className="text-xs font-medium text-muted-foreground">{currentLabel}</span>
-            <p className="text-sm text-foreground">{currentCopy}</p>
+        <div className={cn("grid gap-3", comparison && "@min-[640px]:grid-cols-2")}>
+          <div className={cn(panel, "border-border bg-muted/50")}>
+            <span className="text-sm leading-normal font-medium text-primary">{currentLabel}</span>
+            <Typography as="p" className={copy} variant="inherit">
+              {currentCopy}
+            </Typography>
           </div>
-          <div className="flex flex-col gap-1 rounded-xl border border-primary/30 p-3">
-            <span className="text-xs font-medium text-primary">{suggestedLabel}</span>
-            <p className="text-sm text-foreground">{suggestedCopy}</p>
+          <div className={cn(panel, "border-primary")}>
+            <span className="text-sm leading-normal font-medium text-primary">
+              {suggestedLabel}
+            </span>
+            <Typography as="p" className={copy} variant="inherit">
+              {suggestedCopy}
+            </Typography>
           </div>
         </div>
       )}
-      {draftNote && <p className="text-xs text-muted-foreground">{draftNote}</p>}
+      {draftNote && (
+        <Typography
+          as="p"
+          className="text-sm leading-normal font-medium text-primary"
+          variant="inherit"
+        >
+          {draftNote}
+        </Typography>
+      )}
       {hasActions && (
         <div className="flex flex-wrap items-center gap-2">
           {onApply && (
-            <Button onClick={onApply} size="sm" type="button">
+            <Button onClick={onApply} type="button">
               Apply to draft
             </Button>
           )}
           {onEdit && (
-            <Button onClick={onEdit} size="sm" type="button" variant="outline">
+            <Button onClick={onEdit} type="button" variant="outline">
               Edit first
             </Button>
           )}
           {onDiscard && (
-            <Button onClick={onDiscard} size="sm" type="button" variant="ghost">
+            <Button onClick={onDiscard} type="button" variant="ghost">
               Discard
             </Button>
           )}

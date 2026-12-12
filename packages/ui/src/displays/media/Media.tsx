@@ -12,6 +12,7 @@ import { safeLink } from "@shared/utils";
 import { Button, buttonVariants } from "../../actions/button";
 import { cardVariants } from "../../cards/card";
 import { cn } from "../../theme/cn";
+import { Typography } from "../../typography/typography";
 import { isMediaUrl, isNativeVideo } from "./sources";
 
 type PreviewDetails = {
@@ -190,12 +191,16 @@ function CoverImage({
             <ImageOff aria-hidden="true" className="size-4.5" />
           </span>
           <div className="grid gap-xs">
-            <p className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground">
+            <Typography
+              as="p"
+              className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground"
+              variant="inherit"
+            >
               Media unavailable
-            </p>
-            <p className="text-sm text-muted-foreground">
+            </Typography>
+            <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
               {imageFailed ? `Image unavailable: ${label}.` : label}
-            </p>
+            </Typography>
           </div>
         </div>
       )}
@@ -207,15 +212,29 @@ function MediaDetails({ label, title, description, link }: PreviewDetails) {
   return (
     <div className="grid min-w-0 gap-2.5 px-s wrap-anywhere" data-slot="media-details">
       {label && (
-        <p className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground">
+        <Typography
+          as="p"
+          className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground"
+          variant="inherit"
+        >
           {label}
-        </p>
+        </Typography>
       )}
-      <h3 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-foreground">
+      <Typography
+        as="h3"
+        className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-foreground"
+        variant="inherit"
+      >
         {title}
-      </h3>
+      </Typography>
       {description && (
-        <p className="text-base leading-relaxed text-muted-foreground">{description}</p>
+        <Typography
+          as="p"
+          className="text-base leading-relaxed text-muted-foreground"
+          variant="inherit"
+        >
+          {description}
+        </Typography>
       )}
       {link && isMediaUrl(link.href) && (
         <a
@@ -267,11 +286,16 @@ function VideoPanel({
               title={title}
             />
           </div>
-          <p className="text-sm text-muted-foreground" role="status">
+          <Typography
+            as="p"
+            className="text-sm text-muted-foreground"
+            role="status"
+            variant="inherit"
+          >
             {state === "ready"
               ? "If playback is unavailable or blocked, open the original video below."
               : "Loading YouTube. If it is blocked or unavailable, open the original below."}
-          </p>
+          </Typography>
           <Button onClick={() => setState("unloaded")} presentation="expressive" variant="outline">
             {unloadLabel}
           </Button>
@@ -279,9 +303,9 @@ function VideoPanel({
       ) : (
         <>
           <MediaIdentity provider="YouTube" title={title} />
-          <p className="text-sm leading-normal text-muted-foreground">
+          <Typography as="p" color="muted" variant="small">
             Loading this video connects to YouTube. You can open the original instead.
-          </p>
+          </Typography>
           <Button
             aria-label={`${loadLabel}: ${title}`}
             onClick={() => setState("loading")}
@@ -310,10 +334,10 @@ function SourcePanel({ href, provider, title }: { href: string; provider: string
   return (
     <div className={panelClass()}>
       <MediaIdentity provider={provider} title={title} />
-      <p className="text-sm leading-normal text-muted-foreground">
+      <Typography as="p" color="muted" variant="small">
         Selected public work on {provider}. Open the original to view it; no account feed or
         tracking script is loaded here.
-      </p>
+      </Typography>
       <a
         aria-label={`Open original: ${title}`}
         className={buttonVariants({ variant: "outline" })}
@@ -339,10 +363,20 @@ function MediaIdentity({ provider, title }: { provider: string; title: string })
         )}
       </span>
       <div className="grid min-w-0 gap-0.5">
-        <p className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground uppercase">
+        <Typography
+          as="p"
+          className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground uppercase"
+          variant="inherit"
+        >
           {provider === "YouTube" ? "YouTube · External media" : `${provider} · External link`}
-        </p>
-        <p className="text-base leading-5.5 font-semibold wrap-anywhere text-foreground">{title}</p>
+        </Typography>
+        <Typography
+          as="p"
+          className="text-base leading-5.5 font-semibold wrap-anywhere text-foreground"
+          variant="inherit"
+        >
+          {title}
+        </Typography>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ import {
   type ActivityPanelItem,
   type ActivityPanelProps,
   type ActivityPanelState,
-} from "../activity-panel/ActivityPanel";
+} from "../activity/ActivityPanel";
 
 export type NotificationItem = ActivityPanelItem;
 export type NotificationsState = ActivityPanelState;

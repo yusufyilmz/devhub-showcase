@@ -2,6 +2,8 @@ import { Children, type ComponentProps, type ReactNode } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
+
 export type AssistantFeedbackProps = Omit<ComponentProps<"section">, "children"> & {
   /** Heading of the section. */
   heading?: ReactNode;
@@ -27,7 +29,9 @@ export function AssistantFeedback({
       data-slot="assistant-feedback"
       {...props}
     >
-      <h2 className="text-base font-semibold text-foreground">{heading}</h2>
+      <Typography as="h2" className="text-base font-semibold text-foreground" variant="inherit">
+        {heading}
+      </Typography>
       <ul className="flex flex-col gap-3">{children}</ul>
     </section>
   );

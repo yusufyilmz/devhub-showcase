@@ -7,10 +7,11 @@ import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { SegmentedControl } from "../../actions/segmented-control";
-import { SchedulingDayHeading } from "../scheduling-day-heading";
+import { Typography } from "../../typography/typography";
 import { DayAgenda } from "./DayAgenda";
 import { longDay, parseDate, periodTitle, WEEKDAYS, weekdayIndex, weekOf } from "./dates";
 import { MonthGrid } from "./MonthGrid";
+import { SchedulingDayHeading } from "./SchedulingDayHeading";
 import { Timeline } from "./Timeline";
 import type { CalendarEvent, EventCalendarHandlers, EventCalendarView } from "./types";
 
@@ -32,6 +33,8 @@ export type EventCalendarProps = Omit<ComponentProps<"section">, "children"> &
     footerSummary?: string;
     today?: string;
     timezone?: string;
+    /** Short time zone label for the wide week gutter, supplied for the visible dates. */
+    timezoneLabel?: string;
     onViewChange?: (view: EventCalendarView) => void;
     onNavigate?: (direction: "next" | "previous" | "today") => void;
     /** Called when the user creates an event. Hidden when omitted. */
@@ -64,11 +67,15 @@ function CalendarHeader({
 }: HeaderProps) {
   return (
     <header className="flex flex-col gap-md">
-      <div className="flex items-center justify-between gap-sm">
+      <div className="flex flex-wrap items-center justify-between gap-sm">
         <div className="grid min-w-0 gap-xs">
-          <h2 className="text-2xl font-semibold leading-tight tracking-tight">{heading}</h2>
+          <Typography as="h2" variant="h3">
+            {heading}
+          </Typography>
           {timezone ? (
-            <p className="text-xs leading-4.5 text-muted-foreground">{timezone}</p>
+            <Typography as="p" className="leading-4.5" color="muted" variant="caption">
+              {timezone}
+            </Typography>
           ) : null}
         </div>
         {onAddEvent ? (
@@ -85,7 +92,7 @@ function CalendarHeader({
       </div>
       <div
         className={cn(
-          "flex items-center justify-between gap-sm",
+          "flex flex-wrap items-center justify-between gap-sm",
           compact && "flex-col items-stretch",
         )}
       >
@@ -114,7 +121,10 @@ function CalendarHeader({
         </div>
         <SegmentedControl
           aria-label="Calendar view"
-          className={cn(compact && "flex [&>[data-slot=segmented-item]]:flex-1", "gap-xs p-1")}
+          className={cn(
+            compact && "flex [&>[data-slot=segmented-item]]:flex-1",
+            "max-w-full flex-wrap gap-xs p-1",
+          )}
           onValueChange={(value) => onViewChange?.(value as EventCalendarView)}
           options={viewOptions}
           value={view}
@@ -134,13 +144,14 @@ function WeekStrip({
         const date = String(parseDate(iso).getUTCDate());
         const weekday = (WEEKDAYS[weekdayIndex(parseDate(iso))] ?? "").slice(0, 1);
         return (
-          <button
+          <Button
             aria-label={`${weekday} ${date}, ${longDay(iso)}`}
             aria-pressed={iso === selectedDate}
             className="cursor-pointer rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             key={iso}
             onClick={() => onSelectDate?.(iso)}
             type="button"
+            unstyled
           >
             <SchedulingDayHeading
               className="h-16 justify-center"
@@ -148,7 +159,7 @@ function WeekStrip({
               state={iso === selectedDate ? "selected" : "default"}
               weekday={weekday}
             />
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -163,6 +174,7 @@ type BodyProps = EventCalendarHandlers & {
   previewLimit?: number;
   selectedDate: string;
   today?: string;
+  timezoneLabel?: string;
   view: EventCalendarView;
 };
 
@@ -174,6 +186,7 @@ function CalendarBody({
   previewLimit,
   selectedDate,
   today,
+  timezoneLabel,
   view,
   ...handlers
 }: BodyProps) {
@@ -215,6 +228,7 @@ function CalendarBody({
       events={events}
       onOpenEvent={handlers.onOpenEvent}
       selectedDate={selectedDate}
+      timezoneLabel={timezoneLabel}
     />
   );
 }
@@ -256,7 +270,11 @@ function CalendarFooter({
   if (!summary && !onOpenDay) return null;
   return (
     <footer className="flex items-center justify-between gap-sm">
-      {summary ? <p className="text-xs leading-4.5 text-muted-foreground">{summary}</p> : null}
+      {summary ? (
+        <Typography as="p" className="leading-4.5" color="muted" variant="caption">
+          {summary}
+        </Typography>
+      ) : null}
       {onOpenDay ? (
         <Button className="ms-auto h-10" onClick={() => onOpenDay(selectedDate)} variant="ghost">
           Open day
@@ -282,6 +300,7 @@ export function EventCalendar({
   selectedDate,
   showAgenda = true,
   timezone,
+  timezoneLabel,
   title,
   today,
   view = "month",
@@ -322,6 +341,7 @@ export function EventCalendar({
         onToggleEvent={onToggleEvent}
         previewLimit={previewLimit}
         selectedDate={selectedDate}
+        timezoneLabel={timezoneLabel}
         today={today}
         view={view}
       />

@@ -12,8 +12,21 @@ const layout = instance.getEnum("Layout", {
   "Stacked comparison": "stacked-comparison",
 });
 
+const summary = instance.getBoolean("Show summary") ? instance.getString("Summary") : undefined;
+const note = instance.getBoolean("Show draft note") ? instance.getString("Draft note") : undefined;
+const facts = instance.getBoolean("Show facts")
+  ? figma.code` facts={[${JSON.stringify(instance.getString("Facts to confirm"))}]}`
+  : undefined;
+const copy =
+  layout === "review-content"
+    ? figma.code` reviewContent={<>${instance.getSlot("Review content")}</>}`
+    : figma.code`${renderProp("currentLabel", instance.getString("Current label"))}${renderProp("currentCopy", instance.getString("Current copy"))}${renderProp("suggestedLabel", instance.getString("Suggested label"))}${renderProp("suggestedCopy", instance.getString("Proposed copy"))}`;
+const apply = instance.getBoolean("Show apply") ? " onApply={apply}" : undefined;
+const edit = instance.getBoolean("Show edit") ? " onEdit={edit}" : undefined;
+const discard = instance.getBoolean("Show dismiss") ? " onDiscard={discard}" : undefined;
+
 export default {
-  example: figma.code`<AssistantProposal${renderProp("layout", layout)}${renderProp("title", instance.getString("Title#1346:142"))}${renderProp("status", instance.getString("Status#1346:146"))}${renderProp("summary", instance.getString("Summary#1346:150"))}${renderProp("currentCopy", instance.getString("Current copy#1346:166"))}${renderProp("suggestedCopy", instance.getString("Proposed copy#1346:170"))} onApply={apply} onEdit={edit} onDiscard={discard} />`,
+  example: figma.code`<AssistantProposal${renderProp("layout", layout)}${renderProp("title", instance.getString("Title"))}${renderProp("status", instance.getString("Status"))}${renderProp("summary", summary)}${renderProp("draftNote", note)}${facts}${copy}${apply}${edit}${discard} />`,
   id: "mydevstudio-v2-assistant-proposal",
   imports: ['import { AssistantProposal } from "@shared/ui/assistant-proposal";'],
   metadata: { nestable: true },

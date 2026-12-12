@@ -14,7 +14,6 @@ import { Badge } from "@shared/ui/badge";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { draftAssetPath, sitePath } from "@/services/pageforge/builder-paths";
 
@@ -279,11 +278,12 @@ export function GalleryImagesEditor({
           <ul className="grid grid-cols-4 gap-xs">
             {available.map((asset) => (
               <li key={asset.id}>
-                <StudioButton
+                <Button
                   aria-label={`Add ${asset.label}`}
                   className="relative block aspect-square w-full overflow-hidden rounded-md bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50"
                   disabled={full}
                   onClick={() => add([{ alt: asset.label, assetId: asset.id }])}
+                  presentation="expressive"
                   title={asset.label}
                   type="button"
                   variant="unstyled"
@@ -296,15 +296,15 @@ export function GalleryImagesEditor({
                     src={draftAssetPath(siteId, asset.id)}
                     unoptimized
                   />
-                </StudioButton>
+                </Button>
               </li>
             ))}
           </ul>
         </div>
       )}
-      <StudioButton href={`${sitePath(siteId)}#images`} variant="link">
+      <Button href={`${sitePath(siteId)}#images`} presentation="expressive" variant="link">
         Manage all site images
-      </StudioButton>
+      </Button>
     </fieldset>
   );
 }

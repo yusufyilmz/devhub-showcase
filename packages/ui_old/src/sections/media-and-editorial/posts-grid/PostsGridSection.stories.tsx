@@ -29,7 +29,7 @@ const stories = {
   living: {
     body: "Why we linger.",
     id: "long-table",
-    imageUrl: new URL("../artwork/posts-table.svg?no-inline", import.meta.url).href,
+    imageUrl: "/artwork/editorial/posts-table.svg",
     title: "The long table.",
     url: "https://example.com/fieldnotes/the-long-table",
     value: "Living",
@@ -37,7 +37,7 @@ const stories = {
   places: {
     body: "Notes from a quiet month.",
     id: "room-by-sea",
-    imageUrl: new URL("../artwork/posts-sea.svg?no-inline", import.meta.url).href,
+    imageUrl: "/artwork/editorial/posts-sea.svg",
     title: "A room by the sea.",
     url: "https://example.com/fieldnotes/a-room-by-the-sea",
     value: "Places",
@@ -45,7 +45,7 @@ const stories = {
   words: {
     body: "On noticing the ordinary.",
     id: "paying-attention",
-    imageUrl: new URL("../artwork/gallery-forest.svg?no-inline", import.meta.url).href,
+    imageUrl: "/artwork/editorial/gallery-forest.svg",
     title: "Paying attention.",
     url: "https://example.com/fieldnotes/paying-attention",
     value: "Words",
@@ -121,7 +121,7 @@ export const FeaturedArticle: Story = {
         {
           body: "A kettle on the stove, shifting window light, a table set for one. An essay on the details that make a room our own.",
           id: "cover-story",
-          imageUrl: new URL("../artwork/article-window.svg?no-inline", import.meta.url).href,
+          imageUrl: "/artwork/editorial/article-window.svg",
           title: "Small things, big feelings.",
           url: "https://example.com/fieldnotes/small-things-big-feelings",
         },

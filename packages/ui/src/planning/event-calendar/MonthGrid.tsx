@@ -1,5 +1,5 @@
-import { SchedulingDayCell } from "../scheduling-day-cell";
 import { formatDate, monthCells, WEEKDAYS } from "./dates";
+import { SchedulingDayCell } from "./SchedulingDayCell";
 import type { CalendarEvent } from "./types";
 
 type CellState = "default" | "outside" | "selected" | "today";
@@ -37,6 +37,7 @@ export function MonthGrid({
             .map((event) => (event.time ? `${event.time} ${event.title}` : event.title));
           return (
             <SchedulingDayCell
+              aria-current={cell.date === today ? "date" : undefined}
               className={
                 compact
                   ? "min-h-13 gap-0"

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { AssistantFeedbackItem } from "./AssistantFeedbackItem";
 
@@ -28,6 +28,10 @@ export const Default: Story = {
       </ul>
     ),
   ],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open editor to review summary" }));
+    await expect(args.onEdit).toHaveBeenCalledOnce();
+  },
 };
 
 export const Supported: Story = {

@@ -20,4 +20,25 @@ describe("SectionHeading", () => {
       "display",
     );
   });
+
+  it("animates the whole title, or only the accent line when there is one", () => {
+    const { rerender } = render(
+      <SectionHeading id="work" level={2} textEffect="gradient" title="Selected work" />,
+    );
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading.getAttribute("data-text-effect")).toBe("gradient");
+    expect(heading.getAttribute("data-effect-allow-continuous")).toBe("1");
+
+    rerender(
+      <SectionHeading
+        accent="this year"
+        id="work"
+        level={2}
+        textEffect="gradient"
+        title="Selected work"
+      />,
+    );
+    expect(heading.hasAttribute("data-text-effect")).toBe(false);
+    expect(screen.getByText("this year").getAttribute("data-text-effect")).toBe("gradient");
+  });
 });

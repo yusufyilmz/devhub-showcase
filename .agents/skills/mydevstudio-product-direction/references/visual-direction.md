@@ -11,7 +11,7 @@ Refined and restrained. It should feel like a calm, premium design tool: confide
 | Hero | Aurora background (soft radial light, dotted texture, slow motion), huge tight display headline (~80–90px, negative tracking), mono uppercase eyebrow with a glowing dot, short muted lede, one filled primary button and one text link, small check-mark notes | `HomeHeroSection`, `HeroBlock` landing variant, `Background effect="aurora"` |
 | Section intro | Mono eyebrow, two-line H2 where the second line is a muted/accent tint, short description column | `.home-section-intro`, `.home-eyebrow` |
 | Product previews | Framed "browser" with chrome dots and URL, real-looking content: navigation, identity, imagery, CTA. Themed by a real portfolio theme and accent | `PortfolioPreview`, `ExampleThumbnail`, `.home-preview-browser[data-portfolio-theme]` |
-| Feature cards | Accent-backdrop cards in a masonry grid; each has one focal visual (URL bar, theme swatches, CV file icon) and a reveal/expand for details | `HomeFeaturesSection`, `Card backdrop="accent" reveal`, `MasonryGrid` |
+| Feature cards | Accent-backdrop cards in a masonry grid; each has one focal visual (URL bar, theme swatches, CV file icon) and a reveal/expand for details | `HomeFeaturesSection`, `Card backdrop="accent"`, `RevealCard`, `Masonry` |
 | Section explorer | Searchable picker beside a live preview rendered by the production section renderers with fixtures | `HomeLibrarySection`, `LibraryPicker`, `LiveSectionPreview` |
 | FAQ | Two columns: big title left, bordered disclosure rows right, keyboard accessible | `HomeFAQSection` / `FAQBlock` |
 | Rhythm | ~1200px content width, ~80px section padding, layered surfaces with fine borders and soft shadows | `home.css`, layout tokens |
@@ -26,14 +26,14 @@ The full token pipeline and every user-adjustable dimension are in [theming](the
 - Platform surfaces use semantic tokens (`--background`, `--card`, `--foreground`, `--muted-foreground`, `--border`, `--primary`) and follow light/dark/system, palette, density and radius settings.
 - Sample site and theme previews use `getPortfolioThemeVariables(theme)` and `getPreviewAccent(accent)` inside `.home-preview-browser[data-portfolio-theme]`, so they follow the page's light/dark mode too.
 - Published sites follow the site's own published theme, independent of the Studio theme.
-- Raw palette values live only in the token layer (`packages/ui/src/styles`, `packages/types/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
+- Raw palette values live only in the token layer (`packages/theme/src/tokens`, `packages/types/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
 
 ## Anti-patterns (seen in review, do not repeat)
 
 - Replacing a styled composition with new bare markup plus an ad-hoc stylesheet. Result: "basic and ugly" sections next to a polished page.
 - A second hex palette in a component stylesheet instead of the theme functions. Result: previews ignore the visitor's theme.
 - "Previews" that are only a heading and a few text lines, or color panels with a label. Every preview needs navigation, representative content and media.
-- Native `<button>`, `<input>`, `<details>` controls. Use `@shared/ui` (`StudioButton`, `Input`, `ToggleGroup`, `Card` reveal, `FAQBlock`).
+- Native `<button>`, `<input>`, `<details>` controls. Reuse the matching `@shared/ui` control such as `Button`, `Input`, `Toggle`, `RevealCard` or `Accordion`.
 - Removing existing sections or features without saying so.
 
 ## Evidence

@@ -1,6 +1,6 @@
 {
   "codeConnect": {
-    "include": ["packages/ui/src/**/*.figma.ts"],
+    "include": ["packages/ui/src/**/*.figma.ts", "packages/ui/src/**/*.figma.batch.json"],
     "label": "React",
     "language": "jsx"
   }

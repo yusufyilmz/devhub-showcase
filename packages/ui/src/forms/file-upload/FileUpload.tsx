@@ -7,6 +7,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
+import { Input } from "../../forms/input";
+import { Typography } from "../../typography/typography";
 import { Label } from "../label";
 
 export type FileUploadProps = Pick<
@@ -91,7 +93,7 @@ export function FileUpload({
           disabled && "opacity-50",
         )}
       >
-        <input
+        <Input
           accept={accept}
           aria-describedby={messageId}
           aria-invalid={isInvalid || undefined}
@@ -105,6 +107,7 @@ export function FileUpload({
           }}
           ref={inputRef}
           type="file"
+          unstyled
         />
         <Button
           aria-describedby={messageId ? `${filenameId} ${messageId}` : filenameId}
@@ -132,16 +135,18 @@ export function FileUpload({
         </span>
       </div>
       {message ? (
-        <p
+        <Typography
+          as="p"
           className={cn(
             "text-xs leading-4.5 text-muted-foreground",
             isInvalid && "text-destructive-text",
           )}
           id={messageId}
           role={isInvalid ? "alert" : undefined}
+          variant="inherit"
         >
           {message}
-        </p>
+        </Typography>
       ) : null}
     </div>
   );

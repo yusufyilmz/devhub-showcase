@@ -31,3 +31,13 @@ export const Variants: Story = {
     </div>
   ),
 };
+
+export const Static: Story = {
+  decorators: [
+    (Story) => (
+      <div data-animation="none">
+        <Story />
+      </div>
+    ),
+  ],
+};

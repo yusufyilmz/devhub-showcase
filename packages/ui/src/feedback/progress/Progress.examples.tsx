@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "../../actions/button";
+import { Typography } from "../../typography/typography";
 import { Progress } from "./Progress";
 
 export function ProgressValueChange() {
@@ -8,7 +9,9 @@ export function ProgressValueChange() {
   return (
     <div className="grid gap-s">
       <Progress label="Uploading draft" value={value} />
-      <p className="text-sm text-muted-foreground">{value}% · uploading</p>
+      <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
+        {value}% · uploading
+      </Typography>
       <Button
         className="w-fit"
         onClick={() => setValue(value === 25 ? 75 : 25)}

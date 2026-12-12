@@ -4,6 +4,7 @@ import { useId } from "react";
 
 import { cn } from "cn";
 
+import { Typography } from "../../typography/typography";
 import { OptionSelectorOption, type OptionSelectorOptionProps } from "./OptionSelectorOption";
 
 export type OptionSelectorItem = {
@@ -59,9 +60,14 @@ export function OptionSelector({
     >
       <legend className="p-0 text-sm leading-tight font-semibold text-foreground">{label}</legend>
       {description ? (
-        <p className="text-xs leading-4.5 text-muted-foreground" id={descriptionId}>
+        <Typography
+          as="p"
+          className="text-xs leading-4.5 text-muted-foreground"
+          id={descriptionId}
+          variant="inherit"
+        >
           {description}
-        </p>
+        </Typography>
       ) : null}
       <div className="flex flex-wrap gap-(--spacing-s)">
         {options.map((option) => {

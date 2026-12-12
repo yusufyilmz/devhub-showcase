@@ -11,15 +11,15 @@
 }
 
 .programs-artwork[data-illustration="grove-vase"] {
-  background-image: url("./artwork/grove-vase.svg");
+  background-image: url("/artwork/programs/grove-vase.svg");
 }
 
 .programs-artwork[data-illustration="field-window"] {
-  background-image: url("./artwork/field-window.svg");
+  background-image: url("/artwork/programs/field-window.svg");
 }
 
 .programs-artwork[data-illustration="home-house"] {
-  background-image: url("./artwork/home-house.svg");
+  background-image: url("/artwork/programs/home-house.svg");
 }
 
 .programs-section {

@@ -12,7 +12,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@shared/ui_old/dropdown-menu";
+} from "@shared/ui/dropdown-menu";
 import type { LucideIcon } from "lucide-react";
 
 import { Button } from "../../components/button";

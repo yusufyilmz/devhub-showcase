@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 
@@ -107,6 +109,8 @@ export const Interaction: Story = {
     const trigger = canvas.getByRole("combobox", { name: "Display density" });
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
   render: () => (
     <Select>
@@ -206,3 +210,41 @@ function DensitySelect({
     </Select>
   );
 }
+
+function DialogSelect() {
+  const [dialog, setDialog] = useState<HTMLDialogElement | null>(null);
+  return (
+    <>
+      <button onClick={() => dialog?.showModal()} type="button">
+        Open filters
+      </button>
+      <dialog aria-label="Filters" className="m-auto bg-card p-6 text-foreground" ref={setDialog}>
+        <Select>
+          <SelectTrigger aria-label="Display density">
+            <SelectValue placeholder="Choose density" />
+          </SelectTrigger>
+          <SelectContent container={dialog}>
+            <SelectItem value="compact">Compact</SelectItem>
+            <SelectItem value="comfortable">Comfortable</SelectItem>
+          </SelectContent>
+        </Select>
+        <button onClick={() => dialog?.close()} type="button">
+          Close
+        </button>
+      </dialog>
+    </>
+  );
+}
+
+export const InsideDialog: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open filters" }));
+    const dialog = within(canvas.getByRole("dialog"));
+    const trigger = dialog.getByRole("combobox");
+    await userEvent.click(trigger);
+    await userEvent.click(await dialog.findByRole("option", { name: "Compact" }));
+    await expect(trigger).toHaveTextContent("Compact");
+    await userEvent.click(dialog.getByRole("button", { name: "Close" }));
+  },
+  render: () => <DialogSelect />,
+};

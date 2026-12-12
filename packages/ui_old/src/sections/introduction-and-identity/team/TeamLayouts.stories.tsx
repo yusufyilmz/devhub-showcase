@@ -22,33 +22,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 const cool = (
   <picture>
-    <source
-      media="(max-width: 40rem)"
-      srcSet={new URL("./artwork/art-portrait-cool1.svg?no-inline", import.meta.url).href}
-    />
-    <img alt="" src={new URL("./artwork/art-portrait-cool.svg?no-inline", import.meta.url).href} />
+    <source media="(max-width: 40rem)" srcSet="/artwork/team/art-portrait-cool1.svg" />
+    <img alt="" src="/artwork/team/art-portrait-cool.svg" />
   </picture>
 );
 const warm = (
   <picture>
-    <source
-      media="(max-width: 40rem)"
-      srcSet={new URL("./artwork/art-portrait-warm1.svg?no-inline", import.meta.url).href}
-    />
-    <img alt="" src={new URL("./artwork/art-portrait-warm.svg?no-inline", import.meta.url).href} />
+    <source media="(max-width: 40rem)" srcSet="/artwork/team/art-portrait-warm1.svg" />
+    <img alt="" src="/artwork/team/art-portrait-warm.svg" />
   </picture>
 );
 const contributors = [
-  <img
-    alt=""
-    key="cool"
-    src={new URL("./artwork/art-portrait-cool2.svg?no-inline", import.meta.url).href}
-  />,
-  <img
-    alt=""
-    key="warm"
-    src={new URL("./artwork/art-portrait-warm2.svg?no-inline", import.meta.url).href}
-  />,
+  <img alt="" key="cool" src="/artwork/team/art-portrait-cool2.svg" />,
+  <img alt="" key="warm" src="/artwork/team/art-portrait-warm2.svg" />,
 ];
 
 export const Speakers: Story = {

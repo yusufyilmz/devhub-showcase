@@ -11,6 +11,8 @@ import {
   TextAlignStart,
 } from "lucide-react";
 
+import { Button } from "../../actions/button";
+
 export type ChatStarterIcon = "pen" | "lines" | "layout";
 
 const starterIcons = {
@@ -59,7 +61,7 @@ export function ChatStarter({
   );
 
   return (
-    <button
+    <Button
       aria-pressed={selected}
       className={cn(
         "group min-w-0 cursor-pointer rounded-xl border border-border bg-card text-start shadow-xs outline-none enabled:hover:border-primary enabled:hover:bg-muted enabled:hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[color,background-color,border-color,box-shadow] motion-safe:duration-150",
@@ -73,6 +75,7 @@ export function ChatStarter({
       data-selected={selected || undefined}
       data-slot="chat-starter"
       type="button"
+      unstyled
       {...props}
     >
       {layout === "row" ? (
@@ -104,6 +107,6 @@ export function ChatStarter({
           </span>
         </>
       )}
-    </button>
+    </Button>
   );
 }
