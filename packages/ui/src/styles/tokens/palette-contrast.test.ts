@@ -73,6 +73,14 @@ describe("Reconciled palette roles", () => {
     });
   }
 
+  it("leaves the field border to the contrast rule in base.css", () => {
+    for (const mode of ["light", "dark"] as const) {
+      for (const brand of ["white", "copper", "violet"]) {
+        expect(palette(mode, brand)("--input")).toBe("");
+      }
+    }
+  });
+
   it("white uses the approved greys", () => {
     const light = palette("light", "white");
     expect(light("--muted-foreground")).toBe("#595959");

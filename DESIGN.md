@@ -560,7 +560,7 @@ Use them as `calc(var(--effect-motion-duration) * var(--effect-duration-multipli
 
 ## Shapes
 
-Figma Base and Tailwind `rounded-lg` both resolve to 8px at a 16px root. Direct CSS `var(--radius-lg)` defaults to 12px and has legacy border and published-site overrides. Preserve existing callers during migration. The following utility scale is multiplied by `--radius-scale` (default 1). Controls stay small. Cards are the roundest component surface.
+Figma `radius/lg` and `radius/xl` map to `var(--radius-lg)` and `var(--radius-xl)`. In Base mode they are 8px and 12px, the same as `rounded-lg` and `rounded-xl`, and `data-radius` scales both. Published portfolios set them to the owner's portfolio radius. The following utility scale is multiplied by `--radius-scale` (default 1). Controls stay small. Cards are the roundest component surface.
 
 | Token            | Value  | Use                          |
 | ---------------- | ------ | ---------------------------- |
