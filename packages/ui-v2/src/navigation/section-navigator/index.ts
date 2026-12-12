@@ -1,1 +1,2 @@
-export { SectionNavigator, type SectionNavigatorProps } from "./SectionNavigator";
+export { SectionNavigator } from "./SectionNavigator";
+export type { PageSection, SectionNavigatorProps } from "./types";

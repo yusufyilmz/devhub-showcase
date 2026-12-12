@@ -49,7 +49,10 @@ export function StatusIndicator({
   if (mode === "decorative") {
     return (
       <span
-        className={cn("inline-flex items-center gap-2 text-sm text-foreground", className)}
+        className={cn(
+          "inline-flex items-center gap-2 text-sm leading-normal text-foreground",
+          className,
+        )}
         data-color={color}
         data-mode={mode}
         data-slot="status-indicator"
@@ -63,7 +66,10 @@ export function StatusIndicator({
 
   return (
     <span
-      className={cn("inline-flex items-center gap-2 text-sm text-foreground", className)}
+      className={cn(
+        "inline-flex items-center gap-2 text-sm leading-normal text-foreground",
+        className,
+      )}
       data-color={color}
       data-mode={mode}
       data-slot="status-indicator"

@@ -7,21 +7,22 @@ import { Toast } from "./Toast";
 describe("Toast", () => {
   afterEach(cleanup);
 
-  it("renders the message as a toast", () => {
-    const { container } = render(<Toast message="Draft update" />);
-    expect(screen.getByRole("status").textContent).toContain("Draft update");
-    expect(container.querySelector("[data-presentation='toast']")).not.toBeNull();
+  it("uses an alert role for danger and a status role otherwise", () => {
+    const { rerender } = render(<Toast title="Failed" type="danger" />);
+    expect(screen.getByRole("alert").getAttribute("data-type")).toBe("danger");
+    rerender(<Toast title="Saved" type="success" />);
+    expect(screen.getByRole("status").getAttribute("data-type")).toBe("success");
   });
 
-  it("offers a dismiss button only when onDismiss is given", () => {
-    const onDismiss = vi.fn();
-    render(<Toast message="Saved" onDismiss={onDismiss} />);
+  it("calls onClose from the dismiss button when showClose is set", () => {
+    const onClose = vi.fn();
+    render(<Toast onClose={onClose} showClose title="Saved" />);
     fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-    expect(onDismiss).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("maps the error severity to an alert", () => {
-    render(<Toast message="Failed" severity="error" />);
-    expect(screen.getByRole("alert")).toBeTruthy();
+  it("hides the description when showDescription is false", () => {
+    render(<Toast description="Hidden" showDescription={false} title="Title" />);
+    expect(screen.queryByText("Hidden")).toBeNull();
   });
 });

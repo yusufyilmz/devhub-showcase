@@ -1,7 +1,7 @@
 import { type ReactNode, useId, useRef, useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen } from "storybook/test";
+import { expect, screen, waitFor } from "storybook/test";
 
 import { Button } from "../actions/button";
 import { Calendar } from "./calendar";
@@ -85,7 +85,9 @@ export const Selection: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("radio", { name: "Public" }));
     await userEvent.keyboard("{ArrowDown}");
-    await expect(canvas.getByRole("radio", { name: "Unlisted" })).toBeChecked();
+    await expect(canvas.getByRole("radio", { name: "Unlisted" })).toHaveFocus();
+    await userEvent.keyboard(" ");
+    await waitFor(() => expect(canvas.getByRole("radio", { name: "Unlisted" })).toBeChecked());
     await expect(canvas.getByRole("radio", { name: "Password protected" })).toBeDisabled();
 
     const swatches = canvas.getByRole("group", { name: "Colour swatches" });

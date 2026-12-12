@@ -2,28 +2,29 @@ import type { ComponentProps } from "react";
 
 import { cn } from "cn";
 
+const layouts = {
+  column: "grid-cols-1",
+  grid: "grid-cols-1 @min-[580px]:grid-cols-2",
+  row: "grid-cols-1 @min-[580px]:grid-cols-2 @min-[1050px]:grid-cols-4",
+} as const;
+
 export type QuickLinksProps = ComponentProps<"nav"> & {
   /** Required: the group needs a name, such as "Quick links". */
   "aria-label": string;
-  /** `row` wraps across; `grid` makes equal columns; `column` stacks. */
-  layout?: "row" | "grid" | "column";
+  /** `row` runs up to four across, `grid` two across, `column` stacks. Widths follow the container. */
+  layout?: keyof typeof layouts;
 };
 
-/** Group several QuickLinkItem shortcuts in a row, a grid or a column. */
-export function QuickLinks({ className, layout = "row", children, ...props }: QuickLinksProps) {
+/** A card that groups QuickLinkItem shortcuts in a row, a grid or a column. */
+export function QuickLinks({ children, className, layout = "row", ...props }: QuickLinksProps) {
   return (
     <nav
-      className={cn(
-        layout === "row" && "flex flex-wrap gap-(--spacing-sm)",
-        layout === "grid" && "grid grid-cols-1 gap-(--spacing-sm) sm:grid-cols-2 lg:grid-cols-3",
-        layout === "column" && "flex flex-col gap-(--spacing-sm)",
-        className,
-      )}
+      className={cn("@container min-w-0 rounded-lg border border-border bg-card p-3", className)}
       data-layout={layout}
       data-slot="quick-links"
       {...props}
     >
-      {children}
+      <div className={cn("grid min-w-0 gap-2", layouts[layout])}>{children}</div>
     </nav>
   );
 }

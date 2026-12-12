@@ -48,7 +48,7 @@ export function TooltipContent({
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         className={cn(
-          "z-50 inline-flex items-center rounded-md bg-foreground px-3 py-1.5 text-xs text-background shadow-md motion-anchored",
+          "z-50 inline-flex items-center rounded-md bg-foreground px-3 py-1.5 text-xs leading-4 text-background motion-anchored",
           className,
           portal.className,
         )}

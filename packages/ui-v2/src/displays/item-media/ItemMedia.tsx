@@ -4,9 +4,9 @@ import { cn } from "cn";
 
 import { safeLink } from "@shared/utils";
 
-import { WorkMedia } from "../work-media/WorkMedia";
+import { Media } from "../media/Media";
 
-export type ItemMediaProps = Omit<ComponentProps<"div">, "title"> & {
+export type ItemMediaProps = Omit<ComponentProps<"div">, "children" | "ref" | "title"> & {
   /** Which media treatment to show: a cover image, a video, or a public social post. */
   type?: "image" | "video" | "social";
   title: string;
@@ -40,7 +40,7 @@ export function ItemMedia({
 }: ItemMediaProps) {
   if (type === "social") {
     return (
-      <WorkMedia
+      <Media
         className={className}
         imageUrl={imageUrl}
         sourceUrl={sourceUrl}
@@ -73,7 +73,7 @@ export function ItemMedia({
 
   if (type === "video") {
     return (
-      <WorkMedia
+      <Media
         className={className}
         loadLabel={loadLabel}
         title={title}
@@ -84,5 +84,5 @@ export function ItemMedia({
     );
   }
 
-  return <WorkMedia className={className} imageUrl={imageUrl} title={title} {...props} />;
+  return <Media className={className} imageUrl={imageUrl} title={title} {...props} />;
 }

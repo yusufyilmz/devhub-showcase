@@ -21,4 +21,22 @@ describe("QuickLinks", () => {
       "Billing",
     ]);
   });
+
+  it("sizes its columns from the container, not the viewport", () => {
+    const { rerender } = render(
+      <QuickLinks aria-label="Quick links" layout="row">
+        <a href="/a">A</a>
+      </QuickLinks>,
+    );
+    expect(screen.getByRole("navigation").className).toContain("@container");
+    expect(screen.getByRole("navigation").firstElementChild?.className).toContain(
+      "@min-[1050px]:grid-cols-4",
+    );
+    rerender(
+      <QuickLinks aria-label="Quick links" layout="column">
+        <a href="/a">A</a>
+      </QuickLinks>,
+    );
+    expect(screen.getByRole("navigation").firstElementChild?.className).toContain("grid-cols-1");
+  });
 });

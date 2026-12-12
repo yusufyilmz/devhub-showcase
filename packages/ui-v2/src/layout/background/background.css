@@ -1,0 +1,225 @@
+/* Effect layers. Each `data-background-effect` element draws its light with ::before and ::after,
+ * tinted by theme tokens so every palette gets its own colours. The layer itself sits behind the
+ * content (see layerBase). Motion is limited to a single wash-in and stops under reduced motion. */
+
+@keyframes background-v2-wash-in {
+  from {
+    opacity: 0.3;
+    scale: 1.09;
+    translate: 2% -4%;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+[data-background-effect="aurora"]::before,
+[data-background-effect="aurora"]::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+[data-background-effect="aurora"]::before {
+  --wash-accent: var(--aurora-accent, var(--primary));
+  background:
+    radial-gradient(
+      ellipse at 76% 28%,
+      color-mix(in srgb, var(--wash-accent) 20%, transparent),
+      transparent 61%
+    ),
+    radial-gradient(
+      ellipse at 18% -10%,
+      color-mix(in srgb, var(--wash-accent) 10%, transparent),
+      transparent 53%
+    );
+}
+
+[data-background-effect="aurora"]::after {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--aurora-accent, var(--primary)) 23%, transparent) 0.75px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 77% 42%, #000, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-background-effect="aurora"]::before {
+    animation: background-v2-wash-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Opt-in SectionFrame glow: never stack a second aurora inside one that is already painted. */
+[data-slot="background"][data-effect="aurora"]
+  [data-section-effect="glow"]
+  > [data-slot="background"] {
+  display: none;
+}
+
+/* Theme-tinted effects sit behind content and concentrate detail toward the edges. */
+:is(
+  [data-background-effect="mesh"],
+  [data-background-effect="orbs"],
+  [data-background-effect="grid"],
+  [data-background-effect="spotlight"],
+  [data-background-effect="waves"],
+  [data-background-effect="grain"]
+)::before,
+:is([data-background-effect="waves"], [data-background-effect="grain"])::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+[data-background-effect="mesh"]::before {
+  background:
+    radial-gradient(
+      ellipse 48% 70% at 8% 0%,
+      color-mix(in srgb, var(--primary) 21%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 64% 72% at 103% 100%,
+      color-mix(in srgb, var(--primary) 17%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 65% 48% at 76% -7%,
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      transparent
+    );
+}
+
+[data-background-effect="orbs"]::before {
+  background:
+    radial-gradient(
+      circle clamp(5rem, 19cqw, 16rem) at 88% 11%,
+      color-mix(in srgb, var(--primary) 21%, transparent),
+      color-mix(in srgb, var(--primary) 8%, transparent) 46%,
+      transparent
+    ),
+    radial-gradient(
+      circle clamp(4rem, 14cqw, 11rem) at 12% 94%,
+      color-mix(in srgb, var(--primary) 13%, transparent),
+      transparent
+    );
+}
+
+[data-background-effect="grid"]::before {
+  --grid-ink: color-mix(in srgb, var(--primary) 15%, transparent);
+  background-image:
+    linear-gradient(var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
+  background-position: right 0 top 0;
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 66% 82% at 86% 30%, black 15%, transparent 100%);
+}
+
+[data-background-effect="spotlight"]::before {
+  background: radial-gradient(
+    ellipse 60% 100% at 66% -14%,
+    color-mix(in srgb, var(--primary) 26%, transparent),
+    color-mix(in srgb, var(--primary) 8%, transparent) 48%,
+    transparent
+  );
+}
+
+[data-background-effect="waves"]::before {
+  background: radial-gradient(
+    ellipse 78% 57% at 68% 112%,
+    color-mix(in srgb, var(--primary) 17%, transparent),
+    transparent
+  );
+}
+
+[data-background-effect="waves"]::after {
+  inset-block-start: auto;
+  inset-block-end: 4%;
+  height: clamp(4.5rem, 39%, 14rem);
+  background-color: color-mix(in srgb, var(--primary) 38%, transparent);
+  mask-image:
+    linear-gradient(90deg, transparent, black 23%, black 80%, transparent),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'><g fill='none' stroke='black' stroke-width='1.2'><path vector-effect='non-scaling-stroke' d='M0 166 C255 174 390 71 600 78 S875 158 1200 22'/><path vector-effect='non-scaling-stroke' opacity='.64' d='M0 179 C255 186 410 96 608 99 S887 171 1200 53'/><path vector-effect='non-scaling-stroke' opacity='.36' d='M0 192 C276 197 425 119 621 119 S901 183 1200 82'/></g></svg>");
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-composite: intersect;
+}
+
+[data-background-effect="grain"]::before {
+  background: radial-gradient(
+    ellipse at 82% -5%,
+    color-mix(in srgb, var(--primary) 14%, transparent),
+    transparent 74%
+  );
+}
+
+[data-background-effect="grain"]::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: soft-light;
+  opacity: 0.12;
+}
+
+/* Let light settle into the surface once. Linework and textures remain still. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    [data-background-effect="mesh"],
+    [data-background-effect="orbs"],
+    [data-background-effect="spotlight"]
+  )::before {
+    animation: background-v2-wash-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* The Milky Way is static in every motion mode. */
+[data-background-effect="milky-way"]::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(
+    circle,
+    var(--platform-dot, var(--primary)) 0.75px,
+    transparent 1.1px
+  );
+  background-position: center 5px;
+  background-size: 22px 22px;
+  opacity: 0.28;
+  mask-image: radial-gradient(ellipse min(690px, 90vw) 415px at 50% 125px, black 5%, transparent);
+}
+
+[data-background-effect="milky-way"] > svg {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  width: min(100%, 1050px);
+  height: auto;
+  color: var(--platform-orbit, var(--primary));
+  transform: translate(-50%, -50%);
+}
+
+/* Platform: one soft glow from the top centre, tinted by the theme's primary colour. Static. */
+:is([data-background-effect="platform"], [data-background-effect="login-orbit"])::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--primary) 22%, transparent),
+    color-mix(in srgb, var(--primary) 12%, transparent) 43%,
+    transparent 100%
+  );
+}
+
+/* Login orbit: the platform glow plus two still orbit rings on the left. */
+[data-background-effect="login-orbit"] > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--platform-orbit, var(--primary));
+}

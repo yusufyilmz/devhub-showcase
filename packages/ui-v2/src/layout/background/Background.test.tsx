@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Background, customGradientImage } from "./Background";
 
 function layer(container: HTMLElement, name: string) {
-  return container.querySelector(`[data-background-layer="${name}"]`);
+  return container.querySelector(`[data-layer="${name}"]`);
 }
 
 describe("Background", () => {
@@ -26,7 +26,7 @@ describe("Background", () => {
     const { container } = render(<Background>Content</Background>);
     const root = container.querySelector('[data-slot="background"]');
 
-    expect(root?.querySelectorAll("[data-background-layer]")).toHaveLength(1);
+    expect(root?.querySelectorAll("[data-layer]")).toHaveLength(1);
     expect(layer(container, "surface")?.getAttribute("aria-hidden")).toBe("true");
     expect(screen.getByText("Content").closest("[aria-hidden='true']")).toBeNull();
   });
@@ -44,11 +44,33 @@ describe("Background", () => {
     }
   });
 
-  it("lets light effects settle in once, but keeps linework still", () => {
-    const { container, rerender } = render(<Background effect="aurora">Content</Background>);
-    expect(layer(container, "effect")?.className).toContain("motion-wash-in");
+  it("names the effect and image on their layers so the stylesheet can draw them", () => {
+    const { container, rerender } = render(
+      <Background effect="aurora" image="topo">
+        Content
+      </Background>,
+    );
+    expect(layer(container, "effect")?.getAttribute("data-background-effect")).toBe("aurora");
+    expect(layer(container, "image")?.getAttribute("data-background-image")).toBe("topo");
     rerender(<Background effect="grid">Content</Background>);
-    expect(layer(container, "effect")?.className).not.toContain("motion-wash-in");
+    expect(layer(container, "effect")?.getAttribute("data-background-effect")).toBe("grid");
+    expect(layer(container, "effect")?.querySelector("svg")).toBeNull();
+  });
+
+  it("draws the orbit artwork inside the milky-way effect", () => {
+    const { container } = render(<Background effect="milky-way">Content</Background>);
+    const artwork = layer(container, "effect")?.querySelector("svg");
+    expect(artwork?.querySelectorAll("ellipse")).toHaveLength(3);
+  });
+
+  it("draws two orbit rings inside the login-orbit effect and none for platform", () => {
+    const { container, rerender } = render(<Background effect="login-orbit">Content</Background>);
+    const artwork = layer(container, "effect")?.querySelector("svg");
+    expect(artwork?.querySelectorAll("ellipse")).toHaveLength(2);
+
+    rerender(<Background effect="platform">Content</Background>);
+    expect(layer(container, "effect")?.getAttribute("data-background-effect")).toBe("platform");
+    expect(layer(container, "effect")?.querySelector("svg")).toBeNull();
   });
 
   it("adds the animation class only to its own artwork layer", () => {
@@ -100,5 +122,58 @@ describe("Background", () => {
   it("keeps the fixed spotlight centred", () => {
     const { container } = render(<Background mask="fixed-spotlight">Content</Background>);
     expect(layer(container, "mask")?.getAttribute("style")).toContain("--background-mask-x: 50%");
+  });
+
+  it("applies size, colour and opacity options to the dots, grid and lines layers", () => {
+    const { container } = render(
+      <Background
+        dots={{ color: "primary", opacity: 0.5, radius: 2, size: 20 }}
+        grid={{ height: 30, width: 40 }}
+        lines={{ angle: 10, size: 12 }}
+      >
+        Content
+      </Background>,
+    );
+
+    const dots = layer(container, "dots") as HTMLElement;
+    expect(dots.style.getPropertyValue("--layer-size")).toBe("20px");
+    expect(dots.style.getPropertyValue("--layer-radius")).toBe("2px");
+    expect(dots.style.getPropertyValue("--layer-color")).toBe("var(--primary)");
+    expect(dots.style.opacity).toBe("0.5");
+    const grid = layer(container, "grid") as HTMLElement;
+    expect(grid.style.getPropertyValue("--layer-width")).toBe("40px");
+    expect(grid.style.getPropertyValue("--layer-height")).toBe("30px");
+    expect((layer(container, "lines") as HTMLElement).style.getPropertyValue("--layer-angle")).toBe(
+      "10deg",
+    );
+  });
+
+  it("keeps the presets for dots, grid and lines", () => {
+    const { container } = render(
+      <Background dots="wide" grid="wide" lines="wide">
+        Content
+      </Background>,
+    );
+
+    expect((layer(container, "dots") as HTMLElement).style.getPropertyValue("--layer-size")).toBe(
+      "24px",
+    );
+    expect((layer(container, "grid") as HTMLElement).style.getPropertyValue("--layer-width")).toBe(
+      "48px",
+    );
+    expect(
+      (layer(container, "lines") as HTMLElement).style.getPropertyValue("--layer-thickness"),
+    ).toBe("1.5px");
+  });
+
+  it("positions the mask window from options", () => {
+    const { container } = render(
+      <Background mask={{ radius: 80, x: 40, y: 20 }}>Content</Background>,
+    );
+
+    const mask = layer(container, "mask") as HTMLElement;
+    expect(mask.style.getPropertyValue("--background-mask-x")).toBe("40%");
+    expect(mask.style.getPropertyValue("--background-mask-y")).toBe("20%");
+    expect(mask.style.getPropertyValue("--background-mask-radius")).toBe("80%");
   });
 });

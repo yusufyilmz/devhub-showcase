@@ -50,3 +50,13 @@ export const RemovalAndRestoration: Story = {
   },
   render: () => <RemovableTag />,
 };
+
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {(["s", "m", "l"] as const).map((size) => (
+        <Tag {...args} key={size} size={size} />
+      ))}
+    </div>
+  ),
+};

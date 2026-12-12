@@ -48,9 +48,10 @@ export function NavigationMenuNavbarItem({
           />
         ) : null}
       </NavigationMenuPrimitive.Trigger>
-      {/* Inline panels sit under the bar; without this they take space inside the row. */}
+      {/* Inline panels sit under the bar; without this they take space inside the row. `w-max` lets
+          Radix measure the panel's own width for the shared viewport. */}
       {children ? (
-        <NavigationMenuPrimitive.Content className="in-data-[viewport=false]:absolute in-data-[viewport=false]:top-full in-data-[viewport=false]:left-0 in-data-[viewport=false]:z-50 in-data-[viewport=false]:mt-2">
+        <NavigationMenuPrimitive.Content className="w-max in-data-[viewport=false]:absolute in-data-[viewport=false]:top-full in-data-[viewport=false]:left-0 in-data-[viewport=false]:z-50 in-data-[viewport=false]:mt-2">
           {children}
         </NavigationMenuPrimitive.Content>
       ) : null}

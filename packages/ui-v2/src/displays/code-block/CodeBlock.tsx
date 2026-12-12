@@ -62,7 +62,7 @@ export function CodeBlock({ children, className, copyable = false, ...props }: C
     >
       <pre
         className={cn(
-          "overflow-x-auto rounded-lg border border-border bg-muted p-(--spacing-md) font-mono text-sm leading-6 text-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "overflow-x-auto rounded-2xl border border-border bg-muted p-(--spacing-md) font-mono text-sm leading-6 text-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           className,
         )}
         data-slot="code-block"

@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
+
 import { cva } from "class-variance-authority";
 
-/** Every value below comes from the approved Figma Background variants. Excluded: Eclipse, Folded Light, Login Orbit and the hero recipes (artwork only). */
+/** Every value below comes from the approved Figma Background variants. Excluded: Eclipse, Folded Light and the hero recipes (artwork only). */
 export const backgroundSurfaces = [
   "default",
   "primary",
@@ -50,6 +52,8 @@ export const backgroundEffects = [
   "waves",
   "grain",
   "milky-way",
+  "platform",
+  "login-orbit",
 ] as const;
 
 export const backgroundImages = [
@@ -154,18 +158,18 @@ export const surfaceText = {
 
 export const gradientClass = {
   accent: "bg-linear-to-br from-accent to-accent/80",
-  cosmic: "bg-linear-to-br from-primary via-accent to-secondary",
-  earth: "bg-linear-to-br from-warning via-destructive to-muted",
-  fire: "bg-linear-to-br from-destructive via-warning to-warning",
-  forest: "bg-linear-to-br from-success via-success to-primary",
-  ice: "bg-linear-to-br from-info via-muted to-background",
-  ocean: "bg-linear-to-br from-info via-info/80 to-primary",
+  cosmic: "bg-linear-to-br from-purple-400 via-pink-500 to-red-500",
+  earth: "bg-linear-to-br from-yellow-400 via-orange-500 to-red-500",
+  fire: "bg-linear-to-br from-red-400 via-orange-500 to-yellow-500",
+  forest: "bg-linear-to-br from-green-400 via-green-500 to-green-600",
+  ice: "bg-linear-to-br from-cyan-400 via-blue-500 to-indigo-600",
+  ocean: "bg-linear-to-br from-blue-400 via-blue-500 to-blue-600",
   platform: "bg-(image:--platform-background-gradient)",
   primary: "bg-linear-to-br from-primary to-primary/80",
-  rainbow: "bg-linear-to-r from-destructive via-warning to-success",
+  rainbow: "bg-linear-to-r from-red-500 via-yellow-500 to-green-500",
   secondary: "bg-linear-to-br from-secondary to-secondary/80",
-  sky: "bg-linear-to-br from-info via-info to-primary",
-  sunset: "bg-linear-to-br from-warning via-accent to-primary",
+  sky: "bg-linear-to-br from-sky-400 via-blue-500 to-indigo-600",
+  sunset: "bg-linear-to-br from-orange-400 via-pink-500 to-purple-600",
 } as const satisfies Record<BackgroundGradient, string>;
 
 /** Ink follows the text colour at low opacity, so patterns stay theme-aware. */
@@ -182,36 +186,6 @@ export const patternClass = {
     "bg-[repeating-linear-gradient(45deg,var(--background-ink),var(--background-ink)_10px,transparent_10px,transparent_20px)]",
   waves: "bg-[radial-gradient(ellipse_at_center,var(--background-ink)_0%,transparent_70%)]",
 } as const satisfies Record<BackgroundPattern, string>;
-
-export const effectClass = {
-  aurora:
-    "bg-[radial-gradient(60%_50%_at_20%_20%,color-mix(in_oklab,var(--primary)_35%,transparent),transparent),radial-gradient(50%_45%_at_80%_30%,color-mix(in_oklab,var(--accent)_30%,transparent),transparent)]",
-  grain:
-    "bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMC4xIi8+PC9zdmc+')]",
-  grid: "bg-[linear-gradient(color-mix(in_oklab,currentColor_8%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklab,currentColor_8%,transparent)_1px,transparent_1px)] bg-size-[40px_40px]",
-  mesh: "bg-[radial-gradient(40%_40%_at_0%_0%,color-mix(in_oklab,var(--primary)_30%,transparent),transparent),radial-gradient(40%_40%_at_100%_0%,color-mix(in_oklab,var(--secondary)_30%,transparent),transparent),radial-gradient(50%_50%_at_50%_100%,color-mix(in_oklab,var(--accent)_25%,transparent),transparent)]",
-  "milky-way":
-    "bg-[conic-gradient(from_200deg_at_60%_40%,transparent,color-mix(in_oklab,var(--foreground)_12%,transparent),transparent_40%)]",
-  orbs: "bg-[radial-gradient(circle_at_25%_30%,color-mix(in_oklab,var(--primary)_28%,transparent)_0,transparent_30%),radial-gradient(circle_at_75%_70%,color-mix(in_oklab,var(--accent)_24%,transparent)_0,transparent_35%)]",
-  spotlight:
-    "bg-[radial-gradient(60%_50%_at_50%_0%,color-mix(in_oklab,var(--foreground)_10%,transparent),transparent)]",
-  waves:
-    "bg-[repeating-radial-gradient(ellipse_at_50%_120%,transparent_0_28px,color-mix(in_oklab,var(--primary)_14%,transparent)_29px_30px)]",
-} as const satisfies Record<BackgroundEffect, string>;
-
-export const imageClass = {
-  blobs:
-    "bg-[radial-gradient(circle_at_20%_30%,color-mix(in_oklab,currentColor_10%,transparent)_0,transparent_22%),radial-gradient(circle_at_80%_70%,color-mix(in_oklab,currentColor_8%,transparent)_0,transparent_26%)]",
-  circuit:
-    "bg-[linear-gradient(90deg,color-mix(in_oklab,currentColor_12%,transparent)_1px,transparent_1px),linear-gradient(color-mix(in_oklab,currentColor_12%,transparent)_1px,transparent_1px)] bg-size-[64px_48px]",
-  constellation:
-    "bg-[radial-gradient(circle_at_18%_22%,currentColor_1px,transparent_2px),radial-gradient(circle_at_64%_38%,currentColor_1px,transparent_2px),radial-gradient(circle_at_82%_78%,currentColor_1px,transparent_2px),radial-gradient(circle_at_34%_70%,currentColor_1px,transparent_2px)]",
-  rings:
-    "bg-[repeating-radial-gradient(circle_at_50%_50%,transparent_0_18px,color-mix(in_oklab,currentColor_12%,transparent)_19px_20px)]",
-  topo: "bg-[repeating-radial-gradient(ellipse_at_30%_40%,transparent_0_16px,color-mix(in_oklab,currentColor_10%,transparent)_17px_18px)]",
-  triangles:
-    "bg-[linear-gradient(60deg,color-mix(in_oklab,currentColor_8%,transparent)_25%,transparent_25%),linear-gradient(-60deg,color-mix(in_oklab,currentColor_8%,transparent)_25%,transparent_25%)] bg-size-[40px_70px]",
-} as const satisfies Record<BackgroundImage, string>;
 
 export const overlayClass = {
   accent: "bg-[color-mix(in_oklab,var(--accent)_12%,transparent)]",
@@ -232,21 +206,99 @@ export const blurClass = {
   xl: "backdrop-blur-xl",
 } as const satisfies Record<BackgroundBlur, string>;
 
-export const dotsClass = {
-  fine: "bg-[radial-gradient(circle_at_1px_1px,var(--background-ink)_1px,transparent_0)] bg-size-[16px_16px]",
-  wide: "bg-[radial-gradient(circle_at_1.5px_1.5px,var(--background-ink)_1.5px,transparent_0)] bg-size-[24px_24px]",
-} as const satisfies Record<BackgroundDots, string>;
-
 export const gridClass = {
   regular:
     "bg-[linear-gradient(var(--background-ink)_1px,transparent_1px),linear-gradient(90deg,var(--background-ink)_1px,transparent_1px)] bg-size-[24px_24px]",
   wide: "bg-[linear-gradient(var(--background-ink)_1px,transparent_1px),linear-gradient(90deg,var(--background-ink)_1px,transparent_1px)] bg-size-[48px_48px]",
 } as const satisfies Record<BackgroundGrid, string>;
 
-export const linesClass = {
-  regular: "bg-[repeating-linear-gradient(35deg,var(--background-ink)_0_1px,transparent_1px_16px)]",
-  wide: "bg-[repeating-linear-gradient(35deg,var(--background-ink)_0_1.5px,transparent_1.5px_32px)]",
-} as const satisfies Record<BackgroundLines, string>;
+/** Optional tuning shared by the dots, grid and lines layers. */
+type LayerTuning = {
+  /** Layer opacity from 0 to 1. */
+  opacity?: number;
+  /** Colour role for the marks. Defaults to a soft tint of the text colour. */
+  color?: BackgroundColorToken;
+};
+
+/** Sizes are CSS pixels. */
+export type BackgroundDotsOptions = LayerTuning & { size?: number; radius?: number };
+export type BackgroundGridOptions = LayerTuning & {
+  width?: number;
+  height?: number;
+  thickness?: number;
+};
+export type BackgroundLinesOptions = LayerTuning & {
+  angle?: number;
+  size?: number;
+  thickness?: number;
+};
+/** Position and radius are percentages. `cursor` makes the window follow the mouse. */
+export type BackgroundMaskOptions = {
+  cursor?: boolean;
+  x?: number;
+  y?: number;
+  radius?: number;
+};
+
+export const dotsPresets = {
+  fine: { radius: 1, size: 16 },
+  wide: { radius: 1.5, size: 24 },
+} as const satisfies Record<BackgroundDots, BackgroundDotsOptions>;
+export const gridPresets = {
+  regular: { height: 24, thickness: 1, width: 24 },
+  wide: { height: 48, thickness: 1, width: 48 },
+} as const satisfies Record<BackgroundGrid, BackgroundGridOptions>;
+export const linesPresets = {
+  regular: { angle: 35, size: 16, thickness: 1 },
+  wide: { angle: 35, size: 32, thickness: 1.5 },
+} as const satisfies Record<BackgroundLines, BackgroundLinesOptions>;
+
+/** The layers read their measurements from CSS variables, so presets and options share one class. */
+export const dotsLayer =
+  "bg-[radial-gradient(circle_at_var(--layer-radius)_var(--layer-radius),var(--layer-color,var(--background-ink))_var(--layer-radius),transparent_0)] bg-size-[var(--layer-size)_var(--layer-size)]";
+export const gridLayer =
+  "bg-[linear-gradient(var(--layer-color,var(--background-ink))_var(--layer-thickness),transparent_var(--layer-thickness)),linear-gradient(90deg,var(--layer-color,var(--background-ink))_var(--layer-thickness),transparent_var(--layer-thickness))] bg-size-[var(--layer-width)_var(--layer-height)]";
+export const linesLayer =
+  "bg-[repeating-linear-gradient(var(--layer-angle),var(--layer-color,var(--background-ink))_0_var(--layer-thickness),transparent_var(--layer-thickness)_var(--layer-size))]";
+
+const px = (value: number) => `${value}px`;
+
+function tuning({ color, opacity }: LayerTuning) {
+  return {
+    ...(color ? { "--layer-color": `var(--${color})` } : undefined),
+    ...(opacity === undefined ? undefined : { opacity: Math.min(1, Math.max(0, opacity)) }),
+  };
+}
+
+/** Inline style for a dots layer, from a preset name or options. */
+export function dotsStyle(value: BackgroundDots | BackgroundDotsOptions): CSSProperties {
+  const options: BackgroundDotsOptions = typeof value === "string" ? dotsPresets[value] : value;
+  return {
+    "--layer-radius": px(options.radius ?? 1),
+    "--layer-size": px(options.size ?? 16),
+    ...tuning(options),
+  } as CSSProperties;
+}
+
+export function gridStyle(value: BackgroundGrid | BackgroundGridOptions): CSSProperties {
+  const options: BackgroundGridOptions = typeof value === "string" ? gridPresets[value] : value;
+  return {
+    "--layer-height": px(options.height ?? options.width ?? 24),
+    "--layer-thickness": px(options.thickness ?? 1),
+    "--layer-width": px(options.width ?? options.height ?? 24),
+    ...tuning(options),
+  } as CSSProperties;
+}
+
+export function linesStyle(value: BackgroundLines | BackgroundLinesOptions): CSSProperties {
+  const options: BackgroundLinesOptions = typeof value === "string" ? linesPresets[value] : value;
+  return {
+    "--layer-angle": `${options.angle ?? 35}deg`,
+    "--layer-size": px(options.size ?? 16),
+    "--layer-thickness": px(options.thickness ?? 1),
+    ...tuning(options),
+  } as CSSProperties;
+}
 
 export const animationClass = {
   bounce: "motion-bounce",
@@ -290,4 +342,4 @@ export const backgroundRoot = cva(`${ink} relative z-0 overflow-hidden`, {
 });
 
 /** Every decorative layer: behind the foreground, never catching the pointer or the accessibility tree. */
-export const layerBase = "pointer-events-none absolute inset-0 -z-10";
+export const layerBase = "pointer-events-none absolute inset-0 -z-10 rounded-[inherit]";

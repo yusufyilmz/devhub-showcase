@@ -92,7 +92,7 @@ function HeadingEyebrow({ children, editorial }: { children: string; editorial: 
       className={cn(
         "text-muted-foreground normal-case wrap-anywhere",
         editorial
-          ? "text-[10px] tracking-[0.13em]"
+          ? "text-[10px] leading-[1.6] tracking-[0.13em]"
           : "font-sans text-sm leading-normal tracking-normal",
       )}
     >

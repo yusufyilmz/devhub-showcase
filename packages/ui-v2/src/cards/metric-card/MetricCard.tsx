@@ -43,7 +43,7 @@ export function MetricCard({
   return (
     <article
       className={cn(
-        "flex w-full min-w-0 max-w-85 items-center gap-5 rounded-md border border-border bg-card p-5 text-card-foreground",
+        "flex w-full min-w-0 max-w-85 items-center gap-[18px] rounded-md border border-border bg-card p-5 text-card-foreground",
         view === "compact" && "max-w-62.5",
         className,
       )}
@@ -67,7 +67,7 @@ export function MetricCard({
             .map((entry) => `${entry.label} ${entry.value}`)
             .join(", ")}`}
           className={cn(
-            "flex h-14 w-28 items-end justify-end gap-1",
+            "flex h-[58px] w-[110px] items-end justify-end gap-[5px]",
             revealChart && "motion-chart-reveal",
           )}
           role="img"

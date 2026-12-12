@@ -70,7 +70,7 @@ export function Slider({
       {...props}
     >
       <SliderPrimitive.Track
-        className="relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
+        className="relative grow overflow-hidden rounded-full border border-muted-foreground bg-muted data-[disabled]:border-transparent data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
         data-slot="slider-track"
       >
         <SliderPrimitive.Range
@@ -87,7 +87,7 @@ export function Slider({
                 ? ariaLabel
                 : `${ariaLabel} ${index + 1}`
           }
-          className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-sm transition-[color,box-shadow] motion-duration-fast hover:ring-2 hover:ring-ring/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
+          className="block size-4 shrink-0 rounded-full border border-primary bg-background transition-[color,box-shadow] motion-duration-fast hover:ring-2 hover:ring-ring/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
           data-slot="slider-thumb"
           // Thumbs are positional and never reorder.
           key={`thumb-${index.toString()}`}

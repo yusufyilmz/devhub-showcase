@@ -37,7 +37,7 @@ export function SettingsRow(props: SettingsRowProps) {
   return (
     <div
       className={cn(
-        "flex w-full min-w-0 items-center gap-(--spacing-s) rounded-md border border-border bg-card p-(--spacing-md) text-card-foreground",
+        "flex w-full min-w-0 items-center gap-(--spacing-sm) rounded-md border border-border bg-card p-(--spacing-sm) text-card-foreground",
         className,
       )}
       data-slot="settings-row"

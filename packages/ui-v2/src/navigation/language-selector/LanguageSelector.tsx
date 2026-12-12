@@ -39,17 +39,17 @@ export function LanguageSelector({
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "inline-flex h-9 min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-left text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-muted disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+          "inline-flex h-14 w-50 min-w-0 items-center justify-between gap-s rounded-lg border border-border bg-card px-sm py-s text-left text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-muted disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
         data-slot="language-selector"
         disabled={disabled}
       >
-        <span className="flex min-w-0 flex-col leading-tight">
+        <span className="flex min-w-0 flex-col leading-normal">
           <span className="text-xs text-muted-foreground">{label}</span>
-          <span className="truncate text-sm font-medium">{current?.label ?? value}</span>
+          <span className="truncate text-base">{current?.label ?? value}</span>
         </span>
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" aria-label={label}>
         {options.map((option) => {

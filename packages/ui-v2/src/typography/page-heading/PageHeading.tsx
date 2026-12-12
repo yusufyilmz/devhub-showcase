@@ -48,7 +48,7 @@ export function PageHeading({
               className={cn(
                 "text-muted-foreground wrap-anywhere",
                 marketing
-                  ? "text-[10px] tracking-[0.13em]"
+                  ? "text-[10px] leading-[1.6] tracking-[0.13em]"
                   : "font-sans text-xs leading-normal font-normal tracking-normal normal-case",
               )}
             >

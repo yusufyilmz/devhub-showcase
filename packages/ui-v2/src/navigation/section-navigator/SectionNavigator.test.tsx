@@ -7,18 +7,27 @@ import { SectionNavigator } from "./SectionNavigator";
 describe("SectionNavigator", () => {
   afterEach(cleanup);
 
-  it("names the landmark after its title and lists the section links", () => {
+  it("lists a marker link for each section and labels the landmark", () => {
     render(
-      <SectionNavigator description="Explore selected work." title="Projects">
-        <li>
-          <a href="#case-studies">Case studies</a>
-        </li>
-      </SectionNavigator>,
+      <SectionNavigator
+        sections={[
+          { description: "Recent projects", id: "work", title: "Selected work" },
+          { id: "contact", title: "Contact" },
+        ]}
+      />,
     );
-    const nav = screen.getByRole("navigation", { name: "Projects" });
-    expect(nav.textContent).toContain("Explore selected work.");
-    expect(screen.getByRole("link", { name: "Case studies" }).getAttribute("href")).toBe(
-      "#case-studies",
+    const nav = screen.getByRole("navigation", { name: "Page sections" });
+    expect(nav.getAttribute("data-slot")).toBe("section-navigator");
+    expect(screen.getByRole("link", { name: "Go to Selected work" }).getAttribute("href")).toBe(
+      "#work",
     );
+    expect(screen.getByRole("link", { name: "Go to Contact" })).toBeTruthy();
+  });
+
+  it("renders nothing for fewer than two sections", () => {
+    const { container } = render(
+      <SectionNavigator sections={[{ id: "intro", title: "Introduction" }]} />,
+    );
+    expect(container.innerHTML).toBe("");
   });
 });

@@ -32,3 +32,6 @@ export const BodyOnly: Story = {
     await expect(canvas.queryByText("Clear structure leaves room for your story.")).toBeNull();
   },
 };
+
+export const WithoutTitle: Story = { args: { title: undefined } };
+export const WithoutClosing: Story = { args: { closing: undefined } };

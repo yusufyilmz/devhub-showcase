@@ -34,7 +34,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       aria-invalid={isInvalid || undefined}
       className={cn(
-        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-(--spacing-xs) rounded-md border border-muted-foreground bg-card px-(--spacing-sm) text-sm leading-5 text-foreground outline-none transition-colors motion-duration-fast focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
+        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-(--spacing-s) rounded-md border border-muted-foreground bg-card px-(--spacing-sm) text-sm leading-5 text-foreground outline-none transition-colors motion-duration-fast focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
         "max-w-full [&>[data-slot=select-value]]:min-w-0 [&>[data-slot=select-value]]:truncate",
         size === "sm" ? "h-8" : "h-9",
         className,

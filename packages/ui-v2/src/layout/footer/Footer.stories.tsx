@@ -1,60 +1,118 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRight } from "lucide-react";
 
 import { Brand } from "../../navigation/brand";
-import { LanguageSwitch } from "../../navigation/language-switch";
+import { LanguageSelector } from "../../navigation/language-selector";
 import { ThemeModeSwitch } from "../../navigation/theme-mode-switch";
 import { Footer } from "./Footer";
 
 type LinkColumn = { heading: string; links: { external?: boolean; label: string }[] };
 
-function Columns({ columns, label }: { columns: LinkColumn[]; label: string }) {
+function ColumnHeading({ children }: { children: ReactNode }) {
   return (
-    <nav aria-label={label} className="grid grid-cols-2 gap-lg sm:grid-cols-3">
+    <span className="text-xs font-semibold tracking-wider text-foreground uppercase">
+      {children}
+    </span>
+  );
+}
+
+function FooterLink({ external, label }: { external?: boolean; label: string }) {
+  return (
+    <a
+      className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+      href={`#${label.toLowerCase().replaceAll(" ", "-")}`}
+    >
+      {label}
+      {external ? <ArrowUpRight aria-hidden="true" className="size-3.5" /> : null}
+    </a>
+  );
+}
+
+function Columns({
+  children,
+  columns,
+  label,
+}: {
+  children?: ReactNode;
+  columns: LinkColumn[];
+  label: string;
+}) {
+  return (
+    <nav
+      aria-label={label}
+      className="grid w-full max-w-2xl grid-cols-2 gap-x-(--spacing-lg) gap-y-(--spacing-xl) sm:grid-cols-3"
+    >
       {columns.map((column) => (
-        <div className="flex flex-col gap-sm" key={column.heading}>
-          <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-            {column.heading}
-          </span>
-          <ul className="flex flex-col gap-xs text-sm">
+        <div className="flex flex-col gap-md" key={column.heading}>
+          <ColumnHeading>{column.heading}</ColumnHeading>
+          <ul className="m-0 flex list-none flex-col gap-sm p-0">
             {column.links.map((link) => (
               <li key={link.label}>
-                <a
-                  className="inline-flex items-center gap-1 text-foreground hover:text-primary"
-                  href={`#${link.label.toLowerCase().replaceAll(" ", "-")}`}
-                >
-                  {link.label}
-                  {link.external ? <ArrowUpRight aria-hidden="true" className="size-3.5" /> : null}
-                </a>
+                <FooterLink {...link} />
               </li>
             ))}
           </ul>
         </div>
       ))}
+      {children}
     </nav>
   );
 }
 
 function BrandBlock({ brand, tagline }: { brand: ReactNode; tagline: string }) {
   return (
-    <div className="flex max-w-xs flex-col gap-sm">
+    <div className="flex max-w-xs flex-col gap-md">
       {brand}
-      <span className="text-sm text-muted-foreground">{tagline}</span>
+      <p className="m-0 text-sm text-muted-foreground">{tagline}</p>
     </div>
   );
 }
 
-const studioColumns: LinkColumn[] = [
-  { heading: "Studio", links: [{ label: "Start" }, { label: "Plans" }] },
+/** Portfolio footers invite visitors to build their own site. */
+function Promo() {
+  return (
+    <div className="col-span-2 flex flex-col gap-md sm:col-span-1">
+      <Brand href="#" kind="mark" label="mydevstudio home" />
+      <p className="m-0 text-sm text-muted-foreground">Build your own website with MyDevStudio.</p>
+      <a
+        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+        href="#create"
+      >
+        Create your website
+        <ArrowUpRight aria-hidden="true" className="size-3.5" />
+      </a>
+    </div>
+  );
+}
+
+function Settings() {
+  const [language, setLanguage] = useState("en");
+  return (
+    <>
+      <ThemeModeSwitch defaultValue="system" />
+      <LanguageSelector
+        onValueChange={setLanguage}
+        options={[
+          { label: "English", value: "en" },
+          { label: "Türkçe", value: "tr" },
+        ]}
+        value={language}
+      />
+    </>
+  );
+}
+
+const publicColumns: LinkColumn[] = [
+  { heading: "Studio", links: [{ label: "Sign in" }, { label: "Plans" }] },
   {
     heading: "Explore",
     links: [{ label: "Website examples" }, { label: "Studio features" }, { label: "How it works" }],
   },
   {
     heading: "Resources",
-    links: [{ label: "Common questions" }, { external: true, label: "Sources on GitHub" }],
+    links: [{ label: "Common questions" }, { external: true, label: "Source on GitHub" }],
   },
 ];
 
@@ -63,8 +121,8 @@ const portfolioColumns: LinkColumn[] = [
     heading: "Explore",
     links: [
       { label: "About me" },
-      { label: "Professional experience" },
-      { label: "Projects and contributions" },
+      { label: "Professional Experience" },
+      { label: "Projects & Contributions" },
       { label: "Skills" },
     ],
   },
@@ -72,30 +130,24 @@ const portfolioColumns: LinkColumn[] = [
     heading: "Contact",
     links: [
       { label: "Email" },
+      { external: true, label: "Website" },
       { external: true, label: "LinkedIn" },
       { external: true, label: "GitHub" },
     ],
   },
 ];
 
-const settings = (
-  <>
-    <ThemeModeSwitch defaultValue="light" />
-    <LanguageSwitch defaultValue="en" />
-  </>
-);
-
 const meta = {
   args: {
     brand: (
       <BrandBlock
         brand={<Brand href="#" label="mydevstudio." />}
-        tagline="Build a site that feels like you, and manage it all in one place."
+        tagline="Build something that feels like you, and manage it all in one place."
       />
     ),
-    copyright: "© 2026 Fictional Studio",
-    navigation: <Columns columns={studioColumns} label="Footer" />,
-    settings,
+    copyright: "© 2026 MyDevStudio",
+    navigation: <Columns columns={publicColumns} label="Footer" />,
+    settings: <Settings />,
   },
   component: Footer,
   parameters: { layout: "padded" },
@@ -106,23 +158,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The Studio footer from Figma: brand, three link columns, theme and language controls. */
+/** The public footer: logo and tagline, three link columns, then copyright and settings. */
 export const Default: Story = {};
 
-/** The portfolio footer: initials mark, Explore and Contact columns. */
+/** The portfolio footer: initials, Explore and Contact columns and a MyDevStudio invitation. */
 export const Portfolio: Story = {
   args: {
     brand: (
       <BrandBlock
         brand={<Brand href="#" initials="YY." kind="portfolio" />}
-        tagline="Thoughtfully built, always evolving."
+        tagline="Thoughtfully built. Always evolving."
       />
     ),
     copyright: "© 2026 Fictional Person",
-    navigation: <Columns columns={portfolioColumns} label="Portfolio footer" />,
+    navigation: (
+      <Columns columns={portfolioColumns} label="Portfolio footer">
+        <Promo />
+      </Columns>
+    ),
   },
 };
 
+/** Phone widths stack the rows, put the settings above the copyright and use two link columns. */
 export const Mobile: Story = {
   args: { viewport: "mobile" },
   render: (args) => (
@@ -133,6 +190,16 @@ export const Mobile: Story = {
 };
 
 export const Variants: Story = {
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          { enabled: false, id: "landmark-no-duplicate-contentinfo" },
+          { enabled: false, id: "landmark-unique" },
+        ],
+      },
+    },
+  },
   render: (args) => (
     <div className="flex w-full max-w-5xl flex-col gap-xl">
       <Footer {...args} viewport="desktop" />

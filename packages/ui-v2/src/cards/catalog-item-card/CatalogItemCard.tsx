@@ -67,7 +67,7 @@ export function CatalogItemCard({
   return (
     <Card
       className={cn(
-        "w-full gap-3 rounded-xl border-border bg-gradient-to-br from-card to-muted/40 p-4",
+        "w-full gap-6 rounded-lg border-border bg-gradient-to-br from-card to-muted/40 p-6",
         state === "selected" && "border-primary shadow-sm",
         className,
       )}
@@ -81,7 +81,7 @@ export function CatalogItemCard({
         {statusLabel ? (
           <span
             className={cn(
-              "rounded-full px-2 py-0.5 text-xs",
+              "inline-flex h-[22px] items-center rounded-full px-2 text-xs",
               state === "selected"
                 ? "bg-primary text-primary-foreground"
                 : "bg-muted text-muted-foreground",
@@ -106,9 +106,9 @@ export function CatalogItemCard({
           )}
         </div>
       ) : null}
-      <div className="grid min-w-0 gap-1 wrap-anywhere">
-        <h3 className="text-base font-semibold leading-tight text-foreground">{title}</h3>
-        {summary ? <p className="text-sm leading-5 text-muted-foreground">{summary}</p> : null}
+      <div className="grid min-w-0 gap-2 wrap-anywhere">
+        <h3 className="text-2xl font-semibold leading-[1.2] text-foreground">{title}</h3>
+        {summary ? <p className="text-base leading-6 text-muted-foreground">{summary}</p> : null}
         {metadata ? <p className="text-xs text-muted-foreground">{metadata}</p> : null}
       </div>
       {primaryAction || secondaryAction ? (
@@ -133,13 +133,13 @@ function CatalogAction({
   if (!action) return null;
   if (action.href && !disabled) {
     return (
-      <a className={buttonVariants({ size: "sm", variant })} href={action.href}>
+      <a className={buttonVariants({ variant })} href={action.href}>
         {action.label}
       </a>
     );
   }
   return (
-    <Button disabled={disabled} onClick={action.onClick} size="sm" variant={variant}>
+    <Button disabled={disabled} onClick={action.onClick} variant={variant}>
       {action.label}
     </Button>
   );

@@ -4,6 +4,7 @@
 import {
   type ComponentProps,
   createContext,
+  type FocusEvent,
   type KeyboardEvent,
   useCallback,
   useContext,
@@ -13,7 +14,7 @@ import {
 
 import { cn } from "cn";
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 
 import { IconButton } from "../../actions/icon-button";
 import { useMotionPreference } from "../../motion/useMotionPreference";
@@ -23,7 +24,16 @@ type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
 type CarouselOptions = UseCarouselParameters[0];
 type CarouselPlugin = UseCarouselParameters[1];
 
+/** Time between slides when `autoplay` is just `true`. */
+export const defaultAutoplayInterval = 5000;
+
 export type CarouselProps = ComponentProps<"div"> & {
+  /**
+   * Slides on its own: `true` waits 5 seconds between slides, a number sets the wait in
+   * milliseconds. It pauses on hover and keyboard focus, loops back to the first slide, and
+   * stays still when the theme or device asks for reduced motion.
+   */
+  autoplay?: boolean | number;
   opts?: CarouselOptions;
   orientation?: "horizontal" | "vertical";
   plugins?: CarouselPlugin;
@@ -32,6 +42,8 @@ export type CarouselProps = ComponentProps<"div"> & {
 
 type CarouselContextValue = {
   api: CarouselApi;
+  /** Whether the carousel can slide on its own, and whether the user has paused it. */
+  autoplay: { enabled: boolean; paused: boolean; toggle: () => void };
   canScrollNext: boolean;
   canScrollPrev: boolean;
   carouselRef: UseEmblaCarouselType[0];
@@ -55,13 +67,18 @@ function useCarousel() {
 
 /** A horizontal or vertical slide region. Use the controls and status parts inside it. */
 export function Carousel({
+  autoplay = false,
   children,
   className,
   opts,
   orientation = "horizontal",
   plugins,
   setApi,
+  onBlur,
+  onFocus,
   onKeyDown,
+  onMouseEnter,
+  onMouseLeave,
   ...props
 }: CarouselProps) {
   const [carouselRef, api] = useEmblaCarousel(
@@ -73,6 +90,11 @@ export function Carousel({
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [slideCount, setSlideCount] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [engaged, setEngaged] = useState(false);
+  const interval = autoplay === true ? defaultAutoplayInterval : autoplay || 0;
+  const enabled = interval > 0 && transitions;
+  const playing = enabled && !userPaused && !engaged;
 
   const syncState = useCallback((emblaApi: CarouselApi) => {
     if (!emblaApi) return;
@@ -91,6 +113,17 @@ export function Carousel({
   }, [api, transitions]);
 
   const scrollTo = (index: number) => api?.scrollTo(index, !transitions);
+
+  // One timer per slide, so choosing a slide by hand restarts the wait.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: selectedIndex restarts the timer.
+  useEffect(() => {
+    if (!api || !playing) return;
+    const timer = setTimeout(() => {
+      if (api.canScrollNext()) api.scrollNext();
+      else api.scrollTo(0);
+    }, interval);
+    return () => clearTimeout(timer);
+  }, [api, interval, playing, selectedIndex]);
 
   useEffect(() => {
     if (api && setApi) setApi(api);
@@ -120,10 +153,22 @@ export function Carousel({
     }
   }
 
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    onFocus?.(event);
+    // Only keyboard focus pauses; a mouse click on a control must not freeze the carousel.
+    if (event.target.matches(":focus-visible")) setEngaged(true);
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    onBlur?.(event);
+    if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false);
+  }
+
   return (
     <CarouselContext.Provider
       value={{
         api,
+        autoplay: { enabled, paused: userPaused, toggle: () => setUserPaused((paused) => !paused) },
         canScrollNext,
         canScrollPrev,
         carouselRef,
@@ -138,9 +183,20 @@ export function Carousel({
       <div
         aria-roledescription="carousel"
         className={cn("relative flex flex-col gap-(--spacing-md)", className)}
+        data-autoplay={enabled ? (playing ? "playing" : "paused") : undefined}
         data-orientation={orientation}
         data-slot="carousel"
+        onBlur={handleBlur}
+        onFocus={handleFocus}
         onKeyDown={handleKeyDown}
+        onMouseEnter={(event) => {
+          onMouseEnter?.(event);
+          setEngaged(true);
+        }}
+        onMouseLeave={(event) => {
+          onMouseLeave?.(event);
+          setEngaged(false);
+        }}
         role="region"
         {...props}
       >
@@ -269,5 +325,28 @@ export function CarouselStatus({ className, ...props }: ComponentProps<"div">) {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Pauses or resumes autoplay. Renders nothing unless the carousel can slide on its own. */
+export function CarouselAutoplayToggle({
+  className,
+  ...props
+}: Omit<ComponentProps<typeof IconButton>, "aria-label" | "children">) {
+  const { autoplay } = useCarousel();
+  if (!autoplay.enabled) return null;
+
+  return (
+    <IconButton
+      aria-label={autoplay.paused ? "Start autoplay" : "Pause autoplay"}
+      className={className}
+      data-slot="carousel-autoplay-toggle"
+      onClick={autoplay.toggle}
+      size="sm"
+      variant="outline"
+      {...props}
+    >
+      {autoplay.paused ? <Play /> : <Pause />}
+    </IconButton>
   );
 }

@@ -1,16 +1,16 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "cn";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export type QuickLinkItemProps = Omit<ComponentProps<"a">, "title"> & {
   title: string;
   description?: string;
   /** Leading glyph, usually a Lucide icon. */
   icon?: ReactNode;
-  /** Small status element such as a "New" tag, placed after the title. */
+  /** Small status element such as a "New" tag, placed before the indicator. */
   badge?: ReactNode;
-  /** Trailing indicator. Pass `null` to hide it. Defaults to a chevron. */
+  /** Trailing indicator. Pass `null` to hide it. Defaults to an arrow. */
   indicator?: ReactNode;
   /** Makes the link unavailable and removes it from the tab order. */
   disabled?: boolean;
@@ -18,7 +18,7 @@ export type QuickLinkItemProps = Omit<ComponentProps<"a">, "title"> & {
   href?: string;
 };
 
-/** A single shortcut card with a title, optional description, icon, badge and indicator. */
+/** A single shortcut row with a title, optional description, icon, badge and indicator. */
 export function QuickLinkItem({
   className,
   title,
@@ -34,35 +34,32 @@ export function QuickLinkItem({
     <a
       aria-disabled={disabled || undefined}
       className={cn(
-        "group flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground no-underline outline-none transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50",
+        "group flex min-h-[44px] min-w-0 items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground no-underline outline-none transition-colors duration-150",
+        disabled
+          ? "cursor-not-allowed text-muted-foreground"
+          : "hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
       data-disabled={disabled || undefined}
       data-slot="quick-link-item"
       href={disabled ? undefined : href}
+      role={disabled ? "link" : undefined}
       tabIndex={disabled ? -1 : undefined}
       {...props}
     >
       {icon ? (
-        <span
-          aria-hidden="true"
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-primary [&_svg]:size-4"
-        >
+        <span aria-hidden="true" className="shrink-0 [&_svg]:size-5">
           {icon}
         </span>
       ) : null}
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-sm font-medium">{title}</span>
-          {badge}
-        </span>
-        {description ? (
-          <span className="truncate text-xs text-muted-foreground">{description}</span>
-        ) : null}
+      <span className="grid min-w-0 flex-1 gap-0.5 wrap-anywhere">
+        <span className="font-medium">{title}</span>
+        {description ? <span className="text-muted-foreground">{description}</span> : null}
       </span>
+      {badge}
       {indicator === null ? null : (
-        <span aria-hidden="true" className="shrink-0 text-muted-foreground">
-          {indicator ?? <ChevronRight className="size-4" />}
+        <span aria-hidden="true" className="shrink-0 [&_svg]:size-4">
+          {indicator ?? <ArrowUpRight />}
         </span>
       )}
     </a>

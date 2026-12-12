@@ -43,7 +43,7 @@ describe("StudioButton", () => {
     expect(button.style.getPropertyValue("--spot-y")).toBe("4px");
   });
 
-  it("uses a gradient only on the Luminous outline, keeping the base surface", () => {
+  it("uses a shimmering gradient only on the Luminous outline, keeping the base surface", () => {
     render(
       <StudioButton appearance="luminous" variant="secondary">
         Continue
@@ -51,9 +51,10 @@ describe("StudioButton", () => {
     );
     const button = screen.getByRole("button");
     expect(button.classList.contains("bg-transparent")).toBe(true);
-    expect(button.querySelector('[aria-hidden="true"]')?.className).toContain(
-      "[mask-composite:exclude]",
-    );
+    const layer = button.querySelector('[aria-hidden="true"]');
+    expect(layer?.className).toContain("[mask-composite:exclude]");
+    // The outline shimmers: a bright arc circles it, and it stays still under reduced motion.
+    expect(layer?.classList.contains("motion-luminous")).toBe(true);
   });
 
   it("uses the translucent card tint and medium backdrop blur for Glass", () => {

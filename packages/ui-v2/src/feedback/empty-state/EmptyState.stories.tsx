@@ -22,7 +22,7 @@ export const TextOnly: Story = {};
 
 export const WithIconAndAction: Story = {
   args: {
-    actions: <Button size="sm">Add project</Button>,
+    actions: <Button>Add project</Button>,
     icon: <FolderOpen />,
   },
 };

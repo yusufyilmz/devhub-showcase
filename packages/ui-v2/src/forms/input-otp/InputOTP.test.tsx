@@ -39,4 +39,16 @@ describe("InputOTP", () => {
       true,
     );
   });
+
+  it("gives each slot its own border colour when colourful, and red when invalid", () => {
+    const { container, rerender } = render(<InputOTP aria-label="Code" colorful />);
+    const borders = () =>
+      [...container.querySelectorAll('[data-slot="input-otp-slot"]')].map((slot) =>
+        [...slot.classList].find((name) => name.startsWith("border-")),
+      );
+    expect(new Set(borders()).size).toBe(6);
+
+    rerender(<InputOTP aria-label="Code" colorful invalid />);
+    expect(new Set(borders())).toEqual(new Set(["border-destructive"]));
+  });
 });

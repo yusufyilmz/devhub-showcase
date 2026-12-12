@@ -47,4 +47,16 @@ describe("Header", () => {
     expect(screen.getByText("Brand").className).toContain("flex-1");
     expect(screen.getByText("Actions").className).toContain("flex-1");
   });
+
+  it("separates settings from actions with a rule on desktop only", () => {
+    const { container, rerender } = render(
+      <Header actions="Sign in" settings={<button type="button">Appearance</button>} />,
+    );
+    expect(screen.getByRole("button", { name: "Appearance" })).toBeTruthy();
+    expect(container.querySelector('[data-slot="separator"]')?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    rerender(<Header actions="Sign in" settings="Appearance" viewport="mobile" />);
+    expect(container.querySelector('[data-slot="separator"]')).toBeNull();
+  });
 });

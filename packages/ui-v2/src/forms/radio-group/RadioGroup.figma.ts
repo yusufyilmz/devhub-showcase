@@ -4,9 +4,11 @@
 
 import figma from "figma";
 
+const options = figma.selectedInstance.getSlot("Options#232:28");
+
 export default {
   example: figma.code`<RadioGroup aria-label="Visibility" defaultValue="public">
-  {${figma.children("Options")}}
+  ${options}
 </RadioGroup>`,
   id: "mydevstudio-v2-radio-group",
   imports: ['import { RadioGroup } from "@shared/ui-v2/radio-group";'],

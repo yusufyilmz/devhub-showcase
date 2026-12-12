@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
@@ -13,31 +15,59 @@ const cards = [
   { height: "h-40", title: "Publishing" },
 ];
 
-function MasonryCard({ height, title }: { height: string; title: string }) {
+type CardProps = ComponentProps<typeof Card>;
+
+/** Masonry only lays children out, so every card takes the full Card props. */
+function MasonryCard({
+  height,
+  title,
+  ...props
+}: Omit<CardProps, "title"> & { height: string; title: string }) {
   return (
     <Card
       className={height}
       description="Explore this part of your workspace."
       title={title}
-      type="gradient"
+      {...props}
     />
   );
 }
 
+/** The Masonry props plus the Card props the stories pass to every card. */
+type MasonryStoryArgs = ComponentProps<typeof Masonry> & Pick<CardProps, "hoverEffect" | "type">;
+
 const meta = {
-  args: { columns: 3 },
+  args: { columns: 3, hoverEffect: "glow", type: "default" },
+  argTypes: {
+    hoverEffect: {
+      control: "select",
+      description: "Card hover effect, passed to every card.",
+      options: ["none", "glow", "tilt", "glow-and-tilt"],
+    },
+    type: {
+      control: "select",
+      description: "Card type, passed to every card.",
+      options: ["default", "elevated", "ghost", "glass", "gradient", "outline", "subtle"],
+    },
+  },
   component: Masonry,
   parameters: { layout: "padded" },
-  render: (args) => (
+  render: ({ hoverEffect, type, ...args }) => (
     <Masonry {...args}>
       {cards.map((card) => (
-        <MasonryCard height={card.height} key={card.title} title={card.title} />
+        <MasonryCard
+          height={card.height}
+          hoverEffect={hoverEffect}
+          key={card.title}
+          title={card.title}
+          type={type}
+        />
       ))}
     </Masonry>
   ),
   tags: ["autodocs"],
   title: "UI V2/Displays/Masonry",
-} satisfies Meta<typeof Masonry>;
+} satisfies Meta<MasonryStoryArgs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -74,3 +104,50 @@ export const Interaction: Story = {
 };
 
 export const TwoColumns: Story = { args: { columns: 2 } };
+
+const hoverEffects = ["none", "glow", "tilt", "glow-and-tilt"] as const;
+
+/** Move the pointer over a card to see each hover effect. */
+export const HoverEffects: Story = {
+  args: { columns: 2, type: "gradient" },
+  play: async ({ canvas, userEvent }) => {
+    const card = canvas.getByText("Studio workspace").closest('[data-slot="card"]');
+    await expect(card).toHaveAttribute("data-hover-effect", "none");
+    await userEvent.hover(card as Element);
+  },
+  render: ({ hoverEffect: _hoverEffect, type, ...args }) => (
+    <Masonry {...args}>
+      {cards.slice(0, hoverEffects.length).map((card, index) => (
+        <MasonryCard
+          height={card.height}
+          hoverEffect={hoverEffects[index]}
+          key={card.title}
+          title={card.title}
+          type={type}
+        />
+      ))}
+    </Masonry>
+  ),
+};
+
+const cardTypes = ["default", "gradient", "elevated", "glass", "outline", "subtle"] as const;
+
+/** Nothing ties the items to one card style: each takes its own Card props. */
+export const MixedCardTypes: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("heading")).toHaveLength(cardTypes.length);
+  },
+  render: ({ hoverEffect, type: _type, ...args }) => (
+    <Masonry {...args}>
+      {cards.map((card, index) => (
+        <MasonryCard
+          height={card.height}
+          hoverEffect={hoverEffect}
+          key={card.title}
+          title={card.title}
+          type={cardTypes[index]}
+        />
+      ))}
+    </Masonry>
+  ),
+};

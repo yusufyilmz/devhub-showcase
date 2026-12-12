@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
-import { Feedback } from "../../feedback/feedback";
+import { Toast } from "../../feedback/toast";
 
 export type DraftRecoveryState =
   | "saved"
@@ -45,7 +45,7 @@ export function DraftRecovery({
       data-slot="draft-recovery"
       data-state={state}
     >
-      <Feedback description={description} title={title} type={tones[state]} />
+      <Toast description={description} title={title} type={tones[state]} />
       {actions && <div className="flex flex-wrap gap-s">{actions}</div>}
     </div>
   );

@@ -79,6 +79,8 @@ export const Open: Story = {
   ...Default,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "View options" }));
-    await expect(await within(document.body).findByText("Reading view")).toBeVisible();
+    await waitFor(async () =>
+      expect(await within(document.body).findByText("Reading view")).toBeVisible(),
+    );
   },
 };

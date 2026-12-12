@@ -37,4 +37,21 @@ describe("Flex", () => {
     expect(nav.className).toContain("justify-between");
     expect(nav.className).toContain("flex-wrap");
   });
+
+  it("carries its own surface, padding, radius and shadow", () => {
+    render(
+      <Flex background="card" border="subtle" padding="md" radius="lg" shadow="sm">
+        Surface
+      </Flex>,
+    );
+    const flex = screen.getByText("Surface");
+    for (const name of ["bg-card", "border-border/75", "p-md", "rounded-lg", "shadow-sm"]) {
+      expect(flex.className).toContain(name);
+    }
+  });
+
+  it("centres children on both axes", () => {
+    render(<Flex center>Centred</Flex>);
+    expect(screen.getByText("Centred").className).toContain("justify-center");
+  });
 });

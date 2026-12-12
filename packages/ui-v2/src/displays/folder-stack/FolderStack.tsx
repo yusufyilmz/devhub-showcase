@@ -102,8 +102,12 @@ export function FolderStack({
           })}
         </ol>
       ) : (
-        <div className="grid gap-(--spacing-sm)">
-          <ol aria-label={label} className="flex flex-wrap gap-(--spacing-xs)" id={listId}>
+        <div className="grid min-w-0">
+          <ol
+            aria-label={label}
+            className="grid auto-cols-fr grid-flow-col gap-(--spacing-xs)"
+            id={listId}
+          >
             {entries.map((entry, index) => (
               <FolderStackItem
                 active={index === activeIndex}
@@ -118,7 +122,7 @@ export function FolderStack({
             ))}
           </ol>
           <div
-            className="rounded-b-2xl rounded-tr-2xl border border-border bg-card p-(--spacing-md)"
+            className="rounded-xl border border-border bg-card p-(--spacing-md) shadow-sm"
             id={panelId}
           >
             {entries[activeIndex]?.content}
@@ -157,7 +161,13 @@ export function FolderStackItem({
 
   return (
     <li
-      className={cn("min-w-0", vertical && "pointer-events-none col-start-1 row-start-1 relative")}
+      className={cn(
+        "min-w-0",
+        vertical && "pointer-events-none col-start-1 row-start-1 relative",
+        // The chosen tab sits over the sheet's top border so the two read as one folder.
+        !vertical && "relative flex",
+        !vertical && active && "z-10 -mb-px",
+      )}
       data-active={active}
       data-direction={direction}
       style={vertical ? { zIndex: layer } : undefined}
@@ -167,7 +177,7 @@ export function FolderStackItem({
           "pointer-events-auto",
           vertical
             ? "absolute right-0 left-0 h-(--folder-tab-height) transition-[top,left,right] duration-[calc(var(--transition-medium)*var(--motion-scale,1))] ease-(--ease-in-out)"
-            : "w-auto",
+            : "flex w-full min-w-0",
           vertical && !active && "right-2.5 left-2.5",
         )}
         style={
@@ -185,10 +195,11 @@ export function FolderStackItem({
           className={cn(
             "flex h-full w-full items-center gap-(--spacing-sm) rounded-t-xl border px-(--spacing-md) text-left text-foreground outline-none transition-colors motion-duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
             active ? "border-border bg-card shadow-sm" : "border-border bg-muted hover:bg-card",
+            !vertical && active && "border-b-card shadow-none",
             vertical &&
               active &&
               "relative before:absolute before:inset-y-3 before:start-0 before:w-1 before:rounded-full before:bg-primary",
-            !vertical && "h-auto min-h-12 px-(--spacing-md)",
+            !vertical && "h-auto min-h-12 px-(--spacing-md) py-(--spacing-xs)",
           )}
           id={tabId}
           onClick={onActivate}
@@ -203,7 +214,7 @@ export function FolderStackItem({
           >
             <Folder className="size-4" />
           </span>
-          <span className={cn("flex min-w-0 flex-1", vertical ? "flex-col" : "flex-wrap gap-x-2")}>
+          <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm font-medium">{entry.title}</span>
             {entry.metadata && (
               <span className="truncate text-xs text-muted-foreground">{entry.metadata}</span>

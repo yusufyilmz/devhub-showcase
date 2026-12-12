@@ -8,21 +8,38 @@ export type InputOTPProps = Omit<OTPInputProps, "maxLength" | "render" | "childr
   length?: number;
   /** Marks the code as invalid. Also sets `aria-invalid` on the real input. */
   invalid?: boolean;
+  /** Gives each slot its own border colour, from the theme's palette. Invalid still turns every slot red. */
+  colorful?: boolean;
 };
 
-function slotClassName(slot: SlotProps, invalid: boolean) {
+const slotColors = [
+  { active: "outline-primary", border: "border-primary" },
+  { active: "outline-chart-1", border: "border-chart-1" },
+  { active: "outline-chart-2", border: "border-chart-2" },
+  { active: "outline-chart-3", border: "border-chart-3" },
+  { active: "outline-chart-4", border: "border-chart-4" },
+  { active: "outline-chart-5", border: "border-chart-5" },
+] as const;
+
+function slotClassName(slot: SlotProps, invalid: boolean, color?: (typeof slotColors)[number]) {
+  const tone = invalid
+    ? { active: "border-destructive outline-destructive", border: "border-destructive" }
+    : color
+      ? { active: `${color.border} ${color.active}`, border: color.border }
+      : { active: "border-primary outline-primary", border: "border-muted-foreground" };
+
   return cn(
     "relative flex h-9 w-8 items-center justify-center rounded-sm border bg-background text-sm leading-[18px] text-foreground transition-colors motion-duration-fast",
-    invalid ? "border-destructive" : "border-muted-foreground",
+    tone.border,
     slot.isActive && "z-10 outline-2 -outline-offset-2 outline-solid",
-    slot.isActive &&
-      (invalid ? "border-destructive outline-destructive" : "border-primary outline-primary"),
+    slot.isActive && tone.active,
   );
 }
 
 export function InputOTP({
   "aria-invalid": ariaInvalid,
   className,
+  colorful = false,
   containerClassName,
   invalid = false,
   length = 6,
@@ -43,8 +60,13 @@ export function InputOTP({
           {slots.map((slot, index) => (
             <div
               aria-hidden="true"
-              className={slotClassName(slot, isInvalid)}
+              className={slotClassName(
+                slot,
+                isInvalid,
+                colorful ? slotColors[index % slotColors.length] : undefined,
+              )}
               data-active={slot.isActive}
+              data-colorful={colorful || undefined}
               data-slot="input-otp-slot"
               // Slots are positional and never reorder.
               key={`slot-${index.toString()}`}

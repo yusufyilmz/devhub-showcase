@@ -39,7 +39,7 @@ export function CardTools({
   ...props
 }: CardToolsProps) {
   const iconClass = cn(
-    "flex size-10 items-center justify-center rounded-md border border-border/60 bg-card text-primary transition-[translate] duration-200 motion-reduce:transition-none",
+    "flex size-9 items-center justify-center rounded-md border border-border/75 bg-card text-primary transition-[translate] duration-200 motion-reduce:transition-none",
     "group-hover:[translate:0_-4px] group-focus-within:[translate:0_-4px]",
     state === "hover" && liftClass,
   );
@@ -47,14 +47,14 @@ export function CardTools({
   return (
     <article
       className={cn(
-        "group flex min-w-0 flex-col gap-4 rounded-xl border border-border/75 bg-card p-4 text-card-foreground",
+        "group flex min-w-0 flex-col gap-2 rounded-md border border-border/75 bg-card p-4 text-card-foreground",
         className,
       )}
       data-slot="card-tools"
       data-state={state}
       {...props}
     >
-      <ul className="flex flex-wrap items-center gap-2">
+      <ul className="flex flex-wrap items-center gap-2 p-2">
         {tools.map((tool, index) => {
           const style = { transitionDelay: `${index * 40}ms` };
           return (

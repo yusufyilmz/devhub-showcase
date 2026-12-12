@@ -6,7 +6,7 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import { Badge } from "../../feedback/badge";
-import { Feedback } from "../../feedback/feedback";
+import { Toast } from "../../feedback/toast";
 import { AgentAvatar, type AgentAvatarAgent } from "../agent-avatar";
 
 export type FeatureGuideStep = {
@@ -69,9 +69,7 @@ export function FeatureGuide({
           </Button>
         )}
       </header>
-      {syncError && (
-        <Feedback description={syncError} title="Progress did not save" type="danger" />
-      )}
+      {syncError && <Toast description={syncError} title="Progress did not save" type="danger" />}
       <ol className="flex flex-col gap-2">
         {steps.map((step) => (
           <li

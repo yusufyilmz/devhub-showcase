@@ -2,6 +2,8 @@
 
 import "./appearance-options.css";
 
+import { RotateCcw } from "lucide-react";
+
 import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
 import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/types";
@@ -85,8 +87,10 @@ function PreferenceField({
               data-sample={appearanceSample(preference, value)}
               data-value={value}
               style={appearancePreviewStyle(preference, value, index)}
-            />
-            <span>{appearanceLabel(value || "Page default")}</span>
+            >
+              {value ? null : <RotateCcw className="size-4" />}
+            </span>
+            <span className="appearance-label">{value ? appearanceLabel(value) : "Default"}</span>
           </StudioButton>
         ))}
       </div>

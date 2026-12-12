@@ -34,14 +34,11 @@ const splitLayouts: Record<ResizableSplit, Layout> = {
 
 const groupClass = "flex h-full w-full min-h-0 min-w-0 data-[orientation=vertical]:flex-col";
 
+/* The bar is a muted track with a grip, as in the v1 track appearance. */
 const separatorClass = [
-  "relative flex shrink-0 items-center justify-center bg-card outline-none",
-  "before:pointer-events-none before:absolute before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 before:bg-border",
+  "relative flex shrink-0 items-center justify-center bg-muted outline-none transition-colors",
   "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-  "data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-full",
-  "data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:inset-y-auto",
-  "data-[orientation=horizontal]:before:h-px data-[orientation=horizontal]:before:w-full",
-  "data-[orientation=horizontal]:before:translate-x-0 data-[orientation=vertical]:w-3",
+  "data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-3",
 ].join(" ");
 
 /**
@@ -75,7 +72,7 @@ export function Resizable({
       orientation={orientation}
     >
       <Panel
-        className="min-h-0 min-w-0 bg-muted"
+        className="min-h-0 min-w-0"
         defaultSize={splitLayouts[split].first}
         id="first"
         minSize={10}
@@ -84,7 +81,7 @@ export function Resizable({
       </Panel>
       <Separator
         aria-label={handleLabel}
-        className={cn(separatorClass, !disabled && "hover:before:bg-primary")}
+        className={cn(separatorClass, !disabled && "hover:bg-primary/15")}
         data-orientation={barOrientation}
         data-slot="resizable-handle"
         disabled={disabled}
@@ -92,7 +89,7 @@ export function Resizable({
         {withHandle ? (
           <span
             aria-hidden="true"
-            className="group z-10 flex h-[18px] w-3 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground shadow-xs data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-[18px]"
+            className="group z-10 flex h-4 w-3 items-center justify-center rounded-xs border border-border bg-border text-foreground data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:w-4"
             data-orientation={barOrientation}
           >
             <GripVerticalIcon className="size-2.5 group-data-[orientation=horizontal]:rotate-90" />

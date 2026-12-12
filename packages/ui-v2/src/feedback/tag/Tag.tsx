@@ -5,22 +5,22 @@ import { cn } from "cn";
 import { X } from "lucide-react";
 
 export const tagVariants = cva(
-  "inline-flex max-w-full items-center gap-1 rounded-full border font-medium whitespace-nowrap",
+  "inline-flex max-w-full items-center gap-2 rounded-full border font-medium whitespace-nowrap",
   {
     defaultVariants: { size: "s", variant: "neutral" },
     variants: {
       size: {
-        l: "h-7 px-3 text-sm leading-5",
-        m: "h-6 px-2.5 text-sm leading-5",
-        s: "h-5 px-2 text-xs leading-4",
+        l: "h-[34px] px-3 text-sm leading-5",
+        m: "h-[26px] px-2 text-xs leading-4",
+        s: "h-[22px] px-1.5 text-xs leading-4",
       },
       variant: {
-        brand: "border-primary/30 bg-primary/10 text-primary",
-        danger: "border-destructive/35 bg-destructive/15 text-destructive-text",
-        info: "border-info/40 bg-info/15 text-foreground",
+        brand: "border-primary bg-primary/10 text-foreground",
+        danger: "border-destructive bg-destructive/10 text-foreground",
+        info: "border-info bg-info/10 text-foreground",
         neutral: "border-border bg-muted text-foreground",
-        success: "border-success/35 bg-success/15 text-foreground",
-        warning: "border-warning/40 bg-warning/20 text-foreground",
+        success: "border-success bg-success/10 text-foreground",
+        warning: "border-warning bg-warning/10 text-foreground",
       },
     },
   },
@@ -57,11 +57,7 @@ export function Tag({
   variant = "neutral",
   ...props
 }: TagProps) {
-  const content = (
-    <span className={cn("min-w-0 wrap-anywhere", selected && "underline underline-offset-2")}>
-      {label}
-    </span>
-  );
+  const content = <span className="min-w-0 wrap-anywhere">{label}</span>;
 
   return (
     <span

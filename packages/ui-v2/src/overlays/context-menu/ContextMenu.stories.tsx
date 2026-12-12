@@ -71,6 +71,6 @@ export const Interaction: Story = {
 export const Open: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.pointer({ keys: "[MouseRight]", target: canvas.getByText("Document canvas") });
-    await expect(await within(document.body).findByRole("menu")).toBeVisible();
+    await waitFor(async () => expect(await within(document.body).findByRole("menu")).toBeVisible());
   },
 };

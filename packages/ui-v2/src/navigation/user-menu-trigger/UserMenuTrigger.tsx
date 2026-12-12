@@ -38,7 +38,7 @@ export function UserMenuTrigger({
   return (
     <button
       className={cn(
-        "inline-flex min-w-0 max-w-full items-center gap-2 rounded-md p-1 text-left text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex min-w-0 max-w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted disabled:pointer-events-none disabled:opacity-50",
         centered && "flex-col text-center",
         className,
       )}

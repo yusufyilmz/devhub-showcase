@@ -178,6 +178,29 @@
   }
 }
 
+/* Luminous outline: the soft gradient border with a bright arc that keeps running around it.
+   Put it on a masked, padded layer. Static when motion is reduced. */
+@utility motion-luminous {
+  background-image:
+    conic-gradient(
+      from var(--motion-border-angle),
+      transparent 55%,
+      color-mix(in srgb, var(--primary) 95%, transparent) 88%,
+      transparent 100%
+    ),
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--accent) 65%, transparent),
+      color-mix(in srgb, var(--primary) 85%, transparent),
+      color-mix(in srgb, var(--accent) 65%, transparent)
+    );
+  animation: motion-border-shimmer calc(3.2s * var(--motion-decor, 1)) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 @utility motion-stagger {
   & > * {
     animation: motion-reveal

@@ -52,4 +52,31 @@ describe("DisclosureItem", () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
     expect(screen.queryByText(answer)).toBeNull();
   });
+
+  it("shows the number and a smaller card when numbered", () => {
+    render(
+      <DisclosureItem number="01" presentation="numbered" title={question}>
+        {answer}
+      </DisclosureItem>,
+    );
+
+    expect(screen.getByText("01")).toBeTruthy();
+    const trigger = screen.getByRole("button", { name: /Can we start/ });
+    fireEvent.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText(answer)).toBeTruthy();
+    expect(trigger.parentElement?.className).toContain("@sm:p-(--spacing-xl)");
+  });
+
+  it("renders a reveal card for the reveal presentation", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <DisclosureItem onOpenChange={onOpenChange} presentation="reveal" title={question}>
+        {answer}
+      </DisclosureItem>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+  });
 });

@@ -28,8 +28,8 @@ import {
 } from "../../overlays/dropdown-menu";
 import { FolderStack } from "../folder-stack/FolderStack";
 import { reviewFolders } from "../folder-stack/FolderStack.examples";
+import { Media } from "../media/Media";
 import { ReviewTimeline } from "../timeline/Timeline.examples";
-import { WorkMedia } from "../work-media/WorkMedia";
 import { DataTable, type DataTableFeatures, type DataTableProps } from "./DataTable";
 
 type Section = {
@@ -439,9 +439,9 @@ export const DarkReview: Story = {
       <div className="grid min-w-0 content-start gap-lg">
         <ReviewTable {...args} />
         <div className="grid items-start gap-sm sm:grid-cols-2">
-          <WorkMedia title="Video preview" youtubeId="dQw4w9WgXcQ" />
-          <WorkMedia sourceUrl="https://www.instagram.com/p/ABC123/" title="View on Instagram" />
-          <WorkMedia title="Media unavailable" />
+          <Media title="Video preview" youtubeId="dQw4w9WgXcQ" />
+          <Media sourceUrl="https://www.instagram.com/p/ABC123/" title="View on Instagram" />
+          <Media title="Media unavailable" />
         </div>
       </div>
       <div className="grid min-w-0 content-start gap-lg">

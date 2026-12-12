@@ -1,1 +1,5 @@
-export { DisclosureItem, type DisclosureItemProps } from "./DisclosureItem";
+export {
+  DisclosureItem,
+  type DisclosureItemPresentation,
+  type DisclosureItemProps,
+} from "./DisclosureItem";

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   Carousel,
+  CarouselAutoplayToggle,
   CarouselContent,
   CarouselItem,
   CarouselNext,
@@ -86,6 +87,28 @@ describe("Carousel", () => {
     } finally {
       delete document.documentElement.dataset.transition;
     }
+  });
+
+  it("offers the autoplay toggle only when the carousel slides on its own", () => {
+    const parts = (
+      <>
+        <CarouselContent>
+          <CarouselItem>First</CarouselItem>
+        </CarouselContent>
+        <CarouselAutoplayToggle />
+      </>
+    );
+    const { rerender } = render(<Carousel aria-label="Projects">{parts}</Carousel>);
+    expect(screen.queryByRole("button", { name: /autoplay/ })).toBeNull();
+
+    rerender(
+      <Carousel aria-label="Projects" autoplay={2000}>
+        {parts}
+      </Carousel>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Pause autoplay" }));
+    expect(screen.getByRole("button", { name: "Start autoplay" })).toBeTruthy();
+    expect(screen.getByRole("region").getAttribute("data-autoplay")).toBe("paused");
   });
 
   it("throws when a part is used outside the carousel", () => {

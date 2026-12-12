@@ -29,3 +29,6 @@ export const Colours: Story = {
     </div>
   ),
 };
+
+export const Semantic: Story = { args: { label: "Published", mode: "semantic" } };
+export const Pulse: Story = { args: { label: "Syncing", pulse: true } };

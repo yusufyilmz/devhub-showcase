@@ -2,7 +2,11 @@ import type { ComponentProps } from "react";
 
 import { cn } from "cn";
 
-export type ProgressProps = Omit<ComponentProps<"div">, "role"> & {
+type ProgressBase = Omit<ComponentProps<"div">, "children" | "role">;
+
+export type ProgressBarProps = ProgressBase & {
+  /** "bar" is the default: a filled track. */
+  variant?: "bar";
   /** Completed share from 0 to 100. Ignored while indeterminate. */
   value?: number;
   /**
@@ -14,11 +18,80 @@ export type ProgressProps = Omit<ComponentProps<"div">, "role"> & {
   label: string;
 };
 
+export type ProgressSegmentsProps = Omit<ProgressBase, "aria-label"> & {
+  /** One short segment per step, with the current one long, as under a carousel. */
+  variant: "segments";
+  /** Number of steps, from 2 to 5. */
+  count: 2 | 3 | 4 | 5;
+  /** The current step, counted from 1. */
+  active: 1 | 2 | 3 | 4 | 5;
+  /** Names the bar. Defaults to "Slide 2 of 4". */
+  label?: string;
+};
+
+export type ProgressProps = ProgressBarProps | ProgressSegmentsProps;
+
 /**
- * A linear progress bar. Progress is always announced through aria-valuenow or
- * an indeterminate state, not only through the bar's width or motion.
+ * A progress indicator. The default is a linear bar; `variant="segments"` shows steps, such
+ * as the position in a carousel. Progress is always announced through aria-valuenow or an
+ * indeterminate state, not only through width or motion.
  */
-export function Progress({ className, value = 0, indeterminate, label, ...props }: ProgressProps) {
+export function Progress(props: ProgressProps) {
+  return props.variant === "segments" ? (
+    <ProgressSegments {...props} />
+  ) : (
+    <ProgressBar {...props} />
+  );
+}
+
+function ProgressSegments({
+  active,
+  className,
+  count,
+  label,
+  variant: _variant,
+  ...props
+}: ProgressSegmentsProps) {
+  const current = Math.min(Math.max(active, 1), count);
+  const text = `Slide ${current} of ${count}`;
+
+  return (
+    <div
+      aria-label={label ?? text}
+      aria-valuemax={count}
+      aria-valuemin={1}
+      aria-valuenow={current}
+      aria-valuetext={text}
+      className={cn("flex items-center gap-2", className)}
+      data-slot="progress"
+      data-variant="segments"
+      role="progressbar"
+      {...props}
+    >
+      {Array.from({ length: count }, (_, index) => (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "h-1.5 rounded-xs transition-[width,background-color] duration-300 motion-reduce:transition-none",
+            index + 1 === current ? "w-10 bg-primary" : "w-3 bg-border",
+          )}
+          data-active={index + 1 === current}
+          // biome-ignore lint/suspicious/noArrayIndexKey: segments are fixed by position and have no id.
+          key={index}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ProgressBar({
+  className,
+  value = 0,
+  indeterminate,
+  label,
+  variant: _variant,
+  ...props
+}: ProgressBarProps) {
   const clamped = Math.min(100, Math.max(0, value));
   const isIndeterminate = indeterminate !== undefined;
 

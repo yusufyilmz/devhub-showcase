@@ -36,7 +36,7 @@ export function NavigationMenuDestination({
     <NavigationMenuPrimitive.Link asChild>
       <Link
         className={cn(
-          "group flex min-w-0 items-center rounded-lg p-2 text-left outline-none transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "group flex min-w-0 items-center rounded-lg p-3 text-left outline-none transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           prominent ? "gap-4" : "gap-3",
           className,
         )}
@@ -57,9 +57,9 @@ export function NavigationMenuDestination({
           </span>
         ) : null}
         <span className="flex min-w-0 flex-col gap-1">
-          <span className="text-sm leading-5 font-medium text-foreground">{title}</span>
+          <span className="text-base leading-6 font-medium text-foreground">{title}</span>
           {description ? (
-            <span className="text-xs leading-4 text-muted-foreground">{description}</span>
+            <span className="text-sm leading-5 text-muted-foreground">{description}</span>
           ) : null}
         </span>
       </Link>

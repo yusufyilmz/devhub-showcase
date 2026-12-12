@@ -18,20 +18,25 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
   navigation?: ReactNode;
   /** Optional search field, shown beside the navigation. */
   search?: ReactNode;
+  /**
+   * Appearance and language controls at the very end. On desktop a thin rule separates them
+   * from the actions.
+   */
+  settings?: ReactNode;
   /** Screen class. Compact is for very narrow screens. */
   viewport?: HeaderViewport;
 }
 
 const contextDesktopClasses = {
-  portfolio: "min-h-14 px-md py-s",
-  public: "min-h-14 ps-md pe-xs py-xs",
-  studio: "min-h-16 ps-lg pe-sm py-s",
+  portfolio: "min-h-14 px-(--spacing-md) py-s",
+  public: "min-h-14 ps-(--spacing-md) pe-(--spacing-s) py-xs",
+  studio: "min-h-16 ps-(--spacing-lg) pe-(--spacing-sm) py-s",
 } satisfies Record<HeaderContext, string>;
 
 const viewportClasses = {
-  compact: "min-h-[3.75rem] px-xs py-xs",
+  compact: "min-h-[3.75rem] px-(--spacing-xs) py-xs",
   desktop: "",
-  mobile: "min-h-[3.75rem] px-s py-xs",
+  mobile: "min-h-[3.75rem] px-(--spacing-s) py-xs",
 } satisfies Record<HeaderViewport, string>;
 
 /**
@@ -45,12 +50,14 @@ export function Header({
   leading,
   navigation,
   search,
+  settings,
   viewport = "desktop",
   ...props
 }: HeaderProps) {
   const desktop = viewport === "desktop";
   // With centred navigation, both ends take the same share so the links sit in the middle.
   const centred = desktop && Boolean(navigation) && !search;
+  const end = actions || settings;
   return (
     <header
       {...props}
@@ -74,7 +81,7 @@ export function Header({
         </div>
       )}
       {search && <div className="min-w-0 flex-1 max-w-80">{search}</div>}
-      {actions && (
+      {end && (
         <div
           className={cn(
             "ms-auto flex min-w-0 items-center justify-end gap-s",
@@ -82,6 +89,14 @@ export function Header({
           )}
         >
           {actions}
+          {actions && settings && desktop && (
+            <span
+              aria-hidden="true"
+              className="h-5 w-px shrink-0 bg-border"
+              data-slot="separator"
+            />
+          )}
+          {settings}
         </div>
       )}
     </header>

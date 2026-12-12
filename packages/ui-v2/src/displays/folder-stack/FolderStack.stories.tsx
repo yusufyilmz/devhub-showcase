@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
 import { FolderStack, type FolderStackEntry } from "./FolderStack";
 import { reviewFolders } from "./FolderStack.examples";
@@ -92,7 +92,9 @@ export const Entrance: Story = {
     const signs = canvas.getByRole("button", { name: /Sign designs/ });
     await userEvent.click(signs);
     await expect(signs).toHaveAttribute("aria-expanded", "true");
-    await expect(canvas.getByText("Signage designs for the Atlas studio.")).toBeVisible();
+    await waitFor(async () =>
+      expect(canvas.getByText("Signage designs for the Atlas studio.")).toBeVisible(),
+    );
     await userEvent.click(canvas.getByRole("button", { name: "Reset order" }));
     await expect(
       canvas.getByText("Final plans and notes for the reading room renovation."),

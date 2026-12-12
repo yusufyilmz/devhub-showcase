@@ -1,8 +1,12 @@
+import "./background.css";
+import "./image-backgrounds.css";
+
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { cn } from "cn";
 
 import { CursorSpotlight } from "./CursorSpotlight";
+import { EffectLayer, ImageLayer } from "./EffectLayers";
 import {
   animationArtwork,
   animationClass,
@@ -11,33 +15,36 @@ import {
   type BackgroundColorToken,
   type BackgroundCustomGradientType,
   type BackgroundDots,
+  type BackgroundDotsOptions,
   type BackgroundEffect,
   type BackgroundGradient,
   type BackgroundGrid,
+  type BackgroundGridOptions,
   type BackgroundImage,
   type BackgroundLines,
+  type BackgroundLinesOptions,
   type BackgroundMask,
+  type BackgroundMaskOptions,
   type BackgroundOverlay,
   type BackgroundPattern,
   type BackgroundSurface,
   backgroundRoot,
   blurClass,
-  dotsClass,
-  effectClass,
+  dotsLayer,
+  dotsStyle,
   gradientClass,
   gridClass,
-  imageClass,
+  gridLayer,
+  gridStyle,
   layerBase,
-  linesClass,
+  linesLayer,
+  linesStyle,
   maskWindow,
   overlayClass,
   patternClass,
   surfaceFill,
   surfaceText,
 } from "./styles";
-
-/** Effects whose light settles in once on load, as on the live site. */
-const washEffects = new Set<string>(["aurora", "mesh", "orbs", "spotlight"]);
 
 /** A structured gradient. Colours are semantic roles, so the theme decides the hue. */
 export type BackgroundCustomGradient = {
@@ -71,11 +78,14 @@ export type BackgroundProps = Omit<ComponentProps<"div">, "children"> &
     overlay?: BackgroundOverlay;
     /** Blurs what is behind the Background. */
     blur?: BackgroundBlur;
-    dots?: BackgroundDots;
-    grid?: BackgroundGrid;
-    lines?: BackgroundLines;
+    /** A preset, or options for the dot size, radius, colour role and opacity. */
+    dots?: BackgroundDots | BackgroundDotsOptions;
+    /** A preset, or options for the cell size, line thickness, colour role and opacity. */
+    grid?: BackgroundGrid | BackgroundGridOptions;
+    /** A preset, or options for the angle, spacing, thickness, colour role and opacity. */
+    lines?: BackgroundLines | BackgroundLinesOptions;
     /** Reveals a grid artwork inside a window that follows the pointer or stays centred. */
-    mask?: BackgroundMask;
+    mask?: BackgroundMask | BackgroundMaskOptions;
     /** Decorative motion on its own artwork layer. Reduced motion stops it. */
     animation?: BackgroundAnimation;
     radius?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "full";
@@ -139,7 +149,11 @@ export function Background({
   const customStyle = customGradient
     ? ({ backgroundImage: customGradientImage(customGradient) } as CSSProperties)
     : undefined;
-  const maskRadius = { "--background-mask-radius": "35%" } as CSSProperties;
+  const maskOptions: BackgroundMaskOptions | undefined =
+    mask === "cursor-spotlight" ? { cursor: true } : mask === "fixed-spotlight" ? {} : mask;
+  const maskX = `${clampPercent(maskOptions?.x, 50)}%`;
+  const maskY = `${clampPercent(maskOptions?.y, 50)}%`;
+  const maskRadius = `${clampPercent(maskOptions?.radius, 35)}%`;
 
   return (
     <div
@@ -155,97 +169,81 @@ export function Background({
       {...props}
     >
       {blur ? (
-        <div
-          aria-hidden="true"
-          className={cn(layerBase, blurClass[blur])}
-          data-background-layer="blur"
-        />
+        <div aria-hidden="true" className={cn(layerBase, blurClass[blur])} data-layer="blur" />
       ) : null}
       <div
         aria-hidden="true"
         className={cn(layerBase, surfaceFill[surface])}
-        data-background-layer="surface"
+        data-layer="surface"
       />
       {gradientClassName ? (
         <div
           aria-hidden="true"
           className={cn(layerBase, gradientClassName)}
-          data-background-layer="gradient"
+          data-layer="gradient"
         />
       ) : null}
-      {effect ? (
-        <div
-          aria-hidden="true"
-          className={cn(
-            layerBase,
-            effectClass[effect],
-            washEffects.has(effect) && "motion-wash-in",
-          )}
-          data-background-layer="effect"
-        />
-      ) : null}
-      {image ? (
-        <div
-          aria-hidden="true"
-          className={cn(layerBase, imageClass[image])}
-          data-background-layer="image"
-        />
-      ) : null}
+      {effect ? <EffectLayer effect={effect} /> : null}
+      {image ? <ImageLayer image={image} /> : null}
       {pattern ? (
         <div
           aria-hidden="true"
           className={cn(layerBase, patternClass[pattern])}
-          data-background-layer="pattern"
+          data-layer="pattern"
         />
       ) : null}
       {customGradient ? (
         <div
           aria-hidden="true"
           className={layerBase}
-          data-background-layer="custom-gradient"
+          data-layer="custom-gradient"
           style={customStyle}
         />
       ) : null}
       {grid ? (
         <div
           aria-hidden="true"
-          className={cn(layerBase, gridClass[grid])}
-          data-background-layer="grid"
+          className={cn(layerBase, gridLayer)}
+          data-layer="grid"
+          style={gridStyle(grid)}
         />
       ) : null}
       {lines ? (
         <div
           aria-hidden="true"
-          className={cn(layerBase, linesClass[lines])}
-          data-background-layer="lines"
+          className={cn(layerBase, linesLayer)}
+          data-layer="lines"
+          style={linesStyle(lines)}
         />
       ) : null}
       {dots ? (
         <div
           aria-hidden="true"
-          className={cn(layerBase, dotsClass[dots])}
-          data-background-layer="dots"
+          className={cn(layerBase, dotsLayer)}
+          data-layer="dots"
+          style={dotsStyle(dots)}
         />
       ) : null}
       {animation ? (
         <div
           aria-hidden="true"
           className={cn(layerBase, animationArtwork, animationClass[animation])}
-          data-background-layer="animation"
+          data-layer="animation"
         />
       ) : null}
-      {mask === "cursor-spotlight" ? <CursorSpotlight /> : null}
-      {mask === "fixed-spotlight" ? (
+      {maskOptions?.cursor ? (
+        <CursorSpotlight radius={maskRadius} x={maskX} y={maskY} />
+      ) : maskOptions ? (
         <div
           aria-hidden="true"
           className={cn(layerBase, gridClass.regular, maskWindow)}
-          data-background-layer="mask"
+          data-layer="mask"
           data-mask="fixed-spotlight"
           style={
             {
-              ...maskRadius,
-              "--background-mask-x": "50%",
-              "--background-mask-y": "50%",
+              "--background-mask-radius": maskRadius,
+              "--background-mask-x": maskX,
+              "--background-mask-y": maskY,
             } as CSSProperties
           }
         />
@@ -254,7 +252,7 @@ export function Background({
         <div
           aria-hidden="true"
           className={cn(layerBase, overlayClass[overlay])}
-          data-background-layer="overlay"
+          data-layer="overlay"
         />
       ) : null}
       {children}

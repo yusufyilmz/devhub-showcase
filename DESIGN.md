@@ -286,6 +286,8 @@ Users repaint the product through the Appearance dialog (`AppearanceOptions`). T
 | `data-accent` (platform) / `data-brand` (foundation hosts) | Use the brand list in `@shared/config/theme`; full brand modes and accent-only selections have different semantics | `foundation/platform-rgb.css` / `tokens/palettes.css` |
 | `data-portfolio-theme` + `--portfolio-*` vars | 8 themes: studio, paper, graphite, bloom, gloom, ink, dune, harbor | `packages/types/src/portfolio/themes.ts`, `platform-rgb.css`, `portfolio/presets.css` |
 | `data-spacing`, `data-radius`, `data-border`, `data-shadow`, `data-font`, `data-weight`, `data-tracking`, `data-scale`, motion | presets in `themeOptions` | `tokens/appearance.css` |
+| `data-transition`, `data-animation`, `data-ease`, `data-perspective` | motion presets in `themeOptions` | `tokens/appearance.css` |
+| `data-effect-intensity` | none, subtle, balanced (default), expressive; set on any scope | `tokens/effects.css` |
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/primitives.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
@@ -503,6 +505,58 @@ Fields have no inner shadow. In light mode they are `{colors.canvas}` with a bor
 Focus is a 2px ring at 40% `{colors.ring}` on components. A focused field also darkens its border to `{colors.ink}`. The published page keeps a 2px `{colors.accent}` outline with 4px offset. Disabled solid controls switch to the muted fill and muted text. They do not fade to 50% opacity. Published pages still fade disabled controls to 48%.
 
 Motion is short. Cards wash their background on hover over 160ms and stay in place. Dialogs fade and scale from 95% over 200ms. The easing curve is `cubic-bezier(0.4, 0, 0.2, 1)`.
+
+### Effects and motion variables
+
+`packages/theme/src/tokens/effects.css` holds the Figma "Effects & Motion" variables (Proposals / Effect intensity and Motion accessibility). They are plain CSS variables, not components: compose them in a class or `style`. `data-effect-intensity` picks the level on any element; `:root` is Balanced. Every value reads the semantic colors, so effects follow the theme. The story **UI V2/Effects/Effects & Motion** shows each one with its live values.
+
+| Variable | None | Subtle | Balanced | Expressive |
+| --- | --- | --- | --- | --- |
+| `--effect-glow-color` | `var(--primary)` | same | same | same |
+| `--effect-glow-opacity` / `-blur` / `-spread` | 0% / 0 / 0 | 15% / 8px / 0 | 40% / 20px / 0 | 75% / 38px / 2px |
+| `--effect-ambient-shadow-opacity` / `-blur` / `-y` / `-spread` | 0% / 0 / 0 / 0 | 8% / 18px / 6px / -3px | 13% / 45px / 20px / -8px | 20% / 60px / 28px / -12px |
+| `--effect-glass-color` / `--effect-glass-border-color` | `var(--card)` / `var(--border)` | same | same | same |
+| `--effect-glass-opacity` / `--effect-frosted-opacity` / `--effect-translucent-opacity` | 0% / 0% / 0% | 20% / 45% / 25% | 30% / 68% / 40% | 45% / 82% / 55% |
+| `--effect-glass-blur` / `--effect-frosted-blur` | 0 / 0 | 4px / 12px | 12px / 16px | 24px / 40px |
+| `--effect-glass-border-opacity` | 0% | 20% | 40% | 60% |
+| `--effect-gradient-start` / `-end` / `-angle` | `var(--primary)` / `var(--accent)` / 135deg | same | same | same |
+| `--effect-gradient-opacity` | 0% | 55% | 100% | 100% |
+| `--effect-border-width` / `--effect-beam-width` | 0 / 0 | 1px / 2px | 2px / 3px | 3px / 3px |
+| `--effect-beam-intensity` / `--effect-shine-opacity` | 0% / 0% | 55% / 55% | 100% / 100% | 100% / 100% |
+| `--effect-pattern-size` / `-gap` / `-opacity` | 24px / 22px / 0% | 16px / 32px / 15% | 24px / 22px / 32% | 32px / 16px / 50% |
+| `--effect-mask-size` / `-position` / `-feather` | 100% / 50% / 0% | 85% / 50% / 20% | 65% / 50% / 35% | 55% / 50% / 55% |
+| `--effect-motion-duration` | 0ms | `--transition-fast` | `--transition-medium` | `--transition-slow` |
+| `--effect-motion-easing` | linear | `--ease-in-out` | `--ease-in-out` | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `--effect-motion-delay` / `-stagger` | 0 / 0 | 0 / 40ms | 60ms / 80ms | 100ms / 120ms |
+| `--effect-motion-translate` / `-scale` | 0 / 1 | 2px / 1.01 | 6px / 1.03 | 12px / 1.06 |
+| `--effect-motion-rotate` / `-tilt` | 0 / 0 | 1deg / 3deg | 3deg / 8deg | 6deg / 12deg |
+| `--effect-motion-perspective` | `var(--perspective, 800px)` | same | same | same |
+| `--effect-parallax-speed` / `--effect-reveal-distance` | 0 / 0 | 0.12 / 12px | 0.25 / 24px | 0.4 / 40px |
+| `--effect-spring-stiffness` / `-damping` / `-mass` | 180 / 22 / 1 | 220 / 28 / 1 | 180 / 22 / 1 | 140 / 14 / 1 |
+
+Motion accessibility switches are numbers you multiply by. They sit on `:root` and are not tied to the intensity:
+
+| Variable | Default | Reduced motion, `data-transition="none"` or `data-animation="none"` | Touch (`hover: none` or coarse pointer) |
+| --- | --- | --- | --- |
+| `--effect-allow-motion` | 1 | 0 | 1 |
+| `--effect-allow-parallax` | 1 | 0 | 1 |
+| `--effect-allow-pointer-effects` | 1 | 0 | 0 |
+| `--effect-allow-continuous` | 0 | 0 | 0 |
+| `--effect-duration-multiplier` | 1 | 0 | 1 |
+| `--effect-distance-multiplier` | 1 | 0 | 1 |
+
+Use them as `calc(var(--effect-motion-duration) * var(--effect-duration-multiplier))` and `calc(var(--effect-reveal-distance) * var(--effect-distance-multiplier))`. Continuous loops stay off by default; turn them on only with a pause control. Keep shadows at `shadow-lg` or below even at Expressive.
+
+#### Motion base variables
+
+`tokens/primitives.css` sets `--transition-fast` 150ms, `--transition-base` 200ms, `--transition-medium` 300ms, `--transition-smooth` 400ms, `--transition-slow` 500ms and `--ease-in-out` `cubic-bezier(0.4, 0, 0.2, 1)`. `tokens/appearance.css` changes them per user choice:
+
+| Attribute | Values | Sets |
+| --- | --- | --- |
+| `data-transition` | none, base, smooth, bouncy, micro, macro | `--transition-duration`, `--transition-ease`; micro and macro also rescale `--transition-fast/-medium/-slow` |
+| `data-animation` | none, smooth, bouncy | `--anim-speed`, `--anim-ease` |
+| `data-ease` | standard, emphasized | `--ease-in-out` |
+| `data-perspective` | flat (300px), normal, dramatic | `--perspective` |
 
 ## Shapes
 

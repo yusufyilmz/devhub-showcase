@@ -10,7 +10,15 @@ import { gridClass, layerBase, maskWindow } from "./styles";
  * Mask that follows the mouse across its Background. Touch, reduced motion and
  * no-JS render keep the centre position, so the mask degrades to the fixed spotlight.
  */
-export function CursorSpotlight() {
+export function CursorSpotlight({
+  radius = "35%",
+  x = "50%",
+  y = "50%",
+}: {
+  radius?: string;
+  x?: string;
+  y?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -37,7 +45,7 @@ export function CursorSpotlight() {
         );
       }
     };
-    const reset = () => setPosition("50%", "50%");
+    const reset = () => setPosition(x, y);
 
     root.addEventListener("pointermove", move, { passive: true });
     root.addEventListener("pointerleave", reset);
@@ -45,20 +53,20 @@ export function CursorSpotlight() {
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", reset);
     };
-  }, []);
+  }, [x, y]);
 
   return (
     <div
       aria-hidden="true"
       className={cn(layerBase, gridClass.regular, maskWindow)}
-      data-background-layer="mask"
+      data-layer="mask"
       data-mask="cursor-spotlight"
       ref={ref}
       style={
         {
-          "--background-mask-radius": "35%",
-          "--background-mask-x": "50%",
-          "--background-mask-y": "50%",
+          "--background-mask-radius": radius,
+          "--background-mask-x": x,
+          "--background-mask-y": y,
         } as CSSProperties
       }
     />

@@ -26,4 +26,25 @@ describe("Progress", () => {
     const fill = container.querySelector("[data-slot='progress'] > span") as HTMLElement;
     expect(fill.style.width).toBe("25%");
   });
+
+  it("announces the current step out of the total for segments", () => {
+    render(<Progress active={2} count={4} variant="segments" />);
+    const bar = screen.getByRole("progressbar", { name: "Slide 2 of 4" });
+    expect(bar.getAttribute("aria-valuenow")).toBe("2");
+    expect(bar.getAttribute("aria-valuemax")).toBe("4");
+  });
+
+  it("draws one segment per step and widens only the active one", () => {
+    const { container } = render(<Progress active={3} count={5} variant="segments" />);
+    const segments = container.querySelectorAll("span[aria-hidden]");
+    expect(segments).toHaveLength(5);
+    const wide = Array.from(segments).filter((segment) => segment.className.includes("w-10"));
+    expect(wide).toHaveLength(1);
+    expect(wide[0]?.getAttribute("data-active")).toBe("true");
+  });
+
+  it("clamps an out-of-range active step to the last segment", () => {
+    render(<Progress active={5} count={3} variant="segments" />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("3");
+  });
 });

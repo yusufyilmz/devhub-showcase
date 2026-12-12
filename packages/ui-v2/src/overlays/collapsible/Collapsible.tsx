@@ -14,7 +14,7 @@ export function Collapsible({
   return (
     <CollapsiblePrimitive.Root
       className={cn(
-        "flex flex-col gap-(--spacing-md) rounded-lg border border-border bg-card px-3 py-2 text-card-foreground",
+        "flex flex-col gap-(--spacing-sm) rounded-lg border border-border bg-card px-3 py-2 text-card-foreground",
         className,
       )}
       data-slot="collapsible"

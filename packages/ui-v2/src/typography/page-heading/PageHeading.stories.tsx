@@ -156,6 +156,18 @@ export const ApprovedRoles: Story = {
   ),
 };
 
+function roleStory(role: (typeof roles)[number]): Story {
+  return { render: () => <HeadingRole role={role} /> };
+}
+
+export const Off: Story = roleStory("off");
+export const Standard: Story = roleStory("standard");
+export const StandardAccent: Story = roleStory("standard-accent");
+export const Cinematic: Story = roleStory("cinematic");
+export const Landing: Story = roleStory("landing");
+export const AppPage: Story = roleStory("app-page");
+export const CenteredPage: Story = roleStory("centered-page");
+
 export const CustomContent: Story = {
   args: {
     actions: <button type="button">Settings</button>,

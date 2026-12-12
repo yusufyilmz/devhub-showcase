@@ -41,7 +41,7 @@ export const appearanceSections = [
 export const appearanceLabel = (value: string) =>
   preferenceNames[value] ?? (value.charAt(0).toUpperCase() + value.slice(1)).replaceAll("-", " ");
 export function appearanceSample(key: string, value: string) {
-  if (!value) return "↺";
+  if (!value) return "";
   if (key === "accent" || key === "brand" || key === "companion") return "";
   if (
     key === "portfolio-theme" ||

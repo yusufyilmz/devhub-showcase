@@ -86,7 +86,7 @@ export function FileUpload({
       </Label>
       <div
         className={cn(
-          "flex min-w-0 items-center gap-(--spacing-s) rounded-md border border-muted-foreground bg-background p-(--spacing-xs) text-sm text-foreground",
+          "flex min-w-0 items-center gap-(--spacing-sm) rounded-md border border-border bg-background p-(--spacing-xs) text-sm text-foreground",
           isInvalid && "border-destructive",
           disabled && "opacity-50",
         )}
@@ -109,11 +109,10 @@ export function FileUpload({
         <Button
           aria-describedby={messageId ? `${filenameId} ${messageId}` : filenameId}
           aria-labelledby={`${buttonId} ${labelId}`}
-          className="shrink-0 border-muted-foreground bg-card text-foreground hover:bg-muted"
+          className="h-8 shrink-0 rounded-lg border-input bg-background px-3 text-foreground hover:bg-muted"
           disabled={disabled}
           id={buttonId}
           onClick={() => inputRef.current?.click()}
-          size="sm"
           type="button"
           variant="outline"
         >

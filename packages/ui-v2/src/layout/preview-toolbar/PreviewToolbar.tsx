@@ -36,7 +36,7 @@ export function PreviewToolbar({
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-wrap items-center justify-between gap-sm rounded-lg border border-border bg-card p-sm shadow-xs",
+        "flex min-w-0 flex-wrap items-center justify-between gap-sm rounded-lg border border-border bg-card p-s shadow-xs",
         className,
       )}
       data-slot="preview-toolbar"

@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=244-5514
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=244-5552
 // source=packages/ui-v2/src/feedback/toast/Toast.tsx
 // component=Toast
 
@@ -6,15 +6,21 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
-const severity = instance.getEnum("severity", {
-  error: "error",
+const type = instance.getEnum("Type", {
+  danger: "danger",
   info: "info",
   success: "success",
+  warning: "warning",
 });
-const dismissible = instance.getBoolean("Dismiss focused#1520:3");
+const presentation = instance.getEnum("presentation", {
+  inline: "inline",
+  toast: "toast",
+});
+const showDescription = instance.getBoolean("Show description#1959:49");
+const showClose = instance.getBoolean("Show close#244:27");
 
 export default {
-  example: figma.code`<Toast${renderProp("severity", severity)}${renderProp("message", instance.getString("Message#244:18"))}${dismissible ? figma.code` onDismiss={() => {}}` : undefined} />`,
+  example: figma.code`<Toast${renderProp("type", type)}${renderProp("presentation", presentation)}${renderProp("title", instance.getString("Title#244:22"))}${renderProp("description", instance.getString("Description#244:32"))}${renderProp("showDescription", showDescription)}${renderProp("showClose", showClose)} />`,
   id: "mydevstudio-v2-toast",
   imports: ['import { Toast } from "@shared/ui-v2/toast";'],
   metadata: { nestable: true },

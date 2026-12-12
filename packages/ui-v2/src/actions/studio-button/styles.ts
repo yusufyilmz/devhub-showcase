@@ -1,15 +1,14 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { effectClass } from "../../layout/background/styles";
-
 /* Appearance layers sit behind the content and use only semantic tokens. */
 const appearanceLayer = cva("pointer-events-none absolute inset-0 rounded-[inherit]", {
   variants: {
     appearance: {
-      aurora: effectClass.aurora,
+      aurora:
+        "bg-[radial-gradient(60%_50%_at_20%_20%,color-mix(in_oklab,var(--primary)_35%,transparent),transparent),radial-gradient(50%_45%_at_80%_30%,color-mix(in_oklab,var(--accent)_30%,transparent),transparent)]",
       glass: "border border-primary/35 bg-card/30 backdrop-blur-md",
       luminous:
-        "bg-linear-115 from-accent/65 via-primary/85 to-accent/65 p-[1.8px] [mask-image:linear-gradient(white_0_0),linear-gradient(white_0_0)] [mask-clip:content-box,border-box] [mask-composite:exclude]",
+        "motion-luminous p-[1.8px] [mask-image:linear-gradient(white_0_0),linear-gradient(white_0_0)] [mask-clip:content-box,border-box] [mask-composite:exclude]",
       signature:
         "bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--foreground)_12%,transparent),transparent)]",
     },
@@ -30,17 +29,17 @@ const motionClass = {
 
 /* Primary and subtle are the large Studio calls to action; the other types use compact sizes. */
 const studioSize = {
-  lg: "min-h-[52px] gap-2 px-8 text-sm",
-  md: "min-h-[46px] gap-2 px-6 text-sm",
-  sm: "min-h-10 gap-2 px-4 text-sm",
-  xl: "min-h-[60px] gap-2 px-8 text-sm",
+  lg: "min-h-[52px] gap-3 px-8 text-sm",
+  md: "min-h-[46px] gap-3 px-6 text-sm",
+  sm: "min-h-10 gap-3 px-4 text-sm",
+  xl: "min-h-[60px] gap-3 px-8 text-sm",
 } as const;
 
 const compactSize = {
-  lg: "h-9 gap-2 px-3 text-sm",
-  md: "h-8 gap-2 px-3 text-sm",
+  lg: "h-9 gap-1 px-3 text-sm",
+  md: "h-8 gap-1 px-3 text-sm",
   sm: "h-7 gap-1 px-2.5 text-[13px]",
-  xl: "h-10 gap-2 px-4 text-sm",
+  xl: "h-10 gap-1 px-4 text-sm",
 } as const;
 
 /* Studio types keep their colour at 60% when disabled; compact types turn muted. */

@@ -47,3 +47,30 @@ export const ValueChange: Story = {
   },
   render: () => <ProgressValueChange />,
 };
+
+/** The position in a carousel: the current step is long, the others short. */
+export const Segments: Story = {
+  args: { active: 1, count: 4, label: undefined, variant: "segments" },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SegmentCounts: Story = {
+  render: () => (
+    <div className="grid gap-(--spacing-sm)">
+      {([2, 3, 4, 5] as const).map((count) => (
+        <div className="flex items-center gap-(--spacing-md)" key={count}>
+          <span className="w-16 text-sm text-muted-foreground">{count} slides</span>
+          <Progress active={1} count={count} variant="segments" />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const SegmentsLastSlide: Story = {
+  args: { active: 4, count: 4, label: undefined, variant: "segments" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("progressbar", { name: "Slide 4 of 4" })).toBeVisible();
+  },
+  render: (args) => <Progress {...args} />,
+};

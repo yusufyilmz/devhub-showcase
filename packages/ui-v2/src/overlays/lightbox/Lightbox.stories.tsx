@@ -104,7 +104,7 @@ export const Interaction: Story = {
     const dialog = within(await portal.findByRole("dialog", { name: "Night altitude" }));
     await expect(dialog.getByRole("button", { name: "Previous item" })).toBeDisabled();
     await userEvent.keyboard("{ArrowLeft}");
-    await expect(dialog.getByText("01 / 02")).toBeVisible();
+    await waitFor(async () => expect(dialog.getByText("01 / 02")).toBeVisible());
     await userEvent.keyboard("{ArrowRight}");
     await expect(dialog.getByText("02 / 02")).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Next item" })).toBeDisabled();
@@ -120,7 +120,9 @@ export const Interaction: Story = {
 export const Open: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Open gallery" }));
-    await expect(await within(document.body).findByRole("dialog")).toBeVisible();
+    await waitFor(async () =>
+      expect(await within(document.body).findByRole("dialog")).toBeVisible(),
+    );
   },
 };
 

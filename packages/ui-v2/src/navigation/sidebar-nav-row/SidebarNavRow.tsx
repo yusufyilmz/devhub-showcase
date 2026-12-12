@@ -60,7 +60,7 @@ export function SidebarNavRow({
     <Element
       aria-current={href && active ? "page" : undefined}
       className={cn(
-        "group flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-left text-sm leading-[18px] text-foreground outline-none transition-colors motion-duration-fast hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        "group flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-sm px-2 text-left text-sm leading-[18px] text-foreground outline-none transition-colors motion-duration-fast hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
         active && "bg-muted font-medium",
         iconOnly && "w-8 justify-center px-0",
         className,

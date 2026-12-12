@@ -1,0 +1,273 @@
+/*
+ * Story-only specimens for "UI V2/Effects/Effects & Motion".
+ * Every value reads a theme effect variable, so switching data-effect-intensity,
+ * turning motion off or preferring reduced motion changes what is drawn.
+ */
+.fx-showcase {
+  --fx-duration: calc(var(--effect-motion-duration) * var(--effect-duration-multiplier));
+  --fx-distance: calc(var(--effect-reveal-distance) * var(--effect-distance-multiplier));
+}
+
+/* Layout */
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--spacing-lg);
+}
+.fx-vars {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--spacing-xs) var(--spacing-md);
+}
+.fx-choice:has(:checked) {
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.fx-track {
+  container-type: inline-size;
+}
+.fx-parallax-layer {
+  height: 150%;
+}
+.fx-steps {
+  padding-bottom: 40%;
+}
+.fx-stack {
+  display: grid;
+}
+.fx-stack > * {
+  grid-area: 1 / 1;
+}
+
+/* 01 Elevation */
+.fx-ambient {
+  box-shadow: 0 var(--effect-ambient-shadow-y) var(--effect-ambient-shadow-blur)
+    var(--effect-ambient-shadow-spread)
+    color-mix(in oklab, var(--foreground) var(--effect-ambient-shadow-opacity), transparent);
+}
+.fx-directional {
+  box-shadow: calc(var(--effect-ambient-shadow-y) / 2) var(--effect-ambient-shadow-y)
+    calc(var(--effect-ambient-shadow-blur) / 2) var(--effect-ambient-shadow-spread)
+    color-mix(in oklab, var(--foreground) var(--effect-ambient-shadow-opacity), transparent);
+}
+.fx-inset {
+  box-shadow: inset 0 2px var(--effect-glow-blur)
+    color-mix(in oklab, var(--foreground) var(--effect-ambient-shadow-opacity), transparent);
+}
+.fx-glow {
+  box-shadow: 0 0 var(--effect-glow-blur) var(--effect-glow-spread)
+    color-mix(in oklab, var(--effect-glow-color) var(--effect-glow-opacity), transparent);
+}
+
+/* 03 Gradients */
+.fx-gradient {
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in oklab, var(--effect-gradient-start) var(--effect-gradient-opacity), transparent),
+    color-mix(in oklab, var(--effect-gradient-end) var(--effect-gradient-opacity), transparent)
+  );
+}
+
+/* 05 Masks */
+.fx-mask-fade-right {
+  mask-image: linear-gradient(
+    to right,
+    black calc(var(--effect-mask-size) - var(--effect-mask-feather)),
+    transparent var(--effect-mask-size)
+  );
+}
+.fx-mask-fade-bottom {
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(var(--effect-mask-size) - var(--effect-mask-feather)),
+    transparent var(--effect-mask-size)
+  );
+}
+.fx-mask-feathered {
+  mask-image: radial-gradient(
+    circle at var(--effect-mask-position) var(--effect-mask-position),
+    black calc(var(--effect-mask-size) - var(--effect-mask-feather)),
+    transparent var(--effect-mask-size)
+  );
+}
+.fx-mask-clip {
+  clip-path: inset(calc((100% - var(--effect-mask-size)) / 4) round var(--radius-lg));
+}
+.fx-mask-diagonal {
+  mask-image: linear-gradient(var(--effect-gradient-angle), black 54%, transparent 55%);
+}
+.fx-mask-radial-reveal {
+  mask-image: radial-gradient(
+    circle at var(--effect-mask-position) var(--effect-mask-position),
+    black 35%,
+    transparent 67%
+  );
+}
+
+/* 06 Motion foundations */
+.fx-track-dot {
+  translate: 0 0;
+  transition-property: translate;
+}
+[data-played="true"] .fx-track-dot {
+  translate: calc(100cqw - 100%) 0;
+}
+
+/* 07 Interaction */
+.fx-magnetic {
+  translate: calc(
+      var(--fx-x, 0) *
+      var(--effect-motion-translate) *
+      var(--effect-allow-pointer-effects)
+    )
+    calc(var(--fx-y, 0) * var(--effect-motion-translate) * var(--effect-allow-pointer-effects));
+  transition: translate var(--fx-duration) var(--effect-motion-easing);
+}
+.fx-lift {
+  transition:
+    translate var(--fx-duration) var(--effect-motion-easing),
+    scale var(--fx-duration) var(--effect-motion-easing),
+    box-shadow var(--fx-duration) var(--effect-motion-easing);
+}
+.fx-lift:hover,
+.fx-lift:focus-visible {
+  scale: calc(1 + (var(--effect-motion-scale) - 1) * var(--effect-allow-motion));
+  translate: 0 calc(var(--effect-motion-translate) * -1 * var(--effect-allow-motion));
+}
+.fx-lift:active {
+  scale: calc(1 - (var(--effect-motion-scale) - 1) * var(--effect-allow-motion));
+}
+
+/* 08 Scroll */
+.fx-reveal {
+  transition:
+    opacity var(--fx-duration) var(--effect-motion-easing),
+    translate var(--fx-duration) var(--effect-motion-easing);
+  transition-delay: calc(
+    var(--fx-index, 0) *
+    var(--effect-motion-stagger) *
+    var(--effect-allow-motion)
+  );
+}
+.fx-reveal[data-seen="false"] {
+  opacity: 0;
+  translate: 0 var(--fx-distance);
+}
+.fx-parallax {
+  translate: 0
+    calc(var(--fx-scroll, 0) * var(--effect-parallax-speed) * var(--effect-allow-parallax) * 1px);
+}
+.fx-progress {
+  transform-origin: left;
+  scale: var(--fx-progress, 0) 1;
+}
+
+/* 09 Text & number */
+.fx-word {
+  display: inline-block;
+  animation: fx-word-in var(--fx-duration) var(--effect-motion-easing) both;
+  animation-delay: calc(
+    var(--fx-index, 0) *
+    var(--effect-motion-stagger) *
+    var(--effect-allow-motion)
+  );
+}
+@keyframes fx-word-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--effect-motion-translate) * 2 * var(--effect-distance-multiplier));
+  }
+}
+.fx-gradient-text {
+  color: transparent;
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--effect-gradient-start),
+    var(--effect-gradient-end),
+    var(--effect-gradient-start)
+  );
+  background-clip: text;
+  background-size: 200% 100%;
+  animation: fx-gradient-pan calc(4s * var(--effect-duration-multiplier)) linear infinite;
+}
+@keyframes fx-gradient-pan {
+  to {
+    background-position: 200% 0;
+  }
+}
+.fx-marquee {
+  animation: fx-marquee calc(18s * var(--effect-duration-multiplier)) linear infinite;
+}
+.fx-marquee[data-paused="true"] {
+  animation-play-state: paused;
+}
+@keyframes fx-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* 10 Layout & page transitions */
+.fx-crossfade {
+  transition: opacity calc(400ms * var(--effect-duration-multiplier)) var(--effect-motion-easing);
+}
+.fx-morph {
+  transition:
+    width var(--fx-duration) var(--effect-motion-easing),
+    border-radius var(--fx-duration) var(--effect-motion-easing);
+}
+.fx-stage {
+  perspective: var(--effect-motion-perspective);
+}
+.fx-tilt {
+  transform: rotateX(
+      calc(var(--fx-y, 0) * var(--effect-motion-tilt) * -1 * var(--effect-allow-pointer-effects))
+    )
+    rotateY(calc(var(--fx-x, 0) * var(--effect-motion-tilt) * var(--effect-allow-pointer-effects)));
+  transition: transform var(--fx-duration) var(--effect-motion-easing);
+}
+
+/* 11 Lighting */
+.fx-light-ambient {
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in oklab, var(--primary) 45%, transparent),
+    color-mix(in oklab, var(--primary) 34%, transparent) 25%,
+    transparent 70%
+  );
+}
+.fx-light-directional {
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in oklab, var(--primary) 45%, transparent),
+    color-mix(in oklab, var(--primary) 17%, transparent) 42%,
+    transparent
+  );
+}
+.fx-light-accent {
+  background-image: radial-gradient(
+    circle at 80% 20%,
+    color-mix(in oklab, var(--accent) 55%, transparent),
+    color-mix(in oklab, var(--accent) 26%, transparent) 35%,
+    transparent 70%
+  );
+}
+.fx-light-edge {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) 60%, transparent),
+    0 0 var(--effect-glow-blur)
+    color-mix(in oklab, var(--effect-glow-color) var(--effect-glow-opacity), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-gradient-text,
+  .fx-marquee {
+    animation: none;
+  }
+}
+[data-transition="none"] .fx-gradient-text,
+[data-animation="none"] .fx-gradient-text,
+[data-animation="none"] .fx-marquee {
+  animation: none;
+}

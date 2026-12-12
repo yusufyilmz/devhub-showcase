@@ -59,7 +59,7 @@ export function ProductOption({
         type="radio"
         value={value}
       />
-      <span className="inline-flex min-h-[43px] w-full min-w-0 cursor-pointer items-center justify-center gap-(--spacing-xs) rounded-md border border-muted-foreground bg-card px-(--spacing-sm) py-(--spacing-xs) text-center text-sm leading-5 text-card-foreground transition-colors motion-duration-fast peer-checked:border-primary peer-checked:bg-primary/15 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-disabled:cursor-not-allowed peer-disabled:border-border peer-disabled:opacity-50">
+      <span className="inline-flex min-h-[43px] w-full min-w-0 cursor-pointer items-center justify-center gap-(--spacing-s) rounded-md border border-muted-foreground bg-card px-3.5 py-2.5 text-center text-sm leading-5 text-card-foreground transition-colors motion-duration-fast peer-checked:border-primary peer-checked:bg-primary/15 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-disabled:cursor-not-allowed peer-disabled:border-border peer-disabled:opacity-50">
         {swatch ? (
           <span
             aria-hidden="true"

@@ -1,0 +1,234 @@
+/*
+ * Shared effect intensity tokens (UIV2-044).
+ *
+ * Opt-in only: nothing reads these until a component's decorative layer uses
+ * them, so components without an effect look exactly as before. Pick a level
+ * with data-effect-intensity on any scope; Balanced is the default.
+ * "none" removes decoration only, never content, outlines or keyboard focus.
+ * Motion, scroll and spring values follow Figma "Proposals / Effect intensity"; the
+ * multipliers below follow "Proposals / Motion accessibility".
+ */
+:root,
+[data-effect-intensity="balanced"] {
+  --effect-glow-color: var(--primary);
+  --effect-glow-opacity: 40%;
+  --effect-glow-blur: 20px;
+  --effect-glow-spread: 0px;
+
+  --effect-ambient-shadow-opacity: 13%;
+  --effect-ambient-shadow-blur: 45px;
+  --effect-ambient-shadow-y: 20px;
+  --effect-ambient-shadow-spread: -8px;
+
+  --effect-glass-color: var(--card);
+  --effect-glass-opacity: 30%;
+  --effect-frosted-opacity: 68%;
+  --effect-translucent-opacity: 40%;
+  --effect-glass-blur: 12px;
+  --effect-frosted-blur: 16px;
+  --effect-glass-border-opacity: 40%;
+
+  --effect-gradient-start: var(--primary);
+  --effect-gradient-end: var(--accent);
+  --effect-gradient-opacity: 100%;
+
+  --effect-border-width: 2px;
+  --effect-beam-width: 3px;
+  --effect-beam-intensity: 100%;
+  --effect-shine-opacity: 100%;
+
+  --effect-pattern-size: 24px;
+  --effect-pattern-gap: 22px;
+  --effect-pattern-opacity: 32%;
+
+  --effect-gradient-angle: 135deg;
+  --effect-glass-border-color: var(--border);
+
+  --effect-mask-size: 65%;
+  --effect-mask-position: 50%;
+  --effect-mask-feather: 35%;
+
+  --effect-motion-duration: var(--transition-medium);
+  --effect-motion-easing: var(--ease-in-out);
+  --effect-motion-delay: 60ms;
+  --effect-motion-stagger: 80ms;
+  --effect-motion-translate: 6px;
+  --effect-motion-scale: 1.03;
+  --effect-motion-rotate: 3deg;
+  --effect-motion-tilt: 8deg;
+  --effect-motion-perspective: var(--perspective, 800px);
+
+  --effect-parallax-speed: 0.25;
+  --effect-reveal-distance: 24px;
+
+  --effect-spring-stiffness: 180;
+  --effect-spring-damping: 22;
+  --effect-spring-mass: 1;
+}
+
+[data-effect-intensity="none"] {
+  --effect-glow-opacity: 0%;
+  --effect-glow-blur: 0px;
+  --effect-glow-spread: 0px;
+  --effect-ambient-shadow-opacity: 0%;
+  --effect-ambient-shadow-blur: 0px;
+  --effect-ambient-shadow-y: 0px;
+  --effect-ambient-shadow-spread: 0px;
+  --effect-glass-opacity: 0%;
+  --effect-frosted-opacity: 0%;
+  --effect-translucent-opacity: 0%;
+  --effect-glass-blur: 0px;
+  --effect-frosted-blur: 0px;
+  --effect-glass-border-opacity: 0%;
+  --effect-gradient-opacity: 0%;
+  --effect-border-width: 0px;
+  --effect-beam-width: 0px;
+  --effect-beam-intensity: 0%;
+  --effect-shine-opacity: 0%;
+  --effect-pattern-size: 24px;
+  --effect-pattern-gap: 22px;
+  --effect-pattern-opacity: 0%;
+  --effect-gradient-angle: 135deg;
+  --effect-mask-size: 100%;
+  --effect-mask-position: 50%;
+  --effect-mask-feather: 0%;
+  --effect-motion-duration: 0ms;
+  --effect-motion-easing: linear;
+  --effect-motion-delay: 0ms;
+  --effect-motion-stagger: 0ms;
+  --effect-motion-translate: 0px;
+  --effect-motion-scale: 1;
+  --effect-motion-rotate: 0deg;
+  --effect-motion-tilt: 0deg;
+  --effect-motion-perspective: var(--perspective, 800px);
+  --effect-parallax-speed: 0;
+  --effect-reveal-distance: 0px;
+  --effect-spring-stiffness: 180;
+  --effect-spring-damping: 22;
+  --effect-spring-mass: 1;
+}
+
+[data-effect-intensity="subtle"] {
+  --effect-glow-opacity: 15%;
+  --effect-glow-blur: 8px;
+  --effect-glow-spread: 0px;
+  --effect-ambient-shadow-opacity: 8%;
+  --effect-ambient-shadow-blur: 18px;
+  --effect-ambient-shadow-y: 6px;
+  --effect-ambient-shadow-spread: -3px;
+  --effect-glass-opacity: 20%;
+  --effect-frosted-opacity: 45%;
+  --effect-translucent-opacity: 25%;
+  --effect-glass-blur: 4px;
+  --effect-frosted-blur: 12px;
+  --effect-glass-border-opacity: 20%;
+  --effect-gradient-opacity: 55%;
+  --effect-border-width: 1px;
+  --effect-beam-width: 2px;
+  --effect-beam-intensity: 55%;
+  --effect-shine-opacity: 55%;
+  --effect-pattern-size: 16px;
+  --effect-pattern-gap: 32px;
+  --effect-pattern-opacity: 15%;
+  --effect-gradient-angle: 135deg;
+  --effect-mask-size: 85%;
+  --effect-mask-position: 50%;
+  --effect-mask-feather: 20%;
+  --effect-motion-duration: var(--transition-fast);
+  --effect-motion-easing: var(--ease-in-out);
+  --effect-motion-delay: 0ms;
+  --effect-motion-stagger: 40ms;
+  --effect-motion-translate: 2px;
+  --effect-motion-scale: 1.01;
+  --effect-motion-rotate: 1deg;
+  --effect-motion-tilt: 3deg;
+  --effect-motion-perspective: var(--perspective, 800px);
+  --effect-parallax-speed: 0.12;
+  --effect-reveal-distance: 12px;
+  --effect-spring-stiffness: 220;
+  --effect-spring-damping: 28;
+  --effect-spring-mass: 1;
+}
+
+[data-effect-intensity="expressive"] {
+  --effect-glow-opacity: 75%;
+  --effect-glow-blur: 38px;
+  --effect-glow-spread: 2px;
+  --effect-ambient-shadow-opacity: 20%;
+  --effect-ambient-shadow-blur: 60px;
+  --effect-ambient-shadow-y: 28px;
+  --effect-ambient-shadow-spread: -12px;
+  --effect-glass-opacity: 45%;
+  --effect-frosted-opacity: 82%;
+  --effect-translucent-opacity: 55%;
+  --effect-glass-blur: 24px;
+  --effect-frosted-blur: 40px;
+  --effect-glass-border-opacity: 60%;
+  --effect-gradient-opacity: 100%;
+  --effect-border-width: 3px;
+  --effect-beam-width: 3px;
+  --effect-beam-intensity: 100%;
+  --effect-shine-opacity: 100%;
+  --effect-pattern-size: 32px;
+  --effect-pattern-gap: 16px;
+  --effect-pattern-opacity: 50%;
+  --effect-gradient-angle: 135deg;
+  --effect-mask-size: 55%;
+  --effect-mask-position: 50%;
+  --effect-mask-feather: 55%;
+  --effect-motion-duration: var(--transition-slow);
+  --effect-motion-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --effect-motion-delay: 100ms;
+  --effect-motion-stagger: 120ms;
+  --effect-motion-translate: 12px;
+  --effect-motion-scale: 1.06;
+  --effect-motion-rotate: 6deg;
+  --effect-motion-tilt: 12deg;
+  --effect-motion-perspective: var(--perspective, 800px);
+  --effect-parallax-speed: 0.4;
+  --effect-reveal-distance: 40px;
+  --effect-spring-stiffness: 140;
+  --effect-spring-damping: 14;
+  --effect-spring-mass: 1;
+}
+
+/*
+ * Motion accessibility (Figma "Proposals / Motion accessibility"). 1 allows, 0 blocks.
+ * Multiply durations and distances by the multipliers so reduced motion lands on the final state.
+ * Continuous loops stay off unless a feature turns them on with a pause control.
+ */
+:root {
+  --effect-allow-motion: 1;
+  --effect-allow-parallax: 1;
+  --effect-allow-pointer-effects: 1;
+  --effect-allow-continuous: 0;
+  --effect-duration-multiplier: 1;
+  --effect-distance-multiplier: 1;
+}
+
+[data-transition="none"],
+[data-animation="none"] {
+  --effect-allow-motion: 0;
+  --effect-allow-parallax: 0;
+  --effect-allow-continuous: 0;
+  --effect-duration-multiplier: 0;
+  --effect-distance-multiplier: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --effect-allow-motion: 0;
+    --effect-allow-parallax: 0;
+    --effect-allow-pointer-effects: 0;
+    --effect-allow-continuous: 0;
+    --effect-duration-multiplier: 0;
+    --effect-distance-multiplier: 0;
+  }
+}
+
+/* Touch screens have no hover pointer to follow. */
+@media (hover: none), (pointer: coarse) {
+  :root {
+    --effect-allow-pointer-effects: 0;
+  }
+}

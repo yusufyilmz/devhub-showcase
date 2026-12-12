@@ -89,3 +89,22 @@ Run `pnpm --filter @shared/ui exec vitest run src/styles/tokens src/theme/theme-
 - Token reconciliation: `pnpm exec vitest run --project @shared/ui packages/ui/src/styles/tokens` covers the approved roles and their contrast. `npx @google/design.md@0.4.0 lint DESIGN.md` (still the latest release) reported 0 errors and 19 warnings. The added warning is ghost-button text measured against a transparent background; on the white canvas it is 7:1. The md-design.io rendered review was not repeated.
 - The official DESIGN.md CLI 0.4.0 accepted the alpha schema and references. The rendered guideline was inspected in the md-design.io client viewer. The linter reported 0 errors and 18 warnings. Four contrast warnings apply to transparent surfaces, whose contrast depends on the backdrop; fourteen warnings identify palette tokens without a component reference. The White/Light destructive button documents its override from the palette, `#a82438` on the fill and white on the label.
 - Storybook's `storybook-themes--playground` rendered its controls at 1440px and 390px. The repository Markdown link check passed. The full formatting check reported the same two unrelated files on the untouched baseline: `docs/designs/figma-duplicate-component-audit.md` and `section-builder-requirements-and-epic-2026-12-09.md`.
+
+## Effect intensity tokens (UIV2-044, December 11, 2026)
+
+Source: Figma Proposals / Effect intensity. Implemented once in `packages/theme/src/tokens/effects.css` (imported from `tokens/index.css`). Pick a level with `data-effect-intensity="none | subtle | balanced | expressive"`; Balanced is the default. Nothing consumes the tokens yet, so components without an effect look as before. None removes decoration only, not content, outlines or focus.
+
+| Candidate | Disposition | Owner |
+| --- | --- | --- |
+| Glow opacity, blur, spread | Shared token (`--effect-glow-*`, colour aliases `--primary`) | `effects.css` |
+| Ambient shadow opacity, blur, y, spread | Shared token (`--effect-ambient-shadow-*`); x is always 0; separate from canonical elevation | `effects.css` |
+| Glass, frosted, translucent opacity; glass and frosted blur; glass border opacity | Shared token (`--effect-glass-*`, `--effect-frosted-*`, `--effect-translucent-*`); colour aliases `--card` | `effects.css` |
+| Gradient opacity | Shared token; start `--primary`, end `--accent`; subtle/vivid gradient recipes unchanged | `effects.css` |
+| Decorative border width, beam width and intensity, shine opacity | Shared token (`--effect-border-width`, `--effect-beam-*`, `--effect-shine-opacity`) | `effects.css` |
+| Pattern size, gap, opacity | Shared token (`--effect-pattern-*`) | `effects.css` |
+| Duration, delay, easing | Existing equivalent (`--transition-*`, `--ease-in-out`, `--motion-scale`) | `appearance.css`, `motion.css` |
+| Perspective | Existing equivalent (`--perspective`) | `appearance.css` |
+| Displacement, scale, rotate, tilt, parallax, reveal distance, mask, spring | Component recipe; promote only when a real consumer needs a scalar | UI v2 feature |
+| Preview-only Booleans and accessibility gates | Design-only / runtime preference (`resolveMotion`, OS setting) | `preference.ts` |
+
+Not done in this change: refreshing `ui-v2-figma-variables.csv` against the live 471-variable file, a real consumer (Card or SectionBackground), browser computed-style checks, the missing-mapping dispositions (section 3), the 14 missing brands (section 4) and Code Connect retirement (section 5). Tests: `packages/ui-v2/src/motion/effect-tokens.test.ts`.

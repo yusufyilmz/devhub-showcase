@@ -74,7 +74,7 @@ export const CloseAndRestoreFocus: Story = {
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Open menu" });
     await userEvent.click(trigger);
-    await expect(screen.getByRole("dialog", { name: "Menu" })).toBeVisible();
+    await waitFor(async () => expect(screen.getByRole("dialog", { name: "Menu" })).toBeVisible());
     await userEvent.click(screen.getByRole("button", { name: "Close menu" }));
     await waitFor(() => expect(trigger).toHaveFocus());
     await expect(screen.queryByRole("dialog", { name: "Menu" })).toBeNull();

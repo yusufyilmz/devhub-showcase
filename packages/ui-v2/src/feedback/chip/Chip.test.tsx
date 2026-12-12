@@ -14,9 +14,9 @@ describe("Chip", () => {
     );
   });
 
-  it("uses a visible non-colour cue only while selected", () => {
+  it("never underlines the label; selection shows as a filled chip and aria-pressed", () => {
     const { rerender } = render(<Chip label="Design" onClick={() => undefined} />);
-    expect(screen.getByText("Design").classList.contains("underline")).toBe(true);
+    expect(screen.getByText("Design").classList.contains("underline")).toBe(false);
 
     rerender(<Chip label="Design" onClick={() => undefined} selected={false} />);
     expect(screen.getByText("Design").classList.contains("underline")).toBe(false);

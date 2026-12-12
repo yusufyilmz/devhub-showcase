@@ -213,3 +213,24 @@
     transform: translateY(-5px);
   }
 }
+
+/* The label stays on one line, so every tile keeps the same preview height. */
+.appearance-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* "Default" looks the same in every group, whatever that group's preview draws. */
+.appearance-sample[data-value=""][data-kind] {
+  place-self: stretch;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+}

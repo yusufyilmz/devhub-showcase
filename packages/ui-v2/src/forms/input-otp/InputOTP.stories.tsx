@@ -22,6 +22,24 @@ export const Partial: Story = { args: { defaultValue: "12" } };
 
 export const Filled: Story = { args: { defaultValue: "123456" } };
 
+/** Each slot takes its own theme colour for its border. */
+export const Colorful: Story = {
+  args: { colorful: true, defaultValue: "123456" },
+  play: async ({ canvasElement }) => {
+    const slots = [...canvasElement.querySelectorAll('[data-slot="input-otp-slot"]')];
+    await expect(slots).toHaveLength(6);
+    await expect(
+      new Set(slots.map((slot) => getComputedStyle(slot).borderColor)).size,
+    ).toBeGreaterThan(1);
+  },
+};
+
+export const ColorfulPartial: Story = { args: { colorful: true, defaultValue: "12" } };
+
+export const ColorfulInvalid: Story = {
+  args: { colorful: true, defaultValue: "12345", invalid: true },
+};
+
 export const Invalid: Story = { args: { defaultValue: "12345", invalid: true } };
 
 export const Disabled: Story = { args: { defaultValue: "12", disabled: true } };

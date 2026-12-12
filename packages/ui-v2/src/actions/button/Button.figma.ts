@@ -25,9 +25,14 @@ const size = instance.getEnum("size", {
   xs: "xs",
 });
 const disabled = instance.getBoolean("disabled");
+const swap = (name: string, enabled = true) => {
+  const handle = enabled ? instance.getInstanceSwap(name) : undefined;
+  return handle?.type === "INSTANCE" ? handle.executeTemplate().example : undefined;
+};
+const icon = swap("Icon", instance.getBoolean("Show icon"));
 
 export default {
-  example: figma.code`<Button${renderProp("variant", variant)}${renderProp("size", size)}${renderProp("disabled", disabled)}>${instance.getString("Label")}</Button>`,
+  example: figma.code`<Button${renderProp("variant", variant)}${renderProp("size", size)}${renderProp("disabled", disabled)}>${icon}${instance.getString("Label")}</Button>`,
   id: "mydevstudio-v2-button",
   imports: ['import { Button } from "@shared/ui-v2/button";'],
   metadata: { nestable: true },

@@ -38,4 +38,22 @@ describe("Footer", () => {
     const row = container.querySelector("footer > div") as HTMLElement;
     expect(row.className).toContain("flex-col");
   });
+
+  it("sits on the page background and orders copyright before settings on desktop only", () => {
+    const { container, rerender } = render(
+      <Footer copyright="© 2026" settings={<button type="button">Theme</button>} />,
+    );
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.className).not.toContain("border");
+    const row = () => container.querySelector("footer > div") as HTMLElement;
+    expect(row().firstElementChild?.textContent).toBe("© 2026");
+    rerender(
+      <Footer
+        copyright="© 2026"
+        settings={<button type="button">Theme</button>}
+        viewport="mobile"
+      />,
+    );
+    expect(row().lastElementChild?.textContent).toBe("© 2026");
+  });
 });

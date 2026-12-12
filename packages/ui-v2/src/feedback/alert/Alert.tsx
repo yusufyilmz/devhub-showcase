@@ -5,13 +5,13 @@ import { cn } from "cn";
 import { CircleAlert, Info } from "lucide-react";
 
 export const alertVariants = cva(
-  "relative flex w-full items-start gap-3 rounded-lg border p-4 shadow-xs",
+  "relative flex w-full items-start gap-3 rounded-xl border px-4 py-3 shadow-xs",
   {
     defaultVariants: { variant: "default" },
     variants: {
       variant: {
-        default: "border-border bg-background text-foreground",
-        destructive: "border-destructive bg-background text-destructive-text",
+        default: "border-border bg-card text-foreground",
+        destructive: "border-destructive bg-card text-destructive-text",
       },
     },
   },

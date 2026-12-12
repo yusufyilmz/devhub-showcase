@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import {
   Menubar,
@@ -87,6 +87,6 @@ export const Interaction: Story = {
 export const Open: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("menuitem", { name: "File" }));
-    await expect(await within(document.body).findByRole("menu")).toBeVisible();
+    await waitFor(async () => expect(await within(document.body).findByRole("menu")).toBeVisible());
   },
 };

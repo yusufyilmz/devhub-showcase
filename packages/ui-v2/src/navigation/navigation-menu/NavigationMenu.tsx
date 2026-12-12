@@ -33,8 +33,8 @@ export function NavigationMenu({
         {children}
       </NavigationMenuPrimitive.List>
       {viewport ? (
-        <div className="absolute top-full left-0 isolate z-50 flex w-full justify-center">
-          <NavigationMenuPrimitive.Viewport className="relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-lg motion-fade md:w-(--radix-navigation-menu-viewport-width)" />
+        <div className="absolute top-full left-0 isolate z-50 flex w-full justify-start">
+          <NavigationMenuPrimitive.Viewport className="relative mt-2 h-(--radix-navigation-menu-viewport-height) w-(--radix-navigation-menu-viewport-width) max-w-[calc(100vw-2rem)] shrink-0 origin-top overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-lg motion-fade" />
         </div>
       ) : null}
     </NavigationMenuPrimitive.Root>

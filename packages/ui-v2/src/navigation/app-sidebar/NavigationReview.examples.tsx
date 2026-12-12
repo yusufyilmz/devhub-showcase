@@ -40,7 +40,6 @@ import { NavUser } from "../nav-user";
 import { Navbar } from "../navbar";
 import { ProfileMenu, ProfileMenuGroup } from "../profile-menu";
 import { ProfileMenuItem } from "../profile-menu-item";
-import { SectionNavigator } from "../section-navigator";
 import { SectionNavigatorItem } from "../section-navigator-item";
 import { SkipLink } from "../skip-link";
 import { TeamSwitcher } from "../team-switcher";
@@ -336,12 +335,6 @@ export function NavigationDarkReview() {
             <div className="flex flex-wrap items-start gap-md">
               <LanguageSwitch />
               <div className="flex items-center gap-s">
-                <SectionNavigator
-                  className="[&>ul:empty]:hidden"
-                  description="Explore selected work and case studies."
-                  state="preview"
-                  title="Projects"
-                />
                 <ul aria-label="Section markers" className="m-0 p-0">
                   {portfolioItems.slice(0, 5).map(({ label }) => (
                     <SectionNavigatorItem

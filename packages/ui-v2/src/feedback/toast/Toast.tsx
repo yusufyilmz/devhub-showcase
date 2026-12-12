@@ -1,35 +1,117 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
-import { Feedback } from "../feedback";
+const icons = {
+  danger: CircleAlert,
+  info: Info,
+  success: CircleCheck,
+  warning: TriangleAlert,
+} as const;
 
-export type ToastProps = Omit<ComponentProps<"div">, "title"> & {
-  /** Visible message, announced when the toast appears. */
-  message: string;
-  /** Outcome of the action that produced the toast. */
-  severity?: "info" | "success" | "warning" | "error";
-  /** Called when the dismiss button is pressed. */
-  onDismiss?: () => void;
-};
+const iconTones = {
+  danger: "bg-destructive/15 text-destructive-text",
+  info: "bg-info/15 text-info",
+  success: "bg-success/15 text-success",
+  warning: "bg-warning/20 text-warning",
+} as const;
 
-const types = { error: "danger", info: "info", success: "success", warning: "warning" } as const;
+export const toastVariants = cva(
+  "relative flex w-full items-start gap-s rounded-xl border border-border bg-card p-sm text-card-foreground",
+  {
+    defaultVariants: { presentation: "inline", type: "info" },
+    variants: {
+      presentation: {
+        inline: "shadow-xs",
+        toast: "shadow-lg",
+      },
+      type: {
+        danger: "",
+        info: "",
+        success: "",
+        warning: "",
+      },
+    },
+  },
+);
 
-/** A short, transient message shown as a toast. It is announced politely and can be dismissed. */
-export function Toast({ message, severity = "info", onDismiss, className, ...props }: ToastProps) {
+export type ToastVariants = VariantProps<typeof toastVariants>;
+
+export type ToastProps = Omit<ComponentProps<"div">, "title"> &
+  ToastVariants & {
+    /** Short heading that names the outcome. */
+    title: ReactNode;
+    /** Supporting sentence. Hidden when showDescription is false. */
+    description?: ReactNode;
+    /** Hides the description while keeping the title. */
+    showDescription?: boolean;
+    /** Adds a dismiss button. Pass onClose to handle it. */
+    showClose?: boolean;
+    /** Called when the dismiss button is pressed. */
+    onClose?: () => void;
+    /** Accessible name for the dismiss button. */
+    closeLabel?: string;
+  };
+
+/**
+ * A message about an outcome, shown inline or as a toast. The icon and the title
+ * carry the type, so colour is never the only signal.
+ */
+export function Toast({
+  className,
+  type = "info",
+  presentation = "inline",
+  title,
+  description,
+  showDescription = true,
+  showClose = false,
+  onClose,
+  closeLabel = "Dismiss",
+  ...props
+}: ToastProps) {
+  const Icon = icons[type ?? "info"];
+  const isDanger = type === "danger";
+
   return (
-    <Feedback
-      className={cn(
-        "items-center py-[3px] pr-[6px] shadow-md [&_[data-slot=feedback-icon]]:size-4 [&_[data-slot=feedback-icon]]:bg-transparent [&_[data-slot=feedback-title]]:font-normal",
-        className,
-      )}
-      onClose={onDismiss}
-      presentation="toast"
-      showClose={Boolean(onDismiss)}
-      showDescription={false}
-      title={message}
-      type={types[severity]}
+    <div
+      className={cn(toastVariants({ presentation, type }), className)}
+      data-presentation={presentation}
+      data-slot="toast"
+      data-type={type}
+      role={isDanger ? "alert" : "status"}
       {...props}
-    />
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "grid size-6 shrink-0 place-items-center rounded-md",
+          iconTones[type ?? "info"],
+        )}
+        data-slot="toast-icon"
+      >
+        <Icon className="size-4" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <p className="font-medium text-base leading-[21px]" data-slot="toast-title">
+          {title}
+        </p>
+        {showDescription && description ? (
+          <p className="text-muted-foreground text-[13px] leading-[17px]">{description}</p>
+        ) : null}
+      </div>
+      {showClose ? (
+        <button
+          aria-label={closeLabel}
+          className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          data-slot="toast-dismiss"
+          onClick={onClose}
+          type="button"
+        >
+          <X aria-hidden="true" className="size-4" />
+        </button>
+      ) : null}
+    </div>
   );
 }

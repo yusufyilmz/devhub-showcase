@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { SectionHeader } from "../../sections/section-header";
 import { Paper } from "../paper";
-import { SectionHeader } from "../section-header";
 import { SplitLayout } from "./SplitLayout";
 
 const aside = (

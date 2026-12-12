@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 import { safeLink } from "@shared/utils";
 
-import { WorkMedia } from "../work-media/WorkMedia";
+import { Media } from "../media/Media";
 
 export type VideoPlayerProps = Omit<ComponentProps<"figure">, "children" | "title"> & {
   /** `native` plays a file directly. `embed` loads a YouTube video after the visitor consents. */
@@ -55,7 +55,7 @@ export function VideoPlayer({
     >
       {source === "embed" || !nativeSource ? (
         youtubeId ? (
-          <WorkMedia
+          <Media
             loadLabel={loadLabel}
             title={title}
             unloadLabel={unloadLabel}

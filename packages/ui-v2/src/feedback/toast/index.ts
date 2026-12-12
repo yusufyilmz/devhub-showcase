@@ -1,2 +1,2 @@
 export { NotificationViewport, type NotificationViewportProps } from "./NotificationViewport";
-export { Toast, type ToastProps } from "./Toast";
+export { Toast, type ToastProps, toastVariants } from "./Toast";

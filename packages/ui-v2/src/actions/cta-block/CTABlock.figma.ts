@@ -15,13 +15,17 @@ const type = instance.getEnum("Type", {
 });
 const variant = type.includes("landing") ? "landing" : "standard";
 const layout = type.includes("compact") ? "compact" : "default";
+const swap = (name: string, enabled = true) => {
+  const handle = enabled ? instance.getInstanceSwap(name) : undefined;
+  return handle?.type === "INSTANCE" ? handle.executeTemplate().example : undefined;
+};
+const shown = (flag: string, text: string) =>
+  instance.getBoolean(flag) ? instance.getString(text) : undefined;
+const actions = swap("actions", instance.getBoolean("Show actions"));
 
 export default {
-  example: figma.code`<CTABlock${renderProp("headingId", "cta-heading")}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("title", instance.getString("title"))}${renderProp("description", instance.getString("description"))} actions={<StudioButton>{"Send a project brief"}</StudioButton>} />`,
+  example: figma.code`<CTABlock${renderProp("headingId", "cta-heading")}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("title", instance.getString("title"))}${renderProp("eyebrow", shown("Show eyebrow", "eyebrow"))}${renderProp("description", shown("Show description", "description"))}${renderProp("note", shown("Show note", "note"))}${actions ? figma.code` actions={${actions}}` : ""} />`,
   id: "mydevstudio-v2-cta-block",
-  imports: [
-    'import { CTABlock } from "@shared/ui-v2/cta-block";',
-    'import { StudioButton } from "@shared/ui-v2/studio-button";',
-  ],
+  imports: ['import { CTABlock } from "@shared/ui-v2/cta-block";'],
   metadata: { nestable: true },
 };

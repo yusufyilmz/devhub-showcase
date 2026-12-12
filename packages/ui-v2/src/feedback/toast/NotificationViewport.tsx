@@ -8,6 +8,8 @@ import { useNotification } from "@shared/runtime/notifications";
 
 import { Toast } from "./Toast";
 
+const types = { error: "danger", info: "info", success: "success", warning: "warning" } as const;
+
 export type NotificationViewportProps = Omit<ComponentProps<"div">, "children">;
 
 /**
@@ -27,10 +29,12 @@ export function NotificationViewport({ className, ...props }: NotificationViewpo
     >
       {notification.open && (
         <Toast
-          className="motion-reveal"
-          message={notification.message}
-          onDismiss={close}
-          severity={notification.severity}
+          className="motion-reveal max-w-md"
+          onClose={close}
+          presentation="toast"
+          showClose
+          title={notification.message}
+          type={types[notification.severity]}
         />
       )}
     </div>

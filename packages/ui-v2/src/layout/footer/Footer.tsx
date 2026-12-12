@@ -13,7 +13,7 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
   copyright?: string;
   /** Footer links, rendered beside the brand. */
   navigation?: ReactNode;
-  /** Settings such as theme mode and language selection, shown with the copyright. */
+  /** Theme mode and language selection. On desktop they sit at the end of the last row. */
   settings?: ReactNode;
   /** Screen class. Mobile stacks each row. */
   viewport?: FooterViewport;
@@ -30,12 +30,14 @@ const topClasses = {
 } satisfies Record<FooterViewport, string>;
 
 const bottomClasses = {
-  desktop: "flex-row items-center justify-between",
-  mobile: "flex-col gap-md",
+  desktop: "flex-row flex-wrap items-center justify-between",
+  mobile: "flex-col items-start gap-lg",
 } satisfies Record<FooterViewport, string>;
 
 /**
- * Page footer with brand and links, a divider, then settings and copyright.
+ * Page footer on the page background: brand and link columns, a divider, then the copyright with
+ * theme and language settings. Desktop puts the copyright first and the settings at the end;
+ * mobile shows the settings first and the copyright last.
  * Pass the copyright text from the app so each portfolio can name its owner.
  */
 export function Footer({
@@ -54,13 +56,17 @@ export function Footer({
         {navigation}
       </div>
     ) : null;
+  const settingsGroup = settings ? (
+    <div className="flex min-w-0 flex-wrap items-center gap-md">{settings}</div>
+  ) : null;
+  const copyrightLine = copyright ? (
+    <p className="m-0 text-xs text-muted-foreground wrap-anywhere">{copyright}</p>
+  ) : null;
   const bottom =
     settings || copyright ? (
       <div className={cn("flex min-w-0 gap-s", bottomClasses[viewport])}>
-        {settings && <div className="flex min-w-0 flex-wrap items-center gap-s">{settings}</div>}
-        {copyright && (
-          <p className="m-0 text-sm text-muted-foreground wrap-anywhere">{copyright}</p>
-        )}
+        {viewport === "mobile" ? settingsGroup : copyrightLine}
+        {viewport === "mobile" ? copyrightLine : settingsGroup}
       </div>
     ) : null;
 
@@ -68,7 +74,7 @@ export function Footer({
     <footer
       {...props}
       className={cn(
-        "flex min-w-0 flex-col rounded-2xl border border-border bg-card text-card-foreground",
+        "flex min-w-0 flex-col bg-transparent text-foreground",
         shellClasses[viewport],
         className,
       )}

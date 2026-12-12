@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Archive, Copy, Trash2 } from "lucide-react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { IconButton } from "../../actions/icon-button";
 import {
@@ -66,6 +66,6 @@ export const Interaction: Story = {
 export const Open: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Document actions" }));
-    await expect(await within(document.body).findByRole("menu")).toBeVisible();
+    await waitFor(async () => expect(await within(document.body).findByRole("menu")).toBeVisible());
   },
 };

@@ -881,7 +881,7 @@
   --card-foreground: var(--clr-cyan-100);
   --popover: var(--clr-cyan-1100);
   --popover-foreground: var(--clr-cyan-100);
-  --primary: var(--clr-cyan-400);
+  --primary: var(--clr-cyan-600);
   --primary-foreground: var(--clr-white);
   --secondary: var(--clr-cyan-300);
   --secondary-foreground: var(--clr-cyan-1000);
@@ -892,7 +892,7 @@
   --destructive: var(--clr-red-600);
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-cyan-900);
-  --ring: var(--clr-cyan-400);
+  --ring: var(--clr-cyan-600);
   --sidebar: var(--clr-cyan-1200);
   --sidebar-foreground: var(--clr-cyan-300);
   --sidebar-primary: var(--primary);
@@ -1229,8 +1229,8 @@
   --card-foreground: var(--clr-studio-1);
   --popover: var(--clr-studio-11);
   --popover-foreground: var(--clr-studio-1);
-  --primary: var(--palette-studio-primary);
-  --primary-foreground: var(--clr-studio-1);
+  --primary: var(--clr-cyan-300);
+  --primary-foreground: var(--clr-white);
   --secondary: var(--clr-studio-10);
   --secondary-foreground: var(--clr-studio-1);
   --muted: var(--clr-studio-11);
@@ -1240,7 +1240,7 @@
   --destructive: var(--clr-studio-4);
   --destructive-foreground: var(--clr-studio-13);
   --border: var(--clr-studio-9);
-  --ring: var(--clr-cyan-400);
+  --ring: var(--clr-cyan-600);
   --sidebar: var(--clr-studio-12);
   --sidebar-foreground: var(--clr-studio-1);
   --sidebar-primary: var(--clr-studio-6);

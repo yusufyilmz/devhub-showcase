@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip";
@@ -75,6 +75,8 @@ export const Open: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole("button", { name: "Save for later" })).toHaveFocus();
-    await expect(await within(document.body).findByRole("tooltip")).toBeVisible();
+    await waitFor(async () =>
+      expect(await within(document.body).findByRole("tooltip")).toBeVisible(),
+    );
   },
 };

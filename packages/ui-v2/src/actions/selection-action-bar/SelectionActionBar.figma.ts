@@ -8,9 +8,14 @@ const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const layout = instance.getEnum("Layout", { Inline: "inline", Stacked: "stacked" });
 const detail = instance.getBoolean("Show detail") ? instance.getString("Detail") : undefined;
+const swap = (name: string, enabled = true) => {
+  const handle = enabled ? instance.getInstanceSwap(name) : undefined;
+  return handle?.type === "INSTANCE" ? handle.executeTemplate().example : undefined;
+};
+const icon = swap("Icon");
 
 export default {
-  example: figma.code`<SelectionActionBar${renderProp("layout", layout)}${renderProp("title", instance.getString("Title"))}${renderProp("detail", detail)} />`,
+  example: figma.code`<SelectionActionBar${renderProp("layout", layout)}${renderProp("title", instance.getString("Title"))}${renderProp("detail", detail)}${icon ? figma.code` icon={${icon}}` : ""} />`,
   id: "mydevstudio-v2-selection-action-bar",
   imports: ['import { SelectionActionBar } from "@shared/ui-v2/selection-action-bar";'],
   metadata: { nestable: true },

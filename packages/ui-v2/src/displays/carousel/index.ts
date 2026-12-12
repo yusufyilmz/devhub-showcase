@@ -1,5 +1,6 @@
 export {
   Carousel,
+  CarouselAutoplayToggle,
   CarouselContent,
   CarouselItem,
   CarouselNext,

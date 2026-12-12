@@ -48,9 +48,11 @@ const effect = layer("Effect")?.getEnum("effect", {
   aurora: "aurora",
   grain: "grain",
   grid: "grid",
+  "login-orbit": "login-orbit",
   mesh: "mesh",
   "milky-way": "milky-way",
   orbs: "orbs",
+  platform: "platform",
   spotlight: "spotlight",
   waves: "waves",
 });

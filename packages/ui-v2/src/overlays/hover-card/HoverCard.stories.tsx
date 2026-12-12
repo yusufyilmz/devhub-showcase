@@ -67,6 +67,8 @@ export const Interaction: Story = {
 export const Open: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.hover(canvas.getByRole("button", { name: "Mina Chen" }));
-    await expect(await within(document.body).findByText(/Designer and maintainer/)).toBeVisible();
+    await waitFor(async () =>
+      expect(await within(document.body).findByText(/Designer and maintainer/)).toBeVisible(),
+    );
   },
 };

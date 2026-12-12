@@ -33,4 +33,18 @@ describe("Paper", () => {
     const { container } = render(<Paper borderRadius="xl" />);
     expect((container.firstElementChild as HTMLElement).className).toContain("rounded-xl");
   });
+
+  it("draws the accent line by default and lets it be turned off", () => {
+    const { container, rerender } = render(<Paper />);
+    expect(container.querySelector("[data-slot='paper-accent']")).not.toBeNull();
+    rerender(<Paper showAccent={false} />);
+    expect(container.querySelector("[data-slot='paper-accent']")).toBeNull();
+  });
+
+  it("switches to the glass and enhanced surfaces", () => {
+    const { container, rerender } = render(<Paper glass />);
+    expect((container.firstElementChild as HTMLElement).className).toContain("backdrop-blur-md");
+    rerender(<Paper enhancedSurface />);
+    expect((container.firstElementChild as HTMLElement).className).toContain("bg-linear-to-br");
+  });
 });

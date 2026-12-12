@@ -4,14 +4,12 @@ import { expect } from "storybook/test";
 import { Resizable } from "./Resizable";
 
 const panel = (label: string) => (
-  <p className="grid h-full place-items-center px-2 text-center text-xs text-muted-foreground">
-    {label}
-  </p>
+  <p className="grid h-full place-items-center px-2 text-center text-sm">{label}</p>
 );
 
 const meta = {
   args: {
-    className: "h-32 w-[min(85vw,24rem)] rounded-lg border border-border bg-card",
+    className: "overflow-hidden rounded-lg border border-border bg-card",
     first: panel("Navigation"),
     handleLabel: "Resize navigation",
     second: panel("Preview"),
@@ -22,7 +20,17 @@ const meta = {
     withHandle: { control: "boolean" },
   },
   component: Resizable,
-  parameters: { layout: "centered" },
+  decorators: [
+    // The group fills its parent, so the frame sets the size.
+    (Story, { args }) => (
+      <div
+        className={args.orientation === "vertical" ? "h-[14rem] w-[24rem]" : "h-[10rem] w-[24rem]"}
+      >
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI V2/Layout/Resizable",
 } satisfies Meta<typeof Resizable>;
@@ -34,7 +42,7 @@ export const Horizontal: Story = {};
 
 export const Vertical: Story = {
   args: {
-    className: "h-40 w-[min(85vw,24rem)] rounded-lg border border-border bg-card",
+    className: "overflow-hidden rounded-lg border border-border bg-card",
     first: panel("Navigation"),
     orientation: "vertical",
     second: panel("Preview"),

@@ -4,16 +4,8 @@
 
 import figma from "figma";
 
-const instance = figma.selectedInstance;
-const { renderProp } = figma.helpers.react;
-const state = instance.getEnum("state", {
-  default: "default",
-  preview: "preview",
-});
-
 export default {
-  example: figma.code`<SectionNavigator${renderProp("state", state)} title=${instance.getString("Title")} description=${instance.getString("Description")}>{/* SectionNavigatorItem list */}</SectionNavigator>`,
+  example: figma.code`<SectionNavigator sections={sections} />`,
   id: "mydevstudio-v2-section-navigator",
   imports: ['import { SectionNavigator } from "@shared/ui-v2/section-navigator";'],
-  metadata: { nestable: true },
 };

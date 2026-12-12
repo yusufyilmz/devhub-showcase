@@ -5,7 +5,7 @@ import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { Feedback } from "../../feedback/feedback";
+import { Toast } from "../../feedback/toast";
 import { Textarea } from "../../forms/textarea";
 import { ChatContextBadge } from "../chat-context-badge";
 
@@ -99,7 +99,7 @@ export function AIComposer({
       )}
       {status === "error" && (
         <div className="flex flex-col items-start gap-2">
-          <Feedback description={errorMessage} title="Request failed" type="danger" />
+          <Toast description={errorMessage} title="Request failed" type="danger" />
           {onRetry && (
             <Button onClick={onRetry} size="xs" type="button" variant="outline">
               Retry

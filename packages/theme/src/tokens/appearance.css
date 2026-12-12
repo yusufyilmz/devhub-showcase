@@ -76,6 +76,15 @@
   --radius-scale: 9999;
 }
 
+/* Tailwind does not emit --radius-lg or --radius-xl, so plain CSS reads these.
+   Same values as rounded-lg and rounded-xl (Figma radius/lg 8, radius/xl 12).
+   Declared again on every [data-radius] scope so each scope uses its own scale. */
+:root,
+[data-radius] {
+  --radius-lg: calc(0.5rem * var(--radius-scale));
+  --radius-xl: calc(0.75rem * var(--radius-scale));
+}
+
 /* === Shadow (scales box-shadow) === */
 [data-shadow="none"] {
   --shadow-level: 0;

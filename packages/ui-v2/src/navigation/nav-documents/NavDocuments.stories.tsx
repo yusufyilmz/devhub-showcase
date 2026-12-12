@@ -48,7 +48,7 @@ export const KeyboardActions: Story = {
     const trigger = canvas.getByRole("button", { name: "More actions for Project brief" });
     trigger.focus();
     await userEvent.keyboard("{Enter}");
-    await expect(screen.getByRole("menuitem", { name: "Open" })).toBeVisible();
+    await waitFor(async () => expect(screen.getByRole("menuitem", { name: "Open" })).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
   },

@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, waitFor } from "storybook/test";
 
 import {
   Carousel,
+  CarouselAutoplayToggle,
   CarouselContent,
   CarouselItem,
   CarouselNext,
@@ -53,7 +55,10 @@ const meta = {
         <div className="flex items-center justify-between gap-(--spacing-md)">
           <CarouselPrevious />
           <CarouselStatus />
-          <CarouselNext />
+          <div className="flex items-center gap-(--spacing-xs)">
+            <CarouselAutoplayToggle />
+            <CarouselNext />
+          </div>
         </div>
       </Carousel>
     </div>
@@ -69,4 +74,22 @@ export const Default: Story = {};
 
 export const Vertical: Story = {
   args: { orientation: "vertical" },
+};
+
+/** Slides on its own, pauses on hover or keyboard focus, and can be paused with the toggle. */
+export const Autoplay: Story = {
+  args: { autoplay: 1500 },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("status")).toHaveTextContent("1 / 3");
+    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("2 / 3"), {
+      timeout: 4000,
+    });
+
+    await userEvent.click(canvas.getByRole("button", { name: "Pause autoplay" }));
+    await expect(canvas.getByRole("button", { name: "Start autoplay" })).toBeVisible();
+    await expect(canvas.getByRole("region", { name: "Featured projects" })).toHaveAttribute(
+      "data-autoplay",
+      "paused",
+    );
+  },
 };

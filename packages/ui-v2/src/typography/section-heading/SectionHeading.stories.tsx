@@ -295,3 +295,17 @@ export const TextEntrancesReducedMotion: Story = {
     </ThemeScope>
   ),
 };
+
+export const ThemeAccent: Story = {
+  args: { accent: "Make it your own.", variant: "theme-accent" },
+};
+export const Library: Story = {
+  args: { accent: "Make it your own.", layout: "responsive", variant: "library" },
+};
+export const LibraryStat: Story = {
+  args: { ...libraryStat, layout: "responsive", variant: "library-stat" },
+};
+export const WithoutEyebrow: Story = { args: { eyebrow: undefined } };
+export const WithoutDescription: Story = { args: { description: undefined } };
+export const LevelOne: Story = { args: { level: 1 } };
+export const LevelThree: Story = { args: { level: 3 } };

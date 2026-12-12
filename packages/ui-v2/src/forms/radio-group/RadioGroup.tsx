@@ -23,7 +23,7 @@ export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
   return (
     <RadioGroupPrimitive.Item
       className={cn(
-        "peer relative size-4 shrink-0 rounded-full border border-muted-foreground bg-background shadow-xs outline-none transition-colors motion-duration-fast cursor-pointer focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border disabled:opacity-50 aria-invalid:border-destructive data-[state=checked]:border-primary",
+        "peer relative size-4 shrink-0 rounded-full border border-muted-foreground bg-background outline-none transition-colors motion-duration-fast cursor-pointer focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border disabled:opacity-50 aria-invalid:border-destructive data-[state=checked]:border-primary",
         className,
       )}
       data-slot="radio-group-item"

@@ -7,7 +7,7 @@ export function InlineCode({ className, ...props }: ComponentProps<"code">) {
   return (
     <code
       className={cn(
-        "rounded-md border border-border bg-muted px-1 py-0.5 font-mono text-[0.9em] text-foreground",
+        "rounded-sm border border-border bg-background px-1 py-0.5 font-mono text-[13px] font-medium text-foreground",
         className,
       )}
       data-slot="inline-code"

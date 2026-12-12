@@ -1,41 +1,74 @@
-import type { ComponentProps } from "react";
+"use client";
 
-import { cn } from "cn";
+import "./section-navigator.css";
 
-export type SectionNavigatorProps = Omit<ComponentProps<"nav">, "title"> & {
-  /** Heading of the section list. It also names the navigation landmark. */
-  title: string;
-  description?: string;
-  /** `preview` lifts the navigator with a soft surface, for a floating or peeking view. */
-  state?: "default" | "preview";
-};
+import { useEffect, useState } from "react";
 
-/** A titled list of SectionNavigatorItem links for jumping between parts of a page. */
-export function SectionNavigator({
-  className,
-  title,
-  description,
-  state = "default",
-  children,
-  ...props
-}: SectionNavigatorProps) {
+import { currentPageSection, discoverPageSections } from "./sections";
+import { sectionNavigatorStyle, sectionNavigatorStyles as styles } from "./styles";
+import type { PageSection, SectionNavigatorProps } from "./types";
+
+/**
+ * A fixed rail of markers on the right edge of the page. It finds the page sections itself
+ * (or uses `sections`), marks the one in view and shows its title and description on hover or focus.
+ */
+export function SectionNavigator({ sections, label = "Page sections" }: SectionNavigatorProps) {
+  const [items, setItems] = useState<PageSection[]>([]);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    let frame = 0;
+    let entries: PageSection[] = [];
+    const refresh = () => {
+      entries = sections ?? discoverPageSections();
+      setItems((previous) =>
+        JSON.stringify(previous) === JSON.stringify(entries) ? previous : entries,
+      );
+      setActive(currentPageSection(entries));
+    };
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setActive(currentPageSection(entries)));
+    };
+    const observer = new MutationObserver(refresh);
+    observer.observe(document.body, {
+      attributeFilter: ["hidden", "aria-hidden"],
+      attributes: true,
+      childList: true,
+      subtree: true,
+    });
+    refresh();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", refresh);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", refresh);
+    };
+  }, [sections]);
+  if (items.length < 2) return null;
   return (
     <nav
-      aria-label={title}
-      className={cn(
-        "flex flex-col gap-(--spacing-sm) rounded-lg border border-border bg-card p-(--spacing-sm) text-card-foreground",
-        state === "preview" && "shadow-md",
-        className,
-      )}
+      aria-label={label}
+      className={styles.root}
       data-slot="section-navigator"
-      data-state={state}
-      {...props}
+      style={sectionNavigatorStyle(items.length)}
     >
-      <div className="flex flex-col gap-0.5 px-2 pt-1">
-        <p className="text-sm font-semibold text-foreground">{title}</p>
-        {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
-      </div>
-      <ul className="flex flex-col gap-0.5">{children}</ul>
+      {items.map((item) => (
+        <a
+          aria-current={active === item.id ? "location" : undefined}
+          className={styles.link}
+          href={`#${encodeURIComponent(item.id)}`}
+          key={item.id}
+        >
+          <span className="sr-only">{`Go to ${item.title}`}</span>
+          <span aria-hidden="true" className={styles.marker} />
+          <span aria-hidden="true" className={styles.preview}>
+            <strong>{item.title}</strong>
+            {item.description && <span>{item.description}</span>}
+          </span>
+        </a>
+      ))}
     </nav>
   );
 }

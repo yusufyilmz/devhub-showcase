@@ -58,3 +58,23 @@ export const Selection: Story = {
   },
   render: () => <ChipSelection />,
 };
+
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {(["s", "m", "l"] as const).map((size) => (
+        <Chip {...args} key={size} size={size} />
+      ))}
+    </div>
+  ),
+};
+
+export const Types: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {(["neutral", "brand", "danger", "info", "success", "warning"] as const).map((variant) => (
+        <Chip {...args} key={variant} variant={variant} />
+      ))}
+    </div>
+  ),
+};

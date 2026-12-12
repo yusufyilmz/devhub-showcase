@@ -193,7 +193,7 @@ function ServicesFixture() {
 
 const meta = {
   parameters: { chromatic: { viewports: [390, 1440] }, layout: "fullscreen" },
-  title: "Migration QA/Services Composition",
+  title: "Storybook/Guide/Services Composition",
 } satisfies Meta;
 
 export default meta;
