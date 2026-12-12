@@ -2,7 +2,7 @@
 
 [Migration plan](../../.agents/plans/2026-12-12-ui-design-library.md) · [Figma foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1173-1040) · [Token reconciliation](https://app.notion.com/p/43131f7bdb568126acc6e335451aa23f) · [Shared theme extraction](https://app.notion.com/p/43131f7bdb568183884cd58966b2b6f7)
 
-December 12, 2026 · Design Library at `e2ed5844` plus local work. The [migration register](ui-migration-register.md) tracks acceptance. The historical decisions below remain in force unless superseded by current measurements.
+December 12, 2026 · Design Library at `e2ed5844` plus local work. The [migration register](ui-migration-register.csv) tracks acceptance. The historical decisions below remain in force unless superseded by current measurements.
 
 ## Figma and runtime
 
@@ -83,7 +83,7 @@ Paths in the left column refer to the original `packages/ui/src/styles/` directo
 
 The fixture comparison compiled foundation and full-app CSS from the original checkout before edits, then compared them with the updated entries in Chromium. Across 23 brands × 2 modes × 3 densities (138 combinations per entry), 24 semantic roles and rendered text, fill, padding, radius, shadow and dark display matched their original v1 values. The standalone v2 foundation matched v1 for the same probes. This matrix covers explicit brand hosts. Published pages that omit the brand use a separate adapter and release gate.
 
-Run `pnpm --filter @shared/ui_old exec vitest run src/styles/tokens src/theme/theme-provider/store.test.ts` for generated palette freshness, contrast and provider tests. Run `pnpm --filter @shared/ui test` to compile the v1 and v2 public CSS exports. Build the fixture app with `pnpm --filter my-dev-studio build:e2e` and run the appearance and published-portfolio Playwright suites before cutover. Keep UIV2-002 open for palette decisions and the remaining unverified mappings. Keep UIV2-003 open until the dependency and published-page gates are resolved. See the [consumer rollback procedure](ui-migration-register.md#package-promotion).
+Run `pnpm --filter @shared/ui_old exec vitest run src/styles/tokens src/theme/theme-provider/store.test.ts` for generated palette freshness, contrast and provider tests. Run `pnpm --filter @shared/ui test` to compile the v1 and v2 public CSS exports. Build the fixture app with `pnpm --filter my-dev-studio build:e2e` and run the appearance and published-portfolio Playwright suites before cutover. Keep UIV2-002 open for palette decisions and the remaining unverified mappings. Keep UIV2-003 open until the dependency and published-page gates are resolved. See the [consumer rollback procedure](../conventions.md#adopting-ui-v2-beside-ui-v1).
 
 ### Recorded checks
 

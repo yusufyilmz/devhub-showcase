@@ -7,7 +7,7 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const size = instance.getEnum("Size", { Compact: "compact", Wide: "wide" });
-const selected = instance.getEnum("Selected", { No: "false", Yes: "true" });
+const selected = instance.getEnum("Selected", { No: false, Yes: true });
 
 export default {
   example: figma.code`<TrainingWeekDay${renderProp("size", size)}${renderProp("selected", selected)}${renderProp("weekday", instance.getString("Weekday#1946:0"))}${renderProp("date", instance.getString("Date#1946:5"))}${renderProp("plan", instance.getString("Plan#1946:10"))} />`,

@@ -10,7 +10,7 @@ Start with the [master UI audit and five active plans](ui-token-effect-audit.md#
 
 | Need | Use |
 | --- | --- |
-| Family, current task or blocker | [Migration register](ui-migration-register.md) · [Family rows](ui-migration-register.csv) |
+| Family, current task or blocker | [Migration register](ui-migration-register.csv) · Filter by `record=family` for current evidence or `record=v1 baseline` for the legacy snapshot. |
 | Approved design scope | [Figma UI Ready](figma-ui-ready.md) · [Inventory lookup](figma-ledgers.md) |
 | Tokens and visual effects | [Foundations](ui-foundations.md) · [Live Figma lookup](../../packages/ui/tools/design-library.md#look-up-one-variable-or-frame) · [Theme values](../../DESIGN.md#effects-and-motion-variables) |
 | Browser evidence and associations | [Storybook and Code Connect QA](ui-storybook-qa.md) · [Replay the pilot](../../packages/ui/tools/design-library.md#replay-the-pilot-in-chromium) |

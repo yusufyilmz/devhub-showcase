@@ -16,7 +16,7 @@ Choose the plan that owns the master. Use this same audit for every plan. Each p
 
 ## 0. Define the scope
 
-Record the target link, page and node IDs, family, owner, task, allowed edits, exclusions and baseline revision. Use the existing [migration register](ui-migration-register.md) for UI v2 work. The checklist at the end is reusable. Keep batch results with the owning task.
+Record the target link, page and node IDs, family, owner, task, allowed edits, exclusions and baseline revision. Use the existing [migration register](ui-migration-register.csv) for UI v2 work. The checklist at the end is reusable. Keep batch results with the owning task.
 
 | Scope | Allowed work |
 | --- | --- |

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CreditCard, Folders, Pencil } from "lucide-react";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import { avatarStoryImage } from "../../storybook/avatar-story-image";
 import { ProfileMenu, ProfileMenuIdentity } from "./ProfileMenu";
@@ -60,10 +60,10 @@ export const ImageAndFallback: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Compact account" });
     await userEvent.click(trigger);
-    const menu = within(canvasElement.ownerDocument.body).getByRole("menu");
-    await expect(within(menu).getByText("Alex Morgan")).toBeVisible();
+    const menu = await within(canvasElement.ownerDocument.body).findByRole("menu");
+    await waitFor(() => expect(within(menu).getByText("Alex Morgan")).toBeVisible());
     await userEvent.keyboard("{Escape}");
-    await expect(trigger).toHaveFocus();
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
   render: () => (
     <div className="flex flex-wrap items-start gap-md">

@@ -15,6 +15,7 @@ The live [Socials page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/myde
 ## Execution checklist
 
 - [x] **P1.1** Recount the December 12 product IDs, eight local matches and three excluded review sets.
+- [ ] **P1.2** Resolve LoginScreen, outstanding foundation mappings and appearance evidence with the listed owners.
 - [ ] **P1.2** Resolve NotificationPreferences and check library reuse before any new component or mapping.
 - [ ] **P2.1** Run the master audit on shared parts, then comments, notifications and messages in context.
 - [ ] **P3.1** Verify local properties and eligible remote associations separately. Record screenshots, exceptions and browser results on the existing tasks.

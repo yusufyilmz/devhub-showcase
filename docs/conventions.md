@@ -78,7 +78,9 @@ Entries are server-safe unless their module starts with `"use client"`. Put hook
 
 #### Adopting UI v2 beside UI v1
 
-Use `@shared/ui` for new work. Keep `@shared/ui_old` only for existing features that still need v1 contracts. Load one foundation per document. Studio loads `@shared/ui_old/globals.css`, Storybook uses `@shared/ui_old/foundation.css` and a standalone UI host uses `@shared/ui/foundation.css`. All three share `@shared/theme`. Keep existing providers and saved settings. The [migration register](designs/ui-migration-register.md) maps UI v1 exports to UI v2 owners.
+Use `@shared/ui` for new work. Keep `@shared/ui_old` only for existing features that still need v1 contracts. Load one foundation per document. Studio loads `@shared/ui_old/globals.css`, Storybook uses `@shared/ui_old/foundation.css` and a standalone UI host uses `@shared/ui/foundation.css`. All three share `@shared/theme`. Keep existing providers and saved settings. The [migration register](designs/ui-migration-register.csv) maps UI v1 exports to UI v2 owners.
+
+To roll back a consumer, restore its previous import from `@shared/ui_old` and the matching props. Keep the provider and saved settings intact. Recheck types and the [affected browser flow](testing/manual-testing.md#ui-design-library-pilot).
 
 #### Scoped themes
 

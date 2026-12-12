@@ -24,33 +24,24 @@
 
 ## Code Connect migration
 
+December 12 · The maintainer confirmed publication of all 235 `React` mappings after the framework label was corrected. Figma MCP returned the expected source and import for ten sampled masters. Verify Dev Mode and Storybook associations separately. Earlier `React v2` lookup results in the [family register](ui-migration-register.csv) predate publication.
+
+- Toolbar, Toggle, SidebarNavigationList, TrainingWeekSelector and SectionHeading returned snippets without empty prop expressions or lookup errors in this sample.
+- Check the returned snippets on actual instances before sign-off. Button, Calendar, LanguageSelector and TrainingWeekDay returned empty JSX expressions. Code returned a missing `Text#947:0` property on all 22 variants.
+
 Check icons in their consuming components for the correct glyph, sizing, stroke, colour and accessible name. The 876 glyphs share one inventory row. The 14 existing local icon templates are optional examples. Exclude individual icons from required mapping and publication totals. Verify swaps on the consuming master.
 
-[figma.config.json](../../figma.config.json) selects only `packages/ui/src/**/*.figma.ts` with the `React v2` label. The previous UI v1 and Foundation mappings are [archived in Git](https://github.com/yusufyilmz/devhub-showcase/blob/e2ed5844d4bbb857f0c2b5430a92abf882981777/figma.config.json). Their removal from the checkout leaves published connections unchanged.
+[figma.config.json](../../figma.config.json) selects only `packages/ui/src/**/*.figma.ts` with the `React` label. The [previous mappings](https://github.com/yusufyilmz/devhub-showcase/blob/e2ed5844d4bbb857f0c2b5430a92abf882981777/figma.config.json) also used `React`. Verify the source and snippet on each shared target before treating a remote match as current.
 
 1. Run `pnpm figma:parse` and check each canonical node, label, public import and source path. Keep compatibility IDs distinct from active masters.
 2. Compare enum keys, booleans, text fields, slots and swaps against Figma. Verify the public examples. Use `pnpm figma:preview` and `pnpm figma:check` for authenticated preview and dry-run validation when authorized.
 3. Publish only with explicit approval. Verify Dev Mode and nested imports separately after publication.
 
-[SectionHeading master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) is the worked example. The local candidate renders the actual [v2 public export](../../packages/ui/src/sections/section-heading/index.ts) and its [source component](../../packages/ui/src/sections/section-heading/SectionHeading.tsx). The master exposes `level` and `type`. A supported viewport suffix selects responsive layout. Boolean flags control optional strings, the stat and the primary and secondary action slots. Linked actions use their connected templates. The v1 mapping is still the Dev Mode connection. Candidate publication and post-cutover Dev Mode verification are pending.
+For [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332), compare the [public export](../../packages/ui/src/sections/section-heading/index.ts) and [template](../../packages/ui/src/sections/section-heading/SectionHeading.figma.ts) with Dev Mode. Check responsive levels, hidden text and nested actions.
 
 ## UIV2-007 verification
 
-Source baseline `67f5c572`. Node 26.13.1 and pnpm 12.26.0.
-
-| Check | Result |
-| --- | --- |
-| `pnpm --filter storybook-app build-storybook --output-dir /tmp/mds-uiv2-storybook` | Passed. The static index has Welcome first and discovers all guide and QA entries. |
-| `pnpm --filter storybook-app typecheck` and `pnpm --filter @shared/ui typecheck` | Passed. |
-| `pnpm --filter storybook-app test` | Passed, including document theme restoration and independent preview attributes. |
-| `pnpm --filter @shared/ui test` | The initial run passed. A rerun during concurrent work found a new boundary test rejecting existing v2 self-imports, including import strings emitted by Code Connect. |
-| `pnpm --filter @shared/ui exec vitest run src/typography src/styles src/motion src/theme` | Passed all 25 tests. |
-| `pnpm check:docs`, `pnpm check:links`, `pnpm check:catalogs`, `pnpm check:exports`, `pnpm check:architecture` and scoped Biome checks | Passed. |
-| `pnpm verify:affected` | Stopped on the existing formatting error in `tools/cli/checks/resume.ts`. |
-| `pnpm test:storybook apps/storybook-app/src/guide/ packages/ui/src/sections/section-heading/SectionHeading.stories.tsx` | Browser runner denied a local socket. The existing Storybook workflow now runs this suite. Browser results and Chromatic baseline approval are pending. |
-| Historical Code Connect parse at `67f5c572` | Passed. 252 v1, 24 shadcn, five v2 entries. Each v2 candidate has a unique canonical node. Four synthetic SectionHeading template cases covered responsive type, missing type, hidden props and connected/unconnected action slots. |
-
-The manual checklist is in the repository. The Notion **How to test** update requires tool approval, which was unavailable in this session.
+December 12 · Storybook built successfully. All 43 focused Chromium stories and 20 Studio browser cases passed. Use the [pilot checklist](../testing/manual-testing.md#ui-design-library-pilot) for visual review. The [Design Library plan](../../.agents/plans/2026-12-12-ui-design-library.md) tracks remaining effects and accessibility work.
 
 ## Copyable category Work handoff
 

@@ -285,7 +285,7 @@ describe("CustomSections", () => {
     );
     expect(markup.indexOf("Awards")).toBeLessThan(markup.indexOf("Existing content"));
   });
-  it.skip("creates, duplicates, reorders, removes and saves sections with independent IDs and reloads the saved draft", async () => {
+  it("creates, duplicates, reorders, removes and saves sections with independent IDs and reloads the saved draft", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
     const initial = {
       profile: profileSchema.parse(profile),
