@@ -8,9 +8,12 @@ const file = resolve(import.meta.dirname, "../../../theme/src/tokens/effects.css
 function levels(css: string) {
   const blocks = new Map<string, Map<string, string>>();
   for (const [, selector, body] of css.matchAll(/(^[^{}/*]+)\{([^}]*)\}/gm)) {
+    if (!selector || !body) continue;
+
     const level = /effect-intensity="(\w+)"/.exec(selector)?.[1] ?? "root";
     const map = blocks.get(level) ?? new Map<string, string>();
     for (const [, name, value] of body.matchAll(/(--effect-[\w-]+):\s*([^;]+);/g)) {
+      if (!name || !value) continue;
       map.set(name, value.trim());
     }
     blocks.set(level, map);
