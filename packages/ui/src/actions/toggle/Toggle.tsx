@@ -1,19 +1,52 @@
 "use client";
 
-import * as TogglePrimitive from "@radix-ui/react-toggle";
+import type { ComponentProps } from "react";
+import { useState } from "react";
+
 import { cn } from "cn";
 
-import { toggleVariants } from "./styles";
-import type { ToggleOptions } from "./types";
+export type ToggleProps = Omit<ComponentProps<"button">, "onChange"> & {
+  presentation?: "icon" | "label";
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+};
 
-function Toggle({ className, variant, size, ...props }: ToggleOptions) {
+export function Toggle({
+  presentation = "icon",
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  className,
+  disabled,
+  onClick,
+  type = "button",
+  ...props
+}: ToggleProps) {
+  const [internal, setInternal] = useState(defaultPressed);
+  const isPressed = pressed ?? internal;
+
   return (
-    <TogglePrimitive.Root
-      className={cn(toggleVariants({ className, size, variant }))}
+    <button
+      aria-pressed={isPressed}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-md text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:bg-muted disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+        presentation === "label"
+          ? "h-9 px-3 py-2 text-sm font-medium"
+          : "size-9 border border-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        !disabled && "motion-press",
+        className,
+      )}
       data-slot="toggle"
+      disabled={disabled}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (pressed === undefined) setInternal(!isPressed);
+        onPressedChange?.(!isPressed);
+      }}
+      type={type}
       {...props}
     />
   );
 }
-
-export { Toggle, toggleVariants };

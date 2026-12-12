@@ -1,0 +1,349 @@
+"use client";
+
+import "./media.css";
+
+import { type ComponentProps, type ReactNode, useState } from "react";
+
+import { ArrowRight, ArrowUpRight, ImageOff, Link2, Play } from "lucide-react";
+
+import { getSocialWork } from "@shared/types";
+import { safeLink } from "@shared/utils";
+
+import { Button, buttonVariants } from "../../actions/button";
+import { cardVariants } from "../../cards/card";
+import { cn } from "../../theme/cn";
+import { isMediaUrl, isNativeVideo } from "./sources";
+
+type PreviewDetails = {
+  label?: string;
+  title: string;
+  description?: string;
+  link?: { href: string; label: string };
+};
+
+type MediaBaseProps = Omit<ComponentProps<"figure">, "children" | "ref" | "title"> & {
+  /** Caption under the media. It turns the media into a figure; omit to hide it. */
+  caption?: string;
+  /** Optional editorial copy below the media. The image description stays independent. */
+  details?: PreviewDetails;
+  loadLabel?: string;
+  unloadLabel?: string;
+};
+
+type MediaSourceProps = {
+  /** Describes the media: image description, video name and link text. */
+  title: string;
+  /** Public Instagram or Pinterest post. Opens in a new tab; no feed is loaded. */
+  sourceUrl?: string;
+  /** Cover image. Only http(s) and same-origin paths render. */
+  imageUrl?: string;
+  /** Eleven-character YouTube video ID. The embed loads only after consent. */
+  youtubeId?: string;
+  videoUrl?: string;
+  captionsUrl?: string;
+  children?: never;
+};
+
+type MediaCustomProps = {
+  title?: string;
+  /** Custom media, such as a VideoPlayer, shown in place of the built-in image, video or link. */
+  children: ReactNode;
+  sourceUrl?: never;
+  imageUrl?: never;
+  youtubeId?: never;
+  videoUrl?: never;
+  captionsUrl?: never;
+};
+
+export type MediaProps = MediaBaseProps & (MediaSourceProps | MediaCustomProps);
+
+function panelClass(loaded = false) {
+  return cn(
+    "grid min-w-0 gap-sm [&_a]:h-auto [&_a]:whitespace-normal [&_a]:wrap-anywhere [&_button]:h-auto [&_button]:whitespace-normal [&_button]:wrap-anywhere",
+    loaded ? "[&_a]:min-h-9 [&_button]:min-h-9" : "[&_a]:min-h-10 [&_button]:min-h-10",
+  );
+}
+
+const youtubeIdPattern = /^[a-zA-Z0-9_-]{11}$/;
+
+/**
+ * Shows a work's cover, video or source link, or your own media, with an optional caption.
+ * Third-party media loads only after the visitor asks.
+ */
+export function Media(props: MediaProps) {
+  return (
+    <MediaContent
+      key={`${props.youtubeId}:${props.imageUrl}:${props.sourceUrl}:${props.videoUrl}`}
+      {...props}
+    />
+  );
+}
+
+function MediaContent({
+  title,
+  caption,
+  details,
+  children,
+  imageUrl,
+  youtubeId,
+  videoUrl,
+  captionsUrl,
+  sourceUrl,
+  loadLabel = "Load YouTube video",
+  unloadLabel = "Unload video",
+  className,
+  ...props
+}: MediaProps) {
+  const label = title ?? "";
+  const video = youtubeId && youtubeIdPattern.test(youtubeId) ? youtubeId : null;
+  const work = getSocialWork(sourceUrl ?? "");
+  const native = isNativeVideo(videoUrl) ? videoUrl : null;
+  const socialWork = work && work.provider !== "youtube" ? work : null;
+  const Root = caption ? "figure" : "div";
+
+  return (
+    <Root
+      className={cn(
+        cardVariants({ layout: "custom", type: "elevated" }),
+        "w-full gap-5 rounded-3xl border-[color:var(--media-stroke)] bg-card p-[calc(var(--spacing-md)-1px)] inset-shadow-none",
+        details && "pb-[calc(var(--spacing-lg)-1px)]",
+        "[[data-slot=collection-media]_&]:border-0 [[data-slot=collection-media]_&]:p-0 [[data-slot=collection-media]_&]:shadow-none",
+        className,
+      )}
+      data-slot="media"
+      {...props}
+    >
+      {children}
+      {native && (
+        // biome-ignore lint/a11y/useMediaCaption: the author supplies the optional captions track.
+        <video
+          aria-label={label}
+          className="aspect-video w-full rounded-2xl bg-muted object-contain ring-1 ring-border/40 ring-inset"
+          controls
+          playsInline
+          poster={isMediaUrl(imageUrl) ? imageUrl : undefined}
+          preload="none"
+        >
+          <source src={native} />
+          {captionsUrl && safeLink(captionsUrl) && (
+            <track default kind="captions" label="Captions" src={captionsUrl} />
+          )}
+        </video>
+      )}
+      {!native && !children && (
+        <CoverImage hasSource={Boolean(video || socialWork)} imageUrl={imageUrl} label={label} />
+      )}
+      {video && (
+        <VideoPanel loadLabel={loadLabel} title={label} unloadLabel={unloadLabel} video={video} />
+      )}
+      {socialWork && (
+        <SourcePanel
+          href={`https://www.${socialWork.provider}.com${socialWork.id}`}
+          provider={socialWork.provider === "instagram" ? "Instagram" : "Pinterest"}
+          title={label}
+        />
+      )}
+      {details && <MediaDetails {...details} />}
+      {caption && (
+        <figcaption className="px-s text-base leading-relaxed wrap-anywhere text-muted-foreground">
+          {caption}
+        </figcaption>
+      )}
+    </Root>
+  );
+}
+
+function CoverImage({
+  imageUrl,
+  label,
+  hasSource,
+}: {
+  imageUrl?: string;
+  label: string;
+  hasSource: boolean;
+}) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const image = isMediaUrl(imageUrl);
+  return (
+    <>
+      {image && !imageFailed && (
+        <div
+          className="relative grid aspect-[3/2] max-h-[18.75rem] w-full place-items-center overflow-hidden rounded-2xl bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-border/40 after:ring-inset [[data-slot=collection-media]_&]:size-full [[data-slot=collection-media]_&]:rounded-none"
+          data-slot="media-cover"
+        >
+          {/* biome-ignore lint/performance/noImgElement: the visitor's browser loads the caller's URL directly, never the app server. */}
+          <img
+            alt={label}
+            className="absolute inset-0 mx-auto h-full w-full max-w-[36.25rem] object-cover"
+            height={800}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            referrerPolicy="no-referrer"
+            src={imageUrl}
+            width={1200}
+          />
+        </div>
+      )}
+      {(image ? imageFailed : !hasSource) && (
+        <div className="flex items-start gap-sm wrap-anywhere" role="status">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
+            <ImageOff aria-hidden="true" className="size-4.5" />
+          </span>
+          <div className="grid gap-xs">
+            <p className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground">
+              Media unavailable
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {imageFailed ? `Image unavailable: ${label}.` : label}
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function MediaDetails({ label, title, description, link }: PreviewDetails) {
+  return (
+    <div className="grid min-w-0 gap-2.5 px-s wrap-anywhere" data-slot="media-details">
+      {label && (
+        <p className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground">
+          {label}
+        </p>
+      )}
+      <h3 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-foreground">
+        {title}
+      </h3>
+      {description && (
+        <p className="text-base leading-relaxed text-muted-foreground">{description}</p>
+      )}
+      {link && isMediaUrl(link.href) && (
+        <a
+          className="mt-3.5 inline-flex w-fit max-w-full items-center gap-1.5 rounded-sm text-[0.9375rem] leading-[1.375rem] font-medium text-primary outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          href={link.href}
+        >
+          {link.label}
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0" data-slot="media-arrow" />
+        </a>
+      )}
+    </div>
+  );
+}
+
+function VideoPanel({
+  video,
+  title,
+  loadLabel,
+  unloadLabel,
+}: {
+  video: string;
+  title: string;
+  loadLabel: string;
+  unloadLabel: string;
+}) {
+  const [state, setState] = useState<"consent" | "loading" | "ready" | "unloaded">("consent");
+  const loaded = state === "loading" || state === "ready";
+
+  return (
+    <div
+      className={cn(
+        panelClass(loaded),
+        state !== "consent" &&
+          "motion-safe:motion-fade [--motion-fade-duration:var(--transition-medium)]",
+      )}
+      key={loaded ? "player" : "consent"}
+    >
+      {loaded ? (
+        <>
+          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/40 bg-muted">
+            <iframe
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              className="absolute inset-0 size-full border-0"
+              loading="lazy"
+              onLoad={() => setState("ready")}
+              referrerPolicy="strict-origin-when-cross-origin"
+              src={`https://www.youtube-nocookie.com/embed/${video}`}
+              title={title}
+            />
+          </div>
+          <p className="text-sm text-muted-foreground" role="status">
+            {state === "ready"
+              ? "If playback is unavailable or blocked, open the original video below."
+              : "Loading YouTube. If it is blocked or unavailable, open the original below."}
+          </p>
+          <Button onClick={() => setState("unloaded")} presentation="expressive" variant="outline">
+            {unloadLabel}
+          </Button>
+        </>
+      ) : (
+        <>
+          <MediaIdentity provider="YouTube" title={title} />
+          <p className="text-sm leading-normal text-muted-foreground">
+            Loading this video connects to YouTube. You can open the original instead.
+          </p>
+          <Button
+            aria-label={`${loadLabel}: ${title}`}
+            onClick={() => setState("loading")}
+            presentation="expressive"
+            variant="primary"
+          >
+            {loadLabel}
+          </Button>
+        </>
+      )}
+      <a
+        aria-label={`Open original: ${title}`}
+        className={buttonVariants({ variant: "outline" })}
+        href={`https://www.youtube.com/watch?v=${video}`}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Open original
+        <ArrowUpRight aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
+function SourcePanel({ href, provider, title }: { href: string; provider: string; title: string }) {
+  return (
+    <div className={panelClass()}>
+      <MediaIdentity provider={provider} title={title} />
+      <p className="text-sm leading-normal text-muted-foreground">
+        Selected public work on {provider}. Open the original to view it; no account feed or
+        tracking script is loaded here.
+      </p>
+      <a
+        aria-label={`Open original: ${title}`}
+        className={buttonVariants({ variant: "outline" })}
+        href={href}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Open original
+        <ArrowUpRight aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
+function MediaIdentity({ provider, title }: { provider: string; title: string }) {
+  return (
+    <div className="flex items-center gap-sm">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-primary">
+        {provider === "YouTube" ? (
+          <Play aria-hidden="true" className="size-4.5" />
+        ) : (
+          <Link2 aria-hidden="true" className="size-4.5" />
+        )}
+      </span>
+      <div className="grid min-w-0 gap-0.5">
+        <p className="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-muted-foreground uppercase">
+          {provider === "YouTube" ? "YouTube · External media" : `${provider} · External link`}
+        </p>
+        <p className="text-base leading-5.5 font-semibold wrap-anywhere text-foreground">{title}</p>
+      </div>
+    </div>
+  );
+}

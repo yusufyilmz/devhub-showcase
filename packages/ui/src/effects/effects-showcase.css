@@ -1,0 +1,49 @@
+/*
+ * Story-only layout for "UI V2/Effects/Effects & Motion". The effects themselves are global
+ * data-attribute recipes in packages/theme/src/tokens/effect-recipes.css.
+ */
+
+/* Layout */
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--spacing-lg);
+}
+.fx-groups {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+}
+.fx-vars {
+  display: grid;
+  gap: var(--spacing-md);
+  overflow-wrap: anywhere;
+}
+.fx-choice:has(:checked) {
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.fx-track {
+  container-type: inline-size;
+}
+.fx-parallax-layer {
+  height: 150%;
+}
+.fx-steps {
+  padding-bottom: 40%;
+}
+.fx-stack {
+  display: grid;
+}
+.fx-stack > * {
+  grid-area: 1 / 1;
+}
+
+/* 06 Motion foundations */
+.fx-track-dot {
+  translate: 0 0;
+  transition-property: translate;
+}
+[data-played="true"] .fx-track-dot {
+  translate: calc(100cqw - 100%) 0;
+}

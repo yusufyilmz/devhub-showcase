@@ -1,2 +1,2 @@
-export { ChatWindow } from "./ChatWindow";
-export type { ChatStarter, ChatStarterIcon, ChatWindowProps } from "./types";
+export type { ChatStarterOption as ChatStarter } from "../chat-starters";
+export { ChatWindow, type ChatWindowProps } from "./ChatWindow";

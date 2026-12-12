@@ -1,2 +1,6 @@
-export type { CalendarEvent, CalendarView, EventCalendarProps } from "./EventCalendar";
-export { EventCalendar, monthCells } from "./EventCalendar";
+export {
+  type CalendarEvent,
+  EventCalendar,
+  type EventCalendarProps,
+  type EventCalendarView,
+} from "./EventCalendar";

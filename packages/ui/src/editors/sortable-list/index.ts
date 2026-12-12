@@ -1,1 +1,1 @@
-export { moveItem, SortableList } from "./sortable-list";
+export { SortableList, type SortableListItem, type SortableListProps } from "./SortableList";

@@ -2,8 +2,8 @@ import { format, getMessages, type Locale, localeNames } from "@shared/i18n";
 import type { PageForgeSettings } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
+import { NativeSelect } from "@shared/ui_old/native-select";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { pagePath, releasePath, sitePath } from "@/services/pageforge/builder-paths";
 

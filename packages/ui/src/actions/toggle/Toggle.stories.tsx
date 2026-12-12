@@ -1,99 +1,80 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Bold, Italic, Underline } from "lucide-react";
-import { expect } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Toggle } from "./Toggle";
 
-/**
- * A two-state button that can be either on or off.
- */
-const meta: Meta<typeof Toggle> = {
-  args: {
-    disabled: false,
-    size: "default",
-    variant: "default",
-  },
-  argTypes: {
-    disabled: {
-      control: "boolean",
-      description: "Whether the toggle is disabled",
-    },
-    pressed: {
-      control: "boolean",
-      description: "The pressed state of the toggle",
-    },
-    size: {
-      control: "select",
-      description: "The size of the toggle",
-      options: ["default", "sm", "lg"],
-    },
-    variant: {
-      control: "select",
-      description: "The variant of the toggle",
-      options: ["default", "outline"],
-    },
-  },
+const meta = {
+  args: { "aria-label": "Bold", children: "B", onPressedChange: fn() },
   component: Toggle,
-  parameters: {
-    layout: "centered",
-  },
+  parameters: { layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Actions/Toggle",
-};
+} satisfies Meta<typeof Toggle>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  render: (args) => (
-    <Toggle {...args} aria-label="Toggle bold">
-      <Bold className="h-4 w-4" />
-    </Toggle>
-  ),
-};
+export const Default: Story = {};
 
-export const WithText: Story = {
-  render: (args) => (
-    <Toggle {...args} aria-label="Toggle italic">
-      <Italic className="h-4 w-4" />
-      Italic
-    </Toggle>
-  ),
-};
+export const Pressed: Story = { args: { defaultPressed: true } };
 
-export const Outline: Story = {
-  args: {
-    variant: "outline",
-  },
-  render: (args) => (
-    <Toggle {...args} aria-label="Toggle underline">
-      <Underline className="h-4 w-4" />
-    </Toggle>
-  ),
-};
+export const Disabled: Story = { args: { disabled: true } };
 
-export const Disabled: Story = { ...Default, args: { disabled: true } };
-
-export const ApprovedStates: Story = {
-  play: async ({ canvas, userEvent }) => {
+export const Label: Story = {
+  args: { "aria-label": undefined, children: "Weekly", presentation: "label" },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: "Weekly" });
     await userEvent.tab();
-    const toggle = canvas.getByRole("button", { name: /^Bold$/ });
-    await expect(toggle).toHaveFocus();
+    await expect(button).toHaveFocus();
     await userEvent.keyboard(" ");
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(args.onPressedChange).toHaveBeenCalledWith(true);
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
   render: () => (
-    <div className="flex gap-sm">
-      <Toggle aria-label="Bold">
-        <Bold aria-hidden="true" />
-      </Toggle>
-      <Toggle aria-label="Bold (pressed)" defaultPressed>
-        <Bold aria-hidden="true" />
-      </Toggle>
-      <Toggle aria-label="Bold (disabled)" disabled>
-        <Bold aria-hidden="true" />
-      </Toggle>
-    </div>
+    <VariantGallery
+      variants={[
+        [
+          "Icon",
+          <Toggle aria-label="Bold" key="Icon">
+            B
+          </Toggle>,
+        ],
+        [
+          "Icon · pressed",
+          <Toggle aria-label="Bold enabled" defaultPressed key="Icon · pressed">
+            B
+          </Toggle>,
+        ],
+        [
+          "Icon · disabled",
+          <Toggle aria-label="Bold unavailable" disabled key="Icon · disabled">
+            B
+          </Toggle>,
+        ],
+        [
+          "Label",
+          <Toggle key="Label" presentation="label">
+            Weekly
+          </Toggle>,
+        ],
+        [
+          "Label · pressed",
+          <Toggle defaultPressed key="Label · pressed" presentation="label">
+            Monthly
+          </Toggle>,
+        ],
+        [
+          "Label · disabled",
+          <Toggle disabled key="Label · disabled" presentation="label">
+            Yearly
+          </Toggle>,
+        ],
+      ]}
+    />
   ),
 };

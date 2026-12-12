@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { SectionHeading } from "@shared/ui/typography";
+import { SectionHeading } from "@shared/ui_old/typography";
 
 import { sectionLibrary } from "../.storybook/section-library";
 
@@ -96,7 +96,7 @@ export const PortfolioAndResume: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("link", { name: /^Experience$/ })).toHaveAttribute(
       "href",
-      "./?path=/story/ui-sections-experience--role-dossier",
+      "./?path=/story/ui-old-sections-experience--role-dossier",
     );
     await expect(
       canvas.getByRole("heading", { name: /^Project facts · Case study$/ }),

@@ -1,219 +1,256 @@
-import { type CSSProperties, useState } from "react";
+import type { ReactNode } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
 
-import { fitnessCompanionFeatures, studioCompanionFeatures } from "@shared/config";
-
-import { Button } from "../../actions/button";
-import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
+import { ThemeScope } from "../../theme/theme-scope";
+import type { AgentAvatarActivity } from "../agent-avatar";
+import { AgentNotice } from "../agent-notice";
 import { AgentCompanion } from "./AgentCompanion";
-import type { AgentCompanionProps, AgentFeature } from "./types";
 
 const meta = {
-  args: { agent: "studio", label: "Open Studio assistant" },
-  component: Preview,
-  parameters: { layout: "fullscreen" },
+  args: { agent: "studio", onOpen: fn(), placement: "inline", size: 84 },
+  argTypes: {
+    activity: {
+      control: "select",
+      options: ["idle", "listening", "thinking", "writing", "happy", "error"],
+    },
+    placement: { control: "select", options: ["floating", "inline", "composer"] },
+  },
+  component: AgentCompanion,
+  parameters: { layout: "padded" },
+  tags: ["autodocs"],
   title: "UI/Chat/Agent Companion",
-} satisfies Meta<typeof Preview>;
+} satisfies Meta<typeof AgentCompanion>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
-function Preview(props: Pick<AgentCompanionProps, "agent" | "guide" | "label" | "notice">) {
-  const [open, setOpen] = useState(false);
+const activities: AgentAvatarActivity[] = [
+  "idle",
+  "listening",
+  "thinking",
+  "writing",
+  "happy",
+  "error",
+];
 
+const tip = (
+  <AgentNotice
+    actionLabel="Open chat"
+    message="Want a hand with the opening line of your profile?"
+    onDismiss={fn()}
+    title="Polish your summary"
+    type="tip"
+  />
+);
+
+/** A phone-sized scenario screen like the Figma interaction review, with the robot bottom right. */
+function Screen({
+  children,
+  companion,
+  kicker,
+  title,
+}: {
+  children?: ReactNode;
+  companion: ReactNode;
+  kicker: string;
+  title: string;
+}) {
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Assistant companion</h1>
-      <p>Select the character to open its chat. Drag it side to side to move it.</p>
-      {!open && props.notice && (
-        <Card id="activity" style={{ marginBlockStart: "1rem", maxWidth: "24rem" }} tabIndex={-1}>
-          <CardHeader>
-            <CardTitle>Today’s activity</CardTitle>
-          </CardHeader>
-          <CardContent>{props.notice.message}</CardContent>
-        </Card>
-      )}
-      <section aria-label="Assistant chat preview" hidden={!open}>
-        <h2>{props.label.replace(/^Open /, "")}</h2>
-        <p>How can I help you today?</p>
-        <Button onClick={() => setOpen(false)} type="button" variant="outline">
-          Close chat
-        </Button>
-      </section>
-      <div hidden={open}>
-        <AgentCompanion {...props} onOpen={() => setOpen(true)} />
+    <div className="flex min-h-[520px] w-[320px] flex-col rounded-xl border border-border bg-background p-4 text-foreground">
+      <div className="border-b border-border pb-3">
+        <p className="text-sm font-semibold">MyDevStudio</p>
+        <p className="text-xs text-muted-foreground">{kicker}</p>
       </div>
-    </main>
+      <h2 className="mt-4 text-xl font-semibold">{title}</h2>
+      <div className="mt-3 grid gap-3">{children}</div>
+      <div className="mt-auto flex justify-end pt-24">{companion}</div>
+    </div>
   );
 }
 
-export const Studio: Story = {};
+function Draft() {
+  return (
+    <div className="rounded-lg border border-border bg-card p-3">
+      <p className="text-xs text-muted-foreground">Profile draft</p>
+      <p className="text-base font-semibold">Frontend engineer</p>
+      <p className="text-sm text-muted-foreground">
+        I build accessible tools for creators and small teams.
+      </p>
+    </div>
+  );
+}
 
-export const Portfolio: Story = {
-  args: { agent: "portfolio", label: "Open portfolio assistant" },
-};
-
-export const FitnessReminder: Story = {
-  args: {
-    agent: "fitness",
-    guide: {
-      context: "Today",
-      features: fitnessCompanionFeatures,
-      id: "storybook-fitness-reminder",
-      title: "My Fitness Studio feature guide",
-    },
-    label: "Open Fitness assistant",
-    notice: {
-      action: { href: "#activity", label: "View activity" },
-      id: "afternoon-walk",
-      message: "Afternoon walk",
-      title: "Activity reminder",
-    },
+/** At rest: the robot floats and waves. Hover or focus it to see its name. */
+export const Default: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open Studio assistant" }));
+    await expect(args.onOpen).toHaveBeenCalledTimes(1);
   },
 };
 
-const motionCharacters = [
-  { agent: "studio", label: "Studio" },
-  { agent: "portfolio", label: "Portfolio" },
-  { agent: "fitness", label: "Fitness" },
-] as const;
+/** A feature tip as a speech bubble pointing at the robot, with the unread dot. */
+export const FeatureTip: Story = {
+  args: { notice: tip },
+  render: (args) => (
+    <div className="flex justify-end pt-48">
+      <AgentCompanion {...args} />
+    </div>
+  ),
+};
 
-function MotionPreview() {
-  const [replay, setReplay] = useState(0);
-  const [chat, setChat] = useState("");
+/** The six reactions, as on the Figma "Six reactions" board. */
+export const SixReactions: Story = {
+  render: (args) => (
+    <div className="grid w-fit grid-cols-2 gap-3 sm:grid-cols-3">
+      {activities.map((activity) => (
+        <div
+          className="grid justify-items-center gap-2 rounded-lg border border-border bg-card p-4"
+          key={activity}
+        >
+          <AgentCompanion {...args} activity={activity} />
+          <span className="text-xs capitalize text-muted-foreground">{activity}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
 
-  return (
-    <main style={{ display: "grid", gap: "1.25rem", justifyItems: "center", padding: "2rem 1rem" }}>
-      <h1>Meet the assistant companions</h1>
-      <div
-        key={replay}
-        style={
-          {
-            "--agent-launcher-size": "clamp(3.5rem, 20vw, 8rem)",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "clamp(0.75rem, 5vw, 2rem)",
-            justifyContent: "center",
-            paddingBlock: "1.25rem",
-          } as CSSProperties
-        }
+/** Studio scenarios from the interaction review: at rest, tip, thinking, writing and interrupted. */
+export const Scenarios: Story = {
+  parameters: { layout: "fullscreen" },
+  render: (args) => (
+    <div className="flex flex-wrap gap-4 p-4">
+      <Screen
+        companion={<AgentCompanion {...args} size={60} />}
+        kicker="Profile editor"
+        title="Professional summary"
       >
-        {motionCharacters.map(({ agent, label }) => (
-          <div key={agent} style={{ display: "grid", gap: "0.75rem", justifyItems: "center" }}>
-            <AgentCompanion
-              agent={agent}
-              label={`Open ${label} assistant`}
-              onOpen={() => setChat(label)}
-              placement="inline"
-            />
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
-      <Button onClick={() => setReplay((value) => value + 1)} type="button" variant="outline">
-        Replay entrance
-      </Button>
-      {chat && (
-        <Card aria-label="Assistant chat preview" role="region">
-          <CardHeader>
-            <CardTitle>{chat} assistant</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>How can I help you today?</p>
-            <Button onClick={() => setChat("")} type="button" variant="outline">
-              Close chat
-            </Button>
-          </CardContent>
-        </Card>
+        <Draft />
+      </Screen>
+      <Screen
+        companion={<AgentCompanion {...args} notice={tip} size={60} />}
+        kicker="Profile editor"
+        title="Professional summary"
+      >
+        <Draft />
+      </Screen>
+      <Screen
+        companion={<AgentCompanion {...args} activity="thinking" size={60} />}
+        kicker="Private workspace"
+        title="Studio chat"
+      >
+        <p className="text-sm text-muted-foreground">Reading your draft…</p>
+      </Screen>
+      <Screen
+        companion={<AgentCompanion {...args} activity="writing" size={60} />}
+        kicker="Private workspace"
+        title="Studio chat"
+      >
+        <p className="text-sm text-muted-foreground">
+          I build accessible web tools that help creators…
+        </p>
+      </Screen>
+      <Screen
+        companion={<AgentCompanion {...args} activity="error" size={60} />}
+        kicker="Private workspace"
+        title="Studio chat"
+      >
+        <p className="text-sm">Your draft is safe. Try sending your question again.</p>
+      </Screen>
+    </div>
+  ),
+};
+
+/** Sizes, sides and tips on or off, as on the Figma "Access and editing" board. */
+export const AccessAndEditing: Story = {
+  render: (args) => (
+    <div className="grid w-fit grid-cols-2 gap-4 lg:grid-cols-4">
+      {([60, 84] as const).flatMap((size) =>
+        (["right", "left"] as const).flatMap((side) =>
+          ([true, false] as const).map((tips) => (
+            <div
+              className="flex min-h-[300px] w-[220px] flex-col rounded-lg border border-border bg-card p-3"
+              key={`${size}-${side}-${tips}`}
+            >
+              <span className="text-xs text-muted-foreground">{`${size} px · ${side} · tips ${tips ? "on" : "off"}`}</span>
+              <div
+                className={
+                  side === "left" ? "mt-auto flex justify-start" : "mt-auto flex justify-end"
+                }
+              >
+                <AgentCompanion
+                  {...args}
+                  defaultSide={side}
+                  notice={
+                    tips ? (
+                      <AgentNotice
+                        message="Pick a colour and font in one place."
+                        title="Theme customizer"
+                        type="tip"
+                      />
+                    ) : undefined
+                  }
+                  size={size}
+                />
+              </div>
+            </div>
+          )),
+        ),
       )}
-    </main>
-  );
-}
-
-export const Motion: Story = {
-  render: () => <MotionPreview />,
+    </div>
+  ),
 };
 
-export const StudioFeatureGuide: Story = {
-  args: {
-    guide: {
-      context: "Home",
-      features: studioCompanionFeatures,
-      id: "storybook-studio-features",
-      progressHref: "/feature-guide-fixture",
-      progressRequest: demoProgress(studioCompanionFeatures, ["workspace", "examples"]),
-      suggestions: [
-        {
-          action: { href: "#draft", label: "Draft with Studio" },
-          group: "Draft suggestions",
-          id: "missing-intro",
-          message:
-            "If you want, I can help you fill in your short introduction using the details you provide.",
-          title: "Add your short introduction",
-        },
-      ],
-      title: "MyDevStudio feature guide",
-    },
+/** Light, Dark and the Cyan palette, as on the Chat theme review. */
+export const Themes: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap gap-4">
+      {(
+        [
+          ["light", undefined, "Light"],
+          ["dark", undefined, "Dark"],
+          ["light", "cyan", "Cyan"],
+        ] as const
+      ).map(([mode, brand, label]) => (
+        <ThemeScope
+          brand={brand}
+          className="grid min-h-[320px] w-[320px] content-between justify-items-end rounded-lg border border-border bg-background p-4"
+          key={label}
+          mode={mode}
+        >
+          <span className="justify-self-start text-xs text-muted-foreground">{label}</span>
+          <AgentCompanion {...args} notice={tip} />
+        </ThemeScope>
+      ))}
+    </div>
+  ),
+};
+
+/** Beside a composer the robot is a still picture of what the assistant is doing. */
+export const Composer: Story = {
+  args: { activity: "writing", placement: "composer" },
+};
+
+/** The real floating companion: drag it, dock it to the other side or resize it. */
+export const Floating: Story = {
+  args: { notice: tip, placement: "floating", size: undefined },
+  parameters: { layout: "fullscreen" },
+  play: async ({ canvas, userEvent }) => {
+    // The side is saved per visitor, so start from whichever side the companion is on.
+    const dock = canvas.getByRole("button", { name: /^Move companion to the / });
+    const root = dock.closest('[data-slot="agent-companion"]');
+    const before = root?.getAttribute("data-side");
+    await userEvent.click(dock);
+    await expect(root).toHaveAttribute("data-side", before === "left" ? "right" : "left");
   },
+  render: (args) => (
+    <div className="min-h-[640px] bg-background p-6">
+      <p className="text-sm text-muted-foreground">
+        Drag the robot, use the arrows to dock it, or the resize handle to change its size.
+      </p>
+      <AgentCompanion {...args} />
+    </div>
+  ),
 };
-
-export const FitnessFeatureGuide: Story = {
-  args: {
-    agent: "fitness",
-    guide: {
-      context: "Today",
-      features: fitnessCompanionFeatures,
-      id: "storybook-fitness-features",
-      progressHref: "/feature-guide-fixture",
-      progressRequest: demoProgress(fitnessCompanionFeatures, ["private", "agenda"]),
-      title: "My Fitness Studio feature guide",
-    },
-    label: "Open Fitness assistant",
-  },
-};
-
-function demoProgress(features: readonly AgentFeature[], initial: string[]): typeof fetch {
-  const completed = new Set(initial);
-  return async (_input, options) => {
-    if (options?.method !== "POST") return Response.json({ completed: [...completed], features });
-    const { ids } = JSON.parse(String(options.body)) as { ids: string[] };
-    for (const id of ids) completed.add(id);
-    return new Response(null, { status: 204 });
-  };
-}
-
-function ReactionsPreview() {
-  const [activity, setActivity] = useState<NonNullable<AgentCompanionProps["activity"]>>("idle");
-  return (
-    <main style={{ display: "grid", gap: "2rem", justifyItems: "center", padding: "2rem" }}>
-      <h1>Companion reactions</h1>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-        {(["idle", "listening", "thinking", "writing", "happy", "error"] as const).map((state) => (
-          <Button
-            aria-pressed={activity === state}
-            key={state}
-            onClick={() => setActivity(state)}
-            variant="outline"
-          >
-            {state}
-          </Button>
-        ))}
-      </div>
-      <div style={{ display: "flex", gap: "2rem" }}>
-        {motionCharacters.map(({ agent, label }) => (
-          <AgentCompanion
-            activity={activity}
-            agent={agent}
-            key={agent}
-            label={label}
-            placement="composer"
-          />
-        ))}
-      </div>
-    </main>
-  );
-}
-
-export const Reactions: Story = { render: () => <ReactionsPreview /> };

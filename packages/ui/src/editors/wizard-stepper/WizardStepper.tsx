@@ -6,7 +6,7 @@ export type WizardStepState = "complete" | "current" | "upcoming" | "error";
 export type WizardStepItemProps = { className?: string; state: WizardStepState; title: string };
 
 export function WizardStepItem({ className, state, title }: WizardStepItemProps) {
-  const current = state === "current";
+  const current = state === "current" || state === "error";
   return (
     <li
       aria-current={current ? "step" : undefined}
@@ -26,7 +26,7 @@ export function WizardStepItem({ className, state, title }: WizardStepItemProps)
             : state === "error"
               ? "h-1.5 bg-destructive"
               : "bg-primary",
-          current ? "h-1.5" : state === "error" ? "" : "h-1",
+          current ? "h-1.5" : "h-1",
         )}
       />
       <span
@@ -37,7 +37,7 @@ export function WizardStepItem({ className, state, title }: WizardStepItemProps)
             : state === "upcoming"
               ? "text-muted-foreground"
               : "text-foreground",
-          state === "error" && "text-destructive",
+          state === "error" && "text-destructive-text",
         )}
       >
         {title}
@@ -52,7 +52,9 @@ export type WizardStepperProps = {
   current: number;
   error?: boolean;
   errorMessage?: string;
-  steps: WizardStep[];
+  label?: string;
+  steps: readonly WizardStep[];
+  viewport?: "desktop" | "mobile";
 };
 
 /** Setup / publish progress. The current step is marked with aria-current. */
@@ -61,19 +63,22 @@ export function WizardStepper({
   current,
   error = false,
   errorMessage,
+  label = "Progress",
   steps,
+  viewport = "desktop",
 }: WizardStepperProps) {
   return (
     <nav
-      aria-label="Progress"
+      aria-label={label}
       className={cn(
         "flex flex-col gap-4 rounded-md border border-border bg-card px-5 py-[18px]",
         className,
       )}
       data-slot="wizard-stepper"
       data-state={error ? "error" : "normal"}
+      data-viewport={viewport}
     >
-      <ol className="flex gap-4">
+      <ol className={cn("flex gap-md", viewport === "mobile" && "gap-s")}>
         {steps.map((step, index) => {
           const position = index + 1;
           const state: WizardStepState =
@@ -88,7 +93,7 @@ export function WizardStepper({
         })}
       </ol>
       <p
-        className={cn("text-xs", error ? "text-destructive" : "text-muted-foreground")}
+        className={cn("text-xs", error ? "text-destructive-text" : "text-muted-foreground")}
         role={error ? "alert" : undefined}
       >
         {error && errorMessage ? errorMessage : `Step ${current} of ${steps.length}`}

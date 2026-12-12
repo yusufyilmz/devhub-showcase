@@ -1,39 +1,56 @@
-import type { ComponentProps } from "react";
-
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { Slot } from "@radix-ui/react-slot";
-import type { VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-import { buttonVariants } from "./styles";
+import { ButtonElement } from "./ButtonElement";
+import { ExpressiveButton } from "./ExpressiveButton";
+import { buttonVariants, iconButtonVariants } from "./styles";
+import type { ButtonProps } from "./types";
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  asChild = false,
-  type,
-  unstyled = false,
-  ...props
-}: ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean; unstyled?: boolean }) {
-  const Comp = asChild ? Slot : ButtonPrimitive;
-  if (unstyled) {
-    return (
-      <Comp className={className} type={asChild ? undefined : (type ?? "button")} {...props} />
-    );
+export type { ButtonProps } from "./types";
+
+export function Button(props: ButtonProps) {
+  if (props.presentation === "expressive") {
+    const { presentation: _, ...expressiveProps } = props;
+    return <ExpressiveButton {...expressiveProps} />;
   }
 
+  const {
+    className,
+    variant = "default",
+    size = "default",
+    loading = false,
+    loadingLabel,
+    unstyled = false,
+    disabled,
+    children,
+    startIcon,
+    endIcon,
+    presentation,
+    ...buttonProps
+  } = props;
+  const classes =
+    presentation === "icon"
+      ? iconButtonVariants({ size: props.size, variant: props.variant })
+      : buttonVariants({ size: props.size, variant: props.variant });
+
   return (
-    <Comp
-      className={cn(buttonVariants({ className, size, variant }))}
-      data-size={size}
-      data-slot="button"
-      data-variant={variant}
-      type={asChild ? undefined : (type ?? "button")}
-      {...props}
-    />
+    <ButtonElement
+      className={
+        unstyled
+          ? className
+          : cn(classes, !disabled && !loading && "motion-press", loading && "relative", className)
+      }
+      data-size={unstyled ? undefined : size}
+      data-slot={unstyled ? undefined : "button"}
+      data-variant={unstyled ? undefined : variant}
+      disabled={disabled}
+      loading={loading}
+      loadingLabel={loadingLabel}
+      showLoadingIndicator={!unstyled}
+      {...buttonProps}
+    >
+      {startIcon}
+      {children}
+      {endIcon}
+    </ButtonElement>
   );
 }
-
-export { Button, buttonVariants };

@@ -1,7 +1,6 @@
-export type {
-  WizardStep,
-  WizardStepItemProps,
-  WizardStepperProps,
-  WizardStepState,
+export {
+  type WizardStep,
+  WizardStepper,
+  type WizardStepperProps,
+  type WizardStepState,
 } from "./WizardStepper";
-export { WizardStepItem, WizardStepper } from "./WizardStepper";

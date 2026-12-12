@@ -2,8 +2,8 @@
 
 import { type FC, useEffect, useState } from "react";
 
-import { StudioButton } from "@shared/ui/studio-button";
-import { Typography } from "@shared/ui/typography";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";

@@ -1,13 +1,8 @@
 export {
   Flex,
-  FlexBetween,
-  FlexCenter,
-  FlexCol,
-  FlexGrid,
-  FlexInline,
+  type FlexAlign,
+  type FlexDirection,
+  type FlexGap,
+  type FlexJustify,
   type FlexProps,
-  FlexRow,
-  FlexSpaced,
-  FlexStack,
-  FlexWrap,
 } from "./Flex";

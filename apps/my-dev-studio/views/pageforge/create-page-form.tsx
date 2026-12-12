@@ -6,7 +6,7 @@ import { getMessages, type Locale } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 type State = { title: string; error?: string };
 

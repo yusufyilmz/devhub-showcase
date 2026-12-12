@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 import { lotSlug } from "@shared/mezatonline-lib/services/auction";
 import { listingCategories } from "@shared/mezatonline-lib/services/listing-policy";
+import { Label } from "@shared/ui/label";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,9 +15,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@shared/ui/dropdown-menu";
-import { Label } from "@shared/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
+} from "@shared/ui_old/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui_old/popover";
 import { cn } from "cn";
 import { Menu, Palette, Search } from "lucide-react";
 

@@ -11,7 +11,7 @@
 
 ## Opt-in implementation
 
-The typed presets live in `packages/ui/src/lib/motion.ts` as shared UI implementation. App components can use Framer Motion through the app's dependency. Follow the existing duration and reduced-motion behavior when integrating marketplace effects.
+The typed presets live in `packages/ui_old/src/lib/motion.ts` as shared UI implementation. App components can use Framer Motion through the app's dependency. Follow the existing duration and reduced-motion behavior when integrating marketplace effects.
 
 Call Framer Motion's `useReducedMotion()` in a client component. Render readable content immediately with no displacement, scale or staggering when reduced motion is enabled. Keep critical server-rendered actions visible before hydration.
 

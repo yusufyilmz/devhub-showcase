@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { StudioButton } from "@shared/ui/studio-button";
-import { ThemeScope } from "@shared/ui-v2/theme-scope";
+import { ThemeScope } from "@shared/ui/theme-scope";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { foundations, GuidePage, repository, StoryLink } from "./guide";
 
@@ -14,7 +14,7 @@ const meta = {
     controls: { disable: true },
     layout: "fullscreen",
   },
-  title: "Foundations",
+  title: "Storybook/Guide/Foundations",
 } satisfies Meta;
 
 export default meta;
@@ -33,7 +33,7 @@ export const Overview: Story = {
       <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
         {foundations.map(({ id, label, description }) => (
           <li className="grid content-start gap-s rounded-lg border bg-card p-md" key={id}>
-            <StoryLink id={`foundations--${id}`}>{label}</StoryLink>
+            <StoryLink id={`storybook-guide-foundations--${id}`}>{label}</StoryLink>
             <span className="text-sm text-muted-foreground">{description}</span>
           </li>
         ))}
@@ -43,7 +43,7 @@ export const Overview: Story = {
           Browse token source
         </a>
         {" · "}
-        <StoryLink id="ui-v2-typography-sectionheading--default">Typography specimens</StoryLink>
+        <StoryLink id="ui-sections-section-heading--default">Typography specimens</StoryLink>
       </p>
     </GuidePage>
   ),
@@ -258,9 +258,7 @@ export const Motion: Story = {
         ))}
       </dl>
       <MotionSample />
-      <StoryLink id="ui-v2-foundations-motion--default">
-        Browse interactive motion presets
-      </StoryLink>
+      <StoryLink id="ui-motion--default">Browse interactive motion presets</StoryLink>
     </GuidePage>
   ),
 };

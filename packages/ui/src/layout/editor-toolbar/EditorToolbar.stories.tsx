@@ -1,74 +1,140 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { useState } from "react";
 
-import { type EditorSaveStatus, EditorToolbar } from "./EditorToolbar";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
+
+import { Button } from "../../actions/button";
+import { ThemeScope } from "../../theme/theme-scope";
+import { type EditorSaveStatus, EditorToolbar, editorSaveStatuses } from "./EditorToolbar";
+
+const noop = () => {};
 
 const meta = {
   args: {
-    onAddPage: fn(),
-    onHome: fn(),
-    onMenu: fn(),
-    onPreview: fn(),
-    onSave: fn(),
-    pageName: "Home",
+    onAddPage: noop,
+    onHome: noop,
+    onMenu: noop,
+    onPreview: noop,
+    onSave: noop,
+    pageName: "Olive Kitchen",
+    status: "draft",
+  },
+  argTypes: {
+    size: { control: "inline-radio", options: ["auto", "compact", "wide"] },
+    status: { control: "select", options: [...editorSaveStatuses] },
   },
   component: EditorToolbar,
-  parameters: {
-    design: {
-      type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-24180",
-    },
-    layout: "fullscreen",
-  },
+  parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Layout/Editor Toolbar",
 } satisfies Meta<typeof EditorToolbar>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const statuses = [
-  "draft",
-  "unsaved",
-  "saving",
-  "saved",
-  "failed",
-  "stale",
-] as const satisfies readonly EditorSaveStatus[];
+export const Default: Story = {};
 
-function storyAtWidth(width: number, longName?: string): Story {
-  return {
-    render: (args) => (
-      <div className="grid max-w-full gap-sm" style={{ width }}>
-        {statuses.map((status) => (
-          <EditorToolbar
-            {...args}
-            key={status}
-            pageName={longName ?? args.pageName}
-            status={status}
-          />
-        ))}
-      </div>
-    ),
-  };
+export const Compact: Story = { args: { size: "compact" } };
+
+export const NarrowTranslatedTitle: Story = {
+  args: {
+    pageName: "Ressources et paramètres de publication du site",
+    size: "compact",
+    status: "failed",
+  },
+  render: (args) => (
+    <div className="w-full max-w-[320px]">
+      <EditorToolbar {...args} />
+    </div>
+  ),
+};
+
+export const Wide: Story = { args: { size: "wide" } };
+
+export const Statuses: Story = {
+  render: (args) => (
+    <div className="grid gap-s">
+      {editorSaveStatuses.map((status) => (
+        <EditorToolbar {...args} key={status} showPages={false} status={status} />
+      ))}
+    </div>
+  ),
+};
+
+export const WithoutPages: Story = { args: { showPages: false } };
+
+const reviewStatuses = ["unsaved", "saving", "saved", "failed", "stale"] as const;
+
+export const ReviewedSaveStates: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap gap-lg">
+      {(["light", "dark"] as const).map((mode) => (
+        <ThemeScope
+          className="grid w-full max-w-[375px] gap-md rounded-lg border p-md"
+          key={mode}
+          mode={mode}
+        >
+          <h2 className="text-lg font-semibold capitalize">Save states · {mode}</h2>
+          {reviewStatuses.map((status) => (
+            <EditorToolbar
+              {...args}
+              key={status}
+              pagesLabel={`Pages · ${mode} · ${status}`}
+              size="compact"
+              status={status}
+            />
+          ))}
+        </ThemeScope>
+      ))}
+    </div>
+  ),
+};
+
+function SaveLifecycleExample(props: React.ComponentProps<typeof EditorToolbar>) {
+  const [status, setStatus] = useState<EditorSaveStatus>("unsaved");
+
+  return (
+    <div className="grid w-full max-w-[375px] gap-sm">
+      <EditorToolbar {...props} onSave={() => setStatus("saving")} size="compact" status={status} />
+      {status === "saving" && (
+        <fieldset
+          aria-label="Simulated save outcomes"
+          className="m-0 flex flex-wrap gap-s border-0 p-0"
+        >
+          <Button onClick={() => setStatus("saved")} size="sm" variant="outline">
+            Succeed
+          </Button>
+          <Button onClick={() => setStatus("failed")} size="sm" variant="outline">
+            Fail
+          </Button>
+        </fieldset>
+      )}
+      {status === "saved" && (
+        <Button className="w-fit" onClick={() => setStatus("unsaved")} size="sm" variant="outline">
+          Edit again
+        </Button>
+      )}
+    </div>
+  );
 }
 
-export const Wide: Story = storyAtWidth(1160);
-export const Compact: Story = storyAtWidth(
-  320,
-  "İstanbul restoranları ve özel davetler için hazırlık sayfası",
-);
-export const Dark: Story = { ...storyAtWidth(734), globals: { brand: "platform", mode: "dark" } };
-export const Retry: Story = {
-  args: { status: "failed" },
-  play: async ({ args, canvas, userEvent }) => {
-    await expect(canvas.getByRole("status")).toHaveTextContent("Failed");
+export const SaveLifecycle: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const save = () => canvas.getByRole("button", { name: "Save page" });
+    const status = canvas.getByRole("status");
+    await userEvent.click(save());
+    await expect(status).toHaveTextContent("Saving…");
+    await expect(canvas.getByRole("button", { name: "Saving…" })).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Fail" }));
+    await expect(status).toHaveTextContent("Save failed");
     await userEvent.click(canvas.getByRole("button", { name: "Retry save" }));
-    await expect(args.onSave).toHaveBeenCalledOnce();
+    await expect(status).toHaveTextContent("Saving…");
+    await userEvent.click(canvas.getByRole("button", { name: "Succeed" }));
+    await expect(status).toHaveTextContent("All changes saved");
+    await expect(save()).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Edit again" }));
+    await expect(status).toHaveTextContent("Unsaved changes");
+    await expect(save()).toBeEnabled();
   },
-};
-export const Stale: Story = {
-  args: { status: "stale" },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("button", { name: "Save page" })).toBeDisabled();
-  },
+  render: (args) => <SaveLifecycleExample {...args} />,
 };

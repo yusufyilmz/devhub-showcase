@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { listManagedPortfolios } from "@shared/lib/services/managed-portfolios";
-import { StudioHeading } from "@shared/ui/portfolio";
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioHeading } from "@shared/ui_old/portfolio";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { CreatePortfolioDialog } from "@/views/porfolio/CreatePortfolioDialog";
 

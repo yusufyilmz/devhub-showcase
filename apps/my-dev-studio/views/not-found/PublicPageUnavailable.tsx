@@ -3,9 +3,9 @@ import "./public-page-unavailable.css";
 import { House, Lock, LogIn } from "lucide-react";
 
 import { getMessages, type Locale } from "@shared/i18n";
-import { Card } from "@shared/ui/cards";
-import { Background } from "@shared/ui/layout";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Card } from "@shared/ui_old/cards";
+import { Background } from "@shared/ui_old/layout";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 export function PublicPageUnavailable({
   locale,

@@ -1,51 +1,114 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { Button } from "../../actions/button";
-import { TextField } from "../text-field";
-import { Form } from "./form";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { Input } from "../input";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "./index";
 
-function ProjectForm({ localized = false }: { localized?: boolean }) {
-  const form = useForm({ defaultValues: { name: "" } });
-  const [saved, setSaved] = useState("");
+type ProjectValues = { name: string };
+
+function ProjectFormExample({
+  initialName = "",
+  initiallySaved = false,
+  showInitialError = false,
+}: {
+  initialName?: string;
+  initiallySaved?: boolean;
+  showInitialError?: boolean;
+}) {
+  const [saved, setSaved] = useState(initiallySaved ? initialName : undefined);
+  const form = useForm<ProjectValues>({
+    defaultValues: { name: initialName },
+    mode: "onChange",
+  });
+  const { trigger } = form;
+
+  useEffect(() => {
+    if (showInitialError) trigger("name");
+  }, [showInitialError, trigger]);
+
   return (
     <Form {...form}>
       <form
-        className="grid w-full justify-items-start gap-md"
-        lang={localized ? "tr" : "en"}
-        onSubmit={form.handleSubmit(({ name }) => setSaved(name))}
-        style={{ maxWidth: localized ? 254 : 240 }}
+        className="grid w-80 max-w-full gap-(--spacing-md)"
+        noValidate
+        onSubmit={form.handleSubmit((values) => setSaved(values.name))}
       >
-        <TextField
-          helperText={
-            localized
-              ? "Yayımlamadan önce daha sonra değiştirebilirsiniz."
-              : "You can change this before you publish."
-          }
-          label={localized ? "Yayımlamak istediğiniz portfolyonun tam proje adı" : "Project name"}
-          placeholder="Enter a name"
-          {...form.register("name")}
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Project name</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter a name" {...field} />
+              </FormControl>
+              <FormDescription>Use a short, descriptive name.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+          rules={{
+            minLength: { message: "Use at least 3 characters.", value: 3 },
+            required: "Enter a project name.",
+          }}
         />
-        <Button type="submit">{localized ? "Değişiklikleri kaydet" : "Save changes"}</Button>
-        {saved && <output>{saved}</output>}
+        <div className="flex justify-start">
+          <Button type="submit">Save changes</Button>
+        </div>
+        {saved ? <p className="text-sm text-foreground">Saved: {saved}</p> : null}
       </form>
     </Form>
   );
 }
 
-const meta = { component: ProjectForm, title: "UI/Forms/Form" } satisfies Meta<typeof ProjectForm>;
+const meta = {
+  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  tags: ["autodocs"],
+  title: "UI/Forms/Form",
+} satisfies Meta;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ApprovedLayout: Story = {
-  play: async ({ canvas }) => {
-    await userEvent.type(canvas.getByRole("textbox", { name: "Project name" }), "Portfolio");
+export const Default: Story = { render: () => <ProjectFormExample /> };
+
+export const Interaction: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
-    await expect(canvas.getByRole("status")).toHaveTextContent("Portfolio");
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("Enter a project name.");
+    await userEvent.type(canvas.getByRole("textbox", { name: "Project name" }), "Studio site");
+    await expect(canvas.queryByRole("alert")).toBeNull();
   },
+  render: () => <ProjectFormExample />,
 };
 
-export const LocalizedLayout: Story = { args: { localized: true } };
+export const AllVariants: Story = {
+  render: () => (
+    <VariantGallery
+      variants={[
+        ["Empty form", <ProjectFormExample key="Empty form" />],
+        [
+          "Validation error",
+          <ProjectFormExample initialName="UI" key="Validation error" showInitialError />,
+        ],
+        [
+          "Saved project",
+          <ProjectFormExample initiallySaved initialName="Studio site" key="Saved project" />,
+        ],
+      ]}
+    />
+  ),
+};

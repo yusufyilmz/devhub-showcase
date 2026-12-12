@@ -12,7 +12,7 @@
 | `@shared/notifications/server` | Server-only VAPID sender, restricted push endpoint validation, subscription fingerprint and lease-aware delivery queue contract |
 | `@shared/notifications/worker` | Generates a service worker for visible push, safe click navigation, receipt-based foreground deduplication and public offline fallback |
 
-No React, Supabase, fitness scheduling, user identity or database access is required by the package. Apps own authorization, persistence, scheduling and their manifest. The companion `@shared/ui/notification-preferences` accepts presentation props and callbacks; it does not choose an API or store subscriptions.
+No React, Supabase, fitness scheduling, user identity or database access is required by the package. Apps own authorization, persistence, scheduling and their manifest. The companion `@shared/ui_old/notification-preferences` accepts presentation props and callbacks; it does not choose an API or store subscriptions.
 
 ## Generated package reference
 

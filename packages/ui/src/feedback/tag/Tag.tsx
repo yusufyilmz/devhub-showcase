@@ -1,66 +1,115 @@
-/** Adapted from Once UI (MIT). Copyright (c) 2024-2025 Once UI. */
-"use client";
+import type { ComponentProps, ReactNode } from "react";
 
-import "./tag.css";
-
-import { cn } from "cn";
+import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 
-import { StudioButton } from "../../actions/studio-button";
-import { sizes, tagStyles, variants } from "./styles";
-import type { TagProps } from "./types";
+import { cn } from "../../theme/cn";
 
+export const tagVariants = cva(
+  "inline-flex max-w-full items-center gap-s rounded-full border font-medium whitespace-nowrap shadow-sm",
+  {
+    defaultVariants: { size: "s", variant: "neutral" },
+    variants: {
+      size: {
+        l: "h-8.5 px-sm text-sm leading-5",
+        m: "h-6.5 px-s text-xs leading-4",
+        s: "h-5.5 px-1.5 text-xs leading-4",
+      },
+      variant: {
+        brand: "border-primary bg-primary/10 text-foreground",
+        danger: "border-destructive bg-destructive/10 text-foreground",
+        info: "border-info bg-info/10 text-foreground",
+        neutral: "border-border bg-muted text-foreground",
+        success: "border-success bg-success/10 text-foreground",
+        warning: "border-warning bg-warning/10 text-foreground",
+      },
+    },
+  },
+);
+
+export type TagVariants = VariantProps<typeof tagVariants>;
+
+export type TagProps = Omit<ComponentProps<"span">, "children"> &
+  TagVariants & {
+    /** Chips keep a fixed height and expose selection and keyboard focus. */
+    presentation?: "tag" | "chip";
+    /** Preview the focus ring without moving browser focus. */
+    focused?: boolean;
+    /** Visible text of the tag. */
+    label: ReactNode;
+    /** Makes the label a button. Use only when the tag is an action, such as a filter. */
+    onClick?: () => void;
+    /** Shows a remove button. Use only when the tag can be removed. */
+    onRemove?: () => void;
+    /** Accessible name for the remove button. Defaults to "Remove <label>". */
+    removeLabel?: string;
+    /** Pressed state for a clickable, toggleable tag. */
+    selected?: boolean;
+    /** Adds the shiny highlight used for featured tags. Decorative only. */
+    shiny?: boolean;
+  };
+
+/** A short label for a category, skill or attribute. Colour always comes with its text. */
 export function Tag({
-  children,
   className,
   label,
   onClick,
   onRemove,
   removeLabel,
-  selected,
+  presentation = "tag",
+  focused = false,
+  selected = presentation === "chip" ? true : undefined,
   shiny = false,
-  size = "m",
-  variant = "neutral",
+  size = presentation === "chip" ? "m" : "s",
+  variant = presentation === "chip" && selected ? "brand" : "neutral",
+  ...props
 }: TagProps) {
-  const content = label || children;
+  const chip = presentation === "chip";
+  const content = <span className="min-w-0 wrap-anywhere">{label}</span>;
 
   return (
     <span
       className={cn(
-        tagStyles.base,
-        selected === false ? tagStyles.unselected : variants[variant],
-        selected === true && tagStyles.selected,
-        sizes[size],
-        onClick && tagStyles.interactive,
+        tagVariants({ size: chip ? (size ?? "m") : size, variant }),
+        chip &&
+          "h-6 text-xs leading-4 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background [&_button:focus-visible]:outline-none",
+        focused && "ring-2 ring-ring ring-offset-2 ring-offset-background",
+        selected === false && "bg-transparent",
+        selected === false && (variant === "neutral" || variant == null) && "text-muted-foreground",
+        selected !== undefined && "transition-colors motion-duration-fast",
+        onClick && "cursor-pointer motion-press",
+        shiny &&
+          "motion-shine after:bg-linear-100 after:from-36% after:from-transparent after:via-current/28 after:to-64% after:to-transparent",
         className,
       )}
+      data-presentation={presentation}
       data-shiny={shiny || undefined}
       data-slot="tag"
+      data-variant={variant}
+      {...props}
     >
       {onClick ? (
-        <StudioButton
+        <button
           aria-pressed={selected}
-          className={tagStyles.label}
+          className="min-w-0 cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
           onClick={onClick}
           type="button"
-          variant="unstyled"
         >
           {content}
-        </StudioButton>
+        </button>
       ) : (
-        <span className="min-w-0 wrap-anywhere">{content}</span>
+        content
       )}
-      {onRemove && (
-        <StudioButton
-          aria-label={removeLabel ?? (label ? `Remove ${label}` : "Remove tag")}
-          className={tagStyles.remove}
+      {onRemove ? (
+        <button
+          aria-label={removeLabel ?? `Remove ${typeof label === "string" ? label : "tag"}`}
+          className="grid size-4 shrink-0 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
           onClick={onRemove}
           type="button"
-          variant="unstyled"
         >
-          <X aria-hidden="true" size={12} />
-        </StudioButton>
-      )}
+          <X aria-hidden="true" className="size-3" />
+        </button>
+      ) : null}
     </span>
   );
 }

@@ -10,8 +10,8 @@ import {
 } from "@shared/types";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { NativeSelect as LibraryNativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
+import { NativeSelect as LibraryNativeSelect } from "@shared/ui_old/native-select";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 function errorMessage(reason: unknown) {
   return reason instanceof Error ? reason.message : "Could not process the portfolio.";

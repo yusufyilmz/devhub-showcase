@@ -5,7 +5,7 @@
     "hooks": "@/app/runtime",
     "lib": "@/app/lib",
     "ui": "@/app/components",
-    "utils": "@shared/ui/utils"
+    "utils": "@shared/ui_old/utils"
   },
   "iconLibrary": "lucide",
   "rsc": true,

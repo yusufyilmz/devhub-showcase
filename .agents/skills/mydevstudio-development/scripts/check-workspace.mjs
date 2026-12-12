@@ -31,6 +31,7 @@ const paths = [
   "packages/assistant/package.json",
   "packages/i18n/package.json",
   "packages/ui/package.json",
+  "packages/ui_old/package.json",
   "packages/auth/package.json",
   "packages/types/package.json",
   "pnpm-workspace.yaml",

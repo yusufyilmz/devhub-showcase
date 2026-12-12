@@ -1,12 +1,12 @@
 import { storage } from "@shared/config/storage";
-import { themeOptions } from "@shared/config/theme";
+import { type AppearanceMode, appearanceOptions } from "@shared/config/theme";
 import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";
 import { type ThemePreferences, themePreferenceAliases } from "./themePreferences";
 
-export type ThemeMode = "light" | "dark" | "system";
+export type ThemeMode = AppearanceMode;
 export type ThemeSettings = { activeMode: ThemeMode | null; themePreferences: ThemePreferences };
 export type ThemeOverrides = {
   activeMode?: ThemeMode | null;
@@ -46,7 +46,7 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
     root.dataset.theme = resolved;
     root.classList.toggle("dark", resolved === "dark");
     const preferences = { ...state?.themePreferences, ...account?.themePreferences };
-    const options = ${JSON.stringify(themeOptions)};
+    const options = ${JSON.stringify(appearanceOptions)};
     const aliases = ${JSON.stringify(themePreferenceAliases)};
     const portfolioThemes = ${JSON.stringify(
       Object.fromEntries(

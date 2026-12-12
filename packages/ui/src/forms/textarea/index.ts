@@ -1,1 +1,1 @@
-export * from "./textarea";
+export { Textarea, type TextareaProps } from "./Textarea";

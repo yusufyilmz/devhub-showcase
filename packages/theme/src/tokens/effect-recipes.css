@@ -1,0 +1,952 @@
+/*
+ * Effect recipes: how each data-attribute effect is drawn. Every value comes from effects.css
+ * (intensity tokens and presets); only gradient stops and the shape of each effect live here.
+ *
+ * data-material="glass | frosted | translucent | metallic | iridescent | floating" paints the
+ * element it sits on: put it on the surface itself, or on an absolutely positioned layer behind
+ * the content. --border-width is only set by a data-border preset, so the hairline falls back
+ * to 1px.
+ *
+ * data-border-effect="gradient | beam | reflective | shine" draws on ::before, so the element
+ * needs position: relative (and overflow: hidden for shine). The ring follows its radius and
+ * never takes the pointer. Reduced motion stops the beam and hides the shine.
+ *
+ * Elevation, fills, masks and lighting:
+ *   data-elevation="ambient | directional | inset | glow"   data-fill="gradient"
+ *   data-mask="fade-right | fade-bottom | feathered | clip | diagonal | radial-reveal"
+ *   data-lighting="ambient | directional | accent | edge"
+ *
+ * Motion (timing scales with intensity; reduced motion stills it):
+ *   data-hover="lift"            hover and focus lift, press sinks
+ *   data-pointer="magnetic | tilt" follows --pointer-x / --pointer-y (-1..1, set from script);
+ *                                put data-tilt-stage on the parent for depth
+ *   data-reveal                  rises in; set data-seen="false" until it scrolls into view.
+ *                                --stagger-index delays each item
+ *   data-parallax                moves by --scroll-top (px, set from script)
+ *   data-scroll-progress         scales to --scroll-progress (0..1)
+ *   data-text-effect="gradient | word-in"   data-marquee (data-paused="true" holds it)
+ *   data-transition-effect="crossfade | morph"
+ *   data-motion="glow"           primary halo on hover and focus
+ *
+ * Backgrounds draw on ::before and ::after behind the content, so the element needs
+ * position: relative and isolation: isolate (Background does this for you):
+ *   data-background-effect="aurora | mesh | orbs | grid | spotlight | waves | grain | milky-way |
+ *                           platform | login-orbit"
+ *   data-background-image="topo | constellation | triangles | circuit | rings | blobs"
+ */
+
+/* === Materials === */
+
+:is([data-material="glass"], [data-material="frosted"], [data-material="translucent"]) {
+  border: var(--border-width, 1px) solid
+    color-mix(
+      in srgb,
+      var(--effect-glass-border-color) var(--effect-glass-border-opacity),
+      transparent
+    );
+}
+
+[data-material="glass"] {
+  background: color-mix(
+    in srgb,
+    var(--effect-glass-color) var(--effect-glass-opacity),
+    transparent
+  );
+  backdrop-filter: blur(var(--effect-glass-blur));
+}
+
+[data-material="frosted"] {
+  background: color-mix(
+    in srgb,
+    var(--effect-glass-color) var(--effect-frosted-opacity),
+    transparent
+  );
+  backdrop-filter: blur(var(--effect-frosted-blur));
+}
+
+[data-material="translucent"] {
+  background: color-mix(
+    in srgb,
+    var(--effect-glass-color) var(--effect-translucent-opacity),
+    transparent
+  );
+}
+
+/* Brushed sheen from neutral roles, so it follows light and dark. */
+[data-material="metallic"] {
+  background: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--muted) 0%,
+    var(--card) 28%,
+    color-mix(in srgb, var(--muted-foreground) 22%, var(--muted)) 48%,
+    var(--card) 57%,
+    var(--muted) 100%
+  );
+  border: var(--border-width, 1px) solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+/* A soft colour shift across the theme's own hues. */
+[data-material="iridescent"] {
+  background: linear-gradient(
+    var(--effect-iridescent-angle),
+    color-mix(in srgb, var(--primary) 16%, var(--card)) 0%,
+    color-mix(in srgb, var(--accent) 22%, var(--card)) 30%,
+    color-mix(in srgb, var(--info) 14%, var(--card)) 54%,
+    color-mix(in srgb, var(--secondary) 22%, var(--card)) 72%,
+    color-mix(in srgb, var(--primary) 12%, var(--card)) 100%
+  );
+  border: var(--border-width, 1px) solid color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+/* The floating bar (site header): a card tint over a strong blur, a lifted shadow and a white
+ * top highlight. Shadow and highlight fade with the shadow-strength setting. */
+[data-material="floating"] {
+  background: color-mix(in srgb, var(--card) var(--floating-glass-opacity), transparent);
+  border: var(--border-width, 1px) solid
+    color-mix(in srgb, var(--foreground) var(--floating-glass-border-opacity), transparent);
+  box-shadow:
+    0 var(--floating-glass-shadow-y) var(--floating-glass-shadow-blur)
+    var(--floating-glass-shadow-spread)
+    color-mix(
+      in srgb,
+      var(--foreground) calc(var(--floating-glass-shadow-opacity) * var(--shadow-level, 1)),
+      transparent
+    ),
+    inset 0 1px 0
+    rgb(255 255 255 / calc(var(--floating-glass-highlight-opacity) * var(--shadow-level, 1)));
+  backdrop-filter: blur(var(--floating-glass-blur));
+}
+
+/* === Border and shine === */
+
+@property --effect-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Edge rings: paint the ::before, then cut the middle out so only the stroke shows. */
+:is(
+  [data-border-effect="gradient"],
+  [data-border-effect="beam"],
+  [data-border-effect="reflective"]
+)::before {
+  position: absolute;
+  inset: 0;
+  padding: var(--effect-border-width);
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+
+[data-border-effect="gradient"]::before {
+  background: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--effect-gradient-start),
+    color-mix(in srgb, var(--effect-gradient-end) 65%, transparent),
+    var(--effect-gradient-end)
+  );
+  opacity: var(--effect-gradient-opacity);
+}
+
+/* A short beam travels around a faint base ring. */
+[data-border-effect="beam"]::before {
+  padding: var(--effect-beam-width);
+  background:
+    conic-gradient(
+      from var(--effect-beam-angle),
+      transparent 0% 62%,
+      color-mix(in srgb, var(--effect-gradient-start) 70%, transparent) 76%,
+      var(--effect-gradient-end) 86%,
+      transparent 100%
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--effect-gradient-start) var(--effect-beam-track-opacity), transparent)
+        0 0
+    );
+  opacity: var(--effect-beam-intensity);
+}
+
+/* Light catches the top-left edge and fades along the sides. */
+[data-border-effect="reflective"]::before {
+  background: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in srgb, var(--foreground) 55%, transparent) 0%,
+    color-mix(in srgb, var(--foreground) 12%, transparent) 34%,
+    color-mix(in srgb, var(--foreground) 40%, transparent) 55%,
+    color-mix(in srgb, var(--foreground) 18%, transparent) 100%
+  );
+  opacity: var(--effect-reflective-opacity);
+}
+
+/* A soft highlight band that sweeps across once. */
+[data-border-effect="shine"]::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(
+    var(--effect-shine-angle),
+    transparent 30%,
+    color-mix(in srgb, var(--effect-shine-color) var(--effect-shine-strength), transparent) 48%,
+    transparent 59%
+  );
+  opacity: var(--effect-shine-opacity);
+  translate: -100% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-border-effect="beam"]::before {
+    animation: effect-border-beam calc(var(--effect-beam-duration) * var(--recipe-loop)) linear
+      infinite;
+  }
+
+  /* Sweeps once on load, and again each time the parent is hovered or focused. */
+  [data-border-effect="shine"]::before {
+    animation: effect-border-shine
+      calc(var(--effect-shine-duration) * var(--effect-duration-multiplier))
+      var(--effect-shine-easing) both;
+  }
+
+  :is(:hover, :focus-within) > [data-border-effect="shine"]::before,
+  [data-border-effect="shine"]:is(:hover, :focus-within)::before {
+    animation-name: effect-border-shine-again;
+  }
+}
+
+/* Reduced motion: the beam stays still and the shine is not drawn. */
+@media (prefers-reduced-motion: reduce) {
+  [data-border-effect="beam"]::before {
+    --effect-beam-angle: var(--effect-beam-rest-angle);
+  }
+
+  [data-border-effect="shine"]::before {
+    display: none;
+  }
+}
+
+:is([data-transition="none"], [data-animation="none"]) [data-border-effect]::before {
+  animation: none;
+}
+
+@keyframes effect-border-beam {
+  to {
+    --effect-beam-angle: 360deg;
+  }
+}
+
+@keyframes effect-border-shine {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+
+/* Same motion under a new name, so the browser restarts it on hover. */
+@keyframes effect-border-shine-again {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+
+/* === Elevation === */
+
+[data-elevation="ambient"] {
+  box-shadow: 0 var(--effect-ambient-shadow-y) var(--effect-ambient-shadow-blur)
+    var(--effect-ambient-shadow-spread)
+    color-mix(in oklab, var(--foreground) var(--effect-ambient-shadow-opacity), transparent);
+}
+
+[data-elevation="directional"] {
+  box-shadow: calc(var(--effect-ambient-shadow-y) / 2) var(--effect-ambient-shadow-y)
+    calc(var(--effect-ambient-shadow-blur) / 2) var(--effect-ambient-shadow-spread)
+    color-mix(in oklab, var(--foreground) var(--effect-ambient-shadow-opacity), transparent);
+}
+
+[data-elevation="inset"] {
+  box-shadow: inset 0 2px var(--effect-glow-blur)
+    color-mix(in oklab, var(--foreground) var(--effect-ambient-shadow-opacity), transparent);
+}
+
+[data-elevation="glow"] {
+  box-shadow: 0 0 var(--effect-glow-blur) var(--effect-glow-spread)
+    color-mix(in oklab, var(--effect-glow-color) var(--effect-glow-opacity), transparent);
+}
+
+/* === Fills and masks === */
+
+[data-fill="gradient"] {
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in oklab, var(--effect-gradient-start) var(--effect-gradient-opacity), transparent),
+    color-mix(in oklab, var(--effect-gradient-end) var(--effect-gradient-opacity), transparent)
+  );
+}
+
+[data-mask="fade-right"] {
+  mask-image: linear-gradient(
+    to right,
+    black calc(var(--effect-mask-size) - var(--effect-mask-feather)),
+    transparent var(--effect-mask-size)
+  );
+}
+
+[data-mask="fade-bottom"] {
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(var(--effect-mask-size) - var(--effect-mask-feather)),
+    transparent var(--effect-mask-size)
+  );
+}
+
+[data-mask="feathered"] {
+  mask-image: radial-gradient(
+    circle at var(--effect-mask-position) var(--effect-mask-position),
+    black calc(var(--effect-mask-size) - var(--effect-mask-feather)),
+    transparent var(--effect-mask-size)
+  );
+}
+
+[data-mask="clip"] {
+  clip-path: inset(calc((100% - var(--effect-mask-size)) / 4) round var(--radius-lg));
+}
+
+[data-mask="diagonal"] {
+  mask-image: linear-gradient(
+    var(--effect-gradient-angle),
+    black var(--mask-solid),
+    transparent var(--mask-clear)
+  );
+}
+
+[data-mask="radial-reveal"] {
+  mask-image: radial-gradient(
+    circle at var(--effect-mask-position) var(--effect-mask-position),
+    black var(--mask-solid),
+    transparent var(--mask-clear)
+  );
+}
+
+/* === Lighting === */
+
+[data-lighting="ambient"] {
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in oklab, var(--primary) var(--lighting-strength), transparent),
+    color-mix(in oklab, var(--primary) var(--lighting-falloff), transparent) 25%,
+    transparent 70%
+  );
+}
+
+[data-lighting="directional"] {
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in oklab, var(--primary) var(--lighting-strength), transparent),
+    color-mix(in oklab, var(--primary) var(--lighting-falloff), transparent) 42%,
+    transparent
+  );
+}
+
+[data-lighting="accent"] {
+  background-image: radial-gradient(
+    circle at 80% 20%,
+    color-mix(in oklab, var(--accent) var(--lighting-strength), transparent),
+    color-mix(in oklab, var(--accent) var(--lighting-falloff), transparent) 35%,
+    transparent 70%
+  );
+}
+
+[data-lighting="edge"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) var(--lighting-strength), transparent),
+    0 0 var(--effect-glow-blur)
+    color-mix(in oklab, var(--effect-glow-color) var(--effect-glow-opacity), transparent);
+}
+
+/* === Interaction === */
+
+[data-hover="lift"] {
+  transition:
+    translate var(--recipe-duration) var(--effect-motion-easing),
+    scale var(--recipe-duration) var(--effect-motion-easing),
+    box-shadow var(--recipe-duration) var(--effect-motion-easing);
+}
+
+[data-hover="lift"]:is(:hover, :focus-visible) {
+  scale: calc(1 + var(--recipe-scale));
+  translate: 0 calc(var(--recipe-translate) * -1 * var(--effect-allow-motion));
+}
+
+[data-hover="lift"]:active {
+  scale: calc(1 - var(--recipe-scale));
+}
+
+[data-pointer="magnetic"] {
+  translate: calc(var(--pointer-x, 0) * var(--effect-motion-translate) * var(--recipe-pointer))
+    calc(var(--pointer-y, 0) * var(--effect-motion-translate) * var(--recipe-pointer));
+  transition: translate var(--recipe-duration) var(--effect-motion-easing);
+}
+
+[data-tilt-stage] {
+  perspective: var(--effect-motion-perspective);
+}
+
+[data-pointer="tilt"] {
+  transform: rotateX(
+      calc(var(--pointer-y, 0) * var(--effect-motion-tilt) * -1 * var(--recipe-pointer))
+    )
+    rotateY(calc(var(--pointer-x, 0) * var(--effect-motion-tilt) * var(--recipe-pointer)));
+  transition: transform var(--recipe-duration) var(--effect-motion-easing);
+}
+
+/* === Scroll === */
+
+[data-reveal] {
+  transition:
+    opacity var(--recipe-duration) var(--effect-motion-easing),
+    translate var(--recipe-duration) var(--effect-motion-easing);
+  transition-delay: var(--recipe-delay);
+}
+
+[data-reveal][data-seen="false"] {
+  opacity: calc(1 - var(--effect-allow-motion));
+  translate: 0 var(--recipe-distance);
+}
+
+[data-parallax] {
+  translate: 0
+    calc(
+      var(--scroll-top, 0) *
+      var(--effect-parallax-speed) *
+      var(--effect-allow-parallax) *
+      var(--effect-distance-multiplier) *
+      1px
+    );
+}
+
+[data-scroll-progress] {
+  transform-origin: left;
+  scale: var(--scroll-progress, 0) 1;
+}
+
+/* === Text === */
+
+[data-text-effect="word-in"] {
+  display: inline-block;
+  animation: effect-word-in var(--recipe-duration) var(--effect-motion-easing) both;
+  animation-delay: var(--recipe-delay);
+}
+
+[data-text-effect="gradient"] {
+  color: transparent;
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--effect-gradient-start),
+    var(--effect-gradient-end),
+    var(--effect-gradient-start)
+  );
+  background-clip: text;
+  background-size: 200% 100%;
+  animation: effect-text-gradient calc(var(--text-gradient-duration) * var(--recipe-loop)) linear
+    infinite;
+}
+
+[data-marquee] {
+  animation: effect-marquee calc(var(--marquee-duration) * var(--recipe-loop)) linear infinite;
+}
+
+[data-marquee][data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* === Transitions === */
+
+[data-transition-effect="crossfade"] {
+  transition: opacity calc(var(--crossfade-duration) * var(--effect-duration-multiplier))
+    var(--effect-motion-easing);
+}
+
+[data-transition-effect="morph"] {
+  transition:
+    width var(--recipe-duration) var(--effect-motion-easing),
+    border-radius var(--recipe-duration) var(--effect-motion-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-text-effect="gradient"], [data-marquee]) {
+    animation: none;
+  }
+}
+
+:is([data-transition="none"], [data-animation="none"]) [data-text-effect="gradient"],
+[data-animation="none"] [data-marquee] {
+  animation: none;
+}
+
+@keyframes effect-word-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--effect-motion-translate) * 2 * var(--effect-distance-multiplier));
+  }
+}
+
+@keyframes effect-text-gradient {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes effect-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* === Glow === */
+
+/* data-motion="glow": a primary halo on hover and keyboard focus, softer while pressed.
+ * ExpressiveButton renders data-motion="none" when disabled or loading, so it never glows. */
+
+[data-motion="glow"] {
+  --button-glow: 0 0 var(--button-glow-blur) var(--button-glow-spread)
+    color-mix(in srgb, var(--primary) var(--button-glow-opacity), transparent);
+}
+
+@media (hover: hover) {
+  [data-motion="glow"]:hover {
+    box-shadow: var(--button-glow);
+  }
+}
+
+[data-motion="glow"]:focus-visible {
+  box-shadow: var(--button-glow);
+}
+
+[data-motion="glow"]:active {
+  box-shadow: 0 0 var(--button-glow-blur) var(--button-glow-spread)
+    color-mix(in srgb, var(--primary) var(--button-glow-pressed-opacity), transparent);
+}
+
+/* === Background effects === */
+
+/* Effect layers. Each `data-background-effect` element draws its light with ::before and ::after,
+ * tinted by theme tokens so every palette gets its own colours. The layer itself sits behind the
+ * content (Background's layerBase, or position: absolute; inset: 0 on your own layer). Motion is limited to a single wash-in and stops under reduced motion. */
+
+@keyframes background-v2-wash-in {
+  from {
+    opacity: 0.3;
+    scale: 1.09;
+    translate: 2% -4%;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+[data-background-effect="aurora"]::before,
+[data-background-effect="aurora"]::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+[data-background-effect="aurora"]::before {
+  --wash-accent: var(--aurora-accent, var(--primary));
+  background:
+    radial-gradient(
+      ellipse at 76% 28%,
+      color-mix(in srgb, var(--wash-accent) var(--background-effect-tint), transparent),
+      transparent 61%
+    ),
+    radial-gradient(
+      ellipse at 18% -10%,
+      color-mix(in srgb, var(--wash-accent) var(--background-effect-tint-soft), transparent),
+      transparent 53%
+    );
+}
+
+[data-background-effect="aurora"]::after {
+  background-image: radial-gradient(
+    circle,
+    color-mix(
+        in srgb,
+        var(--aurora-accent, var(--primary)) var(--background-effect-detail),
+        transparent
+      )
+      var(--pattern-dot-size),
+    transparent calc(var(--pattern-dot-size) + 0.25px)
+  );
+  background-size: var(--pattern-dot-spacing) var(--pattern-dot-spacing);
+  mask-image: radial-gradient(ellipse at 77% 42%, #000, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-background-effect="aurora"]::before {
+    animation: background-v2-wash-in var(--background-effect-wash-duration) var(--ease-out-expo)
+      both;
+  }
+}
+
+/* Opt-in SectionFrame glow: never stack a second aurora inside one that is already painted. */
+[data-slot="background"][data-effect="aurora"]
+  [data-section-effect="glow"]
+  > [data-slot="background"] {
+  display: none;
+}
+
+/* Theme-tinted effects sit behind content and concentrate detail toward the edges. */
+:is(
+  [data-background-effect="mesh"],
+  [data-background-effect="orbs"],
+  [data-background-effect="grid"],
+  [data-background-effect="spotlight"],
+  [data-background-effect="waves"],
+  [data-background-effect="grain"]
+)::before,
+:is([data-background-effect="waves"], [data-background-effect="grain"])::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+[data-background-effect="mesh"]::before {
+  background:
+    radial-gradient(
+      ellipse 48% 70% at 8% 0%,
+      color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 64% 72% at 103% 100%,
+      color-mix(in srgb, var(--primary) var(--background-effect-tint-soft), transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 65% 48% at 76% -7%,
+      color-mix(in srgb, var(--foreground) var(--background-effect-detail), transparent),
+      transparent
+    );
+}
+
+[data-background-effect="orbs"]::before {
+  background:
+    radial-gradient(
+      circle clamp(5rem, 19cqw, 16rem) at 88% 11%,
+      color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+      color-mix(in srgb, var(--primary) var(--background-effect-tint-fade), transparent) 46%,
+      transparent
+    ),
+    radial-gradient(
+      circle clamp(4rem, 14cqw, 11rem) at 12% 94%,
+      color-mix(in srgb, var(--primary) var(--background-effect-tint-soft), transparent),
+      transparent
+    );
+}
+
+[data-background-effect="grid"]::before {
+  --grid-ink: color-mix(in srgb, var(--primary) var(--background-effect-detail), transparent);
+  background-image:
+    linear-gradient(
+      var(--grid-ink) var(--pattern-line-width),
+      transparent var(--pattern-line-width)
+    ),
+    linear-gradient(
+      90deg,
+      var(--grid-ink) var(--pattern-line-width),
+      transparent var(--pattern-line-width)
+    );
+  background-position: right 0 top 0;
+  background-size: var(--pattern-grid-spacing) var(--pattern-grid-spacing);
+  mask-image: radial-gradient(ellipse 66% 82% at 86% 30%, black 15%, transparent 100%);
+}
+
+[data-background-effect="spotlight"]::before {
+  background: radial-gradient(
+    ellipse 60% 100% at 66% -14%,
+    color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+    color-mix(in srgb, var(--primary) var(--background-effect-tint-fade), transparent) 48%,
+    transparent
+  );
+}
+
+[data-background-effect="waves"]::before {
+  background: radial-gradient(
+    ellipse 78% 57% at 68% 112%,
+    color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+    transparent
+  );
+}
+
+[data-background-effect="waves"]::after {
+  inset-block-start: auto;
+  inset-block-end: 4%;
+  height: clamp(4.5rem, 39%, 14rem);
+  background-color: color-mix(in srgb, var(--primary) var(--background-effect-detail), transparent);
+  mask-image:
+    linear-gradient(90deg, transparent, black 23%, black 80%, transparent),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'><g fill='none' stroke='black' stroke-width='1.2'><path vector-effect='non-scaling-stroke' d='M0 166 C255 174 390 71 600 78 S875 158 1200 22'/><path vector-effect='non-scaling-stroke' opacity='.64' d='M0 179 C255 186 410 96 608 99 S887 171 1200 53'/><path vector-effect='non-scaling-stroke' opacity='.36' d='M0 192 C276 197 425 119 621 119 S901 183 1200 82'/></g></svg>");
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-composite: intersect;
+}
+
+[data-background-effect="grain"]::before {
+  background: radial-gradient(
+    ellipse at 82% -5%,
+    color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+    transparent 74%
+  );
+}
+
+[data-background-effect="grain"]::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: soft-light;
+  opacity: var(--background-effect-detail);
+}
+
+/* Let light settle into the surface once. Linework and textures remain still. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    [data-background-effect="mesh"],
+    [data-background-effect="orbs"],
+    [data-background-effect="spotlight"]
+  )::before {
+    animation: background-v2-wash-in var(--background-effect-wash-duration) var(--ease-out-expo)
+      both;
+  }
+}
+
+/* The Milky Way is static in every motion mode. */
+[data-background-effect="milky-way"]::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(
+    circle,
+    var(--platform-dot, var(--primary)) var(--pattern-dot-size),
+    transparent calc(var(--pattern-dot-size) + 0.35px)
+  );
+  background-position: center 5px;
+  background-size: var(--pattern-dot-spacing) var(--pattern-dot-spacing);
+  opacity: var(--background-effect-detail);
+  mask-image: radial-gradient(ellipse min(690px, 90vw) 415px at 50% 125px, black 5%, transparent);
+}
+
+[data-background-effect="milky-way"] > svg {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  width: min(100%, 1050px);
+  height: auto;
+  color: var(--platform-orbit, var(--primary));
+  transform: translate(-50%, -50%);
+}
+
+/* Platform: one soft glow from the top centre, tinted by the theme's primary colour. Static. */
+:is([data-background-effect="platform"], [data-background-effect="login-orbit"])::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+    color-mix(in srgb, var(--primary) var(--background-effect-tint-fade), transparent) 43%,
+    transparent 100%
+  );
+}
+
+/* Login orbit: the platform glow plus two still orbit rings on the left. */
+[data-background-effect="login-orbit"] > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--platform-orbit, var(--primary));
+}
+
+/* === Background images === */
+
+/* Image backgrounds: each pattern is an SVG used as a mask, so its colour comes from a theme
+ * token (background-color) and follows the active palette. Tint strength and loop length come
+ * from the [data-background-image] presets in effects.css. Shapes are inline data URIs, so no
+ * extra files are fetched. Every animation is disabled when reduced motion is requested. */
+
+[data-background-image]::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+/* topo: contour lines drifting sideways */
+[data-background-image="topo"]::before {
+  inset: -10%;
+  background-color: color-mix(
+    in srgb,
+    var(--foreground) var(--image-background-opacity),
+    transparent
+  );
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'><g fill='none' stroke='black' stroke-width='2'><path d='M0 25 C50 -15 150 -15 200 25 C250 65 350 65 400 25'/><path d='M0 75 C50 35 150 35 200 75 C250 115 350 115 400 75'/><path d='M0 125 C50 85 150 85 200 125 C250 165 350 165 400 125'/><path d='M0 175 C50 135 150 135 200 175 C250 215 350 215 400 175'/></g></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'><g fill='none' stroke='black' stroke-width='2'><path d='M0 25 C50 -15 150 -15 200 25 C250 65 350 65 400 25'/><path d='M0 75 C50 35 150 35 200 75 C250 115 350 115 400 75'/><path d='M0 125 C50 85 150 85 200 125 C250 165 350 165 400 125'/><path d='M0 175 C50 135 150 135 200 175 C250 215 350 215 400 175'/></g></svg>");
+  -webkit-mask-size: 400px 200px;
+  mask-size: 400px 200px;
+}
+
+/* constellation: fixed star field whose stars twinkle */
+[data-background-image="constellation"]::before {
+  background-color: color-mix(in srgb, var(--primary) var(--image-background-opacity), transparent);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g stroke='black' stroke-width='0.8'><path d='M30 40 L120 25 L110 100 L30 40 M210 70 L260 150 L170 120 Z M70 170 L40 250 L150 230 L250 260'/></g><g fill='black'><circle cx='30' cy='40' r='2'/><circle cx='120' cy='25' r='1.6'/><circle cx='110' cy='100' r='2.2'/><circle cx='210' cy='70' r='1.6'/><circle cx='260' cy='150' r='2'/><circle cx='170' cy='120' r='1.4'/><circle cx='70' cy='170' r='1.8'/><circle cx='40' cy='250' r='2.2'/><circle cx='150' cy='230' r='1.6'/><circle cx='250' cy='260' r='2'/></g></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g stroke='black' stroke-width='0.8'><path d='M30 40 L120 25 L110 100 L30 40 M210 70 L260 150 L170 120 Z M70 170 L40 250 L150 230 L250 260'/></g><g fill='black'><circle cx='30' cy='40' r='2'/><circle cx='120' cy='25' r='1.6'/><circle cx='110' cy='100' r='2.2'/><circle cx='210' cy='70' r='1.6'/><circle cx='260' cy='150' r='2'/><circle cx='170' cy='120' r='1.4'/><circle cx='70' cy='170' r='1.8'/><circle cx='40' cy='250' r='2.2'/><circle cx='150' cy='230' r='1.6'/><circle cx='250' cy='260' r='2'/></g></svg>");
+  -webkit-mask-size: 300px 300px;
+  mask-size: 300px 300px;
+}
+
+/* triangles: nested triangle outlines turning slowly */
+[data-background-image="triangles"]::before {
+  inset: -25%;
+  background-color: color-mix(in srgb, var(--accent) var(--image-background-opacity), transparent);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><g fill='none' stroke='black' stroke-width='1.5'><path d='M100 10 L190 170 L10 170 Z'/><path d='M100 60 L140 130 L60 130 Z'/><path d='M0 0 L20 20 M200 0 L180 20 M0 200 L20 180 M200 200 L180 180'/></g></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><g fill='none' stroke='black' stroke-width='1.5'><path d='M100 10 L190 170 L10 170 Z'/><path d='M100 60 L140 130 L60 130 Z'/><path d='M0 0 L20 20 M200 0 L180 20 M0 200 L20 180 M200 200 L180 180'/></g></svg>");
+  -webkit-mask-size: 200px 200px;
+  mask-size: 200px 200px;
+}
+
+/* circuit: orthogonal traces with nodes, light travelling diagonally */
+[data-background-image="circuit"]::before {
+  background-color: color-mix(in srgb, var(--primary) var(--image-background-opacity), transparent);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.5'><path d='M20 20 H100 V60 H160 V20 H220'/><path d='M20 120 V180 H80 V220'/><path d='M140 120 H200 V180 H240'/></g><g fill='black'><circle cx='100' cy='60' r='3'/><circle cx='160' cy='60' r='3'/><circle cx='80' cy='180' r='3'/><circle cx='200' cy='180' r='3'/></g></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.5'><path d='M20 20 H100 V60 H160 V20 H220'/><path d='M20 120 V180 H80 V220'/><path d='M140 120 H200 V180 H240'/></g><g fill='black'><circle cx='100' cy='60' r='3'/><circle cx='160' cy='60' r='3'/><circle cx='80' cy='180' r='3'/><circle cx='200' cy='180' r='3'/></g></svg>");
+  -webkit-mask-size: 240px 240px;
+  mask-size: 240px 240px;
+}
+
+/* rings: concentric rings breathing outward from the centre */
+[data-background-image="rings"]::before {
+  inset: -20%;
+  background-color: color-mix(
+    in srgb,
+    var(--secondary) var(--image-background-opacity),
+    transparent
+  );
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.5'><circle cx='120' cy='120' r='40'/><circle cx='120' cy='120' r='80'/><circle cx='120' cy='120' r='118'/></g></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.5'><circle cx='120' cy='120' r='40'/><circle cx='120' cy='120' r='80'/><circle cx='120' cy='120' r='118'/></g></svg>");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 240px 240px;
+  mask-size: 240px 240px;
+}
+
+/* blobs: one soft organic shape that breathes */
+[data-background-image="blobs"]::before {
+  background-color: color-mix(in srgb, var(--primary) var(--image-background-opacity), transparent);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><path fill='black' d='M200 40 C300 30 370 120 350 220 C330 320 220 370 130 340 C40 310 30 200 60 130 C80 70 120 45 200 40Z'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><path fill='black' d='M200 40 C300 30 370 120 350 220 C330 320 220 370 130 340 C40 310 30 200 60 130 C80 70 120 45 200 40Z'/></svg>");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 90% 90%;
+  mask-size: 90% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-background-image="topo"]::before {
+    animation: background-image-topo var(--image-background-duration) linear infinite;
+  }
+
+  [data-background-image="constellation"]::before {
+    animation: background-image-twinkle var(--image-background-duration) ease-in-out infinite
+      alternate;
+  }
+
+  [data-background-image="triangles"]::before {
+    animation: background-image-spin var(--image-background-duration) linear infinite;
+  }
+
+  [data-background-image="circuit"]::before {
+    animation: background-image-circuit var(--image-background-duration) linear infinite;
+  }
+
+  [data-background-image="rings"]::before {
+    animation: background-image-breathe var(--image-background-duration) ease-in-out infinite
+      alternate;
+  }
+
+  [data-background-image="blobs"]::before {
+    animation: background-image-morph var(--image-background-duration) ease-in-out infinite
+      alternate;
+  }
+}
+
+@keyframes background-image-topo {
+  to {
+    -webkit-mask-position: 400px 0;
+    mask-position: 400px 0;
+  }
+}
+
+@keyframes background-image-twinkle {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes background-image-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes background-image-circuit {
+  to {
+    -webkit-mask-position: 240px 240px;
+    mask-position: 240px 240px;
+  }
+}
+
+@keyframes background-image-breathe {
+  from {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes background-image-morph {
+  from {
+    -webkit-mask-size: 80% 80%;
+    mask-size: 80% 80%;
+  }
+
+  to {
+    -webkit-mask-size: 115% 115%;
+    mask-size: 115% 115%;
+  }
+}

@@ -1,88 +1,115 @@
-/* biome-ignore-all lint/correctness/noComponentHookFactories: shadcn calendar day and nav components are created by design */
+/* biome-ignore-all lint/correctness/noComponentHookFactories: day and navigation components are created by design */
 "use client";
 
+import "./calendar.css";
+
 import * as React from "react";
-import { type DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
+import { type DayButton, DayPicker, getDefaultClassNames, labelDayButton } from "react-day-picker";
 
 import { cn } from "cn";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import { Button, buttonVariants } from "../../actions/button";
+import { EventCalendar, type EventCalendarProps } from "../../planning/event-calendar";
 
-function Calendar({
+const calendarButtonMotion =
+  "duration-[calc(var(--transition-fast)*var(--motion-scale,1))] ease-(--ease-in-out)";
+
+type DatePickerProps = React.ComponentProps<typeof DayPicker>;
+
+export type CalendarProps =
+  | (DatePickerProps & { presentation?: "picker" })
+  | (EventCalendarProps & { presentation: "schedule" });
+
+/** The date input and the event schedule share one Figma family. Keep the picker API as the default. */
+export function Calendar(props: CalendarProps) {
+  if (props.presentation === "schedule") {
+    const { presentation: _, ...schedule } = props;
+    return <EventCalendar {...schedule} />;
+  }
+  const { presentation: _, ...picker } = props;
+  return <DatePicker {...picker} />;
+}
+
+function DatePicker({
+  animate = true,
   className,
   classNames,
-  showOutsideDays = true,
   captionLayout = "label",
-  buttonVariant = "ghost",
-  formatters,
   components,
+  formatters,
+  labels,
+  showOutsideDays = false,
   ...props
-}: React.ComponentProps<typeof DayPicker> & {
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"];
-}) {
+}: DatePickerProps) {
   const defaultClassNames = getDefaultClassNames();
+
+  // Keep the 32px arrow targets centered on the shorter caption in the picker master.
+  const captionHeight = captionLayout === "label" ? "h-4.5" : "h-8";
 
   return (
     <DayPicker
+      animate={animate}
       captionLayout={captionLayout}
       className={cn(
-        "group/calendar bg-background p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
-        String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
-        String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+        "group/calendar w-fit rounded-lg border border-border bg-card px-sm py-s text-foreground shadow-lg [--cell-size:--spacing(7.5)]",
         className,
       )}
       classNames={{
         button_next: cn(
-          buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+          buttonVariants({ size: "icon", variant: "ghost" }),
+          "size-8 p-0 select-none aria-disabled:opacity-50",
+          calendarButtonMotion,
           defaultClassNames.button_next,
         ),
         button_previous: cn(
-          buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+          buttonVariants({ size: "icon", variant: "ghost" }),
+          "size-8 p-0 select-none aria-disabled:opacity-50",
+          calendarButtonMotion,
           defaultClassNames.button_previous,
         ),
+        caption_after_enter: "calendar-month-enter",
+        caption_after_exit: "calendar-month-exit",
+        caption_before_enter: "calendar-month-enter",
+        caption_before_exit: "calendar-month-exit",
         caption_label: cn(
-          "font-medium select-none",
-          captionLayout === "label"
-            ? "text-sm"
-            : "flex h-8 items-center gap-1 rounded-md pr-1 pl-2 text-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+          "text-sm leading-4.5 font-medium select-none",
+          captionLayout !== "label" &&
+            "inline-flex h-full items-center gap-xs pr-xs pl-s [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
           defaultClassNames.caption_label,
         ),
         day: cn(
-          "group/day relative aspect-square h-full w-full p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-md",
-          props.showWeekNumber
-            ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-md"
-            : "[&:first-child[data-selected=true]_button]:rounded-l-md",
+          "group/day relative w-(--cell-size) p-0 text-center select-none",
           defaultClassNames.day,
         ),
-        disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
-        dropdown: cn("absolute inset-0 bg-popover opacity-0", defaultClassNames.dropdown),
+        disabled: cn("text-muted-foreground", defaultClassNames.disabled),
+        dropdown: cn(
+          "absolute inset-0 size-full cursor-pointer bg-popover text-popover-foreground opacity-0 disabled:cursor-not-allowed",
+          defaultClassNames.dropdown,
+        ),
         dropdown_root: cn(
-          "relative rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50",
+          "relative inline-flex h-full rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-2 has-focus:ring-ring/50",
           defaultClassNames.dropdown_root,
         ),
         dropdowns: cn(
-          "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium",
+          "flex h-full w-full items-center justify-center gap-xs text-sm font-medium",
           defaultClassNames.dropdowns,
         ),
         hidden: cn("invisible", defaultClassNames.hidden),
-        month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
+        month: cn("flex w-full flex-col gap-s", defaultClassNames.month),
         month_caption: cn(
-          "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
+          "flex w-full min-w-[calc(7*var(--cell-size)+--spacing(1))] items-center justify-center px-(--cell-size)",
+          captionHeight,
           defaultClassNames.month_caption,
         ),
-        month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
-        months: cn("relative flex flex-col gap-4 md:flex-row", defaultClassNames.months),
+        month_grid: cn("w-fit self-start border-collapse", defaultClassNames.month_grid),
+        months: cn("relative flex flex-col gap-md", defaultClassNames.months),
         nav: cn(
-          "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
+          "absolute -inset-x-2 top-0 flex items-center justify-between gap-xs",
+          captionHeight,
           defaultClassNames.nav,
         ),
-        outside: cn(
-          "text-muted-foreground aria-selected:text-muted-foreground",
-          defaultClassNames.outside,
-        ),
+        outside: cn("text-muted-foreground", defaultClassNames.outside),
         range_end: cn("rounded-r-md bg-accent", defaultClassNames.range_end),
         range_middle: cn("rounded-none", defaultClassNames.range_middle),
         range_start: cn("rounded-l-md bg-accent", defaultClassNames.range_start),
@@ -91,49 +118,75 @@ function Calendar({
           "rounded-md bg-accent text-accent-foreground data-[selected=true]:rounded-none",
           defaultClassNames.today,
         ),
-        week: cn("mt-2 flex w-full", defaultClassNames.week),
-        week_number: cn(
-          "text-[0.8rem] text-muted-foreground select-none",
-          defaultClassNames.week_number,
-        ),
+        week: cn("mt-s flex", defaultClassNames.week),
+        week_number: cn("text-xs text-muted-foreground select-none", defaultClassNames.week_number),
         week_number_header: cn("w-(--cell-size) select-none", defaultClassNames.week_number_header),
         weekday: cn(
-          "flex-1 rounded-md text-[0.8rem] font-normal text-muted-foreground select-none",
+          "w-(--cell-size) rounded-md text-center text-xs font-normal text-muted-foreground select-none",
           defaultClassNames.weekday,
         ),
         weekdays: cn("flex", defaultClassNames.weekdays),
+        weeks_after_enter: "calendar-month-enter",
+        weeks_after_exit: "calendar-month-exit",
+        weeks_before_enter: "calendar-month-enter",
+        weeks_before_exit: "calendar-month-exit",
         ...classNames,
       }}
       components={{
-        Chevron: ({ className, orientation, ...props }) => {
+        Chevron: ({ className: chevronClassName, orientation, ...chevronProps }) => {
           if (orientation === "left") {
-            return <ChevronLeftIcon className={cn("size-4", className)} {...props} />;
+            return (
+              <ChevronLeftIcon
+                aria-hidden="true"
+                className={cn("size-4", chevronClassName)}
+                {...chevronProps}
+              />
+            );
           }
-
           if (orientation === "right") {
-            return <ChevronRightIcon className={cn("size-4", className)} {...props} />;
+            return (
+              <ChevronRightIcon
+                aria-hidden="true"
+                className={cn("size-4", chevronClassName)}
+                {...chevronProps}
+              />
+            );
           }
-
-          return <ChevronDownIcon className={cn("size-4", className)} {...props} />;
-        },
-        DayButton: CalendarDayButton,
-        Root: ({ className, rootRef, ...props }) => {
-          return <div className={cn(className)} data-slot="calendar" ref={rootRef} {...props} />;
-        },
-        WeekNumber: ({ children, ...props }) => {
           return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
+            <ChevronDownIcon
+              aria-hidden="true"
+              className={cn("size-4", chevronClassName)}
+              {...chevronProps}
+            />
           );
         },
+        DayButton: CalendarDayButton,
+        WeekNumber: ({ children, ...weekProps }) => (
+          <td {...weekProps}>
+            <div className="flex min-h-6.75 w-(--cell-size) items-center justify-center text-center">
+              {children}
+            </div>
+          </td>
+        ),
         ...components,
       }}
+      data-slot="calendar"
       formatters={{
         formatMonthDropdown: (date) => date.toLocaleString("default", { month: "short" }),
+        formatWeekdayName: (date, options, dateLib) =>
+          dateLib?.format(date, "EEEEE") ??
+          new Intl.DateTimeFormat(options?.locale?.code, { weekday: "narrow" }).format(date),
         ...formatters,
+      }}
+      labels={{
+        // Starts the spoken name with the visible day number (WCAG 2.5.3).
+        labelDayButton: (date, modifiers, options, dateLib) => {
+          const visible = dateLib
+            ? (formatters?.formatDay?.(date, options, dateLib) ?? dateLib.format(date, "d"))
+            : date.getDate();
+          return `${visible}, ${labelDayButton(date, modifiers, options, dateLib)}`;
+        },
+        ...labels,
       }}
       showOutsideDays={showOutsideDays}
       {...props}
@@ -141,23 +194,27 @@ function Calendar({
   );
 }
 
-function CalendarDayButton({
+export function CalendarDayButton({
   className,
   day,
   modifiers,
   ...props
 }: React.ComponentProps<typeof DayButton>) {
   const defaultClassNames = getDefaultClassNames();
-
   const ref = React.useRef<HTMLButtonElement>(null);
+
   React.useEffect(() => {
-    if (modifiers.focused) ref.current?.focus();
+    if (modifiers.focused) {
+      ref.current?.focus();
+    }
   }, [modifiers.focused]);
 
   return (
     <Button
       className={cn(
-        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-accent-foreground [&>span]:text-xs [&>span]:opacity-70",
+        "flex size-auto min-h-6.75 w-full flex-col rounded-md text-xs disabled:bg-transparent disabled:opacity-70 gap-xs leading-none font-normal text-foreground group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-2 group-data-[focused=true]/day:ring-ring data-[range-end=true]:rounded-md data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:rounded-md data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground [&>span]:text-xs [&>span]:opacity-70",
+        modifiers.outside && "text-muted-foreground",
+        calendarButtonMotion,
         defaultClassNames.day,
         className,
       )}
@@ -178,5 +235,3 @@ function CalendarDayButton({
     />
   );
 }
-
-export { Calendar, CalendarDayButton };

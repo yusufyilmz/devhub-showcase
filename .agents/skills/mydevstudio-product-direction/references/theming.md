@@ -1,6 +1,6 @@
 # Theming: tokens and user customization
 
-Everything a user sees must be paintable by the user's appearance choices. That works only when components read **semantic tokens**. This file maps the pipeline so a new component plugs into it instead of around it. Token sources live in `packages/theme/src/tokens` (see [STYLES.md](../../../../packages/ui/src/styles/STYLES.md) and [DESIGN.md](../../../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy)).
+Everything a user sees must be paintable by the user's appearance choices. That works only when components read **semantic tokens**. This file maps the pipeline so a new component plugs into it instead of around it. Token sources live in `packages/theme/src/tokens` (see [STYLES.md](../../../../packages/ui_old/src/styles/STYLES.md) and [DESIGN.md](../../../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy)).
 
 ## The pipeline
 
@@ -36,9 +36,9 @@ User choice (Appearance dialog, account preferences)
 
 ## Customizer surfaces
 
-- `@shared/ui/theme` **`AppearanceOptions`**: the in-app "Make yourself at home" dialog behind the header palette button. Real user-facing customization; writes `useThemeStore`.
+- `@shared/ui_old/theme` **`AppearanceOptions`**: the in-app "Make yourself at home" dialog behind the header palette button. Real user-facing customization; writes `useThemeStore`.
 - `@shared/ui/theme-customizer` **`ThemeCustomizer`**: the full grouped customizer (Color, Font, Size, Surface, Motion) used in Storybook to exercise every dimension.
-- `@shared/ui/customizers` **`ComponentCustomizer`** / `ButtonCustomizer`: a props playground for one component with a live preview, a code panel and light/dark toggle. Use it to check that a new component's variants respond to tokens.
+- `@shared/ui_old/customizers` **`ComponentCustomizer`** / `ButtonCustomizer`: a props playground for one component with a live preview, a code panel and light/dark toggle. Use it to check that a new component's variants respond to tokens.
 
 ## Rules for new UI
 

@@ -9,7 +9,7 @@ import {
   resolveSectionSource,
   type SectionRendererId,
 } from "@shared/types";
-import { ConfiguredSection, CustomPortfolioSection, SortableList } from "@shared/ui/sections";
+import { ConfiguredSection, CustomPortfolioSection, SortableList } from "@shared/ui_old/sections";
 
 export type ArrangePortfolioSections = {
   disabled?: boolean;

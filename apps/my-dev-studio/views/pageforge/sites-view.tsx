@@ -3,9 +3,9 @@ import type { PageForgeSettings, PageForgeUsage } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
+import { NativeSelect } from "@shared/ui_old/native-select";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import {
   collectionsPath,

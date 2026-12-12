@@ -12,7 +12,7 @@ This foundation introduces the composition concepts without copying PageForge im
 
 ## Shared model and boundaries
 
-The registry and JSON model live in @shared/config. The shared validator is exported from @shared/lib/section. The portfolio app composes the renderer dispatcher; reusable views live in @shared/ui and section renderer/editor pairs live in @shared/ui/sections. Shared content does not import React, Next.js, authentication or database clients.
+The registry and JSON model live in @shared/config. The shared validator is exported from @shared/lib/section. The portfolio app composes the renderer dispatcher; reusable views live in @shared/ui and section renderer/editor pairs live in @shared/ui_old/sections. Shared content does not import React, Next.js, authentication or database clients.
 
 A normalized section contains:
 
@@ -97,13 +97,13 @@ References for YouTube behavior: [official embed guidance](https://support.googl
 
 ## Complete library and templates
 
-All 42 PageForge section families now have explicit renderer/editor folders in @shared/ui/sections, alongside native custom/services/social sections. New sectionType and compatible options/source fields extend custom sections without changing earlier instances. The source mapping and integration boundaries are listed in [the PageForge migration map](../reference/pageforge-section-migration.md).
+All 42 PageForge section families now have explicit renderer/editor folders in @shared/ui_old/sections, alongside native custom/services/social sections. New sectionType and compatible options/source fields extend custom sections without changing earlier instances. The source mapping and integration boundaries are listed in [the PageForge migration map](../reference/pageforge-section-migration.md).
 
 Templates are versioned JSON and are saved separately to an account-private library with owner RLS and optimistic revisions. Export defaults to configuration only. Native and compatible PageForge imports are reviewed before applying fresh section/item IDs to a draft; identity, sharing and CV content remain independent. Profile-source bindings are resolved from the current canonical document and public project filtering applies independently of the built-in project section selection.
 
 ## Component reuse and stories
 
-Homepage sections live in `packages/ui/src/sections/home-section`. App features import them through `@shared/ui/sections`; the old containers entry point is removed. The existing published section schema and registry are unchanged.
+Homepage sections live in `packages/ui_old/src/sections/home-section`. App features import them through `@shared/ui_old/sections`; the old containers entry point is removed. The existing published section schema and registry are unchanged.
 
 The homepage catalog derives its 47 names from `authorableSectionTypes`, with a labelled search field, category filters, result count and empty state. Each card includes a short search-indexed description and a CSS-only illustrative miniature for its section view; previews are noninteractive, contain no personal data or remote media, and the first three rows remain visible until expanded. It uses the shared Input, Label, Badge, Button and Card controls. Shared section grids, native accordions, carousels and masonry views use Card surfaces; tab and carousel actions use Button. Native details behavior and existing tab keyboard behavior are preserved.
 

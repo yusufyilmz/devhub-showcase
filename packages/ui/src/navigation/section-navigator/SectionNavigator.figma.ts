@@ -6,6 +6,6 @@ import figma from "figma";
 
 export default {
   example: figma.code`<SectionNavigator sections={sections} />`,
-  id: "mydevstudio-section-navigator",
-  imports: ['import { SectionNavigator } from "@shared/ui/navigation";'],
+  id: "mydevstudio-v2-section-navigator",
+  imports: ['import { SectionNavigator } from "@shared/ui/section-navigator";'],
 };

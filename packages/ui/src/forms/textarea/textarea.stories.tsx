@@ -1,46 +1,109 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, userEvent } from "storybook/test";
 
-import { Textarea } from "./textarea";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { Textarea } from "./index";
 
-const meta = { component: Textarea, title: "UI/Forms/Textarea" } satisfies Meta<typeof Textarea>;
+const meta = {
+  args: { "aria-label": "Description", placeholder: "Add a short description" },
+  component: Textarea,
+  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  tags: ["autodocs"],
+  title: "UI/Forms/Textarea",
+} satisfies Meta<typeof Textarea>;
+
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ApprovedStates: Story = {
+export const Default: Story = {
+  decorators: [
+    (Story) => (
+      <div className="w-[310px]">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const Variants: Story = {
+  render: (args) => (
+    <div className="grid w-[310px] gap-(--spacing-s)">
+      <Textarea {...args} />
+      <Textarea {...args} defaultValue="Add a short description" />
+      <Textarea {...args} aria-invalid defaultValue="Too short" />
+      <Textarea {...args} disabled />
+    </div>
+  ),
+};
+
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="grid w-[310px] gap-(--spacing-s)">
+      <Textarea {...args} />
+      <Textarea {...args} size="portfolio" />
+    </div>
+  ),
+};
+
+export const Interaction: Story = {
+  args: { onChange: fn() },
+  decorators: [
+    (Story) => (
+      <div className="w-[310px]">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ args, canvas }) => {
+    const field = canvas.getByRole("textbox", { name: "Description" });
+    await userEvent.click(field);
+    await expect(field).toHaveFocus();
+    await userEvent.type(field, "Short summary");
+    await expect(args.onChange).toHaveBeenCalled();
+  },
+};
+
+export const AllVariants: Story = {
   render: () => (
-    <div className="grid w-full max-w-[310px] gap-md">
-      {(["default", "portfolio"] as const).map((size) => (
-        <div className="grid gap-sm" key={size}>
+    <VariantGallery
+      variants={[
+        ["Default", <Textarea key="Default" {...meta.args} />],
+        [
+          "Filled",
           <Textarea
-            aria-label={`Empty ${size} description`}
-            placeholder="Add a short description"
-            size={size}
-          />
-          <Textarea
-            aria-label={`Filled ${size} description`}
-            defaultValue="Add a short description"
-            size={size}
-          />
+            aria-label="Project description"
+            defaultValue="A portfolio for independent designers."
+            key="Filled"
+          />,
+        ],
+        [
+          "Invalid",
           <Textarea
             aria-invalid
-            aria-label={`Invalid ${size} description`}
-            defaultValue="Description is too short"
-            size={size}
-          />
+            aria-label="Description with an error"
+            defaultValue="Too short"
+            key="Invalid"
+          />,
+        ],
+        [
+          "Disabled",
           <Textarea
-            aria-label={`Disabled ${size} description`}
-            defaultValue="Add a short description"
+            aria-label="Archived project description"
             disabled
-            size={size}
-          />
-        </div>
-      ))}
-      <div className="w-full max-w-[242px]" lang="tr">
-        <Textarea
-          aria-label="Portfolyo açıklaması"
-          defaultValue="Projelerinizi ve iş deneyiminizi bir araya getiren portfolyo açıklaması. Başvuru için kısa bir özet ekleyin."
-        />
-      </div>
-    </div>
+            key="Disabled"
+            placeholder="Archived description"
+          />,
+        ],
+        [
+          "Portfolio size",
+          <Textarea
+            aria-label="Portfolio introduction"
+            key="Portfolio size"
+            placeholder="Introduce yourself"
+            size="portfolio"
+          />,
+        ],
+      ]}
+    />
   ),
 };

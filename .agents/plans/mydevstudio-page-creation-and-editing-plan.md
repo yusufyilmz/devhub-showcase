@@ -72,6 +72,10 @@ Make **Template** and **Custom** choices available where they have meaning. The 
 
 The sticky reference is visible on the Magic Portfolio **About** page. On the other two live homepages I observed a muted, cover-fit opening video matching the desktop viewport height. GIF support is a requested authoring scenario, separate from those live observations. The recipes capture composition behavior; matching each site's content integrations is a separate task.
 
+## Page review order
+
+After the [Sections checks](2026-12-12-ui-sections.md), trace one Engineer portfolio through the public page, preview, editor and creation flow. Continue P1B.5–10 with the homepage, [platform pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde), [user sites](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681a0a939000c4a5db396), templates, user apps and final cover and organization checks. Verify template previews and starters before guided creation, then address confirmed editor gaps. Use the [current Figma pages](../../docs/designs/README.md#figma-library) and keep each result on its owning task.
+
 ## Implementation plan
 
 | Order | Work | Evidence required to finish |

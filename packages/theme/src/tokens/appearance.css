@@ -76,6 +76,21 @@
   --radius-scale: 9999;
 }
 
+/* Expand the same recipes Tailwind uses at each scope. Inherited custom properties
+   would otherwise keep the scale of the element where they were defined. */
+:root,
+[data-radius] {
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --radius-xs: --theme(--radius-xs);
+  --radius-sm: --theme(--radius-sm);
+  --radius: --theme(--radius);
+  --radius-md: --theme(--radius-md);
+  --radius-lg: --theme(--radius-lg);
+  --radius-xl: --theme(--radius-xl);
+  --radius-2xl: --theme(--radius-2xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
+}
+
 /* === Shadow (scales box-shadow) === */
 [data-shadow="none"] {
   --shadow-level: 0;
@@ -93,6 +108,19 @@
   --shadow-level: 3;
 }
 
+:root,
+:host,
+[data-shadow] {
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --shadow-xs: --theme(--shadow-xs);
+  --shadow-sm: --theme(--shadow-sm);
+  --shadow-md: --theme(--shadow-md);
+  --shadow-lg: --theme(--shadow-lg);
+  --shadow-xl: --theme(--shadow-xl);
+  --shadow-2xl: --theme(--shadow-2xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
+}
+
 /* === Scale (scales text, sizes, etc.) === */
 [data-scale="small"] {
   --text-scale: 0.875;
@@ -104,6 +132,26 @@
 
 [data-scale="large"] {
   --text-scale: 1.125;
+}
+
+:root,
+[data-scale] {
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --text-xs: --theme(--text-xs);
+  --text-sm: --theme(--text-sm);
+  --text-body: --theme(--text-body);
+  --text-base: --theme(--text-base);
+  --text-lg: --theme(--text-lg);
+  --text-item: --theme(--text-item);
+  --text-xl: --theme(--text-xl);
+  --text-2xl: --theme(--text-2xl);
+  --text-3xl: --theme(--text-3xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
+}
+
+/* Fixed Tailwind step for plain CSS; same value as p-10 and gap-10. */
+:root {
+  --spacing-10: calc(var(--spacing) * 10);
 }
 
 /* === Transition (scales animation timing) === */
@@ -222,14 +270,6 @@
   --tracking: 0.05em;
 }
 
-[data-scale="small"] {
-  --text-scale: 0.875;
-}
-
-[data-scale="large"] {
-  --text-scale: 1.125;
-}
-
 /* === Container Presets === */
 [data-container-size="small"] {
   --container-3xs: 12rem;
@@ -282,45 +322,6 @@
   --container-width: 80rem;
 }
 
-/* === Radius === */
-[data-radius="square"] {
-  --radius: 0;
-}
-
-[data-radius="rounded"] {
-  --radius: 0.5rem;
-}
-
-[data-radius="pill"] {
-  --radius: 9999px;
-}
-
-/* === Blur === */
-[data-blur="none"] {
-  --blur: 0px;
-}
-
-[data-blur="soft"] {
-  --blur: 8px;
-}
-
-[data-blur="strong"] {
-  --blur: 24px;
-}
-
-/* === Opacity === */
-[data-opacity="low"] {
-  --opacity: 0.5;
-}
-
-[data-opacity="medium"] {
-  --opacity: 0.8;
-}
-
-[data-opacity="full"] {
-  --opacity: 1;
-}
-
 /* === Gradient === */
 [data-gradient="subtle"] {
   --gradient: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
@@ -333,6 +334,7 @@
 /* === Animation === */
 [data-animation="none"] {
   --anim-speed: 0s;
+  --anim-ease: linear;
 }
 
 [data-animation="smooth"] {
@@ -363,19 +365,16 @@
 [data-border="rounded"] {
   --radius-s: 4px;
   --radius-m: 8px;
-  --radius-lg: 12px;
 }
 
 [data-border="playful"] {
   --radius-s: 8px;
   --radius-m: 16px;
-  --radius-lg: 24px;
 }
 
 [data-border="conservative"] {
   --radius-s: 2px;
   --radius-m: 4px;
-  --radius-lg: 6px;
 }
 
 [data-scale="90"] {
@@ -438,20 +437,6 @@
 [data-theme="dark"][data-surface="filled"][data-brand="emerald"] {
   --card: var(--clr-gray-800);
   --card-foreground: var(--clr-gray-100);
-}
-
-[data-transition="micro"] {
-  --transition-fast: 75ms;
-  --transition-medium: 150ms;
-  --transition-slow: 250ms;
-  --transition-duration: 150ms;
-}
-
-[data-transition="macro"] {
-  --transition-fast: 300ms;
-  --transition-medium: 600ms;
-  --transition-slow: 900ms;
-  --transition-duration: 600ms;
 }
 
 /* Page text sizes use a readable 12–24px range, not display-heading sizes. */

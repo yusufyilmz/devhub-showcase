@@ -1,21 +1,65 @@
-/** Adapted from Once UI (MIT). Copyright (c) 2024-2025 Once UI. */
+import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "cn";
+import { cva, type VariantProps } from "class-variance-authority";
+import { CircleAlert, CircleCheck, Info } from "lucide-react";
 
-import { bannerClassName } from "./styles";
-import type { BannerOptions } from "./types";
+import { cn } from "../../theme/cn";
 
-const tones = {
-  default: undefined,
-  error: "border-destructive/25 bg-destructive/5",
-  info: "border-info/25 bg-info/5",
-  success: "border-success/25 bg-success/5",
-};
+export const bannerVariants = cva(
+  "flex w-full items-center gap-s rounded-xl border bg-card px-sm py-s text-sm leading-4.5 font-medium text-card-foreground shadow-xs",
+  {
+    defaultVariants: { tone: "default" },
+    variants: {
+      tone: {
+        default:
+          "border-border [&_[data-slot=banner-icon]]:bg-primary/14 [&_[data-slot=banner-icon]]:text-primary",
+        error:
+          "border-destructive [&_[data-slot=banner-icon]]:bg-destructive/14 [&_[data-slot=banner-icon]]:text-destructive-text",
+        info: "border-info [&_[data-slot=banner-icon]]:bg-info/14 [&_[data-slot=banner-icon]]:text-info",
+        success:
+          "border-success [&_[data-slot=banner-icon]]:bg-success/14 [&_[data-slot=banner-icon]]:text-success",
+      },
+    },
+  },
+);
 
-export function Banner({ children, className, tone = "default" }: BannerOptions) {
+export type BannerVariants = VariantProps<typeof bannerVariants>;
+
+export type BannerProps = ComponentProps<"div"> &
+  BannerVariants & {
+    /** Message shown across the page or section. */
+    children: ReactNode;
+  };
+
+const icons = {
+  default: Info,
+  error: CircleAlert,
+  info: Info,
+  success: CircleCheck,
+} as const;
+
+/** A persistent, page-level message. The tone icon is decorative; the message states the meaning. */
+export function Banner({ className, tone = "default", children, ...props }: BannerProps) {
+  const Icon = icons[tone ?? "default"];
+
   return (
-    <div className={bannerClassName(cn(tones[tone], className))} data-tone={tone}>
-      {children}
+    <div
+      className={cn(bannerVariants({ tone }), className)}
+      data-slot="banner"
+      data-tone={tone}
+      role={tone === "error" ? "alert" : undefined}
+      {...props}
+    >
+      {Icon ? (
+        <span
+          aria-hidden="true"
+          className="grid size-6 shrink-0 place-items-center rounded-md bg-current/14"
+          data-slot="banner-icon"
+        >
+          <Icon className="size-4" />
+        </span>
+      ) : null}
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }

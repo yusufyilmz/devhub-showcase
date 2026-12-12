@@ -3,8 +3,8 @@ import { useCallback, useMemo } from "react";
 
 import { usePortfolioActions } from "@shared/runtime/studio";
 import type { PortfolioProfile } from "@shared/types";
-import type { PublicationScheduleRecord } from "@shared/ui/portfolio";
-import { PublicationControls } from "@shared/ui/portfolio";
+import type { PublicationScheduleRecord } from "@shared/ui_old/portfolio";
+import { PublicationControls } from "@shared/ui_old/portfolio";
 
 export function ProfilePublication({
   id,

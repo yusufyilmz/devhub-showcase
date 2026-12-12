@@ -5,14 +5,19 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
 const kind = instance.getEnum("Kind", {
-  Mark: "platform",
+  Mark: "mark",
   Platform: "platform",
   Portfolio: "portfolio",
 });
 
+const text = instance.findLayers((layer) => layer.type === "TEXT")[0];
+const copy = text?.type === "TEXT" ? text.textContent : undefined;
+
 export default {
-  example: figma.code`${kind === "portfolio" ? figma.code`<Wordmark name="Alex Rivera" />` : figma.code`<Brand />`}`,
-  id: "mydevstudio-brand",
-  imports: ['import { Brand, Wordmark } from "@shared/ui/navigation";'],
+  example: figma.code`<Brand${renderProp("kind", kind)}${renderProp(kind === "portfolio" ? "initials" : "label", copy)} href="/" />`,
+  id: "mydevstudio-v2-brand",
+  imports: ['import { Brand } from "@shared/ui/brand";'],
+  metadata: { nestable: true },
 };

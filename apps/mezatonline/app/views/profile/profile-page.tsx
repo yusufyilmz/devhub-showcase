@@ -3,7 +3,7 @@ import type { MarketplaceSave } from "@shared/mezatonline-lib/repositories/marke
 import type { ProfileDetails } from "@shared/mezatonline-lib/repositories/profiles";
 import { isMemberUsername } from "@shared/mezatonline-lib/services/marketplace";
 import { Input as SharedInput } from "@shared/ui/input";
-import { NativeSelect } from "@shared/ui/native-select";
+import { NativeSelect } from "@shared/ui_old/native-select";
 import { CircleAlert } from "lucide-react";
 
 import type { Locale, Messages } from "@mezatonline/i18n";

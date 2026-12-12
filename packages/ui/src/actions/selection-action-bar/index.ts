@@ -1,2 +1,1 @@
-export { SelectionActionBar } from "./SelectionActionBar";
-export type { SelectionActionBarProps } from "./types";
+export { SelectionActionBar, type SelectionActionBarProps } from "./SelectionActionBar";

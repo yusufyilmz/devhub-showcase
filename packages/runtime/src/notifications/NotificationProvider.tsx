@@ -10,7 +10,7 @@ import {
 
 /**
  * Holds the current notification and the show/close actions. It draws nothing:
- * place a viewport (for example `NotificationViewport` from `@shared/ui-v2`) inside it.
+ * place a viewport (for example `NotificationViewport` from `@shared/ui`) inside it.
  */
 export function NotificationProvider({ children }: { children: ReactNode }) {
   const [notification, setNotification] = useState<NotificationContextProps["notification"]>({

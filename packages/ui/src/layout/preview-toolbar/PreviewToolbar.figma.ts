@@ -5,12 +5,13 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
 const device = instance.getEnum("Device", { Desktop: "desktop", Phone: "phone" });
 const appearance = instance.getEnum("Appearance", { Dark: "dark", Light: "light" });
-const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<PreviewToolbar${renderProp("device", device ?? "desktop")}${renderProp("appearance", appearance ?? "light")} onDeviceChange={selectDevice} onAppearanceChange={selectAppearance} />`,
-  id: "mydevstudio-preview-toolbar",
-  imports: ['import { PreviewToolbar } from "@shared/ui/layout";'],
+  example: figma.code`<PreviewToolbar${renderProp("device", device)}${renderProp("appearance", appearance)} onDeviceChange={setDevice} onAppearanceChange={setAppearance} />`,
+  id: "mydevstudio-v2-preview-toolbar",
+  imports: ['import { PreviewToolbar } from "@shared/ui/preview-toolbar";'],
+  metadata: { nestable: true },
 };

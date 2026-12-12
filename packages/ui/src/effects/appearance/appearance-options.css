@@ -1,0 +1,395 @@
+.v2-appearance-visual-options {
+  display: grid;
+  gap: calc(var(--spacing-lg) + var(--spacing-xs));
+  align-content: start;
+  min-height: 0;
+  padding: var(--spacing-xs) var(--spacing-s) var(--spacing-s) var(--spacing-xs);
+  overflow-y: auto;
+}
+.v2-appearance-section {
+  display: grid;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+.v2-appearance-section > h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+.v2-appearance-section + .v2-appearance-section {
+  padding-top: var(--spacing-s);
+  border-top: 1px solid var(--border);
+}
+.v2-appearance-group {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.v2-appearance-group legend {
+  margin-bottom: var(--spacing-s);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.v2-appearance-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 76px), 1fr));
+  gap: var(--spacing-s);
+}
+.v2-appearance-choice {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: var(--spacing-s);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted-foreground);
+  text-transform: capitalize;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.v2-appearance-choice:hover {
+  background: var(--secondary);
+}
+.v2-appearance-choice[aria-pressed="true"] {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.v2-appearance-sample {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 24px;
+  color: var(--foreground);
+  background: var(--secondary);
+  border-radius: 7px;
+}
+.v2-appearance-sample[data-kind="effect-intensity"][data-effect-intensity] {
+  place-self: center;
+  width: 50%;
+  aspect-ratio: 1;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.v2-appearance-sample[data-sample]::before {
+  content: attr(data-sample);
+}
+.v2-appearance-sample[data-value="serif"] {
+  font-family: Georgia, serif;
+}
+.v2-appearance-sample[data-value="mono"] {
+  font-family: ui-monospace, monospace;
+}
+.v2-appearance-sample[data-value="compact"] {
+  letter-spacing: -8px;
+}
+.v2-appearance-sample[data-value="spacious"] {
+  letter-spacing: 6px;
+}
+.v2-appearance-sample[data-value="square"] {
+  border-radius: 0;
+}
+.v2-appearance-sample[data-value="pill"] {
+  border-radius: 40px;
+}
+.v2-appearance-sample[data-value="sans"] {
+  font-family: var(--font-geist-sans, system-ui), sans-serif;
+}
+.v2-appearance-sample[data-value=""] {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+.v2-appearance-sample[data-kind="border"] {
+  border: calc(var(--preview-rank) * 1px) solid var(--primary);
+}
+.v2-appearance-sample[data-kind="border"][data-value="none"] {
+  border: 0;
+}
+.v2-appearance-sample[data-kind="blur"] {
+  filter: blur(calc((var(--preview-rank) - 1) * 0.4px));
+}
+.v2-appearance-sample[data-kind="shadow"] {
+  place-self: center;
+  width: 75%;
+  height: 70%;
+  box-shadow: 0 calc(var(--preview-rank) * 1px) calc(var(--preview-rank) * 2px)
+    color-mix(in srgb, var(--foreground) 25%, transparent);
+}
+.v2-appearance-sample[data-kind="shadow"][data-value="none"] {
+  box-shadow: none;
+}
+.v2-appearance-sample[data-kind="opacity"] {
+  opacity: calc(1 - var(--preview-rank) * 0.12);
+}
+.v2-appearance-sample[data-kind="tracking"][data-value="wide"] {
+  letter-spacing: 5px;
+}
+.v2-appearance-sample[data-kind="container"] {
+  justify-self: center;
+  width: calc(35% + var(--preview-rank) * 20%);
+}
+/* data-gradient picks up the shared --gradient recipe, so the thumbnail cannot drift from it. */
+.v2-appearance-sample[data-kind="gradient"][data-gradient] {
+  background: var(--gradient);
+}
+.v2-appearance-sample[data-kind="perspective"][data-value="normal"] {
+  transform: perspective(80px) rotateY(20deg);
+}
+.v2-appearance-sample[data-kind="perspective"][data-value="dramatic"] {
+  transform: perspective(80px) rotateY(40deg);
+}
+.v2-appearance-sample[data-kind="radius"] {
+  border-radius: min(40px, calc(var(--preview-rank) * 4px));
+}
+.v2-appearance-sample[data-kind="radius"][data-value="none"],
+.v2-appearance-sample[data-kind="radius"][data-value="square"] {
+  border-radius: 0;
+}
+.v2-appearance-sample[data-kind="scale"] {
+  font-size: calc(14px + var(--preview-rank) * 2px);
+}
+.v2-appearance-sample[data-kind="spacing"] {
+  letter-spacing: calc(var(--preview-rank) * 1px);
+}
+.v2-appearance-sample[data-kind="line-height"] {
+  line-height: calc(0.8 + var(--preview-rank) * 0.2);
+  text-decoration: underline overline;
+  text-underline-offset: calc(var(--preview-rank) * 1px);
+}
+.v2-appearance-sample[data-kind="mode"] {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  padding: 6px;
+  background: rgb(var(--clr-platform-light-background-rgb));
+  border: 1px solid var(--border);
+}
+.v2-appearance-sample[data-kind="mode"] i {
+  width: 75%;
+  height: 3px;
+  background: rgb(var(--clr-platform-light-muted-foreground-rgb));
+  border-radius: 2px;
+}
+.v2-appearance-sample[data-kind="mode"][data-value="dark"] {
+  background: rgb(var(--clr-portfolio-dark-card-rgb));
+}
+.v2-appearance-sample[data-kind="mode"][data-value="dark"] i {
+  background: rgb(var(--clr-portfolio-dark-muted-foreground-rgb));
+}
+.v2-appearance-sample[data-kind="mode"][data-value="system"] {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--clr-platform-light-background-rgb)) 50%,
+    rgb(var(--clr-portfolio-dark-card-rgb)) 50%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-appearance-choice:hover
+    .v2-appearance-sample[data-kind="animation"]:not([data-value="none"]):not([data-value=""]) {
+    animation: v2-appearance-preview 700ms ease-in-out alternate 2;
+  }
+  .v2-appearance-sample[data-kind="transition"] {
+    transition: transform calc(100ms + var(--preview-rank) * 100ms) ease;
+  }
+  .v2-appearance-choice:hover
+    .v2-appearance-sample[data-kind="transition"]:not([data-value="none"]):not([data-value=""]) {
+    transform: translateY(-4px);
+  }
+}
+@keyframes v2-appearance-preview {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* The label stays on one line, so every tile keeps the same preview height. */
+.v2-appearance-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* "Default" looks the same in every group, whatever that group's preview draws. */
+.v2-appearance-sample[data-value=""][data-kind] {
+  place-self: stretch;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+}
+
+/*
+ * Effect override chips. Each chip draws the shared recipe (data-elevation, data-material,
+ * data-fill, data-border-effect, data-mask) from effect-recipes.css, so it follows the active
+ * preset. An explicit choice sets the --effect-* variable on the chip.
+ */
+.v2-effect-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 76px), 1fr));
+  gap: var(--spacing-s);
+}
+.v2-effect-tiles > .v2-appearance-choice {
+  aspect-ratio: auto;
+  text-transform: none;
+}
+.v2-effect-preview {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  isolation: isolate;
+}
+:where(.v2-effect-preview) > i {
+  position: relative;
+  display: block;
+  width: 50%;
+  height: 50%;
+  background: var(--card);
+  border-radius: 3px;
+}
+/* Materials need something to blur and tint. */
+.v2-effect-preview:is(
+  [data-kind^="effect-glass-"],
+  [data-kind^="effect-frosted-"],
+  [data-kind="effect-translucent-opacity"]
+) {
+  background: linear-gradient(135deg, var(--primary) 50%, var(--muted-foreground) 50%);
+}
+.v2-effect-preview:is(
+    [data-kind^="effect-glass-"],
+    [data-kind^="effect-frosted-"],
+    [data-kind="effect-translucent-opacity"]
+  )
+  > i {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.v2-effect-preview:is([data-kind^="effect-gradient-"], [data-kind^="effect-mask-"]) > i {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  border-radius: 0;
+}
+.v2-effect-preview[data-kind^="effect-mask-"] > i {
+  background-image: linear-gradient(135deg, var(--primary), var(--muted-foreground));
+}
+.v2-effect-preview:is(
+    [data-kind="effect-border-width"],
+    [data-kind^="effect-beam-"],
+    [data-kind="effect-shine-opacity"]
+  )
+  > i {
+  width: 75%;
+  height: 75%;
+  background: transparent;
+  border-radius: 5px;
+}
+/* Pattern: dots at the chosen size, gap and opacity. */
+.v2-effect-preview[data-kind^="effect-pattern-"] {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) var(--effect-pattern-opacity), transparent) 1.5px,
+    transparent 2px
+  );
+  background-size: calc(var(--effect-pattern-gap) / 2) calc(var(--effect-pattern-gap) / 2);
+}
+.v2-effect-preview[data-kind^="effect-pattern-"] > i {
+  display: none;
+}
+
+/* Unitless motion settings scale the bar directly. */
+.v2-effect-preview:is(
+    [data-kind$="-multiplier"],
+    [data-kind^="effect-spring-"],
+    [data-kind="effect-parallax-speed"],
+    [data-kind^="effect-allow-"]
+  )
+  > i {
+  height: 30%;
+  background: var(--primary);
+  border-radius: 2px;
+}
+.v2-effect-preview[data-kind$="-multiplier"] > i {
+  width: calc(var(--effect-duration-multiplier, 1) * 66%);
+}
+.v2-effect-preview[data-kind="effect-distance-multiplier"] > i {
+  width: calc(var(--effect-distance-multiplier, 1) * 66%);
+}
+.v2-effect-preview[data-kind="effect-spring-stiffness"] > i {
+  width: calc(var(--effect-spring-stiffness) / 220 * 100%);
+}
+.v2-effect-preview[data-kind="effect-spring-damping"] > i {
+  width: calc(var(--effect-spring-damping) / 28 * 100%);
+}
+.v2-effect-preview[data-kind="effect-spring-mass"] > i {
+  width: calc(var(--effect-spring-mass) / 1.5 * 100%);
+}
+.v2-effect-preview[data-kind="effect-parallax-speed"] > i {
+  width: 60%;
+  transform: translateY(calc(var(--effect-parallax-speed) * 30px));
+}
+.v2-effect-preview[data-kind="effect-allow-motion"] > i {
+  width: 60%;
+  opacity: calc(0.25 + var(--effect-allow-motion) * 0.75);
+}
+.v2-effect-preview[data-kind="effect-allow-parallax"] > i {
+  width: 60%;
+  opacity: calc(0.25 + var(--effect-allow-parallax) * 0.75);
+}
+.v2-effect-preview[data-kind="effect-allow-pointer-effects"] > i {
+  width: 60%;
+  opacity: calc(0.25 + var(--effect-allow-pointer-effects) * 0.75);
+}
+.v2-effect-preview[data-kind="effect-allow-continuous"] > i {
+  width: 60%;
+  opacity: calc(0.25 + var(--effect-allow-continuous) * 0.75);
+}
+
+/* Motion: hovering the row plays the chip with the chosen values. */
+.v2-effect-preview:is([data-kind^="effect-motion-"], [data-kind="effect-reveal-distance"]) > i {
+  width: 40%;
+  height: 40%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+.v2-effect-preview[data-kind="effect-reveal-distance"] > i {
+  transform: translateY(calc(var(--effect-reveal-distance) / 3));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-effect-preview:is([data-kind^="effect-motion-"], [data-kind="effect-reveal-distance"]) > i {
+    transition: transform var(--effect-motion-duration) var(--effect-motion-easing)
+      var(--effect-motion-delay);
+  }
+  .v2-effect-field:hover .v2-effect-preview[data-kind^="effect-motion-"] > i {
+    transform: translateX(var(--effect-motion-translate)) scale(var(--effect-motion-scale))
+      rotate(var(--effect-motion-rotate));
+  }
+  .v2-effect-field:hover .v2-effect-preview[data-kind="effect-motion-tilt"] > i,
+  .v2-effect-field:hover .v2-effect-preview[data-kind="effect-motion-perspective"] > i {
+    transform: perspective(var(--effect-motion-perspective)) rotateY(var(--effect-motion-tilt));
+  }
+  .v2-effect-field:hover .v2-effect-preview[data-kind="effect-reveal-distance"] > i {
+    transform: translateY(0);
+  }
+}

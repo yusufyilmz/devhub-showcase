@@ -3,9 +3,9 @@
 import type { CSSProperties } from "react";
 import { type DragEvent, type FC, useState } from "react";
 
-import { IconButton } from "@shared/ui/icon-button";
-import { StudioButton } from "@shared/ui/studio-button";
-import { Typography } from "@shared/ui/typography";
+import { IconButton } from "@shared/ui_old/icon-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";

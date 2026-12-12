@@ -6,10 +6,10 @@ const source = readFileSync(new URL("./profile-editor.tsx", import.meta.url), "u
 
 describe("ProfileEditor module graph", () => {
   it("keeps the initial editor clear of the full section and portfolio barrels", () => {
-    expect(source).not.toContain('from "@shared/ui/sections"');
+    expect(source).not.toContain('from "@shared/ui_old/sections"');
     expect(source).not.toContain("ui/src/sections");
-    expect(source).not.toContain('from "@shared/ui/portfolio"');
-    expect(source).toContain('from "@shared/ui/portfolio/profile-fields"');
+    expect(source).not.toContain('from "@shared/ui_old/portfolio"');
+    expect(source).toContain('from "@shared/ui_old/portfolio/profile-fields"');
   });
 
   it("dynamically imports the inactive studio editor tabs", () => {
@@ -32,7 +32,7 @@ describe("ProfileEditor module graph", () => {
     ]) {
       expect(source).toContain(`const ${component} = dynamic(`);
     }
-    expect(source).toContain('import("@shared/ui/section-editors")');
+    expect(source).toContain('import("@shared/ui_old/section-editors")');
     expect(source).toContain("{ loading: () => null }");
   });
 });

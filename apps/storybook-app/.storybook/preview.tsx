@@ -4,7 +4,7 @@ import "./story-canvas.css";
 import type { Preview } from "@storybook/react-vite";
 import { useGlobals } from "storybook/preview-api";
 
-import { BRANDS, SPACING_STYLES, ThemeContext } from "@shared/ui/theme";
+import { BRANDS, SPACING_STYLES, ThemeContext } from "@shared/ui_old/theme";
 
 import { SectionStoryCanvas } from "./section-story-canvas";
 import { ThemePreview } from "./theme-preview";
@@ -16,10 +16,11 @@ const preview: Preview = {
       const mode = globals.mode === "dark" ? "dark" : "light";
       const sectionStory =
         context.componentId !== "section-library" &&
-        (context.title.startsWith("Section Library/") || context.title.startsWith("UI/Sections/"));
+        (context.title.startsWith("Section Library/") ||
+          context.title.startsWith("UI Old/Sections/"));
       const pageCanvas = context.parameters.pageCanvas === true;
       const componentCanvas =
-        context.title.startsWith("UI v2/") &&
+        context.title.startsWith("UI/") &&
         !sectionStory &&
         !pageCanvas &&
         context.parameters.layout !== "fullscreen" &&

@@ -1,361 +1,308 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { cn } from "cn";
-import { Image as ImageIcon, Send, Smile, ThumbsUp, X } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../core/avatar";
-import { Skeleton } from "../../core/skeleton";
-import { Input } from "../../forms/input/input";
+import { MotionPresence } from "../../motion/presence";
+import { ActivityItemLoading } from "../activity-item-loading";
+import { CommentComposer } from "../comment-composer";
+import { CommentItem } from "../comment-item";
 
-export type CommentData = {
-  author: string;
-  avatarSrc?: string;
-  body: string;
+export type CommentThreadEntry = {
   id: string;
-  likes?: number;
-  replies?: CommentData[];
+  /** Name of the person who wrote the comment. */
+  author: string;
+  /** Relative time, such as "3h ago". */
   time: string;
-};
-
-function initialsOf(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
-function UserAvatar({ name, src }: { name: string; src?: string }) {
-  return (
-    <Avatar>
-      {src ? <AvatarImage alt="" src={src} /> : null}
-      <AvatarFallback>{initialsOf(name)}</AvatarFallback>
-    </Avatar>
-  );
-}
-
-export type CommentItemProps = {
-  className?: string;
-  comment: Omit<CommentData, "id" | "replies">;
-  onLike?: () => void;
-  onReply?: () => void;
-};
-
-/** Reusable comment row. Like and reply render only when handlers are provided. */
-export function CommentItem({ className, comment, onLike, onReply }: CommentItemProps) {
-  return (
-    <div
-      className={cn(
-        "flex items-start gap-(--spacing-sm) px-(--spacing-s) py-(--spacing-sm)",
-        className,
-      )}
-      data-slot="social-comment-item"
-    >
-      <UserAvatar name={comment.author} src={comment.avatarSrc} />
-      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs)">
-        <div className="flex flex-wrap items-center gap-(--spacing-s)">
-          <p className="text-sm font-medium text-foreground">{comment.author}</p>
-          <p className="text-xs text-muted-foreground">{comment.time}</p>
-        </div>
-        <p className="text-sm wrap-anywhere text-foreground">{comment.body}</p>
-        {onLike || onReply ? (
-          <div className="flex items-center gap-(--spacing-xs)">
-            {comment.likes ? (
-              <Button onClick={onLike} size="sm" variant="link">
-                <ThumbsUp /> {comment.likes} {comment.likes === 1 ? "like" : "likes"}
-              </Button>
-            ) : null}
-            {onLike ? (
-              <Button onClick={onLike} size="sm" variant="link">
-                Like
-              </Button>
-            ) : null}
-            {onReply ? (
-              <Button onClick={onReply} size="sm" variant="link">
-                Reply
-              </Button>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-export type CommentComposerProps = {
-  author?: string;
+  body: string;
   avatarSrc?: string;
-  className?: string;
-  onAttachImage?: () => void;
-  onEmoji?: () => void;
-  onSubmit?: (text: string) => void;
-  placeholder?: string;
+  /** Short initials for the avatar fallback. */
+  initials?: string;
+  likeCount?: number;
+  liked?: boolean;
+  /** Plays a single entrance for a comment that was just added. */
+  isNew?: boolean;
+  /** Replies are shown indented under their comment. */
+  replies?: CommentThreadEntry[];
 };
 
-/** Comment input row with optional emoji / image actions and a send button. */
-export function CommentComposer({
-  author = "You",
-  avatarSrc,
-  className,
-  onAttachImage,
-  onEmoji,
-  onSubmit,
-  placeholder = "Write a comment...",
-}: CommentComposerProps) {
-  const [text, setText] = useState("");
-  return (
-    <form
-      className={cn("flex h-14 items-center gap-(--spacing-s) px-(--spacing-s)", className)}
-      data-slot="social-comment-composer"
-      onSubmit={(event) => {
-        event.preventDefault();
-        const value = text.trim();
-        if (!value || !onSubmit) return;
-        onSubmit(value);
-        setText("");
-      }}
-    >
-      <UserAvatar name={author} src={avatarSrc} />
-      <Input
-        aria-label="Comment"
-        className="min-w-0 flex-1"
-        onChange={(event) => setText(event.target.value)}
-        placeholder={placeholder}
-        value={text}
-      />
-      {onEmoji ? (
-        <Button aria-label="Add emoji" onClick={onEmoji} size="icon" type="button" variant="ghost">
-          <Smile />
-        </Button>
-      ) : null}
-      {onAttachImage ? (
-        <Button
-          aria-label="Attach image"
-          onClick={onAttachImage}
-          size="icon"
-          type="button"
-          variant="ghost"
-        >
-          <ImageIcon />
-        </Button>
-      ) : null}
-      <Button
-        aria-label="Send comment"
-        disabled={!text.trim() || !onSubmit}
-        size="icon"
-        type="submit"
-      >
-        <Send />
-      </Button>
-    </form>
-  );
-}
+export type CommentsState = "ready" | "loading" | "error";
 
 export type CommentsProps = {
-  author?: string;
   className?: string;
-  comments?: CommentData[];
-  /** Number of top-level comments to show while collapsed */
-  collapsedCount?: number;
+  /** Distinguishes this thread when several comment panels share a page. */
+  label?: string;
+  /** Top-level comments from saved data, each with its replies. */
+  comments?: CommentThreadEntry[];
+  state?: CommentsState;
+  /** Shows every comment. Leave out to let the panel keep its own state. */
+  expanded?: boolean;
   defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  /** How many top-level comments show before "View more comments". */
+  previewCount?: number;
+  /** The signed-in user, shown beside the composer. */
+  currentUser?: { avatarSrc?: string; initials?: string };
+  /** Narrow layout: hides the emoji button and tightens the thread indent. */
+  compact?: boolean;
+  /** True while the host saves a new comment. */
+  submitting?: boolean;
+  /** Shown under the composer when the host could not save a comment. */
+  submitError?: string;
+  /** Receives the trimmed text of a new top-level comment. */
+  onSubmit?: (text: string) => void;
+  /** Controlled composer draft. Clear it after a successful save. */
+  draft?: string;
+  onDraftChange?: (text: string) => void;
+  /** Optional media action owned by the host. */
+  onAddMedia?: () => void;
+  /** Optional emoji action owned by the host. */
+  onAddEmoji?: () => void;
+  /** Polite status such as "Comment posted." for screen readers. */
+  announcement?: string;
   onLike?: (id: string) => void;
   onReply?: (id: string) => void;
+  onShowReactions?: (id: string) => void;
   onRetry?: () => void;
-  onSubmit?: (text: string) => void;
-  state?: "ready" | "loading" | "error";
 };
 
-function CommentThread({
-  collapsedCount,
-  comments,
-  expanded,
+/**
+ * A comment panel: the composer, then the thread. Collapsed threads show a preview
+ * and a toggle; the host supplies the data, saving and retry.
+ */
+export function Comments({
+  className,
+  label = "Comments",
+  comments = [],
+  state = "ready",
+  expanded: controlledExpanded,
+  defaultExpanded = false,
+  onExpandedChange,
+  previewCount = 1,
+  currentUser,
+  compact = false,
+  submitting = false,
+  submitError,
+  onSubmit,
+  draft,
+  onDraftChange,
+  onAddMedia,
+  onAddEmoji,
+  announcement,
   onLike,
   onReply,
-  onToggle,
-}: {
-  collapsedCount: number;
-  comments: CommentData[];
-  expanded: boolean;
-  onLike?: (id: string) => void;
-  onReply?: (id: string) => void;
-  onToggle: () => void;
-}) {
-  const visible = expanded ? comments : comments.slice(0, collapsedCount);
-  const hidden = comments.length - visible.length;
+  onShowReactions,
+  onRetry,
+}: CommentsProps) {
+  const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
+  const expanded = controlledExpanded ?? internalExpanded;
+  const threadId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+  const hiddenCount = Math.max(comments.length - previewCount, 0);
+  const preview = comments.slice(0, previewCount);
+  const remaining = comments.slice(previewCount);
+
+  function toggle() {
+    const next = !expanded;
+    if (controlledExpanded === undefined) setInternalExpanded(next);
+    onExpandedChange?.(next);
+  }
+
   return (
-    <div className="flex flex-col gap-(--spacing-xs)">
-      {visible.map((comment) => (
-        <div key={comment.id}>
-          <CommentItem
-            comment={comment}
-            onLike={onLike ? () => onLike(comment.id) : undefined}
-            onReply={onReply ? () => onReply(comment.id) : undefined}
-          />
-          {comment.replies?.length ? (
-            <div className="ml-11 flex border-l border-border">
-              <div className="flex-1">
-                {comment.replies.map((reply) => (
-                  <CommentItem
-                    comment={reply}
-                    key={reply.id}
-                    onLike={onLike ? () => onLike(reply.id) : undefined}
-                    onReply={onReply ? () => onReply(reply.id) : undefined}
-                  />
-                ))}
-              </div>
-            </div>
-          ) : null}
+    <section
+      aria-label={label}
+      className={cn(
+        "flex w-full max-w-[752px] flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-sm",
+        className,
+      )}
+      data-expanded={expanded || undefined}
+      data-slot="comments"
+      data-state={state}
+      ref={panelRef}
+      tabIndex={-1}
+    >
+      <CommentComposer
+        avatarSrc={currentUser?.avatarSrc}
+        compact={compact}
+        error={submitError}
+        initials={currentUser?.initials}
+        onAddEmoji={onAddEmoji}
+        onAddMedia={onAddMedia}
+        onSubmit={onSubmit}
+        onValueChange={onDraftChange}
+        submitting={submitting}
+        value={draft}
+      />
+
+      {state === "loading" ? (
+        <div role="status">
+          <span className="sr-only">Loading comments</span>
+          <div aria-hidden="true" className="flex flex-col gap-(--spacing-xs)">
+            <ActivityItemLoading />
+            <ActivityItemLoading />
+            <ActivityItemLoading />
+          </div>
         </div>
-      ))}
-      {comments.length > collapsedCount ? (
-        <Button
-          aria-expanded={expanded}
-          className="self-center"
-          onClick={onToggle}
-          size="sm"
-          type="button"
-          variant="ghost"
-        >
-          {expanded
-            ? "Show fewer comments"
-            : `Show ${hidden} more ${hidden === 1 ? "comment" : "comments"}`}
+      ) : null}
+
+      {state === "error" ? (
+        <CommentsError
+          onRetry={
+            onRetry
+              ? () => {
+                  panelRef.current?.focus({ preventScroll: true });
+                  onRetry();
+                }
+              : undefined
+          }
+        />
+      ) : null}
+
+      {state === "ready" && comments.length === 0 ? (
+        <p className="py-(--spacing-sm) text-sm text-muted-foreground">
+          No comments yet. Be the first to share your thoughts.
+        </p>
+      ) : null}
+
+      {state === "ready" && comments.length > 0 ? (
+        <>
+          <div className="grid gap-(--spacing-xs)" id={threadId}>
+            {preview.length > 0 ? (
+              <CommentThread
+                compact={compact}
+                entries={preview}
+                onLike={onLike}
+                onReply={onReply}
+                onShowReactions={onShowReactions}
+              />
+            ) : null}
+            {hiddenCount > 0 ? (
+              <MotionPresence preset="expand" show={expanded}>
+                <CommentThread
+                  compact={compact}
+                  entries={remaining}
+                  onLike={onLike}
+                  onReply={onReply}
+                  onShowReactions={onShowReactions}
+                  start={previewCount + 1}
+                />
+              </MotionPresence>
+            ) : null}
+          </div>
+          <CommentsToggle
+            controlsId={threadId}
+            expanded={expanded}
+            onToggle={toggle}
+            visible={hiddenCount > 0 || expanded}
+          />
+        </>
+      ) : null}
+
+      <span className="sr-only" role="status">
+        {announcement ?? ""}
+      </span>
+    </section>
+  );
+}
+
+function CommentsToggle({
+  controlsId,
+  expanded,
+  onToggle,
+  visible,
+}: {
+  controlsId: string;
+  expanded: boolean;
+  onToggle: () => void;
+  visible: boolean;
+}) {
+  if (!visible) return null;
+  return (
+    <div className="flex justify-center">
+      <Button
+        aria-controls={controlsId}
+        aria-expanded={expanded}
+        onClick={onToggle}
+        variant="ghost"
+      >
+        {expanded ? "Show fewer comments" : "View more comments"}
+      </Button>
+    </div>
+  );
+}
+
+function CommentsError({ onRetry }: { onRetry?: () => void }) {
+  return (
+    <div
+      className="flex flex-col items-center gap-(--spacing-s) py-(--spacing-lg) text-center"
+      role="alert"
+    >
+      <p className="text-base font-medium text-foreground">Could not load comments.</p>
+      <p className="text-sm text-muted-foreground">Please try again in a moment.</p>
+      {onRetry ? (
+        <Button onClick={onRetry} size="default" variant="outline">
+          Try again
         </Button>
       ) : null}
     </div>
   );
 }
 
-/** Comment thread: composer, nested replies and a show more/fewer toggle. */
-export function Comments({
-  author,
-  className,
-  collapsedCount = 2,
-  comments = [],
-  defaultExpanded = false,
+function CommentThread({
+  entries,
+  compact,
+  depth = 0,
+  start,
   onLike,
   onReply,
-  onRetry,
-  onSubmit,
-  state = "ready",
-}: CommentsProps) {
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  onShowReactions,
+}: {
+  entries: CommentThreadEntry[];
+  compact: boolean;
+  depth?: number;
+  start?: number;
+  onLike?: (id: string) => void;
+  onReply?: (id: string) => void;
+  onShowReactions?: (id: string) => void;
+}) {
   return (
-    <section
+    <ol
       className={cn(
-        "flex flex-col gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md)",
-        className,
+        "flex flex-col gap-(--spacing-xs)",
+        depth > 0 && "ml-(--spacing-s) border-l border-border pl-(--spacing-sm)",
+        depth > 0 && compact && "pl-(--spacing-s)",
       )}
-      data-slot="social-comments"
-      data-state={state}
+      start={start}
     >
-      <CommentComposer author={author} onSubmit={onSubmit} />
-      {state === "loading" ? (
-        <div aria-busy className="flex flex-col gap-(--spacing-sm)">
-          {[0, 1].map((key) => (
-            <div className="flex gap-(--spacing-sm) p-(--spacing-s)" key={key}>
-              <Skeleton className="size-8 rounded-full" />
-              <div className="flex flex-1 flex-col gap-(--spacing-xs)">
-                <Skeleton className="h-4 w-1/4" />
-                <Skeleton className="h-4 w-3/4" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : state === "error" ? (
-        <div className="flex items-center gap-(--spacing-s) text-sm text-destructive" role="alert">
-          Could not load comments.
-          {onRetry ? (
-            <Button onClick={onRetry} size="sm" variant="outline">
-              Retry
-            </Button>
+      {entries.map((entry) => (
+        <li className="flex flex-col" key={entry.id}>
+          <CommentItem
+            author={entry.author}
+            avatarSrc={entry.avatarSrc}
+            body={entry.body}
+            initials={entry.initials}
+            isNew={entry.isNew}
+            likeCount={entry.likeCount}
+            liked={entry.liked}
+            onLike={onLike ? () => onLike(entry.id) : undefined}
+            onReply={onReply ? () => onReply(entry.id) : undefined}
+            onShowReactions={onShowReactions ? () => onShowReactions(entry.id) : undefined}
+            time={entry.time}
+          />
+          {entry.replies && entry.replies.length > 0 ? (
+            <CommentThread
+              compact={compact}
+              depth={depth + 1}
+              entries={entry.replies}
+              onLike={onLike}
+              onReply={onReply}
+              onShowReactions={onShowReactions}
+            />
           ) : null}
-        </div>
-      ) : comments.length === 0 ? (
-        <p className="py-sm text-center text-sm text-muted-foreground">No comments yet</p>
-      ) : (
-        <CommentThread
-          collapsedCount={collapsedCount}
-          comments={comments}
-          expanded={expanded}
-          onLike={onLike}
-          onReply={onReply}
-          onToggle={() => setExpanded((value) => !value)}
-        />
-      )}
-    </section>
-  );
-}
-
-export type Reaction = { actor: string; id: string; kind?: "like"; label?: string };
-
-export type CommentReactionsProps = {
-  className?: string;
-  onClose?: () => void;
-  reactions: Reaction[];
-};
-
-/** Reaction list with All / Likes filters. */
-export function CommentReactions({ className, onClose, reactions }: CommentReactionsProps) {
-  const [filter, setFilter] = useState<"all" | "like">("all");
-  const shown =
-    filter === "all"
-      ? reactions
-      : reactions.filter((reaction) => (reaction.kind ?? "like") === filter);
-  const likes = reactions.filter((reaction) => (reaction.kind ?? "like") === "like").length;
-  return (
-    <section
-      className={cn(
-        "flex w-[344px] max-w-full flex-col gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md)",
-        className,
-      )}
-      data-slot="social-comment-reactions"
-    >
-      <header className="flex items-center justify-between gap-(--spacing-s)">
-        <h2 className="text-2xl leading-tight font-semibold tracking-tight text-foreground">
-          Reactions
-        </h2>
-        {onClose ? (
-          <Button aria-label="Close" onClick={onClose} size="icon" variant="ghost">
-            <X />
-          </Button>
-        ) : null}
-      </header>
-      <div className="flex items-center gap-(--spacing-s)">
-        <Button
-          aria-pressed={filter === "all"}
-          onClick={() => setFilter("all")}
-          type="button"
-          variant={filter === "all" ? "default" : "outline"}
-        >
-          All {reactions.length}
-        </Button>
-        <Button
-          aria-pressed={filter === "like"}
-          onClick={() => setFilter("like")}
-          type="button"
-          variant={filter === "like" ? "default" : "outline"}
-        >
-          <ThumbsUp /> Likes {likes}
-        </Button>
-      </div>
-      {shown.map((reaction) => (
-        <div
-          className="flex items-center gap-(--spacing-sm) rounded-md p-(--spacing-s)"
-          key={reaction.id}
-        >
-          <UserAvatar name={reaction.actor} />
-          <div className="flex flex-col gap-(--spacing-xs)">
-            <p className="text-sm text-foreground">{reaction.actor}</p>
-            <p className="text-xs text-muted-foreground">
-              {reaction.label ?? "Liked this comment"}
-            </p>
-          </div>
-        </div>
+        </li>
       ))}
-    </section>
+    </ol>
   );
 }

@@ -1,28 +1,35 @@
-"use client";
-
-import type * as React from "react";
-
 import { cn } from "cn";
-import { Separator as SeparatorPrimitive } from "radix-ui";
 
-function Separator({
+export type SeparatorOrientation = "horizontal" | "vertical";
+
+export interface SeparatorProps {
+  className?: string;
+  /** Hides the separator from assistive technology. Keep it announced when it splits distinct content. */
+  decorative?: boolean;
+  orientation?: SeparatorOrientation;
+}
+
+export function Separator({
   className,
-  orientation = "horizontal",
   decorative = true,
-  ...props
-}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
+  orientation = "horizontal",
+}: SeparatorProps) {
   return (
-    <SeparatorPrimitive.Root
-      className={cn(
-        "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px",
-        className,
-      )}
-      data-slot="separator"
-      decorative={decorative}
-      orientation={orientation}
-      {...props}
+    <hr
+      aria-hidden={decorative || undefined}
+      aria-orientation={!decorative && orientation === "vertical" ? "vertical" : undefined}
+      className={separatorClasses(orientation, className)}
+      data-orientation={orientation}
+      role={decorative ? "none" : undefined}
     />
   );
 }
 
-export { Separator };
+function separatorClasses(orientation: SeparatorOrientation, className?: string) {
+  const vertical = orientation === "vertical";
+  return cn(
+    "m-0 shrink-0 border-0 bg-border",
+    vertical ? "h-full w-px self-stretch" : "h-px w-full",
+    className,
+  );
+}

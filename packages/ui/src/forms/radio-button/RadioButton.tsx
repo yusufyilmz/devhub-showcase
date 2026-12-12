@@ -1,12 +1,29 @@
-/** Adapted from Once UI (MIT). Copyright (c) 2024-2025 Once UI. */
 "use client";
 
-import { useId } from "react";
+import type { ReactNode } from "react";
+import { useContext, useId } from "react";
 
-import { Label as LibraryLabel } from "../label/label";
-import { radioButtonClassName, radioButtonStyles } from "./styles";
-import type { RadioButtonOptions } from "./types";
+import { cn } from "cn";
 
+import { RadioGroupContext, RadioGroupItem } from "../radio-group/RadioGroup";
+import { radioControlClassName } from "./styles";
+
+export type RadioButtonProps = {
+  /** Set a shared name for native radios. Inside RadioGroup, the group owns the name and selection. */
+  name?: string;
+  value: string;
+  /** Controlled checked state. Pair it with `onToggle`. */
+  isChecked?: boolean;
+  /** Called when the option is chosen. */
+  onToggle?: () => void;
+  /** Uncontrolled initial state, used only when `isChecked` is not set. */
+  defaultChecked?: boolean;
+  disabled?: boolean;
+  label?: ReactNode;
+  className?: string;
+};
+
+/** A labelled option. RadioGroup manages selection and keyboard focus when present. */
 export function RadioButton({
   name,
   value,
@@ -15,22 +32,48 @@ export function RadioButton({
   defaultChecked,
   disabled,
   label,
-}: RadioButtonOptions) {
+  className,
+}: RadioButtonProps) {
   const id = useId();
+  const grouped = useContext(RadioGroupContext);
+
   return (
-    <LibraryLabel className={radioButtonClassName(disabled ? "opacity-50" : "")} htmlFor={id}>
-      <input
-        checked={isChecked}
-        className={radioButtonStyles.element1}
-        defaultChecked={isChecked === undefined ? defaultChecked : undefined}
-        disabled={disabled}
-        id={id}
-        name={name}
-        onChange={onToggle}
-        type="radio"
-        value={value}
-      />
+    <label
+      className={cn(
+        "inline-flex max-w-full items-center gap-s text-sm leading-4.5 text-foreground wrap-anywhere select-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
+        className,
+      )}
+      data-slot="radio-button"
+      htmlFor={id}
+    >
+      {grouped ? (
+        <RadioGroupItem
+          aria-invalid={grouped["aria-invalid"]}
+          className="disabled:opacity-100"
+          disabled={disabled}
+          id={id}
+          onClick={(event) => {
+            if (event.currentTarget.getAttribute("aria-checked") !== "true") onToggle?.();
+          }}
+          value={value}
+        />
+      ) : (
+        <input
+          checked={isChecked}
+          className={cn(
+            radioControlClassName,
+            "appearance-none shadow-xs checked:border-primary checked:bg-primary checked:shadow-[inset_0_0_0_3px_var(--color-background)] forced-colors:appearance-auto",
+          )}
+          defaultChecked={isChecked === undefined ? defaultChecked : undefined}
+          disabled={disabled}
+          id={id}
+          name={name}
+          onChange={onToggle}
+          type="radio"
+          value={value}
+        />
+      )}
       {label}
-    </LibraryLabel>
+    </label>
   );
 }

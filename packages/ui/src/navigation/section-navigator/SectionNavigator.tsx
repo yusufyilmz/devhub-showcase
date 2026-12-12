@@ -4,11 +4,14 @@ import "./section-navigator.css";
 
 import { useEffect, useState } from "react";
 
-import { StudioButton } from "../../actions/studio-button";
 import { currentPageSection, discoverPageSections } from "./sections";
 import { sectionNavigatorStyle, sectionNavigatorStyles as styles } from "./styles";
 import type { PageSection, SectionNavigatorProps } from "./types";
 
+/**
+ * A fixed rail of markers on the right edge of the page. It finds the page sections itself
+ * (or uses `sections`), marks the one in view and shows its title and description on hover or focus.
+ */
 export function SectionNavigator({ sections, label = "Page sections" }: SectionNavigatorProps) {
   const [items, setItems] = useState<PageSection[]>([]);
   const [active, setActive] = useState("");
@@ -45,22 +48,26 @@ export function SectionNavigator({ sections, label = "Page sections" }: SectionN
   }, [sections]);
   if (items.length < 2) return null;
   return (
-    <nav aria-label={label} className={styles.root} style={sectionNavigatorStyle(items.length)}>
+    <nav
+      aria-label={label}
+      className={styles.root}
+      data-slot="section-navigator"
+      style={sectionNavigatorStyle(items.length)}
+    >
       {items.map((item) => (
-        <StudioButton
+        <a
           aria-current={active === item.id ? "location" : undefined}
-          aria-label={`Go to ${item.title}`}
           className={styles.link}
           href={`#${encodeURIComponent(item.id)}`}
           key={item.id}
-          variant="unstyled"
         >
+          <span className="sr-only">{`Go to ${item.title}`}</span>
           <span aria-hidden="true" className={styles.marker} />
           <span aria-hidden="true" className={styles.preview}>
             <strong>{item.title}</strong>
             {item.description && <span>{item.description}</span>}
           </span>
-        </StudioButton>
+        </a>
       ))}
     </nav>
   );

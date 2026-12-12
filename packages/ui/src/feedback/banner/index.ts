@@ -1,1 +1,1 @@
-export { Banner } from "./Banner";
+export { Banner, type BannerProps, bannerVariants } from "./Banner";

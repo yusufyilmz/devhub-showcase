@@ -3,7 +3,6 @@
     "paths": {
       "@shared/config": ["../config/src/index.ts"],
       "@shared/runtime": ["../runtime/src/index.ts"],
-      "@shared/ui": ["../ui/src/index.ts"],
       "@shared/utils": ["../utils/src/index.ts"]
     },
     "types": ["node"]

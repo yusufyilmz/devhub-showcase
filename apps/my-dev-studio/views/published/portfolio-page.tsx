@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { builderSnapshotIsPublic } from "@shared/types";
-import { AgentCompanion } from "@shared/ui/chat";
-import { portfolioGuide } from "@shared/ui/chat/guides";
+import { AgentCompanion } from "@shared/ui_old/chat";
+import { portfolioGuide } from "@shared/ui_old/chat/guides";
 
 import { premiumChatAvailable } from "@/services/chat/get-access";
 import { EngineerPortfolio } from "@/services/portfolio/engineer-portfolio";

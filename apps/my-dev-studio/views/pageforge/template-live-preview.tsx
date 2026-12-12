@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 import type { PageForgePageContent } from "@shared/types";
-import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui/layout";
-import { PageForgePageComposition, useSystemPageForgeTheme } from "@shared/ui/pageforge";
-import { StudioButton } from "@shared/ui/studio-button";
+import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui_old/layout";
+import { PageForgePageComposition, useSystemPageForgeTheme } from "@shared/ui_old/pageforge";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 type PreviewPage = { content: PageForgePageContent; id: string; key: string };
 

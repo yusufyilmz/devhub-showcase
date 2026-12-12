@@ -9,7 +9,7 @@ const meta = {
     controls: { disable: true },
     layout: "fullscreen",
   },
-  title: "Introduction",
+  title: "Storybook/Guide/Welcome",
 } satisfies Meta;
 
 export default meta;
@@ -20,7 +20,7 @@ export const Welcome: Story = {
     await expect(canvas.getByRole("heading", { name: "MyDevStudio design system" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Explore foundations" })).toHaveAttribute(
       "href",
-      "./?path=/story/foundations--overview",
+      "./?path=/story/storybook-guide-foundations--overview",
     );
   },
   render: () => (
@@ -34,7 +34,7 @@ export const Welcome: Story = {
             The tokens, components, and page patterns behind MyDevStudio and PageForge.
           </p>
           <div className="flex flex-wrap gap-md text-sm">
-            <StoryLink id="foundations--overview">Explore foundations</StoryLink>
+            <StoryLink id="storybook-guide-foundations--overview">Explore foundations</StoryLink>
             <a className="underline underline-offset-4" href={figmaNode("1174-1041")}>
               Open Figma library
             </a>
@@ -58,14 +58,14 @@ export const Welcome: Story = {
           <p className="text-sm text-muted-foreground">
             Inspect live color, geometry, effects, motion, and theme tokens.
           </p>
-          <StoryLink id="foundations--colors">Browse color tokens</StoryLink>
+          <StoryLink id="storybook-guide-foundations--colors">Browse color tokens</StoryLink>
         </article>
         <article className="grid content-start gap-sm rounded-lg border p-md">
           <h2 className="text-lg font-semibold">Components</h2>
           <p className="text-sm text-muted-foreground">
             See the current UI v2 heading variants across three content widths.
           </p>
-          <StoryLink id="ui-v2-typography-sectionheading--responsive-compositions">
+          <StoryLink id="ui-sections-section-heading--responsive-compositions">
             Compare responsive headings
           </StoryLink>
         </article>
@@ -74,7 +74,9 @@ export const Welcome: Story = {
           <p className="text-sm text-muted-foreground">
             Review v1 and v2 together, then check controls with a keyboard.
           </p>
-          <StoryLink id="migration-qa--mixed-composition">Open the QA fixture</StoryLink>
+          <StoryLink id="storybook-guide-migration-qa--mixed-composition">
+            Open the QA fixture
+          </StoryLink>
         </article>
       </section>
       <p className="text-sm text-muted-foreground">

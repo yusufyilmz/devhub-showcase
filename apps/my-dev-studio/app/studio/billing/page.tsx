@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { requireConfirmedUser } from "@shared/auth";
 import { createClient as createServerClient } from "@shared/auth/server";
 import { BillingSettings } from "@shared/billing/components";
-import { StudioHeading } from "@shared/ui/portfolio";
+import { StudioHeading } from "@shared/ui_old/portfolio";
 
 import { readBillingProfileAction } from "./actions";
 

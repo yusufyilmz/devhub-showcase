@@ -13,12 +13,12 @@ import {
 import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/runtime/studio";
 import type { PortfolioProfile } from "@shared/types";
 import { cvExtractionSchema } from "@shared/types/cv";
-import { Card } from "@shared/ui/cards";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
-import { Eyebrow } from "@shared/ui/typography";
+import { Card } from "@shared/ui_old/cards";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { Eyebrow } from "@shared/ui_old/typography";
 
 import { CvImportReview } from "./cv-import-review";
 

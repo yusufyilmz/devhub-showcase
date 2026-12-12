@@ -111,7 +111,7 @@ Do not change authentication, authorization, published-item gating, bid acceptan
 
 ## 5. Reusable component and route ownership
 
-Canonical owners: `app/[locale]/.../page.tsx` handles locale, session, data loading and server actions; `packages/ui/src/views/<feature>/` owns presentation; `packages/ui/src/layout/` owns PageLayout/Header/Footer/ShellLayout; `packages/ui/src/components/` owns UI primitives; `packages/i18n` owns EN/TR copy. Reuse established `@mezatonline/ui` exports from app, **relative imports within UI package**. Inspect [UI catalog](packages/ui/CATALOG.md), [route/view reference](.agents/skills/developing-mezatonline/references/route-and-views.md), and [Once UI local guidance](.agents/skills/developing-mezatonline/references/once-ui-design.md) before adding variants.
+Canonical owners: `app/[locale]/.../page.tsx` handles locale, session, data loading and server actions; `packages/ui_old/src/views/<feature>/` owns presentation; `packages/ui/src/layout/` owns PageLayout/Header/Footer/ShellLayout; `packages/ui_old/src/components/` owns UI primitives; `packages/i18n` owns EN/TR copy. Reuse established `@mezatonline/ui` exports from app, **relative imports within UI package**. Inspect [UI catalog](packages/ui/CATALOG.md), [route/view reference](.agents/skills/developing-mezatonline/references/route-and-views.md), and [Once UI local guidance](.agents/skills/developing-mezatonline/references/once-ui-design.md) before adding variants.
 
 The current 20-route inventory, alias redirects, and visual scores are in [UI quality baseline](docs/project/ui-quality-baseline.md). Preserve those redirects. Coordinate with the shared PageLayout rather than creating a second header or footer.
 

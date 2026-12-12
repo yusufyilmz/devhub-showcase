@@ -8,7 +8,7 @@ const overviewFile = "/src/section-library.stories.tsx";
 function libraryTitle(file: string, exportName: string) {
   const path = file.replaceAll("\\", "/");
   // The library lists v1 stories only, and v2 reuses some of their relative paths.
-  if (path.includes("/packages/ui-v2/")) return;
+  if (path.includes("/packages/ui/")) return;
   if (path.endsWith(overviewFile)) {
     const category = sectionLibrary.find((entry) => entry.overview === exportName);
     return category && `Section Library/${category.name}`;

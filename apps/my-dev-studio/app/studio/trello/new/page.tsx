@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 
 import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import { TrelloBoardCreateForm } from "@shared/trello/pages";
-import { Feedback } from "@shared/ui/feedback";
-import { StudioHeading } from "@shared/ui/portfolio";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Feedback } from "@shared/ui_old/feedback";
+import { StudioHeading } from "@shared/ui_old/portfolio";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { trelloConfig } from "@/services/trello/get-config";
 

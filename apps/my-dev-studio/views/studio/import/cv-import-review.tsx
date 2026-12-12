@@ -4,16 +4,16 @@ import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/se
 import type { PortfolioProfile } from "@shared/types";
 import { profileSchema } from "@shared/types";
 import { Checkbox } from "@shared/ui/checkbox";
-import { EditorField, LinesField } from "@shared/ui/forms";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { EditorField, LinesField } from "@shared/ui_old/forms";
 import {
   EducationEditor,
   ExperienceEditor,
   LanguagesEditor,
   ProjectsEditor,
   SkillsEditor,
-} from "@shared/ui/sections";
-import { StudioButton } from "@shared/ui/studio-button";
+} from "@shared/ui_old/sections";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 const labels: Record<CvImportGroup, string> = {
   about: "About",

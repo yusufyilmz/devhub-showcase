@@ -14,8 +14,8 @@ import {
   HomeThemeSection,
   HomeWebsitesSection,
   type PageAction,
-} from "@shared/ui/home-section";
-import { SkipLink } from "@shared/ui/navigation";
+} from "@shared/ui_old/home-section";
+import { SkipLink } from "@shared/ui_old/navigation";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 

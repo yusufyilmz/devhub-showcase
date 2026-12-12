@@ -1,2 +1,6 @@
-export { CardGroup } from "./CardGroup";
-export type { CardGroupProps, ExpandableItem, FocusItem, MetricItem } from "./types";
+export {
+  CardGroup,
+  type CardGroupItem,
+  type CardGroupProps,
+  type CardGroupVariant,
+} from "./CardGroup";

@@ -1,52 +1,71 @@
+// @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CatalogItemCard } from "./CatalogItemCard";
 
-describe("CatalogItemCard", () => {
-  afterEach(cleanup);
+afterEach(cleanup);
 
-  it("renders a selected listing with its preview and independent actions", () => {
-    const select = vi.fn();
+describe("CatalogItemCard", () => {
+  it("shows the kind label, title, summary and metadata", () => {
+    render(
+      <CatalogItemCard
+        kind="page"
+        metadata="Flexible layout"
+        summary="Start here."
+        title="Your next idea"
+      />,
+    );
+    expect(screen.getByText("Page")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Your next idea" })).toBeTruthy();
+    expect(screen.getByText("Start here.")).toBeTruthy();
+    expect(screen.getByText("Flexible layout")).toBeTruthy();
+  });
+
+  it("marks the state on the root and labels selected and unavailable", () => {
+    const { rerender, container } = render(
+      <CatalogItemCard kind="app" state="selected" title="A" />,
+    );
+    const root = container.querySelector("[data-slot='catalog-item-card']");
+    expect(root?.getAttribute("data-state")).toBe("selected");
+    expect(root?.classList.contains("shadow-md")).toBe(true);
+    expect(root?.classList.contains("border-2")).toBe(true);
+    expect(screen.getByText("Selected")).toBeTruthy();
+
+    rerender(<CatalogItemCard kind="app" state="unavailable" title="A" />);
+    expect(root?.classList.contains("shadow-md")).toBe(true);
+    expect(root?.classList.contains("border-2")).toBe(false);
+    expect(screen.getByText("Unavailable")).toBeTruthy();
+  });
+
+  it("disables click actions when unavailable", () => {
+    const onClick = vi.fn();
     render(
       <CatalogItemCard
         kind="template"
-        preview={<p>Preview content</p>}
-        primaryAction={{ label: "Use template", onClick: select }}
-        secondaryAction={{ href: "/templates/olive", label: "View preview" }}
-        state="selected"
-        status="Selected"
-        title="Olive & Ember"
+        primaryAction={{ label: "Use template", onClick }}
+        state="unavailable"
+        title="A"
       />,
     );
-
-    expect(screen.getByRole("article").dataset.state).toBe("selected");
-    expect(screen.getByRole("heading", { name: "Olive & Ember" })).toBeTruthy();
-    expect(screen.getByText("Preview content")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "View preview" }).getAttribute("href")).toBe(
-      "/templates/olive",
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Use template" }));
-    expect(select).toHaveBeenCalledOnce();
+    const button = screen.getByRole("button", { name: "Use template" }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("disables both actions for an unavailable listing", () => {
-    const select = vi.fn();
+  it("renders link actions as anchors and calls click actions", () => {
+    const onClick = vi.fn();
     render(
       <CatalogItemCard
-        kind="app"
-        primaryAction={{ label: "Enable app", onClick: select }}
-        secondaryAction={{ href: "/apps/planner", label: "View preview" }}
-        state="unavailable"
-        title="Planner"
+        kind="content"
+        primaryAction={{ href: "/edit", label: "Edit" }}
+        secondaryAction={{ label: "Preview", onClick }}
+        title="A"
       />,
     );
-
-    for (const button of screen.getAllByRole<HTMLButtonElement>("button")) {
-      expect(button.disabled).toBe(true);
-      fireEvent.click(button);
-    }
-    expect(screen.queryByRole("link")).toBeNull();
-    expect(select).not.toHaveBeenCalled();
+    expect(screen.getByRole("link", { name: "Edit" }).getAttribute("href")).toBe("/edit");
+    fireEvent.click(screen.getByRole("button", { name: "Preview" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 });

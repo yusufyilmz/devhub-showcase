@@ -1,7 +1,7 @@
 import type { PageForgeReview } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import {
   collectionsPath,

@@ -20,7 +20,7 @@
     "@shared/config": "workspace:*",
     "@shared/lib": "workspace:*",
     "@shared/types": "workspace:*",
-    "@shared/ui": "workspace:*"
+    "@shared/ui_old": "workspace:*"
   },
   "devDependencies": {
     "@babel/parser": "catalog:",

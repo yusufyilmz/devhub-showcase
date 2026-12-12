@@ -2,8 +2,8 @@
 
 import { cn } from "cn";
 
-import { Switch } from "../../actions/switch";
-import { Badge } from "../../core/badge";
+import { Badge } from "../../feedback/badge";
+import { Switch } from "../../forms/switch";
 
 export type PublishVisibilityRowProps = {
   changed?: boolean;
@@ -46,22 +46,29 @@ export function PublishVisibilityRow({
     >
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-center gap-2">
-          <p className="text-base leading-tight font-semibold text-foreground">{pageTitle}</p>
+          <p className="text-base leading-tight font-semibold text-foreground wrap-anywhere">
+            {pageTitle}
+          </p>
           {changed ? <Badge>Changes</Badge> : null}
         </div>
         {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
       </div>
-      <div className="flex items-center gap-6">
+      <div className="flex shrink-0 flex-wrap items-center gap-sm">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           Public
-          <Switch aria-label="Public" checked={isPublic} onCheckedChange={onPublicChange} />
+          <Switch
+            aria-label={`Public: ${pageTitle}`}
+            checked={isPublic}
+            disabled={!onPublicChange}
+            onCheckedChange={onPublicChange}
+          />
         </span>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           In menu
           <Switch
-            aria-label="In menu"
+            aria-label={`In menu: ${pageTitle}`}
             checked={inMenu}
-            disabled={!isPublic}
+            disabled={!isPublic || !onInMenuChange}
             onCheckedChange={onInMenuChange}
           />
         </span>

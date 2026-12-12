@@ -1,12 +1,12 @@
 "use client";
-import "@shared/ui/examples.css";
+import "@shared/ui_old/examples.css";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { type PortfolioType, portfolioTypes } from "@shared/types";
-import { Card } from "@shared/ui/cards";
-import { GalleryLightbox } from "@shared/ui/overlays";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Card } from "@shared/ui_old/cards";
+import { GalleryLightbox } from "@shared/ui_old/overlays";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { examplePath, type PortfolioExample } from "@/services/examples/data";
 

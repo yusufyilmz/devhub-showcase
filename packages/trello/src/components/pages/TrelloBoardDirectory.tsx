@@ -1,5 +1,5 @@
 import { Badge } from "@shared/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader } from "@shared/ui/cards";
+import { Card, CardContent, CardFooter, CardHeader } from "@shared/ui_old/cards";
 import {
   Empty,
   EmptyContent,
@@ -7,9 +7,9 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@shared/ui/empty";
-import { DashboardIcon, ExternalLinkIcon, InboxIcon } from "@shared/ui/icons";
-import { StudioButton } from "@shared/ui/studio-button";
+} from "@shared/ui_old/empty";
+import { DashboardIcon, ExternalLinkIcon, InboxIcon } from "@shared/ui_old/icons";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { TrelloBoard } from "../../types";

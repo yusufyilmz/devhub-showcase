@@ -12,8 +12,8 @@
                 "group": [
                   "@shared/auth",
                   "@shared/auth/**",
-                  "@shared/ui/login",
-                  "@shared/ui/login/**"
+                  "@shared/ui_old/login",
+                  "@shared/ui_old/login/**"
                 ],
                 "message": "Use relative imports within @shared/auth instead of the package alias."
               }

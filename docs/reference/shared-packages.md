@@ -5,9 +5,9 @@ The monorepo keeps reusable infrastructure separate from portfolio features:
 | Package | Responsibility | Must not depend on |
 | --- | --- | --- |
 | `@shared/auth` | Supabase browser/server clients, verified identity, session refresh, Google/password/logout handlers | Portfolio documents, repositories, UI, app routes |
-| `@shared/ui` | Cards, reveal cards, buttons, timeline, fields, collection editor, login panel, studio shell, shared CSS | Auth clients, database tables, portfolio content, Next.js |
+| `@shared/ui` | Controls, cards, editors, portfolio sections and shared CSS | Auth clients, database tables, app routes |
+| `@shared/theme` | Design tokens and foundation CSS | Apps and UI packages |
 | `@shared/lib` | Portfolio schemas, repositories, ownership and provisioning | Application route implementations |
-| `@shared/ui` | Existing portfolio sections and MUI theme adapter; compatibility exports for moved components | Application route implementations |
 | `apps/my-dev-studio` | Portfolio routes, page content and auth configuration | Other apps |
 | `apps/mezatonline` | Marketplace routes, views and its own Supabase configuration | Other apps |
 | `@shared/mezatonline-lib` | Marketplace services, repositories and Supabase bindings | Application route implementations |
@@ -46,33 +46,16 @@ Register each app's callback in Supabase and its origin in Google. Sharing auth 
 
 ## Components in another app
 
-Import `@shared/ui/styles.css` once at the app root and configure Tailwind 4 `@source` declarations to include the shared component source; see [Tailwind setup](tailwind.md). Existing portfolio consumers can continue importing `@shared/ui/globals.css`; it includes the shared stylesheet. The CSS supplies the existing design tokens, form and card treatments, responsive behavior and reduced-motion rules. Set `data-theme` and `data-accent` on the root to use the existing themes. Apps can override tokens and provide their own fonts.
+Import `@shared/ui/foundation.css` once at the app root and add `@source` directives for the shared component source; see [Tailwind setup](tailwind.md). Set `data-theme` and `data-accent` on the root to use the existing themes. Apps can override tokens and provide their own fonts.
 
-Use narrow entrypoints when possible:
+Use declared entrypoints, listed in `packages/ui/package.json`:
 
 ```tsx
-import { RevealCard } from "@shared/ui/cards";
-import { CollectionEditor } from "@shared/ui/collection-editor";
-import { Field } from "@shared/ui/fields";
-import { LoginPanel } from "@shared/ui/login";
-
-<LoginPanel
-  description="Keep your training in sync."
-  googleAction="/api/auth/google"
-  sessionEndpoint="/api/auth/session"
-  successPath="/dashboard"
-  title="Your fitness account"
-/>;
+import { CollectionEditor, SortableList } from "@shared/ui_old/editors";
 ```
 
-The login panel takes copy, form endpoints and destinations as props. It has no portfolio API paths. `CollectionEditor` is controlled, generic over items with an ID, and delegates persistence to the consuming app. Tests exercise it with workout data. Portfolio career/PDF editors remain application features.
+Both controls leave persistence to the caller. `SortableList` takes uniquely identified items and an accessible label, and reports the new order through `onChange`.
 
-Cards, buttons and timeline remain available through the older `@shared/ui/core` imports as compatibility reexports; they have one implementation in `@shared/ui`. Existing hover, keyboard, touch and reduced-motion behavior is retained.
+## Validation
 
-## Validation and adding an app
-
-`pnpm check`, `pnpm test`, `pnpm typecheck` and `pnpm build` include the new packages through the workspace/Turbo configuration. Tests cover the auth handlers with a second app's routes, invalid origins, unconfirmed identity, failed provisioning, password errors and session cleanup. Components tests use independent login routes and workout models, alongside the existing portfolio/card and RLS tests.
-
-## Sortable lists
-
-`@shared/ui/sortable-list` exports `SortableList` and `moveItem`. Pass uniquely identified `{ id, label }` items, an accessible list label, and an `onChange(ids)` callback. The control supports pointer dragging (including touch), cancellation, keyboard shortcuts, move buttons and live position announcements. Include `@shared/ui/styles.css` with the app's existing component styles. The caller owns persistence; the control commits only a completed reorder and never writes data itself.
+Run `pnpm check`, `pnpm test`, `pnpm typecheck` and `pnpm build`.

@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { streamPortfolioAnswer } from "@shared/assistant/stream-client";
 import type { ChatIdentity } from "@shared/runtime/chat";
 import { chatStorage, type VisitorMessage } from "@shared/runtime/storage";
-import { StudioChatScreen } from "@shared/ui/chat";
-import { PublishedSources } from "@shared/ui/portfolio";
+import { StudioChatScreen } from "@shared/ui_old/chat";
+import { PublishedSources } from "@shared/ui_old/portfolio";
 
 export function PortfolioVisitorChat({
   identity,

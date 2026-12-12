@@ -11,15 +11,15 @@ import type {
 } from "@shared/types";
 import { layoutSupportsRegion, pageRegionIds } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui/layout";
-import { NativeSelect } from "@shared/ui/native-select";
+import { Switch } from "@shared/ui/switch";
+import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "@shared/ui_old/layout";
+import { NativeSelect } from "@shared/ui_old/native-select";
 import {
   PageForgeLayoutPicker,
   PageForgePageComposition,
   useSystemPageForgeTheme,
-} from "@shared/ui/pageforge";
-import { StudioButton } from "@shared/ui/studio-button";
-import { Switch } from "@shared/ui/switch";
+} from "@shared/ui_old/pageforge";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import {
   draftAssetPath,

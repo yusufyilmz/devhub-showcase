@@ -1,2 +1,7 @@
-export { CatalogItemCard } from "./CatalogItemCard";
-export type { CatalogItemAction, CatalogItemCardProps } from "./types";
+export {
+  type CatalogItemAction,
+  CatalogItemCard,
+  type CatalogItemCardProps,
+  type CatalogItemKind,
+  type CatalogItemState,
+} from "./CatalogItemCard";

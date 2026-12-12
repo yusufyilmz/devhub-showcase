@@ -1,0 +1,77 @@
+@layer components {
+  .edge-panel {
+    background:
+      linear-gradient(
+        var(--panel-wash-angle, 0deg),
+        var(--card) 30%,
+        color-mix(in srgb, var(--primary) 7%, var(--card))
+      )
+      padding-box,
+      linear-gradient(
+        var(--panel-edge-angle, 90deg),
+        var(--border),
+        color-mix(in srgb, var(--primary) 24%, var(--border)),
+        var(--border)
+      )
+      border-box;
+    box-shadow:
+      var(--panel-shadow-near, 0 5px 10px) rgb(0 0 0 / calc(0.12 * var(--shadow-level))),
+      var(--panel-shadow, 0 8px 16px) rgb(0 0 0 / calc(0.16 * var(--shadow-level)));
+  }
+
+  .sheet-presence {
+    animation: sheet-enter calc(var(--transition-medium) * var(--motion-scale, 1))
+      var(--ease-in-out) both;
+
+    &[data-state="closed"] {
+      animation-name: sheet-exit;
+    }
+  }
+
+  .sheet-backdrop {
+    animation: motion-modal-scrim-in calc(var(--transition-medium) * var(--motion-scale, 1))
+      var(--ease-in-out) both;
+
+    &[data-state="closed"] {
+      animation-name: motion-modal-scrim-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet-presence,
+    .sheet-backdrop {
+      animation: none;
+
+      &[data-state="closed"] {
+        animation: none;
+      }
+    }
+  }
+}
+
+/* Vaul owns gesture styles, snap points and keyframes. Its injected durations are unlayered. */
+.drawer-presence {
+  /* biome-ignore lint/complexity/noImportantStyles: Override Vaul's injected transition duration. */
+  transition-duration: calc(var(--transition-medium) * var(--motion-scale, 1)) !important;
+  /* biome-ignore lint/complexity/noImportantStyles: Override Vaul's injected animation duration. */
+  animation-duration: calc(var(--transition-medium) * var(--motion-scale, 1)) !important;
+
+  @media (prefers-reduced-motion: reduce) {
+    /* biome-ignore lint/complexity/noImportantStyles: Override Vaul's injected transition duration. */
+    transition-duration: 0s !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Override Vaul's injected animation duration. */
+    animation-duration: 0s !important;
+  }
+}
+
+@keyframes sheet-enter {
+  from {
+    translate: var(--panel-offset);
+  }
+}
+
+@keyframes sheet-exit {
+  to {
+    translate: var(--panel-offset);
+  }
+}

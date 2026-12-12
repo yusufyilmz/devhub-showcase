@@ -1,4 +1,4 @@
-export { CvSettingsEditor } from "@shared/ui/studio";
+export { CvSettingsEditor } from "@shared/ui_old/studio";
 
 export { AiAssistantEditor } from "./ai-assistant-editor";
 export { AiProfileEditor } from "./ai-profile-editor";

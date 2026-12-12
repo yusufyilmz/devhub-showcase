@@ -1,10 +1,6 @@
 export {
-  AnimatedBackground,
   Background,
+  type BackgroundCustomGradient,
+  type BackgroundGradientChoice,
   type BackgroundProps,
-  CardBackground,
-  GlowBackground,
-  GradientBackground,
-  PatternBackground,
-  PrimaryBackground,
 } from "./Background";

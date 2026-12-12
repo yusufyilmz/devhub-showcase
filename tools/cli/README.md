@@ -43,7 +43,7 @@ pnpm --filter @shared/cli test:lookup
 - `design`: sections in `DESIGN.md` (or `.ai/DESIGN.md` for bundled projects), with their introduction, parent prerequisites and named global constraints.
 - `symbol`: exact, case-sensitive declared public export names from `.ai/manifest.json`, or native workspace package export targets and relative source barrels. Native parsing never executes project modules. Unexpanded wildcard package paths and external star re-exports are counted as unresolved; this is discovery evidence, not a substitute for type checking.
 - `capability`: verified compact capability rows for `.ai` bundles; native repositories use catalog excerpts. Catalog prose does not establish a working public import: check `symbol` and the package export map.
-- `figma`: bounded records from the [Figma inventories](../../docs/designs/figma-ledgers.md). `ledger` is an alias.
+- `figma`: current component families from the [migration register](../../docs/designs/figma-ledgers.md#look-up-a-record). `ledger` is an alias.
 - `section`: retrieves a complete current record using its opaque ID. Edits invalidate IDs for the affected source; cursors also bind to the complete scanned snapshot and filters.
 
 Text searches use case-insensitive lexical AND matching; every word must appear in the record's searchable title, description, content or source path. Try fewer keywords if nothing matches. Exact symbol misses return suggestions separately from verified matches. The default root is the nearest ancestor with `pnpm-workspace.yaml` or `.ai`; `--root` selects a project explicitly.

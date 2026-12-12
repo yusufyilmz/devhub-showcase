@@ -71,7 +71,7 @@ Start at the [test account editor](https://mydevstudio.vercel.app/test-owner/edi
 | [Open editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | 10 | Check expiry/corrupt-record tests, and open a separate browser/session. | Expired or structurally invalid records are not restored. Recovery is tab-local with 24-hour expiry, not a cross-device backup. |
 
 ```sh
-pnpm exec vitest run --project unit packages/ui/src/portfolio/recovery
+pnpm exec vitest run --project unit packages/ui_old/src/portfolio/recovery
 ```
 
 ## Task 17: AI change review

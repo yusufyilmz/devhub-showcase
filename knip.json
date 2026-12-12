@@ -32,7 +32,7 @@
     "packages/*": {
       "includeEntryExports": true
     },
-    "packages/ui": {
+    "packages/ui_old": {
       "ignoreDependencies": ["shadcn", "tailwindcss", "tw-animate-css"],
       "includeEntryExports": true
     },

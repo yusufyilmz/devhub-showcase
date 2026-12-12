@@ -1,143 +1,117 @@
 "use client";
 
-import type * as React from "react";
+import type { ReactNode } from "react";
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { cn } from "cn";
-import { XIcon } from "lucide-react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { X } from "lucide-react";
 
-import { Button } from "../../actions/button";
-import { radixDialogStyles } from "./styles";
-import type { DialogContentOptions } from "./types";
+import { cn } from "../../theme/cn";
+import {
+  modalBackdropClass,
+  modalCloseClass,
+  modalContentClass,
+  modalDescriptionClass,
+  modalPanelClass,
+  modalTitleClass,
+} from "../modal-styles";
+import { usePortalScope } from "../portal-scope";
 
-function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
-}
+export const Dialog = DialogPrimitive.Root;
+export const DialogTrigger = DialogPrimitive.Trigger;
+export const DialogClose = DialogPrimitive.Close;
 
-function DialogTrigger({ ...props }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
-}
+const contentVariants = cva([modalContentClass, modalPanelClass, "gap-sm"], {
+  defaultVariants: { size: "md" },
+  variants: {
+    size: {
+      lg: "max-w-2xl",
+      md: "max-w-lg",
+      sm: "max-w-sm",
+    },
+  },
+});
 
-function DialogPortal({ ...props }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
-}
-
-function DialogClose({ ...props }: React.ComponentProps<typeof DialogPrimitive.Close>) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
-}
-
-function DialogOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return (
-    <DialogPrimitive.Overlay
-      className={cn(radixDialogStyles.dialogOverlay, className)}
-      data-slot="dialog-overlay"
-      {...props}
-    />
-  );
-}
-
-function DialogContent({
-  className,
-  children,
-  showCloseButton = true,
-  size,
-  portalContainer,
-  ...props
-}: DialogContentOptions) {
-  return (
-    <DialogPortal container={portalContainer} data-slot="dialog-portal">
-      <DialogOverlay />
-      <DialogPrimitive.Content
-        className={cn(
-          radixDialogStyles.dialogContent,
-          size && radixDialogStyles.sizes[size],
-          className,
-        )}
-        data-size={size}
-        data-slot="dialog-content"
-        {...props}
-      >
-        {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close className={radixDialogStyles.element1} data-slot="dialog-close">
-            <XIcon />
-            <span className={radixDialogStyles.element2}>Close</span>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
-    </DialogPortal>
-  );
-}
-
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      className={cn(radixDialogStyles.dialogHeader, className)}
-      data-slot="dialog-header"
-      {...props}
-    />
-  );
-}
-
-function DialogFooter({
-  className,
-  showCloseButton = false,
-  children,
-  ...props
-}: React.ComponentProps<"div"> & {
+export type DialogContentProps = VariantProps<typeof contentVariants> & {
+  /** Visible title. Also the accessible name of the dialog. */
+  title: string;
+  description?: string;
+  /** Hide the description visually while keeping it for assistive technology. Defaults to true. */
+  showDescription?: boolean;
+  /** Show the close button. Defaults to true. */
   showCloseButton?: boolean;
-}) {
-  return (
-    <div
-      className={cn(radixDialogStyles.dialogFooter, className)}
-      data-slot="dialog-footer"
-      {...props}
-    >
-      {children}
-      {showCloseButton && (
-        <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
-        </DialogPrimitive.Close>
-      )}
-    </div>
-  );
-}
-
-function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return (
-    <DialogPrimitive.Title
-      className={cn(radixDialogStyles.dialogTitle, className)}
-      data-slot="dialog-title"
-      {...props}
-    />
-  );
-}
-
-function DialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return (
-    <DialogPrimitive.Description
-      className={cn(radixDialogStyles.dialogDescription, className)}
-      data-slot="dialog-description"
-      {...props}
-    />
-  );
-}
-
-export {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogOverlay,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
+  /** Action row rendered below the body. */
+  actions?: ReactNode;
+  children?: ReactNode;
+  /** Optional styling for the body, e.g. independent scrolling. */
+  bodyClassName?: string;
+  className?: string;
 };
+
+/**
+ * A modal dialog. Radix traps focus, closes on Escape or outside click, and returns focus to the trigger.
+ * Portal content spreads the theme scope so it keeps the scope of the page that opened it.
+ */
+export function DialogContent({
+  title,
+  description,
+  showDescription = true,
+  showCloseButton = true,
+  actions,
+  bodyClassName,
+  children,
+  size,
+  className,
+}: DialogContentProps) {
+  const scope = usePortalScope();
+  return (
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Overlay
+        className={cn(modalBackdropClass, "motion-modal-scrim", scope.className)}
+        {...scope.attributes}
+      />
+      <DialogPrimitive.Content
+        className={cn(contentVariants({ size }), className, scope.className)}
+        data-size={size ?? "md"}
+        data-slot="dialog-content"
+        {...scope.attributes}
+      >
+        <div className={cn("flex min-w-0 flex-col gap-s", showCloseButton && "pr-10")}>
+          <DialogPrimitive.Title className={cn(modalTitleClass, "font-semibold text-xl")}>
+            {title}
+          </DialogPrimitive.Title>
+          {description ? (
+            <DialogPrimitive.Description
+              className={cn(modalDescriptionClass, !showDescription && "sr-only")}
+            >
+              {description}
+            </DialogPrimitive.Description>
+          ) : null}
+        </div>
+        {showCloseButton ? (
+          <DialogPrimitive.Close
+            aria-label="Close"
+            className={cn(modalCloseClass, "absolute top-(--spacing-md) right-(--spacing-md)")}
+          >
+            <X aria-hidden className="size-4" />
+          </DialogPrimitive.Close>
+        ) : null}
+        {children ? (
+          <div
+            className={cn(
+              "rounded-xl bg-muted bg-[linear-gradient(145deg,var(--card),transparent)] p-sm text-sm",
+              bodyClassName,
+            )}
+          >
+            {children}
+          </div>
+        ) : null}
+        {actions ? (
+          <div className="flex flex-wrap justify-end gap-s" data-slot="dialog-actions">
+            {actions}
+          </div>
+        ) : null}
+      </DialogPrimitive.Content>
+    </DialogPrimitive.Portal>
+  );
+}

@@ -16,7 +16,7 @@ test("section catalog links use IDs declared in the story source", () => {
   for (const { file, storyId } of links) {
     const fileName = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      "../../../packages/ui/src",
+      "../../../packages/ui_old/src",
       file,
     );
     const csf = loadCsf(readFileSync(fileName, "utf8"), {

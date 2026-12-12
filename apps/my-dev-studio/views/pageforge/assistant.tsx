@@ -7,8 +7,8 @@ import type { PageForgeSection } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import type {
   PageForgeAssistantProposal,

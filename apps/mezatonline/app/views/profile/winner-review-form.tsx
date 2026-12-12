@@ -1,5 +1,5 @@
 import type { WinnerReview } from "@shared/mezatonline-lib/repositories/seller-reputation";
-import { NativeSelect } from "@shared/ui/native-select";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import type { Messages } from "@mezatonline/i18n";
 

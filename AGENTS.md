@@ -21,17 +21,17 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 ## Working notes
 
 - Commands: on macOS `sed -i` needs a suffix (`sed -i ''`). For multi-line edits, use the editor tool or a short Python script.
-- Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/ui-v2`, `@shared/cli`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
+- Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/ui_old`, `@shared/cli`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
 - Typecheck: `cd packages/<pkg> && pnpm exec tsc --noEmit -p .`. Don't pipe it, or the exit code is lost.
 - Formatting: `pnpm exec biome check --write <paths>` rewrites files in place, so re-read any file you touched before editing it again.
 - New workspace dependency: run `pnpm install --offline` before typechecking.
 - Python subprocesses can't find `rg`. Walk the tree with `pathlib` instead.
-- Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. State providers live there too, next to their context (for example `@shared/runtime/studio`). `packages/ui/src/providers` keeps only providers that draw v1 UI (`NotificationProvider`, `PageProviders`).
-- Sections: everything lives in folders under `packages/ui/src/sections`. Each `*Section.tsx` file renders its view directly.
-- PageForge sections (`hero`/`text`/`cta`/`list`/`gallery`): change the zod schema in `packages/lib/src/schemas/page/pageforge.ts` together with the SQL `site_sections_document_check`, the variant check in `save_site_page`, and the renderer in `packages/ui/src/sections/pageforge`. Starters are in `services/pageforge/block-templates.ts` and use the helpers in `starter-kit.ts`.
+- Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. State providers live there too, next to their context (for example `@shared/runtime/studio`). `packages/ui_old/src/providers` keeps only providers that draw v1 UI (`NotificationProvider`, `PageProviders`).
+- Sections: UI v2 primitives live under `packages/ui/src/sections`. Legacy renderers remain in `packages/ui_old/src/sections`. Each `*Section.tsx` file renders its view directly.
+- PageForge sections (`hero`/`text`/`cta`/`list`/`gallery`): change the zod schema in `packages/lib/src/schemas/page/pageforge.ts` together with the SQL `site_sections_document_check`, the variant check in `save_site_page`, and the renderer in `packages/ui_old/src/sections/pageforge`. Starters are in `services/pageforge/block-templates.ts` and use the helpers in `starter-kit.ts`.
 - Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.
 - Next.js: never call `notFound()` in `apps/my-dev-studio/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.
-- Spacing classes are hand-written in `packages/ui/src/styles/tokens/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
+- Spacing classes are hand-written in `packages/theme/src/tokens/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
 - Storybook's `next/image` stand-in ignores `fill` positioning. Add `absolute inset-0 size-full` to `fill` images.
 - `lucide-react` 1.x has no brand icons (Instagram, YouTube, GitHub…). Use a generic glyph next to the platform name.
 - Views in `apps/my-dev-studio/views` can't import from `app/` (there's no `@/app` alias). Bind server actions in the route `page.tsx` and pass them down as props.
@@ -77,7 +77,7 @@ Use declared subpaths with at most two segments after the package name, e.g. `@s
 
 Search [the UI catalog](packages/ui/CATALOG.md) before building a control or composition. Portable UI, chat presentation, Studio editors, sections and homepage blocks belong in `ui`. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners. For cards, read the [variant guide](DESIGN.md#card).
 
-Catalogs are generated. Consult the owning catalog before changing exports. Edit `catalog.template.md`, the manifest, source exports or `packages/ui/registry.json` as applicable. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
+Catalogs are generated. Consult the owning catalog before changing exports. Edit `catalog.template.md`, the manifest, source exports or `packages/ui_old/registry.json` as applicable. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 ### Keep feature descriptions current
 

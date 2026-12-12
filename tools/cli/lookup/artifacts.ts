@@ -181,9 +181,13 @@ export class ArtifactReader {
         kind === "catalog" ? this.catalogRecords(file) : this.sections(file, kind),
       );
   }
-  /** Design inventory JSON in `docs/designs`: one record per row or entry, never the whole file. */
+  /** Current families first. Other projects may also supply JSON inventories. */
   ledgers(): LookupRecord[] {
-    return discoverJson(this.root, "docs/designs").flatMap((file) => this.ledgerRecords(file));
+    const files = discoverJson(this.root, "docs/designs");
+    const register = "docs/designs/ui-migration-register.csv";
+    const content = this.read(register, true);
+    const families = content ? familyRecords(register, content) : [];
+    return families.concat(files.flatMap((file) => this.ledgerRecords(file)));
   }
   private ledgerRecords(file: string): LookupRecord[] {
     const content = this.read(file);
@@ -371,6 +375,55 @@ function manifestInventory(raw: unknown) {
   }
   return { original, packages: Object.keys(raw), unresolved };
 }
+// Match one field and its delimiter at a time. Quoted cells can contain line breaks.
+function* registerRows(content: string) {
+  const field = /(?:"((?:[^"]|"")*)"|([^",\n]*))([,\n]|$)/y;
+  let row: string[] = [];
+  while (field.lastIndex < content.length) {
+    const match = field.exec(content);
+    if (!match) throw new SyntaxError("Invalid Figma register CSV");
+    row.push(match[1]?.replaceAll('""', '"') ?? match[2] ?? "");
+    if (match[3] !== ",") {
+      yield row;
+      row = [];
+    }
+  }
+}
+
+function familyRecords(artifact: string, content: string): LookupRecord[] {
+  const rows = registerRows(content);
+  const header = rows.next().value;
+  if (!header?.includes("record") || !header.includes("figma_nodes"))
+    throw new SyntaxError("Missing Figma register columns");
+  const keys = [
+    "family",
+    "figma_nodes",
+    "v2_owner",
+    "export",
+    "source",
+    "stories",
+    "code_connect",
+    "task",
+  ];
+  const columns = keys.map((key) => [key, header.indexOf(key)] as const);
+  const kind = header.indexOf("record");
+  const fileDigest = digest(content);
+  const records: LookupRecord[] = [];
+  for (const row of rows) {
+    if (row[kind] !== "family") continue;
+    const fields = Object.fromEntries(columns.map(([key, index]) => [key, row[index]]));
+    const heading = `${fields.family} · ${fields.figma_nodes}`;
+    records.push({
+      artifact,
+      content: JSON.stringify(fields),
+      heading,
+      id: `ledger:${digest(JSON.stringify([artifact, fileDigest, heading])).slice(0, 24)}`,
+      versions: {},
+    });
+  }
+  return records;
+}
+
 function unresolvedExport(subpath: string, exported: string): boolean {
   return subpath.includes("*") || exported.includes("*") || /^namespace\s/.test(exported);
 }

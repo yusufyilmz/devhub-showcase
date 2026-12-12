@@ -73,7 +73,7 @@ These proposals contain fictional source copy and may include flattened one-off 
 
 ### Runtime references
 
-- [Storybook Services](https://yusufyilmz.github.io/devhub-showcase/?path=/story/ui-sections-services-section--default)
+- [Storybook Services](https://yusufyilmz.github.io/devhub-showcase/?path=/story/ui-old-sections-services-section--default)
 - [Live section explorer](https://mydevstudio.vercel.app/#section-library)
 - React ownership: `packages/ui/src/sections` and metadata in `packages/config`.
 - Current source code and renderers win for shipped functionality; verified Figma masters and `DESIGN.md` for visual foundations.

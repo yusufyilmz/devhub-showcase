@@ -28,6 +28,7 @@
     "@shared/mezatonline-lib": "workspace:*",
     "@shared/runtime": "workspace:*",
     "@shared/ui": "workspace:*",
+    "@shared/ui_old": "workspace:*",
     "@shared/utils": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "class-variance-authority": "catalog:",

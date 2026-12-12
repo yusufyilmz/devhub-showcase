@@ -5,6 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const { renderProp } = figma.helpers.react;
 const size = instance.getEnum("Size", { Compact: "compact", Wide: "wide" });
 const status = instance.getEnum("Status", {
   Draft: "draft",
@@ -14,15 +15,18 @@ const status = instance.getEnum("Status", {
   Stale: "stale",
   Unsaved: "unsaved",
 });
-const pageName = instance.getString("Page name") ?? "Home";
+const pageName = instance.getString("Page name#1336:131") ?? "Olive Kitchen";
 const pageControls =
-  instance.getBoolean("Show pages") === false
+  instance.getBoolean("Show pages#1336:139") === false
     ? figma.code` showPages={false}`
     : figma.code` onHome={openHome} onMenu={openMenu} onAddPage={addPage}`;
-const { renderProp } = figma.helpers.react;
+const preview =
+  instance.getBoolean("Show preview action#2827:0") === false
+    ? undefined
+    : figma.code` onPreview={openPreview}`;
 
 export default {
-  example: figma.code`<EditorToolbar${renderProp("size", size)}${renderProp("status", status)}${renderProp("pageName", pageName)}${pageControls} onPreview={openPreview} onSave={savePage} />`,
-  id: "mydevstudio-editor-toolbar",
-  imports: ['import { EditorToolbar } from "@shared/ui/layout";'],
+  example: figma.code`<EditorToolbar${renderProp("size", size)}${renderProp("status", status)}${renderProp("pageName", pageName)}${pageControls}${preview} onSave={savePage} />`,
+  id: "mydevstudio-v2-editor-toolbar",
+  imports: ['import { EditorToolbar } from "@shared/ui/editor-toolbar";'],
 };

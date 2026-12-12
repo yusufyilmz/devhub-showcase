@@ -16,11 +16,11 @@ module.exports = {
     },
     {
       comment: "UI v2 builds on theme, config and generic helpers, never on v1 or domain code.",
-      from: { path: "^packages/ui-v2/" },
-      name: "no-ui-v2-importing-v1-or-domain",
+      from: { path: "^packages/ui/" },
+      name: "no-ui-importing-v1-or-domain",
       severity: "error",
       to: {
-        path: "^packages/(ui|lib|assistant|trello|billing|auth|notifications|mezatonline-lib|mezatonline-i18n)/",
+        path: "^packages/(ui_old|lib|assistant|trello|billing|auth|notifications|mezatonline-lib|mezatonline-i18n)/",
       },
     },
     {

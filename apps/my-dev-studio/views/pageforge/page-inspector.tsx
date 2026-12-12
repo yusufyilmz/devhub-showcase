@@ -6,8 +6,8 @@ import type { PageForgeAsset, PageForgePlacement, PageForgeSection } from "@shar
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { PageForgeSectionEditor } from "@shared/ui/pageforge";
+import { NativeSelect } from "@shared/ui_old/native-select";
+import { PageForgeSectionEditor } from "@shared/ui_old/pageforge";
 
 import { type ApproveImageAction, GalleryImagesEditor } from "./gallery-images-editor";
 

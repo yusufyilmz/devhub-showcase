@@ -1,146 +1,57 @@
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
-import type { PortfolioLanguage } from "@shared/types";
+import type { CardVariants } from "./styles";
 
-import type { HoverCard, HoverCardContent } from "../hover-card/HoverCard";
-
-/** Content modes are exclusive. Reveal wins, then text, overlay, tools, project, and content. */
-export type CardMode = "children" | "content" | "overlay" | "project" | "reveal" | "text" | "tools";
+export type CardType = NonNullable<CardVariants["type"]>;
+export type CardLayout = NonNullable<CardVariants["layout"]>;
 
 export type CardAppearance = "default" | "header" | "muted" | "none" | "subtle";
+export type CardAccent = "off" | "top" | "right" | "bottom" | "left";
+export type CardPattern = "off" | "dots" | "grid";
+export type CardBackdrop = "none" | "accent";
+export type CardSpotlight = "none" | "accent" | "primary";
+export type CardHoverEffect = "none" | "glow" | "tilt" | "glow-and-tilt";
+export type CardMotion = "none" | "pulse" | "entrance" | "fade-in" | "float";
 
-export type CardVariant =
-  | "default"
-  | "elevated"
-  | "ghost"
-  | "glass"
-  | "gradient"
-  | "outline"
-  | "subtle";
-
-export type CardPattern = "dots" | "grid";
-
-export type SpotlightOptions = {
-  color?: string;
-  radius?: number;
-};
-
-export type AccentConfig = {
-  colors?: [string, string, string];
-  gradient?: string;
-  height?: number;
-  position?: "bottom" | "left" | "right" | "top";
-  size?: number;
-};
-
-export type RevealLabels = {
-  fullDetails: string;
-  hideDetails: string;
-  hoverDetails: string;
-  keyboardDetails: string;
-  showDetails: string;
-  tapClose: string;
-  tapDetails: string;
-};
-
-export type RevealOptions = {
-  brief?: string | null;
-  defaultExpanded?: boolean;
-  className?: string;
-  heading: ReactNode;
-  id?: string;
-  labels?: RevealLabels;
-  language?: PortfolioLanguage;
-  pinOnDetailsClick?: boolean;
-  showToggleLabel?: boolean;
-  title: string;
-};
-
-export type TextRevealOptions = {
-  revealText: string;
-  text: string;
-};
-
-export type HoverOverlayOptions = {
-  description?: string;
-  /** Optional alternate artwork for fine-pointer hover. */
-  hoverImage?: string;
-  image: string;
-  title: string;
-};
-
-export type ToolsOptions = {
-  description?: string;
-  title: string;
-};
-
-export type ContentAuthor = {
-  avatar?: string;
-  name: string;
-  subtitle?: string;
-};
-
-export type ContentOptions = {
-  author?: ContentAuthor;
-  backgroundColor?: string;
-  backgroundImage?: string;
-  description?: string;
-  layout?: "overlay" | "split" | "stacked";
-  metadata?: string;
-  onCardClick?: () => void;
-  overlay?: "gradient" | "heavy" | "light" | "medium" | "none";
-  size?: "lg" | "md" | "sm" | "xl";
-  title: string;
-  variant?: "default" | "gradient" | "minimal" | "solid";
-};
-
-export type ProjectOptions = {
-  avatars?: { src?: string; alt?: string; value?: string }[];
-  caseStudyHref?: string;
-  description?: string;
-  images?: readonly { alt: string; src: string }[];
-  projectHref?: string;
-  title: string;
-};
-
-export type HoverCardOptions = Omit<ComponentProps<typeof HoverCard>, "children"> & {
-  content?: ReactNode;
-  contentProps?: ComponentProps<typeof HoverCardContent>;
-  trigger?: ReactElement;
-};
-
-type CardDomProps = ComponentProps<"div">;
-
-export type CardV2Props = CardDomProps & {
-  allowOverflow?: boolean;
-  animated?: boolean;
+export type CardProps = Omit<ComponentProps<"article">, "title"> & {
+  /** Surface treatment. Matches the Figma `Type` property. */
+  type?: CardType;
+  /** Figma `appearance`: overrides the surface colour and border. */
   appearance?: CardAppearance;
-  asChild?: boolean;
-  backdrop?: "accent";
-  fadeIn?: boolean;
-  fadeInDelay?: number;
-  float?: boolean;
-  fullWidth?: boolean;
-  hoverScale?: number;
-  hoverTranslateY?: number;
-  interaction?: "lift" | "static";
-  layout?: "plain" | "stack";
-  pulse?: boolean;
-  surface?: "portfolio" | "semantic";
-  transitionDuration?: number;
-  variant?: CardVariant;
-  accent?: AccentConfig | boolean;
-  withBackdrop?: boolean;
-  contentOptions?: ContentOptions;
-  withGlow?: boolean;
-  withHover?: boolean;
-  hoverCard?: HoverCardOptions;
-  hoverOverlay?: HoverOverlayOptions;
+  /** Figma `Accent` (`position`): a bar on one edge. */
+  accent?: CardAccent;
+  /** Replaces the accent bar's primary, secondary and accent gradient. */
+  accentGradient?: string;
+  /** Accent bar thickness in pixels. Default 4. */
+  accentSize?: number;
+  /** Figma `pattern`: a dot or grid texture. */
   pattern?: CardPattern;
-  project?: ProjectOptions;
-  reveal?: RevealOptions;
-  spotlight?: SpotlightOptions | boolean;
-  textReveal?: TextRevealOptions;
-  withTilt?: boolean;
-  tools?: ToolsOptions;
+  /** Figma `backdrop`: a tinted wash behind the content. */
+  backdrop?: CardBackdrop;
+  /** A thin accent arc that circles the border, as on the studio feature and project cards. */
+  shimmer?: boolean;
+  /** Figma `spotlight`: a pointer-following tint on fine-pointer hover. */
+  spotlight?: CardSpotlight;
+  /** Figma `Hover effect`: glow, tilt or both, on hover and keyboard focus. */
+  hoverEffect?: CardHoverEffect;
+  /** Figma `Animation`: a src/motion preset on mount. */
+  motion?: CardMotion;
+  /** Opt in to lift and focus styling for actionable cards. The default is static. */
+  interaction?: "lift" | "static";
+  /** Delay before the entrance or fade motion, in milliseconds. */
+  motionDelay?: number;
+  /** Give the card's surface to one caller-owned element, such as a link. */
+  asChild?: boolean;
+  /** Let content such as a popover spill past a decorated card. */
+  allowOverflow?: boolean;
+  fullWidth?: boolean;
+  /** Stack adds padding and gap; plain leaves content unpadded. Custom places children directly on the surface. */
+  layout?: CardLayout;
+  title?: ReactNode;
+  description?: ReactNode;
+  /** Set false to hide the description (Figma `Show description`). */
+  showDescription?: boolean;
+  /** Set false to hide the body (Figma `Show body`). */
+  showBody?: boolean;
+  children?: ReactNode;
 };

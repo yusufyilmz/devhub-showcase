@@ -1,8 +1,8 @@
 import { type ReactNode, useLayoutEffect } from "react";
 
 import { StudioRequestProvider } from "@shared/runtime/studio";
-import { NotificationProvider } from "@shared/ui/providers";
-import { SPACING_STYLES } from "@shared/ui/theme";
+import { NotificationProvider } from "@shared/ui_old/providers";
+import { SPACING_STYLES } from "@shared/ui_old/theme";
 
 type ThemeGlobals = Record<string, unknown>;
 

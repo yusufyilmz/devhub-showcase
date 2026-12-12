@@ -1,3 +1,3 @@
-import { defineReactConfig } from "../../tools/test/vitest/react";
+import { defineNodeConfig } from "../../tools/test/vitest/node";
 
-export default defineReactConfig();
+export default defineNodeConfig({ name: "@shared/ui" });

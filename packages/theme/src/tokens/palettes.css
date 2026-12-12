@@ -1229,8 +1229,8 @@
   --card-foreground: var(--clr-studio-1);
   --popover: var(--clr-studio-11);
   --popover-foreground: var(--clr-studio-1);
-  --primary: var(--palette-studio-primary);
-  --primary-foreground: var(--clr-studio-1);
+  --primary: var(--clr-cyan-300);
+  --primary-foreground: var(--clr-white);
   --secondary: var(--clr-studio-10);
   --secondary-foreground: var(--clr-studio-1);
   --muted: var(--clr-studio-11);

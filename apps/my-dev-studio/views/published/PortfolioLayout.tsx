@@ -8,12 +8,12 @@ import {
   type SectionRendererId,
   selectPortfolioContent,
 } from "@shared/types";
-import { Card } from "@shared/ui/cards";
-import { Footer, FooterPlatform } from "@shared/ui/footer";
-import { Header, SkipLink } from "@shared/ui/header";
-import { HeroSurface } from "@shared/ui/layout";
-import { StudioButton } from "@shared/ui/studio-button";
-import { ThemeToggle } from "@shared/ui/theme";
+import { Card } from "@shared/ui_old/cards";
+import { Footer, FooterPlatform } from "@shared/ui_old/footer";
+import { Header, SkipLink } from "@shared/ui_old/header";
+import { HeroSurface } from "@shared/ui_old/layout";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { ThemeToggle } from "@shared/ui_old/theme";
 
 import { type ArrangePortfolioSections, RegisteredSections } from "./RegisteredSections";
 
