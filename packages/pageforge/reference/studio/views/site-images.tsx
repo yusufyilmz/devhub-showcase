@@ -3,7 +3,7 @@ import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 
-import { draftAssetPath } from "@/services/pageforge/builder-paths";
+import { draftAssetPath } from "./builder-paths";
 
 export function SiteImages({
   siteId,

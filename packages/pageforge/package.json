@@ -9,6 +9,7 @@
     "build": "tsdown",
     "format": "biome format --write .",
     "lint": "biome lint .",
+    "lint:fix": "biome lint . --write",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -18,6 +19,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@biomejs/biome": "catalog:",
     "@shared/assistant": "workspace:*",
     "@shared/auth": "workspace:*",
     "@shared/billing": "workspace:*",

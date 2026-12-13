@@ -9,7 +9,7 @@ import {
 import type { PageForgeDraft } from "@shared/types";
 import { pageForgePageContentSchema, pageLimits } from "@shared/types";
 
-import type { loadPageDraft, savePageDraft } from "@/services/pageforge/page-draft";
+import type { loadPageDraft, savePageDraft } from "./page-draft";
 
 export type LoadDraftAction = () => ReturnType<typeof loadPageDraft>;
 export type SaveDraftAction = (body: string) => ReturnType<typeof savePageDraft>;

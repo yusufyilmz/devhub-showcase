@@ -6,12 +6,13 @@ import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
 import { Button } from "@shared/ui/button";
 import { PageForgeCollectionList, PageForgePageComposition } from "@shared/ui_old/pageforge";
 
-import { publicAssetPath, publicSitePath } from "@/services/pageforge/builder-paths";
-import { getPageForgeCustomOrigin, pageForgePublicUrl } from "@/services/pageforge/domain-routing";
-import { type CollectionQuery, getPublicCollection } from "@/services/pageforge/public-collection";
-import { getPublicRelease } from "@/services/pageforge/public-release";
 import { PublicCollectionView } from "@/views/pageforge/public-collection";
 import { ReportPageForgeSite } from "@/views/pageforge/report-site";
+
+import { publicAssetPath, publicSitePath } from "./builder-paths";
+import { getPageForgeCustomOrigin, pageForgePublicUrl } from "./domain-routing";
+import { type CollectionQuery, getPublicCollection } from "./public-collection";
+import { getPublicRelease } from "./public-release";
 
 type Props = {
   params: Promise<{ handle: string; path?: string[] }>;

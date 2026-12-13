@@ -3,7 +3,7 @@ import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 
-import { publicSitePath, sitePath } from "@/services/pageforge/builder-paths";
+import { publicSitePath, sitePath } from "./builder-paths";
 
 type Action = (form: FormData) => Promise<void>;
 const results = {

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": "//",
+  "linter": {
+    "rules": {
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["@shared/pageforge", "@shared/pageforge/**"],
+                "message": "Use relative imports within @shared/runtime instead of the package alias."
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

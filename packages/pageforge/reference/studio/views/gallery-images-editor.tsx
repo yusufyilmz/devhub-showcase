@@ -15,7 +15,7 @@ import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 
-import { draftAssetPath, sitePath } from "@/services/pageforge/builder-paths";
+import { draftAssetPath, sitePath } from "./builder-paths";
 
 export type ApproveImageAction = (
   assetId: string,

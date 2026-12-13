@@ -17,8 +17,7 @@ import {
   siteAppsPath,
   sitePath,
   sitesPath,
-} from "@/services/pageforge/builder-paths";
-
+} from "./builder-paths";
 import { NavigationEditor } from "./navigation-editor";
 
 type Site = { id: string; handle: string | null; settings: PageForgeSettings };

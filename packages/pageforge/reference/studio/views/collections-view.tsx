@@ -5,7 +5,7 @@ import { Label } from "@shared/ui/label";
 import { Textarea } from "@shared/ui/textarea";
 import { NativeSelect } from "@shared/ui_old/native-select";
 
-import { collectionsPath, releasePath, sitePath } from "@/services/pageforge/builder-paths";
+import { collectionsPath, releasePath, sitePath } from "./builder-paths";
 
 type Entry = PageForgeCollectionDraft["entries"][number];
 type Page = { id: string; title: string };

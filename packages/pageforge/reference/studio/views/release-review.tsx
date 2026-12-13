@@ -2,12 +2,7 @@ import type { PageForgeReview } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 
-import {
-  collectionsPath,
-  previewPath,
-  publicSitePath,
-  sitePath,
-} from "@/services/pageforge/builder-paths";
+import { collectionsPath, previewPath, publicSitePath, sitePath } from "./builder-paths";
 
 const message = {
   blocked: "The release change was rejected. Check the homepage, images, and page availability.",

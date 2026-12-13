@@ -6,8 +6,8 @@ import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 
-import { sitesPath } from "@/services/pageforge/builder-paths";
-import type { TransferReview } from "@/services/pageforge/transfer-source";
+import { sitesPath } from "./builder-paths";
+import type { TransferReview } from "./transfer-source";
 
 const labels = {
   headline: "Headline",

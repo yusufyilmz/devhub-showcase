@@ -6,8 +6,8 @@ import {
   PageForgePageComposition,
 } from "@shared/ui_old/pageforge";
 
-import { publicSitePath } from "@/services/pageforge/builder-paths";
-import { pageForgePublicUrl } from "@/services/pageforge/domain-routing";
+import { publicSitePath } from "./builder-paths";
+import { pageForgePublicUrl } from "./domain-routing";
 
 export function PublicCollectionView({
   collection,

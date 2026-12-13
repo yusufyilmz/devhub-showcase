@@ -4,7 +4,7 @@ import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
 import { NativeSelect } from "@shared/ui_old/native-select";
 
-import { pagePath, releasePath, sitePath } from "@/services/pageforge/builder-paths";
+import { pagePath, releasePath, sitePath } from "./builder-paths";
 
 export function SiteLanguages({
   action,
