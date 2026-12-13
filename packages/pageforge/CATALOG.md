@@ -2,6 +2,8 @@
 
 # PageForge
 
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "pageforge" --package @shared/pageforge --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/pageforge`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+
 Use `@shared/pageforge/templates` to build a site or a single page from a starter. The export also includes the presets used to create sections.
 
 The `reference/` directory holds copies from MyDevStudio and legacy UI for the migration. The package typecheck includes those copies. Studio-specific imports resolve to the copied files and the app bindings they still use.

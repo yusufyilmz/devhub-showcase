@@ -29,8 +29,7 @@ import {
   pageForgeSectionAssistantPath,
   previewPath,
   sitePath,
-} from "@/services/pageforge/builder-paths";
-
+} from "./builder-paths";
 import type { ApproveImageAction } from "./gallery-images-editor";
 import { PageInspector } from "./page-inspector";
 import { type LoadDraftAction, type SaveDraftAction, usePageDraft } from "./use-page-draft";
