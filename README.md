@@ -82,6 +82,8 @@ Run these from the repository root.
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Start workspace development through Turborepo |
+| `pnpm clean:all --dry-run` | Preview generated files and folders across the repository |
+| `pnpm clean:all` | Remove local build output, caches, coverage, reports, test results and generated screenshots. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
 | `pnpm check:quick` | Combined Biome, complexity and export checks |
 | `pnpm verify:affected` | Quick checks, root and affected types, affected tests |

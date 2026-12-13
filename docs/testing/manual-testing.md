@@ -128,7 +128,7 @@
 - [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer and saved portfolio links](#shared-footer)
-- [Shared CLI and test packages](#shared-tooling)
+- [Shared CLI, test packages and workspace cleanup](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
 - [Socials threads, composer and notification preferences](#ui-socials-review-checks)
@@ -169,7 +169,7 @@ Route structure: [App route colocation](#route-colocation).
 
 Workspace catalogs: [Generic catalog generation](#catalog-generation).
 
-Workspace tooling: [Shared CLI and test packages](#shared-tooling), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
+Workspace tooling: [Shared CLI, test packages and workspace cleanup](#shared-tooling), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
 
 This is the central manual acceptance-test catalog for work implemented in this project/chat. Each feature section records prerequisites, numbered steps, clickable URLs, route paths, expected results and a place to record actual evidence. The contents list links to every section.
 
@@ -3062,9 +3062,9 @@ Return to the [manual testing index](#index).
 
 ## shared-tooling
 
-**Shared CLI and test packages**
+**Shared CLI, test packages and workspace cleanup**
 
-Scope: local workspace tooling relocation into `@shared/cli` and `@shared/test`. No deployed behavior changes are expected.
+This section covers local workspace tooling in `@shared/cli` and `@shared/test`, including cleanup of generated files.
 
 ### Prerequisites
 
@@ -3078,6 +3078,8 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 2 | [Storybook](http://localhost:6006) | `/` | Start Storybook and open a portfolio story that uses shared fixtures. | Shared frame, palette and fixture aliases resolve. | Not run |
 | 3 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm test and pnpm check:exports; open login signed out. | Tests resolve relocated setup/mocks; exports are valid; normal login remains available. | Browser not run; see PR for command evidence |
 | 4 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm exec turbo run build --dry=json and rerun pnpm dev:setup with an existing local file. | Build graph resolves CLI dependency without cycles; local configuration persists. | See PR for command evidence |
+| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | Run `pnpm clean:all --dry-run` after a build or test run. | Lists generated paths without deleting them. | Local preview listed 98 paths. |
+| 6 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | In a disposable checkout, stop dev servers and run `pnpm clean:all` twice. | The first run removes the listed artifacts and the second finds none. Dependencies, settings and screenshot baselines remain. | Passed in a temporary test fixture. Manual checkout cleanup not run. |
 
 Generators use root commands with the explicit `tools/cli/generators/config.ts` configuration. Library configs import `@shared/cli/tsdown`. Existing `@fixtures/*` aliases point to `tools/test/fixtures`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
 
