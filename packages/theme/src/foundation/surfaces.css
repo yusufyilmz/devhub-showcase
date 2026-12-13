@@ -1,0 +1,76 @@
+/* A shared resting elevation. Utilities, focus rings and stronger panel effects compose above it. */
+@layer components {
+  :where(
+    button:not(:empty, .sr-only),
+    [role="button"],
+    [role="dialog"],
+    [role="alertdialog"],
+    [role="menu"],
+    [role="menubar"],
+    [role="listbox"],
+    [role="toolbar"],
+    [role="tooltip"],
+    [role="tab"],
+    [data-slot="button"],
+    [data-slot="card"],
+    [data-slot$="-card"],
+    [data-slot="paper"],
+    [data-slot="banner"],
+    [data-slot="badge"],
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="select-content"],
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="drawer-content"],
+    [data-slot="tooltip-content"],
+    [data-slot$="-menu-content"],
+    [data-slot$="-menu-sub-content"],
+    [data-slot="menubar-content"],
+    [data-slot="menu-items"],
+    [data-slot="menu-item"],
+    [data-slot="navigation-menu-panel"],
+    [data-slot="navigation-menu-viewport"],
+    [data-slot="navigation-menu-destination"],
+    [data-slot="navigation-menu-navbar-item"],
+    [data-slot="sidebar-nav-row"],
+    [data-slot="tabs-list"],
+    [data-slot="toggle-group"],
+    [data-slot="segmented-control"],
+    [data-slot="toolbar"],
+    [data-slot="palette-picker"]:not(.palette-picker),
+    [data-slot$="-panel"],
+    [data-slot="theme-customizer"],
+    [data-slot="toast"],
+    [data-slot="alert"],
+    [data-slot="chip"],
+    :is(.bg-card, .border.bg-background, .border.bg-muted):is(
+      .rounded-md,
+      .rounded-lg,
+      .rounded-xl,
+      .rounded-2xl,
+      .rounded-3xl
+    )
+  ) {
+    @apply shadow-sm;
+  }
+}
+
+/* Raise smaller utility shadows without replacing larger ones or the scoped shadow preference. */
+@layer utilities {
+  :is(.shadow-xs, .shadow-2xs):not(.shadow-sm),
+  :is(
+    button,
+    [role="dialog"],
+    [role="menu"],
+    [data-slot="card"],
+    [data-slot="button"],
+    [data-slot="input"]
+  ).shadow-none {
+    @apply shadow-sm;
+  }
+}

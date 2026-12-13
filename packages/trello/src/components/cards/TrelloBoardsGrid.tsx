@@ -3,12 +3,12 @@
 import { type FC, useState } from "react";
 
 import { Button } from "@shared/ui/button";
+import { Flex } from "@shared/ui/flex";
 import { Input } from "@shared/ui/input";
 import { Spinner } from "@shared/ui/spinner";
 import { Textarea } from "@shared/ui/textarea";
+import { Typography } from "@shared/ui/typography";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@shared/ui_old/dialog";
-import { Flex } from "@shared/ui_old/flex";
-import { Typography } from "@shared/ui_old/typography";
 
 import { useTrelloBoards } from "../../hooks/useTrelloBoards";
 import type { BoardService } from "../../services/BoardService";
@@ -78,7 +78,7 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
 
   if (loading && boards.length === 0) {
     return (
-      <Flex gap="none" horizontal="center" style={{ minHeight: "400px" }} vertical="center">
+      <Flex align="center" gap="none" justify="center" style={{ minHeight: "400px" }}>
         <Spinner className="size-8" />
       </Flex>
     );
@@ -87,11 +87,11 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
   if (error) {
     return (
       <Flex
+        align="center"
         direction="column"
         gap="md"
-        horizontal="center"
+        justify="center"
         style={{ minHeight: "400px" }}
-        vertical="center"
       >
         <Typography style={{ color: "var(--danger-500)" }} variant="body2">
           Error loading boards: {error}
@@ -107,7 +107,7 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
     <>
       <Flex direction="column" gap="lg">
         {/* Header */}
-        <Flex gap="md" horizontal="between" vertical="center" wrap>
+        <Flex align="center" gap="md" justify="between" wrap>
           <div>
             <Typography as="h1" variant="h1">
               Trello Boards
@@ -130,14 +130,14 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
         {/* Boards Grid */}
         {boards.length === 0 ? (
           <Flex
+            align="center"
             border="subtle"
             direction="column"
             gap="md"
-            horizontal="center"
+            justify="center"
             padding="xl"
             radius="md"
             style={{ minHeight: 300 }}
-            vertical="center"
           >
             <svg
               aria-hidden="true"
@@ -228,7 +228,7 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
               />
             </div>
 
-            <Flex gap="sm" horizontal="end">
+            <Flex gap="sm" justify="end">
               <Button disabled={loading} onClick={resetCreateForm} variant="secondary">
                 Cancel
               </Button>

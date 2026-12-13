@@ -65,18 +65,56 @@ export const WithoutPages: Story = { args: { showPages: false } };
 
 const reviewStatuses = ["unsaved", "saving", "saved", "failed", "stale"] as const;
 
+function PageExample(props: React.ComponentProps<typeof EditorToolbar>) {
+  const [count, setCount] = useState(3);
+  const [current, setCurrent] = useState(1);
+  return (
+    <EditorToolbar
+      {...props}
+      onAddPage={() => {
+        setCount(count + 1);
+        setCurrent(count + 1);
+      }}
+      pages={Array.from({ length: count }, (_, index) => {
+        const number = index + 1;
+        return {
+          current: current === number,
+          id: String(number),
+          label: `Page ${number}`,
+          onClick: () => setCurrent(number),
+        };
+      })}
+    />
+  );
+}
+
+export const PageNavigation: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const second = canvas.getByRole("button", { name: "Page 2" });
+    await userEvent.click(second);
+    await expect(second).toHaveAttribute("aria-current", "page");
+    await userEvent.click(canvas.getByRole("button", { name: "Add page" }));
+    await expect(canvas.getByRole("button", { name: "Page 4" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(second).not.toHaveAttribute("aria-current");
+  },
+  render: (args) => <PageExample {...args} />,
+};
+
 export const ReviewedSaveStates: Story = {
   render: (args) => (
     <div className="flex flex-wrap gap-lg">
       {(["light", "dark"] as const).map((mode) => (
         <ThemeScope
-          className="grid w-full max-w-[375px] gap-md rounded-lg border p-md"
+          className="grid w-full max-w-[440px] gap-md rounded-lg border p-s sm:p-4"
           key={mode}
           mode={mode}
         >
           <h2 className="text-lg font-semibold capitalize">Save states · {mode}</h2>
           {reviewStatuses.map((status) => (
-            <EditorToolbar
+            <PageExample
               {...args}
               key={status}
               pagesLabel={`Pages · ${mode} · ${status}`}
@@ -122,6 +160,7 @@ export const SaveLifecycle: Story = {
   play: async ({ canvas, userEvent }) => {
     const save = () => canvas.getByRole("button", { name: "Save page" });
     const status = canvas.getByRole("status");
+    await expect(status).toHaveAttribute("title", "Unsaved changes");
     await userEvent.click(save());
     await expect(status).toHaveTextContent("Saving…");
     await expect(canvas.getByRole("button", { name: "Saving…" })).toBeDisabled();
@@ -131,6 +170,7 @@ export const SaveLifecycle: Story = {
     await expect(status).toHaveTextContent("Saving…");
     await userEvent.click(canvas.getByRole("button", { name: "Succeed" }));
     await expect(status).toHaveTextContent("All changes saved");
+    await expect(status).toHaveAttribute("title", "All changes saved");
     await expect(save()).toBeDisabled();
     await userEvent.click(canvas.getByRole("button", { name: "Edit again" }));
     await expect(status).toHaveTextContent("Unsaved changes");

@@ -3,11 +3,10 @@
 import { type FC, useCallback, useEffect, useState } from "react";
 
 import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { Flex } from "@shared/ui/flex";
 import { Input } from "@shared/ui/input";
-import { Card } from "@shared/ui_old/cards";
-import { Flex } from "@shared/ui_old/flex";
-import { IconButton } from "@shared/ui_old/icon-button";
-import { Typography } from "@shared/ui_old/typography";
+import { Typography } from "@shared/ui/typography";
 
 import type { BoardService } from "../../services/BoardService";
 import type { TrelloBoard, TrelloCard, TrelloList } from "../../types";
@@ -45,6 +44,7 @@ const TrelloCardComponent: FC<TrelloCardComponentProps> = ({
 
   return (
     <Card
+      layout="custom"
       onClick={() => onCardClick(card)}
       onMouseEnter={() => setShowActions(true)}
       onMouseLeave={() => setShowActions(false)}
@@ -60,34 +60,36 @@ const TrelloCardComponent: FC<TrelloCardComponentProps> = ({
       }}
     >
       <Flex direction="column" gap="xs">
-        <Flex gap="none" horizontal="between" vertical="start">
+        <Flex align="start" gap="none" justify="between">
           <Typography style={{ flex: 1, fontWeight: 500 }} variant="small">
             {card.name}
           </Typography>
           {showActions && (
             <Flex gap="xs">
-              <IconButton
+              <Button
                 aria-label="Edit card"
                 onClick={(e: any) => {
                   e.stopPropagation();
                   onCardEdit(card);
                 }}
+                presentation="icon"
                 size="sm"
                 variant="ghost"
               >
                 ✏️
-              </IconButton>
-              <IconButton
+              </Button>
+              <Button
                 aria-label="Delete card"
                 onClick={(e: any) => {
                   e.stopPropagation();
                   onCardDelete(card.id);
                 }}
+                presentation="icon"
                 size="sm"
                 variant="ghost"
               >
                 🗑️
-              </IconButton>
+              </Button>
             </Flex>
           )}
         </Flex>
@@ -175,6 +177,7 @@ const TrelloListComponent: FC<TrelloListComponentProps> = ({
 
   return (
     <Card
+      layout="custom"
       style={{
         backgroundColor: "var(--neutral-100)",
         border: "1px solid var(--neutral-200)",
@@ -189,12 +192,7 @@ const TrelloListComponent: FC<TrelloListComponentProps> = ({
       }}
     >
       {/* List Header */}
-      <Flex
-        gap="none"
-        horizontal="between"
-        style={{ marginBottom: "var(--space-m)" }}
-        vertical="center"
-      >
+      <Flex align="center" gap="none" justify="between" style={{ marginBottom: "var(--space-m)" }}>
         <Typography as="h3" style={{ fontWeight: 600 }} variant="h5">
           {list.name}
         </Typography>
@@ -360,7 +358,7 @@ export const TrelloBoardView: FC<TrelloBoardViewProps> = ({ trelloService, board
 
   if (loading) {
     return (
-      <Flex gap="none" horizontal="center" style={{ minHeight: "400px" }} vertical="center">
+      <Flex align="center" gap="none" justify="center" style={{ minHeight: "400px" }}>
         <Typography variant="body2">Loading board...</Typography>
       </Flex>
     );
@@ -369,11 +367,11 @@ export const TrelloBoardView: FC<TrelloBoardViewProps> = ({ trelloService, board
   if (error) {
     return (
       <Flex
+        align="center"
         direction="column"
         gap="md"
-        horizontal="center"
+        justify="center"
         style={{ minHeight: "400px" }}
-        vertical="center"
       >
         <Typography style={{ color: "var(--danger-600)" }} variant="body2">
           Error: {error}
@@ -388,11 +386,11 @@ export const TrelloBoardView: FC<TrelloBoardViewProps> = ({ trelloService, board
   return (
     <Flex direction="column" gap="lg" style={{ height: "100vh", padding: "var(--space-l)" }}>
       {/* Board Header */}
-      <Flex gap="none" horizontal="between" vertical="center">
-        <Flex gap="md" vertical="center">
-          <IconButton aria-label="Go back" onClick={onBack} variant="ghost">
+      <Flex align="center" gap="none" justify="between">
+        <Flex align="center" gap="md">
+          <Button aria-label="Go back" onClick={onBack} presentation="icon" variant="ghost">
             ←
-          </IconButton>
+          </Button>
           <Typography as="h1" variant="h1">
             {board.name}
           </Typography>
@@ -442,9 +440,10 @@ export const TrelloBoardView: FC<TrelloBoardViewProps> = ({ trelloService, board
 
           {lists.length === 0 && (
             <Flex
+              align="center"
               direction="column"
               gap="md"
-              horizontal="center"
+              justify="center"
               style={{
                 border: "2px dashed var(--neutral-300)",
                 borderRadius: "var(--radius-m)",
@@ -452,7 +451,6 @@ export const TrelloBoardView: FC<TrelloBoardViewProps> = ({ trelloService, board
                 minWidth: "300px",
                 padding: "var(--space-xl)",
               }}
-              vertical="center"
             >
               <Typography style={{ color: "var(--neutral-500)" }} variant="body2">
                 No lists found in this board

@@ -46,6 +46,16 @@ export const Label: ToggleStory = {
   },
 };
 
+export const Outline: ToggleStory = {
+  args: {
+    children: "Weekly",
+    defaultPressed: true,
+    presentation: "label",
+    size: "lg",
+    variant: "outline",
+  },
+};
+
 export const AllVariants: ToggleStory = {
   ...toggleStory,
   parameters: { layout: "padded" },

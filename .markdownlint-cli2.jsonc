@@ -76,6 +76,7 @@
     "**/*.generated.md",
     "**/dcoder-storage/**",
     "**/pnpm-lock.yaml",
+    "**/wip/**",
     "**/playwright-report/**",
     "test-results/**",
     ".playwright-mcp/**",

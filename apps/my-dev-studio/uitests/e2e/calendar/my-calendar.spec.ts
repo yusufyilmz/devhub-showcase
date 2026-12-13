@@ -65,6 +65,9 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
   await editButton.click();
   const edit = page.getByRole("dialog", { name: "Edit task" });
   await expect(edit.getByLabel("Time (optional)")).toHaveValue("09:30");
+  await page.keyboard.press("Escape");
+  await expect(editButton).toBeFocused();
+  await editButton.click();
   await edit.getByLabel("Completed").check();
   await edit.getByRole("button", { name: "Save changes" }).click();
   await expect(
@@ -73,14 +76,18 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
 
   await page.getByRole("button", { exact: true, name: "Week" }).click();
   await expect(page.getByRole("region", { name: "Week calendar" })).toBeVisible();
-  await page.getByLabel("Calendar source").selectOption("google-calendar");
+  const source = page.getByRole("combobox", { name: "Calendar source" });
+  await source.click();
+  await page.getByRole("option", { name: "Google Calendar" }).click();
   await expect(editButton).toHaveCount(0);
-  await page.getByLabel("Calendar source").selectOption("studio");
+  await source.click();
+  await page.getByRole("option", { name: "Studio tasks" }).click();
   await editButton.click();
   page.once("dialog", (dialog) => dialog.accept());
   await edit.getByRole("button", { name: "Delete task" }).click();
   await expect(page.getByText("Task deleted.")).toBeVisible();
   await expect(editButton).toHaveCount(0);
+  await expect(page.getByRole("button", { exact: true, name: "Add task" })).toBeFocused();
 });
 
 test("My Calendar redirects signed-out visitors", async ({ page }) => {

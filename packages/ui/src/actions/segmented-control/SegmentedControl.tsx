@@ -73,7 +73,7 @@ export function SegmentedControl({
   );
 }
 
-type Box = { left: number; width: number };
+type Box = { left: number; top: number; width: number; height: number };
 
 /**
  * A row of mutually exclusive choices, such as a filter. One segment is always selected and a
@@ -109,9 +109,15 @@ function SegmentedRadioGroup({
         if (!node) return null;
         const left = node.offsetLeft;
         const width = node.offsetWidth;
-        return previous && previous.left === left && previous.width === width
+        const top = node.offsetTop;
+        const height = node.offsetHeight;
+        return previous &&
+          previous.left === left &&
+          previous.width === width &&
+          previous.top === top &&
+          previous.height === height
           ? previous
-          : { left, width };
+          : { height, left, top, width };
       });
     };
     measure();
@@ -119,14 +125,18 @@ function SegmentedRadioGroup({
     if (!root || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(root);
+    for (const option of options) {
+      const item = items.current.get(option.value);
+      if (item) observer.observe(item);
+    }
     return () => observer.disconnect();
-  }, [current]);
+  }, [current, options]);
 
   return (
     <RadioGroupPrimitive.Root
       aria-label={ariaLabel}
       className={cn(
-        "relative inline-flex items-stretch gap-0.5 rounded-lg bg-muted p-0.75",
+        "relative inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-lg bg-muted p-0.75",
         className,
       )}
       data-slot={slot}
@@ -140,14 +150,14 @@ function SegmentedRadioGroup({
       {box ? (
         <span
           aria-hidden
-          className="absolute inset-y-0.75 rounded-md bg-card shadow-sm transition-[left,width] ease-(--ease-in-out) [transition-duration:calc(var(--transition-fast)*var(--motion-scale,1))]"
+          className="absolute rounded-md bg-card shadow-xs motion-safe:transition-[left,top,width,height] ease-(--ease-in-out) [transition-duration:calc(var(--transition-fast)*var(--motion-scale,1))]"
           data-slot="segmented-indicator"
-          style={{ left: box.left, width: box.width }}
+          style={box}
         />
       ) : null}
       {options.map((option) => (
         <RadioGroupPrimitive.Item
-          className="relative z-10 inline-flex h-8 cursor-pointer items-center justify-center rounded-md px-3 font-medium text-muted-foreground text-sm outline-none select-none focus-visible:outline-2 focus-visible:outline-ring data-[state=checked]:text-foreground disabled:pointer-events-none disabled:opacity-50"
+          className="relative z-10 inline-flex min-h-8 min-w-0 max-w-full cursor-pointer items-center justify-center rounded-md px-sm py-1 text-center text-[13px] leading-snug font-normal wrap-anywhere whitespace-normal text-muted-foreground hover:text-foreground data-[state=unchecked]:hover:bg-card/60 data-[state=checked]:font-medium outline-none select-none focus-visible:outline-2 focus-visible:outline-ring data-[state=checked]:text-foreground disabled:pointer-events-none disabled:opacity-50"
           data-slot="segmented-item"
           disabled={option.disabled}
           key={option.value}

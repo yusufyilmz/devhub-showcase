@@ -4,11 +4,10 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { Button } from "@shared/ui/button";
+import { Flex } from "@shared/ui/flex";
+import { TextField } from "@shared/ui/text-field";
+import { Typography } from "@shared/ui/typography";
 import { Alert, AlertDescription } from "@shared/ui_old/alert";
-import { Flex, FlexCol } from "@shared/ui_old/flex";
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { TextField } from "@shared/ui_old/text-field";
-import { Typography } from "@shared/ui_old/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard as TrelloBoardType } from "../../types";
@@ -80,29 +79,30 @@ interface EmptyBoardStateProps {
 }
 
 const EmptyBoardState: FC<EmptyBoardStateProps> = ({ showActions, onAddList }) => (
-  <FlexCol
+  <Flex
     align="center"
     className="flex-1 px-10 py-10 text-center text-white/80"
+    direction="column"
     gap="md"
     justify="center"
   >
     <span aria-hidden className="text-5xl">
       📋
     </span>
-    <FlexCol align="center" gap="sm">
+    <Flex align="center" direction="column" gap="sm">
       <Heading className="m-0 text-white" level={3}>
         This board is empty
       </Heading>
       <Typography className="text-white/70" variant="body2">
         Add your first list to get started organizing your work!
       </Typography>
-    </FlexCol>
+    </Flex>
     {showActions && (
       <Button onClick={onAddList} type="button" variant="default">
         Create your first list
       </Button>
     )}
-  </FlexCol>
+  </Flex>
 );
 
 interface AddListColumnProps {
@@ -127,10 +127,9 @@ const AddListColumn: FC<AddListColumnProps> = ({
   <div className="mx-2 w-[272px] max-w-[272px] shrink-0">
     {isAddingList ? (
       <div className="bg-card border-border rounded-lg border p-3 shadow-sm">
-        <FlexCol gap="sm">
+        <Flex direction="column" gap="sm">
           <TextField
             autoFocus
-            fullWidth
             onChange={(event) => onNameChange(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter") onAdd();
@@ -152,7 +151,7 @@ const AddListColumn: FC<AddListColumnProps> = ({
               Cancel
             </Button>
           </Flex>
-        </FlexCol>
+        </Flex>
       </div>
     ) : (
       <Button
@@ -250,22 +249,22 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
 
   return (
     <TrelloBoardBackground board={board} className={className}>
-      <FlexCol
+      <Flex
         className={cn("trello-board h-full", className)}
         data-board-id={board.id}
         data-testid="trello-board"
+        direction="column"
         gap="md"
         style={style}
       >
         <div className="mx-4 rounded-lg bg-black/30 p-4 text-white backdrop-blur-sm">
-          <FlexCol gap="sm">
+          <Flex direction="column" gap="sm">
             <Flex align="center" justify="between" wrap>
               <Flex align="center" className="min-w-0 flex-1" gap="lg" wrap>
                 {isEditingTitle ? (
                   <TextField
                     autoFocus
                     className="min-w-[300px] text-2xl font-bold"
-                    fullWidth
                     onBlur={() => handleUpdateTitle()}
                     onChange={(event) => setEditTitle(event.target.value)}
                     onKeyDown={(event) => {
@@ -275,7 +274,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
                     value={editTitle}
                   />
                 ) : (
-                  <StudioButton
+                  <Button
                     className={cn(
                       "rounded-md px-3 py-2 text-left transition-colors",
                       showActions && "hover:bg-white/10 cursor-pointer",
@@ -289,7 +288,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
                     <Heading className="m-0 text-2xl text-white" level={1}>
                       {board.name}
                     </Heading>
-                  </StudioButton>
+                  </Button>
                 )}
 
                 <BoardStats
@@ -327,7 +326,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
                 {board.desc}
               </Typography>
             )}
-          </FlexCol>
+          </Flex>
         </div>
 
         {error && <ErrorAlert error={error} onClose={trelloActions.clearError} />}
@@ -367,7 +366,7 @@ export const TrelloBoard: FC<TrelloBoardProps> = ({
             </>
           )}
         </div>
-      </FlexCol>
+      </Flex>
     </TrelloBoardBackground>
   );
 };

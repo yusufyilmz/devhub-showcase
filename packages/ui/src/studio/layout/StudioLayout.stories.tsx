@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { UserMenuTrigger } from "../../navigation/profile-menu";
-import { SearchField } from "../../navigation/search-field";
+import { SearchBar } from "../../navigation/search-bar";
 import { StudioHeading } from "../studio-heading/StudioHeading";
 import { StudioFooter, StudioHeader, StudioLayout } from "./index";
 
@@ -59,7 +59,7 @@ export const Header: Story = {
   },
   render: (args) => (
     <StudioHeader
-      search={<SearchField aria-label="Search Studio" placeholder="Design system" />}
+      search={<SearchBar aria-label="Search Studio" placeholder="Design system" />}
       tools={args.tools}
     />
   ),

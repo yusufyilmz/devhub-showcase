@@ -4,10 +4,9 @@ import { type FC, type MouseEvent, useState } from "react";
 
 import { Badge } from "@shared/ui/badge";
 import { Button } from "@shared/ui/button";
+import { Typography } from "@shared/ui/typography";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@shared/ui_old/dialog";
 import { Flex } from "@shared/ui_old/flex";
-import { IconButton } from "@shared/ui_old/icon-button";
-import { Typography } from "@shared/ui_old/typography";
 
 import { TRELLO_LABEL_COLORS } from "../../constants";
 import type { TrelloBoardCardProps } from "../../types";
@@ -100,9 +99,10 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
             </Typography>
 
             <Flex gap="xs">
-              <IconButton
+              <Button
                 aria-label="Edit board"
                 onClick={handleEditClick}
+                presentation="icon"
                 size="sm"
                 variant="ghost"
               >
@@ -118,10 +118,11 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                   <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                 </svg>
-              </IconButton>
-              <IconButton
+              </Button>
+              <Button
                 aria-label="Delete board"
                 onClick={handleDeleteClick}
+                presentation="icon"
                 size="sm"
                 variant="ghost"
               >
@@ -137,7 +138,7 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
                   <polyline points="3,6 5,6 21,6" />
                   <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2" />
                 </svg>
-              </IconButton>
+              </Button>
             </Flex>
           </Flex>
 

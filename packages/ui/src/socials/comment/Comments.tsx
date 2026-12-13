@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "cn";
 
@@ -116,7 +116,8 @@ export function Comments({
       aria-label={label}
       className={cn(
         "flex w-full max-w-[752px] flex-col rounded-xl bg-card p-md text-card-foreground shadow-sm",
-        compact ? "gap-sm ring-1 ring-inset ring-border" : "gap-md border border-border",
+        "gap-sm",
+        compact ? "ring-1 ring-inset ring-border" : "border border-border",
         className,
       )}
       data-expanded={expanded || undefined}
@@ -220,6 +221,19 @@ function CommentsToggle({
   onToggle: () => void;
   visible: boolean;
 }) {
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = toggleRef.current;
+    if (!visible || !button || typeof ResizeObserver === "undefined") return;
+    const thread = button.ownerDocument.getElementById(controlsId);
+    if (!thread) return;
+    // Keep keyboard focus visible as the preceding thread expands or collapses.
+    const observer = new ResizeObserver(() => {
+      if (button.matches(":focus-visible")) button.scrollIntoView({ block: "nearest" });
+    });
+    observer.observe(thread);
+    return () => observer.disconnect();
+  }, [controlsId, visible]);
   if (!visible) return null;
   return (
     <div className="flex justify-center">
@@ -227,6 +241,7 @@ function CommentsToggle({
         aria-controls={controlsId}
         aria-expanded={expanded}
         onClick={onToggle}
+        ref={toggleRef}
         variant="ghost"
       >
         {expanded ? "Show fewer comments" : "View more comments"}
@@ -301,13 +316,21 @@ function CommentThread({
     <ol
       className={cn(
         "flex flex-col gap-xs",
-        depth > 0 && "ml-(--spacing-s) border-l border-border pl-(--spacing-sm)",
-        depth > 0 && compact && "pl-sm",
+        // Include the 1px rule in the fixed 44/20px offset. Cap nesting on narrow screens.
+        depth > 0 && depth <= 3 && "ms-[19px] border-s border-border",
+        depth > 0 && depth <= 3 && !compact && "ps-[24px]",
       )}
       start={start}
     >
-      {entries.map((entry) => (
-        <li className={cn("flex flex-col", compact && "gap-xs")} key={entry.id}>
+      {entries.map((entry, index) => (
+        <li
+          className={cn(
+            "flex min-w-0 flex-col",
+            compact && "gap-xs",
+            depth === 0 && (index > 0 || (start ?? 1) > 1) && "border-t border-border/70 pt-xs",
+          )}
+          key={entry.id}
+        >
           <CommentItem
             author={entry.author}
             avatarSrc={entry.avatarSrc}

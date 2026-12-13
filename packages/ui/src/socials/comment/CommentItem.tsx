@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { ThumbsUp } from "lucide-react";
+import { Reply, ThumbsUp } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";
@@ -65,7 +65,9 @@ export function CommentItem({
       <Avatar alt="" initials={initials} size="default" src={avatarSrc} />
       <div className="flex min-w-0 flex-1 flex-col gap-xs">
         <div className="flex flex-wrap items-center gap-s">
-          <span className="font-medium text-sm leading-[21px] text-foreground">{author}</span>
+          <span className="min-w-0 font-medium text-sm leading-[21px] text-foreground wrap-anywhere">
+            {author}
+          </span>
           <span className="text-xs leading-[18px] text-muted-foreground">{time}</span>
         </div>
         <Typography
@@ -102,29 +104,37 @@ function CommentItemActions({
     <div className="flex flex-wrap items-center gap-xs">
       {hasCount && onShowReactions ? (
         <Button className="text-foreground" onClick={onShowReactions} variant="ghost">
-          <ThumbsUp aria-hidden="true" />
           {countLabel}
         </Button>
       ) : null}
       {hasCount && !onShowReactions ? (
         <span className="inline-flex h-8 items-center gap-1 px-3 text-sm font-medium text-foreground">
-          <ThumbsUp aria-hidden="true" className="size-4" />
           {countLabel}
         </span>
       ) : null}
       {onLike ? (
         <Button
+          aria-label="Like"
           aria-pressed={liked}
           className="text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary transition-colors motion-duration-fast"
           onClick={onLike}
+          size="icon"
+          title={liked ? "Unlike" : "Like"}
           variant="ghost"
         >
-          Like
+          <ThumbsUp aria-hidden="true" className={liked ? "fill-current" : undefined} />
         </Button>
       ) : null}
       {onReply ? (
-        <Button className="text-foreground" onClick={onReply} variant="ghost">
-          Reply
+        <Button
+          aria-label="Reply"
+          className="text-foreground"
+          onClick={onReply}
+          size="icon"
+          title="Reply"
+          variant="ghost"
+        >
+          <Reply aria-hidden="true" />
         </Button>
       ) : null}
     </div>

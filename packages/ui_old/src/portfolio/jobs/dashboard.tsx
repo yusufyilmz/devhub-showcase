@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import { Button } from "../../actions/button";
 import { StudioButton } from "../../actions/studio-button";
@@ -22,7 +22,8 @@ type Props = {
   run: RunJobAction;
   baseCvUrl: string;
   cvUrl: (id: string) => string;
-  push: ((enabled: boolean) => void) | null;
+  notificationPreferences?: ReactNode;
+  push?: ((enabled: boolean) => void) | null;
   statuses: readonly string[];
 };
 const date = (value: string) => new Date(value).toLocaleString();
@@ -282,6 +283,7 @@ export function JobsDashboard({
   busy,
   feedback,
   run,
+  notificationPreferences,
   push,
   statuses,
   baseCvUrl,
@@ -390,25 +392,27 @@ export function JobsDashboard({
               ))}
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Browser alerts</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap items-center gap-2">
-              {push ? (
-                <>
-                  <Button disabled={busy} onClick={() => push(true)}>
-                    Enable on this device
-                  </Button>
-                  <Button disabled={busy} onClick={() => push(false)} variant="outline">
-                    Disable on this device
-                  </Button>
-                </>
-              ) : (
-                <p>In-app alerts are available in Discover. Browser push is unavailable.</p>
-              )}
-            </CardContent>
-          </Card>
+          {notificationPreferences ?? (
+            <Card>
+              <CardHeader>
+                <CardTitle>Browser alerts</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap items-center gap-2">
+                {push ? (
+                  <>
+                    <Button disabled={busy} onClick={() => push(true)}>
+                      Enable on this device
+                    </Button>
+                    <Button disabled={busy} onClick={() => push(false)} variant="outline">
+                      Disable on this device
+                    </Button>
+                  </>
+                ) : (
+                  <p>In-app alerts are available in Discover. Browser push is unavailable.</p>
+                )}
+              </CardContent>
+            </Card>
+          )}
           <Card>
             <CardHeader>
               <CardTitle>Scan history</CardTitle>

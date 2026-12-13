@@ -24,7 +24,6 @@ export * from "./folder-stack";
 export * from "./google-import";
 export * from "./iframe-preview";
 export * from "./inline-code";
-export * from "./logo-cloud";
 export * from "./map";
 export * from "./media";
 export * from "./timeline";

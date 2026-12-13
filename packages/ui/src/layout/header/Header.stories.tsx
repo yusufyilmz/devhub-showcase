@@ -30,7 +30,7 @@ import {
   NavigationMenuPanel,
 } from "../../navigation/navigation-menu";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
-import { SearchField } from "../../navigation/search-field";
+import { SearchBar } from "../../navigation/search-bar";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Header } from "./Header";
 
@@ -214,7 +214,7 @@ export const Studio: Story = {
     ),
     context: "studio",
     navigation: undefined,
-    search: <SearchField aria-label="Search Studio" placeholder="Design system" />,
+    search: <SearchBar aria-label="Search Studio" placeholder="Design system" />,
     settings: appearance,
   },
 };

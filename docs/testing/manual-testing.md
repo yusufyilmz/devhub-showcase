@@ -11,9 +11,9 @@
 - [Current and legacy Storybook checks, artwork and grouped variant galleries](#ui-storybook-qa)
 - [UI v2 Figma visual parity](#ui-figma-visual-parity)
 - [UI v2 theme scopes and motion](#ui-foundations)
-- [UI v2 actions and unified Button](#ui-actions)
+- [UI v2 actions, toggles, segmented controls and unified Button](#ui-actions)
 - [UI v2 cards](#ui-cards)
-- [UI v2 displays, Media, and carousel interaction](#ui-displays)
+- [UI v2 displays, SitePreview, Steps, Appearance navigation, palette tiles, surface shadows, Media, and carousel interaction](#ui-displays)
 - [UI v2 editors, appearance search, reset and orbit preview, sources, site previews and scoped effects](#ui-editors)
 - [UI v2 feedback, Toast, and loading states](#ui-feedback)
 - [UI v2 forms, interaction and motion](#ui-forms) · [Calendar](#calendar-picker-and-schedule)
@@ -21,7 +21,7 @@
 - [UI v2 interaction and theme review](#ui-interaction-and-theme-review)
 - [Shared UI chat, compact conversation, welcome, guide and starters](#ui-chat)
 - [UI v2 socials](#ui-socials)
-- [UI v2 layout](#ui-layout)
+- [UI v2 layout and editor toolbar status icons](#ui-layout)
 - [Surface effects, background motion, gradient headings and marquee](#ui-surface-effects)
 - [UI v2 icons](#ui-icons)
 - [UI v2 scroll process](#ui-scroll-process)
@@ -29,7 +29,7 @@
 - [UI v2 scroll effects](#ui-scroll-effects)
 - [Scheduling and planning](#ui-planning)
 - [Scheduling, Board scrolling, selection, moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
-- [UI v2 navigation and sidebar controls](#ui-navigation)
+- [UI v2 navigation, WizardStepper and sidebar controls](#ui-navigation)
 - [Manual feature testing](#index)
 - [Assistant companions](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
@@ -82,7 +82,7 @@
 - [Local development setup and test login](#local-development)
 - [Managed temporary portfolios and transfer](#managed-portfolios)
 - [Hero media, cinematic backgrounds, YouTube and curated social cards](#media)
-- [My Calendar](#my-calendar)
+- [My Calendar and task dialog focus](#my-calendar)
 - [Planning board and availability window](#ui-planning-review-checks)
 - [Notifications and PWA — manual testing](#notifications)
 - [Guided portfolio onboarding](#onboarding)
@@ -107,7 +107,7 @@
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
 - [Portfolio referral reviews](#portfolio-reviews)
 - [Profile menu manual testing](#profile-menu)
-- [Quick Links, Site Header, SearchField and Profile Menu](#ui-navigation-review-checks)
+- [Quick Links, Site Header, SearchBar and Profile Menu](#ui-navigation-review-checks)
 - [Shared Link](#shared-link)
 - [Separate draft save, review, publish and withdraw — task 07](#publication)
 - [Repository lookup — manual testing](#repository-lookup)
@@ -131,7 +131,7 @@
 - [Shared CLI and test packages](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
-- [Socials threads, comments and composer](#ui-socials-review-checks)
+- [Socials threads, composer and notification preferences](#ui-socials-review-checks)
 - [Figma UI library reconciliation](#figma-ui-library-reconciliation)
 - [Shared Typography and headings](#shared-typography-headings)
 - [Forms library implementation](#forms-library-implementation)
@@ -148,6 +148,7 @@
 - [Feature name — manual testing](#template)
 - [Testimonial reviews](#testimonial-reviews)
 - [Trello boards — manual testing](#trello)
+- [Shared UI replacements](#shared-ui-replacements)
 - [Draft undo/redo and reorder focus — task 09](#undo-redo)
 - [Public/unlisted discovery — partial task 15](#unlisted)
 - [Retained username redirects — task 14](#username-redirects)
@@ -2017,6 +2018,7 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 | 6 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Decline the Google consent prompt, retry the connection, and choose **Disconnect Google**. | Declining gives a retry message. Disconnecting removes Google entries while retaining Studio tasks. | Not run |
 | 7 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Revoke access in the test Google Account, then choose **Refresh calendar**. | Studio reports the expired connection and offers **Reconnect Google**. Studio tasks remain available. | Not run |
 | 8 | [Open Fitness preview](http://localhost:3002/preview) | `/preview` | Open **Calendar**, switch between **Month** and **Week**, and open a date or an activity. Test at desktop and phone widths. | The views remain usable at both widths and the existing Fitness agenda and activity details open. | Not run |
+| 9 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | With a disposable Studio task, open Edit using the keyboard and press Escape. Switch the source to Google Calendar and back to Studio tasks. Reopen Edit and delete the test task. | Escape restores focus to Edit. The filter hides and restores the task. After deletion, focus moves to Add task. | Not run |
 
 ### Automated evidence
 
@@ -2615,13 +2617,13 @@ Return to the [manual testing index](#index).
 
 ## ui-navigation-review-checks
 
-### Quick Links, Site Header, SearchField and Profile Menu
+### Quick Links, Site Header, SearchBar and Profile Menu
 
 Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
 
 1. [Open the fixture](http://localhost:6006/?path=/story/ui-old-navigation-quick-links--grid) at `/?path=/story/ui-old-navigation-quick-links--grid`. Resize from desktop to phone width and tab through the links. **Expected:** The grid reflows and every visible link gets focus in reading order. **Manual result:** **Not run**.
 2. [Open the fixture](http://localhost:6006/?path=/story/ui-old-navigation-header-site-header--approved-widths) at `/?path=/story/ui-old-navigation-header-site-header--approved-widths`. Compare the wide and narrow headers and operate the available menu controls. **Expected:** The wordmark and navigation follow their fixture layout and stay operable. **Manual result:** **Not run**.
-3. [Open the fixture](http://localhost:6006/?path=/story/ui-old-navigation-approved-controls--search) at `/?path=/story/ui-old-navigation-approved-controls--search`. Enter a search term, then clear it. **Expected:** The accessible field accepts the term and clearing removes it. **Manual result:** **Not run**.
+3. In [SearchBar](http://localhost:6006/?path=/story/ui-navigation-search-bar--idle), type a query, select Media and activate Clear. Expect the active filter announcement, then an empty input with All selected. Check [compact search](http://localhost:6006/?path=/story/ui-navigation-search-bar--compact) at 375 px for wrapping and result status. The automated reset check passed on 13 December 2026. **Manual result:** **Not run**.
 4. [Open the fixture](http://localhost:6006/?path=/story/ui-old-navigation-profile-menu--image-and-fallback) at `/?path=/story/ui-old-navigation-profile-menu--image-and-fallback`. Open both menus and compare their identity rows. **Expected:** One row shows the fictional image and the other initials. Identity remains centered. **Manual result:** **Not run**.
 
 ## shared-link
@@ -3155,13 +3157,16 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ## ui-socials-review-checks
 
-### Socials threads, comments and composer
+### Socials threads, composer and notification preferences
 
 Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
 
-1. [Open the fixture](http://localhost:6006/?path=/story/ui-old-socials-approved-states--threads) at `/?path=/story/ui-old-socials-approved-states--threads`. Compare the empty thread and expand and collapse the available replies with the keyboard. **Expected:** The empty message is visible. The disclosure changes reply visibility and announces its state. **Manual result:** **Not run**.
-2. [Open the fixture](http://localhost:6006/?path=/story/ui-old-socials-approved-states--composers) at `/?path=/story/ui-old-socials-approved-states--composers`. Activate a secondary composer action, then enter a message and submit. **Expected:** The secondary action leaves the draft in place. Submit sends it once. **Manual result:** **Not run**.
-3. [Open the fixture](http://localhost:6006/?path=/story/ui-old-socials-approved-states--reactions) at `/?path=/story/ui-old-socials-approved-states--reactions`. Tab through the reactions panel and activate a filter. **Expected:** The selected filter exposes its pressed state and the panel remains keyboard accessible. **Manual result:** **Not run**.
+1. Open [Expanded comments](http://localhost:6006/?path=/story/ui-socials-comment-comments--expanded) at 752 and 375 px. Check for thin dividers only between threads. Like and Reply use named icons. Replies indent 44 and 20 px respectively. In [Disclosure](http://localhost:6006/?path=/story/ui-socials-comment-comments--disclosure), expand and collapse with Enter at 375 × 390. Focus should stay visible.
+2. In [Post failure recovery](http://localhost:6006/?path=/story/ui-socials-comment-comments--post-failure-recovery), submit a draft and retry. The failure should be announced and the draft retained until one successful post. Close [Reactions](http://localhost:6006/?path=/story/ui-socials-comment-comments--reactions-interaction) with Escape and check focus returns.
+3. Compare the ten [Notification Preferences](http://localhost:6006/?path=/story/ui-socials-notification-preferences--default) stories. Pending and host-disabled actions should prevent duplicate requests. Check recovery after a failed enable.
+4. Sign in with a disposable account on a supported test device with push configured. Open [Jobs settings](http://localhost:3001/studio/jobs?tab=settings), enable alerts, reload and send a test. Confirm the saved setting and delivery, then restore the original setting.
+
+**Results on 13 December 2026** — All 61 Socials stories passed automated checks. Browser checks confirmed reply offsets and short-screen focus. Physical device and signed-in checks were **Not run**.
 
 ## shared-ui-inventory
 
@@ -3988,6 +3993,16 @@ Preview verification pending.
 
 ---
 
+## Shared UI replacements
+
+Use a local Studio server on port 3001 with fictional data, a disposable administrator account, a sandbox billing account and a published fixture portfolio. See [Trello setup](#trello) and [billing setup](#billing).
+
+1. Open [Boards](http://localhost:3001/studio/trello). Follow the create link, check required fields, then return to the directory. Open a board, switch boards and edit a card title. Verify that Escape cancels the edit and icon buttons announce their actions.
+2. Open [Billing](http://localhost:3001/studio/billing). Tab through the controls and refresh the account. Check that the refresh button disables while pending and becomes available again. Avoid submitting a purchase.
+3. In the [fixture portfolio](http://localhost:3001/yusufyilmz), open the assistant and request a response with sources. Tab to a source link and check that it opens the matching published section.
+
+**13 December 2026** — 161 automated tests passed. All 127 selected component stories passed interaction checks. Typography Colors reported a contrast warning. Manual account and provider checks were **Not run**.
+
 ## trello
 
 **Trello boards — manual testing**
@@ -4239,7 +4254,8 @@ Start Storybook with `pnpm storybook`. Use the keyboard only for the first colum
 | Open | Do | Expected |
 | --- | --- | --- |
 | [Button](http://localhost:6006/?path=/story/ui-actions-button--keyboard) | Tab to the button and press Enter or Space. Then open Loading. | Focus shows a visible ring. The action runs once. Loading keeps the label width, shows a spinner and blocks clicks. |
-| [ToggleGroup](http://localhost:6006/?path=/story/ui-actions-segmented-control--segmented-toggle-group-interaction) | Tab into the group, press the arrow keys, then press Enter on another option. | Arrow keys move focus only. Enter selects one option, the selection bar slides in over 300ms, and the previous option is no longer pressed. |
+| [Toggle](http://localhost:6006/?path=/story/ui-actions-toggle--label) and [ToggleGroup](http://localhost:6006/?path=/story/ui-actions-toggle-group--multiple) | Press Space on Weekly. In Multiple, Tab into the group, press Right and Enter. | Weekly toggles. Bold stays selected when Italic turns on. Passed in local Storybook. |
+| [Segmented buttons](http://localhost:6006/?path=/story/ui-actions-segmented-control--toggle-group-presentation) | Tab into the group, use Left to skip the disabled item and press Enter. | Focus moves before selection. Enter selects Drafts and clears All. Passed in local Storybook. |
 | [StudioButton appearances](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-appearances-and-effects&globals=mode:dark) and [backdrop comparison](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-glass-and-luminous-on-backdrop&globals=mode:dark) | Compare Glass and Luminous in Light and Dark. On the patterned backdrop, inspect the area behind both buttons. | Glass shows a translucent card tint, a thin edge and blurred artwork behind the label. Luminous shows a gradient outline with the original surface and foreground. |
 | [StudioButton effects](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-effects) | Reload the story to replay Shimmer. Move the pointer across Spotlight, then Tab to it. Repeat with Reduce Motion on. | Shimmer sweeps once. Spotlight follows the pointer and shows a static wash on keyboard focus. Reduced motion suppresses the animated effects. |
 
@@ -4292,10 +4308,15 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 | [ContentCarousel](http://localhost:6006/?path=/story/ui-collections-carousel--content-carousel-default) | Use the arrows and the Narrow story. | The slider moves one card at a time, and the position reads "01 / 04" on the first card. | Not run |
 | [ContentTabs](http://localhost:6006/?path=/story/ui-navigation-tabs--content-tabs-default) | Click a tab, then use the arrow, Home and End keys. | Only the selected tab's panel shows, and focus follows the keys. | Not run |
 | [Key Value Group](http://localhost:6006/?path=/story/ui-displays-key-value--group) | Compare Published, Owner and Status at phone and desktop widths. | Each muted label stays paired with its value, and the group wraps on narrow screens. | Not run |
+| [Site preview](http://localhost:6006/?path=/story/ui-displays-site-preview--wide) | Use ArrowRight to open CV, then Home to return to Portfolio. Check [Compact](http://localhost:6006/?path=/story/ui-displays-site-preview--compact-portfolio) in Dark and Aqua. | Focus follows the active tab and the original artwork fits inside the preview. | Chromium passed ArrowRight and Home. Checked wide and compact layouts, including Dark with Aqua. |
 | [DisclosureItem](http://localhost:6006/?path=/story/ui-collections-disclosure-item--closed) | Press the row, then Tab to it and press Enter. | The answer opens and the chevron turns. A focus ring shows on keyboard focus. | Not run |
 | [List](http://localhost:6006/?path=/story/ui-collections-list--default) | Compare Default, Divided, Compact and Decimal. | Disc markers show in Default, dividers in Divided, and tighter text in Compact. | Not run |
 | [ListItem](http://localhost:6006/?path=/story/ui-collections-list--list-item-clickable) | Click the clickable item and Tab to it. | The click fires and the focus ring shows. | Not run |
 | [Numbered DisclosureItem](http://localhost:6006/?path=/story/ui-collections-disclosure-item--numbered) | Hover, Tab to the card and press Enter. | The border turns primary on hover and focus. The toggle fills and the answer opens. | Not run |
+| [Palette tiles](http://localhost:6006/?path=/story/ui-editors-palette-picker--interface-theme) and [Appearance](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--playground) | Select Studio and then Default. Compare the tiles at desktop and phone widths. | Each preset shows its typeface, surface and accent. Selection follows the control, and Default clears the override. | Passed in local Chromium with desktop and mobile layouts. |
+| [Buttons](http://localhost:6006/?path=/story/ui-actions-button--default), [cards](http://localhost:6006/?path=/story/ui-cards-card--default) and [menus](http://localhost:6006/?path=/story/ui-overlays-dropdown-menu--default) | Open the menu. Inspect the button, card, menu, Appearance dialog and navigation buttons with Soft shadows. | Surfaces have at least the small shadow. Larger shadows and keyboard focus rings remain visible. | Local Chromium showed sm on controls, md on the card and lg on the menu and dialog. |
+| [Color Picker](http://localhost:6006/?path=/story/ui-theme-color-picker--keyboard) and [Palette Picker](http://localhost:6006/?path=/story/ui-editors-palette-picker--brand) | Compare Brand with the Color section of Appearance. Select Violet, press Left, then choose Default. Check Companion and switch to Dark. | The same round brand swatches appear in both places. Left selects Indigo and Default removes the override. Companion has its own palette. Palette Picker still offers chips. | Local Chromium passed keyboard and reset checks. Verified brand colors in light and dark, companion in dark and the compact chip variant. |
+| [Steps](http://localhost:6006/?path=/story/ui-collections-steps--all-variants) and [Appearance](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--wide-light) | Compare numbered and icon steps. Check the sidebar at 1200px and 390px. At 320px, activate Font with Enter, scroll back to Theme, search for font and clear the search. Use Reset appearance. | The steps span the sidebar height and the marker follows selection and scrolling. Narrow steps keep icons above labels. The reset icon stays beside the search field and restores the original settings. | Passed in local Chromium at 320px, 390px and 1200px. Reset of font and effect overrides also passed in the Compact Dark story. |
 | [Timeline](http://localhost:6006/?path=/story/ui-collections-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. | Not run |
 | [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline--timeline-item-current) | Compare Current and Past. | Only Current uses the primary marker. | Not run |
 
@@ -4503,12 +4524,12 @@ Start Storybook with `pnpm storybook`.
 | --- | --- | --- |
 | [ActivityItem](http://localhost:6006/?path=/story/ui-socials-activity--variants&globals=theme:platform;brand:default) | Compare Unread and Read rows. Tab to an unread row and press Enter in Interaction. | Unread rows have a tint, a dot and a screen-reader "Unread" label; read rows have neither. Focus shows a ring and Enter triggers the click. |
 | [ActivityItemLoading](http://localhost:6006/?path=/story/ui-socials-activity--loading-list&globals=theme:platform;brand:default) | Open Loading List. Turn on the device's reduced motion and reload. | Three rows of grey placeholders keep the row size. They pulse normally and stay still with reduced motion. |
-| [CommentComposer](http://localhost:6006/?path=/story/ui-socials-comments--composer-interaction&globals=theme:platform;brand:default) | Tab to the field, type text, then press Enter. Open Composer Submitting and Composer With Error. | The post button stays disabled while the field is blank. Enter posts and clears the field. Submitting blocks input and says "Posting comment" to screen readers. The error shows under the field and is linked to it. |
-| [CommentItem](http://localhost:6006/?path=/story/ui-socials-comments--item-interaction&globals=theme:platform;brand:default) | Tab to Like and press Enter, then press again. Check Item Variants with the device's reduced motion on. | Like shows a pressed tint and the count changes by one each press. Reply and count are hidden when no handler is given. Entrance motion only plays for new rows. |
-| [CommentReactions](http://localhost:6006/?path=/story/ui-socials-comments--reactions-interaction&globals=theme:platform;brand:default) | Click Likes, then press Escape. Open Reactions Empty, Reactions Loading and Reactions Load Failed. | The filter pressed state and list update. Escape closes the panel. Empty says "No reactions yet"; Loading and LoadFailed announce their status or alert. |
-| [Comments](http://localhost:6006/?path=/story/ui-socials-comments--interaction&globals=theme:platform;brand:default) | Type a comment and press Enter. Open View more comments, then Show fewer comments. Open Compact at a phone width. | The new comment appears at the top and "Comment posted." is announced. The toggle changes its label and aria-expanded state. Compact hides the emoji button and narrows the replies indent. |
+| [CommentComposer](http://localhost:6006/?path=/story/ui-socials-comment-comments--composer-interaction&globals=theme:platform;brand:default) | Tab to the field, type text, then press Enter. Open Composer Submitting and Composer With Error. | The post button stays disabled while the field is blank. Enter posts and clears the field. Submitting blocks input and says "Posting comment" to screen readers. The error shows under the field and is linked to it. |
+| [CommentItem](http://localhost:6006/?path=/story/ui-socials-comment-comments--item-interaction&globals=theme:platform;brand:default) | Tab to Like and press Enter, then press again. Check Item Variants with the device's reduced motion on. | Like shows a pressed tint and the count changes by one each press. Reply and count are hidden when no handler is given. Entrance motion only plays for new rows. |
+| [CommentReactions](http://localhost:6006/?path=/story/ui-socials-comment-comments--reactions-interaction&globals=theme:platform;brand:default) | Click Likes, then press Escape. Open Reactions Empty, Reactions Loading and Reactions Load Failed. | The filter pressed state and list update. Escape closes the panel. Empty says "No reactions yet"; Loading and LoadFailed announce their status or alert. |
+| [Comments](http://localhost:6006/?path=/story/ui-socials-comment-comments--interaction&globals=theme:platform;brand:default) | Type a comment and press Enter. Open View more comments, then Show fewer comments. Open Compact at a phone width. | The new comment appears at the top and "Comment posted." is announced. The toggle changes its label and aria-expanded state. Compact hides the emoji button and narrows the replies indent. |
 | [Notifications](http://localhost:6006/?path=/story/ui-socials-notifications--interaction&globals=theme:platform;brand:default) | Open the panel, click an item, then press Escape. Check Loading, Empty and LoadFailed. | The trigger label states the unread count and its dot shows. Escape closes the panel and returns focus to the bell. Empty and LoadFailed show their copy; Loading announces "Loading notifications". |
-| [Messages](http://localhost:6006/?path=/story/ui-socials-messages--interaction&globals=theme:platform;brand:default) | Open the panel, click a conversation, then press Escape. Check Empty and LoadFailed. | Same behaviour as Notifications with mail copy: "No messages yet" and "We could not load your messages." Escape returns focus to the mail trigger. |
+| [Messages](http://localhost:6006/?path=/story/ui-socials-message-messages--interaction&globals=theme:platform;brand:default) | Open the panel, click a conversation, then press Escape. Check Empty and LoadFailed. | Same behaviour as Notifications with mail copy: "No messages yet" and "We could not load your messages." Escape returns focus to the mail trigger. |
 
 ### Socials interaction and theme review
 
@@ -4516,9 +4537,9 @@ Compare the [Figma Socials masters](https://www.figma.com/design/KAr3jKpPrQdfRX4
 
 | Open | Do | Expected |
 | --- | --- | --- |
-| [Activity and panels](http://localhost:6006/?path=/story/ui-socials-comments--activity-review) | Mark the row read, restore unread, then open Notifications and Messages. Close with Escape and an outside click. | The row tint and marker follow the read state. The popovers anchor to their triggers without moving the header. Opening preserves the unread count. Escape returns focus. |
-| [Themes and motion](http://localhost:6006/?path=/story/ui-socials-comments--theme-review) | Replay activity in both panels, compare the loading row, expand and collapse the comment thread, and open the reactions filter. | Only new activity animates once in the motion-enabled panel. Skeletons stay still in the static panel. The thread controls expose expansion state and the layouts fit the viewport. |
-| [Retry with a draft](http://localhost:6006/?path=/story/ui-socials-comments--retry-with-draft) | Type a draft, then select Try again. | The thread announces loading, focus stays in the comments panel, and the draft stays in the composer. |
+| [Activity and panels](http://localhost:6006/?path=/story/ui-socials-comment-comments--activity-review) | Mark the row read, restore unread, then open Notifications and Messages. Close with Escape and an outside click. | The row tint and marker follow the read state. The popovers anchor to their triggers without moving the header. Opening preserves the unread count. Escape returns focus. |
+| [Themes and motion](http://localhost:6006/?path=/story/ui-socials-comment-comments--theme-review) | Replay activity in both panels, compare the loading row, expand and collapse the comment thread, and open the reactions filter. | Only new activity animates once in the motion-enabled panel. Skeletons stay still in the static panel. The thread controls expose expansion state and the layouts fit the viewport. |
+| [Retry with a draft](http://localhost:6006/?path=/story/ui-socials-comment-comments--retry-with-draft) | Type a draft, select Try again, wait for the failure and retry once more. | The second request succeeds. The thread announces loading, focus stays in the comments panel, and the draft stays in the composer. |
 
 Browser checks confirmed anchored panels, keyboard and outside dismissal, unread state, thread disclosure, focus and draft preservation on retry, motion preferences and narrow layout. Backend actions were **Not run**. These stories use local sample data.
 
@@ -4538,14 +4559,13 @@ Start Storybook with `pnpm storybook`. Use the default Platform theme and compar
 | [Desktop workspace](http://localhost:6006/?path=/story/ui-editors-editor-workspace--section-desktop) and [mobile workspace](http://localhost:6006/?path=/story/ui-editors-editor-workspace--mobile) | Edit the headline, switch to Preview, then return to Edit. | Desktop shows the three panes. The narrow workspace shows one at a time and retains edits across switches. |
 | [Catalog picker](http://localhost:6006/?path=/story/ui-editors-catalog-picker--compact) and [layout picker](http://localhost:6006/?path=/story/ui-editors-layout-picker--choose) | Search for a missing type, clear the filter, choose Gallery, then use the layout picker to select Split Scroll. | Search announces no matches while the current preview stays visible. Gallery updates the preview. Layout selection updates the checked option. |
 | [Source picker](http://localhost:6006/?path=/story/ui-editors-source-picker--own-content) | Tab to Own content, arrow to Projects, uncheck an item, restore All current and future items, then return to Own content. | The radio stays in the focus order, item rows update and manual content hides the source controls. |
-| [Site preview](http://localhost:6006/?path=/story/ui-editors-site-preview--wide) | Use ArrowRight to open CV, then Home to return to Portfolio. Check [Compact](http://localhost:6006/?path=/story/ui-editors-site-preview--compact-portfolio) in Dark and Aqua. | Focus follows the active tab and the original artwork fits inside the preview. |
 | [Layout confirmation](http://localhost:6006/?path=/story/ui-editors-layout-picker--confirm-move) | Choose Flow from Split Scroll. Cancel once, then choose Flow again and confirm. | Cancel returns focus and selection to Split Scroll. Confirmation selects and focuses Flow. |
-| [Search field](http://localhost:6006/?path=/story/ui-navigation-search-field--clear-search) and [search-only toolbar](http://localhost:6006/?path=/story/ui-editors-search-filter-toolbar--search-only) | In light and dark, tab into search and type. Clear the first field with its clear button. Compare the search-only toolbar with [the filtered toolbar](http://localhost:6006/?path=/story/ui-editors-search-filter-toolbar--filtered). | The icon stays inside Input and takes no keyboard stop. Clear empties the field. The toolbar can show search alone or include categories and result status. |
+| [SearchBar](http://localhost:6006/?path=/story/ui-navigation-search-bar--clear-search) and [search-only toolbar](http://localhost:6006/?path=/story/ui-navigation-search-bar--search-only) | In light and dark, tab into search and type. Clear the first field with its clear button. Compare the search-only toolbar with [the filtered toolbar](http://localhost:6006/?path=/story/ui-navigation-search-bar--filtered). | The icon stays inside Input and takes no keyboard stop. Clear empties the field. The toolbar can show search alone or include categories and result status. |
 | [Homepage Section Library](http://localhost:6007/?path=/story/ui-old-sections-home-section-library--wide) and [Theme Lab](http://localhost:6007/?path=/story/ui-old-sections-home-section-portfolio-preview--theme-lab) | Run `pnpm storybook:old`. Compare wide and phone widths in light and dark. Search for a missing section, clear the field and select a different section. In Theme Lab, switch to CV and compare Soft and None shadow settings. | The homepage keeps its thumbnail list and live preview. Theme Lab switches views and its preview shadow follows the setting. |
 | [Sortable list](http://localhost:6006/?path=/story/ui-editors-sortable-list--ready) | Focus a reorder handle and press an arrow key. Drag another handle to a new position. | The order changes, the new position is announced, and keyboard focus stays on its handle. |
 | [Effects](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--effects) | Start at Subtle. Select glow blur 38px, glass blur 24px and gradient angle 90°. Change Pattern size and Motion stagger, then replay. Open Spring and enable system reduced motion. Reset to Default. | Grid pitch changes, cards stagger, and spring samples move. Reduced motion stops them. Defaults follow the preset and only the preview changes. |
 | [Independent appearance scopes](http://localhost:6006/?path=/story/ui-editors-theme-customizer--independent-scopes) and [compact dialog](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--compact-dark) | Set Monospace in the section, then reset it. Open the dialog and close with Escape. | The section preview changes independently of the page and root. The dark dialog keeps its theme and returns focus to the trigger. |
-| [Publish visibility](http://localhost:6006/?path=/story/ui-editors-publish-visibility-row--compact) and [wizard](http://localhost:6006/?path=/story/ui-editors-wizard-stepper--all-variants) | Compare public, unlisted, private and changed rows, then compare the steps at desktop and mobile widths. | Page visibility and menu visibility have separate controls. Wizard progress identifies the current step and any errors. |
+| [Publish visibility](http://localhost:6006/?path=/story/ui-editors-publish-visibility-row--compact) | Compare public, unlisted, private and changed rows. | Page visibility and menu visibility have separate controls. |
 
 December 12 · Chromium changed and reset all 46 effect variables locally. [Editor integration](../../.agents/plans/2026-12-12-ui-editors.md) save and reload checks for scoped effects are **Not run**.
 
@@ -4597,7 +4617,7 @@ The [Figma responsive and motion review](https://www.figma.com/design/KAr3jKpPrQ
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Responsive Review](http://localhost:6006/?path=/story/ui-sections-section--responsive-review) | `/?path=/story/ui-sections-section--responsive-review` | Compare the wide and compact panels. Replay the section reveal, switch Phone to Desktop, then choose Dark. Repeat with device reduced motion enabled. | The wide section shows two cards per row and the compact section stacks. The reveal takes 400 ms and is opt-in. The device and appearance controls work independently. Reduced motion keeps the section static. | Local DOM checks passed for independent device and theme controls. Browser **Not run**. |
 | 2 | [Surface Patterns](http://localhost:6006/?path=/story/ui-sections-section--surface-patterns) | `/?path=/story/ui-sections-section--surface-patterns` | Focus the Copper viewport, scroll with End, then use Return to top. Drag each separator and repeat with the arrow keys. | The viewport focus ring stays visible inside the frame. Scrolling and resizing track the input directly. Both separators stay keyboard reachable and the grips do not overlap panel content. | Local DOM checks passed for scroll reset and both named separators. Browser **Not run**. |
-| 3 | [Reviewed Save States](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--reviewed-save-states) | `/?path=/story/ui-layout-editor-toolbar--reviewed-save-states` | Compare the five save states in light and dark. | Save stays beside the document status and page navigation is on its own row. Saving, saved, and stale disable Save. Failed offers Retry. | Local toolbar tests passed. Browser **Not run**. |
+| 3 | [Reviewed Save States](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--reviewed-save-states) | `/?path=/story/ui-layout-editor-toolbar--reviewed-save-states` | Compare light and dark at desktop and phone widths. Select Page 2, then press Add page in [Page Navigation](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--page-navigation). | Hover over the icon beside the name to read the save state. Each state has a distinct symbol. Only selection changes the page highlight. The centred page row moves selection to Page 2, then Page 4. Saving, saved and stale disable Save. Failed offers Retry. | Local Storybook interaction and accessibility checks passed. |
 | 4 | [Save Lifecycle](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--save-lifecycle) | `/?path=/story/ui-layout-editor-toolbar--save-lifecycle` | Use Save, Fail, Retry, Succeed, and Edit again. | The fixture host controls the status. Saving waits for an explicit outcome, and success disables Save until another edit. | Local DOM checks passed for the full lifecycle. Browser **Not run**. |
 | 5 | [Sticky Elevation](http://localhost:6006/?path=/story/ui-layout-header--sticky-elevation) | `/?path=/story/ui-layout-header--sticky-elevation` | Click Simulate scroll and then Back to top. | Only elevation changes. The header keeps its height and position within the preview. | Browser **Not run**. |
 
@@ -4710,6 +4730,7 @@ Run `pnpm storybook` and open the local fixtures under **UI v2 / Navigation**, l
 
 1. Open [Sidebar](http://localhost:6006/?path=/story/ui-navigation-sidebar--expanded) at `/?path=/story/ui-navigation-sidebar--expanded`. Switch to Icon Rail. The five sidebar parts share a folder and links keep accessible names when collapsed. Chromium measured 256px expanded and 48px collapsed, with no page overflow at 390px light or 1440px dark. Manual screen reader review remains pending.
 2. Open [Navigation Menu](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--all-variants) at `/?path=/story/ui-navigation-navigation-menu--all-variants`. Check the panel, destinations, navbar item and flat menu list under that family. Browser stories passed. Visual comparison remains pending.
+3. Open [WizardStepper](http://localhost:6006/?path=/story/ui-navigation-wizard-stepper--all-variants). Compare desktop and mobile. The current step is marked and errors show a message. Local Storybook tests passed. Checked desktop and mobile in Chromium.
 
 | Do | Expected |
 | --- | --- |

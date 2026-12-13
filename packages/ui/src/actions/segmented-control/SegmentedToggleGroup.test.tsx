@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SegmentedControl } from "./SegmentedControl";
@@ -76,7 +76,7 @@ describe("SegmentedControl toggle-group presentation", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("moves focus with the arrow keys", () => {
+  it("moves focus with the arrow keys", async () => {
     render(
       <SegmentedControl
         aria-label="Alignment"
@@ -88,9 +88,11 @@ describe("SegmentedControl toggle-group presentation", () => {
     const left = screen.getByRole("button", { name: "Left" });
     left.focus();
     fireEvent.keyDown(left, { key: "ArrowRight" });
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Center" }));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: "Center" })),
+    );
     fireEvent.keyDown(document.activeElement as Element, { key: "ArrowLeft" });
-    expect(document.activeElement).toBe(left);
+    await waitFor(() => expect(document.activeElement).toBe(left));
   });
 
   it.each(["right", "missing"])("uses an enabled tab stop when the value is %s", (value) => {
@@ -103,6 +105,9 @@ describe("SegmentedControl toggle-group presentation", () => {
       />,
     );
     expect(screen.getByRole("button", { name: "Right" }).tabIndex).toBe(-1);
-    expect(screen.getByRole("button", { name: "Left" }).tabIndex).toBe(0);
+    const group = screen.getByRole("group", { name: "Alignment" });
+    expect(group.tabIndex).toBe(0);
+    group.focus();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Left" }));
   });
 });

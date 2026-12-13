@@ -179,7 +179,7 @@ components:
     rounded: "{rounded.xl}"
     padding: 16px
   input:
-    # Default input uses shadow-xs and a 2px focus ring with a ring-colored border.
+    # Default input uses shadow-sm and a 2px focus ring with a ring-colored border.
     # Portfolio size uses the card surface and rounded.2xl.
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
@@ -346,6 +346,14 @@ Platform and portfolio colors share semantic roles. Use [platform primitives](pa
 ## Colors
 
 ### 03 Theme and token foundations
+
+#### Surface shadows
+
+Use `shadow-sm` as the minimum resting shadow for cards, dialogs, menu surfaces, navigation buttons, palette tiles and other interactive controls. Preserve larger elevations and focus rings. The shared [surface styles](packages/theme/src/foundation/surfaces.css) follow the active shadow strength, including the user’s None setting.
+
+#### Color pickers
+
+Use [ColorPicker](packages/ui/src/theme/color-picker/ColorPicker.tsx) from `@shared/ui/color-picker` for the brand or companion swatches shown in Appearance. Default clears the override. Brand swatches follow the preview mode. Use [PalettePicker](packages/ui/src/theme/palette-picker/PalettePicker.tsx) from `@shared/ui/palette-picker` for preview tiles with a type sample and accent dot. The theme variant also previews the preset’s corners and shadow. Use the chip or swatch variant for compact choices.
 
 #### Theming pipeline
 
@@ -561,7 +569,7 @@ Put one shadow on the outer surface and keep nested frames flat.
 | Published card | `0 6px 26px rgb(0 0 0 / 0.05)` |
 | Site header | Floating glass: 65% card fill, `backdrop-blur-2xl`, hairline, soft shadow |
 | Dialog | Card fill, 145° primary-to-card gradient, hairline, `{rounded.2xl}`, `p-lg`, `shadow-lg` |
-| Field | Background fill, `shadow-xs` and `{rounded.md}` by default. Portfolio fields use card fill and `{rounded.2xl}`. |
+| Field | Background fill, `shadow-sm` and `{rounded.md}` by default. Portfolio fields use card fill and `{rounded.2xl}`. |
 | Focus | Buttons use a 2px outline. Fields use `ring-2 ring-ring` and `border-ring`. Both use the `ring` color. |
 | Published focus | 2px `{colors.accent}` outline, 4px offset |
 | Disabled | Muted fill and text. Published pages fade to 48% |
@@ -757,6 +765,12 @@ Published chrome includes fixed 10px navigation and language triggers. Studio bu
 
 The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `packages/ui` are listed in [the UI catalog](packages/ui/CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.template.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
 
+#### Toggle controls
+
+Use `@shared/ui/toggle` for one on/off button. Choose the icon or label presentation. A pressed toggle has a light brand tint and border. Use `ToggleGroup` and `ToggleGroupItem` from `@shared/ui/toggle-group` for single or multiple choices. A single group allows clearing the selected option.
+
+Use `@shared/ui/segmented-control` when one choice must remain selected. Arrow keys select the adjacent segment and the raised indicator follows it. In the toggle-group presentation, arrows move focus and Space or Enter selects the button.
+
 #### Button
 
 `packages/ui/src/actions/button`
@@ -839,9 +853,9 @@ Use [Card](packages/ui/src/cards/card/Card.tsx) from `@shared/ui/card`. Select a
 
 Use `<Input textarea rows={3} />` to show three lines and scroll when the text exceeds them. Omit `rows` to let the styled field grow with its content.
 
-Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="lg"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-xs` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
+Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="lg"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-sm` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
 
-Styled Input accepts a decorative `leadingIcon`. It uses a 16px icon, the muted foreground token and the shared spacing scale. The icon shares the field's height. Header, CatalogPicker and SearchFilterToolbar use [SearchField](packages/ui/src/navigation/search-field/SearchField.tsx) for the search icon. SearchFilterToolbar can show optional categories, reset and result status.
+Styled Input accepts a decorative `leadingIcon`. It uses a 16px icon, the muted foreground token and the shared spacing scale. The icon shares the field's height. Header, Appearance and CatalogPicker use [SearchBar](packages/ui/src/navigation/search-bar/SearchBar.tsx) for the search icon. Use the same SearchBar with `layout="wide"` or `layout="compact"` for category filters, reset and live result status.
 
 #### Settings row and file upload
 
@@ -902,6 +916,12 @@ Published navigation links use 13px type. The mobile navigation trigger and lang
 [FolderStack](packages/ui/src/collections/folder-stack/FolderStack.tsx) from `@shared/ui/folder-stack`
 
 Layered folder tabs. Selecting a tab brings its layer forward and dims the rest. Hover previews a tab without selecting it. A reset control (with an accessible `resetLabel`) clears the selection and returns the stack to its resting layers. Selection and reset must be reachable by keyboard.
+
+#### Steps
+
+[Steps](packages/ui/src/collections/steps/Steps.tsx) from `@shared/ui/steps`
+
+Use numbers for a sequence or icons for named sections. The current marker takes the primary color and a soft glow. In a sidebar, space the markers across its full height and extend the connectors between them. Allow scrolling when the list needs more room. Below 6rem of available width, stack the marker above the label and hide the connector. In Appearance, selecting a step scrolls to the section and scrolling updates the current step. Keep Reset beside the search field and use the medium corner radius for the field.
 
 #### Timeline
 

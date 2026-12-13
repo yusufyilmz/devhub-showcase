@@ -11,6 +11,7 @@ Start with the [master UI audit and six active plans](ui-token-effect-audit.md#a
 | Need | Use |
 | --- | --- |
 | Family, current task or blocker | [Migration register](ui-migration-register.csv) · Filter by `record=family` for current evidence or `record=v1 baseline` for the legacy snapshot. |
+| Match the December 13 UI changes in Figma | [Session checklist and Storybook examples](2026-12-13-figma-handoff.md) |
 | Verify a design handoff | [Figma UI handoff](figma-ui-ready.md) · [Inventory lookup](figma-ledgers.md) |
 | Theme rules and token usage | [Theme and token foundations](../../DESIGN.md#03-theme-and-token-foundations) · [Effects and motion](../../DESIGN.md#effects-and-motion-variables) |
 | Foundation migration and Figma gaps | [Foundation register](ui-foundations.md) · [Live Figma lookup](../../packages/ui/tools/design-library.md#look-up-one-variable-or-frame) |

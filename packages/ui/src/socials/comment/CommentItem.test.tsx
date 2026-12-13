@@ -27,6 +27,10 @@ describe("CommentItem", () => {
     );
     const like = screen.getByRole("button", { name: "Like" });
     expect(like.getAttribute("aria-pressed")).toBe("true");
+    for (const button of [like, screen.getByRole("button", { name: "Reply" })]) {
+      expect(button.querySelector("svg")).toBeTruthy();
+      expect(button.textContent).toBe("");
+    }
     fireEvent.click(like);
     fireEvent.click(screen.getByRole("button", { name: "Reply" }));
     expect(onLike).toHaveBeenCalledTimes(1);

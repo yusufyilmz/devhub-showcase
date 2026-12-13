@@ -6,8 +6,8 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { useNotification } from "@shared/runtime/notifications";
-import { FlexCol } from "@shared/ui_old/flex";
-import { Typography } from "@shared/ui_old/typography";
+import { Flex } from "@shared/ui/flex";
+import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import {
@@ -38,13 +38,14 @@ interface TrelloBoardPageSSRProps {
 
 function PageCenter({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <FlexCol
+    <Flex
       align="center"
       className={cn("min-h-screen w-full justify-center gap-4 p-6", className)}
+      direction="column"
       justify="center"
     >
       {children}
-    </FlexCol>
+    </Flex>
   );
 }
 

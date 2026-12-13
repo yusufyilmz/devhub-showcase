@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import type { SegmentedControlOption } from "./SegmentedControl";
@@ -103,7 +103,7 @@ export const ToggleGroupPresentation: SegmentedControlStory = {
     const drafts = canvas.getByRole("button", { name: "Drafts" });
     await expect(all).toHaveFocus();
     await userEvent.keyboard("{ArrowLeft}");
-    await expect(drafts).toHaveFocus();
+    await waitFor(() => expect(drafts).toHaveFocus());
     await expect(all).toHaveAttribute("aria-pressed", "true");
     await expect(args.onValueChange).not.toHaveBeenCalled();
     await userEvent.keyboard("{Enter}");

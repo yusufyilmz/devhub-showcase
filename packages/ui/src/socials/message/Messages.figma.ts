@@ -33,8 +33,19 @@ const state = instance.getEnum("State", {
   Unread: "ready",
 });
 
+const items = instance.getEnum("State", {
+  Empty: false,
+  Error: false,
+  Loading: false,
+  Open: true,
+  Read: false,
+  Unread: false,
+})
+  ? figma.code` items={[{ id: "latest", title: "Sam Lee sent you a message", time: "Just now", initials: "SL", read: true }]}`
+  : figma.code``;
+
 export default {
-  example: figma.code`<Messages${renderProp("defaultOpen", isOpen)}${renderProp("state", state)}${renderProp("unreadCount", hasUnread ? 1 : 0)} />`,
+  example: figma.code`<Messages${renderProp("defaultOpen", isOpen)}${renderProp("state", state)}${renderProp("unreadCount", hasUnread ? 1 : 0)}${items} />`,
   id: "mydevstudio-v2-messages",
   imports: ['import { Messages } from "@shared/ui/messages";'],
   metadata: { nestable: true },

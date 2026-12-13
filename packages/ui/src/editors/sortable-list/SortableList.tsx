@@ -1,22 +1,23 @@
 "use client";
 
+import "./sortable-list.css";
+
 import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "../../actions/button";
-import { Typography } from "../../typography/typography";
 import { sortableListStyles } from "./styles";
 
-export type SortableListItem = { id: string; label: string };
-type Drag = { id: string; items: SortableListItem[]; pointerId: number };
-
-export type SortableListProps = {
-  label: string;
-  items: SortableListItem[];
-  onChange: (ids: string[]) => void;
+export type SortableListOptions = {
   disabled?: boolean;
-  status?: string;
   renderContent?: (id: string) => ReactNode;
+  items: Item[];
+  onChange: (ids: string[]) => void;
+  label: string;
 };
+
+export type Item = { id: string; label: string };
+
+export type Drag = { id: string; items: Item[]; pointerId: number };
 
 export function moveItem<T>(items: readonly T[], from: number, to: number): T[] {
   const next = [...items];
@@ -51,11 +52,10 @@ export function SortableList({
   onChange,
   label,
   renderContent,
-  status,
-}: SortableListProps) {
+}: SortableListOptions) {
   const root = useRef<HTMLOListElement>(null);
   const active = useRef<Drag | null>(null);
-  const [preview, setPreview] = useState<SortableListItem[] | null>(null);
+  const [preview, setPreview] = useState<Item[] | null>(null);
   const [dropIndex, setDropIndex] = useState<number>();
   const view = useRef<Window | null>(null);
   const scrollFrame = useRef<number | undefined>(undefined);
@@ -87,7 +87,7 @@ export function SortableList({
         owner?.defaultView?.cancelAnimationFrame(scrollFrame.current);
     };
   }, []);
-  function commit(next: SortableListItem[], id: string) {
+  function commit(next: Item[], id: string) {
     const owner = root.current?.ownerDocument;
     const focusLabel = owner?.activeElement?.getAttribute("aria-label");
     onChange(next.map((item) => item.id));
@@ -121,7 +121,7 @@ export function SortableList({
     active.current = { id, items: [...items], pointerId: event.pointerId };
     setPreview(items);
     root.current?.setPointerCapture(event.pointerId);
-    setAnnouncement("Reordering. Release to place, or press Escape to cancel.");
+    setAnnouncement("Dragging section. Release to place, or press Escape to cancel.");
   }
   function updateContentDrop(current: Drag, rows: Element[], y: number) {
     const source = items.findIndex((item) => item.id === current.id);
@@ -173,31 +173,25 @@ export function SortableList({
     setPreview(null);
     setDropIndex(undefined);
     if (cancel || disabled) setAnnouncement("Reorder cancelled.");
-    else if (
-      current.items.length === items.length &&
-      current.items.every((item) => items.some(({ id }) => id === item.id)) &&
-      current.items.some((item, index) => item.id !== items[index]?.id)
-    ) {
+    else if (current.items.some((item, index) => item.id !== items[index]?.id))
       commit(current.items, current.id);
-    }
     if (root.current?.hasPointerCapture(current.pointerId))
       root.current.releasePointerCapture(current.pointerId);
   }
   return (
-    <div className={sortableListStyles.root} data-slot="sortable-list">
-      <Typography as="p" id={helpId} variant="inherit">
-        {status ??
-          (items.length < 2
-            ? items.length === 0
-              ? "No items to reorder yet."
-              : "Add another item to reorder the list."
-            : renderContent
-              ? "Drag an item by its handle, or use the move buttons and arrow keys. Press Escape to cancel a drag."
-              : "Drag anywhere on a row to reorder. You can also use the move buttons or focus a handle and use the arrow keys. Press Escape to cancel a drag.")}
-      </Typography>
+    <div className={sortableListStyles.element1}>
+      <p id={helpId}>
+        {items.length < 2
+          ? items.length === 0
+            ? "No items to reorder yet."
+            : "Add another item to reorder the list."
+          : renderContent
+            ? "Drag a section by its handle, or use the move buttons and arrow keys. Press Escape to cancel a drag."
+            : "Drag anywhere on a row to reorder. You can also use the move buttons or focus a handle and use the arrow keys. Press Escape to cancel a drag."}
+      </p>
       <ol
         aria-label={label}
-        className={sortableListStyles.list}
+        className={sortableListStyles.element2}
         data-content={Boolean(renderContent) || undefined}
         onLostPointerCapture={() => finish(true)}
         onPointerCancel={() => finish(true)}
@@ -213,7 +207,7 @@ export function SortableList({
               <Button
                 aria-describedby={helpId}
                 aria-label={`Reorder ${item.label}`}
-                className={sortableListStyles.handle}
+                className={sortableListStyles.element3}
                 disabled={disabled}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
@@ -237,10 +231,10 @@ export function SortableList({
               >
                 <span aria-hidden="true">⠿</span>
               </Button>
-              <span aria-hidden="true" className={sortableListStyles.position}>
+              <span aria-hidden="true" className={sortableListStyles.element4}>
                 {index + 1}
               </span>
-              <span className={sortableListStyles.label}>{item.label}</span>
+              <span className={sortableListStyles.element5}>{item.label}</span>
               <Button
                 aria-label={`Move ${item.label} up`}
                 className={sortableListStyles.moveButton}
@@ -292,15 +286,9 @@ export function SortableList({
           );
         })}
       </ol>
-      <Typography
-        aria-live="polite"
-        as="p"
-        className={sortableListStyles.announcement}
-        role="status"
-        variant="inherit"
-      >
+      <p aria-live="polite" className={sortableListStyles.element8} role="status">
         {announcement}
-      </Typography>
+      </p>
     </div>
   );
 }

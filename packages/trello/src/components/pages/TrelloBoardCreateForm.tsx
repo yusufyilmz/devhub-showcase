@@ -2,13 +2,13 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 
+import { Button } from "@shared/ui/button";
+import { Card, CardBody } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { Textarea } from "@shared/ui/textarea";
-import { Card, CardContent } from "@shared/ui_old/cards";
 import { Feedback } from "@shared/ui_old/feedback";
 import { NativeSelect } from "@shared/ui_old/native-select";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import {
   BOARD_DESCRIPTION_LIMIT,
@@ -39,8 +39,8 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
   }, [errors, state]);
 
   return (
-    <Card className="w-full max-w-2xl" interaction="static">
-      <CardContent className="p-6 sm:p-8">
+    <Card className="w-full max-w-2xl" interaction="static" layout="custom">
+      <CardBody className="p-6 sm:p-8">
         {state.status === "created" ? (
           <div className="grid gap-4" ref={result} tabIndex={-1}>
             <Feedback
@@ -49,17 +49,15 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
               variant="success"
             />
             <div className="flex flex-wrap gap-3">
-              {state.workspaceHref && (
-                <StudioButton href={state.workspaceHref}>Open board</StudioButton>
-              )}
+              {state.workspaceHref && <Button href={state.workspaceHref}>Open board</Button>}
               {state.href && (
-                <StudioButton href={state.href} variant="subtle">
+                <Button href={state.href} variant="subtle">
                   Open in Trello
-                </StudioButton>
+                </Button>
               )}
-              <StudioButton href={boardsHref} variant="subtle">
+              <Button href={boardsHref} variant="subtle">
                 Back to boards
-              </StudioButton>
+              </Button>
             </div>
           </div>
         ) : (
@@ -126,16 +124,16 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
               New boards are private. Manage access and invite members in Trello.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <StudioButton disabled={pending} type="submit">
+              <Button disabled={pending} type="submit">
                 {pending ? "Creating board…" : "Create board"}
-              </StudioButton>
-              <StudioButton href={boardsHref} variant="subtle">
+              </Button>
+              <Button href={boardsHref} variant="subtle">
                 Cancel
-              </StudioButton>
+              </Button>
             </div>
           </form>
         )}
-      </CardContent>
+      </CardBody>
     </Card>
   );
 }

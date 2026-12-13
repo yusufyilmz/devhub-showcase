@@ -12,7 +12,7 @@
     "build:storybook": "turbo run build-storybook --filter=storybook-app",
     "build:studio": "turbo run build --filter=my-dev-studio",
     "build:tools": "turbo run build --filter='./tools/*'",
-    "check": "pnpm check:quick && pnpm check:repository && pnpm check:dependencies && pnpm check:types",
+    "check": "pnpm format && pnpm check:quick && pnpm check:repository && pnpm check:dependencies && pnpm check:types",
     "check:architecture": "depcruise --config .dependency-cruiser.cjs --output-type err apps packages tools",
     "check:assist": "biome check --formatter-enabled=false --linter-enabled=false .",
     "check:boundaries": "turbo boundaries",
@@ -162,6 +162,7 @@
     ]
   },
   "dependencies": {
+    "@storybook/react-vite": "catalog:",
     "lucide-react": "catalog:",
     "radix-ui": "catalog:"
   },

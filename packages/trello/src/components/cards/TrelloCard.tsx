@@ -3,9 +3,8 @@
 import type { CSSProperties } from "react";
 import { type DragEvent, type FC, useState } from "react";
 
-import { IconButton } from "@shared/ui_old/icon-button";
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { Typography } from "@shared/ui_old/typography";
+import { Button } from "@shared/ui/button";
+import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";
@@ -158,35 +157,37 @@ export const TrelloCard: FC<TrelloCardProps> = ({
               }}
             >
               {onOpen ? (
-                <StudioButton
+                <Button
                   className="w-full rounded-sm wrap-anywhere text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   onClick={onOpen}
                   type="button"
                   variant="unstyled"
                 >
                   {cardTitle}
-                </StudioButton>
+                </Button>
               ) : (
                 cardTitle
               )}
             </Heading>
 
             {showActions && (
-              <IconButton
+              <Button
+                aria-label="Delete card"
                 onClick={(e) => {
-                  e?.stopPropagation(); // Prevent card click when deleting
+                  e.stopPropagation();
                   handleDelete();
                 }}
+                presentation="icon"
                 style={{
                   fontSize: "12px",
                   opacity: 0.7,
                   padding: "2px",
                 }}
                 title="Delete card"
-                variant="secondary"
+                variant="outline"
               >
                 🗑️
-              </IconButton>
+              </Button>
             )}
           </Flex>
         </CardHeader>

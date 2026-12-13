@@ -128,7 +128,7 @@ export function ActivityPanel({
       {unread > 0 ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 size-2 rounded-full bg-primary ring-2 ring-card"
+          className="pointer-events-none absolute top-0 right-0 size-2 rounded-full border border-card bg-primary"
           data-slot="activity-panel-unread"
         />
       ) : null}

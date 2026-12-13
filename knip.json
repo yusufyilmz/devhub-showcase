@@ -5,6 +5,7 @@
     "packages/trello/**",
     "packages/ui/src/**/*.figma.ts",
     "packages/utils/**",
+    "**/wip/**",
     "**/.storybook/**",
     "**/scripts/**",
     "tools/cli/claude/**"

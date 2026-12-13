@@ -583,6 +583,9 @@ importers:
 
   .:
     dependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 11.0.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       lucide-react:
         specifier: 'catalog:'
         version: 1.87.0(@types/react@19.3.0)(react@19.3.1)
@@ -1078,6 +1081,9 @@ importers:
       '@shared/env':
         specifier: workspace:*
         version: link:../env
+      '@shared/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@shared/ui_old':
         specifier: workspace:*
         version: link:../ui_old

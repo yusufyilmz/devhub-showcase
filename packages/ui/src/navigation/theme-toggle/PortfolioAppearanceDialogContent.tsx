@@ -5,8 +5,8 @@ import "./theme-toggle.css";
 import { useThemeStore } from "@shared/runtime/user";
 
 import { Button } from "../../actions/button";
-import { AppearanceOptions } from "../../editors/appearance/AppearanceOptions";
 import { DialogContent } from "../../overlays/dialog";
+import { AppearanceOptions } from "../../theme/appearance/AppearanceOptions";
 
 export function PortfolioAppearanceDialogContent() {
   return (

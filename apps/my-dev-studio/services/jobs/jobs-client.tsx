@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 
-import { NotificationClient } from "@shared/notifications/client";
 import { JobsDashboard } from "@shared/ui_old/portfolio";
 
 import type { submitJobCommand } from "./job-command";
+import { JobNotifications } from "./job-notifications";
 import type { submitJobResearch } from "./job-research";
 import { needsJobRequestSignal } from "./request-signal";
 
@@ -64,14 +64,6 @@ export function JobsClient({
     summary: string;
   } | null>(null);
   const lock = useRef(false);
-  const worker = useRef(
-    new NotificationClient({
-      applicationServerKey: initial.pushPublicKey ?? undefined,
-      scope: "/jobs-push/",
-      workerUrl: "/jobs-push/worker.js",
-    }),
-  );
-
   async function change(command: object) {
     const body = JSON.stringify(command);
     if (needsJobRequestSignal(command)) {
@@ -209,23 +201,8 @@ export function JobsClient({
         data={data}
         feedback={feedback}
         initialTab={initialTab}
-        push={
-          data.pushPublicKey
-            ? (enabled) => {
-                action(async () => {
-                  if (enabled) {
-                    const subscription = await worker.current.enablePush();
-                    await change({ action: "subscribe", subscription });
-                    return "Browser alerts enabled on this device.";
-                  }
-                  const subscription = await worker.current.subscription();
-                  if (subscription)
-                    await change({ action: "unsubscribe", endpoint: subscription.endpoint });
-                  await worker.current.disablePush();
-                  return "Browser alerts disabled on this device.";
-                });
-              }
-            : null
+        notificationPreferences={
+          <JobNotifications busy={busy} change={change} publicKey={data.pushPublicKey} />
         }
         run={(command) =>
           action(async () => {

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { EditorTreeItem } from "../editor-tree-item";
+import { EditorTreeItem } from "../../../wip/editor-tree-item";
 import { PreviewFrame } from "../preview-frame";
 import { CatalogPicker, type CatalogPickerProps } from "./CatalogPicker";
 

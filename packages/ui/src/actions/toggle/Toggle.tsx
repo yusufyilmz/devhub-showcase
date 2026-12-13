@@ -1,54 +1,41 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { useState } from "react";
 
 import { cn } from "cn";
+import { Toggle as TogglePrimitive } from "radix-ui";
 
-import { Button } from "../../actions/button";
+import { toggleBase, toggleSizes } from "./styles";
 
-export type ToggleProps = Omit<ComponentProps<"button">, "onChange"> & {
+export type ToggleProps = Omit<ComponentProps<typeof TogglePrimitive.Root>, "onChange"> & {
   presentation?: "icon" | "label";
-  pressed?: boolean;
-  defaultPressed?: boolean;
-  onPressedChange?: (pressed: boolean) => void;
+  size?: keyof typeof toggleSizes;
+  variant?: "default" | "outline";
 };
 
 export function Toggle({
   presentation = "icon",
-  pressed,
-  defaultPressed = false,
-  onPressedChange,
+  size = "default",
+  variant = "default",
   className,
   disabled,
-  onClick,
-  type = "button",
   ...props
 }: ToggleProps) {
-  const [internal, setInternal] = useState(defaultPressed);
-  const isPressed = pressed ?? internal;
-
   return (
-    <Button
-      aria-pressed={isPressed}
+    <TogglePrimitive.Root
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-foreground outline-none cursor-pointer transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:bg-muted disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-        presentation === "label"
-          ? "h-9 px-3 py-2 text-sm font-medium"
-          : "size-9 border border-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        toggleBase,
+        toggleSizes[size],
+        "data-[state=on]:border-primary/30 data-[state=on]:bg-primary/12 data-[state=on]:text-foreground",
+        presentation === "label" ? "px-3 py-1 text-center leading-snug wrap-anywhere" : "shrink-0",
+        variant === "outline" && "border-border/75",
         !disabled && "motion-press",
         className,
       )}
+      data-size={size}
       data-slot="toggle"
+      data-variant={variant}
       disabled={disabled}
-      onClick={(event) => {
-        onClick?.(event);
-        if (event.defaultPrevented) return;
-        if (pressed === undefined) setInternal(!isPressed);
-        onPressedChange?.(!isPressed);
-      }}
-      type={type}
-      unstyled
       {...props}
     />
   );

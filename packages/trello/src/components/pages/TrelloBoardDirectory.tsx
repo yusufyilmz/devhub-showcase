@@ -1,5 +1,6 @@
 import { Badge } from "@shared/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader } from "@shared/ui_old/cards";
+import { Button } from "@shared/ui/button";
+import { Card, CardBody, CardFooter, CardHeader } from "@shared/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -9,7 +10,6 @@ import {
   EmptyTitle,
 } from "@shared/ui_old/empty";
 import { DashboardIcon, ExternalLinkIcon, InboxIcon } from "@shared/ui_old/icons";
-import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { TrelloBoard } from "../../types";
@@ -40,7 +40,7 @@ export function TrelloBoardDirectory({
           <EmptyDescription>Create a board for your next project.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <StudioButton href={createHref}>Create board</StudioButton>
+          <Button href={createHref}>Create board</Button>
         </EmptyContent>
       </Empty>
     );
@@ -58,6 +58,7 @@ export function TrelloBoardDirectory({
             <Card
               className="group flex h-full flex-col gap-0 overflow-hidden border-border/80 bg-card shadow-sm transition-shadow hover:shadow-md"
               interaction="static"
+              layout="custom"
             >
               <CardHeader className="grid gap-3 border-b border-border/60 bg-linear-to-br from-primary/12 via-primary/4 to-card p-5">
                 <div className="flex items-center justify-between gap-3">
@@ -71,30 +72,30 @@ export function TrelloBoardDirectory({
                 </h2>
               </CardHeader>
               {board.desc && (
-                <CardContent className="px-5 pt-4 text-sm text-muted-foreground">
+                <CardBody className="px-5 pt-4 text-sm text-muted-foreground">
                   <p className="line-clamp-3 wrap-anywhere">{board.desc}</p>
-                </CardContent>
+                </CardBody>
               )}
               <CardFooter className="mt-auto flex flex-wrap justify-between gap-2 p-4">
                 {boardHref && (
-                  <StudioButton
+                  <Button
                     aria-label={`Open board: ${board.name}`}
                     href={boardHref(board.id)}
                     size="sm"
                     variant="outline"
                   >
                     Open board
-                  </StudioButton>
+                  </Button>
                 )}
                 {href && (
-                  <StudioButton
+                  <Button
                     aria-label={`Open ${board.name} in Trello`}
                     href={href}
                     size="sm"
                     variant={boardHref ? "ghost" : "outline"}
                   >
                     Open in Trello <ExternalLinkIcon aria-hidden="true" />
-                  </StudioButton>
+                  </Button>
                 )}
               </CardFooter>
             </Card>
