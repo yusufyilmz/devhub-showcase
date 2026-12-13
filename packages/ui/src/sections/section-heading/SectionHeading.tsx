@@ -68,16 +68,19 @@ export function SectionHeading({
             >
               {title}
               {accent && (
-                <span
-                  className={cn(
-                    "block",
-                    sectionHeadingAccentStyles[variant],
-                    painted && textEffectClass,
-                  )}
-                  {...painted}
-                >
-                  {accent}
-                </span>
+                <>
+                  {" "}
+                  <span
+                    className={cn(
+                      "block",
+                      sectionHeadingAccentStyles[variant],
+                      painted && textEffectClass,
+                    )}
+                    {...painted}
+                  >
+                    {accent}
+                  </span>
+                </>
               )}
             </Heading>
             {description && (

@@ -1,5 +1,7 @@
+import { useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { FeatureGuide, type FeatureGuideStep } from "./FeatureGuide";
 
@@ -43,6 +45,28 @@ export const Default: Story = {
       </div>
     ),
   ],
+  play: async ({ args, canvas, userEvent }) => {
+    const disableTips = canvas.getByRole("button", { name: "Turn off automatic tips" });
+    await expect(disableTips.querySelector("svg")).toBeTruthy();
+    await userEvent.click(disableTips);
+    await expect(args.onDisableTips).toHaveBeenCalledOnce();
+  },
+  render: function Interactive(args) {
+    const [completed, setCompleted] = useState<string[]>([]);
+    return (
+      <FeatureGuide
+        {...args}
+        onMarkUsed={(id) => {
+          args.onMarkUsed?.(id);
+          setCompleted((current) => [...current, id]);
+        }}
+        steps={args.steps.map((step) => ({
+          ...step,
+          used: step.used || completed.includes(step.id),
+        }))}
+      />
+    );
+  },
 };
 
 export const SyncError: Story = {

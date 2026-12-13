@@ -31,7 +31,7 @@ test("miniature sites follow the visitor's light and dark mode", async ({ page }
   const site = page.locator('#examples .home-site[data-site="restaurant"]');
   const light = await site.evaluate((node) => getComputedStyle(node).backgroundColor);
   await page.getByRole("button", { name: "Appearance controls" }).hover();
-  const mode = await page.locator("html").getAttribute("data-theme");
+  const mode = await page.locator("html").getAttribute("data-mode");
   await page
     .getByRole("button", { name: `Switch to ${mode === "dark" ? "light" : "dark"} theme` })
     .click();

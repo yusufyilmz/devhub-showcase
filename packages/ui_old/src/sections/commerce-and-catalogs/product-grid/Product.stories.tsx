@@ -13,7 +13,7 @@ const meta = {
     title: "Signal poster",
   },
   component: Product,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-commerce-catalogs-product-grid-product",
   parameters: { layout: "padded", pageCanvas: true },
   title: "UI Old/Sections/Commerce And Catalogs/Product Grid/Product",

@@ -13,7 +13,7 @@ const copy =
   "flex min-w-[100cqw] shrink-0 items-center justify-around gap-xl pe-(--spacing-xl) motion-reduce:min-w-0 motion-reduce:flex-wrap";
 
 /**
- * A strip of items that scrolls in a loop (data-marquee in effects.css). It pauses on
+ * A strip of items that scrolls in a loop (data-marquee in effects/interactions.css). It pauses on
  * hover, keyboard focus and from its button. Reduced motion shows one copy, wrapped and still.
  */
 export function Marquee({

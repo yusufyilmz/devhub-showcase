@@ -34,7 +34,7 @@ async function ConnectedBoards({
         <>
           Check the connection and the Trello token’s permissions.
           <span className="mt-xs block">
-            <Button href="/studio/trello" presentation="expressive" variant="subtle">
+            <Button href="/studio/trello" variant="subtle">
               Try again
             </Button>
           </span>
@@ -76,7 +76,7 @@ export default async function TrelloBoardsPage() {
           </p>
         </div>
         {config && (
-          <Button href="/studio/trello/new" presentation="expressive" variant="default">
+          <Button href="/studio/trello/new" variant="default">
             Create board
           </Button>
         )}

@@ -142,16 +142,9 @@ export function CreatePortfolio({
             New portfolios are private. A missing email uses pending@example.com until you replace
             it. Review imported contact details before publishing.
           </p>
-          <Button presentation="expressive" type="submit">
-            {busy ? "Creating…" : "Create private portfolio"}
-          </Button>
+          <Button type="submit">{busy ? "Creating…" : "Create private portfolio"}</Button>
           {imported && (
-            <Button
-              onClick={() => setImported(null)}
-              presentation="expressive"
-              type="button"
-              variant="subtle"
-            >
+            <Button onClick={() => setImported(null)} type="button" variant="subtle">
               Clear imported content
             </Button>
           )}

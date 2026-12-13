@@ -39,7 +39,7 @@ export function SiteLanguages({
       id="admin-content"
       tabIndex={-1}
     >
-      <Button className="w-fit" href={sitePath(siteId)} presentation="expressive" variant="link">
+      <Button className="w-fit" href={sitePath(siteId)} variant="link">
         {settings.title}
       </Button>
       <div>
@@ -62,7 +62,7 @@ export function SiteLanguages({
                 {pageTitles.get(sourcePageId) ?? labels.archived} → {localeNames[locale]}
               </span>
               {pageTitles.has(pageId) && (
-                <Button href={pagePath(siteId, pageId)} presentation="expressive" variant="outline">
+                <Button href={pagePath(siteId, pageId)} variant="outline">
                   {format(labels.edit, { title: pageTitles.get(pageId) ?? "" })}
                 </Button>
               )}
@@ -112,12 +112,7 @@ export function SiteLanguages({
       ) : (
         <p>{labels.empty}</p>
       )}
-      <Button
-        className="w-fit"
-        href={releasePath(siteId)}
-        presentation="expressive"
-        variant="outline"
-      >
+      <Button className="w-fit" href={releasePath(siteId)} variant="outline">
         {labels.review}
       </Button>
     </main>

@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Label } from "../label/label";
 
 const textLink =

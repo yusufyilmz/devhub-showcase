@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "cn";
 
 import { Button } from "../../actions/button";
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Label } from "../label/label";
 import type { FileUploadProps } from "./types";
 

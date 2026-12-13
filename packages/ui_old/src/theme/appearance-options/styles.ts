@@ -5,7 +5,7 @@ import { getPortfolioThemeVariables, getThemePalette, portfolioThemes } from "@s
 
 export const preferenceGroups = (
   Object.keys(themeOptions) as Array<keyof typeof themeOptions>
-).filter((key) => key !== "accent" && key !== "theme");
+).filter((key) => key !== "accent" && key !== "mode");
 const preferenceNames: Record<string, string> = {
   brand: "Palette",
   companion: "Companion",
@@ -15,10 +15,11 @@ const preferenceNames: Record<string, string> = {
   radius: "Corners",
   sans: "Geist Sans",
   serif: "Editorial Serif",
+  theme: "Interface theme",
 };
 export const appearanceSections = [
   {
-    keys: ["portfolio-theme", "brand", "companion", "gradient"] as const,
+    keys: ["theme", "portfolio-theme", "brand", "icon-color", "companion", "gradient"] as const,
     label: "Color",
   },
   {
@@ -44,6 +45,7 @@ export function appearanceSample(key: string, value: string) {
   if (!value) return "↺";
   if (key === "accent" || key === "brand" || key === "companion") return "";
   if (
+    key === "theme" ||
     key === "portfolio-theme" ||
     ["font", "font-size", "weight", "tracking", "line-height"].includes(key)
   )
@@ -59,6 +61,7 @@ export function appearancePreviewStyle(key: string, value: string, index: number
   const channel = (part: string) => `rgb(${part.replaceAll(" ", ", ")})`;
   return {
     "--preview-rank": index,
+    ...(key === "theme" && value ? { background: "var(--card)", color: "var(--primary)" } : {}),
     ...(colors && value
       ? {
           background: key === "brand" ? `var(--palette-accent, ${swatch})` : swatch,

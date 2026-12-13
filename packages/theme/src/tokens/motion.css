@@ -34,7 +34,7 @@
   }
 }
 
-/* Per-scope motion, scroll and spring inputs. Keep the four intensity presets in effects.css.
+/* Per-scope motion, scroll and spring inputs. Keep the four intensity presets in effects/intensity.css.
  * Easing accepts CSS functions such as cubic-bezier(), as well as keywords. */
 @supports (opacity: attr(data-effect-glow-opacity type(<percentage>))) {
   [data-effect-motion-duration] {
@@ -206,8 +206,8 @@
     background: conic-gradient(
       from var(--motion-border-angle),
       transparent 65%,
-      color-mix(in srgb, var(--primary) 15%, transparent) 78%,
-      color-mix(in srgb, var(--primary) 45%, transparent) 90%,
+      color-mix(in srgb, var(--primary) var(--shimmer-trail, 15%), transparent) 78%,
+      color-mix(in srgb, var(--primary) var(--shimmer-peak, 45%), transparent) 90%,
       transparent 100%
     );
     border-radius: inherit;
@@ -219,11 +219,13 @@
   }
 }
 
-/* Attribute opt-in for positioned surfaces using the same shimmer as Card. */
+/* Give the outer border a brighter sweep than the inset Card shimmer. */
 [data-effect-border="shimmer"] {
   @apply motion-border-shimmer;
 
   &::before {
+    --shimmer-trail: 35%;
+    --shimmer-peak: 85%;
     inset: calc(0px - var(--motion-border-outset, 0px));
   }
 }

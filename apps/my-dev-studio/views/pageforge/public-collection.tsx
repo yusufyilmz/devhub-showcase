@@ -52,7 +52,7 @@ export function PublicCollectionView({
     >
       {entry ? (
         <>
-          <Button className="w-fit" href={index} presentation="expressive" variant="link">
+          <Button className="w-fit" href={index} variant="link">
             Back to {collection.title}
           </Button>
           <PageForgeCollectionDetail
@@ -93,20 +93,12 @@ export function PublicCollectionView({
           />
           <nav aria-label="Collection pages" className="flex flex-wrap gap-sm">
             {collection.page > 1 && (
-              <Button
-                href={pageLink(collection.page - 1)}
-                presentation="expressive"
-                variant="outline"
-              >
+              <Button href={pageLink(collection.page - 1)} variant="outline">
                 Previous page
               </Button>
             )}
             {collection.total > collection.page * 12 && (
-              <Button
-                href={pageLink(collection.page + 1)}
-                presentation="expressive"
-                variant="outline"
-              >
+              <Button href={pageLink(collection.page + 1)} variant="outline">
                 Next page
               </Button>
             )}

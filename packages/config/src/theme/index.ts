@@ -25,8 +25,6 @@ export const themeOptions = {
     "graphite",
     "copper",
     "aurora",
-    "studio",
-    "platform",
   ],
   companion: [
     "white",
@@ -51,7 +49,9 @@ export const themeOptions = {
   font: ["sans", "serif", "mono"],
   "font-size": ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl"],
   gradient: ["none", "subtle", "vivid"],
+  "icon-color": ["inherit", "primary", "foreground", "muted"],
   "line-height": ["none", "tight", "snug", "normal", "relaxed", "loose"],
+  mode: ["light", "dark", "system"],
   opacity: ["none", "soft", "medium", "strong"],
   perspective: ["flat", "normal", "dramatic"],
   "portfolio-theme": ["studio", "paper", "graphite", "bloom", "gloom", "ink", "dune", "harbor"],
@@ -59,7 +59,7 @@ export const themeOptions = {
   scale: ["small", "base", "large", "90", "95", "100", "105", "110", "120"],
   shadow: ["none", "soft", "medium", "strong"],
   spacing: ["compact", "comfortable", "spacious"],
-  theme: ["light", "dark", "system"],
+  theme: ["platform", "studio"],
   tracking: ["tight", "wide"],
   transition: ["none", "base", "smooth", "bouncy", "elastic"],
   weight: ["light", "normal", "medium", "semibold", "bold"],
@@ -193,7 +193,7 @@ export const appearanceOptions = {
 export type AppearanceKey = keyof typeof appearanceOptions;
 export type AppearanceValue<K extends AppearanceKey> = (typeof appearanceOptions)[K][number];
 export type AppearanceValues = { [K in AppearanceKey]?: AppearanceValue<K> };
-export type AppearanceMode = AppearanceValue<"theme">;
+export type AppearanceMode = AppearanceValue<"mode">;
 export type EffectPreference = EffectVariable | "effect-intensity";
 
 export function isAppearanceKey(key: string): key is AppearanceKey {

@@ -34,14 +34,10 @@ const heading = {
 
 const marketingActions = (
   <>
-    <Button
-      className="h-[2.875rem] gap-3 px-6 font-semibold"
-      endIcon={<ArrowUpRight />}
-      presentation="expressive"
-    >
+    <Button className="h-[2.875rem] gap-3 px-6 font-semibold" endIcon={<ArrowUpRight />}>
       Open your studio
     </Button>
-    <Button className="px-3" endIcon={<ArrowRight />} presentation="expressive" variant="text">
+    <Button className="px-3" endIcon={<ArrowRight />} variant="text">
       Explore examples
     </Button>
   </>
@@ -49,10 +45,8 @@ const marketingActions = (
 
 const studioActions = (
   <>
-    <Button presentation="expressive" variant="outline">
-      Settings
-    </Button>
-    <Button presentation="expressive">New project</Button>
+    <Button variant="outline">Settings</Button>
+    <Button>New project</Button>
   </>
 );
 

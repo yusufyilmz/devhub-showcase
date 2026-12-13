@@ -21,8 +21,8 @@ export function PublicPageUnavailable({
     <main
       aria-labelledby="page-unavailable-title"
       className="relative isolate grid min-h-dvh w-full place-items-center bg-background px-4 py-xl text-foreground"
-      data-brand="platform"
-      data-theme="dark"
+      data-mode="dark"
+      data-theme="platform"
       lang={locale}
     >
       <Background
@@ -51,7 +51,6 @@ export function PublicPageUnavailable({
         <Button
           className="w-full"
           href={platformOrigin ? new URL(home, platformOrigin).href : home}
-          presentation="expressive"
           startIcon={<House aria-hidden="true" />}
           variant="primary"
         >
@@ -60,7 +59,6 @@ export function PublicPageUnavailable({
         <Button
           className="min-h-[46px] w-full"
           href={platformOrigin ? new URL("/login", platformOrigin).href : "/login"}
-          presentation="expressive"
           size="lg"
           startIcon={<LogIn aria-hidden="true" />}
           variant="outline"

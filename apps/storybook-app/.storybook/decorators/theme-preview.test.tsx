@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { Mail } from "@shared/ui/icons";
+
 import { ThemePreview } from "./theme-preview";
 
 describe("Storybook theme isolation", () => {
@@ -9,31 +11,56 @@ describe("Storybook theme isolation", () => {
   it("switches the root theme for portaled controls and restores the host on unmount", () => {
     const root = document.documentElement;
     root.dataset.brand = "sand";
-    root.dataset.theme = "light";
+    root.dataset.mode = "light";
     const view = render(
-      <ThemePreview globals={{ brand: "aqua", mode: "dark" }}>Preview</ThemePreview>,
+      <ThemePreview
+        globals={{ brand: "aqua", iconColor: "primary", mode: "dark", shadow: "strong" }}
+      >
+        Preview
+      </ThemePreview>,
     );
     expect(root.dataset.brand).toBe("aqua");
-    expect(root.dataset.theme).toBe("dark");
+    expect(root.dataset.iconColor).toBe("primary");
+    expect(root.dataset.shadow).toBe("strong");
+    expect(root.dataset.mode).toBe("dark");
     expect(root.classList.contains("dark")).toBe(true);
     view.rerender(<ThemePreview globals={{ brand: "white", mode: "light" }}>Preview</ThemePreview>);
     expect(root.dataset.brand).toBe("white");
+    expect(root.dataset.iconColor).toBe("inherit");
+    expect(root.dataset.shadow).toBe("soft");
     expect(root.classList.contains("dark")).toBe(false);
     view.unmount();
     expect(root.dataset.brand).toBe("sand");
-    expect(root.dataset.theme).toBe("light");
+    expect(root.dataset.iconColor).toBeUndefined();
+    expect(root.dataset.shadow).toBeUndefined();
+    expect(root.dataset.mode).toBe("light");
     expect(root.hasAttribute("data-spacing")).toBe(false);
     delete root.dataset.brand;
-    delete root.dataset.theme;
+    delete root.dataset.mode;
   });
 
-  it("defaults to the platform brand that the Figma masters use", () => {
+  it("applies Lucide defaults but keeps explicit sizes and strokes", () => {
+    const { container } = render(
+      <ThemePreview globals={{ iconScaling: "fixed", iconSize: "32px", iconStroke: "1_5px" }}>
+        <Mail />
+        <Mail size={16} strokeWidth={3} />
+      </ThemePreview>,
+    );
+    const [normal, override] = container.querySelectorAll("svg");
+    expect(normal?.getAttribute("width")).toBe("32");
+    expect(normal?.getAttribute("stroke-width")).toBe("1.5");
+    expect(normal?.firstElementChild?.getAttribute("vector-effect")).toBe("non-scaling-stroke");
+    expect(override?.getAttribute("width")).toBe("16");
+    expect(override?.getAttribute("stroke-width")).toBe("3");
+  });
+
+  it("defaults to the platform theme that the Figma masters use", () => {
     render(
       <ThemePreview globals={{}} themeDocument={false}>
         <span>Default sample</span>
       </ThemePreview>,
     );
-    expect(screen.getByText("Default sample").parentElement?.dataset.brand).toBe("platform");
+    expect(screen.getByText("Default sample").parentElement?.dataset.theme).toBe("platform");
   });
 
   it("keeps sibling previews independent and preserves the document theme", () => {
@@ -57,12 +84,12 @@ describe("Storybook theme isolation", () => {
     );
     const sand = screen.getByText("Sand sample").parentElement;
     const aqua = screen.getByText("Aqua sample").parentElement;
-    expect(sand?.dataset).toMatchObject({ brand: "sand", spacing: "compact", theme: "light" });
+    expect(sand?.dataset).toMatchObject({ brand: "sand", mode: "light", spacing: "compact" });
     expect(aqua?.dataset).toMatchObject({
       brand: "aqua",
+      mode: "dark",
       motion: "reduced",
       spacing: "spacious",
-      theme: "dark",
     });
     expect(root.getAttribute("data-brand")).toBe(initialBrand);
   });

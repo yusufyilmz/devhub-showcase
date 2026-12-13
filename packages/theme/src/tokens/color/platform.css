@@ -1,6 +1,6 @@
 @import "./portfolio.css";
 
-/* Platform brand primitives. Channel triples also feed the portfolio RGB interface. */
+/* Platform theme primitives. Channel triples also feed the portfolio RGB interface. */
 :root {
   --clr-platform-light-destructive-rgb: 168 36 56;
 

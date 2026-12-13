@@ -6,7 +6,7 @@ import {
   pageForgeSectionRegistry,
 } from "@shared/types";
 
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 import { Label } from "../../forms/label/label";
 import { NativeSelect } from "../../forms/native-select/native-select";
 import { Textarea } from "../../forms/textarea/textarea";

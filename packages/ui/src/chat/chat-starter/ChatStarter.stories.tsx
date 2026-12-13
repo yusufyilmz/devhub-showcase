@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
+import { effectCompositionNames } from "../../effects/surface/surface";
 import { ChatStarter } from "./ChatStarter";
 
 const meta = {
@@ -12,6 +13,7 @@ const meta = {
     title: "Refine my summary",
   },
   argTypes: {
+    composition: { control: "select", options: ["none", ...effectCompositionNames] },
     icon: { control: "inline-radio", options: ["pen", "lines", "layout"] },
     layout: { control: "inline-radio", options: ["stacked", "row"] },
   },
@@ -38,15 +40,17 @@ export const Variants: Story = {
   render: (args) => (
     <div className="grid w-[30rem] grid-cols-2 gap-3">
       <ChatStarter {...args} />
-      <ChatStarter {...args} selected />
+      <ChatStarter {...args} composition="studio-glass" selected />
       <ChatStarter
         {...args}
+        composition="ambient-spotlight"
         detail="Make the work shine."
         icon="lines"
         title="Polish project copy"
       />
       <ChatStarter
         {...args}
+        composition="premium-beam"
         detail="Bring it all together."
         icon="layout"
         title="Organize my portfolio"

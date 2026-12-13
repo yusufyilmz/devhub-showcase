@@ -18,7 +18,7 @@ const days = [
 const meta = {
   args: { days, label: "Week of June 1" },
   component: CalendarWeek,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-tasks-and-productivity-calendar-week",
   parameters: {
     design: {

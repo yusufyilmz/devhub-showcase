@@ -241,7 +241,6 @@ export function FitnessStatus() {
         />
         <Button
           onClick={() => setWater((current) => current + 0.25)}
-          presentation="expressive"
           size="md"
           startIcon={<Plus aria-hidden />}
         >
@@ -269,7 +268,6 @@ export function FitnessStatus() {
             <Button
               className="my-px self-start"
               endIcon={<ChevronRight aria-hidden />}
-              presentation="expressive"
               size="md"
               variant="subtle"
             >

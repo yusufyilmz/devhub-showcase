@@ -7,7 +7,7 @@ import { Plus } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Switch } from "../../actions/switch";
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 
 export type TimeWindowValue = { end: string; start: string };
 

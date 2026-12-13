@@ -30,7 +30,7 @@ const meta = {
     title: "Skills",
   },
   component: SkillsRenderers,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-skills-renderers",
   title: "UI Old/Sections/Portfolio And Resume/Skills And Expertise/Skills Renderers",
 } satisfies Meta<typeof SkillsRenderers>;

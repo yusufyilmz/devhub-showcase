@@ -19,7 +19,7 @@ import { Button } from "../../actions";
 import { Card } from "../../cards";
 import { EditorField, SelectField } from "../../forms";
 import { Checkbox } from "../../forms/checkbox/checkbox";
-import { Input as LibraryInput } from "../../forms/input/input";
+import { Input as LibraryInput } from "../../forms/input/Input";
 import { Label as LibraryLabel } from "../../forms/label/label";
 import { CustomPortfolioSection } from "./custom-portfolio-section";
 import { sectionTemplatesEditorStyles } from "./styles";

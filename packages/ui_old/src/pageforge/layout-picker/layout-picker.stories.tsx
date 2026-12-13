@@ -41,7 +41,10 @@ export const Compact: Story = {
     </div>
   ),
 };
-export const DarkWide: Story = { ...Wide, globals: { brand: "platform", mode: "dark" } };
+export const DarkWide: Story = {
+  ...Wide,
+  globals: { brand: "default", mode: "dark", theme: "platform" },
+};
 export const ConfirmMove: Story = {
   ...Compact,
   args: { document: split },

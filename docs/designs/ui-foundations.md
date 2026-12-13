@@ -1,10 +1,29 @@
 # UI v2 foundation register
 
-[Migration plan](../../.agents/plans/2026-12-12-ui-design-library.md) · [Figma foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1173-1040) · [Token reconciliation](https://app.notion.com/p/43131f7bdb568126acc6e335451aa23f) · [Shared theme extraction](https://app.notion.com/p/43131f7bdb568183884cd58966b2b6f7)
+[Migration plan](../../.agents/plans/2026-12-12-ui-design-library.md) · [Figma foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3845-22151) · [Token reconciliation](https://app.notion.com/p/43131f7bdb568126acc6e335451aa23f) · [Shared theme extraction](https://app.notion.com/p/43131f7bdb568183884cd58966b2b6f7)
 
-December 12, 2026 · Design Library at `e2ed5844` plus local work. The [migration register](ui-migration-register.csv) tracks acceptance. Use [DESIGN.md](../../DESIGN.md#03-theme-and-token-foundations) for current theme rules and [effects and motion](../../DESIGN.md#effects-and-motion-variables). This register records the Figma comparison, migration decisions and checks.
+December 13, 2026 · Design Library at `0f67e05d` plus local work. The [migration register](ui-migration-register.csv) tracks acceptance. Use [DESIGN.md](../../DESIGN.md#03-theme-and-token-foundations) for current theme rules and [effects and motion](../../DESIGN.md#effects-and-motion-variables). This register records the Figma comparison, migration decisions and checks.
 
 ## Figma and runtime
+
+Select a frame in [Foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3845-22151) and apply variable modes. Clear a local selection to inherit the parent frame’s setting.
+
+| Figma control | Choices | CSS |
+| --- | --- | --- |
+| Theme | Platform or Studio | `data-theme` |
+| Mode | Light or Dark | `data-mode` |
+| Brand | Default follows the theme. A color overrides primary, primary foreground and ring. | Omit `data-brand` for Default |
+| Shadow | Soft by default, None, Medium or Strong | `data-shadow` |
+| Radius | Base, Square, Small, Rounded or Pill | `data-radius` |
+| Spacing | Comfortable, Compact or Spacious | `data-spacing` |
+
+Bind components to semantic variables in Mode. Keep the preset values behind those bindings. The [shadow recipes](../../packages/theme/src/tokens/appearance/shadow.css) use black in Light and 32% of the current primary mixed with black in Dark. Soft xs uses 6% and 25% opacity, with a 1px blur. Soft sm uses 7.5% and 31.25%, with a 3px blur.
+
+December 13 verification covered 40 combinations of Theme, Mode and Brand in Figma. Background, card, primary, primary foreground and ring matched all 200 expected values. The six shadow styles retained their IDs and bindings. All 960 shadow color and opacity checks passed across four strengths. The existing Figma-only `border-strong` roles have no matching CSS token.
+
+The local Chromium comparison passed 96 elevation checks. Nine other pilot comparisons differed from their references. The shared library was left unpublished.
+
+### December 12 comparison baseline
 
 Use the [live Figma lookup](../../packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for the relevant layer and mode. Preserve alias IDs and opacity modifiers. Compare WEB bindings to [the shared theme](../../packages/theme/src) and [the theme mapping](../../DESIGN.md#effects-and-motion-variables). The December 12 Appearance audit covered 46 variables across 172 mode values.
 
@@ -14,7 +33,7 @@ Chromium matched 567 palette samples across Copper, Platform, Violet, Emerald, S
 
 The [pilot comparison](../../packages/ui/tools/design-library.md#replay-the-pilot-in-chromium) checks the six native shadow styles and strength variable `1184:1049` in Light and Dark at the document root and in a nested scope. All 96 cases passed after recomputing the public custom properties at each scope. Previously 36 nested direct reads retained Soft. Inline utilities already passed. The same browser comparison against compiled CSS passed 120 radius and 324 text-size cases at a 16px root. Pill radii are compared after visual clamping.
 
-The [scope story](../../packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx) pairs direct variables with utilities. Figma Type scale `font/serif` uses Georgia, while Font family Serif uses Source Serif 4. Retain the existing Georgia stack pending design reconciliation. Figma Page Default and Platform have distinct dark palettes. Check the actual layer binding before changing colors. For example, [Input](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2230) uses muted foreground and matches #536981 in the Platform Light story.
+The [scope story](../../packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx) pairs direct variables with utilities. Figma Type scale `font/serif` uses Georgia, while Font family Serif uses Source Serif 4. Retain the existing Georgia stack pending design reconciliation. Published pages retain their separate dark palette. Brand Default on a themed frame follows its Theme. Check the actual layer binding before changing colors. For example, [Input](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2230) uses muted foreground and matches #536981 in the Platform Light story.
 
 ### Resolved color decisions
 
@@ -41,8 +60,8 @@ Filled danger buttons in both UI packages read the action roles. Appearance thum
 
 ### Open gaps
 
-- Figma has no Palette Pilot mode for Aqua, Blue, Burgundy, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red, Studio or Yellow. Do not import them as approved designs before their contrast is decided.
-- In code, all 14 of those now pass in Light and Dark for text on background, card, muted, secondary and accent fills (4.5:1) and for focus rings on background, card and muted (3:1). This was sampled in Chromium on December 10, 2026. Dark colors did not change. These palettes still lack a matching Palette Pilot mode.
+- Figma has no Palette Pilot mode for Aqua, Blue, Burgundy, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red or Yellow. Do not import them as approved designs before their contrast is decided.
+- In code, those colors now pass in Light and Dark for text on background, card, muted, secondary and accent fills (4.5:1) and for focus rings on background, card and muted (3:1). This was sampled in Chromium on December 10, 2026. Dark colors did not change. These palettes still lack a matching Palette Pilot mode.
 - Still below 4.5:1: `--destructive` used as text or under white (about 3:1), and some dark primaries used as bare text, such as the brand Tag in Violet dark (2.77:1).
 - The Figma gradient paint styles scale with the shape, so exact CSS angles on rectangles need a visual check.
 - UI v2 Card has its own glass and gradient recipes. The six legacy gradient helpers do not prove Card parity.

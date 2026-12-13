@@ -1,7 +1,7 @@
 "use client";
 
 import { Card } from "../../../cards";
-import { Input } from "../../../forms/input/input";
+import { Input } from "../../../forms/input/Input";
 import { Label } from "../../../forms/label";
 
 export interface SetInputs {

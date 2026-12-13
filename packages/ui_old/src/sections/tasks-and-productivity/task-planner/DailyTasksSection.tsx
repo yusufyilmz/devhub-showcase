@@ -17,7 +17,7 @@ import { Card } from "../../../cards";
 import { Badge } from "../../../core/badge";
 import { Progress } from "../../../core/progress";
 import { Checkbox } from "../../../forms/checkbox/checkbox";
-import { Input } from "../../../forms/input/input";
+import { Input } from "../../../forms/input/Input";
 import { Label } from "../../../forms/label";
 import { SectionHeading } from "../../../typography";
 import { SectionFrame } from "../../section/section-frame";

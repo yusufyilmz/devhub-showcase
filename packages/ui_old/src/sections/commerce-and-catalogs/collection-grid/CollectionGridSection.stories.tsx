@@ -43,7 +43,7 @@ const stock: readonly CollectionGridItem[] = [
 const meta = {
   args: { items: stock, layout: "editorial", title: "Showroom" },
   component: CollectionGridSection,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-commerce-catalogs-collection-grid",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI Old/Sections/Commerce And Catalogs/Collection Grid/Collection Grid Section",

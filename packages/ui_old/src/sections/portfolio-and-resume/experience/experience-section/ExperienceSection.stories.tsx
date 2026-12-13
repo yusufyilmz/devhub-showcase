@@ -56,7 +56,7 @@ const experiences = [
 const meta = {
   args: { experiences },
   component: ExperienceSection,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-experience",
   parameters: { layout: "fullscreen", pageCanvas: true },
   tags: ["autodocs"],

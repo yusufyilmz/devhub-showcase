@@ -302,7 +302,6 @@ export function CarouselNext({
       onClick={scrollNext}
       presentation="icon"
       size="sm"
-      variant="outline"
       {...props}
     >
       <ArrowRight />

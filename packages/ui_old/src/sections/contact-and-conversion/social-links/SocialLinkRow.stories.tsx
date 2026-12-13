@@ -19,7 +19,7 @@ const meta = {
       </div>
     ),
   ],
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   id: "ui-old-sections-social-link-row",
   parameters: { layout: "padded" },
   tags: ["autodocs"],

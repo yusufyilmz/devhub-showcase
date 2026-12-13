@@ -178,7 +178,7 @@
   color: var(--foreground);
   background: var(--background);
 }
-:root[data-theme="light"] .home-preview-browser[data-portfolio-theme] {
+:root[data-mode="light"] .home-preview-browser[data-portfolio-theme] {
   --background: rgb(var(--portfolio-bg-light));
   --border: rgb(var(--portfolio-border-light));
   --card: rgb(var(--portfolio-surface-light));
@@ -190,7 +190,7 @@
 .home-preview-browser[data-preview-accent] {
   --primary: rgb(var(--portfolio-accent-dark));
 }
-:root[data-theme="light"] .home-preview-browser[data-preview-accent] {
+:root[data-mode="light"] .home-preview-browser[data-preview-accent] {
   --primary: rgb(var(--portfolio-accent-light));
 }
 .home-preview-browser[data-portfolio-theme] :is(.home-sample-intro, .home-cv-paper) h2 {
@@ -1136,7 +1136,7 @@
 .home-library-demo [data-slot="catalog-picker-filter"] input {
   background-color: transparent;
 }
-:root[data-theme="dark"] .home-library-demo [data-slot="catalog-picker-filter"] input {
+:root[data-mode="dark"] .home-library-demo [data-slot="catalog-picker-filter"] input {
   background-color: color-mix(in srgb, var(--input) 30%, transparent);
 }
 .home-library-demo [data-slot="catalog-picker-results"] {

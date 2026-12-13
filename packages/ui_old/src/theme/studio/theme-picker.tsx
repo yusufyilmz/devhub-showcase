@@ -46,8 +46,8 @@ export function ThemePicker({
             <span
               aria-hidden="true"
               className={themePickerStyles.element4}
+              data-mode={mode}
               data-portfolio-theme={theme.id}
-              data-theme={mode}
               style={themePreviewStyle(theme.id, accent)}
             >
               <b>Aa. Your story.</b>

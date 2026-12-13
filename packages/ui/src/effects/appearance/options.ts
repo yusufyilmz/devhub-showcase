@@ -1,10 +1,10 @@
 import type { AppearanceKey } from "@shared/config/theme";
 
-export type AppearancePreference = Exclude<AppearanceKey, "accent" | "theme">;
+export type AppearancePreference = Exclude<AppearanceKey, "accent" | "mode">;
 
 export const appearanceSections = [
   {
-    keys: ["portfolio-theme", "brand", "companion", "gradient"] as const,
+    keys: ["theme", "portfolio-theme", "brand", "icon-color", "companion", "gradient"] as const,
     label: "Color",
   },
   {

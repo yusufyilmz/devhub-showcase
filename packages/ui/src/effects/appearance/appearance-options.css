@@ -206,7 +206,7 @@
 
 /*
  * Effect override chips. Each chip draws the shared recipe (data-elevation, data-material,
- * data-fill, data-border-effect, data-mask) from effects.css, so it follows the active
+ * data-fill, data-border-effect, data-mask) from effects/index.css, so it follows the active
  * preset. An explicit choice sets the --effect-* variable on the chip.
  */
 .v2-effect-tiles {

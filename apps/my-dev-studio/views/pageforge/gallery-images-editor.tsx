@@ -283,7 +283,6 @@ export function GalleryImagesEditor({
                   className="relative block aspect-square w-full overflow-hidden rounded-md bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50"
                   disabled={full}
                   onClick={() => add([{ alt: asset.label, assetId: asset.id }])}
-                  presentation="expressive"
                   title={asset.label}
                   type="button"
                   variant="unstyled"
@@ -302,7 +301,7 @@ export function GalleryImagesEditor({
           </ul>
         </div>
       )}
-      <Button href={`${sitePath(siteId)}#images`} presentation="expressive" variant="link">
+      <Button href={`${sitePath(siteId)}#images`} variant="link">
         Manage all site images
       </Button>
     </fieldset>

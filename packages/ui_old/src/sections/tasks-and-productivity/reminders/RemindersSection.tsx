@@ -5,7 +5,7 @@ import { useId } from "react";
 import { Button } from "../../../actions/button";
 import { Switch } from "../../../actions/switch";
 import { Card } from "../../../cards";
-import { Input } from "../../../forms/input/input";
+import { Input } from "../../../forms/input/Input";
 import { NativeSelect, NativeSelectOption } from "../../../forms/native-select";
 import { SectionHeading } from "../../../typography";
 import { SectionFrame } from "../../section/section-frame";

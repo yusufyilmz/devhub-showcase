@@ -10,7 +10,7 @@ import { Slot } from "radix-ui";
 import { useIsMobile } from "@shared/runtime/browser";
 
 import { Button } from "../actions/button";
-import { Input } from "../forms/input/input";
+import { Input } from "../forms/input/Input";
 import { Separator } from "../layout/separator/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./sheet";
 import { Skeleton } from "./skeleton";

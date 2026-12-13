@@ -51,7 +51,7 @@ const meta = {
     summary: "On kettles, window light, and the ten quiet minutes before anyone else is awake.",
   },
   component: BlogPost,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-blog-post",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI Old/Sections/Media And Editorial/Blog Post",

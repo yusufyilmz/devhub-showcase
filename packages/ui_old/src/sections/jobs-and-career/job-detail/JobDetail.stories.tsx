@@ -39,7 +39,7 @@ const meta = {
     },
   },
   component: JobDetail,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-job-detail",
   parameters: {
     design: {

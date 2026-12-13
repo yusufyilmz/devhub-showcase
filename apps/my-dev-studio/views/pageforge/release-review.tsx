@@ -64,7 +64,7 @@ export function ReleaseReviewView({
       tabIndex={-1}
     >
       <div>
-        <Button href={sitePath(siteId)} presentation="expressive" variant="link">
+        <Button href={sitePath(siteId)} variant="link">
           Site settings
         </Button>
         <h1 className="text-3xl font-semibold">Review {review.settings.title}</h1>
@@ -76,11 +76,7 @@ export function ReleaseReviewView({
       <section className="grid gap-sm rounded-xl border border-border bg-card p-lg">
         <h2 className="text-xl font-semibold">Draft pages</h2>
         {!review.handle && (
-          <Button
-            href={`${sitePath(siteId)}#public-handle`}
-            presentation="expressive"
-            variant="link"
-          >
+          <Button href={`${sitePath(siteId)}#public-handle`} variant="link">
             Choose a public address before publishing
           </Button>
         )}
@@ -100,7 +96,7 @@ export function ReleaseReviewView({
         <ul className="grid gap-xs">
           {review.pages.map((page) => (
             <li className="flex flex-wrap items-center gap-xs" key={page.id}>
-              <Button href={previewPath(siteId, page.id)} presentation="expressive" variant="link">
+              <Button href={previewPath(siteId, page.id)} variant="link">
                 {page.title}
               </Button>
               <span>
@@ -115,11 +111,7 @@ export function ReleaseReviewView({
             <ul>
               {review.collections.map(({ slug, title, published }) => (
                 <li key={slug}>
-                  <Button
-                    href={collectionsPath(siteId, slug)}
-                    presentation="expressive"
-                    variant="link"
-                  >
+                  <Button href={collectionsPath(siteId, slug)} variant="link">
                     {title}
                   </Button>
                   <span>{published} entries staged</span>
@@ -136,11 +128,7 @@ export function ReleaseReviewView({
           </ReleaseForm>
           {review.active && review.handle && (
             <>
-              <Button
-                href={publicSitePath(review.handle)}
-                presentation="expressive"
-                variant="outline"
-              >
+              <Button href={publicSitePath(review.handle)} variant="outline">
                 Visit live site
               </Button>
               <ReleaseForm action={change.bind(null, "withdraw", undefined)} token={review.token}>

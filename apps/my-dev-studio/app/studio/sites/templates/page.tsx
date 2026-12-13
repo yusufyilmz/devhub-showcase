@@ -53,7 +53,7 @@ export default async function PageForgeTemplates({
       tabIndex={-1}
     >
       <div>
-        <Button href={sitesPath} presentation="expressive" variant="link">
+        <Button href={sitesPath} variant="link">
           All sites
         </Button>
         <h1 className="text-3xl font-semibold">{label}</h1>
@@ -70,7 +70,6 @@ export default async function PageForgeTemplates({
                   aria-current={entry.id === starter.id ? "page" : undefined}
                   href={`${sitesPath}/templates?starter=${entry.id}`}
                   key={entry.id}
-                  presentation="expressive"
                   variant={entry.id === starter.id ? "default" : "outline"}
                 >
                   {entry.label}
@@ -81,7 +80,7 @@ export default async function PageForgeTemplates({
         ))}
       </nav>
       <div>
-        <Button href={`${detailHref}&preview=1`} presentation="expressive" variant="outline">
+        <Button href={`${detailHref}&preview=1`} variant="outline">
           Open live preview
         </Button>
       </div>

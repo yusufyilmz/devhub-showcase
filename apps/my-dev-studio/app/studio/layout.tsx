@@ -44,7 +44,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       tools={
         <div className="admin-tools flex flex-wrap items-center justify-end gap-2">
           {canBuild && (
-            <Button href={sitesPath} presentation="expressive" variant="ghost">
+            <Button href={sitesPath} variant="ghost">
               {getMessages(locale).studio.shell.sites}
             </Button>
           )}
@@ -52,12 +52,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <InterfaceLanguageForm action={saveStudioLocaleAction} compact locale={locale} />
           )}
           {activeSite && (
-            <Button
-              className="max-w-40 truncate"
-              href={sitePath(activeSite.id)}
-              presentation="expressive"
-              variant="ghost"
-            >
+            <Button className="max-w-40 truncate" href={sitePath(activeSite.id)} variant="ghost">
               {activeSite.settings.title}
             </Button>
           )}

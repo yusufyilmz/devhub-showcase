@@ -76,10 +76,10 @@ export const MixedComposition: Story = {
       <ThemeScope
         appearance={{ spacing: "spacious" }}
         aria-label="Independent theme"
-        brand="platform"
         className="grid min-w-0 gap-md rounded-lg border p-md"
         mode="dark"
         role="region"
+        theme="platform"
       >
         <p className="text-sm text-muted-foreground">UI v2 · Platform dark · spacious</p>
         <SectionHeading {...sample} id="alternate-work" layout="responsive" />

@@ -14,7 +14,7 @@ const roles = {
 };
 
 const lines = [
-  "/* Generated from @shared/types/portfolio/themes. Run pnpm --filter @shared/ui generate:portfolio-tokens. */",
+  "/* Generated from @shared/types/portfolio/themes. Run pnpm --filter @shared/ui_old generate:portfolio-tokens. */",
   ":root {",
 ];
 for (const mode of ["light", "dark"]) {
@@ -43,7 +43,7 @@ const css = `${lines.join("\n")}\n`;
 if (process.argv.includes("--check")) {
   if (readFileSync(file, "utf8") !== css) {
     throw new Error(
-      "Portfolio tokens are stale. Run pnpm --filter @shared/ui generate:portfolio-tokens.",
+      "Portfolio tokens are stale. Run pnpm --filter @shared/ui_old generate:portfolio-tokens.",
     );
   }
 } else {

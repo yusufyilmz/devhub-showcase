@@ -143,16 +143,16 @@ test("editor panels fit the viewport and keep the profile menu available", async
   }
   await expect(page).toHaveURL(`/${username}/edit`);
   await expect(page.getByRole("navigation", { name: "Footer navigation" })).toHaveCount(0);
-  const initialMode = await root.getAttribute("data-theme");
+  const initialMode = await root.getAttribute("data-mode");
   const mode = initialMode === "dark" ? "light" : "dark";
   const appearance = page.getByRole("button", { name: "Appearance controls" });
   await appearance.hover();
   const switchTheme = page.getByRole("button", { name: `Switch to ${mode} theme` });
   await expect(switchTheme).toBeInViewport();
   await switchTheme.click();
-  await expect(root).toHaveAttribute("data-theme", mode);
+  await expect(root).toHaveAttribute("data-mode", mode);
   await page.reload();
-  await expect(root).toHaveAttribute("data-theme", mode);
+  await expect(root).toHaveAttribute("data-mode", mode);
   await expect(root).toHaveAttribute("data-accent", "cyan");
   const profile = page.getByRole("button", { name: "Profile menu" });
   const avatar = profile.locator(".profile-menu-avatar");

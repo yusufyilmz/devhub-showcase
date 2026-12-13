@@ -1204,9 +1204,7 @@
         "burgundy",
         "graphite",
         "copper",
-        "aurora",
-        "studio",
-        "platform"
+        "aurora"
       ],
       "companion": [
         "white",
@@ -1231,7 +1229,9 @@
       "font": ["sans", "serif", "mono"],
       "font-size": ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl"],
       "gradient": ["none", "subtle", "vivid"],
+      "icon-color": ["inherit", "primary", "foreground", "muted"],
       "line-height": ["none", "tight", "snug", "normal", "relaxed", "loose"],
+      "mode": ["light", "dark", "system"],
       "opacity": ["none", "soft", "medium", "strong"],
       "perspective": ["flat", "normal", "dramatic"],
       "portfolio-theme": ["studio", "paper", "graphite", "bloom", "gloom", "ink", "dune", "harbor"],
@@ -1239,7 +1239,7 @@
       "scale": ["small", "base", "large", "90", "95", "100", "105", "110", "120"],
       "shadow": ["none", "soft", "medium", "strong"],
       "spacing": ["compact", "comfortable", "spacious"],
-      "theme": ["light", "dark", "system"],
+      "theme": ["platform", "studio"],
       "tracking": ["tight", "wide"],
       "transition": ["none", "base", "smooth", "bouncy", "elastic"],
       "weight": ["light", "normal", "medium", "semibold", "bold"]

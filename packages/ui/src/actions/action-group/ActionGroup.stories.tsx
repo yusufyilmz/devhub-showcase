@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
-import { Button, expressiveButtonVariants } from "../button";
+import { Button, buttonVariants } from "../button";
 import { ActionGroup } from "./ActionGroup";
 
 const meta = {
@@ -33,10 +33,8 @@ export const Stacked: Story = { args: { layout: "stacked" } };
 const openEditor = fn();
 const pairActions = (
   <>
-    <Button onClick={openEditor} presentation="expressive">
-      Edit project
-    </Button>
-    <a className={expressiveButtonVariants({ variant: "outline" })} href="#project-preview">
+    <Button onClick={openEditor}>Edit project</Button>
+    <a className={buttonVariants({ variant: "outline" })} href="#project-preview">
       Preview project
     </a>
   </>

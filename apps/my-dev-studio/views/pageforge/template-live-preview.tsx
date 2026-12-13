@@ -54,7 +54,7 @@ export function TemplateLivePreview({
     <main className="w-full" id="admin-content" tabIndex={-1}>
       <header className="flex flex-col items-center justify-between gap-xs border-border border-b bg-card px-sm py-xs lg:flex-row lg:flex-wrap lg:gap-md lg:px-lg">
         <div className="flex flex-wrap items-center justify-center gap-xs">
-          <Button href={backHref} presentation="expressive" size="sm" variant="ghost">
+          <Button href={backHref} size="sm" variant="ghost">
             Back
           </Button>
           <h1 className="font-medium text-sm">{label}</h1>
@@ -65,7 +65,6 @@ export function TemplateLivePreview({
               aria-current={page.id === id ? "page" : undefined}
               href={pageHash(key)}
               key={id}
-              presentation="expressive"
               size="sm"
               variant={page.id === id ? "outline" : "ghost"}
             >
@@ -81,7 +80,7 @@ export function TemplateLivePreview({
             onAppearanceChange={setAppearance}
             onDeviceChange={setDevice}
           />
-          <Button href={`${backHref}#apply-template`} presentation="expressive" size="sm">
+          <Button href={`${backHref}#apply-template`} size="sm">
             Use template
           </Button>
         </div>

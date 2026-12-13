@@ -20,7 +20,7 @@ const item: BagCheckoutItem = {
 
 const meta = {
   component: BagCheckoutSection,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-commerce-catalogs-cart-checkout",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI Old/Sections/Commerce And Catalogs/Cart And Checkout/Bag Checkout Section",

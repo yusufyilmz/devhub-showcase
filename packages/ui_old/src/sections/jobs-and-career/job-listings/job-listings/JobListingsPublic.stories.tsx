@@ -37,7 +37,7 @@ const meta = {
     title: "Public job listings",
   },
   component: JobListingsPublic,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-public-job-listings",
   parameters: {
     design: {

@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Save } from "lucide-react";
+import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import type { StudioChatScreenOptions } from "../types";
@@ -71,6 +72,13 @@ export const Empty: Story = {
       type: "figma",
       url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1928-1531",
     },
+  },
+  play: async ({ canvas }) => {
+    const heading = canvas.getByRole("heading", {
+      level: 1,
+      name: "Where would you like to start?",
+    });
+    await expect(heading).toHaveAttribute("data-heading-variant", "theme-accent");
   },
 };
 export const PortfolioVisitor: Story = {

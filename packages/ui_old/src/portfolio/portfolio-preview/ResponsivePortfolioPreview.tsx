@@ -52,7 +52,7 @@ export function ResponsivePortfolioPreview({
     const observer = new MutationObserver(sync);
     observer.observe(document.head, { childList: true });
     observer.observe(document.documentElement, {
-      attributeFilter: ["data-theme"],
+      attributeFilter: ["data-mode"],
       attributes: true,
     });
     return () => observer.disconnect();

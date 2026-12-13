@@ -8,7 +8,7 @@ import { Image as ImageIcon, Send, Smile, ThumbsUp, X } from "lucide-react";
 import { Button } from "../../actions/button";
 import { Avatar, AvatarFallback, AvatarImage } from "../../core/avatar";
 import { Skeleton } from "../../core/skeleton";
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 
 export type CommentData = {
   author: string;

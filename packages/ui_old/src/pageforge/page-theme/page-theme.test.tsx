@@ -14,18 +14,18 @@ describe("PageForge theme", () => {
     const matchMedia = vi.fn(() => media);
     vi.stubGlobal("matchMedia", matchMedia);
     render(
-      <div data-theme="light">
+      <div data-mode="light">
         <PageForgeTheme data-testid="system-site" theme="system" />
         <PageForgeTheme data-testid="fixed-site" theme="light" />
       </div>,
     );
     expect(matchMedia).toHaveBeenCalledWith("(prefers-color-scheme: dark)");
-    expect(screen.getByTestId("system-site").getAttribute("data-theme")).toBe("dark");
-    expect(screen.getByTestId("fixed-site").getAttribute("data-theme")).toBe("light");
+    expect(screen.getByTestId("system-site").getAttribute("data-mode")).toBe("dark");
+    expect(screen.getByTestId("fixed-site").getAttribute("data-mode")).toBe("light");
     act(() => {
       media.matches = false;
       media.dispatchEvent(new Event("change"));
     });
-    expect(screen.getByTestId("system-site").getAttribute("data-theme")).toBe("light");
+    expect(screen.getByTestId("system-site").getAttribute("data-mode")).toBe("light");
   });
 });

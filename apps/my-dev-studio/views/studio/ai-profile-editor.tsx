@@ -60,12 +60,7 @@ export function AiProfileEditor({ managedId }: { managedId?: string }) {
           includes your full saved document for the future studio assistant. This screen does not
           enable public chat.
         </p>
-        <Button
-          onClick={() => setRefresh((value) => value + 1)}
-          presentation="expressive"
-          type="button"
-          variant="subtle"
-        >
+        <Button onClick={() => setRefresh((value) => value + 1)} type="button" variant="subtle">
           Reload saved AI profile
         </Button>
         <LibraryLabel className="editor-checkbox flex items-center gap-2.5 text-xs text-muted-foreground [&_input]:size-4 [&_input]:accent-primary">

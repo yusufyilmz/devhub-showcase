@@ -14,8 +14,8 @@ export function ThemePreview({ profile, mode }: ThemePreviewOptions) {
     <section
       aria-label="Portfolio theme preview"
       className={themePreviewStyles.element1}
+      data-mode={mode}
       data-portfolio-theme={theme}
-      data-theme={mode}
       style={themePreviewStyle(theme, accent)}
     >
       <p className={themePreviewStyles.element2}>{profile.location}</p>

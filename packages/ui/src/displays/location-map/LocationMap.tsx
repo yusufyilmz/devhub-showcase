@@ -157,7 +157,6 @@ export function LocationMapSurface({
               <Button
                 className="h-auto min-h-10 min-w-0 max-w-full whitespace-normal"
                 onClick={onLoadMap}
-                presentation="expressive"
                 size="sm"
                 startIcon={<MapPin />}
                 type="button"

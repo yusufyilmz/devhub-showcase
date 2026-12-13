@@ -79,7 +79,7 @@ export const LocationAndOpeningHours: Story = {
       title: "Come and find us",
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: approvedViewport,
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "Come and find us" });
@@ -140,7 +140,7 @@ export const VisitAndBooking: Story = {
       title: "Come in",
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: approvedViewport,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("region", { name: "Come in" })).toHaveAttribute(
@@ -173,7 +173,7 @@ export const VisitDetails: Story = {
       title: "Planning your visit",
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: approvedViewport,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("region", { name: "Planning your visit" })).toHaveAttribute(

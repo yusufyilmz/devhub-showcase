@@ -8,7 +8,7 @@ const meta = {
     level: "Native",
   },
   component: LanguageItem,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-languages-item",
   title: "UI Old/Sections/Portfolio And Resume/Languages/Language Item",
 } satisfies Meta<typeof LanguageItem>;

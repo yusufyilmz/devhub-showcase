@@ -6,11 +6,13 @@ import type { ThemeScopeValue } from "./types";
 
 export const ThemeScopeContext = createContext<ThemeScopeValue | null>(null);
 
-export function themeScopeAttributes({ mode, brand, appearance }: ThemeScopeValue) {
+export function themeScopeAttributes({ mode, theme, brand, appearance }: ThemeScopeValue) {
   const attributes: Record<`data-${string}`, string> = {};
-  if (mode) attributes["data-theme"] = mode;
+  if (mode) attributes["data-mode"] = mode;
+  if (theme) attributes["data-theme"] = theme;
   if (brand) attributes["data-brand"] = brand;
   for (const [key, value] of Object.entries(appearance)) {
+    if (key === "mode" || key === "theme" || key === "brand") continue;
     if (value) attributes[`data-${key === "container" ? "container-size" : key}`] = value;
   }
   const scale = Number(appearance.scale);
@@ -29,7 +31,7 @@ export function useThemeScopeValue() {
 
 /**
  * Attributes for portal content, which mounts outside the scope's element. No `className`,
- * so spreading them keeps the element's own classes; `data-theme` carries the mode.
+ * so spreading them keeps the element's own classes; `data-mode` carries the mode.
  */
 export function useThemeScope() {
   const scope = useContext(ThemeScopeContext);

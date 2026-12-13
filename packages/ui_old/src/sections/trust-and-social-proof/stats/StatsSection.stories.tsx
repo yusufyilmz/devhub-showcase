@@ -34,7 +34,7 @@ export const MetricIndex: Story = {
       options: { ...meta.args.section.options, layout: "stats-metric-index" },
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "Atlas in numbers" });
     await expect(region).toHaveAttribute("data-section-layout", "stats-metric-index");
@@ -53,7 +53,7 @@ export const SummaryBand: Story = {
       options: { ...meta.args.section.options, layout: "stats-summary-band" },
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "Atlas in numbers" });
     await expect(region).toHaveAttribute("data-section-layout", "stats-summary-band");

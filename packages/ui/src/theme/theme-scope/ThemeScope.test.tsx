@@ -44,8 +44,8 @@ describe("ThemeScope", () => {
   });
 
   it("renders two independent previews without writing the document root", () => {
-    root.dataset.theme = "dark";
-    root.dataset.brand = "platform";
+    root.dataset.mode = "dark";
+    root.dataset.theme = "platform";
     const before = root.outerHTML.split(">")[0];
     render(
       <>
@@ -65,12 +65,12 @@ describe("ThemeScope", () => {
     );
     const editor = screen.getByTestId("editor");
     const published = screen.getByTestId("published");
-    expect([editor.dataset.theme, editor.dataset.brand, editor.dataset.spacing]).toEqual([
+    expect([editor.dataset.mode, editor.dataset.brand, editor.dataset.spacing]).toEqual([
       "light",
       "emerald",
       "compact",
     ]);
-    expect([published.dataset.theme, published.dataset.brand, published.dataset.spacing]).toEqual([
+    expect([published.dataset.mode, published.dataset.brand, published.dataset.spacing]).toEqual([
       "dark",
       "violet",
       "spacious",
@@ -90,12 +90,43 @@ describe("ThemeScope", () => {
     );
     for (const element of [screen.getByTestId("inner"), screen.getByTestId("portal")]) {
       expect([
-        element.dataset.theme,
+        element.dataset.mode,
         element.dataset.brand,
         element.dataset.radius,
         element.dataset.spacing,
       ]).toEqual(["light", "emerald", "pill", "compact"]);
     }
+  });
+
+  it("inherits the named theme independently of mode in nested scopes and portals", () => {
+    root.dataset.theme = "platform";
+    root.dataset.mode = "dark";
+    render(
+      <ThemeScope data-testid="outer" theme="studio">
+        <ThemeScope mode="light">
+          <Portal />
+        </ThemeScope>
+      </ThemeScope>,
+    );
+    expect(screen.getByTestId("outer").dataset).toMatchObject({ mode: "dark", theme: "studio" });
+    const portal = screen.getByTestId("portal");
+    expect(portal.dataset).toMatchObject({ mode: "light", theme: "studio" });
+    expect(portal.hasAttribute("data-brand")).toBe(false);
+  });
+
+  it("keeps explicit colors when a full appearance object is passed to the scope", () => {
+    const appearance = { brand: "pink", mode: "system", spacing: "compact", theme: "platform" };
+    render(
+      <ThemeScope appearance={appearance} brand="blue" mode="light" theme="studio">
+        <Portal />
+      </ThemeScope>,
+    );
+    expect(screen.getByTestId("portal").dataset).toMatchObject({
+      brand: "blue",
+      mode: "light",
+      spacing: "compact",
+      theme: "studio",
+    });
   });
 
   it("does not replace a portal element's own classes", () => {
@@ -108,7 +139,7 @@ describe("ThemeScope", () => {
   });
 
   it("takes the missing half of a color pair from the document root and follows it", async () => {
-    root.dataset.theme = "dark";
+    root.dataset.mode = "dark";
     root.dataset.brand = "sand";
     render(
       <>
@@ -117,17 +148,17 @@ describe("ThemeScope", () => {
       </>,
     );
     expect(screen.getByTestId("mode-only").dataset.brand).toBe("sand");
-    expect(screen.getByTestId("brand-only").dataset.theme).toBe("dark");
+    expect(screen.getByTestId("brand-only").dataset.mode).toBe("dark");
     await act(async () => {
-      root.dataset.theme = "light";
+      root.dataset.mode = "light";
     });
-    expect(screen.getByTestId("brand-only").dataset.theme).toBe("light");
+    expect(screen.getByTestId("brand-only").dataset.mode).toBe("light");
   });
 
   it("leaves colors alone when only density changes", () => {
     render(<ThemeScope appearance={{ spacing: "compact" }} data-testid="density" />);
     const element = screen.getByTestId("density");
-    expect(element.hasAttribute("data-theme")).toBe(false);
+    expect(element.hasAttribute("data-mode")).toBe(false);
     expect(element.hasAttribute("data-brand")).toBe(false);
     expect(element.className).not.toContain("bg-background");
   });
@@ -157,7 +188,7 @@ describe("ThemeScope", () => {
 
   it("renders the chosen values on the server", () => {
     const html = renderToString(<ThemeScope brand="emerald" mode="dark" />);
-    expect(html).toContain('data-theme="dark"');
+    expect(html).toContain('data-mode="dark"');
     expect(html).toContain('data-brand="emerald"');
   });
 });

@@ -1,5 +1,7 @@
 "use client";
 
+import "../chat-motion.css";
+
 import { type ReactNode, type Ref, useId, useRef } from "react";
 
 import { cn } from "cn";
@@ -59,9 +61,7 @@ function ChatWindowIntro({
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <header className="flex flex-col items-center gap-4 text-center">
-      <div className="grid size-16.5 place-items-center rounded-2xl border border-border bg-card shadow-sm">
-        <AssistantGlyph size={32} />
-      </div>
+      <AssistantGlyph className="chat-window-sparkle" size={32} />
       {eyebrow && (
         <Typography
           as="p"
@@ -134,8 +134,8 @@ export function ChatWindow({
     <section
       aria-labelledby={started ? undefined : titleId}
       className={cn(
-        "@container mx-auto w-full max-w-[774px] min-w-0 rounded-2xl border border-border bg-background text-foreground",
-        fit && "h-full min-h-0 overflow-y-auto",
+        "@container mx-auto w-full max-w-[774px] min-w-0 rounded-2xl border border-border bg-background text-foreground shadow-lg",
+        fit && "flex h-full min-h-0 flex-col overflow-y-auto",
         className,
       )}
       data-context={context}
@@ -143,41 +143,54 @@ export function ChatWindow({
       data-started={started}
     >
       <div
-        className={cn("flex min-w-0 flex-col gap-6 px-4 py-6 @min-[600px]:px-6", fit && "h-full")}
-      >
-        {started ? (
-          <section
-            aria-label={threadLabel}
-            className={cn(
-              "grid min-w-0 grid-cols-1 content-start gap-3.5",
-              fit && "min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1",
-            )}
-            data-slot="chat-window-thread"
-            ref={threadRef}
-            tabIndex={fit ? 0 : undefined}
-          >
-            {children}
-          </section>
-        ) : (
-          <ChatWindowIntro
-            context={context}
-            description={description}
-            eyebrow={eyebrow}
-            headingLevel={headingLevel}
-            title={title}
-            titleAccent={titleAccent}
-            titleId={titleId}
-          />
+        className={cn(
+          "flex min-w-0 flex-col px-4 pb-6 @min-[600px]:px-6",
+          started ? "gap-2 pt-2" : "gap-6 pt-6",
+          fit && "min-h-0 flex-1",
         )}
+      >
+        <div
+          className={cn(
+            "flex min-w-0 flex-col",
+            started ? "gap-1.5" : "gap-6",
+            started && fit && "min-h-0 flex-1",
+          )}
+        >
+          {started ? (
+            <section
+              aria-label={threadLabel}
+              className={cn(
+                "grid min-w-0 grid-cols-1 content-start gap-3.5",
+                fit &&
+                  "min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1 pb-0.5 [--scroll-fade-reveal:0.625rem] [--scroll-fade-size:0.625rem] supports-[animation-timeline:scroll()]:scroll-fade-y",
+              )}
+              data-slot="chat-window-thread"
+              ref={threadRef}
+              tabIndex={fit ? 0 : undefined}
+            >
+              {children}
+            </section>
+          ) : (
+            <ChatWindowIntro
+              context={context}
+              description={description}
+              eyebrow={eyebrow}
+              headingLevel={headingLevel}
+              title={title}
+              titleAccent={titleAccent}
+              titleId={titleId}
+            />
+          )}
 
-        <ChatInput
-          {...composerProps}
-          badge={badge}
-          className={cn("shrink-0", composerClassName)}
-          hint={hint}
-          inputRef={inputRef}
-          layout="stacked"
-        />
+          <ChatInput
+            {...composerProps}
+            badge={badge}
+            className={cn("shrink-0", composerClassName)}
+            hint={hint}
+            inputRef={inputRef}
+            layout="stacked"
+          />
+        </div>
 
         {status && <div className="shrink-0 text-center text-sm">{status}</div>}
         {!started && (
@@ -195,7 +208,7 @@ export function ChatWindow({
         )}
         {note ? (
           <ChatNote
-            className="mx-auto min-h-6 shrink-0 justify-center"
+            className="mx-auto shrink-0 items-center text-center"
             details={footer}
             detailsLabel={detailsLabel}
             note={note}

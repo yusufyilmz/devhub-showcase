@@ -55,7 +55,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const TwoOffers: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const table = canvas.getByRole("table", { name: "Workshop offer comparison" });
     const followUp = within(table).getByRole("row", { name: /Follow-up call/ });
@@ -82,7 +82,7 @@ export const CompactOptionalFields: Story = {
       </div>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const first = canvas.getByRole("columnheader", { name: /Essentials/ });
     const second = canvas.getByRole("columnheader", { name: /Kolaylaştırıcılı/ });
@@ -134,7 +134,7 @@ export const ProjectOffers: Story = {
       "Prices are per project. Your proposal confirms the final scope and any applicable taxes.",
     title: "Compare offers",
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const complete = canvas.getByRole("columnheader", { name: /Complete/ });
     await expect(within(complete).getByRole("link")).toHaveAttribute("href", "/enquire/complete");

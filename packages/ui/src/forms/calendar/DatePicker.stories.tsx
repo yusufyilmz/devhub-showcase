@@ -10,7 +10,7 @@ const meta = {
   args: { defaultMonth: new Date(2026, 11, 1), mode: "single" },
   component: DatePicker,
   id: "ui-forms-calendar",
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Calendar/Date Picker",
 } satisfies Meta<typeof DatePicker>;

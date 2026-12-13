@@ -118,6 +118,7 @@ type Story = StoryObj<typeof meta>;
 export const Demo: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("combobox", { name: "Color mode" })).toBeVisible();
+    await expect(canvas.getByRole("combobox", { name: "Icon color" })).toBeVisible();
     await expect(canvas.getByRole("combobox", { name: "Palette" })).toBeVisible();
   },
 };

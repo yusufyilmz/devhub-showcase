@@ -360,7 +360,7 @@ export function NavigationDarkReview() {
   const [mode, setMode] = useState<ThemeScopeMode>("dark");
 
   return (
-    <ThemeScope brand="platform" className="rounded-xl border border-border p-md" mode={mode}>
+    <ThemeScope className="rounded-xl border border-border p-md" mode={mode} theme="platform">
       <SkipLink href="#navigation-review-content" />
       <main className="grid gap-lg" id="navigation-review-content" tabIndex={-1}>
         <Typography as="h1" className="text-2xl font-semibold" variant="inherit">

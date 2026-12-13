@@ -6,7 +6,7 @@
 
 /* Resolve legacy product names where a page or preview selects its semantic palette. */
 :root,
-:where([data-theme], [data-brand], [data-portfolio-theme]) {
+:where(:is([data-mode="light"], [data-mode="dark"]), [data-brand], [data-portfolio-theme]) {
   --bg: var(--background);
   --surface: var(--card);
   --surface-soft: var(--secondary);

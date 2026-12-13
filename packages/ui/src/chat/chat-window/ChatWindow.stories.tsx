@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { cn } from "cn";
-import { expect, fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { figmaDesign } from "../../story-helpers/figmaDesign";
@@ -115,6 +115,16 @@ const phone = { isRotated: false, value: "phone" };
 
 export const Default: Story = { parameters: { design: figmaDesign("998:21008") } };
 
+export const ReducedMotion: Story = {
+  globals: { motion: "reduced" },
+  play: async ({ canvas }) => {
+    const welcome = canvas.getByRole("region", { name: "Where would you like to start?" });
+    const sparkle = welcome.querySelector(".chat-window-sparkle");
+    if (!sparkle) throw new Error("Missing welcome sparkle");
+    await expect(getComputedStyle(sparkle).animationDuration).toBe("0s");
+  },
+};
+
 export const StudioCompact: Story = {
   globals: { viewport: phone },
   parameters: { design: figmaDesign("998:21088") },
@@ -156,6 +166,7 @@ export const Conversation: Story = {
     composer: { ...meta.args.composer, placeholder: "Ask a follow-up…" },
     context: "portfolio",
     fit: true,
+    note: "Uses published portfolio content.",
     started: true,
   },
   parameters: { design: figmaDesign("1690:3110") },
@@ -163,8 +174,28 @@ export const Conversation: Story = {
 
 export const PortfolioConversationCompact: Story = {
   ...Conversation,
+  args: { ...Conversation.args, className: "h-auto max-h-full" },
   globals: { viewport: phone },
   parameters: { design: figmaDesign("1690:3145") },
+  play: async ({ canvas }) => {
+    const thread = canvas.getByRole("region", { name: "Conversation" });
+    const latest = canvas.getByText(/^Alex designed Atlas/);
+    const composer = canvas.getByRole("textbox").closest('[data-slot="chat-input"]');
+    if (!composer) throw new Error("Missing chat composer");
+    const threadBottom = thread.getBoundingClientRect().bottom;
+    await expect(composer.getBoundingClientRect().top - threadBottom).toBeCloseTo(6, 0);
+    thread.scrollTop = thread.scrollHeight;
+    await expect(latest.getBoundingClientRect().bottom).toBeLessThanOrEqual(threadBottom);
+    thread.scrollTop = 0;
+
+    const note = canvas.getByText("Uses published portfolio content.");
+    await expect(
+      note.getBoundingClientRect().top - composer.getBoundingClientRect().bottom,
+    ).toBeCloseTo(8, 0);
+    await expect(
+      canvas.queryByRole("button", { name: /about.*assistant|about portfolio/i }),
+    ).not.toBeInTheDocument();
+  },
 };
 
 export const StudioConversation: Story = {
@@ -244,6 +275,17 @@ export const Streaming: Story = {
     await userEvent.click(next);
     await expect(canvas.getByText("Relevant experience")).toBe(reply);
     await expect(thread.scrollTop).toBe(42);
+
+    const bottomFade = () =>
+      Number.parseFloat(getComputedStyle(thread).getPropertyValue("--scroll-fade-b"));
+    await waitFor(() => expect(bottomFade()).toBeGreaterThan(0));
+    thread.scrollTop = thread.scrollHeight;
+    await waitFor(() => expect(bottomFade()).toBeLessThan(0.5));
+    await waitFor(() =>
+      expect(reply.getBoundingClientRect().bottom).toBeLessThan(
+        thread.getBoundingClientRect().bottom,
+      ),
+    );
   },
   render: (args) => <StreamingThread {...args} />,
 };

@@ -165,11 +165,7 @@ export function AssistantView({
       tabIndex={-1}
     >
       <div>
-        <Button
-          href={target ? pagePath(target.siteId, target.pageId) : sitesPath}
-          presentation="expressive"
-          variant="link"
-        >
+        <Button href={target ? pagePath(target.siteId, target.pageId) : sitesPath} variant="link">
           {target ? "Back to page editor" : "All sites"}
         </Button>
         <h1 className="text-3xl font-semibold">

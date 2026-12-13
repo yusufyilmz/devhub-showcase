@@ -83,13 +83,13 @@ export const AvailabilityWindows: Story = {
 };
 
 export const ThemeLight: Story = {
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   render: () => <ThemeSpecimens />,
 };
 
 export const ThemeDark: Story = {
   ...ThemeLight,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
 };
 
 export const Fitness: Story = {

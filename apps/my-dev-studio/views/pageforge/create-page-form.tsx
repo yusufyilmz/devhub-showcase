@@ -39,7 +39,7 @@ export function CreatePageForm({
       id="admin-content"
       tabIndex={-1}
     >
-      <Button className="w-fit" href={back} presentation="expressive" variant="link">
+      <Button className="w-fit" href={back} variant="link">
         {labels.back}
       </Button>
       <div>

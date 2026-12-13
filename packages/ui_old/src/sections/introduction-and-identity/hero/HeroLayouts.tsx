@@ -3,7 +3,7 @@
 import { type ReactNode, useId } from "react";
 
 import { StudioButton } from "../../../actions/studio-button";
-import { Input } from "../../../forms/input/input";
+import { Input } from "../../../forms/input/Input";
 import { Label } from "../../../forms/label";
 import { HeroBlock } from "./hero-section/HeroBlock";
 

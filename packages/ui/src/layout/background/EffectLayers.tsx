@@ -7,10 +7,16 @@ import { OrbitArtwork } from "./OrbitArtwork";
 import { layerBase } from "./styles";
 import type { BackgroundEffect, BackgroundImage } from "./types";
 
-/** Light and texture drawn by theme `effects.css`, keyed on `data-background-effect`. */
-export function EffectLayer({ effect }: { effect: BackgroundEffect }) {
+/** Light and texture drawn by theme `effects/backgrounds.css`, keyed on `data-background-effect`. */
+export function EffectLayer({
+  as: Element = "div",
+  effect,
+}: {
+  as?: "div" | "span";
+  effect: BackgroundEffect;
+}) {
   return (
-    <div
+    <Element
       aria-hidden="true"
       className={cn(layerBase)}
       data-background-effect={effect}
@@ -18,11 +24,11 @@ export function EffectLayer({ effect }: { effect: BackgroundEffect }) {
     >
       {effect === "milky-way" ? <OrbitArtwork /> : null}
       {effect === "login-orbit" ? <LoginOrbitArtwork /> : null}
-    </div>
+    </Element>
   );
 }
 
-/** Monochrome SVG artwork drawn by theme `effects.css`, keyed on `data-background-image`. */
+/** Monochrome SVG artwork drawn by theme `effects/backgrounds.css`, keyed on `data-background-image`. */
 export function ImageLayer({ image }: { image: BackgroundImage }) {
   return (
     <div

@@ -72,7 +72,7 @@ Keep a value when no token matches it (for example fixed 6px padding or `min-h-[
 
 ### Spacing conversions
 
-Use the exact utilities declared in [spacing-utilities.css](../../packages/theme/src/tokens/spacing-utilities.css). Convert both `gap-(--spacing-md)` and `gap-[var(--spacing-md)]` to `gap-md`. Apply the same rule to every supported padding and margin direction. Keep responsive prefixes, state variants and selectors. Write complete class names in static maps so Tailwind finds them.
+Use the exact utilities declared in [spacing-utilities.css](../../packages/theme/src/tokens/sizing/spacing-utilities.css). Convert both `gap-(--spacing-md)` and `gap-[var(--spacing-md)]` to `gap-md`. Apply the same rule to every supported padding and margin direction. Keep responsive prefixes, state variants and selectors. Write complete class names in static maps so Tailwind finds them.
 
 | Prefix           | Available suffixes                              |
 | ---------------- | ----------------------------------------------- |
@@ -82,7 +82,7 @@ Use the exact utilities declared in [spacing-utilities.css](../../packages/theme
 | `pb`, `mx`, `my` | `xs`, `sm`, `md`, `lg`                          |
 | `m`              | `xs`, `sm`, `md`, `lg`, `xl`                    |
 
-For density-aware spacing, match the comfortable value in [appearance.css](../../packages/theme/src/tokens/appearance.css). At a 16px root, 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px map to `xs` / `s` / `sm` / `md` / `lg` / `xl` / `2xl` / `3xl`. Keep the variable form for missing combinations such as `gap-y-(--spacing-sm)`, `pb-(--spacing-s)` and `ml-(--spacing-md)`. Preserve zero, auto, fixed geometry, deliberate offsets and sizes without an exact match.
+For density-aware spacing, match the comfortable value in [spacing.css](../../packages/theme/src/tokens/sizing/spacing.css). At a 16px root, 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px map to `xs` / `s` / `sm` / `md` / `lg` / `xl` / `2xl` / `3xl`. Keep the variable form for missing combinations such as `gap-y-(--spacing-sm)`, `pb-(--spacing-s)` and `ml-(--spacing-md)`. Preserve zero, auto, fixed geometry, deliberate offsets and sizes without an exact match.
 
 Use the [UI v2 class merger](../../packages/ui/src/theme/cn.ts) for named spacing and caller overrides. Check computed styles at compact, comfortable and spacious densities. Verify that `gap-0`, `p-0` and axis-specific spacing still win. Check for clipping, overflow and changes to hit targets.
 
@@ -92,11 +92,11 @@ Use a [scoped Figma lookup](../../packages/ui/tools/design-library.md#look-up-on
 
 | Area | Figma checks | Theme and browser checks |
 | --- | --- | --- |
-| Colour | Palette / Semantic roles and Brand themes. Check text, fills, strokes, icons and gradient stops. | `data-theme`, `data-brand`, `data-accent`, `data-portfolio-theme` and applicable surface or companion settings. Pair `background`, `card`, `popover`, `primary` and `muted` with their correct foregrounds. Check `border`, `input`, `ring` and status roles. |
+| Colour | Use Theme for Platform or Studio, Mode for Light or Dark and Brand for the primary and focus colors. Check text, fills, strokes, icons and gradient stops. | `data-theme`, `data-mode`, `data-brand`, `data-accent`, `data-portfolio-theme` and applicable surface or companion settings. Pair `background`, `card`, `popover`, `primary` and `muted` with their correct foregrounds. Check `border`, `input`, `ring` and status roles. |
 | Typography | Inspect mixed ranges separately. Check text styles, family, weight, size, line height, letter spacing and root scale. | `data-font`, `data-font-size`, `data-scale`, `data-weight`, `data-line-height`, `data-tracking`. Check `--font-*`, `--text-*`, `--tracking`, wrapping, truncation, baseline and intentional display type. |
-| Layout | Spacing / Density on horizontal and vertical padding, gaps, rows, grids and responsive groups. Inspect negative offsets and zero gaps. | `data-spacing`, `data-container-size` (preference `container`), min/max width, wrapping, stacking and overflow. Test the actual parent width as well as the viewport. |
-| Corners and outlines | Radius / Corner radius per corner and Border / Width per side. Preserve asymmetric corners, pills, circles, image masks, fixed strokes and borderless states. | `data-radius` → `--radius-scale`, `--radius-*`. `data-border` → `--border-width`. Check inside strokes and focus outlines independently. |
-| Surface | Effects / Shadow strength, Backdrop blur, Perspective and Opacity / Level. Check gradient direction, transparency and blending. | `data-shadow` → `--shadow-level`, `data-blur` → `--blur-level`, `data-opacity` → `--opacity-level`, `data-perspective` → `--perspective`. Check `data-gradient` separately from decorative gradient inputs. |
+| Layout | Spacing on horizontal and vertical padding, gaps, rows, grids and responsive groups. Inspect negative offsets and zero gaps. | `data-spacing`, `data-container-size` (preference `container`), min/max width, wrapping, stacking and overflow. Test the actual parent width as well as the viewport. |
+| Corners and outlines | Radius per corner and Border / Width per side. Preserve asymmetric corners, pills, circles, image masks, fixed strokes and borderless states. | `data-radius` → `--radius-scale`, `--radius-*`. `data-border` → `--border-width`. Check inside strokes and focus outlines independently. |
+| Surface | Shadow, Effects / Backdrop blur, Effects / Perspective and Opacity / Level. Check gradient direction, transparency and blending. | `data-shadow` → `--shadow-level`, `data-blur` → `--blur-level`, `data-opacity` → `--opacity-level`, `data-perspective` → `--perspective`. Check `data-gradient` separately from decorative gradient inputs. |
 
 When Figma edits are authorized, use `setBoundVariableForPaint` for eligible paints. Read back opacity, visibility and blend mode in Light and Dark. Preserve artwork, images, translucent overlays and nearly transparent blur layers. Keep the original paint if a binding changes alpha. Investigate `scaleFactor ≠ 1` against the real size variant and its consumers before changing any scale.
 
@@ -140,9 +140,9 @@ Check only relevant recipes. A Figma WEB binding alone does not establish a save
 
 ## 4. Effects in code
 
-1. Use [theme shadows](../../packages/theme/src/tokens/tailwind.css) from `shadow-xs` through `shadow-lg` for adjustable elevation. They scale with `--shadow-level`. The legacy `shadow-2xs` primitive has fixed opacity. Floating Navigation panels use the [shared XL recipe](../../packages/ui/src/navigation/menu-styles.ts). Lightbox uses `shadow-xl` in both sources. Cap ordinary elevation at `shadow-lg`.
+1. Use [theme shadows](../../packages/theme/src/tokens/appearance/shadow.css) from `shadow-xs` through `shadow-lg` for adjustable elevation. They scale with `--shadow-level`. The legacy `shadow-2xs` primitive has fixed opacity. Floating Navigation panels use the [shared XL recipe](../../packages/ui/src/navigation/menu-styles.ts). Lightbox uses `shadow-xl` in both sources. Cap ordinary elevation at `shadow-lg`.
 2. Replace raw elevation only when a theme utility preserves the approved treatment. Keep token-based inset rings, intentional primary glows and directional Sheet and Drawer shadows. Verify `shadow-none` and any other explicit opt-out.
-3. Trace the selected recipe in [effects.css](../../packages/theme/src/tokens/effects.css) and its timing in [motion.css](../../packages/theme/src/tokens/motion.css). Use `data-material`, `data-elevation`, `data-fill`, `data-border-effect`, `data-mask`, `data-lighting`, `data-background-effect` and `data-background-image` where supported. Inspect pseudo-elements, stacking, masks and pointer interception. Avoid copying recipes into component CSS.
+3. Trace the selected recipe in [effect recipes](../../packages/theme/src/tokens/effects/index.css) and its timing in [motion.css](../../packages/theme/src/tokens/motion.css). Use `data-material`, `data-elevation`, `data-fill`, `data-border-effect`, `data-mask`, `data-lighting`, `data-background-effect` and `data-background-image` where supported. Inspect pseudo-elements, stacking, masks and pointer interception. Avoid copying recipes into component CSS.
 4. Check the actual consumer of each value. For example, `data-elevation="ambient"` uses intensity inputs, while `shadow-md` uses shadow strength. Vary one axis at a time. A computed variable with no visible effect needs investigation.
 
 ## 5. Effects in Figma

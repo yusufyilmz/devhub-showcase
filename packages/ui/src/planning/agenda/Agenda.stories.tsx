@@ -151,7 +151,7 @@ type EventListStory = StoryObj<typeof eventListStory & { component: typeof Event
 export const EventsOnThisPage: EventListStory = {
   ...eventListStory,
   args: { ...eventListStory.args, className: "max-w-[884px] md:min-h-[412px]" },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
     await expect(canvas.getByText("10:00 · Mercat de Sant Antoni")).toBeVisible();

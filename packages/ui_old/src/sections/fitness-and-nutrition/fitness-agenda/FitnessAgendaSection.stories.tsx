@@ -44,7 +44,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-fitness-agenda",
   parameters: { layout: "fullscreen", pageCanvas: true },
   tags: ["autodocs"],

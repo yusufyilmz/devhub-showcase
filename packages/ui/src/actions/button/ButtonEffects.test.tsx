@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { Button } from "./index";
 
-describe("Button expressive presentation", () => {
+describe("Button appearance and motion", () => {
   afterEach(cleanup);
 
   it("is static by default: no shimmer, no spotlight, classic appearance", () => {
-    render(<Button presentation="expressive">Continue</Button>);
+    render(<Button>Continue</Button>);
     const button = screen.getByRole("button", { name: "Continue" });
     expect(button.getAttribute("data-appearance")).toBe("classic");
     expect(button.getAttribute("data-effect")).toBe("none");
@@ -16,22 +16,18 @@ describe("Button expressive presentation", () => {
   });
 
   it("adds the one-shot shimmer only on enabled, non-loading buttons", () => {
-    const { rerender } = render(
-      <Button effect="shimmer" presentation="expressive">
-        Continue
-      </Button>,
-    );
+    const { rerender } = render(<Button effect="shimmer">Continue</Button>);
     expect(screen.getByRole("button").classList.contains("motion-shimmer")).toBe(true);
 
     rerender(
-      <Button disabled effect="shimmer" presentation="expressive">
+      <Button disabled effect="shimmer">
         Continue
       </Button>,
     );
     expect(screen.getByRole("button").classList.contains("motion-shimmer")).toBe(false);
 
     rerender(
-      <Button effect="shimmer" loading presentation="expressive">
+      <Button effect="shimmer" loading>
         Continue
       </Button>,
     );
@@ -39,11 +35,7 @@ describe("Button expressive presentation", () => {
   });
 
   it("tracks the pointer for the spotlight effect", () => {
-    render(
-      <Button effect="spotlight" presentation="expressive">
-        Continue
-      </Button>,
-    );
+    render(<Button effect="spotlight">Continue</Button>);
     const button = screen.getByRole("button");
     expect(button.classList.contains("group/studio")).toBe(true);
     fireEvent.pointerMove(button, { clientX: 10, clientY: 4 });
@@ -53,7 +45,7 @@ describe("Button expressive presentation", () => {
 
   it("uses a shimmering gradient only on the Luminous outline, keeping the base surface", () => {
     render(
-      <Button appearance="luminous" presentation="expressive" variant="secondary">
+      <Button appearance="luminous" variant="secondary">
         Continue
       </Button>,
     );
@@ -67,7 +59,7 @@ describe("Button expressive presentation", () => {
 
   it("uses the translucent card tint and medium backdrop blur for Glass", () => {
     render(
-      <Button appearance="glass" presentation="expressive" variant="secondary">
+      <Button appearance="glass" variant="secondary">
         Continue
       </Button>,
     );
@@ -78,12 +70,7 @@ describe("Button expressive presentation", () => {
 
   it("replaces the start icon with a spinner while loading and keeps the label", () => {
     render(
-      <Button
-        loading
-        loadingLabel="Working…"
-        presentation="expressive"
-        startIcon={<span>icon</span>}
-      >
+      <Button loading loadingLabel="Working…" startIcon={<span>icon</span>}>
         Continue
       </Button>,
     );
@@ -95,13 +82,9 @@ describe("Button expressive presentation", () => {
   it("uses the large Studio sizes for primary and subtle, like the Figma master", () => {
     render(
       <>
-        <Button presentation="expressive">Primary</Button>
-        <Button presentation="expressive" variant="subtle">
-          Subtle
-        </Button>
-        <Button presentation="expressive" variant="outline">
-          Outline
-        </Button>
+        <Button>Primary</Button>
+        <Button variant="subtle">Subtle</Button>
+        <Button variant="outline">Outline</Button>
       </>,
     );
     const primary = screen.getByRole("button", { name: "Primary" });
@@ -115,17 +98,13 @@ describe("Button expressive presentation", () => {
   });
 
   it("keeps primary colour at reduced opacity when disabled or loading, but greys out other types", () => {
-    const { rerender } = render(
-      <Button disabled presentation="expressive">
-        Save
-      </Button>,
-    );
+    const { rerender } = render(<Button disabled>Save</Button>);
     let classes = screen.getByRole("button").className;
     expect(classes).toContain("disabled:opacity-60");
     expect(classes).not.toContain("disabled:bg-muted");
 
     rerender(
-      <Button disabled presentation="expressive" variant="outline">
+      <Button disabled variant="outline">
         Save
       </Button>,
     );
@@ -137,12 +116,8 @@ describe("Button expressive presentation", () => {
   it("uses muted text for the text type and foreground text for links", () => {
     render(
       <>
-        <Button presentation="expressive" variant="text">
-          Text
-        </Button>
-        <Button presentation="expressive" variant="link">
-          Link
-        </Button>
+        <Button variant="text">Text</Button>
+        <Button variant="link">Link</Button>
       </>,
     );
     expect(screen.getByRole("button", { name: "Text" }).className).toContain(
@@ -154,24 +129,16 @@ describe("Button expressive presentation", () => {
   });
 
   it("applies the motion preset only to enabled buttons", () => {
-    const { rerender } = render(
-      <Button motion="lift" presentation="expressive">
-        Go
-      </Button>,
-    );
+    const { rerender } = render(<Button motion="lift">Go</Button>);
     const button = screen.getByRole("button");
     expect(button.getAttribute("data-motion")).toBe("lift");
     expect(button.classList.contains("motion-lift")).toBe(true);
 
-    rerender(
-      <Button motion="glow" presentation="expressive">
-        Go
-      </Button>,
-    );
+    rerender(<Button motion="glow">Go</Button>);
     expect(screen.getByRole("button").getAttribute("data-motion")).toBe("glow");
 
     rerender(
-      <Button disabled motion="sweep" presentation="expressive">
+      <Button disabled motion="sweep">
         Go
       </Button>,
     );
@@ -180,16 +147,16 @@ describe("Button expressive presentation", () => {
 
   it("keeps the loading spinner inside an unstyled button", () => {
     render(
-      <Button loading presentation="expressive" variant="unstyled">
+      <Button loading variant="unstyled">
         Raw
       </Button>,
     );
     expect(screen.getByRole("button").classList.contains("relative")).toBe(true);
   });
 
-  it("lets an unstyled button lay out its own children, so grid tiles work", () => {
+  it("lets an unstyled button lay out its own children", () => {
     render(
-      <Button className="grid" presentation="expressive" variant="unstyled">
+      <Button className="grid" variant="unstyled">
         <span data-testid="sample" />
         <span>Label</span>
       </Button>,
@@ -198,11 +165,7 @@ describe("Button expressive presentation", () => {
   });
 
   it("leaves sizing and decoration to the caller when unstyled", () => {
-    render(
-      <Button presentation="expressive" variant="unstyled">
-        Raw
-      </Button>,
-    );
+    render(<Button variant="unstyled">Raw</Button>);
     const button = screen.getByRole("button");
     expect(button.getAttribute("data-variant")).toBe("unstyled");
     expect(button.classList.contains("motion-press")).toBe(false);

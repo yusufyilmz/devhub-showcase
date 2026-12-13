@@ -43,9 +43,8 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
     const resolved = mode === "system"
       ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
       : mode;
-    root.dataset.theme = resolved;
+    root.dataset.mode = resolved;
     root.classList.toggle("dark", resolved === "dark");
-    const preferences = { ...state?.themePreferences, ...account?.themePreferences };
     const options = ${JSON.stringify(appearanceOptions)};
     const aliases = ${JSON.stringify(themePreferenceAliases)};
     const portfolioThemes = ${JSON.stringify(
@@ -53,20 +52,20 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
         portfolioThemes.map((theme) => [theme.id, getPortfolioThemeVariables(theme.id)]),
       ),
     )};
+    const preferences = { ...state?.themePreferences, ...account?.themePreferences };
     const defaults = {};
     for (const key of Object.keys(options)) {
-      if (key === "theme") continue;
+      if (key === "mode") continue;
       const value = preferences[key];
       const alias = Object.hasOwn(aliases[key] ?? {}, value) ? aliases[key][value] : undefined;
       if (!options[key].includes(value) && !(key === "spacing" && options[key].includes(alias))) continue;
+      if (key === "theme") {
+        if (root.dataset.theme) root.dataset.theme = value;
+        continue;
+      }
       if (key === "brand") {
-        defaults.brand = root.getAttribute("data-brand");
-        if (value === "studio" && defaults.brand === "platform") {
-          root.dataset.brand = value;
-        } else if (value !== "platform") {
-          root.dataset.accent = value;
-          root.removeAttribute("data-brand");
-        }
+        root.dataset.accent = value;
+        if (root.dataset.theme) root.dataset.brand = value;
         continue;
       }
       if (key === "portfolio-theme") {

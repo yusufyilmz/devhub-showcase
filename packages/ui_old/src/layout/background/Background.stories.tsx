@@ -530,7 +530,7 @@ function HeroEffectStory({ effect }: { effect: keyof typeof heroEffectCopy }) {
 }
 
 export const PlatformGradient: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('[data-slot="background"]')).toHaveClass(
       "bg-[image:var(--platform-background-gradient)]",
@@ -545,7 +545,7 @@ export const PlatformGradient: Story = {
 };
 
 export const MilkyWay: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvasElement }) => {
     const artwork = canvasElement.querySelector('[data-background-effect="milky-way"]');
     await expect(artwork).toHaveAttribute("aria-hidden", "true");
@@ -571,7 +571,7 @@ export const MilkyWayNarrow: Story = {
 
 export const MilkyWayLight: Story = {
   ...MilkyWay,
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
 };
 
 export const HeroMesh: Story = { render: () => <HeroEffectStory effect="mesh" /> };
@@ -584,7 +584,7 @@ export const HeroGrain: Story = { render: () => <HeroEffectStory effect="grain" 
 const heroEffects = ["waves", "mesh", "orbs", "grid", "spotlight", "grain"] as const;
 
 export const HeroEffects: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvasElement }) => {
     await expect(
       Array.from(canvasElement.querySelectorAll("[data-background-effect]"), (element) =>
@@ -603,7 +603,7 @@ export const HeroEffects: Story = {
 
 export const HeroEffectsLight: Story = {
   ...HeroEffects,
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
 };
 
 const imageBackgroundCopy = {

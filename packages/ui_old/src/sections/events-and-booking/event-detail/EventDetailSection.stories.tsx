@@ -58,7 +58,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Registration: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "Fieldwork in public space" });
     const registration = canvas.getByRole("link", { name: "Register with the organizer" });

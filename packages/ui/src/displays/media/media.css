@@ -5,11 +5,11 @@
   --media-motion: calc(var(--media-active) * var(--motion-scale, 1) * var(--motion-decor, 1));
   --media-duration: calc(var(--transition-base) * var(--motion-scale, 1));
 
-  :where([data-theme="dark"]) & {
+  :where([data-mode="dark"]) & {
     --media-stroke: var(--border);
   }
 
-  :where([data-theme="dark"][data-brand="platform"]) & {
+  :where([data-mode="dark"][data-theme="platform"]) & {
     --media-stroke: var(--clr-platform-dark-border-strong);
   }
 

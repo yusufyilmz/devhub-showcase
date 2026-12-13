@@ -10,7 +10,7 @@ import { Label } from "./index";
 const meta = {
   args: { children: "Project name" },
   component: Label,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Label",
 } satisfies Meta<typeof Label>;

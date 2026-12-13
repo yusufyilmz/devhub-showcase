@@ -24,8 +24,8 @@ export function preparePreviewFrame(
   root.dataset.portfolioTheme = appearance?.theme ?? "studio";
   root.dataset.accent = appearance?.accent ?? "cyan";
   const preferred = appearance?.defaultTheme ?? "system";
-  root.dataset.theme =
-    preferred === "system" ? (document.documentElement.dataset.theme ?? "light") : preferred;
+  root.dataset.mode =
+    preferred === "system" ? (document.documentElement.dataset.mode ?? "light") : preferred;
   const variables = {
     ...getPortfolioThemeVariables(appearance?.theme ?? "studio"),
     ...getPreviewAccent(appearance?.accent ?? "cyan"),

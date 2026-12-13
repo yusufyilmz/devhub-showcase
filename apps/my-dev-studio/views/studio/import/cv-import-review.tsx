@@ -133,7 +133,7 @@ export function CvImportReview({
           </ul>
         </div>
       )}
-      <Button disabled={!selected.length} onClick={onApply} presentation="expressive" type="button">
+      <Button disabled={!selected.length} onClick={onApply} type="button">
         Apply reviewed details to draft
       </Button>
       <p>Applying does not save or publish. Use Save changes when your draft is ready.</p>

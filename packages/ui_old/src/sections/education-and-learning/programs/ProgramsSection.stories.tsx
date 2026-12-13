@@ -28,7 +28,7 @@ const meta = {
     title: "What we do",
   },
   component: ProgramsSection,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-programs",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI Old/Sections/Education And Learning/Programs/Programs Section",

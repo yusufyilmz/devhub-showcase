@@ -38,7 +38,7 @@ const meta = {
     title: "Wobble cup",
   },
   component: ProductDetailSection,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-commerce-catalogs-product-detail",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI Old/Sections/Commerce And Catalogs/Product Detail/Product Detail Section",

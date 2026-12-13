@@ -10,7 +10,7 @@ export function SiteAppsView({ back, siteTitle }: { back: string; siteTitle: str
       tabIndex={-1}
     >
       <div className="grid gap-xs">
-        <Button className="w-fit" href={back} presentation="expressive" variant="link">
+        <Button className="w-fit" href={back} variant="link">
           {siteTitle}
         </Button>
         <h1 className="text-3xl font-semibold tracking-tight">App pages</h1>

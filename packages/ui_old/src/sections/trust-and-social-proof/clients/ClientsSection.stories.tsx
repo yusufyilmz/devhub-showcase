@@ -22,7 +22,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "Selected clients" });
     const [first, second] = canvas.getAllByRole("listitem");

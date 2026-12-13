@@ -16,12 +16,12 @@ export type SectionHeadingVariant =
 export type SectionHeadingProps = {
   id: string;
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   description?: string;
   level: SectionHeadingLevel;
   variant?: SectionHeadingVariant;
   layout?: "standalone" | "responsive";
-  accent?: string;
+  accent?: ReactNode;
   /** `gradient` pans the theme gradient across the accent line, or the whole title without one. */
   textEffect?: HeadingTextEffect;
   actions?: ReactNode;

@@ -24,7 +24,7 @@ export function ChatContextBadge({
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-bold whitespace-nowrap text-foreground",
+        "inline-flex h-7 items-center gap-1.5 rounded-lg border border-border bg-card shadow-sm px-2.5 text-xs font-bold whitespace-nowrap text-foreground",
         className,
       )}
       data-slot="chat-context-badge"

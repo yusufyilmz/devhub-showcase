@@ -57,7 +57,10 @@ export const Compact: Story = storyAtWidth(
   320,
   "İstanbul restoranları ve özel davetler için hazırlık sayfası",
 );
-export const Dark: Story = { ...storyAtWidth(734), globals: { brand: "platform", mode: "dark" } };
+export const Dark: Story = {
+  ...storyAtWidth(734),
+  globals: { brand: "default", mode: "dark", theme: "platform" },
+};
 export const Retry: Story = {
   args: { status: "failed" },
   play: async ({ args, canvas, userEvent }) => {

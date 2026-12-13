@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "./index";
 
 const tabsStory = {
   args: { defaultValue: "account" },
-  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "padded" },
 } satisfies Meta<typeof Tabs>;
 
 const meta = {

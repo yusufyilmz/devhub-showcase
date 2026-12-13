@@ -26,7 +26,7 @@ const optionSelectorStory = {
 
 const meta = {
   component: OptionSelector,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   subcomponents: { OptionSelectorOption },
   tags: ["autodocs"],
   title: "UI/Forms/Option Selector",

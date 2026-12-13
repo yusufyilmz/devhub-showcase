@@ -1,11 +1,20 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { ChatTyping } from "./ChatTyping";
 
 describe("ChatTyping", () => {
   afterEach(cleanup);
+
+  it("shares the dots with a single labelled status when users are provided", () => {
+    const { rerender } = render(<ChatTyping users={["Alex"]} />);
+    const status = screen.getByRole("status");
+    expect(status.textContent).toBe("Alex is typing...");
+    expect(status.querySelectorAll("[data-slot='chat-typing'] > span")).toHaveLength(3);
+    rerender(<ChatTyping users={[]} />);
+    expect(screen.queryByRole("status")).toBeNull();
+  });
 
   it("draws three decorative dots hidden from assistive technology", () => {
     const { container } = render(<ChatTyping />);

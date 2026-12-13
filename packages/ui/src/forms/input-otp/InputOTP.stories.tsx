@@ -9,7 +9,7 @@ import { InputOTP } from "./index";
 const meta = {
   args: { "aria-label": "Verification code" },
   component: InputOTP,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Input OTP",
 } satisfies Meta<typeof InputOTP>;

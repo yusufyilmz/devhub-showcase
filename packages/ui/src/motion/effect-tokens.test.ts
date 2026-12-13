@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
 import { effectGroups, effectOptions } from "@shared/config/theme";
 
-const file = resolve(import.meta.dirname, "../../../theme/src/tokens/effects.css");
+const file = resolve(import.meta.dirname, "../../../theme/src/tokens/effects/index.css");
 
 function levels(css: string) {
   const blocks = new Map<string, Map<string, string>>();
@@ -53,7 +53,12 @@ function recipeReads(css: string, attr: string, prefix: string) {
 }
 
 describe("shared effect tokens", async () => {
-  const effects = await readFile(file, "utf8");
+  // Inspect the source rules before Tailwind nests color-mix fallbacks in @supports.
+  const index = await readFile(file, "utf8");
+  const imports = Array.from(index.matchAll(/@import "(.+?)";/g), ([, path = ""]) =>
+    readFile(resolve(dirname(file), path), "utf8"),
+  );
+  const effects = (await Promise.all(imports)).join("\n");
   const blocks = levels(effects);
   const balanced = blocks.get("balanced") ?? new Map<string, string>();
 
@@ -76,12 +81,11 @@ describe("shared effect tokens", async () => {
   it("exposes each showcase token as a scoped data attribute", async () => {
     const names = effectGroups.flatMap(([, keys]) => keys);
     expect([...names].sort()).toEqual(Object.keys(effectOptions).sort());
-    const css = await readFile(file, "utf8");
     const motion = await readFile(
       resolve(import.meta.dirname, "../../../theme/src/tokens/motion.css"),
       "utf8",
     );
-    const combined = css + motion;
+    const combined = effects + motion;
     const presets = presetsByAttribute(combined);
     expect(new Set(names).size).toBe(46);
     for (const name of names) {
@@ -128,9 +132,10 @@ describe("shared effect tokens", async () => {
     expect(balanced.get("--effect-shine-color")).toBe("var(--primary-foreground)");
   });
 
-  it("turns motion off for reduced motion", async () => {
-    const css = await readFile(file, "utf8");
-    const reduced = /prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(css)?.[1];
+  it("turns motion off for reduced motion", () => {
+    const reduced = /prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(
+      effects,
+    )?.[1];
     expect(reduced).toContain("--effect-allow-motion: 0");
     expect(reduced).toContain("--effect-duration-multiplier: 0");
   });
@@ -151,7 +156,7 @@ describe("shared effect tokens", async () => {
     }
   });
 
-  it("draws every recipe from tokens declared in effects.css", async () => {
+  it("draws every recipe from shared effect tokens", async () => {
     const background = resolve(import.meta.dirname, "../layout/background/background.css");
     const recipes = [
       [file, effects],
@@ -186,7 +191,7 @@ describe("shared effect tokens", async () => {
     ] as const;
     for (const [attr, prefix] of sources) {
       const reads = recipeReads(effects, attr, prefix);
-      expect(reads.length, `effects.css reads presets for ${attr}`).toBeGreaterThan(0);
+      expect(reads.length, `Effects read presets for ${attr}`).toBeGreaterThan(0);
       for (const [value, name] of reads) {
         const declared = [...(presets.get(attr) ?? []), ...(presets.get(`${attr}=${value}`) ?? [])];
         expect(declared, `${attr}="${value}" sets ${name}`).toContain(name);

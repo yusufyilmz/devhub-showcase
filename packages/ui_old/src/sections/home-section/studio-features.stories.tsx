@@ -23,7 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const HomepageFeatureList: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas, userEvent }) => {
     await expect(
       canvas.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent),

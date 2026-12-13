@@ -46,7 +46,7 @@ Register each app's callback in Supabase and its origin in Google. Sharing auth 
 
 ## Components in another app
 
-Import `@shared/ui/foundation.css` once at the app root and add `@source` directives for the shared component source; see [Tailwind setup](tailwind.md). Set `data-theme` and `data-accent` on the root to use the existing themes. Apps can override tokens and provide their own fonts.
+Import `@shared/ui/foundation.css` once at the app root and add `@source` directives for the shared component source; see [Tailwind setup](tailwind.md). Set `data-theme="platform"` or `data-theme="studio"` alongside `data-mode="light"` or `data-mode="dark"` on the root. Use `data-brand` for an optional color override. Apps can override tokens and provide their own fonts.
 
 Use declared entrypoints, listed in `packages/ui/package.json`:
 

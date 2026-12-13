@@ -22,7 +22,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "Awards and recognition" });
     const award = canvas.getByRole("listitem");
@@ -88,7 +88,7 @@ export const CertificationsAndLicenses: Story = {
       title: "Qualifications you can check",
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: { layout: "fullscreen", pageCanvas: true },
   play: async ({ canvas }) => {
     await expect(

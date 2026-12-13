@@ -26,7 +26,7 @@ function EditableWelcome(args: ChatWelcomeProps) {
 const meta = {
   args: { composer: { onChange: fn(), onSubmit: fn(), value: "" } },
   component: ChatWelcome,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-assistant-and-chat-chat-welcome",
   parameters: {
     design: {

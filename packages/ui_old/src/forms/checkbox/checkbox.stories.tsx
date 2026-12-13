@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>;
 
 export const WithLabel: Story = {
   args: { "aria-label": undefined, id: "terms" },
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   play: async ({ canvas, userEvent }) => {
     const checkbox = canvas.getByRole("checkbox", { name: "Accept terms and conditions" });
     await userEvent.tab();
@@ -58,7 +58,7 @@ const approvedStates = [
 ] as const;
 
 export const ApprovedStates: Story = {
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   play: async ({ canvas, userEvent }) => {
     for (const { label, checked, disabled } of approvedStates) {
       const checkbox = canvas.getByRole("checkbox", { name: label });
@@ -99,7 +99,7 @@ export const ApprovedStates: Story = {
 
 export const DarkStates: Story = {
   ...ApprovedStates,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
 };
 
 export const CopperStates: Story = {
@@ -109,7 +109,7 @@ export const CopperStates: Story = {
 
 export const Invalid: Story = {
   args: { "aria-describedby": "terms-error", "aria-invalid": true, "aria-label": undefined },
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   play: async ({ canvas }) => {
     const checkbox = canvas.getByRole("checkbox", { name: "Accept terms and conditions" });
     await expect(checkbox).toBeInvalid();

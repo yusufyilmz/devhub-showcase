@@ -16,7 +16,7 @@ const meta = {
     value: "45 m²",
   },
   component: Listing,
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   id: "ui-old-sections-commerce-catalogs-property-listings-listing",
   parameters: { layout: "padded", pageCanvas: true },
   title: "UI Old/Sections/Commerce And Catalogs/Property Listings/Listing",

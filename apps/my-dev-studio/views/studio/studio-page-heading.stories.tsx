@@ -13,11 +13,7 @@ export default meta;
 
 export const Workspace: StoryObj<typeof meta> = {
   args: {
-    actions: (
-      <Button href="/studio/sites" presentation="expressive">
-        Open sites
-      </Button>
-    ),
+    actions: <Button href="/studio/sites">Open sites</Button>,
     description: "Manage your site pages and published settings.",
     eyebrow: "Studio",
     title: "Your workspace",

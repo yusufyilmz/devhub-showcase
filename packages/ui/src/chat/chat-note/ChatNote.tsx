@@ -39,16 +39,16 @@ export function ChatNote({
   };
 
   return (
-    <div className={cn("flex flex-col gap-2", className)} data-slot="chat-note" {...props}>
-      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        <ShieldCheck aria-hidden="true" className="shrink-0 text-primary" size={14} />
+    <div className={cn("flex flex-col gap-1", className)} data-slot="chat-note" {...props}>
+      <div className="flex items-center gap-1.5 font-mono text-[0.6875rem]/4 text-muted-foreground">
+        <ShieldCheck aria-hidden="true" className="shrink-0 text-primary" size={12} />
         <span>{note}</span>
         {details && (
           <Button
             aria-controls={detailsId}
             aria-expanded={open}
             aria-label={detailsLabel}
-            className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground aria-expanded:bg-primary/10 aria-expanded:text-primary motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-ring"
             onClick={() => setOpen((current) => !current)}
             onKeyDown={handleKeyDown}
             type="button"
@@ -60,7 +60,7 @@ export function ChatNote({
       </div>
       {details && open && (
         <div
-          className="motion-fade rounded-lg border border-border bg-card px-3 py-2 text-xs leading-5 text-muted-foreground"
+          className="motion-safe:motion-slide max-w-xs text-xs leading-4 text-muted-foreground"
           data-slot="chat-note-details"
           id={detailsId}
         >

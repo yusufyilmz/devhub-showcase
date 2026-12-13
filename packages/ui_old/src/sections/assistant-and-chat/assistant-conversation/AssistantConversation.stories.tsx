@@ -47,7 +47,7 @@ const meta = {
     typing: true,
   },
   component: AssistantConversation,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-assistant-conversation",
   parameters: {
     design: {

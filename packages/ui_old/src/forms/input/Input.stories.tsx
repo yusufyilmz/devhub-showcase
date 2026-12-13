@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Input } from "./input";
+import { Input } from "./Input";
 
 const meta = {
   args: { "aria-label": "Project name", placeholder: "Project name" },

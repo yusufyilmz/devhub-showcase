@@ -13,7 +13,7 @@ import { StudioButton } from "../../actions/studio-button";
 import { Alert, AlertDescription } from "../../core/alert";
 import { Background } from "../../layout/background/Background";
 import { Separator } from "../../layout/separator";
-import { Input as LibraryInput } from "../input/input";
+import { Input as LibraryInput } from "../input/Input";
 import { Label as LibraryLabel } from "../label/label";
 
 function LoginVisualPreview() {

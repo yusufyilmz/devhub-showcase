@@ -7,7 +7,7 @@ export const gradientAccentClass =
 
 export type HeadingTextEffect = "none" | "gradient";
 
-/** The panning theme gradient (data-text-effect in effects.css); reduced motion holds it. */
+/** The panning theme gradient (data-text-effect in effects/interactions.css); reduced motion holds it. */
 export function headingTextEffect(effect: HeadingTextEffect) {
   if (effect === "none") return undefined;
   return { "data-effect-allow-continuous": "1", "data-text-effect": effect } as const;

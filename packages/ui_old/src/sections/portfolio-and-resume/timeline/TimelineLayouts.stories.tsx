@@ -79,7 +79,7 @@ const meta = {
     title: "Selected publications",
   },
   component: TimelineLayouts,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-timeline-layouts",
   title: "UI Old/Sections/Portfolio And Resume/Timeline/Timeline Layouts",
 } satisfies Meta<typeof TimelineLayouts>;

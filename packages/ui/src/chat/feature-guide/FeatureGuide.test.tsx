@@ -23,6 +23,9 @@ describe("FeatureGuide", () => {
     fireEvent.click(screen.getByRole("button", { name: "Mark as used" }));
     expect(onMarkUsed).toHaveBeenCalledWith("profile");
     expect(screen.getByText("Used")).toBeTruthy();
+    expect(
+      screen.getAllByRole("listitem").map((item) => item.getAttribute("data-material")),
+    ).toEqual(["translucent", "glass"]);
   });
 
   it("turns off tips and shows a sync error when given", () => {
@@ -35,7 +38,10 @@ describe("FeatureGuide", () => {
         title="Build your portfolio"
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Turn off automatic tips" }));
+    const disableTips = screen.getByRole("button", { name: "Turn off automatic tips" });
+    expect(disableTips.querySelector("svg")).toBeTruthy();
+    expect(disableTips.textContent).toBe("");
+    fireEvent.click(disableTips);
     expect(onDisableTips).toHaveBeenCalledTimes(1);
     expect(screen.getByText("Progress did not save")).toBeTruthy();
   });

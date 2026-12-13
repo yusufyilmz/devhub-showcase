@@ -426,7 +426,7 @@ export function ProfileEditor({
   const view = workspaceView;
   const editorActions = (
     <>
-      <Button disabled={!canSave} presentation="expressive" type="submit">
+      <Button disabled={!canSave} type="submit">
         {busy ? "Saving…" : "Save changes"}
       </Button>
       <Button
@@ -504,7 +504,6 @@ export function ProfileEditor({
                     <Button
                       disabled={editorDisabled}
                       onClick={arrangeLayout}
-                      presentation="expressive"
                       type="button"
                       variant="subtle"
                     >
@@ -517,7 +516,6 @@ export function ProfileEditor({
                           ? () => setStep("template")
                           : startFromScratch
                       }
-                      presentation="expressive"
                       type="button"
                       variant="subtle"
                     >
@@ -525,7 +523,7 @@ export function ProfileEditor({
                         ? "Resume setup"
                         : "Start from scratch"}
                     </Button>
-                    <Button href="/studio/billing" presentation="expressive" variant="subtle">
+                    <Button href="/studio/billing" variant="subtle">
                       Plan and usage
                     </Button>
                   </div>
@@ -661,7 +659,6 @@ export function ProfileEditor({
                   setMessage("");
                 }
               }}
-              presentation="expressive"
               type="button"
               variant="subtle"
             >
@@ -840,7 +837,7 @@ function SharingSettings({
           The public link changes only when you publish the saved username.
         </p>
         {publication}
-        <Button href={downloadHref} presentation="expressive" variant="subtle">
+        <Button href={downloadHref} variant="subtle">
           Download my saved CV
         </Button>
       </div>

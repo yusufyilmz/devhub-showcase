@@ -5,7 +5,7 @@ import { useId } from "react";
 import { cn } from "cn";
 import { Check } from "lucide-react";
 
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 import { Label } from "../../forms/label/label";
 import type { PalettePickerProps } from "../customizers/types";
 

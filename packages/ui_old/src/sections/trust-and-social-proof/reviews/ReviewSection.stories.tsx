@@ -44,7 +44,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-review-section",
   title: "UI Old/Sections/Trust And Social Proof/Reviews/Review Section",
 } satisfies Meta<typeof ReviewSection>;

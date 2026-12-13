@@ -7,7 +7,7 @@ import { Mail } from "lucide-react";
 import { getPortfolioCopy } from "@shared/types";
 
 import { StudioButton } from "../../actions/studio-button";
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Label as LibraryLabel } from "../label/label";
 import { Textarea } from "../textarea/textarea";
 import { contactFormStyles } from "./styles";

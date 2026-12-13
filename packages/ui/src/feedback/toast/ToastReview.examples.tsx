@@ -79,7 +79,7 @@ const themes = [
   { label: "Page default · Light", mode: "light" },
   { label: "Page default · Dark", mode: "dark" },
   { brand: "copper", label: "Copper · Light", mode: "light" },
-  { brand: "platform", label: "Platform · Dark", mode: "dark" },
+  { label: "Platform · Dark", mode: "dark", theme: "platform" },
 ] as const;
 
 const messages = [

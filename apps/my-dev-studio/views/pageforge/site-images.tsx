@@ -61,7 +61,6 @@ export function SiteImages({
             {asset.status !== "revoked" && (
               <Button
                 href={draftAssetPath(siteId, asset.id)}
-                presentation="expressive"
                 rel="noopener"
                 target="_blank"
                 variant="link"

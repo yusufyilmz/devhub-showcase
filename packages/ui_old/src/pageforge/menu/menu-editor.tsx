@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "../../actions/button";
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 import { Label } from "../../forms/label/label";
 import { NativeSelect } from "../../forms/native-select/native-select";
 import type { PageForgeMenu } from "./menu-content";

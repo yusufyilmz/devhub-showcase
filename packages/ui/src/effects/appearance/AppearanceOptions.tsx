@@ -2,7 +2,7 @@
 
 import "./appearance-options.css";
 
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Star } from "lucide-react";
 
 import {
   type AppearanceMode,
@@ -69,6 +69,24 @@ export type ControlledAppearanceOptionsProps = {
   section?: AppearanceSection;
 };
 
+function sampleAttributes(key: AppearanceTile, value: string) {
+  if (!value) return {};
+  switch (key) {
+    case "theme":
+      return { "data-mode": "dark", "data-theme": value };
+    case "brand":
+      return { "data-preview-palette": value };
+    case "icon-color":
+      return { "data-icon-color": value };
+    case "gradient":
+      return { "data-gradient": value };
+    case "effect-intensity":
+      return { "data-effect-intensity": value, "data-elevation": "glow" };
+    default:
+      return {};
+  }
+}
+
 function PreferenceField({
   onValueChange,
   preference,
@@ -89,23 +107,20 @@ function PreferenceField({
             className="appearance-choice"
             key={value}
             onClick={() => onValueChange(preference, value || undefined)}
-            presentation="expressive"
             type="button"
             variant="unstyled"
           >
             <span
               aria-hidden="true"
               className="appearance-sample"
-              data-effect-intensity={preference === "effect-intensity" && value ? value : undefined}
-              data-elevation={preference === "effect-intensity" && value ? "glow" : undefined}
-              data-gradient={preference === "gradient" && value ? value : undefined}
+              {...sampleAttributes(preference, value)}
               data-kind={preference}
-              data-preview-palette={preference === "brand" && value ? value : undefined}
               data-sample={appearanceSample(preference, value)}
               data-value={value}
               style={appearancePreviewStyle(preference, value, index)}
             >
-              {value ? null : <RotateCcw className="size-4" />}
+              {!value && <RotateCcw className="size-4" />}
+              {preference === "icon-color" && value && <Star className="size-4" />}
             </span>
             <span className="appearance-label">{value ? appearanceLabel(value) : "Default"}</span>
           </Button>
@@ -140,14 +155,13 @@ export function ControlledAppearanceOptions({
             <fieldset className="appearance-group">
               <legend>Color mode</legend>
               <div className="appearance-options">
-                {themeOptions.theme.map((value) => (
+                {themeOptions.mode.map((value) => (
                   <Button
                     aria-label={`Mode: ${value}`}
                     aria-pressed={(mode ?? "system") === value}
                     className="appearance-choice"
                     key={value}
                     onClick={() => onModeChange(value)}
-                    presentation="expressive"
                     type="button"
                     variant="unstyled"
                   >

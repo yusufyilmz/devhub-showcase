@@ -8,7 +8,7 @@ import { Search, X } from "lucide-react";
 import { IconButton } from "../../actions/icon-button";
 import { Flex, FlexCenter, FlexCol } from "../../layout/flex";
 import { Typography } from "../../typography";
-import { Input as LibraryInput } from "../input/input";
+import { Input as LibraryInput } from "../input/Input";
 import { Label } from "../label/label";
 import { Textarea as LibraryTextarea } from "../textarea/textarea";
 import { helperTextVariants, textFieldStyles, textFieldVariants } from "./styles";

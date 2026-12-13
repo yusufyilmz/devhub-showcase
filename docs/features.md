@@ -82,7 +82,7 @@ Section order supports pointer/touch dragging, move buttons and keyboard control
 
 Optional image/video hero backgrounds support poster, position, overlay and playback controls. Reduced motion pauses automatic playback. Social work is curated from public links: YouTube loads a privacy-enhanced player after a visitor action; Instagram and Pinterest cards link to original posts. Automatic feeds, scraping, media uploads and transcoding are not provided.
 
-See [section contracts](/docs/dev-studio/section-system.md), [templates](dev-studio/section-templates.md) and [the source mapping](reference/pageforge-section-migration.md). Contact/newsletter/shop/pricing sections do not provision mail, subscriptions, checkout or booking services.
+See [section contracts](/docs/dev-studio/section-system.md), [templates](dev-studio/section-templates.md). Contact/newsletter/shop/pricing sections do not provision mail, subscriptions, checkout or booking services.
 
 ## Templates and import/export
 

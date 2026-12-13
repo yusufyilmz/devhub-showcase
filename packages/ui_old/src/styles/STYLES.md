@@ -15,12 +15,12 @@ Component, portfolio, chat, fitness, and Storybook demo styles live next to the 
 
 | Figma concept | CSS source | Example |
 | --- | --- | --- |
-| Brand primitive | `tokens/primitives.css` (brand ramps), `tokens/platform.css` (Platform primitives) | Figma `platform/dark/primary` supplies `--clr-platform-dark-primary-rgb` |
-| Semantic role by brand and mode | `tokens/palettes.css` | Platform Dark `--primary` uses that primitive |
+| Brand primitive | `tokens/color/primitives.css` (brand ramps), `tokens/color/platform.css` (Platform primitives) | Figma `platform/dark/primary` supplies `--clr-platform-dark-primary-rgb` |
+| Semantic role by brand and mode | `tokens/color/palettes.css` | Platform Dark `--primary` uses that primitive |
 | Published portfolio theme | `foundation/platform-rgb.css` and `portfolio/bundle.css` | The runtime preset supplies background channels. Cards and popovers read the resulting `--card` |
-| Product or Tailwind alias | `foundation.css`, `foundation/theme-aliases.css`, and `tokens/tailwind.css` | `--surface` and `bg-card` both use `--card` |
+| Product or Tailwind alias | `foundation.css`, `foundation/theme-aliases.css`, and `tokens/color/tailwind.css` | `--surface` and `bg-card` both use `--card` |
 
-The published palette data lives in `@shared/types/portfolio/themes`, where server rendering and preview code can also use it. After editing a default surface or accent there, run `pnpm --filter @shared/ui generate:portfolio-tokens` to refresh `packages/theme/src/tokens/portfolio.css`. The token test checks that they agree.
+The published palette data lives in `@shared/types/portfolio/themes`, where server rendering and preview code can also use it. After editing a default surface or accent there, run `pnpm --filter @shared/ui_old generate:portfolio-tokens` to refresh `packages/theme/src/tokens/color/portfolio.css`. The token test checks that they agree.
 
 Edit a shared color in its primitive. Change a role assignment when a mode uses a different primitive. Components consume the role. The default portfolio Dark and the Platform Dark brand have separate source colors.
 

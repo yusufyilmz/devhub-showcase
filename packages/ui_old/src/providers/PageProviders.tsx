@@ -8,15 +8,15 @@ import type { PageProvidersOptions } from "./types";
 export function PageProviders({
   accent,
   children,
-  defaultBrand,
   defaultTheme,
+  defaultMode,
   portfolioTheme,
   request,
 }: PageProvidersOptions) {
   return (
     <ThemeProvider
       accent={accent}
-      defaultBrand={defaultBrand}
+      defaultMode={defaultMode}
       defaultTheme={defaultTheme}
       portfolioTheme={portfolioTheme}
     >

@@ -11,7 +11,7 @@ import { IconButton } from "../../actions/icon-button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../cards";
 import { CodeBlock } from "../../display/code";
 import { Checkbox } from "../../forms/checkbox/checkbox";
-import { Input, Input as LibraryInput } from "../../forms/input/input";
+import { Input, Input as LibraryInput } from "../../forms/input/Input";
 import { Label, Label as LibraryLabel } from "../../forms/label/label";
 import {
   Select,
@@ -195,7 +195,7 @@ export function ComponentCustomizer({
             <CardContent>
               <FlexCenter
                 className={componentCustomizerStyles.element15}
-                data-theme={selectedTheme === "auto" ? undefined : selectedTheme}
+                data-mode={selectedTheme === "auto" ? undefined : selectedTheme}
               >
                 {React.cloneElement(children as React.ReactElement, customProps)}
               </FlexCenter>

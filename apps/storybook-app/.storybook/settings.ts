@@ -2,11 +2,53 @@ import type { Preview } from "@storybook/react-vite";
 
 import { themeOptions } from "@shared/config/theme";
 
+// Storybook coerces bare numbers and drops decimal strings with units from shared URLs.
+export const iconSizes = [12, 16, 20, 24, 32, 40, 48, 64];
+export const iconStrokes = [0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4].map((width) => ({
+  title: `${width}px`,
+  value: `${width}px`.replace(".", "_"),
+  width,
+}));
+
 export const settings = {
   globalTypes: {
     brand: {
-      description: "Semantic color palette",
-      toolbar: { dynamicTitle: true, icon: "paintbrush", items: [...themeOptions.brand] },
+      description: "Brand color",
+      toolbar: {
+        dynamicTitle: true,
+        icon: "paintbrush",
+        items: ["default", ...themeOptions.brand],
+      },
+    },
+    iconColor: {
+      description: "Icon color",
+      toolbar: { dynamicTitle: true, icon: "star", items: [...themeOptions["icon-color"]] },
+    },
+    iconScaling: {
+      description: "Icon stroke scaling",
+      toolbar: {
+        icon: "ruler",
+        items: [
+          { title: "Scaled", value: "scale" },
+          { title: "Fixed", value: "fixed" },
+        ],
+      },
+    },
+    iconSize: {
+      description: "Icon size",
+      toolbar: {
+        dynamicTitle: true,
+        icon: "expand",
+        items: iconSizes.map((value) => `${value}px`),
+      },
+    },
+    iconStroke: {
+      description: "Icon stroke width",
+      toolbar: {
+        dynamicTitle: true,
+        icon: "edit",
+        items: iconStrokes.map(({ title, value }) => ({ title, value })),
+      },
     },
     mode: {
       description: "Color mode",
@@ -20,8 +62,12 @@ export const settings = {
       toolbar: {
         dynamicTitle: true,
         icon: "outline",
-        items: ["square", "small", "base", "rounded", "pill"],
+        items: [...themeOptions.radius],
       },
+    },
+    shadow: {
+      description: "Shadow",
+      toolbar: { dynamicTitle: true, icon: "contrast", items: [...themeOptions.shadow] },
     },
     spacing: {
       name: "Density",
@@ -31,14 +77,24 @@ export const settings = {
         items: [...themeOptions.spacing],
       },
     },
+    theme: {
+      description: "Interface theme",
+      toolbar: { dynamicTitle: true, icon: "component", items: [...themeOptions.theme] },
+    },
   },
   initialGlobals: {
     // Figma masters use the platform palette, so stories and Chromatic baselines start there.
-    brand: "platform",
+    brand: "default",
+    iconColor: "inherit",
+    iconScaling: "scale",
+    iconSize: "24px",
+    iconStroke: "2px",
     mode: "light",
     motion: "system",
     radius: "base",
+    shadow: "soft",
     spacing: "comfortable",
+    theme: "platform",
   },
   parameters: {
     a11y: { test: "todo" },

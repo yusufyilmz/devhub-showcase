@@ -12,7 +12,7 @@ const meta = {
     title: "Private mode",
   },
   component: SettingsRow,
-  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Forms/Settings Row",
 } satisfies Meta<typeof SettingsRow>;

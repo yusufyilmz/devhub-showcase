@@ -19,8 +19,8 @@ describe("PageShell", () => {
     const platform = renderToStaticMarkup(
       <PageShell
         appearance={appearance}
-        defaultBrand="platform"
-        defaultTheme="dark"
+        defaultMode="dark"
+        defaultTheme="platform"
         documentLanguage="en"
       >
         <main />
@@ -32,10 +32,11 @@ describe("PageShell", () => {
       </PageShell>,
     );
     expect(platform).toContain('class="dark"');
-    expect(platform).toContain('data-brand="platform"');
-    expect(platform).toContain('data-theme="dark"');
-    expect(website).toContain('data-theme="light"');
-    expect(website).not.toContain('data-brand="platform"');
+    expect(platform).toContain('data-theme="platform"');
+    expect(platform).not.toContain('data-brand="platform"');
+    expect(platform).toContain('data-mode="dark"');
+    expect(website).toContain('data-mode="light"');
+    expect(website).not.toContain('data-theme="platform"');
     expect(website).toContain('data-portfolio-theme="studio"');
   });
 
@@ -47,18 +48,18 @@ describe("PageShell", () => {
           themePreferences: { brand: null, spacing: "spacious" },
         }}
         appearance={{ accent: "cyan", defaultTheme: "light" }}
-        defaultBrand="platform"
-        defaultTheme="light"
+        defaultMode="light"
+        defaultTheme="platform"
         documentLanguage="en"
       >
         <main />
       </PageShell>,
     );
     const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
-    const attributes = new Map([["data-brand", "platform"]]);
+    const attributes = new Map([["data-theme", "platform"]]);
     const root = {
       classList: { toggle: vi.fn() },
-      dataset: { accent: "cyan", brand: "platform" } as Record<string, string>,
+      dataset: { accent: "cyan", theme: "platform" } as Record<string, string>,
       getAttribute: (name: string) => attributes.get(name) ?? null,
       removeAttribute: (name: string) => attributes.delete(name),
       setAttribute: (name: string, value: string) => attributes.set(name, value),
@@ -74,9 +75,9 @@ describe("PageShell", () => {
           }),
       },
     });
-    expect(root.dataset.theme).toBe("dark");
+    expect(root.dataset.mode).toBe("dark");
     expect(root.dataset.accent).toBe("cyan");
-    expect(attributes.get("data-brand")).toBe("platform");
+    expect(root.dataset.theme).toBe("platform");
     expect(attributes.get("data-spacing")).toBe("spacious");
   });
 

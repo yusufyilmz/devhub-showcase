@@ -9,12 +9,14 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator("select, details")).toHaveCount(0);
   for (const [key, values] of Object.entries(themeOptions)) {
-    if (key === "accent" || key === "theme") continue;
+    if (key === "accent" || key === "mode") continue;
     await expect(dialog.locator(`[data-options="${key}"] button`)).toHaveCount(values.length + 1);
   }
+  await dialog.getByRole("button", { name: "Interface theme: studio" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "studio");
   await page.getByRole("button", { exact: true, name: "Palette: pink" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "pink");
-  await expect(page.locator("html")).not.toHaveAttribute("data-brand", /.+/);
+  await expect(page.locator("html")).toHaveAttribute("data-brand", "pink");
   await page.getByRole("button", { exact: true, name: "Theme: gloom" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", "gloom");
   await page.getByRole("button", { exact: true, name: "Border: thick" }).click();
@@ -37,7 +39,7 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-spacing", "spacious");
   await expect(page.locator("html")).toHaveAttribute("data-radius", "pill");
-  const mode = await page.locator("html").getAttribute("data-theme");
+  const mode = await page.locator("html").getAttribute("data-mode");
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   await page
     .getByRole("button", { name: `Switch to ${mode === "dark" ? "light" : "dark"} theme` })
@@ -60,10 +62,10 @@ test("portfolio swatches match their applied accent in light and dark", async ({
 
   const root = page.locator("html");
   const dialog = page.getByRole("dialog");
-  const palettes = themeOptions.brand.filter((palette) => palette !== "platform");
+  const palettes = themeOptions.brand;
   for (const mode of ["light", "dark"]) {
     await dialog.getByRole("button", { name: `Mode: ${mode}` }).click();
-    await expect(root).toHaveAttribute("data-theme", mode);
+    await expect(root).toHaveAttribute("data-mode", mode);
     const colors = new Set<string>();
     for (const palette of palettes) {
       const choice = dialog.getByRole("button", { exact: true, name: `Palette: ${palette}` });

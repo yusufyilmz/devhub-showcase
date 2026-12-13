@@ -13,7 +13,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-workout",
   tags: ["autodocs"],
 } satisfies Meta<typeof WorkoutSection>;

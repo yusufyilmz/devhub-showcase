@@ -57,10 +57,6 @@ export const chatWindowStyles = {
   starterTitle: "mt-2 block text-[13px] font-extrabold text-foreground @max-[600px]:mt-0",
   status: "mt-3 grid gap-1 text-center text-sm",
   thread: "grid",
-  title:
-    "mt-[15px] text-[clamp(39px,6.2vw,76px)] leading-[1.035] font-extrabold tracking-[-0.075em] text-balance text-foreground group-data-[fit=true]/chat-window:text-[clamp(30px,min(6.2vw,7.5vh),76px)]",
-  titleAccent:
-    "block bg-[linear-gradient(105deg,color-mix(in_srgb,var(--primary)_18%,var(--foreground))_28%,var(--primary)_74%)] bg-clip-text pb-[0.06em] text-transparent",
   userMessage:
     "mb-6 max-w-[min(88%,560px)] justify-self-end rounded-[13px_13px_4px] border border-primary/25 bg-primary/[0.08] px-[15px] py-2.5 text-sm leading-[1.65] whitespace-pre-wrap wrap-anywhere",
 } as const;

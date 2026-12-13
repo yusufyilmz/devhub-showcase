@@ -1,0 +1,21 @@
+/* === Elevation === */
+
+[data-elevation="ambient"] {
+  box-shadow: 0 var(--effect-ambient-shadow-y) var(--effect-ambient-shadow-blur)
+    var(--effect-ambient-shadow-spread) var(--effect-ambient-shadow-color);
+}
+
+[data-elevation="directional"] {
+  box-shadow: calc(var(--effect-ambient-shadow-y) / 2) var(--effect-ambient-shadow-y)
+    calc(var(--effect-ambient-shadow-blur) / 2) var(--effect-ambient-shadow-spread)
+    var(--effect-ambient-shadow-color);
+}
+
+[data-elevation="inset"] {
+  box-shadow: inset 0 2px var(--effect-glow-blur) var(--effect-ambient-shadow-color);
+}
+
+[data-elevation="glow"] {
+  box-shadow: 0 0 var(--effect-glow-blur) var(--effect-glow-spread)
+    color-mix(in oklab, var(--effect-glow-color) var(--effect-glow-opacity), transparent);
+}

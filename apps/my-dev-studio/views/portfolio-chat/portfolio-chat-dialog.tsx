@@ -22,7 +22,6 @@ export function PortfolioChat(props: PortfolioChatProps) {
       <Button
         className="max-w-[calc(100vw-2rem)] rounded-full border border-slate-500 bg-slate-900 px-4 py-3 text-slate-50 focus-visible:outline-3 focus-visible:outline-offset-[3px] focus-visible:outline-sky-400"
         onClick={() => setOpen(true)}
-        presentation="expressive"
         type="button"
         variant="unstyled"
       >

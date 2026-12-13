@@ -1,0 +1,145 @@
+/* Named themes own the surfaces. An explicit brand supplies the primary and focus colors. */
+[data-mode="light"][data-theme="studio"] {
+  --background: var(--clr-studio-12);
+  --foreground: var(--clr-studio-1);
+  --card: var(--clr-studio-11);
+  --card-foreground: var(--clr-studio-1);
+  --popover: var(--clr-studio-11);
+  --popover-foreground: var(--clr-studio-1);
+  --secondary: var(--clr-studio-10);
+  --secondary-foreground: var(--clr-studio-1);
+  --muted: var(--clr-studio-11);
+  --muted-foreground: var(--clr-cyan-400);
+  --accent: var(--clr-studio-9);
+  --accent-foreground: var(--clr-studio-1);
+  --destructive: var(--clr-studio-4);
+  --destructive-foreground: var(--clr-studio-13);
+  --border: var(--clr-studio-9);
+  --sidebar: var(--clr-studio-12);
+  --sidebar-foreground: var(--clr-studio-1);
+  --sidebar-accent: var(--clr-studio-9);
+  --sidebar-accent-foreground: var(--clr-studio-1);
+  --sidebar-border: var(--clr-studio-9);
+}
+
+[data-mode="light"][data-theme="studio"]:where(:not([data-brand])) {
+  --primary: var(--clr-cyan-300);
+  --primary-foreground: var(--clr-white);
+  --ring: var(--clr-cyan-400);
+  --sidebar-primary: var(--clr-studio-6);
+  --sidebar-primary-foreground: var(--clr-studio-1);
+  --sidebar-ring: var(--ring);
+}
+
+[data-mode="dark"][data-theme="studio"] {
+  --background: var(--clr-studio-1);
+  --foreground: var(--clr-studio-12);
+  --card: var(--clr-studio-2);
+  --card-foreground: var(--clr-studio-12);
+  --popover: var(--clr-studio-2);
+  --popover-foreground: var(--clr-studio-12);
+  --secondary: var(--clr-studio-3);
+  --secondary-foreground: var(--clr-studio-12);
+  --muted: var(--clr-studio-2);
+  --muted-foreground: var(--clr-studio-10);
+  --accent: var(--clr-studio-3);
+  --accent-foreground: var(--clr-studio-12);
+  --destructive: var(--clr-studio-7);
+  --destructive-foreground: var(--clr-studio-1);
+  --border: var(--clr-studio-3);
+  --sidebar: var(--clr-studio-2);
+  --sidebar-foreground: var(--clr-studio-12);
+  --sidebar-accent: var(--clr-studio-3);
+  --sidebar-accent-foreground: var(--clr-studio-12);
+  --sidebar-border: var(--clr-studio-3);
+}
+
+[data-mode="dark"][data-theme="studio"]:where(:not([data-brand])) {
+  --primary: var(--palette-studio-primary);
+  --primary-foreground: var(--clr-studio-1);
+  --ring: var(--clr-studio-8);
+  --sidebar-primary: var(--clr-studio-8);
+  --sidebar-primary-foreground: var(--clr-studio-1);
+  --sidebar-ring: var(--clr-studio-8);
+}
+
+/* Soft hairlines for every brand. The solid 300–600 steps are near-black and
+   read as a heavy stroke on cards, fields, and menus. */
+[data-mode="light"]:is([data-brand], [data-theme="studio"]) {
+  --border: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --sidebar-border: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+[data-mode="dark"]:is([data-brand], [data-theme="studio"]),
+[data-mode="dark"]:not([data-brand], [data-theme]) {
+  --border: color-mix(in srgb, var(--foreground) 18%, transparent);
+  --sidebar-border: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+/* MyDevStudio Platform */
+:is(:root, [data-theme])[data-mode="dark"][data-theme="platform"] {
+  --bg-rgb: var(--clr-platform-dark-background-rgb);
+  --text-rgb: var(--clr-platform-dark-foreground-rgb);
+  --surface-rgb: var(--clr-platform-dark-card-rgb);
+  --surface-soft-rgb: var(--clr-platform-dark-secondary-rgb);
+  --border-rgb: var(--clr-platform-dark-border-rgb);
+  --muted-rgb: var(--clr-platform-dark-muted-foreground-rgb);
+  --accent-rgb: var(--clr-platform-dark-primary-rgb);
+  --danger-rgb: var(--clr-platform-dark-destructive-rgb);
+}
+
+:is(:root, [data-theme])[data-mode="light"][data-theme="platform"] {
+  --bg-rgb: var(--clr-platform-light-background-rgb);
+  --text-rgb: var(--clr-platform-light-foreground-rgb);
+  --surface-rgb: var(--clr-platform-light-card-rgb);
+  --surface-soft-rgb: var(--clr-platform-light-secondary-rgb);
+  --border-rgb: var(--clr-platform-light-border-rgb);
+  --muted-rgb: var(--clr-platform-light-muted-foreground-rgb);
+  --accent-rgb: var(--clr-platform-light-primary-rgb);
+  --danger-rgb: var(--clr-platform-light-destructive-rgb);
+}
+
+:is([data-mode="light"], [data-mode="dark"])[data-theme="platform"] {
+  --background: rgb(var(--bg-rgb));
+  --foreground: rgb(var(--text-rgb));
+  --card: rgb(var(--surface-rgb));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: rgb(var(--surface-soft-rgb));
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: rgb(var(--muted-rgb));
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: rgb(var(--danger-rgb));
+  --destructive-foreground: var(--background);
+  --border: rgb(var(--border-rgb));
+  --input: color-mix(in srgb, var(--border) 55%, var(--foreground));
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+}
+
+:is([data-mode="light"], [data-mode="dark"])[data-theme="platform"]:where(:not([data-brand])) {
+  --primary: rgb(var(--accent-rgb));
+  --primary-foreground: var(--background);
+  --ring: var(--primary);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
+}
+
+[data-mode="dark"][data-theme="platform"] {
+  --popover: var(--secondary);
+  --secondary-foreground: var(--clr-platform-dark-secondary-foreground);
+  --accent: var(--clr-platform-dark-accent);
+  /* Strengthen the Figma input color against the Platform surfaces. */
+  --input: color-mix(in srgb, var(--clr-platform-dark-border-strong) 75%, var(--foreground));
+}
+
+[data-mode="dark"][data-theme="platform"]:where(:not([data-brand])) {
+  --primary-foreground: var(--clr-platform-dark-primary-foreground);
+  --ring: var(--clr-platform-dark-ring);
+}

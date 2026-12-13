@@ -23,6 +23,6 @@ export function getRouteAppearance(path: string) {
     !/^\/studio\/sites\/[^/]+\/pages\/[^/]+\/preview$/.test(pathname);
 
   return hasPlatformAppearance
-    ? { defaultBrand: "platform" as const, defaultTheme: "dark" as const }
-    : { defaultBrand: undefined, defaultTheme: "light" as const };
+    ? { defaultMode: "dark" as const, defaultTheme: "platform" as const }
+    : { defaultMode: "light" as const, defaultTheme: undefined };
 }

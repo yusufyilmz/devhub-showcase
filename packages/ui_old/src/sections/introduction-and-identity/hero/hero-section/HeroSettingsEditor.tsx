@@ -9,7 +9,7 @@ import { Button } from "../../../../actions";
 import { Card } from "../../../../cards";
 import { EditorField, SelectField } from "../../../../forms";
 import { Checkbox } from "../../../../forms/checkbox/checkbox";
-import { Input } from "../../../../forms/input/input";
+import { Input } from "../../../../forms/input/Input";
 import { Label as LibraryLabel } from "../../../../forms/label/label";
 import { HeroSurface } from "../../../../layout/hero/hero-surface";
 import { heroSettingsEditorInlineStyle1, heroSettingsEditorStyles } from "./styles";

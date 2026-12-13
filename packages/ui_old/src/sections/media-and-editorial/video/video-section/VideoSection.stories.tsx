@@ -55,7 +55,7 @@ export const FeaturedReel: Story = {
       title: "Signal in motion",
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: { layout: "fullscreen", pageCanvas: true },
   play: async ({ canvas, canvasElement }) => {
     const player = canvasElement.querySelector("video");

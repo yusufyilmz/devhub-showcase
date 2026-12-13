@@ -41,13 +41,12 @@ async function build(candidates: string[]) {
 
 describe("motion foundation", () => {
   it("mirrors the shared theme timing tokens", async () => {
-    const css = await readFile(resolve(theme, "primitives.css"), "utf8");
+    const css = await readFile(resolve(theme, "appearance/timing.css"), "utf8");
     for (const [name, value] of Object.entries(motionDurations)) {
       expect(css).toContain(`--transition-${name}: ${value}ms;`);
     }
     expect(css).toContain(`--easing-standard: cubic-bezier(${motionEasings.standard.join(", ")})`);
-    const appearance = await readFile(resolve(theme, "appearance.css"), "utf8");
-    expect(appearance).toContain(`cubic-bezier(${motionEasings.emphasized.join(", ")})`);
+    expect(css).toContain(`cubic-bezier(${motionEasings.emphasized.join(", ")})`);
   });
 
   it.each([

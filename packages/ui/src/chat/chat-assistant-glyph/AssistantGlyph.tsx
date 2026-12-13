@@ -15,7 +15,7 @@ export function AssistantGlyph({
   return (
     <Sparkles
       aria-hidden="true"
-      className={cn("shrink-0 text-primary", className)}
+      className={cn("shrink-0 text-primary [filter:drop-shadow(var(--shadow-sm))]", className)}
       data-slot="assistant-glyph"
       size={size}
       strokeWidth={strokeWidth}

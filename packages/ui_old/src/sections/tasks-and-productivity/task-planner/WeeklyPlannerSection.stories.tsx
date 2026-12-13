@@ -39,7 +39,7 @@ const meta = {
     title: "Weekly Planner",
   },
   component: WeeklyPlannerSection,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-weekly-planner",
   parameters: { layout: "fullscreen", pageCanvas: true },
   tags: ["autodocs"],

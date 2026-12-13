@@ -6,11 +6,7 @@ import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { Button } from "./Button";
-import type {
-  ExpressiveButtonAppearance,
-  ExpressiveButtonEffect,
-  ExpressiveButtonMotion,
-} from "./index";
+import type { ButtonAppearance, ButtonEffect, ButtonMotion } from "./index";
 
 const compactSizes = ["xs", "sm", "default", "lg"] as const;
 
@@ -30,7 +26,7 @@ const buttonStory = {
   argTypes: {
     size: {
       control: "select",
-      options: ["default", "lg", "sm", "xs", "icon", "icon-lg", "icon-sm", "icon-xs"],
+      options: ["default", "md", "lg", "sm", "xl", "xs", "icon", "icon-lg", "icon-sm", "icon-xs"],
     },
     variant: {
       control: "select",
@@ -41,7 +37,7 @@ const buttonStory = {
 
 const meta = {
   component: Button,
-  parameters: { design: figmaDesign("118:856"), layout: "centered" },
+  parameters: { design: figmaDesign("118:1103"), layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Actions/Button",
 } satisfies Meta<typeof Button>;
@@ -73,13 +69,13 @@ export const Sizes: ButtonStory = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       {compactSizes.map((size) => (
-        <Button key={size} size={size}>
+        <Button key={size} size={size} variant="default">
           {size}
         </Button>
       ))}
       {compactIconSizes.map((size) => (
         <div className="grid justify-items-center gap-xs" key={size}>
-          <Button aria-label={`Add project (${size})`} size={size}>
+          <Button aria-label={`Add project (${size})`} size={size} variant="default">
             <Plus aria-hidden="true" />
           </Button>
           <span className="text-xs text-muted-foreground">{size}</span>
@@ -127,7 +123,6 @@ export const Expressive: ButtonStory = {
       effect="spotlight"
       motion="lift"
       onClick={onClick}
-      presentation="expressive"
       startIcon={<Plus aria-hidden="true" />}
       variant="subtle"
     >
@@ -166,7 +161,7 @@ export const AllVariants: ButtonStory = {
           (size) =>
             [
               `Size · ${size}`,
-              <Button key={`Size · ${size}`} size={size}>
+              <Button key={`Size · ${size}`} size={size} variant="default">
                 Save changes
               </Button>,
             ] as const,
@@ -175,7 +170,12 @@ export const AllVariants: ButtonStory = {
           (size) =>
             [
               `Size · ${size}`,
-              <Button aria-label={`Add project (${size})`} key={`Size · ${size}`} size={size}>
+              <Button
+                aria-label={`Add project (${size})`}
+                key={`Size · ${size}`}
+                size={size}
+                variant="default"
+              >
                 <Plus aria-hidden="true" />
               </Button>,
             ] as const,
@@ -330,20 +330,14 @@ const variants = [
 
 const sizes = ["sm", "md", "lg", "xl"] as const;
 
-const appearances: ExpressiveButtonAppearance[] = [
-  "classic",
-  "signature",
-  "aurora",
-  "glass",
-  "luminous",
-];
+const appearances: ButtonAppearance[] = ["classic", "signature", "aurora", "glass", "luminous"];
 
-const effects: ExpressiveButtonEffect[] = ["none", "shimmer", "spotlight"];
+const effects: ButtonEffect[] = ["none", "shimmer", "spotlight"];
 
-const motions: ExpressiveButtonMotion[] = ["none", "lift", "glow", "sweep"];
+const motions: ButtonMotion[] = ["none", "lift", "glow", "sweep"];
 
 const expressiveButtonStory = {
-  args: { children: "Continue", onClick: fn(), presentation: "expressive" },
+  args: { children: "Continue", onClick: fn() },
   argTypes: {
     appearance: { control: "select", options: appearances },
     effect: { control: "select", options: effects },
@@ -369,7 +363,6 @@ export const ExpressiveLink: ButtonStory = {
   args: {
     children: "Open preview",
     href: "#preview",
-    presentation: "expressive",
     variant: "outline",
   },
   play: async ({ canvasElement }) => {
@@ -396,7 +389,6 @@ export const ExpressiveButtonVariantStates: ExpressiveButtonStory = {
                   key={`${variant} · ${size} · ${state}`}
                   loading={state === "Loading"}
                   loadingLabel="Working…"
-                  presentation="expressive"
                   size={size}
                   variant={variant}
                 >
@@ -423,13 +415,11 @@ export const ExpressiveButtonVariants: ExpressiveButtonStory = {
       {variants.map((variant) => (
         <div className="contents" key={variant}>
           <Label>{variant}</Label>
-          <Button presentation="expressive" variant={variant}>
+          <Button variant={variant}>Continue</Button>
+          <Button disabled variant={variant}>
             Continue
           </Button>
-          <Button disabled presentation="expressive" variant={variant}>
-            Continue
-          </Button>
-          <Button loading loadingLabel="Working…" presentation="expressive" variant={variant}>
+          <Button loading loadingLabel="Working…" variant={variant}>
             Continue
           </Button>
         </div>
@@ -452,7 +442,7 @@ export const ExpressiveButtonSizes: ExpressiveButtonStory = {
         <div className="contents" key={variant}>
           <Label>{variant}</Label>
           {sizes.map((size) => (
-            <Button key={size} presentation="expressive" size={size} variant={variant}>
+            <Button key={size} size={size} variant={variant}>
               Continue
             </Button>
           ))}
@@ -472,23 +462,14 @@ export const ExpressiveButtonWithIcons: ExpressiveButtonStory = {
         .filter((variant) => variant !== "unstyled")
         .map((variant) => (
           <div className="flex flex-wrap items-center gap-3" key={variant}>
-            <Button
-              presentation="expressive"
-              startIcon={<Plus aria-hidden="true" />}
-              variant={variant}
-            >
+            <Button startIcon={<Plus aria-hidden="true" />} variant={variant}>
+              Continue
+            </Button>
+            <Button endIcon={<ArrowUpRight aria-hidden="true" />} variant={variant}>
               Continue
             </Button>
             <Button
               endIcon={<ArrowUpRight aria-hidden="true" />}
-              presentation="expressive"
-              variant={variant}
-            >
-              Continue
-            </Button>
-            <Button
-              endIcon={<ArrowUpRight aria-hidden="true" />}
-              presentation="expressive"
               startIcon={<Plus aria-hidden="true" />}
               variant={variant}
             >
@@ -497,7 +478,6 @@ export const ExpressiveButtonWithIcons: ExpressiveButtonStory = {
             <Button
               disabled
               endIcon={<ArrowUpRight aria-hidden="true" />}
-              presentation="expressive"
               startIcon={<Plus aria-hidden="true" />}
               variant={variant}
             >
@@ -523,7 +503,6 @@ function AppearanceBoard() {
               appearance={appearance}
               className="min-h-[46px] w-full font-medium"
               endIcon={<ArrowUpRight aria-hidden="true" />}
-              presentation="expressive"
               variant={
                 appearance === "glass" || appearance === "luminous" ? "secondary" : "primary"
               }
@@ -537,11 +516,7 @@ function AppearanceBoard() {
         {effects.map((effect) => (
           <div className="grid justify-items-start gap-2" key={effect}>
             <Label>{`effect: ${effect}`}</Label>
-            <Button
-              effect={effect}
-              endIcon={<ArrowUpRight aria-hidden="true" />}
-              presentation="expressive"
-            >
+            <Button effect={effect} endIcon={<ArrowUpRight aria-hidden="true" />}>
               Get started
             </Button>
           </div>
@@ -580,20 +555,10 @@ export const ExpressiveButtonGlassAndLuminousOnBackdrop: ExpressiveButtonStory =
   parameters: { layout: "padded" },
   render: () => (
     <div className="grid w-fit max-w-full gap-3 rounded-lg bg-[repeating-linear-gradient(115deg,var(--card)_0_20px,color-mix(in_srgb,var(--primary)_22%,var(--card))_20px_40px)] p-6 sm:grid-cols-2">
-      <Button
-        appearance="glass"
-        className="min-h-[46px]"
-        presentation="expressive"
-        variant="secondary"
-      >
+      <Button appearance="glass" className="min-h-[46px]" variant="secondary">
         Glass
       </Button>
-      <Button
-        appearance="luminous"
-        className="min-h-[46px]"
-        presentation="expressive"
-        variant="secondary"
-      >
+      <Button appearance="luminous" className="min-h-[46px]" variant="secondary">
         Luminous
       </Button>
     </div>
@@ -614,12 +579,7 @@ export const ExpressiveButtonAppearances: ExpressiveButtonStory = {
         <div className="contents" key={variant}>
           <Label>{variant}</Label>
           {appearances.map((appearance) => (
-            <Button
-              appearance={appearance}
-              key={appearance}
-              presentation="expressive"
-              variant={variant}
-            >
+            <Button appearance={appearance} key={appearance} variant={variant}>
               Continue
             </Button>
           ))}
@@ -654,7 +614,6 @@ export const ExpressiveButtonMotionPresets: ExpressiveButtonStory = {
               <Button
                 endIcon={<ArrowUpRight aria-hidden="true" />}
                 motion={motion}
-                presentation="expressive"
                 variant={variant}
               >
                 Get started
@@ -683,15 +642,9 @@ export const ExpressiveButtonEffects: ExpressiveButtonStory = {
   ...expressiveButtonStory,
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button effect="none" presentation="expressive">
-        None
-      </Button>
-      <Button effect="shimmer" presentation="expressive">
-        Shimmer
-      </Button>
-      <Button effect="spotlight" presentation="expressive">
-        Spotlight
-      </Button>
+      <Button effect="none">None</Button>
+      <Button effect="shimmer">Shimmer</Button>
+      <Button effect="spotlight">Spotlight</Button>
     </div>
   ),
 };
@@ -756,7 +709,7 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
           (variant) =>
             [
               `Variant · ${variant}`,
-              <Button key={`Variant · ${variant}`} presentation="expressive" variant={variant}>
+              <Button key={`Variant · ${variant}`} variant={variant}>
                 Continue
               </Button>,
             ] as const,
@@ -765,7 +718,7 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
           (size) =>
             [
               `Size · ${size}`,
-              <Button key={`Size · ${size}`} presentation="expressive" size={size}>
+              <Button key={`Size · ${size}`} size={size} variant="default">
                 Continue
               </Button>,
             ] as const,
@@ -777,7 +730,6 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
               <Button
                 appearance={appearance}
                 key={`Appearance · ${appearance}`}
-                presentation="expressive"
                 variant={
                   appearance === "glass" || appearance === "luminous" ? "secondary" : "primary"
                 }
@@ -790,7 +742,7 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
           (effect) =>
             [
               `Effect · ${effect}`,
-              <Button effect={effect} key={`Effect · ${effect}`} presentation="expressive">
+              <Button effect={effect} key={`Effect · ${effect}`}>
                 Continue
               </Button>,
             ] as const,
@@ -799,40 +751,32 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
           (motion) =>
             [
               `Motion · ${motion}`,
-              <Button key={`Motion · ${motion}`} motion={motion} presentation="expressive">
+              <Button key={`Motion · ${motion}`} motion={motion}>
                 Continue
               </Button>,
             ] as const,
         ),
         [
           "Disabled",
-          <Button disabled key="Disabled" presentation="expressive">
+          <Button disabled key="Disabled">
             Continue
           </Button>,
         ],
         [
           "Loading",
-          <Button key="Loading" loading loadingLabel="Working…" presentation="expressive">
+          <Button key="Loading" loading loadingLabel="Working…">
             Continue
           </Button>,
         ],
         [
           "Start icon",
-          <Button
-            key="Start icon"
-            presentation="expressive"
-            startIcon={<Plus aria-hidden="true" />}
-          >
+          <Button key="Start icon" startIcon={<Plus aria-hidden="true" />}>
             Add project
           </Button>,
         ],
         [
           "End icon",
-          <Button
-            endIcon={<ArrowUpRight aria-hidden="true" />}
-            key="End icon"
-            presentation="expressive"
-          >
+          <Button endIcon={<ArrowUpRight aria-hidden="true" />} key="End icon">
             Open project
           </Button>,
         ],
@@ -841,7 +785,6 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
           <Button
             endIcon={<ArrowUpRight aria-hidden="true" />}
             key="Both icons"
-            presentation="expressive"
             startIcon={<Plus aria-hidden="true" />}
           >
             Add project

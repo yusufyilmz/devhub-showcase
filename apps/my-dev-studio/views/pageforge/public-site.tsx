@@ -149,7 +149,6 @@ export default async function PublicSitePage(props: Props) {
           <Button
             className="w-fit"
             href={pageForgePublicUrl(release.handle, "studio")}
-            presentation="expressive"
             variant="outline"
           >
             Edit in Studio
@@ -164,7 +163,6 @@ export default async function PublicSitePage(props: Props) {
                     href={pageForgePublicUrl(release.handle, path, origin)}
                     key={locale}
                     lang={locale}
-                    presentation="expressive"
                     variant="link"
                   >
                     {localeNames[locale]}

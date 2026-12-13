@@ -310,7 +310,6 @@ function AssistantWorkspace({
         <Button
           disabled={!availability?.enabled || !canGenerate(profileId, message, task, busy)}
           onClick={generate}
-          presentation="expressive"
           type="button"
         >
           {busy ? "Preparing proposal…" : "Generate proposal"}
@@ -338,7 +337,6 @@ function AssistantWorkspace({
               setUndo(null);
               setStatus("AI changes undone in your draft.");
             }}
-            presentation="expressive"
             type="button"
             variant="subtle"
           >
@@ -422,15 +420,10 @@ function ProposalReview({
           <ProposalComparison after={JSON.parse(change.value)} before={profile[change.field]} />
         </div>
       ))}
-      <Button
-        disabled={stale || selected.length === 0}
-        onClick={apply}
-        presentation="expressive"
-        type="button"
-      >
+      <Button disabled={stale || selected.length === 0} onClick={apply} type="button">
         Apply selected changes to draft
       </Button>{" "}
-      <Button onClick={discard} presentation="expressive" type="button" variant="subtle">
+      <Button onClick={discard} type="button" variant="subtle">
         Discard proposal
       </Button>
     </section>

@@ -42,7 +42,7 @@ export const BookingPanelOnPhone: Story = {
       </div>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas, userEvent }) => {
     await expect(
       canvas.getByRole("heading", { name: "Plan an introductory conversation" }),

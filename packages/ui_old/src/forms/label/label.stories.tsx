@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
 
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Label } from "./label";
 
 const meta = { component: Label, title: "UI Old/Forms/Label" } satisfies Meta<typeof Label>;

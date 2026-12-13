@@ -301,7 +301,7 @@ All component and page styling MUST use Tailwind CSS utilities and existing desi
 
 These rules apply to all apps, packages, shared components, page builders and Storybook examples.
 
-Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-brand`, `data-theme`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
+Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-theme`, `data-mode`, `data-brand`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
 
 #### Entry points
 
@@ -332,13 +332,16 @@ Keep component styles beside their React source. Use [ThemeScope](packages/ui/sr
 
 | Change | File |
 | --- | --- |
-| New brand or mode token | `packages/theme/src/tokens/` |
-| Shadcn semantic token | `packages/theme/src/tokens/palettes.css` |
+| New brand or mode token | [Color primitives](packages/theme/src/tokens/color/primitives.css) and [modes](packages/theme/src/tokens/color/modes.css) |
+| Appearance | [Shadows](packages/theme/src/tokens/appearance/shadow.css), [radius](packages/theme/src/tokens/appearance/radius.css), [borders](packages/theme/src/tokens/appearance/border.css), [surfaces](packages/theme/src/tokens/appearance/surface.css), [fonts](packages/theme/src/tokens/appearance/font.css) and [timing](packages/theme/src/tokens/appearance/timing.css) |
+| Sizing | [Spacing](packages/theme/src/tokens/sizing/spacing.css), [utilities](packages/theme/src/tokens/sizing/spacing-utilities.css) and [containers](packages/theme/src/tokens/sizing/containers.css) |
+| Opt-in effects | [Intensity](packages/theme/src/tokens/effects/intensity.css), [presets](packages/theme/src/tokens/effects/presets.css) and [recipes](packages/theme/src/tokens/effects/index.css) |
+| Shadcn semantic token | `packages/theme/src/tokens/color/palettes.css` |
 | Document defaults | `packages/theme/src/foundation/document.css` |
 | Section layout | [Section](packages/ui/src/sections/section/Section.tsx) |
 | Site header or nav | [Header](packages/ui/src/layout/header/Header.tsx) and [navigation](packages/ui/CATALOG.md#navigation) |
 
-Platform and portfolio colors share semantic roles. Use [platform primitives](packages/theme/src/tokens/platform.css) for Platform-specific values. Published portfolio accent pairs and defaults come from `@shared/types/portfolio/themes`. Preserve the existing portfolio adapter when working on those consumers.
+Platform and portfolio colors share semantic roles. Use [platform primitives](packages/theme/src/tokens/color/platform.css) for Platform-specific values. Published portfolio accent pairs and defaults come from `@shared/types/portfolio/themes`. Preserve the existing portfolio adapter when working on those consumers.
 
 ## Colors
 
@@ -346,13 +349,14 @@ Platform and portfolio colors share semantic roles. Use [platform primitives](pa
 
 #### Theming pipeline
 
-Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts). The [bootstrap script](packages/runtime/src/storage/themeStorage.ts) applies saved values before paint. Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The original `themeOptions` covers the 22 base settings. The combined list adds intensity and [46 effect overrides](#effects-and-motion-variables).
+Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts). The [bootstrap script](packages/runtime/src/storage/themeStorage.ts) applies saved values before paint. Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The base settings live in `themeOptions`. The combined list adds intensity and [46 effect overrides](#effects-and-motion-variables).
 
 | Setting | Attribute | Accepted values | Runtime target |
 | --- | --- | --- | --- |
-| `theme` | `data-theme` | `light`, `dark`, `system` | Light or dark palette. The mode store resolves `system` before paint. |
+| `theme` | `data-theme` | `platform`, `studio` | [Interface theme](packages/theme/src/tokens/color/themes.css) for surfaces and default colors. |
+| `mode` | `data-mode` | `light`, `dark` | The mode store resolves the `system` preference before paint. |
 | `accent` | `data-accent` | `cyan`, `violet`, `emerald` | Platform accent selection for older settings. |
-| `brand` | `data-brand` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink`, `burgundy`, `graphite`, `copper`, `aurora`, `studio`, `platform` | Themed regions use `data-brand`. The document provider can apply the chosen palette through `data-accent`. |
+| `brand` | `data-brand` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink`, `burgundy`, `graphite`, `copper`, `aurora` | An optional brand sets primary and focus colors on named themes. Published pages use `data-accent`. |
 | `companion` | `data-companion` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink` | `--companion-accent` |
 | `portfolio-theme` | `data-portfolio-theme` | `studio`, `paper`, `graphite`, `bloom`, `gloom`, `ink`, `dune`, `harbor` | `--portfolio-*` in [portfolio themes](packages/types/src/portfolio/themes.ts) |
 | `gradient` | `data-gradient` | `none`, `subtle`, `vivid` | `--gradient` |
@@ -375,15 +379,15 @@ Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts)
 | `perspective` | `data-perspective` | `flat`, `normal`, `dramatic` | `--perspective` |
 | `effect-intensity` | `data-effect-intensity` | `none`, `subtle`, `balanced`, `expressive` | [Effect presets](#effects-and-motion-variables). Balanced is the default. |
 
-Use the mode and brand props on [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx). Use its `appearance` prop for local overrides such as spacing, intensity or glow. The dialog forwards the scope to its portal. Font size and line height use root selectors. The companion and portfolio preferences also need the document provider to apply their variables.
+Use the theme, mode and brand props on [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx). Use its `appearance` prop for local overrides such as spacing, intensity or glow. The dialog forwards the scope to its portal. Font size and line height use root selectors. The companion and portfolio preferences also need the document provider to apply their variables.
 
-Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](packages/theme/src/tokens/appearance.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
+Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](packages/theme/src/tokens/appearance/surface.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
 
 [Preference normalization](packages/runtime/src/storage/themePreferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
 
-The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/primitives.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
+The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/appearance/font.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
-On platform pages (`data-platform="mydevstudio"`), `portfolio/bundle.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
+On platform pages (`data-platform="mydevstudio"`), `portfolio/bundle.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/color/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
 
 Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/views`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
 
@@ -409,9 +413,9 @@ The component theme defaults to a light gray scale. Brand color is a swap, not a
 | `{colors.surface-studio}` | `#101929` | Published cards and header surface            |
 | `{colors.ink-studio}`     | `#eaf1f9` | Published body text                           |
 
-Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Switching `data-brand` retints `--primary` and related surfaces. It does not change radii, type, or spacing.
+Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Without an interface theme, switching `data-brand` retints the entire palette. It does not change radii, type, or spacing.
 
-Dark mode inverts the component theme: background becomes `#0a0a0a` and primary becomes `#ffffff`. The published page has its own light theme through `data-theme="light"` on the studio RGB tokens.
+Each interface theme supplies Light and Dark colors. Published pages pair `data-mode` with `data-portfolio-theme` independently of the interface theme.
 
 #### Platform palette
 
@@ -434,7 +438,7 @@ Platform pages use this palette, in Dark by default. The source is `packages/the
 
 #### Roles that differ from the ramp default
 
-These come from the Figma Palette Pilot reconciliation. The source is `packages/theme/src/tokens/palettes.css`.
+These come from the Figma Palette Pilot reconciliation. The source is `packages/theme/src/tokens/color/palettes.css`.
 
 | Palette       | Roles                            | Value                          |
 | ------------- | -------------------------------- | ------------------------------ |
@@ -457,7 +461,7 @@ Filled danger buttons read `--button-danger-fill` and `--button-danger-text`. Wh
 
 The Figma White brand variables match the validation text and filled danger button colors above. **Known gap.** The destructive `Typography` variant and some legacy text styles still read the raw `--destructive` token, so they can render `#ff5f53` in White Light.
 
-Gradients have two shared recipes in `tokens/appearance.css`, set with `data-gradient` and matched by the Figma paint styles of the same name: **Subtle** runs 180° from primary to secondary, and **Vivid** runs 120° through accent, primary and secondary. Appearance thumbnails preview these recipes.
+Gradients have two shared recipes in `tokens/appearance/surface.css`, set with `data-gradient` and matched by the Figma paint styles of the same name: **Subtle** runs 180° from primary to secondary, and **Vivid** runs 120° through accent, primary and secondary. Appearance thumbnails preview these recipes.
 
 Figma covers the Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora palettes. The other 14 exist only in source and are not approved designs. See the [foundation register](docs/designs/ui-foundations.md#open-gaps) for sampled contrast results and remaining Figma gaps.
 
@@ -495,7 +499,7 @@ The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 
 
 In `@shared/ui`, `layout="responsive"` picks the Figma mobile, desktop or wide size from the width of the heading's own column. The `theme-accent` second line, and the PageHeading `cinematic` and `standard-accent` accent lines, fade from the text colour into the theme colour; `landing` uses a solid mix of the two.
 
-The shared Figma masters are [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332) and [StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103). StudioButton labels use Geist with linked `Code/Button/Medium` or `Code/Button/SemiBold` styles and `font/sans` + `text/sm` bindings. Portfolio display font overrides remain separate.
+The shared Figma masters are [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332) and [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103). Button labels use Geist with linked `Code/Button/Medium` or `Code/Button/SemiBold` styles and `font/sans` + `text/sm` bindings. Portfolio display font overrides remain separate.
 
 ## Layout
 
@@ -530,14 +534,14 @@ Surfaces are mostly flat. `lg` is the usual maximum; only floating navigation an
 
 | Token | Offset Y | Blur | Light | Dark | Use |
 | --- | --- | --- | --- | --- | --- |
-| `xs` | 0.5px | 1px | 5% | 20.8% | Small chrome |
-| `sm` | 1px | 2px | 5% | 20.8% | Tags, chips, folder tabs, logo tiles, table frames |
+| `xs` | 0.5px | 1px | 6% | 25% | Small chrome |
+| `sm` | 1px | 3px | 7.5% | 31.25% | Tags, chips, folder tabs, logo tiles, table frames |
 | `md` | 2px | 4px | 8% | 33.3% | Cards, carousel items, avatar, alert, select, inline toast |
 | `lg` | 5px | 10px | 12% | 50% | Dialogs, elevated and glass cards, media, menus, tooltips, pickers, floating toast |
 | `xl` | 8px | 16px | 16% | 66.7% | Floating navigation panels, lightbox |
 | `2xl` | 16px | 32px | 20% | 83.3% | Not used |
 
-The percentages are Soft opacity. Values live in the [theme recipes](packages/theme/src/tokens/tailwind.css).
+The percentages are Soft opacity. Values live in the [shadow recipes](packages/theme/src/tokens/appearance/shadow.css).
 
 | Setting | Values | Sets |
 | --- | --- | --- |
@@ -598,7 +602,7 @@ Ambient artwork reads `--motion-decor` and functional motion reads `--motion-sca
 
 ### Effects and motion variables
 
-Sources: [effect presets and recipes](packages/theme/src/tokens/effects.css) and [motion inputs](packages/theme/src/tokens/motion.css). Live values: [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default).
+Sources: [effect presets and recipes](packages/theme/src/tokens/effects/index.css) and [motion inputs](packages/theme/src/tokens/motion.css). Live values: [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default).
 
 | To set | Write |
 | --- | --- |
@@ -754,9 +758,9 @@ The recipes below are the pieces that define the look, in the same sense as Airb
 
 `packages/ui/src/actions/button`
 
-Use [Button](packages/ui/src/actions/button/Button.tsx) from `@shared/ui/button`. Compact buttons support `default`, `secondary`, `outline`, `ghost`, `destructive` and `link`. The primary action uses the primary fill and its paired foreground. Secondary is transparent with a hairline. Outline uses the background fill. For the text variant, use `presentation="expressive" variant="text"`.
+Use `Button` from `@shared/ui/button`. The default is `variant="primary" size="md"`, a 46px primary action. Primary and subtle use the larger sizes. Use `variant="default"` for a 32px filled control, or choose `secondary`, `outline`, `ghost`, `text`, `destructive` or `link`. Set `appearance`, `effect` and `motion` directly on Button. Classic appearance and no decorative motion or effect are the defaults.
 
-Compact sizes are 24px (`xs`), 28px (`sm`), 32px (default) and 36px (`lg`). The compact icon sizes are `icon-xs` (24px), `icon-sm` (28px), `icon` (32px) and `icon-lg` (36px). See [button styles](packages/ui/src/actions/button/styles.ts) for hover, focus and disabled states.
+Compact sizes include `xs` (24px), `sm` (28px), `md` (32px), `lg` (36px) and `xl` (40px). The square icon sizes are `icon-xs` (24px), `icon-sm` (28px), `icon` (32px) and `icon-lg` (36px). See [button styles](packages/ui/src/actions/button/styles.ts) for hover, focus and disabled states.
 
 #### Icon button
 
@@ -765,6 +769,8 @@ Use `Button` with `presentation="icon"` and a descriptive `aria-label`. The squa
 #### Icons & quick actions
 
 Use Lucide icons through `@shared/ui/icons`, which re-exports `lucide-react`. Do not create a separate icon registry or duplicate existing icons.
+
+Icons follow text color by default. Choose `inherit`, `primary`, `foreground` or `muted` with `data-icon-color`, the provider's `defaultIconColor` or a local `ThemeScope` appearance override. Saved choices take precedence over the provider default. Buttons and links retain their text color. Explicit Lucide colors and icon utility classes take priority. Try the [icon playground](http://localhost:6006/?path=/story/ui-icons--provider-settings) to compare size and stroke settings.
 
 [Figma icon reference](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3144-3738)
 
@@ -913,7 +919,10 @@ Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@sha
 #### Chat contracts
 
 - **Composer** shows three draft lines in inline and stacked layouts, with scrolling for longer messages. Enter sends, Shift+Enter adds a line and Stop returns focus to the draft. A starter fills the draft without submitting.
-- **Messages** use `@shared/ui/chat-bubble` or `@shared/ui/chat-message-bubble`. Set `arriving` only for new items. Keep keys stable during streaming. History stays still.
+- **Feature guide and starters** use the shared effect compositions on individual cards. The guide uses a labelled bell-off button to turn off automatic tips.
+- **Messages** use `@shared/ui/chat-bubble` or `@shared/ui/chat-message-bubble`. All bubbles use the active brand tint, with a stronger fill and border for sent messages. Set `arriving` only for new items. Keep keys stable during streaming. History stays still.
+- **Conversation details** use a small monospace note with a transparent background. An optional info button reveals the detail and closes it with Escape.
+- **Conversation layout** keeps 6px between the thread and composer. Scrollable threads use a short edge fade where there are more messages to reveal.
 - **Motion** uses a 200ms fade and 6px rise for new messages and notices. Respect reduced motion for entrances and the dots in `@shared/ui/chat-typing`.
 - **Companion** uses `@shared/ui/agent-companion` and `@shared/ui/agent-notice`. The notice carries `shadow-md`. Keep the wrapper transparent.
 
@@ -1033,7 +1042,7 @@ The Fitness OS composition is a future UI target.
 - Keep one accent on a page. Cyan is the product accent. Red is for contrast marks and destructive actions.
 - Use the spacing and radius tokens for new controls. Published Studio buttons follow the portfolio radius via `rounded-lg`. The published navigation and language triggers keep their fixed 10px radius.
 - Apply the documented shadow to the outer surface. Dialogs use `shadow-lg`. Floating navigation and the lightbox can use `shadow-xl`.
-- Swap brand with `data-brand` and theme with `data-theme`. Do not hard-code a new hex for a one-off screen.
+- Set the interface theme with `data-theme`, the resolved mode with `data-mode` and the optional brand with `data-brand`. Do not hard-code a new hex for a one-off screen.
 
 ### 11 Responsive, accessibility and interaction rules
 
@@ -1067,7 +1076,7 @@ Use the existing component and palette semantics from the sections above, not ne
 
 #### Theme and state matrix
 
-Test these as _independent_ dimensions: foundation appearance (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [shared token entry](packages/theme/src/tokens/index.css) before editing the token pipeline.
+Test these as _independent_ dimensions: interface theme (Platform/Studio), mode (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [shared token entry](packages/theme/src/tokens/index.css) before editing the token pipeline.
 
 Every major block must define:
 

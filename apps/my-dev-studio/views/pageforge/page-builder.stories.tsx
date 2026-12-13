@@ -82,7 +82,7 @@ export const PreviewDeviceAndAppearance: Story = {
       throw new Error("Phone and Dark must both be selected in the preview toolbar.");
     }
     const page = canvas.getByRole("region", { name: "Page canvas" });
-    if (page.querySelector('[data-theme="dark"]') === null) {
+    if (page.querySelector('[data-mode="dark"]') === null) {
       throw new Error("The page canvas must use the selected dark appearance.");
     }
   },

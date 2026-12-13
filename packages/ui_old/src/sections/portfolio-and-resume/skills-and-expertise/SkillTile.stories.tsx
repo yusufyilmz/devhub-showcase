@@ -11,7 +11,7 @@ const meta = {
     title: "TypeScript",
   },
   component: SkillTile,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-skilltile",
   title: "UI Old/Sections/Portfolio And Resume/Skills And Expertise/Skill Tile",
 } satisfies Meta<typeof SkillTile>;

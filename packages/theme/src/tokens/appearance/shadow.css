@@ -1,0 +1,113 @@
+/* Inline recipes support Tailwind shadow colors. The scoped aliases below expose the same values to CSS. */
+@theme inline {
+  --shadow-xs: 0 0.5px 1px
+    rgb(
+      from var(--elevation-color) r g b /
+      calc(0.06 * var(--shadow-level) * var(--elevation-contrast))
+    );
+  --shadow-sm: 0 1px 3px
+    rgb(
+      from var(--elevation-color) r g b /
+      calc(0.075 * var(--shadow-level) * var(--elevation-contrast))
+    );
+  --shadow-md: 0 2px 4px
+    rgb(
+      from var(--elevation-color) r g b /
+      calc(0.08 * var(--shadow-level) * var(--elevation-contrast))
+    );
+  --shadow-lg: 0 5px 10px
+    rgb(
+      from var(--elevation-color) r g b /
+      calc(0.12 * var(--shadow-level) * var(--elevation-contrast))
+    );
+  --shadow-xl: 0 8px 16px
+    rgb(
+      from var(--elevation-color) r g b /
+      calc(0.16 * var(--shadow-level) * var(--elevation-contrast))
+    );
+  --shadow-2xl: 0 16px 32px
+    rgb(
+      from var(--elevation-color) r g b /
+      calc(0.2 * var(--shadow-level) * var(--elevation-contrast))
+    );
+}
+
+:root {
+  --shadow-level: 1; /* Soft */
+}
+
+/* Keep the selected strength independent of the canvas contrast. */
+:root,
+:host,
+.light,
+[data-mode="light"] {
+  --elevation-color: var(--clr-black);
+  --elevation-contrast: 1;
+}
+
+.dark:not(:is([data-mode="light"], [data-mode="dark"])),
+[data-mode="dark"] {
+  --elevation-color: color-mix(in srgb, var(--primary) 32%, var(--clr-black));
+  /* Anchor Soft shadow-lg at 50% in dark mode, preserving the ratios between sizes. */
+  --elevation-contrast: calc(0.5 / 0.12);
+}
+
+[data-shadow="none"] {
+  --shadow-level: 0;
+}
+
+[data-shadow="soft"] {
+  --shadow-level: 1;
+}
+
+[data-shadow="medium"] {
+  --shadow-level: 2;
+}
+
+[data-shadow="strong"] {
+  --shadow-level: 3;
+}
+
+:root,
+:host,
+.light,
+.dark,
+:is([data-mode="light"], [data-mode="dark"]),
+[data-shadow] {
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --shadow-xs: --theme(--shadow-xs);
+  --shadow-sm: --theme(--shadow-sm);
+  --shadow-md: --theme(--shadow-md);
+  --shadow-lg: --theme(--shadow-lg);
+  --shadow-xl: --theme(--shadow-xl);
+  --shadow-2xl: --theme(--shadow-2xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
+}
+
+/* Fixed shadows are independent of data-shadow. */
+:root {
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
+
+  /* Inset shadows */
+  --inset-shadow-2xs: inset 0 1px rgb(0 0 0 / 0.05);
+  --inset-shadow-xs: inset 0 1px 1px rgb(0 0 0 / 0.05);
+  --inset-shadow-sm: inset 0 2px 4px rgb(0 0 0 / 0.05);
+
+  /* Drop shadows */
+  --drop-shadow-xs: 0 1px 1px rgb(0 0 0 / 0.05);
+  --drop-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15);
+  --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
+  --drop-shadow-lg: 0 4px 4px rgb(0 0 0 / 0.15);
+  --drop-shadow-xl: 0 9px 7px rgb(0 0 0 / 0.1);
+  --drop-shadow-2xl: 0 25px 25px rgb(0 0 0 / 0.15);
+
+  /* Text shadows */
+  --text-shadow-2xs: 0px 1px 0px rgb(0 0 0 / 0.15);
+  --text-shadow-xs: 0px 1px 1px rgb(0 0 0 / 0.2);
+  --text-shadow-sm:
+    0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075);
+  --text-shadow-md:
+    0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1);
+  --text-shadow-lg:
+    0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1);
+}

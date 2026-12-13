@@ -16,6 +16,7 @@ import type { ThemeScopeBrand, ThemeScopeMode, ThemeScopeProps } from "./types";
  */
 export function ThemeScope({
   mode,
+  theme,
   brand,
   appearance,
   className,
@@ -24,19 +25,22 @@ export function ThemeScope({
   ...props
 }: ThemeScopeProps) {
   const parent = useContext(ThemeScopeContext);
-  const rootMode = useRootAttribute("data-theme") as ThemeScopeMode | undefined;
+  const rootMode = useRootAttribute("data-mode") as ThemeScopeMode | undefined;
+  const rootTheme = useRootAttribute("data-theme") as ThemeScopeProps["theme"];
   const rootBrand = useRootAttribute("data-brand") as ThemeScopeBrand | undefined;
-  // Palettes need mode and brand on the same element, so one override carries the other.
-  const recolors = Boolean(mode || brand);
+  // Repeat inherited color attributes together for local CSS rules and portals.
+  const recolors = Boolean(mode || theme || brand);
   const resolvedMode = mode ?? parent?.mode ?? (recolors ? rootMode : undefined);
+  const resolvedTheme = theme ?? parent?.theme ?? (recolors ? rootTheme : undefined);
   const resolvedBrand = brand ?? parent?.brand ?? (recolors ? rootBrand : undefined);
   const value = useMemo(
     () => ({
       appearance: { ...parent?.appearance, ...cleanThemePreferences(appearance) },
       brand: resolvedBrand,
       mode: resolvedMode,
+      theme: resolvedTheme,
     }),
-    [resolvedMode, resolvedBrand, parent, appearance],
+    [resolvedMode, resolvedTheme, resolvedBrand, parent, appearance],
   );
   const { style: scopeStyle, ...attributes } = themeScopeAttributes(value);
 

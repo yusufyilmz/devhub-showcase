@@ -17,7 +17,7 @@ const meta = {
     title: "Platform & quality",
   },
   component: CategoryCard,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-skills-category-card",
   title: "UI Old/Sections/Portfolio And Resume/Skills And Expertise/Skills Section/Category Card",
 } satisfies Meta<typeof CategoryCard>;

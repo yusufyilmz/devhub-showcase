@@ -77,7 +77,7 @@ import {
 } from "../../core/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../core/table";
 import { Checkbox } from "../../forms/checkbox/checkbox";
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 import { Label } from "../../forms/label/label";
 import {
   Select,

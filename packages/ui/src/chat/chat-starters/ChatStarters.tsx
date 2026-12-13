@@ -4,6 +4,8 @@ import { useId } from "react";
 
 import { cn } from "cn";
 
+import { effectCompositionNames } from "../../effects/surface/surface";
+import type { EffectComposition } from "../../effects/surface/types";
 import { Typography } from "../../typography/typography";
 import { ChatStarter, type ChatStarterIcon } from "../chat-starter";
 
@@ -11,6 +13,7 @@ export type ChatStarterOption = {
   title: string;
   detail: string;
   icon: ChatStarterIcon;
+  composition?: EffectComposition;
   /** The text placed in the composer when this starter is chosen. */
   prompt: string;
 };
@@ -74,8 +77,11 @@ export function ChatStarters({
             : "grid grid-cols-1 gap-2 @min-[600px]/chat-starters:grid-cols-3 @min-[600px]/chat-starters:gap-3",
         )}
       >
-        {starters.map((starter) => (
+        {starters.map((starter, index) => (
           <ChatStarter
+            composition={
+              starter.composition ?? effectCompositionNames[index % effectCompositionNames.length]
+            }
             detail={starter.detail}
             disabled={disabled}
             icon={starter.icon}

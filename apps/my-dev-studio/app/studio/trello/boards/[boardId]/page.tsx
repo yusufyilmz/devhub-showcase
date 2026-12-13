@@ -31,7 +31,7 @@ export default async function TrelloWorkspacePage({
       id="admin-content"
     >
       <div>
-        <Button href="/studio/trello" presentation="expressive" size="sm" variant="ghost">
+        <Button href="/studio/trello" size="sm" variant="ghost">
           ← All boards
         </Button>
       </div>
@@ -53,11 +53,7 @@ export default async function TrelloWorkspacePage({
             <>
               Check the connection and reload the board.
               <span className="mt-xs block">
-                <Button
-                  href={`/studio/trello/boards/${boardId}`}
-                  presentation="expressive"
-                  variant="subtle"
-                >
+                <Button href={`/studio/trello/boards/${boardId}`} variant="subtle">
                   Try again
                 </Button>
               </span>

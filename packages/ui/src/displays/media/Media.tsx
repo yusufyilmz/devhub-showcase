@@ -296,7 +296,7 @@ function VideoPanel({
               ? "If playback is unavailable or blocked, open the original video below."
               : "Loading YouTube. If it is blocked or unavailable, open the original below."}
           </Typography>
-          <Button onClick={() => setState("unloaded")} presentation="expressive" variant="outline">
+          <Button onClick={() => setState("unloaded")} variant="outline">
             {unloadLabel}
           </Button>
         </>
@@ -309,7 +309,6 @@ function VideoPanel({
           <Button
             aria-label={`${loadLabel}: ${title}`}
             onClick={() => setState("loading")}
-            presentation="expressive"
             variant="primary"
           >
             {loadLabel}

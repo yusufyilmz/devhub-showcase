@@ -9,7 +9,7 @@ import { Slider } from "./index";
 const meta = {
   args: { "aria-label": "Volume", defaultValue: [50] },
   component: Slider,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Slider",
 } satisfies Meta<typeof Slider>;

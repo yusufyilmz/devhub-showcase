@@ -37,7 +37,7 @@
   border-left-color: var(--primary);
   border-left-width: 3px;
 }
-.theme-preview[data-portfolio-theme][data-theme="dark"] {
+.theme-preview[data-portfolio-theme][data-mode="dark"] {
   --border: rgb(var(--portfolio-border-dark));
   --card: rgb(var(--portfolio-surface-dark));
   --foreground: rgb(var(--portfolio-text-dark));
@@ -47,7 +47,7 @@
   background: rgb(var(--portfolio-bg-dark));
   border-color: rgb(var(--portfolio-border-dark));
 }
-.theme-preview[data-portfolio-theme][data-theme="light"] {
+.theme-preview[data-portfolio-theme][data-mode="light"] {
   --border: rgb(var(--portfolio-border-light));
   --card: rgb(var(--portfolio-surface-light));
   --foreground: rgb(var(--portfolio-text-light));

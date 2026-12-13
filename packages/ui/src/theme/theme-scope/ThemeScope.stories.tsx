@@ -34,6 +34,30 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const InterfaceThemes: Story = {
+  play: async ({ canvasElement }) => {
+    for (const mode of ["light", "dark"]) {
+      const backgrounds = appearanceOptions.theme.map((theme) => {
+        const scope = canvasElement.querySelector(`[data-theme="${theme}"][data-mode="${mode}"]`);
+        if (!scope) throw new Error(`Missing ${theme} ${mode}`);
+        return getComputedStyle(scope).backgroundColor;
+      });
+      await expect(new Set(backgrounds).size).toBe(appearanceOptions.theme.length);
+    }
+  },
+  render: () => (
+    <div className="grid gap-md sm:grid-cols-2">
+      {appearanceOptions.theme.flatMap((theme) =>
+        (["light", "dark"] as const).map((mode) => (
+          <ThemeScope className="rounded-lg p-md" key={theme + mode} mode={mode} theme={theme}>
+            <Sample label={`${theme} · ${mode}`} />
+          </ThemeScope>
+        )),
+      )}
+    </div>
+  ),
+};
+
 export const Default: Story = {
   args: { brand: "emerald", className: "max-w-sm p-md", mode: "light" },
   render: (args) => (
@@ -164,6 +188,8 @@ function ShadowComparison() {
 /** Compare the same elevation as a Tailwind utility and a CSS variable on each canvas. */
 export const ShadowContrast: Story = {
   play: async ({ canvas, userEvent }) => {
+    const shadows = (token: string) =>
+      canvas.getAllByText(token).map((el) => getComputedStyle(el).boxShadow);
     for (const name of ["None", "Medium", "Strong", "Soft"]) {
       await userEvent.click(canvas.getByRole("radio", { name }));
       for (const pair of canvas.getAllByRole("group")) {
@@ -171,13 +197,17 @@ export const ShadowContrast: Story = {
         if (!utility || !direct) throw new Error("Missing shadow sample");
         await expect(utility.boxShadow.endsWith(direct.boxShadow)).toBe(true);
       }
-      const [light, dark] = canvas
-        .getAllByText("--shadow-lg")
-        .map((el) => getComputedStyle(el).boxShadow);
+      const [light, dark] = shadows("--shadow-lg");
       if (name === "None") {
         await expect(light).toContain(" / 0)");
         await expect(dark).toContain(" / 0)");
       } else if (name === "Soft") {
+        const [xsLight, xsDark] = shadows("--shadow-xs");
+        const [smLight, smDark] = shadows("--shadow-sm");
+        await expect(xsLight).toContain(" / 0.06) 0px 0.5px 1px");
+        await expect(smLight).toContain(" / 0.075) 0px 1px 3px");
+        await expect(xsDark).toContain(" / 0.25)");
+        await expect(smDark).toContain(" / 0.3125)");
         await expect(light).toContain("color(srgb 0 0 0 / 0.12)");
         await expect(dark).toContain(" / 0.5)");
         await expect(dark).not.toContain("color(srgb 0 0 0 ");

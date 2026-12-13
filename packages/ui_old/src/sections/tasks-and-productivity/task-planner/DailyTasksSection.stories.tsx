@@ -118,7 +118,7 @@ const meta = {
       </div>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-daily-tasks",
   parameters: { layout: "fullscreen", pageCanvas: true },
   render: (args) => <DailyTasksPreview {...args} />,

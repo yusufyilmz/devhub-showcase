@@ -6,8 +6,9 @@
     "**/*.css"
   ],
   "exports": {
-    "./accordion": "./src/collections/accordion/index.ts",
     "./seo": "./src/utils/seo/index.ts",
+    "./seo/image": "./src/utils/seo/share-image.tsx",
+    "./accordion": "./src/collections/accordion/index.ts",
     "./accordion-collection": "./src/collections/accordion/AccordionCollection.tsx",
     "./action-group": "./src/actions/action-group/index.ts",
     "./activity-item": "./src/socials/activity/index.ts",
@@ -160,7 +161,6 @@
     "./profile-menu-backdrop": "./src/navigation/profile-menu/ProfileMenuBackdrop.tsx",
     "./progress": "./src/feedback/progress/index.ts",
     "./publish-visibility-row": "./src/editors/publish-visibility-row/index.ts",
-    "./published-sources": "./src/chat/published-sources/index.ts",
     "./quick-link-item": "./src/navigation/quick-links/QuickLinkItem.tsx",
     "./quick-links": "./src/navigation/quick-links/index.ts",
     "./radio-button": "./src/forms/radio-group/RadioButton.tsx",

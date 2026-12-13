@@ -8,12 +8,8 @@ import { CTABlock, type CTABlockProps } from "./CTABlock";
 
 const actions = (
   <>
-    <Button endIcon={<ArrowUpRight aria-hidden="true" />} presentation="expressive">
-      Send a project brief
-    </Button>
-    <Button presentation="expressive" variant="subtle">
-      See recent work
-    </Button>
+    <Button endIcon={<ArrowUpRight aria-hidden="true" />}>Send a project brief</Button>
+    <Button variant="subtle">See recent work</Button>
   </>
 );
 

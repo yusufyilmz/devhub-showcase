@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Label } from "../label/label";
 import { productOptionStyles } from "./styles";
 import type { ProductOptionProps } from "./types";

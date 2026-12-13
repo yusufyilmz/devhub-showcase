@@ -32,7 +32,7 @@ function DensityOptions() {
 }
 
 const meta = {
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Select",
 } satisfies Meta;

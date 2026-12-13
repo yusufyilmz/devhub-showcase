@@ -12,14 +12,14 @@ describe("ChatBubble", () => {
     const bubble = screen.getByText("Your message goes here.");
     expect(bubble.getAttribute("data-variant")).toBe("received");
     expect(bubble.getAttribute("data-size")).toBe("md");
-    expect(bubble.className).toContain("bg-card");
+    expect(bubble.classList.contains("bg-primary/10")).toBe(true);
   });
 
-  it("uses the primary fill for sent messages and the muted fill for system lines", () => {
+  it("uses a stronger brand tint for sent messages and a softer tint for system lines", () => {
     const { rerender } = render(<ChatBubble variant="sent">Sent</ChatBubble>);
-    expect(screen.getByText("Sent").className).toContain("bg-primary");
+    expect(screen.getByText("Sent").classList.contains("bg-primary/20")).toBe(true);
     rerender(<ChatBubble variant="system">Saved</ChatBubble>);
-    expect(screen.getByText("Saved").className).toContain("bg-muted");
+    expect(screen.getByText("Saved").classList.contains("bg-primary/5")).toBe(true);
   });
 
   it("opts in to arrival motion without remounting during streaming", () => {

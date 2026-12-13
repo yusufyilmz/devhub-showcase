@@ -43,17 +43,12 @@ export function DomainView({
       tabIndex={-1}
     >
       <div>
-        <Button href={sitePath(siteId)} presentation="expressive" variant="link">
+        <Button href={sitePath(siteId)} variant="link">
           Site settings
         </Button>
         <h1 className="text-3xl font-semibold">Custom domain</h1>
       </div>
-      <Button
-        className="w-fit"
-        href={publicSitePath(handle)}
-        presentation="expressive"
-        variant="outline"
-      >
+      <Button className="w-fit" href={publicSitePath(handle)} variant="outline">
         Hosted site URL
       </Button>
       {result && Object.hasOwn(results, result) && (

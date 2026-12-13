@@ -82,16 +82,10 @@ export function TypographyAppearances() {
                         <Button
                           className="h-[2.875rem] gap-3 px-6 font-semibold"
                           endIcon={<ArrowUpRight />}
-                          presentation="expressive"
                         >
                           Open your studio
                         </Button>
-                        <Button
-                          className="px-3"
-                          endIcon={<ArrowRight />}
-                          presentation="expressive"
-                          variant="text"
-                        >
+                        <Button className="px-3" endIcon={<ArrowRight />} variant="text">
                           Explore examples
                         </Button>
                       </div>
@@ -217,7 +211,6 @@ function EntranceSpecimens({ motionEnabled }: { motionEnabled: boolean }) {
         className="w-fit"
         disabled={!motionEnabled}
         onClick={() => setReplay((previous) => previous + 1)}
-        presentation="expressive"
         variant="outline"
       >
         Replay entrances

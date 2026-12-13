@@ -215,7 +215,7 @@
   pointer-events: none;
   background: var(--background);
 }
-.example-thumbnail[data-theme="dark"] {
+.example-thumbnail[data-mode="dark"] {
   color: var(--foreground);
   background: var(--background);
 }

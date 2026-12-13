@@ -1,7 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "cn";
-
 import { ChatStarter, type ChatStarterIcon } from "../chat-starter";
 
 export type AISuggestionCardProps = Omit<ComponentProps<"button">, "children" | "title"> & {
@@ -21,11 +19,5 @@ export type AISuggestionCardProps = Omit<ComponentProps<"button">, "children" | 
  * one-line detail, and hover comes from the card itself.
  */
 export function AISuggestionCard({ description, className, ...props }: AISuggestionCardProps) {
-  return (
-    <ChatStarter
-      className={cn("enabled:hover:shadow-md", className)}
-      detail={description}
-      {...props}
-    />
-  );
+  return <ChatStarter className={className} detail={description} {...props} />;
 }

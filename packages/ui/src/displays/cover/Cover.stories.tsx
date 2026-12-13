@@ -57,11 +57,7 @@ export const Mobile: Story = {
 
 export const Visitor: Story = {
   args: {
-    actions: (
-      <Button presentation="expressive" variant="default">
-        Add friend
-      </Button>
-    ),
+    actions: <Button variant="default">Add friend</Button>,
     onChangeCover: undefined,
     viewer: "visitor",
   },

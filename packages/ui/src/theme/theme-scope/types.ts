@@ -16,6 +16,7 @@ export type ThemeScopeAppearance = Pick<
   | "container"
   | "font"
   | "gradient"
+  | "icon-color"
   | "opacity"
   | "perspective"
   | "radius"
@@ -29,6 +30,7 @@ export type ThemeScopeAppearance = Pick<
 
 export type ThemeScopeValue = {
   mode?: ThemeScopeMode;
+  theme?: AppearanceValue<"theme">;
   brand?: ThemeScopeBrand;
   appearance: ThemeScopeAppearance;
 };
@@ -36,6 +38,7 @@ export type ThemeScopeValue = {
 export type ThemeScopeProps = ComponentPropsWithoutRef<"div"> & {
   /** Leave out to inherit. A device-following "system" mode belongs to the document root. */
   mode?: ThemeScopeMode;
+  theme?: AppearanceValue<"theme">;
   /** Leave out to inherit. */
   brand?: ThemeScopeBrand;
   /** Overrides the inherited appearance key by key. Remove a key to reset it. */

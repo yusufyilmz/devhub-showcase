@@ -23,7 +23,7 @@ export default async function PortfolioManager({
     >
       <StudioPageHeading
         actions={
-          <Button href="/studio" presentation="expressive" variant="subtle">
+          <Button href="/studio" variant="subtle">
             My portfolio
           </Button>
         }

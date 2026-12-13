@@ -23,12 +23,12 @@ export function useSystemPageForgeTheme() {
 
 function SystemTheme(props: ComponentPropsWithoutRef<"div">) {
   const mode = useSystemPageForgeTheme();
-  return <div {...props} data-theme={mode} />;
+  return <div {...props} data-mode={mode} />;
 }
 
 export function PageForgeTheme({
   theme,
   ...props
 }: ComponentPropsWithoutRef<"div"> & { theme: PageForgeSettings["theme"] }) {
-  return theme === "system" ? <SystemTheme {...props} /> : <div {...props} data-theme={theme} />;
+  return theme === "system" ? <SystemTheme {...props} /> : <div {...props} data-mode={theme} />;
 }

@@ -25,7 +25,9 @@ describe("ChatStarters", () => {
   it("labels the starters for the studio context", () => {
     render(<ChatStarters starters={starters} />);
     expect(screen.getByRole("heading", { name: "Or try a starter" })).toBeTruthy();
-    expect(screen.getAllByRole("button")).toHaveLength(2);
+    expect(
+      screen.getAllByRole("button").map((button) => button.getAttribute("data-material")),
+    ).toEqual(["translucent", "glass"]);
   });
 
   it("labels the questions for the portfolio context", () => {

@@ -62,9 +62,9 @@ const actionsClass = (landing: boolean, compact: boolean) =>
   cn(
     "relative flex min-w-0 max-w-full flex-wrap gap-s",
     !landing && "justify-center",
-    "[&_[data-slot=button]:not([data-presentation=expressive])]:h-auto [&_[data-slot=button]:not([data-presentation=expressive])]:min-h-10 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:max-w-full [&_[data-slot=button]]:whitespace-normal",
+    "[&_[data-slot=button]:not([data-variant=primary]):not([data-variant=subtle])]:h-auto [&_[data-slot=button]:not([data-variant=primary]):not([data-variant=subtle])]:min-h-10 [&_[data-slot=button]]:min-w-0 [&_[data-slot=button]]:max-w-full [&_[data-slot=button]]:whitespace-normal",
     compact &&
-      "w-full [&_[data-slot=button]]:w-full [&_[data-slot=button]:not([data-presentation=expressive])]:min-h-11 @min-[36rem]:[&_[data-slot=button]]:w-auto",
+      "w-full [&_[data-slot=button]]:w-full [&_[data-slot=button]:not([data-variant=primary]):not([data-variant=subtle])]:min-h-11 @min-[36rem]:[&_[data-slot=button]]:w-auto",
   );
 
 const noteClass = (landing: boolean) =>

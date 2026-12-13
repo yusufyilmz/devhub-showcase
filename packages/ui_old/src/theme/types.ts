@@ -1,3 +1,5 @@
+import type { AppearanceValue } from "@shared/config/theme";
+
 import type {
   ANIMATION_STYLES,
   BLUR_STYLES,
@@ -21,6 +23,8 @@ import type {
 } from "./options";
 
 export type ThemeMode = (typeof THEME_MODES)[number];
+
+export type InterfaceTheme = AppearanceValue<"theme">;
 
 export type Brand = (typeof BRANDS)[number];
 
@@ -89,10 +93,10 @@ export type ThemeToggleOptions = {
 export type ThemeProviderOptions = {
   accent: "cyan" | "violet" | "emerald";
   children: React.ReactNode;
-  defaultBrand?: Brand | null;
-  defaultTheme: ThemeMode;
+  defaultIconColor?: AppearanceValue<"icon-color">;
+  defaultTheme?: InterfaceTheme | null;
+  defaultMode: ThemeMode;
   portfolioTheme?: string;
-  /** Read only to migrate a preference written by an older version. */
 };
 
 export interface ThemeActions {

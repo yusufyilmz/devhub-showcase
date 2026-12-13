@@ -27,8 +27,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
+    const themes = canvas.getByRole("group", { name: "Interface theme" });
+    await expect(themes.querySelector('[data-value="studio"]')).toBeInTheDocument();
+    await expect(themes.querySelector('[data-value="platform"]')).toBeInTheDocument();
+    const icons = canvas.getByRole("group", { name: "Icon color" });
+    await expect(icons.querySelector('[data-icon-color="primary"] svg')).toBeInTheDocument();
     const palette = canvas.getByRole("group", { name: "Palette" });
-    for (const name of ["burgundy", "graphite", "copper", "aurora", "studio"]) {
+    for (const name of ["burgundy", "graphite", "copper", "aurora"]) {
       const choice = palette.querySelector(`[data-preview-palette="${name}"]`);
       await expect(choice).toHaveAttribute("data-value", name);
     }

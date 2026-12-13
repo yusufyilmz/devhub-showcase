@@ -32,7 +32,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-kanban-board",
   tags: ["autodocs"],
 } satisfies Meta<typeof KanbanBoardSection>;

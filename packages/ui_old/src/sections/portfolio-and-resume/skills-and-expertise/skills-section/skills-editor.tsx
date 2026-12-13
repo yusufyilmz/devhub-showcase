@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "../../../../actions";
 import { Card } from "../../../../cards";
 import { LinesField } from "../../../../forms";
-import { Input as LibraryInput } from "../../../../forms/input/input";
+import { Input as LibraryInput } from "../../../../forms/input/Input";
 import { Label as LibraryLabel } from "../../../../forms/label/label";
 import { skillsEditorStyles } from "./styles";
 import type { SkillGroupOptions, SkillsEditorOptions } from "./types";

@@ -8,7 +8,7 @@ import { Input } from "./index";
 const meta = {
   args: { "aria-label": "Project name", placeholder: "Project name" },
   component: Input,
-  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Forms/Input",
 } satisfies Meta<typeof Input>;

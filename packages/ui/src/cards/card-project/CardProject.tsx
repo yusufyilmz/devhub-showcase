@@ -2,7 +2,7 @@ import { Children, type ReactNode } from "react";
 
 import { cn } from "cn";
 
-import { expressiveButtonVariants } from "../../actions/button";
+import { buttonVariants } from "../../actions/button";
 import {
   Carousel,
   CarouselContent,
@@ -88,7 +88,7 @@ function ProjectActions({ links }: { links: { href: string; label: string; prima
     <div className="flex flex-wrap gap-s">
       {links.map((link) => (
         <a
-          className={expressiveButtonVariants({
+          className={buttonVariants({
             appearance: "classic",
             size: "sm",
             // `default` is the compact filled type, so both links share one height.

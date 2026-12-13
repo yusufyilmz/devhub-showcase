@@ -1,0 +1,177 @@
+/*
+ * Motion (timing scales with intensity; reduced motion stills it):
+ *   data-hover="lift"            hover and focus lift, press sinks
+ *   data-pointer="magnetic | tilt" follows --pointer-x / --pointer-y (-1..1, set from script);
+ *                                put data-tilt-stage on the parent for depth
+ *   data-reveal                  rises in; set data-seen="false" until it scrolls into view.
+ *                                --stagger-index delays each item
+ *   data-parallax                moves by --scroll-top (px, set from script)
+ *   data-scroll-progress         scales to --scroll-progress (0..1)
+ *   data-text-effect="gradient | word-in"   data-marquee (data-paused="true" holds it)
+ *   data-transition-effect="crossfade | morph"
+ *   data-motion="glow"           primary halo on hover and focus
+ */
+
+/* === Interaction === */
+
+[data-hover="lift"] {
+  transition:
+    translate var(--recipe-duration) var(--effect-motion-easing),
+    scale var(--recipe-duration) var(--effect-motion-easing),
+    box-shadow var(--recipe-duration) var(--effect-motion-easing);
+}
+
+[data-hover="lift"]:is(:hover, :focus-visible) {
+  scale: calc(1 + var(--recipe-scale));
+  translate: 0 calc(var(--recipe-translate) * -1 * var(--effect-allow-motion));
+}
+
+[data-hover="lift"]:active {
+  scale: calc(1 - var(--recipe-scale));
+}
+
+[data-pointer="magnetic"] {
+  translate: calc(var(--pointer-x, 0) * var(--effect-motion-translate) * var(--recipe-pointer))
+    calc(var(--pointer-y, 0) * var(--effect-motion-translate) * var(--recipe-pointer));
+  transition: translate var(--recipe-duration) var(--effect-motion-easing);
+}
+
+[data-tilt-stage] {
+  perspective: var(--effect-motion-perspective);
+}
+
+[data-pointer="tilt"] {
+  transform: rotateX(
+      calc(var(--pointer-y, 0) * var(--effect-motion-tilt) * -1 * var(--recipe-pointer))
+    )
+    rotateY(calc(var(--pointer-x, 0) * var(--effect-motion-tilt) * var(--recipe-pointer)));
+  transition: transform var(--recipe-duration) var(--effect-motion-easing);
+}
+
+/* === Scroll === */
+
+[data-reveal] {
+  transition:
+    opacity var(--recipe-duration) var(--effect-motion-easing),
+    translate var(--recipe-duration) var(--effect-motion-easing);
+  transition-delay: var(--recipe-delay);
+}
+
+[data-reveal][data-seen="false"] {
+  opacity: calc(1 - var(--effect-allow-motion));
+  translate: 0 var(--recipe-distance);
+}
+
+[data-parallax] {
+  translate: 0
+    calc(
+      var(--scroll-top, 0) *
+      var(--effect-parallax-speed) *
+      var(--effect-allow-parallax) *
+      var(--effect-distance-multiplier) *
+      1px
+    );
+}
+
+[data-scroll-progress] {
+  transform-origin: left;
+  scale: var(--scroll-progress, 0) 1;
+}
+
+/* === Text === */
+
+[data-text-effect="word-in"] {
+  display: inline-block;
+  animation: effect-word-in var(--recipe-duration) var(--effect-motion-easing) both;
+  animation-delay: var(--recipe-delay);
+}
+
+[data-text-effect="gradient"] {
+  color: transparent;
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--effect-gradient-start),
+    var(--effect-gradient-end),
+    var(--effect-gradient-start)
+  );
+  background-clip: text;
+  background-size: 200% 100%;
+  animation: effect-text-gradient calc(var(--text-gradient-duration) * var(--recipe-loop)) linear
+    infinite;
+}
+
+[data-marquee] {
+  animation: effect-marquee calc(var(--marquee-duration) * var(--recipe-loop)) linear infinite;
+}
+
+[data-marquee][data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* === Transitions === */
+
+[data-transition-effect="crossfade"] {
+  transition: opacity calc(var(--crossfade-duration) * var(--effect-duration-multiplier))
+    var(--effect-motion-easing);
+}
+
+[data-transition-effect="morph"] {
+  transition:
+    width var(--recipe-duration) var(--effect-motion-easing),
+    border-radius var(--recipe-duration) var(--effect-motion-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-text-effect="gradient"], [data-marquee]) {
+    animation: none;
+  }
+}
+
+:is([data-transition="none"], [data-animation="none"]) [data-text-effect="gradient"],
+[data-animation="none"] [data-marquee] {
+  animation: none;
+}
+
+@keyframes effect-word-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--effect-motion-translate) * 2 * var(--effect-distance-multiplier));
+  }
+}
+
+@keyframes effect-text-gradient {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes effect-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* === Glow === */
+
+/* data-motion="glow": a primary halo on hover and keyboard focus, softer while pressed.
+ * ExpressiveButton renders data-motion="none" when disabled or loading, so it never glows. */
+
+[data-motion="glow"] {
+  --button-glow: 0 0 var(--button-glow-blur) var(--button-glow-spread)
+    color-mix(in srgb, var(--primary) var(--button-glow-opacity), transparent);
+}
+
+@media (hover: hover) {
+  [data-motion="glow"]:hover {
+    box-shadow: var(--button-glow);
+  }
+}
+
+[data-motion="glow"]:focus-visible {
+  box-shadow: var(--button-glow);
+}
+
+[data-motion="glow"]:active {
+  box-shadow: 0 0 var(--button-glow-blur) var(--button-glow-spread)
+    color-mix(in srgb, var(--primary) var(--button-glow-pressed-opacity), transparent);
+}

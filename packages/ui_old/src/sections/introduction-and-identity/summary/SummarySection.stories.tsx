@@ -50,7 +50,7 @@ type Story = StoryObj<typeof meta>;
 function featuredSummary(width: number): Story {
   return {
     args: { featured: true, profile: approvedProfile },
-    globals: { brand: "platform", mode: "dark" },
+    globals: { brand: "default", mode: "dark", theme: "platform" },
     play: async ({ canvas }) => {
       const name = canvas.getByRole("heading", { level: 1, name: "Alex Morgan." });
       const role = canvas.getByRole("heading", { name: "Independent designer" });

@@ -137,12 +137,7 @@ export function CvImportEditor({
           result for mistakes before saving.
         </p>
         <div className="cv-import-actions [display:flex] [flex-wrap:wrap] [gap:1rem] [&_button]:[min-height:44px]">
-          <Button
-            disabled={!enabled || !file || !consent || busy}
-            onClick={extract}
-            presentation="expressive"
-            type="button"
-          >
+          <Button disabled={!enabled || !file || !consent || busy} onClick={extract} type="button">
             {busy ? "Reading your CV…" : "Process CV"}
           </Button>
           {(busy || candidate) && (
@@ -153,7 +148,6 @@ export function CvImportEditor({
                 setCandidate(null);
                 setMessage("Import cancelled. Your draft is unchanged.");
               }}
-              presentation="expressive"
               type="button"
               variant="subtle"
             >

@@ -26,24 +26,20 @@ export function StudioHome({
       <header className="grid gap-sm">
         <h1 className="text-3xl font-semibold tracking-tight">{labels.title}</h1>
         <nav aria-label={labels.title} className="flex flex-wrap gap-sm">
+          {builderEnabled && <Button href={newSitePath}>{labels.createSite}</Button>}
           {builderEnabled && (
-            <Button href={newSitePath} presentation="expressive">
-              {labels.createSite}
-            </Button>
-          )}
-          {builderEnabled && (
-            <Button href={sitesPath} presentation="expressive" variant="outline">
+            <Button href={sitesPath} variant="outline">
               {labels.allSites}
             </Button>
           )}
-          <Button href="/studio/account" presentation="expressive" variant="outline">
+          <Button href="/studio/account" variant="outline">
             {labels.account}
           </Button>
-          <Button href="/studio/billing" presentation="expressive" variant="outline">
+          <Button href="/studio/billing" variant="outline">
             {labels.billing}
           </Button>
           {portfolioHref && (
-            <Button href={portfolioHref} presentation="expressive" variant="outline">
+            <Button href={portfolioHref} variant="outline">
               {labels.portfolio}
             </Button>
           )}
@@ -68,14 +64,12 @@ export function StudioHome({
                     <Button
                       aria-label={format(labels.openSiteNamed, { title: settings.title })}
                       href={sitePath(id)}
-                      presentation="expressive"
                     >
                       {labels.openSite}
                     </Button>
                     <Button
                       aria-label={format(labels.createPageIn, { title: settings.title })}
                       href={newPagePath(id)}
-                      presentation="expressive"
                       variant="outline"
                     >
                       {labels.createPage}

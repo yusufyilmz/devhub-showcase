@@ -29,7 +29,7 @@ for (const [index, { id: theme }] of portfolioThemes.entries()) {
           false,
         );
       await page.reload();
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+      await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
       await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", theme);
     });
   }
@@ -39,14 +39,14 @@ test("device mode changes keep the selected theme and respect a visitor override
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/paper-system");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   await page.emulateMedia({ colorScheme: "dark" });
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
   await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", "paper");
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await page.emulateMedia({ colorScheme: "light" });
   await page.emulateMedia({ colorScheme: "dark" });
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", "paper");
 });

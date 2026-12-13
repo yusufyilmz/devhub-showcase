@@ -4,7 +4,7 @@ export * from "./contact-form";
 export { EditorField } from "./editor-field";
 export * from "./file-upload";
 export * from "./form/form";
-export * from "./input/input";
+export * from "./input/Input";
 export * from "./input-otp/input-otp";
 export * from "./label/label";
 export { LinesField } from "./lines-field";

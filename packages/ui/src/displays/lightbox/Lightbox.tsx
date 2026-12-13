@@ -5,7 +5,7 @@ import { type ComponentProps, type ReactNode, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
-import { Button, expressiveButtonVariants } from "../../actions/button";
+import { Button, buttonVariants } from "../../actions/button";
 import { useReturnFocus } from "../../overlays/return-focus";
 import { cn } from "../../theme/cn";
 import { useThemeScope } from "../../theme/theme-scope/context";
@@ -248,10 +248,7 @@ function LightboxPanel({
           </DialogPrimitive.Description>
           {item.href ? (
             <div className="mt-xs flex min-h-8 justify-center">
-              <a
-                className={expressiveButtonVariants({ size: "sm", variant: "outline" })}
-                href={item.href}
-              >
+              <a className={buttonVariants({ size: "sm", variant: "outline" })} href={item.href}>
                 {item.actionLabel ?? "Open full page"}
                 <ArrowUpRight aria-hidden />
               </a>

@@ -28,7 +28,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-referral-section",
   title: "UI Old/Sections/Trust And Social Proof/Referrals/Referral Section",
 } satisfies Meta<typeof ReferralSection>;

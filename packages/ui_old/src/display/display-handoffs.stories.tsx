@@ -26,7 +26,10 @@ export const Code: Story = {
     </div>
   ),
 };
-export const DarkCode: Story = { ...Code, globals: { brand: "platform", mode: "dark" } };
+export const DarkCode: Story = {
+  ...Code,
+  globals: { brand: "default", mode: "dark", theme: "platform" },
+};
 
 const features = [
   { Icon: Globe2, title: "Publish your portfolio" },

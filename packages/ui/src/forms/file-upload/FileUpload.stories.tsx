@@ -11,7 +11,7 @@ const meta = {
     name: "cv",
   },
   component: FileUpload,
-  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Forms/File Upload",
 } satisfies Meta<typeof FileUpload>;

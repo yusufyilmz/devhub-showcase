@@ -4,13 +4,13 @@ import type { StudioRequest } from "@shared/runtime/studio";
 import type { PortfolioTheme } from "@shared/types";
 
 import type { PageAppearance } from "../layout/page-shell/page-theme";
-import type { Brand } from "../theme/types";
+import type { InterfaceTheme } from "../theme/types";
 
 export type PageProvidersOptions = {
   accent: PageAppearance["accent"];
   children: ReactNode;
-  defaultBrand?: Brand | null;
-  defaultTheme: PageAppearance["defaultTheme"];
+  defaultTheme?: InterfaceTheme | null;
+  defaultMode: PageAppearance["defaultTheme"];
   portfolioTheme?: PortfolioTheme;
   request?: StudioRequest;
 };

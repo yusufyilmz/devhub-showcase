@@ -14,7 +14,7 @@ const meta = {
     title: "Discovery",
   },
   component: Milestone,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-milestone",
   title: "UI Old/Sections/Portfolio And Resume/Timeline/Milestone",
 } satisfies Meta<typeof Milestone>;

@@ -1,0 +1,35 @@
+/* === Lighting === */
+
+[data-lighting="ambient"] {
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in oklab, var(--primary) var(--lighting-strength), transparent),
+    color-mix(in oklab, var(--primary) var(--lighting-falloff), transparent) 25%,
+    transparent 70%
+  );
+}
+
+[data-lighting="directional"] {
+  background-image: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in oklab, var(--primary) var(--lighting-strength), transparent),
+    color-mix(in oklab, var(--primary) var(--lighting-falloff), transparent) 42%,
+    transparent
+  );
+}
+
+[data-lighting="accent"] {
+  background-image: radial-gradient(
+    circle at 80% 20%,
+    color-mix(in oklab, var(--accent) var(--lighting-strength), transparent),
+    color-mix(in oklab, var(--accent) var(--lighting-falloff), transparent) 35%,
+    transparent 70%
+  );
+}
+
+[data-lighting="edge"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) var(--lighting-strength), transparent),
+    0 0 var(--effect-glow-blur)
+    color-mix(in oklab, var(--effect-glow-color) var(--effect-glow-opacity), transparent);
+}

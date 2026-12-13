@@ -1,7 +1,10 @@
-import { type ReactNode, useLayoutEffect } from "react";
+import { type ReactNode, useLayoutEffect, useMemo } from "react";
 
 import { themeOptions } from "@shared/config/theme";
 import { StudioRequestProvider } from "@shared/runtime/studio";
+import { LucideProvider } from "@shared/ui/icons";
+
+import { iconSizes, iconStrokes } from "../settings";
 
 type ThemeGlobals = Record<string, unknown>;
 
@@ -13,11 +16,15 @@ function themeAttributes(globals: ThemeGlobals) {
       ? "spacious"
       : "comfortable");
   return {
-    "data-brand": String(globals.brand ?? "platform"),
+    "data-brand": themeOptions.brand.find((choice) => choice === globals.brand),
+    "data-icon-color":
+      themeOptions["icon-color"].find((choice) => choice === globals.iconColor) ?? "inherit",
+    "data-mode": globals.mode === "dark" ? "dark" : "light",
     "data-motion": globals.motion === "reduced" ? "reduced" : "system",
     "data-radius": String(globals.radius ?? "base"),
+    "data-shadow": themeOptions.shadow.find((choice) => choice === globals.shadow) ?? "soft",
     "data-spacing": spacing,
-    "data-theme": globals.mode === "dark" ? "dark" : "light",
+    "data-theme": themeOptions.theme.find((choice) => choice === globals.theme) ?? "platform",
   };
 }
 
@@ -33,30 +40,23 @@ export function ThemePreview({
   fullBleed?: boolean;
   themeDocument?: boolean;
 }) {
-  const attributes = themeAttributes(globals);
-  const {
-    "data-brand": brand,
-    "data-motion": motion,
-    "data-radius": radius,
-    "data-spacing": spacing,
-    "data-theme": mode,
-  } = attributes;
+  const attributes = useMemo(() => themeAttributes(globals), [globals]);
+  const { "data-mode": mode, "data-motion": motion } = attributes;
   useLayoutEffect(() => {
     if (!themeDocument) return;
     const root = document.documentElement;
     const rootAttributes = {
-      "data-brand": brand,
-      "data-motion": motion,
-      "data-radius": radius,
-      "data-spacing": spacing,
-      "data-theme": mode,
+      ...attributes,
       ...(motion === "reduced" ? { "data-animation": "none", "data-transition": "none" } : {}),
     };
     const previous = Object.fromEntries(
       Object.keys(rootAttributes).map((key) => [key, root.getAttribute(key)]),
     );
     const dark = root.classList.contains("dark");
-    for (const [key, value] of Object.entries(rootAttributes)) root.setAttribute(key, value);
+    for (const [key, value] of Object.entries(rootAttributes)) {
+      if (value === undefined) root.removeAttribute(key);
+      else root.setAttribute(key, value);
+    }
     root.classList.toggle("dark", mode === "dark");
     return () => {
       for (const [key, value] of Object.entries(previous)) {
@@ -65,7 +65,7 @@ export function ThemePreview({
       }
       root.classList.toggle("dark", dark);
     };
-  }, [brand, mode, motion, radius, spacing, themeDocument]);
+  }, [attributes, mode, motion, themeDocument]);
   return (
     <div
       className={
@@ -76,7 +76,15 @@ export function ThemePreview({
       {...attributes}
     >
       <StudioRequestProvider request={async () => Response.json({ ok: true })}>
-        {children}
+        <LucideProvider
+          nonScalingStroke={globals.iconScaling === "fixed"}
+          size={iconSizes.find((size) => `${size}px` === globals.iconSize) ?? 24}
+          strokeWidth={
+            iconStrokes.find((stroke) => stroke.value === globals.iconStroke)?.width ?? 2
+          }
+        >
+          {children}
+        </LucideProvider>
       </StudioRequestProvider>
     </div>
   );

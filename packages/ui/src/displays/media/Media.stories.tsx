@@ -161,7 +161,7 @@ const portfolio = {
 
 export const PortfolioPreview: Story = {
   args: portfolio,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("img", { name: portfolio.title })).toBeVisible();
     await expect(canvas.getByRole("heading", { name: portfolio.details.title })).toBeVisible();

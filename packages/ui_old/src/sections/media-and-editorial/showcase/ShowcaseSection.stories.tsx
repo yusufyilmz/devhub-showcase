@@ -85,7 +85,7 @@ export const TemplateGallery: Story = {
       "orbit-studio": { previewLabel: "View a portfolio" },
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: {
     docs: {
       description: {
@@ -128,7 +128,7 @@ const phone: Story["decorators"] = [
 export const TemplateGalleryPhone: Story = { ...TemplateGallery, decorators: phone };
 
 export const HomepageFeatureList: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: { layout: "fullscreen", pageCanvas: true },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(6);

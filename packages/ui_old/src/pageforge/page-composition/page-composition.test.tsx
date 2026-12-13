@@ -63,7 +63,7 @@ describe("PageForge page composition", () => {
     );
     expect(markup).toContain("Skip to content");
     expect(markup).toContain('aria-current="page"');
-    expect(markup).toContain('data-theme="dark"');
+    expect(markup).toContain('data-mode="dark"');
     expect(markup).toContain("<h1");
     expect(markup).toContain('href="/s/demo/about"');
     expect(markup).toContain("Meet the team");

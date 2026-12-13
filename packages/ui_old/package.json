@@ -228,8 +228,6 @@
     "./scroll-to-top": "./src/actions/scroll-to-top/index.ts",
     "./paper": "./src/layout/paper/index.ts",
     "./brand": "./src/navigation/brand/index.ts",
-    "./seo": "./src/seo/index.ts",
-    "./seo/image": "./src/seo/share-image.tsx",
     "./page-shell": "./src/layout/page-shell/index.ts",
     "./page-header": "./src/layout/page-header/index.ts",
     "./app-sidebar": "./src/navigation/app-sidebar/index.ts",
@@ -285,7 +283,6 @@
     "lint": "biome lint .",
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
-    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "types:check": "pnpm typecheck"
   },

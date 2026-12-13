@@ -13,9 +13,17 @@ export type ButtonContentProps = ComponentProps<"button"> & {
   endIcon?: ReactNode;
 };
 
-type CompactButtonProps = ButtonContentProps &
+export type ButtonAppearance = NonNullable<ButtonVariants["appearance"]>;
+export type ButtonEffect = "none" | "shimmer" | "spotlight";
+export type ButtonMotion = "none" | "lift" | "glow" | "sweep";
+
+type StandardButtonProps = ButtonContentProps &
   ButtonVariants & {
-    presentation?: "compact";
+    presentation?: never;
+    /** One-shot sweep or cursor spotlight for enabled buttons. */
+    effect?: ButtonEffect;
+    /** Hover and focus motion for enabled buttons. */
+    motion?: ButtonMotion;
   };
 
 export type IconButtonProps = ButtonContentProps &
@@ -23,39 +31,16 @@ export type IconButtonProps = ButtonContentProps &
     presentation: "icon";
     /** Required: an icon-only control needs a name for assistive technology. */
     "aria-label": string;
+    appearance?: never;
+    effect?: never;
+    motion?: never;
   };
 
-export type ExpressiveButtonAppearance = "classic" | "signature" | "aurora" | "glass" | "luminous";
-export type ExpressiveButtonEffect = "none" | "shimmer" | "spotlight";
-export type ExpressiveButtonMotion = "none" | "lift" | "glow" | "sweep";
+export type NativeButtonProps = (StandardButtonProps | IconButtonProps) & { href?: never };
 
-export type ExpressiveButtonProps = ButtonContentProps & {
-  presentation: "expressive";
-  variant?:
-    | "primary"
-    | "subtle"
-    | "default"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "text"
-    | "link"
-    | "destructive"
-    | "unstyled";
-  size?: "sm" | "md" | "lg" | "xl";
-  /** Decorative layer behind the content. Classic keeps the original styling. */
-  appearance?: ExpressiveButtonAppearance;
-  /** One-shot sweep or cursor spotlight. Only enabled, non-loading buttons animate. */
-  effect?: ExpressiveButtonEffect;
-  /** Hover and focus motion: a 2px lift, a soft halo or one light sweep. Enabled buttons only. */
-  motion?: ExpressiveButtonMotion;
-};
-
-type ExpressiveLinkProps = ComponentProps<"a"> &
-  Pick<ExpressiveButtonProps, "presentation" | "variant" | "size" | "startIcon" | "endIcon"> & {
+type ButtonLinkProps = ComponentProps<"a"> &
+  Pick<StandardButtonProps, "variant" | "size" | "startIcon" | "endIcon"> & {
     href: string;
   };
 
-export type ButtonProps =
-  | ((CompactButtonProps | IconButtonProps | ExpressiveButtonProps) & { href?: never })
-  | ExpressiveLinkProps;
+export type ButtonProps = NativeButtonProps | ButtonLinkProps;

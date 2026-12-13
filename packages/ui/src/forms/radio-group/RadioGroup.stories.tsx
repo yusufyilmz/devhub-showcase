@@ -13,7 +13,7 @@ const radioGroupStory = {
 
 const meta = {
   component: RadioGroup,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   subcomponents: { RadioButton },
   tags: ["autodocs"],
   title: "UI/Forms/Radio Group",

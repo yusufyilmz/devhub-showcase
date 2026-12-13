@@ -32,7 +32,7 @@ function splitAboutHero(width: number): Story {
         options: { ...meta.args.section.options, layout: "about-hero-split" },
       },
     },
-    globals: { brand: "platform", mode: "dark" },
+    globals: { brand: "default", mode: "dark", theme: "platform" },
     parameters: { layout: "fullscreen", pageCanvas: true },
     play: async ({ canvas }) => {
       const heading = canvas.getByRole("heading", { name: "Meet Alex Morgan" });

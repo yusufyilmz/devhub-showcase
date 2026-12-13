@@ -47,7 +47,7 @@ const meta = {
     title: "Weekly calendar",
   },
   component: WeeklyCalendar,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-tasks-productivity-calendar-weekly-calendar",
   parameters: {
     design: {

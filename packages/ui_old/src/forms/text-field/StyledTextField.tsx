@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 import { FlexCol } from "../../layout/flex/Flex";
 import { Typography } from "../../typography";
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Label } from "../label/label";
 import { styledTextFieldStyles } from "./styles";
 import type { StyledTextFieldProps } from "./types";

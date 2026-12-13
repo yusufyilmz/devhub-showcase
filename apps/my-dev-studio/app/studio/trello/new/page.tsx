@@ -34,7 +34,7 @@ export default async function CreateTrelloBoardPage() {
             <>
               Configure server-side Trello credentials before creating boards.
               <span className="mt-xs block">
-                <Button href="/studio/trello" presentation="expressive" variant="subtle">
+                <Button href="/studio/trello" variant="subtle">
                   Back to boards
                 </Button>
               </span>

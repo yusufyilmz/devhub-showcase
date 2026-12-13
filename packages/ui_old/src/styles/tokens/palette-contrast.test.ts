@@ -5,8 +5,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-const tokens = resolve(dirname(fileURLToPath(import.meta.url)), "../../../../theme/src/tokens");
-const rules = ["primitives.css", "platform.css", "palettes.css"].flatMap((file) => {
+const tokens = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../../../theme/src/tokens/color",
+);
+const rules = ["primitives.css", "platform.css", "palettes.css", "themes.css"].flatMap((file) => {
   const css = readFileSync(resolve(tokens, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector = "", body = ""]) => ({
     declarations: [...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(
@@ -20,8 +23,13 @@ const rules = ["primitives.css", "platform.css", "palettes.css"].flatMap((file) 
 /** The custom properties a themed root ends up with, in source order. */
 function palette(mode: "dark" | "light", brand: string) {
   const root = document.documentElement;
-  root.setAttribute("data-theme", mode);
-  root.setAttribute("data-brand", brand);
+  root.setAttribute("data-mode", mode);
+  root.removeAttribute("data-theme");
+  root.removeAttribute("data-brand");
+  root.setAttribute(
+    brand === "studio" || brand === "platform" ? "data-theme" : "data-brand",
+    brand,
+  );
   const values = new Map<string, string>();
   for (const rule of rules) {
     if (rule.selector.startsWith("@") || !root.matches(rule.selector)) continue;

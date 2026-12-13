@@ -7,7 +7,7 @@ import { Switch } from "./index";
 const meta = {
   args: { "aria-label": "Public profile" },
   component: Switch,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Switch",
 } satisfies Meta<typeof Switch>;

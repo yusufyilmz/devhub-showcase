@@ -96,7 +96,6 @@ export function ExampleCarouselClient({
           <Button
             aria-pressed={filter === "all"}
             onClick={() => choose("all")}
-            presentation="expressive"
             type="button"
             variant="unstyled"
           >
@@ -107,7 +106,6 @@ export function ExampleCarouselClient({
               aria-pressed={filter === type.id}
               key={type.id}
               onClick={() => choose(type.id)}
-              presentation="expressive"
               type="button"
               variant="unstyled"
             >
@@ -121,7 +119,6 @@ export function ExampleCarouselClient({
               aria-controls={id}
               aria-label={autoplayPaused ? "Play portfolio examples" : "Pause portfolio examples"}
               onClick={() => setAutoplayPaused((paused) => !paused)}
-              presentation="expressive"
               type="button"
               variant="unstyled"
             >
@@ -137,7 +134,6 @@ export function ExampleCarouselClient({
           className="example-nav example-nav-previous"
           disabled={position === 0}
           onClick={() => move(-1)}
-          presentation="expressive"
           type="button"
           variant="unstyled"
         >
@@ -149,7 +145,6 @@ export function ExampleCarouselClient({
           className="example-nav example-nav-next"
           disabled={atEnd}
           onClick={() => move(1)}
-          presentation="expressive"
           type="button"
           variant="unstyled"
         >

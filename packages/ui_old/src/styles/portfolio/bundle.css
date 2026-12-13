@@ -3,8 +3,14 @@
 @import "./presets.css";
 
 /* Studio surfaces stay in place until a brand palette is chosen. */
-:root[data-platform="mydevstudio"][data-theme]:not([data-brand]),
-:root[data-portfolio-theme][data-theme]:not([data-brand]) {
+:root[data-platform="mydevstudio"]:is([data-mode="light"], [data-mode="dark"]):not(
+  [data-brand],
+  [data-theme]
+),
+:root[data-portfolio-theme]:is([data-mode="light"], [data-mode="dark"]):not(
+  [data-brand],
+  [data-theme]
+) {
   --background: rgb(var(--bg-rgb));
   --foreground: rgb(var(--text-rgb));
   --card: rgb(var(--surface-rgb));

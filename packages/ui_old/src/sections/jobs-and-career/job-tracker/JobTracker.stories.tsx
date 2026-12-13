@@ -38,7 +38,7 @@ const meta = {
     },
   },
   component: JobTracker,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-job-tracker",
   parameters: {
     design: {

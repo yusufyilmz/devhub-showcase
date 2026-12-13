@@ -5,7 +5,7 @@ import { parse } from "@babel/parser";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const source = path.join(root, "packages/ui/src");
-const stylesheet = path.join(root, "packages/theme/src/tokens/spacing-utilities.css");
+const stylesheet = path.join(root, "packages/theme/src/tokens/sizing/spacing-utilities.css");
 const codeExtension = /\.[cm]?[jt]sx?$/;
 const utilityPrefix = {
   "column-gap": "gap-x",

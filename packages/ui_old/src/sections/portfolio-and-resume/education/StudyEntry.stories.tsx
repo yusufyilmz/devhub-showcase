@@ -10,7 +10,7 @@ const meta = {
     title: "MA in Interaction Design",
   },
   component: StudyEntry,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-studyentry",
   title: "UI Old/Sections/Portfolio And Resume/Education/Study Entry",
 } satisfies Meta<typeof StudyEntry>;

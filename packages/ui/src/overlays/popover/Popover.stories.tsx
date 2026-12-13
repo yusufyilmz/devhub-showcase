@@ -112,7 +112,9 @@ export const Appearance: Story = {
       const style = getComputedStyle(panel);
       await expect(style.padding).toBe(padding);
       await expect(style.gap).toBe(gap);
-      const dark = panel.closest("[data-theme]")?.getAttribute("data-theme") === "dark";
+      const dark =
+        panel.closest('[data-mode="dark"], [data-mode="light"]')?.getAttribute("data-mode") ===
+        "dark";
       const opacity = dark ? Math.min(1, (alpha * 0.5) / 0.12) : alpha;
       const elevation = style.boxShadow.match(/color\(srgb ([^)]*)\) 0px 5px 10px 0px/);
       await expect(elevation).not.toBeNull();

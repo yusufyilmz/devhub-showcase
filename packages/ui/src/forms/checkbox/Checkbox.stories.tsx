@@ -7,7 +7,7 @@ import { Checkbox } from "./index";
 const meta = {
   args: { "aria-label": "Accept terms and conditions" },
   component: Checkbox,
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Checkbox",
 } satisfies Meta<typeof Checkbox>;

@@ -27,7 +27,7 @@ const meta = {
     value: "",
   },
   component: AIPromptStarter,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-chat-prompt-starter",
   title: "UI Old/Sections/Assistant And Chat/AI Prompt Starter",
 } satisfies Meta<typeof AIPromptStarter>;

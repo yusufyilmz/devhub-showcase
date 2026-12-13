@@ -1,5 +1,5 @@
 /* === White Brand === */
-[data-theme="light"][data-brand="white"] {
+[data-mode="light"][data-brand="white"] {
   --background: var(--clr-white);
   --foreground: var(--clr-gray-100);
   --card: var(--clr-gray-1200);
@@ -28,8 +28,8 @@
   --sidebar-ring: var(--ring);
 }
 
-[data-theme="dark"]:not([data-brand]),
-[data-theme="dark"][data-brand="white"] {
+[data-mode="dark"]:not([data-brand], [data-theme]),
+[data-mode="dark"][data-brand="white"] {
   --background: var(--clr-gray-100);
   --foreground: var(--clr-white);
   --card: var(--clr-gray-200);
@@ -59,7 +59,7 @@
 }
 
 /* === Sand Brand === */
-[data-theme="light"][data-brand="sand"] {
+[data-mode="light"][data-brand="sand"] {
   --background: var(--clr-sand-1200);
   --foreground: var(--clr-sand-100);
   --card: var(--clr-sand-1100);
@@ -88,7 +88,7 @@
   --sidebar-ring: var(--ring);
 }
 
-[data-theme="dark"][data-brand="sand"] {
+[data-mode="dark"][data-brand="sand"] {
   --background: var(--clr-sand-100);
   --foreground: var(--clr-sand-1200);
   --card: var(--clr-sand-200);
@@ -118,7 +118,7 @@
 }
 
 /* === Aqua Brand === */
-[data-theme="light"][data-brand="aqua"] {
+[data-mode="light"][data-brand="aqua"] {
   --background: var(--clr-aqua-1200);
   --foreground: var(--clr-aqua-100);
   --card: var(--clr-aqua-1100);
@@ -147,7 +147,7 @@
   --sidebar-ring: var(--ring);
 }
 
-[data-theme="dark"][data-brand="aqua"] {
+[data-mode="dark"][data-brand="aqua"] {
   --background: var(--clr-aqua-100);
   --foreground: var(--clr-aqua-1200);
   --card: var(--clr-aqua-200);
@@ -178,7 +178,7 @@
 
 /* Full-surface chromatic brands (sand/aqua/white stay in palettes.css). */
 /* === Gray Brand === */
-[data-theme="light"][data-brand="gray"] {
+[data-mode="light"][data-brand="gray"] {
   --background: var(--clr-gray-1200);
   --foreground: var(--clr-gray-100);
   --card: var(--clr-gray-1100);
@@ -206,7 +206,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="gray"] {
+[data-mode="dark"][data-brand="gray"] {
   --background: var(--clr-gray-100);
   --foreground: var(--clr-gray-1200);
   --card: var(--clr-gray-200);
@@ -236,7 +236,7 @@
 }
 
 /* === Slate Brand === */
-[data-theme="light"][data-brand="slate"] {
+[data-mode="light"][data-brand="slate"] {
   --background: var(--clr-slate-1200);
   --foreground: var(--clr-slate-100);
   --card: var(--clr-slate-1100);
@@ -264,7 +264,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="slate"] {
+[data-mode="dark"][data-brand="slate"] {
   --background: var(--clr-slate-100);
   --foreground: var(--clr-slate-1200);
   --card: var(--clr-slate-200);
@@ -294,7 +294,7 @@
 }
 
 /* === Red Brand === */
-[data-theme="light"][data-brand="red"] {
+[data-mode="light"][data-brand="red"] {
   --background: var(--clr-red-1200);
   --foreground: var(--clr-red-100);
   --card: var(--clr-red-1100);
@@ -322,7 +322,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="red"] {
+[data-mode="dark"][data-brand="red"] {
   --background: var(--clr-red-100);
   --foreground: var(--clr-red-1200);
   --card: var(--clr-red-200);
@@ -352,7 +352,7 @@
 }
 
 /* === Orange Brand === */
-[data-theme="light"][data-brand="orange"] {
+[data-mode="light"][data-brand="orange"] {
   --background: var(--clr-orange-1200);
   --foreground: var(--clr-orange-100);
   --card: var(--clr-orange-1100);
@@ -380,7 +380,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="orange"] {
+[data-mode="dark"][data-brand="orange"] {
   --background: var(--clr-orange-100);
   --foreground: var(--clr-orange-1200);
   --card: var(--clr-orange-200);
@@ -410,7 +410,7 @@
 }
 
 /* === Yellow Brand === */
-[data-theme="light"][data-brand="yellow"] {
+[data-mode="light"][data-brand="yellow"] {
   --background: var(--clr-yellow-1200);
   --foreground: var(--clr-yellow-100);
   --card: var(--clr-yellow-1100);
@@ -438,7 +438,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="yellow"] {
+[data-mode="dark"][data-brand="yellow"] {
   --background: var(--clr-yellow-100);
   --foreground: var(--clr-yellow-1200);
   --card: var(--clr-yellow-200);
@@ -468,7 +468,7 @@
 }
 
 /* === Moss Brand === */
-[data-theme="light"][data-brand="moss"] {
+[data-mode="light"][data-brand="moss"] {
   --background: var(--clr-moss-1200);
   --foreground: var(--clr-moss-100);
   --card: var(--clr-moss-1100);
@@ -496,7 +496,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="moss"] {
+[data-mode="dark"][data-brand="moss"] {
   --background: var(--clr-moss-100);
   --foreground: var(--clr-moss-1200);
   --card: var(--clr-moss-200);
@@ -526,7 +526,7 @@
 }
 
 /* === Green Brand === */
-[data-theme="light"][data-brand="green"] {
+[data-mode="light"][data-brand="green"] {
   --background: var(--clr-green-1200);
   --foreground: var(--clr-green-100);
   --card: var(--clr-green-1100);
@@ -554,7 +554,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="green"] {
+[data-mode="dark"][data-brand="green"] {
   --background: var(--clr-green-100);
   --foreground: var(--clr-green-1200);
   --card: var(--clr-green-200);
@@ -584,7 +584,7 @@
 }
 
 /* === Indigo Brand === */
-[data-theme="light"][data-brand="indigo"] {
+[data-mode="light"][data-brand="indigo"] {
   --background: var(--clr-indigo-1200);
   --foreground: var(--clr-indigo-100);
   --card: var(--clr-indigo-1100);
@@ -612,7 +612,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="indigo"] {
+[data-mode="dark"][data-brand="indigo"] {
   --background: var(--clr-indigo-100);
   --foreground: var(--clr-indigo-1200);
   --card: var(--clr-indigo-200);
@@ -642,7 +642,7 @@
 }
 
 /* === Magenta Brand === */
-[data-theme="light"][data-brand="magenta"] {
+[data-mode="light"][data-brand="magenta"] {
   --background: var(--clr-magenta-1200);
   --foreground: var(--clr-magenta-100);
   --card: var(--clr-magenta-1100);
@@ -670,7 +670,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="magenta"] {
+[data-mode="dark"][data-brand="magenta"] {
   --background: var(--clr-magenta-100);
   --foreground: var(--clr-magenta-1200);
   --card: var(--clr-magenta-200);
@@ -700,7 +700,7 @@
 }
 
 /* === Blue Brand === */
-[data-theme="light"][data-brand="blue"] {
+[data-mode="light"][data-brand="blue"] {
   --background: var(--clr-blue-1200);
   --foreground: var(--clr-blue-100);
   --card: var(--clr-blue-1100);
@@ -728,7 +728,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="blue"] {
+[data-mode="dark"][data-brand="blue"] {
   --background: var(--clr-blue-100);
   --foreground: var(--clr-blue-1200);
   --card: var(--clr-blue-200);
@@ -758,7 +758,7 @@
 }
 
 /* === Violet Brand === */
-[data-theme="light"][data-brand="violet"] {
+[data-mode="light"][data-brand="violet"] {
   --background: var(--clr-violet-1200);
   --foreground: var(--clr-violet-100);
   --card: var(--clr-violet-1100);
@@ -786,7 +786,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="violet"] {
+[data-mode="dark"][data-brand="violet"] {
   --background: var(--clr-violet-100);
   --foreground: var(--clr-violet-1200);
   --card: var(--clr-violet-200);
@@ -816,7 +816,7 @@
 }
 
 /* === Pink Brand === */
-[data-theme="light"][data-brand="pink"] {
+[data-mode="light"][data-brand="pink"] {
   --background: var(--clr-pink-1200);
   --foreground: var(--clr-pink-100);
   --card: var(--clr-pink-1100);
@@ -844,7 +844,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="pink"] {
+[data-mode="dark"][data-brand="pink"] {
   --background: var(--clr-pink-100);
   --foreground: var(--clr-pink-1200);
   --card: var(--clr-pink-200);
@@ -874,7 +874,7 @@
 }
 
 /* === Cyan Brand === */
-[data-theme="light"][data-brand="cyan"] {
+[data-mode="light"][data-brand="cyan"] {
   --background: var(--clr-cyan-1200);
   --foreground: var(--clr-cyan-100);
   --card: var(--clr-cyan-1100);
@@ -902,7 +902,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="cyan"] {
+[data-mode="dark"][data-brand="cyan"] {
   --background: var(--clr-cyan-100);
   --foreground: var(--clr-cyan-1200);
   --card: var(--clr-cyan-200);
@@ -932,7 +932,7 @@
 }
 
 /* === Emerald Brand === */
-[data-theme="light"][data-brand="emerald"] {
+[data-mode="light"][data-brand="emerald"] {
   --background: var(--clr-emerald-1200);
   --foreground: var(--clr-emerald-100);
   --card: var(--clr-emerald-1100);
@@ -960,7 +960,7 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-[data-theme="dark"][data-brand="emerald"] {
+[data-mode="dark"][data-brand="emerald"] {
   --background: var(--clr-emerald-100);
   --foreground: var(--clr-emerald-1200);
   --card: var(--clr-emerald-200);
@@ -990,7 +990,7 @@
 }
 
 /* === Burgundy, Graphite, Copper, Aurora and Studio brands (ported from mezatonline) === */
-[data-theme="light"][data-brand="burgundy"] {
+[data-mode="light"][data-brand="burgundy"] {
   --background: var(--clr-burgundy-27);
   --foreground: var(--clr-burgundy-5);
   --card: var(--clr-burgundy-29);
@@ -1019,7 +1019,7 @@
   --sidebar-ring: var(--clr-burgundy-15);
 }
 
-[data-theme="dark"][data-brand="burgundy"] {
+[data-mode="dark"][data-brand="burgundy"] {
   --background: var(--clr-burgundy-1);
   --foreground: var(--clr-burgundy-26);
   --card: var(--clr-burgundy-4);
@@ -1048,7 +1048,7 @@
   --sidebar-ring: var(--clr-burgundy-17);
 }
 
-[data-theme="light"][data-brand="graphite"] {
+[data-mode="light"][data-brand="graphite"] {
   --background: var(--clr-graphite-26);
   --foreground: var(--clr-graphite-5);
   --card: var(--clr-graphite-29);
@@ -1077,7 +1077,7 @@
   --sidebar-ring: var(--clr-graphite-15);
 }
 
-[data-theme="dark"][data-brand="graphite"] {
+[data-mode="dark"][data-brand="graphite"] {
   --background: var(--clr-graphite-1);
   --foreground: var(--clr-graphite-27);
   --card: var(--clr-graphite-4);
@@ -1106,7 +1106,7 @@
   --sidebar-ring: var(--clr-graphite-19);
 }
 
-[data-theme="light"][data-brand="copper"] {
+[data-mode="light"][data-brand="copper"] {
   --background: var(--clr-copper-26);
   --foreground: var(--clr-copper-5);
   --card: var(--clr-copper-29);
@@ -1135,7 +1135,7 @@
   --sidebar-ring: var(--clr-copper-15);
 }
 
-[data-theme="dark"][data-brand="copper"] {
+[data-mode="dark"][data-brand="copper"] {
   --background: var(--clr-copper-1);
   --foreground: var(--clr-copper-27);
   --card: var(--clr-copper-4);
@@ -1164,7 +1164,7 @@
   --sidebar-ring: var(--clr-copper-17);
 }
 
-[data-theme="light"][data-brand="aurora"] {
+[data-mode="light"][data-brand="aurora"] {
   --background: var(--clr-aurora-27);
   --foreground: var(--clr-aurora-4);
   --card: var(--clr-aurora-29);
@@ -1193,7 +1193,7 @@
   --sidebar-ring: var(--clr-aurora-15);
 }
 
-[data-theme="dark"][data-brand="aurora"] {
+[data-mode="dark"][data-brand="aurora"] {
   --background: var(--clr-aurora-1);
   --foreground: var(--clr-aurora-26);
   --card: var(--clr-aurora-5);
@@ -1222,149 +1222,16 @@
   --sidebar-ring: var(--clr-aurora-17);
 }
 
-[data-theme="light"][data-brand="studio"] {
-  --background: var(--clr-studio-12);
-  --foreground: var(--clr-studio-1);
-  --card: var(--clr-studio-11);
-  --card-foreground: var(--clr-studio-1);
-  --popover: var(--clr-studio-11);
-  --popover-foreground: var(--clr-studio-1);
-  --primary: var(--clr-cyan-300);
-  --primary-foreground: var(--clr-white);
-  --secondary: var(--clr-studio-10);
-  --secondary-foreground: var(--clr-studio-1);
-  --muted: var(--clr-studio-11);
-  --muted-foreground: var(--clr-cyan-400);
-  --accent: var(--clr-studio-9);
-  --accent-foreground: var(--clr-studio-1);
-  --destructive: var(--clr-studio-4);
-  --destructive-foreground: var(--clr-studio-13);
-  --border: var(--clr-studio-9);
-  --ring: var(--clr-cyan-400);
-  --sidebar: var(--clr-studio-12);
-  --sidebar-foreground: var(--clr-studio-1);
-  --sidebar-primary: var(--clr-studio-6);
-  --sidebar-primary-foreground: var(--clr-studio-1);
-  --sidebar-accent: var(--clr-studio-9);
-  --sidebar-accent-foreground: var(--clr-studio-1);
-  --sidebar-border: var(--clr-studio-9);
-  --sidebar-ring: var(--ring);
-}
-
-[data-theme="dark"][data-brand="studio"] {
-  --background: var(--clr-studio-1);
-  --foreground: var(--clr-studio-12);
-  --card: var(--clr-studio-2);
-  --card-foreground: var(--clr-studio-12);
-  --popover: var(--clr-studio-2);
-  --popover-foreground: var(--clr-studio-12);
-  --primary: var(--palette-studio-primary);
-  --primary-foreground: var(--clr-studio-1);
-  --secondary: var(--clr-studio-3);
-  --secondary-foreground: var(--clr-studio-12);
-  --muted: var(--clr-studio-2);
-  --muted-foreground: var(--clr-studio-10);
-  --accent: var(--clr-studio-3);
-  --accent-foreground: var(--clr-studio-12);
-  --destructive: var(--clr-studio-7);
-  --destructive-foreground: var(--clr-studio-1);
-  --border: var(--clr-studio-3);
-  --ring: var(--clr-studio-8);
-  --sidebar: var(--clr-studio-2);
-  --sidebar-foreground: var(--clr-studio-12);
-  --sidebar-primary: var(--clr-studio-8);
-  --sidebar-primary-foreground: var(--clr-studio-1);
-  --sidebar-accent: var(--clr-studio-3);
-  --sidebar-accent-foreground: var(--clr-studio-12);
-  --sidebar-border: var(--clr-studio-3);
-  --sidebar-ring: var(--clr-studio-8);
-}
-
-/* Soft hairlines for every brand. The solid 300–600 steps are near-black and
-   read as a heavy stroke on cards, fields, and menus. */
-[data-theme="light"][data-brand] {
-  --border: color-mix(in srgb, var(--foreground) 14%, transparent);
-  --sidebar-border: color-mix(in srgb, var(--foreground) 14%, transparent);
-}
-[data-theme="dark"][data-brand],
-[data-theme="dark"]:not([data-brand]) {
-  --border: color-mix(in srgb, var(--foreground) 18%, transparent);
-  --sidebar-border: color-mix(in srgb, var(--foreground) 18%, transparent);
-}
-
-/* MyDevStudio Platform. Studio is a separate palette. */
-:is(:root, [data-theme])[data-theme="dark"][data-brand="platform"] {
-  --bg-rgb: var(--clr-platform-dark-background-rgb);
-  --text-rgb: var(--clr-platform-dark-foreground-rgb);
-  --surface-rgb: var(--clr-platform-dark-card-rgb);
-  --surface-soft-rgb: var(--clr-platform-dark-secondary-rgb);
-  --border-rgb: var(--clr-platform-dark-border-rgb);
-  --muted-rgb: var(--clr-platform-dark-muted-foreground-rgb);
-  --accent-rgb: var(--clr-platform-dark-primary-rgb);
-  --danger-rgb: var(--clr-platform-dark-destructive-rgb);
-}
-
-:is(:root, [data-theme])[data-theme="light"][data-brand="platform"] {
-  --bg-rgb: var(--clr-platform-light-background-rgb);
-  --text-rgb: var(--clr-platform-light-foreground-rgb);
-  --surface-rgb: var(--clr-platform-light-card-rgb);
-  --surface-soft-rgb: var(--clr-platform-light-secondary-rgb);
-  --border-rgb: var(--clr-platform-light-border-rgb);
-  --muted-rgb: var(--clr-platform-light-muted-foreground-rgb);
-  --accent-rgb: var(--clr-platform-light-primary-rgb);
-  --danger-rgb: var(--clr-platform-light-destructive-rgb);
-}
-
-[data-theme][data-brand="platform"] {
-  --background: rgb(var(--bg-rgb));
-  --foreground: rgb(var(--text-rgb));
-  --card: rgb(var(--surface-rgb));
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: rgb(var(--accent-rgb));
-  --primary-foreground: var(--background);
-  --secondary: rgb(var(--surface-soft-rgb));
-  --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: rgb(var(--muted-rgb));
-  --accent: var(--secondary);
-  --accent-foreground: var(--foreground);
-  --destructive: rgb(var(--danger-rgb));
-  --destructive-foreground: var(--background);
-  --border: rgb(var(--border-rgb));
-  --input: color-mix(in srgb, var(--border) 55%, var(--foreground));
-  --ring: var(--primary);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--secondary);
-  --sidebar-accent-foreground: var(--foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-[data-theme="dark"][data-brand="platform"] {
-  --popover: var(--secondary);
-  --primary-foreground: var(--clr-platform-dark-primary-foreground);
-  --secondary-foreground: var(--clr-platform-dark-secondary-foreground);
-  --accent: var(--clr-platform-dark-accent);
-  /* Strengthen the Figma input color against the Platform surfaces. */
-  --input: color-mix(in srgb, var(--clr-platform-dark-border-strong) 75%, var(--foreground));
-  --ring: var(--clr-platform-dark-ring);
-}
-
 /* Destructive action colors for the Page Default palette. */
-[data-theme][data-brand],
-[data-theme][data-portfolio-theme] {
+:is([data-mode="light"], [data-mode="dark"]):is([data-theme], [data-brand]),
+:is([data-mode="light"], [data-mode="dark"])[data-portfolio-theme] {
   --button-danger-fill: var(--destructive);
   --button-danger-text: var(--destructive-foreground);
 }
 
 /* White keeps the Page Default deep red. The other listed palettes cannot carry white on red-600, so
    their filled danger actions use it too. Error and validation text still reads --destructive. */
-[data-theme="light"]:is(
+[data-mode="light"]:is(
   [data-brand="white"],
   [data-brand="violet"],
   [data-brand="emerald"],
@@ -1387,7 +1254,7 @@
   --button-danger-text: var(--clr-white);
 }
 
-[data-theme="dark"][data-brand="white"] {
+[data-mode="dark"][data-brand="white"] {
   --button-danger-fill: rgb(var(--clr-platform-dark-destructive-rgb));
   --button-danger-text: rgb(var(--clr-platform-dark-background-rgb));
 }

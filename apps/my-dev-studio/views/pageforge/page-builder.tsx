@@ -138,7 +138,7 @@ export function PageBuilder({
     >
       <div className="flex flex-wrap items-start justify-between gap-sm">
         <div>
-          <Button href={sitePath(siteId)} presentation="expressive" variant="link">
+          <Button href={sitePath(siteId)} variant="link">
             Site settings
           </Button>
           <h1 className="text-3xl font-semibold tracking-tight">
@@ -149,7 +149,6 @@ export function PageBuilder({
           {active && !editor.hasEdits && !dirty && !locked && (
             <Button
               href={pageForgeSectionAssistantPath(siteId, pageId, active.id)}
-              presentation="expressive"
               variant="outline"
             >
               Revise selected section with AI
@@ -157,7 +156,6 @@ export function PageBuilder({
           )}
           <Button
             href={previewPath(siteId, pageId)}
-            presentation="expressive"
             rel="noopener"
             target="_blank"
             variant="outline"

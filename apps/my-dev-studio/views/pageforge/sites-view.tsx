@@ -61,16 +61,14 @@ export function SitesView({
     <main className={frame} id="admin-content" tabIndex={-1}>
       <h1 className="text-3xl font-semibold tracking-tight">Sites</h1>
       <div className="flex flex-wrap gap-sm">
-        <Button href={newSitePath} presentation="expressive">
-          Create a site from a page
-        </Button>
-        <Button href={`${sitesPath}/templates`} presentation="expressive" variant="outline">
+        <Button href={newSitePath}>Create a site from a page</Button>
+        <Button href={`${sitesPath}/templates`} variant="outline">
           Browse site templates
         </Button>
-        <Button href={`${sitesPath}/import`} presentation="expressive" variant="outline">
+        <Button href={`${sitesPath}/import`} variant="outline">
           Import a site
         </Button>
-        <Button href={pageForgeAssistantPath} presentation="expressive" variant="outline">
+        <Button href={pageForgeAssistantPath} variant="outline">
           Generate a site draft
         </Button>
       </div>
@@ -114,7 +112,7 @@ export function SitesView({
                   <h2 className="text-xl font-semibold">{settings.title}</h2>
                   <p className="text-muted-foreground">{handle ?? "Private draft"}</p>
                 </div>
-                <Button href={sitePath(id)} presentation="expressive" variant="outline">
+                <Button href={sitePath(id)} variant="outline">
                   Manage {settings.title}
                 </Button>
               </div>
@@ -181,37 +179,27 @@ export function SiteSettingsView({
   return (
     <main className={frame} id="admin-content" tabIndex={-1}>
       <div>
-        <Button href={sitesPath} presentation="expressive" variant="link">
+        <Button href={sitesPath} variant="link">
           All sites
         </Button>
         <h1 className="text-3xl font-semibold tracking-tight">{settings.title}</h1>
         <p className="text-muted-foreground">{handle ?? "Private draft"}</p>
         <div className="flex flex-wrap gap-sm">
-          <Button href={newPagePath(site.id)} presentation="expressive">
-            Create page
-          </Button>
-          <Button href={releasePath(site.id)} presentation="expressive" variant="outline">
+          <Button href={newPagePath(site.id)}>Create page</Button>
+          <Button href={releasePath(site.id)} variant="outline">
             Review publication
           </Button>
-          <Button href={collectionsPath(site.id)} presentation="expressive" variant="outline">
+          <Button href={collectionsPath(site.id)} variant="outline">
             Collections
           </Button>
-          <Button href={siteAppsPath(site.id)} presentation="expressive" variant="outline">
+          <Button href={siteAppsPath(site.id)} variant="outline">
             App pages
           </Button>
-          <Button
-            href={`${sitePath(site.id)}/languages`}
-            presentation="expressive"
-            variant="outline"
-          >
+          <Button href={`${sitePath(site.id)}/languages`} variant="outline">
             Languages
           </Button>
           {customDomains && handle && (
-            <Button
-              href={`${sitePath(site.id)}/domains`}
-              presentation="expressive"
-              variant="outline"
-            >
+            <Button href={`${sitePath(site.id)}/domains`} variant="outline">
               Custom domain
             </Button>
           )}
@@ -373,12 +361,7 @@ export function SiteSettingsView({
       )}
       <section className={panel}>
         <h2 className="text-xl font-semibold">Export site</h2>
-        <Button
-          className="w-fit"
-          href={`/api${sitePath(site.id)}/export`}
-          presentation="expressive"
-          variant="outline"
-        >
+        <Button className="w-fit" href={`/api${sitePath(site.id)}/export`} variant="outline">
           Download configuration
         </Button>
         <form action={`/api${sitePath(site.id)}/export`} className="grid gap-sm" method="post">
@@ -420,10 +403,10 @@ function PageManagement({
           <p className="text-sm text-muted-foreground">{page.slug}</p>
         </div>
         <div className="flex flex-wrap gap-xs">
-          <Button href={pagePath(site.id, page.id)} presentation="expressive" variant="outline">
+          <Button href={pagePath(site.id, page.id)} variant="outline">
             Edit {page.title}
           </Button>
-          <Button href={previewPath(site.id, page.id)} presentation="expressive" variant="ghost">
+          <Button href={previewPath(site.id, page.id)} variant="ghost">
             Preview {page.title}
           </Button>
         </div>

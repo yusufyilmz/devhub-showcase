@@ -5,7 +5,7 @@ import { useId } from "react";
 import { cn } from "cn";
 
 import { Field, FieldDescription, FieldLabel } from "../../core/field";
-import { Input } from "../input/input";
+import { Input } from "../input/Input";
 import { Textarea } from "../textarea/textarea";
 import type { FieldOptions } from "../types";
 

@@ -18,7 +18,7 @@ export type EffectComposition =
   | "ambient-spotlight"
   | "iridescent-accent";
 
-/** The theme's surface recipes (effects.css) as props. Card and Background share them. */
+/** The theme's surface recipes (effects/index.css) as props. Card and Background share them. */
 export type SurfaceEffectProps = {
   /** A ready composition of `effect`, `lighting`, `material` and `borderEffect`. */
   composition?: EffectComposition;

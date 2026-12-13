@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Chip } from "../../feedback/tag";
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 
 export type SearchFilterToolbarProps = {
   categories: string[];

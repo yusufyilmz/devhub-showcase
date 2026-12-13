@@ -120,7 +120,7 @@ export function SiteImportView({
       tabIndex={-1}
     >
       <div>
-        <Button href={sitesPath} presentation="expressive" variant="link">
+        <Button href={sitesPath} variant="link">
           All sites
         </Button>
         <h1 className="text-3xl font-semibold">Import a site</h1>

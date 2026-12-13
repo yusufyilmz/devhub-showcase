@@ -20,8 +20,8 @@ export function ExampleCarousel() {
             <div className="example-preview-viewport">
               <div
                 className="example-rendered-preview theme-preview"
+                data-mode={profile.appearance?.defaultTheme}
                 data-portfolio-theme={theme}
-                data-theme={profile.appearance?.defaultTheme}
                 style={
                   {
                     ...getPortfolioThemeVariables(theme),

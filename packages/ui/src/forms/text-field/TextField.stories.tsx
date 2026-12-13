@@ -21,7 +21,7 @@ const meta = {
         </div>
       ),
   ],
-  parameters: { globals: { brand: "platform" }, layout: "centered" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "centered" },
   tags: ["autodocs"],
   title: "UI/Forms/Text Field",
 } satisfies Meta<typeof TextField>;

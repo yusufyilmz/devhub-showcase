@@ -49,7 +49,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-fitness-week",
   parameters: { layout: "fullscreen", pageCanvas: true },
   tags: ["autodocs"],

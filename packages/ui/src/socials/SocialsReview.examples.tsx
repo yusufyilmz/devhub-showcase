@@ -240,9 +240,9 @@ function ThemePanel({ reduced = false }: { reduced?: boolean }) {
   return (
     <ThemeScope
       appearance={reduced ? { animation: "none", transition: "none" } : undefined}
-      brand="platform"
       className="grid min-w-0 grid-cols-1 content-start gap-md rounded-xl border border-border bg-background p-md text-foreground"
       mode={reduced ? "dark" : "light"}
+      theme="platform"
     >
       <div className="grid justify-items-start gap-s">
         <Typography as="h3" className="font-medium" variant="inherit">

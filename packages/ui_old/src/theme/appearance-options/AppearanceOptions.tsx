@@ -2,6 +2,8 @@
 
 import "./appearance-options.css";
 
+import { Star } from "lucide-react";
+
 import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
 import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/types";
@@ -41,6 +43,11 @@ function chooseAppearance(preference: string, value: string) {
 
 type PreferenceChange = (preference: (typeof preferenceGroups)[number]) => void;
 
+function sampleContent(preference: string, value: string) {
+  if (preference === "icon-color" && value) return <Star className="size-4" />;
+  return appearanceSample(preference, value);
+}
+
 function PreferenceField({
   onPreferenceChange,
   preference,
@@ -70,12 +77,15 @@ function PreferenceField({
               aria-hidden="true"
               className="appearance-sample"
               data-gradient={preference === "gradient" && value ? value : undefined}
+              data-icon-color={preference === "icon-color" && value ? value : undefined}
               data-kind={preference}
+              data-mode={preference === "theme" && value ? "dark" : undefined}
               data-preview-palette={preference === "brand" && value ? value : undefined}
+              data-theme={preference === "theme" && value ? value : undefined}
               data-value={value}
               style={appearancePreviewStyle(preference, value, index)}
             >
-              {appearanceSample(preference, value)}
+              {sampleContent(preference, value)}
             </span>
             <span>{appearanceLabel(value || "Page default")}</span>
           </StudioButton>

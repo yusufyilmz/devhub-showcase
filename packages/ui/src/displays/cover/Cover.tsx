@@ -83,7 +83,6 @@ export function Cover({
             <Button
               className="absolute top-(--spacing-md) right-(--spacing-md)"
               onClick={onChangeCover}
-              presentation="expressive"
               size="md"
               startIcon={<Upload />}
               variant="outline"

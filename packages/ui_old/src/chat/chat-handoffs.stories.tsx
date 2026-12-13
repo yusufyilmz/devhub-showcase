@@ -121,7 +121,7 @@ export const ComposerStates: Story = {
   ),
 };
 export const DarkComposer: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   render: () => (
     <div className="w-[726px] max-w-full">
       <StackedExample />
@@ -212,7 +212,10 @@ export const EmptyWindow: Story = {
     </div>
   ),
 };
-export const DarkWindow: Story = { ...EmptyWindow, globals: { brand: "platform", mode: "dark" } };
+export const DarkWindow: Story = {
+  ...EmptyWindow,
+  globals: { brand: "default", mode: "dark", theme: "platform" },
+};
 
 export const CompanionPlacements: Story = {
   render: () => (

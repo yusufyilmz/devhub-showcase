@@ -97,7 +97,7 @@ export const CompactWithoutAgenda: EventCalendarStory = {
 
 export const WeeklyOverview: EventCalendarStory = {
   ...eventCalendarStory,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   parameters: { layout: "fullscreen", pageCanvas: true },
   render: () => <WeeklyCalendarExample />,
 };

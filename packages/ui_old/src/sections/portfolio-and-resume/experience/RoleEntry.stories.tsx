@@ -14,7 +14,7 @@ const meta = {
     showEmployer: true,
   },
   component: RoleEntry,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-portfolio-and-resume-roleentry",
   title: "UI Old/Sections/Portfolio And Resume/Experience/Role Entry",
 } satisfies Meta<typeof RoleEntry>;

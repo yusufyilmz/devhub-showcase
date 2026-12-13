@@ -46,7 +46,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const CuratedEvents: Story = {
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   play: async ({ canvas }) => {
     const [first, second] = canvas.getAllByRole("listitem");
     if (!first || !second) throw new Error("The curated list needs two event rows.");

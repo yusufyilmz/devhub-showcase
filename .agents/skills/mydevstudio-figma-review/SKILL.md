@@ -1,15 +1,9 @@
 ---
 name: mydevstudio-figma-review
-description: Review, refine, consolidate and organize MyDevStudio and PageForge
-  Figma components, sections, templates and product pages. Use when asked to
-  review a Figma page or category, improve visual quality, find duplicates,
-  reuse shared components, audit tokens/styles/shadows/effects, add meaningful
-  states or motion, reorganize the library, apply review findings, or prepare a
-  design-ready handoff for another agent. Follow the active checkout's
-  DESIGN.md, design documentation, current Notion tasks and live Figma.
-  Specializes the repository Design Director workflow for review and polish;
-  complements figma-component-handoff; do not treat design review as proof of
-  React, Storybook or Code Connect readiness.
+description: Use when reviewing or refining MyDevStudio or PageForge Figma
+  components, sections, templates or product pages. Covers visual quality,
+  shared component reuse, duplicates, library organization, token and effect
+  audits, states, motion, applying review findings and design handoff.
 ---
 
 # MyDevStudio Figma review rules for agents
@@ -58,6 +52,15 @@ Page / category
 - Select elevation by the current audit's role table (including its approved exceptions) and `DESIGN.md`, not a blanket rule. Check ownership: one treatment per visible surface; keep passive wrappers/inline rows flat, shadows outside media masks, and focus rings independent. For a conflict between a general flat-surface rule and an approved category-specific elevation, record the exact scope and reconcile the contract before applying it elsewhere. Boards are a useful reference, not a blanket rule for all cards. Use gradients, subtle glow, shimmer, lighting or blur purposefully and with theme-aware contrast; never stack effects just to make a component look richer.
 - Use Auto Layout, sensible HUG/FILL/FIXED sizing, constraints and semantic gaps. Review desktop, tablet when relevant, mobile, long labels, multiline text, empty data, content growth, scroll boundaries and compact density. Do not solve canvas organization by stretching or shrinking the actual UI. Visually inspect nested child bounds, not only parent frames.
 
+### 4.1 Mandatory visual quality gate
+
+Give every reviewed component, section, template and page an explicit visual refinement pass. Technical correctness, token compliance and component reuse alone cannot establish design quality. Aim for a premium, modern, distinctive and cohesive result.
+
+1. **Compare in context.** Choose one of the strongest approved library examples serving a similar purpose. Inspect actual renders in Light, Dark and the required alternate theme at relevant responsive widths. Compare what draws the eye first, how clearly the next action stands out, and how typography, spacing, depth and state feedback work together.
+2. **Choose refinements with a purpose.** Address hierarchy and composition first. Consider shadows, gradient fills and borders, glass effects, glow, shimmer, blur, overlays, transitions, animations and micro-interactions. Use existing theme variables, effect styles and motion foundations where they improve hierarchy, usability or character. Keep simple primitives restrained. For richer surfaces, resolve generic or unfinished areas even when the controls work.
+3. **Respect the edit scope.** In review-only mode, describe the specific improvement and its intended effect without editing. When authorized, apply it directly to the owning canonical Figma component and applicable states, or to the composition for layout changes. Verify matched before/after renders in context. A polished example alone cannot establish that the master improved.
+4. **Record a verdict for each item.** Use **Keep** with a visual reason, **Improve** with a concrete remaining change, or **Blocked** with the missing evidence or blocking defect. Link the approved comparison and inspected renders in the receipt. The visual pass is incomplete if required views or comparisons are missing. Only **Keep** clears this gate.
+
 ## 5. Design real states and useful motion
 
 - Cover applicable rest, hover, pressed, keyboard focus, selected, disabled, invalid, open/closed, empty, loading, populated, error/retry and success states. Check only states that have meaning for the contract. Keep disabled controls truly disabled in the design's interaction links. Ensure focus, selection and error are not communicated solely by color. Preserve entered values, selection, drafts, scroll/focus and accessible alternatives across state changes.
@@ -76,5 +79,5 @@ Page / category
 
 - Before concluding an authorized revision, read back every affected master, property, link, binding and variant name. Capture matched before/after screenshots for changed families; for prominent screens use 375×812, 768×1024 and 1440×900, check 320px and 200% zoom where supported. Check real instance overrides (not just the property editor), geometry, nested clipping and representative Light/Dark renders. Test relevant responsive/content extremes, optional visibility, disabled behavior and native interactions. Preserve old IDs and valid links; report any changed defaults or unmeasured combinations.
 - Use the existing Notion category task and master implementation plan as the coordination source; update the same task, owning plan and family register when authorized, not a duplicate backlog. Retrieve family records with the bounded lookup; do not hand-edit generated catalogs or counts. Record node links, actual changes, token delta (or none), before/after inventory, consumer compatibility, exact verification evidence, remaining blockers and next action. Keep older findings as history; recheck current counts.
-- Use [review-receipt.md](references/review-receipt.md) for a compact receipt. A design review can be complete with documented gaps; design approval, React implementation, Storybook verification, local Code Connect templates, live associations and Dev Mode inspection are separate gates. Use `figma-component-handoff` for the downstream evidence-based workflow. Never claim a phase passed without an executed check.
+- Use [review-receipt.md](references/review-receipt.md) for a compact receipt. A review can document needed improvements once every item has received the visual pass in §4.1. Keep blocked items open. Track design approval, React implementation, Storybook verification, local Code Connect templates, live associations and Dev Mode inspection separately. Follow the [Figma UI handoff](../../../docs/designs/figma-ui-ready.md) and [Code Connect migration](../../../docs/designs/ui-storybook-qa.md#code-connect-migration) for implementation evidence. Never claim a phase passed without an executed check.
 - For a completed category, prepare the implementation brief with approved nodes, API/variant expectations, dependencies, token mapping, test matrix and known gaps. Do not stage, commit, push, publish, deploy, change unrelated files or mark tickets Done without authorization and required evidence. Preserve existing consumers and applicable migration sequencing. For downstream code, follow the current Storybook and Code Connect QA document; run only checks supported by the actual checkout and report exact outcomes. No automatic task/session creation is implied.

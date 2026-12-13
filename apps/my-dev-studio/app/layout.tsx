@@ -104,8 +104,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     profile,
     documentLanguage,
     appearance,
-    defaultBrand,
     defaultTheme,
+    defaultMode,
     portfolioTheme,
     example,
   } = getPagePresentation(path, platform, snapshot, interfaceLocale);
@@ -126,7 +126,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
       customDomain={customDomain}
-      defaultBrand={defaultBrand}
+      defaultMode={defaultMode}
       defaultTheme={defaultTheme}
       documentLanguage={pageForge?.documentLanguage ?? documentLanguage}
       portfolioTheme={portfolioTheme}

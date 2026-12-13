@@ -4,14 +4,14 @@ import type { ThemeOverrides } from "@shared/runtime/storage";
 import type { StudioRequest } from "@shared/runtime/studio";
 import type { PortfolioProfile, PortfolioTheme } from "@shared/types";
 
-import type { Brand, ThemeMode } from "../../theme/types";
+import type { InterfaceTheme, ThemeMode } from "../../theme/types";
 
 export type EmbeddedDocumentOptions = {
   appearance: PageAppearance;
   bodyClassName?: string;
   children: ReactNode;
-  defaultBrand?: Brand;
-  defaultTheme?: ThemeMode;
+  defaultTheme?: InterfaceTheme;
+  defaultMode?: ThemeMode;
   documentLanguage: string;
   portfolioTheme?: PortfolioTheme;
   themeStyle?: CSSProperties;
@@ -23,8 +23,8 @@ export type PageShellOptions = {
   appearance: PageAppearance;
   bodyClassName?: string;
   children: ReactNode;
-  defaultBrand?: Brand;
-  defaultTheme?: ThemeMode;
+  defaultTheme?: InterfaceTheme;
+  defaultMode?: ThemeMode;
   documentLanguage: string;
   /** Storybook and other hosts that already own `html` and `body`. */
   embed?: boolean;

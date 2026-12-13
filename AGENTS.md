@@ -31,7 +31,7 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 - For PageForge sections, keep the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, variant checks in `save_site_page` and the [existing renderer](packages/ui_old/src/pageforge/page-composition) aligned. Use [shared section primitives](packages/ui/src/sections) for new UI. Starters live in `packages/lib/src/services/pageforge/block-templates.ts` and use `starter-kit.ts`.
 - Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.
 - Next.js: never call `notFound()` in `apps/my-dev-studio/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.
-- Spacing classes are hand-written in `packages/theme/src/tokens/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
+- Spacing classes are hand-written in `packages/theme/src/tokens/sizing/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
 - Storybook's `next/image` stand-in ignores `fill` positioning. Add `absolute inset-0 size-full` to `fill` images.
 - `lucide-react` 1.x has no brand icons (Instagram, YouTube, GitHub…). Use a generic glyph next to the platform name.
 - Views in `apps/my-dev-studio/views` can't import from `app/` (there's no `@/app` alias). Bind server actions in the route `page.tsx` and pass them down as props.

@@ -12,6 +12,8 @@ describe("Button", () => {
     const button = screen.getByRole("button", { name: "Save" });
     expect(button.tagName).toBe("BUTTON");
     expect(button.getAttribute("type")).toBe("button");
+    expect(button.getAttribute("data-variant")).toBe("primary");
+    expect(button.getAttribute("data-size")).toBe("md");
   });
 
   it("uses the press motion class only when enabled and not loading", () => {
@@ -101,13 +103,9 @@ describe("Button", () => {
     expect(screen.getByRole("status", { name: "Saving" })).toBeTruthy();
   });
 
-  it("supports expressive sizing, icons and appearance on the Button API", () => {
+  it("supports appearance and icons on the default button", () => {
     render(
-      <Button
-        appearance="glass"
-        presentation="expressive"
-        startIcon={<span aria-hidden="true">+</span>}
-      >
+      <Button appearance="glass" startIcon={<span aria-hidden="true">+</span>}>
         Create project
       </Button>,
     );
@@ -122,7 +120,6 @@ describe("Button", () => {
     render(
       <Button
         href="/studio/sites"
-        presentation="expressive"
         rel="noopener"
         startIcon={<span aria-hidden="true">↗</span>}
         target="_blank"

@@ -11,14 +11,16 @@ const preferenceNames: Record<string, string> = {
   radius: "Corners",
   sans: "Geist Sans",
   serif: "Editorial Serif",
+  theme: "Interface theme",
 };
 export const appearanceLabel = (value: string) =>
   preferenceNames[value] ?? (value.charAt(0).toUpperCase() + value.slice(1)).replaceAll("-", " ");
 export function appearanceSample(key: string, value: string) {
-  if (!value) return "";
+  if (!value || key === "icon-color") return "";
   if (key === "accent" || key === "brand" || key === "companion" || key === "effect-intensity")
     return "";
   if (
+    key === "theme" ||
     key === "portfolio-theme" ||
     ["font", "font-size", "weight", "tracking", "line-height"].includes(key)
   )
@@ -34,6 +36,7 @@ export function appearancePreviewStyle(key: string, value: string, index: number
   const channel = (part: string) => `rgb(${part.replaceAll(" ", ", ")})`;
   return {
     "--preview-rank": index,
+    ...(key === "theme" && value ? { background: "var(--card)", color: "var(--primary)" } : {}),
     ...(colors && value
       ? {
           background: key === "brand" ? `var(--palette-accent, ${swatch})` : swatch,

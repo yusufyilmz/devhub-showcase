@@ -6,7 +6,7 @@ import { GalleryArtwork } from "./GalleryArtwork";
 const meta = {
   args: { href: "/work/atlas", index: "01 / 04", title: "Atlas interface" },
   component: GalleryArtwork,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-gallery-grid-section-artwork",
   title: "UI Old/Sections/Media And Editorial/Gallery/Gallery Artwork",
 } satisfies Meta<typeof GalleryArtwork>;

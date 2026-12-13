@@ -15,7 +15,7 @@ async function story(page, name, width) {
   const url = new URL(root);
   url.searchParams.set("id", `ui-${name}`);
   url.searchParams.set("viewMode", "story");
-  url.searchParams.set("globals", "mode:light;brand:platform;spacing:comfortable");
+  url.searchParams.set("globals", "mode:light;theme:platform;brand:default;spacing:comfortable");
   await page.setViewportSize({ height: 900, width });
   await page.goto(url.href, { waitUntil: "domcontentloaded" });
   await page.locator("#storybook-root > *").first().waitFor();
@@ -30,8 +30,8 @@ const frames = [
   ["209:2429", "navigation-tabs--default", "tabs", 412, 332, 106, 0],
   ["209:2473", "navigation-tabs--line-variant", "tabs", 412, 332, 106, 0],
   ["209:2451", "navigation-tabs--vertical", "tabs", 412, 332, 108, 0],
-  ["2542:1851", "navigation-tabs-content-tabs--narrow", "tabs", 407, 327, 222, 0],
-  ["2542:1797", "navigation-tabs-content-tabs--default", "tabs", 1160, 1080, 182, 0],
+  ["2542:1851", "navigation-tabs--content-tabs-narrow", "tabs", 407, 327, 222, 0],
+  ["2542:1797", "navigation-tabs--content-tabs-default", "tabs", 1160, 1080, 182, 0],
   ["950:18613", "displays-media--cover", "media", 440, 360, 250.6699981689453, 24],
   ["714:6419", "displays-cover--without-cover", "cover", 1072, 992, 438, 0],
   ["714:6437", "displays-cover--visitor", "cover", 1072, 992, 438, 0],
@@ -85,8 +85,8 @@ async function measurePlayback(page, layer, name, selector, durationMs, reduced)
 
 // Shadow strength variable 1184:1049 scales only alpha. Style ID, name, Y, blur, alpha.
 const shadows = [
-  ["S:7ed07a2cfab28a2bd97a5fe6da5c6a33c99970a4,", "shadow/xs", 0.5, 1, 0.05000000074505806],
-  ["S:fdfdd4b71fa1131dd627930c063c8c236b1f3e3f,", "shadow/sm", 1, 2, 0.05000000074505806],
+  ["S:7ed07a2cfab28a2bd97a5fe6da5c6a33c99970a4,", "shadow/xs", 0.5, 1, 0.06],
+  ["S:fdfdd4b71fa1131dd627930c063c8c236b1f3e3f,", "shadow/sm", 1, 3, 0.075],
   ["S:512d9485e84893fca845246c8c0e90ebeb36ce85,", "shadow/md", 2, 4, 0.07999999821186066],
   ["S:ecbed0bc33da9a7ea8aa84760ace06547673075d,", "shadow/lg", 5, 10, 0.11999999731779099],
   ["S:002e48954ad9071be2f1949492a6930bca578a01,", "shadow/2xl", 16, 32, 0.20000000298023224],
@@ -103,8 +103,10 @@ async function measureElevation(page, theme) {
   const checks = await page.evaluate(
     ({ shadows, strengths, theme }) => {
       const root = document.documentElement;
-      root.dataset.theme = theme;
+      root.dataset.mode = theme;
       root.classList.toggle("dark", theme === "dark");
+      const tint = theme === "dark" ? "color-mix(in srgb, #76e0eb 32%, black)" : "black";
+      const contrast = theme === "dark" ? 0.5 / 0.12 : 1;
       const scope = document.createElement("div");
       const probe = document.createElement("div");
       const reference = document.createElement("div");
@@ -117,7 +119,8 @@ async function measureElevation(page, theme) {
           host.dataset.shadow = name.toLowerCase();
           for (const [id, style, y, blur, alpha] of shadows) {
             const token = style.replace("/", "-");
-            reference.style.boxShadow = `0 ${y}px ${blur}px rgb(0 0 0 / ${alpha * level})`;
+            const opacity = Math.min(1, alpha * level * contrast);
+            reference.style.boxShadow = `0 ${y}px ${blur}px rgb(from ${tint} r g b / ${opacity})`;
             const expected = getComputedStyle(reference).boxShadow;
             probe.style.boxShadow = "";
             probe.className = token;

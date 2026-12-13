@@ -16,15 +16,19 @@ describe("ChatWindow", () => {
       <ChatWindow
         composer={composer}
         eyebrow="Studio Assistant"
+        headingId="chat-intro"
         note="Nothing is published."
         starters={starters}
         title="Where would you"
-        titleAccent="like to start?"
+        titleAccent={<em>like to start?</em>}
       />,
     );
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Where would you like to start?" }),
-    ).toBeTruthy();
+    const heading = screen.getByRole("heading", {
+      level: 1,
+      name: "Where would you like to start?",
+    });
+    expect(heading.id).toBe("chat-intro");
+    expect(heading.getAttribute("data-heading-variant")).toBe("theme-accent");
     expect(screen.getByRole("heading", { name: "Or try a starter" })).toBeTruthy();
     expect(screen.getByText("Nothing is published.")).toBeTruthy();
     expect(screen.getByRole("textbox", { name: "Your message" }).getAttribute("rows")).toBe("2");

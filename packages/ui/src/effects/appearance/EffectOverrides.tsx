@@ -142,7 +142,6 @@ export function EffectOverrides({
                           onPointerEnter={(event) => {
                             if (event.pointerType === "mouse") playSpring(event.currentTarget);
                           }}
-                          presentation="expressive"
                           type="button"
                           variant="unstyled"
                         >

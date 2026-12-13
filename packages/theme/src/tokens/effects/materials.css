@@ -1,0 +1,88 @@
+/*
+ * data-material="glass | frosted | translucent | metallic | iridescent | floating" paints the
+ * element it sits on: put it on the surface itself, or on an absolutely positioned layer behind
+ * the content. --border-width is only set by a data-border preset, so the hairline falls back
+ * to 1px.
+ */
+
+/* === Materials === */
+
+:is([data-material="glass"], [data-material="frosted"], [data-material="translucent"]) {
+  border: var(--border-width, 1px) solid
+    color-mix(
+      in srgb,
+      var(--effect-glass-border-color) var(--effect-glass-border-opacity),
+      transparent
+    );
+}
+
+[data-material="glass"] {
+  background: color-mix(
+    in srgb,
+    var(--effect-glass-color) var(--effect-glass-opacity),
+    transparent
+  );
+  backdrop-filter: blur(var(--effect-glass-blur));
+}
+
+[data-material="frosted"] {
+  background: color-mix(
+    in srgb,
+    var(--effect-glass-color) var(--effect-frosted-opacity),
+    transparent
+  );
+  backdrop-filter: blur(var(--effect-frosted-blur));
+}
+
+[data-material="translucent"] {
+  background: color-mix(
+    in srgb,
+    var(--effect-glass-color) var(--effect-translucent-opacity),
+    transparent
+  );
+}
+
+/* Brushed sheen from neutral roles, so it follows light and dark. */
+[data-material="metallic"] {
+  background: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--muted) 0%,
+    var(--card) 28%,
+    color-mix(in srgb, var(--muted-foreground) 22%, var(--muted)) 48%,
+    var(--card) 57%,
+    var(--muted) 100%
+  );
+  border: var(--border-width, 1px) solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+/* A soft colour shift across the theme's own hues. */
+[data-material="iridescent"] {
+  background: linear-gradient(
+    var(--effect-iridescent-angle),
+    color-mix(in srgb, var(--primary) 16%, var(--card)) 0%,
+    color-mix(in srgb, var(--accent) 22%, var(--card)) 30%,
+    color-mix(in srgb, var(--info) 14%, var(--card)) 54%,
+    color-mix(in srgb, var(--secondary) 22%, var(--card)) 72%,
+    color-mix(in srgb, var(--primary) 12%, var(--card)) 100%
+  );
+  border: var(--border-width, 1px) solid color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+/* The floating bar (site header): a card tint over a strong blur, a lifted shadow and a white
+ * top highlight. Shadow and highlight fade with the shadow-strength setting. */
+[data-material="floating"] {
+  background: color-mix(in srgb, var(--card) var(--floating-glass-opacity), transparent);
+  border: var(--border-width, 1px) solid
+    color-mix(in srgb, var(--foreground) var(--floating-glass-border-opacity), transparent);
+  box-shadow:
+    0 var(--floating-glass-shadow-y) var(--floating-glass-shadow-blur)
+    var(--floating-glass-shadow-spread)
+    color-mix(
+      in srgb,
+      var(--foreground) calc(var(--floating-glass-shadow-opacity) * var(--shadow-level, 1)),
+      transparent
+    ),
+    inset 0 1px 0
+    rgb(255 255 255 / calc(var(--floating-glass-highlight-opacity) * var(--shadow-level, 1)));
+  backdrop-filter: blur(var(--floating-glass-blur));
+}

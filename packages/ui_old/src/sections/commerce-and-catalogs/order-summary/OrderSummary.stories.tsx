@@ -26,7 +26,7 @@ const summary = {
 const meta = {
   args: summary,
   component: OrderSummary,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-commerce-catalogs-order-summary",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI Old/Sections/Commerce And Catalogs/Order Summary",

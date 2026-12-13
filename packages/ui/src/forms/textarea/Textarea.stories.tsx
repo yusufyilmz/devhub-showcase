@@ -7,7 +7,7 @@ import { Textarea } from "./index";
 const meta = {
   args: { "aria-label": "Description", placeholder: "Add a short description" },
   component: Textarea,
-  parameters: { globals: { brand: "platform" }, layout: "padded" },
+  parameters: { globals: { brand: "default", theme: "platform" }, layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Forms/Textarea",
 } satisfies Meta<typeof Textarea>;

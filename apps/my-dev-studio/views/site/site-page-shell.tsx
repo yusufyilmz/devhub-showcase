@@ -12,8 +12,8 @@ type SitePageShellProps = ComponentProps<typeof PageShell> & { customDomain: boo
 export function SitePageShell({
   bodyClassName,
   customDomain,
-  defaultBrand,
   defaultTheme,
+  defaultMode,
   ...props
 }: SitePageShellProps) {
   const pathname = usePathname();
@@ -22,16 +22,16 @@ export function SitePageShell({
   // The root layout stays mounted across navigations. Use the server defaults through hydration
   // so rewritten URLs agree with the first paint, then follow navigation on the platform host.
   const appearance = customDomain
-    ? { defaultTheme: "light" as const }
+    ? { defaultMode: "light" as const }
     : hydrated && pathname
       ? getRouteAppearance(pathname)
-      : { defaultBrand, defaultTheme };
+      : { defaultMode, defaultTheme };
 
   return (
     <PageShell
       {...props}
       {...appearance}
-      bodyClassName={[bodyClassName, appearance.defaultBrand && "platform-page-background"]
+      bodyClassName={[bodyClassName, appearance.defaultTheme && "platform-page-background"]
         .filter(Boolean)
         .join(" ")}
     />

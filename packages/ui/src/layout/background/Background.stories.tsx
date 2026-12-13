@@ -414,7 +414,7 @@ export const Demo: Story = {
   ),
 };
 
-const dark = { brand: "platform", mode: "dark" } as const;
+const dark = { brand: "default", mode: "dark", theme: "platform" } as const;
 
 /** The platform canvas: navy gradient with cyan accents. */
 export const PlatformGradient: Story = {
@@ -430,7 +430,7 @@ export const MilkyWay: Story = {
 
 export const MilkyWayLight: Story = {
   ...MilkyWay,
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
 };
 
 const heroEffects = ["waves", "mesh", "orbs", "grid", "spotlight", "grain"] as const;
@@ -456,7 +456,7 @@ function HeroEffects() {
 
 export const HeroEffectsDark: Story = { globals: dark, render: () => <HeroEffects /> };
 export const HeroEffectsLight: Story = {
-  globals: { brand: "platform", mode: "light" },
+  globals: { brand: "default", mode: "light", theme: "platform" },
   render: () => <HeroEffects />,
 };
 

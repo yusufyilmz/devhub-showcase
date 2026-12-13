@@ -1,4 +1,4 @@
-/* The data-background-effect and data-background-image recipes live in theme effects.css
+/* The data-background-effect and data-background-image recipes live in theme effects/backgrounds.css
  * (loaded with @shared/ui_old/foundation.css). This file keeps the v1 layer frame and layers. */
 
 @keyframes background-wiggle {

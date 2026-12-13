@@ -44,7 +44,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Services: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByText("Appointments are offered on weekday afternoons.")).toBeVisible();
     await expect(canvas.getByText("Times are shown in Europe/Madrid.")).toBeVisible();

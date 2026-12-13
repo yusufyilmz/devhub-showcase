@@ -111,9 +111,7 @@ function ExplorePanel() {
               A starting point for your portfolio, store or workspace.
             </p>
             <div className="mt-auto flex flex-col gap-sm pt-md text-center">
-              <Button className="min-h-11 h-auto whitespace-normal" presentation="expressive">
-                Browse templates
-              </Button>
+              <Button className="min-h-11 h-auto whitespace-normal">Browse templates</Button>
               <p className="text-xs text-muted-foreground">Every detail is editable.</p>
             </div>
           </Background>

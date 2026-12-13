@@ -33,7 +33,7 @@ const meta = {
       </PortfolioStoryFrame>
     ),
   ],
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-about-me-section",
   title: "UI Old/Sections/Introduction And Identity/About/About Me Section",
 } satisfies Meta<typeof AboutMeSection>;

@@ -3,7 +3,10 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { themeOptions } from "@shared/config/theme";
+
 import type { ControlledAppearanceOptionsProps } from "../../effects/appearance/AppearanceOptions";
+import { Mail } from "../../icons";
 import { ThemeScope } from "../../theme/theme-scope";
 import { ThemeCustomizer } from "./ThemeCustomizer";
 
@@ -40,10 +43,10 @@ function ScopedAppearance({
   return (
     <ThemeScope
       aria-label={scope}
-      brand="platform"
       className="min-w-0 bg-background text-foreground"
       mode={startingMode}
       role="region"
+      theme="platform"
     >
       <ThemeCustomizer
         mode={mode}
@@ -57,11 +60,16 @@ function ScopedAppearance({
           <ThemeScope
             appearance={values}
             aria-label={`${scope} preview`}
+            brand={themeOptions.brand.find((choice) => choice === values.brand)}
             className="rounded-lg border bg-background p-md text-foreground"
             mode={mode === "system" ? undefined : mode}
             role="region"
+            theme={themeOptions.theme.find((choice) => choice === values.theme)}
           >
-            <p>{scope} preview</p>
+            <p className="flex items-center gap-sm">
+              <Mail />
+              {scope} preview
+            </p>
           </ThemeScope>
         }
         title={scope}
@@ -82,6 +90,13 @@ export const IndependentScopes: Story = {
     const pagePreview = page.getByRole("region", { name: "Page appearance preview" });
     const root = sectionRegion.ownerDocument.documentElement;
     const rootFont = root.getAttribute("data-font");
+    await userEvent.click(section.getByRole("button", { name: "Interface theme: Studio" }));
+    await expect(preview).toHaveAttribute("data-theme", "studio");
+    await expect(preview).toHaveAttribute("data-mode", "dark");
+    await expect(pagePreview).toHaveAttribute("data-theme", "platform");
+    await userEvent.click(section.getByRole("button", { name: "Icon color: Primary" }));
+    await expect(preview).toHaveAttribute("data-icon-color", "primary");
+    await expect(pagePreview).not.toHaveAttribute("data-icon-color");
     await userEvent.click(font);
     await expect(font).toHaveAttribute("aria-pressed", "true");
     await expect(preview).toHaveAttribute("data-font", "mono");
@@ -92,6 +107,7 @@ export const IndependentScopes: Story = {
       "false",
     );
     await userEvent.click(section.getByRole("button", { name: "Reset appearance" }));
+    await expect(preview).toHaveAttribute("data-theme", "platform");
     await expect(font).toHaveAttribute("aria-pressed", "false");
   },
   render: () => (

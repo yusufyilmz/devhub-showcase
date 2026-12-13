@@ -34,7 +34,7 @@ export const QuotePair: Story = {
       options: { ...meta.args.section.options, layout: "testimonials-quote-pair" },
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "What collaborators say" });
     const [first, second] = canvas.getAllByRole("figure");
@@ -73,7 +73,7 @@ export const ProjectSpotlight: Story = {
       options: { layout: "testimonials-project-spotlight" },
     },
   },
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     const region = canvas.getByRole("region", { name: "What collaborators say" });
     const artwork = region.querySelector("img");

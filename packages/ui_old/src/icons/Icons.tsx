@@ -17,6 +17,7 @@ const Icon: React.FC<IconProps> = ({ d, className = "", fontSize = "medium" }) =
     <svg
       aria-hidden="true"
       className={iconsClassName(className)}
+      data-ui-icon=""
       fill="currentColor"
       focusable="false"
       style={iconsInlineStyle1(iconSize, iconSize)}

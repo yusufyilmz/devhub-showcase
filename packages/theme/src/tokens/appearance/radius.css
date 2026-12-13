@@ -1,0 +1,78 @@
+@theme inline {
+  /* Border radius - Tailwind will generate rounded-* utilities */
+  --radius-xs: calc(0.125rem * var(--radius-scale));
+  --radius-sm: calc(0.25rem * var(--radius-scale));
+  --radius: calc(0.375rem * var(--radius-scale));
+  --radius-md: calc(0.375rem * var(--radius-scale));
+  --radius-lg: calc(0.5rem * var(--radius-scale));
+  --radius-xl: calc(0.75rem * var(--radius-scale));
+  --radius-2xl: calc(1rem * var(--radius-scale));
+}
+
+:root {
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-full: 9999px;
+  --radius-scale: 1;
+}
+
+/* === Radius (scales border-radius) === */
+[data-radius="square"] {
+  --radius-scale: 0;
+}
+
+[data-radius="small"] {
+  --radius-scale: 0.5;
+}
+
+[data-radius="base"] {
+  --radius-scale: 1;
+}
+
+[data-radius="rounded"] {
+  --radius-scale: 1.5;
+}
+
+[data-radius="pill"] {
+  --radius-scale: 9999;
+}
+
+/* Expand the same recipes Tailwind uses at each scope. Inherited custom properties
+   would otherwise keep the scale of the element where they were defined. */
+:root,
+[data-radius] {
+  /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
+  --radius-xs: --theme(--radius-xs);
+  --radius-sm: --theme(--radius-sm);
+  --radius: --theme(--radius);
+  --radius-md: --theme(--radius-md);
+  --radius-lg: --theme(--radius-lg);
+  --radius-xl: --theme(--radius-xl);
+  --radius-2xl: --theme(--radius-2xl);
+  /* biome-ignore-end lint/correctness/noMissingVarFunction: End of Tailwind token references. */
+}
+
+/* Legacy border presets set the small and medium corner radii. */
+[data-border="rounded"] {
+  --radius-s: 4px;
+  --radius-m: 8px;
+}
+
+[data-border="playful"] {
+  --radius-s: 8px;
+  --radius-m: 16px;
+}
+
+[data-border="conservative"] {
+  --radius-s: 2px;
+  --radius-m: 4px;
+}
+
+:root[data-platform="mydevstudio"][data-portfolio-theme]:not(:has(.admin-shell)) {
+  --radius: var(--portfolio-radius);
+  --radius-2xl: var(--portfolio-radius);
+  --radius-lg: var(--portfolio-radius);
+  --radius-md: var(--portfolio-radius);
+  --radius-sm: var(--portfolio-radius);
+  --radius-xl: var(--portfolio-radius);
+}

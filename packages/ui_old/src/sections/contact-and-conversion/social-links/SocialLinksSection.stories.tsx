@@ -25,7 +25,7 @@ export const Default: Story = {};
 export const Compact: Story = { args: sectionStory("social-links", "compact") };
 
 export const PortfolioAndJournal: Story = {
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("heading", { name: "Find me online" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: /Portfolio/ })).toHaveAttribute(

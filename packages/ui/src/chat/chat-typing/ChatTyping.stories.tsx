@@ -41,3 +41,15 @@ export const Static: Story = {
     ),
   ],
 };
+
+export const Indicator: Story = {
+  args: { bubble: true, users: ["Alex"] },
+};
+
+export const Multiple: Story = {
+  args: { bubble: true, users: ["Alex", "Sam"] },
+};
+
+export const Hidden: Story = {
+  args: { isVisible: false, users: ["Alex"] },
+};

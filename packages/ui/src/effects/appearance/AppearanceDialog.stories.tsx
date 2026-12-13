@@ -44,9 +44,10 @@ function Example({
   return (
     <ThemeScope
       appearance={values}
-      brand={themeOptions.brand.find((choice) => choice === values.brand) ?? "platform"}
+      brand={themeOptions.brand.find((choice) => choice === values.brand)}
       className="rounded-lg bg-background p-md text-foreground"
       mode={localMode === "system" ? undefined : localMode}
+      theme={themeOptions.theme.find((choice) => choice === values.theme) ?? "platform"}
     >
       <AppearanceDialog
         description="Choose your colors, typography, and spacing."
@@ -77,7 +78,7 @@ export const CompactDark: Story = {
     await userEvent.click(trigger);
     await expect(
       await screen.findByRole("dialog", { name: "Make yourself at home" }),
-    ).toHaveAttribute("data-theme", "dark");
+    ).toHaveAttribute("data-mode", "dark");
     const option = screen.getByRole("button", { name: "Font: Monospace" });
     await userEvent.click(option);
     await expect(option).toHaveAttribute("aria-pressed", "true");

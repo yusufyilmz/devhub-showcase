@@ -487,7 +487,7 @@ export const Interaction: DataTableStory = {
 
 export const DarkReview: DataTableStory = {
   ...dataTableStory,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select Cover page" }));
     await expect(canvas.getByText("1 of 4 row(s) selected.")).toBeVisible();

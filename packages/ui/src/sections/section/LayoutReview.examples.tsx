@@ -99,10 +99,8 @@ const scrollRows = [
 function ServiceLinks({ compact }: { compact: boolean }) {
   return (
     <ActionGroup className={compact ? "w-full" : undefined} layout={compact ? "stacked" : "inline"}>
-      <Button presentation="expressive">Start a project</Button>
-      <Button presentation="expressive" variant="text">
-        Explore services
-      </Button>
+      <Button>Start a project</Button>
+      <Button variant="text">Explore services</Button>
     </ActionGroup>
   );
 }
@@ -432,8 +430,8 @@ function PatternScroll({ label }: { label: string }) {
 }
 
 const patterns = [
-  { brand: "platform", label: "Platform · Light", mode: "light" },
-  { brand: "platform", label: "Platform · Dark", mode: "dark" },
+  { label: "Platform · Light", mode: "light", theme: "platform" },
+  { label: "Platform · Dark", mode: "dark", theme: "platform" },
   { brand: "copper", label: "Copper · Light", mode: "light" },
 ] as const;
 
@@ -444,9 +442,9 @@ export function LayoutSurfacePatterns() {
         Layout and surface patterns
       </Typography>
       <div className="flex flex-wrap items-start gap-md">
-        {patterns.map(({ brand, label, mode }) => (
+        {patterns.map(({ label, mode, ...colors }) => (
           <ThemeScope
-            brand={brand}
+            {...colors}
             className="grid w-full max-w-72 gap-md rounded-lg border border-border p-md"
             key={label}
             mode={mode}

@@ -11,7 +11,7 @@ test("reveal controls stay readable on hover and activation pins the open card",
   await page.goto("/studio-engineer");
   const toggle = page.locator(".reveal-toggle").first();
   for (const mode of ["dark", "light"] as const) {
-    if ((await page.locator("html").getAttribute("data-theme")) !== mode) {
+    if ((await page.locator("html").getAttribute("data-mode")) !== mode) {
       await page.getByRole("button", { name: "Appearance controls" }).hover();
       await page.getByRole("button", { name: `Switch to ${mode} theme` }).click();
     }
@@ -52,7 +52,7 @@ test("portfolio icon controls use matching foreground and surface colors in both
 }, info) => {
   await page.goto("/yusufyilmz");
   for (const mode of ["dark", "light"] as const) {
-    if ((await page.locator("html").getAttribute("data-theme")) !== mode) {
+    if ((await page.locator("html").getAttribute("data-mode")) !== mode) {
       await page.getByRole("button", { name: "Appearance controls" }).hover();
       await page.getByRole("button", { name: `Switch to ${mode} theme` }).click();
     }

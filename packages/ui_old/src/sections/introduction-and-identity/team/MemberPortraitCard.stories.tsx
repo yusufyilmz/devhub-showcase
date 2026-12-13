@@ -10,7 +10,7 @@ const meta = {
     role: "Design lead",
   },
   component: MemberPortraitCard,
-  globals: { brand: "platform", mode: "dark" },
+  globals: { brand: "default", mode: "dark", theme: "platform" },
   id: "ui-old-sections-introduction-and-identity-team-member-portrait-card",
   title: "UI Old/Sections/Introduction And Identity/Team/Member Portrait Card",
 } satisfies Meta<typeof MemberPortraitCard>;

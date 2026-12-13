@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { type ChatStarterOption, ChatStarters } from "./ChatStarters";
 
@@ -60,7 +60,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    const starter = canvas.getByRole("button", { name: /Polish project copy/ });
+    await expect(starter).toHaveAttribute("data-material", "glass");
+    await userEvent.click(starter);
+    await expect(args.onPick).toHaveBeenCalledWith("Polish the copy on my project pages.");
+  },
+};
 
 export const Variants: Story = {
   render: (args) => (

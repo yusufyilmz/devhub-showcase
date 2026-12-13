@@ -14,8 +14,8 @@ function EmbeddedDocument({
   appearance,
   bodyClassName,
   children,
-  defaultBrand,
-  defaultTheme = "light",
+  defaultTheme,
+  defaultMode = "light",
   documentLanguage,
   portfolioTheme,
   themeStyle,
@@ -27,6 +27,7 @@ function EmbeddedDocument({
       accent: root.dataset.accent,
       brand: root.dataset.brand,
       lang: root.lang,
+      mode: root.dataset.mode,
       portfolioTheme: root.dataset.portfolioTheme,
       theme: root.dataset.theme,
     };
@@ -53,6 +54,8 @@ function EmbeddedDocument({
       else delete root.dataset.brand;
       if (previous.accent) root.dataset.accent = previous.accent;
       else delete root.dataset.accent;
+      if (previous.mode) root.dataset.mode = previous.mode;
+      else delete root.dataset.mode;
       if (previous.theme) root.dataset.theme = previous.theme;
       else delete root.dataset.theme;
       if (previous.portfolioTheme) root.dataset.portfolioTheme = previous.portfolioTheme;
@@ -64,7 +67,7 @@ function EmbeddedDocument({
     <div className={bodyClassName}>
       <PageProviders
         accent={appearance.accent}
-        defaultBrand={defaultBrand}
+        defaultMode={defaultMode}
         defaultTheme={defaultTheme}
         portfolioTheme={portfolioTheme}
         request={request}
@@ -81,8 +84,8 @@ export function PageShell({
   appearance,
   bodyClassName,
   children,
-  defaultBrand,
-  defaultTheme = "light",
+  defaultTheme,
+  defaultMode = "light",
   documentLanguage,
   embed = false,
   portfolioTheme,
@@ -99,7 +102,7 @@ export function PageShell({
       <EmbeddedDocument
         appearance={appearance}
         bodyClassName={bodyClassName}
-        defaultBrand={defaultBrand}
+        defaultMode={defaultMode}
         defaultTheme={defaultTheme}
         documentLanguage={documentLanguage}
         portfolioTheme={portfolioTheme}
@@ -113,17 +116,17 @@ export function PageShell({
 
   const initialMode = accountTheme?.activeMode;
   const initialDark =
-    (initialMode === "light" || initialMode === "dark" ? initialMode : defaultTheme) === "dark";
-  const themeScript = themeBootstrapScript(defaultTheme, accountTheme).replace(/</g, "\\u003c");
+    (initialMode === "light" || initialMode === "dark" ? initialMode : defaultMode) === "dark";
+  const themeScript = themeBootstrapScript(defaultMode, accountTheme).replace(/</g, "\\u003c");
 
   return (
     <html
       className={initialDark ? "dark" : undefined}
       data-accent={appearance.accent}
-      data-brand={defaultBrand}
+      data-mode={initialDark ? "dark" : "light"}
       data-platform="mydevstudio"
       data-portfolio-theme={portfolioTheme}
-      data-theme={initialDark ? "dark" : "light"}
+      data-theme={defaultTheme}
       lang={documentLanguage}
       style={themeStyle}
       suppressHydrationWarning
@@ -135,8 +138,8 @@ export function PageShell({
         ) : null}
         <PageProviders
           accent={appearance.accent}
-          defaultBrand={defaultBrand ?? null}
-          defaultTheme={defaultTheme}
+          defaultMode={defaultMode}
+          defaultTheme={defaultTheme ?? null}
           portfolioTheme={portfolioTheme}
           request={request}
         >

@@ -59,13 +59,13 @@ export const RestaurantMenu: Story = {
         `The phone control must constrain the canvas to 375px (width ${preview.getBoundingClientRect().width}, selected ${phone.getAttribute("aria-pressed")}).`,
       );
     }
-    if (!preview.querySelector('[data-theme="dark"]')) {
+    if (!preview.querySelector('[data-mode="dark"]')) {
       throw new Error("The dark choice must update the rendered starter appearance.");
     }
 
     followPreviewFragment(canvas.getByRole("link", { name: "View the menu" }));
     await canvas.findByRole("heading", { level: 2, name: "Menu" });
-    if (!preview.querySelector('[data-theme="dark"]')) {
+    if (!preview.querySelector('[data-mode="dark"]')) {
       throw new Error("Navigating between preview pages must preserve the selected appearance.");
     }
     followPreviewFragment(canvas.getByRole("link", { name: "Skip to content" }));
@@ -74,7 +74,7 @@ export const RestaurantMenu: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Desktop" }));
     await userEvent.click(canvas.getByRole("button", { name: "Light" }));
     if (
-      !preview.querySelector('[data-theme="light"]') ||
+      !preview.querySelector('[data-mode="light"]') ||
       preview.getBoundingClientRect().width <= 375
     ) {
       throw new Error("Returning to Desktop and Light must update the same canvas.");

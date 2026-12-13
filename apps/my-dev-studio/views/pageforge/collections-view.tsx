@@ -162,10 +162,10 @@ export function CollectionsView({
     >
       <div className="grid gap-sm">
         <div className="flex flex-wrap gap-sm">
-          <Button href={sitePath(siteId)} presentation="expressive" variant="link">
+          <Button href={sitePath(siteId)} variant="link">
             Site settings
           </Button>
-          <Button href={releasePath(siteId)} presentation="expressive" variant="outline">
+          <Button href={releasePath(siteId)} variant="outline">
             Review publication
           </Button>
         </div>
@@ -178,7 +178,6 @@ export function CollectionsView({
         <Button
           aria-current={!collection ? "page" : undefined}
           href={collectionsPath(siteId)}
-          presentation="expressive"
           variant="outline"
         >
           New collection
@@ -188,7 +187,6 @@ export function CollectionsView({
             aria-current={slug === collection?.slug ? "page" : undefined}
             href={collectionsPath(siteId, slug)}
             key={slug}
-            presentation="expressive"
             variant="outline"
           >
             {title}
@@ -246,7 +244,6 @@ export function CollectionsView({
             <Button
               className="w-fit"
               href={collectionsPath(siteId, collection.slug)}
-              presentation="expressive"
               variant="outline"
             >
               New entry
@@ -258,7 +255,6 @@ export function CollectionsView({
                     <Button
                       aria-current={entry?.slug === slug ? "page" : undefined}
                       href={collectionsPath(siteId, collection.slug, slug)}
-                      presentation="expressive"
                       variant="link"
                     >
                       {title}

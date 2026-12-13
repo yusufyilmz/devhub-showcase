@@ -1,0 +1,56 @@
+:root {
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --transition-medium: 300ms;
+  --transition-smooth: 400ms;
+  --transition-slow: 500ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-emphasized: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === Transition (scales animation timing) === */
+[data-transition="none"] {
+  --transition-duration: 0s;
+  --transition-ease: linear;
+}
+
+[data-transition="base"] {
+  --transition-duration: 0.2s;
+  --transition-ease: var(--ease-in-out);
+}
+
+[data-transition="smooth"] {
+  --transition-duration: 0.4s;
+  --transition-ease: var(--ease-in-out);
+}
+
+[data-transition="bouncy"] {
+  --transition-duration: 0.5s;
+  --transition-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-ease="standard"] {
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-ease="emphasized"] {
+  --ease-in-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === Animation === */
+[data-animation="none"] {
+  --anim-speed: 0s;
+  --anim-ease: linear;
+}
+
+[data-animation="smooth"] {
+  --anim-speed: 0.4s;
+  --anim-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-animation="bouncy"] {
+  --anim-speed: 0.6s;
+  --anim-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

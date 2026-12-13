@@ -5,6 +5,8 @@ import { useId } from "react";
 import { cn } from "cn";
 import { ArrowUpRight, PanelsTopLeft, PenLine, Sparkles, TextAlignStart } from "lucide-react";
 
+import { SectionHeading } from "@shared/ui/section-heading";
+
 import { Button } from "../../actions/button";
 import { ChatComposer } from "../chat-composer/ChatComposer";
 import { ChatNote } from "./ChatNote";
@@ -86,7 +88,7 @@ function ChatIntro({
   ChatWindowProps,
   "description" | "eyebrow" | "headingId" | "headingLevel" | "title" | "titleAccent"
 >) {
-  const Heading = headingLevel === 1 ? "h1" : "h2";
+  const defaultHeadingId = useId();
   return (
     <div className={chatWindowStyles.intro}>
       <div aria-hidden="true" className={chatWindowStyles.emblem} data-slot="chat-window-emblem">
@@ -102,17 +104,14 @@ function ChatIntro({
           {eyebrow}
         </p>
       )}
-      <Heading className={chatWindowStyles.title} data-slot="chat-window-title" id={headingId}>
-        {title}
-        {titleAccent && (
-          <>
-            {" "}
-            <span className={chatWindowStyles.titleAccent} data-slot="chat-window-title-accent">
-              {titleAccent}
-            </span>
-          </>
-        )}
-      </Heading>
+      <SectionHeading
+        accent={titleAccent}
+        className="mt-[15px]"
+        id={headingId ?? defaultHeadingId}
+        level={headingLevel ?? 1}
+        title={title}
+        variant="theme-accent"
+      />
       {description && (
         <p className={chatWindowStyles.description} data-slot="chat-window-description">
           {description}

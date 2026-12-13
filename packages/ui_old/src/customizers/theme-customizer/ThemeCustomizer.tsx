@@ -27,7 +27,7 @@ import { StudioButton } from "../../actions/studio-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../cards";
 import { Alert } from "../../core/alert";
 import { CodeBlock } from "../../display/code";
-import { Input } from "../../forms/input/input";
+import { Input } from "../../forms/input/Input";
 import { Label as LibraryLabel } from "../../forms/label/label";
 import { NativeSelect as LibraryNativeSelect } from "../../forms/native-select/native-select";
 import { TextField } from "../../forms/text-field";
@@ -260,7 +260,6 @@ export function ThemeCustomizer({
   useInspectorTheme(rootRef, {
     activeMode,
     border,
-    brand,
     portfolioTheme,
     preferences,
     radius,
@@ -307,6 +306,9 @@ export function ThemeCustomizer({
 
   const resetToDefaults = () => {
     setTheme("system");
+    useThemeStore.setState(({ themePreferences: { theme: _, ...rest } }) => ({
+      themePreferences: rest,
+    }));
     setBrand("white");
     setBorder("base");
     setShadow("soft");
@@ -317,22 +319,29 @@ export function ThemeCustomizer({
   };
 
   const generateCode = () => {
+    const mode =
+      theme === "system"
+        ? 'matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"'
+        : JSON.stringify(theme);
     return `// Theme Configuration
 const themeConfig = {
-  theme: "${theme}",
+  mode: ${mode},
+  theme: "${preferences.theme ?? defaultAttribute("theme", "platform")}",
   brand: "${brand}",
+  "icon-color": "${preferences["icon-color"] ?? defaultAttribute("icon-color", "inherit")}",
   border: "${border}",
   shadow: "${shadow}",
   spacing: "${spacing}",
   radius: "${radius}",
   transition: "${transition}",
-  portfolioTheme: "${portfolioTheme}"
+  "portfolio-theme": "${portfolioTheme}"
 }
 
 // Apply to document
 Object.entries(themeConfig).forEach(([key, value]) => {
   document.documentElement.setAttribute('data-' + key, value)
-})`;
+})
+document.documentElement.classList.toggle("dark", themeConfig.mode === "dark")`;
   };
 
   if (view.visual) {
@@ -406,7 +415,7 @@ Object.entries(themeConfig).forEach(([key, value]) => {
                 <SelectField
                   label="Color mode"
                   onChange={(value) => handleThemeChange(value as ThemeOption)}
-                  options={themeOptions.theme.map((value) => ({
+                  options={themeOptions.mode.map((value) => ({
                     label: value,
                     value,
                   }))}
@@ -422,12 +431,14 @@ Object.entries(themeConfig).forEach(([key, value]) => {
                 />
               </div>
             </FlexRow>
+            <PreferenceSelect label="Interface theme" preference="theme" />
             <SelectField
               label="Theme"
               onChange={setPortfolioTheme}
               options={portfolioThemeOptions}
               value={portfolioTheme}
             />
+            <PreferenceSelect label="Icon color" preference="icon-color" />
             <PreferenceSelect label="Companion" preference="companion" />
           </CustomizerGroup>
           <CustomizerGroup description="Typeface, weight, and tracking" title="Font">
@@ -610,12 +621,33 @@ function inspectorPreferences(
   return { border, brand, portfolioTheme, radius, shadow, spacing, transition };
 }
 
+function previewColors(
+  root: HTMLElement,
+  shell: HTMLElement | null,
+  preferences: ReturnType<typeof useThemeStore.getState>["themePreferences"],
+) {
+  const restore: (() => void)[] = [];
+  for (const key of ["theme", "brand", "icon-color", "shadow"] as const) {
+    const attribute = `data-${key}`;
+    const value = preferences[key] ?? shell?.getAttribute(attribute);
+    if (!value) continue;
+    for (const element of shell ? [root, shell] : [root]) {
+      const previous = element.getAttribute(attribute);
+      element.setAttribute(attribute, value);
+      restore.push(() => {
+        if (previous !== null) element.setAttribute(attribute, previous);
+        else element.removeAttribute(attribute);
+      });
+    }
+  }
+  return () => restore.forEach((reset) => reset());
+}
+
 function useInspectorTheme(
   rootRef: RefObject<HTMLDivElement | null>,
   {
     activeMode,
     border,
-    brand,
     portfolioTheme,
     preferences,
     radius,
@@ -626,7 +658,6 @@ function useInspectorTheme(
   }: {
     activeMode: ReturnType<typeof useThemeStore.getState>["activeMode"];
     border: string;
-    brand: string;
     portfolioTheme: string;
     preferences: ReturnType<typeof useThemeStore.getState>["themePreferences"];
     radius: string;
@@ -636,13 +667,15 @@ function useInspectorTheme(
     transition: string;
   },
 ) {
-  // Storybook pins data-theme on the preview shell, which overrides the document.
+  // Storybook pins data-mode on the preview shell, which overrides the document.
   useEffect(() => {
     const root = document.documentElement;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const preview = rootRef.current?.closest("[data-theme]");
+    const preview = rootRef.current?.closest<HTMLElement>(
+      '[data-mode="dark"], [data-mode="light"]',
+    );
     const shell = preview && preview !== root ? preview : null;
-    const previousTheme = shell?.getAttribute("data-theme") ?? null;
+    const previousMode = shell?.getAttribute("data-mode") ?? null;
     const previousDark = shell?.classList.contains("dark") ?? false;
     const previousPortfolioTheme = root.getAttribute("data-portfolio-theme");
     const portfolioVariables = portfolioTheme
@@ -654,20 +687,18 @@ function useInspectorTheme(
         root.style.getPropertyValue(name),
       ]),
     );
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: TODO
     const applyMode = () => {
       const systemMode = media.matches ? "dark" : "light";
-      const resolved = activeMode === null && shell ? previousTheme : null;
+      const resolved = activeMode === null && shell ? previousMode : null;
       const mode = resolved ?? (theme === "system" ? systemMode : theme);
       for (const element of shell ? [root, shell] : [root]) {
-        element.setAttribute("data-theme", mode);
+        element.setAttribute("data-mode", mode);
         element.classList.toggle("dark", mode === "dark");
       }
     };
     applyMode();
     media.addEventListener("change", applyMode);
-    const previewBrand = shell?.getAttribute("data-brand");
-    root.setAttribute("data-brand", preferences.brand ?? previewBrand ?? brand);
+    const restoreColors = previewColors(root, shell, preferences);
     root.setAttribute("data-border", border);
     root.setAttribute("data-shadow", shadow);
     root.setAttribute("data-spacing", spacing);
@@ -682,9 +713,10 @@ function useInspectorTheme(
 
     return () => {
       media.removeEventListener("change", applyMode);
+      restoreColors();
       if (shell) {
-        if (previousTheme === null) shell.removeAttribute("data-theme");
-        else shell.setAttribute("data-theme", previousTheme);
+        if (previousMode === null) shell.removeAttribute("data-mode");
+        else shell.setAttribute("data-mode", previousMode);
         shell.classList.toggle("dark", previousDark);
       }
       if (previousPortfolioTheme) root.dataset.portfolioTheme = previousPortfolioTheme;
@@ -697,7 +729,6 @@ function useInspectorTheme(
   }, [
     activeMode,
     theme,
-    brand,
     border,
     shadow,
     spacing,

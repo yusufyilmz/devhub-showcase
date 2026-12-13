@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 import { Button } from "../actions/button";
-import { Input } from "../forms/input/input";
+import { Input } from "../forms/input/Input";
 import { Textarea } from "../forms/textarea/textarea";
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {

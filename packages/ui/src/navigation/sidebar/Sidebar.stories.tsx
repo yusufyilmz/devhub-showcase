@@ -118,7 +118,7 @@ export const ResponsiveSurfaces: SidebarStory = {
     const trigger = canvas.getByRole("button", { name: "Open dark mobile menu" });
     await userEvent.click(trigger);
     const menu = screen.getByRole("dialog", { name: "Menu" });
-    await expect(menu).toHaveAttribute("data-theme", "dark");
+    await expect(menu).toHaveAttribute("data-mode", "dark");
     await expect(menu).toHaveAttribute("data-transition", "none");
     await userEvent.click(screen.getByRole("button", { name: "Close menu" }));
     await waitFor(() => expect(trigger).toHaveFocus());

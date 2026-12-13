@@ -66,7 +66,7 @@ export function AssistantProposal({
   return (
     <article
       className={cn(
-        "@container flex min-w-0 flex-col gap-3 rounded-2xl bg-card p-4 wrap-anywhere shadow-xs inset-ring inset-ring-border",
+        "@container flex min-w-0 flex-col gap-3 rounded-2xl bg-card p-4 wrap-anywhere shadow-md inset-ring inset-ring-border",
         layout !== "stacked-comparison" && "sm:p-6",
         className,
       )}
