@@ -2,13 +2,13 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 
-import { Card, CardContent } from "@shared/ui/cards";
-import { Feedback } from "@shared/ui/feedback";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
+import { Card, CardContent } from "@shared/ui_old/cards";
+import { Feedback } from "@shared/ui_old/feedback";
+import { NativeSelect } from "@shared/ui_old/native-select";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import {
   BOARD_DESCRIPTION_LIMIT,

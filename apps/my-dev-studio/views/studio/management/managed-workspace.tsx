@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { type ComponentProps, type ComponentType, useState } from "react";
 
 import type { ProfileSnapshot } from "@shared/types";
-import { TransferPortfolio } from "@shared/ui/studio";
+import { TransferPortfolio } from "@shared/ui_old/studio";
 
 import { ProfileEditor, type StudioPreviewProps } from "../workspace/index";
 

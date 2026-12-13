@@ -1,6 +1,9 @@
 @layer base {
+  /* Thin, trackless scrollbars whose thumb follows the text colour of each theme scope. */
   * {
     @apply border-border outline-ring/50;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 45%, transparent) transparent;
+    scrollbar-width: thin;
   }
 
   html {
@@ -13,11 +16,11 @@
 }
 
 /* Field boundaries need more contrast than decorative dividers. */
-:where(:root, [data-brand], [data-theme]) {
+:where(:root, [data-brand], :is([data-mode="light"], [data-mode="dark"])) {
   --input: color-mix(in srgb, var(--foreground) 48%, var(--background));
 }
 
-:where(:root, [data-theme], [data-brand]) {
+:where(:root, :is([data-mode="light"], [data-mode="dark"]), [data-brand]) {
   --success-text: color-mix(in srgb, var(--success) 50%, var(--foreground));
   --destructive-text: color-mix(in srgb, var(--destructive) 65%, var(--foreground));
   --warning-text: color-mix(in srgb, var(--warning) 50%, var(--foreground));
@@ -26,10 +29,10 @@
 :root {
   color-scheme: light;
 }
-[data-theme="light"] {
+[data-mode="light"] {
   color-scheme: light;
 }
-[data-theme="dark"] {
+[data-mode="dark"] {
   color-scheme: dark;
 }
 body {

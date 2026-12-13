@@ -9,3 +9,7 @@ Start the seeded local app using the [development guide](../../development.md). 
 5. Verify a valid search with no matches shows the empty state and an invalid price shows a field-linked error. Clear the filters and check that they reset. Switch to Turkish and repeat the category selection to check labels and layout.
 6. Hover a result card and tab to it. Both interactions should highlight the card, and pressing Enter or tapping the card should open its lot. Switch the brand and theme mode and check that the highlight and focus outline stay visible.
 7. On the marketplace home, advance the featured carousel and check that the slide content reveals without changing the carousel height. Repeat with reduced motion enabled and confirm that the carousel advances without the reveal or sliding animation.
+
+8. Open [English auctions](http://localhost:3100/en/auctions) and [Turkish auctions](http://localhost:3100/tr/auctions). In mobile Filters, tap a category, then use arrows and Enter to choose a subcategory. Escape should close the open list first. Clear the category using All and check that both category values submit empty. On desktop, confirm Apply sort retains the other filters.
+
+Manual result for step 8 is **Not run**.

@@ -3,9 +3,8 @@ import type { PageForgeSettings, PageForgeUsage } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import {
   collectionsPath,
@@ -62,16 +61,16 @@ export function SitesView({
     <main className={frame} id="admin-content" tabIndex={-1}>
       <h1 className="text-3xl font-semibold tracking-tight">Sites</h1>
       <div className="flex flex-wrap gap-sm">
-        <StudioButton href={newSitePath}>Create a site from a page</StudioButton>
-        <StudioButton href={`${sitesPath}/templates`} variant="outline">
+        <Button href={newSitePath}>Create a site from a page</Button>
+        <Button href={`${sitesPath}/templates`} variant="outline">
           Browse site templates
-        </StudioButton>
-        <StudioButton href={`${sitesPath}/import`} variant="outline">
+        </Button>
+        <Button href={`${sitesPath}/import`} variant="outline">
           Import a site
-        </StudioButton>
-        <StudioButton href={pageForgeAssistantPath} variant="outline">
+        </Button>
+        <Button href={pageForgeAssistantPath} variant="outline">
           Generate a site draft
-        </StudioButton>
+        </Button>
       </div>
       <FormError error={error} />
       {usage && (
@@ -113,9 +112,9 @@ export function SitesView({
                   <h2 className="text-xl font-semibold">{settings.title}</h2>
                   <p className="text-muted-foreground">{handle ?? "Private draft"}</p>
                 </div>
-                <StudioButton href={sitePath(id)} variant="outline">
+                <Button href={sitePath(id)} variant="outline">
                   Manage {settings.title}
-                </StudioButton>
+                </Button>
               </div>
             </li>
           ))}
@@ -180,29 +179,29 @@ export function SiteSettingsView({
   return (
     <main className={frame} id="admin-content" tabIndex={-1}>
       <div>
-        <StudioButton href={sitesPath} variant="link">
+        <Button href={sitesPath} variant="link">
           All sites
-        </StudioButton>
+        </Button>
         <h1 className="text-3xl font-semibold tracking-tight">{settings.title}</h1>
         <p className="text-muted-foreground">{handle ?? "Private draft"}</p>
         <div className="flex flex-wrap gap-sm">
-          <StudioButton href={newPagePath(site.id)}>Create page</StudioButton>
-          <StudioButton href={releasePath(site.id)} variant="outline">
+          <Button href={newPagePath(site.id)}>Create page</Button>
+          <Button href={releasePath(site.id)} variant="outline">
             Review publication
-          </StudioButton>
-          <StudioButton href={collectionsPath(site.id)} variant="outline">
+          </Button>
+          <Button href={collectionsPath(site.id)} variant="outline">
             Collections
-          </StudioButton>
-          <StudioButton href={siteAppsPath(site.id)} variant="outline">
+          </Button>
+          <Button href={siteAppsPath(site.id)} variant="outline">
             App pages
-          </StudioButton>
-          <StudioButton href={`${sitePath(site.id)}/languages`} variant="outline">
+          </Button>
+          <Button href={`${sitePath(site.id)}/languages`} variant="outline">
             Languages
-          </StudioButton>
+          </Button>
           {customDomains && handle && (
-            <StudioButton href={`${sitePath(site.id)}/domains`} variant="outline">
+            <Button href={`${sitePath(site.id)}/domains`} variant="outline">
               Custom domain
-            </StudioButton>
+            </Button>
           )}
         </div>
       </div>
@@ -362,9 +361,9 @@ export function SiteSettingsView({
       )}
       <section className={panel}>
         <h2 className="text-xl font-semibold">Export site</h2>
-        <StudioButton className="w-fit" href={`/api${sitePath(site.id)}/export`} variant="outline">
+        <Button className="w-fit" href={`/api${sitePath(site.id)}/export`} variant="outline">
           Download configuration
-        </StudioButton>
+        </Button>
         <form action={`/api${sitePath(site.id)}/export`} className="grid gap-sm" method="post">
           <Label className="flex items-center gap-sm">
             <input name="includeContent" required type="checkbox" value="yes" />
@@ -404,12 +403,12 @@ function PageManagement({
           <p className="text-sm text-muted-foreground">{page.slug}</p>
         </div>
         <div className="flex flex-wrap gap-xs">
-          <StudioButton href={pagePath(site.id, page.id)} variant="outline">
+          <Button href={pagePath(site.id, page.id)} variant="outline">
             Edit {page.title}
-          </StudioButton>
-          <StudioButton href={previewPath(site.id, page.id)} variant="ghost">
+          </Button>
+          <Button href={previewPath(site.id, page.id)} variant="ghost">
             Preview {page.title}
-          </StudioButton>
+          </Button>
         </div>
       </div>
       <details>

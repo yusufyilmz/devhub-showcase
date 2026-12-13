@@ -1,136 +1,145 @@
-import type { CSSProperties } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "cn";
+export const cardVariants = cva(
+  "relative flex min-w-0 flex-col rounded-xl border text-card-foreground motion-safe:transition-[background-color,box-shadow,border-color,filter,translate,scale,transform] motion-safe:duration-[calc(var(--transition-fast)*var(--motion-scale,1))]",
+  {
+    defaultVariants: { layout: "stack", type: "default" },
+    variants: {
+      layout: {
+        custom: "gap-0 p-0",
+        plain: "gap-s border-transparent bg-transparent p-0",
+        stack: "gap-md p-md",
+      },
+      type: {
+        default: "border-border/75 bg-card shadow-md",
+        elevated: "border-border/75 bg-card shadow-lg",
+        ghost: "border-transparent bg-transparent",
+        // Cards use the XL blur at rest. Explicit intensity scopes control the material.
+        glass: "shadow-lg [&:not([data-effect-intensity]_*)]:[--effect-glass-blur:var(--blur-xl)]",
+        gradient:
+          "border-border/75 bg-gradient-to-br from-primary/35 via-card to-accent/40 shadow-md",
+        outline: "border-border bg-transparent shadow-md",
+        subtle: "border-border/50 bg-muted shadow-md",
+      },
+    },
+  },
+);
 
-import { cardBaseStyles, contentCardVariants, revealCardBaseClassName } from "../styles";
-import type {
-  AccentConfig,
-  CardAppearance,
-  CardMode,
-  CardPattern,
-  CardVariant,
-  ContentOptions,
-} from "./types";
+/** Actionable cards get a visible focus ring and optional elevation. */
+export const cardInteractionVariants = cva("", {
+  defaultVariants: { interaction: "static" },
+  variants: {
+    interaction: {
+      lift: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:shadow-lg [@media(hover:hover)_and_(pointer:fine)]:hover:border-primary/40 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-lg [@media(hover:none)]:[--effect-allow-motion:0]",
+      static: "",
+    },
+  },
+});
 
-export const cardV2Styles = {
-  animated:
-    "motion-safe:data-[animated=true]:animate-[card-entrance_var(--transition-medium)_var(--easing-standard)_both]",
-  float: "motion-safe:animate-float",
-  glow: "hover:shadow-sm hover:shadow-primary/20 hover:brightness-105",
-  overlay:
-    "group/image isolate aspect-video w-full max-w-[512px] justify-end overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] p-md",
-  project: "flex w-full flex-col gap-md",
-  pulse: "motion-safe:animate-pulse",
-  spotlight:
-    "group/spotlight isolate [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)]",
-  text: "w-full max-w-sm",
-  tilt: "motion-safe:[@media(hover:hover)_and_(pointer:fine)]:data-[tilt=true]:hover:[transform:perspective(900px)_rotateX(3deg)_rotateY(-3deg)] motion-safe:[@media(hover:hover)_and_(pointer:fine)]:data-[tilt=true]:focus-within:[transform:perspective(900px)_rotateX(3deg)_rotateY(-3deg)]",
-  tools: "group/tools flex w-full max-w-sm flex-col gap-md p-md",
-} as const;
+export type CardVariants = VariantProps<typeof cardVariants>;
 
-type SurfaceClassOptions = {
-  allowOverflow?: boolean;
-  animated?: boolean;
-  appearance?: CardAppearance;
-  className?: string;
-  content?: ContentOptions;
-  float?: boolean;
-  glow?: boolean;
-  hover: boolean;
-  mode: CardMode;
-  pulse?: boolean;
-  revealClassName?: string;
-  spotlight?: boolean;
-  stack: boolean;
-  tilt?: boolean;
-  variant?: CardVariant;
-};
+/** Figma `appearance`. Overrides the surface colour and border that `type` sets. */
+export const cardAppearanceVariants = cva("", {
+  defaultVariants: { appearance: "default" },
+  variants: {
+    appearance: {
+      default: "",
+      header: "bg-gradient-to-b from-primary/40 to-card",
+      muted: "bg-gradient-to-br from-foreground/15 to-muted",
+      none: "border-dashed bg-transparent shadow-none",
+      subtle: "bg-gradient-to-br from-accent/55 to-card",
+    },
+  },
+});
 
-export function cardSurfaceClassName(options: SurfaceClassOptions) {
-  return cn(
-    cardBaseStyles.cardBase,
-    options.hover && cardBaseStyles.lift,
-    options.stack && cardBaseStyles.cardBase2,
-    options.animated && cardV2Styles.animated,
-    options.tilt && cardV2Styles.tilt,
-    options.float && cardV2Styles.float,
-    options.pulse && cardV2Styles.pulse,
-    options.glow && cardV2Styles.glow,
-    options.allowOverflow ? "overflow-visible" : "overflow-hidden",
-    options.spotlight && cardV2Styles.spotlight,
-    variantFill(options.variant, options.mode),
-    appearanceFill(options.appearance),
-    modeClass(options),
-    options.className,
-    options.revealClassName,
-  );
-}
+/** Figma `Accent` (`position`). A gradient bar on one edge, painted above the surface. */
+export const cardAccentVariants = cva("pointer-events-none absolute -z-10", {
+  defaultVariants: { accent: "off" },
+  variants: {
+    accent: {
+      bottom: "inset-x-0 bottom-0 h-1 bg-[linear-gradient(90deg,var(--primary),var(--accent))]",
+      left: "inset-y-0 left-0 w-1 bg-[linear-gradient(180deg,var(--primary),var(--accent))]",
+      off: "hidden",
+      right: "inset-y-0 right-0 w-1 bg-[linear-gradient(180deg,var(--primary),var(--accent))]",
+      top: "inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,var(--primary),var(--accent))]",
+    },
+  },
+});
 
-const appearanceFills: Record<CardAppearance, string> = {
-  default: "bg-card",
-  header: "bg-gradient-to-b from-primary/40 to-card",
-  muted: "bg-gradient-to-br from-foreground/15 to-muted",
-  none: "border-dashed bg-transparent",
-  subtle: "bg-gradient-to-br from-accent/55 to-card",
-};
+/** Figma `pattern`. A faint dot or grid texture behind the content. */
+export const cardPatternVariants = cva(
+  "pointer-events-none absolute inset-0 -z-10 bg-center bg-[length:20px_20px] opacity-35",
+  {
+    defaultVariants: { pattern: "off" },
+    variants: {
+      pattern: {
+        dots: "bg-[radial-gradient(circle_at_1px_1px,var(--muted-foreground)_1px,transparent_0)]",
+        grid: "bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)]",
+        off: "hidden",
+      },
+    },
+  },
+);
 
-const variantFills: Record<CardVariant, string> = {
-  default: "bg-card shadow-none",
-  elevated: "bg-card shadow-lg",
-  ghost: "border-transparent bg-transparent shadow-none inset-shadow-none",
-  glass: "border-border/40 bg-card/30 shadow-lg backdrop-blur-xl",
-  gradient: "bg-gradient-to-br from-primary/35 via-card to-accent/40",
-  outline: "border-border bg-transparent shadow-none inset-shadow-none",
-  subtle: "border-border/50 bg-muted shadow-none",
-};
+/** Figma `backdrop`. A tinted wash behind the content. */
+export const cardBackdropVariants = cva("pointer-events-none absolute inset-0 -z-10", {
+  defaultVariants: { backdrop: "none" },
+  variants: {
+    backdrop: {
+      accent:
+        "bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--primary)_16%,transparent),transparent_72%),linear-gradient(125deg,var(--card)_25%,color-mix(in_srgb,var(--card)_92%,var(--primary)))]",
+      none: "hidden",
+    },
+  },
+});
 
-function appearanceFill(appearance: CardAppearance | undefined) {
-  if (!appearance) return undefined;
-  return appearanceFills[appearance];
-}
+/** Figma `spotlight`. A tint layer clipped to the Card, visible on fine-pointer hover. */
+export const cardSpotlightVariants = cva(
+  "pointer-events-none absolute inset-0 -z-10 opacity-0 motion-safe:transition-opacity motion-safe:duration-[calc(var(--transition-fast)*var(--motion-scale,1))] motion-safe:[@media(hover:hover)_and_(pointer:fine)]:group-hover/card:opacity-(--motion-decor)",
+  {
+    defaultVariants: { spotlight: "none" },
+    variants: {
+      spotlight: {
+        accent:
+          "bg-[radial-gradient(circle_96px_at_var(--spot-x,50%)_var(--spot-y,50%),color-mix(in_srgb,var(--accent)_15%,transparent),transparent_75%)]",
+        none: "hidden",
+        primary:
+          "bg-[radial-gradient(circle_220px_at_var(--spot-x,50%)_var(--spot-y,50%),color-mix(in_srgb,var(--primary)_15%,transparent),transparent_75%)]",
+      },
+    },
+  },
+);
 
-function variantFill(variant: CardVariant | undefined, mode: CardMode) {
-  if (!variant || mode === "content") return undefined;
-  return variantFills[variant];
-}
+// Figma 2662:2957 blurs a primary silhouette behind the surface. Filtering the
+// alpha mask keeps the border and elevation intact, including on slotted cards.
+const hoverGlow =
+  "[--card-glow:drop-shadow(0_0_var(--blur-lg)_color-mix(in_srgb,var(--primary)_calc(20%*min(1,var(--shadow-level,1))*var(--motion-decor,1)),transparent))] ease-(--easing-standard) motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:[filter:var(--card-glow)] motion-safe:focus-within:[filter:var(--card-glow)]";
+const hoverTilt =
+  "motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:[transform:perspective(900px)_rotateX(calc(3deg*var(--motion-scale,1)))_rotateY(calc(-3deg*var(--motion-scale,1)))] motion-safe:focus-within:[transform:perspective(900px)_rotateX(calc(3deg*var(--motion-scale,1)))_rotateY(calc(-3deg*var(--motion-scale,1)))]";
 
-function modeClass(options: SurfaceClassOptions) {
-  if (options.mode === "reveal") return revealCardBaseClassName();
-  if (options.mode === "overlay") return cardV2Styles.overlay;
-  if (options.mode === "project") return cardV2Styles.project;
-  if (options.mode === "tools") return cardV2Styles.tools;
-  if (options.mode === "text") return cardV2Styles.text;
-  if (options.mode === "content" && options.content) {
-    return cn(
-      contentCardVariants({
-        layout: options.content.layout,
-        size: options.content.size,
-        variant: options.content.variant,
-      }),
-      options.content.backgroundImage ? undefined : "min-h-0",
-    );
-  }
-  return undefined;
-}
+/** Figma `Hover effect`. Pointer hover and keyboard focus share the treatment. */
+export const cardHoverEffectVariants = cva("", {
+  defaultVariants: { hoverEffect: "none" },
+  variants: {
+    hoverEffect: {
+      glow: hoverGlow,
+      "glow-and-tilt": `${hoverGlow} ${hoverTilt}`,
+      none: "",
+      tilt: hoverTilt,
+    },
+  },
+});
 
-export function accentStyle(accent: AccentConfig, duration: number): CSSProperties {
-  const position = accent.position ?? "top";
-  const size = `${accent.size ?? accent.height ?? 4}px`;
-  const base: CSSProperties = {
-    background:
-      accent.gradient ??
-      "linear-gradient(120deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%)",
-    transitionDuration: `${duration}ms`,
-  };
-  if (position === "bottom") return { ...base, bottom: 0, height: size, left: 0, right: 0 };
-  if (position === "left") return { ...base, bottom: 0, left: 0, top: 0, width: size };
-  if (position === "right") return { ...base, bottom: 0, right: 0, top: 0, width: size };
-  return { ...base, height: size, left: 0, right: 0, top: 0 };
-}
-
-export function patternImage(pattern: CardPattern) {
-  if (pattern === "dots") {
-    return "radial-gradient(circle at 1px 1px, var(--muted-foreground) 1px, transparent 0)";
-  }
-  return "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)";
-}
+/** Figma `Animation`. Uses the theme motion presets, which follow the motion preferences. */
+export const cardMotionVariants = cva("", {
+  defaultVariants: { motion: "none" },
+  variants: {
+    motion: {
+      entrance: "motion-reveal [--motion-reveal-duration:var(--transition-medium)]",
+      "fade-in": "motion-reveal [--motion-reveal-duration:var(--transition-smooth)]",
+      float: "motion-card-float",
+      none: "",
+      pulse: "motion-card-pulse",
+    },
+  },
+});

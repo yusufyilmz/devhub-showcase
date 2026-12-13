@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { urls } from "@shared/config";
 import { getMessages, type Locale } from "@shared/i18n";
+import { SkipLink } from "@shared/ui/skip-link";
 import {
   HomeCTASection,
   HomeFAQSection,
@@ -14,8 +15,7 @@ import {
   HomeThemeSection,
   HomeWebsitesSection,
   type PageAction,
-} from "@shared/ui/home-section";
-import { SkipLink } from "@shared/ui/navigation";
+} from "@shared/ui_old/home-section";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 

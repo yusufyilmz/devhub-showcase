@@ -1,36 +1,26 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=209-2428
-// source=packages/ui/src/forms/select/select.tsx
+// source=packages/ui/src/forms/select/Select.tsx
 // component=Select
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 const size = instance.getEnum("size", { default: undefined, sm: "sm" });
-const value = instance.getString("Value");
-const selected = instance.getEnum("state", {
-  closed: "design-value",
-  disabled: "design-value",
-  invalid: "design-value",
-  open: "design-value",
-  placeholder: undefined,
-  selected: "design-value",
-});
-const open = instance.getEnum("state", { open: true });
-const disabled = instance.getEnum("state", { disabled: true });
-const invalid = instance.getEnum("state", { invalid: true });
-const { renderProp, renderReactChildren } = figma.helpers.react;
+const state = instance.getPropertyValue("state");
+const placeholder = instance.getString("Value#1688:0");
+const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<Select${renderProp("defaultOpen", open)}${renderProp("defaultValue", selected)}${renderProp("disabled", disabled)}>
-  <SelectTrigger aria-label="Select an option"${renderProp("aria-invalid", invalid)}${renderProp("size", size)}>
-    <SelectValue${renderProp("placeholder", selected ? undefined : value)} />
+  example: figma.code`<Select${renderProp("disabled", state === "disabled" ? true : undefined)}>
+  <SelectTrigger aria-label="Display density"${renderProp("size", size)}${renderProp("invalid", state === "invalid" ? true : undefined)}>
+    <SelectValue placeholder="${placeholder}" />
   </SelectTrigger>
-  <SelectContent position="popper">
-    <SelectItem value="design-value">${renderReactChildren(selected ? value : "Option 1")}</SelectItem>
-    <SelectItem value="option-2">Option 2</SelectItem>
+  <SelectContent>
+    <SelectItem value="comfortable">Comfortable</SelectItem>
+    <SelectItem value="compact">Compact</SelectItem>
   </SelectContent>
 </Select>`,
-  id: "mydevstudio-select",
+  id: "mydevstudio-v2-select",
   imports: [
     'import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";',
   ],

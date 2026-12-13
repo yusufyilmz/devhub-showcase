@@ -1,32 +1,46 @@
+import { parseArgs } from "node:util";
+
 import { type CatalogOptions, generateCatalogs } from "./catalogs.ts";
 
-function optionValue(args: string[], index: number, arg: string) {
-  const value = args[index];
-  if (!value || value.startsWith("--")) throw new Error(`${arg} requires a value`);
-  return value;
+function parseArguments(args: string[], preset?: string): CatalogOptions {
+  const { values } = parseArgs({
+    args: args.filter((arg) => arg !== "--"),
+    options: { check: { type: "boolean" }, package: { type: "string" }, root: { type: "string" } },
+  });
+  for (const option of ["package", "root"] as const) {
+    if (values[option] === "") throw new Error(`--${option} requires a value`);
+  }
+  if (preset && values.package !== undefined && values.package !== preset)
+    throw new Error(`This alias only supports ${preset}`);
+  return { check: values.check, package: values.package ?? preset, root: values.root };
 }
 
-function parseArguments(args: string[], preset?: string): CatalogOptions {
-  const options: CatalogOptions = { package: preset };
-  for (let index = 0; index < args.length; index++) {
-    const arg = args[index];
-    if (arg === "--") continue;
-    if (arg === "--check") {
-      options.check = true;
-      continue;
-    }
-    if (arg !== "--package" && arg !== "--root") throw new Error(`Unknown catalog option: ${arg}`);
-    const value = optionValue(args, ++index, arg);
-    if (arg === "--root") options.root = value;
-    else options.package = value;
+function regenerationCommand(options: CatalogOptions) {
+  const command = ["pnpm generate:catalogs"];
+  for (const option of ["package", "root"] as const) {
+    const value = options[option];
+    if (!value) continue;
+    const argument = /^[\w@./-]+$/.test(value) ? value : `'${value.replaceAll("'", "'\\''")}'`;
+    command.push(`--${option}=${argument}`);
   }
-  if (preset && options.package !== preset) throw new Error(`This alias only supports ${preset}`);
-  return options;
+  return command.join(" ");
 }
+
 export function runCatalogCli(args: string[], preset?: string) {
-  if (args.includes("--help")) {
+  if (args.includes("--help") || args.includes("-h")) {
     process.stdout.write(
-      "Generate workspace CATALOG.md files: [--check] [--package <name>] [--root <path>]\nEdit catalog.template.md for guidance; exports, scripts and dependencies are generated.\n",
+      [
+        "Generate workspace CATALOG.md files",
+        "",
+        "  --check           Check for stale catalogs without writing files",
+        "  --package <name>  Select one workspace package by exact name",
+        "  --root <path>     Select a different workspace",
+        "  -h, --help        Show help",
+        "",
+        preset ? `This alias selects ${preset}.` : "The default scope is the whole workspace.",
+        "Keep package guidance in catalog.template.md.",
+        "",
+      ].join("\n"),
     );
     return;
   }
@@ -35,7 +49,7 @@ export function runCatalogCli(args: string[], preset?: string) {
     const result = generateCatalogs(options);
     if (options.check && result.stale.length) {
       process.stderr.write(
-        `Catalogs out of date: ${result.stale.join(", ")}. Run pnpm generate:catalogs.\n`,
+        `Catalogs out of date: ${result.stale.join(", ")}\nRegenerate with ${regenerationCommand(options)}\n`,
       );
       process.exitCode = 1;
     } else

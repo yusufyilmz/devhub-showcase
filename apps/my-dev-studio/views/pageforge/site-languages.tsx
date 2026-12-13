@@ -2,8 +2,7 @@ import { format, getMessages, type Locale, localeNames } from "@shared/i18n";
 import type { PageForgeSettings } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { pagePath, releasePath, sitePath } from "@/services/pageforge/builder-paths";
 
@@ -40,9 +39,9 @@ export function SiteLanguages({
       id="admin-content"
       tabIndex={-1}
     >
-      <StudioButton className="w-fit" href={sitePath(siteId)} variant="link">
+      <Button className="w-fit" href={sitePath(siteId)} variant="link">
         {settings.title}
-      </StudioButton>
+      </Button>
       <div>
         <h1 className="text-3xl font-semibold">{labels.title}</h1>
         <p>
@@ -63,9 +62,9 @@ export function SiteLanguages({
                 {pageTitles.get(sourcePageId) ?? labels.archived} → {localeNames[locale]}
               </span>
               {pageTitles.has(pageId) && (
-                <StudioButton href={pagePath(siteId, pageId)} variant="outline">
+                <Button href={pagePath(siteId, pageId)} variant="outline">
                   {format(labels.edit, { title: pageTitles.get(pageId) ?? "" })}
-                </StudioButton>
+                </Button>
               )}
               <form action={action}>
                 <input name="sourcePageId" type="hidden" value={sourcePageId} />
@@ -113,9 +112,9 @@ export function SiteLanguages({
       ) : (
         <p>{labels.empty}</p>
       )}
-      <StudioButton className="w-fit" href={releasePath(siteId)} variant="outline">
+      <Button className="w-fit" href={releasePath(siteId)} variant="outline">
         {labels.review}
-      </StudioButton>
+      </Button>
     </main>
   );
 }

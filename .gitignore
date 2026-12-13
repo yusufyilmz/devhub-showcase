@@ -94,7 +94,10 @@ debug-storybook.log
 .agents/handoffs/
 
 catalog.template.md
+!/packages/ui/catalog.template.md
 debug-storybook.log
 
 
 error.log
+
+my-reviews.md

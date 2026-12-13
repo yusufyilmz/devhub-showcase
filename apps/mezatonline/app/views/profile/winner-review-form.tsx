@@ -1,11 +1,11 @@
 import type { WinnerReview } from "@shared/mezatonline-lib/repositories/seller-reputation";
-import { NativeSelect } from "@shared/ui/native-select";
 
 import type { Messages } from "@mezatonline/i18n";
 
 import { Banner } from "../../components/banner";
 import { Button } from "../../components/button";
 import { Label } from "../../components/label";
+import { SelectField, SelectOption } from "../../components/select-field";
 import { Textarea } from "../../components/textarea";
 
 export function WinnerReviewForm({
@@ -40,23 +40,20 @@ export function WinnerReviewForm({
       )}
       <form action={action} className="grid gap-3">
         <Label htmlFor="review-stars">{labels.stars}</Label>
-        <NativeSelect
+        <SelectField
           className="min-h-11 rounded-lg border bg-background px-2"
           defaultValue={review.stars ? String(review.stars) : ""}
           id="review-stars"
           name="rating"
+          placeholder={labels.choose}
           required
-          unstyled
         >
-          <option disabled value="">
-            {labels.choose}
-          </option>
           {[1, 2, 3, 4, 5].map((rating) => (
-            <option key={rating} value={rating}>
+            <SelectOption key={rating} value={String(rating)}>
               {rating}
-            </option>
+            </SelectOption>
           ))}
-        </NativeSelect>
+        </SelectField>
         <Label htmlFor="review-body">{labels.note}</Label>
         <Textarea defaultValue={review.body ?? ""} id="review-body" maxLength={1000} name="note" />
         <div className="flex flex-wrap gap-2">

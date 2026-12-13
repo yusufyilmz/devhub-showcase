@@ -1,4 +1,4 @@
-import type { PageAction } from "@shared/ui/home-section";
+import type { PageAction } from "@shared/ui_old/home-section";
 
 import { getHomeSession } from "@/services/home/get-home-links";
 import { ProfileMenu } from "@/services/home/profile-menu";

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { TrelloBoardWorkspace } from "@shared/trello/pages";
-import { Feedback } from "@shared/ui/feedback";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Button } from "@shared/ui/button";
+import { Toast } from "@shared/ui/toast";
 
 import { openBoard } from "@/services/trello/get-board-access";
 
@@ -31,9 +31,9 @@ export default async function TrelloWorkspacePage({
       id="admin-content"
     >
       <div>
-        <StudioButton href="/studio/trello" size="sm" variant="ghost">
+        <Button href="/studio/trello" size="sm" variant="ghost">
           ← All boards
-        </StudioButton>
+        </Button>
       </div>
       {access.ok &&
       lists?.success &&
@@ -48,15 +48,20 @@ export default async function TrelloWorkspacePage({
           readComments={readComments.bind(null, boardId)}
         />
       ) : (
-        <Feedback
-          description="Check the connection and reload the board."
+        <Toast
+          description={
+            <>
+              Check the connection and reload the board.
+              <span className="mt-xs block">
+                <Button href={`/studio/trello/boards/${boardId}`} variant="subtle">
+                  Try again
+                </Button>
+              </span>
+            </>
+          }
           title="Could not load this board"
-          variant="danger"
-        >
-          <StudioButton href={`/studio/trello/boards/${boardId}`} variant="subtle">
-            Try again
-          </StudioButton>
-        </Feedback>
+          type="danger"
+        />
       )}
     </main>
   );

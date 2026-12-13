@@ -12,7 +12,7 @@
 - Separate structural audits, visual reviews and mutations in the routing contract.
 - Load only task-relevant references.
 - Pilot on one existing UI category, then compare tool-call counts, response sizes and results.
-- Update the [Figma Design Review Plan](2026-12-08-figma-design-review-plan.md) to use the new workflow.
+- Update the [master UI audit](../../docs/designs/ui-token-effect-audit.md) to use the new workflow.
 
 **Out of scope:**
 
@@ -25,9 +25,9 @@
 
 - Skill: `.agents/skills/mydevstudio-design-director/` (SKILL.md 64 lines; `references/` 7 files; `workflows/` 7 files; `agents/openai.yaml`; no `scripts/` folder yet).
 - Mutation and routing rules: `workflows/execution-modes.md` (baseline and dependency gate, coverage and evidence).
-- Review plan: `.agents/plans/2026-12-08-figma-design-review-plan.md` (P1B.1–P1B.10). Its historical evidence moved to `.agents/plans/2026-12-08-figma-design-review-evidence.md`.
+- Review plan: `docs/designs/ui-token-effect-audit.md`.
 - Figma library map: `references/figma-library-map.md`.
-- Working tree already has unrelated staged and unstaged changes (plans, `packages/ui/src/layout/background/*`, `docs/testing/manual-testing.md`). Do not touch or stage them.
+- Working tree already has unrelated staged and unstaged changes (plans, `packages/ui_old/src/layout/background/*`, `docs/testing/manual-testing.md`). Do not touch or stage them.
 
 ## Architecture and boundaries
 
@@ -62,7 +62,7 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 ## Evidence and prerequisites
 
-- Read before editing: `AGENTS.md`, the full skill folder, `execution-modes.md`, `figma-craftsmanship.md`, `design-review-rubric.md`, `figma-library-map.md`, the review plan.
+- Read before editing: `AGENTS.md`, the relevant skill headings in `execution-modes.md`, `figma-craftsmanship.md`, `design-review-rubric.md`, `figma-library-map.md`, the review plan.
 - Measure the current baseline on the pilot category before writing any script: number of `use_figma` calls, total response size (characters), wall time, and the violation list produced by a manual full-hierarchy review. Record these numbers in the evidence file.
 - Unknown until P1: which UI category has the smallest stable footprint. Recommended pilot: **Feedback** (Progress, 13 masters, 48 nodes) from the review plan. Confirm with the user if another category is preferred.
 - Unknown until P1: whether Figma's Plugin API exposes all checks needed (component property definitions, variable bindings per paint, auto-layout settings). Check via `figma-use` docs before scripting; a check that is not available is recorded as Not verified, not guessed.
@@ -144,9 +144,9 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 **Acceptance:** Numbers recorded. Decision recorded: expand, adjust or stop. Expansion to the full library requires user approval.
 
-### Step 7: Update the Design Review Plan
+### Step 7: Update the master UI audit
 
-**Paths:** `.agents/plans/2026-12-08-figma-design-review-plan.md`
+**Paths:** `docs/designs/ui-token-effect-audit.md`
 
 **Procedure:**
 
@@ -218,7 +218,7 @@ An audit never proposes edits inside its own output. Violations route to `review
 - [ ] **P5.2** Warm re-run shows evidence reuse with zero re-audits for unchanged families
 - [ ] **P5.3** Simulated dependency change triggers invalidation
 - [ ] **P6.1** Write pilot comparison table and expansion decision
-- [ ] **P7.1** Update the Design Review Plan to use the audit-first workflow
+- [ ] **P7.1** Update the master UI audit to use the audit-first workflow
 - [ ] **P7.2** Apply token-efficiency trims (Step 7a) and record before/after sizes
 - [ ] **P8.1** Run repository skill checks and report actual output
 - [ ] **P8.2** Confirm `git status` shows only the listed paths and no commits or pushes

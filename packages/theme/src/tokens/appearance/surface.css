@@ -1,0 +1,89 @@
+:root {
+  --opacity-level: 1;
+  --blur-level: 0;
+}
+
+/* === Opacity (scales opacity) === */
+[data-opacity="none"] {
+  --opacity-level: 0;
+}
+
+[data-opacity="soft"] {
+  --opacity-level: 0.25;
+}
+
+[data-opacity="medium"] {
+  --opacity-level: 0.5;
+}
+
+[data-opacity="strong"] {
+  --opacity-level: 0.75;
+}
+
+/* === Blur (scales backdrop-filter) === */
+[data-blur="none"] {
+  --blur-level: 0;
+}
+
+[data-blur="soft"] {
+  --blur-level: 4px;
+}
+
+[data-blur="medium"] {
+  --blur-level: 12px;
+}
+
+[data-blur="strong"] {
+  --blur-level: 16px;
+}
+
+[data-blur="extra"] {
+  --blur-level: 24px;
+}
+
+[data-blur="huge"] {
+  --blur-level: 40px;
+}
+
+[data-blur="gigantic"] {
+  --blur-level: 64px;
+}
+
+/* === Gradient === */
+[data-gradient="none"] {
+  --gradient: none;
+}
+
+[data-gradient="subtle"] {
+  --gradient: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+[data-gradient="vivid"] {
+  --gradient: linear-gradient(120deg, var(--accent) 0%, var(--primary) 50%, var(--secondary) 100%);
+}
+
+/* === Perspective === */
+[data-perspective="flat"] {
+  --perspective: 300px;
+}
+
+[data-perspective="normal"] {
+  --perspective: 800px;
+}
+
+[data-perspective="dramatic"] {
+  --perspective: 1200px;
+}
+
+/* Keep the selected theme's foreground and tint in both modes. */
+[data-mode][data-surface="filled"],
+[data-surface="filled"] {
+  --card: color-mix(in srgb, var(--background) 94%, var(--foreground));
+  --card-foreground: var(--foreground);
+}
+
+[data-mode][data-surface="translucent"],
+[data-surface="translucent"] {
+  --card: color-mix(in srgb, var(--background) 65%, transparent);
+  --card-foreground: var(--foreground);
+}

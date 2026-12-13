@@ -1,6 +1,6 @@
 import { hasOwnedProfile } from "@shared/lib/services/profile";
 import { editCvPath } from "@shared/types";
-import { EditIcon, GripVerticalIcon } from "@shared/ui/icons";
+import { GripVerticalIcon, PencilIcon } from "@shared/ui/icons";
 
 const editLinkClass =
   "icon-button inline-flex h-10 w-10 items-center justify-center rounded-md bg-[var(--primary)] text-sm font-medium text-[var(--primary-foreground)] ring-offset-[var(--background)] transition-colors hover:bg-[var(--primary)]/90 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:outline-none";
@@ -19,7 +19,7 @@ export async function OwnerEditLink({
   const links = (
     <div className="flex gap-2">
       <a aria-label="Edit my CV" className={editLinkClass} href={href}>
-        <EditIcon fontSize="xlarge" />
+        <PencilIcon fontSize="xlarge" />
       </a>
       <a
         aria-label="Arrange portfolio sections"

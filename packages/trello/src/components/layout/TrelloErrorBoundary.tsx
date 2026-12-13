@@ -6,12 +6,23 @@ import { Component, type ErrorInfo, useMemo, useState } from "react";
 import { cn } from "cn";
 
 import { useNotification } from "@shared/runtime/notifications";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
-import { Alert, AlertDescription, AlertTitle } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@shared/ui/dialog";
-import { Flex } from "@shared/ui/flex";
-import { Typography } from "@shared/ui/typography";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@shared/ui_old/accordion";
+import { Alert, AlertDescription, AlertTitle } from "@shared/ui_old/alert";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@shared/ui_old/dialog";
+import { Flex } from "@shared/ui_old/flex";
+import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 interface TrelloErrorBoundaryState {

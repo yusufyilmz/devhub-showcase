@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import CatalogRoute from "../../app/[locale]/(marketplace)/auctions/page";
+import { chooseOption, openOptions } from "./select-field.mjs";
 
 const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock("@shared/mezatonline-lib/db/server", () => ({
@@ -43,18 +44,28 @@ describe("buyer catalog", () => {
     const category = filters.getByLabelText("Category", { exact: true });
     const subcategory = filters.getByLabelText("Subcategory", { exact: true });
     expect(subcategory.disabled).toBe(false);
-    expect(within(subcategory).getByRole("option", { name: "Phones" })).toBeTruthy();
+    expect(within(openOptions(subcategory)).getByRole("option", { name: "Phones" })).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
 
-    fireEvent.change(subcategory, { target: { value: "phones" } });
+    chooseOption(subcategory, "phones");
     expect(category.value).toBe("electronics");
     expect(subcategory.value).toBe("phones");
-    expect(within(subcategory).queryByRole("option", { name: "Furniture" })).toBeNull();
+    expect(
+      within(openOptions(subcategory)).queryByRole("option", { name: "Furniture" }),
+    ).toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
 
-    fireEvent.change(category, { target: { value: "home-and-living" } });
+    chooseOption(category, "home-and-living");
     expect(subcategory.value).toBe("");
-    expect(within(subcategory).getByRole("option", { name: "Furniture" })).toBeTruthy();
+    expect(
+      within(openOptions(subcategory)).getByRole("option", { name: "Furniture" }),
+    ).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
     expect(new FormData(category.form).get("category")).toBe("home-and-living");
     expect(new FormData(category.form).get("subcategory")).toBe("");
+    chooseOption(category, "__all__");
+    expect(new FormData(category.form).get("category")).toBe("");
+    expect(category.textContent).toMatch(/all categories/i);
   });
 
   it.each([
@@ -111,7 +122,7 @@ describe("buyer catalog", () => {
     const sort = screen.getByLabelText("Sort by");
     expect(new FormData(sort.form).get("sort")).toBe("price_desc");
     expect(screen.getByRole("button", { name: "Apply sort" }).form).toBe(sort.form);
-    fireEvent.change(sort, { target: { value: "newest" } });
+    chooseOption(sort, "newest");
     expect(new FormData(sort.form).get("sort")).toBe("newest");
     const pagination = within(screen.getByRole("navigation", { name: "Catalog pages" }));
     for (const [label, page] of [

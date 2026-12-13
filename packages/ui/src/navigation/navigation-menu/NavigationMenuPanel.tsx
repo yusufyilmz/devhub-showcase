@@ -1,99 +1,27 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 
-import { cn } from "cn";
+import { cn } from "../../theme/cn";
+import { navigationMenuShadow } from "../menu-styles";
 
-import { NavigationMenuLink } from "./navigation-menu";
-
-export type NavigationMenuDestinationProps = Omit<
-  ComponentProps<typeof NavigationMenuLink>,
-  "title"
-> & {
-  description?: string;
-  icon?: ReactNode;
-  presentation?: "prominent" | "quiet";
-  title: string;
-};
-
-/** Icon + title + description link used inside a navigation panel. */
-export function NavigationMenuDestination({
-  className,
-  description,
-  icon,
-  presentation = "prominent",
-  title,
-  ...props
-}: NavigationMenuDestinationProps) {
-  const prominent = presentation === "prominent";
-  return (
-    <NavigationMenuLink
-      className={cn(
-        "flex-row items-center rounded-lg px-(--spacing-sm) py-(--spacing-s) focus-visible:border-2 focus-visible:border-ring",
-        prominent ? "min-h-20 gap-(--spacing-md)" : "min-h-18 gap-(--spacing-sm)",
-        className,
-      )}
-      data-presentation={presentation}
-      data-slot="navigation-menu-destination"
-      {...props}
-    >
-      {icon ? (
-        prominent ? (
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted [&_svg:not([class*='size-'])]:size-6">
-            {icon}
-          </span>
-        ) : (
-          <span className="flex shrink-0 [&_svg:not([class*='size-'])]:size-5">{icon}</span>
-        )
-      ) : null}
-      <span className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs)">
-        <span className="text-base leading-[1.4] font-medium text-popover-foreground">{title}</span>
-        {description ? <span className="text-sm text-muted-foreground">{description}</span> : null}
-      </span>
-    </NavigationMenuLink>
-  );
-}
-
-export type NavigationMenuPanelGroup = {
-  heading: string;
-  items: (NavigationMenuDestinationProps & { id: string })[];
-  presentation?: "prominent" | "quiet";
-};
-
-export type NavigationMenuPanelProps = {
-  className?: string;
-  /** Optional right column, e.g. a featured card. */
-  featured?: ReactNode;
-  groups: NavigationMenuPanelGroup[];
-};
-
-/** Multi-column desktop NavigationMenuContent composition with an optional featured column. */
-export function NavigationMenuPanel({ className, featured, groups }: NavigationMenuPanelProps) {
+/**
+ * The surface that holds destinations in columns, separated by dividers. Use it as the children of
+ * a NavigationMenuNavbarItem. Each direct child becomes one column.
+ */
+export function NavigationMenuPanel({ className, children, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "flex items-start gap-(--spacing-lg) rounded-2xl border border-border bg-popover p-(--spacing-lg) text-popover-foreground shadow-lg",
+        "grid w-max max-w-full lg:max-w-[calc(100vw-2rem)] grid-cols-1 gap-y-(--spacing-lg) divide-y divide-border lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:divide-x lg:divide-y-0 rounded-2xl border border-border bg-popover p-sm sm:p-lg text-popover-foreground [&>*]:min-w-0 [&>*]:rounded-none lg:[&>*]:px-lg lg:[&>*:first-child]:pl-0 lg:[&>*:last-child]:pr-0 max-lg:[&>*:not(:last-child)]:pb-lg",
+        navigationMenuShadow,
+        // The shared viewport already draws the surface, so the panel drops its own.
+        "in-data-[slot=navigation-menu]:max-h-[calc(100dvh-6rem)] in-data-[slot=navigation-menu]:overflow-y-auto in-data-[slot=navigation-menu]:overscroll-contain",
+        "in-data-[viewport=true]:rounded-none in-data-[viewport=true]:border-0 in-data-[viewport=true]:bg-transparent in-data-[viewport=true]:shadow-none",
         className,
       )}
       data-slot="navigation-menu-panel"
+      {...props}
     >
-      {groups.map((group, index) => (
-        <div
-          className={cn(
-            "flex min-w-0 flex-col gap-(--spacing-md)",
-            index === 0 ? "w-80" : "w-68 border-l border-border/60 pl-(--spacing-lg)",
-          )}
-          key={group.heading}
-        >
-          <p className="px-(--spacing-sm) text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
-            {group.heading}
-          </p>
-          <div className="flex flex-col gap-(--spacing-s)">
-            {group.items.map(({ id, ...item }) => (
-              <NavigationMenuDestination key={id} presentation={group.presentation} {...item} />
-            ))}
-          </div>
-        </div>
-      ))}
-      {featured ? <div className="w-68 shrink-0 self-stretch">{featured}</div> : null}
+      {children}
     </div>
   );
 }

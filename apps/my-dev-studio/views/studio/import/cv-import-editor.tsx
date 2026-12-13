@@ -13,12 +13,12 @@ import {
 import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/runtime/studio";
 import type { PortfolioProfile } from "@shared/types";
 import { cvExtractionSchema } from "@shared/types/cv";
-import { Card } from "@shared/ui/cards";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 import { Checkbox } from "@shared/ui/checkbox";
+import { Eyebrow } from "@shared/ui/eyebrow";
 import { Input as LibraryInput } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
-import { Eyebrow } from "@shared/ui/typography";
 
 import { CvImportReview } from "./cv-import-review";
 
@@ -82,7 +82,7 @@ export function CvImportEditor({
     }
   }
   return (
-    <Card asChild layout="plain" surface="portfolio">
+    <Card asChild layout="plain">
       <section
         aria-label={embedded ? "CV upload" : undefined}
         aria-labelledby={embedded ? undefined : "cv-import-title"}
@@ -137,15 +137,11 @@ export function CvImportEditor({
           result for mistakes before saving.
         </p>
         <div className="cv-import-actions [display:flex] [flex-wrap:wrap] [gap:1rem] [&_button]:[min-height:44px]">
-          <StudioButton
-            disabled={!enabled || !file || !consent || busy}
-            onClick={extract}
-            type="button"
-          >
+          <Button disabled={!enabled || !file || !consent || busy} onClick={extract} type="button">
             {busy ? "Reading your CV…" : "Process CV"}
-          </StudioButton>
+          </Button>
           {(busy || candidate) && (
-            <StudioButton
+            <Button
               onClick={() => {
                 pending.current?.abort();
                 setBusy(false);
@@ -156,7 +152,7 @@ export function CvImportEditor({
               variant="subtle"
             >
               Cancel import
-            </StudioButton>
+            </Button>
           )}
         </div>
         {busy && (

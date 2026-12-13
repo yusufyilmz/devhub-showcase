@@ -15,8 +15,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "../../components/card"
 import { DecorativeIcon } from "../../components/decorative-icon";
 import { Input } from "../../components/input";
 import { Label } from "../../components/label";
-import { NativeSelect, NativeSelectOption } from "../../components/native-select";
 import { Pagination, PaginationContent, PaginationItem } from "../../components/pagination";
+import { SelectField, SelectOption } from "../../components/select-field";
 import { ViewEmptyState } from "../../components/view-empty-state";
 import { ShellLayout } from "../../layout/page/shell-layout";
 import { FeaturedAuctionsBento } from "../auctions/bento";
@@ -72,12 +72,7 @@ function CatalogFilters({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <form
-            action={path}
-            className="grid gap-4 [&_[data-slot=native-select-wrapper]]:w-full"
-            id="catalog-filter-form"
-            method="get"
-          >
+          <form action={path} className="grid gap-4" id="catalog-filter-form" method="get">
             <SharedInput name="lot" type="hidden" unstyled value={lot} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <ListingCategoryFields
@@ -126,14 +121,18 @@ function CatalogFilters({
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="catalog-status">{labels.status}</Label>
-                <NativeSelect defaultValue={query.status} id="catalog-status" name="status">
-                  <NativeSelectOption value="">{labels.allStatuses}</NativeSelectOption>
+                <SelectField
+                  defaultValue={query.status}
+                  emptyLabel={labels.allStatuses}
+                  id="catalog-status"
+                  name="status"
+                >
                   {availableStatuses.map((status) => (
-                    <NativeSelectOption key={status} value={status}>
+                    <SelectOption key={status} value={status}>
                       {statusLabels[status]}
-                    </NativeSelectOption>
+                    </SelectOption>
                   ))}
-                </NativeSelect>
+                </SelectField>
               </div>
             </div>
             {approvedFeed && (

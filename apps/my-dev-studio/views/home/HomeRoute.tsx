@@ -1,7 +1,7 @@
 import { getMessages, type Locale } from "@shared/i18n";
-import { HomeChatLauncher } from "@shared/ui/chat";
-import { StudioCompanion } from "@shared/ui/chat/studio-companion";
-import type { PageAction } from "@shared/ui/home-section";
+import { HomeChatLauncher } from "@shared/ui_old/chat";
+import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
+import type { PageAction } from "@shared/ui_old/home-section";
 
 import { saveAccountLocaleAction } from "@/services/account/save-account-locale";
 import { getAccountMenu } from "@/services/home/get-account-menu";

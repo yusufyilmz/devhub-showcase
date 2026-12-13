@@ -5,19 +5,18 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const title = instance.getString("Title");
-const detail = instance.getBoolean("Show detail") ? instance.getString("Detail") : undefined;
-const layout = instance.getEnum("Layout", { Inline: "inline", Stacked: "stacked" });
-const icon = instance.getInstanceSwap("Icon");
-const iconCode = icon?.type === "INSTANCE" ? icon.executeTemplate().example : undefined;
-const action = instance.getBoolean("Show action")
-  ? instance.findInstance("Alternative action")
-  : undefined;
-const actionCode = action?.type === "INSTANCE" ? action.executeTemplate().example : undefined;
 const { renderProp } = figma.helpers.react;
+const layout = instance.getEnum("Layout", { Inline: "inline", Stacked: "stacked" });
+const detail = instance.getBoolean("Show detail") ? instance.getString("Detail") : undefined;
+const swap = (name: string, enabled = true) => {
+  const handle = enabled ? instance.getInstanceSwap(name) : undefined;
+  return handle?.type === "INSTANCE" ? handle.executeTemplate().example : undefined;
+};
+const icon = swap("Icon");
 
 export default {
-  example: figma.code`<SelectionActionBar${renderProp("title", title)}${renderProp("detail", detail)}${renderProp("layout", layout)}${iconCode ? figma.code` icon={${iconCode}}` : undefined}${actionCode ? figma.code` action={${actionCode}}` : undefined} />`,
-  id: "mydevstudio-selection-action-bar",
-  imports: ['import { SelectionActionBar } from "@shared/ui/actions";'],
+  example: figma.code`<SelectionActionBar${renderProp("layout", layout)}${renderProp("title", instance.getString("Title"))}${renderProp("detail", detail)}${icon ? figma.code` icon={${icon}}` : ""} />`,
+  id: "mydevstudio-v2-selection-action-bar",
+  imports: ['import { SelectionActionBar } from "@shared/ui/selection-action-bar";'],
+  metadata: { nestable: true },
 };

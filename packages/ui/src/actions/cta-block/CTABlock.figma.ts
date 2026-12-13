@@ -6,46 +6,26 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
-const headingId = `cta-heading-${instance.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-const authored = String(instance.getPropertyValue("Type"));
-const variant = authored.startsWith("landing") ? "landing" : "standard";
-const layout = authored.endsWith(" compact") ? "compact" : undefined;
-const title = instance.getString("title");
-const eyebrow = instance.getBoolean("Show eyebrow") ? instance.getString("eyebrow") : undefined;
-const description = instance.getBoolean("Show description")
-  ? instance.getString("description")
-  : undefined;
-const note = instance.getBoolean("Show note") ? instance.getString("note") : undefined;
-
-const actions = instance.getBoolean("Show actions")
-  ? instance.getInstanceSwap("actions")
-  : undefined;
-const primaryAction = actions?.type === "INSTANCE" ? actions.findInstance("Primary action") : null;
-const action = primaryAction?.type === "INSTANCE" ? primaryAction : actions;
-const actionCode = action?.type === "INSTANCE" ? action.executeTemplate().example : null;
-const secondaryAction =
-  actions?.type === "INSTANCE" && actions.getBoolean("Show secondary action")
-    ? actions.findInstance("Secondary action")
-    : undefined;
-const secondaryCode =
-  secondaryAction?.type === "INSTANCE" ? secondaryAction.executeTemplate().example : undefined;
-
-const content = instance.getBoolean("Show children")
-  ? instance.getInstanceSwap("children")
-  : undefined;
-const copy = content?.type === "INSTANCE" ? content.findText("Content copy") : null;
-const children =
-  copy?.type === "TEXT"
-    ? figma.code`<p>{${JSON.stringify(copy.textContent)}}</p>`
-    : content?.type === "INSTANCE"
-      ? content.executeTemplate().example
-      : null;
+// Figma "Type" combines the variant and the compact layout, for example "landing compact".
+const type = instance.getEnum("Type", {
+  landing: "landing",
+  "landing compact": "landing compact",
+  standard: "standard",
+  "standard compact": "standard compact",
+});
+const variant = type.includes("landing") ? "landing" : "standard";
+const layout = type.includes("compact") ? "compact" : "default";
+const swap = (name: string, enabled = true) => {
+  const handle = enabled ? instance.getInstanceSwap(name) : undefined;
+  return handle?.type === "INSTANCE" ? handle.executeTemplate().example : undefined;
+};
+const shown = (flag: string, text: string) =>
+  instance.getBoolean(flag) ? instance.getString(text) : undefined;
+const actions = swap("actions", instance.getBoolean("Show actions"));
 
 export default {
-  example: figma.code`<CTABlock${renderProp("headingId", headingId)}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("title", title)}${renderProp("eyebrow", eyebrow)}${renderProp("description", description)}${renderProp("note", note)}${
-    actionCode ? figma.code` actions={<>${actionCode}${secondaryCode}</>}` : null
-  }${children ? figma.code`>${children}</CTABlock>` : " />"}`,
-  id: "mydevstudio-cta-block",
-  imports: ['import { CTABlock } from "@shared/ui/actions";'],
+  example: figma.code`<CTABlock${renderProp("headingId", "cta-heading")}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("title", instance.getString("title"))}${renderProp("eyebrow", shown("Show eyebrow", "eyebrow"))}${renderProp("description", shown("Show description", "description"))}${renderProp("note", shown("Show note", "note"))}${actions ? figma.code` actions={${actions}}` : ""} />`,
+  id: "mydevstudio-v2-cta-block",
+  imports: ['import { CTABlock } from "@shared/ui/cta-block";'],
   metadata: { nestable: true },
 };

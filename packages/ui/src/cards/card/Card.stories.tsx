@@ -1,35 +1,172 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { Button } from "../../actions/button";
-import { cardStoryImages } from "../../storybook/card-story-images";
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./Card";
-import type { CardAppearance, CardVariant } from "./types";
+  effectCompositionNames,
+  surfaceBorderEffects,
+  surfaceMaterials,
+} from "../../effects/surface/surface";
+import { Background } from "../../layout/background";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { GroupedVariantGallery, VariantGallery } from "../../story-helpers/VariantGallery";
+import { ThemeScope } from "../../theme/theme-scope";
+import { MetricCard } from "../metric-card/MetricCard";
+import { RevealCard } from "../reveal-card/RevealCard";
+import { Card } from "./Card";
+import type { CardAppearance, CardMotion, CardProps, CardType } from "./types";
+
+const cardStory = {
+  args: {
+    children: "Summarize the decisions and outcomes you want readers to take away.",
+    description: "A short overview of the challenge and approach.",
+    title: "Project case study",
+  },
+} satisfies Meta<typeof Card>;
 
 const meta = {
-  args: {
-    children: "A single surface for every card treatment.",
-    className: "w-72 max-w-full",
-  },
   component: Card,
-  parameters: { layout: "centered" },
+  parameters: { design: figmaDesign("117:474"), layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Cards/Card",
 } satisfies Meta<typeof Card>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+
+type CardStory = StoryObj<typeof cardStory & { component: typeof Card }>;
+
+export const Default: CardStory = {
+  ...cardStory,
+  play: async ({ canvas }) => {
+    const surface = getComputedStyle(canvas.getByRole("article"));
+    await expect(surface.boxShadow).toContain("0px 2px 4px 0px");
+  },
+};
+
+export const Elevated: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "elevated" },
+};
+
+export const Glass: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "glass" },
+  play: async ({ canvas }) => {
+    const card = canvas.getByRole("article");
+    const surface = getComputedStyle(card);
+    await expect(card).toHaveAttribute("data-material", "glass");
+    await expect(surface.backdropFilter).toContain("blur(");
+    await expect(surface.boxShadow).not.toBe("none");
+  },
+};
+
+export const Gradient: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "gradient" },
+};
+
+export const Subtle: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "subtle" },
+};
+
+export const Ghost: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "ghost" },
+};
+
+export const Outline: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, type: "outline" },
+};
+
+export const Plain: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, layout: "plain" },
+};
+
+export const WithoutDescription: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, showDescription: false },
+};
+
+export const Appearance: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, appearance: "header" },
+};
+
+export const Accent: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, accent: "top" },
+};
+
+export const Pattern: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, pattern: "dots" },
+};
+
+export const Backdrop: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, backdrop: "accent" },
+};
+
+export const Spotlight: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, spotlight: "primary" },
+};
+
+export const HoverEffect: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, hoverEffect: "glow-and-tilt" },
+};
+
+export const Motion: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, motion: "float" },
+};
+
+export const Shimmer: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, backdrop: "accent", shimmer: true },
+};
+
+export const HoverEffects: CardStory = {
+  ...cardStory,
+  play: async ({ canvas, userEvent }) => {
+    const [plain, glow] = canvas.getAllByRole("article");
+    if (!plain || !glow) throw new Error("Missing hover examples");
+    await expect(getComputedStyle(plain).boxShadow).toContain("0px 2px 4px 0px");
+    const border = getComputedStyle(glow).borderColor;
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(glow.querySelector("a")).toHaveFocus();
+    await Promise.all(glow.getAnimations().map((animation) => animation.finished));
+    await expect(getComputedStyle(glow).borderColor).toBe(border);
+    const style = getComputedStyle(glow);
+    if (
+      style.getPropertyValue("--motion-decor").trim() !== "0" &&
+      style.getPropertyValue("--shadow-level").trim() !== "0"
+    ) {
+      await expect(style.filter).toContain("16px");
+      await expect(style.filter).toMatch(/(?:\/ |, )0\.2\)/);
+    }
+    await userEvent.tab({ shift: true });
+  },
+  render: (args) => (
+    <div className="grid gap-md sm:grid-cols-2">
+      {(["none", "glow", "tilt", "glow-and-tilt"] as const).map((hoverEffect) => (
+        <Card {...args} hoverEffect={hoverEffect} key={hoverEffect} title={hoverEffect}>
+          <a className="underline" href={`#${hoverEffect}`}>
+            Open project
+          </a>
+        </Card>
+      ))}
+    </div>
+  ),
+};
 
 const appearances: CardAppearance[] = ["default", "header", "muted", "subtle", "none"];
-const variants: CardVariant[] = [
+
+const variants: CardType[] = [
   "default",
   "elevated",
   "glass",
@@ -39,225 +176,20 @@ const variants: CardVariant[] = [
   "outline",
 ];
 
-export const Default: Story = {};
-
-export const Spotlight: Story = {
-  args: { children: "Move the pointer across the card.", spotlight: true },
+export const PatternDots: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, children: "Dotted pattern.", pattern: "dots" },
 };
 
-export const SpotlightAccent: Story = {
-  args: {
-    children: "A smaller accent spotlight.",
-    spotlight: { color: "var(--accent)", radius: 96 },
-  },
+export const PatternGrid: CardStory = {
+  ...cardStory,
+  args: { ...cardStory.args, children: "Grid pattern.", pattern: "grid" },
 };
 
-export const Animated: Story = { args: { animated: true, children: "Entrance motion." } };
-
-export const Tilt: Story = { args: { children: "Tilts toward the pointer.", withTilt: true } };
-
-export const Float: Story = { args: { children: "A floating card.", float: true } };
-
-export const Pulse: Story = { args: { children: "A pulsing card.", pulse: true } };
-
-export const FadeIn: Story = { args: { children: "Fades in on mount.", fadeIn: true } };
-
-export const Backdrop: Story = { args: { backdrop: "accent", children: "Accent backdrop." } };
-
-export const Glow: Story = { args: { children: "Glow on hover.", withGlow: true } };
-
-export const Accent: Story = {
-  args: { accent: { position: "bottom" }, children: "Accent along the bottom edge." },
-};
-
-export const PatternDots: Story = { args: { children: "Dotted pattern.", pattern: "dots" } };
-
-export const PatternGrid: Story = { args: { children: "Grid pattern.", pattern: "grid" } };
-
-export const Reveal: Story = {
-  args: {
-    children: "The full story, revealed on focus, hover, or activation.",
-    reveal: {
-      brief: "A short introduction",
-      heading: <h3>Case study</h3>,
-      title: "Case study",
-    },
-  },
-  play: async ({ canvas, userEvent }) => {
-    const toggle = canvas.getByRole("button", { name: "Show details for Case study" });
-    await expect(toggle).toHaveTextContent(/^↗$/);
-    await userEvent.hover(toggle);
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await userEvent.unhover(toggle);
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  },
-};
-
-export const TextReveal: Story = {
-  args: {
-    children: undefined,
-    textReveal: { revealText: "Hidden copy stays in the disclosure.", text: "Summary" },
-  },
-};
-
-export const Hover: Story = {
-  args: {
-    children: "Preview a project",
-    hoverCard: { content: "Additional project details" },
-  },
-};
-
-export const HoverOverlay: Story = {
-  args: {
-    children: undefined,
-    className: undefined,
-    hoverOverlay: {
-      description: "The second frame fades in on hover.",
-      hoverImage: cardStoryImages.evening,
-      image: cardStoryImages.morning,
-      title: "Frames",
-    },
-  },
-  render: (args) => (
-    <div className="w-[512px] max-w-full">
-      <Card {...args} />
-    </div>
-  ),
-};
-
-export const Tools: Story = {
-  args: {
-    children: undefined,
-    tools: { description: "Icons lift on hover.", title: "Toolkit" },
-  },
-};
-
-export const Content: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,26rem)]",
-    contentOptions: {
-      description: "Findings from a week of research.",
-      title: "Research notes",
-      variant: "solid",
-    },
-  },
-};
-
-export const ContentAuthor: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,26rem)]",
-    contentOptions: {
-      author: { name: "Mina Chen", subtitle: "Designer" },
-      description: "Findings from a week of research.",
-      metadata: "5 min read",
-      title: "Research notes",
-      variant: "solid",
-    },
-  },
-};
-
-export const ContentSplit: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,26rem)]",
-    contentOptions: {
-      author: { name: "Mina Chen", subtitle: "Designer" },
-      backgroundImage: cardStoryImages.morning,
-      description: "A split layout over a photograph.",
-      layout: "split",
-      metadata: "5 min read",
-      title: "Field notes",
-      variant: "default",
-    },
-  },
-};
-
-export const ContentStacked: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,26rem)]",
-    contentOptions: {
-      author: { name: "Mina Chen", subtitle: "Research and design" },
-      description: "A stacked layout with the author above the copy.",
-      layout: "stacked",
-      metadata: "12 min read",
-      title: "Workspace navigation",
-      variant: "solid",
-    },
-  },
-};
-
-export const ContentGradient: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,26rem)]",
-    contentOptions: {
-      backgroundColor: "linear-gradient(135deg, var(--primary), var(--accent))",
-      description: "A gradient surface.",
-      title: "Gradient",
-      variant: "gradient",
-    },
-  },
-};
-
-export const ContentMinimal: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,26rem)]",
-    contentOptions: { description: "A minimal surface.", title: "Minimal", variant: "minimal" },
-  },
-};
-
-export const Project: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,32rem)]",
-    project: {
-      caseStudyHref: "#case-study",
-      description: "A portfolio for a landscape photography practice.",
-      projectHref: "#project",
-      title: "A landscape photography portfolio",
-    },
-  },
-};
-
-export const ProjectCarousel: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,32rem)]",
-    project: {
-      description: "Screenshots move through a carousel.",
-      images: [
-        { alt: "Blue hills in the morning", src: cardStoryImages.morning },
-        { alt: "Purple hills in the evening", src: cardStoryImages.evening },
-      ],
-      projectHref: "#project",
-      title: "Field photographs",
-    },
-  },
-};
-
-export const ProjectTeam: Story = {
-  args: {
-    children: undefined,
-    className: "w-[min(85vw,32rem)]",
-    project: {
-      avatars: [
-        { alt: "Mina Chen", value: "MC" },
-        { alt: "Sol Ortiz", value: "SO" },
-      ],
-      description: "The people who made the project.",
-      projectHref: "#project",
-      title: "Studio team",
-    },
-  },
-};
-
-export const Appearances: Story = {
+export const Appearances: CardStory = {
+  ...cardStory,
   render: () => (
-    <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
+    <div className="grid max-w-4xl gap-lg sm:grid-cols-2">
       {appearances.map((appearance) => (
         <Card appearance={appearance} className="w-72 max-w-full" key={appearance}>
           {appearance}
@@ -267,12 +199,13 @@ export const Appearances: Story = {
   ),
 };
 
-export const Variants: Story = {
+export const Variants: CardStory = {
+  ...cardStory,
   render: () => (
-    <div className="rounded-3xl bg-gradient-to-br from-primary/50 to-accent/50 p-8">
-      <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
+    <div className="">
+      <div className="grid max-w-4xl gap-lg sm:grid-cols-2">
         {variants.map((variant) => (
-          <Card className="w-72 max-w-full" key={variant} variant={variant}>
+          <Card className="w-72 max-w-full" key={variant} type={variant}>
             {variant}
           </Card>
         ))}
@@ -281,139 +214,362 @@ export const Variants: Story = {
   ),
 };
 
-export const Effects: Story = {
-  args: {
-    accent: true,
-    animated: true,
-    appearance: "muted",
-    children: "Glow, accent, pattern, glass, tilt, and entrance motion together.",
-    pattern: "dots",
-    spotlight: true,
-    variant: "glass",
-    withGlow: true,
-    withTilt: true,
-  },
+const effects = [
+  ["Accent backdrop", { backdrop: "accent" }],
+  ["Primary spotlight", { spotlight: "primary" }],
+  ["Accent spotlight", { spotlight: "accent" }],
+  ["Entrance", { motion: "entrance" }],
+  ["Fade in", { motion: "fade-in" }],
+  ["Float", { motion: "float" }],
+  ["Pulse", { motion: "pulse" }],
+  ["Glow", { hoverEffect: "glow" }],
+  ["Tilt", { hoverEffect: "tilt" }],
+  ["Glow and tilt", { hoverEffect: "glow-and-tilt" }],
+  ["Combined", { accent: "top", backdrop: "accent", pattern: "dots", spotlight: "primary" }],
+] as const satisfies readonly (readonly [string, Partial<CardProps>])[];
+
+export const Effects: CardStory = {
+  ...cardStory,
+  render: (args) => (
+    <div className="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
+      {effects.map(([label, recipe]) => (
+        <div className="grid gap-s" key={label}>
+          <h3 className="text-sm font-medium">{label}</h3>
+          <Card {...args} {...recipe} />
+        </div>
+      ))}
+    </div>
+  ),
 };
 
-export const Slots: Story = {
+export const MotionPresets: CardStory = {
+  ...cardStory,
+  play: async ({ canvas }) => {
+    for (const card of canvas.getAllByRole("article")) {
+      const style = getComputedStyle(card);
+      if (card.dataset.motion === "float" || card.dataset.motion === "pulse") {
+        const paused = style.getPropertyValue("--motion-decor").trim() === "0";
+        await expect(style.animationDuration).toBe(paused ? "0s" : "2s");
+      }
+    }
+  },
+  render: (args) => (
+    <div className="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
+      {(
+        ["none", "entrance", "fade-in", "float", "pulse"] as const satisfies readonly CardMotion[]
+      ).map((motion) => (
+        <Card {...args} key={motion} motion={motion} title={motion} />
+      ))}
+    </div>
+  ),
+};
+
+export const InteractiveSurface: CardStory = {
+  ...cardStory,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const link = canvas.getByRole("link", { name: /Explore the project/ });
+    await expect(link).toHaveFocus();
+    await expect(link).toHaveAttribute("data-hover", "lift");
+    await Promise.all(link.getAnimations().map((animation) => animation.finished));
+    await expect(getComputedStyle(link).boxShadow).toContain("0px 5px 10px 0px");
+  },
   render: () => (
-    <Card className="w-[min(85vw,350px)]">
-      <CardHeader>
-        <CardDescription>Notifications</CardDescription>
-        <CardTitle>Three unread messages</CardTitle>
-        <CardAction>
-          <Button size="sm" variant="ghost">
-            Edit
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <div className="flex items-center gap-md">
-        <CardContent className="min-w-0 flex-1">
-          <p className="text-sm text-muted-foreground">
-            Header, content, action, and footer compose on the plain card.
-          </p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="link">Close</Button>
-        </CardFooter>
-      </div>
+    <Card asChild className="w-full max-w-85" interaction="lift">
+      <a href="#project">
+        <h3 className="font-semibold">Explore the project</h3>
+        <p className="text-sm text-muted-foreground">Optional interactive treatment</p>
+        <p className="text-sm">Review the project brief and decisions.</p>
+      </a>
     </Card>
   ),
 };
 
-export const HoverOverlaySingleImage: Story = {
-  args: {
-    children: undefined,
-    className: undefined,
-    hoverOverlay: {
-      description: "A quiet mountain ridgeline under an open sky.",
-      image: cardStoryImages.morning,
-      title: "Morning",
-    },
-  },
+export const NarrowThemes: CardStory = {
+  ...cardStory,
   render: (args) => (
-    <div className="grid gap-md">
-      {[320, 360, 512].map((width) => (
-        <div className="max-w-full" key={width} style={{ width }}>
-          <Card {...args} />
-        </div>
-      ))}
-    </div>
-  ),
-};
-
-const revealPoses = [
-  { brief: "A short introduction to the work.", title: "Case study" },
-  {
-    brief: "A short introduction to the work.",
-    media: (
-      // biome-ignore lint/performance/noImgElement: This story uses embedded art.
-      <img
-        alt=""
-        className="mb-sm aspect-video w-full rounded-md object-cover"
-        src={cardStoryImages.morning}
-      />
-    ),
-    title: "Morning",
-  },
-  { title: "Process notes" },
-];
-
-export const ApprovedRevealPoses: Story = {
-  render: () => (
-    <div className="grid gap-md">
-      {(
-        [
-          [512, revealPoses],
-          [343, revealPoses.slice(0, 2)],
-        ] as const
-      ).map(([width, poses]) => (
-        <div className="grid max-w-full gap-sm" key={width} style={{ width: width }}>
-          {poses.flatMap(({ brief, media, title }) =>
-            [false, true].map((defaultExpanded) => (
-              <Card
-                key={`${title}-${defaultExpanded}`}
-                reveal={{
-                  brief,
-                  defaultExpanded,
-                  heading: (
-                    <>
-                      {media}
-                      <h3>{title}</h3>
-                    </>
-                  ),
-                  showToggleLabel: true,
-                  title,
-                }}
-              >
-                <p>Read the project's design decisions and outcomes.</p>
-              </Card>
-            )),
-          )}
-        </div>
-      ))}
-    </div>
-  ),
-};
-
-export const ApprovedSurfaces: Story = {
-  render: () => (
     <div className="flex flex-wrap gap-md">
-      {(["stack", "plain"] as const).map((layout) => (
-        <div className="grid w-[308px] max-w-full gap-sm" key={layout}>
-          {variants.map((variant) => (
-            <Card interaction="static" key={variant} layout={layout} variant={variant}>
-              <CardHeader>
-                <CardTitle>{variant}</CardTitle>
-                {variant === "ghost" ? null : <CardDescription>Project case study</CardDescription>}
-              </CardHeader>
-              {variant === "outline" ? null : (
-                <CardContent>Summarize the decisions and outcomes for readers.</CardContent>
-              )}
-            </Card>
-          ))}
-        </div>
+      {(["light", "dark"] as const).map((mode) => (
+        <ThemeScope
+          className="grid w-full max-w-85 gap-md rounded-lg border p-md"
+          key={mode}
+          mode={mode}
+        >
+          <h3 className="text-sm font-medium capitalize">{mode}</h3>
+          <Card
+            accent="top"
+            backdrop="accent"
+            description="Shared theme surface"
+            pattern="dots"
+            title="Project overview"
+          >
+            Use the approved appearance, accent and pattern controls.
+          </Card>
+          <Card {...args} title="Design research" />
+          <Card appearance="subtle" title="Design research">
+            <p>Interviews, synthesis and usability notes from the research sprint.</p>
+          </Card>
+          <MetricCard
+            change="+12.4%"
+            label="Monthly activity"
+            trend="up"
+            value="128"
+            view="compact"
+          />
+          <RevealCard
+            brief="A short introduction"
+            details="The outcome and project decisions."
+            heading="Case study"
+          />
+        </ThemeScope>
       ))}
     </div>
+  ),
+};
+
+export const CustomContent: CardStory = {
+  ...cardStory,
+  args: {
+    ...cardStory.args,
+    children: <div className="p-lg">Project brief</div>,
+    description: undefined,
+    layout: "custom",
+    title: undefined,
+  },
+};
+
+export const AllVariants: CardStory = {
+  ...cardStory,
+  render: (args) => (
+    <GroupedVariantGallery
+      groups={[
+        [
+          "Surfaces",
+          [
+            ...variants.map(
+              (type) =>
+                [
+                  `Surface · ${type}`,
+                  <Card key={`Surface · ${type}`} {...args} type={type} />,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Appearances",
+          [
+            ...appearances.map(
+              (appearance) =>
+                [
+                  `Appearance · ${appearance}`,
+                  <Card key={`Appearance · ${appearance}`} {...args} appearance={appearance} />,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Accents and patterns",
+          [
+            ...(["top", "right", "bottom", "left"] as const).map(
+              (accent) =>
+                [
+                  `Accent · ${accent}`,
+                  <Card key={`Accent · ${accent}`} {...args} accent={accent} />,
+                ] as const,
+            ),
+            ...(["dots", "grid"] as const).map(
+              (pattern) =>
+                [
+                  `Pattern · ${pattern}`,
+                  <Card key={`Pattern · ${pattern}`} {...args} pattern={pattern} />,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Effects and motion",
+          [
+            ...effects.map(
+              ([label, recipe]) =>
+                [
+                  label,
+                  <Card key={label} {...args} {...recipe}>
+                    {recipe && "hoverEffect" in recipe ? (
+                      <a className="underline" href="#effect-preview">
+                        Open project
+                      </a>
+                    ) : (
+                      args.children
+                    )}
+                  </Card>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Layouts and content",
+          [
+            ["Plain layout", <Card key="Plain layout" {...args} layout="plain" />],
+            ["Custom layout", <Card key="Custom layout" {...CustomContent.args} />],
+            [
+              "Description hidden",
+              <Card key="Description hidden" {...args} showDescription={false} />,
+            ],
+            ["Body hidden", <Card key="Body hidden" {...args} showBody={false} />],
+          ],
+        ],
+        [
+          "Interactive surfaces",
+          [
+            ["Border shimmer", <Card key="Border shimmer" {...args} backdrop="accent" shimmer />],
+            [
+              "Interactive lift",
+              <Card asChild interaction="lift" key="Interactive lift">
+                <a href="#project">Explore the project</a>
+              </Card>,
+            ],
+          ],
+        ],
+        [
+          "Materials",
+          surfaceMaterials.map((material) => [
+            material,
+            <Background className="p-sm" effect="aurora" key={material} radius="xl">
+              <Card {...args} material={material} />
+            </Background>,
+          ]),
+        ],
+        [
+          "Border effects",
+          surfaceBorderEffects.map((borderEffect) => [
+            borderEffect,
+            <Card {...args} borderEffect={borderEffect} key={borderEffect} />,
+          ]),
+        ],
+        [
+          "Compositions",
+          effectCompositionNames.map((composition) => [
+            composition,
+            <Card {...args} composition={composition} key={composition} />,
+          ]),
+        ],
+      ]}
+    />
+  ),
+};
+
+export const SurfaceLayouts: CardStory = {
+  ...cardStory,
+  render: (args) => (
+    <VariantGallery
+      variants={variants.flatMap((type) =>
+        (["stack", "plain", "custom"] as const).map(
+          (layout) =>
+            [
+              `${type} · ${layout}`,
+              <Card
+                {...(layout === "custom" ? CustomContent.args : args)}
+                key={`${type} · ${layout}`}
+                layout={layout}
+                type={type}
+              />,
+            ] as const,
+        ),
+      )}
+    />
+  ),
+};
+
+// const sectionCardStory = {
+//   args: {
+//     children:
+//       "Interviews, synthesis and usability tests that turn assumptions into a clear direction.",
+//     description: "Understand your audience.",
+//     title: "Design research",
+//   },
+//   render: (args) => <SectionCard {...args} />,
+// } satisfies Meta<typeof SectionCard>;
+
+// type SectionCardStory = StoryObj<typeof sectionCardStory & { component: typeof SectionCard }>;
+
+// export const SectionCardDefault: SectionCardStory = {
+//   ...sectionCardStory,
+// };
+
+// export const SectionCardGlass: SectionCardStory = {
+//   ...sectionCardStory,
+//   args: { ...sectionCardStory.args, type: "glass" },
+// };
+
+// export const SectionCardGradient: SectionCardStory = {
+//   ...sectionCardStory,
+//   args: { ...sectionCardStory.args, type: "gradient" },
+// };
+
+// export const SectionCardSubtle: SectionCardStory = {
+//   ...sectionCardStory,
+//   args: { ...sectionCardStory.args, type: "subtle" },
+// };
+
+/** Figma `material`: what the card's own surface is made of. */
+export const Materials: CardStory = {
+  play: async ({ canvas }) => {
+    const metallic = canvas.getByRole("article", { name: "metallic" });
+    await expect(getComputedStyle(metallic).backgroundImage).toContain("linear-gradient");
+    const floating = canvas.getByRole("article", { name: "floating" });
+    await expect(getComputedStyle(floating).backdropFilter).toContain("blur(");
+  },
+  render: () => (
+    <Background className="p-lg" effect="aurora" radius="xl">
+      <div className="grid gap-md sm:grid-cols-3">
+        {surfaceMaterials.map((material) => (
+          <Card aria-label={material} key={material} material={material} title={material}>
+            Content stays on its own layer.
+          </Card>
+        ))}
+      </div>
+    </Background>
+  ),
+};
+
+/** Figma `borderEffect`. The beam keeps moving; the shine sweeps on load, hover and focus. */
+export const BorderEffects: CardStory = {
+  play: async ({ canvas }) => {
+    const beam = canvas.getByRole("article", { name: "beam" });
+    await expect(getComputedStyle(beam, "::before").content).toBe('""');
+  },
+  render: () => (
+    <div className="grid gap-md sm:grid-cols-3">
+      {surfaceBorderEffects.map((borderEffect) => (
+        <Card
+          aria-label={borderEffect}
+          borderEffect={borderEffect}
+          key={borderEffect}
+          title={borderEffect}
+        >
+          One prop on the card.
+        </Card>
+      ))}
+    </div>
+  ),
+};
+
+/** Figma `composition`: atmosphere, light, material and border from one prop. */
+export const Compositions: CardStory = {
+  parameters: { design: figmaDesign("3936:99778") },
+  render: () => (
+    <VariantGallery
+      variants={effectCompositionNames.map((composition) => [
+        composition,
+        <Card
+          className="min-h-40 justify-end"
+          composition={composition}
+          key={composition}
+          title="Project overview"
+        >
+          Review the surface, border and lighting together.
+        </Card>,
+      ])}
+    />
   ),
 };

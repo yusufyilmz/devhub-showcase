@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { HeadingTextEffect } from "../heading-styles";
+
 export type PageHeadingRole =
   | "off"
   | "standard"
@@ -24,4 +26,6 @@ export type PageHeadingProps = {
   actions?: ReactNode;
   children?: ReactNode;
   className?: string;
+  /** `gradient` pans the theme gradient across the accent line, or the whole title without one. */
+  textEffect?: HeadingTextEffect;
 };

@@ -44,7 +44,7 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
   ]);
   await page.goto(`/${device}-starter/edit`);
   await openEditor(page);
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
   await expect
     .poll(() =>
       page.evaluate(
@@ -94,7 +94,7 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
   await page.getByRole("button", { name: "Preview light" }).click();
   const preview = page.getByRole("region", { name: "Portfolio theme preview" });
   await expect(preview).toHaveAttribute("data-portfolio-theme", "paper");
-  await expect(preview).toHaveAttribute("data-theme", "light");
+  await expect(preview).toHaveAttribute("data-mode", "light");
   await expect(page.getByRole("group", { name: "Preview color mode" }).locator("legend")).toHaveCSS(
     "position",
     "absolute",

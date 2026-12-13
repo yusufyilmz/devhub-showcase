@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { chooseOption } from "./select-field.mjs";
+
 test("visitors can search and filter approved auctions", async ({ page }) => {
   await page.goto("/en?lot=clock");
   await page
@@ -11,22 +13,27 @@ test("visitors can search and filter approved auctions", async ({ page }) => {
   await filters.getByLabel("Search titles and descriptions").fill("mantel");
   const category = page.getByLabel("Category", { exact: true });
   const subcategory = page.getByLabel("Subcategory", { exact: true });
-  await category.selectOption("antiques-and-collectibles");
+  await chooseOption(category, "antiques-and-collectibles");
   await page.getByLabel("Seller name").fill("Mezatonline");
-  await page.getByLabel("Auction status").selectOption("open");
-  await page.getByLabel("Sort by").selectOption("price_desc");
+  await chooseOption(page.getByLabel("Auction status"), "open");
+  await chooseOption(page.getByLabel("Sort by"), "price_desc");
   await page.getByRole("button", { name: "Apply sort" }).click();
   await expect(page).toHaveURL(/sort=price_desc/);
   await expect(page.getByRole("link", { name: "French mantel clock" })).toBeVisible();
 
-  await subcategory.selectOption("clocks-and-watches");
+  await chooseOption(subcategory, "clocks-and-watches");
   await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page.getByRole("link", { name: "French mantel clock" })).toBeVisible();
 
-  await category.selectOption("electronics");
-  await expect(subcategory).toHaveValue("");
-  await expect(subcategory.locator('option[value="clocks-and-watches"]')).toHaveCount(0);
-  await subcategory.selectOption("phones");
+  await chooseOption(category, "electronics");
+  await expect(subcategory).toHaveAttribute("value", "");
+  await subcategory.click();
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await expect(page.getByRole("listbox").locator('[data-value="clocks-and-watches"]')).toHaveCount(
+    0,
+  );
+  await page.keyboard.press("Escape");
+  await chooseOption(subcategory, "phones");
   await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page.getByText("No published auctions match these filters.")).toBeVisible();
 
@@ -37,8 +44,8 @@ test("visitors can search and filter approved auctions", async ({ page }) => {
   );
   await page.getByRole("link", { name: "Clear filters" }).click();
   await expect(filters.getByLabel("Search titles and descriptions")).toHaveValue("");
-  await subcategory.selectOption("clocks-and-watches");
-  await expect(category).toHaveValue("antiques-and-collectibles");
+  await chooseOption(subcategory, "clocks-and-watches");
+  await expect(category).toHaveAttribute("value", "antiques-and-collectibles");
   await page.getByRole("button", { name: "Apply filters" }).click();
   await page.getByRole("link", { name: "French mantel clock" }).click();
   await expect(page.getByRole("heading", { name: "French mantel clock" })).toBeVisible();

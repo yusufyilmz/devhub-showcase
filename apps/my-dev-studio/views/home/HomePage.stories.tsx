@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { PortfolioStoryFrame } from "@shared/ui/storybook";
+import { PortfolioStoryFrame } from "@shared/ui_old/storybook";
 
 import { HomePage } from "@/views/home/HomePage";
 

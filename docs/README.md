@@ -39,4 +39,4 @@ For another feature, substitute its heading, such as `onboarding`, `job-hunter` 
 
 ## Reference
 
-[Shared package reuse](reference/shared-packages.md) · [Tailwind](reference/tailwind.md) · [PageForge section migration](reference/pageforge-section-migration.md) · [historical portfolio RLS review](reference/portfolio-table-rls-review.md).
+[Shared package reuse](reference/shared-packages.md) · [Tailwind](reference/tailwind.md) · [historical portfolio RLS review](reference/portfolio-table-rls-review.md).

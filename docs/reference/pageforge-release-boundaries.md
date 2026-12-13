@@ -2,7 +2,7 @@
 
 **Task** [PFG-002](https://app.notion.com/p/42831f7bdb568134a15cf1b7af35486d)
 
-This decision record guides the generic workspace, database and publishing work. The [PFG-001 reuse audit](pageforge-builder-audit.md) covers the current portfolio renderer and section contracts. The [sizing prototype](../../tools/test/fixtures/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
+This decision record guides the generic workspace, database and publishing work. The [sizing prototype](../../tools/test/fixtures/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
 
 ## Routes and identity
 

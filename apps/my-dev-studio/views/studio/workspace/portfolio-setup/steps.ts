@@ -5,7 +5,7 @@ import {
   LanguagesEditor,
   ProjectsEditor,
   SkillsEditor,
-} from "@shared/ui/sections";
+} from "@shared/ui_old/sections";
 
 export const stages = [
   {

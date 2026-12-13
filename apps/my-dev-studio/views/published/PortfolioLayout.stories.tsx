@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { pageProfile } from "@shared/test-fixtures/page-profile";
-import { PortfolioStoryFrame } from "@shared/ui/storybook";
+import { PortfolioStoryFrame } from "@shared/ui_old/storybook";
 
 import { PortfolioLayout } from "@/views/published/PortfolioLayout";
 

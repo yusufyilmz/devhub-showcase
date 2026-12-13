@@ -25,7 +25,7 @@ import {
   CustomPortfolioSection,
   CustomSectionsEditor,
   SectionSettingsEditor,
-} from "@shared/ui/sections";
+} from "@shared/ui_old/sections";
 
 import { StudioProfileEditor as ProfileEditor } from "@/views/studio/StudioProfileEditor";
 

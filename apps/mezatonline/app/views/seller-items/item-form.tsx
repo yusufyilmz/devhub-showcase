@@ -80,7 +80,7 @@ export function ItemForm({
           </span>
           {labels.sections.classification}
         </h3>
-        <div className="grid min-w-0 gap-3 rounded-xl border bg-secondary/25 px-4 py-4 [&_[data-slot=native-select-wrapper]]:w-full">
+        <div className="grid min-w-0 gap-3 rounded-xl border bg-secondary/25 px-4 py-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <ListingCategoryFields
               category={subcategory?.category ?? ""}

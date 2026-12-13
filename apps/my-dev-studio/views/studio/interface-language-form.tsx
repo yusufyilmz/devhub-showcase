@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { format, getMessages, type Locale, localeNames, locales } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import type { LocaleSaveState } from "@/services/account/save-account-locale";
 

@@ -3,15 +3,15 @@
 import { type DragEvent, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/cards";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui/dialog";
-import { Feedback } from "@shared/ui/feedback";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
-import { Typography } from "@shared/ui/typography";
+import { Card } from "@shared/ui_old/cards";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
+import { Feedback } from "@shared/ui_old/feedback";
+import { NativeSelect } from "@shared/ui_old/native-select";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { Typography } from "@shared/ui_old/typography";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "../../board-workspace";

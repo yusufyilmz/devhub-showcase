@@ -88,8 +88,8 @@ Install Chromium with `pnpm --filter mezatonline exec playwright install chromiu
 - [Favorites and seller follows](testing/manual/marketplace-saves.md) covers private activity and unavailable entries.
 - [Interface icons](testing/manual/interface-icons.md) covers localized names, direction and display preferences.
 - [Visual sign-off](testing/manual/visual-sign-off.md) covers cross-page screenshots, contrast, keyboard access, reduced motion and CLS.
-- [Account screens](testing/manual/account-screens.md) covers sign-in, profile settings, and seller verification.
-- [Buyer catalog](testing/manual/buyer-catalog.md) covers category navigation, filter interactions, pagination, and empty and error states.
+- [Account screens](testing/manual/account-screens.md) covers sign-in, profile settings, seller verification and shared marketplace controls.
+- [Buyer catalog](testing/manual/buyer-catalog.md) covers category navigation, keyboard and touch filter selection, pagination, and empty and error states.
 - [Moderation queues](testing/manual/moderation-queues.md) covers seller verification and item review history.
 - [Member storefront](testing/manual/member-storefront.md) covers localized profile URLs, privacy, and the public item page.
 - [Seller listings](testing/manual/pilot-catalog-drafts.md) covers classification, photo uploads, cover order, empty and long inventories, and review-status copy.

@@ -3,25 +3,28 @@ import { fileURLToPath } from "node:url";
 
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { skipExtraSnapshots } from "./chromatic-default-stories.ts";
-import { getMonorepoAliases } from "./monorepo-aliases.ts";
-import { withSectionLibrary } from "./section-library-indexer.ts";
+import { withSectionLibrary } from "./legacy/section-library-indexer.ts";
+import { previewStylesheet, storyGlobs, usesLegacyUI } from "./story-scope.ts";
+import { skipExtraSnapshots } from "./tooling/chromatic-default-stories.ts";
+import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
 const studioDir = fileURLToPath(new URL("../../my-dev-studio/", import.meta.url));
-const nextFontGoogle = `${storybookDir}next-font-google.ts`;
-const nextImage = `${storybookDir}next-image.tsx`;
-const nextLink = `${storybookDir}next-link.tsx`;
-const nextNavigation = `${storybookDir}next-navigation.ts`;
-const visualTests = process.env.STORYBOOK_SCOPE === "ui-v2";
+const nextFontGoogle = `${storybookDir}next/next-font-google.ts`;
+const nextImage = `${storybookDir}next/next-image.tsx`;
+const nextLink = `${storybookDir}next/next-link.tsx`;
+const nextNavigation = `${storybookDir}next/next-navigation.ts`;
+const scope = process.env.STORYBOOK_SCOPE;
+const visualTests = scope === "ui";
 const guideOrder = [
-  "introduction--welcome",
-  "foundations--overview",
-  "foundations--colors",
-  "foundations--geometry",
-  "foundations--visual-effects",
-  "foundations--motion",
-  "foundations--themes",
+  "storybook-welcome--welcome",
+  "storybook-components--component-catalogue",
+  "storybook-foundations--overview",
+  "storybook-foundations--colors",
+  "storybook-foundations--geometry",
+  "storybook-foundations--visual-effects",
+  "storybook-foundations--motion",
+  "storybook-foundations--themes",
 ];
 
 function guideRank(id: string) {
@@ -42,19 +45,19 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-vitest"),
     getAbsolutePath("@storybook/addon-a11y"),
   ],
-  experimental_indexers: withSectionLibrary,
+  experimental_indexers: usesLegacyUI(scope) ? withSectionLibrary : undefined,
   framework: getAbsolutePath("@storybook/react-vite"),
-  staticDirs: [{ from: "../../my-dev-studio/public/examples", to: "/examples" }],
-  // STORYBOOK_SCOPE=ui-v2 builds only the UI v2 stories, one snapshot each, for visual tests on CI.
-  stories: visualTests
-    ? ["../../../packages/ui-v2/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"]
-    : [
-        "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-        "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-        "../../../apps/my-dev-studio/views/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-      ],
+  previewAnnotations: usesLegacyUI(scope) ? [`${storybookDir}legacy/providers.tsx`] : [],
+  staticDirs: [
+    { from: "../../../packages/ui/src/assets/examples", to: "/examples" },
+    { from: "../../../packages/ui/src/assets/artwork", to: "/artwork" },
+  ],
+  stories: storyGlobs(scope),
   storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
   async viteFinal(config) {
+    config.cacheDir = usesLegacyUI(scope)
+      ? "node_modules/.vite/storybook-old"
+      : "node_modules/.vite/storybook-ui";
     config.resolve ??= {};
     const alias = config.resolve.alias;
     const existing = Array.isArray(alias)
@@ -63,6 +66,10 @@ const config: StorybookConfig = {
           typeof replacement === "string" ? [{ find, replacement }] : [],
         );
     config.resolve.alias = [
+      {
+        find: "storybook-scope.css",
+        replacement: fileURLToPath(new URL(previewStylesheet(scope), import.meta.url)),
+      },
       ...existing,
       ...getMonorepoAliases(),
       // Studio view stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).

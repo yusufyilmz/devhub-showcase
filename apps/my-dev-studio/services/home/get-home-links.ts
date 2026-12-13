@@ -3,7 +3,7 @@ import { cache } from "react";
 import { readProfileNavigation } from "@shared/lib/services/profile";
 import { readPublicProfile } from "@shared/lib/services/published-profile";
 import { cvPath, editCvPath, isPlaceholderUsername } from "@shared/types";
-import type { PageAction } from "@shared/ui/home-section";
+import type { PageAction } from "@shared/ui_old/home-section";
 
 export type { PageAction };
 

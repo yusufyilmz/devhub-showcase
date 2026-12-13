@@ -1,5 +1,5 @@
 import { format, getMessages, type Locale } from "@shared/i18n";
-import { StudioButton } from "@shared/ui/studio-button";
+import { Button } from "@shared/ui/button";
 
 import { newPagePath, newSitePath, sitePath, sitesPath } from "@/services/pageforge/builder-paths";
 
@@ -26,22 +26,22 @@ export function StudioHome({
       <header className="grid gap-sm">
         <h1 className="text-3xl font-semibold tracking-tight">{labels.title}</h1>
         <nav aria-label={labels.title} className="flex flex-wrap gap-sm">
-          {builderEnabled && <StudioButton href={newSitePath}>{labels.createSite}</StudioButton>}
+          {builderEnabled && <Button href={newSitePath}>{labels.createSite}</Button>}
           {builderEnabled && (
-            <StudioButton href={sitesPath} variant="outline">
+            <Button href={sitesPath} variant="outline">
               {labels.allSites}
-            </StudioButton>
+            </Button>
           )}
-          <StudioButton href="/studio/account" variant="outline">
+          <Button href="/studio/account" variant="outline">
             {labels.account}
-          </StudioButton>
-          <StudioButton href="/studio/billing" variant="outline">
+          </Button>
+          <Button href="/studio/billing" variant="outline">
             {labels.billing}
-          </StudioButton>
+          </Button>
           {portfolioHref && (
-            <StudioButton href={portfolioHref} variant="outline">
+            <Button href={portfolioHref} variant="outline">
               {labels.portfolio}
-            </StudioButton>
+            </Button>
           )}
         </nav>
       </header>
@@ -61,19 +61,19 @@ export function StudioHome({
                     {handle ? `/${handle}` : labels.privateDraft}
                   </p>
                   <div className="flex flex-wrap gap-xs">
-                    <StudioButton
+                    <Button
                       aria-label={format(labels.openSiteNamed, { title: settings.title })}
                       href={sitePath(id)}
                     >
                       {labels.openSite}
-                    </StudioButton>
-                    <StudioButton
+                    </Button>
+                    <Button
                       aria-label={format(labels.createPageIn, { title: settings.title })}
                       href={newPagePath(id)}
                       variant="outline"
                     >
                       {labels.createPage}
-                    </StudioButton>
+                    </Button>
                   </div>
                 </li>
               ))}

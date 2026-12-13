@@ -1,27 +1,34 @@
+export type {
+  EffectComposition,
+  SurfaceBorderEffect,
+  SurfaceLighting,
+  SurfaceMaterial,
+} from "../../effects/surface/types";
 export {
-  Card,
+  CardGroup,
+  type CardGroupItem,
+  type CardGroupProps,
+  type CardGroupVariant,
+} from "../card/CardGroup";
+export { Card } from "./Card";
+export {
+  CardContent,
+  type CardContentLayout,
+  type CardContentOverlay,
+  type CardContentProps,
+  type CardContentSize,
+  type CardContentTone,
+  type CardContentTreatment,
+} from "./CardContent";
+export {
   CardAction,
   CardBody,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./Card";
-export type {
-  AccentConfig,
-  CardAppearance,
-  CardMode,
-  CardPattern,
-  CardV2Props,
-  CardVariant,
-  ContentOptions,
-  HoverCardOptions,
-  HoverOverlayOptions,
-  ProjectOptions,
-  RevealLabels,
-  RevealOptions,
-  SpotlightOptions,
-  TextRevealOptions,
-  ToolsOptions,
-} from "./types";
+} from "./CardParts";
+export { CardProject, type CardProjectMedia, type CardProjectProps } from "./CardProject";
+export { CollectionCard, type CollectionCardProps } from "./CollectionCard";
+export { cardVariants } from "./styles";
+export type { CardLayout, CardProps, CardType } from "./types";

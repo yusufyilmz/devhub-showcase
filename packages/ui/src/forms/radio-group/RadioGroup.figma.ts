@@ -1,21 +1,15 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=232-3922
-// source=packages/ui/src/forms/radio-group/radio-group.tsx
+// source=packages/ui/src/forms/radio-group/RadioGroup.tsx
 // component=RadioGroup
 
 import figma from "figma";
 
-const instance = figma.selectedInstance;
-const options = instance.getSlot("Options");
-const selected = instance.findConnectedInstances(
-  (option) =>
-    option.codeConnectId() === "mydevstudio-radio-group-item" &&
-    option.getPropertyValue("state") === "checked",
-)[0];
-const value = selected?.executeTemplate().metadata.props?.value;
-const { renderProp } = figma.helpers.react;
+const options = figma.selectedInstance.getSlot("Options#232:28");
 
 export default {
-  example: figma.code`<RadioGroup${renderProp("defaultValue", value)}>${options}</RadioGroup>`,
-  id: "mydevstudio-radio-group",
+  example: figma.code`<RadioGroup aria-label="Visibility" name="visibility" defaultValue="public">
+  ${options}
+</RadioGroup>`,
+  id: "mydevstudio-v2-radio-group",
   imports: ['import { RadioGroup } from "@shared/ui/radio-group";'],
 };

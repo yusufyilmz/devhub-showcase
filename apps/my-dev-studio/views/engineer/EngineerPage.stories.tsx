@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { getPortfolioResources } from "@shared/lib/services/portfolio";
 import { pageProfile } from "@shared/test-fixtures/page-profile";
 import type { PortfolioProfile } from "@shared/types";
-import { PortfolioStoryFrame } from "@shared/ui/storybook";
+import { PortfolioStoryFrame } from "@shared/ui_old/storybook";
 
 import { EngineerPage } from "@/views/engineer/EngineerPage";
 

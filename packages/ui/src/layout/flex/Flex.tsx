@@ -1,242 +1,157 @@
-import React from "react";
+import type { HTMLAttributes } from "react";
 
-import { cn } from "cn";
+import { cn } from "../../theme/cn";
 
-import { buildFlexStyle, isLayoutSizeToken } from "./flex-utils";
-import { buildFlexClassNames } from "./styles";
-import type { FlexProps } from "./types";
+export type FlexDirection = "row" | "column";
+export type FlexGap = "none" | "xs" | "sm" | "md" | "lg" | "xl";
+export type FlexPadding = "none" | "xs" | "sm" | "md" | "lg" | "xl";
+export type FlexBackground =
+  | "none"
+  | "card"
+  | "muted"
+  | "primary"
+  | "secondary"
+  | "accent"
+  | "success"
+  | "warning"
+  | "info"
+  | "destructive";
+export type FlexBorder = "none" | "subtle" | "primary" | "accent" | "destructive";
+export type FlexRadius = "none" | "sm" | "md" | "lg" | "xl" | "full";
+export type FlexShadow = "none" | "xs" | "sm" | "md" | "lg";
+export type FlexAlign = "start" | "center" | "end" | "stretch" | "baseline";
+export type FlexJustify = "start" | "center" | "end" | "between" | "around" | "evenly";
 
-export const Flex = React.forwardRef<HTMLDivElement, FlexProps>(
-  (
-    {
-      as: Component = "div",
-      className,
-      style,
-      inline,
-      direction,
-      tabletDirection,
-      mobileDirection,
-      horizontal,
-      vertical,
-      center,
-      wrap = false,
-      flex,
-      align,
-      justify,
-      alignContent,
-      textAlign,
-      padding,
-      paddingLeft,
-      paddingRight,
-      paddingTop,
-      paddingBottom,
-      paddingX,
-      paddingY,
-      margin,
-      marginLeft,
-      marginRight,
-      marginTop,
-      marginBottom,
-      marginX,
-      marginY,
-      gap,
-      top,
-      right,
-      bottom,
-      left,
-      mt,
-      mb,
-      ml,
-      mr,
-      mx,
-      my,
-      m,
-      width,
-      height,
-      maxWidth,
-      minWidth,
-      minHeight,
-      maxHeight,
-      fit,
-      fitWidth,
-      fitHeight,
-      fill,
-      fillWidth,
-      fillHeight,
-      fullWidth,
-      fullHeight,
-      aspectRatio,
-      position = "relative",
-      overflow,
-      overflowX,
-      overflowY,
-      zIndex,
-      cursor,
-      background,
-      border,
-      radius,
-      shadow,
-      children,
-      ...rest
-    },
-    ref,
-  ) => {
-    const flexStyle = buildFlexStyle({
-      aspectRatio,
-      bottom,
-      flex: flex === 0 || flex === 1 || flex === "0" || flex === "1" ? undefined : flex,
-      gap,
-      height: typeof height === "string" && isLayoutSizeToken(height) ? undefined : height,
-      left,
-      m,
-      margin,
-      marginBottom,
-      marginLeft,
-      marginRight,
-      marginTop,
-      marginX,
-      marginY,
-      maxHeight,
-      maxWidth,
-      mb,
-      minHeight,
-      minWidth,
-      ml,
-      mr,
-      mt,
-      mx,
-      my,
-      padding,
-      paddingBottom,
-      paddingLeft,
-      paddingRight,
-      paddingTop,
-      paddingX,
-      paddingY,
-      right,
-      style: { cursor, overflow, overflowX, overflowY, zIndex, ...style },
-      textAlign,
-      top,
-      width: typeof width === "string" && isLayoutSizeToken(width) ? undefined : width,
-    });
-
-    return (
-      <Component
-        className={cn(
-          buildFlexClassNames({
-            align,
-            alignContent,
-            background,
-            border,
-            bottom,
-            center,
-            direction,
-            fill,
-            fillHeight,
-            fillWidth,
-            fit,
-            fitHeight,
-            fitWidth,
-            flex,
-            fullHeight,
-            fullWidth,
-            gap,
-            height,
-            horizontal,
-            inline,
-            justify,
-            left,
-            m,
-            margin,
-            marginBottom,
-            marginLeft,
-            marginRight,
-            marginTop,
-            marginX,
-            marginY,
-            maxHeight,
-            maxWidth,
-            mb,
-            ml,
-            mobileDirection,
-            mr,
-            mt,
-            mx,
-            my,
-            padding,
-            paddingBottom,
-            paddingLeft,
-            paddingRight,
-            paddingTop,
-            paddingX,
-            paddingY,
-            position,
-            radius,
-            right,
-            shadow,
-            tabletDirection,
-            top,
-            vertical,
-            width,
-            wrap,
-          }),
-          className,
-        )}
-        data-slot="flex"
-        ref={ref}
-        style={flexStyle}
-        {...rest}
-      >
-        {children}
-      </Component>
-    );
-  },
-);
-
-Flex.displayName = "Flex";
-
-export function FlexRow({ className, ...props }: Omit<FlexProps, "direction">) {
-  return <Flex className={className} direction="row" {...props} />;
+export interface FlexProps extends HTMLAttributes<HTMLElement> {
+  align?: FlexAlign;
+  as?: "div" | "section" | "nav" | "ul" | "ol";
+  /** Surface colour with its matching text colour. Default: none. */
+  background?: FlexBackground;
+  border?: FlexBorder;
+  /** Centres the children on both axes. */
+  center?: boolean;
+  direction?: FlexDirection;
+  gap?: FlexGap;
+  justify?: FlexJustify;
+  padding?: FlexPadding;
+  radius?: FlexRadius;
+  /** Up to `lg`: larger shadows are not part of the system. */
+  shadow?: FlexShadow;
+  wrap?: boolean;
 }
 
-export function FlexCol({ className, ...props }: Omit<FlexProps, "direction">) {
-  return <Flex className={className} direction="column" {...props} />;
-}
+const directionClasses = {
+  column: "flex-col",
+  row: "flex-row",
+} satisfies Record<FlexDirection, string>;
 
-export function FlexCenter({ className, ...props }: Omit<FlexProps, "center">) {
-  return <Flex center className={className} {...props} />;
-}
+const gapClasses = {
+  lg: "gap-lg",
+  md: "gap-md",
+  none: "gap-0",
+  sm: "gap-sm",
+  xl: "gap-xl",
+  xs: "gap-xs",
+} satisfies Record<FlexGap, string>;
 
-export function FlexBetween({ className, ...props }: Omit<FlexProps, "horizontal">) {
-  return <Flex className={className} horizontal="between" {...props} />;
-}
+const paddingClasses = {
+  lg: "p-lg",
+  md: "p-md",
+  none: "p-0",
+  sm: "p-sm",
+  xl: "p-xl",
+  xs: "p-xs",
+} satisfies Record<FlexPadding, string>;
 
-export function FlexWrap({ className, ...props }: Omit<FlexProps, "wrap">) {
-  return <Flex className={className} wrap {...props} />;
-}
+const backgroundClasses = {
+  accent: "bg-accent text-accent-foreground",
+  card: "bg-card text-card-foreground",
+  destructive: "bg-destructive text-destructive-foreground",
+  info: "bg-info text-info-foreground",
+  muted: "bg-muted text-muted-foreground",
+  none: "",
+  primary: "bg-primary text-primary-foreground",
+  secondary: "bg-secondary text-secondary-foreground",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
+} satisfies Record<FlexBackground, string>;
 
-export function FlexSpaced({
+const borderClasses = {
+  accent: "border border-accent",
+  destructive: "border border-destructive",
+  none: "",
+  primary: "border border-primary",
+  subtle: "border border-border/75",
+} satisfies Record<FlexBorder, string>;
+
+const radiusClasses = {
+  full: "rounded-full",
+  lg: "rounded-lg",
+  md: "rounded-md",
+  none: "rounded-none",
+  sm: "rounded-sm",
+  xl: "rounded-xl",
+} satisfies Record<FlexRadius, string>;
+
+const shadowClasses = {
+  lg: "shadow-lg",
+  md: "shadow-md",
+  none: "shadow-none",
+  sm: "shadow-sm",
+  xs: "shadow-xs",
+} satisfies Record<FlexShadow, string>;
+
+const alignClasses = {
+  baseline: "items-baseline",
+  center: "items-center",
+  end: "items-end",
+  start: "items-start",
+  stretch: "items-stretch",
+} satisfies Record<FlexAlign, string>;
+
+const justifyClasses = {
+  around: "justify-around",
+  between: "justify-between",
+  center: "justify-center",
+  end: "justify-end",
+  evenly: "justify-evenly",
+  start: "justify-start",
+} satisfies Record<FlexJustify, string>;
+
+export function Flex({
+  align,
+  as: Component = "div",
+  background = "none",
+  border = "none",
+  center = false,
   className,
+  direction = "row",
+  gap = "md",
+  justify,
+  padding,
+  radius = "none",
+  shadow = "none",
+  wrap = false,
   ...props
-}: Omit<FlexProps, "horizontal" | "vertical" | "center">) {
-  return <Flex className={className} gap="md" horizontal="between" vertical="center" {...props} />;
-}
-
-export function FlexStack({ className, ...props }: Omit<FlexProps, "direction" | "gap">) {
-  return <Flex className={className} direction="column" gap="md" {...props} />;
-}
-
-export function FlexInline({
-  className,
-  ...props
-}: Omit<FlexProps, "direction" | "gap" | "inline" | "vertical">) {
+}: FlexProps) {
   return (
-    <Flex className={className} direction="row" gap="sm" inline vertical="center" {...props} />
+    <Component
+      {...props}
+      className={cn(
+        "flex min-w-0",
+        directionClasses[direction],
+        gapClasses[gap],
+        center && "items-center justify-center",
+        align && alignClasses[align],
+        justify && justifyClasses[justify],
+        padding && paddingClasses[padding],
+        backgroundClasses[background],
+        borderClasses[border],
+        radiusClasses[radius],
+        shadowClasses[shadow],
+        wrap && "flex-wrap",
+        className,
+      )}
+    />
   );
 }
-
-export function FlexGrid({ className, ...props }: Omit<FlexProps, "wrap" | "gap">) {
-  return <Flex className={className} gap="md" wrap {...props} />;
-}
-
-export type { FlexProps } from "./types";

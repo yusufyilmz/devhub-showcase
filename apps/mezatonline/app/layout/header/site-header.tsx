@@ -387,7 +387,7 @@ function AuctionSearch({
       <PopoverContent
         align="end"
         aria-label={label}
-        className={cn("max-w-[calc(100vw-1.5rem)]", overlayClassName)}
+        className={cn("max-w-[calc(100vw-1.5rem)] p-4", overlayClassName)}
         collisionPadding={12}
         sideOffset={8}
       >

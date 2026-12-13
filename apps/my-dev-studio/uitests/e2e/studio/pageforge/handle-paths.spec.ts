@@ -95,7 +95,7 @@ test("published authored pages own optional app paths and retain aliases without
     expect(published.status()).toBe(200);
     const html = await published.text();
     expect(html).toContain(`Authored ${slug}`);
-    expect(html.match(/<html[^>]*>/)?.[0]).not.toContain('data-brand="platform"');
+    expect(html.match(/<html[^>]*>/)?.[0]).not.toContain('data-theme="platform"');
     expect((await request.get(`/${handle}/missing-app`)).status()).toBe(404);
   }
   const duplicate = await rpc(

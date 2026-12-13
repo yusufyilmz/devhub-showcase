@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 import { playwrightTestSettings, requireTestSupabaseAdminKey } from "@shared/env/mezatonline-test";
 import { createClient } from "@supabase/supabase-js";
 
+import { chooseOption } from "./select-field.mjs";
+
 test("a small-screen visitor sees only a published member storefront", async ({
   browser,
   page,
@@ -54,8 +56,8 @@ test("a small-screen visitor sees only a published member storefront", async ({
     expect((await visitor.goto(`/en/${username}/edit`))?.status()).toBe(404);
     await page.getByRole("link", { name: "Edit storefront" }).click();
     await page.getByLabel("Biography").fill("Published biography");
-    await page.getByRole("combobox", { name: "Theme" }).selectOption("dark");
-    await page.getByLabel("Inventory layout").selectOption("grid");
+    await chooseOption(page.getByRole("combobox", { name: "Theme" }), "dark");
+    await chooseOption(page.getByLabel("Inventory layout"), "grid");
     await page.getByRole("button", { name: "Preview draft" }).click();
     await expect(page.getByRole("status")).toHaveText("Only you can see this preview.");
     await expect(page.getByText("Published biography")).toBeVisible();

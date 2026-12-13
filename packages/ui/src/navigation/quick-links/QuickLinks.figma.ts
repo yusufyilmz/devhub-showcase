@@ -5,12 +5,16 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const layout = instance.getEnum("layout", { column: "column", grid: "grid", row: undefined });
-const links = instance.getSlot("Links");
 const { renderProp } = figma.helpers.react;
+const layout = instance.getEnum("layout", {
+  column: "column",
+  grid: "grid",
+  row: "row",
+});
 
 export default {
-  example: figma.code`<QuickLinks aria-label="Quick links"${renderProp("layout", layout)}>${links}</QuickLinks>`,
-  id: "mydevstudio-quick-links",
+  example: figma.code`<QuickLinks${renderProp("layout", layout)} aria-label="Quick links">${instance.getSlot("Links#1336:45")}</QuickLinks>`,
+  id: "mydevstudio-v2-quick-links",
   imports: ['import { QuickLinks } from "@shared/ui/quick-links";'],
+  metadata: { nestable: true },
 };

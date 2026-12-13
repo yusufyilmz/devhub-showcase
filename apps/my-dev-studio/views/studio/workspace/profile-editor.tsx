@@ -50,72 +50,72 @@ import {
   portfolioTypes,
 } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/cards";
-import { AgentCompanion } from "@shared/ui/chat";
-import { studioEditorGuide } from "@shared/ui/chat/guides";
+import { Card } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { DraftPreviewPane } from "@shared/ui/portfolio/draft-preview-pane";
-import { DraftRecovery } from "@shared/ui/portfolio/draft-recovery";
-import { EditorGuidance } from "@shared/ui/portfolio/editor-guidance";
-import { EditorWorkspace } from "@shared/ui/portfolio/editor-workspace";
-import { ResponsivePortfolioPreview } from "@shared/ui/portfolio/preview";
-import { ProfileFields } from "@shared/ui/portfolio/profile-fields";
-import type { SetupStep } from "@shared/ui/portfolio/recovery-types";
-import { StudioHeading } from "@shared/ui/portfolio/studio-heading";
-import { useDraftRecovery } from "@shared/ui/portfolio/use-draft-recovery";
-import { usePortfolioHistory } from "@shared/ui/portfolio/use-portfolio-history";
-import { StudioButton } from "@shared/ui/studio-button";
+import { AgentCompanion } from "@shared/ui_old/chat";
+import { studioEditorGuide } from "@shared/ui_old/chat/guides";
+import { DraftPreviewPane } from "@shared/ui_old/portfolio/draft-preview-pane";
+import { DraftRecovery } from "@shared/ui_old/portfolio/draft-recovery";
+import { EditorGuidance } from "@shared/ui_old/portfolio/editor-guidance";
+import { EditorWorkspace } from "@shared/ui_old/portfolio/editor-workspace";
+import { ResponsivePortfolioPreview } from "@shared/ui_old/portfolio/preview";
+import { ProfileFields } from "@shared/ui_old/portfolio/profile-fields";
+import type { SetupStep } from "@shared/ui_old/portfolio/recovery-types";
+import { useDraftRecovery } from "@shared/ui_old/portfolio/use-draft-recovery";
+import { usePortfolioHistory } from "@shared/ui_old/portfolio/use-portfolio-history";
+
+import { StudioPageHeading } from "@/views/studio/studio-page-heading";
 
 import type { SetupPosition } from "./portfolio-setup";
 
 // Keep the initial Profile editor lightweight; inactive tab bodies are separate chunks.
 const CustomSectionsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.CustomSectionsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.CustomSectionsEditor),
   { loading: () => null },
 );
 const EducationEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.EducationEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.EducationEditor),
   { loading: () => null },
 );
 const ExperienceEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.ExperienceEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.ExperienceEditor),
   { loading: () => null },
 );
 const LanguagesEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.LanguagesEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.LanguagesEditor),
   { loading: () => null },
 );
 const ProjectsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.ProjectsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.ProjectsEditor),
   { loading: () => null },
 );
 const SectionOrderEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionOrderEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionOrderEditor),
   { loading: () => null },
 );
 const SectionSettingsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionSettingsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionSettingsEditor),
   { loading: () => null },
 );
 const SectionTemplatesEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionTemplatesEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionTemplatesEditor),
   { loading: () => null },
 );
 const SkillsEditor = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SkillsEditor),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SkillsEditor),
   { loading: () => null },
 );
 const SectionsSettings = dynamic(
-  () => import("@shared/ui/section-editors").then((module) => module.SectionsSettings),
+  () => import("@shared/ui_old/section-editors").then((module) => module.SectionsSettings),
   { loading: () => null },
 );
 const GoogleImportEditor = dynamic(
-  () => import("@shared/ui/google-import").then((module) => module.GoogleImportEditor),
+  () => import("@shared/ui_old/google-import").then((module) => module.GoogleImportEditor),
   { loading: () => null },
 );
 const AppearanceEditor = dynamic(
-  () => import("@shared/ui/theme/studio").then((module) => module.AppearanceEditor),
+  () => import("@shared/ui_old/theme/studio").then((module) => module.AppearanceEditor),
   { loading: () => null },
 );
 const AiAssistantEditor = dynamic(
@@ -131,7 +131,7 @@ const CvImportEditor = dynamic(
   { loading: () => null },
 );
 const CvSettingsEditor = dynamic(
-  () => import("@shared/ui/studio").then((module) => module.CvSettingsEditor),
+  () => import("@shared/ui_old/studio").then((module) => module.CvSettingsEditor),
   { loading: () => null },
 );
 const PrivateCvVersions = dynamic(
@@ -152,18 +152,20 @@ const PortfolioSetup = dynamic(
 );
 const FieldVisibilityEditor = dynamic(
   () =>
-    import("@shared/ui/portfolio/field-visibility").then((module) => module.FieldVisibilityEditor),
+    import("@shared/ui_old/portfolio/field-visibility").then(
+      (module) => module.FieldVisibilityEditor,
+    ),
   { loading: () => null },
 );
 const LanguageSettingsEditor = dynamic(
   () =>
-    import("@shared/ui/portfolio/language-settings").then(
+    import("@shared/ui_old/portfolio/language-settings").then(
       (module) => module.LanguageSettingsEditor,
     ),
   { loading: () => null },
 );
 const LayoutEditor = dynamic(
-  () => import("@shared/ui/studio").then((module) => module.LayoutEditor),
+  () => import("@shared/ui_old/studio").then((module) => module.LayoutEditor),
   { loading: () => null },
 );
 
@@ -424,9 +426,9 @@ export function ProfileEditor({
   const view = workspaceView;
   const editorActions = (
     <>
-      <StudioButton disabled={!canSave} type="submit">
+      <Button disabled={!canSave} type="submit">
         {busy ? "Saving…" : "Save changes"}
-      </StudioButton>
+      </Button>
       <Button
         disabled={busy}
         onClick={() => {
@@ -495,19 +497,19 @@ export function ProfileEditor({
             items: group.items.filter((item) => availableTabs.includes(item)),
           }))}
           heading={
-            <StudioHeading
+            <StudioPageHeading
               actions={
                 <>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <StudioButton
+                    <Button
                       disabled={editorDisabled}
                       onClick={arrangeLayout}
                       type="button"
                       variant="subtle"
                     >
                       Arrange layout
-                    </StudioButton>
-                    <StudioButton
+                    </Button>
+                    <Button
                       disabled={editorDisabled}
                       onClick={
                         saved.profile.templateChosen === false
@@ -520,10 +522,10 @@ export function ProfileEditor({
                       {saved.profile.templateChosen === false
                         ? "Resume setup"
                         : "Start from scratch"}
-                    </StudioButton>
-                    <StudioButton href="/studio/billing" variant="subtle">
+                    </Button>
+                    <Button href="/studio/billing" variant="subtle">
                       Plan and usage
-                    </StudioButton>
+                    </Button>
                   </div>
                   <div
                     className="studio-editor-actions [display:flex] [flex-wrap:wrap] [gap:10px] [align-items:center] [&[hidden]]:[display:none]"
@@ -548,7 +550,7 @@ export function ProfileEditor({
                 <span>{dirty ? "You have unsaved changes" : "All changes saved"}</span>
                 <span className="border-l border-border pl-3.5">Revision {saved.revision}</span>
               </div>
-            </StudioHeading>
+            </StudioPageHeading>
           }
           notice={workspaceNotice(recovery, busy, message)}
           onNavigate={(next) => {
@@ -643,7 +645,7 @@ export function ProfileEditor({
             <p>
               Save your draft to update your CV. Publish separately to update the public version.
             </p>
-            <StudioButton
+            <Button
               disabled={!canSave}
               onClick={() => {
                 if (window.confirm("Discard unpublished changes?")) {
@@ -661,7 +663,7 @@ export function ProfileEditor({
               variant="subtle"
             >
               Discard changes
-            </StudioButton>
+            </Button>
           </footer>
           <details className="editor-draft-tools [padding-top:20px] [margin-top:28px] [border-top:1px_solid_var(--border)] [&_>_summary]:[font-size:13px] [color:var(--muted-foreground)] [cursor:pointer] [&[open]_>_summary]:[margin-bottom:16px]">
             <summary>Draft tools · checklist, undo & recovery</summary>
@@ -814,7 +816,7 @@ function SharingSettings({
   managed: boolean;
 }) {
   return (
-    <Card asChild layout="plain" surface="portfolio">
+    <Card asChild layout="plain">
       <div className="editor-card mb-[18px] rounded-[14px] border border-border bg-card p-7 max-[767px]:p-[18px] studio-sharing my-6 flex flex-wrap items-center gap-4 [&_label]:flex [&_label]:items-center [&_label]:gap-2.5 [&_input]:w-auto [&_p]:w-full [&_p]:text-[13px] [&_p]:text-muted-foreground">
         <LibraryLabel htmlFor="cv-username">Username</LibraryLabel>
         <Input
@@ -835,9 +837,9 @@ function SharingSettings({
           The public link changes only when you publish the saved username.
         </p>
         {publication}
-        <StudioButton href={downloadHref} variant="subtle">
+        <Button href={downloadHref} variant="subtle">
           Download my saved CV
-        </StudioButton>
+        </Button>
       </div>
     </Card>
   );

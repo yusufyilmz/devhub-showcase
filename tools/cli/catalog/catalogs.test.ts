@@ -153,6 +153,19 @@ describe("workspace catalog generation", () => {
     expect(() => generateCatalogs({ root })).toThrow("Unknown catalog marker");
     expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
   });
+  it.each(["@shared/ui", "@shared/ui_old"])(
+    "renders the UI registry in %s catalogs",
+    (packageName) => {
+      write("packages/example/package.json", manifest(packageName));
+      write(
+        "packages/example/catalog.template.md",
+        "# UI catalog\n\nSections: <!-- registry:section-count -->\n",
+      );
+      generateCatalogs({ root });
+      expect(read("packages/example/CATALOG.md")).toMatch(/^Sections: \d+$/m);
+      expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
+    },
+  );
   it("rejects symlinked output and unsafe workspace paths", () => {
     const outside = fs.mkdtempSync(path.join(os.tmpdir(), "catalog-outside-"));
     try {
@@ -215,5 +228,19 @@ describe("workspace catalog generation", () => {
     expect(run("--check").status).toBe(0);
     expect(run("--package", "unknown").status).toBe(2);
     expect(run("--unknown").status).toBe(2);
+  });
+  it("supports short help and gives a scoped regeneration command for stale catalogs", () => {
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
+    const help = run("-h");
+    expect(help.status).toBe(0);
+    expect(help.stdout).toContain("--check");
+
+    const check = run("--check", `--root=${root}`, "--package=@shared/example");
+    expect(check.status, check.stderr).toBe(1);
+    expect(check.stderr).toContain("packages/example");
+    expect(check.stderr).toContain("pnpm generate:catalogs --package=@shared/example");
+    expect(check.stderr).toContain(root);
+    expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
   });
 });

@@ -8,8 +8,8 @@
   "exports": {
     "./foundation.css": "./src/foundation.css",
     "./tokens.css": "./src/tokens/index.css",
-    "./platform.css": "./src/tokens/platform.css",
-    "./portfolio.css": "./src/tokens/portfolio.css",
+    "./platform.css": "./src/tokens/color/platform.css",
+    "./portfolio.css": "./src/tokens/color/portfolio.css",
     "./platform-rgb.css": "./src/foundation/platform-rgb.css",
     "./sidebar.css": "./src/foundation/sidebar.css",
     "./browser-base.css": "./src/foundation/browser-base.css",

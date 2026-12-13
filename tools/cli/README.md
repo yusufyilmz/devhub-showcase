@@ -43,7 +43,7 @@ pnpm --filter @shared/cli test:lookup
 - `design`: sections in `DESIGN.md` (or `.ai/DESIGN.md` for bundled projects), with their introduction, parent prerequisites and named global constraints.
 - `symbol`: exact, case-sensitive declared public export names from `.ai/manifest.json`, or native workspace package export targets and relative source barrels. Native parsing never executes project modules. Unexpanded wildcard package paths and external star re-exports are counted as unresolved; this is discovery evidence, not a substitute for type checking.
 - `capability`: verified compact capability rows for `.ai` bundles; native repositories use catalog excerpts. Catalog prose does not establish a working public import: check `symbol` and the package export map.
-- `figma`: bounded records from the [Figma inventories](../../docs/designs/figma-ledgers.md). `ledger` is an alias.
+- `figma`: current component families from the [migration register](../../docs/designs/figma-ledgers.md#look-up-a-record). `ledger` is an alias.
 - `section`: retrieves a complete current record using its opaque ID. Edits invalidate IDs for the affected source; cursors also bind to the complete scanned snapshot and filters.
 
 Text searches use case-insensitive lexical AND matching; every word must appear in the record's searchable title, description, content or source path. Try fewer keywords if nothing matches. Exact symbol misses return suggestions separately from verified matches. The default root is the nearest ancestor with `pnpm-workspace.yaml` or `.ai`; `--root` selects a project explicitly.
@@ -123,6 +123,6 @@ Add `catalog.template.md` only when a package needs hand-written explanations. S
 
 `--check` is read-only: it fails when a catalog or a local source template is missing or outdated, without creating files. Normal generation writes only changed files. Every package is validated before writing, and symlinked outputs and templates are rejected.
 
-`--package <name>` selects an exact workspace package; `--root <path>` selects a different workspace. Exit codes are 0 for success, 1 for stale catalogs in check mode and 2 for invalid arguments/configuration. `generate:ui-catalog` and `check:ui-catalog` remain aliases selecting `@shared/ui`. The root `pnpm check` now checks all catalogs.
+`--package <name>` selects an exact workspace package and `--root <path>` selects a different workspace. Both accept `--flag=value`. Run `pnpm generate:catalogs --help` for the available options. Check mode prints a regeneration command with the selected package and workspace. Exit codes are 0 for success, 1 for stale catalogs in check mode and 2 for invalid arguments or configuration. `generate:ui-catalog` and `check:ui-catalog` select `@shared/ui`. The root `pnpm check` checks all catalogs.
 
 Lookup catalog searches include generated catalogs under apps, packages and tools. See [catalog generation verification](../../docs/testing/manual-testing.md#catalog-generation).

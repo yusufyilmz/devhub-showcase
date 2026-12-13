@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { StudioButton } from "@shared/ui/studio-button";
+import { StudioButton } from "@shared/ui_old/studio-button";
 
 import { useAccountStatus, useAssignBilling } from "../provider/billing-context";
 import { AccountOverview, type AccountStatus } from "./account-overview";

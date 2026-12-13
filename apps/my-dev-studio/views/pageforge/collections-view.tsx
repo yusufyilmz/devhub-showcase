@@ -2,9 +2,8 @@ import type { PageForgeCollectionDraft } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { collectionsPath, releasePath, sitePath } from "@/services/pageforge/builder-paths";
 
@@ -163,12 +162,12 @@ export function CollectionsView({
     >
       <div className="grid gap-sm">
         <div className="flex flex-wrap gap-sm">
-          <StudioButton href={sitePath(siteId)} variant="link">
+          <Button href={sitePath(siteId)} variant="link">
             Site settings
-          </StudioButton>
-          <StudioButton href={releasePath(siteId)} variant="outline">
+          </Button>
+          <Button href={releasePath(siteId)} variant="outline">
             Review publication
-          </StudioButton>
+          </Button>
         </div>
         <h1 className="text-3xl font-semibold">Collections</h1>
       </div>
@@ -176,22 +175,22 @@ export function CollectionsView({
         <p role="status">{results[result as keyof typeof results]}</p>
       )}
       <nav aria-label="Collections" className="flex flex-wrap gap-sm">
-        <StudioButton
+        <Button
           aria-current={!collection ? "page" : undefined}
           href={collectionsPath(siteId)}
           variant="outline"
         >
           New collection
-        </StudioButton>
+        </Button>
         {collections.map(({ slug, title }) => (
-          <StudioButton
+          <Button
             aria-current={slug === collection?.slug ? "page" : undefined}
             href={collectionsPath(siteId, slug)}
             key={slug}
             variant="outline"
           >
             {title}
-          </StudioButton>
+          </Button>
         ))}
       </nav>
       <form action={save} className={panel} key={collection?.slug ?? "new"}>
@@ -242,24 +241,24 @@ export function CollectionsView({
         <>
           <section className={panel}>
             <h2 className="text-xl font-semibold">Entries</h2>
-            <StudioButton
+            <Button
               className="w-fit"
               href={collectionsPath(siteId, collection.slug)}
               variant="outline"
             >
               New entry
-            </StudioButton>
+            </Button>
             {collection.entries.length ? (
               <ul className="grid gap-xs">
                 {collection.entries.map(({ slug, status, title }) => (
                   <li key={slug}>
-                    <StudioButton
+                    <Button
                       aria-current={entry?.slug === slug ? "page" : undefined}
                       href={collectionsPath(siteId, collection.slug, slug)}
                       variant="link"
                     >
                       {title}
-                    </StudioButton>
+                    </Button>
                     <span>{statuses[status]}</span>
                   </li>
                 ))}

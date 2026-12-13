@@ -10,6 +10,9 @@ import type { AccountPreferencesData } from "./account-preferences-data";
 import { readAccountTheme } from "./account-theme";
 
 type Theme = ReturnType<typeof useThemeStore.getState>;
+// PATCH /api/account-preferences accepts up to 48 keys, including resets.
+const preferenceBatchSize = 48;
+
 function themePatch(next: Theme, previous: Theme) {
   const patch: Record<string, unknown> = {};
   if (next.activeMode !== previous.activeMode) patch.mode = next.activeMode;
@@ -43,8 +46,9 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
 
     async function save() {
       if (writing || !accountId || !Object.keys(pending).length) return;
-      const patch = pending;
-      pending = {};
+      const entries = Object.entries(pending);
+      const patch = Object.fromEntries(entries.slice(0, preferenceBatchSize));
+      pending = Object.fromEntries(entries.slice(preferenceBatchSize));
       writing = true;
       try {
         const response = await fetch("/api/account-preferences", {

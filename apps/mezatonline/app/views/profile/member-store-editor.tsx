@@ -15,7 +15,7 @@ import type { Locale, Messages } from "@mezatonline/i18n";
 import { Button } from "../../components/button";
 import { Input } from "../../components/input";
 import { Label } from "../../components/label";
-import { NativeSelect, NativeSelectOption } from "../../components/native-select";
+import { SelectField, SelectOption } from "../../components/select-field";
 import { Textarea } from "../../components/textarea";
 import { HeaderLink } from "../../layout/header/header-link";
 import { ShellLayout } from "../../layout/page/shell-layout";
@@ -23,8 +23,7 @@ import { StorefrontView } from "./storefront-view";
 
 type Item = PublicMemberStore["items"][number];
 
-const stageClassName =
-  "grid min-w-0 gap-3 rounded-xl border bg-secondary/25 px-4 pb-4 [&_[data-slot=native-select-wrapper]]:w-full";
+const stageClassName = "grid min-w-0 gap-3 rounded-xl border bg-secondary/25 px-4 pb-4";
 
 function publicationStatus(
   labels: Messages["storeEditor"],
@@ -182,45 +181,43 @@ export function MemberStoreEditor({
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="grid gap-2">
                 <Label htmlFor="store-layout">{labels.layout}</Label>
-                <NativeSelect
+                <SelectField
                   className="min-h-11"
                   id="store-layout"
                   name="layout"
-                  onChange={(event) => setLayout(event.target.value as MemberStoreDesign["layout"])}
+                  onValueChange={(next) => setLayout(next as MemberStoreDesign["layout"])}
                   value={layout}
                 >
-                  <NativeSelectOption value="classic">{labels.classic}</NativeSelectOption>
-                  <NativeSelectOption value="grid">{labels.grid}</NativeSelectOption>
-                </NativeSelect>
+                  <SelectOption value="classic">{labels.classic}</SelectOption>
+                  <SelectOption value="grid">{labels.grid}</SelectOption>
+                </SelectField>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="store-appearance">{labels.appearance}</Label>
-                <NativeSelect
+                <SelectField
                   className="min-h-11"
                   id="store-appearance"
                   name="appearance"
-                  onChange={(event) =>
-                    setAppearance(event.target.value as MemberStoreDesign["appearance"])
-                  }
+                  onValueChange={(next) => setAppearance(next as MemberStoreDesign["appearance"])}
                   value={appearance}
                 >
-                  <NativeSelectOption value="light">{labels.light}</NativeSelectOption>
-                  <NativeSelectOption value="dark">{labels.dark}</NativeSelectOption>
-                </NativeSelect>
+                  <SelectOption value="light">{labels.light}</SelectOption>
+                  <SelectOption value="dark">{labels.dark}</SelectOption>
+                </SelectField>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="store-accent">{labels.accent}</Label>
-                <NativeSelect
+                <SelectField
                   className="min-h-11"
                   id="store-accent"
                   name="accent"
-                  onChange={(event) => setAccent(event.target.value as MemberStoreDesign["accent"])}
+                  onValueChange={(next) => setAccent(next as MemberStoreDesign["accent"])}
                   value={accent}
                 >
-                  <NativeSelectOption value="indigo">{labels.indigo}</NativeSelectOption>
-                  <NativeSelectOption value="teal">{labels.teal}</NativeSelectOption>
-                  <NativeSelectOption value="amber">{labels.amber}</NativeSelectOption>
-                </NativeSelect>
+                  <SelectOption value="indigo">{labels.indigo}</SelectOption>
+                  <SelectOption value="teal">{labels.teal}</SelectOption>
+                  <SelectOption value="amber">{labels.amber}</SelectOption>
+                </SelectField>
               </div>
             </div>
           </fieldset>

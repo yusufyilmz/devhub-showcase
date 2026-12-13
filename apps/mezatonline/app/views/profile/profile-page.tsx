@@ -3,7 +3,6 @@ import type { MarketplaceSave } from "@shared/mezatonline-lib/repositories/marke
 import type { ProfileDetails } from "@shared/mezatonline-lib/repositories/profiles";
 import { isMemberUsername } from "@shared/mezatonline-lib/services/marketplace";
 import { Input as SharedInput } from "@shared/ui/input";
-import { NativeSelect } from "@shared/ui/native-select";
 import { CircleAlert } from "lucide-react";
 
 import type { Locale, Messages } from "@mezatonline/i18n";
@@ -15,6 +14,7 @@ import { Card, CardContent } from "../../components/card";
 import { DecorativeIcon } from "../../components/decorative-icon";
 import { Input } from "../../components/input";
 import { Label } from "../../components/label";
+import { SelectField, SelectOption } from "../../components/select-field";
 import { HeaderLink } from "../../layout/header/header-link";
 import { ShellLayout } from "../../layout/page/shell-layout";
 import type { MarketplaceSaveAction } from "../marketplace/marketplace-save-form";
@@ -122,19 +122,18 @@ export function ProfilePage({
                 <SharedInput name="lot" type="hidden" unstyled value={lot} />
                 <div className="grid gap-2">
                   <Label htmlFor="privacy-kind">{labels.privacyKind}</Label>
-                  <NativeSelect
+                  <SelectField
                     className="h-11 rounded-md border bg-background px-3"
                     defaultValue="access"
                     id="privacy-kind"
                     name="kind"
-                    unstyled
                   >
                     {Object.entries(labels.privacyKinds).map(([value, label]) => (
-                      <option key={value} value={value}>
+                      <SelectOption key={value} value={value}>
                         {label}
-                      </option>
+                      </SelectOption>
                     ))}
-                  </NativeSelect>
+                  </SelectField>
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="privacy-note">{labels.privacyNote}</Label>

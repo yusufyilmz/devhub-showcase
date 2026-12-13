@@ -15,7 +15,7 @@ test("homepage replaces the example without mounting the previous section", asyn
     }),
   });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", mode);
+  await expect(page.locator("html")).toHaveAttribute("data-mode", mode);
   const library = page.locator("#section-library");
   const search = library.getByRole("searchbox", { name: "Filter live section examples" });
   const tiles = library.getByRole("group", { name: "Section examples" });

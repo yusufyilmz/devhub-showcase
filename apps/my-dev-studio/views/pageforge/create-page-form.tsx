@@ -6,7 +6,6 @@ import { getMessages, type Locale } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
 
 type State = { title: string; error?: string };
 
@@ -40,9 +39,9 @@ export function CreatePageForm({
       id="admin-content"
       tabIndex={-1}
     >
-      <StudioButton className="w-fit" href={back} variant="link">
+      <Button className="w-fit" href={back} variant="link">
         {labels.back}
-      </StudioButton>
+      </Button>
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">{labels.create}</h1>
         <p className="text-muted-foreground">{siteTitle ?? labels.first}</p>

@@ -1,0 +1,146 @@
+/*
+ * data-border-effect="gradient | beam | reflective | shine" draws on ::before, so the element
+ * needs position: relative (and overflow: hidden for shine). The ring follows its radius and
+ * never takes the pointer. Reduced motion stops the beam and hides the shine.
+ */
+
+/* === Border and shine === */
+
+@property --effect-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Edge rings: paint the ::before, then cut the middle out so only the stroke shows. */
+:is(
+  [data-border-effect="gradient"],
+  [data-border-effect="beam"],
+  [data-border-effect="reflective"]
+)::before {
+  position: absolute;
+  inset: 0;
+  padding: var(--effect-border-width);
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+
+[data-border-effect="gradient"]::before {
+  background: linear-gradient(
+    var(--effect-gradient-angle),
+    var(--effect-gradient-start),
+    color-mix(in srgb, var(--effect-gradient-end) 65%, transparent),
+    var(--effect-gradient-end)
+  );
+  opacity: var(--effect-gradient-opacity);
+}
+
+/* A short beam travels around a faint base ring. */
+[data-border-effect="beam"]::before {
+  padding: var(--effect-beam-width);
+  background:
+    conic-gradient(
+      from var(--effect-beam-angle),
+      transparent 0% 62%,
+      color-mix(in srgb, var(--effect-gradient-start) 70%, transparent) 76%,
+      var(--effect-gradient-end) 86%,
+      transparent 100%
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--effect-gradient-start) var(--effect-beam-track-opacity), transparent)
+        0 0
+    );
+  opacity: var(--effect-beam-intensity);
+}
+
+/* Light catches the top-left edge and fades along the sides. */
+[data-border-effect="reflective"]::before {
+  background: linear-gradient(
+    var(--effect-gradient-angle),
+    color-mix(in srgb, var(--foreground) 55%, transparent) 0%,
+    color-mix(in srgb, var(--foreground) 12%, transparent) 34%,
+    color-mix(in srgb, var(--foreground) 40%, transparent) 55%,
+    color-mix(in srgb, var(--foreground) 18%, transparent) 100%
+  );
+  opacity: var(--effect-reflective-opacity);
+}
+
+/* A soft highlight band that sweeps across once. */
+[data-border-effect="shine"]::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(
+    var(--effect-shine-angle),
+    transparent 30%,
+    color-mix(in srgb, var(--effect-shine-color) var(--effect-shine-strength), transparent) 48%,
+    transparent 59%
+  );
+  opacity: var(--effect-shine-opacity);
+  translate: -100% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-border-effect="beam"]::before {
+    animation: effect-border-beam calc(var(--effect-beam-duration) * var(--recipe-loop)) linear
+      infinite;
+  }
+
+  /* Sweeps once on load, and again each time the parent is hovered or focused. */
+  [data-border-effect="shine"]::before {
+    animation: effect-border-shine
+      calc(var(--effect-shine-duration) * var(--effect-duration-multiplier))
+      var(--effect-shine-easing) both;
+  }
+
+  :is(:hover, :focus-within) > [data-border-effect="shine"]::before,
+  [data-border-effect="shine"]:is(:hover, :focus-within)::before {
+    animation-name: effect-border-shine-again;
+  }
+}
+
+/* Reduced motion: the beam stays still and the shine is not drawn. */
+@media (prefers-reduced-motion: reduce) {
+  [data-border-effect="beam"]::before {
+    --effect-beam-angle: var(--effect-beam-rest-angle);
+  }
+
+  [data-border-effect="shine"]::before {
+    display: none;
+  }
+}
+
+:is([data-transition="none"], [data-animation="none"]) [data-border-effect]::before {
+  animation: none;
+}
+
+@keyframes effect-border-beam {
+  to {
+    --effect-beam-angle: 360deg;
+  }
+}
+
+@keyframes effect-border-shine {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+
+/* Same motion under a new name, so the browser restarts it on hover. */
+@keyframes effect-border-shine-again {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}

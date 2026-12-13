@@ -1,1 +1,1 @@
-export { ChatBubble, type ChatBubbleProps } from "./ChatBubble";
+export { ChatBubble, type ChatBubbleProps, chatBubbleVariants } from "./ChatBubble";

@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=216-2742
-// source=packages/ui/src/forms/slider/slider.tsx
+// source=packages/ui/src/forms/slider/Slider.tsx
 // component=Slider
 
 import figma from "figma";
@@ -9,12 +9,12 @@ const orientation = instance.getEnum("orientation", {
   horizontal: "horizontal",
   vertical: "vertical",
 });
-const value = instance.getEnum("type", { range: "[25, 75]", single: "[50]" });
-const disabled = instance.getEnum("state", { disabled: true, enabled: undefined });
+const type = instance.getEnum("type", { range: true, single: undefined });
+const state = instance.getPropertyValue("state");
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<Slider defaultValue={${value}}${renderProp("orientation", orientation)}${renderProp("disabled", disabled)} />`,
-  id: "mydevstudio-slider",
+  example: figma.code`<Slider aria-label="Volume" ${type ? "defaultValue={[20, 80]}" : "defaultValue={[50]}"}${renderProp("orientation", orientation)}${renderProp("disabled", state === "disabled" ? true : undefined)} />`,
+  id: "mydevstudio-v2-slider",
   imports: ['import { Slider } from "@shared/ui/slider";'],
 };

@@ -5,13 +5,18 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
-const loading = instance.getEnum("state", { filtered: false, idle: false, loading: true });
 const { renderProp } = figma.helpers.react;
-const props = figma.code`${renderProp("layout", layout)}${renderProp("loading", loading)}`;
+const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
+const state = instance.getEnum("state", { filtered: "filtered", idle: "idle", loading: "loading" });
+const filters = instance.getBoolean("Show filters")
+  ? " categories={categories} selectedCategory={category} onCategoryChange={setCategory}"
+  : "";
+const showStatus = instance.getBoolean("Show result status");
+const resultCount = showStatus && state !== "loading" ? " resultCount={resultCount}" : "";
+const statusProp = showStatus ? "" : " showResultStatus={false}";
 
 export default {
-  example: figma.code`<SearchFilterToolbar${props} categories={categories} query="" selectedCategory="All" />`,
-  id: "mydevstudio-search-filter-toolbar",
-  imports: ['import { SearchFilterToolbar } from "@shared/ui/editors";'],
+  example: figma.code`<SearchFilterToolbar${renderProp("layout", layout)}${state === "loading" ? " loading" : ""}${state === "filtered" ? " onReset={clearFilters}" : ""}${filters}${resultCount}${statusProp} query={query} onQueryChange={setQuery} />`,
+  id: "mydevstudio-v2-search-filter-toolbar",
+  imports: ['import { SearchFilterToolbar } from "@shared/ui/search-filter-toolbar";'],
 };

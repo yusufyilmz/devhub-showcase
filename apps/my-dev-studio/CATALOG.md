@@ -47,6 +47,7 @@ No public package export map or main entry is declared.
 | `@shared/trello`            | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
+| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
 | `lucide-react`              | `^1.87.0`        | dependencies    |

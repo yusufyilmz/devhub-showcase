@@ -3,17 +3,17 @@
 import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/services/cv-import";
 import type { PortfolioProfile } from "@shared/types";
 import { profileSchema } from "@shared/types";
+import { Button } from "@shared/ui/button";
 import { Checkbox } from "@shared/ui/checkbox";
-import { EditorField, LinesField } from "@shared/ui/forms";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { EditorField, LinesField } from "@shared/ui_old/forms";
 import {
   EducationEditor,
   ExperienceEditor,
   LanguagesEditor,
   ProjectsEditor,
   SkillsEditor,
-} from "@shared/ui/sections";
-import { StudioButton } from "@shared/ui/studio-button";
+} from "@shared/ui_old/sections";
 
 const labels: Record<CvImportGroup, string> = {
   about: "About",
@@ -133,9 +133,9 @@ export function CvImportReview({
           </ul>
         </div>
       )}
-      <StudioButton disabled={!selected.length} onClick={onApply} type="button">
+      <Button disabled={!selected.length} onClick={onApply} type="button">
         Apply reviewed details to draft
-      </StudioButton>
+      </Button>
       <p>Applying does not save or publish. Use Save changes when your draft is ready.</p>
     </section>
   );

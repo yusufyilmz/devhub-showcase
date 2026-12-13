@@ -8,11 +8,11 @@ import { calendarRange } from "@shared/lib/services/calendar";
 import type { taskMutation } from "@shared/lib/services/studio-calendar";
 import type { CalendarItem, TaskDraft } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/cards";
-import { Dialog, DialogContent, DialogTitle } from "@shared/ui/dialog";
+import { Card } from "@shared/ui/card";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
-import { AgendaItem, CalendarGrid, DayAgenda, TaskForm } from "@shared/ui/planning";
+import { Dialog, DialogContent, DialogTitle } from "@shared/ui_old/dialog";
+import { NativeSelect } from "@shared/ui_old/native-select";
+import { AgendaItem, CalendarGrid, DayAgenda, TaskForm } from "@shared/ui_old/planning";
 import { dateKey, dateLabel } from "@shared/utils/date";
 
 import type { CalendarData, StudioTask } from "@/services/calendar/contracts";
@@ -410,7 +410,7 @@ function SelectedDay({
   tasks?: StudioTask[];
 }) {
   return (
-    <Card className="grid min-w-0 gap-4 p-3 sm:p-5" interaction="static" layout="plain">
+    <Card className="grid min-w-0 gap-4 p-3 sm:p-5" interaction="static" layout="custom">
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div className="grid gap-1">
           <h2 className="text-lg font-semibold">Day agenda</h2>

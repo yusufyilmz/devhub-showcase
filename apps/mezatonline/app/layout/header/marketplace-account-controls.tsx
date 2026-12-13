@@ -119,13 +119,14 @@ export function MarketplaceAccountControls({
         <form action={signOut} ref={form}>
           <Input name="locale" type="hidden" unstyled value={locale} />
           <DropdownMenuItem
+            data-variant="destructive"
+            destructive
+            icon={<DecorativeIcon icon={LogOut} />}
             onSelect={(event) => {
               event.preventDefault();
               form.current?.requestSubmit();
             }}
-            variant="destructive"
           >
-            <DecorativeIcon icon={LogOut} />
             {messages.common.signOut}
           </DropdownMenuItem>
         </form>

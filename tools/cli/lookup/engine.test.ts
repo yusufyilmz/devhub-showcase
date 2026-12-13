@@ -231,6 +231,32 @@ describe("read-only artifact lookup", () => {
     expect(record.versions[pkg]).toBe("6.2.0");
     expect(searchDesign("Synthetic recipe", { package: "@shared/absent", root }).exitCode).toBe(3);
   });
+  it("looks up one current Figma family without returning the v1 baseline or variant dump", () => {
+    const file = "docs/designs/ui-migration-register.csv";
+    fs.mkdirSync(path.join(root, "docs/designs"), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, file),
+      [
+        "record,figma_nodes,family,source,variants,v2_owner",
+        "v1 baseline,118:856,Legacy,old.ts,old,",
+        'family,118:856,"Button, ""primary""",actions/button/Button.tsx,"large\nlist",UIV2-009',
+        "family,117:474,Card,cards/card/Card.tsx,large,UIV2-021",
+      ].join("\r\n"),
+    );
+    const result = searchLedgers("118:856", { root });
+    expect(result.response.total).toBe(1);
+    const record = result.response.results[0]!;
+    expect(record.artifact).toBe(file);
+    expect(JSON.parse(record.content ?? "")).toEqual({
+      family: 'Button, "primary"',
+      figma_nodes: "118:856",
+      source: "actions/button/Button.tsx",
+      v2_owner: "UIV2-009",
+    });
+    expect(searchLedgers("actions/button", { root }).response.results[0]?.id).toBe(record.id);
+    expect(getArtifactSection(record.id, { root }).response.results[0]).toEqual(record);
+    expect(searchLedgers("Card", { root }).response.total).toBe(1);
+  });
   it("indexes JSON ledgers by row and retrieves a row by id without the whole file", () => {
     const rows = [
       { family: "actions/button", gaps: [], owner: "packages/ui" },

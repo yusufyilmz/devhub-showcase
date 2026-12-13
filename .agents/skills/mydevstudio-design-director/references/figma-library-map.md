@@ -73,9 +73,9 @@ These proposals contain fictional source copy and may include flattened one-off 
 
 ### Runtime references
 
-- [Storybook Services](https://yusufyilmz.github.io/devhub-showcase/?path=/story/ui-sections-services-section--default)
+- [Storybook Services](http://localhost:6006/?path=/story/storybook-guide-services-composition--inherited-theme)
 - [Live section explorer](https://mydevstudio.vercel.app/#section-library)
-- React ownership: `packages/ui/src/sections` and metadata in `packages/config`.
+- Use `packages/ui/src/sections` for shared composition and `packages/types` for document contracts.
 - Current source code and renderers win for shipped functionality; verified Figma masters and `DESIGN.md` for visual foundations.
 
 ### Prior creative direction

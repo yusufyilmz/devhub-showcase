@@ -1,4 +1,4 @@
-import "@shared/ui/globals.css";
+import "@shared/ui_old/globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -8,7 +8,7 @@ import { cache } from "react";
 import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
 import { LocaleProvider } from "@shared/i18n/react";
-import { StudioCompanion } from "@shared/ui/chat/studio-companion";
+import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
 
 import { AccountPreferences } from "@/services/account/account-preferences";
 import { readAccountPreferences } from "@/services/account/account-preferences-data";
@@ -104,8 +104,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     profile,
     documentLanguage,
     appearance,
-    defaultBrand,
     defaultTheme,
+    defaultMode,
     portfolioTheme,
     example,
   } = getPagePresentation(path, platform, snapshot, interfaceLocale);
@@ -126,7 +126,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
       customDomain={customDomain}
-      defaultBrand={defaultBrand}
+      defaultMode={defaultMode}
       defaultTheme={defaultTheme}
       documentLanguage={pageForge?.documentLanguage ?? documentLanguage}
       portfolioTheme={portfolioTheme}

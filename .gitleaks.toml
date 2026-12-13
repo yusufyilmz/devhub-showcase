@@ -17,5 +17,5 @@ paths = [
 description = "Figma file key in UI v2 effects snapshot"
 targetRules = ["generic-api-key"]
 paths = [
-  '''^tools/cli/checks/ui-v2-effects/figma-snapshot\.json$''',
+  '''^tools/cli/checks/ui-effects/figma-snapshot\.json$''',
 ]

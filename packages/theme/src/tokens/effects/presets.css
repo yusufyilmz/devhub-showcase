@@ -1,0 +1,209 @@
+/*
+ * Each data attribute selects values for the shared variables used by its recipe.
+ * These do not follow the effect intensity (Figma "Effects / Surfaces"); shadow opacities still
+ * scale with --shadow-level in the recipe.
+ */
+
+/* data-material="floating": the glass bar of the public site header. */
+[data-material="floating"] {
+  --floating-glass-opacity: 65%;
+  --floating-glass-blur: 80px;
+  --floating-glass-border-opacity: 7%;
+  --floating-glass-shadow-y: 8px;
+  --floating-glass-shadow-blur: 30px;
+  --floating-glass-shadow-spread: -12px;
+  --floating-glass-shadow-opacity: 18%;
+  --floating-glass-highlight-opacity: 15%;
+}
+
+/* data-motion="glow": primary halo on hover and focus. */
+[data-motion="glow"] {
+  --button-glow-blur: 8px;
+  --button-glow-spread: 2px;
+  --button-glow-opacity: 36%;
+  --button-glow-pressed-opacity: 12%;
+}
+
+/*
+ * data-background-effect. tint is the main glow, tint-soft a second glow,
+ * tint-fade the colour a glow fades through, detail the dots, lines or texture.
+ */
+[data-background-effect] {
+  --background-pattern-dot-spacing: 22px;
+  --background-pattern-dot-size: 0.75px;
+  --background-pattern-grid-spacing: 32px;
+  --background-pattern-line-width: 1px;
+  --background-effect-wash-duration: 1.35s;
+}
+
+[data-background-effect="aurora"] {
+  --background-effect-tint: 20%;
+  --background-effect-tint-soft: 10%;
+  --background-effect-detail: 23%;
+}
+
+[data-background-effect="mesh"] {
+  --background-effect-tint: 21%;
+  --background-effect-tint-soft: 17%;
+  --background-effect-detail: 7%;
+}
+
+[data-background-effect="orbs"] {
+  --background-effect-tint: 21%;
+  --background-effect-tint-soft: 13%;
+  --background-effect-tint-fade: 8%;
+}
+
+[data-background-effect="grid"] {
+  --background-effect-detail: 15%;
+}
+
+[data-background-effect="spotlight"] {
+  --background-effect-tint: 26%;
+  --background-effect-tint-fade: 8%;
+}
+
+[data-background-effect="waves"] {
+  --background-effect-tint: 17%;
+  --background-effect-detail: 38%;
+}
+
+[data-background-effect="grain"] {
+  --background-effect-tint: 14%;
+  --background-effect-detail: 12%;
+}
+
+[data-background-effect="milky-way"] {
+  --background-effect-detail: 28%;
+}
+
+[data-background-effect="platform"],
+[data-background-effect="login-orbit"] {
+  --background-effect-tint: 22%;
+  --background-effect-tint-fade: 12%;
+}
+
+/* data-background-image: tint strength and loop length per artwork. */
+[data-background-image="topo"] {
+  --background-image-opacity: 16%;
+  --background-image-duration: 30s;
+}
+
+[data-background-image="constellation"] {
+  --background-image-opacity: 55%;
+  --background-image-duration: 4s;
+}
+
+[data-background-image="triangles"] {
+  --background-image-opacity: 45%;
+  --background-image-duration: 90s;
+}
+
+[data-background-image="circuit"] {
+  --background-image-opacity: 40%;
+  --background-image-duration: 16s;
+}
+
+[data-background-image="rings"] {
+  --background-image-opacity: 60%;
+  --background-image-duration: 8s;
+}
+
+[data-background-image="blobs"] {
+  --background-image-opacity: 26%;
+  --background-image-duration: 12s;
+}
+
+/* Keep the artwork's own pitch and tint unless a pattern value is explicitly supplied. */
+@supports (opacity: attr(data-effect-pattern-opacity type(<percentage>))) {
+  [data-background-effect="grid"]:is([data-effect-pattern-size], [data-effect-pattern-size] *) {
+    --background-pattern-grid-spacing: var(--effect-pattern-size);
+  }
+  :is([data-background-effect="aurora"], [data-background-effect="milky-way"]):is(
+    [data-effect-pattern-gap],
+    [data-effect-pattern-gap] *
+  ) {
+    --background-pattern-dot-spacing: var(--effect-pattern-gap);
+  }
+  :is(
+    [data-background-effect="grid"],
+    [data-background-effect="aurora"],
+    [data-background-effect="milky-way"]
+  ):is([data-effect-pattern-opacity], [data-effect-pattern-opacity] *) {
+    --background-effect-detail: var(--effect-pattern-opacity);
+  }
+}
+
+/* Resolve derived values on the consuming element so nested overrides take effect. */
+:is([data-hover], [data-pointer], [data-reveal], [data-text-effect], [data-transition-effect]) {
+  --recipe-duration: calc(var(--effect-motion-duration) * var(--effect-duration-multiplier));
+}
+
+:is([data-reveal], [data-text-effect="word-in"]) {
+  --recipe-delay: calc(
+    (var(--effect-motion-delay) + var(--stagger-index, 0) * var(--effect-motion-stagger)) *
+    var(--effect-duration-multiplier)
+  );
+}
+
+[data-reveal] {
+  --recipe-distance: calc(var(--effect-reveal-distance) * var(--effect-distance-multiplier));
+}
+
+[data-hover="lift"] {
+  --recipe-translate: calc(var(--effect-motion-translate) * var(--effect-distance-multiplier));
+  --recipe-scale: calc(
+    (var(--effect-motion-scale) - 1) *
+    var(--effect-distance-multiplier) *
+    var(--effect-allow-motion)
+  );
+}
+
+[data-pointer] {
+  --recipe-pointer: calc(var(--effect-allow-pointer-effects) * var(--effect-distance-multiplier));
+}
+
+:is([data-border-effect="beam"], [data-text-effect="gradient"], [data-marquee]) {
+  --recipe-loop: calc(var(--effect-duration-multiplier) * var(--effect-allow-continuous));
+}
+
+[data-text-effect="gradient"] {
+  --text-gradient-duration: 4s;
+}
+
+[data-marquee] {
+  --marquee-duration: 18s;
+}
+
+[data-transition-effect="crossfade"] {
+  --crossfade-duration: 400ms;
+}
+
+[data-mask="diagonal"] {
+  --mask-solid: 54%;
+  --mask-clear: 55%;
+}
+
+[data-mask="radial-reveal"] {
+  --mask-solid: 35%;
+  --mask-clear: 67%;
+}
+
+[data-lighting="ambient"] {
+  --lighting-strength: 45%;
+  --lighting-falloff: 34%;
+}
+
+[data-lighting="directional"] {
+  --lighting-strength: 45%;
+  --lighting-falloff: 17%;
+}
+
+[data-lighting="accent"] {
+  --lighting-strength: 55%;
+  --lighting-falloff: 26%;
+}
+
+[data-lighting="edge"] {
+  --lighting-strength: 60%;
+}

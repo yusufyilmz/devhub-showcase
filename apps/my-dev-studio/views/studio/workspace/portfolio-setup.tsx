@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import type { PortfolioProfile, PortfolioType } from "@shared/types";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
+import { Dialog, DialogContent } from "@shared/ui_old/dialog";
 
 import { SetupActions } from "./portfolio-setup/actions";
 import { SetupHeader } from "./portfolio-setup/header";

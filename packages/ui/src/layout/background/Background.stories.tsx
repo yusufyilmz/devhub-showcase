@@ -1,723 +1,541 @@
-import type React from "react";
+import type { ReactNode } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
-import { Button } from "../../actions/button";
-import { SectionFrame } from "../../sections/section/section-frame";
-import { Typography } from "../../typography";
-import { SectionHeading } from "../../typography/section-heading/SectionHeading";
-import { FlexCol } from "../flex";
 import {
-  Background,
-  CardBackground,
-  GlowBackground,
-  GradientBackground,
-  PatternBackground,
-  PrimaryBackground,
-} from "./Background";
+  effectCompositionNames,
+  surfaceBorderEffects,
+  surfaceLightings,
+  surfaceMaterials,
+} from "../../effects/surface/surface";
+import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { DemoSections, demoSectionIds, ScrollDemo } from "../../story-helpers/ScrollDemo";
+import { Background } from "./Background";
+import {
+  backgroundAnimations,
+  backgroundBlurs,
+  backgroundCustomGradientTypes,
+  backgroundDots,
+  backgroundEffects,
+  backgroundGradients,
+  backgroundGrids,
+  backgroundImages,
+  backgroundLines,
+  backgroundMasks,
+  backgroundOverlays,
+  backgroundPatterns,
+  backgroundSurfaces,
+} from "./styles";
+import type { BackgroundProps } from "./types";
 
-/**
- * Demo component showcasing the Background component with theme integration
- */
-const BackgroundDemo: React.FC = () => {
-  return (
-    <FlexCol gap="xl" padding="lg" width="full">
-      <Typography variant="h1">Background Component Demo</Typography>
-
-      {/* Basic Background Variants */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Basic Background Variants</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <Background className="p-4 rounded-lg" variant="default">
-            <Typography variant="h6">Default</Typography>
-            <Typography variant="body2">Default background variant</Typography>
-          </Background>
-
-          <Background className="p-4 rounded-lg" variant="primary">
-            <Typography variant="h6">Primary</Typography>
-            <Typography variant="body2">Primary background variant</Typography>
-          </Background>
-
-          <Background className="p-4 rounded-lg" variant="secondary">
-            <Typography variant="h6">Secondary</Typography>
-            <Typography variant="body2">Secondary background variant</Typography>
-          </Background>
-
-          <Background className="p-4 rounded-lg" variant="accent">
-            <Typography variant="h6">Accent</Typography>
-            <Typography variant="body2">Accent background variant</Typography>
-          </Background>
-
-          <Background className="p-4 rounded-lg" variant="card">
-            <Typography variant="h6">Card</Typography>
-            <Typography variant="body2">Card background variant</Typography>
-          </Background>
-
-          <Background className="p-4 rounded-lg" variant="muted">
-            <Typography variant="h6">Muted</Typography>
-            <Typography variant="body2">Muted background variant</Typography>
-          </Background>
-        </div>
-      </FlexCol>
-
-      {/* Pattern Backgrounds */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Pattern Backgrounds</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Background className="p-6 rounded-lg" pattern="dots" variant="card">
-            <Typography variant="h6">Dots Pattern</Typography>
-            <Typography variant="body2">Background with dots pattern</Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" pattern="grid" variant="card">
-            <Typography variant="h6">Grid Pattern</Typography>
-            <Typography variant="body2">Background with grid pattern</Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" pattern="diagonal" variant="card">
-            <Typography variant="h6">Diagonal Pattern</Typography>
-            <Typography variant="body2">Background with diagonal pattern</Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" pattern="stripes" variant="card">
-            <Typography variant="h6">Stripes Pattern</Typography>
-            <Typography variant="body2">Background with stripes pattern</Typography>
-          </Background>
-        </div>
-      </FlexCol>
-
-      {/* Gradient Backgrounds */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Gradient Backgrounds</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Background className="p-6 rounded-lg" gradient="rainbow">
-            <Typography className="text-white" variant="h6">
-              Rainbow Gradient
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Beautiful rainbow gradient
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" gradient="sunset">
-            <Typography className="text-white" variant="h6">
-              Sunset Gradient
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Warm sunset colors
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" gradient="ocean">
-            <Typography className="text-white" variant="h6">
-              Ocean Gradient
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Cool ocean blues
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" gradient="forest">
-            <Typography className="text-white" variant="h6">
-              Forest Gradient
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Natural forest greens
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" gradient="fire">
-            <Typography className="text-white" variant="h6">
-              Fire Gradient
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Hot fire colors
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" gradient="cosmic">
-            <Typography className="text-white" variant="h6">
-              Cosmic Gradient
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Mysterious cosmic colors
-            </Typography>
-          </Background>
-        </div>
-      </FlexCol>
-
-      {/* Overlay Effects */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Overlay Effects</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Background className="p-6 rounded-lg" overlay="subtle" variant="default">
-            <Typography className="text-white" variant="h6">
-              Subtle Overlay
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Subtle overlay effect
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" overlay="medium" variant="default">
-            <Typography className="text-white" variant="h6">
-              Medium Overlay
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Medium overlay effect
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" overlay="strong" variant="default">
-            <Typography className="text-white" variant="h6">
-              Strong Overlay
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Strong overlay effect
-            </Typography>
-          </Background>
-
-          <Background className="p-6 rounded-lg" overlay="gradient" variant="default">
-            <Typography className="text-white" variant="h6">
-              Gradient Overlay
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Gradient overlay effect
-            </Typography>
-          </Background>
-        </div>
-      </FlexCol>
-
-      {/* Animations */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Animated Backgrounds</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Background animation="pulse" className="p-6 rounded-lg" variant="default">
-            <Typography className="text-white" variant="h6">
-              Pulsing
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Pulsing animation
-            </Typography>
-          </Background>
-
-          <Background animation="bounce" className="p-6 rounded-lg" variant="accent">
-            <Typography className="text-white" variant="h6">
-              Bouncing
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Bouncing animation
-            </Typography>
-          </Background>
-
-          <Background animation="ping" className="p-6 rounded-lg" variant="success">
-            <Typography className="text-white" variant="h6">
-              Pinging
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Pinging animation
-            </Typography>
-          </Background>
-
-          <Background animation="glow" className="p-6 rounded-lg" variant="warning">
-            <Typography className="text-white" variant="h6">
-              Glowing
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Glowing animation
-            </Typography>
-          </Background>
-        </div>
-      </FlexCol>
-
-      {/* Blur Effects */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Blur Effects</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Background
-            blur="sm"
-            className="p-6 rounded-lg border border-white/20"
-            variant="transparent"
-          >
-            <Typography variant="h6">Small Blur</Typography>
-            <Typography variant="body2">Small backdrop blur effect</Typography>
-          </Background>
-
-          <Background
-            blur="md"
-            className="p-6 rounded-lg border border-white/20"
-            variant="transparent"
-          >
-            <Typography variant="h6">Medium Blur</Typography>
-            <Typography variant="body2">Medium backdrop blur effect</Typography>
-          </Background>
-
-          <Background
-            blur="lg"
-            className="p-6 rounded-lg border border-white/20"
-            variant="transparent"
-          >
-            <Typography variant="h6">Large Blur</Typography>
-            <Typography variant="body2">Large backdrop blur effect</Typography>
-          </Background>
-
-          <Background
-            blur="xl"
-            className="p-6 rounded-lg border border-white/20"
-            variant="transparent"
-          >
-            <Typography variant="h6">Extra Large Blur</Typography>
-            <Typography variant="body2">Extra large backdrop blur effect</Typography>
-          </Background>
-        </div>
-      </FlexCol>
-
-      {/* Convenience Components */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Convenience Components</Typography>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <PrimaryBackground className="p-6 rounded-lg">
-            <Typography className="text-white" variant="h6">
-              Primary Background
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Pre-configured primary background
-            </Typography>
-          </PrimaryBackground>
-
-          <CardBackground className="p-6 rounded-lg">
-            <Typography variant="h6">Card Background</Typography>
-            <Typography variant="body2">Pre-configured card background</Typography>
-          </CardBackground>
-
-          <GradientBackground className="p-6 rounded-lg">
-            <Typography className="text-white" variant="h6">
-              Gradient Background
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Pre-configured gradient background
-            </Typography>
-          </GradientBackground>
-
-          <PatternBackground className="p-6 rounded-lg">
-            <Typography variant="h6">Pattern Background</Typography>
-            <Typography variant="body2">Pre-configured pattern background</Typography>
-          </PatternBackground>
-        </div>
-      </FlexCol>
-
-      {/* Real-world Examples */}
-      <FlexCol gap="lg">
-        <Typography variant="h2">Real-world Examples</Typography>
-
-        {/* Hero Section */}
-        <Background
-          animation="pulse"
-          className="p-12 rounded-lg text-center"
-          gradient="sunset"
-          overlay="gradient"
-          variant="default"
-        >
-          <Typography className="text-white mb-4" variant="h1">
-            Welcome to Our Platform
-          </Typography>
-          <Typography className="text-white/90 mb-6" variant="body1">
-            Discover amazing features and start your journey with us
-          </Typography>
-          <Button size="lg" variant="secondary">
-            Get Started
-          </Button>
-        </Background>
-
-        {/* Glass Card */}
-        <Background
-          blur="xl"
-          className="p-8 border border-white/20"
-          overlay="subtle"
-          radius="lg"
-          shadow="lg"
-          variant="transparent"
-        >
-          <Typography className="text-white mb-4" variant="h3">
-            Glass Morphism Card
-          </Typography>
-          <Typography className="text-white/90" variant="body1">
-            This is a glass morphism effect with backdrop blur and subtle overlay. Perfect for
-            modern UI designs.
-          </Typography>
-        </Background>
-
-        {/* Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Background className="p-6" pattern="dots" radius="lg" shadow="md" variant="card">
-            <Typography className="mb-2" variant="h6">
-              Feature 1
-            </Typography>
-            <Typography variant="body2">
-              Description of the first feature with dot pattern background.
-            </Typography>
-          </Background>
-
-          <Background
-            className="p-6"
-            gradient="ocean"
-            overlay="medium"
-            radius="lg"
-            shadow="md"
-            variant="card"
-          >
-            <Typography className="text-white mb-2" variant="h6">
-              Feature 2
-            </Typography>
-            <Typography className="text-white/90" variant="body2">
-              Description of the second feature with ocean gradient.
-            </Typography>
-          </Background>
-
-          <Background animation="float" className="p-6" radius="lg" shadow="md" variant="card">
-            <Typography className="mb-2" variant="h6">
-              Feature 3
-            </Typography>
-            <Typography variant="body2">
-              Description of the third feature with floating animation.
-            </Typography>
-          </Background>
-        </div>
-      </FlexCol>
-    </FlexCol>
-  );
-};
+const frame = "h-72 w-full max-w-xl";
+const label = "relative p-lg text-sm font-medium";
+const radii = ["none", "sm", "md", "lg", "xl", "2xl", "full"] as const;
+const shadows = ["none", "xs", "sm", "md", "lg"] as const;
 
 const meta = {
-  component: BackgroundDemo,
-  parameters: { layout: "fullscreen" },
+  args: { children: <p className={label}>Foreground content</p>, className: frame },
+  argTypes: {
+    animation: { control: "select", options: [undefined, ...backgroundAnimations] },
+    blur: { control: "select", options: [undefined, ...backgroundBlurs] },
+    dots: { control: "select", options: [undefined, "fine", "wide"] },
+    effect: { control: "select", options: [undefined, ...backgroundEffects] },
+    grid: { control: "select", options: [undefined, "regular", "wide"] },
+    image: { control: "select", options: [undefined, ...backgroundImages] },
+    lines: { control: "select", options: [undefined, "regular", "wide"] },
+    mask: { control: "select", options: [undefined, "fixed-spotlight", "cursor-spotlight"] },
+    overlay: { control: "select", options: [undefined, ...backgroundOverlays] },
+    pattern: { control: "select", options: [undefined, ...backgroundPatterns] },
+    radius: { control: "select", options: [...radii] },
+    shadow: { control: "select", options: [...shadows] },
+    surface: { control: "select", options: [...backgroundSurfaces] },
+  },
+  component: Background,
+  parameters: { design: figmaDesign("740:8082"), layout: "padded" },
+  tags: ["autodocs"],
   title: "UI/Layout/Background",
-} satisfies Meta<typeof BackgroundDemo>;
+} satisfies Meta<typeof Background>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
-export const Demo: Story = {};
-
-export const NarrowCanvas: StoryObj<typeof meta> = {
-  ...Demo,
-  decorators: [
-    (Story) => (
-      <div style={{ maxWidth: 320, width: "100%" }}>
-        <Story />
-      </div>
-    ),
-  ],
+type Sample = {
+  label: string;
+  props: BackgroundProps;
+  detail?: string;
 };
 
-export const WideCanvas: StoryObj<typeof meta> = {
-  ...Demo,
-  decorators: [
-    (Story) => (
-      <div style={{ maxWidth: 960, width: "100%" }}>
-        <Story />
-      </div>
-    ),
-  ],
-};
+function samples<T extends string>(
+  values: readonly T[],
+  props: (value: T) => BackgroundProps,
+): Sample[] {
+  return values.map((value) => ({ label: value, props: props(value) }));
+}
 
-export const Aurora: Story = {
-  render: () => (
-    <Background
-      className="grid min-h-64 place-items-center border border-border/75 p-lg"
-      effect="aurora"
-    >
-      <div className="text-center">
-        <h2 className="font-semibold text-3xl">Your work, in focus</h2>
-        <p className="mt-2 text-muted-foreground">A soft accent wash with a dotted texture.</p>
-      </div>
-    </Background>
-  ),
-};
-
-/** GlowBackground on each surface it supports. Check Dark and Copper with the toolbar. */
-export const GlowVariants: Story = {
-  render: () => (
-    <div className="grid gap-md p-lg md:grid-cols-2">
-      {(["transparent", "default", "card", "muted"] as const).map((variant) => (
-        <GlowBackground
-          className="grid min-h-48 place-items-center border border-border/75 p-lg"
-          key={variant}
-          variant={variant}
-        >
-          <p className="font-medium">{variant}</p>
-        </GlowBackground>
-      ))}
-    </div>
-  ),
-};
-
-/** SectionFrame opt-in: `backgroundEffect="glow"`. The default stays `none`. */
-export const SectionFrameGlow: Story = {
-  render: () => (
-    <div className="grid gap-xl p-lg">
-      {(["plain", "card"] as const).map((surface) => (
-        <SectionFrame
-          backgroundEffect="glow"
-          heading={
-            <SectionHeading
-              description="An opt-in aurora behind one section."
-              id={`glow-${surface}`}
-              level={2}
-              title={`Glow on ${surface}`}
-            />
-          }
-          id={`frame-${surface}`}
-          key={surface}
-          surface={surface}
-        >
-          <p className="text-muted-foreground">Content stays above the decorative layer.</p>
-        </SectionFrame>
-      ))}
-    </div>
-  ),
-};
-
-export const SurfaceDetails: Story = {
-  render: () => (
-    <div className="grid max-w-lg gap-md p-lg">
-      <Background
-        animation="wiggle"
-        className="border border-border/75 p-md"
-        pattern="dots"
-        shadow="sm"
-        variant="card"
-      >
-        Patterned surface
-      </Background>
-      <Background className="p-md" gradient="secondary" variant="secondary">
-        Secondary gradient
-      </Background>
-    </div>
-  ),
-};
-
-const heroEffectCopy = {
-  grain: "Fine texture with a soft wash of light.",
-  grid: "Fine lines that fade toward the center.",
-  mesh: "Overlapping pools of light from opposite corners.",
-  orbs: "Two soft points of light.",
-  spotlight: "A single light source above the content.",
-  waves: "Three contours and a muted wash along the bottom edge.",
-} as const;
-
-function HeroEffectStory({ effect }: { effect: keyof typeof heroEffectCopy }) {
+function BackgroundGallery({ samples }: { samples: readonly Sample[] }) {
   return (
-    <Background
-      className="grid min-h-64 place-items-center border border-border/75 p-lg"
-      effect={effect}
-    >
-      <div className="text-center">
-        <h2 className="font-semibold text-3xl capitalize">{effect}</h2>
-        <p className="mt-2 text-muted-foreground">{heroEffectCopy[effect]}</p>
-      </div>
-    </Background>
+    <div className="grid w-full gap-sm sm:grid-cols-2 xl:grid-cols-3">
+      {samples.map(({ detail, label, props }) => (
+        <Background
+          className="grid min-h-64 min-w-0 place-items-center border border-border/75 p-lg"
+          key={label}
+          {...props}
+        >
+          <div className="relative min-w-0 text-center">
+            <p className="text-2xl font-semibold capitalize wrap-break-word">{label}</p>
+            {detail && <p className="mt-s text-sm">{detail}</p>}
+            {props.children}
+          </div>
+        </Background>
+      ))}
+    </div>
   );
 }
 
-export const PlatformGradient: Story = {
-  globals: { brand: "platform", mode: "dark" },
-  play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector('[data-slot="background"]')).toHaveClass(
-      "bg-[image:var(--platform-background-gradient)]",
-    );
-    await expect(canvasElement.querySelector("[data-background-effect]")).toBeNull();
-  },
-  render: () => (
-    <Background className="min-h-80 p-xl" gradient="platform">
-      <Typography variant="h2">Platform gradient</Typography>
+function GallerySection({ children, title }: { children: ReactNode; title: string }) {
+  return (
+    <section aria-label={title} className="grid min-w-0 gap-sm">
+      <h2 className="text-xl font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const dark = { brand: "default", mode: "dark", theme: "platform" } as const;
+const light = { ...dark, mode: "light" } as const;
+const heroEffects = ["waves", "mesh", "orbs", "grid", "spotlight", "grain"] as const;
+const heroGallery = <BackgroundGallery samples={samples(heroEffects, (effect) => ({ effect }))} />;
+
+const galleries = {
+  animations: (
+    <BackgroundGallery
+      samples={samples(backgroundAnimations, (animation) => ({ animation, surface: "card" }))}
+    />
+  ),
+  aurora: (
+    <BackgroundGallery
+      samples={samples(["transparent", "default", "card", "muted"], (surface) => ({
+        effect: "aurora",
+        surface,
+      }))}
+    />
+  ),
+  blurs: (
+    <BackgroundGallery
+      samples={samples(backgroundBlurs, (blur) => ({
+        children: (
+          <Background
+            aria-hidden
+            blur={blur}
+            className="mx-auto mt-sm size-24 border border-border/75"
+            radius="md"
+            surface="transparent"
+          />
+        ),
+        gradient: "rainbow",
+        pattern: "stripes",
+      }))}
+    />
+  ),
+  borders: (
+    <BackgroundGallery
+      samples={samples(surfaceBorderEffects, (borderEffect) => ({
+        borderEffect,
+        radius: "xl",
+        surface: "card",
+      }))}
+    />
+  ),
+  compositions: (
+    <BackgroundGallery
+      samples={samples(effectCompositionNames, (composition) => ({ composition, radius: "xl" }))}
+    />
+  ),
+  customGradients: (
+    <BackgroundGallery
+      samples={samples(backgroundCustomGradientTypes, (type) => ({ customGradient: { type } }))}
+    />
+  ),
+  dots: (
+    <BackgroundGallery samples={samples(backgroundDots, (dots) => ({ dots, surface: "card" }))} />
+  ),
+  effects: <BackgroundGallery samples={samples(backgroundEffects, (effect) => ({ effect }))} />,
+  gradients: (
+    <BackgroundGallery samples={samples(backgroundGradients, (gradient) => ({ gradient }))} />
+  ),
+  grid: (
+    <BackgroundGallery samples={samples(backgroundGrids, (grid) => ({ grid, surface: "card" }))} />
+  ),
+  images: (
+    <BackgroundGallery
+      samples={samples(backgroundImages, (image) => ({ image, surface: "card" }))}
+    />
+  ),
+  layerOptions: (
+    <BackgroundGallery
+      samples={[
+        {
+          detail: "Size 18, radius 1.5",
+          label: "Dots",
+          props: { dots: { radius: 1.5, size: 18 }, surface: "card" },
+        },
+        {
+          detail: "36 × 24 cells",
+          label: "Grid",
+          props: { grid: { height: 24, width: 36 }, surface: "card" },
+        },
+        {
+          detail: "35° angle, 14 px spacing",
+          label: "Lines",
+          props: { lines: { angle: 35, size: 14 }, surface: "card" },
+        },
+        {
+          detail: "Primary color, 60% opacity",
+          label: "Colored dots",
+          props: { dots: { color: "primary", opacity: 0.6, size: 14 }, surface: "card" },
+        },
+      ]}
+    />
+  ),
+  lighting: (
+    <BackgroundGallery
+      samples={samples(surfaceLightings, (lighting) => ({ lighting, surface: "card" }))}
+    />
+  ),
+  lines: (
+    <BackgroundGallery
+      samples={samples(backgroundLines, (lines) => ({ lines, surface: "card" }))}
+    />
+  ),
+  masks: (
+    <BackgroundGallery
+      samples={backgroundMasks.map((mask) => ({
+        detail:
+          mask === "cursor-spotlight"
+            ? "Move your pointer to reveal the grid."
+            : "The grid stays centered.",
+        label: mask,
+        props: { gradient: "primary", mask },
+      }))}
+    />
+  ),
+  materials: (
+    <Background className="p-lg" effect="aurora">
+      <BackgroundGallery
+        samples={samples(surfaceMaterials, (material) => ({ material, radius: "xl" }))}
+      />
     </Background>
   ),
+  overlays: (
+    <BackgroundGallery
+      samples={samples(backgroundOverlays, (overlay) => ({
+        gradient: "cosmic",
+        overlay,
+        surface: "transparent",
+      }))}
+    />
+  ),
+  patterns: (
+    <BackgroundGallery
+      samples={samples(backgroundPatterns, (pattern) => ({ pattern, surface: "card" }))}
+    />
+  ),
+  radii: (
+    <BackgroundGallery
+      samples={samples(radii, (radius) => ({ radius, shadow: "md", surface: "card" }))}
+    />
+  ),
+  shadows: (
+    <BackgroundGallery samples={samples(shadows, (shadow) => ({ shadow, surface: "card" }))} />
+  ),
+  surfaces: <BackgroundGallery samples={samples(backgroundSurfaces, (surface) => ({ surface }))} />,
 };
+
+const layerGroups = [
+  ["Dots", galleries.dots],
+  ["Grid", galleries.grid],
+  ["Lines", galleries.lines],
+] as const;
+
+const shapeGroups = [
+  ["Corner radius", galleries.radii],
+  ["Shadow", galleries.shadows],
+] as const;
+
+const overviewGroups = [
+  ["Effects", galleries.effects],
+  ["Gradients", galleries.gradients],
+  ["Custom gradients", galleries.customGradients],
+  ["Surfaces", galleries.surfaces],
+  ["Patterns", galleries.patterns],
+  ["Images", galleries.images],
+  ["Overlays", galleries.overlays],
+  ...layerGroups,
+  ["Animations", galleries.animations],
+] as const;
+
+const allGroups = [
+  ...overviewGroups,
+  ["Aurora surfaces", galleries.aurora],
+  ["Spotlight masks", galleries.masks],
+  ["Custom layer options", galleries.layerOptions],
+  ["Backdrop blur", galleries.blurs],
+  ...shapeGroups,
+  ["Materials", galleries.materials],
+  ["Lighting", galleries.lighting],
+  ["Border effects", galleries.borders],
+  ["Compositions", galleries.compositions],
+] as const;
+
+function BackgroundOverview({ groups }: { groups: readonly (readonly [string, ReactNode])[] }) {
+  return (
+    <div className="grid w-full gap-xl">
+      {groups.map(([title, gallery]) => (
+        <GallerySection key={title} title={title}>
+          {gallery}
+        </GallerySection>
+      ))}
+    </div>
+  );
+}
+
+export const Default: Story = {};
+
+export const AllVariants: Story = { render: () => <BackgroundOverview groups={allGroups} /> };
+
+export const Demo: Story = { render: () => <BackgroundOverview groups={overviewGroups} /> };
+
+export const HeroEffectsDark: Story = { globals: dark, render: () => heroGallery };
+export const HeroEffectsLight: Story = { globals: light, render: () => heroGallery };
+
+export const Effects: Story = { render: () => galleries.effects };
+
+export const AuroraSurfaces: Story = { render: () => galleries.aurora };
 
 export const MilkyWay: Story = {
-  globals: { brand: "platform", mode: "dark" },
-  play: async ({ canvasElement }) => {
-    const artwork = canvasElement.querySelector('[data-background-effect="milky-way"]');
-    await expect(artwork).toHaveAttribute("aria-hidden", "true");
-    await expect(artwork?.querySelectorAll("ellipse")).toHaveLength(3);
-  },
-  render: () => (
-    <Background className="min-h-80 p-xl" effect="milky-way" gradient="platform">
-      <Typography variant="h2">Milky Way</Typography>
-    </Background>
-  ),
-};
-
-export const MilkyWayNarrow: Story = {
-  ...MilkyWay,
-  decorators: [
-    (Story) => (
-      <div className="w-full max-w-[320px]">
-        <Story />
-      </div>
-    ),
-  ],
+  args: { className: "min-h-80 w-full p-xl", effect: "milky-way", gradient: "platform" },
+  globals: dark,
 };
 
 export const MilkyWayLight: Story = {
   ...MilkyWay,
-  globals: { brand: "platform", mode: "light" },
+  globals: light,
 };
 
-export const HeroMesh: Story = { render: () => <HeroEffectStory effect="mesh" /> };
-export const HeroOrbs: Story = { render: () => <HeroEffectStory effect="orbs" /> };
-export const HeroGrid: Story = { render: () => <HeroEffectStory effect="grid" /> };
-export const HeroSpotlight: Story = { render: () => <HeroEffectStory effect="spotlight" /> };
-export const HeroWaves: Story = { render: () => <HeroEffectStory effect="waves" /> };
-export const HeroGrain: Story = { render: () => <HeroEffectStory effect="grain" /> };
+export const Gradients: Story = { render: () => galleries.gradients };
 
-const heroEffects = ["waves", "mesh", "orbs", "grid", "spotlight", "grain"] as const;
+export const CustomGradient: Story = { render: () => galleries.customGradients };
 
-export const HeroEffects: Story = {
-  globals: { brand: "platform", mode: "dark" },
+export const PlatformGradient: Story = {
+  args: { className: "min-h-80 w-full p-xl", gradient: "platform", surface: "default" },
+  globals: dark,
+};
+
+export const Surfaces: Story = { render: () => galleries.surfaces };
+
+export const Patterns: Story = { render: () => galleries.patterns };
+
+export const Images: Story = { render: () => galleries.images };
+
+export const Overlays: Story = { render: () => galleries.overlays };
+
+export const Blurs: Story = {
   play: async ({ canvasElement }) => {
-    await expect(
-      Array.from(canvasElement.querySelectorAll("[data-background-effect]"), (element) =>
-        element.getAttribute("data-background-effect"),
-      ),
-    ).toEqual(heroEffects);
+    const layers = canvasElement.querySelectorAll('[data-layer="blur"]');
+    await expect(Array.from(layers, (layer) => getComputedStyle(layer).backdropFilter)).toEqual(
+      [8, 12, 16, 24, 40, 64].map((radius) => `blur(${radius}px)`),
+    );
   },
-  render: () => (
-    <div className="grid gap-md sm:grid-cols-2 xl:grid-cols-3">
-      {heroEffects.map((effect) => (
-        <HeroEffectStory effect={effect} key={effect} />
-      ))}
-    </div>
-  ),
+  render: () => galleries.blurs,
 };
 
-export const HeroEffectsLight: Story = {
-  ...HeroEffects,
-  globals: { brand: "platform", mode: "light" },
+export const DotsGridsAndLines: Story = {
+  play: async ({ canvasElement }) => {
+    const layers = canvasElement.querySelectorAll(
+      '[data-layer="grid"], [data-layer="dots"], [data-layer="lines"]',
+    );
+    await expect(Array.from(layers, (layer) => getComputedStyle(layer).opacity)).toEqual([
+      "0.2",
+      "0.13",
+      "0.14",
+      "0.07",
+      "0.14",
+      "0.049",
+    ]);
+    const sizes = Array.from(layers, (layer) => getComputedStyle(layer).backgroundSize);
+    await expect(sizes[2]).toContain("36px 24px");
+    await expect(sizes[3]).toContain("72px 72px");
+  },
+  render: () => <BackgroundOverview groups={layerGroups} />,
 };
 
-const imageBackgroundCopy = {
-  blobs: "One organic shape that breathes in and out.",
-  circuit: "Orthogonal traces with nodes, light travelling diagonally.",
-  constellation: "A fixed star field whose stars twinkle.",
-  rings: "Concentric rings breathing outward from the centre.",
-  topo: "Contour lines drifting sideways.",
-  triangles: "Nested triangle outlines turning slowly.",
-} as const;
+export const LayerOptions: Story = { render: () => galleries.layerOptions };
 
-function ImageBackgroundStory({ image }: { image: keyof typeof imageBackgroundCopy }) {
-  return (
-    <Background
-      className="grid min-h-64 place-items-center border border-border/75 p-lg"
-      image={image}
-    >
-      <div className="text-center">
-        <h2 className="font-semibold text-3xl capitalize">{image}</h2>
-        <p className="mt-2 text-muted-foreground">{imageBackgroundCopy[image]}</p>
-      </div>
-    </Background>
-  );
-}
-
-export const ImageTopo: Story = { render: () => <ImageBackgroundStory image="topo" /> };
-export const ImageConstellation: Story = {
-  render: () => <ImageBackgroundStory image="constellation" />,
+export const Layers: Story = {
+  args: {
+    blur: "md",
+    dots: "fine",
+    gradient: "primary",
+    overlay: "subtle",
+    pattern: "noise",
+    surface: "transparent",
+  },
 };
-export const ImageTriangles: Story = { render: () => <ImageBackgroundStory image="triangles" /> };
-export const ImageCircuit: Story = { render: () => <ImageBackgroundStory image="circuit" /> };
-export const ImageRings: Story = { render: () => <ImageBackgroundStory image="rings" /> };
-export const ImageBlobs: Story = { render: () => <ImageBackgroundStory image="blobs" /> };
 
-export const LayerGallery: Story = {
-  render: () => (
-    <div className="grid gap-md p-lg sm:grid-cols-2">
-      <Background
-        className="flex min-h-40 items-end border border-border p-md"
-        gradient={{ x: 25, y: 0 }}
-        variant="card"
-      >
-        <Typography variant="h6">Gradient</Typography>
-      </Background>
-      <Background
-        className="flex min-h-40 items-end border border-border p-md"
-        dots={{ radius: 1.5, size: 18 }}
-        variant="card"
-      >
-        <Typography variant="h6">Dots</Typography>
-      </Background>
-      <Background
-        className="flex min-h-40 items-end border border-border p-md"
-        grid={{ height: 24, width: 36 }}
-        variant="card"
-      >
-        <Typography variant="h6">Grid</Typography>
-      </Background>
-      <Background
-        className="flex min-h-40 items-end border border-border p-md"
-        lines={{ angle: 35, size: 14 }}
-        variant="card"
-      >
-        <Typography variant="h6">Lines</Typography>
-      </Background>
-    </div>
-  ),
+export const SpotlightMasks: Story = { render: () => galleries.masks };
+
+export const CursorSpotlight: Story = {
+  args: { gradient: "primary", mask: "cursor-spotlight" },
+};
+
+export const FixedSpotlight: Story = {
+  args: { gradient: "accent", mask: "fixed-spotlight" },
 };
 
 export const LayeredSpotlight: Story = {
   render: () => (
-    <div className="p-lg">
+    <Background
+      className="grid min-h-80 w-full place-items-center border border-border p-lg text-center"
+      dots={{ opacity: 0.65, radius: 1.5, size: 24 }}
+      grid={{ height: 72, opacity: 0.5, width: 72 }}
+      lines={{ angle: 35, opacity: 0.35, size: 18 }}
+      mask={{ cursor: true, radius: 80, x: 50, y: 30 }}
+      surface="card"
+    >
+      <div className="relative">
+        <h2 className="text-2xl font-semibold">Layered spotlight</h2>
+        <p className="text-sm text-muted-foreground">Move your pointer to reveal the pattern.</p>
+      </div>
+    </Background>
+  ),
+};
+
+export const Animated: Story = {
+  play: async ({ canvasElement }) => {
+    const layers = canvasElement.querySelectorAll('[data-layer="animation"]');
+    await expect(layers).toHaveLength(backgroundAnimations.length);
+    const spin = canvasElement.querySelector<HTMLElement>(
+      '[data-background-animation="spin"] > [data-layer="animation"]',
+    );
+    if (!spin?.parentElement) throw new Error("Missing spin artwork");
+    await expect(spin.offsetHeight).toBe(spin.offsetWidth);
+    const expectedWidth = (spin.parentElement.clientWidth * 840) / 720;
+    await expect(Math.abs(spin.offsetWidth - expectedWidth)).toBeLessThan(2);
+    for (const layer of layers) {
+      const style = getComputedStyle(layer);
+      const paused = style.getPropertyValue("--motion-decor").trim() === "0";
+      await expect(style.animationDuration).toBe(paused ? "0s" : "3s");
+      await expect(style.backgroundImage).toContain("radial-gradient");
+    }
+  },
+  render: () => galleries.animations,
+};
+
+export const FloatArtwork: Story = {
+  args: { animation: "float", children: null, className: "aspect-2/1 w-full max-w-[45rem]" },
+};
+
+export const MotionOff: Story = {
+  play: async ({ canvasElement }) => {
+    const layer = canvasElement.querySelector('[data-layer="animation"]');
+    if (!layer) throw new Error("Missing artwork");
+    await expect(getComputedStyle(layer).animationDuration).toBe("0s");
+    for (const artwork of canvasElement.querySelectorAll(
+      "[data-background-image], [data-background-effect]",
+    )) {
+      await expect(getComputedStyle(artwork, "::before").animationDuration).toBe("0s");
+    }
+    const mask = canvasElement.querySelector<HTMLElement>('[data-layer="mask"]');
+    const root = mask?.parentElement;
+    if (!mask || !root) throw new Error("Missing cursor spotlight");
+    const { left, top } = root.getBoundingClientRect();
+    root.dispatchEvent(
+      new PointerEvent("pointermove", { clientX: left, clientY: top, pointerType: "mouse" }),
+    );
+    await expect(mask.style.getPropertyValue("--background-mask-x")).toBe("50%");
+  },
+  render: () => (
+    <div className="w-full" data-animation="none">
       <Background
-        className="grid min-h-80 place-items-center border border-border p-lg text-center"
-        dots={{ opacity: 0.65, radius: 1.5, size: 24 }}
-        gradient={{ height: 95, width: 75, x: 50, y: 20 }}
-        grid={{ height: 72, opacity: 0.5, width: 72 }}
-        lines={{ angle: 35, opacity: 0.35, size: 18 }}
-        mask={{ cursor: true, radius: 80, x: 50, y: 30 }}
-        variant="card"
-      >
-        <FlexCol align="center" gap="sm">
-          <Typography variant="h2">Layered spotlight</Typography>
-          <Typography className="text-muted-foreground" variant="body2">
-            Move your pointer to reveal the pattern.
-          </Typography>
-        </FlexCol>
-      </Background>
+        animation="float"
+        className={frame}
+        effect="aurora"
+        image="topo"
+        mask="cursor-spotlight"
+      />
     </div>
   ),
 };
 
-export const ComposedDecoration: Story = {
-  play: async ({ canvas, canvasElement }) => {
-    const effect = canvasElement.querySelector('[data-background-effect="aurora"]');
-    const image = canvasElement.querySelector('[data-background-image="topo"]');
-    const pattern = canvasElement.querySelector('[data-background-pattern="dots"]');
-    const overlay = canvasElement.querySelector('[data-background-overlay="medium"]');
+export const RadiusAndShadow: Story = {
+  render: () => <BackgroundOverview groups={shapeGroups} />,
+};
 
-    for (const layer of [effect, image, pattern, overlay]) {
-      await expect(layer).toHaveAttribute("aria-hidden", "true");
-    }
-    await expect(canvas.getByRole("heading", { name: "Layered background" })).toBeVisible();
+export const Materials: Story = { render: () => galleries.materials };
+
+export const Lighting: Story = { render: () => galleries.lighting };
+
+export const BorderEffects: Story = { render: () => galleries.borders };
+
+export const Compositions: Story = {
+  parameters: { design: figmaDesign("3936:111859") },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("[data-background-effect]")).toHaveLength(5);
   },
+  render: () => galleries.compositions,
+};
+
+export const ComposedDecoration: Story = {
   render: () => (
     <Background
-      className="grid min-h-64 place-items-center border border-border p-lg"
+      className="grid min-h-64 w-full place-items-center border border-border p-lg"
       effect="aurora"
       image="topo"
       overlay="medium"
       pattern="dots"
-      variant="card"
+      surface="card"
     >
-      <Typography variant="h2">Layered background</Typography>
+      <h2 className="relative text-2xl font-semibold">Layered background</h2>
     </Background>
+  ),
+};
+
+export const ScrollEffects: Story = {
+  parameters: { layout: "padded" },
+  play: async ({ canvas, canvasElement }) => {
+    const box = canvas.getByTestId("scroll-demo");
+    box.scrollTop = box.scrollHeight;
+    const card = canvas.getByText("Revealed on scroll").closest<HTMLElement>("[data-reveal]");
+    await waitFor(() => expect(card).not.toHaveAttribute("data-seen"));
+    await waitFor(() =>
+      expect(
+        canvasElement
+          .querySelector<HTMLElement>("[data-scroll-progress]")
+          ?.style.getPropertyValue("--scroll-progress"),
+      ).toBe("1"),
+    );
+    // One floating control, which is back to top by the end.
+    await expect(await canvas.findByRole("button", { name: "Scroll to top" })).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Scroll to next section" })).toBeNull();
+  },
+  render: () => (
+    <ScrollDemo>
+      <Background
+        effect="aurora"
+        parallax
+        radius="none"
+        scrollButton={demoSectionIds}
+        scrollProgress
+        scrollToTop
+      >
+        <DemoSections />
+        <div className="p-lg">
+          <Background className="border border-border p-lg" effect="mesh" reveal>
+            <p className="font-semibold">Revealed on scroll</p>
+          </Background>
+        </div>
+      </Background>
+    </ScrollDemo>
   ),
 };

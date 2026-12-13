@@ -1,11 +1,33 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useId } from "react";
 
 import { cn } from "cn";
 
-import { Switch } from "../../actions/switch";
-import type { SettingsRowProps } from "./types";
+import { Typography } from "../../typography/typography";
+import { Switch } from "../switch";
+
+type SettingsRowBase = {
+  className?: string;
+  /** Supporting copy under the title. Omit it for a single-line row. */
+  description?: ReactNode;
+  /** Decorative icon shown before the copy. */
+  icon?: ReactNode;
+  title: string;
+};
+
+export type SettingsRowProps = SettingsRowBase &
+  (
+    | { variant?: "information" }
+    | {
+        variant: "switch";
+        checked?: boolean;
+        defaultChecked?: boolean;
+        disabled?: boolean;
+        onCheckedChange?: (checked: boolean) => void;
+      }
+  );
 
 export function SettingsRow(props: SettingsRowProps) {
   const { className, description, icon, title, variant = "information" } = props;
@@ -16,28 +38,42 @@ export function SettingsRow(props: SettingsRowProps) {
   return (
     <div
       className={cn(
-        "flex w-full min-w-0 items-center gap-sm rounded-md border border-border bg-card p-3 text-card-foreground",
+        "flex w-full min-w-0 items-center gap-sm rounded-md border border-border bg-card p-sm text-card-foreground",
         className,
       )}
       data-slot="settings-row"
       data-variant={variant}
     >
-      {icon && (
-        <span aria-hidden="true" className="shrink-0 text-muted-foreground [&>svg]:size-4">
+      {icon ? (
+        <span
+          aria-hidden="true"
+          className="shrink-0 text-foreground [&>svg]:size-5"
+          data-slot="settings-row-icon"
+        >
           {icon}
         </span>
-      )}
-      <div className="min-w-0 flex-1 wrap-anywhere">
-        <p className="font-semibold text-sm leading-tight" id={titleId}>
+      ) : null}
+      <div className="flex min-w-0 flex-1 flex-col gap-xs wrap-anywhere">
+        <Typography
+          as="p"
+          className="text-sm leading-4.5 font-semibold text-foreground"
+          id={titleId}
+          variant="inherit"
+        >
           {title}
-        </p>
-        {descriptionId && (
-          <p className="mt-1 text-xs leading-normal text-muted-foreground" id={descriptionId}>
+        </Typography>
+        {descriptionId ? (
+          <Typography
+            as="p"
+            className="text-xs leading-4.5 text-muted-foreground"
+            id={descriptionId}
+            variant="inherit"
+          >
             {description}
-          </p>
-        )}
+          </Typography>
+        ) : null}
       </div>
-      {props.variant === "switch" && (
+      {props.variant === "switch" ? (
         <Switch
           aria-describedby={descriptionId}
           aria-labelledby={titleId}
@@ -46,7 +82,7 @@ export function SettingsRow(props: SettingsRowProps) {
           disabled={props.disabled}
           onCheckedChange={props.onCheckedChange}
         />
-      )}
+      ) : null}
     </div>
   );
 }

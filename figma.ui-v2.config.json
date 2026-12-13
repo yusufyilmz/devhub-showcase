@@ -1,7 +1,0 @@
-{
-  "codeConnect": {
-    "include": ["packages/ui-v2/src/**/*.figma.ts"],
-    "label": "React v2",
-    "language": "jsx"
-  }
-}

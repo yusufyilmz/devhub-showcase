@@ -1,40 +1,59 @@
-import { Slot } from "@radix-ui/react-slot";
+import type { HTMLAttributes, ReactNode } from "react";
 
-import { SectionHeading } from "../../typography/section-heading/SectionHeading";
-import { SectionFrame } from "./section-frame";
-import { sectionClassName, sectionStyles } from "./styles";
-import type { SectionSurfaceProps } from "./types";
+import { cn } from "cn";
 
+export type SectionLayout = "contained" | "compact" | "reading" | "bleed";
+
+export interface SectionProps extends HTMLAttributes<HTMLElement> {
+  /** Optional decorative layer behind the section content. */
+  background?: ReactNode;
+  children?: ReactNode;
+  /** Optional foreground media rendered between the header and the body. */
+  cover?: ReactNode;
+  /** Usually a SectionFooter. Rendered after the content. */
+  footer?: ReactNode;
+  /** Usually a SectionHeader. Rendered before the content. */
+  header?: ReactNode;
+  /** Page width and spacing preset. Use `contained` for most pages. */
+  layout?: SectionLayout;
+}
+
+const layoutClasses = {
+  bleed: "w-full gap-2xl p-3xl",
+  compact: "w-full gap-lg px-lg py-xl",
+  contained: "mx-auto w-full max-w-[75rem] gap-xl p-2xl",
+  reading: "mx-auto w-full max-w-[47.5rem] gap-xl px-xl py-(--spacing-2xl)",
+} satisfies Record<SectionLayout, string>;
+
+/**
+ * Page section frame. It owns the outer width, spacing and background.
+ * Use `<section aria-labelledby>` with the heading id for landmark navigation.
+ */
 export function Section({
+  background,
   children,
-  sectionId,
-  title,
-  subtitle,
-  className = "",
-  eyebrow,
-  asChild = false,
-}: SectionSurfaceProps) {
-  if (asChild) return <Slot className={className}>{children}</Slot>;
-  const label = eyebrow ?? sectionId?.replaceAll("-", " ");
+  className,
+  cover,
+  footer,
+  header,
+  layout = "contained",
+  ...props
+}: SectionProps) {
   return (
-    <SectionFrame
-      className={sectionClassName(className)}
-      context="standalone"
-      heading={
-        <SectionHeading
-          className={sectionStyles.element1}
-          description={subtitle}
-          eyebrow={label}
-          id={sectionId ? `${sectionId}-heading` : "section-heading"}
-          level={2}
-          title={title ?? ""}
-        />
-      }
-      id={sectionId}
-      surface="plain"
-      width="contained"
+    <section
+      {...props}
+      className={cn("relative isolate flex min-w-0 flex-col", layoutClasses[layout], className)}
+      data-layout={layout}
     >
+      {background && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          {background}
+        </div>
+      )}
+      {header}
+      {cover}
       {children}
-    </SectionFrame>
+      {footer}
+    </section>
   );
 }

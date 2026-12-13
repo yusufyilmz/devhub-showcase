@@ -15,7 +15,8 @@
 | `pnpm --filter mezatonline test` | Marketplace unit tests |
 | `pnpm --filter mezatonline test:db` | Marketplace database tests with local fixtures |
 | `pnpm devstudio:db:start` / `pnpm mezatonline:db:start` | Start the owning local Supabase project |
-| `pnpm --filter storybook-app storybook` | Storybook |
+| `pnpm storybook` | Current UI and shared theme on port 6006 |
+| `pnpm storybook:old` | Legacy components and existing Studio views on port 6007 |
 | `pnpm --filter storybook-app storybook:clean` | Delete the Storybook optimizer cache |
 | `pnpm --filter storybook-app storybook:kill` | Stop Storybook on port 6006 |
 | `pnpm dev` | Workspace development tasks through Turbo |

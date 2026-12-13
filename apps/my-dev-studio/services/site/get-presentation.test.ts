@@ -27,8 +27,8 @@ describe("Platform appearance", () => {
     "/ada/access",
   ])("defaults platform-owned %s to the dark Platform palette", (path) => {
     expect(getPagePresentation(path, true, null)).toMatchObject({
-      defaultBrand: "platform",
-      defaultTheme: "dark",
+      defaultMode: "dark",
+      defaultTheme: "platform",
     });
   });
 
@@ -41,8 +41,8 @@ describe("Platform appearance", () => {
     "/portfolios/examples/maya-chen",
     "/studio/sites/site/pages/home/preview",
   ])("preserves the prior viewer fallback on %s", (path) => {
-    expect(getPagePresentation(path, false, null)).toMatchObject({ defaultTheme: "light" });
-    expect(getPagePresentation(path, false, null).defaultBrand).toBeUndefined();
+    expect(getPagePresentation(path, false, null)).toMatchObject({ defaultMode: "light" });
+    expect(getPagePresentation(path, false, null).defaultTheme).toBeUndefined();
   });
 });
 

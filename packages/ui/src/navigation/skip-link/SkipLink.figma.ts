@@ -4,8 +4,11 @@
 
 import figma from "figma";
 
+const instance = figma.selectedInstance;
+
 export default {
-  example: figma.code`<SkipLink href="#main">Skip to content</SkipLink>`,
-  id: "mydevstudio-skip-link",
-  imports: ['import { SkipLink } from "@shared/ui/navigation";'],
+  example: figma.code`<SkipLink>${instance.getString("Label#952:9")}</SkipLink>`,
+  id: "mydevstudio-v2-skip-link",
+  imports: ['import { SkipLink } from "@shared/ui/skip-link";'],
+  metadata: { nestable: true },
 };

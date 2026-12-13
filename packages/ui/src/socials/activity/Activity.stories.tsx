@@ -1,60 +1,83 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
 
-import { ActivityItem, ActivityItemLoading, ActivityPanel } from "./Activity";
+import { ActivityReadReview } from "../SocialsReview.examples";
+import { ActivityItem } from "./ActivityItem";
+import { ActivityItemLoading } from "./ActivityItemLoading";
 
-const items = [
-  {
-    id: "1",
+const meta = {
+  args: {
     initials: "AR",
-    read: false,
+    state: "unread",
     time: "Just now",
     title: "Alex Rivera shared a new update",
   },
-  {
-    id: "2",
-    initials: "AR",
-    read: true,
-    time: "12 minutes ago",
-    title: "Alex Rivera commented on your project",
+  argTypes: {
+    state: { control: "inline-radio", options: ["unread", "read"] },
   },
-  { id: "3", initials: "SL", read: true, time: "Yesterday", title: "Your weekly summary is ready" },
-];
-
-const itemMeta = {
-  args: { initials: "AR", time: "Just now", title: "Alex Rivera shared a new update" },
   component: ActivityItem,
+  parameters: { layout: "centered" },
+  subcomponents: { ActivityItemLoading },
   tags: ["autodocs"],
-  title: "UI/Socials/ActivityItem",
+  title: "UI/Socials/Activity",
 } satisfies Meta<typeof ActivityItem>;
-export default itemMeta;
-type ItemStory = StoryObj<typeof itemMeta>;
 
-export const Unread: ItemStory = {};
-export const Read: ItemStory = { args: { read: true } };
-export const Loading: StoryObj<typeof ActivityItemLoading> = {
-  render: () => <ActivityItemLoading />,
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const NewActivity: Story = { args: { isNew: true } };
+
+export const Variants: Story = {
+  render: (args) => (
+    <div className="flex w-[328px] flex-col gap-xs">
+      <p className="text-xs text-muted-foreground">Unread</p>
+      <ActivityItem {...args} state="unread" />
+      <p className="text-xs text-muted-foreground">Read</p>
+      <ActivityItem {...args} state="read" />
+    </div>
+  ),
 };
 
-const panelMeta = {
-  args: { defaultOpen: true, items, kind: "notifications", state: "ready" },
-  component: ActivityPanel,
-  tags: ["autodocs"],
-  title: "UI/Socials/ActivityPanel",
-} satisfies Meta<typeof ActivityPanel>;
-export const Notifications: StoryObj<typeof panelMeta> = { ...panelMeta };
-export const Messages: StoryObj<typeof panelMeta> = {
-  ...panelMeta,
-  args: { ...panelMeta.args, kind: "messages" },
+export const Interaction: Story = {
+  args: { onClick: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const item = canvas.getByRole("button", { name: /Alex Rivera/ });
+    item.focus();
+    await expect(item).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalled();
+  },
 };
-export const LoadingState: StoryObj<typeof panelMeta> = {
-  ...panelMeta,
-  args: { ...panelMeta.args, state: "loading" },
+
+export const ReadTransition: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText("Unread", { exact: true })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Simulate mark read" }));
+    await expect(canvas.queryByText("Unread", { exact: true })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Restore unread specimen" }));
+    await expect(canvas.getByText("Unread", { exact: true })).toBeInTheDocument();
+  },
+  render: () => <ActivityReadReview />,
 };
-export const Empty: StoryObj<typeof panelMeta> = {
-  ...panelMeta,
-  args: { ...panelMeta.args, items: [], state: "empty" },
-};
-export const ErrorState: StoryObj<typeof panelMeta> = {
-  ...panelMeta,
-  args: { ...panelMeta.args, state: "error" },
+
+const loadingStory = {
+  args: { label: "Loading activity" },
+  render: (args) => <ActivityItemLoading {...args} />,
+} satisfies Meta<typeof ActivityItemLoading>;
+
+type LoadingStory = StoryObj<typeof loadingStory & { component: typeof ActivityItemLoading }>;
+
+export const Loading: LoadingStory = { ...loadingStory };
+
+export const LoadingList: LoadingStory = {
+  ...loadingStory,
+  render: (args) => (
+    <div className="flex w-[328px] flex-col gap-xs">
+      <ActivityItemLoading {...args} />
+      <ActivityItemLoading {...args} />
+      <ActivityItemLoading {...args} />
+    </div>
+  ),
 };

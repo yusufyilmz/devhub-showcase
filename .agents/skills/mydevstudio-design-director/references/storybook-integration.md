@@ -2,6 +2,8 @@
 
 The Design Director owns visual direction and Figma craft. Official Figma skills own native editing. Storybook owns the running component/stories review. Do not copy, fork, or redefine the upstream `/ui-review` skill as a Figma review command.
 
+Run `pnpm storybook` for the current library on port 6006. Use `pnpm storybook:old` on 6007 only for existing legacy consumers. With both running, select the target explicitly, for example `npx storybook tools --port 6006 test run <file>` from `apps/storybook-app`.
+
 ## Route by task
 
 - **Figma-only review or polish:** inspect native frames, variants, theme variables and screenshots. Storybook may establish current shipped behavior or provide a visual reference if accessible. Do not require code edits, new stories or `/ui-review` just because Figma was edited. Record runtime parity as Not verified when unavailable.

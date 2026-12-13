@@ -25,6 +25,7 @@
     "@shared/env": "workspace:*",
     "@shared/runtime": "workspace:*",
     "@shared/ui": "workspace:*",
+    "@shared/ui_old": "workspace:*",
     "@shared/utils": "workspace:*",
     "cn": "catalog:",
     "react": "catalog:",

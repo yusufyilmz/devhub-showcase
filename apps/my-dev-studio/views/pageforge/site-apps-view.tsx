@@ -1,4 +1,4 @@
-import { StudioButton } from "@shared/ui/studio-button";
+import { Button } from "@shared/ui/button";
 
 const appNames = ["Tasks", "Fitness", "Calendar", "Boards", "Assistant", "Jobs"];
 
@@ -10,9 +10,9 @@ export function SiteAppsView({ back, siteTitle }: { back: string; siteTitle: str
       tabIndex={-1}
     >
       <div className="grid gap-xs">
-        <StudioButton className="w-fit" href={back} variant="link">
+        <Button className="w-fit" href={back} variant="link">
           {siteTitle}
-        </StudioButton>
+        </Button>
         <h1 className="text-3xl font-semibold tracking-tight">App pages</h1>
         <p className="text-muted-foreground">
           These apps aren’t available as pages for this site yet. Publishing a site leaves your

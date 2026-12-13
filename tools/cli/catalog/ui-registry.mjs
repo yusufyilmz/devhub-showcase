@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 import { themeOptions } from "@shared/config/theme";
 import { portfolioAccentIds, portfolioThemes } from "@shared/types/portfolio/themes";
 import { authorableSectionTypes } from "@shared/types/section/authorable";
-import registry from "@shared/ui/registry.json" with { type: "json" };
+import registry from "@shared/ui_old/registry.json" with { type: "json" };
 
 import { code, table } from "./table.ts";
 

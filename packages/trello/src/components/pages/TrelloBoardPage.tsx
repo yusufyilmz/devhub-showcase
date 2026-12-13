@@ -6,8 +6,8 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { useNotification } from "@shared/runtime/notifications";
-import { FlexCol } from "@shared/ui/flex";
-import { Typography } from "@shared/ui/typography";
+import { FlexCol } from "@shared/ui_old/flex";
+import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import {

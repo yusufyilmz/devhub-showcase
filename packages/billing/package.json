@@ -29,7 +29,7 @@
     "@shared/auth": "workspace:*",
     "@shared/config": "workspace:*",
     "@shared/env": "workspace:*",
-    "@shared/ui": "workspace:*",
+    "@shared/ui_old": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "react": "catalog:",
     "stripe": "catalog:",

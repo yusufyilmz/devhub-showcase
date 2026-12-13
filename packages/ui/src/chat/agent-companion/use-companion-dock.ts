@@ -16,13 +16,19 @@ type Gesture = {
 };
 
 const margin = 16;
+const launcherSelector = '[data-slot="agent-companion-launcher"]';
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const clampSize = (size: number) => clamp(Math.round(size), 48, 208);
 
+/**
+ * Position, docking side and size of the floating companion. Drag moves it, the resize
+ * handle grows or shrinks it, and the result is saved per assistant for the next visit.
+ * Ported from the live `@shared/ui_old` companion.
+ */
 export function useCompanionDock(
   agent: string,
   floating: boolean,
-  defaultSide: "left" | "right" = "left",
+  defaultSide: "left" | "right" = "right",
 ) {
   const restingX = defaultSide === "right" ? 1 : 0;
   const [layout, setLayout] = useState<Layout>();
@@ -33,16 +39,10 @@ export function useCompanionDock(
 
   useEffect(() => {
     if (!floating) return;
-    const refresh = () =>
-      setLayout(
-        companionStorage.readLayout(agent) ?? {
-          x: companionStorage.readSide(agent) === "right" ? 1 : restingX,
-          y: 1,
-        },
-      );
+    const refresh = () => setLayout(companionStorage.readLayout(agent) ?? undefined);
     refresh();
     return accountPreferenceSession.subscribe(refresh);
-  }, [agent, floating, restingX]);
+  }, [agent, floating]);
 
   function save(next: Layout) {
     setLayout(next);
@@ -50,18 +50,20 @@ export function useCompanionDock(
   }
 
   const current = pending ?? layout ?? { x: restingX, y: 1 };
-  const side = current.x < 0.5 ? "left" : "right";
+  const side: "left" | "right" = current.x < 0.5 ? "left" : "right";
+
+  function launcherWidth() {
+    return container.current?.querySelector(launcherSelector)?.getBoundingClientRect().width;
+  }
 
   function start(event: PointerEvent<HTMLElement>, resize = false) {
     if (!floating || !event.isPrimary || event.button !== 0 || gesture.current) return;
     const element = container.current;
-    if (!element) return;
-    const bounds = element.getBoundingClientRect();
-    const size = element.querySelector(".agent-launcher")?.getBoundingClientRect().width;
-    if (!size) return;
+    const size = launcherWidth();
+    if (!element || !size) return;
     didDrag.current = false;
     gesture.current = {
-      bounds,
+      bounds: element.getBoundingClientRect(),
       leftInset:
         Number.parseFloat(getComputedStyle(element).getPropertyValue("--agent-inset-left")) ||
         margin,
@@ -71,7 +73,7 @@ export function useCompanionDock(
       x: event.clientX,
       y: event.clientY,
     };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
   }
 
   function nextLayout(event: PointerEvent<HTMLElement>, active: Gesture): Layout {
@@ -117,6 +119,7 @@ export function useCompanionDock(
     cancel();
   }
 
+  /** A click that ends a drag must not also open the assistant. */
   function suppressDragClick(event: MouseEvent<HTMLElement>) {
     if (!didDrag.current || event.detail === 0) return false;
     event.preventDefault();
@@ -125,7 +128,7 @@ export function useCompanionDock(
   }
 
   function resizeBy(delta: number) {
-    const size = container.current?.querySelector(".agent-launcher")?.getBoundingClientRect().width;
+    const size = launcherWidth();
     if (size) save({ ...current, size: clampSize(size + delta) });
   }
 

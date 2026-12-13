@@ -12,8 +12,8 @@
 | `@shared/theme/document.css`     | `./src/foundation/document.css`     | —                |
 | `@shared/theme/foundation.css`   | `./src/foundation.css`              | —                |
 | `@shared/theme/platform-rgb.css` | `./src/foundation/platform-rgb.css` | —                |
-| `@shared/theme/platform.css`     | `./src/tokens/platform.css`         | —                |
-| `@shared/theme/portfolio.css`    | `./src/tokens/portfolio.css`        | —                |
+| `@shared/theme/platform.css`     | `./src/tokens/color/platform.css`   | —                |
+| `@shared/theme/portfolio.css`    | `./src/tokens/color/portfolio.css`  | —                |
 | `@shared/theme/sidebar.css`      | `./src/foundation/sidebar.css`      | —                |
 | `@shared/theme/tokens.css`       | `./src/tokens/index.css`            | —                |
 

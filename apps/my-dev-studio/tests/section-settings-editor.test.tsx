@@ -20,7 +20,7 @@ import {
   profileSchema,
   selectPortfolioContent,
 } from "@shared/types";
-import { ConfiguredSection, EducationEditor, SectionSettingsEditor } from "@shared/ui/sections";
+import { ConfiguredSection, EducationEditor, SectionSettingsEditor } from "@shared/ui_old/sections";
 
 import { RegisteredSections } from "@/views/published/RegisteredSections";
 import { StudioProfileEditor as ProfileEditor } from "@/views/studio/StudioProfileEditor";

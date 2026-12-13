@@ -1,9 +1,9 @@
-import "./demo-globals.css";
+import "./demo/demo-globals.css";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import App from "./App.tsx";
+import App from "./demo/App.tsx";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Storybook root element is missing");

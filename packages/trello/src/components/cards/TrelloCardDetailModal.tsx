@@ -5,14 +5,14 @@ import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "cn";
 
 import { Button } from "@shared/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui/dialog";
-import { Flex, FlexCol } from "@shared/ui/flex";
-import { IconButton } from "@shared/ui/icon-button";
-import { Separator } from "@shared/ui/seperator";
-import { StudioButton } from "@shared/ui/studio-button";
-import { TextField } from "@shared/ui/text-field";
 import { Textarea } from "@shared/ui/textarea";
-import { Typography } from "@shared/ui/typography";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
+import { Flex, FlexCol } from "@shared/ui_old/flex";
+import { IconButton } from "@shared/ui_old/icon-button";
+import { Separator } from "@shared/ui_old/seperator";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { TextField } from "@shared/ui_old/text-field";
+import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";

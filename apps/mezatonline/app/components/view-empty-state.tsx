@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@shared/ui/empty";
+import { EmptyState } from "@shared/ui/empty-state";
 import { cn } from "cn";
 import { Inbox } from "lucide-react";
 
@@ -18,14 +18,14 @@ export function ViewEmptyState({
   title: ReactNode;
 }) {
   return (
-    <Empty className={cn("w-full rounded-2xl border border-dashed bg-secondary/25", className)}>
-      <EmptyHeader>
-        <EmptyMedia className="bg-secondary text-brand-accent" variant="icon">
-          {icon ?? <DecorativeIcon icon={Inbox} size={24} />}
-        </EmptyMedia>
-        <EmptyTitle>{title}</EmptyTitle>
-        {description ? <EmptyDescription>{description}</EmptyDescription> : null}
-      </EmptyHeader>
-    </Empty>
+    <EmptyState
+      className={cn(
+        "w-full items-center gap-4 rounded-2xl border border-dashed bg-secondary/25 p-6 text-center [&_[data-slot=empty-state-icon]]:bg-secondary [&_[data-slot=empty-state-icon]]:text-brand-accent",
+        className,
+      )}
+      description={description}
+      icon={icon ?? <DecorativeIcon icon={Inbox} size={24} />}
+      title={title}
+    />
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { ReviewSection } from "@shared/ui/sections";
+import { ReviewSection } from "@shared/ui_old/sections";
 
 import { readWorkspaceSnapshot, requireWorkspace } from "@/services/admin/get-auth";
 import { loadPendingPortfolioReviews } from "@/services/review/get-service";

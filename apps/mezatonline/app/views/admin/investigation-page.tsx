@@ -1,7 +1,6 @@
 import type { AuctionInvestigation } from "@shared/mezatonline-lib/repositories/auction-investigation";
 import { investigationFindings } from "@shared/mezatonline-lib/repositories/auction-investigation";
 import { Input as SharedInput } from "@shared/ui/input";
-import { NativeSelect } from "@shared/ui/native-select";
 
 import type { Locale, Messages } from "@mezatonline/i18n";
 
@@ -9,6 +8,7 @@ import { Banner } from "../../components/banner";
 import { Button } from "../../components/button";
 import { Input } from "../../components/input";
 import { Label } from "../../components/label";
+import { SelectField, SelectOption } from "../../components/select-field";
 import { ShellLayout } from "../../layout/page/shell-layout";
 
 export function InvestigationPage({
@@ -67,18 +67,18 @@ export function InvestigationPage({
             <SharedInput name="slug" type="hidden" unstyled value={report.slug} />
             <div className="grid gap-2">
               <Label htmlFor="investigation-finding">{labels.finding}</Label>
-              <NativeSelect
+              <SelectField
                 className="h-11 rounded-md border bg-background px-3"
+                defaultValue={investigationFindings[0]}
                 id="investigation-finding"
                 name="finding"
-                unstyled
               >
                 {investigationFindings.map((finding) => (
-                  <option key={finding} value={finding}>
+                  <SelectOption key={finding} value={finding}>
                     {labels.findings[finding]}
-                  </option>
+                  </SelectOption>
                 ))}
-              </NativeSelect>
+              </SelectField>
             </div>
             <div className="grid gap-2">
               <Label htmlFor="investigation-reason">{labels.reason}</Label>

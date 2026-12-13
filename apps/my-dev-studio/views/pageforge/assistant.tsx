@@ -7,7 +7,6 @@ import type { PageForgeSection } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
 import { Textarea } from "@shared/ui/textarea";
 
 import type {
@@ -166,12 +165,9 @@ export function AssistantView({
       tabIndex={-1}
     >
       <div>
-        <StudioButton
-          href={target ? pagePath(target.siteId, target.pageId) : sitesPath}
-          variant="link"
-        >
+        <Button href={target ? pagePath(target.siteId, target.pageId) : sitesPath} variant="link">
           {target ? "Back to page editor" : "All sites"}
-        </StudioButton>
+        </Button>
         <h1 className="text-3xl font-semibold">
           {target ? "Revise a section" : "Generate a site draft"}
         </h1>

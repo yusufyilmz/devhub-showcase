@@ -4,10 +4,10 @@ import { headers } from "next/headers";
 import { getMessages } from "@shared/i18n";
 import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@shared/types";
-import { StudioCompanion } from "@shared/ui/chat/studio-companion";
-import { StudioShell } from "@shared/ui/portfolio";
-import { StudioButton } from "@shared/ui/studio-button";
-import { ThemeToggle } from "@shared/ui/theme";
+import { Button } from "@shared/ui/button";
+import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
+import { StudioShell } from "@shared/ui_old/portfolio";
+import { ThemeToggle } from "@shared/ui_old/theme";
 
 import { saveStudioLocaleAction } from "@/services/account/save-account-locale";
 import { getAccountMenu } from "@/services/home/get-account-menu";
@@ -44,21 +44,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       tools={
         <div className="admin-tools flex flex-wrap items-center justify-end gap-2">
           {canBuild && (
-            <StudioButton href={sitesPath} variant="ghost">
+            <Button href={sitesPath} variant="ghost">
               {getMessages(locale).studio.shell.sites}
-            </StudioButton>
+            </Button>
           )}
           {action.signedIn && (
             <InterfaceLanguageForm action={saveStudioLocaleAction} compact locale={locale} />
           )}
           {activeSite && (
-            <StudioButton
-              className="max-w-40 truncate"
-              href={sitePath(activeSite.id)}
-              variant="ghost"
-            >
+            <Button className="max-w-40 truncate" href={sitePath(activeSite.id)} variant="ghost">
               {activeSite.settings.title}
-            </StudioButton>
+            </Button>
           )}
           <ThemeToggle />
           {await getAccountMenu({ action, protectDraft: path.endsWith("/edit") })}

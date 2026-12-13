@@ -1,49 +1,44 @@
-import { useState } from "react";
-
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
 
 import { PublishVisibilityRow } from "./PublishVisibilityRow";
 
-function Example(props: {
-  changed?: boolean;
-  description?: string;
-  isPublic: boolean;
-  inMenu: boolean;
-  layout?: "wide" | "compact";
-  pageTitle: string;
-}) {
-  const [isPublic, setPublic] = useState(props.isPublic);
-  const [inMenu, setInMenu] = useState(props.inMenu);
-  return (
-    <PublishVisibilityRow
-      {...props}
-      inMenu={inMenu}
-      isPublic={isPublic}
-      onInMenuChange={setInMenu}
-      onPublicChange={setPublic}
-    />
-  );
-}
-
 const meta = {
   args: {
-    description: "Homepage · Published",
     inMenu: true,
     isPublic: true,
-    layout: "wide",
-    pageTitle: "Home",
+    onInMenuChange: fn(),
+    onPublicChange: fn(),
+    pageTitle: "Services",
   },
-  component: Example,
-  tags: ["autodocs"],
+  component: PublishVisibilityRow,
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=863-17203",
+    },
+  },
   title: "UI/Editors/Publish Visibility Row",
-} satisfies Meta<typeof Example>;
+} satisfies Meta<typeof PublishVisibilityRow>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-export const Public: Story = {};
-export const Unlisted: Story = { args: { inMenu: false } };
-export const Private: Story = {
-  args: { description: "Private draft", inMenu: false, isPublic: false },
+export const Public: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("switch", { name: "In menu: Services" }));
+    await expect(args.onInMenuChange).toHaveBeenCalledWith(false);
+    await expect(args.onPublicChange).not.toHaveBeenCalled();
+  },
 };
+export const Unlisted: Story = { args: { inMenu: false } };
+export const Private: Story = { args: { inMenu: false, isPublic: false } };
 export const Changed: Story = { args: { changed: true } };
-export const Compact: Story = { args: { layout: "compact" } };
+export const Compact: Story = {
+  render: (args) => (
+    <div className="grid max-w-[343px] gap-sm">
+      <PublishVisibilityRow {...args} layout="compact" pageTitle="Home" />
+      <PublishVisibilityRow {...args} {...Unlisted.args} layout="compact" pageTitle="About" />
+      <PublishVisibilityRow {...args} {...Private.args} layout="compact" pageTitle="Draft" />
+      <PublishVisibilityRow {...args} {...Changed.args} layout="compact" pageTitle="Services" />
+    </div>
+  ),
+};

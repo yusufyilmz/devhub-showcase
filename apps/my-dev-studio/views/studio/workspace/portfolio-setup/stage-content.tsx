@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import type { PortfolioProfile, PortfolioType } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { PortfolioTypePicker } from "@shared/ui/portfolio";
-import { CustomSectionsEditor, SectionSettingsEditor } from "@shared/ui/sections";
+import { PortfolioTypePicker } from "@shared/ui_old/portfolio";
+import { CustomSectionsEditor, SectionSettingsEditor } from "@shared/ui_old/sections";
 
 import { CvImportEditor } from "../../import/cv-import-editor";
 import { SetupProfile } from "./profile";

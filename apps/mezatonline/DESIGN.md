@@ -111,7 +111,7 @@ Do not change authentication, authorization, published-item gating, bid acceptan
 
 ## 5. Reusable component and route ownership
 
-Canonical owners: `app/[locale]/.../page.tsx` handles locale, session, data loading and server actions; `packages/ui/src/views/<feature>/` owns presentation; `packages/ui/src/layout/` owns PageLayout/Header/Footer/ShellLayout; `packages/ui/src/components/` owns UI primitives; `packages/i18n` owns EN/TR copy. Reuse established `@mezatonline/ui` exports from app, **relative imports within UI package**. Inspect [UI catalog](packages/ui/CATALOG.md), [route/view reference](.agents/skills/developing-mezatonline/references/route-and-views.md), and [Once UI local guidance](.agents/skills/developing-mezatonline/references/once-ui-design.md) before adding variants.
+Locale routes in `app/[locale]` own session checks, data loading and server actions. Use `app/views` for marketplace screens, `app/layout` for navigation and `@mezatonline/i18n` for English and Turkish. Check the [shared UI catalog](../../packages/ui/CATALOG.md) before adding controls. Import primitives from `@shared/ui`. Use `app/components/select-field.tsx` with `@shared/ui/select` for dropdowns. Use a placeholder for required fields and an empty label for clearable filters.
 
 The current 20-route inventory, alias redirects, and visual scores are in [UI quality baseline](docs/project/ui-quality-baseline.md). Preserve those redirects. Coordinate with the shared PageLayout rather than creating a second header or footer.
 

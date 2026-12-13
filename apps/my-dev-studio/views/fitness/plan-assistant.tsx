@@ -18,11 +18,11 @@ import {
   type WorkoutProposal,
   workoutProposalSchema,
 } from "@shared/types/fitness";
-import { Alert, AlertDescription } from "@shared/ui/alert";
+import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
-import { ChatComposer } from "@shared/ui/chat";
+import { ChatInput } from "@shared/ui/chat-input";
 import { Label } from "@shared/ui/label";
-import { NativeSelect } from "@shared/ui/native-select";
+import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { NotificationNow, ShoppingDraft } from "./assistant-utilities";
 import { TrainingProposal } from "./training-proposal";
@@ -227,7 +227,7 @@ function AssistantForm({
           timezone={workspace.settings.timezone}
           turns={turns}
         />
-        <div className="fitness-assistant-compose [display:grid] [gap:12px] [&_.studio-chat-composer]:[padding:12px] [color:var(--ink)] [background:var(--surface)] [border:1px_solid_var(--line)] [border-radius:22px] [box-shadow:0_8px_24px_rgb(0_0_0\_/\_6%)] [&_.studio-chat-composer:focus-within]:[border-color:var(--accent)] [&_.studio-chat-composer_textarea.ui-input]:[min-height:62px] [max-height:180px] [padding:8px_10px] [margin:0] [font:inherit] [font-size:16px] [line-height:1.5] [resize:none] [outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]:0] [background:transparent] [border:0] [&_>_.fitness-assistant-proposal]:[padding:16px] [border-radius:16px]">
+        <div className="fitness-assistant-compose [display:grid] [gap:12px] [&_.studio-chat-input]:[padding:12px] [color:var(--ink)] [background:var(--surface)] [border:1px_solid_var(--line)] [border-radius:22px] [box-shadow:0_8px_24px_rgb(0_0_0\_/\_6%)] [&_.studio-chat-input:focus-within]:[border-color:var(--accent)] [&_.studio-chat-input_textarea.ui-input]:[min-height:62px] [max-height:180px] [padding:8px_10px] [margin:0] [font:inherit] [font-size:16px] [line-height:1.5] [resize:none] [outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]:0] [background:transparent] [border:0] [&_>_.fitness-assistant-proposal]:[padding:16px] [border-radius:16px]">
           <FitnessComposer
             busy={busy}
             error={error}
@@ -332,7 +332,7 @@ function FitnessComposer({
 
   return (
     <>
-      <ChatComposer
+      <ChatInput
         busy={pending}
         companion={{ activity: error ? "error" : hasReply ? "happy" : "idle", agent: "fitness" }}
         controls={
@@ -462,11 +462,7 @@ function Conversation({
         </p>
       )}
       {pending && <p role="status">Preparing your proposal…</p>}
-      {error && (
-        <Alert role="alert" variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
+      {error && <Alert title={error} variant="destructive" />}
       <div ref={tail} />
     </div>
   );

@@ -62,7 +62,7 @@ Use a disposable account and replace the hostname with the PR preview. These pro
 | 14 | [Publication](https://mydevstudio.vercel.app/api/publication) | `/api/publication` | Submit a stale revision, forged identity/document or unauthenticated publication request. | Conflict, validation or authorization error; no public snapshot changes. |
 | 15 | [Editor](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Withdraw public website and CV, then revisit both signed out. | Both public routes return 404; private saved work remains. |
 | 16 | [Managed editor](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | As its current authorized manager, inspect history, restore to draft, save and explicitly publish. | History and publication are scoped to that managed record; restore never publishes automatically. |
-| 17 | [Managed history](https://mydevstudio.vercel.app/api/managed/PROFILE_ID/history) | `/api/managed/PROFILE_ID/history` | After transfer or manager revocation, request the old managed history and publication endpoints. | Access denied; no historical or draft records leak. |
+| 17 | [Managed editor](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | After transfer, revisit the editor and its private `cv.pdf` as the former manager. | The editor returns 404 and the PDF returns 403. No draft or history is exposed. |
 
 ## Verification results
 

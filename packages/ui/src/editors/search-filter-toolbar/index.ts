@@ -1,2 +1,1 @@
-export type { SearchFilterToolbarProps } from "./SearchFilterToolbar";
-export { SearchFilterToolbar } from "./SearchFilterToolbar";
+export { SearchFilterToolbar, type SearchFilterToolbarProps } from "./SearchFilterToolbar";

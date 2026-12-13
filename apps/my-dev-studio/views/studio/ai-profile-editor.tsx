@@ -9,10 +9,10 @@ import {
   type OwnerPortfolioKnowledge,
   type PublicPortfolioKnowledge,
 } from "@shared/types";
-import { Card } from "@shared/ui/cards";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";
-import { StudioButton } from "@shared/ui/studio-button";
 
 export function AiProfileEditor({ managedId }: { managedId?: string }) {
   const { knowledge } = usePortfolioActions().profile;
@@ -47,7 +47,7 @@ export function AiProfileEditor({ managedId }: { managedId?: string }) {
     };
   }, [refresh, managedId, knowledge]);
   return (
-    <Card asChild layout="plain" surface="portfolio">
+    <Card asChild layout="plain">
       <section className="editor-card min-w-0 rounded-xl border border-border/75 bg-card p-md grid justify-items-start gap-sm [&>h2]:text-lg [&>h2]:font-semibold [&>p]:max-w-prose [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground">
         <h2>Your AI profile</h2>
         <p>
@@ -60,13 +60,9 @@ export function AiProfileEditor({ managedId }: { managedId?: string }) {
           includes your full saved document for the future studio assistant. This screen does not
           enable public chat.
         </p>
-        <StudioButton
-          onClick={() => setRefresh((value) => value + 1)}
-          type="button"
-          variant="subtle"
-        >
+        <Button onClick={() => setRefresh((value) => value + 1)} type="button" variant="subtle">
           Reload saved AI profile
-        </StudioButton>
+        </Button>
         <LibraryLabel className="editor-checkbox flex items-center gap-2.5 text-xs text-muted-foreground [&_input]:size-4 [&_input]:accent-primary">
           <Checkbox
             checked={privateView}

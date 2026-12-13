@@ -1,67 +1,38 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { ProfileMenu } from "./ProfileMenu";
-
-const groups = [
-  {
-    id: "portfolio",
-    items: [{ href: "/portfolio", label: "My portfolio" }],
-    label: "Portfolio",
-  },
-  { id: "empty", items: [], label: "Hidden" },
-  {
-    id: "billing",
-    items: [{ href: "/billing", label: "Plan and billing" }],
-  },
-];
 
 describe("ProfileMenu", () => {
   afterEach(cleanup);
 
-  it("renders the supplied links and calls sign out", () => {
-    const onSignOut = vi.fn();
+  it("names the identity and lists only the items it is given", () => {
     render(
-      <ProfileMenu
-        groups={groups}
-        initials="AY"
-        signOut={{ onSignOut }}
-        subtitle="@ada"
-        title="My profile"
-      />,
+      <ProfileMenu handle="@yusufyilmz" initials="YY" name="Yusuf Yılmaz">
+        <a href="/portfolio">My portfolio</a>
+      </ProfileMenu>,
     );
-
-    fireEvent.pointerDown(screen.getByRole("button", { name: "Profile menu" }));
-
-    const portfolio = screen.getByRole("menuitem", { name: "My portfolio" });
-    expect(portfolio.getAttribute("href")).toBe("/portfolio");
-    expect(screen.getByRole("menuitem", { name: "Plan and billing" }).getAttribute("href")).toBe(
-      "/billing",
-    );
-    expect(screen.queryByText("Hidden")).toBeNull();
-    expect(screen.getByText("@ada")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("menuitem", { name: "Sign out" }));
-    expect(onSignOut).toHaveBeenCalledOnce();
+    expect(screen.getByRole("region", { name: "Profile menu" })).toBeTruthy();
+    expect(screen.getByText("@yusufyilmz")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "My portfolio" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Sign out" })).toBeNull();
   });
 
-  it("disables sign out while busy and shows a failure", () => {
-    render(
+  it("keeps mobile account actions outside the scrolling destinations", () => {
+    const { container } = render(
       <ProfileMenu
-        failure="Could not sign out. Try again."
-        groups={[]}
-        initials="AY"
-        signOut={{ busy: true, onSignOut: () => undefined }}
-        title="My profile"
-      />,
+        footer={<button type="button">Sign out</button>}
+        initials="YY"
+        name="Yusuf Yılmaz"
+        viewport="mobile"
+      >
+        <a href="/portfolio">My portfolio</a>
+      </ProfileMenu>,
     );
 
-    fireEvent.pointerDown(screen.getByRole("button", { name: "Profile menu" }));
-    expect(
-      screen.getByRole("menuitem", { name: "Signing out…" }).hasAttribute("data-disabled"),
-    ).toBe(true);
-    expect(screen.getByRole("alert", { hidden: true }).textContent).toBe(
-      "Could not sign out. Try again.",
-    );
+    const body = container.querySelector("[data-slot='profile-menu-body']");
+    expect(body?.contains(screen.getByRole("link", { name: "My portfolio" }))).toBe(true);
+    expect(body?.contains(screen.getByRole("button", { name: "Sign out" }))).toBe(false);
   });
 });

@@ -1,2 +1,1 @@
-export { SettingsRow } from "./SettingsRow";
-export type { SettingsRowProps } from "./types";
+export { SettingsRow, type SettingsRowProps } from "./SettingsRow";

@@ -1,27 +1,32 @@
-import { getNameInitials } from "@shared/config";
+import type { ComponentProps } from "react";
 
-import { brandStyles } from "./styles";
+import { cn } from "cn";
 
-/** The page owner's initials with an accent dot, e.g. "YY.", used by the header and footer. */
-export function Wordmark({
-  name,
-  href = "#",
-  size = "md",
-}: {
-  name: string;
-  href?: string;
+export type WordmarkProps = ComponentProps<"span"> & {
+  /** Short initials set in the wordmark, such as "ST". The dot is added by the component. */
+  initials?: string;
   size?: "md" | "lg";
-}) {
+};
+
+/** A text-only logo: initials followed by an accent dot. */
+export function Wordmark({ className, initials = "ST", size = "md", ...props }: WordmarkProps) {
   return (
-    <a
-      aria-label={name}
-      className={size === "lg" ? brandStyles.wordmarkLarge : brandStyles.ownerWordmark}
-      href={href}
+    <span
+      className={cn(
+        "inline-flex items-baseline font-bold tracking-tight text-foreground",
+        size === "lg"
+          ? "text-3xl leading-[1.3]"
+          : "text-[length:calc(2rem*var(--text-scale))] leading-[1.3125]",
+        className,
+      )}
+      data-size={size}
+      data-slot="wordmark"
+      {...props}
     >
-      {getNameInitials(name)}
-      <span aria-hidden="true" className={brandStyles.wordmarkDot}>
+      {initials}
+      <span aria-hidden="true" className="text-primary">
         .
       </span>
-    </a>
+    </span>
   );
 }

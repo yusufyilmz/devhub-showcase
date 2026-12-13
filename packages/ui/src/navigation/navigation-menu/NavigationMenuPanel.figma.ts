@@ -5,7 +5,8 @@
 import figma from "figma";
 
 export default {
-  example: figma.code`<NavigationMenuPanel groups={groups} featured={featured} />`,
-  id: "mydevstudio-navigation-menu-panel",
-  imports: ['import { NavigationMenuPanel } from "@shared/ui/navigation";'],
+  example: figma.code`<NavigationMenuPanel>${figma.properties.children(["Destinations", "Resources", "Featured template"])}</NavigationMenuPanel>`,
+  id: "mydevstudio-v2-navigation-menu-panel",
+  imports: ['import { NavigationMenuPanel } from "@shared/ui/navigation-menu";'],
+  metadata: { nestable: true },
 };

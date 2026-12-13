@@ -5,30 +5,21 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
-const changed = instance.getEnum("state", {
-  changed: true,
-  private: false,
-  public: false,
-  unlisted: false,
-});
-const isPublic = instance.getEnum("state", {
-  changed: true,
-  private: false,
-  public: true,
-  unlisted: true,
-});
-const inMenu = instance.getEnum("state", {
-  changed: true,
-  private: false,
-  public: true,
-  unlisted: false,
-});
 const { renderProp } = figma.helpers.react;
-const props = figma.code`${renderProp("layout", layout)}${renderProp("changed", changed)}${renderProp("isPublic", isPublic)}${renderProp("inMenu", inMenu)}`;
+const layout = instance.getEnum("layout", { compact: "compact", wide: "wide" });
+const state = instance.getEnum("state", {
+  changed: "changed",
+  private: "private",
+  public: "public",
+  unlisted: "unlisted",
+});
+const flags =
+  state === "changed"
+    ? " changed isPublic={isPublic} inMenu={inMenu}"
+    : ` isPublic={${state !== "private"}} inMenu={${state === "public"}}`;
 
 export default {
-  example: figma.code`<PublishVisibilityRow${props} pageTitle="Home" />`,
-  id: "mydevstudio-publish-visibility-row",
-  imports: ['import { PublishVisibilityRow } from "@shared/ui/editors";'],
+  example: figma.code`<PublishVisibilityRow${renderProp("layout", layout)}${renderProp("pageTitle", instance.getString("Page title"))}${renderProp("description", instance.getString("Description"))}${flags} onInMenuChange={setInMenu} onPublicChange={setPublic} />`,
+  id: "mydevstudio-v2-publish-visibility-row",
+  imports: ['import { PublishVisibilityRow } from "@shared/ui/publish-visibility-row";'],
 };

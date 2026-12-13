@@ -3,12 +3,12 @@ import { type CSSProperties, type FC, useEffect, useState } from "react";
 import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
-import { Alert, AlertDescription } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
-import { Flex, FlexCol } from "@shared/ui/flex";
-import { StudioButton } from "@shared/ui/studio-button";
-import { TextField } from "@shared/ui/text-field";
-import { Typography } from "@shared/ui/typography";
+import { Alert, AlertDescription } from "@shared/ui_old/alert";
+import { Flex, FlexCol } from "@shared/ui_old/flex";
+import { StudioButton } from "@shared/ui_old/studio-button";
+import { TextField } from "@shared/ui_old/text-field";
+import { Typography } from "@shared/ui_old/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard as TrelloBoardType } from "../../types";

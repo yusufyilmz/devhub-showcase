@@ -1,0 +1,18 @@
+/* Use the icon's local palette. Nested preferences and interactive controls own their colors. */
+@layer base {
+  @scope ([data-icon-color]) to ([data-icon-color], button, a, [role="button"], [role="link"]) {
+    :where(.lucide[stroke="currentColor"], svg[data-ui-icon]) {
+      &:where(:scope[data-icon-color="primary"] *) {
+        color: var(--primary);
+      }
+
+      &:where(:scope[data-icon-color="foreground"] *) {
+        color: var(--foreground);
+      }
+
+      &:where(:scope[data-icon-color="muted"] *) {
+        color: var(--muted-foreground);
+      }
+    }
+  }
+}

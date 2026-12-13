@@ -1,5 +1,5 @@
 {
-  "buildScriptName": "build-storybook:ui-v2",
+  "buildScriptName": "build-storybook:ui",
   "onlyChanged": true,
   "projectId": "Project:6b1adf613a1c4c47bd8b4088",
   "storybookBaseDir": "apps/storybook-app",

@@ -1,1 +1,1 @@
-export * from "./slider";
+export { Slider, type SliderProps } from "./Slider";

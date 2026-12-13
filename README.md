@@ -163,7 +163,7 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 
 | Guide | Read it for |
 | --- | --- |
-| [Shared packages](docs/reference/shared-packages.md), [section migration](docs/reference/pageforge-section-migration.md) | Reuse boundaries and compatibility |
+| [Shared packages](docs/reference/shared-packages.md) | - |
 | [Tailwind](docs/reference/tailwind.md) | Shared CSS pipeline and theme tokens |
 | [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) | Historical security findings to revalidate |
 

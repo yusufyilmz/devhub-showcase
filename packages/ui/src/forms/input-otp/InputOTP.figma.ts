@@ -1,18 +1,15 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=240-4133
-// source=packages/ui/src/forms/input-otp/input-otp.tsx
+// source=packages/ui/src/forms/input-otp/InputOTP.tsx
 // component=InputOTP
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const invalid = instance.getEnum("state", { filled: undefined, invalid: true, partial: undefined });
-const digits = ["Digit 1", "Digit 2", "Digit 3", "Digit 4", "Digit 5", "Digit 6"]
-  .map((name) => instance.getString(name).trim())
-  .join("");
+const state = instance.getPropertyValue("state");
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<InputOTP maxLength={6} aria-label="Verification code"${renderProp("defaultValue", digits)}${renderProp("aria-invalid", invalid)}><InputOTPGroup><InputOTPSlot index={0} /><InputOTPSlot index={1} /><InputOTPSlot index={2} /><InputOTPSlot index={3} /><InputOTPSlot index={4} /><InputOTPSlot index={5} /></InputOTPGroup></InputOTP>`,
-  id: "mydevstudio-input-otp",
-  imports: ['import { InputOTP, InputOTPGroup, InputOTPSlot } from "@shared/ui/input-otp";'],
+  example: figma.code`<InputOTP aria-label="Verification code"${renderProp("defaultValue", ["Digit 1#240:18", "Digit 2#240:22", "Digit 3#240:26", "Digit 4#240:30", "Digit 5#240:34", "Digit 6#240:38"].map((name) => instance.getString(name)).join(""))}${renderProp("invalid", state === "invalid" ? true : undefined)} />`,
+  id: "mydevstudio-v2-input-otp",
+  imports: ['import { InputOTP } from "@shared/ui/input-otp";'],
 };

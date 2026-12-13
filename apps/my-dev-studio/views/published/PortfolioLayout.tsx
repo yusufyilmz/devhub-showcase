@@ -8,12 +8,13 @@ import {
   type SectionRendererId,
   selectPortfolioContent,
 } from "@shared/types";
-import { Card } from "@shared/ui/cards";
-import { Footer, FooterPlatform } from "@shared/ui/footer";
-import { Header, SkipLink } from "@shared/ui/header";
-import { HeroSurface } from "@shared/ui/layout";
-import { StudioButton } from "@shared/ui/studio-button";
-import { ThemeToggle } from "@shared/ui/theme";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { SkipLink } from "@shared/ui/skip-link";
+import { Footer, FooterPlatform } from "@shared/ui_old/footer";
+import { Header } from "@shared/ui_old/header";
+import { HeroSurface } from "@shared/ui_old/layout";
+import { ThemeToggle } from "@shared/ui_old/theme";
 
 import { type ArrangePortfolioSections, RegisteredSections } from "./RegisteredSections";
 
@@ -99,13 +100,13 @@ export function PortfolioLayout({
             </p>
             <div className="folio-actions mt-6 flex flex-wrap items-center gap-6 text-[13px] [&_a]:py-2.5">
               {projects.length > 0 && (
-                <StudioButton
+                <Button
                   className="folio-primary rounded-[3px] border border-primary bg-primary px-5 py-3.5 font-[650] text-background no-underline"
                   href="#work"
                   variant="default"
                 >
                   {text.exploreWork} <span aria-hidden="true">↗</span>
-                </StudioButton>
+                </Button>
               )}
               <a href={`/${username}/cv.pdf`}>
                 {text.downloadCv} <span aria-hidden="true">↓</span>
@@ -170,7 +171,7 @@ function Work({ profile, visual = false }: { profile: PortfolioProfile; visual?:
         {profile.projects
           .filter((project) => project.public)
           .map((project, index) => (
-            <Card asChild interaction="lift" key={project.id} layout="plain" surface="portfolio">
+            <Card asChild interaction="lift" key={project.id} layout="plain">
               <article className="folio-project">
                 {visual && (
                   <div className="folio-cover mb-6 grid aspect-[4/3] place-items-center overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] border border-border bg-[linear-gradient(135deg,color-mix(in_srgb,var(--primary)_10%,transparent),var(--card))] [&_img]:size-full [&_img]:object-cover [&_span]:font-[300_clamp(60px,12vw,180px)_var(--font-geist-mono),monospace] [&_span]:text-[color-mix(in_srgb,var(--primary)_25%,transparent)]">

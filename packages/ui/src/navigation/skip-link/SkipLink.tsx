@@ -1,23 +1,28 @@
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 
-import { cn } from "cn";
+import { cn } from "../../theme/cn";
 
+export type SkipLinkProps = ComponentProps<"a"> & {
+  /** Target of the skip, normally the id of the page's main region. */
+  href?: string;
+};
+
+/** Let keyboard users jump past repeated navigation. Hidden until it receives focus. */
 export function SkipLink({
-  href,
-  children,
   className,
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
+  href = "#main-content",
+  children = "Skip to content",
+  ...props
+}: SkipLinkProps) {
   return (
     <a
       className={cn(
-        "fixed top-3 z-[1000] -translate-y-[160%] rounded-lg border border-border bg-popover px-md py-sm text-sm font-medium text-popover-foreground focus:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [inset-inline-start:var(--spacing-sm)]",
+        "sr-only z-50 rounded-lg bg-popover text-sm font-medium text-popover-foreground outline-none focus:not-sr-only focus:inline-flex focus:min-h-11 focus:min-w-45 focus:items-center focus:justify-center focus:px-md focus:fixed focus:top-(--spacing-sm) focus:left-(--spacing-sm) focus:outline-2 focus:outline-solid focus:-outline-offset-2 focus:outline-ring",
         className,
       )}
+      data-slot="skip-link"
       href={href}
+      {...props}
     >
       {children}
     </a>

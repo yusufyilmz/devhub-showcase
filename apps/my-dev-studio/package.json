@@ -39,6 +39,7 @@
     "@shared/trello": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*",
+    "@shared/ui_old": "workspace:*",
     "@shared/utils": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "lucide-react": "catalog:",

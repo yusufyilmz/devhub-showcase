@@ -15,6 +15,7 @@ const role = instance.getEnum("Heading", {
   "Standard accent": "standard-accent",
 });
 const { renderProp } = figma.helpers.react;
+const textEffect = instance.getEnum("textEffect", { gradient: "gradient" });
 const breadcrumb = instance.getBoolean("Show breadcrumb")
   ? instance.getString("Breadcrumb")
   : undefined;
@@ -47,7 +48,7 @@ const actions =
     : undefined;
 
 export default {
-  example: figma.code`<PageHeading${renderProp("role", role)}${renderProp("breadcrumb", breadcrumb)}${heading ? figma.code` heading={${JSON.stringify(heading)}}` : undefined}${actions} />`,
+  example: figma.code`<PageHeading${renderProp("role", role)}${renderProp("breadcrumb", breadcrumb)}${renderProp("textEffect", textEffect)}${heading ? figma.code` heading={${JSON.stringify(heading)}}` : undefined}${actions} />`,
   id: "mydevstudio-page-header",
-  imports: ['import { PageHeading } from "@shared/ui/typography";'],
+  imports: ['import { PageHeading } from "@shared/ui/page-heading";'],
 };

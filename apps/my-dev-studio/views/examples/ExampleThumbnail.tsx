@@ -13,8 +13,8 @@ export function ExampleThumbnail({ item }: { item: PortfolioExample }) {
       aria-hidden="true"
       className="example-thumbnail theme-preview"
       data-layout={profile.portfolioType}
+      data-mode={profile.appearance?.defaultTheme}
       data-portfolio-theme={theme}
-      data-theme={profile.appearance?.defaultTheme}
       style={
         {
           ...getPortfolioThemeVariables(theme),

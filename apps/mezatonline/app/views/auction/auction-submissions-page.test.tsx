@@ -81,8 +81,9 @@ describe("auction submission workspace", () => {
     const document = page();
     const legends = [...document.querySelectorAll("legend")].map((node) => node.textContent);
     expect(legends).toEqual(["Inventory", "Schedule", "Pricing", "Reserve and Buy Now", "Fees"]);
-    expect(document.querySelector("select")?.textContent).toContain("Pilot clock");
-    expect(document.querySelectorAll("select option")).toHaveLength(2);
+    const trigger = document.getElementById("auction-item");
+    expect(trigger?.textContent).toContain(messages.auctionSubmissions.chooseItem);
+    expect(trigger?.getAttribute("aria-required")).toBe("true");
     expect(document.body.textContent).toContain("Times use Türkiye (Europe/Istanbul).");
     expect(document.body.textContent).toContain(
       "A reserve is optional and must be at least the opening price.",
@@ -101,7 +102,7 @@ describe("auction submission workspace", () => {
 
   it("shows only the eligible items passed in and an empty inventory state", () => {
     const document = page({ items: [] });
-    expect(document.querySelector("select")).toBeNull();
+    expect(document.getElementById("auction-item")).toBeNull();
     expect(document.body.textContent).toContain(
       "Add an eligible item to your inventory to request an auction.",
     );

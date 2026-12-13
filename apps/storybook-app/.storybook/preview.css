@@ -1,26 +1,8 @@
 @import "@shared/ui/foundation.css";
-/* UI v2 shares the foundation above. Only its motion presets are added. */
-@import "@shared/ui-v2/motion.css";
+@import "./fonts.css";
 
-@source "../../../packages/ui-v2/src";
-
-/* The app loads Geist with next/font. Storybook loads the same files, so type matches. */
-@font-face {
-  font-family: "Geist";
-  src: url("../../my-dev-studio/app/fonts/GeistVF.woff") format("woff");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Geist Mono";
-  src: url("../../my-dev-studio/app/fonts/GeistMonoVF.woff") format("woff");
-  font-weight: 100 900;
-  font-display: swap;
-}
-:root {
-  --font-geist-sans: "Geist";
-  --font-geist-mono: "Geist Mono";
-  --font-body: "Geist", system-ui, sans-serif;
-  --font-sans: "Geist", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
-}
+/* Vitest resolves imported CSS from the repo root. Scan the component sources explicitly. */
+@source "../../../packages/ui/src";
+@source "./decorators";
+@source "../src/guide";
+@source "../src/stories";

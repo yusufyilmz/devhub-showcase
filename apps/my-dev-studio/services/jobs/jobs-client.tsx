@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import { NotificationClient } from "@shared/notifications/client";
-import { JobsDashboard } from "@shared/ui/portfolio";
+import { JobsDashboard } from "@shared/ui_old/portfolio";
 
 import type { submitJobCommand } from "./job-command";
 import type { submitJobResearch } from "./job-research";

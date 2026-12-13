@@ -1,7 +1,2 @@
-export type {
-  ActivityEntry,
-  ActivityItemProps,
-  ActivityPanelProps,
-  ActivityPanelState,
-} from "./Activity";
-export { ActivityItem, ActivityItemLoading, ActivityPanel } from "./Activity";
+export { ActivityItem, type ActivityItemProps, activityItemVariants } from "./ActivityItem";
+export { ActivityItemLoading, type ActivityItemLoadingProps } from "./ActivityItemLoading";

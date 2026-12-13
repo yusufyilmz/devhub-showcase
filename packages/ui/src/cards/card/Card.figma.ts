@@ -5,7 +5,8 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const variant = instance.getEnum("Type", {
+const { renderProp } = figma.helpers.react;
+const type = instance.getEnum("Type", {
   default: "default",
   elevated: "elevated",
   ghost: "ghost",
@@ -14,27 +15,61 @@ const variant = instance.getEnum("Type", {
   outline: "outline",
   subtle: "subtle",
 });
-const layout = instance.getEnum("layout", { plain: "plain", stack: "stack" });
-const title = JSON.stringify(instance.getString("Title") ?? "");
-const description = instance.getBoolean("Show description")
-  ? figma.code`
-    <CardDescription>{${JSON.stringify(instance.getString("Description") ?? "")}}</CardDescription>`
-  : null;
-const body = instance.getBoolean("Show body")
-  ? figma.code`
-  <CardContent>{${JSON.stringify(instance.getString("Body") ?? "")}}</CardContent>`
-  : null;
+const layout = instance.getEnum("layout", {
+  custom: "custom",
+  plain: "plain",
+  stack: "stack",
+});
+const showDescription = instance.getBoolean("Show description");
+const showBody = instance.getBoolean("Show body");
 
-const { renderProp } = figma.helpers.react;
+/** Each effect layer is an exposed nested instance; "None" leaves the prop off. */
+const layer = <Value>(name: string, property: string, values: Record<string, Value>) => {
+  const found = instance.findInstance(name);
+  return found?.type === "INSTANCE" ? found.getEnum(property, values) : undefined;
+};
+const material = layer("Material", "Material", {
+  Floating: "floating",
+  Frosted: "frosted",
+  Glass: "glass",
+  Iridescent: "iridescent",
+  Metallic: "metallic",
+  Translucent: "translucent",
+});
+const effect = layer("Background effect", "effect", {
+  aurora: "aurora",
+  grain: "grain",
+  grid: "grid",
+  "login-orbit": "login-orbit",
+  mesh: "mesh",
+  "milky-way": "milky-way",
+  orbs: "orbs",
+  platform: "platform",
+  spotlight: "spotlight",
+  waves: "waves",
+});
+const lighting = layer("Lighting", "Lighting", {
+  Accent: "accent",
+  Ambient: "ambient",
+  Directional: "directional",
+  "Edge glow": "edge",
+});
+const borderEffect = layer("Border effect", "Effect", {
+  "Beam end": "beam",
+  "Beam start": "beam",
+  Gradient: "gradient",
+  Reflective: "reflective",
+  "Shine end": "shine",
+  "Shine start": "shine",
+});
+const effects = figma.code`${renderProp("material", material)}${renderProp("effect", effect)}${renderProp("lighting", lighting)}${renderProp("borderEffect", borderEffect)}`;
 
 export default {
-  example: figma.code`<Card${renderProp("variant", variant)}${renderProp("layout", layout)}>
-  <CardHeader>
-    <CardTitle>{${title}}</CardTitle>${description}
-  </CardHeader>${body}
-</Card>`,
-  id: "mydevstudio-card",
-  imports: [
-    'import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@shared/ui/cards";',
-  ],
+  example:
+    layout === "custom"
+      ? figma.code`<Card${renderProp("type", type)} layout="custom"${effects}>${instance.getSlot("Content#3380:65")}</Card>`
+      : figma.code`<Card${renderProp("type", type)}${renderProp("layout", layout)}${renderProp("showDescription", showDescription)}${renderProp("showBody", showBody)}${effects} title=${instance.getString("Title")} description=${instance.getString("Description")}>${instance.getString("Body")}</Card>`,
+  id: "mydevstudio-v2-card",
+  imports: ['import { Card } from "@shared/ui/card";'],
+  metadata: { nestable: true },
 };

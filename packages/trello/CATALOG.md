@@ -54,6 +54,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/env`               | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
+| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `cn`                        | `^0.5.2`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |

@@ -1,1 +1,1 @@
-export * from "./input-otp";
+export { InputOTP, type InputOTPProps } from "./InputOTP";
