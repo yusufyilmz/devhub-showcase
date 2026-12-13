@@ -63,7 +63,11 @@ export function ThemeCustomizer({
             "@min-[44rem]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]",
         )}
       >
-        <ControlledAppearanceOptions {...options} onReset={onReset} />
+        <ControlledAppearanceOptions
+          categoryLabel={`${title} categories`}
+          {...options}
+          onReset={onReset}
+        />
         {preview && (
           <div
             className={cn(

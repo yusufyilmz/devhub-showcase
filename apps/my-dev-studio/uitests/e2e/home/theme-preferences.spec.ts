@@ -1,6 +1,44 @@
 import { expect, test } from "@playwright/test";
 
+import { storage } from "@shared/config/storage";
 import { themeOptions } from "@shared/config/theme";
+import { themeStorage } from "@shared/runtime/storage";
+
+test("keeps saved guest appearance across reloads and tabs", async ({ page }) => {
+  await page.addInitScript(
+    ({ name, version }) => {
+      if (localStorage.getItem(name) !== null) return;
+      localStorage.setItem(
+        name,
+        JSON.stringify({
+          state: { activeMode: "light", themePreferences: { brand: "aqua", spacing: "spacious" } },
+          version,
+        }),
+      );
+    },
+    { name: themeStorage.name, version: storage.version },
+  );
+  const root = page.locator("html");
+  await page.goto("/");
+  await expect(root).toHaveAttribute("data-mode", "light");
+  await expect(root).toHaveAttribute("data-accent", "aqua");
+  await expect(root).toHaveAttribute("data-spacing", "spacious");
+
+  const otherPage = await page.context().newPage();
+  await otherPage.goto("/");
+  await expect(otherPage.locator("html")).toHaveAttribute("data-mode", "light");
+  await page.bringToFront();
+  // The portfolio exposes the appearance controls at both viewport sizes.
+  await page.goto("/portfolios/examples/maya-chen");
+  await page.getByRole("button", { name: "Appearance controls" }).click();
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+
+  await expect(otherPage.locator("html")).toHaveAttribute("data-mode", "dark");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-mode", "dark");
+  await expect(root).toHaveAttribute("data-accent", "aqua");
+  await expect(root).toHaveAttribute("data-spacing", "spacious");
+});
 
 test("appearance settings persist across reloads and mode changes", async ({ page }) => {
   await page.goto("/");

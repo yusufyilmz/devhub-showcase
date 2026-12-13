@@ -1,3 +1,3 @@
+export { LoginPanel, SiteLoginScreen } from "@shared/ui/site-login";
+
 export { AdminLogin } from "./admin-login";
-export { LoginPanel } from "./login-panel";
-export { SiteLoginScreen } from "./site-login-screen";

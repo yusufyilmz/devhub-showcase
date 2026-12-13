@@ -206,6 +206,7 @@ export const appearanceOptions = {
     "fitness",
     "editorial",
   ],
+  tracking: ["normal", ...themeOptions.tracking],
   ...effectOptions,
 } as const;
 
@@ -214,6 +215,8 @@ export type AppearanceValue<K extends AppearanceKey> = (typeof appearanceOptions
 export type AppearanceValues = { [K in AppearanceKey]?: AppearanceValue<K> };
 export type AppearanceMode = AppearanceValue<"mode">;
 export type EffectPreference = EffectVariable | "effect-intensity";
+
+export { interfaceThemePresets } from "#theme-presets";
 
 export function isAppearanceKey(key: string): key is AppearanceKey {
   return Object.hasOwn(appearanceOptions, key);

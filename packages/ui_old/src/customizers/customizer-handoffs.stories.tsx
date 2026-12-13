@@ -6,6 +6,7 @@ import { expect, fn, waitFor, within } from "storybook/test";
 import { themeOptions } from "@shared/config/theme";
 import { useThemeStore } from "@shared/runtime/user";
 import { type PortfolioTheme, portfolioAccents } from "@shared/types";
+import { PortfolioAppearanceDialogContent } from "@shared/ui/theme-toggle";
 
 import { Button } from "../actions/button";
 import { Dialog, DialogTrigger } from "../overlays/dialog";
@@ -13,7 +14,6 @@ import { PortfolioPreview } from "../sections/home-section/portfolio-preview";
 import { HomeThemeSection } from "../sections/home-section/theme-section";
 import { AppearanceOptions } from "../theme/appearance-options/AppearanceOptions";
 import { ThemePicker } from "../theme/studio/theme-picker";
-import { PortfolioAppearanceDialogContent } from "../theme/theme-toggle/PortfolioAppearanceDialogContent";
 import { ComponentCustomizer } from "./component-customizer/ComponentCustomizer";
 import { DraftPagePicker } from "./draft-page-picker/DraftPagePicker";
 import { type Look, LookPicker } from "./look-picker/LookPicker";

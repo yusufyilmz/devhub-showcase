@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { expect } from "storybook/test";
 
-import type { AppearanceValues } from "@shared/config/theme";
+import { type AppearanceValues, interfaceThemePresets } from "@shared/config/theme";
 import { getPortfolioThemeAppearance } from "@shared/types";
 
 import { Button } from "../../actions/button";
@@ -15,6 +15,7 @@ import {
   AppearanceOptions,
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
+  useAppearanceSettings,
 } from "./AppearanceOptions";
 
 const meta = {
@@ -57,27 +58,24 @@ function previewEffects(values: AppearanceValues) {
 
 function EditorPreview({ navigation }: Pick<ControlledAppearanceOptionsProps, "navigation">) {
   const orbit = navigation === "orbit";
-  const [values, setValues] = useState<AppearanceValues>({});
-  const [mode, setMode] = useState<AppearanceValues["mode"]>("system");
-  const appearance = values["portfolio-theme"]
-    ? { ...getPortfolioThemeAppearance(values["portfolio-theme"]), ...values }
-    : values;
+  const settings = useAppearanceSettings();
+  const { values, mode } = settings;
+  const theme = values.theme ?? "platform";
+  const appearance = {
+    ...interfaceThemePresets[theme],
+    ...(values["portfolio-theme"] && getPortfolioThemeAppearance(values["portfolio-theme"])),
+    ...values,
+  };
   return (
     <div className="mx-auto max-w-6xl">
       <ThemeCustomizer
+        {...settings}
         description={
           orbit
-            ? "Scroll through categories or search for a setting."
+            ? "Choose a theme, then scroll or search to fine-tune its settings."
             : "Start with a theme, then fine-tune individual settings."
         }
-        mode={mode}
         navigation={navigation}
-        onModeChange={setMode}
-        onReset={() => {
-          setMode("system");
-          setValues({});
-        }}
-        onValueChange={(key, value) => setValues((previous) => ({ ...previous, [key]: value }))}
         preview={
           <ThemeScope
             appearance={appearance}
@@ -88,7 +86,7 @@ function EditorPreview({ navigation }: Pick<ControlledAppearanceOptionsProps, "n
                 : "grid gap-s rounded-xl border border-border bg-background p-s text-foreground @min-[44rem]:gap-sm @min-[44rem]:p-lg"
             }
             mode={mode === "system" ? undefined : mode}
-            theme={values.theme ?? "platform"}
+            theme={theme}
           >
             {!orbit && (
               <div className="flex items-center justify-between text-sm font-medium">
@@ -111,22 +109,28 @@ function EditorPreview({ navigation }: Pick<ControlledAppearanceOptionsProps, "n
                 letterSpacing: "var(--tracking)",
               }}
             >
-              <div className="hidden items-center gap-s text-sm text-muted-foreground @min-[44rem]:flex">
+              <div className="flex flex-wrap items-center gap-s text-xs text-muted-foreground">
                 <span
-                  className="size-3 rounded-full bg-primary"
+                  aria-hidden
+                  className="size-3 rounded-full bg-primary ring-2 ring-border"
                   style={{ backgroundColor: "var(--companion-accent)" }}
-                />{" "}
-                Featured work
+                />
+                <span className="capitalize">
+                  {appearance.font} · {appearance.spacing} ·{" "}
+                  {appearance.shadow === "none" ? "no shadow" : `${appearance.shadow} shadow`}
+                </span>
               </div>
               <h3 className="text-lg font-semibold @min-[44rem]:text-2xl">Atlas Studio</h3>
               <p className="text-muted-foreground" style={{ fontWeight: "var(--font-weight)" }}>
                 Brand identity and digital design.
               </p>
-              <span
-                className="mt-xs flex w-fit items-center gap-s rounded-lg bg-primary px-sm py-xs text-sm font-medium text-primary-foreground @min-[44rem]:px-md @min-[44rem]:py-s"
-                style={{ backgroundImage: "var(--gradient)" }}
-              >
-                Explore projects <ArrowUpRight size={16} />
+              <span className="relative isolate mt-xs flex w-fit items-center gap-s overflow-hidden rounded-lg bg-primary px-sm py-xs text-sm font-medium text-primary-foreground shadow-sm @min-[44rem]:px-md @min-[44rem]:py-s">
+                <span
+                  aria-hidden
+                  className="absolute inset-0 -z-10 opacity-10"
+                  style={{ backgroundImage: "var(--gradient)" }}
+                />
+                Explore projects <ArrowUpRight className="text-inherit" size={16} />
               </span>
             </article>
           </ThemeScope>
@@ -145,7 +149,6 @@ function EditorPreview({ navigation }: Pick<ControlledAppearanceOptionsProps, "n
           )
         }
         title="Appearance"
-        values={values}
       />
     </div>
   );

@@ -177,7 +177,7 @@
 .appearance-sample[data-theme] {
   position: relative;
   min-height: 50px;
-  font-family: var(--font-sans);
+  font-family: var(--font-family, var(--font-sans));
   font-size: 18px;
   font-weight: 600;
   color: var(--foreground);
@@ -188,7 +188,8 @@
   padding: 2px 6px;
   margin-right: 22%;
   background: var(--card);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 :where(.appearance-sample[data-theme]) i {
   position: absolute;
@@ -215,7 +216,7 @@
 .appearance-sample[data-blur] {
   filter: blur(calc(var(--blur-level) / 10));
 }
-.appearance-sample[data-shadow] {
+.appearance-sample[data-kind="shadow"][data-shadow] {
   place-self: center;
   width: 75%;
   height: 70%;

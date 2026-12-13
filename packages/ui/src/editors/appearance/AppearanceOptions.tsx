@@ -2,7 +2,7 @@
 
 import "./appearance-options.css";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   Blend,
@@ -20,11 +20,13 @@ import {
   type AppearanceMode,
   type AppearanceValue,
   appearanceOptions,
+  interfaceThemePresets,
   isAppearanceValue,
   themeOptions,
 } from "@shared/config/theme";
+import { cleanThemePreferences } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
-import { getPortfolioThemeAppearance, type PortfolioTheme } from "@shared/types";
+import { getPortfolioThemeAppearance } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { ScrollProcess } from "../../effects/scroll-process";
@@ -44,6 +46,7 @@ import {
   choices,
   matchesSetting,
   matchingEffects,
+  updateAppearance,
 } from "./options";
 import { appearanceLabel, appearanceSample } from "./styles";
 
@@ -51,33 +54,47 @@ export type { AppearanceMode } from "@shared/config/theme";
 
 export type { AppearancePreference } from "./options";
 
-function applyPortfolioThemeChoice(value: PortfolioTheme) {
-  useThemeStore.getState().setThemePreferences({
-    ...getPortfolioThemeAppearance(value),
-    "portfolio-theme": value,
-  });
-}
-
-function clearPreference(key: AppearancePreference) {
+function chooseAppearance<K extends AppearancePreference>(
+  preference: K,
+  value?: AppearanceValue<K>,
+) {
+  if (preference === "portfolio-theme" && isAppearanceValue("portfolio-theme", value)) {
+    useThemeStore.getState().setThemePreferences({
+      ...getPortfolioThemeAppearance(value),
+      "portfolio-theme": value,
+    });
+    return;
+  }
   useThemeStore.setState((state) => ({
-    themePreferences: Object.fromEntries(
-      Object.entries(state.themePreferences).filter(([name]) => name !== key),
+    themePreferences: updateAppearance(
+      cleanThemePreferences(state.themePreferences),
+      preference,
+      value,
     ),
   }));
 }
 
-function chooseAppearance(preference: AppearancePreference, value?: string) {
-  if (preference === "portfolio-theme" && isAppearanceValue(preference, value)) {
-    applyPortfolioThemeChoice(value);
-    return;
-  }
-  if (value) useThemeStore.getState().setThemePreferences({ [preference]: value });
-  else clearPreference(preference);
+/** Personal editor state. Controlled section editors keep their own draft values. */
+export function useAppearanceSettings() {
+  const mode = useThemeStore((state) => state.activeMode);
+  const values = useThemeStore((state) => state.themePreferences);
+  const onModeChange = useThemeStore((state) => state.setActiveMode);
+  useEffect(() => {
+    if (!useThemeStore.persist.hasHydrated()) useThemeStore.persist.rehydrate();
+  }, []);
+  return {
+    mode: mode ?? "system",
+    onModeChange,
+    onReset: () => useThemeStore.setState({ activeMode: null, themePreferences: {} }),
+    onValueChange: chooseAppearance,
+    values: cleanThemePreferences(values),
+  };
 }
 
 type PreferenceChange = (preference: AppearancePreference) => void;
 
 export type ControlledAppearanceOptionsProps = {
+  categoryLabel?: string;
   mode?: AppearanceMode;
   navigation?: "sidebar" | "tabs" | "orbit";
   values: Partial<Record<AppearancePreference, string>>;
@@ -104,6 +121,16 @@ const categories = [
 ] as const;
 type Category = (typeof categories)[number][0];
 const themeFields = ["theme", "gradient"];
+
+function themeSample(value: string) {
+  if (!isAppearanceValue("theme", value)) return;
+  const preset = interfaceThemePresets[value];
+  return {
+    "data-font": preset.font,
+    "data-radius": preset.radius,
+    "data-shadow": preset.shadow,
+  };
+}
 
 function PreferenceField({
   mode,
@@ -175,6 +202,7 @@ function PreferenceField({
             <span
               aria-hidden="true"
               className="appearance-sample"
+              {...(preference === "theme" && themeSample(value))}
               {...(value && {
                 [`data-${preference === "container" ? "container-size" : preference}`]: value,
               })}
@@ -198,6 +226,7 @@ function PreferenceField({
 
 /** Renders scoped options using host-owned values. */
 export function ControlledAppearanceOptions({
+  categoryLabel = "Appearance categories",
   includeOtherPreferences = true,
   mode,
   navigation = "sidebar",
@@ -214,6 +243,12 @@ export function ControlledAppearanceOptions({
   const scope = useThemeScopeValue();
   const rootMode = useRootAttribute("data-mode");
   const previewMode = mode && mode !== "system" ? mode : (scope?.mode ?? rootMode ?? "light");
+  const preset: ControlledAppearanceOptionsProps["values"] = isAppearanceValue(
+    "theme",
+    values.theme,
+  )
+    ? interfaceThemePresets[values.theme]
+    : {};
   const current = !includeOtherPreferences && active === "Effects" ? "Theme" : active;
   const showProcess = !only && navigation !== "tabs";
   const showMode = only ? only === "Color" : matchesSetting(query, "mode", "Color mode");
@@ -274,7 +309,7 @@ export function ControlledAppearanceOptions({
                 mode={previewMode}
                 onValueChange={onValueChange}
                 preference={key}
-                selectedValue={values[key]}
+                selectedValue={values[key] ?? preset[key]}
               />
             ))}
             {label === "Effects" && effects.length > 0 && (
@@ -283,7 +318,7 @@ export function ControlledAppearanceOptions({
                 key={query}
                 onValueChange={onValueChange}
                 searching={Boolean(query)}
-                values={values}
+                values={{ ...preset, ...values }}
               />
             )}
           </div>
@@ -323,7 +358,7 @@ export function ControlledAppearanceOptions({
             )}
           </div>
           {!showProcess && (
-            <fieldset aria-label="Appearance categories" className="appearance-categories">
+            <fieldset aria-label={categoryLabel} className="appearance-categories">
               {categories.map(([label, Icon]) => {
                 if (label === "Effects" && !includeOtherPreferences) return null;
                 return (
@@ -356,14 +391,14 @@ export function ControlledAppearanceOptions({
           <ScrollProcess
             container={orbitContainer}
             getStepLabel={(index, count) => `Category ${index} of ${count}`}
-            label="Appearance categories"
+            label={categoryLabel}
             pinnedQuery="(min-width: 30rem) and (min-height: 30rem)"
             steps={steps}
             variant="continuous-orbit"
           />
         </div>
       ) : showProcess ? (
-        <ScrollProcess key={query} label="Appearance categories" steps={steps} variant="sidebar" />
+        <ScrollProcess key={query} label={categoryLabel} steps={steps} variant="sidebar" />
       ) : (
         steps.map(({ id, media, title }) => (
           <section className="grid min-w-0 gap-sm" key={id}>
@@ -383,25 +418,23 @@ export function ControlledAppearanceOptions({
 /** Compatibility wrapper for personal appearance preferences. */
 export function AppearanceOptions({
   includeOtherPreferences = true,
-  onModeChange = (value) => useThemeStore.getState().setActiveMode(value),
+  onModeChange,
   onPreferenceChange,
 }: {
   includeOtherPreferences?: boolean;
   onModeChange?: (value: AppearanceMode) => void;
   onPreferenceChange?: PreferenceChange;
 } = {}) {
-  const mode = useThemeStore((state) => state.activeMode);
-  const values = useThemeStore((state) => state.themePreferences);
+  const settings = useAppearanceSettings();
   return (
     <ControlledAppearanceOptions
+      {...settings}
       includeOtherPreferences={includeOtherPreferences}
-      mode={mode ?? undefined}
-      onModeChange={onModeChange}
+      onModeChange={onModeChange ?? settings.onModeChange}
       onValueChange={(key, value) => {
         chooseAppearance(key, value);
         onPreferenceChange?.(key);
       }}
-      values={values}
     />
   );
 }

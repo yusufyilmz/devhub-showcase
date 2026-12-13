@@ -351,9 +351,11 @@ Platform and portfolio colors share semantic roles. Use [platform primitives](pa
 
 Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts). The [bootstrap script](packages/runtime/src/storage/themeStorage.ts) applies saved values before paint. Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The base settings live in `themeOptions`. The combined list adds intensity and [46 effect overrides](#effects-and-motion-variables).
 
+Use `<ThemeScope theme="paper">` to apply a [theme pack](packages/config/src/theme/presets.ts) to a preview or section. The pack supplies typography, spacing, surfaces, motion and a companion accent. The personal editor saves the theme name and individual edits in local storage. Choosing a new pack clears style edits while keeping color mode and disabled motion. To change only the primary color, use the brand palette.
+
 | Setting | Attribute | Accepted values | Runtime target |
 | --- | --- | --- | --- |
-| `theme` | `data-theme` | `platform`, `studio` | [Interface theme](packages/theme/src/tokens/color/themes.css) for surfaces and default colors. |
+| `theme` | `data-theme` | [`appearanceOptions.theme`](packages/config/src/theme/index.ts) | The attribute selects the [palette](packages/theme/src/tokens/color/themes.css). ThemeScope and the personal editor apply the pack's other settings. |
 | `mode` | `data-mode` | `light`, `dark` | The mode store resolves the `system` preference before paint. |
 | `accent` | `data-accent` | `cyan`, `violet`, `emerald` | Platform accent selection for older settings. |
 | `brand` | `data-brand` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink`, `burgundy`, `graphite`, `copper`, `aurora` | An optional brand sets primary and focus colors on named themes. Published pages use `data-accent`. |
@@ -362,7 +364,7 @@ Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts)
 | `gradient` | `data-gradient` | `none`, `subtle`, `vivid` | `--gradient` |
 | `font` | `data-font` | `sans`, `serif`, `mono` | `--font-family` and the Studio font override |
 | `weight` | `data-weight` | `light`, `normal`, `medium`, `semibold`, `bold` | `--font-weight` |
-| `tracking` | `data-tracking` | `tight`, `wide` | `--tracking` |
+| `tracking` | `data-tracking` | `normal`, `tight`, `wide` | `--tracking` |
 | `font-size` | `data-font-size` | `xs`, `sm`, `base`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`, `6xl` | Document root `font-size` |
 | `line-height` | `data-line-height` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` | Document root `line-height` |
 | `scale` | `data-scale` | `small`, `base`, `large`, `90`, `95`, `100`, `105`, `110`, `120` | `--text-scale` and numeric `--scale-factor` |
@@ -763,6 +765,10 @@ Use `Button` from `@shared/ui/button`. The default is `variant="primary" size="m
 
 Compact sizes include `xs` (24px), `sm` (28px), `md` (32px), `lg` (36px) and `xl` (40px). The square icon sizes are `icon-xs` (24px), `icon-sm` (28px), `icon` (32px) and `icon-lg` (36px). See [button styles](packages/ui/src/actions/button/styles.ts) for hover, focus and disabled states.
 
+#### Link
+
+Use `Link` from `@shared/ui/link` for text destinations. Links inherit the surrounding type size. Default and muted links keep their underline in body copy. Plain links suit standalone navigation and underline on hover. All variants show a visible keyboard focus outline. Use `showExternalIcon` when an external destination needs a visual cue. See the [Link component source](packages/ui/src/navigation/link/Link.tsx).
+
 #### Icon button
 
 Use `Button` with `presentation="icon"` and a descriptive `aria-label`. The square sizes are 24px (`xs`), 28px (`sm`), 36px (default) and 40px (`lg`). All use `rounded-md`. The `default` variant uses `bg-primary` and `text-primary-foreground`. Use `outline` for a border and background fill, or `ghost` for a transparent button at rest.
@@ -864,6 +870,10 @@ Use the named variants instead of setting size by hand. `h1`–`h6` map to the t
 ### 06 Navigation and page chrome
 
 In [Navigation](packages/ui/CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@shared/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
+
+#### Platform and Studio layouts
+
+Use one [PageShell](packages/ui/src/layout/page-shell/PageShell.tsx) for the document and its providers. [PlatformLayout](packages/ui/src/platform/layout/PlatformLayout.tsx) from `@shared/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](packages/ui/src/studio/layout/StudioLayout.tsx) from `@shared/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
 
 #### Header
 

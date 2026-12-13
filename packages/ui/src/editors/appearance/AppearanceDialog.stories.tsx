@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 
-import { appearanceOptions } from "@shared/config/theme";
+import { type AppearanceValues, appearanceOptions } from "@shared/config/theme";
 
 import { Button } from "../../actions/button";
 import { ThemeScope } from "../../theme/theme-scope";
@@ -12,6 +12,7 @@ import {
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
 } from "./AppearanceOptions";
+import { updateAppearance } from "./options";
 
 const meta = {
   args: {
@@ -39,7 +40,7 @@ function Example({
   viewport: AppearanceDialogProps["viewport"];
   mode: "light" | "dark";
 }) {
-  const [values, setValues] = useState<ControlledAppearanceOptionsProps["values"]>({});
+  const [values, setValues] = useState<AppearanceValues>({});
   const [localMode, setMode] = useState<ControlledAppearanceOptionsProps["mode"]>(mode);
   return (
     <ThemeScope
@@ -62,7 +63,9 @@ function Example({
         <ControlledAppearanceOptions
           mode={localMode}
           onModeChange={setMode}
-          onValueChange={(key, value) => setValues((current) => ({ ...current, [key]: value }))}
+          onValueChange={(key, value) =>
+            setValues((current) => updateAppearance(current, key, value))
+          }
           values={values}
         />
       </AppearanceDialog>
@@ -92,7 +95,7 @@ export const CompactDark: Story = {
     await expect(dialog).toHaveAttribute("data-effect-glass-blur", "4px");
     await userEvent.click(await screen.findByRole("button", { name: "Reset appearance" }));
     await expect(dialog).not.toHaveAttribute("data-effect-glass-blur");
-    await expect(dialog).not.toHaveAttribute("data-effect-intensity");
+    await expect(dialog).toHaveAttribute("data-effect-intensity", "balanced");
     await userEvent.click(screen.getByRole("button", { name: "Font" }));
     await expect(screen.getByRole("button", { name: "Font: Monospace" })).toHaveAttribute(
       "aria-pressed",

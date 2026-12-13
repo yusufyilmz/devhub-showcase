@@ -8,6 +8,7 @@
     "./fitness": "./src/fitness/index.ts",
     "./jobs": "./src/jobs/index.ts",
     "./chat": "./src/chat/index.ts",
+    "./companion": "./src/chat/companion/index.ts",
     "./pageforge-proposal": "./src/studio/pageforge-proposal.ts",
     "./fitness-context": "./src/fitness/fitness-context.ts",
     "./cv": "./src/cv/index.ts",

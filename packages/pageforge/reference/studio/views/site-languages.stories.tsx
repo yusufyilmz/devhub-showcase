@@ -19,7 +19,7 @@ const meta = {
     siteId: "olive",
   },
   component: SiteLanguages,
-  title: "Apps/My Dev Studio/Views/Pageforge/Site Languages",
+  title: "Packages/Pageforge/Reference/Studio/Views/Site Languages",
 } satisfies Meta<typeof SiteLanguages>;
 
 export default meta;

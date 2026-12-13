@@ -161,6 +161,10 @@
       "markdownlint-cli2 --fix"
     ]
   },
+  "dependencies": {
+    "lucide-react": "catalog:",
+    "radix-ui": "catalog:"
+  },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@figma/code-connect": "catalog:",

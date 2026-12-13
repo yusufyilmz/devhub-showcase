@@ -2,6 +2,9 @@
   "name": "@shared/config",
   "version": "1.0.0",
   "private": true,
+  "imports": {
+    "#theme-presets": "./src/theme/presets.ts"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./variables": "./src/variables/index.ts",

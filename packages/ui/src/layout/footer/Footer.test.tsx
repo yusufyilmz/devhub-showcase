@@ -1,8 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { Footer } from "./Footer";
+import { Footer, FooterPlatform } from "./index";
+
+const owner = {
+  email: "hello@avery.example",
+  github: "https://github.com/avery-example",
+  linkedin: "",
+  name: "Avery Quinn",
+  website: "https://avery.example",
+};
 
 describe("Footer", () => {
   afterEach(cleanup);
@@ -55,5 +63,92 @@ describe("Footer", () => {
       />,
     );
     expect(row().lastElementChild?.textContent).toBe("© 2026");
+  });
+
+  it("uses saved portfolio content, section links and public contact links", () => {
+    render(
+      <Footer
+        explore={[{ href: "#work", label: "Work" }]}
+        profile={{
+          ...owner,
+          footer: {
+            description: "Independent designer.",
+            links: [
+              { href: "https://avery.example/notes", id: "notes", label: "Notes" },
+              { href: "javascript:alert(1)", id: "unsafe", label: "Unsafe link" },
+              { href: "https://avery.example/empty", id: "empty", label: "  " },
+            ],
+          },
+          websiteFields: { github: false },
+        }}
+      />,
+    );
+
+    expect(screen.getByLabelText("Avery Quinn").textContent).toBe("AQ.");
+    expect(screen.getByText("Independent designer.")).toBeTruthy();
+    expect(screen.getByText(`© ${new Date().getFullYear()} Avery Quinn`)).toBeTruthy();
+    const navigation = within(screen.getByRole("navigation", { name: "Footer navigation" }));
+    expect(navigation.getByRole("link", { name: "Work" }).getAttribute("href")).toBe("#work");
+    const email = navigation.getByRole("link", { name: owner.email });
+    expect(email.getAttribute("href")).toBe(`mailto:${owner.email}`);
+    expect(email.getAttribute("target")).toBeNull();
+    const notes = navigation.getByRole("link", { name: "Notes" });
+    expect(notes.getAttribute("href")).toBe("https://avery.example/notes");
+    expect(notes.getAttribute("target")).toBe("_blank");
+    expect(notes.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(navigation.queryByRole("link", { name: "GitHub" })).toBeNull();
+    expect(navigation.queryByRole("link", { name: "Unsafe link" })).toBeNull();
+    expect(navigation.getAllByRole("link")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "Create your CV" }).getAttribute("href")).toBe(
+      "/login",
+    );
+  });
+
+  it("uses explicit groups, credit and the localized invitation when provided", () => {
+    render(
+      <Footer
+        credit={<span>Studio credit</span>}
+        groups={[
+          { links: [], title: "Empty" },
+          { links: [{ href: "/plans", label: "Plans" }], title: "Studio" },
+        ]}
+        navigationLabel="Useful links"
+        platform={
+          <FooterPlatform
+            actionLabel="Siteni oluştur"
+            description="MyDevStudio ile kendi siteni oluştur."
+            homeHref="/tr"
+          />
+        }
+        profile={{ ...owner, portfolioLanguage: "tr" }}
+      />,
+    );
+
+    const navigation = within(screen.getByRole("navigation", { name: "Useful links" }));
+    expect(navigation.getByRole("link", { name: "Plans" }).getAttribute("href")).toBe("/plans");
+    expect(navigation.queryByText("Empty")).toBeNull();
+    expect(navigation.queryByRole("link", { name: owner.email })).toBeNull();
+    expect(screen.getByText("Studio credit")).toBeTruthy();
+    expect(screen.getByText("Özenle hazırlandı. Sürekli gelişiyor.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "MyDevStudio" }).getAttribute("href")).toBe("/tr");
+    expect(screen.getByRole("link", { name: "Siteni oluştur" }).getAttribute("href")).toBe(
+      "/login",
+    );
+    expect(
+      screen.getAllByRole("link").filter((link) => link.getAttribute("href") === "/login"),
+    ).toHaveLength(1);
+  });
+
+  it("keeps a custom footer element and forwards its attributes", () => {
+    render(
+      <Footer asChild className="custom-footer" id="custom-footer">
+        <aside aria-label="Custom legal">Custom content</aside>
+      </Footer>,
+    );
+
+    const footer = screen.getByRole("complementary", { name: "Custom legal" });
+    expect(footer.id).toBe("custom-footer");
+    expect(footer.className).toBe("custom-footer");
+    expect(footer.textContent).toBe("Custom content");
   });
 });

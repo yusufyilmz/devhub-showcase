@@ -1,1 +1,8 @@
-export { Footer, type FooterProps, type FooterViewport } from "./Footer";
+export { Footer, FooterPlatform } from "./Footer";
+export type {
+  FooterLink,
+  FooterLinkGroup,
+  FooterOptions,
+  FooterProps,
+  FooterViewport,
+} from "./types";

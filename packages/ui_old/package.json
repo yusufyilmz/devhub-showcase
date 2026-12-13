@@ -256,7 +256,6 @@
     "./portfolio/field-visibility": "./src/portfolio/field-visibility.tsx",
     "./portfolio/language-settings": "./src/portfolio/language-settings-editor.tsx",
     "./portfolio/preview": "./src/portfolio/portfolio-preview/index.ts",
-    "./portfolio/password-gate": "./src/portfolio/access/portfolio-password-gate.tsx",
     "./studio": "./src/studio/index.ts",
     "./chat/guides": "./src/chat/agent-companion/guides.ts",
     "./chat/studio-companion": "./src/chat/agent-companion/studio-companion.tsx",

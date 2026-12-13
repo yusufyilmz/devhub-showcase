@@ -3,19 +3,28 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { appearanceOptions } from "@shared/config/theme";
+import {
+  type AppearanceValue,
+  appearanceOptions,
+  interfaceThemePresets,
+} from "@shared/config/theme";
 
 import { SegmentedControl } from "../../actions/segmented-control";
 import { Eyebrow } from "../../typography/eyebrow";
 import { Body2, Heading3 } from "../../typography/typography";
 import { ThemeScope, useThemeScope } from "./index";
 
-function Sample({ label }: { label: string }) {
+function Sample({ label, theme }: { label: string; theme?: AppearanceValue<"theme"> }) {
+  const preset = theme && interfaceThemePresets[theme];
   return (
     <div className="grid gap-s rounded-lg border bg-card p-md text-card-foreground shadow-md">
       <Eyebrow className="text-card-foreground">{label}</Eyebrow>
       <Heading3>Selected work</Heading3>
-      <Body2>The same content under its own theme.</Body2>
+      <Body2>
+        {preset
+          ? `${preset.font} · ${preset.spacing} · ${preset.radius} corners`
+          : "The same content under its own theme."}
+      </Body2>
       <span className="w-fit rounded-md bg-primary px-sm py-s text-sm text-primary-foreground">
         Primary
       </span>
@@ -54,7 +63,7 @@ export const InterfaceThemes: Story = {
       {appearanceOptions.theme.flatMap((theme) =>
         (["light", "dark"] as const).map((mode) => (
           <ThemeScope className="rounded-lg p-md" key={theme + mode} mode={mode} theme={theme}>
-            <Sample label={`${theme} · ${mode}`} />
+            <Sample label={`${theme} · ${mode}`} theme={theme} />
           </ThemeScope>
         )),
       )}

@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { type ComponentProps, useEffect, useState } from "react";
 
-import { PageShell } from "@shared/ui_old/page-shell";
+import { PageShell } from "@shared/ui/page-shell";
+import { SectionNavigator } from "@shared/ui_old/section-navigator";
 
 import { getRouteAppearance } from "@/services/site/site-paths";
 
@@ -34,6 +35,7 @@ export function SitePageShell({
       bodyClassName={[bodyClassName, appearance.defaultTheme && "platform-page-background"]
         .filter(Boolean)
         .join(" ")}
+      navigation={<SectionNavigator />}
     />
   );
 }

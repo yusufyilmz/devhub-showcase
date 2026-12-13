@@ -35,7 +35,7 @@ const meta = {
   ],
   parameters: { design: figmaDesign("990:20361"), layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Chat/Chat Composer",
+  title: "UI/Chat/Chat Input",
 } satisfies Meta<typeof ChatInput>;
 
 export default meta;

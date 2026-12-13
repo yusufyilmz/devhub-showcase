@@ -101,7 +101,7 @@ const meta = {
   },
   component: PageForgePageComposition,
   parameters: { layout: "fullscreen" },
-  title: "UI Old/Pageforge/Page Composition",
+  title: "Packages/Pageforge/Reference/UI Old/Pageforge/Page Composition",
 } satisfies Meta<typeof PageForgePageComposition>;
 
 export default meta;

@@ -16,19 +16,18 @@ The `reference/` directory holds copies from MyDevStudio and legacy UI for the m
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script      | Command                  |
-| ----------- | ------------------------ |
-| `build`     | `tsdown`                 |
-| `format`    | `biome format --write .` |
-| `lint`      | `biome lint .`           |
-| `test`      | `vitest run`             |
-| `typecheck` | `tsc --noEmit`           |
+| Script     | Command                  |
+| ---------- | ------------------------ |
+| `format`   | `biome format --write .` |
+| `lint`     | `biome lint .`           |
+| `lint:fix` | `biome lint . --write`   |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
 | `@shared/types`             | `workspace:*`    | dependencies    |
 | `web-push`                  | `4.0.0`          | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
+| `@biomejs/biome`            | `2.6.8`          | devDependencies |
 | `@shared/assistant`         | `workspace:*`    | devDependencies |
 | `@shared/auth`              | `workspace:*`    | devDependencies |
 | `@shared/billing`           | `workspace:*`    | devDependencies |

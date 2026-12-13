@@ -1,5 +1,7 @@
 import {
   type AppearanceKey,
+  type AppearanceValue,
+  type AppearanceValues,
   appearanceOptions,
   type EffectVariable,
   effectGroups,
@@ -9,6 +11,28 @@ import { themePreferenceAliases } from "@shared/runtime/storage";
 import { appearanceLabel } from "./styles";
 
 export type AppearancePreference = Exclude<AppearanceKey, "accent" | "mode">;
+
+/** Choosing a pack starts fresh. Store only subsequent edits so defaults can evolve. */
+export function updateAppearance<K extends AppearancePreference>(
+  current: AppearanceValues,
+  key: K,
+  value: AppearanceValue<K> | undefined,
+): AppearanceValues {
+  const next: AppearanceValues =
+    key === "theme"
+      ? Object.fromEntries(
+          Object.entries(current).filter(
+            ([name, setting]) =>
+              name === "mode" ||
+              name.startsWith("effect-allow-") ||
+              (setting === "none" && (name === "transition" || name === "animation")),
+          ),
+        )
+      : { ...current };
+  if (value !== undefined) return { ...next, [key]: value };
+  delete next[key];
+  return next;
+}
 
 export const appearanceSections = [
   {

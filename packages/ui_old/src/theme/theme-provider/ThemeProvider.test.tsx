@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { storage } from "@shared/config/storage";
 import { themeBootstrapScript, themeStorage } from "@shared/runtime/storage";
 import { useThemeStore, useUserConfigStore } from "@shared/runtime/user";
+import { ThemeToggle } from "@shared/ui/theme-toggle";
 
-import { ThemeToggle } from "../theme-toggle/theme-toggle";
 import { ThemeProvider } from "./ThemeProvider";
 
 function Page({ defaultMode = "dark" }: { defaultMode?: "light" | "dark" | "system" }) {

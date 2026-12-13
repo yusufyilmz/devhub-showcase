@@ -13,7 +13,10 @@ import {
 import { type MessageItem, Messages } from "./message";
 import { type NotificationItem, Notifications } from "./notifications";
 
-const avatarSrc = new URL("/artwork/socials/social-review-avatar.png", import.meta.url).href;
+const avatarSrc = new URL(
+  "../assets/artwork/social-links/social-review-avatar.png",
+  import.meta.url,
+).href;
 const activity = { avatarSrc, time: "Just now", title: "Alex Rivera shared a new update" };
 
 const notifications: NotificationItem[] = [

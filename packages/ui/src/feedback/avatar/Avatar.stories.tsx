@@ -34,10 +34,18 @@ export const Sizes: Story = {
   ),
 };
 
-const portrait = new URL("/artwork/socials/social-review-avatar.png", import.meta.url).href;
+const portrait = new URL(
+  "../../assets/artwork/social-links/social-review-avatar.png",
+  import.meta.url,
+).href;
 
 export const Image: Story = {
   args: { alt: "Ada Lovelace", src: portrait },
+  play: async ({ canvas }) => {
+    await waitFor(() =>
+      expect(canvas.getByRole("img", { name: "Ada Lovelace" })).toHaveProperty("naturalWidth", 64),
+    );
+  },
 };
 
 export const BrokenImage: Story = {

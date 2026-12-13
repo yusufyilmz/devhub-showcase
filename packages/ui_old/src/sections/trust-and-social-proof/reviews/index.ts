@@ -1,2 +1,1 @@
-export { ReviewButton } from "./ReviewButton";
-export { ReviewSection } from "./ReviewSection";
+export { ReviewButton, ReviewSection } from "@shared/ui/review-section";

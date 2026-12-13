@@ -61,7 +61,7 @@ const meta = {
       url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=552-17253",
     },
   },
-  title: "Apps/My Dev Studio/Views/Pageforge/Page Builder",
+  title: "Packages/Pageforge/Reference/Studio/Views/Page Builder",
 } satisfies Meta<typeof PageBuilder>;
 
 export default meta;

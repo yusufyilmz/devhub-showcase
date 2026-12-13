@@ -3,11 +3,12 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { appearanceOptions } from "@shared/config/theme";
+import { type AppearanceValues, appearanceOptions } from "@shared/config/theme";
 
 import { Mail } from "../../icons";
 import { ThemeScope } from "../../theme/theme-scope";
 import type { ControlledAppearanceOptionsProps } from "../appearance/AppearanceOptions";
+import { updateAppearance } from "../appearance/options";
 import { ThemeCustomizer } from "./ThemeCustomizer";
 
 const meta = {
@@ -38,7 +39,7 @@ function ScopedAppearance({
   startingMode: "light" | "dark";
   viewport?: "wide" | "compact";
 }) {
-  const [values, setValues] = useState<ControlledAppearanceOptionsProps["values"]>({});
+  const [values, setValues] = useState<AppearanceValues>({});
   const [mode, setMode] = useState<ControlledAppearanceOptionsProps["mode"]>(startingMode);
   return (
     <ThemeScope
@@ -55,7 +56,9 @@ function ScopedAppearance({
           setMode(undefined);
           setValues({});
         }}
-        onValueChange={(key, value) => setValues((previous) => ({ ...previous, [key]: value }))}
+        onValueChange={(key, value) =>
+          setValues((previous) => updateAppearance(previous, key, value))
+        }
         preview={
           <ThemeScope
             appearance={values}
@@ -96,7 +99,7 @@ export const IndependentScopes: Story = {
     await userEvent.click(section.getByRole("button", { name: "Color" }));
     await userEvent.click(section.getByRole("button", { name: "Icon color: Primary" }));
     await expect(preview).toHaveAttribute("data-icon-color", "primary");
-    await expect(pagePreview).not.toHaveAttribute("data-icon-color");
+    await expect(pagePreview).toHaveAttribute("data-icon-color", "inherit");
     await userEvent.click(section.getByRole("button", { name: "Font" }));
     await userEvent.click(page.getByRole("button", { name: "Font" }));
     const font = section.getByRole("button", { name: "Font: Monospace" });

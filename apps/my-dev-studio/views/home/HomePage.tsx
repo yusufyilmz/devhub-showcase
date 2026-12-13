@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
 
 import { urls } from "@shared/config";
-import { getMessages, type Locale } from "@shared/i18n";
-import { SkipLink } from "@shared/ui/skip-link";
+import type { Locale } from "@shared/i18n";
+import { PlatformLayout } from "@shared/ui/platform-layout";
 import {
   HomeCTASection,
   HomeFAQSection,
-  HomeFooter,
-  HomeHeader,
   HomeHeroSection,
   HomeLibrarySection,
   HomePreviewThemeProvider,
@@ -16,6 +14,9 @@ import {
   HomeWebsitesSection,
   type PageAction,
 } from "@shared/ui_old/home-section";
+
+import type { LocaleSaveState } from "@/services/account/save-account-locale";
+import { PageLanguage } from "@/views/i18n/PageLanguage";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 
@@ -45,53 +46,54 @@ export function HomePage({
   /** PageForge creation route; omitted when PageForge is unavailable. */
   createHref?: string;
   locale?: Locale;
-  saveLocaleAction?: (locale: Locale) => Promise<unknown>;
+  saveLocaleAction?: (locale: Locale) => Promise<LocaleSaveState>;
 }) {
-  const { homePage } = getMessages(locale).home;
+  // Keep the footer controls clear of the floating assistant at its default dock.
   return (
-    <div className="home-page">
-      <SkipLink href="#home-content">{homePage.skipToContent}</SkipLink>
-      <HomeHeader
-        accountMenu={accountMenu}
-        action={action}
-        createHref={createHref}
+    <PlatformLayout
+      accountMenu={accountMenu}
+      action={action}
+      className="home-page [--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20"
+      contentId="home-content"
+      createHref={createHref}
+      footerLanguage={<PageLanguage homePage locale={locale} saveLocaleAction={saveLocaleAction} />}
+      headerLanguage={
+        <PageLanguage compact homePage locale={locale} saveLocaleAction={saveLocaleAction} />
+      }
+      homePage
+      locale={locale}
+    >
+      <HomeHeroSection action={action} createHref={createHref} locale={locale} />
+      <HomeWebsitesSection
+        hrefs={{
+          portfolio: portfolioExampleHref,
+          ...(createHref && {
+            blog: templateHref(),
+            restaurant: templateHref(starterIds.restaurant),
+            services: templateHref(starterIds.services),
+            shop: templateHref(starterIds.shop),
+          }),
+        }}
         locale={locale}
-        saveLocale={saveLocaleAction}
       />
-      <main id="home-content">
-        <HomeHeroSection action={action} createHref={createHref} locale={locale} />
-        <HomeWebsitesSection
-          hrefs={{
-            portfolio: portfolioExampleHref,
-            ...(createHref && {
-              blog: templateHref(),
-              restaurant: templateHref(starterIds.restaurant),
-              services: templateHref(starterIds.services),
-              shop: templateHref(starterIds.shop),
-            }),
-          }}
-          locale={locale}
-        />
-        {chatLauncher}
-        <HomeStudioSection
-          hrefs={{
-            fitness: urls.base.fitnessPublic,
-            pageforge: createHref,
-            portfolio: portfolioExampleHref,
-            sections: "#section-library",
-            studio: action.href,
-            themes: "#themes",
-          }}
-          locale={locale}
-        />
-        <HomePreviewThemeProvider>
-          <HomeThemeSection locale={locale} />
-          <HomeLibrarySection action={action} locale={locale} />
-        </HomePreviewThemeProvider>
-        <HomeFAQSection locale={locale} />
-        <HomeCTASection action={action} createHref={createHref} locale={locale} />
-      </main>
-      <HomeFooter action={action} createHref={createHref} locale={locale} />
-    </div>
+      {chatLauncher}
+      <HomeStudioSection
+        hrefs={{
+          fitness: urls.base.fitnessPublic,
+          pageforge: createHref,
+          portfolio: portfolioExampleHref,
+          sections: "#section-library",
+          studio: action.href,
+          themes: "#themes",
+        }}
+        locale={locale}
+      />
+      <HomePreviewThemeProvider>
+        <HomeThemeSection locale={locale} />
+        <HomeLibrarySection action={action} locale={locale} />
+      </HomePreviewThemeProvider>
+      <HomeFAQSection locale={locale} />
+      <HomeCTASection action={action} createHref={createHref} locale={locale} />
+    </PlatformLayout>
   );
 }
