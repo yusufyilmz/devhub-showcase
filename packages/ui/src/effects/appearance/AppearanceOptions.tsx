@@ -79,14 +79,14 @@ function PreferenceField({
   selectedValue?: string;
 }) {
   return (
-    <fieldset className="v2-appearance-group">
+    <fieldset className="appearance-group">
       <legend>{appearanceLabel(preference)}</legend>
-      <div className="v2-appearance-options" data-options={preference}>
+      <div className="appearance-options" data-options={preference}>
         {(["", ...appearanceOptions[preference]] as const).map((value, index) => (
           <Button
             aria-label={`${appearanceLabel(preference)}: ${appearanceLabel(value || "Page default")}`}
             aria-pressed={(selectedValue ?? "") === value}
-            className="v2-appearance-choice"
+            className="appearance-choice"
             key={value}
             onClick={() => onValueChange(preference, value || undefined)}
             presentation="expressive"
@@ -95,7 +95,7 @@ function PreferenceField({
           >
             <span
               aria-hidden="true"
-              className="v2-appearance-sample"
+              className="appearance-sample"
               data-effect-intensity={preference === "effect-intensity" && value ? value : undefined}
               data-elevation={preference === "effect-intensity" && value ? "glow" : undefined}
               data-gradient={preference === "gradient" && value ? value : undefined}
@@ -107,9 +107,7 @@ function PreferenceField({
             >
               {value ? null : <RotateCcw className="size-4" />}
             </span>
-            <span className="v2-appearance-label">
-              {value ? appearanceLabel(value) : "Default"}
-            </span>
+            <span className="appearance-label">{value ? appearanceLabel(value) : "Default"}</span>
           </Button>
         ))}
       </div>
@@ -130,23 +128,23 @@ export function ControlledAppearanceOptions({
     only ? label === only : includeOtherPreferences || label !== "Effects",
   );
   return (
-    <div className="v2-appearance-visual-options">
+    <div className="appearance-visual-options">
       {sections.map((section) => (
-        <section className="v2-appearance-section" key={section.label}>
+        <section className="appearance-section" key={section.label}>
           {!only && (
             <Typography as="h3" variant="inherit">
               {section.label}
             </Typography>
           )}
           {section.label === "Color" ? (
-            <fieldset className="v2-appearance-group">
+            <fieldset className="appearance-group">
               <legend>Color mode</legend>
-              <div className="v2-appearance-options">
+              <div className="appearance-options">
                 {themeOptions.theme.map((value) => (
                   <Button
                     aria-label={`Mode: ${value}`}
                     aria-pressed={(mode ?? "system") === value}
-                    className="v2-appearance-choice"
+                    className="appearance-choice"
                     key={value}
                     onClick={() => onModeChange(value)}
                     presentation="expressive"
@@ -155,7 +153,7 @@ export function ControlledAppearanceOptions({
                   >
                     <span
                       aria-hidden="true"
-                      className="v2-appearance-sample"
+                      className="appearance-sample"
                       data-kind="mode"
                       data-value={value}
                     >

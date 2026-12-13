@@ -6,8 +6,8 @@ import { cn } from "cn";
 
 import { Typography } from "../../typography/typography";
 import { AssistantGlyph } from "../chat-assistant-glyph";
-import { ChatComposer, type ChatComposerProps } from "../chat-composer";
 import { ChatContextBadge } from "../chat-context-badge";
+import { ChatInput, type ChatInputProps } from "../chat-input";
 import { ChatNote } from "../chat-note";
 import { type ChatStarterOption, ChatStarters } from "../chat-starters";
 
@@ -19,7 +19,7 @@ export type ChatWindowProps = {
   headingLevel?: 1 | 2;
   headingId?: string;
   context?: "studio" | "portfolio";
-  composer: Omit<ChatComposerProps, "layout">;
+  composer: Omit<ChatInputProps, "layout">;
   starters?: readonly ChatStarterOption[];
   startersLabel?: string;
   note?: ReactNode;
@@ -170,7 +170,7 @@ export function ChatWindow({
           />
         )}
 
-        <ChatComposer
+        <ChatInput
           {...composerProps}
           badge={badge}
           className={cn("shrink-0", composerClassName)}

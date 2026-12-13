@@ -2,9 +2,9 @@ import { cn } from "cn";
 import { Search, X } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Input, type InputProps } from "../../forms/input";
+import { Input, type InputFieldProps } from "../../forms/input/input";
 
-export type SearchFieldProps = Omit<InputProps, "type" | "leadingIcon" | "unstyled"> & {
+export type SearchFieldProps = Omit<InputFieldProps, "textarea" | "type" | "unstyled"> & {
   /** Required: the search field needs a name for assistive technology. */
   "aria-label": string;
   /** Shows a clear button while the field has a value. */
@@ -34,7 +34,7 @@ export function SearchField({
           showClear && "pe-9",
           inputClassName,
         )}
-        leadingIcon={<Search />}
+        icon={<Search />}
         type="search"
         value={value}
         {...props}

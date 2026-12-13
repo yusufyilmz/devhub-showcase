@@ -7,7 +7,7 @@ import { Button } from "../../actions/button";
 import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ChatContextBadge } from "../chat-context-badge";
-import { ChatComposer, type ChatComposerProps } from "./ChatComposer";
+import { ChatInput, type ChatInputProps } from "./ChatInput";
 
 const meta = {
   args: {
@@ -25,7 +25,7 @@ const meta = {
   argTypes: {
     layout: { control: "inline-radio", options: ["inline", "stacked"] },
   },
-  component: ChatComposer,
+  component: ChatInput,
   decorators: [
     (Story) => (
       <div className="mx-auto w-full max-w-[726px]">
@@ -36,17 +36,17 @@ const meta = {
   parameters: { design: figmaDesign("990:20361"), layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Chat/Chat Composer",
-} satisfies Meta<typeof ChatComposer>;
+} satisfies Meta<typeof ChatInput>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function InteractiveComposer(args: ChatComposerProps) {
+function InteractiveComposer(args: ChatInputProps) {
   const [value, setValue] = useState(args.value);
   const [busy, setBusy] = useState(args.busy ?? false);
 
   return (
-    <ChatComposer
+    <ChatInput
       {...args}
       busy={busy}
       onChange={(next) => {
@@ -86,6 +86,21 @@ export const Generating: Story = {
 };
 
 export const AllVariants: Story = {
+  play: async ({ canvas, canvasElement }) => {
+    for (const form of canvasElement.querySelectorAll("form")) {
+      await expect(form).toHaveAttribute("data-effect-border", "shimmer");
+      const border = getComputedStyle(form);
+      const shimmer = getComputedStyle(form, "::before");
+      const edgeOffset = Number.parseFloat(shimmer.top) + Number.parseFloat(border.borderTopWidth);
+      await expect(shimmer.backgroundImage).toContain("conic-gradient");
+      await expect(Math.abs(edgeOffset)).toBeLessThan(1 / window.devicePixelRatio);
+    }
+    for (const field of canvas.getAllByRole("textbox", { name: "Your message" })) {
+      await expect(field).toHaveAttribute("rows", "3");
+      const lineHeight = Number.parseFloat(getComputedStyle(field).lineHeight);
+      await expect(field.clientHeight).toBeCloseTo(3 * lineHeight, 0);
+    }
+  },
   render: (args) => (
     <VariantGallery
       variants={(

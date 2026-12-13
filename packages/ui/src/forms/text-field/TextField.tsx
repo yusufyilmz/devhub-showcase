@@ -3,7 +3,7 @@ import { type ReactNode, useId } from "react";
 import { cn } from "cn";
 
 import { Typography } from "../../typography/typography";
-import { Input, type InputProps } from "../input/Input";
+import { Input, type InputProps } from "../input";
 import { Label } from "../label/Label";
 
 export type TextFieldProps = InputProps & {

@@ -45,7 +45,7 @@
 - [Layered backgrounds and spotlight](#background-layers)
 - [Sandbox billing, assignment, quota and readiness screens](#billing)
 - [Built-in sections, item selection and order](#built-in-sections)
-- [Workspace catalog generation — manual testing](#catalog-generation)
+- [Workspace catalog generation and check mode](#catalog-generation)
 - [Import ChatGPT job research into Job Hunter](#chatgpt-job-import)
 - [Fresh Next.js build and CI regression — task 04 support](#ci-build)
 - [Companion feature guide and progress](#companion-feature-guide)
@@ -142,7 +142,7 @@
 - [CodeBlock overflow and FeatureMasonry](#ui-displays-review-checks)
 - [Storybook section and Studio previews](#storybook-previews)
 - [Fullscreen Studio chat and provider failure/streaming behavior](#studio-chat)
-- [Chat composer and message metadata](#ui-chat-review-checks)
+- [Chat composer rows, shimmer and message metadata](#ui-chat-review-checks)
 - [Feature name — manual testing](#template)
 - [Testimonial reviews](#testimonial-reviews)
 - [Trello boards — manual testing](#trello)
@@ -725,21 +725,23 @@ Return to the [manual testing index](#index).
 
 **Scope/status:** Implemented generator for every package discovered through `pnpm-workspace.yaml`, including apps and tools. Hand-written guidance lives in `catalog.template.md`; package references are generated. Dependency rows resolve `catalog:` specifiers from the workspace catalog in `pnpm-workspace.yaml`. UI registry markers retain their existing behavior and validation.
 
-**Prerequisites:** Node 24.15+ below 25, pnpm 11 and installed dependencies. No account, database, provider key or browser is required. Use fictional fixture workspaces for failure and symlink checks. Keep existing source templates under version control.
+**Prerequisites:** Use the Node version from [`.nvmrc`](../../.nvmrc), the pnpm version from [the root manifest](../../package.json), and installed dependencies. Use disposable fixture workspaces for failure and symlink checks. Keep existing source templates under version control.
 
 **Manual result:** Not run. Automated evidence is separate. URLs provide repository context; the CLI has no HTTP route.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (CLI context) | Run `pnpm generate:catalogs` and then `pnpm check:catalogs`. | Every discovered workspace package has an up-to-date catalog; existing guidance is preserved in a source template. | Not run manually |
-| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm generate:catalogs --package @shared/ui`, then `pnpm check:ui-catalog`. | Only the selected package is generated; existing UI registry sections and config consistency checks are retained. | Not run manually |
-| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | In a disposable fixture workspace, change a declared export or script, run check mode, then generate and check again. | Check mode detects staleness without changing files. Generation updates the reference deterministically; repeat generation leaves files unchanged. | Not run manually |
-| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec vitest run --project unit tools/cli/catalog/catalogs.test.ts`. | Workspace discovery/exclusions, templates, symbols, conditions, command escaping, read-only checks, CLI exit codes and unsafe paths are verified with fixtures. A `catalog:` dependency renders the version from `pnpm-workspace.yaml`, and a missing catalog entry fails generation. | See automated evidence below |
+| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (CLI context) | Run `pnpm generate:catalogs` and then `pnpm check:catalogs`. | Every discovered workspace package has an up-to-date catalog and retains its existing guidance. | Generated all 26 catalogs locally and confirmed check mode passed. |
+| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm generate:catalogs --package=@shared/ui_old`, then `pnpm check:catalogs --package=@shared/ui_old`. | The selected legacy UI catalog includes the validated registry tables. | See automated evidence below |
+| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | In a disposable fixture workspace, change a declared export or script. Run `pnpm check:catalogs --root=<fixture> --package=<name>`, then run the regeneration command it prints and check again. | Check mode reports staleness without writing and prints a command with the same workspace and package. Repeat generation leaves files unchanged. | Verified by CLI fixtures |
+| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec vitest run --project @shared/cli tools/cli/catalog`. | Fixtures cover registry rendering, literal guidance, workspace discovery, static symbols, dependency versions, command escaping, read-only checks, exit codes and unsafe paths. | See automated evidence below |
 | 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Open a generated `CATALOG.md` dependency table after `pnpm generate:catalogs`. | The version column shows the workspace catalog version, such as `19.3.1`, rather than the `catalog:` token from `package.json`. | Not run |
 
-Symbol inventory does not execute implementation modules. The UI adapter loads the existing pure registry/config metadata for its consistency checks. Generation does not call models, install packages or use the network. A missing template for an already generated catalog is an error: restore its source rather than copying rendered output back into a template. See [CLI usage](../../tools/cli/README.md#generate-catalogs-for-every-workspace-package).
+Symbol inventory reads implementation modules statically. The UI adapter loads the registry and config metadata for its consistency checks. Packages without a local template use the shared template and preserve their existing guidance. Restore a package's local source template from version control when its hand-written guidance needs to be recovered. See [CLI usage](../../tools/cli/README.md#generate-catalogs-for-every-workspace-package).
 
 ### Automated evidence
+
+Verified locally on 2026-12-13: all 26 catalogs passed check mode after generation. The current and legacy UI checks passed separately. All 115 CLI tests and the CLI typecheck passed.
 
 Verified locally on 2026-11-07: all 16 workspace catalogs passed `pnpm check:catalogs`; the UI compatibility check also passed. The full suite passed 677 tests across 191 files, including 13 generator tests. Root/workspace type checking passed all 14 tasks. Targeted code and guide lint checks passed. Fixture tests verify creation, read-only checks, idempotence, discovery/exclusions, static symbols, escaping, CLI failures and path safety.
 
@@ -3886,7 +3888,7 @@ Use the local canvas and the brand, mode, radius and spacing toolbar. The map an
 | [Iframe preview](http://127.0.0.1:6006/?path=/story/ui-old-display-iframe-preview--default) | `/?path=/story/ui-old-display-iframe-preview--default` | Choose 50% preview scale. Load the location map and inspect the Work Media actions. | The frame scales inside its viewport, the map appears without a layout jump, and media actions use the selected theme. | Local Chromium verified zoom, map consent and stable frame height, and media button color. |
 | [Content editor](http://127.0.0.1:6006/?path=/story/ui-old-editors-content-editor--compact) | `/?path=/story/ui-old-editors-content-editor--compact` | Switch between compact and relaxed spacing. Inspect the Newsletter options and About source stories. | The gaps follow the toolbar. Settings and source fields render in labeled groups. | Local Chromium measured the section gap changing from 12px to 24px and verified the fields. |
 | [Sortable list](http://127.0.0.1:6006/?path=/story/ui-old-editors-sortable-list--default) | `/?path=/story/ui-old-editors-sortable-list--default` | Drag the Introduction label below Contact. Open the empty story. | The full row can be dragged, and the empty story explains when there are no items to reorder. | Local Chromium verified dragging from the label and the empty message. |
-| [Chat composer](http://127.0.0.1:6006/?path=/story/ui-old-chat-chat-composer--default) | `/?path=/story/ui-old-chat-chat-composer--default` | Type multiple lines and send. Open the Chat demo. | The composer grows with the draft. The Chat demo places the conversation near the top in a taller panel. | Local Chromium verified multiline sizing, sending, and the expanded demo panel. |
+| [Chat composer](http://127.0.0.1:6006/?path=/story/ui-old-chat-chat-input--default) | `/?path=/story/ui-old-chat-chat-input--default` | Type multiple lines and send. Open the Chat demo. | The composer grows with the draft. The Chat demo places the conversation near the top in a taller panel. | Local Chromium verified multiline sizing, sending, and the expanded demo panel. |
 
 ### Feedback, form, layout and header review
 
@@ -3924,7 +3926,7 @@ Return to the [manual testing index](#index).
 
 ## ui-component-families
 
-Run `pnpm storybook` with local fixtures. Use [the catalog](../../packages/ui/UI-CATALOG.md) to check the family imports and the Sections group at 390px and 1440px.
+Run `pnpm storybook` with local fixtures. Use [the catalog](../../packages/ui/CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4054,12 +4056,14 @@ Return to the [manual testing index](#index).
 
 ## ui-chat-review-checks
 
-### Chat composer and message metadata
+### Chat composer rows, shimmer and message metadata
 
 Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
 
 1. [Open the fixture](http://localhost:6006/?path=/story/ui-old-chat-chat-handoffs--input-states) at `/?path=/story/ui-old-chat-chat-handoffs--input-states`. Press Enter in an empty input, then compose text using a system IME and press Enter to confirm composition. Commit the text and press Enter again. Compare disabled Clear. **Expected:** Empty and composing input send nothing. Enter after composition sends once, and disabled Clear leaves content intact. **Manual result:** **Not run**.
 2. [Open the fixture](http://localhost:6006/?path=/story/ui-old-chat-chat-handoffs--bubbles) at `/?path=/story/ui-old-chat-chat-handoffs--bubbles`. Compare the received message showing time and the sent message showing read status. **Expected:** The timestamp and status each follow their own visibility setting. **Manual result:** **Not run**.
+3. [Open Chat Composer variants](http://localhost:6006/?path=/story/ui-chat-chat-input--all-variants) at `/?path=/story/ui-chat-chat-input--all-variants`. Compare the empty inline and stacked drafts at desktop and mobile widths. Enter four lines with Shift+Enter between them. **Expected:** Each draft starts with space for three lines and scrolls to the fourth line without growing or sending. **Result:** Storybook checked all variant heights. In local Chromium, the stacked desktop and inline mobile drafts stayed 72px tall and scrolled to the fourth line while keeping the draft.
+4. [Open Chat Composer variants](http://localhost:6006/?path=/story/ui-chat-chat-input--all-variants) at `/?path=/story/ui-chat-chat-input--all-variants`. Watch the outline of each composer, then open the [dark reduced-motion preview](http://localhost:6006/?path=/story/ui-chat-chat-input--all-variants&globals=mode:dark;motion:reduced). **Expected:** The shimmer follows the outer edge of the form when animation is on and stays still when it is off. **Result:** Local Chromium verified the outer edge in both layouts and the static border with reduced motion.
 
 ## studio-chat
 
@@ -4403,7 +4407,7 @@ Return to the [manual testing index](#index).
 
 ## ui-cards
 
-Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-contentitem--stack) listed in the [Cards catalog](../../packages/ui/UI-CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
+Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-contentitem--stack) listed in the [Cards catalog](../../packages/ui/CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4434,9 +4438,9 @@ Return to the [manual testing index](#index).
 
 ## ui-displays
 
-Start Storybook with `pnpm storybook` and open the [Displays catalog](../../packages/ui/UI-CATALOG.md#displays). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-displays-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=brand:platform`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the buttons, the arrow keys and the indicators, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
+Start Storybook with `pnpm storybook` and open the [Displays catalog](../../packages/ui/CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-displays-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=brand:platform`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the buttons, the arrow keys and the indicators, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
 
-Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../packages/ui/UI-CATALOG.md#displays).
+Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../packages/ui/CATALOG.md#display--media).
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4451,7 +4455,7 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 | [Timeline](http://localhost:6006/?path=/story/ui-collections-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. |
 | [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline--timeline-item-current) | Compare Current and Past. | Only Current uses the primary marker. |
 
-Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../packages/ui/UI-CATALOG.md#displays) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it. | [LogoCloud](http://localhost:6006/?path=/story/ui-collections-logo-cloud--default) | Compare Default, Linked and Image at phone and desktop widths. | Two columns on phone, six on desktop. Linked tiles open their site. Empty renders nothing. | | [LocationMap](http://localhost:6006/?path=/story/ui-displays-location-map--interaction) | Read the map placeholder, then select Load location map. | No map request before the click. After it, the OpenStreetMap embed loads and the View link opens OpenStreetMap. | | [IFramePreview](http://localhost:6006/?path=/story/ui-displays-iframe-preview--default) | Change the zoom, then open the invalid story. | Zoom scales the frame. The invalid story shows the message and no frame. | | [WorkMedia](http://localhost:6006/?path=/story/ui-displays-workmedia--video-loaded) | Select Load YouTube video, then Unload video. Open the Source link story. | The embed appears only after the click and goes away on unload. The source link opens in a new tab. | | [ItemMedia](http://localhost:6006/?path=/story/ui-displays-itemmedia--native-video) | Open the Image, Video, Native video and Social stories. | Native video shows controls with preload off. Social shows an open-original link only. | | [ItemContent](http://localhost:6006/?path=/story/ui-collections-item-collections--item-content-with-details) | Compare the Default, With details, Quote and hidden metadata stories. | Blank lines split paragraphs. Hidden fields leave no empty rows. Unsafe links are not shown. | | [ItemCollections](http://localhost:6006/?path=/story/ui-collections-item-collections--renderers) | Scan the renderers, then open the Tabs story and press Right arrow. | Each renderer lists all items. Arrow keys move between tabs and the panel updates. | | [Cover](http://localhost:6006/?path=/story/ui-displays-cover--variants) | Compare the three viewports. Open the Visitor story. | Desktop places the name on a dark scrim; tablet and mobile stack it. Only the owner sees Change cover. | | [VideoPlayer](http://localhost:6006/?path=/story/ui-displays-video-player--embed-interaction) | Play the native story, then load the embed. Compare Narrow. | Native video plays with controls. Embed loads after consent. Narrow stays near phone width. | | [MediaFigure](http://localhost:6006/?path=/story/ui-displays-mediafigure--default) | Compare with and without the caption. | The caption sits under the media and is absent when omitted. | | [Masonry](http://localhost:6006/?path=/story/ui-collections-masonry--variants) | Resize from wide to phone width. | Three columns on large screens, one column on phone, with reading order kept per column. | | [FolderStack](http://localhost:6006/?path=/story/ui-collections-folder-stack--interaction) | Select a folder, then Reset order. Open Horizontal. | The chosen folder comes to the front and shows its sheet. Reset restores the order. | | [CarouselProgress](http://localhost:6006/?path=/story/ui-displays-carouselprogress--variants) | Compare 2 to 5 slides and the last-slide story. | The active segment is the long one. Screen readers hear "Slide n of m". |
+Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../packages/ui/CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it. | [LogoCloud](http://localhost:6006/?path=/story/ui-collections-logo-cloud--default) | Compare Default, Linked and Image at phone and desktop widths. | Two columns on phone, six on desktop. Linked tiles open their site. Empty renders nothing. | | [LocationMap](http://localhost:6006/?path=/story/ui-displays-location-map--interaction) | Read the map placeholder, then select Load location map. | No map request before the click. After it, the OpenStreetMap embed loads and the View link opens OpenStreetMap. | | [IFramePreview](http://localhost:6006/?path=/story/ui-displays-iframe-preview--default) | Change the zoom, then open the invalid story. | Zoom scales the frame. The invalid story shows the message and no frame. | | [WorkMedia](http://localhost:6006/?path=/story/ui-displays-workmedia--video-loaded) | Select Load YouTube video, then Unload video. Open the Source link story. | The embed appears only after the click and goes away on unload. The source link opens in a new tab. | | [ItemMedia](http://localhost:6006/?path=/story/ui-displays-itemmedia--native-video) | Open the Image, Video, Native video and Social stories. | Native video shows controls with preload off. Social shows an open-original link only. | | [ItemContent](http://localhost:6006/?path=/story/ui-collections-item-collections--item-content-with-details) | Compare the Default, With details, Quote and hidden metadata stories. | Blank lines split paragraphs. Hidden fields leave no empty rows. Unsafe links are not shown. | | [ItemCollections](http://localhost:6006/?path=/story/ui-collections-item-collections--renderers) | Scan the renderers, then open the Tabs story and press Right arrow. | Each renderer lists all items. Arrow keys move between tabs and the panel updates. | | [Cover](http://localhost:6006/?path=/story/ui-displays-cover--variants) | Compare the three viewports. Open the Visitor story. | Desktop places the name on a dark scrim; tablet and mobile stack it. Only the owner sees Change cover. | | [VideoPlayer](http://localhost:6006/?path=/story/ui-displays-video-player--embed-interaction) | Play the native story, then load the embed. Compare Narrow. | Native video plays with controls. Embed loads after consent. Narrow stays near phone width. | | [MediaFigure](http://localhost:6006/?path=/story/ui-displays-mediafigure--default) | Compare with and without the caption. | The caption sits under the media and is absent when omitted. | | [Masonry](http://localhost:6006/?path=/story/ui-collections-masonry--variants) | Resize from wide to phone width. | Three columns on large screens, one column on phone, with reading order kept per column. | | [FolderStack](http://localhost:6006/?path=/story/ui-collections-folder-stack--interaction) | Select a folder, then Reset order. Open Horizontal. | The chosen folder comes to the front and shows its sheet. Reset restores the order. | | [CarouselProgress](http://localhost:6006/?path=/story/ui-displays-carouselprogress--variants) | Compare 2 to 5 slides and the last-slide story. | The active segment is the long one. Screen readers hear "Slide n of m". |
 
 AccordionCollection reveal: open [Reveal](http://localhost:6006/?path=/story/ui-collections-accordion--accordion-collection-reveal&globals=brand:platform;mode:dark) beside the [home page questions](https://mydevstudio.vercel.app/#questions). Hover, Tab to and click a card arrow. Expected: bold question, gradient edge and an arrow that opens the answer, as on the home page. Dark Platform opening by click was checked on 2026-12-10; hover, keyboard, Light and phone width are **Not run**.
 
@@ -4477,7 +4481,7 @@ Return to the [manual testing index](#index).
 
 ## ui-feedback
 
-Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../packages/ui/UI-CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
+Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../packages/ui/CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4509,7 +4513,7 @@ Return to the [manual testing index](#index).
 
 ## ui-forms
 
-Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../packages/ui/UI-CATALOG.md#forms) for the Figma links.
+Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../packages/ui/CATALOG.md#forms) for the Figma links.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4522,7 +4526,7 @@ Start Storybook with `pnpm storybook`. Open the default stories for [Label](http
 
 **Not run.** Manual checks for these components have not been performed. Automated checks cover behaviour; compare the stories with the Figma PNGs before marking the batch complete.
 
-Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../packages/ui/UI-CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
+Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../packages/ui/CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4580,7 +4584,7 @@ Start Storybook with `pnpm storybook`. Use the Platform palette in Light and Dar
 
 ## ui-overlays
 
-Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../packages/ui/UI-CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
+Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../packages/ui/CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4614,11 +4618,11 @@ Return to the [manual testing index](#index).
 
 ## ui-chat
 
-Run `pnpm storybook` with the fictional [Chat fixtures](../../packages/ui/UI-CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) still uses the legacy full screen and needs a separate app test.
+Run `pnpm storybook` with the fictional [Chat fixtures](../../packages/ui/CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) still uses the legacy full screen and needs a separate app test.
 
 | Story and action | Expected | Result |
 | --- | --- | --- |
-| In [ChatInput](http://localhost:6006/?path=/story/ui-chat-chat-input--interaction), type two lines with Shift+Enter and press Clear. In [Cancellation](http://localhost:6006/?path=/story/ui-chat-chat-composer--cancellation), send with Enter, stop and type another line. | Clear focuses the empty field and disables Send. Stop preserves the draft and focus. Shift+Enter never submits. | Passed |
+| In [ChatInput](http://localhost:6006/?path=/story/ui-chat-chat-input--interaction), type two lines with Shift+Enter and press Clear. In [Cancellation](http://localhost:6006/?path=/story/ui-chat-chat-input--cancellation), send with Enter, stop and type another line. | Clear focuses the empty field and disables Send. Stop preserves the draft and focus. Shift+Enter never submits. | Passed |
 | Pick a [starter](http://localhost:6006/?path=/story/ui-chat-chat-window--starter-to-conversation) by keyboard or touch and send. In [Streaming](http://localhost:6006/?path=/story/ui-chat-chat-window--streaming), scroll up and append a token. | The starter fills and focuses the field. The reply keeps its position and previous messages stay still. | Passed |
 | In [Interaction and motion](http://localhost:6006/?path=/story/ui-chat-review--interaction-and-motion), simulate an error and retry. Compare light desktop and dark compact. Enable reduced motion and repeat. | Retry retains the prompt and restores focus. New messages rise 6px over 200ms. Reduced motion stops the entrance and typing dots. | Passed on the review fixtures, including a 320px overflow check. |
 | In [Proposal](http://localhost:6006/?path=/story/ui-chat-assistant-proposal--default), apply, edit and discard. In [Feedback](http://localhost:6006/?path=/story/ui-chat-assistant-feedback-item--default), open the editor. Inspect the [floating companion](http://localhost:6006/?path=/story/ui-chat-agent-companion--floating). | Each action fires once. Only the notice casts a shadow. | Passed |
@@ -4661,7 +4665,7 @@ Return to the [manual testing index](#index).
 
 ## ui-editors
 
-Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) with the [UI v2 Editors catalog](../../packages/ui/UI-CATALOG.md#editors) in light, dark and phone-width views.
+Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) with the [UI v2 Editors catalog](../../packages/ui/CATALOG.md#editors) in light, dark and phone-width views.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4689,7 +4693,7 @@ Return to the [manual testing index](#index).
 
 ## ui-layout
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui/UI-CATALOG.md#layout) and the default stories.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui/CATALOG.md#layout) and the default stories.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4701,7 +4705,7 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/
 | [EditorToolbar](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
 | [PreviewToolbar](http://localhost:6006/?path=/story/ui-layout-preview-toolbar--interactive) | Click Phone, then Dark. | The pressed choice shows the outline style and an underline. Each group changes independently. |
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui/UI-CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui/CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4836,7 +4840,7 @@ Return to the [manual testing index](#index).
 
 ## ui-navigation
 
-Run `pnpm storybook` and open the local fixtures under **UI v2 / Navigation**, listed in the [Navigation catalog](../../packages/ui/UI-CATALOG.md#navigation).
+Run `pnpm storybook` and open the local fixtures under **UI v2 / Navigation**, listed in the [Navigation catalog](../../packages/ui/CATALOG.md#navigation).
 
 1. Open [Sidebar](http://localhost:6006/?path=/story/ui-navigation-sidebar--expanded) at `/?path=/story/ui-navigation-sidebar--expanded`. Switch to Icon Rail. The five sidebar parts share a folder and links keep accessible names when collapsed. Chromium measured 256px expanded and 48px collapsed, with no page overflow at 390px light or 1440px dark. Manual screen reader review remains pending.
 2. Open [Navigation Menu](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--all-variants) at `/?path=/story/ui-navigation-navigation-menu--all-variants`. Check the panel, destinations, navbar item and flat menu list under that family. Browser stories passed. Visual comparison remains pending.
@@ -4866,7 +4870,7 @@ Return to the [manual testing index](#index).
 
 ## ui-typography
 
-Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../packages/ui/UI-CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=brand:platform) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
+Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../packages/ui/CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=brand:platform) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
 
 Open the [PageHeading examples](http://localhost:6006/?path=/story/ui-typography-page-heading--examples&globals=brand:platform) and [SectionHeading examples](http://localhost:6006/?path=/story/ui-sections-section-heading--examples&globals=brand:platform) in Light and Dark and compare them with the [Figma heading examples](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2783-1256). Expected: Geist type, accent lines that fade into the theme colour, and filled plus text buttons on the marketing headings. Chromium confirmed title sizes, fonts and layout in Platform Light and Dark on 2026-12-10. Other brands are **Not run**.
 

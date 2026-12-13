@@ -53,7 +53,8 @@ function recipeReads(css: string, attr: string, prefix: string) {
 }
 
 describe("shared effect tokens", async () => {
-  const blocks = levels(await readFile(file, "utf8"));
+  const effects = await readFile(file, "utf8");
+  const blocks = levels(effects);
   const balanced = blocks.get("balanced") ?? new Map<string, string>();
 
   it("makes Balanced the default on :root", () => {
@@ -140,59 +141,52 @@ describe("shared effect tokens", async () => {
     expect([...balanced.values()].some((value) => value.startsWith("#"))).toBe(false);
   });
 
-  it("applies ambient shadow opacity once across the three elevation recipes", async () => {
-    const recipes = await readFile(
-      resolve(import.meta.dirname, "../../../theme/src/tokens/effect-recipes.css"),
-      "utf8",
-    );
+  it("applies ambient shadow opacity once across the three elevation recipes", () => {
     const color = blocks.get("root")?.get("--effect-ambient-shadow-color");
     expect(color).toContain("var(--foreground) var(--effect-ambient-shadow-opacity)");
     for (const elevation of ["ambient", "directional", "inset"]) {
-      const rule = recipes.split(`[data-elevation="${elevation}"] {`)[1]?.split("}")[0];
+      const rule = effects.split(`[data-elevation="${elevation}"] {`)[1]?.split("}")[0];
       expect(rule).toContain("var(--effect-ambient-shadow-color)");
       expect(rule).not.toContain("--effect-ambient-shadow-opacity");
     }
   });
 
   it("draws every recipe from tokens declared in effects.css", async () => {
-    const tokens = await readFile(file, "utf8");
+    const background = resolve(import.meta.dirname, "../layout/background/background.css");
     const recipes = [
-      "../../../theme/src/tokens/effect-recipes.css",
-      "../layout/background/background.css",
-    ];
-    for (const recipe of recipes) {
-      const css = await readFile(resolve(import.meta.dirname, recipe), "utf8");
+      [file, effects],
+      [background, await readFile(background, "utf8")],
+    ] as const;
+    for (const [recipe, css] of recipes) {
       const used = css.matchAll(
-        /var\((--(?:effect|floating-glass|button-glow|pattern|background-effect|image-background|recipe|lighting|mask|marquee|text-gradient|crossfade)-[\w-]+)/g,
+        /var\((--(?:effect|floating-glass|button-glow|shimmer|background-(?:effect|image|pattern)|recipe|lighting|mask|marquee|text-gradient|crossfade)-[\w-]+)/g,
       );
       for (const [, name] of used) {
         // A recipe may own its animated custom properties (registered with @property).
         if (css.includes(`@property ${name}`)) continue;
-        expect(tokens, `${recipe} uses ${name}`).toContain(`${name}:`);
+        expect(effects, `${recipe} uses ${name}`).toContain(`${name}:`);
       }
     }
   });
 
-  it("gives every data-attribute effect the preset values its recipe reads", async () => {
-    const presets = presetsByAttribute(await readFile(file, "utf8"));
-    const recipes = "../../../theme/src/tokens/effect-recipes.css";
+  it("gives every data-attribute effect the preset values its recipe reads", () => {
+    const presets = presetsByAttribute(effects);
     const sources = [
-      [recipes, "data-background-effect", "background-effect|pattern"],
-      [recipes, "data-background-image", "image-background"],
-      [recipes, "data-motion", "button-glow"],
-      [recipes, "data-lighting", "lighting"],
-      [recipes, "data-mask", "mask"],
-      [recipes, "data-marquee", "marquee"],
-      [recipes, "data-text-effect", "text-gradient|recipe"],
-      [recipes, "data-transition-effect", "crossfade|recipe"],
-      [recipes, "data-hover", "recipe"],
-      [recipes, "data-pointer", "recipe"],
-      [recipes, "data-reveal", "recipe"],
+      ["data-background-effect", "background-effect|background-pattern"],
+      ["data-background-image", "background-image"],
+      ["data-motion", "button-glow"],
+      ["data-lighting", "lighting"],
+      ["data-mask", "mask"],
+      ["data-marquee", "marquee"],
+      ["data-text-effect", "text-gradient|recipe"],
+      ["data-transition-effect", "crossfade|recipe"],
+      ["data-hover", "recipe"],
+      ["data-pointer", "recipe"],
+      ["data-reveal", "recipe"],
     ] as const;
-    for (const [recipe, attr, prefix] of sources) {
-      const css = await readFile(resolve(import.meta.dirname, recipe), "utf8");
-      const reads = recipeReads(css, attr, prefix);
-      expect(reads.length, `${recipe} reads presets for ${attr}`).toBeGreaterThan(0);
+    for (const [attr, prefix] of sources) {
+      const reads = recipeReads(effects, attr, prefix);
+      expect(reads.length, `effects.css reads presets for ${attr}`).toBeGreaterThan(0);
       for (const [value, name] of reads) {
         const declared = [...(presets.get(attr) ?? []), ...(presets.get(`${attr}=${value}`) ?? [])];
         expect(declared, `${attr}="${value}" sets ${name}`).toContain(name);

@@ -123,6 +123,6 @@ Add `catalog.template.md` only when a package needs hand-written explanations. S
 
 `--check` is read-only: it fails when a catalog or a local source template is missing or outdated, without creating files. Normal generation writes only changed files. Every package is validated before writing, and symlinked outputs and templates are rejected.
 
-`--package <name>` selects an exact workspace package; `--root <path>` selects a different workspace. Exit codes are 0 for success, 1 for stale catalogs in check mode and 2 for invalid arguments/configuration. `generate:ui-catalog` and `check:ui-catalog` remain aliases selecting `@shared/ui`. The root `pnpm check` now checks all catalogs.
+`--package <name>` selects an exact workspace package and `--root <path>` selects a different workspace. Both accept `--flag=value`. Run `pnpm generate:catalogs --help` for the available options. Check mode prints a regeneration command with the selected package and workspace. Exit codes are 0 for success, 1 for stale catalogs in check mode and 2 for invalid arguments or configuration. `generate:ui-catalog` and `check:ui-catalog` select `@shared/ui`. The root `pnpm check` checks all catalogs.
 
 Lookup catalog searches include generated catalogs under apps, packages and tools. See [catalog generation verification](../../docs/testing/manual-testing.md#catalog-generation).

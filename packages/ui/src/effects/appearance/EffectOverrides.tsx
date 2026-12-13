@@ -120,14 +120,14 @@ export function EffectOverrides({
                 const label = appearanceLabel(key.slice("effect-".length));
                 const tiles: (string | undefined)[] = [undefined, ...effectOptions[key]];
                 return (
-                  <fieldset className="v2-appearance-group" key={key}>
+                  <fieldset className="appearance-group" key={key}>
                     <legend>{label}</legend>
                     <div className="v2-effect-tiles">
                       {tiles.map((value) => (
                         <Button
                           aria-label={`${label}: ${value === undefined ? "Default" : choiceLabel(key, value)}`}
                           aria-pressed={values[key] === value}
-                          className="group/effect v2-appearance-choice v2-effect-field"
+                          className="group/effect appearance-choice v2-effect-field"
                           key={value ?? "default"}
                           onClick={(event) => {
                             if (key.startsWith("effect-spring-")) playSpring(event.currentTarget);
@@ -147,7 +147,7 @@ export function EffectOverrides({
                           variant="unstyled"
                         >
                           <EffectPreview effect={key} value={value} />
-                          <span className="v2-appearance-label">
+                          <span className="appearance-label">
                             {value === undefined ? "Default" : choiceLabel(key, value)}
                           </span>
                         </Button>

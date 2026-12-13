@@ -1,6 +1,6 @@
 # Component reuse
 
-Check the [component index](../../../../packages/ui/UI-CATALOG.md), then confirm the [public export](../../../../packages/ui/package.json) and its props. For example, run `pnpm --silent lookup symbol Card --package @shared/ui`. Reuse the closest composition before creating another component.
+Check the [component index](../../../../packages/ui/CATALOG.md#component-index), then confirm the [public export](../../../../packages/ui/package.json) and its props. For example, run `pnpm --silent lookup symbol Card --package @shared/ui`. Reuse the closest composition before creating another component.
 
 | Need | Current API |
 | --- | --- |

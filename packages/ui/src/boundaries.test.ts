@@ -39,10 +39,13 @@ describe("UI v2 package boundaries", () => {
   });
 
   it("lists each category once in the component catalog", async () => {
-    const catalog = await readFile(resolve(root, "UI-CATALOG.md"), "utf8");
+    const catalog = await readFile(resolve(root, "CATALOG.md"), "utf8");
+    const [componentIndex = ""] = catalog.split("\n## Generated package reference\n", 1);
     // The entry template shows an example heading inside a code fence.
-    const headings: string[] = catalog.replace(/^```[\s\S]*?^```$/gm, "").match(/^## .+$/gm) ?? [];
-    expect(headings.filter((heading, index) => headings.indexOf(heading) !== index)).toEqual([]);
+    const headings = componentIndex.replace(/^```[\s\S]*?^```$/gm, "").match(/^### .+$/gm) ?? [];
+    expect(componentIndex).toContain("\n## Component index\n");
+    expect(headings).toContain("### Actions");
+    expect(new Set(headings).size).toBe(headings.length);
   });
 
   it("exports files that exist", () => {

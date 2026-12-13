@@ -43,12 +43,13 @@ const header =
 const reference =
   "\n\n## Generated package reference\n\n<!-- catalog:exports -->\n\n<!-- catalog:scripts -->\n\n<!-- catalog:dependencies -->\n";
 const packageTemplatePath = fileURLToPath(new URL("./templates/package.md.hbs", import.meta.url));
+const legacyUiName = "@shared/ui_old";
 function sharedCatalogSource(pkg: WorkspacePackage, existing: string | undefined): string {
   const depth = pkg.relative.split(/[\\/]/).filter(Boolean).length;
   const rootPrefix = "../".repeat(depth);
   const guidance = packageGuidance(existing);
   const renderedGuidance =
-    pkg.manifest.name === "@shared/ui_old"
+    pkg.manifest.name === legacyUiName
       ? guidance
           .replace(
             /^\| Attribute +\| Values +\|\n(?:\|[^\n]*\n)*?\| Portfolio accents [^\n]*\n/m,
@@ -292,8 +293,8 @@ function renderTemplate(
     return render();
   });
   if (rendered.includes("<!-- registry:")) {
-    if (pkg.manifest.name !== "@shared/ui")
-      throw new Error(`Registry markers are only supported in @shared/ui_old: ${pkg.relative}`);
+    if (pkg.manifest.name !== legacyUiName && pkg.manifest.name !== "@shared/ui")
+      throw new Error(`Registry markers require @shared/ui or ${legacyUiName}: ${pkg.relative}`);
     rendered = renderUiCatalogMarkers(rendered);
   }
   if (/<!--\s*(?:catalog|registry):/.test(rendered))

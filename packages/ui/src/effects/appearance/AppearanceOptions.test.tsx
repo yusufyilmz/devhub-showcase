@@ -59,9 +59,7 @@ describe("AppearanceOptions", () => {
     render(<AppearanceOptions />);
     for (const value of ["subtle", "vivid"]) {
       const choice = screen.getByRole("button", { name: new RegExp(`gradient: ${value}`, "i") });
-      expect(choice.querySelector(".v2-appearance-sample")?.getAttribute("data-gradient")).toBe(
-        value,
-      );
+      expect(choice.querySelector(".appearance-sample")?.getAttribute("data-gradient")).toBe(value);
     }
   });
 

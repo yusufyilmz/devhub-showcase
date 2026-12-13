@@ -26,7 +26,7 @@ describe("Textarea", () => {
   it("uses the portfolio size through its data attribute", () => {
     render(<Textarea aria-label="Description" size="lg" />);
     expect(screen.getByRole("textbox", { name: "Description" }).getAttribute("data-size")).toBe(
-      "portfolio",
+      "lg",
     );
   });
 

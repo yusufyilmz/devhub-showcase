@@ -75,7 +75,7 @@ Use declared subpaths with at most two segments after the package name, e.g. `@s
 
 ### Reuse shared UI
 
-Use [packages/ui](packages/ui/CATALOG.md) and its [public exports](packages/ui/package.json) for all new shared UI. Search the [component index](packages/ui/UI-CATALOG.md) first. Import from declared subpaths such as `@shared/ui/button` and `@shared/ui/card`. Keep tokens in [packages/theme](packages/theme/src/tokens/index.css). Preserve existing legacy consumers until their screens migrate. Portable UI, chat presentation, Studio editors, sections and homepage blocks belong in `ui`. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners. For cards, read the [variant guide](DESIGN.md#card).
+Search the [component catalog](packages/ui/CATALOG.md#component-index) and confirm [public exports](packages/ui/package.json) when adding shared UI. Import from declared subpaths such as `@shared/ui/button` and `@shared/ui/card`. Keep tokens in [packages/theme](packages/theme/src/tokens/index.css). Preserve existing legacy consumers until their screens migrate. Portable UI, chat presentation, Studio editors, sections and homepage blocks belong in `ui`. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners. For cards, read the [variant guide](DESIGN.md#card).
 
 Catalogs are generated. Consult the owning catalog before changing exports. Update the owning template, manifest and source exports as applicable. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 

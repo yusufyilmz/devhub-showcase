@@ -50,9 +50,8 @@
     "./catalog-item-card": "./src/cards/catalog-item-card/index.ts",
     "./catalog-picker": "./src/editors/catalog-picker/index.ts",
     "./chat-bubble": "./src/chat/chat-bubble/index.ts",
-    "./chat-composer": "./src/chat/chat-composer/index.ts",
-    "./chat-context-badge": "./src/chat/chat-context-badge/index.ts",
     "./chat-input": "./src/chat/chat-input/index.ts",
+    "./chat-context-badge": "./src/chat/chat-context-badge/index.ts",
     "./chat-message-bubble": "./src/chat/chat-message-bubble/index.ts",
     "./chat-note": "./src/chat/chat-note/index.ts",
     "./chat-starter": "./src/chat/chat-starter/index.ts",
@@ -140,8 +139,7 @@
     "./mobile-menu": "./src/navigation/mobile-menu/index.ts",
     "./motion": "./src/motion/index.ts",
     "./motion-preference": "./src/motion/useMotionPreference.ts",
-    "./motion-presence": "./src/motion/presence/index.ts",
-
+    "./motion-presence": "./src/motion/MotionPresence.tsx",
     "./nav-main": "./src/navigation/sidebar/NavMain.tsx",
     "./nav-user": "./src/navigation/sidebar/NavUser.tsx",
     "./navigation-menu": "./src/navigation/navigation-menu/index.ts",
@@ -263,6 +261,7 @@
     "vaul": "catalog:"
   },
   "devDependencies": {
+    "@playwright/test": "catalog:",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/node": "catalog:",

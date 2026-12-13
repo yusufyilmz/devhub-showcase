@@ -37,7 +37,8 @@ Organize UI v2 (`@shared/ui`) by the categories in the [Figma Design Library](ht
 ```text
 packages/ui/
   package.json
-  UI-CATALOG.md
+  catalog.template.md
+  CATALOG.md
   src/
     actions/
       button/
@@ -59,7 +60,7 @@ packages/ui/
       foundation.css
 ```
 
-Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI v2 component catalog](../packages/ui/UI-CATALOG.md) and Code Connect metadata. When setting up Code Connect for UI v2, include its source tree in the applicable discovery configuration.
+Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog template](../packages/ui/catalog.template.md#component-index) and Code Connect metadata. When setting up Code Connect for UI v2, include its source tree in the applicable discovery configuration.
 
 Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and UI v1. Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/cli/checks/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/cli/checks/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
@@ -75,7 +76,7 @@ Declare one explicit `./<component-name>` entry in `package.json` for each publi
 }
 ```
 
-Consumers use `import { Button } from "@shared/ui/button"`. Add or update the component's row in [UI-CATALOG.md](../packages/ui/UI-CATALOG.md) in the same change as its export, description or design reference. The package's generated `CATALOG.md` remains the reference for exports and dependencies.
+Consumers use `import { Button } from "@shared/ui/button"`. Update the component's row in the [catalog template](../packages/ui/catalog.template.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @shared/ui` to refresh the [package catalog](../packages/ui/CATALOG.md), which includes the component guide, exports and dependencies.
 
 #### Categories and boundaries
 

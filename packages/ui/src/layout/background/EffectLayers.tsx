@@ -7,7 +7,7 @@ import { OrbitArtwork } from "./OrbitArtwork";
 import { layerBase } from "./styles";
 import type { BackgroundEffect, BackgroundImage } from "./types";
 
-/** Light and texture drawn by theme `effect-recipes.css`, keyed on `data-background-effect`. */
+/** Light and texture drawn by theme `effects.css`, keyed on `data-background-effect`. */
 export function EffectLayer({ effect }: { effect: BackgroundEffect }) {
   return (
     <div
@@ -22,7 +22,7 @@ export function EffectLayer({ effect }: { effect: BackgroundEffect }) {
   );
 }
 
-/** Monochrome SVG artwork drawn by theme `effect-recipes.css`, keyed on `data-background-image`. */
+/** Monochrome SVG artwork drawn by theme `effects.css`, keyed on `data-background-image`. */
 export function ImageLayer({ image }: { image: BackgroundImage }) {
   return (
     <div

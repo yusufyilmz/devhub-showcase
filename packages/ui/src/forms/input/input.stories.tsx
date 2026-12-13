@@ -27,12 +27,42 @@ export const Default: Story = {
 };
 
 export const LeadingIcon: Story = {
-  args: { "aria-label": "Find a project", leadingIcon: <Search />, placeholder: "Find a project" },
+  args: { "aria-label": "Find a project", icon: <Search />, placeholder: "Find a project" },
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole("textbox", { name: "Find a project" });
     await userEvent.type(field, "Services");
     await expect(field).toHaveFocus();
     await expect(field).toHaveValue("Services");
+  },
+};
+
+export const Textarea: Story = {
+  args: {
+    "aria-label": "Project description",
+    onChange: fn(),
+    placeholder: "Describe your project",
+    rows: 3,
+    textarea: true,
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-[600px]">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ args, canvas, userEvent }) => {
+    const field = canvas.getByRole("textbox", { name: "Project description" });
+    const height = field.clientHeight;
+    const { lineHeight, paddingBottom, paddingTop } = getComputedStyle(field);
+    const contentHeight = height - Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom);
+    await expect(contentHeight).toBeCloseTo(3 * Number.parseFloat(lineHeight), 0);
+
+    await userEvent.type(field, "Project goals{Enter}Delivery details{Enter}Schedule{Enter}Notes");
+    await expect(field).toHaveValue("Project goals\nDelivery details\nSchedule\nNotes");
+    await expect(field.clientHeight).toBe(height);
+    await expect(field.scrollHeight).toBeGreaterThan(height);
+    await expect(args.onChange).toHaveBeenCalled();
   },
 };
 
@@ -140,6 +170,14 @@ export const AllVariants: Story = {
           <Input {...size} aria-label={`${label} filled`} defaultValue="DevHub" />
           <Input {...size} aria-invalid aria-label={`${label} invalid`} defaultValue="Untitled" />
           <Input {...size} aria-label={`${label} disabled`} disabled placeholder="Unavailable" />
+          <Input {...size} aria-label={`${label} icon`} icon={<Search />} />
+          <Input
+            {...size}
+            aria-label={`${label} icon end`}
+            icon={<Search />}
+            iconPosition="end"
+            textarea
+          />
         </div>,
       ])}
     />

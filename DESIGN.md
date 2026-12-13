@@ -248,7 +248,7 @@ components:
 
 ## Overview
 
-Use [packages/ui](packages/ui/UI-CATALOG.md) for shared components and [packages/theme](packages/theme/src/tokens/index.css) for design tokens. Run `pnpm storybook` to review the [current library](http://localhost:6006/?path=/story/storybook-guide-welcome--welcome). Use `pnpm storybook:old` on port 6007 for existing legacy consumers only.
+Use [packages/ui](packages/ui/CATALOG.md#component-index) for shared components and [packages/theme](packages/theme/src/tokens/index.css) for design tokens. Run `pnpm storybook` to review the [current library](http://localhost:6006/?path=/story/storybook-guide-welcome--welcome). Use `pnpm storybook:old` on port 6007 for existing legacy consumers only.
 
 Published portfolios read as a dark studio: navy canvas, one cyan accent, Geist for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
 
@@ -336,7 +336,7 @@ Keep component styles beside their React source. Use [ThemeScope](packages/ui/sr
 | Shadcn semantic token | `packages/theme/src/tokens/palettes.css` |
 | Document defaults | `packages/theme/src/foundation/document.css` |
 | Section layout | [Section](packages/ui/src/sections/section/Section.tsx) |
-| Site header or nav | [Header](packages/ui/src/layout/header/Header.tsx) and [navigation](packages/ui/UI-CATALOG.md#navigation) |
+| Site header or nav | [Header](packages/ui/src/layout/header/Header.tsx) and [navigation](packages/ui/CATALOG.md#navigation) |
 
 Platform and portfolio colors share semantic roles. Use [platform primitives](packages/theme/src/tokens/platform.css) for Platform-specific values. Published portfolio accent pairs and defaults come from `@shared/types/portfolio/themes`. Preserve the existing portfolio adapter when working on those consumers.
 
@@ -598,7 +598,7 @@ Ambient artwork reads `--motion-decor` and functional motion reads `--motion-sca
 
 ### Effects and motion variables
 
-Sources: [presets](packages/theme/src/tokens/effects.css), [motion inputs](packages/theme/src/tokens/motion.css) and [recipes](packages/theme/src/tokens/effect-recipes.css). Live values: [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default).
+Sources: [effect presets and recipes](packages/theme/src/tokens/effects.css) and [motion inputs](packages/theme/src/tokens/motion.css). Live values: [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default).
 
 | To set | Write |
 | --- | --- |
@@ -614,6 +614,7 @@ Sources: [presets](packages/theme/src/tokens/effects.css), [motion inputs](packa
 | --- | --- |
 | `data-material` | glass, frosted, translucent, metallic, iridescent, floating |
 | `data-border-effect` | gradient, beam, reflective, shine |
+| `data-effect-border` | shimmer, on a positioned surface. Set `--motion-border-outset` to its border width to align the shimmer with the outside edge. |
 | `data-elevation` | ambient, directional, inset, glow |
 | `data-lighting` | ambient, directional, accent, edge |
 | `data-fill` | gradient |
@@ -823,6 +824,8 @@ Use [Card](packages/ui/src/cards/card/Card.tsx) from `@shared/ui/card`. Select a
 
 `packages/ui/src/forms/input` and `packages/ui/src/forms/textarea`
 
+Use `<Input textarea rows={3} />` to show three lines and scroll when the text exceeds them. Omit `rows` to let the styled field grow with its content.
+
 Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="lg"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-xs` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
 
 Styled Input accepts a decorative `leadingIcon`. It uses a 16px icon, the muted foreground token and the shared spacing scale. The icon shares the field's height. Header, CatalogPicker and SearchFilterToolbar use [SearchField](packages/ui/src/navigation/search-field/SearchField.tsx) for the search icon. SearchFilterToolbar can show optional categories, reset and result status.
@@ -853,7 +856,7 @@ Use the named variants instead of setting size by hand. `h1`–`h6` map to the t
 
 ### 06 Navigation and page chrome
 
-In [Navigation](packages/ui/UI-CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@shared/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
+In [Navigation](packages/ui/CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@shared/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
 
 #### Header
 
@@ -905,11 +908,11 @@ Tables use semantic tokens with a hairline header, tabular numerals, and a stick
 
 `packages/ui/src/chat`
 
-Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@shared/ui/chat-composer` and `@shared/ui/chat-starters`. Keep requests, permissions and persistence with the host. Existing Studio and visitor screens still use legacy chat contracts.
+Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@shared/ui/chat-input` and `@shared/ui/chat-starters`. Keep requests, permissions and persistence with the host. Existing Studio and visitor screens still use legacy chat contracts.
 
 #### Chat contracts
 
-- **Composer** supports inline and stacked layouts. Enter sends, Shift+Enter adds a line and Stop returns focus to the draft. A starter fills the draft without submitting.
+- **Composer** shows three draft lines in inline and stacked layouts, with scrolling for longer messages. Enter sends, Shift+Enter adds a line and Stop returns focus to the draft. A starter fills the draft without submitting.
 - **Messages** use `@shared/ui/chat-bubble` or `@shared/ui/chat-message-bubble`. Set `arriving` only for new items. Keep keys stable during streaming. History stays still.
 - **Motion** uses a 200ms fade and 6px rise for new messages and notices. Respect reduced motion for entrances and the dots in `@shared/ui/chat-typing`.
 - **Companion** uses `@shared/ui/agent-companion` and `@shared/ui/agent-notice`. The notice carries `shadow-md`. Keep the wrapper transparent.
@@ -918,7 +921,7 @@ Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@sha
 
 #### Section library
 
-Find the [section primitives](packages/ui/UI-CATALOG.md#sections) in `packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
+Find the [section primitives](packages/ui/CATALOG.md#sections) in `packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
 
 Use `@shared/ui/section` for new compositions. The frame owns width and spacing and accepts background, header, cover, content and footer. Existing legacy sections retain the following `.library-section` contract ([stylesheet](packages/ui_old/src/sections/section/section-presentation.css)). The published portfolio page chrome is described under Published page chrome.
 

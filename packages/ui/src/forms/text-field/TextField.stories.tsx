@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
-import { TextField } from "./index";
+import { TextField, type TextFieldProps } from "./index";
 
 const meta = {
   args: {
@@ -27,7 +27,7 @@ const meta = {
 } satisfies Meta<typeof TextField>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<Extract<TextFieldProps, { textarea?: false }>>;
 
 export const Default: Story = {};
 

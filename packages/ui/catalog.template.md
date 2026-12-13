@@ -1,12 +1,16 @@
-# UI v2 component catalog
+# @shared/ui catalog
 
-Add one row per public component in the same change as its export. Group rows by category and sort by component name within each category. Use the same display names in the catalog and Storybook. See the [UI v2 conventions](../../docs/conventions.md#packagesui--reusable-interface) for folder layout, exports, and stories.
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "button" --package @shared/ui --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/ui`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+
+## Component index
+
+Add one row to [catalog.template.md](catalog.template.md) per public component in the same change as its export. Group rows by category and sort by component name within each category. Use the same display names in the catalog and Storybook. See the [UI v2 conventions](../../docs/conventions.md#packagesui--reusable-interface) for folder layout, exports, and stories.
 
 Link to the component entry point in Source and the default story in Storybook. Link Figma directly to the approved main component or component set and use `Pending` until that node exists. Use one sentence for the description that tells readers when to use the component.
 
 Use the [Design Library style checks](tools/design-library.md) to review each category. For each Design Library component, keep an `AllVariants` story alongside the focused examples. Compare the supported variants, sizes and states together. Give interactive examples independent state and expose controls for states that need user interaction.
 
-## Consolidation checks
+### Consolidation checks
 
 Run `pnpm storybook` from the workspace root. Check the following stories at 390 and 1440 pixels in light, dark and Copper themes. Repeat motion checks with reduced motion enabled.
 
@@ -21,17 +25,17 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | [Entry grid](http://localhost:6006/?path=/story/ui-collections-item-collections--entry-grid) | Resize the grid. Check that card media, metadata and actions stay inside each card. | Not run |
 | [Section backgrounds](http://localhost:6006/?path=/story/ui-sections-section-background--presets) | Compare all six presets. Decoration stays behind content and does not intercept clicks. | Not run |
 
-## Entry template
+### Entry template
 
 ```markdown
-## Category name
+### Category name
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
 | Component name | When to use this component. | `@shared/ui/name` | [Entry](src/category/name/index.ts) | [Default](storybook-url) | Pending |
 ```
 
-## Actions
+### Actions
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -43,7 +47,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Toggle | Switch one control on or off with `aria-pressed`. | `@shared/ui/toggle` | [Entry](src/actions/toggle/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-toggle--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=240-4069) |
 | Toolbar | Arrange related controls in a wrapping or stacked group. | `@shared/ui/toolbar` | [Entry](src/actions/toolbar/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-toolbar--wrapping) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3425-37260) |
 
-## Cards
+### Cards
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -59,7 +63,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | RevealCard | Reveal details on hover, focus or activation, with an optional media preview. | `@shared/ui/reveal-card` | [Entry](src/cards/reveal-card/index.ts) | [Default](http://localhost:6006/?path=/story/ui-cards-reveal-card--compact) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=136-703) |
 | SectionCard | Keep the section wrapper in existing layouts. Use Card for new content. | `@shared/ui/card` | [Entry](src/cards/card/index.ts) | [Default](http://localhost:6006/?path=/story/ui-cards-card--section-card-default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-474) |
 
-## Chat
+### Chat
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -73,7 +77,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | AssistantGlyph | Mark assistant content with the sparkles glyph beside a visible name. | `@shared/ui/assistant-glyph` | [Entry](src/chat/chat-assistant-glyph/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-assistant-glyph-assistant-glyph--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=995-20917) |
 | AssistantProposal | Show a suggested change with current and suggested copy, and apply, edit or discard actions. | `@shared/ui/assistant-proposal` | [Entry](src/chat/assistant-proposal/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-assistant-proposal--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=1346-2725) |
 | ChatBubble | Show one message as received, sent or system text. | `@shared/ui/chat-bubble` | [Entry](src/chat/chat-bubble/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-bubble--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=995-20923) |
-| ChatComposer | Compose and send a controlled chat draft with inline and stacked layouts and optional cancellation. | `@shared/ui/chat-composer` | [Entry](src/chat/chat-composer/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-composer--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=990-20361) |
+| ChatAction | Compose and send a controlled chat draft with inline and stacked layouts and optional cancellation. | `@shared/ui/chat-input` | [Entry](src/chat/chat-input/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-input--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=990-20361) |
 | ChatContextBadge | Label which assistant or context the composer is talking to. | `@shared/ui/chat-context-badge` | [Entry](src/chat/chat-context-badge/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-context-badge--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=990-20356) |
 | ChatInput | Let people write a message; Enter sends and Shift+Enter starts a new line. | `@shared/ui/chat-input` | [Entry](src/chat/chat-input/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-input--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=995-21009) |
 | ChatMessageBubble | Show a message with its sender, time and delivery status. | `@shared/ui/chat-message-bubble` | [Entry](src/chat/chat-message-bubble/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-chat-message-bubble--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=995-20942) |
@@ -86,7 +90,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | FeatureGuide | List features to try next, mark them as used, and show a sync error. | `@shared/ui/feature-guide` | [Entry](src/chat/feature-guide/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-feature-guide--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=994-20958) |
 | PublishedSources | Show a rail of links to the published pages an answer was based on. | `@shared/ui/published-sources` | [Entry](src/chat/published-sources/index.ts) | [Default](http://localhost:6006/?path=/story/ui-chat-published-sources--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=1346-2828) |
 
-## Collections
+### Collections
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -115,7 +119,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 
 <a id="displays"></a>
 
-## Display & Media
+### Display & Media
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -129,7 +133,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Media | Show cover images, consent-based embeds, video or social links with optional preview details and a caption. | `@shared/ui/media` | [Entry](src/displays/media/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-media--cover) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=950-18612) |
 | VideoPlayer | Play a native video file or a consented YouTube embed, with an optional caption. | `@shared/ui/video-player` | [Entry](src/displays/video-player/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-video-player--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2572-3245) |
 
-## Editors
+### Editors
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -158,7 +162,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | ThemePicker | Choose a starting style from previewable theme options. | `@shared/ui/theme-picker` | [Entry](src/editors/theme-picker/index.ts) | [Default](http://localhost:6006/?path=/story/ui-editors-theme-picker--theme-options) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6590) |
 | WizardStepper | Show the current, completed, upcoming and error steps of a wizard. | `@shared/ui/wizard-stepper` | [Entry](src/editors/wizard-stepper/index.ts) | [Default](http://localhost:6006/?path=/story/ui-editors-wizard-stepper--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-18010) |
 
-## Effects
+### Effects
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -170,7 +174,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | ScrollProgress | Show how far a box or the page has scrolled. | `@shared/ui/scroll-progress` | [Entry](src/effects/scroll-progress/index.ts) | [Default](http://localhost:6006/?path=/story/ui-effects-scroll-progress--in-a-scrolling-box) | Pending |
 | ScrollToTop | Return to the top after scrolling past an offset. | `@shared/ui/scroll-to-top` | [Entry](src/effects/scroll-to-top/index.ts) | [Default](http://localhost:6006/?path=/story/ui-effects-scroll-to-top--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=248-5664) |
 
-## Feedback
+### Feedback
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -187,7 +191,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Tag | Label a category or attribute, optionally clickable or removable. | `@shared/ui/tag` | [Entry](src/feedback/tag/index.ts) | [Default](http://localhost:6006/?path=/story/ui-feedback-tag--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=244-5498) |
 | Toast | Present inline, floating or compact status messages. | `@shared/ui/toast` | [Entry](src/feedback/toast/index.ts) | [Default](http://localhost:6006/?path=/story/ui-feedback-toast--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=244-5552) |
 
-## Forms
+### Forms
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -210,14 +214,14 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Textarea | Collect a multi-line description in a native field. | `@shared/ui/textarea` | [Entry](src/forms/textarea/index.ts) | [Default](http://localhost:6006/?path=/story/ui-forms-textarea--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2244) |
 | TextField | Collect a labelled text value with helper or error copy. | `@shared/ui/text-field` | [Entry](src/forms/text-field/index.ts) | [Default](http://localhost:6006/?path=/story/ui-forms-text-field--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=232-3869) |
 
-## Foundations
+### Foundations
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
 | MotionPresence | Animate content that must also animate as it is removed. | `@shared/ui/motion-presence` | [Entry](src/motion/presence/index.ts) | [Default](http://localhost:6006/?path=/story/ui-motion--presence-exit) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2620-3634) |
 | ThemeScope | Theme one preview, page or section without changing the rest. | `@shared/ui/theme-scope` | [Entry](src/theme/theme-scope/index.ts) | [Default](http://localhost:6006/?path=/story/ui-theme-theme-scope--default) | Pending |
 
-## Layout
+### Layout
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -233,7 +237,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | ScrollArea | Keep long content in a bounded, keyboard-scrollable region. | `@shared/ui/scroll-area` | [Entry](src/layout/scroll-area/index.ts) | [Default](http://localhost:6006/?path=/story/ui-layout-scroll-area--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=248-5656) |
 | Separator | Split adjacent items with a decorative or announced rule. | `@shared/ui/separator` | [Entry](src/layout/separator/index.ts) | [Default](http://localhost:6006/?path=/story/ui-layout-separator--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2273) |
 
-## Navigation
+### Navigation
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -264,7 +268,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | UserMenuTrigger | Open the account menu from the user's avatar, name and an optional subtitle. | `@shared/ui/profile-menu` | [Entry](src/navigation/profile-menu/index.ts) | [Default](http://localhost:6006/?path=/story/ui-navigation-profile-menu--user-menu-trigger-full) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=709-5403) |
 | Wordmark | Show a text-only logo: initials followed by an accent dot. | `@shared/ui/brand` | [Entry](src/navigation/brand/index.ts) | [Default](http://localhost:6006/?path=/story/ui-navigation-brand--wordmark-medium) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=952-19719) |
 
-## Overlays
+### Overlays
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -281,7 +285,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Sheet | Show a side panel for a longer task while the rest of the page stays visible. | `@shared/ui/drawer` | [Entry](src/overlays/drawer/index.ts) | [Default](http://localhost:6006/?path=/story/ui-overlays-drawer--sheet-default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=228-3091) |
 | Tooltip | Name an icon-only control or add a short hint when it is hovered or focused. | `@shared/ui/tooltip` | [Entry](src/overlays/tooltip/index.ts) | [Default](http://localhost:6006/?path=/story/ui-overlays-tooltip--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2671-4837) |
 
-## Planning
+### Planning
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -304,7 +308,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | WeekDay | Show a selectable day, with an optional plan in wide layouts. | `@shared/ui/week-selector` | [Entry](src/planning/week-selector/index.ts) | [Default](http://localhost:6006/?path=/story/ui-planning-week-selector--week-day-default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1946-963) |
 | WeekSelector | Pick a day from a week and show its summary. | `@shared/ui/week-selector` | [Entry](src/planning/week-selector/index.ts) | [Default](http://localhost:6006/?path=/story/ui-planning-week-selector--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1946-1491) |
 
-## Sections
+### Sections
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -318,7 +322,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | SectionHeading | Give a section a semantic heading with optional supporting content. | `@shared/ui/section-heading` | [Entry](src/sections/section-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-heading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) |
 | SplitLayout | Place side content beside main content from tablet width, or stack them. | `@shared/ui/split-layout` | [Entry](src/sections/split-layout/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-split-layout--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2542-1390) |
 
-## Socials
+### Socials
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -331,7 +335,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Messages | Show a mail trigger with an unread state and a panel of recent conversations. | `@shared/ui/messages` | [Entry](src/socials/message/index.ts) | [Default](http://localhost:6006/?path=/story/ui-socials-messages--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=712-5588) |
 | Notifications | Show a bell trigger with an unread state and a panel of recent activity. | `@shared/ui/notifications` | [Entry](src/socials/notifications/index.ts) | [Default](http://localhost:6006/?path=/story/ui-socials-notifications--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=712-5412) |
 
-## Typography
+### Typography
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
@@ -339,3 +343,11 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | Eyebrow | Label a section with a short editorial introduction. | `@shared/ui/eyebrow` | [Entry](src/typography/eyebrow/index.ts) | [Default](http://localhost:6006/?path=/story/ui-typography-eyebrow--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=947-18473) |
 | PageHeading | Introduce a page with responsive copy, breadcrumbs and actions. | `@shared/ui/page-heading` | [Entry](src/typography/page-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-typography-page-heading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=729-8114) |
 | Typography | Select a text role independently of its HTML element. | `@shared/ui/typography` | [Entry](src/typography/typography/index.ts) | [Default](http://localhost:6006/?path=/story/ui-typography-typography--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=947-18430) |
+
+## Generated package reference
+
+<!-- catalog:exports -->
+
+<!-- catalog:scripts -->
+
+<!-- catalog:dependencies -->

@@ -17,10 +17,33 @@ describe("catalog handlebars template", () => {
     expect(rendered).toContain("Use the logger export.");
   });
 
+  it("keeps literal template examples inside inserted guidance", () => {
+    const example = "Write `{{query}}` in your template.";
+    expect(
+      renderHbs("{{{guidance}}} Query: {{query}}", { guidance: example, query: "logger" }),
+    ).toBe(`${example} Query: logger`);
+  });
+
   it("drops the shared lookup block when recovering package guidance", () => {
     const guidance = packageGuidance(
       '<!-- Generated from catalog.template.md -->\n\n# Utils catalog\n\n> **AI lookup guide:** run lookup catalog "logger".\n\nLogging helpers.\n\n## Generated package reference\n\n| Import |\n',
     );
     expect(guidance).toBe("Logging helpers.");
+  });
+
+  it("preserves prose that mentions the generated heading in a CRLF catalog", () => {
+    const prose = "See `## Generated package reference` for the generated tables.";
+    const existing = [
+      "<!-- Generated from catalog.template.md -->",
+      "",
+      "# Utils catalog",
+      "",
+      prose,
+      "",
+      "## Generated package reference",
+      "",
+      "| Import |",
+    ].join("\r\n");
+    expect(packageGuidance(existing)).toBe(prose);
   });
 });

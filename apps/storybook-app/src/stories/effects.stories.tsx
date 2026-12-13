@@ -20,7 +20,7 @@ import {
 import { Background, type BackgroundEffect } from "@shared/ui/background";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
-/** Global theme recipes from packages/theme/src/tokens/effect-recipes.css. */
+/** Global theme recipes from packages/theme/src/tokens/effects.css. */
 const materials = [
   "glass",
   "frosted",

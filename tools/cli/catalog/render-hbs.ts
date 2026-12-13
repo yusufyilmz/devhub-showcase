@@ -4,17 +4,18 @@ export function renderHbs(template: string, data: Record<string, string>): strin
     /\{\{#if ([A-Za-z0-9_]+)\}\}([\s\S]*?)\{\{\/if\}\}/g,
     (_match, key: string, body: string) => (data[key] ? body : ""),
   );
-  return blocks
-    .replace(/\{\{\{([A-Za-z0-9_]+)\}\}\}/g, (_match, key: string) => data[key] ?? "")
-    .replace(/\{\{([A-Za-z0-9_]+)\}\}/g, (_match, key: string) => data[key] ?? "");
+  return blocks.replace(
+    /\{\{\{([A-Za-z0-9_]+)\}\}\}|\{\{([A-Za-z0-9_]+)\}\}/g,
+    (_match, raw: string | undefined, plain: string | undefined) => data[raw ?? plain ?? ""] ?? "",
+  );
 }
 
 /** Package-specific catalog prose, without the shared lookup guide or generated tables. */
 export function packageGuidance(existing: string | undefined): string {
   if (!existing) return "";
-  let body = existing.replace(/^<!-- Generated[\s\S]*?-->\n+/, "");
-  const generated = body.indexOf("## Generated package reference");
-  if (generated >= 0) body = body.slice(0, generated);
+  let body = existing.replace(/\r\n/g, "\n").replace(/^<!-- Generated[\s\S]*?-->\n+/, "");
+  const generated = [...body.matchAll(/^## Generated package reference[ \t]*$/gm)].at(-1)?.index;
+  if (generated !== undefined) body = body.slice(0, generated);
   body = body.replace(/^# .+\n+/, "");
   body = body.replace(/^> \*\*AI lookup guide:\*\*[^\n]*\n+/, "");
   body = body.replace(/^Workspace package `[^`]+`\.\n+/, "");

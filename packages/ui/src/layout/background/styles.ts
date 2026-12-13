@@ -208,7 +208,7 @@ export const blurClass = {
 } as const satisfies Record<BackgroundBlur, string>;
 
 /** Mask instances scale the 400 × 200 regular grid with their artwork. */
-export const maskGrid = "background-v2-grid background-v2-mask-grid opacity-[0.14]";
+export const maskGrid = "background-grid background-mask-grid opacity-[0.14]";
 
 // The masters add a centered 1px stroke to 3px dots and 1px filled paths.
 export const dotsPresets = {
@@ -225,9 +225,9 @@ export const linesPresets = {
 } as const satisfies Record<BackgroundLines, BackgroundLinesOptions>;
 
 /** The layers read their measurements from CSS variables, so presets and options share one class. */
-export const dotsLayer = "background-v2-dots";
-export const gridLayer = "background-v2-grid";
-export const linesLayer = "background-v2-lines";
+export const dotsLayer = "background-dots";
+export const gridLayer = "background-grid";
+export const linesLayer = "background-lines";
 
 const px = (value: number) => `${value}px`;
 
@@ -275,17 +275,17 @@ export function linesStyle(value: BackgroundLines | BackgroundLinesOptions): CSS
 }
 
 export const animationClass = {
-  bounce: "background-v2-bounce",
+  bounce: "background-bounce",
   float: "motion-float",
-  glow: "background-v2-glow",
-  ping: "background-v2-ping",
+  glow: "background-glow",
+  ping: "background-ping",
   pulse: "motion-pulse",
   spin: "motion-spin",
-  wiggle: "background-v2-wiggle",
+  wiggle: "background-wiggle",
 } as const satisfies Record<BackgroundAnimation, string>;
 
 /** Decorative artwork for the Animation layer. The motion class decides whether it moves. */
-export const animationArtwork = "background-v2-artwork";
+export const animationArtwork = "background-artwork";
 
 /** The mask shows its artwork inside a radial window. Alpha comes from the mask colour, not the theme. */
 export const maskWindow =

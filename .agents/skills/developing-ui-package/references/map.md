@@ -1,6 +1,6 @@
 # Shared UI source map
 
-Start with the [component index](../../../../packages/ui/UI-CATALOG.md) and check the [public export](../../../../packages/ui/package.json). Folder names and import paths can differ.
+Start with the [component index](../../../../packages/ui/CATALOG.md#component-index) and check the [public export](../../../../packages/ui/package.json). Folder names and import paths can differ.
 
 | Work | Source |
 | --- | --- |

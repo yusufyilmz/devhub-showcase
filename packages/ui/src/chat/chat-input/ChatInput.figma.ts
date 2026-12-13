@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=990-20361
-// source=packages/ui/src/chat/chat-composer/ChatComposer.tsx
+// source=packages/ui/src/chat/chat-input/ChatComposer.tsx
 // component=ChatComposer
 
 import figma from "figma";
@@ -25,9 +25,9 @@ const placeholder = state === "empty" ? text : undefined;
 
 export default {
   example: figma.code`<ChatComposer${renderProp("layout", layout)} value={draft}${renderProp("placeholder", placeholder)}${renderProp("busy", busy || undefined)}${badgeCode ? figma.code` badge={${badgeCode}}` : undefined} onChange={setDraft} onSubmit={send}${busy ? " onStop={stop}" : undefined} />`,
-  id: "mydevstudio-v2-chat-composer",
+  id: "mydevstudio-v2-chat-input",
   imports: [
-    'import { ChatComposer } from "@shared/ui/chat-composer";',
+    'import { ChatComposer } from "@shared/ui/chat-input";',
     ...(badgeCode ? ['import { ChatContextBadge } from "@shared/ui/chat-context-badge";'] : []),
   ],
   metadata: { nestable: true, props: { busy, placeholder, value } },

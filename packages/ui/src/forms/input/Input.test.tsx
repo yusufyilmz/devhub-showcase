@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Input } from "./Input";
+import { Input } from "./input";
 
 describe("Input", () => {
   afterEach(cleanup);
@@ -16,11 +16,28 @@ describe("Input", () => {
     expect((field as HTMLInputElement).value).toBe("DevHub");
   });
 
+  it("renders a native textarea with the requested rows and reports multiline changes", () => {
+    const onChange = vi.fn();
+    render(
+      <Input
+        aria-label="Project description"
+        onChange={(event) => onChange(event.currentTarget.value)}
+        rows={3}
+        textarea
+      />,
+    );
+    const field = screen.getByRole("textbox", { name: "Project description" });
+    expect(field).toBeInstanceOf(HTMLTextAreaElement);
+    expect(field.getAttribute("rows")).toBe("3");
+    fireEvent.change(field, { target: { value: "First line\nSecond line" } });
+    expect(onChange).toHaveBeenCalledWith("First line\nSecond line");
+  });
+
   it("marks invalid fields for assistive technology and the destructive border", () => {
     render(<Input aria-invalid aria-label="Project name" />);
     const field = screen.getByRole("textbox", { name: "Project name" });
     expect(field.getAttribute("aria-invalid")).toBe("true");
-    expect(field.className).toContain("aria-invalid:border-destructive");
+    expect(field.classList.contains("border-destructive")).toBe(true);
   });
 
   it("is not editable when disabled", () => {
@@ -30,10 +47,10 @@ describe("Input", () => {
     );
   });
 
-  it("sets the portfolio and comfortable variants through data attributes and height", () => {
+  it("sets the large and comfortable variants through data attributes and height", () => {
     render(<Input aria-label="Portfolio name" density="comfortable" size="lg" />);
     const field = screen.getByRole("textbox", { name: "Portfolio name" });
-    expect(field.getAttribute("data-size")).toBe("portfolio");
+    expect(field.getAttribute("data-size")).toBe("lg");
     expect(field.getAttribute("data-density")).toBe("comfortable");
     expect(field.className).toContain("h-[59px]");
   });

@@ -9,7 +9,7 @@ import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 
-export type ChatComposerProps = {
+export type ChatInputProps = {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -43,7 +43,7 @@ function companionActivity(
   return focused ? "listening" : activity;
 }
 
-function ComposerActions({
+function ChatInputActions({
   stacked,
   badge,
   controls,
@@ -53,7 +53,7 @@ function ComposerActions({
   onStop,
   sendLabel,
   stopLabel,
-}: Pick<ChatComposerProps, "badge" | "controls" | "hint" | "onStop"> & {
+}: Pick<ChatInputProps, "badge" | "controls" | "hint" | "onStop"> & {
   stacked: boolean;
   busy: boolean;
   canSend: boolean;
@@ -93,7 +93,7 @@ function ComposerActions({
 }
 
 /** A controlled draft and send/stop action. The host owns messages and request state. */
-export function ChatComposer({
+export function ChatInput({
   value,
   onChange,
   onSubmit,
@@ -112,7 +112,7 @@ export function ChatComposer({
   sendLabel = "Send message",
   stopLabel = "Stop generating",
   className,
-}: ChatComposerProps) {
+}: ChatInputProps) {
   const localRef = useRef<HTMLTextAreaElement>(null);
   const field = inputRef ?? localRef;
   const [focused, setFocused] = useState(false);
@@ -134,7 +134,7 @@ export function ChatComposer({
   }
 
   return (
-    <div className={cn("flex w-full min-w-0 items-end gap-2", className)} data-slot="chat-composer">
+    <div className={cn("flex w-full min-w-0 items-end gap-2", className)} data-slot="chat-input">
       {companion && (
         <AgentAvatar
           activity={activity}
@@ -144,12 +144,13 @@ export function ChatComposer({
       )}
       <form
         className={cn(
-          "flex min-w-0 flex-1 items-end gap-2 rounded-2xl border border-border bg-card p-2 shadow-sm focus-within:border-ring motion-safe:transition-colors motion-safe:duration-150",
+          "relative flex min-w-0 flex-1 items-end gap-2 rounded-2xl border-(length:--motion-border-outset) border-border bg-card p-2 shadow-sm [--motion-border-outset:1px] focus-within:border-ring motion-safe:transition-colors motion-safe:duration-150",
           stacked &&
-            "@container/composer flex-col items-stretch gap-[9px] rounded-3xl border-2 border-transparent px-[15px] pt-3.5 pb-[13px] focus-within:ring-2 focus-within:ring-ring/50 [background:linear-gradient(var(--card),var(--card))_padding-box,linear-gradient(to_right,var(--primary),color-mix(in_srgb,var(--accent)_40%,transparent),color-mix(in_srgb,var(--primary)_35%,transparent))_border-box]",
+            "@container/composer flex-col items-stretch gap-[9px] rounded-3xl border-transparent px-[15px] pt-3.5 pb-[13px] [--motion-border-outset:2px] focus-within:ring-2 focus-within:ring-ring/50",
           inlineControls && "flex-wrap",
         )}
         data-busy={busy || undefined}
+        data-effect-border="shimmer"
         data-layout={layout}
         onSubmit={(event) => {
           event.preventDefault();
@@ -159,7 +160,7 @@ export function ChatComposer({
         <Input
           aria-label={label}
           className={cn(
-            "field-sizing-content max-h-44 min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60",
+            "min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60",
             stacked && "min-h-13 w-full flex-none text-sm leading-6",
             inlineControls && "basis-full",
           )}
@@ -167,18 +168,19 @@ export function ChatComposer({
           maxLength={maxLength}
           onBlur={() => setFocused(false)}
           onChange={(event) => {
-            if (!busy && !disabled) onChange(event.target.value);
+            if (!busy && !disabled) onChange(event.currentTarget.value);
           }}
           onFocus={() => setFocused(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           readOnly={busy}
           ref={field}
-          rows={stacked ? 2 : 1}
+          rows={3}
+          textarea
           unstyled
           value={value}
         />
-        <ComposerActions
+        <ChatInputActions
           badge={badge}
           busy={busy}
           canSend={canSend}

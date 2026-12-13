@@ -219,6 +219,15 @@
   }
 }
 
+/* Attribute opt-in for positioned surfaces using the same shimmer as Card. */
+[data-effect-border="shimmer"] {
+  @apply motion-border-shimmer;
+
+  &::before {
+    inset: calc(0px - var(--motion-border-outset, 0px));
+  }
+}
+
 @keyframes motion-border-shimmer {
   to {
     --motion-border-angle: 360deg;

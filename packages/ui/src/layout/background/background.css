@@ -1,8 +1,8 @@
 /* Background artwork classes for the Background component. The data-background-effect and
- * data-background-image recipes live in theme effect-recipes.css. */
+ * data-background-image recipes live in theme effects.css. */
 
 /* Match the half-pixel edges of the stroked vectors. Custom sizes keep hard edges. */
-.background-v2-dots {
+.background-dots {
   background-image: radial-gradient(
     circle at center,
     var(--layer-color, var(--background-ink)) calc(var(--layer-radius) - var(--dot-edge)),
@@ -11,7 +11,7 @@
   background-size: var(--layer-size) var(--layer-size);
 }
 
-.background-v2-grid {
+.background-grid {
   --grid-color: var(--layer-color, var(--background-ink));
   --grid-stops:
     var(--grid-color) calc(var(--layer-thickness) - var(--grid-edge)),
@@ -22,7 +22,7 @@
   background-size: var(--layer-width) var(--layer-height);
 }
 
-.background-v2-mask-grid {
+.background-mask-grid {
   --layer-color: var(--foreground);
   --layer-thickness: 2px;
   --grid-edge: 1px;
@@ -30,7 +30,7 @@
   --layer-height: 12%;
 }
 
-.background-v2-lines {
+.background-lines {
   background-image: repeating-linear-gradient(
     var(--layer-angle),
     transparent var(--line-start),
@@ -43,7 +43,7 @@
 
 /* Animated artwork 2609:44552. Two primary orbs use the same radial alpha mask.
  * The centers and radii scale independently with the 720 by 360 master. */
-.background-v2-artwork {
+.background-artwork {
   --motion-float-distance: -12px;
   --motion-pulse-duration: 3s;
   --motion-pulse-opacity: 0.55;
@@ -68,7 +68,7 @@
 }
 
 /* Spin uses an 840px square centered in the clipped 720 × 360 frame. */
-[data-background-animation="spin"] > .background-v2-artwork {
+[data-background-animation="spin"] > .background-artwork {
   inset: 50% auto auto 50%;
   width: calc(100% * 840 / 720);
   aspect-ratio: 1;
@@ -77,7 +77,7 @@
 
 /* Artwork recipes also respect the nearest decorative motion preference. */
 [data-slot="background"] > [data-background-image]::before {
-  animation-duration: calc(var(--image-background-duration) * var(--motion-decor, 1));
+  animation-duration: calc(var(--background-image-duration) * var(--motion-decor, 1));
 }
 
 [data-slot="background"]
@@ -90,32 +90,32 @@
   animation-duration: calc(var(--background-effect-wash-duration) * var(--motion-decor, 1));
 }
 
-.background-v2-bounce,
-.background-v2-glow,
-.background-v2-ping,
-.background-v2-wiggle {
+.background-bounce,
+.background-glow,
+.background-ping,
+.background-wiggle {
   animation-duration: calc(3s * var(--motion-decor, 1));
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
 
-.background-v2-bounce {
-  animation-name: background-v2-bounce;
+.background-bounce {
+  animation-name: background-bounce;
 }
 
-.background-v2-glow {
-  animation-name: background-v2-glow;
+.background-glow {
+  animation-name: background-glow;
 }
 
-.background-v2-ping {
-  animation-name: background-v2-ping;
+.background-ping {
+  animation-name: background-ping;
 }
 
-.background-v2-wiggle {
-  animation-name: background-v2-wiggle;
+.background-wiggle {
+  animation-name: background-wiggle;
 }
 
-@keyframes background-v2-bounce {
+@keyframes background-bounce {
   16.667%,
   50%,
   83.333% {
@@ -127,7 +127,7 @@
   }
 }
 
-@keyframes background-v2-glow {
+@keyframes background-glow {
   0%,
   100% {
     opacity: 0.55;
@@ -138,7 +138,7 @@
   }
 }
 
-@keyframes background-v2-ping {
+@keyframes background-ping {
   0%,
   50%,
   100% {
@@ -153,7 +153,7 @@
   }
 }
 
-@keyframes background-v2-wiggle {
+@keyframes background-wiggle {
   4.667%,
   14% {
     rotate: 1.5deg;

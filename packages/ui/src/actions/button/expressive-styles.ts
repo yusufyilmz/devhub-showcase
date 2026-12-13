@@ -18,7 +18,7 @@ const appearanceLayer = cva("pointer-events-none absolute inset-0 rounded-[inher
 /*
  * Motion presets from the Figma "Motion & interaction" board. Lift and Glow follow the motion
  * scale; Sweep runs one light pass on hover and is hidden when motion is reduced. Glow is drawn
- * by theme effect-recipes.css from data-motion="glow".
+ * by theme effects.css from data-motion="glow".
  */
 const motionClass = {
   glow: "",
