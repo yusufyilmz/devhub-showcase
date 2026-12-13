@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { NotFoundPage } from "@shared/ui_old/layout";
+import { NotFoundPage } from "@shared/ui/not-found-page";
 
 const meta = {
   component: NotFoundPage,

@@ -38,7 +38,7 @@ export function ReviewButton({ handleReview, id, name, updatedAt }: ReviewButton
   return (
     <div className="grid gap-2 border-t border-border bg-muted/30 px-5 py-3 sm:px-6">
       {error && (
-        <p className="text-sm text-destructive" role="alert">
+        <p className="text-sm text-destructive-text" role="alert">
           {error}
         </p>
       )}

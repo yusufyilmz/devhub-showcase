@@ -8,7 +8,7 @@ import manifest from "../package.json";
 
 // dependency-cruiser cannot read this workspace's TypeScript version, so the boundary lives here.
 const root = resolve(import.meta.dirname, "..");
-const allowedShared = /^@shared\/(config|runtime|theme|types|ui|utils)(\/|$)/;
+const allowedShared = /^@shared\/(config|runtime|theme|types|i18n|ui|utils)(\/|$)/;
 const imports = /(?:from\s+|import\s*\(\s*|import\s+|@import\s+)["']([^"']+)["']/g;
 
 async function sources() {
