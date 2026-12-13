@@ -27,7 +27,7 @@ export const Default: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <div className="grid w-[310px] gap-(--spacing-s)">
+    <div className="grid w-[310px] gap-s">
       <Textarea {...args} />
       <Textarea {...args} defaultValue="Add a short description" />
       <Textarea {...args} aria-invalid defaultValue="Too short" />
@@ -38,9 +38,9 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div className="grid w-[310px] gap-(--spacing-s)">
+    <div className="grid w-[310px] gap-s">
       <Textarea {...args} />
-      <Textarea {...args} size="portfolio" />
+      <Textarea {...args} size="lg" />
     </div>
   ),
 };
@@ -100,7 +100,7 @@ export const AllVariants: Story = {
             aria-label="Portfolio introduction"
             key="Portfolio size"
             placeholder="Introduce yourself"
-            size="portfolio"
+            size="lg"
           />,
         ],
       ]}

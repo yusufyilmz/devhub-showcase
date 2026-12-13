@@ -62,7 +62,7 @@ describe("Header", () => {
     const { classList } = screen.getByRole("banner");
     expect(classList.contains("gap-s")).toBe(false);
     expect(classList.contains("px-md")).toBe(false);
-    expect(classList.contains("px-(--spacing-md)")).toBe(false);
+    expect(classList.contains("px-md")).toBe(false);
     expect(classList.contains("gap-0")).toBe(true);
     expect(classList.contains("px-0")).toBe(true);
     expect(classList.contains("py-s")).toBe(true);

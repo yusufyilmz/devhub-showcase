@@ -38,7 +38,7 @@ export function SettingsRow(props: SettingsRowProps) {
   return (
     <div
       className={cn(
-        "flex w-full min-w-0 items-center gap-(--spacing-sm) rounded-md border border-border bg-card p-(--spacing-sm) text-card-foreground",
+        "flex w-full min-w-0 items-center gap-sm rounded-md border border-border bg-card p-sm text-card-foreground",
         className,
       )}
       data-slot="settings-row"
@@ -53,7 +53,7 @@ export function SettingsRow(props: SettingsRowProps) {
           {icon}
         </span>
       ) : null}
-      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs) wrap-anywhere">
+      <div className="flex min-w-0 flex-1 flex-col gap-xs wrap-anywhere">
         <Typography
           as="p"
           className="text-sm leading-4.5 font-semibold text-foreground"

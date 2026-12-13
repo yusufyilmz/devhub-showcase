@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { ArrowUp, Square } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { Textarea } from "../../forms/textarea";
+import { Input } from "../../forms/input";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 
 export type ChatComposerProps = {
@@ -156,7 +156,7 @@ export function ChatComposer({
           submit();
         }}
       >
-        <Textarea
+        <Input
           aria-label={label}
           className={cn(
             "field-sizing-content max-h-44 min-h-6 min-w-0 flex-1 resize-none bg-transparent px-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60",

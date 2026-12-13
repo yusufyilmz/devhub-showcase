@@ -79,16 +79,13 @@ export function FileUpload({
   useClearOnFormReset(inputRef, () => setPickedFilename(undefined));
 
   return (
-    <div
-      className={cn("grid w-full min-w-0 gap-(--spacing-xs)", className)}
-      data-slot="file-upload"
-    >
+    <div className={cn("grid w-full min-w-0 gap-xs", className)} data-slot="file-upload">
       <Label className="leading-tight font-semibold" htmlFor={inputId} id={labelId}>
         {label}
       </Label>
       <div
         className={cn(
-          "flex min-w-0 items-center gap-(--spacing-sm) rounded-md border border-border bg-background p-(--spacing-xs) text-sm text-foreground",
+          "flex min-w-0 items-center gap-sm rounded-md border border-border bg-background p-xs text-sm text-foreground",
           isInvalid && "border-destructive",
           disabled && "opacity-50",
         )}

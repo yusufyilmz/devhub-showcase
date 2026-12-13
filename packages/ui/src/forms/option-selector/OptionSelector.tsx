@@ -54,7 +54,7 @@ export function OptionSelector({
   return (
     <fieldset
       aria-describedby={descriptionId}
-      className={cn("m-0 grid w-full max-w-110 min-w-0 gap-(--spacing-s) border-0 p-0", className)}
+      className={cn("m-0 grid w-full max-w-110 min-w-0 gap-s border-0 p-0", className)}
       data-slot="product-option-selector"
       disabled={disabled}
     >
@@ -69,7 +69,7 @@ export function OptionSelector({
           {description}
         </Typography>
       ) : null}
-      <div className="flex flex-wrap gap-(--spacing-s)">
+      <div className="flex flex-wrap gap-s">
         {options.map((option) => {
           const optionProps: OptionSelectorOptionProps = {
             disabled: option.disabled,

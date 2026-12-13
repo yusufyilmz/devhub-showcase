@@ -42,7 +42,7 @@ function ProjectFormExample({
   return (
     <Form {...form}>
       <form
-        className="grid w-80 max-w-full gap-(--spacing-md)"
+        className="grid w-80 max-w-full gap-md"
         noValidate
         onSubmit={form.handleSubmit((values) => setSaved(values.name))}
       >

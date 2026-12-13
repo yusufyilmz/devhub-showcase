@@ -47,7 +47,7 @@ export const Default: SegmentedControlStory = {
 export const Variants: SegmentedControlStory = {
   ...segmentedControlStory,
   render: (args) => (
-    <div className="flex flex-col items-start gap-(--spacing-md)">
+    <div className="flex flex-col items-start gap-md">
       {["all", "drafts", "published"].map((value) => (
         <SegmentedControl {...args} aria-label={`Show ${value}`} defaultValue={value} key={value} />
       ))}
@@ -63,7 +63,7 @@ export const WithDisabledOption: SegmentedControlStory = {
 function Filter() {
   const [value, setValue] = useState("all");
   return (
-    <div className="flex flex-col items-start gap-(--spacing-sm)">
+    <div className="flex flex-col items-start gap-sm">
       <SegmentedControl
         aria-label="Show"
         onValueChange={setValue}

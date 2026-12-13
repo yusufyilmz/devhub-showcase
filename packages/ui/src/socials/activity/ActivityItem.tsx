@@ -7,7 +7,7 @@ import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";
 
 export const activityItemVariants = cva(
-  "flex w-full min-w-0 items-center gap-(--spacing-sm) rounded-md p-(--spacing-s) text-left transition-colors motion-duration-fast",
+  "flex w-full min-w-0 items-center gap-sm rounded-md p-s text-left transition-colors motion-duration-fast",
   {
     defaultVariants: { state: "unread" },
     variants: {
@@ -57,7 +57,7 @@ export function ActivityItem({
   const content = (
     <>
       <Avatar alt="" initials={initials} src={avatarSrc} />
-      <span className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs)">
+      <span className="flex min-w-0 flex-1 flex-col gap-xs">
         <span className="text-sm leading-[21px] text-foreground">{title}</span>
         <span className="text-xs leading-[18px] text-muted-foreground">{time}</span>
       </span>

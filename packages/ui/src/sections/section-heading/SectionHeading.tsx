@@ -163,7 +163,7 @@ function HeadingStat({
           className={cn(
             "m-0 text-sm text-muted-foreground",
             responsive &&
-              "max-w-[15.3125rem] py-[0.625rem] text-[15px] leading-[1.6] text-foreground @min-[48rem]:pt-[var(--spacing-md)] @min-[48rem]:pb-[var(--spacing-lg)] @min-[48rem]:text-lg @min-[48rem]:leading-[1.6]",
+              "max-w-[15.3125rem] py-[0.625rem] text-[15px] leading-[1.6] text-foreground @min-[48rem]:pt-md @min-[48rem]:pb-lg @min-[48rem]:text-lg @min-[48rem]:leading-[1.6]",
           )}
           variant="inherit"
         >

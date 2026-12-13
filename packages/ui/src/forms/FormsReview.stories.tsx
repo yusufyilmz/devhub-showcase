@@ -131,12 +131,7 @@ function FocusFields() {
     <>
       <div className="grid max-w-64 gap-xs">
         <Input aria-label="Project title" placeholder="Project name" />
-        <Input
-          aria-label="Portfolio title"
-          placeholder="Project name"
-          ref={inputRef}
-          size="portfolio"
-        />
+        <Input aria-label="Portfolio title" placeholder="Project name" ref={inputRef} size="lg" />
         <Button
           className="w-fit"
           onClick={() => inputRef.current?.focus()}
@@ -153,7 +148,7 @@ function FocusFields() {
           aria-label="Portfolio description"
           placeholder="Add a short description"
           ref={textareaRef}
-          size="portfolio"
+          size="lg"
         />
         <Button
           className="w-fit"

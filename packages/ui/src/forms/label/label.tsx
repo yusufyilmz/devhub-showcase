@@ -30,7 +30,7 @@ export function Label({
   return (
     <LabelPrimitive.Root
       className={cn(
-        "flex items-center gap-(--spacing-xs) text-sm leading-4.5 font-medium text-foreground select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        "flex items-center gap-xs text-sm leading-4.5 font-medium text-foreground select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
         className,
       )}
       data-required={required || undefined}

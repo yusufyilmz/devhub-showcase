@@ -170,7 +170,7 @@ export function Comments({
 
       {state === "ready" && comments.length > 0 ? (
         <>
-          <div className="grid gap-(--spacing-xs)" id={threadId}>
+          <div className="grid gap-xs" id={threadId}>
             {preview.length > 0 ? (
               <CommentThread
                 compact={compact}
@@ -300,7 +300,7 @@ function CommentThread({
   return (
     <ol
       className={cn(
-        "flex flex-col gap-(--spacing-xs)",
+        "flex flex-col gap-xs",
         depth > 0 && "ml-(--spacing-s) border-l border-border pl-(--spacing-sm)",
         depth > 0 && compact && "pl-sm",
       )}

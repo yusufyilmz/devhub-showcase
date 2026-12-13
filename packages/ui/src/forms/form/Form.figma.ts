@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Form {...form}>
-  <form className="grid gap-(--spacing-md)" noValidate onSubmit={form.handleSubmit(onSubmit)}>
+  <form className="grid gap-md" noValidate onSubmit={form.handleSubmit(onSubmit)}>
     <FormField
       control={form.control}
       name="name"

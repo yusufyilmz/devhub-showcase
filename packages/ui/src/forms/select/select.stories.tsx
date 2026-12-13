@@ -64,7 +64,7 @@ export const Selected: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div className="flex items-center gap-(--spacing-s)">
+    <div className="flex items-center gap-s">
       <Select>
         <SelectTrigger aria-label="Default size">
           <SelectValue placeholder="Select a density" />

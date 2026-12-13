@@ -7,6 +7,7 @@
   ],
   "exports": {
     "./accordion": "./src/collections/accordion/index.ts",
+    "./seo": "./src/utils/seo/index.ts",
     "./accordion-collection": "./src/collections/accordion/AccordionCollection.tsx",
     "./action-group": "./src/actions/action-group/index.ts",
     "./activity-item": "./src/socials/activity/index.ts",
@@ -270,6 +271,8 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "jsdom": "catalog:",
+    "next": "catalog:",
+    "next-themes": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",

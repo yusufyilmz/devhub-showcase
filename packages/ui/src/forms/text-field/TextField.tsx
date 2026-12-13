@@ -37,7 +37,7 @@ export function TextField({
   const hasError = Boolean(error);
 
   return (
-    <div className={cn("flex w-full min-w-0 flex-col gap-(--spacing-xs)", containerClassName)}>
+    <div className={cn("flex w-full min-w-0 flex-col gap-xs", containerClassName)}>
       {label ? (
         <Label className={labelClassName} htmlFor={inputId} required={required}>
           {label}

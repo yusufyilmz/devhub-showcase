@@ -31,7 +31,7 @@ describe("Input", () => {
   });
 
   it("sets the portfolio and comfortable variants through data attributes and height", () => {
-    render(<Input aria-label="Portfolio name" density="comfortable" size="portfolio" />);
+    render(<Input aria-label="Portfolio name" density="comfortable" size="lg" />);
     const field = screen.getByRole("textbox", { name: "Portfolio name" });
     expect(field.getAttribute("data-size")).toBe("portfolio");
     expect(field.getAttribute("data-density")).toBe("comfortable");

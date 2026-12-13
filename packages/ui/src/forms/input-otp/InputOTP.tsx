@@ -56,7 +56,7 @@ export function InputOTP({
       data-slot="input-otp"
       maxLength={length}
       render={({ slots }) => (
-        <div className="flex items-center gap-(--spacing-xs)">
+        <div className="flex items-center gap-xs">
           {slots.map((slot, index) => (
             <div
               aria-hidden="true"

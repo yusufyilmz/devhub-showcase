@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Variants: Story = {
-  decorators: [(Story) => <div className="grid w-[310px] gap-(--spacing-md)">{Story()}</div>],
+  decorators: [(Story) => <div className="grid w-[310px] gap-md">{Story()}</div>],
   render: (args) => (
     <>
       <TextField {...args} />
@@ -88,7 +88,7 @@ export const AllVariants: Story = {
             "Comfortable density",
             <TextField key="Comfortable density" {...args} density="comfortable" />,
           ],
-          ["Portfolio size", <TextField key="Portfolio size" {...args} size="portfolio" />],
+          ["Portfolio size", <TextField key="Portfolio size" {...args} size="lg" />],
         ]}
       />
     </div>

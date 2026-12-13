@@ -162,8 +162,8 @@ function Group({ disabledOption = false }: { disabledOption?: boolean }) {
   const [selected, setSelected] = useState("public");
   const name = useId();
   return (
-    <fieldset className="grid justify-items-start gap-(--spacing-sm)">
-      <legend className="mb-(--spacing-s) text-sm font-medium">Portfolio visibility</legend>
+    <fieldset className="grid justify-items-start gap-sm">
+      <legend className="mb-s text-sm font-medium">Portfolio visibility</legend>
       {[
         { label: "Public", value: "public" },
         { label: "Unlisted", value: "unlisted" },

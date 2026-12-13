@@ -19,15 +19,12 @@ export function ActivityItemLoading({
   return (
     <div
       aria-label={label}
-      className={cn(
-        "flex w-full items-center gap-(--spacing-sm) rounded-md px-(--spacing-s) py-(--spacing-sm)",
-        className,
-      )}
+      className={cn("flex w-full items-center gap-sm rounded-md px-s py-sm", className)}
       data-slot="activity-item-loading"
       role="status"
     >
       <Skeleton className="size-10 shrink-0 bg-border/35" shape="circle" />
-      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-s)">
+      <div className="flex min-w-0 flex-1 flex-col gap-s">
         <Skeleton className="h-3 w-full rounded-md bg-border/35" />
         <Skeleton className="h-2 w-[100px] max-w-full rounded-md bg-border/35" />
       </div>

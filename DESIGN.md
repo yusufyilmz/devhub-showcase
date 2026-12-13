@@ -823,7 +823,7 @@ Use [Card](packages/ui/src/cards/card/Card.tsx) from `@shared/ui/card`. Select a
 
 `packages/ui/src/forms/input` and `packages/ui/src/forms/textarea`
 
-Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="portfolio"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-xs` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
+Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="lg"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-xs` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
 
 Styled Input accepts a decorative `leadingIcon`. It uses a 16px icon, the muted foreground token and the shared spacing scale. The icon shares the field's height. Header, CatalogPicker and SearchFilterToolbar use [SearchField](packages/ui/src/navigation/search-field/SearchField.tsx) for the search icon. SearchFilterToolbar can show optional categories, reset and result status.
 

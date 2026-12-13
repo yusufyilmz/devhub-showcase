@@ -19,7 +19,7 @@ export const Default: Story = {};
 
 export const Variants: Story = {
   render: (args) => (
-    <div className="grid gap-(--spacing-s)">
+    <div className="grid gap-s">
       <Checkbox {...args} />
       <Checkbox {...args} defaultChecked />
       <Checkbox {...args} checked="indeterminate" />

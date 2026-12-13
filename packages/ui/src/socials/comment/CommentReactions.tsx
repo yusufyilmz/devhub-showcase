@@ -57,7 +57,7 @@ function ReactionFilters({
   onSelect: (next: CommentReactionsFilter) => void;
 }) {
   return (
-    <fieldset className="m-0 flex min-w-0 flex-wrap gap-(--spacing-s) border-0 p-0">
+    <fieldset className="m-0 flex min-w-0 flex-wrap gap-s border-0 p-0">
       <legend className="sr-only">Filter reactions</legend>
       {(Object.keys(filterLabel) as CommentReactionsFilter[]).map((key) => {
         const active = filter === key;
@@ -122,14 +122,14 @@ export function CommentReactions({
       aria-label={label}
       aria-labelledby={label ? undefined : titleId}
       className={cn(
-        "motion-fade flex w-full max-w-[344px] flex-col gap-(--spacing-sm) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-md",
+        "motion-fade flex w-full max-w-[344px] flex-col gap-sm rounded-xl border border-border bg-card p-md text-card-foreground shadow-md",
         className,
       )}
       data-slot="comment-reactions"
       data-state={state}
       onKeyDown={handleKeyDown}
     >
-      <header className="flex items-center justify-between gap-(--spacing-s)">
+      <header className="flex items-center justify-between gap-s">
         <Typography
           as="h2"
           className="text-2xl leading-[29px] font-semibold text-foreground"
@@ -160,13 +160,13 @@ export function CommentReactions({
           {visible.length === 0 ? (
             <Typography
               as="p"
-              className="py-(--spacing-lg) text-center text-sm text-muted-foreground"
+              className="py-lg text-center text-sm text-muted-foreground"
               variant="inherit"
             >
               {filter === "likes" ? "No likes yet" : "No reactions yet"}
             </Typography>
           ) : (
-            <ul className="flex flex-col gap-(--spacing-xs)">
+            <ul className="flex flex-col gap-xs">
               {visible.map((reaction) => (
                 <li key={reaction.id}>
                   <ActivityItem
@@ -186,7 +186,7 @@ export function CommentReactions({
       {state === "loading" ? (
         <div role="status">
           <span className="sr-only">Loading reactions</span>
-          <div aria-hidden="true" className="flex flex-col gap-(--spacing-xs)">
+          <div aria-hidden="true" className="flex flex-col gap-xs">
             <ActivityItemLoading />
             <ActivityItemLoading />
             <ActivityItemLoading />
@@ -195,10 +195,7 @@ export function CommentReactions({
       ) : null}
 
       {state === "error" ? (
-        <div
-          className="flex flex-col items-center gap-(--spacing-s) py-(--spacing-lg) text-center"
-          role="alert"
-        >
+        <div className="flex flex-col items-center gap-s py-lg text-center" role="alert">
           <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
             Could not load reactions.
           </Typography>

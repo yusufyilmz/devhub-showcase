@@ -78,12 +78,12 @@ export function CommentComposer({
   return (
     <form
       aria-busy={submitting || undefined}
-      className={cn("flex w-full flex-col gap-(--spacing-xs)", className)}
+      className={cn("flex w-full flex-col gap-xs", className)}
       data-slot="comment-composer"
       data-state={submitting ? "submitting" : "idle"}
       onSubmit={handleSubmit}
     >
-      <div className="flex items-center gap-(--spacing-s) px-(--spacing-s)">
+      <div className="flex items-center gap-s px-s">
         <Avatar alt="" initials={initials} src={avatarSrc} />
         <Input
           aria-describedby={error ? errorId : undefined}
@@ -139,7 +139,7 @@ export function CommentComposer({
       {error ? (
         <Typography
           as="p"
-          className="px-(--spacing-s) pl-[48px] text-sm text-destructive-text"
+          className="px-s pl-[48px] text-sm text-destructive-text"
           id={errorId}
           role="alert"
           variant="inherit"

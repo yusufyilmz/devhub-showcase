@@ -55,7 +55,7 @@ export function CommentItem({
   return (
     <article
       className={cn(
-        "flex w-full min-w-0 items-start gap-(--spacing-sm) rounded-md p-(--spacing-s)",
+        "flex w-full min-w-0 items-start gap-sm rounded-md p-s",
         isNew && "motion-fade [--motion-fade-duration:var(--transition-base)]",
         className,
       )}
@@ -63,8 +63,8 @@ export function CommentItem({
       data-slot="comment-item"
     >
       <Avatar alt="" initials={initials} size="default" src={avatarSrc} />
-      <div className="flex min-w-0 flex-1 flex-col gap-(--spacing-xs)">
-        <div className="flex flex-wrap items-center gap-(--spacing-s)">
+      <div className="flex min-w-0 flex-1 flex-col gap-xs">
+        <div className="flex flex-wrap items-center gap-s">
           <span className="font-medium text-sm leading-[21px] text-foreground">{author}</span>
           <span className="text-xs leading-[18px] text-muted-foreground">{time}</span>
         </div>
@@ -99,7 +99,7 @@ function CommentItemActions({
   const hasCount = likeCount !== undefined && likeCount > 0;
   const countLabel = `${likeCount} ${likeCount === 1 ? "like" : "likes"}`;
   return (
-    <div className="flex flex-wrap items-center gap-(--spacing-xs)">
+    <div className="flex flex-wrap items-center gap-xs">
       {hasCount && onShowReactions ? (
         <Button className="text-foreground" onClick={onShowReactions} variant="ghost">
           <ThumbsUp aria-hidden="true" />

@@ -55,7 +55,7 @@ export const Vertical: Story = {
 function ControlledExample() {
   const [value, setValue] = useState([40]);
   return (
-    <div className="grid w-64 max-w-full gap-(--spacing-s)">
+    <div className="grid w-64 max-w-full gap-s">
       <Slider aria-label="Brightness" onValueChange={setValue} value={value} />
       <p className="text-sm text-muted-foreground">Brightness: {value[0]}</p>
     </div>

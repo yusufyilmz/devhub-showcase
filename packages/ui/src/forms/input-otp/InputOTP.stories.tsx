@@ -48,7 +48,7 @@ export const Disabled: Story = { args: { defaultValue: "12", disabled: true } };
 function ControlledExample() {
   const [code, setCode] = useState("");
   return (
-    <div className="grid gap-(--spacing-s)">
+    <div className="grid gap-s">
       <InputOTP aria-label="Verification code" onChange={setCode} value={code} />
       <p className="text-sm text-muted-foreground">Entered: {code || "none"}</p>
     </div>

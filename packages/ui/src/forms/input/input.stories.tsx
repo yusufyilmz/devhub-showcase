@@ -38,7 +38,7 @@ export const LeadingIcon: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <div className="grid w-[310px] gap-(--spacing-s)">
+    <div className="grid w-[310px] gap-s">
       <Input {...args} />
       <Input {...args} defaultValue="Project name" />
       <Input {...args} aria-invalid defaultValue="Untitled project" />
@@ -49,18 +49,18 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div className="grid w-[310px] gap-(--spacing-s)">
+    <div className="grid w-[310px] gap-s">
       <Input {...args} />
       <Input {...args} density="comfortable" />
-      <Input {...args} size="portfolio" />
+      <Input {...args} size="lg" />
     </div>
   ),
 };
 
 const inputSizes = [
-  { density: "compact", label: "Compact", size: "default" },
-  { density: "comfortable", label: "Comfortable", size: "default" },
-  { density: "compact", label: "Portfolio", size: "portfolio" },
+  { density: "compact", label: "Compact", size: "md" },
+  { density: "comfortable", label: "Comfortable", size: "md" },
+  { density: "compact", label: "Portfolio", size: "lg" },
 ] as const;
 
 export const SizeStates: Story = {

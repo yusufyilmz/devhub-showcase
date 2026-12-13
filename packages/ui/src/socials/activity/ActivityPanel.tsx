@@ -155,14 +155,11 @@ export function ActivityPanel({
   );
 
   const panelClass =
-    "flex flex-col gap-(--spacing-md) rounded-xl border border-border bg-card p-(--spacing-md) text-card-foreground shadow-md";
+    "flex flex-col gap-md rounded-xl border border-border bg-card p-md text-card-foreground shadow-md";
 
   return (
     <div
-      className={cn(
-        inline && "flex w-[360px] max-w-full flex-col items-end gap-(--spacing-xs)",
-        className,
-      )}
+      className={cn(inline && "flex w-[360px] max-w-full flex-col items-end gap-xs", className)}
       data-presentation={presentation}
       data-slot="activity-panel"
       data-state={state}
@@ -216,7 +213,7 @@ function ActivityPanelHeader({
   onSettings,
 }: Pick<ActivityPanelProps, "copy" | "onSeeAll" | "onSettings"> & { headingId: string }) {
   return (
-    <header className="flex items-center justify-between gap-(--spacing-s)">
+    <header className="flex items-center justify-between gap-s">
       <Typography
         as="h2"
         className="text-2xl leading-[29px] font-semibold text-foreground"
@@ -226,7 +223,7 @@ function ActivityPanelHeader({
         {copy.heading}
       </Typography>
       {onSeeAll || onSettings ? (
-        <div className="flex items-center gap-(--spacing-xs)">
+        <div className="flex items-center gap-xs">
           {onSeeAll ? (
             <Button
               aria-label={copy.seeAll}
@@ -267,7 +264,7 @@ function ActivityPanelBody({
     return (
       <div role="status">
         <span className="sr-only">{copy.loading}</span>
-        <div aria-hidden="true" className="flex flex-col gap-(--spacing-xs)">
+        <div aria-hidden="true" className="flex flex-col gap-xs">
           <ActivityItemLoading />
           <ActivityItemLoading />
           <ActivityItemLoading />
@@ -278,10 +275,7 @@ function ActivityPanelBody({
 
   if (state === "error") {
     return (
-      <div
-        className="flex flex-col items-center gap-(--spacing-sm) py-(--spacing-lg) text-center"
-        role="alert"
-      >
+      <div className="flex flex-col items-center gap-sm py-lg text-center" role="alert">
         <Typography as="p" className="text-base font-medium text-foreground" variant="inherit">
           Something went wrong
         </Typography>
@@ -299,7 +293,7 @@ function ActivityPanelBody({
 
   if (!items || items.length === 0) {
     return (
-      <div className="flex min-h-56 flex-col items-center justify-center gap-(--spacing-sm) px-sm text-center">
+      <div className="flex min-h-56 flex-col items-center justify-center gap-sm px-sm text-center">
         <span aria-hidden="true" className="grid place-items-center text-foreground [&_svg]:size-5">
           {icon}
         </span>
@@ -314,7 +308,7 @@ function ActivityPanelBody({
   }
 
   return (
-    <ul className="flex flex-col gap-(--spacing-xs)">
+    <ul className="flex flex-col gap-xs">
       {items.map((item) => (
         <li key={item.id}>
           <ActivityItem

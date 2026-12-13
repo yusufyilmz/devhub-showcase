@@ -52,7 +52,7 @@ export function FormItem({ className, ...props }: React.ComponentProps<"div">) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <div className={cn("grid gap-(--spacing-xs)", className)} data-slot="form-item" {...props} />
+      <div className={cn("grid gap-xs", className)} data-slot="form-item" {...props} />
     </FormItemContext.Provider>
   );
 }

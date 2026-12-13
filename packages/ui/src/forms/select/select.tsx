@@ -34,7 +34,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       aria-invalid={isInvalid || undefined}
       className={cn(
-        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-(--spacing-s) rounded-md border border-muted-foreground bg-card px-sm shadow-xs text-sm leading-5 text-foreground outline-none transition-colors motion-duration-fast focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
+        "inline-flex w-fit min-w-0 cursor-pointer items-center justify-between gap-s rounded-md border border-muted-foreground bg-card px-sm shadow-xs text-sm leading-5 text-foreground outline-none transition-colors motion-duration-fast focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground",
         "max-w-full [&>[data-slot=select-value]]:min-w-0 [&>[data-slot=select-value]]:truncate",
         size === "sm" ? "h-8" : "h-9",
         className,
@@ -76,19 +76,19 @@ export function SelectContent({
         position={position}
         {...props}
       >
-        <SelectPrimitive.ScrollUpButton className="flex cursor-default items-center justify-center py-(--spacing-xs)">
+        <SelectPrimitive.ScrollUpButton className="flex cursor-default items-center justify-center py-xs">
           <ChevronUpIcon aria-hidden="true" className="size-4" />
         </SelectPrimitive.ScrollUpButton>
         <SelectPrimitive.Viewport
           className={cn(
-            "p-(--spacing-xs)",
+            "p-xs",
             position === "popper" &&
               "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width) scroll-my-1",
           )}
         >
           {children}
         </SelectPrimitive.Viewport>
-        <SelectPrimitive.ScrollDownButton className="flex cursor-default items-center justify-center py-(--spacing-xs)">
+        <SelectPrimitive.ScrollDownButton className="flex cursor-default items-center justify-center py-xs">
           <ChevronDownIcon aria-hidden="true" className="size-4" />
         </SelectPrimitive.ScrollDownButton>
       </SelectPrimitive.Content>
@@ -117,7 +117,7 @@ export function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex w-full cursor-default select-none items-center gap-(--spacing-xs) rounded-sm py-1.5 pr-(--spacing-xl) pl-(--spacing-sm) text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+        "relative flex w-full cursor-default select-none items-center gap-xs rounded-sm py-1.5 pr-(--spacing-xl) pl-(--spacing-sm) text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
         className,
       )}
       data-slot="select-item"
@@ -139,10 +139,7 @@ export function SelectSeparator({
 }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
   return (
     <SelectPrimitive.Separator
-      className={cn(
-        "pointer-events-none -mx-(--spacing-xs) my-(--spacing-xs) h-px bg-border",
-        className,
-      )}
+      className={cn("pointer-events-none -mx-(--spacing-xs) my-xs h-px bg-border", className)}
       data-slot="select-separator"
       {...props}
     />

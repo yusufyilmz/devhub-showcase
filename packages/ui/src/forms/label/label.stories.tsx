@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: { htmlFor: "project-name" },
   render: (args) => (
-    <div className="grid w-[310px] gap-(--spacing-xs)">
+    <div className="grid w-[310px] gap-xs">
       <Label {...args} />
       <input
         className="h-9 rounded-md border border-muted-foreground bg-transparent px-3"
@@ -33,7 +33,7 @@ export const Default: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <div className="grid gap-(--spacing-s)">
+    <div className="grid gap-s">
       <Label {...args}>Optional</Label>
       <Label {...args} required>
         Required
@@ -52,7 +52,7 @@ export const Required: Story = {
 
 export const Disabled: Story = {
   render: (args) => (
-    <div className="group grid gap-(--spacing-xs)" data-disabled="true">
+    <div className="group grid gap-xs" data-disabled="true">
       <Label {...args} />
     </div>
   ),
