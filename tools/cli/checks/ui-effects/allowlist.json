@@ -205,11 +205,6 @@
     "reason": "Keep the existing in-page value; The Figma update is pending."
   },
   {
-    "component": "socials/comment:Comments",
-    "effect": "shadow-xs",
-    "reason": "Keep the existing in-page value; The Figma update is pending."
-  },
-  {
     "component": "feedback/feedback",
     "effect": "shadow-xs",
     "reason": "Keep the existing in-page value; The Figma update is pending."

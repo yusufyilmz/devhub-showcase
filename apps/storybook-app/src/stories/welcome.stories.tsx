@@ -62,7 +62,12 @@ export const Welcome: Story = {
           <p className="text-sm text-muted-foreground">
             Find component examples, Figma masters, and React sources.
           </p>
-          <StoryLink id="storybook-components--component-catalogue">Browse components</StoryLink>
+          <a
+            className="underline underline-offset-4"
+            href={`${repository}/blob/main/packages/ui/CATALOG.md`}
+          >
+            Browse components
+          </a>
         </article>
         <article className="grid content-start gap-sm rounded-lg border p-md">
           <h2 className="text-lg font-semibold">Visual QA</h2>

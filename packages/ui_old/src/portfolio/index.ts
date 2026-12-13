@@ -1,4 +1,5 @@
-export { PasswordGate } from "./access/PasswordGate";
+export { PasswordGate } from "@shared/ui/portfolio-password-gate";
+
 export { AssistantFeedback, AssistantTools, PublishedSources } from "./assistant-tools";
 export { CvVersionsEditor } from "./cv-versions/editor";
 export { EditorGuidance } from "./editor-guidance";
@@ -18,6 +19,5 @@ export type { SetupStep } from "./recovery/types";
 export { useDraftRecovery } from "./recovery/use-draft-recovery";
 export { RevisionHistory } from "./revision-history/editor";
 export { StudioHeading } from "./studio-heading/StudioHeading";
-export { StudioShell } from "./studio-shell/StudioShell";
 export { TemplatePicker } from "./template-picker";
 export { usePortfolioHistory } from "./use-portfolio-history";

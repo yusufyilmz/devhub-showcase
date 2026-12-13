@@ -97,6 +97,14 @@
   --font-family: var(--font-mono);
 }
 
+@layer base {
+  :where([data-theme][data-font]) {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight, normal);
+    letter-spacing: var(--tracking, normal);
+  }
+}
+
 [data-weight="light"] {
   --font-weight: 300;
 }
@@ -115,6 +123,10 @@
 
 [data-weight="bold"] {
   --font-weight: 700;
+}
+
+[data-tracking="normal"] {
+  --tracking: normal;
 }
 
 [data-tracking="tight"] {

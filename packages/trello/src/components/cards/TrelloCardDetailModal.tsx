@@ -5,14 +5,12 @@ import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "cn";
 
 import { Button } from "@shared/ui/button";
+import { Flex } from "@shared/ui/flex";
+import { Separator } from "@shared/ui/separator";
+import { TextField } from "@shared/ui/text-field";
 import { Textarea } from "@shared/ui/textarea";
+import { Typography } from "@shared/ui/typography";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
-import { Flex, FlexCol } from "@shared/ui_old/flex";
-import { IconButton } from "@shared/ui_old/icon-button";
-import { Separator } from "@shared/ui_old/seperator";
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { TextField } from "@shared/ui_old/text-field";
-import { Typography } from "@shared/ui_old/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";
@@ -91,19 +89,20 @@ function CardDetailHeader({
     <div className="border-border border-b px-6 py-4">
       <Flex align="start" gap="md" justify="between">
         <Flex align="start" className="min-w-0 flex-1" gap="sm">
-          <IconButton
+          <Button
             aria-label={isCompleted ? "Mark incomplete" : "Mark complete"}
             className={cn(
               "mt-0.5 shrink-0 text-lg",
               isCompleted ? "text-success-text hover:bg-success/10" : "text-muted-foreground",
             )}
             onClick={handleToggleComplete}
+            presentation="icon"
             size="sm"
             type="button"
             variant="ghost"
           >
             {isCompleted ? "✅" : "⭕"}
-          </IconButton>
+          </Button>
 
           <div className="min-w-0 flex-1">
             {isEditingTitle ? (
@@ -111,7 +110,6 @@ function CardDetailHeader({
                 autoFocus
                 className="text-2xl font-semibold"
                 disabled={isSaving}
-                fullWidth
                 onBlur={handleSaveTitle}
                 onChange={(event) => setEditName(event.target.value)}
                 onKeyDown={(event) => {
@@ -125,7 +123,7 @@ function CardDetailHeader({
                 value={editName}
               />
             ) : (
-              <StudioButton
+              <Button
                 className="hover:bg-muted/60 w-full rounded-md px-2 py-1.5 text-left transition-colors"
                 onClick={() => {
                   setEditName(card.name || "");
@@ -138,7 +136,7 @@ function CardDetailHeader({
                 <Heading className="text-2xl leading-snug" level={2} style={{ margin: 0 }}>
                   {card.name || "Untitled Card"}
                 </Heading>
-              </StudioButton>
+              </Button>
             )}
 
             <Typography className="mt-1 pl-2" color="muted" variant="caption">
@@ -148,30 +146,38 @@ function CardDetailHeader({
         </Flex>
 
         <Flex align="center" className="shrink-0" gap="xs">
-          <IconButton
+          <Button
             aria-label="Share"
             onClick={() => logger("TrelloCardDetailModal").info("Share clicked")}
+            presentation="icon"
             size="sm"
             type="button"
             variant="ghost"
           >
             📤
-          </IconButton>
-          <IconButton aria-label="Cover" size="sm" type="button" variant="ghost">
+          </Button>
+          <Button aria-label="Cover" presentation="icon" size="sm" type="button" variant="ghost">
             🖼️
-          </IconButton>
-          <IconButton aria-label="More actions" size="sm" type="button" variant="ghost">
+          </Button>
+          <Button
+            aria-label="More actions"
+            presentation="icon"
+            size="sm"
+            type="button"
+            variant="ghost"
+          >
             ⋯
-          </IconButton>
-          <IconButton
+          </Button>
+          <Button
             aria-label="Close"
             onClick={requestClose}
+            presentation="icon"
             size="sm"
             type="button"
             variant="ghost"
           >
             ✕
-          </IconButton>
+          </Button>
         </Flex>
       </Flex>
     </div>
@@ -219,7 +225,7 @@ function CardDescriptionSection({
       </Flex>
 
       {isEditingDesc ? (
-        <FlexCol gap="sm">
+        <Flex direction="column" gap="sm">
           <Textarea
             className="min-h-40"
             disabled={isSaving}
@@ -243,9 +249,9 @@ function CardDescriptionSection({
               Cancel
             </Button>
           </Flex>
-        </FlexCol>
+        </Flex>
       ) : (
-        <StudioButton
+        <Button
           className={cn(
             "border-border bg-muted/40 hover:border-primary/30 hover:bg-muted w-full rounded-lg border-2 border-transparent p-4 text-left transition-all",
             !card.desc && "flex min-h-20 items-center justify-center",
@@ -264,7 +270,7 @@ function CardDescriptionSection({
               Add a more detailed description...
             </Typography>
           )}
-        </StudioButton>
+        </Button>
       )}
     </section>
   );
@@ -430,7 +436,7 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
         {/* Body */}
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-            <FlexCol gap="lg">
+            <Flex direction="column" gap="lg">
               {card.labels && card.labels.length > 0 && (
                 <section>
                   <SectionTitle icon="🏷️" title="Labels" />
@@ -440,15 +446,16 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
                         {label.name || "Label"}
                       </Label>
                     ))}
-                    <IconButton
+                    <Button
                       aria-label="Add a label"
                       className="text-sm"
+                      presentation="icon"
                       size="sm"
                       type="button"
                       variant="ghost"
                     >
                       ➕
-                    </IconButton>
+                    </Button>
                   </TrelloFlex>
                 </section>
               )}
@@ -480,7 +487,7 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
 
                 {showActivity && <TrelloCardComments card={card} />}
               </section>
-            </FlexCol>
+            </Flex>
           </div>
 
           <Separator className="md:hidden" orientation="horizontal" />
@@ -488,7 +495,7 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
 
           {/* Sidebar */}
           <aside className="bg-muted/30 shrink-0 px-4 py-5 md:w-56">
-            <FlexCol gap="lg">
+            <Flex direction="column" gap="lg">
               <div>
                 <Typography
                   className="mb-3 text-xs font-semibold tracking-wide uppercase"
@@ -497,14 +504,14 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
                 >
                   Add to Card
                 </Typography>
-                <FlexCol gap="xs">
+                <Flex direction="column" gap="xs">
                   <SidebarAction>👥 Members</SidebarAction>
                   <SidebarAction>🏷️ Labels</SidebarAction>
                   <SidebarAction>☑️ Checklist</SidebarAction>
                   <SidebarAction>📅 Dates</SidebarAction>
                   <SidebarAction>📎 Attachment</SidebarAction>
                   <SidebarAction>🖼️ Cover</SidebarAction>
-                </FlexCol>
+                </Flex>
               </div>
 
               <div>
@@ -515,7 +522,7 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
                 >
                   Actions
                 </Typography>
-                <FlexCol gap="xs">
+                <Flex direction="column" gap="xs">
                   <SidebarAction>📋 Copy</SidebarAction>
                   <SidebarAction>📦 Archive</SidebarAction>
                   <SidebarAction
@@ -524,9 +531,9 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
                   >
                     🗑️ Delete
                   </SidebarAction>
-                </FlexCol>
+                </Flex>
               </div>
-            </FlexCol>
+            </Flex>
           </aside>
         </div>
       </DialogContent>

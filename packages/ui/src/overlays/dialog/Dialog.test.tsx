@@ -49,6 +49,30 @@ describe("Dialog", () => {
     await waitFor(() => expect(document.activeElement).toBe(trigger));
   });
 
+  it("can restore focus to a fallback when a controlled dialog loses its opener", async () => {
+    const example = (open: boolean) => (
+      <>
+        <button type="button">Add task</button>
+        <Dialog open={open}>
+          {open && (
+            <DialogContent
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                screen.getByRole("button", { name: "Add task" }).focus();
+              }}
+              title="Edit task"
+            />
+          )}
+        </Dialog>
+      </>
+    );
+    const { rerender } = render(example(true));
+    rerender(example(false));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add task" })),
+    );
+  });
+
   it("moves focus into the dialog and traps Tab inside it", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));

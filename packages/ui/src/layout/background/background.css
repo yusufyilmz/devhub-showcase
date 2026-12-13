@@ -80,16 +80,6 @@
   animation-duration: calc(var(--background-image-duration) * var(--motion-decor, 1));
 }
 
-[data-slot="background"]
-  > :is(
-    [data-background-effect="aurora"],
-    [data-background-effect="mesh"],
-    [data-background-effect="orbs"],
-    [data-background-effect="spotlight"]
-  )::before {
-  animation-duration: calc(var(--background-effect-wash-duration) * var(--motion-decor, 1));
-}
-
 .background-bounce,
 .background-glow,
 .background-ping,

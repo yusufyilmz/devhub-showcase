@@ -155,7 +155,7 @@ test("editor panels fit the viewport and keep the profile menu available", async
   await expect(root).toHaveAttribute("data-mode", mode);
   await expect(root).toHaveAttribute("data-accent", "cyan");
   const profile = page.getByRole("button", { name: "Profile menu" });
-  const avatar = profile.locator(".profile-menu-avatar");
+  const avatar = profile.locator('[data-slot="avatar"]');
   await expect
     .poll(() =>
       avatar.evaluate((element) => {
@@ -175,8 +175,11 @@ test("editor panels fit the viewport and keep the profile menu available", async
   await settings.click();
   const settingsDialog = page.getByRole("dialog", { name: "Make yourself at home" });
   await expect(settingsDialog).toBeInViewport({ ratio: 1 });
-  await expect(settingsDialog.getByRole("button", { name: "Reset appearance" })).toBeVisible();
-  const reset = settingsDialog.getByRole("button", { name: "Reset appearance" });
+  // Check the text action at the bottom of the dialog, separate from the toolbar icon.
+  const reset = settingsDialog
+    .getByRole("button", { name: "Reset appearance" })
+    .filter({ hasText: "Reset appearance" });
+  await expect(reset).toBeVisible();
   await reset.click({ trial: true });
   await page.keyboard.press("Escape");
   await expect(settingsDialog).toBeHidden();

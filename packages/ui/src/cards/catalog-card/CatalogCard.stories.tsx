@@ -40,7 +40,7 @@ const meta = {
   component: CatalogItemCard,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Cards/Catalog Item Card",
+  title: "UI/Cards/Catalog Card",
 } satisfies Meta<typeof CatalogItemCard>;
 
 export default meta;

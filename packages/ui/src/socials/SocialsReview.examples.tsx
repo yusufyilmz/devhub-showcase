@@ -13,7 +13,10 @@ import {
 import { type MessageItem, Messages } from "./message";
 import { type NotificationItem, Notifications } from "./notifications";
 
-const avatarSrc = new URL("/artwork/socials/social-review-avatar.png", import.meta.url).href;
+const avatarSrc = new URL(
+  "../assets/artwork/social-links/social-review-avatar.png",
+  import.meta.url,
+).href;
 const activity = { avatarSrc, time: "Just now", title: "Alex Rivera shared a new update" };
 
 const notifications: NotificationItem[] = [
@@ -144,18 +147,32 @@ export function SocialActivityReview() {
 }
 
 export function ReviewCommentRetry({ label }: { label?: string }) {
-  const [loading, setLoading] = useState(false);
+  const [state, setState] = useState<"loading" | "ready" | "error">("error");
+  const [attempt, setAttempt] = useState(0);
   const [draft, setDraft] = useState("");
+  async function retry() {
+    setState("loading");
+    try {
+      await new Promise<void>((resolve, reject) => {
+        window.setTimeout(() => (attempt === 0 ? reject(new Error("Offline")) : resolve()), 250);
+      });
+      setState("ready");
+    } catch {
+      setAttempt(attempt + 1);
+      setState("error");
+    }
+  }
   return (
     <Comments
+      comments={thread}
       compact
       currentUser={currentUser}
       draft={draft}
       label={label}
       onAddMedia={fixtureAction}
       onDraftChange={setDraft}
-      onRetry={() => setLoading(true)}
-      state={loading ? "loading" : "error"}
+      onRetry={retry}
+      state={state}
     />
   );
 }

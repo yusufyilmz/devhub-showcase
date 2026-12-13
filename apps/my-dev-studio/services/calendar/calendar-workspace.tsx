@@ -9,9 +9,9 @@ import type { taskMutation } from "@shared/lib/services/studio-calendar";
 import type { CalendarItem, TaskDraft } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
+import { Dialog, DialogContent } from "@shared/ui/dialog";
 import { Label } from "@shared/ui/label";
-import { Dialog, DialogContent, DialogTitle } from "@shared/ui_old/dialog";
-import { NativeSelect } from "@shared/ui_old/native-select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 import { AgendaItem, CalendarGrid, DayAgenda, TaskForm } from "@shared/ui_old/planning";
 import { dateKey, dateLabel } from "@shared/utils/date";
 
@@ -162,8 +162,8 @@ export function CalendarWorkspace({
 
   function openEditor(task?: StudioTask, day = date) {
     setFailure("");
-    editTrigger.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const active = document.activeElement;
+    editTrigger.current = active instanceof HTMLElement && active !== document.body ? active : null;
     setEditor({ date: task?.date ?? day, task });
   }
 
@@ -186,6 +186,8 @@ export function CalendarWorkspace({
       }
       if (targetDate) setSelectedDate(targetDate);
       if (task.action === "create") setFilter("all");
+      // The deleted task's button can remain mounted until the calendar refresh finishes.
+      if (task.action === "delete") editTrigger.current = null;
       setEditor(undefined);
       setMessage(success);
       refresh();
@@ -254,19 +256,20 @@ export function CalendarWorkspace({
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Label className="flex items-center gap-2 text-sm font-medium">
-          Show
-          <NativeSelect
-            aria-label="Calendar source"
-            onChange={(event) => setFilter(event.currentTarget.value as Filter)}
-            value={filter}
-          >
-            <option value="all">All sources</option>
-            <option value="studio">Studio tasks</option>
-            <option value="google-calendar">Google Calendar</option>
-            <option value="google-tasks">Google Tasks</option>
-          </NativeSelect>
-        </Label>
+        <div className="flex items-center gap-2">
+          <Label htmlFor="calendar-source">Show</Label>
+          <Select onValueChange={(value) => setFilter(value as Filter)} value={filter}>
+            <SelectTrigger aria-label="Calendar source" id="calendar-source">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All sources</SelectItem>
+              <SelectItem value="studio">Studio tasks</SelectItem>
+              <SelectItem value="google-calendar">Google Calendar</SelectItem>
+              <SelectItem value="google-tasks">Google Tasks</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
         <Button disabled={loading} onClick={refresh} size="sm" type="button" variant="outline">
           {loading ? "Refreshing…" : "Refresh calendar"}
         </Button>
@@ -357,13 +360,12 @@ function TaskEditor({
     >
       {draft && (
         <DialogContent
-          aria-describedby={undefined}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             onRestoreFocus();
           }}
+          title={task ? "Edit task" : "Add task"}
         >
-          <DialogTitle>{task ? "Edit task" : "Add task"}</DialogTitle>
           <TaskError message={failure} />
           <TaskForm
             busy={busy}

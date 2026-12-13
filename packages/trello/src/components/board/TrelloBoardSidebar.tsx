@@ -6,10 +6,9 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { Button } from "@shared/ui/button";
-import { Flex, FlexCol } from "@shared/ui_old/flex";
-import { IconButton } from "@shared/ui_old/icon-button";
-import { TextField } from "@shared/ui_old/text-field";
-import { Typography } from "@shared/ui_old/typography";
+import { Flex } from "@shared/ui/flex";
+import { TextField } from "@shared/ui/text-field";
+import { Typography } from "@shared/ui/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard } from "../../types";
@@ -29,19 +28,20 @@ const BoardIcon: FC<BoardIconProps> = ({ board, isSelected = false, onClick, com
 
   if (compact) {
     return (
-      <IconButton
+      <Button
         aria-label={board.name}
         className={cn(
           "size-10",
           isSelected ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground",
         )}
         onClick={() => onClick?.(board)}
+        presentation="icon"
         title={board.name}
         type="button"
         variant="ghost"
       >
         📋
-      </IconButton>
+      </Button>
     );
   }
 
@@ -58,14 +58,14 @@ const BoardIcon: FC<BoardIconProps> = ({ board, isSelected = false, onClick, com
       variant={isSelected ? "default" : "outline"}
     >
       <span aria-hidden className="size-6 shrink-0 rounded-sm" style={{ backgroundColor }} />
-      <FlexCol className="min-w-0 flex-1" gap="xs">
+      <Flex className="min-w-0 flex-1" direction="column" gap="xs">
         <Typography as="span" className="truncate font-medium" variant="body2">
           {board.name}
         </Typography>
         <Typography as="span" className="truncate" color="muted" variant="caption">
           {board.desc || "No description"}
         </Typography>
-      </FlexCol>
+      </Flex>
     </Button>
   );
 };
@@ -78,7 +78,7 @@ interface StatsProps {
 
 const Stats: FC<StatsProps> = ({ totalBoards, totalLists, totalCards }) => (
   <div className="border-border bg-muted/40 text-muted-foreground rounded-lg border p-3 text-xs">
-    <FlexCol gap="xs">
+    <Flex direction="column" gap="xs">
       <Flex justify="between">
         <Typography variant="caption">Total Boards:</Typography>
         <Typography className="font-semibold" variant="caption">
@@ -97,7 +97,7 @@ const Stats: FC<StatsProps> = ({ totalBoards, totalLists, totalCards }) => (
           {totalCards}
         </Typography>
       </Flex>
-    </FlexCol>
+    </Flex>
   </div>
 );
 
@@ -199,16 +199,17 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
         data-testid="trello-board-sidebar-collapsed"
         style={style}
       >
-        <FlexCol align="center" className="px-2 py-4" gap="sm">
-          <IconButton
+        <Flex align="center" className="px-2 py-4" direction="column" gap="sm">
+          <Button
             aria-label="Expand sidebar"
             className="bg-[#0079bf] size-10 text-white hover:bg-[#0079bf]/90"
             onClick={onToggleCollapse}
+            presentation="icon"
             title="Expand sidebar"
             type="button"
           >
             ▶
-          </IconButton>
+          </Button>
 
           {boards.slice(0, 5).map((board) => (
             <BoardIcon
@@ -220,17 +221,18 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
             />
           ))}
 
-          <IconButton
+          <Button
             aria-label="Create new board"
             className={cn("size-10 border border-dashed text-lg", trelloAccent)}
             onClick={createBoardTrigger}
+            presentation="icon"
             title="Create new board"
             type="button"
             variant="ghost"
           >
             +
-          </IconButton>
-        </FlexCol>
+          </Button>
+        </Flex>
       </SidebarShell>
     );
   }
@@ -242,21 +244,22 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
       data-testid="trello-board-sidebar"
       style={style}
     >
-      <FlexCol className="h-full p-4" gap="md">
+      <Flex className="h-full p-4" direction="column" gap="md">
         <Flex align="center" justify="between">
           <Heading className="m-0 text-base font-semibold" level={5}>
             Your Boards
           </Heading>
-          <IconButton
+          <Button
             aria-label="Collapse sidebar"
             className="text-muted-foreground"
             onClick={onToggleCollapse}
+            presentation="icon"
             title="Collapse sidebar"
             type="button"
             variant="ghost"
           >
             ◀
-          </IconButton>
+          </Button>
         </Flex>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
@@ -273,7 +276,7 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
               </Typography>
             </div>
           ) : (
-            <FlexCol gap="xs">
+            <Flex direction="column" gap="xs">
               {boards.map((board) => (
                 <BoardIcon
                   board={board}
@@ -282,16 +285,15 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
                   onClick={onBoardSelect}
                 />
               ))}
-            </FlexCol>
+            </Flex>
           )}
         </div>
 
         <div className="border-border rounded-lg border p-3">
           {isCreatingBoard ? (
-            <FlexCol gap="sm">
+            <Flex direction="column" gap="sm">
               <TextField
                 autoFocus
-                fullWidth
                 onChange={(event) => setNewBoardName(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") handleCreateBoard();
@@ -314,7 +316,7 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
                   Cancel
                 </Button>
               </Flex>
-            </FlexCol>
+            </Flex>
           ) : (
             <Button
               className={cn("h-10 w-full border-dashed", trelloAccent)}
@@ -333,7 +335,7 @@ export const TrelloBoardSidebar: FC<TrelloBoardSidebarProps> = ({
         </div>
 
         <Stats totalBoards={boards.length} totalCards={cards.length} totalLists={lists.length} />
-      </FlexCol>
+      </Flex>
     </SidebarShell>
   );
 };

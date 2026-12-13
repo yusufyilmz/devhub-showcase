@@ -10,6 +10,9 @@ import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
 const studioDir = fileURLToPath(new URL("../../my-dev-studio/", import.meta.url));
+const artworkDir = fileURLToPath(
+  new URL("../../../packages/ui/src/assets/artwork", import.meta.url),
+);
 const nextFontGoogle = `${storybookDir}next/next-font-google.ts`;
 const nextImage = `${storybookDir}next/next-image.tsx`;
 const nextLink = `${storybookDir}next/next-link.tsx`;
@@ -18,7 +21,6 @@ const scope = process.env.STORYBOOK_SCOPE;
 const visualTests = scope === "ui";
 const guideOrder = [
   "storybook-welcome--welcome",
-  "storybook-components--component-catalogue",
   "storybook-foundations--overview",
   "storybook-foundations--colors",
   "storybook-foundations--geometry",
@@ -50,7 +52,7 @@ const config: StorybookConfig = {
   previewAnnotations: usesLegacyUI(scope) ? [`${storybookDir}legacy/providers.tsx`] : [],
   staticDirs: [
     { from: "../../../packages/ui/src/assets/examples", to: "/examples" },
-    { from: "../../../packages/ui/src/assets/artwork", to: "/artwork" },
+    { from: artworkDir, to: "/artwork" },
   ],
   stories: storyGlobs(scope),
   storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
@@ -70,6 +72,8 @@ const config: StorybookConfig = {
         find: "storybook-scope.css",
         replacement: fileURLToPath(new URL(previewStylesheet(scope), import.meta.url)),
       },
+      // Let Vite bundle CSS artwork URLs for builds hosted under a subpath.
+      { find: "/artwork", replacement: artworkDir },
       ...existing,
       ...getMonorepoAliases(),
       // Studio view stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).

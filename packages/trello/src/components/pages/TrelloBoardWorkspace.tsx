@@ -3,15 +3,14 @@
 import { type DragEvent, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { Textarea } from "@shared/ui/textarea";
-import { Card } from "@shared/ui_old/cards";
+import { Typography } from "@shared/ui/typography";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
 import { Feedback } from "@shared/ui_old/feedback";
 import { NativeSelect } from "@shared/ui_old/native-select";
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { Typography } from "@shared/ui_old/typography";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "../../board-workspace";
@@ -263,9 +262,9 @@ export function TrelloBoardWorkspace({
             Edit board
           </Button>
           {href && (
-            <StudioButton href={href} variant="ghost">
+            <Button href={href} variant="ghost">
               Open in Trello
-            </StudioButton>
+            </Button>
           )}
         </div>
       </header>
@@ -285,6 +284,7 @@ export function TrelloBoardWorkspace({
                 className="grid w-[min(16rem,78vw)] shrink-0 snap-start content-start gap-2.5 border-border/70 bg-muted/65 p-3"
                 interaction="static"
                 key={list.id}
+                layout="custom"
                 onDragOver={(event) => {
                   if (
                     !pending &&

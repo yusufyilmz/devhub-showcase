@@ -53,6 +53,18 @@ Use `symbol` to confirm an exact public export against the manifest and source. 
 
 For MyDevStudio or PageForge tickets and user-facing pages, read the [Studio product direction](.agents/skills/mydevstudio-product-direction/SKILL.md). For Mezatonline, use its [product baseline](apps/mezatonline/docs/project/01-PRD.md) and [design contract](apps/mezatonline/DESIGN.md). PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. Notion tickets and V12 screens supply scope, content and flow. Extend existing styled compositions with semantic theme tokens. For MyDevStudio, compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/).
 
+### MyDevStudio page domains
+
+Classify a page by its purpose and owner. Use these names across Figma, React, architecture and documentation. Keep existing URLs.
+
+| Figma category | Directory | Page, layout and navigation | Purpose |
+| --- | --- | --- | --- |
+| Platform Pages | `platform` | `PlatformPage`, `PlatformLayout`, `PlatformNavigation` | MyDevStudio owns the product pages, including home, pricing, examples, templates, docs, legal and authentication. Some require sign-in. |
+| Studio Pages | `studio` | `StudioPage`, `StudioLayout`, `StudioNavigation` | The authenticated workspace covers site management and builders, applications such as Calendar and Assistant, and account settings. This includes `/[username]/edit`. |
+| Site Pages | `site` | `SitePage`, `SiteLayout`, `SiteNavigation` | Users create pages for their audience, including portfolios, shops, blogs and CVs. Sites can be public, private, password-protected or unpublished. |
+
+Keep shared components and sections independent of these three domains. For example, Studio manages appointments and Site presents a calendar to visitors. Both can reuse one calendar component. Keep App and Workspace within Studio. Use one root `PageShell` for document providers and compose each domain's header, navigation and footer in its layout.
+
 ## Apps and packages
 
 In `apps/my-dev-studio`, keep Next.js entry points in `app/`, app-only screens in `views/`, and app-specific server and API bindings in `services/<domain>/`. Pass fetched data, navigation and actions into views. Keep removed feature folders retired. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`.

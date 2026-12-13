@@ -3,3 +3,4 @@ export {
   type CatalogPickerProps,
   type CatalogPickerViewport,
 } from "./CatalogPicker";
+export { EditorTreeItem } from "./EditorTreeItem";

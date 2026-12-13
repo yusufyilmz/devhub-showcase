@@ -81,7 +81,7 @@ describe("SegmentedControl", () => {
     expect(screen.getByRole("status", { hidden: true }).textContent).toBe("drafts");
   });
 
-  it("supports a pressed-button group that moves focus before selecting an option", () => {
+  it("supports a pressed-button group that moves focus before selecting an option", async () => {
     const onValueChange = vi.fn();
     render(
       <SegmentedControl
@@ -97,7 +97,7 @@ describe("SegmentedControl", () => {
     const drafts = screen.getByRole("button", { name: "Drafts" });
     all.focus();
     fireEvent.keyDown(all, { key: "ArrowRight" });
-    expect(document.activeElement).toBe(drafts);
+    await waitFor(() => expect(document.activeElement).toBe(drafts));
     expect(onValueChange).not.toHaveBeenCalled();
     expect(all.getAttribute("aria-pressed")).toBe("true");
 

@@ -31,7 +31,7 @@ const meta = {
       <CollectionCard {...args} />
     </div>
   ),
-  title: "UI/Cards/Collection Card",
+  title: "UI/Cards/Card/Collection Card",
 } satisfies Meta<typeof CollectionCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -64,13 +64,6 @@
   mask-image: radial-gradient(ellipse at 77% 42%, #000, transparent 70%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-background-effect="aurora"]::before {
-    animation: background-effect-wash-in var(--background-effect-wash-duration) var(--ease-out-expo)
-      both;
-  }
-}
-
 /* Opt-in SectionFrame glow: never stack a second aurora inside one that is already painted. */
 [data-slot="background"][data-effect="aurora"]
   [data-section-effect="glow"]
@@ -191,12 +184,14 @@
 /* Let light settle into the surface once. Linework and textures remain still. */
 @media (prefers-reduced-motion: no-preference) {
   :is(
+    [data-background-effect="aurora"],
     [data-background-effect="mesh"],
     [data-background-effect="orbs"],
     [data-background-effect="spotlight"]
   )::before {
-    animation: background-effect-wash-in var(--background-effect-wash-duration) var(--ease-out-expo)
-      both;
+    animation: background-effect-wash-in
+      calc(var(--background-effect-wash-duration) * var(--motion-scale, 1) * var(--motion-decor, 1))
+      var(--ease-out-expo) both;
   }
 }
 

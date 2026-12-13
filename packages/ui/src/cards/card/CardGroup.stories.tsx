@@ -62,7 +62,7 @@ const meta = {
   component: CardGroup,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Cards/Card Group",
+  title: "UI/Cards/Card/Card Group",
 } satisfies Meta<typeof CardGroup>;
 
 export default meta;

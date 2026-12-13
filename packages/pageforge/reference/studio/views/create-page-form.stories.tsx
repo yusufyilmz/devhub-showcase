@@ -10,7 +10,7 @@ const meta = {
     requestId: "11111111-1111-4111-8111-111111111111",
   },
   component: CreatePageForm,
-  title: "Apps/My Dev Studio/Views/Pageforge/Create Page Form",
+  title: "Packages/Pageforge/Reference/Studio/Views/Create Page Form",
 } satisfies Meta<typeof CreatePageForm>;
 
 export default meta;

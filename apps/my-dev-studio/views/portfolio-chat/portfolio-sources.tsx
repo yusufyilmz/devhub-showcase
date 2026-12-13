@@ -1,5 +1,5 @@
 import { Button } from "@shared/ui/button";
-import { Flex } from "@shared/ui_old/flex";
+import { Flex } from "@shared/ui/flex";
 export function PortfolioSources({ sources }: { sources: { label: string; href: string }[] }) {
   const links = sources.filter(({ href }) => /^\/[a-zA-Z0-9_-]+#[a-zA-Z0-9%_-]+$/.test(href));
 

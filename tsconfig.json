@@ -22,7 +22,7 @@
     },
     "types": ["node", "vitest/globals"]
   },
-  "exclude": ["node_modules", "**/dist/**", "packages/pageforge/**"],
+  "exclude": ["node_modules", "**/dist/**", "packages/pageforge/**", "wip"],
   "extends": "./tools/typescript-config/react-library.json",
   "include": [
     "packages/**/*.test.ts",

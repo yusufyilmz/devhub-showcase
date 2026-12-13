@@ -374,8 +374,7 @@ export {
 } from "./trust-and-social-proof/credentials-and-recognition";
 export { ReferralSection } from "./trust-and-social-proof/referrals";
 export { ReferralItem } from "./trust-and-social-proof/referrals/ReferralItem";
-export { ReviewSection } from "./trust-and-social-proof/reviews";
-export { ReviewButton } from "./trust-and-social-proof/reviews/ReviewButton";
+export { ReviewButton, ReviewSection } from "./trust-and-social-proof/reviews";
 export { StatsSection, StatsSectionEditor } from "./trust-and-social-proof/stats";
 export {
   TestimonialsSection,

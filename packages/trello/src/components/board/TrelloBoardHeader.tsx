@@ -6,16 +6,10 @@ import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
 import { Button } from "@shared/ui/button";
+import { Flex } from "@shared/ui/flex";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
+import { Typography } from "@shared/ui/typography";
 import { Avatar, AvatarFallback } from "@shared/ui_old/avatar";
-import { Flex, FlexCol } from "@shared/ui_old/flex";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@shared/ui_old/select";
-import { Typography } from "@shared/ui_old/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard } from "../../types";
@@ -98,14 +92,14 @@ export const TrelloBoardHeader: FC<TrelloBoardHeaderProps> = ({
                   {currentMember.initials}
                 </AvatarFallback>
               </Avatar>
-              <FlexCol gap="none">
+              <Flex direction="column" gap="none">
                 <Typography as="span" className="text-white" variant="body2">
                   {currentMember.fullName}
                 </Typography>
                 <Typography as="span" className="text-white/80" variant="caption">
                   @{currentMember.username}
                 </Typography>
-              </FlexCol>
+              </Flex>
             </Flex>
           )}
 

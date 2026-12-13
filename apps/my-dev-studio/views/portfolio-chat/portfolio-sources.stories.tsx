@@ -4,7 +4,7 @@ import { PortfolioSources } from "./portfolio-sources";
 
 const meta = {
   component: PortfolioSources,
-  title: "Apps/My Dev Studio/Views/Portfolio Chat/Published Sources",
+  title: "Apps/My Dev Studio/Views/Portfolio Chat/Portfolio Sources",
 } satisfies Meta<typeof PortfolioSources>;
 
 export default meta;

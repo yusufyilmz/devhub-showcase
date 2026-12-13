@@ -436,6 +436,25 @@ export const FloatArtwork: Story = {
   args: { animation: "float", children: null, className: "aspect-2/1 w-full max-w-[45rem]" },
 };
 
+export const TransitionsOff: Story = {
+  play: async ({ canvasElement }) => {
+    const layers = canvasElement.querySelectorAll("[data-background-effect]");
+    await expect(layers).toHaveLength(4);
+    for (const layer of layers) {
+      const style = getComputedStyle(layer, "::before");
+      await expect(style.animationDuration).toBe("0s");
+      await expect(style.backgroundImage).toContain("radial-gradient");
+    }
+  },
+  render: () => (
+    <div data-animation="full" data-transition="none">
+      <BackgroundGallery
+        samples={samples(["aurora", "mesh", "orbs", "spotlight"], (effect) => ({ effect }))}
+      />
+    </div>
+  ),
+};
+
 export const MotionOff: Story = {
   play: async ({ canvasElement }) => {
     const layer = canvasElement.querySelector('[data-layer="animation"]');

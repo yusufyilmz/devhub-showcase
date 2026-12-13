@@ -16,6 +16,7 @@
     "./links/**/*.ts",
     "./skills/**/*.ts",
     "./checks/**/*.ts",
+    "./scripts/**/*.ts",
     "./shared/**/*.ts"
   ]
 }

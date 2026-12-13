@@ -33,8 +33,19 @@ const state = instance.getEnum("State", {
   Unread: "ready",
 });
 
+const items = instance.getEnum("State", {
+  Empty: false,
+  Error: false,
+  Loading: false,
+  Open: true,
+  Read: false,
+  Unread: false,
+})
+  ? figma.code` items={[{ id: "latest", title: "Your portfolio was published", time: "Just now", initials: "SL", read: true }]}`
+  : figma.code``;
+
 export default {
-  example: figma.code`<Notifications${renderProp("defaultOpen", isOpen)}${renderProp("state", state)}${renderProp("unreadCount", hasUnread ? 1 : 0)} />`,
+  example: figma.code`<Notifications${renderProp("defaultOpen", isOpen)}${renderProp("state", state)}${renderProp("unreadCount", hasUnread ? 1 : 0)}${items} />`,
   id: "mydevstudio-v2-notifications",
   imports: ['import { Notifications } from "@shared/ui/notifications";'],
   metadata: { nestable: true },

@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { BillingSettings } from "@shared/billing/components";
 import type { BillingRequest } from "@shared/billing/types";
-import { StudioHeading, StudioShell } from "@shared/ui_old/portfolio";
-import { ThemeToggle } from "@shared/ui_old/theme";
+import { StudioLayout } from "@shared/ui/studio-layout";
+import { StudioHeading } from "@shared/ui_old/portfolio";
 
 const request: BillingRequest = async (input, init) => {
   if (init?.method && init.method !== "GET") {
@@ -48,16 +48,9 @@ const meta = {
   component: BillingSettings,
   decorators: [
     (Story) => (
-      <StudioShell
-        contentId="admin-content"
-        tools={
-          <div className="admin-tools flex items-center gap-3">
-            <ThemeToggle />
-          </div>
-        }
-      >
+      <StudioLayout>
         <Story />
-      </StudioShell>
+      </StudioLayout>
     ),
   ],
   parameters: { layout: "fullscreen", pageCanvas: true },

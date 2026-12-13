@@ -5,8 +5,8 @@ import { type CSSProperties, type FC, type ReactNode, useEffect, useRef, useStat
 import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
-import { FlexCol } from "@shared/ui_old/flex";
-import { Typography } from "@shared/ui_old/typography";
+import { Flex } from "@shared/ui/flex";
+import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { useTrelloStoreReady } from "../../hooks/useTrelloStoreReady";
@@ -42,9 +42,10 @@ function PageMessage({
 
 function BoardPlaceholder({ primary, secondary }: { primary: string; secondary?: string }) {
   return (
-    <FlexCol
+    <Flex
       align="center"
       className="h-full w-full justify-center bg-muted/30 p-6 text-center"
+      direction="column"
       justify="center"
     >
       <Typography color="muted" variant="large">
@@ -55,7 +56,7 @@ function BoardPlaceholder({ primary, secondary }: { primary: string; secondary?:
           {secondary}
         </Typography>
       ) : null}
-    </FlexCol>
+    </Flex>
   );
 }
 

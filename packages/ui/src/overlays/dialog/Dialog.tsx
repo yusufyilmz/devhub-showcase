@@ -20,12 +20,13 @@ import { usePortalScope } from "../portal-scope";
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
+export const DialogTitle = DialogPrimitive.DialogTitle;
 
 const contentVariants = cva([modalContentClass, modalPanelClass, "gap-sm"], {
   defaultVariants: { size: "md" },
   variants: {
     size: {
-      lg: "max-w-2xl",
+      lg: "max-w-3xl",
       md: "max-w-lg",
       sm: "max-w-sm",
     },
@@ -33,6 +34,8 @@ const contentVariants = cva([modalContentClass, modalPanelClass, "gap-sm"], {
 });
 
 export type DialogContentProps = VariantProps<typeof contentVariants> & {
+  /** Override focus restoration when the opener is outside DialogTrigger. */
+  onCloseAutoFocus?: DialogPrimitive.DialogContentProps["onCloseAutoFocus"];
   /** Visible title. Also the accessible name of the dialog. */
   title: string;
   description?: string;
@@ -53,6 +56,7 @@ export type DialogContentProps = VariantProps<typeof contentVariants> & {
  * Portal content spreads the theme scope so it keeps the scope of the page that opened it.
  */
 export function DialogContent({
+  onCloseAutoFocus,
   title,
   description,
   showDescription = true,
@@ -74,6 +78,8 @@ export function DialogContent({
         className={cn(contentVariants({ size }), className, scope.className)}
         data-size={size ?? "md"}
         data-slot="dialog-content"
+        onCloseAutoFocus={onCloseAutoFocus}
+        {...(!description && { "aria-describedby": undefined })}
         {...scope.attributes}
       >
         <div className={cn("flex min-w-0 flex-col gap-s", showCloseButton && "pr-10")}>

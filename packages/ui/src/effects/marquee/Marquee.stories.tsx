@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Asterisk, MoveLeft, MoveRight } from "lucide-react";
+import { MoveLeft, MoveRight, Sparkle } from "lucide-react";
 import { useArgs, useState } from "storybook/preview-api";
 import { expect } from "storybook/test";
 
 import { SegmentedControl } from "../../actions/segmented-control";
 import { Card } from "../../cards/card/Card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
+import { backgroundGradients, backgroundSurfaces } from "../../layout/background/styles";
 import { Section } from "../../sections/section";
+import { surfaceMaterials } from "../surface/surface";
 import { Marquee } from "./Marquee";
 import type { MarqueeProps } from "./types";
 
@@ -17,6 +20,7 @@ const services = [
   "Typography",
   "Motion",
 ];
+const shadows = ["none", "xs", "sm", "md", "lg"] as const;
 const variants = [
   { label: "Plain", value: "plain" },
   { label: "Tinted", value: "tinted" },
@@ -30,7 +34,7 @@ const meta = {
         className="inline-flex items-center gap-lg whitespace-nowrap text-lg font-semibold tracking-tight"
         key={name}
       >
-        <Asterisk aria-hidden className="size-5 opacity-70" strokeWidth={2.5} />
+        <Sparkle aria-hidden="true" className="size-4 shrink-0 opacity-80" strokeWidth={1.75} />
         {name}
       </span>
     )),
@@ -41,6 +45,10 @@ const meta = {
     direction: { control: "inline-radio", options: ["left", "right"] },
     duration: { control: { max: 60, min: 6, step: 1, type: "range" } },
     fadeEdges: { control: "boolean" },
+    gradient: { control: "select", options: backgroundGradients },
+    material: { control: "select", options: surfaceMaterials },
+    shadow: { control: "select", options: shadows },
+    surface: { control: "select", options: backgroundSurfaces },
     variant: { control: "inline-radio", options: variants.map(({ value }) => value) },
   },
   component: Marquee,
@@ -125,6 +133,40 @@ const contact = (
   </Section>
 );
 
+function AppearanceSelect<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly T[];
+  value: T | undefined;
+  onChange: (value: T | undefined) => void;
+}) {
+  return (
+    <div className="grid gap-xs">
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <Select
+        onValueChange={(selected) => onChange(options.find((option) => option === selected))}
+        value={value ?? "preset"}
+      >
+        <SelectTrigger aria-label={label} size="sm">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="preset">Preset default</SelectItem>
+          {options.map((option) => (
+            <SelectItem key={option} value={option}>
+              {option}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
 /** Try the same strip at either section boundary. The page controls placement. */
 export const Default: Story = {
   args: { direction: "left", duration: 24, variant: "ribbon" },
@@ -136,9 +178,9 @@ export const Default: Story = {
       <div className="@container mx-auto grid min-w-0 max-w-5xl gap-md">
         <div className="flex flex-wrap items-end gap-sm">
           <div className="grid gap-xs">
-            <span className="text-xs font-medium text-muted-foreground">Style</span>
+            <span className="text-xs font-medium text-muted-foreground">Preset</span>
             <SegmentedControl
-              aria-label="Marquee style"
+              aria-label="Marquee preset"
               className="[&_button]:px-2"
               onValueChange={(value) =>
                 updateArgs({ variant: variants.find((item) => item.value === value)?.value })
@@ -147,6 +189,30 @@ export const Default: Story = {
               value={args.variant}
             />
           </div>
+          <AppearanceSelect
+            label="Surface"
+            onChange={(surface) => updateArgs({ surface })}
+            options={backgroundSurfaces}
+            value={args.surface}
+          />
+          <AppearanceSelect
+            label="Material"
+            onChange={(material) => updateArgs({ material })}
+            options={surfaceMaterials}
+            value={args.material}
+          />
+          <AppearanceSelect
+            label="Gradient"
+            onChange={(gradient) => updateArgs({ gradient })}
+            options={backgroundGradients}
+            value={args.gradient}
+          />
+          <AppearanceSelect
+            label="Shadow"
+            onChange={(shadow) => updateArgs({ shadow })}
+            options={shadows}
+            value={args.shadow}
+          />
           <div className="grid gap-xs">
             <span className="text-xs font-medium text-muted-foreground">Placement</span>
             <SegmentedControl

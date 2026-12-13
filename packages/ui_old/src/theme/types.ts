@@ -86,9 +86,7 @@ export interface ThemeConfig {
 
 export type ResolvedTheme = "light" | "dark";
 
-export type ThemeToggleOptions = {
-  labels?: { light: string; dark: string };
-};
+export type { ThemeToggleOptions } from "@shared/ui/theme-toggle";
 
 export type ThemeProviderOptions = {
   accent: "cyan" | "violet" | "emerald";

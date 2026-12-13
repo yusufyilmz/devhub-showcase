@@ -4,17 +4,19 @@ import { headers } from "next/headers";
 import { getMessages } from "@shared/i18n";
 import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import { StudioLayout } from "@shared/ui/studio-layout";
 import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
-import { StudioShell } from "@shared/ui_old/portfolio";
-import { ThemeToggle } from "@shared/ui_old/theme";
 
-import { saveStudioLocaleAction } from "@/services/account/save-account-locale";
+import {
+  saveAccountLocaleAction,
+  saveStudioLocaleAction,
+} from "@/services/account/save-account-locale";
 import { getAccountMenu } from "@/services/home/get-account-menu";
 import { getHomeAction } from "@/services/home/get-home-links";
 import { getInterfaceLocale } from "@/services/i18n/get-interface-locale";
 import { isPageForgeEnabled } from "@/services/pageforge/builder-access";
 import { sitePath, sitesPath } from "@/services/pageforge/builder-paths";
+import { PageLanguage } from "@/views/i18n/PageLanguage";
 import { InterfaceLanguageForm } from "@/views/studio/interface-language-form";
 
 export const metadata: Metadata = {
@@ -29,6 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     path === "/studio/billing" || path === "/studio/portfolios" || path.endsWith("/review");
   const action = await getHomeAction();
   const locale = await getInterfaceLocale(path);
+  const labels = getMessages(locale).studio.shell;
   const canBuild = action.signedIn && isPageForgeEnabled();
   const id = pageForgeIdSchema.safeParse(path.split("/")[3]);
   const activeSite =
@@ -37,32 +40,30 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           .then((drafts) => drafts.readSite(id.data))
           .catch(() => null)
       : null;
+  const editor = path.endsWith("/edit");
+  const links = canBuild ? [{ href: sitesPath, label: labels.sites }] : [];
+  if (activeSite) links.push({ href: sitePath(activeSite.id), label: activeSite.settings.title });
   return (
-    <StudioShell
-      contentId="admin-content"
+    <StudioLayout
+      footerLanguage={
+        action.signedIn && (
+          <PageLanguage locale={locale} saveLocaleAction={saveAccountLocaleAction} />
+        )
+      }
+      links={links}
       locale={locale}
+      showFooter={!editor}
       tools={
-        <div className="admin-tools flex flex-wrap items-center justify-end gap-2">
-          {canBuild && (
-            <Button href={sitesPath} variant="ghost">
-              {getMessages(locale).studio.shell.sites}
-            </Button>
-          )}
+        <>
           {action.signedIn && (
             <InterfaceLanguageForm action={saveStudioLocaleAction} compact locale={locale} />
           )}
-          {activeSite && (
-            <Button className="max-w-40 truncate" href={sitePath(activeSite.id)} variant="ghost">
-              {activeSite.settings.title}
-            </Button>
-          )}
-          <ThemeToggle />
-          {await getAccountMenu({ action, protectDraft: path.endsWith("/edit") })}
-        </div>
+          {await getAccountMenu({ action, protectDraft: editor })}
+        </>
       }
     >
       {children}
       {showCompanion && <StudioCompanion signedIn={action.signedIn} />}
-    </StudioShell>
+    </StudioLayout>
   );
 }

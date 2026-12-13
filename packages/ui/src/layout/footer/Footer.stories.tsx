@@ -1,91 +1,17 @@
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowUpRight } from "lucide-react";
+import { expect } from "storybook/test";
 
 import { Brand } from "../../navigation/brand";
 import { LanguageSelector } from "../../navigation/language-selector";
 import { ThemeModeSwitch } from "../../navigation/theme-mode-switch";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
-import { Footer } from "./Footer";
+import { Footer, FooterPlatform } from "./Footer";
+import type { FooterLinkGroup } from "./types";
 
-type LinkColumn = { heading: string; links: { external?: boolean; label: string }[] };
-
-function ColumnHeading({ children }: { children: ReactNode }) {
-  return (
-    <span className="text-xs font-semibold tracking-wider text-foreground uppercase">
-      {children}
-    </span>
-  );
-}
-
-function FooterLink({ external, label }: { external?: boolean; label: string }) {
-  return (
-    <a
-      className="inline-flex items-center gap-xs text-sm text-muted-foreground transition-colors motion-duration-fast hover:text-foreground"
-      href={`#${label.toLowerCase().replaceAll(" ", "-")}`}
-    >
-      {label}
-      {external ? <ArrowUpRight aria-hidden="true" className="size-3.5" /> : null}
-    </a>
-  );
-}
-
-function Columns({
-  children,
-  columns,
-  label,
-}: {
-  children?: ReactNode;
-  columns: LinkColumn[];
-  label: string;
-}) {
-  return (
-    <nav
-      aria-label={label}
-      className="grid w-full max-w-2xl grid-cols-2 gap-x-(--spacing-lg) gap-y-(--spacing-xl) sm:grid-cols-3"
-    >
-      {columns.map((column) => (
-        <div className="flex flex-col gap-md" key={column.heading}>
-          <ColumnHeading>{column.heading}</ColumnHeading>
-          <ul className="m-0 flex list-none flex-col gap-sm p-0">
-            {column.links.map((link) => (
-              <li key={link.label}>
-                <FooterLink {...link} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      {children}
-    </nav>
-  );
-}
-
-function BrandBlock({ brand, tagline }: { brand: ReactNode; tagline: string }) {
-  return (
-    <div className="flex max-w-xs flex-col gap-md">
-      {brand}
-      <p className="m-0 text-sm text-muted-foreground">{tagline}</p>
-    </div>
-  );
-}
-
-/** Portfolio footers invite visitors to build their own site. */
-function Promo() {
-  return (
-    <div className="col-span-2 flex flex-col gap-md sm:col-span-1">
-      <Brand href="#" kind="mark" label="mydevstudio home" />
-      <p className="m-0 text-sm text-muted-foreground">Build your own website with MyDevStudio.</p>
-      <a
-        className="inline-flex items-center gap-xs text-sm font-medium text-primary hover:underline"
-        href="#create"
-      >
-        Create your website
-        <ArrowUpRight aria-hidden="true" className="size-3.5" />
-      </a>
-    </div>
-  );
+function link(label: string, external?: boolean) {
+  return { external, href: `#${label.toLowerCase().replaceAll(" ", "-")}`, label };
 }
 
 function Settings() {
@@ -105,49 +31,41 @@ function Settings() {
   );
 }
 
-const publicColumns: LinkColumn[] = [
-  { heading: "Studio", links: [{ label: "Sign in" }, { label: "Plans" }] },
+const publicGroups: FooterLinkGroup[] = [
+  { links: [link("Sign in"), link("Plans")], title: "Studio" },
   {
-    heading: "Explore",
-    links: [{ label: "Website examples" }, { label: "Studio features" }, { label: "How it works" }],
+    links: [link("Website examples"), link("Studio features"), link("How it works")],
+    title: "Explore",
   },
   {
-    heading: "Resources",
-    links: [{ label: "Common questions" }, { external: true, label: "Source on GitHub" }],
+    links: [link("Common questions"), link("Source on GitHub", true)],
+    title: "Resources",
   },
 ];
 
-const portfolioColumns: LinkColumn[] = [
+const portfolioGroups: FooterLinkGroup[] = [
   {
-    heading: "Explore",
     links: [
-      { label: "About me" },
-      { label: "Professional Experience" },
-      { label: "Projects & Contributions" },
-      { label: "Skills" },
+      link("About me"),
+      link("Professional Experience"),
+      link("Projects & Contributions"),
+      link("Skills"),
     ],
+    title: "Explore",
   },
   {
-    heading: "Contact",
-    links: [
-      { label: "Email" },
-      { external: true, label: "Website" },
-      { external: true, label: "LinkedIn" },
-      { external: true, label: "GitHub" },
-    ],
+    links: [link("Email"), link("Website", true), link("LinkedIn", true), link("GitHub", true)],
+    title: "Contact",
   },
 ];
 
 const meta = {
   args: {
-    brand: (
-      <BrandBlock
-        brand={<Brand href="#" label="mydevstudio." />}
-        tagline="Build something that feels like you, and manage it all in one place."
-      />
-    ),
+    brand: <Brand href="#" label="mydevstudio." />,
     copyright: "© 2026 MyDevStudio",
-    navigation: <Columns columns={publicColumns} label="Footer" />,
+    description: "Build something that feels like you, and manage it all in one place.",
+    groups: publicGroups,
+    navigationLabel: "Footer",
     settings: <Settings />,
   },
   component: Footer,
@@ -165,18 +83,49 @@ export const Default: Story = {};
 /** The portfolio footer: initials, Explore and Contact columns and a MyDevStudio invitation. */
 export const Portfolio: Story = {
   args: {
-    brand: (
-      <BrandBlock
-        brand={<Brand href="#" initials="YY." kind="portfolio" />}
-        tagline="Thoughtfully built. Always evolving."
-      />
-    ),
+    brand: <Brand href="#" initials="YY." kind="portfolio" />,
     copyright: "© 2026 Fictional Person",
-    navigation: (
-      <Columns columns={portfolioColumns} label="Portfolio footer">
-        <Promo />
-      </Columns>
-    ),
+    description: "Thoughtfully built. Always evolving.",
+    groups: portfolioGroups,
+    navigationLabel: "Portfolio footer",
+    platform: <FooterPlatform />,
+  },
+};
+
+/** An owner's published footer with a saved link and hidden GitHub contact. */
+export const SavedPortfolio: Story = {
+  args: {
+    brand: undefined,
+    copyright: undefined,
+    description: undefined,
+    explore: [{ href: "#work", label: "Work" }],
+    groups: undefined,
+    navigationLabel: undefined,
+    platform: <FooterPlatform />,
+    profile: {
+      email: "hello@avery.example",
+      footer: {
+        description: "Independent designer and illustrator.",
+        links: [{ href: "https://avery.example/notes", id: "notes", label: "Design notes" }],
+      },
+      github: "https://github.com/avery-example",
+      linkedin: "",
+      name: "Avery Quinn",
+      website: "https://avery.example",
+      websiteFields: { github: false },
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#work");
+    await expect(canvas.getByRole("link", { name: "Design notes" })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+    await expect(canvas.queryByRole("link", { name: "GitHub" })).toBeNull();
+    await expect(canvas.getByRole("link", { name: "Create your website" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
   },
 };
 
@@ -211,6 +160,8 @@ export const Variants: Story = {
   ),
 };
 
+export const Responsive: Story = { args: { viewport: "responsive" } };
+
 export const AllVariants: Story = {
   render: (args) => (
     <VariantGallery
@@ -230,11 +181,7 @@ export const AllVariants: Story = {
         [
           "Public · mobile",
           <section aria-label="Public mobile footer" className="max-w-sm" key="Public · mobile">
-            <Footer
-              {...args}
-              navigation={<Columns columns={publicColumns} label="Public mobile footer links" />}
-              viewport="mobile"
-            />
+            <Footer {...args} navigationLabel="Public mobile footer links" viewport="mobile" />
           </section>,
         ],
         [
@@ -247,11 +194,7 @@ export const AllVariants: Story = {
             <Footer
               {...args}
               {...Portfolio.args}
-              navigation={
-                <Columns columns={portfolioColumns} label="Portfolio mobile footer links">
-                  <Promo />
-                </Columns>
-              }
+              navigationLabel="Portfolio mobile footer links"
               viewport="mobile"
             />
           </section>,

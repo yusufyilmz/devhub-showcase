@@ -10,8 +10,23 @@ describe("EditorToolbar", () => {
   it("announces the save state in a live status region", () => {
     render(<EditorToolbar onSave={() => {}} pageName="Olive Kitchen" status="saving" />);
     const status = screen.getByRole("status");
-    expect(status.textContent).toBe("Saving");
+    expect(status.textContent).toBe("Saving…");
     expect(screen.getByRole("button", { name: "Save page" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it.each([
+    ["draft", "Draft"],
+    ["unsaved", "Unsaved changes"],
+    ["saving", "Saving…"],
+    ["saved", "All changes saved"],
+    ["failed", "Save failed"],
+    ["stale", "Newer revision"],
+  ] as const)("shows an icon and announces %s", (status, label) => {
+    render(<EditorToolbar pageName="Home" status={status} />);
+    const indicator = screen.getByRole("status");
+    expect(indicator.title).toBe(label);
+    expect(indicator.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(indicator.querySelector(".sr-only")?.textContent).toBe(label);
   });
 
   it("keeps the compact saving label in the accessible name", () => {
@@ -58,15 +73,52 @@ describe("EditorToolbar", () => {
     const status = screen.getByRole("status");
     const pages = screen.getByRole("navigation", { name: "Pages" });
 
-    expect(status.textContent).toBe("Unsaved changes");
-    const controlsRow = status.parentElement;
+    expect(status.textContent).toContain("Unsaved changes");
+    const controlsRow = status.parentElement?.parentElement;
     expect(controlsRow?.contains(save)).toBe(true);
     expect(controlsRow?.contains(pages)).toBe(false);
-    expect(controlsRow?.contains(screen.getByText(pageName))).toBe(false);
+    expect(controlsRow?.contains(screen.getByText(pageName))).toBe(true);
     expect(
       screen.getByText(pageName).compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(save.compareDocumentPosition(pages) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("puts icon actions before the host's page list", () => {
+    const onAddPage = vi.fn();
+    const onSave = vi.fn();
+    const onPreview = vi.fn();
+    const onSelect = vi.fn();
+    render(
+      <EditorToolbar
+        onAddPage={onAddPage}
+        onPreview={onPreview}
+        onSave={onSave}
+        pageName="Studio"
+        pages={[
+          { id: "one", label: "Page 1", onClick: onSelect },
+          { current: true, id: "two", label: "Page 2" },
+        ]}
+      />,
+    );
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.slice(0, 3).map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Add page",
+      "Save page",
+      "Preview",
+    ]);
+    for (const button of buttons.slice(0, 3)) {
+      expect(button.querySelector("svg")).toBeTruthy();
+      fireEvent.click(button);
+    }
+    expect(onAddPage).toHaveBeenCalledOnce();
+    expect(onSave).toHaveBeenCalledOnce();
+    expect(onPreview).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole("button", { name: "Page 1" }));
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button", { name: "Page 2" }).getAttribute("aria-current")).toBe(
+      "page",
+    );
   });
 
   it("shows compact preview only when the host supplies it", () => {

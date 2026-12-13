@@ -582,6 +582,16 @@ overrides:
 importers:
 
   .:
+    dependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 11.0.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-docgen@8.0.4(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.87.0(@types/react@19.3.0)(react@19.3.1)
+      radix-ui:
+        specifier: 'catalog:'
+        version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@biomejs/biome':
         specifier: 'catalog:'
@@ -1071,6 +1081,9 @@ importers:
       '@shared/env':
         specifier: workspace:*
         version: link:../env
+      '@shared/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@shared/ui_old':
         specifier: workspace:*
         version: link:../ui_old
@@ -1550,6 +1563,9 @@ importers:
       '@shared/config':
         specifier: workspace:*
         version: link:../config
+      '@shared/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@shared/runtime':
         specifier: workspace:*
         version: link:../runtime
@@ -1586,6 +1602,9 @@ importers:
       lucide-react:
         specifier: 'catalog:'
         version: 1.87.0(@types/react@19.3.0)(react@19.3.1)
+      next:
+        specifier: 'catalog:'
+        version: 16.4.6(@babel/core@7.29.17(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       radix-ui:
         specifier: 'catalog:'
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1595,6 +1614,9 @@ importers:
       react-day-picker:
         specifier: 'catalog:'
         version: 10.0.2(@types/react@19.3.0)(react@19.3.1)
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
       react-hook-form:
         specifier: 'catalog:'
         version: 7.92.0(@types/react@19.3.0)(react@19.3.1)
@@ -1632,15 +1654,9 @@ importers:
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1(@noble/hashes@2.4.0)
-      next:
-        specifier: 'catalog:'
-        version: 16.4.6(@babel/core@7.29.17(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-themes:
         specifier: 'catalog:'
         version: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.3.1(react@19.3.1)
       storybook:
         specifier: 'catalog:'
         version: 11.0.2(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.1)
@@ -1928,6 +1944,9 @@ importers:
       '@shared/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@shared/ui_old':
+        specifier: workspace:*
+        version: link:../../packages/ui_old
       '@turbo/gen':
         specifier: 'catalog:'
         version: 2.11.13(@types/node@26.6.6)

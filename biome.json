@@ -50,6 +50,7 @@
     "includes": [
       "**",
       "!!**/node_modules",
+      "!!**/wip",
       "!!**/.next",
       "!!**/.turbo",
       "!!**/.vercel",

@@ -1,4 +1,4 @@
-import { SiteLoginScreen } from "./site-login-screen";
+import { SiteLoginScreen } from "@shared/ui/site-login";
 
 export function AdminLogin({
   initialError = "",

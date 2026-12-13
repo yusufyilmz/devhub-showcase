@@ -22,7 +22,11 @@ export const settings = {
     },
     iconColor: {
       description: "Icon color",
-      toolbar: { dynamicTitle: true, icon: "star", items: [...appearanceOptions["icon-color"]] },
+      toolbar: {
+        dynamicTitle: true,
+        icon: "star",
+        items: ["auto", ...appearanceOptions["icon-color"]],
+      },
     },
     iconScaling: {
       description: "Icon stroke scaling",
@@ -62,19 +66,23 @@ export const settings = {
       toolbar: {
         dynamicTitle: true,
         icon: "outline",
-        items: [...appearanceOptions.radius],
+        items: ["auto", ...appearanceOptions.radius],
       },
     },
     shadow: {
       description: "Shadow",
-      toolbar: { dynamicTitle: true, icon: "contrast", items: [...appearanceOptions.shadow] },
+      toolbar: {
+        dynamicTitle: true,
+        icon: "contrast",
+        items: ["auto", ...appearanceOptions.shadow],
+      },
     },
     spacing: {
       name: "Density",
       toolbar: {
         dynamicTitle: true,
         icon: "grow",
-        items: [...appearanceOptions.spacing],
+        items: ["auto", ...appearanceOptions.spacing],
       },
     },
     theme: {
@@ -85,15 +93,15 @@ export const settings = {
   initialGlobals: {
     // Figma masters use the platform palette, so stories and Chromatic baselines start there.
     brand: "default",
-    iconColor: "inherit",
+    iconColor: "auto",
     iconScaling: "scale",
     iconSize: "24px",
     iconStroke: "2px",
     mode: "light",
     motion: "system",
-    radius: "base",
-    shadow: "soft",
-    spacing: "comfortable",
+    radius: "auto",
+    shadow: "auto",
+    spacing: "auto",
     theme: "platform",
   },
   parameters: {

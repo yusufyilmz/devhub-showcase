@@ -1,5 +1,9 @@
 import { storage } from "@shared/config/storage";
-import { type AppearanceMode, appearanceOptions } from "@shared/config/theme";
+import {
+  type AppearanceMode,
+  appearanceOptions,
+  interfaceThemePresets,
+} from "@shared/config/theme";
 import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
@@ -53,10 +57,13 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
       ),
     )};
     const preferences = { ...state?.themePreferences, ...account?.themePreferences };
+    const presets = ${JSON.stringify(interfaceThemePresets)};
+    const preset = root.dataset.theme && options.theme.includes(preferences.theme)
+      ? presets[preferences.theme] : {};
     const defaults = {};
     for (const key of Object.keys(options)) {
       if (key === "mode") continue;
-      const value = preferences[key];
+      const value = preferences[key] ?? preset[key];
       const alias = Object.hasOwn(aliases[key] ?? {}, value) ? aliases[key][value] : undefined;
       if (!options[key].includes(value) && !(key === "spacing" && options[key].includes(alias))) continue;
       if (key === "theme") {

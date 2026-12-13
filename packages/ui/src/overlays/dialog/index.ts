@@ -3,5 +3,6 @@ export {
   DialogClose,
   DialogContent,
   type DialogContentProps,
+  DialogTitle,
   DialogTrigger,
 } from "./Dialog";

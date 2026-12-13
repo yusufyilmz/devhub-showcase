@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import { Label } from "../../forms/label";
-import { SearchField } from "../../navigation/search-field";
+import { SearchBar } from "../../navigation/search-bar";
 import { Typography } from "../../typography/typography";
 
 export type CatalogPickerViewport = "wide" | "compact" | "desktop" | "mobile" | "auto";
@@ -73,7 +73,7 @@ export function CatalogPicker({
             <Label className="text-sm font-medium" htmlFor={filterId} unstyled>
               {filterLabel}
             </Label>
-            <SearchField
+            <SearchBar
               aria-label={filterLabel}
               id={filterId}
               onChange={(event) => onQueryChange?.(event.target.value)}

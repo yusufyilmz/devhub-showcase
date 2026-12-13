@@ -4,6 +4,7 @@ import { useContext, useMemo } from "react";
 
 import { cn } from "cn";
 
+import { interfaceThemePresets } from "@shared/config/theme";
 import { cleanThemePreferences } from "@shared/runtime/storage";
 
 import { useRootAttribute } from "../../hooks/useRootAttribute";
@@ -33,15 +34,32 @@ export function ThemeScope({
   const resolvedMode = mode ?? parent?.mode ?? (recolors ? rootMode : undefined);
   const resolvedTheme = theme ?? parent?.theme ?? (recolors ? rootTheme : undefined);
   const resolvedBrand = brand ?? parent?.brand ?? (recolors ? rootBrand : undefined);
-  const value = useMemo(
-    () => ({
-      appearance: { ...parent?.appearance, ...cleanThemePreferences(appearance) },
+  const rootAnimation = useRootAttribute("data-animation");
+  const rootTransition = useRootAttribute("data-transition");
+  const value = useMemo(() => {
+    const defaults = theme ? interfaceThemePresets[theme] : parent?.appearance;
+    const preferences = { ...defaults, ...cleanThemePreferences(appearance) };
+    // A nested theme cannot opt a visitor back into motion.
+    if (parent?.appearance.animation === "none" || rootAnimation === "none")
+      preferences.animation = "none";
+    if (parent?.appearance.transition === "none" || rootTransition === "none")
+      preferences.transition = "none";
+    return {
+      appearance: preferences,
       brand: resolvedBrand,
       mode: resolvedMode,
       theme: resolvedTheme,
-    }),
-    [resolvedMode, resolvedTheme, resolvedBrand, parent, appearance],
-  );
+    };
+  }, [
+    resolvedMode,
+    resolvedTheme,
+    resolvedBrand,
+    parent,
+    appearance,
+    theme,
+    rootAnimation,
+    rootTransition,
+  ]);
   const { style: scopeStyle, ...attributes } = themeScopeAttributes(value);
 
   return (

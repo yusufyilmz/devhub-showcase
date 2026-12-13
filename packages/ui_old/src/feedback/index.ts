@@ -9,7 +9,6 @@ export * from "../core/spinner";
 export * from "./banner";
 export * from "./error-boundary";
 export * from "./feedback";
-export * from "./not-found";
 export * from "./notification";
 export * from "./status-indicator";
 export * from "./tag";

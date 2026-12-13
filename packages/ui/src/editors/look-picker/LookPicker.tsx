@@ -2,7 +2,7 @@
 
 import { portfolioAccents } from "@shared/types";
 
-import { PalettePicker, type PalettePickerProps } from "../palette-picker";
+import { PalettePicker, type PalettePickerProps } from "../../theme/palette-picker";
 
 const looks = [
   { color: "var(--clr-copper-14)", label: "Warm", value: "warm" },

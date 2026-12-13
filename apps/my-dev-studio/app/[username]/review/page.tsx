@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { ReviewSection } from "@shared/ui_old/sections";
+import { ReviewSection } from "@shared/ui/review-section";
 
 import {
   getModeratedPortfolioUsername,

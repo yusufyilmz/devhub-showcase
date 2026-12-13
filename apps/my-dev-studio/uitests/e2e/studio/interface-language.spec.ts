@@ -41,8 +41,8 @@ test("Studio language changes keep the current route and survive reload and sign
   await signIn(context, owner);
   await page.goto("/studio/account");
   await expect(page.getByRole("heading", { name: "Hesap ayarları" })).toBeVisible();
-  await expect(page.getByLabel("Arayüz dili", { exact: true })).toHaveValue("tr");
-  await page.getByLabel("Arayüz dili", { exact: true }).selectOption("en");
+  await expect(page.getByRole("combobox", { exact: true, name: "Arayüz dili" })).toHaveValue("tr");
+  await page.getByRole("combobox", { exact: true, name: "Arayüz dili" }).selectOption("en");
   await page.getByRole("button", { name: "Dili kaydet" }).click();
   await expect(page.getByRole("heading", { name: "Account settings" })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("Interface language saved.");

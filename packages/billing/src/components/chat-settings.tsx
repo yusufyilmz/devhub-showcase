@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { StudioButton } from "@shared/ui_old/studio-button";
+import { Button } from "@shared/ui/button";
 
 import { useAccountStatus, useAssignBilling } from "../provider/billing-context";
 import { AccountOverview, type AccountStatus } from "./account-overview";
@@ -21,9 +21,9 @@ export function ChatSettings() {
         Assign Pro to your portfolio to use the private editing assistant. Visitor chat is a
         separate opt-in and uses only published portfolio information.
       </p>
-      <StudioButton disabled={loading} onClick={refresh} type="button" variant="subtle">
+      <Button disabled={loading} onClick={refresh} type="button" variant="subtle">
         Refresh status
-      </StudioButton>
+      </Button>
       {loading && <p role="status">Loading plan and usage…</p>}
       {!loading && data && (
         <>
@@ -58,24 +58,24 @@ function AssignmentControls({ data, refresh }: { data: AccountStatus; refresh: (
   }
   return (
     <>
-      <StudioButton
+      <Button
         disabled={busy || (!assigned && billing.plan !== "pro")}
         onClick={() => configure(assigned ? null : profile.id, false)}
         type="button"
         variant="subtle"
       >
         {assigned ? "Remove Pro assignment" : "Use Pro for my portfolio"}
-      </StudioButton>
+      </Button>
       <p>Removing the assignment disables both premium assistants. It does not reset usage.</p>
       {profile.id !== "main" && (
-        <StudioButton
+        <Button
           disabled={busy || (!enabled && billing.plan !== "pro")}
           onClick={() => configure(billing.plan === "pro" ? profile.id : null, !enabled)}
           type="button"
           variant="subtle"
         >
           {enabled ? "Disable portfolio AI chat" : "Enable portfolio AI chat"}
-        </StudioButton>
+        </Button>
       )}
       {error && <p role="alert">{error}</p>}
     </>

@@ -1,0 +1,66 @@
+"use client";
+
+import "./theme-toggle.css";
+
+import { useContext, useId, useState } from "react";
+
+import { Moon, Palette, Sun, SwatchBook } from "lucide-react";
+
+import { ThemeContext } from "@shared/runtime/user";
+
+import { Button } from "../../actions/button";
+import { Dialog, DialogTrigger } from "../../overlays/dialog";
+import { PortfolioAppearanceDialogContent } from "./PortfolioAppearanceDialogContent";
+
+export type ThemeToggleOptions = {
+  labels?: { light: string; dark: string };
+};
+
+export function ThemeToggle({
+  labels = { dark: "Switch to dark theme", light: "Switch to light theme" },
+}: ThemeToggleOptions) {
+  const { mode, toggle } = useContext(ThemeContext);
+  const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
+  const actionsId = useId();
+  return (
+    <Dialog onOpenChange={setOpen} open={open}>
+      <div className="appearance-launcher" data-expanded={expanded || undefined}>
+        <Button
+          aria-controls={actionsId}
+          aria-expanded={expanded}
+          aria-label="Appearance controls"
+          className="theme-toggle pr-0.5"
+          onClick={() => setExpanded((value) => !value)}
+          presentation="icon"
+          type="button"
+        >
+          <Palette size={18} />
+        </Button>
+        <div className="appearance-quick-actions" id={actionsId}>
+          <Button
+            aria-label={mode === "dark" ? labels.light : labels.dark}
+            className={"theme-toggle"}
+            onClick={toggle}
+            presentation="icon"
+            title={mode === "dark" ? labels.light : labels.dark}
+            type="button"
+          >
+            {mode === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </Button>
+          <DialogTrigger asChild>
+            <Button
+              aria-label="Theme settings"
+              className="theme-toggle"
+              presentation="icon"
+              type="button"
+            >
+              <SwatchBook aria-hidden="true" size={18} />
+            </Button>
+          </DialogTrigger>
+        </div>
+      </div>
+      <PortfolioAppearanceDialogContent />
+    </Dialog>
+  );
+}

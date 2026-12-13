@@ -15,6 +15,10 @@ function Preference() {
   return <output>{JSON.stringify(useMotionPreference())}</output>;
 }
 
+function readPreference() {
+  return JSON.parse(screen.getByRole("status").textContent ?? "{}");
+}
+
 describe("MotionPresence", () => {
   beforeEach(() => {
     reducedMotion = false;
@@ -55,23 +59,30 @@ describe("MotionPresence", () => {
     await waitFor(() => expect(item.isConnected).toBe(false));
   });
 
-  it("follows the device, the root preference and the nearest scope", () => {
-    const read = () => JSON.parse(screen.getByRole("status").textContent ?? "{}");
+  it("keeps transitions off when a scope tries to override the root opt-out", () => {
     document.documentElement.dataset.transition = "none";
     const view = render(<Preference />);
-    expect(read()).toEqual({ decorative: true, transitions: false });
-    view.unmount();
+    expect(readPreference()).toEqual({ decorative: true, transitions: false });
+    view.rerender(
+      <ThemeScope appearance={{ transition: "smooth" }}>
+        <Preference />
+      </ThemeScope>,
+    );
+    expect(readPreference()).toEqual({ decorative: true, transitions: false });
+  });
 
-    const scoped = render(
+  it("allows a scope to disable decoration independently of transitions", () => {
+    render(
       <ThemeScope appearance={{ animation: "none", transition: "smooth" }}>
         <Preference />
       </ThemeScope>,
     );
-    expect(read()).toEqual({ decorative: false, transitions: true });
-    scoped.unmount();
+    expect(readPreference()).toEqual({ decorative: false, transitions: true });
+  });
 
+  it("disables all motion when the device requests reduced motion", () => {
     reducedMotion = true;
     render(<Preference />);
-    expect(read()).toEqual({ decorative: false, transitions: false });
+    expect(readPreference()).toEqual({ decorative: false, transitions: false });
   });
 });

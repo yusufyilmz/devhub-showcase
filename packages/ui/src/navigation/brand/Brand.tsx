@@ -1,7 +1,5 @@
 import type { ComponentProps } from "react";
 
-import { Code } from "lucide-react";
-
 import { cn } from "../../theme/cn";
 
 export type BrandKind = "platform" | "portfolio" | "mark";
@@ -28,7 +26,7 @@ export function Brand({
 }: BrandProps) {
   return (
     <a
-      aria-label={kind === "mark" ? label : undefined}
+      aria-label={kind === "portfolio" ? undefined : label}
       className={cn(
         "inline-flex min-w-0 shrink-0 items-center gap-2.5 rounded-md text-foreground no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
@@ -39,17 +37,28 @@ export function Brand({
       {...props}
     >
       {kind !== "portfolio" ? (
-        <span
-          aria-hidden="true"
-          className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-md"
-        >
-          <span className="absolute inset-0 rounded-md bg-primary/10" />
-          <Code className="relative size-4 text-primary" strokeWidth={2.5} />
-        </span>
+        <svg aria-hidden="true" className="size-8 shrink-0 text-primary" viewBox="0 0 32 32">
+          <rect fill="currentColor" height="30" opacity=".12" rx="9" width="30" x="1" y="1" />
+          <path
+            d="M9 23V10l7 8 7-8v13"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.5"
+          />
+        </svg>
       ) : null}
       {kind === "platform" ? (
         <span className="truncate text-[length:calc(1.1875rem*var(--text-scale))] leading-none font-semibold tracking-tighter text-foreground">
-          {label}
+          {label === "mydevstudio." ? (
+            <>
+              mydev<span className="font-normal">studio</span>
+              <b className="text-primary">.</b>
+            </>
+          ) : (
+            label
+          )}
         </span>
       ) : null}
       {kind === "portfolio" ? (

@@ -4,7 +4,7 @@ import { useId, useLayoutEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
 
-import { Button } from "../../actions/button";
+import { Steps } from "../../collections/steps";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import type { ScrollProcessProps } from "./types";
 
@@ -81,45 +81,17 @@ export function ScrollProcessSidebar({
           aria-label={label}
           className="relative min-h-0 overflow-y-auto border-e border-border pe-s"
         >
-          <div className="relative grid gap-xs py-xs">
-            <div
-              aria-hidden="true"
-              className="absolute inset-y-6 start-4 hidden w-px bg-border @min-[23rem]/process:block"
-            >
-              <div
-                className="h-full origin-top bg-primary"
-                style={{
-                  transform: `scaleY(${current / Math.max(steps.length - 1, 1)})`,
-                  transition: transitions
-                    ? "transform var(--transition-base) var(--ease-in-out)"
-                    : undefined,
-                }}
-              />
-            </div>
-            {steps.map(({ title, icon, id: key }, index) => (
-              <Button
-                aria-controls={`${id}-${index}`}
-                aria-current={current === index ? "step" : undefined}
-                className="relative flex min-h-10 w-full cursor-pointer items-center gap-s rounded-lg text-start text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=step]:bg-primary/10 aria-[current=step]:text-primary @min-[23rem]/process:text-sm"
-                key={key}
-                onClick={() => goTo(index)}
-                type="button"
-                variant="unstyled"
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "hidden size-8 shrink-0 place-items-center rounded-full border border-border bg-card @min-[23rem]/process:grid",
-                    current === index &&
-                      "border-primary bg-primary text-primary-foreground shadow-sm",
-                  )}
-                >
-                  {icon ?? index + 1}
-                </span>
-                <span className="min-w-0 grow px-1 py-s wrap-anywhere">{title}</span>
-              </Button>
-            ))}
-          </div>
+          <Steps
+            className="min-h-full py-xs"
+            current={current}
+            items={steps.map(({ id: key, title, icon }, index) => ({
+              controls: `${id}-${index}`,
+              icon,
+              id: key,
+              title,
+            }))}
+            onStepChange={goTo}
+          />
         </nav>
         <section
           aria-label={label}

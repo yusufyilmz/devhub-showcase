@@ -1,1 +1,1 @@
-export { SortableList, type SortableListItem, type SortableListProps } from "./SortableList";
+export { SortableList, type SortableListOptions } from "./SortableList";

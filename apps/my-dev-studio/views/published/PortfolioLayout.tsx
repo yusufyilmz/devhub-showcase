@@ -11,10 +11,10 @@ import {
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
 import { SkipLink } from "@shared/ui/skip-link";
+import { ThemeToggle } from "@shared/ui/theme-toggle";
 import { Footer, FooterPlatform } from "@shared/ui_old/footer";
 import { Header } from "@shared/ui_old/header";
 import { HeroSurface } from "@shared/ui_old/layout";
-import { ThemeToggle } from "@shared/ui_old/theme";
 
 import { type ArrangePortfolioSections, RegisteredSections } from "./RegisteredSections";
 

@@ -5,6 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 import type { PageResources } from "@shared/types";
 import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/types";
 import { ScrollButton } from "@shared/ui/scroll-button";
+import { ThemeToggle } from "@shared/ui/theme-toggle";
 import { Footer, FooterPlatform } from "@shared/ui_old/footer";
 import { Header } from "@shared/ui_old/header";
 import { HeroSurface } from "@shared/ui_old/layout";
@@ -17,7 +18,6 @@ import {
   SkillSection,
   SummarySection,
 } from "@shared/ui_old/sections";
-import { ThemeToggle } from "@shared/ui_old/theme";
 
 import {
   type ArrangePortfolioSections,

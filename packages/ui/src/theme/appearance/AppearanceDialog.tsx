@@ -1,0 +1,66 @@
+"use client";
+
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+
+import { Button } from "../../actions/button";
+import { Dialog, DialogContent, DialogTrigger } from "../../overlays/dialog";
+import { Typography } from "../../typography/typography";
+import { AppearanceOptions, ControlledAppearanceOptions } from "./AppearanceOptions";
+
+export type AppearanceDialogProps = {
+  trigger: ReactElement;
+  title: string;
+  description: string;
+  children: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onReset?: () => void;
+  viewport?: "wide" | "compact";
+  guide?: string;
+};
+
+export function AppearanceDialog({
+  trigger,
+  title,
+  description,
+  children,
+  open,
+  onOpenChange,
+  onReset,
+  viewport = "wide",
+  guide,
+}: AppearanceDialogProps) {
+  // Full pickers own the search toolbar. Custom content and single sections have no toolbar.
+  const hasToolbar =
+    isValidElement<{ onReset?: () => void; section?: string }>(children) &&
+    (children.type === AppearanceOptions ||
+      (children.type === ControlledAppearanceOptions && !children.props.section));
+
+  return (
+    <Dialog onOpenChange={onOpenChange} open={open}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent
+        actions={
+          !hasToolbar &&
+          onReset && (
+            <Button onClick={onReset} size="sm" type="button" variant="outline">
+              Reset appearance
+            </Button>
+          )
+        }
+        bodyClassName="min-h-0 overflow-y-auto overscroll-contain rounded-none bg-transparent p-0 pr-xs"
+        className="max-h-[min(85dvh,48rem)] overflow-hidden [&>[data-slot=dialog-actions]]:shrink-0 [&>[data-slot=dialog-actions]]:justify-start"
+        description={description}
+        size={viewport === "compact" ? "md" : "lg"}
+        title={title}
+      >
+        {guide && (
+          <Typography as="p" className="mb-sm text-xs text-muted-foreground" variant="inherit">
+            {guide}
+          </Typography>
+        )}
+        {hasToolbar && onReset ? cloneElement(children, { onReset }) : children}
+      </DialogContent>
+    </Dialog>
+  );
+}

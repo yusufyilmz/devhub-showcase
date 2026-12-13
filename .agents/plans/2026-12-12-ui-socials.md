@@ -36,9 +36,9 @@ The [ActivityItem master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/my
 
 Only [New](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3798-5357) receives the 200ms fade and 6px entrance. Its tint ends at 10%. Both [loading layers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=712-5407) pulse from 100% to 55% and back over 1.5s. Figma disallows tracks on component roots, so the visible children carry the keyframes. Inspected Light and Dark static renders and read back the tracks. Figma video samples confirmed the entrance at 0/100/200ms and one loading cycle at 0/400/800/1600ms. Continuous looping and interactive playback in Present remain unverified.
 
-At 375px, Enter opened [Notifications](http://localhost:6006/?path=/story/ui-socials-notifications--interaction) and [Messages](http://localhost:6006/?path=/story/ui-socials-messages--interaction), Escape restored focus and tapping outside dismissed both. The 351px popovers measured 150ms. New activity measured 200ms with a 6px offset, loading pulse 1.5s and reactions fade 150ms. All four durations fell to zero with reduced motion.
+At 375px, Enter opened [Notifications](http://localhost:6006/?path=/story/ui-socials-notifications--interaction) and [Messages](http://localhost:6006/?path=/story/ui-socials-message-messages--interaction), Escape restored focus and tapping outside dismissed both. The 351px popovers measured 150ms. New activity measured 200ms with a 6px offset, loading pulse 1.5s and reactions fade 150ms. All four durations fell to zero with reduced motion.
 
-## Checks and handoff
+## December 12 checks and handoff
 
 From the repository root with Node 26.13.1, `pnpm exec vitest run --project @shared/ui packages/ui/src/socials` passed 41 tests and Storybook passed all 44 stories in Activity, Comments, Messages and Notifications with no accessibility violations. `pnpm check:ui-effects` exited 1 with findings outside Socials. Repeat these checks after changes, then run the [master verification steps](../../docs/designs/ui-token-effect-audit.md#8-visual-verification-and-checks).
 
@@ -46,13 +46,25 @@ From the repository root with Node 26.13.1, `pnpm exec vitest run --project @sha
 
 NotificationPreferences returned only nested Button and Alert mappings. The [migration register](../../docs/designs/ui-migration-register.csv) lacks dedicated Socials rows. In the returned examples, expanded Comments receives an empty list and open panels omit items. Supply representative data for populated states. Verify text overrides for CommentItem, the missing loading snippet and the generated reactions wrapper in Dev Mode.
 
+## December 13 results
+
+The [register](../../docs/designs/ui-migration-register.csv) now covers nine families. All 51 focused tests and 61 stories passed with no automated accessibility violations. See [manual checks](../../docs/testing/manual-testing.md#ui-socials-review-checks). Both tasks received the comparison PDF and results.
+
+- At 752 and 375 px the comfortable gap changed from 16/12 to 12/12 px and reply offsets from 21/21 to 44/20 px. Density changes the gap to 8/12/16 px. A thin divider separates top-level threads. Like and Reply use named icons. Short-screen disclosure keeps keyboard focus visible.
+- Both panels now include a 1 px border inside the 8 px unread dot instead of a 2 px outer ring. Focus retains a 2 px outline. Comments uses shadow sm. Web blur measures 3 px and Figma 2 px. The effects check still reports unrelated findings.
+- Browser checks covered 320–1440 px, Platform light and dark, Sand, Violet and Copper. Turning transitions off stops fades. Turning animation off stops the pulse. Reduced motion stops both. The Figma timeline plays once over 2000 ms with pulse keys at 0, 750 and 1500 ms.
+- Jobs settings supplies device actions to the shared preferences panel. Tests mocked device APIs. Live permission, installation and delivery remain untested.
+- Nine scoped mappings passed authenticated validation with `figma.socials-check.json`. All 40 snippets rendered. Existing live associations include old paths and the preferences lookup returned nested components only. No mappings were published.
+
 ## Execution checklist
 
 - [x] **P1.1** Recount the December 12 product IDs, eight local matches and three excluded review sets.
 - [x] **P1.2** Trace NotificationPreferences to the legacy contract and live Button and Alert dependencies. Record ownership and mapping eligibility above.
 - [x] **P1.3** Measure the baseline bindings, shadows, interaction targets and browser behaviour. Record discrepancies above.
 - [x] **P1.4** Transfer the review interactions and motion to the masters. Verify the seven destinations, six animated layers and three ActivityItem previews. Remove the superseded review.
-- [ ] **P2.1** Reproduce the unread ring, Comments gap and reply offsets in focused stories. Align approved geometry, rerun the same measurements and verify density overrides and focus visibility.
-- [ ] **P2.2** Replay [draft retry](http://localhost:6006/?path=/story/ui-socials-comments--retry-with-draft), reactions and disclosures with long copy and real asynchronous failures. Verify scroll, announcements, focus, static history and native playback. Test transition, animation and motion switches independently across the [theme matrix](../../docs/designs/ui-token-effect-audit.md#8-visual-verification-and-checks).
-- [ ] **P2.3** Confirm a settings consumer and API for all ten preference states. Verify pending actions, host disablement and failure recovery before mapping.
-- [ ] **P3.1** Verify populated snippets, authenticated dry run, Storybook links and Dev Mode separately. Refresh the register and shadow evidence. Attach matched captures, exceptions and check results to both tasks before seeking approval.
+- [x] **P2.1** Reproduce the unread ring, Comments gap and reply offsets in focused stories. Align approved geometry, rerun the same measurements and verify density overrides and focus visibility.
+- [x] **P2.2** Replay [draft retry](http://localhost:6006/?path=/story/ui-socials-comment-comments--retry-with-draft), reactions and disclosures with long copy and real asynchronous failures. Verify scroll, announcements, focus, static history. Test transition, animation and motion switches independently across the [theme matrix](../../docs/designs/ui-token-effect-audit.md#8-visual-verification-and-checks).
+- [x] **P2.3** Confirm a settings consumer and API for all ten preference states. Verify pending actions, host disablement and failure recovery before mapping.
+- [x] **P3.1** Verify populated snippets, authenticated dry run, local Storybook links. Refresh the register and shadow evidence. Attach matched captures, exceptions and check results to both tasks before seeking approval.
+- [ ] **P2.2 native** Verify playback in Figma Present. Timeline inspection alone cannot confirm playback.
+- [ ] **P3.1 live** After separate publication approval, confirm remote Storybook links and Dev Mode output for populated states, overrides, reactions, loading and preferences.

@@ -1,4 +1,11 @@
 {
+  "compilerOptions": {
+    "paths": {
+      "@shared/fixtures/*": ["../../../tools/test/fixtures/*"]
+    },
+    "resolvePackageJsonImports": true,
+    "types": ["node", "react"]
+  },
   "exclude": ["node_modules", "src/**/*.figma.ts", "src/**/*.figma.batch.ts"],
   "extends": "@shared/typescript-config/react-library.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]

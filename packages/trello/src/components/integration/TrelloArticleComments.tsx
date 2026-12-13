@@ -2,8 +2,8 @@
 
 import { type FC, useEffect, useState } from "react";
 
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { Typography } from "@shared/ui_old/typography";
+import { Button } from "@shared/ui/button";
+import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";
@@ -137,7 +137,7 @@ export const TrelloArticleComments: FC<TrelloArticleCommentsProps> = ({
     return (
       <Stack gap="sm" style={{ padding: "16px" }}>
         <Typography color="destructive">Failed to load comments: {initError}</Typography>
-        <StudioButton
+        <Button
           onClick={() => window.location.reload()}
           style={{
             background: "white",
@@ -149,7 +149,7 @@ export const TrelloArticleComments: FC<TrelloArticleCommentsProps> = ({
           variant="unstyled"
         >
           Retry
-        </StudioButton>
+        </Button>
       </Stack>
     );
   }

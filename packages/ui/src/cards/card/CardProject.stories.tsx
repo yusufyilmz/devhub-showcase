@@ -32,7 +32,7 @@ const meta = {
   ],
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Cards/Card Project",
+  title: "UI/Cards/Card/Card Project",
 } satisfies Meta<typeof CardProject>;
 
 export default meta;

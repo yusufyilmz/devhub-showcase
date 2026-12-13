@@ -1,4 +1,9 @@
-import { type AppearanceKey, isAppearanceKey, isAppearanceValue } from "@shared/config/theme";
+import {
+  type AppearanceKey,
+  type AppearanceValues,
+  isAppearanceKey,
+  isAppearanceValue,
+} from "@shared/config/theme";
 
 export type ThemePreferences = Partial<Record<AppearanceKey, string>>;
 
@@ -11,7 +16,7 @@ export const themePreferenceAliases: Record<string, Record<string, string>> = {
   transition: { elastic: "bouncy" },
 };
 
-export function cleanThemePreferences(value: unknown): ThemePreferences {
+export function cleanThemePreferences(value: unknown): AppearanceValues {
   if (!value || typeof value !== "object") return {};
   return Object.fromEntries(
     Object.entries(value)

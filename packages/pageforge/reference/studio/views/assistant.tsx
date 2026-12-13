@@ -9,7 +9,6 @@ import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { Textarea } from "@shared/ui/textarea";
 
-import type { PageForgeAssistantProposal, PageForgeAssistantTarget } from "./assistant-contract";
 import { pageForgeAssistantPath, pagePath, sitesPath } from "./builder-paths";
 
 type Review = { proposal: PageForgeAssistantProposal; ticket: string };

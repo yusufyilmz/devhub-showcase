@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 
 import { figmaDesign } from "../../story-helpers/figmaDesign";
 import {
@@ -82,6 +82,12 @@ export const Empty: ThreadStory = {
 export const Expanded: ThreadStory = {
   ...threadStory,
   args: { ...threadStory.args, defaultExpanded: true },
+  play: async ({ canvas }) => {
+    const row = (author: string) => canvas.getByText(author).closest("li");
+    await expect(row("Alex Rivera")).not.toHaveClass("border-t");
+    await expect(row("Sam Lee")).not.toHaveClass("border-t");
+    await expect(row("Jordan Kim")).toHaveClass("border-t");
+  },
 };
 
 export const Compact: ThreadStory = {
@@ -92,6 +98,43 @@ export const Compact: ThreadStory = {
       <Comments {...args} />
     </div>
   ),
+};
+
+export const DeepReplies: ThreadStory = {
+  ...Compact,
+  args: {
+    ...Compact.args,
+    comments: [
+      {
+        author: "Alex Rivera",
+        body: "How does the navigation fit on a small screen?",
+        id: "root",
+        replies: [1, 2, 3, 4].reduceRight<CommentThreadEntry[]>(
+          (replies, depth) => [
+            {
+              author: "AlexandraFernándezGarcíaWatanabe",
+              body: "Please check the narrow preview at https://example.com/averylongunbrokenpathforasmallviewport.",
+              id: String(depth),
+              replies,
+              time: "2h ago",
+            },
+          ],
+          [],
+        ),
+        time: "Yesterday",
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const panel = canvas.getByRole("region", { name: "Comments" });
+    await expect(panel.scrollWidth).toBeLessThanOrEqual(panel.clientWidth);
+    const rows = canvas.getAllByRole("article");
+    await expect(rows).toHaveLength(5);
+    if (!rows[0] || !rows[1]) throw new Error("Missing parent or reply");
+    await expect(rows[1].getBoundingClientRect().left - rows[0].getBoundingClientRect().left).toBe(
+      20,
+    );
+  },
 };
 
 export const CompactPreview: ThreadStory = {
@@ -171,6 +214,75 @@ export const Interaction: ThreadStory = {
   render: () => <PostingComments />,
 };
 
+function RetryPost() {
+  const [draft, setDraft] = useState("");
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [posted, setPosted] = useState<CommentThreadEntry[]>([]);
+  async function post(body: string) {
+    setPending(true);
+    try {
+      await new Promise<void>((resolve, reject) =>
+        window.setTimeout(() => (failed ? resolve() : reject(new Error("Offline"))), 150),
+      );
+      setPosted((previous) => [
+        { author: "You", body, id: `new-${previous.length}`, isNew: true, time: "Just now" },
+        ...previous,
+      ]);
+      setDraft("");
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      setPending(false);
+    }
+  }
+  return (
+    <Comments
+      announcement={posted.length ? "Comment posted." : undefined}
+      comments={[...posted, ...thread]}
+      draft={draft}
+      onDraftChange={setDraft}
+      onSubmit={post}
+      submitError={failed && !pending ? "Could not post. Try again." : undefined}
+      submitting={pending}
+    />
+  );
+}
+
+export const PostFailureRecovery: ThreadStory = {
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("textbox", { name: "Write a comment" });
+    const draft = "The navigation still works when the section title wraps onto a second line.";
+    await userEvent.type(input, draft);
+    await userEvent.keyboard("{Enter}");
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("Could not post");
+    await expect(input).toHaveFocus();
+    await expect(input).toHaveValue(draft);
+    await userEvent.keyboard("{Enter}");
+    await expect(await canvas.findByText("Comment posted.")).toBeInTheDocument();
+    await expect(input).toHaveValue("");
+    await expect(canvas.getByText(draft).closest("article")).toHaveAttribute("data-new", "true");
+    await expect(canvas.queryByRole("alert")).toBeNull();
+  },
+  render: () => <RetryPost />,
+};
+
+export const Disclosure: ThreadStory = {
+  ...threadStory,
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole("button", { name: "View more comments" });
+    toggle.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(toggle).toHaveFocus();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(canvas.getByText("Jordan Kim").closest("article")).not.toHaveAttribute("data-new");
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(canvas.queryByText("Jordan Kim")).toBeNull());
+    await expect(toggle).toHaveFocus();
+  },
+};
+
 export const ActivityReview: ThreadStory = {
   parameters: { layout: "padded" },
   render: () => <SocialActivityReview />,
@@ -186,7 +298,11 @@ export const RetryWithDraft: ThreadStory = {
     const draft = canvas.getByRole("textbox", { name: "Write a comment" });
     await userEvent.type(draft, "Keep this draft");
     await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
-    await expect(canvas.getByText("Loading comments", { exact: true })).toBeInTheDocument();
+    await expect(await canvas.findByText("Loading comments")).toBeInTheDocument();
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("Could not load comments");
+    await expect(draft).toHaveValue("Keep this draft");
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(canvas.getAllByRole("article").length).toBeGreaterThan(0));
     await expect(draft).toHaveValue("Keep this draft");
     await expect(canvas.getByRole("region", { name: "Comments" })).toHaveFocus();
   },
@@ -372,11 +488,13 @@ export const ReactionsLoadFailed: ReactionsStory = {
 export const ReactionsInteraction: ReactionsStory = {
   ...reactionsStory,
   args: { ...reactionsStory.args, defaultFilter: "all" },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const likes = canvas.getByRole("button", { name: "Likes 3" });
     await userEvent.click(likes);
     await expect(likes).toHaveAttribute("aria-pressed", "true");
     await expect(canvas.getByText("Jordan Kim")).toBeInTheDocument();
+    await expect(canvas.getByRole("status")).toHaveTextContent("3 reactions shown");
     await userEvent.keyboard("{Escape}");
+    await expect(args.onClose).toHaveBeenCalled();
   },
 };
