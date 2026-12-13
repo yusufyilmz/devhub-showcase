@@ -21,7 +21,6 @@ import type { ScrollProcessProps, ScrollProcessStep } from "./types";
 
 /** Degrees between neighbouring steps on the orbit. */
 const orbitStepAngle = 40;
-/** Orbit radius in pixels. */
 /** Centre of the orbit, as a fraction of the radius from the navigator's left edge. Negative crops it. */
 const orbitCenterX = -0.6 * orbitRadius;
 /** How long a programmatic scroll may hold the selection before scroll progress takes over again. */
@@ -37,6 +36,7 @@ function clampIndex(index: number, count: number) {
 
 export function ScrollProcessPinned({
   steps,
+  variant,
   label,
   className,
   step,
@@ -46,6 +46,8 @@ export function ScrollProcessPinned({
   getStepLabel = defaultStepLabel,
   ...props
 }: PinnedProps) {
+  const continuous = variant === "continuous-orbit";
+  const contentRef = useRef<HTMLDivElement>(null);
   const count = steps.length;
   const outerRef = useRef<HTMLDivElement>(null);
   const [uncontrolled, setUncontrolled] = useState(() => clampIndex(defaultStep ?? 0, count));
@@ -82,8 +84,24 @@ export function ScrollProcessPinned({
     container: container as RefObject<HTMLElement> | undefined,
     offset: ["start start", "end end"],
     target: outerRef,
+    trackContentSize: continuous,
   });
-  const rotation = useTransform(scrollYProgress, (progress) =>
+  // Map real section boundaries to the same step centres as the equal-height orbit.
+  // Keep the wheel still while reading a long category and turn as the next title enters.
+  const progress = useTransform(scrollYProgress, (fraction) => {
+    const content = contentRef.current;
+    if (!continuous || !content) return fraction;
+    const top = fraction * Math.max(0, content.offsetHeight - viewport);
+    for (let index = 1; index < count; index++) {
+      const next = content.children[index];
+      if (!(next instanceof HTMLElement) || next.offsetTop <= top) continue;
+      const distance = next.offsetTop - top;
+      const turn = Math.max(0, 1 - distance / (viewport * 0.65));
+      return (index - 0.5 + turn) / count;
+    }
+    return (count - 0.5) / count;
+  });
+  const rotation = useTransform(progress, (progress) =>
     orbitRotation(progress, count, orbitStepAngle),
   );
 
@@ -92,7 +110,7 @@ export function ScrollProcessPinned({
     onStepChange?.(index);
   };
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+  useMotionValueEvent(progress, "change", (progress) => {
     const next = stepIndexForProgress(progress, count);
     if (pendingRef.current !== null) {
       // A press is scrolling towards its step; ignore the steps it passes on the way.
@@ -118,19 +136,51 @@ export function ScrollProcessPinned({
     const root = container?.current ?? null;
     const rootTop = root ? root.getBoundingClientRect().top : 0;
     const scrolled = root ? root.scrollTop : window.scrollY;
-    const top = scrollTargetForStep({
-      count,
-      sectionHeight: outer.offsetHeight,
-      sectionTop: outer.getBoundingClientRect().top - rootTop + scrolled,
-      stepIndex: target,
-      viewport: root ? root.clientHeight : window.innerHeight,
-    });
+    const sectionTop = outer.getBoundingClientRect().top - rootTop + scrolled;
+    const section = contentRef.current?.children[target];
+    const top =
+      section instanceof HTMLElement
+        ? sectionTop + section.offsetTop
+        : scrollTargetForStep({
+            count,
+            sectionHeight: outer.offsetHeight,
+            sectionTop,
+            stepIndex: target,
+            viewport: root ? root.clientHeight : window.innerHeight,
+          });
     if (root) {
       root.scrollTo({ behavior: "smooth", top });
     } else {
       window.scrollTo({ behavior: "smooth", top });
     }
   };
+
+  function stepContent(item: ScrollProcessStep, index: number) {
+    return (
+      <>
+        <div data-slot="scroll-process-heading">
+          <Typography
+            as="p"
+            className="text-sm font-medium text-muted-foreground"
+            variant="inherit"
+          >
+            {getStepLabel(index + 1, count)}
+          </Typography>
+          <Typography
+            as="h3"
+            className="mt-s text-xl font-semibold text-foreground"
+            variant="inherit"
+          >
+            {item.title}
+          </Typography>
+        </div>
+        {item.description ? (
+          <div className="mt-s text-base text-muted-foreground">{item.description}</div>
+        ) : null}
+        {item.media ? <div className="mt-md">{item.media}</div> : null}
+      </>
+    );
+  }
 
   const current = steps[active];
   const wheelSize = orbitRadius * 2;
@@ -149,14 +199,24 @@ export function ScrollProcessPinned({
           className="relative"
           data-slot="scroll-process-track"
           ref={outerRef}
-          style={{ height: count * viewport }}
+          style={continuous ? undefined : { height: count * viewport }}
         >
           <div
-            className="sticky top-0 grid items-center gap-lg overflow-hidden md:grid-cols-[minmax(0,_1fr)_minmax(0,_1.4fr)]"
+            className={cn(
+              "grid gap-lg md:grid-cols-[minmax(0,_1fr)_minmax(0,_1.4fr)]",
+              !continuous && "sticky top-0 items-center overflow-hidden",
+            )}
             data-slot="scroll-process-stage"
-            style={{ height: viewport }}
+            style={continuous ? undefined : { height: viewport }}
           >
-            <nav aria-label={label} className="relative h-full min-w-0 overflow-hidden">
+            <nav
+              aria-label={label}
+              className={cn(
+                "min-w-0 overflow-clip",
+                continuous ? "sticky top-0 self-start" : "relative h-full",
+              )}
+              style={continuous ? { height: viewport } : undefined}
+            >
               <m.div
                 className="absolute"
                 data-slot="scroll-process-orbit"
@@ -180,36 +240,34 @@ export function ScrollProcessPinned({
                 ))}
               </m.div>
             </nav>
-            <div className="min-w-0 pe-md">
-              <m.div
-                animate={{ opacity: 1, y: 0 }}
-                initial={{ opacity: 0, y: 8 }}
-                key={current?.id}
-                transition={{
-                  duration: motionDurations.base / 1000,
-                  ease: motionEasings.standard,
-                }}
-              >
-                <Typography
-                  as="p"
-                  className="text-sm font-medium text-muted-foreground"
-                  variant="inherit"
+            {continuous ? (
+              <div className="relative min-w-0" ref={contentRef}>
+                {steps.map((item, index) => (
+                  <section
+                    data-slot="scroll-process-step"
+                    key={item.id}
+                    style={{ minHeight: viewport }}
+                  >
+                    {stepContent(item, index)}
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <div className="min-w-0 pe-md">
+                <m.div
+                  animate={{ opacity: 1, y: 0 }}
+                  data-slot="scroll-process-content"
+                  initial={{ opacity: 0, y: 8 }}
+                  key={current?.id}
+                  transition={{
+                    duration: motionDurations.base / 1000,
+                    ease: motionEasings.standard,
+                  }}
                 >
-                  {getStepLabel(active + 1, count)}
-                </Typography>
-                <Typography
-                  as="h3"
-                  className="mt-s text-xl font-semibold text-foreground"
-                  variant="inherit"
-                >
-                  {current?.title}
-                </Typography>
-                {current?.description ? (
-                  <div className="mt-s text-base text-muted-foreground">{current.description}</div>
-                ) : null}
-                {current?.media ? <div className="mt-md">{current.media}</div> : null}
-              </m.div>
-            </div>
+                  {current && stepContent(current, active)}
+                </m.div>
+              </div>
+            )}
           </div>
         </div>
       </div>

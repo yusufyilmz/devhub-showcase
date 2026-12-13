@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
+type VariantSamples = readonly (readonly [string, ReactNode])[];
+
 type VariantGalleryProps = {
-  variants: readonly (readonly [string, ReactNode])[];
+  variants: VariantSamples;
   /** Reserve a full row for controls whose layout depends on the available width. */
   wide?: boolean;
 };
@@ -24,6 +26,25 @@ export function VariantGallery({ variants, wide }: VariantGalleryProps) {
           </div>
           <div className="min-w-0">{sample}</div>
         </div>
+      ))}
+    </div>
+  );
+}
+
+export function GroupedVariantGallery({
+  groups,
+  wide,
+}: {
+  groups: readonly (readonly [string, VariantSamples])[];
+  wide?: boolean;
+}) {
+  return (
+    <div className="grid w-full min-w-0 gap-xl">
+      {groups.map(([label, variants]) => (
+        <section aria-label={label} className="grid min-w-0 gap-sm" key={label}>
+          <h2 className="text-xl font-semibold">{label}</h2>
+          <VariantGallery variants={variants} wide={wide} />
+        </section>
       ))}
     </div>
   );

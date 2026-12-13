@@ -2,6 +2,7 @@
 
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { ScrollProcessPinned } from "./ScrollProcessPinned";
+import { ScrollProcessSidebar } from "./ScrollProcessSidebar";
 import { StaticSteps } from "./StaticSteps";
 import type { ScrollProcessProps } from "./types";
 import { useMediaMatch } from "./useMediaMatch";
@@ -15,7 +16,17 @@ export const scrollProcessPinnedQuery = "(min-width: 48rem) and (min-height: 36r
  * media together. Otherwise (narrow, short, reduced motion, or a single step) every step is listed
  * in order with no pinned scroll distance.
  */
-export function ScrollProcess({
+export function ScrollProcess({ variant = "orbit", pinnedQuery, ...props }: ScrollProcessProps) {
+  if (!props.steps.length) return null;
+  return variant === "sidebar" ? (
+    <ScrollProcessSidebar {...props} />
+  ) : (
+    <OrbitProcess {...props} pinnedQuery={pinnedQuery} variant={variant} />
+  );
+}
+
+function OrbitProcess({
+  variant,
   steps,
   label,
   className,
@@ -23,13 +34,12 @@ export function ScrollProcess({
   defaultStep,
   onStepChange,
   container,
+  pinnedQuery = scrollProcessPinnedQuery,
   getStepLabel,
   ...props
 }: ScrollProcessProps) {
   const { transitions } = useMotionPreference();
-  const pinnedAvailable = useMediaMatch(scrollProcessPinnedQuery);
-
-  if (steps.length === 0) return null;
+  const pinnedAvailable = useMediaMatch(pinnedQuery);
 
   if (transitions && pinnedAvailable && steps.length > 1) {
     return (
@@ -42,10 +52,19 @@ export function ScrollProcess({
         onStepChange={onStepChange}
         step={step}
         steps={steps}
+        variant={variant}
         {...props}
       />
     );
   }
 
-  return <StaticSteps className={className} label={label} steps={steps} {...props} />;
+  return (
+    <StaticSteps
+      className={className}
+      getStepLabel={getStepLabel}
+      label={label}
+      steps={steps}
+      {...props}
+    />
+  );
 }

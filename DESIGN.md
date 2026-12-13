@@ -612,6 +612,7 @@ Sources: [effect presets and recipes](packages/theme/src/tokens/effects/index.cs
 | Card and Background | `material`, `borderEffect`, `lighting`, `effect`, `composition` props |
 | Headings | `textEffect="gradient"` on `SectionHeading` and `PageHeading` |
 | Scrolling | `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop`, `scrollButton` |
+| Between sections | Place [Marquee](http://localhost:6006/?path=/story/ui-effects-marquee--default) from `@shared/ui/marquee` between two section frames. Use `plain` for inherited styling, `tinted` for a subtle break or `ribbon` for a brand band. Choose `direction`, `duration` in seconds and `fadeEdges`. Keep the pause control and use children without IDs because the loop repeats them. |
 | A saved preference | [Lists](packages/config/src/theme/index.ts) in `@shared/config/theme`, editor in `@shared/ui/appearance` |
 
 | Recipe attribute | Values |

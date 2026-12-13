@@ -3,11 +3,11 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { themeOptions } from "@shared/config/theme";
+import { appearanceOptions } from "@shared/config/theme";
 
-import type { ControlledAppearanceOptionsProps } from "../../effects/appearance/AppearanceOptions";
 import { Mail } from "../../icons";
 import { ThemeScope } from "../../theme/theme-scope";
+import type { ControlledAppearanceOptionsProps } from "../appearance/AppearanceOptions";
 import { ThemeCustomizer } from "./ThemeCustomizer";
 
 const meta = {
@@ -60,11 +60,11 @@ function ScopedAppearance({
           <ThemeScope
             appearance={values}
             aria-label={`${scope} preview`}
-            brand={themeOptions.brand.find((choice) => choice === values.brand)}
+            brand={appearanceOptions.brand.find((choice) => choice === values.brand)}
             className="rounded-lg border bg-background p-md text-foreground"
             mode={mode === "system" ? undefined : mode}
             role="region"
-            theme={themeOptions.theme.find((choice) => choice === values.theme)}
+            theme={appearanceOptions.theme.find((choice) => choice === values.theme)}
           >
             <p className="flex items-center gap-sm">
               <Mail />
@@ -85,7 +85,6 @@ export const IndependentScopes: Story = {
     const sectionRegion = canvas.getByRole("region", { name: /^Section appearance$/ });
     const section = within(sectionRegion);
     const page = within(canvas.getByRole("region", { name: "Page appearance" }));
-    const font = section.getByRole("button", { name: "Font: Monospace" });
     const preview = section.getByRole("region", { name: "Section appearance preview" });
     const pagePreview = page.getByRole("region", { name: "Page appearance preview" });
     const root = sectionRegion.ownerDocument.documentElement;
@@ -94,9 +93,13 @@ export const IndependentScopes: Story = {
     await expect(preview).toHaveAttribute("data-theme", "studio");
     await expect(preview).toHaveAttribute("data-mode", "dark");
     await expect(pagePreview).toHaveAttribute("data-theme", "platform");
+    await userEvent.click(section.getByRole("button", { name: "Color" }));
     await userEvent.click(section.getByRole("button", { name: "Icon color: Primary" }));
     await expect(preview).toHaveAttribute("data-icon-color", "primary");
     await expect(pagePreview).not.toHaveAttribute("data-icon-color");
+    await userEvent.click(section.getByRole("button", { name: "Font" }));
+    await userEvent.click(page.getByRole("button", { name: "Font" }));
+    const font = section.getByRole("button", { name: "Font: Monospace" });
     await userEvent.click(font);
     await expect(font).toHaveAttribute("aria-pressed", "true");
     await expect(preview).toHaveAttribute("data-font", "mono");

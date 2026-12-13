@@ -12,7 +12,7 @@ export type PalettePickerProps<Value extends string = string> = {
   className?: string;
   label: string;
   onChange: (value: Value) => void;
-  options: readonly { color: string; label: string; value: Value }[];
+  options: readonly { color: string; label: string; value: Value; brand?: string; mode?: string }[];
   value: Value;
   variant?: "chip" | "swatch";
 };
@@ -66,6 +66,8 @@ export function PalettePicker<Value extends string>({
               >
                 <span
                   className="grid size-full place-items-center rounded-full"
+                  data-brand={option.brand}
+                  data-mode={option.brand ? option.mode : undefined}
                   style={{ backgroundColor: option.color }}
                 >
                   {variant === "swatch" && value === option.value && (

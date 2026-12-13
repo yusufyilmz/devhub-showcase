@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
+import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
 import { Board } from "./Board";
 import { BoardExample, columns } from "./Board.examples";
 import { BoardCard } from "./BoardCard";
@@ -311,6 +312,56 @@ export const DropTarget: BoardColumnStory = {
   args: { count: 0, layout: "compact", state: "drop-target", title: "Backlog" },
 };
 
+const columnStates = [
+  "filled",
+  "empty",
+  "loading",
+  "creating",
+  "creating-empty",
+  "drop-target",
+] as const;
+const columnGroups = (
+  [
+    { cards, count: 2, label: "Standard columns", layout: "standard", title: "Doing" },
+    {
+      cards: compactCards,
+      count: 3,
+      label: "Compact columns",
+      layout: "compact",
+      title: "Backlog",
+    },
+    {
+      cards: detailedCards,
+      count: 2,
+      label: "Detailed columns",
+      layout: "detailed",
+      title: "Doing",
+    },
+  ] as const
+).map(
+  ({ cards, count, label, layout, title }) =>
+    [
+      label,
+      columnStates.map(
+        (state) =>
+          [
+            state,
+            <BoardColumn
+              {...boardColumnStory.args}
+              {...creating}
+              count={state === "filled" || state === "creating" ? count : 0}
+              key={state}
+              layout={layout}
+              state={state}
+              title={title}
+            >
+              {cards}
+            </BoardColumn>,
+          ] as const,
+      ),
+    ] as const,
+);
+
 export const ColumnStates: BoardColumnStory = {
   ...boardColumnStory,
   play: async ({ canvas }) => {
@@ -322,31 +373,7 @@ export const ColumnStates: BoardColumnStory = {
       await expect(divider).toBeVisible();
     }
   },
-  render: () => (
-    <div className="flex flex-wrap items-start gap-md">
-      {(["standard", "compact", "detailed"] as const).map((layout) => (
-        <div className="grid min-w-0 max-w-full gap-md" key={layout}>
-          {(
-            ["filled", "empty", "loading", "creating", "creating-empty", "drop-target"] as const
-          ).map((state) => (
-            <BoardColumn
-              {...boardColumnStory.args}
-              {...creating}
-              count={
-                state === "filled" || state === "creating" ? (layout === "compact" ? 3 : 2) : 0
-              }
-              key={state}
-              layout={layout}
-              state={state}
-              title={layout === "compact" ? "Backlog" : "Doing"}
-            >
-              {layout === "compact" ? compactCards : layout === "detailed" ? detailedCards : cards}
-            </BoardColumn>
-          ))}
-        </div>
-      ))}
-    </div>
-  ),
+  render: () => <GroupedVariantGallery groups={columnGroups} />,
 };
 
 export const DetailedHover: BoardCardStory = {

@@ -6,26 +6,33 @@ import { cn } from "cn";
 
 import { Button } from "../../actions/button";
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../../collections/disclosure-item";
+import { Typography } from "../../typography/typography";
+import {
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
-} from "../../effects/appearance/AppearanceOptions";
-import { Typography } from "../../typography/typography";
+} from "../appearance/AppearanceOptions";
 
 export type ThemeCustomizerProps = ControlledAppearanceOptionsProps & {
   title: string;
   description?: string;
   preview?: ReactNode;
+  /** Turns the preview into a collapsible panel with this trigger label. */
+  previewHeader?: ReactNode;
   codeControl?: ReactNode;
   code?: ReactNode;
   samples?: ReactNode;
   viewport?: "wide" | "compact";
-  onReset?: () => void;
 };
 
 export function ThemeCustomizer({
   title,
   description,
   preview,
+  previewHeader,
   onReset,
   viewport = "wide",
   codeControl,
@@ -51,16 +58,42 @@ export function ThemeCustomizer({
       <div
         className={cn(
           "grid min-w-0 gap-md",
-          viewport === "wide" && preview && "@min-[44rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+          viewport === "wide" &&
+            preview &&
+            "@min-[44rem]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]",
         )}
       >
-        <ControlledAppearanceOptions {...options} />
-        {preview && <div className="min-w-0 self-start">{preview}</div>}
+        <ControlledAppearanceOptions {...options} onReset={onReset} />
+        {preview && (
+          <div
+            className={cn(
+              "order-first min-w-0 self-start",
+              viewport === "wide" &&
+                "@min-[44rem]:sticky @min-[44rem]:top-4 @min-[44rem]:order-last",
+            )}
+          >
+            {previewHeader ? (
+              <Collapsible
+                className="relative z-10 gap-0 rounded-2xl bg-transparent px-0 py-0 shadow-xl"
+                defaultOpen
+              >
+                <CollapsibleTrigger className="rounded-2xl px-md py-sm">
+                  {previewHeader}
+                </CollapsibleTrigger>
+                <CollapsibleContent className="rounded-b-2xl text-base">
+                  {preview}
+                </CollapsibleContent>
+              </Collapsible>
+            ) : (
+              preview
+            )}
+          </div>
+        )}
       </div>
       {samples}
       {codeControl}
       {code}
-      {onReset && (
+      {options.section && onReset && (
         <Button className="justify-self-start" onClick={onReset} type="button" variant="outline">
           Reset appearance
         </Button>

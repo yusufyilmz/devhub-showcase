@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
 
-import { themeOptions } from "@shared/config/theme";
+import { appearanceOptions } from "@shared/config/theme";
 
 // Storybook coerces bare numbers and drops decimal strings with units from shared URLs.
 export const iconSizes = [12, 16, 20, 24, 32, 40, 48, 64];
@@ -17,12 +17,12 @@ export const settings = {
       toolbar: {
         dynamicTitle: true,
         icon: "paintbrush",
-        items: ["default", ...themeOptions.brand],
+        items: ["default", ...appearanceOptions.brand],
       },
     },
     iconColor: {
       description: "Icon color",
-      toolbar: { dynamicTitle: true, icon: "star", items: [...themeOptions["icon-color"]] },
+      toolbar: { dynamicTitle: true, icon: "star", items: [...appearanceOptions["icon-color"]] },
     },
     iconScaling: {
       description: "Icon stroke scaling",
@@ -62,24 +62,24 @@ export const settings = {
       toolbar: {
         dynamicTitle: true,
         icon: "outline",
-        items: [...themeOptions.radius],
+        items: [...appearanceOptions.radius],
       },
     },
     shadow: {
       description: "Shadow",
-      toolbar: { dynamicTitle: true, icon: "contrast", items: [...themeOptions.shadow] },
+      toolbar: { dynamicTitle: true, icon: "contrast", items: [...appearanceOptions.shadow] },
     },
     spacing: {
       name: "Density",
       toolbar: {
         dynamicTitle: true,
         icon: "grow",
-        items: [...themeOptions.spacing],
+        items: [...appearanceOptions.spacing],
       },
     },
     theme: {
       description: "Interface theme",
-      toolbar: { dynamicTitle: true, icon: "component", items: [...themeOptions.theme] },
+      toolbar: { dynamicTitle: true, icon: "component", items: [...appearanceOptions.theme] },
     },
   },
   initialGlobals: {

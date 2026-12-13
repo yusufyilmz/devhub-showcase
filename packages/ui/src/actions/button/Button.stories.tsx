@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery, VariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { Button } from "./Button";
 import type { ButtonAppearance, ButtonEffect, ButtonMotion } from "./index";
@@ -146,69 +146,99 @@ export const AllVariants: ButtonStory = {
   ...buttonStory,
   parameters: { layout: "padded" },
   render: () => (
-    <VariantGallery
-      variants={[
-        ...compactVariants.map(
-          (variant) =>
+    <GroupedVariantGallery
+      groups={[
+        [
+          "Variants",
+          [
+            ...compactVariants.map(
+              (variant) =>
+                [
+                  `Variant · ${variant}`,
+                  <Button key={`Variant · ${variant}`} variant={variant}>
+                    Save changes
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Text sizes",
+          [
+            ...compactSizes.map(
+              (size) =>
+                [
+                  `Size · ${size}`,
+                  <Button key={`Size · ${size}`} size={size} variant="default">
+                    Save changes
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Icon sizes",
+          [
+            ...compactIconSizes.map(
+              (size) =>
+                [
+                  `Size · ${size}`,
+                  <Button
+                    aria-label={`Add project (${size})`}
+                    key={`Size · ${size}`}
+                    size={size}
+                    variant="default"
+                  >
+                    <Plus aria-hidden="true" />
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "States",
+          [
             [
-              `Variant · ${variant}`,
-              <Button key={`Variant · ${variant}`} variant={variant}>
+              "Disabled",
+              <Button disabled key="Disabled">
                 Save changes
               </Button>,
-            ] as const,
-        ),
-        ...compactSizes.map(
-          (size) =>
+            ],
             [
-              `Size · ${size}`,
-              <Button key={`Size · ${size}`} size={size} variant="default">
+              "Loading",
+              <Button key="Loading" loading loadingLabel="Saving changes">
                 Save changes
               </Button>,
-            ] as const,
-        ),
-        ...compactIconSizes.map(
-          (size) =>
+            ],
+          ],
+        ],
+        [
+          "Icon placement",
+          [
             [
-              `Size · ${size}`,
-              <Button
-                aria-label={`Add project (${size})`}
-                key={`Size · ${size}`}
-                size={size}
-                variant="default"
-              >
-                <Plus aria-hidden="true" />
+              "Start icon",
+              <Button key="Start icon" startIcon={<Plus aria-hidden="true" />}>
+                Add project
               </Button>,
-            ] as const,
-        ),
-        [
-          "Disabled",
-          <Button disabled key="Disabled">
-            Save changes
-          </Button>,
-        ],
-        [
-          "Loading",
-          <Button key="Loading" loading loadingLabel="Saving changes">
-            Save changes
-          </Button>,
-        ],
-        [
-          "Start icon",
-          <Button key="Start icon" startIcon={<Plus aria-hidden="true" />}>
-            Add project
-          </Button>,
-        ],
-        [
-          "End icon",
-          <Button endIcon={<ArrowUpRight aria-hidden="true" />} key="End icon">
-            Open project
-          </Button>,
+            ],
+            [
+              "End icon",
+              <Button endIcon={<ArrowUpRight aria-hidden="true" />} key="End icon">
+                Open project
+              </Button>,
+            ],
+          ],
         ],
         [
           "Unstyled",
-          <Button key="Unstyled" unstyled>
-            Save changes
-          </Button>,
+          [
+            [
+              "Unstyled",
+              <Button key="Unstyled" unstyled>
+                Save changes
+              </Button>,
+            ],
+          ],
         ],
       ]}
     />
@@ -703,92 +733,127 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
   ...expressiveButtonStory,
   parameters: { layout: "padded" },
   render: () => (
-    <VariantGallery
-      variants={[
-        ...variants.map(
-          (variant) =>
+    <GroupedVariantGallery
+      groups={[
+        [
+          "Variants",
+          [
+            ...variants.map(
+              (variant) =>
+                [
+                  `Variant · ${variant}`,
+                  <Button key={`Variant · ${variant}`} variant={variant}>
+                    Continue
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Sizes",
+          [
+            ...sizes.map(
+              (size) =>
+                [
+                  `Size · ${size}`,
+                  <Button key={`Size · ${size}`} size={size} variant="default">
+                    Continue
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Appearances",
+          [
+            ...appearances.map(
+              (appearance) =>
+                [
+                  `Appearance · ${appearance}`,
+                  <Button
+                    appearance={appearance}
+                    key={`Appearance · ${appearance}`}
+                    variant={
+                      appearance === "glass" || appearance === "luminous" ? "secondary" : "primary"
+                    }
+                  >
+                    Continue
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Effects",
+          [
+            ...effects.map(
+              (effect) =>
+                [
+                  `Effect · ${effect}`,
+                  <Button effect={effect} key={`Effect · ${effect}`}>
+                    Continue
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Motion",
+          [
+            ...motions.map(
+              (motion) =>
+                [
+                  `Motion · ${motion}`,
+                  <Button key={`Motion · ${motion}`} motion={motion}>
+                    Continue
+                  </Button>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "States",
+          [
             [
-              `Variant · ${variant}`,
-              <Button key={`Variant · ${variant}`} variant={variant}>
+              "Disabled",
+              <Button disabled key="Disabled">
                 Continue
               </Button>,
-            ] as const,
-        ),
-        ...sizes.map(
-          (size) =>
+            ],
             [
-              `Size · ${size}`,
-              <Button key={`Size · ${size}`} size={size} variant="default">
+              "Loading",
+              <Button key="Loading" loading loadingLabel="Working…">
                 Continue
               </Button>,
-            ] as const,
-        ),
-        ...appearances.map(
-          (appearance) =>
+            ],
+          ],
+        ],
+        [
+          "Icon placement",
+          [
             [
-              `Appearance · ${appearance}`,
+              "Start icon",
+              <Button key="Start icon" startIcon={<Plus aria-hidden="true" />}>
+                Add project
+              </Button>,
+            ],
+            [
+              "End icon",
+              <Button endIcon={<ArrowUpRight aria-hidden="true" />} key="End icon">
+                Open project
+              </Button>,
+            ],
+            [
+              "Both icons",
               <Button
-                appearance={appearance}
-                key={`Appearance · ${appearance}`}
-                variant={
-                  appearance === "glass" || appearance === "luminous" ? "secondary" : "primary"
-                }
+                endIcon={<ArrowUpRight aria-hidden="true" />}
+                key="Both icons"
+                startIcon={<Plus aria-hidden="true" />}
               >
-                Continue
+                Add project
               </Button>,
-            ] as const,
-        ),
-        ...effects.map(
-          (effect) =>
-            [
-              `Effect · ${effect}`,
-              <Button effect={effect} key={`Effect · ${effect}`}>
-                Continue
-              </Button>,
-            ] as const,
-        ),
-        ...motions.map(
-          (motion) =>
-            [
-              `Motion · ${motion}`,
-              <Button key={`Motion · ${motion}`} motion={motion}>
-                Continue
-              </Button>,
-            ] as const,
-        ),
-        [
-          "Disabled",
-          <Button disabled key="Disabled">
-            Continue
-          </Button>,
-        ],
-        [
-          "Loading",
-          <Button key="Loading" loading loadingLabel="Working…">
-            Continue
-          </Button>,
-        ],
-        [
-          "Start icon",
-          <Button key="Start icon" startIcon={<Plus aria-hidden="true" />}>
-            Add project
-          </Button>,
-        ],
-        [
-          "End icon",
-          <Button endIcon={<ArrowUpRight aria-hidden="true" />} key="End icon">
-            Open project
-          </Button>,
-        ],
-        [
-          "Both icons",
-          <Button
-            endIcon={<ArrowUpRight aria-hidden="true" />}
-            key="Both icons"
-            startIcon={<Plus aria-hidden="true" />}
-          >
-            Add project
-          </Button>,
+            ],
+          ],
         ],
       ]}
     />

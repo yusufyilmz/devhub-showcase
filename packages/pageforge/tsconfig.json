@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/apps/*": ["../../apps/my-dev-studio/apps/*"],
+      "@/env": ["../../apps/my-dev-studio/env.ts"],
+      "@/services/*": ["../../apps/my-dev-studio/services/*"],
+      "@/services/pageforge/*": ["./reference/studio/services/*"],
+      "@/views/*": ["../../apps/my-dev-studio/views/*"],
+      "@/views/pageforge/*": ["./reference/studio/views/*"]
+    },
+    "types": ["node"]
+  },
+  "extends": "@shared/typescript-config/react-library.json",
+  "include": ["src/**/*.ts", "reference/**/*.ts", "reference/**/*.tsx"]
+}

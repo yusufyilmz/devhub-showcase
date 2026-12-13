@@ -6,7 +6,7 @@ import { expect, fn } from "storybook/test";
 import { themeOptions } from "@shared/config/theme";
 import { portfolioAccents } from "@shared/types";
 
-import { appearanceLabel } from "../../effects/appearance/styles";
+import { appearanceLabel } from "../appearance/styles";
 import { PalettePicker } from "./PalettePicker";
 
 const paletteOptions = (values: readonly string[]) =>

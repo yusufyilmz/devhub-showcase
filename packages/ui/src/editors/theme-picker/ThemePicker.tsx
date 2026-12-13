@@ -6,8 +6,8 @@ import { RotateCcw } from "lucide-react";
 
 import { type PortfolioTheme, portfolioThemes } from "@shared/types";
 
-import { appearancePreviewStyle } from "../../effects/appearance/styles";
 import { Typography } from "../../typography/typography";
+import { portfolioPreviewStyle } from "../appearance/styles";
 import { ChoiceTiles } from "../ChoiceTiles";
 
 export type ThemePickerProps = {
@@ -61,13 +61,13 @@ export function ThemePicker({
           ((selected) =>
             onValueChange(portfolioThemes.find(({ id: themeId }) => themeId === selected)?.id))
         }
-        options={options.map((option, index) => ({
+        options={options.map((option) => ({
           id: option.id,
           label: option.name,
           preview: (
             <span
               className="grid size-10 place-items-center rounded-lg border border-border bg-muted text-base font-semibold"
-              style={appearancePreviewStyle("portfolio-theme", option.id, index)}
+              style={portfolioPreviewStyle(option.id)}
             >
               {option.id === inherited ? <RotateCcw className="size-4" /> : "Aa"}
             </span>

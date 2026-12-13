@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
 import { Media } from "./Media";
 
 const meta = {
@@ -187,57 +187,90 @@ export const AllVariants: Story = {
   },
   render: () => (
     <div className="grid min-w-0 grid-cols-1 gap-lg">
-      <div className="max-w-[54rem]">
+      <section aria-label="Portfolio preview" className="grid min-w-0 max-w-[54rem] gap-sm">
+        <h2 className="text-xl font-semibold">Portfolio preview</h2>
         <Media {...portfolio} />
-      </div>
-      <VariantGallery
-        variants={[
-          ["Cover", <Media key="cover" {...meta.args} />],
-          ["Cover · hover", <Media key="cover-hover" {...meta.args} data-state="cover-hover" />],
-          ["Caption", <Media key="caption" {...meta.args} caption="Atlas interface study." />],
+      </section>
+      <GroupedVariantGallery
+        groups={[
           [
-            "Image error",
-            <Media
-              imageUrl="/missing-cover-for-storybook.jpg"
-              key="image-error"
-              title="Ridgeline portfolio"
-            />,
+            "Covers and captions",
+            [
+              ["Cover", <Media key="cover" {...meta.args} />],
+              [
+                "Cover · hover",
+                <Media key="cover-hover" {...meta.args} data-state="cover-hover" />,
+              ],
+              ["Caption", <Media key="caption" {...meta.args} caption="Atlas interface study." />],
+            ],
           ],
           [
-            "Video consent and playback",
-            <Media key="video-consent-and-playback" title="Studio tour" youtubeId="dQw4w9WgXcQ" />,
+            "Video",
+            [
+              [
+                "Video consent and playback",
+                <Media
+                  key="video-consent-and-playback"
+                  title="Studio tour"
+                  youtubeId="dQw4w9WgXcQ"
+                />,
+              ],
+              [
+                "Native video",
+                <Media
+                  imageUrl={portfolio.imageUrl}
+                  key="native-video"
+                  title="Studio walkthrough"
+                  videoUrl={new URL("/walkthrough.mp4", document.baseURI).href}
+                />,
+              ],
+            ],
           ],
           [
-            "Native video",
-            <Media
-              imageUrl={portfolio.imageUrl}
-              key="native-video"
-              title="Studio walkthrough"
-              videoUrl={new URL("/walkthrough.mp4", document.baseURI).href}
-            />,
+            "Source links",
+            [
+              [
+                "Social link",
+                <Media
+                  key="social-link"
+                  sourceUrl="https://www.instagram.com/p/ABC123/"
+                  title="Ridgeline portfolio"
+                />,
+              ],
+            ],
           ],
           [
-            "Social link",
-            <Media
-              key="social-link"
-              sourceUrl="https://www.instagram.com/p/ABC123/"
-              title="Ridgeline portfolio"
-            />,
+            "Fallbacks",
+            [
+              [
+                "Image error",
+                <Media
+                  imageUrl="/missing-cover-for-storybook.jpg"
+                  key="image-error"
+                  title="Ridgeline portfolio"
+                />,
+              ],
+              ["Unavailable", <Media key="unavailable" title="This project is offline." />],
+            ],
           ],
-          ["Unavailable", <Media key="unavailable" title="This project is offline." />],
           [
             "Custom media",
-            <Media caption="Brand palette" key="custom-media">
-              <div
-                aria-label="Primary, accent and muted colours"
-                className="grid aspect-video grid-cols-3 overflow-hidden rounded-2xl"
-                role="img"
-              >
-                <div className="bg-primary" />
-                <div className="bg-accent" />
-                <div className="bg-muted" />
-              </div>
-            </Media>,
+            [
+              [
+                "Custom media",
+                <Media caption="Brand palette" key="custom-media">
+                  <div
+                    aria-label="Primary, accent and muted colours"
+                    className="grid aspect-video grid-cols-3 overflow-hidden rounded-2xl"
+                    role="img"
+                  >
+                    <div className="bg-primary" />
+                    <div className="bg-accent" />
+                    <div className="bg-muted" />
+                  </div>
+                </Media>,
+              ],
+            ],
           ],
         ]}
       />

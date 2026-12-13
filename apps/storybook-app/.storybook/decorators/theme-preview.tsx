@@ -1,6 +1,6 @@
 import { type ReactNode, useLayoutEffect, useMemo } from "react";
 
-import { themeOptions } from "@shared/config/theme";
+import { appearanceOptions } from "@shared/config/theme";
 import { StudioRequestProvider } from "@shared/runtime/studio";
 import { LucideProvider } from "@shared/ui/icons";
 
@@ -11,20 +11,20 @@ type ThemeGlobals = Record<string, unknown>;
 function themeAttributes(globals: ThemeGlobals) {
   const requestedSpacing = globals.spacing;
   const spacing =
-    themeOptions.spacing.find((preset) => preset === requestedSpacing) ??
+    appearanceOptions.spacing.find((preset) => preset === requestedSpacing) ??
     (["cozy", "extra", "relaxed", "wide"].includes(String(requestedSpacing))
       ? "spacious"
       : "comfortable");
   return {
-    "data-brand": themeOptions.brand.find((choice) => choice === globals.brand),
+    "data-brand": appearanceOptions.brand.find((choice) => choice === globals.brand),
     "data-icon-color":
-      themeOptions["icon-color"].find((choice) => choice === globals.iconColor) ?? "inherit",
+      appearanceOptions["icon-color"].find((choice) => choice === globals.iconColor) ?? "inherit",
     "data-mode": globals.mode === "dark" ? "dark" : "light",
     "data-motion": globals.motion === "reduced" ? "reduced" : "system",
     "data-radius": String(globals.radius ?? "base"),
-    "data-shadow": themeOptions.shadow.find((choice) => choice === globals.shadow) ?? "soft",
+    "data-shadow": appearanceOptions.shadow.find((choice) => choice === globals.shadow) ?? "soft",
     "data-spacing": spacing,
-    "data-theme": themeOptions.theme.find((choice) => choice === globals.theme) ?? "platform",
+    "data-theme": appearanceOptions.theme.find((choice) => choice === globals.theme) ?? "platform",
   };
 }
 

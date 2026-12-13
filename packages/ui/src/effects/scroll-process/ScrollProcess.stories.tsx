@@ -80,6 +80,11 @@ export const FullPage: Story = {
   ),
 };
 
+export const Sidebar: Story = {
+  args: { variant: "sidebar" },
+  parameters: { layout: "padded" },
+};
+
 export const Playable: Story = {
   args: { label: "How to build a page" },
   parameters: { layout: "fullscreen" },
@@ -94,6 +99,10 @@ export const Playable: Story = {
       "step",
     );
   },
+};
+
+export const ContinuousOrbit: Story = {
+  args: { variant: "continuous-orbit" },
 };
 
 export const TwoSteps: Story = { args: { steps: pilot.slice(0, 2) } };

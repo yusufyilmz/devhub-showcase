@@ -37,12 +37,16 @@ type Story = StoryObj<typeof meta>;
 export const InterfaceThemes: Story = {
   play: async ({ canvasElement }) => {
     for (const mode of ["light", "dark"]) {
-      const backgrounds = appearanceOptions.theme.map((theme) => {
+      const palettes = appearanceOptions.theme.map((theme) => {
         const scope = canvasElement.querySelector(`[data-theme="${theme}"][data-mode="${mode}"]`);
         if (!scope) throw new Error(`Missing ${theme} ${mode}`);
-        return getComputedStyle(scope).backgroundColor;
+        // Some themes intentionally share a canvas color.
+        const colors = getComputedStyle(scope);
+        return [colors.backgroundColor, colors.color, colors.getPropertyValue("--primary")].join(
+          "|",
+        );
       });
-      await expect(new Set(backgrounds).size).toBe(appearanceOptions.theme.length);
+      await expect(new Set(palettes).size).toBe(appearanceOptions.theme.length);
     }
   },
   render: () => (

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { CollectionCard } from "../../cards/card";
 import { ContentTabs } from "../../navigation/tabs";
 import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
@@ -14,7 +15,6 @@ import {
   CarouselPrevious,
   CarouselStatus,
 } from "../carousel/Carousel";
-import { CollectionEntryCard } from "../collection-entry-card";
 import { Masonry } from "../masonry/Masonry";
 import { Timeline, TimelineHeader, TimelineItem } from "../timeline";
 
@@ -108,7 +108,7 @@ export function ItemCollections({
           role="group"
         >
           {items.map((item) => (
-            <CollectionEntryCard {...item} flush key={item.id} />
+            <CollectionCard {...item} flush key={item.id} />
           ))}
         </Masonry>
       );
@@ -183,7 +183,7 @@ export function ItemCollections({
           data-slot="item-collections"
         >
           {items.map((item) => (
-            <CollectionEntryCard
+            <CollectionCard
               {...item}
               elevated={renderer === "cards" && presentation === "default"}
               flush={renderer !== "cards" || presentation === "default"}

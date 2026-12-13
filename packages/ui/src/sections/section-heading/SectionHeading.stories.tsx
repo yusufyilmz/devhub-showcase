@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { SectionHeading } from "./SectionHeading";
 import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.examples";
@@ -316,4 +317,87 @@ export const GradientText: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByText("that move")).toHaveAttribute("data-text-effect", "gradient");
   },
+};
+
+export const AllVariants: Story = {
+  render: (args) => (
+    <GroupedVariantGallery
+      groups={[
+        [
+          "Heading styles",
+          variants
+            .slice(0, 4)
+            .map((variant) => [
+              variant,
+              <SectionHeading {...args} id={variant} key={variant} level={3} variant={variant} />,
+            ]),
+        ],
+        [
+          "Section compositions",
+          [
+            [
+              "Theme accent",
+              <SectionHeading
+                {...args}
+                {...ThemeAccent.args}
+                id="theme-accent"
+                key="theme-accent"
+                level={3}
+              />,
+            ],
+            [
+              "Library",
+              <SectionHeading {...args} {...Library.args} id="library" key="library" level={3} />,
+            ],
+            [
+              "Library stat",
+              <SectionHeading
+                {...args}
+                {...LibraryStat.args}
+                id="library-stat"
+                key="library-stat"
+                level={3}
+              />,
+            ],
+          ],
+        ],
+        [
+          "Content and text treatments",
+          [
+            [
+              "Without eyebrow",
+              <SectionHeading
+                {...args}
+                {...WithoutEyebrow.args}
+                id="without-eyebrow"
+                key="without-eyebrow"
+                level={3}
+              />,
+            ],
+            [
+              "Without description",
+              <SectionHeading
+                {...args}
+                {...WithoutDescription.args}
+                id="without-description"
+                key="without-description"
+                level={3}
+              />,
+            ],
+            [
+              "Gradient text",
+              <SectionHeading
+                {...args}
+                {...GradientText.args}
+                id="gradient-text"
+                key="gradient-text"
+                level={3}
+              />,
+            ],
+          ],
+        ],
+      ]}
+      wide
+    />
+  ),
 };

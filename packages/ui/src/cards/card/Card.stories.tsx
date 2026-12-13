@@ -8,12 +8,11 @@ import {
 } from "../../effects/surface/surface";
 import { Background } from "../../layout/background";
 import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery, VariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { MetricCard } from "../metric-card/MetricCard";
 import { RevealCard } from "../reveal-card/RevealCard";
 import { Card } from "./Card";
-import { SectionCard } from "./SectionCard";
 import type { CardAppearance, CardMotion, CardProps, CardType } from "./types";
 
 const cardStory = {
@@ -27,7 +26,6 @@ const cardStory = {
 const meta = {
   component: Card,
   parameters: { design: figmaDesign("117:474"), layout: "padded" },
-  subcomponents: { SectionCard },
   tags: ["autodocs"],
   title: "UI/Cards/Card",
 } satisfies Meta<typeof Card>;
@@ -343,61 +341,117 @@ export const CustomContent: CardStory = {
 export const AllVariants: CardStory = {
   ...cardStory,
   render: (args) => (
-    <VariantGallery
-      variants={[
-        ...variants.map(
-          (type) =>
-            [
-              `Surface · ${type}`,
-              <Card key={`Surface · ${type}`} {...args} type={type} />,
-            ] as const,
-        ),
-        ...appearances.map(
-          (appearance) =>
-            [
-              `Appearance · ${appearance}`,
-              <Card key={`Appearance · ${appearance}`} {...args} appearance={appearance} />,
-            ] as const,
-        ),
-        ...(["top", "right", "bottom", "left"] as const).map(
-          (accent) =>
-            [
-              `Accent · ${accent}`,
-              <Card key={`Accent · ${accent}`} {...args} accent={accent} />,
-            ] as const,
-        ),
-        ...(["dots", "grid"] as const).map(
-          (pattern) =>
-            [
-              `Pattern · ${pattern}`,
-              <Card key={`Pattern · ${pattern}`} {...args} pattern={pattern} />,
-            ] as const,
-        ),
-        ...effects.map(
-          ([label, recipe]) =>
-            [
-              label,
-              <Card key={label} {...args} {...recipe}>
-                {recipe && "hoverEffect" in recipe ? (
-                  <a className="underline" href="#effect-preview">
-                    Open project
-                  </a>
-                ) : (
-                  args.children
-                )}
-              </Card>,
-            ] as const,
-        ),
-        ["Plain layout", <Card key="Plain layout" {...args} layout="plain" />],
-        ["Custom layout", <Card key="Custom layout" {...CustomContent.args} />],
-        ["Description hidden", <Card key="Description hidden" {...args} showDescription={false} />],
-        ["Body hidden", <Card key="Body hidden" {...args} showBody={false} />],
-        ["Border shimmer", <Card key="Border shimmer" {...args} backdrop="accent" shimmer />],
+    <GroupedVariantGallery
+      groups={[
         [
-          "Interactive lift",
-          <Card asChild interaction="lift" key="Interactive lift">
-            <a href="#project">Explore the project</a>
-          </Card>,
+          "Surfaces",
+          [
+            ...variants.map(
+              (type) =>
+                [
+                  `Surface · ${type}`,
+                  <Card key={`Surface · ${type}`} {...args} type={type} />,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Appearances",
+          [
+            ...appearances.map(
+              (appearance) =>
+                [
+                  `Appearance · ${appearance}`,
+                  <Card key={`Appearance · ${appearance}`} {...args} appearance={appearance} />,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Accents and patterns",
+          [
+            ...(["top", "right", "bottom", "left"] as const).map(
+              (accent) =>
+                [
+                  `Accent · ${accent}`,
+                  <Card key={`Accent · ${accent}`} {...args} accent={accent} />,
+                ] as const,
+            ),
+            ...(["dots", "grid"] as const).map(
+              (pattern) =>
+                [
+                  `Pattern · ${pattern}`,
+                  <Card key={`Pattern · ${pattern}`} {...args} pattern={pattern} />,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Effects and motion",
+          [
+            ...effects.map(
+              ([label, recipe]) =>
+                [
+                  label,
+                  <Card key={label} {...args} {...recipe}>
+                    {recipe && "hoverEffect" in recipe ? (
+                      <a className="underline" href="#effect-preview">
+                        Open project
+                      </a>
+                    ) : (
+                      args.children
+                    )}
+                  </Card>,
+                ] as const,
+            ),
+          ],
+        ],
+        [
+          "Layouts and content",
+          [
+            ["Plain layout", <Card key="Plain layout" {...args} layout="plain" />],
+            ["Custom layout", <Card key="Custom layout" {...CustomContent.args} />],
+            [
+              "Description hidden",
+              <Card key="Description hidden" {...args} showDescription={false} />,
+            ],
+            ["Body hidden", <Card key="Body hidden" {...args} showBody={false} />],
+          ],
+        ],
+        [
+          "Interactive surfaces",
+          [
+            ["Border shimmer", <Card key="Border shimmer" {...args} backdrop="accent" shimmer />],
+            [
+              "Interactive lift",
+              <Card asChild interaction="lift" key="Interactive lift">
+                <a href="#project">Explore the project</a>
+              </Card>,
+            ],
+          ],
+        ],
+        [
+          "Materials",
+          surfaceMaterials.map((material) => [
+            material,
+            <Background className="p-sm" effect="aurora" key={material} radius="xl">
+              <Card {...args} material={material} />
+            </Background>,
+          ]),
+        ],
+        [
+          "Border effects",
+          surfaceBorderEffects.map((borderEffect) => [
+            borderEffect,
+            <Card {...args} borderEffect={borderEffect} key={borderEffect} />,
+          ]),
+        ],
+        [
+          "Compositions",
+          effectCompositionNames.map((composition) => [
+            composition,
+            <Card {...args} composition={composition} key={composition} />,
+          ]),
         ],
       ]}
     />
@@ -426,36 +480,36 @@ export const SurfaceLayouts: CardStory = {
   ),
 };
 
-const sectionCardStory = {
-  args: {
-    children:
-      "Interviews, synthesis and usability tests that turn assumptions into a clear direction.",
-    description: "Understand your audience.",
-    title: "Design research",
-  },
-  render: (args) => <SectionCard {...args} />,
-} satisfies Meta<typeof SectionCard>;
+// const sectionCardStory = {
+//   args: {
+//     children:
+//       "Interviews, synthesis and usability tests that turn assumptions into a clear direction.",
+//     description: "Understand your audience.",
+//     title: "Design research",
+//   },
+//   render: (args) => <SectionCard {...args} />,
+// } satisfies Meta<typeof SectionCard>;
 
-type SectionCardStory = StoryObj<typeof sectionCardStory & { component: typeof SectionCard }>;
+// type SectionCardStory = StoryObj<typeof sectionCardStory & { component: typeof SectionCard }>;
 
-export const SectionCardDefault: SectionCardStory = {
-  ...sectionCardStory,
-};
+// export const SectionCardDefault: SectionCardStory = {
+//   ...sectionCardStory,
+// };
 
-export const SectionCardGlass: SectionCardStory = {
-  ...sectionCardStory,
-  args: { ...sectionCardStory.args, type: "glass" },
-};
+// export const SectionCardGlass: SectionCardStory = {
+//   ...sectionCardStory,
+//   args: { ...sectionCardStory.args, type: "glass" },
+// };
 
-export const SectionCardGradient: SectionCardStory = {
-  ...sectionCardStory,
-  args: { ...sectionCardStory.args, type: "gradient" },
-};
+// export const SectionCardGradient: SectionCardStory = {
+//   ...sectionCardStory,
+//   args: { ...sectionCardStory.args, type: "gradient" },
+// };
 
-export const SectionCardSubtle: SectionCardStory = {
-  ...sectionCardStory,
-  args: { ...sectionCardStory.args, type: "subtle" },
-};
+// export const SectionCardSubtle: SectionCardStory = {
+//   ...sectionCardStory,
+//   args: { ...sectionCardStory.args, type: "subtle" },
+// };
 
 /** Figma `material`: what the card's own surface is made of. */
 export const Materials: CardStory = {

@@ -7,7 +7,7 @@ import {
   type AppearanceMode,
   type AppearancePreference,
   ControlledAppearanceOptions,
-} from "../../effects/appearance/AppearanceOptions";
+} from "../appearance/AppearanceOptions";
 import { CustomizerGroup, type CustomizerGroupName } from "./CustomizerGroup";
 
 const meta = {

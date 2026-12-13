@@ -186,7 +186,26 @@ export const effectGroups = [
 /** Keep themeOptions limited to the original tile picker used by UI v1. */
 export const appearanceOptions = {
   ...themeOptions,
+  ease: ["standard", "emphasized"],
   "effect-intensity": effectIntensities,
+  surface: ["filled", "translucent"],
+  theme: [
+    ...themeOptions.theme,
+    "paper",
+    "graphite",
+    "bloom",
+    "gloom",
+    "ink",
+    "dune",
+    "harbor",
+    "minimal",
+    "business",
+    "ecommerce",
+    "restaurant",
+    "saas",
+    "fitness",
+    "editorial",
+  ],
   ...effectOptions,
 } as const;
 
