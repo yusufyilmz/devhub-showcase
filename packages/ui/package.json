@@ -171,6 +171,7 @@
     "./scheduling-time-window": "./src/planning/availability-schedule/index.ts",
     "./scroll-area": "./src/layout/scroll-area/index.ts",
     "./review-section": "./src/sections/review-section/index.ts",
+    "./review-button": "./src/sections/review-section/index.ts",
     "./scroll-button": "./src/effects/scroll-button/index.ts",
     "./scroll-process": "./src/effects/scroll-process/index.ts",
     "./scroll-progress": "./src/effects/scroll-progress/index.ts",

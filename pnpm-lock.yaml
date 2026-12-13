@@ -1944,6 +1944,9 @@ importers:
       '@shared/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@shared/ui_old':
+        specifier: workspace:*
+        version: link:../../packages/ui_old
       '@turbo/gen':
         specifier: 'catalog:'
         version: 2.11.13(@types/node@26.6.6)
