@@ -5,9 +5,10 @@ import { type ComponentProps, type ReactNode, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button, buttonVariants } from "../../actions/button";
 import { useReturnFocus } from "../../overlays/return-focus";
-import { cn } from "../../theme/cn";
 import { useThemeScope } from "../../theme/theme-scope/context";
 
 export type LightboxItem = {

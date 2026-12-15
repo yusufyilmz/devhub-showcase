@@ -4,7 +4,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { Popover as PopoverPrimitive } from "radix-ui";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { Typography } from "../../typography/typography";
 import { menuShadow } from "../menu-styles";
 import { usePortalScope } from "../portal-scope";

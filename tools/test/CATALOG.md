@@ -23,5 +23,6 @@ No package scripts are declared.
 | `@electric-sql/pglite`      | `0.6.0`          | devDependencies |
 | `@playwright/test`          | `1.65.1`         | devDependencies |
 | `@testing-library/jest-dom` | `8.0.0`          | devDependencies |
+| `esbuild`                   | `0.28.2`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `vitest`                    | `5.1.1`          | devDependencies |

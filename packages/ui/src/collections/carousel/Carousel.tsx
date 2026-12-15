@@ -15,10 +15,11 @@ import {
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import { ProgressSegment } from "../../feedback/progress/Progress";
 import { useMotionPreference } from "../../motion/useMotionPreference";
-import { cn } from "../../theme/cn";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;

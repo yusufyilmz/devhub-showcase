@@ -5,7 +5,8 @@ import type { ComponentProps, ReactNode } from "react";
 import { Check, ChevronRight } from "lucide-react";
 import { Menubar as MenubarPrimitive } from "radix-ui";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { useThemeScope } from "../../theme/theme-scope/context";
 import {
   menuItemClass as itemClass,

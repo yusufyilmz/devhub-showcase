@@ -24,6 +24,7 @@
     "@shared/config": "workspace:*",
     "@shared/env": "workspace:*",
     "@shared/runtime": "workspace:*",
+    "@shared/theme": "workspace:*",
     "@shared/ui": "workspace:*",
     "@shared/ui_old": "workspace:*",
     "@shared/utils": "workspace:*",

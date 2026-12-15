@@ -4,10 +4,28 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { EventCalendar } from "./EventCalendar";
 
+const focusEvent = {
+  date: "2026-12-09",
+  endHour: 16,
+  hour: 14,
+  id: "focus",
+  time: "14:00",
+  title: "Focus time",
+};
 const events = [
-  { date: "2026-12-09", endHour: 16, hour: 14, id: "focus", time: "14:00", title: "Focus time" },
+  focusEvent,
   { completed: false, date: "2026-12-09", id: "release", title: "Prepare release" },
 ];
+
+function moveEvent(source: Element, target: Element) {
+  const data = new Map<string, string>();
+  const dataTransfer = {
+    getData: (type: string) => data.get(type),
+    setData: (type: string, value: string) => data.set(type, value),
+  };
+  fireEvent.dragStart(source, { dataTransfer });
+  fireEvent.drop(target, { dataTransfer });
+}
 
 describe("EventCalendar", () => {
   afterEach(cleanup);
@@ -73,6 +91,68 @@ describe("EventCalendar", () => {
     expect(screen.getByText("14:00–16:00")).toBeTruthy();
     expect(screen.getByText("Anytime")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Prepare release" })).toBeTruthy();
+  });
+
+  it("reports moving an event to a different date and hour in the week", () => {
+    const onMoveEvent = vi.fn();
+    const { container } = render(
+      <EventCalendar
+        events={events}
+        onMoveEvent={onMoveEvent}
+        selectedDate="2026-12-09"
+        view="week"
+      />,
+    );
+
+    const source = screen.getByText("Focus time").closest('[draggable="true"]');
+    const target = container.querySelector('[data-date="2026-12-10"] [data-calendar-hour="10"]');
+    if (!source || !target) throw new Error("Missing draggable event or destination hour");
+    moveEvent(source, target);
+
+    expect(onMoveEvent).toHaveBeenCalledExactlyOnceWith(focusEvent, "2026-12-10", 10);
+  });
+
+  it("reports a date-only move in the month and keeps read-only events fixed", () => {
+    const onMoveEvent = vi.fn();
+    const { container } = render(
+      <EventCalendar
+        canMoveEvent={(event) => event.id === "focus"}
+        events={events}
+        onMoveEvent={onMoveEvent}
+        selectedDate="2026-12-09"
+      />,
+    );
+
+    const source = screen.getByText(/Focus time/);
+    const fixed = screen.getByText("Prepare release");
+    const target = container.querySelector('[data-date="2026-12-10"]');
+    if (!target) throw new Error("Missing destination date");
+
+    expect(source.getAttribute("draggable")).toBe("true");
+    expect(fixed.getAttribute("draggable")).toBeNull();
+    moveEvent(fixed, target);
+    expect(onMoveEvent).not.toHaveBeenCalled();
+    moveEvent(source, target);
+    expect(onMoveEvent).toHaveBeenCalledExactlyOnceWith(focusEvent, "2026-12-10", undefined);
+  });
+
+  it("requests clearing the time when dropping an event in Anytime", () => {
+    const onMoveEvent = vi.fn();
+    render(
+      <EventCalendar
+        events={[focusEvent]}
+        onMoveEvent={onMoveEvent}
+        selectedDate="2026-12-09"
+        view="day"
+      />,
+    );
+
+    const source = screen.getByText("Focus time").closest('[draggable="true"]');
+    const target = screen.getByText("Anytime").nextElementSibling;
+    if (!source || !target) throw new Error("Missing draggable event or Anytime destination");
+    moveEvent(source, target);
+
+    expect(onMoveEvent).toHaveBeenCalledExactlyOnceWith(focusEvent, "2026-12-09", null);
   });
 
   it("lists the selected day under a compact month and completes its tasks", () => {

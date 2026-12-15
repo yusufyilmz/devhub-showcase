@@ -1,6 +1,6 @@
 # Working in DevHub Showcase
 
-These rules apply across this pnpm/Turborepo monorepo. Root `CLAUDE.md` points here. Read the scoped instructions for [MyDevStudio](apps/my-dev-studio/AGENTS.md) or [Mezatonline](apps/mezatonline/AGENTS.md) before editing an app.
+These rules apply across this pnpm/Turborepo monorepo. Root `CLAUDE.md` points here. Read the scoped instructions for [MyDevStudio](apps/my-dev-studio/AGENTS.md) before editing an app.
 
 ## Confirm the checkout
 
@@ -13,8 +13,7 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 ## Quick commands
 
 - MyDevStudio runs on port 3001 with `pnpm dev:studio`. Build with `pnpm build:studio`.
-- Mezatonline runs on port 3100 with `pnpm --filter mezatonline dev`. Build with `pnpm --filter mezatonline build`.
-- Run `pnpm devstudio:db:start` or `pnpm mezatonline:db:start` for the owning local database. Use `db:start:full` when you need Supabase Studio. Run `pnpm storybook` for the current UI and shared theme on port 6006. Use `pnpm storybook:old` on port 6007 only for legacy comparisons and existing Studio views.
+- Run `pnpm devstudio:db:start` for the local Studio database. Use `db:start:full` when you need Supabase Studio. Run `pnpm storybook` for the current UI and shared theme on port 6006. Use `pnpm storybook:old` on port 6007 only for legacy comparisons and existing Studio views.
 - Tests: `pnpm test` (Turbo), `pnpm test:unit` (single Vitest run), `pnpm test:affected` (changed workspaces). One file: `pnpm exec vitest run --project <workspace-name> <file>`.
 - More commands and fixture builds: [development workflow](.agents/skills/mydevstudio-development/references/workflow.md). Workspace sanity check: `node .agents/skills/mydevstudio-development/scripts/check-workspace.mjs`.
 
@@ -28,13 +27,13 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 - Python subprocesses can't find `rg`. Walk the tree with `pathlib` instead.
 - Shared context and hooks: put them in `packages/runtime/src/<domain>` and import them from `@shared/runtime/<domain>`. State providers live there too, next to their context (for example `@shared/runtime/studio`). Keep shared visual components in `packages/ui/src`.
 - Sections: Build shared section primitives in `packages/ui/src/sections`. Each `*Section.tsx` file renders its view directly.
-- For PageForge sections, keep the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, variant checks in `save_site_page` and the [existing renderer](packages/ui_old/src/pageforge/page-composition) aligned. Use [shared section primitives](packages/ui/src/sections) for new UI. Starters live in `packages/lib/src/services/pageforge/block-templates.ts` and use `starter-kit.ts`.
+- Keep PageForge-specific components in [the editor](packages/pageforge/src/editor). For PageForge sections, keep the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, variant checks in `save_site_page` and the [existing renderer](packages/pageforge/src/editor/original/page-composition) aligned. Use [shared section primitives](packages/ui/src/sections) for new UI. Starters live in `packages/pageforge/src/templates/block-templates.ts` and use `starter-kit.ts`.
 - Site images are public only through `private.pageforge_section_asset_ids`, which feeds the publish approval check and the public image list. Any new image field must go through it.
-- Next.js: never call `notFound()` in `apps/my-dev-studio/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.
+- Next.js: never call `notFound()` in `apps/my-dev-studio/src/app/layout.tsx`. Return `null` from the layout lookup and let the route page call `notFound()`. Next 16 tags not-found errors as `NEXT_HTTP_ERROR_FALLBACK;404`, not `NEXT_NOT_FOUND`.
 - Spacing classes are hand-written in `packages/theme/src/tokens/sizing/spacing-utilities.css`. `gap-x-lg`/`gap-y-sm` don't exist and render with no gap, so use `gap-x-(--spacing-lg)`.
 - Storybook's `next/image` stand-in ignores `fill` positioning. Add `absolute inset-0 size-full` to `fill` images.
 - `lucide-react` 1.x has no brand icons (Instagram, YouTube, GitHub…). Use a generic glyph next to the platform name.
-- Views in `apps/my-dev-studio/views` can't import from `app/` (there's no `@/app` alias). Bind server actions in the route `page.tsx` and pass them down as props.
+- Studio features and components receive route-bound Server Actions as props. Bind them in `src/app`.
 - Usernames: new portfolio profiles get a `cv-<uuid>` placeholder from a DB default. Check `isPlaceholderUsername()` before linking to a public URL.
 - Add migrations under the owning app's `supabase/migrations` directory. Use the app-specific local database helpers in the [README](README.md#local-database-commands). Hosted migration changes require explicit approval.
 - Before debugging a red test, run `git status`. Uncommitted work in `packages/ui` can break tests and typechecks.
@@ -51,7 +50,7 @@ Use `symbol` to confirm an exact public export against the manifest and source. 
 
 ## Product direction
 
-For MyDevStudio or PageForge tickets and user-facing pages, read the [Studio product direction](.agents/skills/mydevstudio-product-direction/SKILL.md). For Mezatonline, use its [product baseline](apps/mezatonline/docs/project/01-PRD.md) and [design contract](apps/mezatonline/DESIGN.md). PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. Notion tickets and V12 screens supply scope, content and flow. Extend existing styled compositions with semantic theme tokens. For MyDevStudio, compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/).
+For MyDevStudio or PageForge tickets and user-facing pages, read the [Studio product direction](.agents/skills/mydevstudio-product-direction/SKILL.md). PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. Notion tickets and V12 screens supply scope, content and flow. Extend existing styled compositions with semantic theme tokens. For MyDevStudio, compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/).
 
 ### MyDevStudio page domains
 
@@ -67,9 +66,7 @@ Keep shared components and sections independent of these three domains. For exam
 
 ## Apps and packages
 
-In `apps/my-dev-studio`, keep Next.js entry points in `app/`, app-only screens in `views/`, and app-specific server and API bindings in `services/<domain>/`. Pass fetched data, navigation and actions into views. Keep removed feature folders retired. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`.
-
-Mezatonline routes and actions live in `apps/mezatonline/app/[locale]`, and marketplace screens in `apps/mezatonline/app/views`. Import marketplace services, repositories and Supabase bindings from `@shared/mezatonline-lib`, and interface messages from `@mezatonline/i18n`.
+In `apps/my-dev-studio`, keep Next.js entry points in `src/app`. Colocate app screens, server bindings and tests by domain in `src/features/<domain>`. Use `src/components` and `src/lib` for code shared across app features. Pass fetched data, navigation and actions into screens. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`.
 
 For the remaining owners, see the [workspace map](.agents/skills/mydevstudio-development/references/workspace.md). Workspace manifests under `apps/*`, `packages/*` and `tools/*` declare ownership. Shared packages are named `@shared/<name>`. Use the [placement conventions](docs/conventions.md#where-code-goes) and [architecture](docs/architecture.md) for boundary changes.
 
@@ -130,7 +127,7 @@ Keep secrets, private data, CV content, raw prompts and request bodies out of lo
 
 ## Environment configuration
 
-Studio binds `@shared/env` in `apps/my-dev-studio/env.ts`. Add validated settings in the owning schema and update the applicable environment example. Studio uses `packages/env/src/index.ts`. Mezatonline uses `@shared/env/mezatonline` and its app-local `.env.example`. Expose public keys via `experimental__runtimeEnv`. Preserve local env files and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
+Studio binds `@shared/env` in `apps/my-dev-studio/src/lib/env.ts`. Add validated settings in the owning schema and update the applicable environment example. Studio uses `packages/env/src/index.ts`. Expose public keys via `experimental__runtimeEnv`. Preserve local env files and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
 
 ## Verification gates
 
@@ -146,11 +143,11 @@ Studio binds `@shared/env` in `apps/my-dev-studio/env.ts`. Add validated setting
 
 ### Testing
 
-Colocate same-basename tests and stories with source (including `route.test.ts`). Put cases and lifecycle hooks inside `describe`, helpers at module scope. For Studio browser tests install Chromium with `pnpm exec playwright install chromium`, run `pnpm --filter my-dev-studio build:e2e`, then `pnpm test:e2e`. Mezatonline's unit, local DB and browser suites use [the marketplace testing guide](apps/mezatonline/docs/testing.md). Use fictional fixtures. Report local, hosted and provider verification separately. See [testing](docs/testing.md).
+Colocate same-basename tests and stories with source (including `route.test.ts`). Put cases and lifecycle hooks inside `describe`, helpers at module scope. For Studio browser tests install Chromium with `pnpm exec playwright install chromium`, run `pnpm --filter my-dev-studio build:e2e`, then `pnpm test:e2e`. Use fictional fixtures. Report local, hosted and provider verification separately. See [testing](docs/testing.md).
 
 ### Required manual feature documentation
 
-For every new or changed feature, update its checklist and contents entry in the owning guide ([Studio](docs/testing/manual-testing.md#contents) or [Mezatonline](apps/mezatonline/docs/testing.md#manual-guides)) in the same PR. For a Notion roadmap task also update **How to test**. Record prerequisites, clickable URLs, routes, actions and expected and actual results. Use **Not run** for unexecuted steps. Follow the [manual review contract](.agents/skills/mydevstudio-development/references/manual-feature-review.md).
+For every new or changed feature, update its checklist and contents entry in the [Studio guide](docs/testing/manual-testing.md#contents) in the same PR. For a Notion roadmap task also update **How to test**. Record prerequisites, clickable URLs, routes, actions and expected and actual results. Use **Not run** for unexecuted steps. Follow the [manual review contract](.agents/skills/mydevstudio-development/references/manual-feature-review.md).
 
 ## Pull requests
 

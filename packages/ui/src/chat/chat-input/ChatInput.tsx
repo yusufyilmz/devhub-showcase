@@ -2,8 +2,9 @@
 
 import { type KeyboardEvent, type ReactNode, type RefObject, useRef, useState } from "react";
 
-import { cn } from "cn";
 import { ArrowUp, Square } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";

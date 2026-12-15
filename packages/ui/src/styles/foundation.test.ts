@@ -10,6 +10,19 @@ import { compile } from "@tailwindcss/node";
 const packages = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 describe("UI foundation entry points", () => {
+  it("emits document and browser defaults once in the Studio stylesheet", async () => {
+    const manifest = resolve(packages, "ui_old/package.json");
+    const entry = createRequire(manifest).resolve("@shared/ui_old/globals.css");
+    const compiler = await compile(await readFile(entry, "utf8"), {
+      base: dirname(entry),
+      onDependency() {},
+    });
+    const output = compiler.build([]);
+
+    expect(output.match(/scroll-padding-top: 100px;/g)).toHaveLength(1);
+    expect(output.match(/-moz-osx-font-smoothing: grayscale;/g)).toHaveLength(1);
+  });
+
   it("keeps dark utilities out of a light scope nested in a dark page", async () => {
     const entry = resolve(packages, "ui/src/styles/foundation.css");
     const compiler = await compile(await readFile(entry, "utf8"), {
@@ -33,7 +46,7 @@ describe("UI foundation entry points", () => {
     expect(matches("light")).toBe(false);
   });
 
-  for (const workspace of ["ui_old", "ui"]) {
+  for (const workspace of ["theme", "ui_old", "ui"]) {
     it(`compiles the public @shared/${workspace} foundation with density and mode utilities`, async () => {
       const manifest = resolve(packages, workspace, "package.json");
       const entry = createRequire(manifest).resolve(`@shared/${workspace}/foundation.css`);
@@ -70,6 +83,8 @@ describe("UI foundation entry points", () => {
       }
       expect(output.match(/--clr-sand-100:/g)).toHaveLength(1);
       expect(output.match(/--shadow-md:/g)).toHaveLength(1);
+      expect(output).not.toContain("scroll-padding-top: 100px;");
+      expect(output).not.toContain("-moz-osx-font-smoothing: grayscale;");
       expect(output).toContain("--elevation-contrast: 1;");
       expect(output).toContain("--elevation-contrast: calc(0.5 / 0.12);");
       expect(output).toContain("--elevation-color: var(--clr-black);");

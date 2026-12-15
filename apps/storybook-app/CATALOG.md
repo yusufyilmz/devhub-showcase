@@ -33,7 +33,9 @@ No public package export map or main entry is declared.
 | ---------------------------- | ---------------- | --------------- |
 | `@shared/billing`            | `workspace:*`    | dependencies    |
 | `@shared/config`             | `workspace:*`    | dependencies    |
+| `@shared/pageforge`          | `workspace:*`    | dependencies    |
 | `@shared/runtime`            | `workspace:*`    | dependencies    |
+| `@shared/theme`              | `workspace:*`    | dependencies    |
 | `@shared/types`              | `workspace:*`    | dependencies    |
 | `@shared/ui`                 | `workspace:*`    | dependencies    |
 | `@shared/ui_old`             | `workspace:*`    | dependencies    |

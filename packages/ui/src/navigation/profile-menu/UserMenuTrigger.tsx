@@ -2,8 +2,9 @@ import type { ComponentProps } from "react";
 
 import { ChevronDown } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 import { AccountIdentity } from "../account-identity";
 
 export type UserMenuTriggerLayout = "full" | "compact" | "centered";

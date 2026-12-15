@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 import { OptionSelectorOption, type OptionSelectorOptionProps } from "./OptionSelectorOption";

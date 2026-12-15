@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { DisclosureItem, type DisclosureItemPresentation } from "../disclosure-item";
 import {
   disclosureFrame,

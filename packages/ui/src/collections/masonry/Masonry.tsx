@@ -1,6 +1,6 @@
 import { Children, type ComponentProps } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type MasonryProps = ComponentProps<"div"> & {
   /** Column count at large widths. Narrow screens stack into one column. */

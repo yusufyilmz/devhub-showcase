@@ -2,8 +2,7 @@
 
 import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { cn } from "cn";
-
+import { cn } from "@shared/theme/cn";
 import { Button } from "@shared/ui/button";
 import { Flex } from "@shared/ui/flex";
 import { Separator } from "@shared/ui/separator";

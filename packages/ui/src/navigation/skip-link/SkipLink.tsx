@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type SkipLinkProps = ComponentProps<"a"> & {
   /** Target of the skip, normally the id of the page's main region. */

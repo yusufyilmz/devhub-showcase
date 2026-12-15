@@ -1,14 +1,20 @@
 import { z } from "zod";
 
 import {
+  type PageForgeBuilderKey,
+  type PageForgeBuilderWrite,
   type PageForgeDraft,
   type PageForgePageContent,
   type PageForgePageScope,
   type PageForgeSettings,
   pageForgeAuthoringSlugSchema,
+  pageForgeBuilderKeySchema,
+  pageForgeBuilderSnapshotSchema,
+  pageForgeBuilderWriteSchema,
   pageForgeHandleSchema,
   pageForgePageContentSchema,
-  pageForgePageSchema,
+  pageForgePageDocumentReaderSchema,
+  pageForgePageReaderSchema,
   pageForgeSettingsSchema,
   pageForgeSiteSchema,
   pageForgeUsageSchema,
@@ -24,6 +30,33 @@ export class PageForgeDraftRepository {
     private readonly client: SupabaseDbClient,
     private readonly ownerId: string,
   ) {}
+
+  async readBuilderRecord(input: PageForgeBuilderKey) {
+    const key = pageForgeBuilderKeySchema.parse(input);
+    const { data, error } = await this.client.rpc("pageforge_read_builder_record", {
+      record_kind: key.kind,
+      target_id: key.recordId,
+      target_site: key.siteId,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    if (data === null) return null;
+    const result = pageForgeBuilderSnapshotSchema.parse(data);
+    if (result.record.kind !== key.kind) throw new PageForgePersistenceError("22023");
+    return result;
+  }
+
+  async saveBuilderRecord(input: PageForgeBuilderWrite) {
+    const write = pageForgeBuilderWriteSchema.parse(input);
+    const { data, error } = await this.client.rpc("pageforge_save_builder_record", {
+      base_page_revision: write.basePageRevision,
+      expected_revision: write.expectedRevision,
+      payload: write.record,
+      target_id: write.recordId,
+      target_site: write.siteId,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return revisionSchema.shape.revision.parse(data);
+  }
 
   async usage(siteId?: string) {
     const { data, error } = await this.client.rpc("pageforge_usage", { target_site: siteId });
@@ -223,7 +256,7 @@ export class PageForgeDraftRepository {
     return data.map(({ id, slug, document }) => ({
       id,
       slug,
-      title: pageForgePageSchema.parse(document).title,
+      title: pageForgePageDocumentReaderSchema.parse(document).title,
     }));
   }
 
@@ -264,7 +297,7 @@ export class PageForgeDraftRepository {
     return data;
   }
 
-  async readPage({ siteId, pageId }: PageForgePageScope): Promise<PageForgeDraft | null> {
+  private async loadPage({ siteId, pageId }: PageForgePageScope) {
     const { data, error } = await this.client
       .from("site_pages")
       .select("slug, revision, document, sites!inner(archived_at), site_sections(id, document)")
@@ -276,11 +309,28 @@ export class PageForgeDraftRepository {
       .maybeSingle();
     if (error) throw new PageForgePersistenceError(error.code);
     if (!data) return null;
-    const content = pageForgePageContentSchema.parse({
-      document: data.document,
-      sections: data.site_sections,
-    });
-    return { ...content, revision: data.revision, slug: data.slug };
+    return {
+      content: { document: data.document, sections: data.site_sections },
+      revision: data.revision,
+      slug: data.slug,
+    };
+  }
+
+  /** Read both generations for owner preview. Only readPage may feed the v1 edit service. */
+  async readPreview(scope: PageForgePageScope) {
+    const row = await this.loadPage(scope);
+    if (!row) return null;
+    return { ...row, content: pageForgePageReaderSchema.parse(row.content) };
+  }
+
+  async readPage(scope: PageForgePageScope): Promise<PageForgeDraft | null> {
+    const row = await this.loadPage(scope);
+    if (!row) return null;
+    return {
+      ...pageForgePageContentSchema.parse(row.content),
+      revision: row.revision,
+      slug: row.slug,
+    };
   }
 
   async readRequest({ siteId, pageId }: PageForgePageScope, requestId: string) {

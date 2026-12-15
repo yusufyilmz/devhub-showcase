@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export const statusDotVariants = cva("inline-block size-2.5 shrink-0 rounded-full", {
   defaultVariants: { color: "green" },

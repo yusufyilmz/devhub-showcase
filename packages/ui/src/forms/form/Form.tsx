@@ -12,8 +12,9 @@ import {
   useFormState,
 } from "react-hook-form";
 
-import { cn } from "cn";
 import { Slot } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 import { Label } from "../label";

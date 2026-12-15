@@ -206,6 +206,7 @@
     "./status-indicator": "./src/feedback/status-indicator/index.ts",
     "./steps": "./src/collections/steps/index.ts",
     "./studio-layout": "./src/studio/layout/index.ts",
+    "./studio": "./src/studio/index.ts",
     "./switch": "./src/forms/switch/index.ts",
     "./tabs": "./src/navigation/tabs/index.ts",
     "./tag": "./src/feedback/tag/index.ts",

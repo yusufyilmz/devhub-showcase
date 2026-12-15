@@ -1,0 +1,244 @@
+"use client";
+import styles from "./inspector.module.css";
+
+import { createContext, type ReactNode, useContext } from "react";
+
+import type { PageForgePageDraft, PageForgeSectionTheme } from "@shared/types/page";
+import { updateAppearance } from "@shared/ui/appearance";
+import { Button } from "@shared/ui/button";
+import { ChevronDown, Palette, RotateCcw } from "@shared/ui/icons";
+import { Input } from "@shared/ui/input";
+import { LayoutPicker } from "@shared/ui/layout-picker";
+import { ThemeCustomizer } from "@shared/ui/theme-customizer";
+
+import { type ThemeContext, themeInheritance } from "../../pages/theme-inheritance";
+import { presetValues, resetThemeSetting } from "./theme-inheritance";
+
+export const ThemeParents = createContext<ThemeContext | null>(null);
+
+function useThemeFields(
+  theme: PageForgeSectionTheme,
+  write: (value: PageForgeSectionTheme) => void,
+  block = false,
+) {
+  const context = useContext(ThemeParents);
+  if (!context) return {};
+  const { values, sources } = themeInheritance(context, theme, block, presetValues);
+  function renderField(key: keyof PageForgeSectionTheme, label: string, control: ReactNode) {
+    const changed = theme[key] !== undefined && !(key === "mode" && theme.mode === "system");
+    const parent = sources[key] ?? "site";
+    return (
+      <div className={styles.setting} data-setting={key} key={key}>
+        <div data-setting-header="">
+          <span aria-hidden="true">{label}</span>
+          <span data-changed={changed}>{changed ? "Changed here" : `From ${parent}`}</span>
+          <Button
+            aria-label={`Reset ${label} to inherited value`}
+            disabled={!changed}
+            onClick={() => write(resetThemeSetting(theme, key))}
+            presentation="icon"
+            size="sm"
+            title={
+              changed ? `Reset ${label} to the value from ${parent}` : `Inherited from ${parent}`
+            }
+            type="button"
+            variant="ghost"
+          >
+            <RotateCcw aria-hidden="true" />
+          </Button>
+        </div>
+        {control}
+      </div>
+    );
+  }
+  return { renderField, values };
+}
+
+type Section = PageForgePageDraft["sections"][number];
+export function sectionName(section: Section) {
+  const d = section.document;
+  if (d.kind === "cta") return d.heading || d.label;
+  return d.kind === "composition" ? d.header?.title || d.name || "Section" : d.heading || d.kind;
+}
+export function Field({
+  label,
+  value,
+  write,
+}: {
+  label: string;
+  value?: string;
+  write: (value: string) => void;
+}) {
+  return (
+    <label className="grid gap-xs text-sm">
+      {label}
+      <Input onChange={(event) => write(event.target.value)} value={value ?? ""} />
+    </label>
+  );
+}
+export const appearanceTools = [
+  "Theme",
+  "Color",
+  "Font",
+  "Spacing",
+  "Surface",
+  "Motion",
+  "Effects",
+  "Layout",
+] as const;
+export type Category = (typeof appearanceTools)[number];
+
+type Scope = "site" | "page" | "section" | "block";
+export function StylePicker({
+  theme = {},
+  write,
+  category,
+  select,
+  layout,
+  scope = "block",
+}: {
+  theme?: PageForgeSectionTheme;
+  write: (value: PageForgeSectionTheme) => void;
+  category?: Category;
+  select?: (category: Category) => void;
+  layout?: ReactNode;
+  scope?: Scope;
+}) {
+  const { values, renderField } = useThemeFields(theme, write, scope === "block");
+  const title = {
+    block: "Block theme",
+    page: "Page theme",
+    section: "Section theme",
+    site: "Site theme",
+  }[scope];
+  const controls = (
+    <div className={styles.theme}>
+      <ThemeCustomizer
+        activeCategory={category === "Spacing" ? "Size" : category}
+        description={
+          {
+            block: "Only this block changes. Defaults follow the section.",
+            page: "Applies to sections that follow this page.",
+            section: "Only this section changes. Defaults follow the page.",
+            site: "Defaults for every page and section. Local overrides stay in place.",
+          }[scope]
+        }
+        inheritedValues={values}
+        layoutControls={layout}
+        mode={theme.mode && theme.mode !== "system" ? theme.mode : values?.mode}
+        navigation="builder"
+        onCategoryChange={(next) => select?.(next === "Size" ? "Spacing" : next)}
+        onModeChange={(mode) =>
+          write(mode === "system" ? resetThemeSetting(theme, "mode") : { ...theme, mode })
+        }
+        onValueChange={(key, value) =>
+          write(
+            renderField && value === undefined
+              ? resetThemeSetting(theme, key)
+              : updateAppearance(theme, key, value),
+          )
+        }
+        renderField={renderField}
+        systemModeLabel={scope === "site" ? "System" : scope === "page" ? "Default" : "Inherit"}
+        title={title}
+        values={theme}
+        viewport="compact"
+      />
+      <Button
+        disabled={!Object.values(theme).some(Boolean)}
+        onClick={() => write({})}
+        variant="outline"
+      >
+        Reset {scope} theme
+      </Button>
+    </div>
+  );
+  return category ? (
+    controls
+  ) : (
+    <details>
+      <summary data-menu-row="">
+        <Palette />
+        <span className="flex-1">Appearance</span>
+        <ChevronDown />
+      </summary>
+      {controls}
+    </details>
+  );
+}
+
+type Diagram = "single" | "stack" | "row" | "grid" | "split" | "tight" | "normal" | "roomy";
+export function LayoutSample({ layout, width }: { layout: Diagram; width?: number }) {
+  const count = layout === "single" ? 1 : layout === "split" ? 2 : layout === "grid" ? 4 : 3;
+  return (
+    <span
+      aria-hidden="true"
+      className={styles.diagram}
+      data-diagram={layout}
+      style={
+        layout === "split" && width
+          ? { gridTemplateColumns: `${width}fr ${100 - width}fr` }
+          : undefined
+      }
+    >
+      {["a", "b", "c", "d"].slice(0, count).map((id) => (
+        <i key={id} />
+      ))}
+    </span>
+  );
+}
+export function VisualPicker<T extends Diagram>({
+  name,
+  options,
+  value,
+  choose,
+}: {
+  name: string;
+  options: readonly T[];
+  value: string;
+  choose: (id: T) => void;
+}) {
+  return (
+    <LayoutPicker
+      className={options.length === 3 ? styles.trio : styles.tiles}
+      onValueChange={(id) => {
+        const option = options.find((opt) => opt === id);
+        if (option) choose(option);
+      }}
+      options={options.map((id) => ({
+        id,
+        label: id.charAt(0).toUpperCase() + id.slice(1),
+        preview: <LayoutSample layout={id} />,
+      }))}
+      title={name}
+      value={value}
+      viewport="compact"
+    />
+  );
+}
+const spacing = { normal: "comfortable", roomy: "spacious", tight: "compact" } as const;
+export function SpacingPicker({
+  name,
+  theme,
+  write,
+}: {
+  name: string;
+  theme?: PageForgeSectionTheme;
+  write: (value: PageForgeSectionTheme) => void;
+}) {
+  const { values, renderField } = useThemeFields(theme ?? {}, write);
+  const selected = theme?.spacing ?? values?.spacing;
+  const control = (
+    <VisualPicker
+      choose={(id) => write({ ...theme, spacing: spacing[id] })}
+      name={name}
+      options={["tight", "normal", "roomy"] as const}
+      value={selected === "compact" ? "tight" : selected === "spacious" ? "roomy" : "normal"}
+    />
+  );
+  return renderField ? renderField("spacing", name, control) : control;
+}
+
+export function isCategory(value: string | null): value is Category {
+  return appearanceTools.some((name) => value === name);
+}

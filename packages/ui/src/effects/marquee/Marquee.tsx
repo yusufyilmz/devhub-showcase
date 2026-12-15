@@ -6,10 +6,11 @@ import { type CSSProperties, useState } from "react";
 
 import { Pause, Play } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import { Background } from "../../layout/background";
 import { surfaceText } from "../../layout/background/styles";
-import { cn } from "../../theme/cn";
 import type { MarqueeProps } from "./types";
 
 const presets = {

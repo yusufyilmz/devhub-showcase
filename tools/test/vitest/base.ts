@@ -89,7 +89,7 @@ export const baseConfig = defineConfig({
       },
       {
         find: "@/app",
-        replacement: path.join(repoRoot, "apps/my-dev-studio/app"),
+        replacement: path.join(repoRoot, "apps/my-dev-studio/src/app"),
       },
 
       ...packageFolders.flatMap(exportAliases),

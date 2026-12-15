@@ -43,7 +43,9 @@ No public package export map or main entry is declared.
 | `@shared/i18n`              | `workspace:*`    | dependencies    |
 | `@shared/lib`               | `workspace:*`    | dependencies    |
 | `@shared/notifications`     | `workspace:*`    | dependencies    |
+| `@shared/pageforge`         | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
+| `@shared/theme`             | `workspace:*`    | dependencies    |
 | `@shared/trello`            | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |

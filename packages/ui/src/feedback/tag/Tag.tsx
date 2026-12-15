@@ -3,8 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 
 export const tagVariants = cva(
   "inline-flex max-w-full items-center gap-s rounded-full border font-medium whitespace-nowrap shadow-sm",

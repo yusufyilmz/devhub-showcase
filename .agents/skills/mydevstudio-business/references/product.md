@@ -12,7 +12,7 @@ MyDevStudio lets each account create a portfolio website and a downloadable CV f
 | `/studio/portfolios`          | Membership-restricted portfolio management           |
 | `/portfolios/examples/{slug}` | Fictional examples, not real accounts                |
 
-Routes live in `apps/my-dev-studio/app`. Screens live in `apps/my-dev-studio/views` and data access in `apps/my-dev-studio/services`. The wider PageForge site model is in the [product direction skill](../../mydevstudio-product-direction/references/product-model.md).
+Routes live in `apps/my-dev-studio/src/app`. Screens live in `apps/my-dev-studio/src/features` and data access in `apps/my-dev-studio/src/features`. The wider PageForge site model is in the [product direction skill](../../mydevstudio-product-direction/references/product-model.md).
 
 New users choose a layout, edit their own details, and publish explicitly. Saving a private edit does not make the portfolio public. Missing and private profiles return 404 to public readers. Changing a username changes the public link. Keep the existing reserved-name validation.
 
@@ -24,4 +24,4 @@ Portfolio type (Engineer, Designer, Consultant, Minimal), theme, color mode, acc
 
 Public project views exclude projects marked private, including preview adapters. Custom content is escaped text with validated links. Remote images and media load in the visitor's browser. The app server does not fetch arbitrary user URLs. Social showcases are selected public work, not synchronized account feeds.
 
-Before changing a rule, read `packages/types/src/profile/profile/schema.ts`, the profile services and repositories, the matching route under `apps/my-dev-studio/app`, and the matching view and service under `apps/my-dev-studio/views` and `apps/my-dev-studio/services`. For auth, RLS, or migrations, read the current policies. Use fictional identities in tests and public PR examples.
+Before changing a rule, read `packages/types/src/profile/profile/schema.ts`, the profile services and repositories, the matching route under `apps/my-dev-studio/src/app`, and the matching view and service under `apps/my-dev-studio/src/features` and `apps/my-dev-studio/src/features`. For auth, RLS, or migrations, read the current policies. Use fictional identities in tests and public PR examples.

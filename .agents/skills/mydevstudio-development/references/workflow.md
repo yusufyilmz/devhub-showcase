@@ -3,7 +3,7 @@
 1. Inspect the selected checkout, applicable instructions and existing changes. Use Node from `.nvmrc` and pnpm from the root manifest.
 2. Pick the targeted check for the changed behavior from the [verification gates](../../../../AGENTS.md#verification-gates). Discover the owning Vitest project in its workspace config. For example, `pnpm exec vitest run --project @shared/utils packages/utils/src/helpers/url.test.ts` runs one file from the repository root.
 3. When a persisted field changes, exercise the validator, import/save path and renderer with an older document that omits the field.
-4. For Studio browser tests, build with `pnpm --filter my-dev-studio build:e2e`, then run `pnpm test:e2e`. Playwright starts the app on port 3100 and its fixture transport on 3101. Reserve port 3100 by stopping the Mezatonline dev server before running Studio browser fixtures. Use `pnpm --filter my-dev-studio test:ui` for the separate visual projects.
+4. For Studio browser tests, build with `pnpm --filter my-dev-studio build:e2e`, then run `pnpm test:e2e`. Playwright starts the app on port 3100 and its fixture transport on 3101. Use `pnpm --filter my-dev-studio test:ui` for the separate visual projects.
 5. During implementation use `pnpm check:quick`; after a task use `pnpm verify:affected` and relevant builds. Confirm affected selection or use full checks. For a requested PR, run `pnpm verify`; install Gitleaks for the staged scan. Run `pnpm verify:full` for maintenance audits. Regenerate catalogs explicitly when inputs change. Record actual results, including skipped and blocked checks. See [CI](../../../../.github/workflows/ci.yml) and the [browser workflow](../../../../.github/workflows/e2e.yml) for hosted checks.
 
 ## Command reference
@@ -11,10 +11,7 @@
 | Command | Purpose |
 | --- | --- |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
-| `pnpm --filter mezatonline dev` | Mezatonline on port 3100 |
-| `pnpm --filter mezatonline test` | Marketplace unit tests |
-| `pnpm --filter mezatonline test:db` | Marketplace database tests with local fixtures |
-| `pnpm devstudio:db:start` / `pnpm mezatonline:db:start` | Start the owning local Supabase project |
+| `pnpm devstudio:db:start` | Start the owning local Supabase project |
 | `pnpm storybook` | Current UI and shared theme on port 6006 |
 | `pnpm storybook:old` | Legacy components and existing Studio views on port 6007 |
 | `pnpm --filter storybook-app storybook:clean` | Delete the Storybook optimizer cache |
@@ -53,6 +50,4 @@
 | `pnpm cv:generate` | CV generator; read `turbo/generators` before using it |
 | `pnpm clean` | Package cleanup; read the script before deleting output |
 
-For database status, migrations and full startup use the [database helpers](../../../../README.md#local-database-commands). See [Mezatonline verification](../../../../apps/mezatonline/docs/testing.md) for local database and browser prerequisites.
-
-The root `pnpm start` currently filters the removed `web` package. Use `pnpm --filter my-dev-studio start` until the root script is corrected. Inspect each package.json for its own `build`, `typecheck`, and lint scripts. Do not run fix or clean commands when the task is verification only. Do not commit generated PDFs, reports, or browser captures unless they are the deliverable.
+For database status, migrations and full startup use the [database helpers](../../../../README.md#local-database-commands). The root `pnpm start` currently filters the removed `web` package. Use `pnpm --filter my-dev-studio start` until the root script is corrected. Inspect each package.json for its own `build`, `typecheck`, and lint scripts. Do not run fix or clean commands when the task is verification only. Do not commit generated PDFs, reports, or browser captures unless they are the deliverable.

@@ -4,10 +4,10 @@ import "./palette-picker.css";
 
 import { useId } from "react";
 
-import { cn } from "cn";
 import { Check, RotateCcw } from "lucide-react";
 
 import { type AppearanceValue, interfaceThemePresets } from "@shared/config/theme";
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";
@@ -71,7 +71,11 @@ export function PalettePicker<Value extends string>({
   const name = useId();
   if (variant === "theme" || variant === "tile") {
     return (
-      <fieldset className={cn("palette-picker", className)} data-slot="palette-picker">
+      <fieldset
+        className={cn("palette-picker", className)}
+        data-slot="palette-picker"
+        data-variant={variant}
+      >
         <legend>{label}</legend>
         <div className="palette-grid">
           {options.map((option) =>
@@ -115,6 +119,7 @@ export function PalettePicker<Value extends string>({
         className,
       )}
       data-slot="palette-picker"
+      data-variant={variant}
     >
       <legend className="float-left w-full text-base font-semibold">{label}</legend>
       <div className={cn("flex flex-wrap", variant === "chip" ? "gap-xs" : "gap-1")}>

@@ -84,7 +84,7 @@ Use the exact utilities declared in [spacing-utilities.css](../../packages/theme
 
 For density-aware spacing, match the comfortable value in [spacing.css](../../packages/theme/src/tokens/sizing/spacing.css). At a 16px root, 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px map to `xs` / `s` / `sm` / `md` / `lg` / `xl` / `2xl` / `3xl`. Keep the variable form for missing combinations such as `gap-y-(--spacing-sm)`, `pb-(--spacing-s)` and `ml-(--spacing-md)`. Preserve zero, auto, fixed geometry, deliberate offsets and sizes without an exact match.
 
-Use the [UI v2 class merger](../../packages/ui/src/theme/cn.ts) for named spacing and caller overrides. Check computed styles at compact, comfortable and spacious densities. Verify that `gap-0`, `p-0` and axis-specific spacing still win. Check for clipping, overflow and changes to hit targets.
+Use the [shared class merger](../../packages/theme/src/utils/cn.ts) for named spacing and caller overrides. Check computed styles at compact, comfortable and spacious densities. Verify that `gap-0`, `p-0` and axis-specific spacing still win. Check for clipping, overflow and changes to hit targets.
 
 ## 3. Compare Figma bindings with the active theme
 

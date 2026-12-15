@@ -8,7 +8,7 @@ import { SortableList } from "../editors/sortable-list";
 import { Progress } from "../feedback/progress";
 import { Dialog, DialogContent, DialogTrigger } from "../overlays/dialog";
 import { Typography } from "../typography/typography";
-import { Agenda, type AgendaEntry } from "./agenda";
+import { Agenda, type AgendaEntryItem } from "./agenda";
 import { SchedulingAvailabilityDay, SchedulingTimeWindow } from "./availability-schedule";
 import { BoardCard, BoardColumn } from "./board";
 import { type CalendarEvent, EventCalendar, type EventCalendarView } from "./event-calendar";
@@ -283,7 +283,7 @@ export function FitnessStatus() {
   );
 }
 
-const dayEntries: AgendaEntry[] = calendarEvents
+const dayEntries: AgendaEntryItem[] = calendarEvents
   .filter((event) => event.date === selected)
   .map((event: CalendarEvent) => ({
     completable: event.completed !== undefined,
@@ -292,7 +292,7 @@ const dayEntries: AgendaEntry[] = calendarEvents
     time: event.time ?? "Anytime",
     title: event.title,
   }));
-const agendaEntries: AgendaEntry[] = [
+const agendaEntries: AgendaEntryItem[] = [
   ...dayEntries.slice(0, 3),
   {
     detail: "Shared with the team",

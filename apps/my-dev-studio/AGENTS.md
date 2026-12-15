@@ -1,6 +1,8 @@
+# MyDevStudio app
+
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -8,20 +10,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## MyDevStudio app
-
 This file applies to `apps/my-dev-studio` only. Package name `my-dev-studio`. The longer map is [Developing the MyDevStudio app](../../.agents/skills/developing-my-dev-studio-app/SKILL.md). Product notes are indexed in [docs/dev-studio](../../docs/dev-studio/README.md).
 
 ### Where code goes
 
 Stop at the first yes. The full decision list is [docs/conventions.md](../../docs/conventions.md#where-code-goes).
 
-1. A URL, metadata file, or HTTP handler belongs under `app/`: `page`, `route`, `actions`, and other Next.js page variants only.
-2. A screen used only by this app belongs under `views/<domain>`.
-3. Calling or combining services, including API and server functions for this app, belongs in `services/<domain>`.
+1. A URL, metadata file, or HTTP handler belongs under `src/app`: `page`, `route`, `actions`, and other Next.js page variants only.
+2. Feature-specific screens, server bindings, contracts and their tests belong together in `src/features/<domain>`.
+3. App-wide UI belongs in `src/components`. App-wide infrastructure belongs in `src/lib`.
 4. Reusable UI belongs in `@shared/ui`. Reusable services belong in `@shared/lib`. Generic helpers belong in `@shared/utils`.
 
-Do not add a file that only re-exports a shared component. Do not recreate removed `features/home`, `features/reviews`, `features/portfolio`, `features/platform`, or `features/chat` folders. There is no `lib` folder here and no `apps/web` package.
+Import shared components from their public package exports.
+
+Outside `src/app`, use PascalCase for JSX files, such as `StudioHome.tsx`, and kebab-case for plain TypeScript, such as `get-home-links.ts`. Colocated JSX tests and stories use the component name. Files in `src/app` follow Next.js naming conventions.
 
 The local Supabase config and migration history live in `supabase/`. Run `pnpm devstudio:db:start` from the repository root.
 
@@ -38,7 +40,7 @@ The local Supabase config and migration history live in `supabase/`. Run `pnpm d
 pnpm --filter my-dev-studio dev
 pnpm --filter my-dev-studio typecheck
 pnpm --filter my-dev-studio build
-pnpm exec vitest run --project unit apps/my-dev-studio/services/assistant/studio-assistant.test.ts
+pnpm exec vitest run --project my-dev-studio apps/my-dev-studio/src/features/assistant/studio-assistant.test.ts
 ```
 
 Colocate `route.test.ts` with `route.ts`. Browser tests live in `uitests/e2e/` and screenshot tests in `uitests/visual/`. Use fixtures, not production Supabase, Stripe, OpenAI, or Redis.

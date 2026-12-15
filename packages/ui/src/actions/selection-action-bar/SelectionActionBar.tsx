@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
 import { LayoutTemplate } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 

@@ -1,0 +1,337 @@
+import { readdir, readFile } from "node:fs/promises";
+
+import { describe, expect, it } from "vitest";
+
+import { PGlite } from "@electric-sql/pglite";
+
+import { pageForgeBuilderRecordSchema } from "@shared/types/page";
+
+const owner = "10000000-0000-4000-8000-000000000001";
+const other = "10000000-0000-4000-8000-000000000002";
+const site = "10000000-0000-4000-8000-000000000003";
+const page = "10000000-0000-4000-8000-000000000004";
+const id = (n: number) => `20000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const leaf = {
+  binding: { collection: "journal", entry: "summer", field: "title", kind: "post" },
+  body: "Fallback",
+  id: id(2),
+  kind: "text",
+};
+const group = { children: [leaf], id: id(3), kind: "group", layout: "grid" };
+const section = {
+  document: { content: [group], kind: "composition", schemaVersion: 2 },
+  id: id(1),
+};
+const placement = {
+  id: id(4),
+  presentation: { surface: "plain", variant: "composition", width: "contained" },
+  sectionId: section.id,
+  visible: false,
+};
+const row = { id: id(5), slots: [{ id: id(6), placements: [placement] }] };
+const draft = {
+  kind: "page",
+  page: { document: { groups: [row], schemaVersion: 2, title: "New" }, sections: [section] },
+  schemaVersion: 1,
+};
+
+async function seed(db: PGlite) {
+  await db.exec(`
+    create schema auth; create schema private; create role anon; create role authenticated; create role service_role;
+    grant usage on schema auth to authenticated;
+    create table auth.users(id uuid primary key);
+    create table public.portfolio_profiles(id text primary key, owner_id uuid, username text unique);
+    create table private.portfolio_username_aliases(username text primary key, profile_id text);
+    create table public.billing_entitlements(account_id uuid primary key, plan text, status text, period_start timestamptz, period_end timestamptz);
+    create function auth.uid() returns uuid language sql stable as $$
+      select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+    $$;
+ `);
+  const folder = new URL("../migrations/", import.meta.url);
+  const files = (await readdir(folder))
+    .filter(
+      (f) =>
+        f.includes("_pageforge_") ||
+        /_(reserved_handles|handle_claims|handle_path_integrity).sql$/.test(f),
+    )
+    .sort();
+  for (const file of files) await db.exec(await readFile(new URL(file, folder), "utf8"));
+  await db.exec(`
+   insert into auth.users values ('${owner}'), ('${other}');
+   insert into public.sites (id,owner_id,settings) values ('${site}','${owner}','{"schemaVersion":1,"title":"Test","theme":"light","homePageId":null,"navigation":[]}');
+   insert into public.site_pages (id,site_id,owner_id,slug,document) values ('${page}','${site}','${owner}','about','{"schemaVersion":1,"layout":"flow","placements":[],"title":"Old"}');
+   insert into private.pageforge_collections(site_id,owner_id,slug,kind,title,page_ids)
+     values ('${site}','${owner}','journal','post','Journal','{${page}}');
+   insert into private.pageforge_entries(site_id,collection,slug,document) values ('${site}','journal','summer','{}');
+   set role authenticated; set request.jwt.claim.sub='${owner}';
+ `);
+}
+
+describe("Private builder storage", () => {
+  it("isolates owners, protects the original page and rejects stale or invalid writes", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const save = (revision: number, record: unknown = draft, base = 1) =>
+        db.query("select public.pageforge_save_builder_record($1,$2,$3,$4,$5) as revision", [
+          site,
+          page,
+          revision,
+          base,
+          JSON.stringify(record),
+        ]);
+      const read = async () =>
+        (
+          await db.query<{ saved: unknown }>(
+            "select public.pageforge_read_builder_record($1,$2,'page') as saved",
+            [site, page],
+          )
+        ).rows[0]?.saved;
+      for (const record of [
+        { kind: "site", schemaVersion: 1, theme: { brand: "copper" } },
+        { ...draft, kind: "page-template", name: "Journal" },
+        { kind: "section-template", name: "Featured", schemaVersion: 1, section },
+        { kind: "group-template", name: "Posts", schemaVersion: 1, section },
+      ]) {
+        const payload = pageForgeBuilderRecordSchema.parse(record);
+        const result = await db.query(
+          "select public.pageforge_save_builder_record($1,$2,0,null,$3) as revision",
+          [site, record.kind === "site" ? site : id(10), JSON.stringify(payload)],
+        );
+        expect(result.rows).toEqual([{ revision: 1 }]);
+      }
+      expect((await save(0, pageForgeBuilderRecordSchema.parse(draft))).rows).toEqual([
+        { revision: 1 },
+      ]);
+      expect(await read()).toMatchObject({ basePageRevision: 1, record: draft, revision: 1 });
+      await expect(save(0)).rejects.toMatchObject({ code: "40001" });
+      await expect(save(1, { ...draft, schemaVersion: 3 })).rejects.toMatchObject({
+        code: "22023",
+      });
+      await expect(save(1, draft, 2)).rejects.toMatchObject({ code: "40001" });
+      for (const changes of [
+        { cover: { alt: "Unapproved", assetId: id(9), enabled: false } },
+        { content: [{ ...group, children: [{ ...group, children: [group] }] }] },
+        { content: [{ ...leaf, kind: "composition" }] },
+        { content: [{ ...leaf, binding: { ...leaf.binding, entry: "unknown" } }] },
+        { content: [{ collectionId: id(12), id: id(11), kind: "widget" }] },
+      ]) {
+        const changed = { ...section, document: { ...section.document, ...changes } };
+        await expect(
+          save(1, { ...draft, page: { ...draft.page, sections: [changed] } }),
+        ).rejects.toMatchObject({ code: "22023" });
+      }
+      await expect(
+        save(1, { ...draft, page: { ...draft.page, sections: [] } }),
+      ).rejects.toMatchObject({ code: "22023" });
+      for (const invalidRow of [
+        { ...row, leftPercent: 70 },
+        { ...row, pinSlotId: id(7) },
+        { ...row, id: placement.id },
+        {
+          ...row,
+          slots: [
+            {
+              id: id(6),
+              placements: [
+                { ...placement, presentation: { ...placement.presentation, variant: "prose" } },
+              ],
+            },
+          ],
+        },
+      ]) {
+        const document = { ...draft.page.document, groups: [invalidRow] };
+        await expect(
+          save(1, { ...draft, page: { ...draft.page, document } }),
+        ).rejects.toMatchObject({ code: "22023" });
+      }
+      await expect(
+        db.query("select * from private.pageforge_builder_records"),
+      ).rejects.toMatchObject({ code: "42501" });
+      await db.exec(
+        "reset role; update private.pageforge_rollout set writes_enabled=false; set role authenticated",
+      );
+      await expect(save(1)).rejects.toMatchObject({ code: "PFG02" });
+      await db.exec(
+        "reset role; update private.pageforge_rollout set writes_enabled=true; set role authenticated",
+      );
+      expect((await save(1)).rows).toEqual([{ revision: 2 }]);
+      expect(
+        (await db.query("select revision,document->>'title' as title from public.site_pages")).rows,
+      ).toEqual([{ revision: 1, title: "Old" }]);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      expect(await read()).toBeNull();
+      await expect(save(2)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec("set role anon");
+      await expect(read()).rejects.toMatchObject({ code: "42501" });
+      await expect(save(2)).rejects.toMatchObject({ code: "42501" });
+      await db.exec("reset role");
+      expect((await db.query("select * from private.pageforge_releases")).rows).toEqual([]);
+      await db.exec(
+        `reset role; update public.site_pages set archived_at=now(); set role authenticated; set request.jwt.claim.sub='${owner}'`,
+      );
+      expect(await read()).toBeNull();
+      await expect(save(2)).rejects.toMatchObject({ code: "P0002" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+});
+
+describe("Reviewed grouped releases", () => {
+  it("publishes only the reviewed visible tree and restores an earlier snapshot", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.exec(
+        `reset role; update public.sites set handle='olive-example',settings=jsonb_set(settings,'{homePageId}',to_jsonb('${page}'::text)); set role authenticated`,
+      );
+      const review = async () =>
+        (
+          await db.query<{ token: string }>(
+            "select public.pageforge_release_review($1)->>'token' token",
+            [site],
+          )
+        ).rows[0]?.token;
+      const change = async (token: string | undefined, restore?: string) =>
+        (
+          await db.query<{ release: string }>(
+            "select public.pageforge_change_release($1,$2,$3,gen_random_uuid(),$4)->>'releaseId' as release",
+            [site, restore ? "restore" : "publish", token, restore ?? null],
+          )
+        ).rows[0]?.release;
+      const read = async () =>
+        (
+          await db.query<{ content: unknown }>(
+            "select public.pageforge_read_release('olive-example','')->'content' content",
+          )
+        ).rows[0]?.content;
+      async function save(rev: number, title: string, linkHidden = false) {
+        const next = structuredClone(draft);
+        next.page.document.title = title;
+        const p = next.page.document.groups[0]?.slots[0]?.placements[0];
+        if (!p) throw new Error("Missing fixture");
+        p.visible = true;
+        const payload = {
+          ...next,
+          page: {
+            ...next.page,
+            sections: [
+              {
+                ...section,
+                document: {
+                  ...section.document,
+                  content: [
+                    group,
+                    { body: "Private note", enabled: false, id: id(42), kind: "text" },
+                  ],
+                  footer: linkHidden
+                    ? {
+                        actions: [
+                          {
+                            destination: { nodeId: id(42), type: "node" },
+                            id: id(43),
+                            kind: "button",
+                            label: "Read note",
+                          },
+                        ],
+                        enabled: true,
+                      }
+                    : undefined,
+                },
+              },
+            ],
+          },
+        };
+        await db.query("select public.pageforge_save_builder_record($1,$2,$3,1,$4)", [
+          site,
+          page,
+          rev,
+          JSON.stringify(pageForgeBuilderRecordSchema.parse(payload)),
+        ]);
+      }
+      const old = await review();
+      await db.exec(`reset role;
+        insert into private.pageforge_assets (id,site_id,owner_id,label,rendition)
+        select key::uuid,'${site}','${owner}','Test image',decode('89504e470d0a1a0a'||repeat('00',40),'hex')
+        from unnest(array['${id(51)}','${id(52)}']) key;
+        set role authenticated`);
+      await save(0, "First");
+      await expect(change(old)).rejects.toMatchObject({ code: "40001" });
+      const beforeTheme = await review();
+      await db.exec(
+        `update public.sites set settings=settings || '{"appearance":{"font":"serif","brand":"copper"}}'::jsonb where id='${site}'`,
+      );
+      await expect(change(beforeTheme)).rejects.toMatchObject({ code: "40001" });
+      const first = await change(await review());
+      expect(first).toBeTruthy();
+      const releasedBrand = async () =>
+        (
+          await db.query<{ brand: string }>(
+            "select public.pageforge_read_release('olive-example','')#>>'{settings,appearance,brand}' brand",
+          )
+        ).rows[0]?.brand;
+      expect(await releasedBrand()).toBe("copper");
+      await db.exec(`update public.sites set settings=settings - 'appearance' where id='${site}'`);
+      expect(await releasedBrand()).toBe("copper");
+      const published = await read();
+      expect(published).toMatchObject({ document: { schemaVersion: 2, title: "First" } });
+      expect(JSON.stringify(published)).not.toContain("Private note");
+      expect(JSON.stringify(published)).toContain("Fallback");
+      await save(1, "Second");
+      expect(await read()).toEqual(published);
+      await change(await review());
+      expect(await read()).toMatchObject({ document: { title: "Second" } });
+      await change(await review(), first);
+      expect(await read()).toEqual(published);
+      const withMedia = structuredClone(draft);
+      const placement = withMedia.page.document.groups[0]?.slots[0]?.placements[0];
+      if (!placement) throw new Error("Missing placement");
+      placement.visible = true;
+      const image = (n: number, enabled: boolean) => ({
+        enabled,
+        id: id(n + 10),
+        kind: "media",
+        media: { alt: "Kitchen", assetId: id(n) },
+      });
+      const mediaSection = {
+        ...section,
+        document: {
+          ...section.document,
+          content: [{ ...group, children: [image(51, true), image(52, false)] }],
+        },
+      };
+      const payload = pageForgeBuilderRecordSchema.parse({
+        ...withMedia,
+        page: { ...withMedia.page, sections: [mediaSection] },
+      });
+      await db.query("select public.pageforge_save_builder_record($1,$2,2,1,$3)", [
+        site,
+        page,
+        JSON.stringify(payload),
+      ]);
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      expect(await read()).toEqual(published);
+      await db.exec(
+        `reset role; update private.pageforge_assets set approved_at=now() where id='${id(51)}'; set role authenticated`,
+      );
+      await change(await review());
+      const publicResult = await db.query<{ snapshot: unknown }>(
+        "select public.pageforge_read_release('olive-example','') snapshot",
+      );
+      expect(publicResult.rows[0]?.snapshot).toMatchObject({ assets: [id(51)] });
+      expect(JSON.stringify(publicResult.rows)).not.toContain(id(52));
+      const before = await read();
+      await save(3, "Hidden link", true);
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      expect(await read()).toEqual(before);
+      await save(4, "Valid");
+      await db.exec(
+        "reset role;update public.site_pages set revision=revision+1;set role authenticated",
+      );
+      await expect(change(await review())).rejects.toMatchObject({ code: "40001" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+});

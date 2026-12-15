@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd ../.. && pnpm --filter my-dev-studio build",
+  "buildCommand": "node scripts/prepare-vercel-assets.mjs && cd ../.. && pnpm --filter my-dev-studio build",
   "framework": "nextjs",
   "git": {
     "deploymentEnabled": {

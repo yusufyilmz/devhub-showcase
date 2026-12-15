@@ -1004,6 +1004,20 @@ export interface Database {
       [_ in never]: never;
     };
     Functions: {
+      pageforge_read_builder_record: {
+        Args: { target_site: string; target_id: string; record_kind: string };
+        Returns: Json;
+      };
+      pageforge_save_builder_record: {
+        Args: {
+          target_site: string;
+          target_id: string;
+          expected_revision: number;
+          base_page_revision: number | null;
+          payload: Json;
+        };
+        Returns: number;
+      };
       save_site_page: {
         Args: {
           edit_request: Json;

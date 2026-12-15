@@ -4,18 +4,14 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 
 | Change | Entry point |
 | --- | --- |
-| Route, metadata or transport | [Studio routes](../../../../apps/my-dev-studio/app) |
-| App-only screen or request binding | [Studio views](../../../../apps/my-dev-studio/views) and [services](../../../../apps/my-dev-studio/services) |
+| Route, metadata or transport | [Studio routes](../../../../apps/my-dev-studio/src/app) |
+| App-only screen or request binding | [Studio features](../../../../apps/my-dev-studio/src/features) |
 | Portable UI, sections or editors | [UI source](../../../../packages/ui/src) and [public exports](../../../../packages/ui/package.json) |
 | Theme variables and foundations | [Theme source](../../../../packages/theme/src) |
 | Validated document or API contract | [Shared types](../../../../packages/types/src) |
 | Assistant workflow or CV generation | [Assistant source](../../../../packages/assistant/src) |
 | Persistence, publication or calendar service | [Lib services](../../../../packages/lib/src/services) |
 | Interface locale and translated labels | [Shared i18n](../../../../packages/i18n/src) |
-| Marketplace routes, locale or screens | [Mezatonline routes and views](../../../../apps/mezatonline/app) and [messages](../../../../packages/mezatonline-i18n) |
-| Marketplace operations or Supabase bindings | [Mezatonline backend](../../../../packages/mezatonline-lib) |
-| App database configuration or migrations | [MyDevStudio Supabase](../../../../apps/my-dev-studio/supabase) or [Mezatonline Supabase](../../../../apps/mezatonline/supabase) |
-| Browser tests | [Studio fixtures](../../../../apps/my-dev-studio/uitests) and [Mezatonline tests](../../../../apps/mezatonline/tests) |
 
 Keep UI callbacks and fixtures independent of request credentials. Bind session, navigation and transport in the app.
 

@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { effectCompositionNames } from "../../effects/surface/surface";
 import type { EffectComposition } from "../../effects/surface/types";

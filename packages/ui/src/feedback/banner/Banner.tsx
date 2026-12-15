@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info } from "lucide-react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export const bannerVariants = cva(
   "flex w-full items-center gap-s rounded-xl border bg-card px-sm py-s text-sm leading-4.5 font-medium text-card-foreground shadow-xs",

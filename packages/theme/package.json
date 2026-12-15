@@ -6,6 +6,7 @@
     "**/*.css"
   ],
   "exports": {
+    "./cn": "./src/utils/cn.ts",
     "./foundation.css": "./src/foundation.css",
     "./tokens.css": "./src/tokens/index.css",
     "./platform.css": "./src/tokens/color/platform.css",
@@ -16,6 +17,7 @@
     "./document.css": "./src/foundation/document.css"
   },
   "dependencies": {
+    "cn": "catalog:",
     "shadcn": "catalog:",
     "tailwindcss": "catalog:",
     "tw-animate-css": "catalog:"

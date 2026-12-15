@@ -1,7 +1,8 @@
 import { type ReactNode, useId } from "react";
 
-import { cn } from "cn";
 import { Check } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Input } from "../forms/input";
 import { Label } from "../forms/label";

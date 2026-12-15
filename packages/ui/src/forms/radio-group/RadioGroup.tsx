@@ -2,8 +2,9 @@
 
 import { type ComponentProps, createContext } from "react";
 
-import { cn } from "cn";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 import { radioControlClassName } from "./styles";
 

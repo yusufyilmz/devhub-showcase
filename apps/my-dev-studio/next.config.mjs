@@ -3,7 +3,7 @@ const nextConfig = {
   // TypeScript 7 provides the native CLI rather than the existing JavaScript API.
   experimental: {
     // Server actions default to a 1MB body. The largest action payload is a 3 MB CV upload
-    // (services/cv-import); the 64 KB multipart allowance keeps that request inside the limit.
+    // (src/features/cv); the 64 KB multipart allowance keeps that request inside the limit.
     serverActions: { bodySizeLimit: "4mb" },
     useTypeScriptCli: true,
   },
@@ -33,6 +33,7 @@ const nextConfig = {
     "@shared/config",
     "@shared/types",
     "@shared/lib",
+    "@shared/pageforge",
     "@shared/assistant",
     "@shared/runtime",
     "@shared/utils",

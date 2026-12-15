@@ -5,13 +5,14 @@ import { useContext } from "react";
 
 import { Ellipsis } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
-import { cn } from "../../theme/cn";
 import { navigationMenuShadow } from "../menu-styles";
 import { SidebarCollapsedContext } from "./collapsed-context";
 import { SidebarNavRow } from "./SidebarNavRow";

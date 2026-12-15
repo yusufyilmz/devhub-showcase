@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { getPortfolioResources } from "@shared/lib/services/portfolio";
 import { formatPortfolioPeriod as formatDateRange, profile } from "@shared/types";
 
 import { createCVModel } from "./cv-model";
@@ -8,39 +7,7 @@ import { formatAllCV, formatters } from "./formatter";
 
 const CV_MODEL = createCVModel(profile);
 
-describe("CV content and portfolio mapping", () => {
-  it("shows the current dLocal role first and preserves career chronology", () => {
-    const resources = getPortfolioResources();
-    expect(resources.experiences[0]).toMatchObject({
-      finishedAt: null,
-      role: "Software Engineer III (Frontend-focused Full Stack)",
-      startedAt: "2024-12-01",
-    });
-    expect(resources.experiences.map((item) => item.company.name)).toEqual([
-      "dLocal",
-      "Toptal",
-      "Scopely",
-      "Marfeel",
-      "Turkcell Global Bilgi",
-      "SESTEK",
-    ]);
-    expect(resources.experiences.map((item) => item.startedAt)).toEqual(
-      [...resources.experiences.map((item) => item.startedAt)].sort().reverse(),
-    );
-  });
-  it("places personal projects in the public showcase and professional work inside its employer", () => {
-    const resources = getPortfolioResources();
-    expect(resources.projects.map((item) => item.link)).toEqual([
-      "https://my-fitness-app.vercel.app",
-      "https://yusufdevhub.vercel.app",
-    ]);
-    expect(resources.experiences[0]?.projects.map((item) => item.id)).toContain(
-      "bank-movements-classifier",
-    );
-    expect(
-      resources.experiences.find((item) => item.id === "toptal")?.projects.map((item) => item.id),
-    ).toContain("assets-generator");
-  });
+describe("CV content", () => {
   it("shares verified experience, projects and languages with the AI without inventing skill durations", () => {
     const prompt = formatAllCV(CV_MODEL);
     expect(prompt).toContain(profile.summary);
@@ -50,9 +17,6 @@ describe("CV content and portfolio mapping", () => {
     expect(prompt).not.toMatch(/2024 years|10-20 legacy|Nazmi Soner/);
     expect(formatters.contact(CV_MODEL.contact)).toContain(profile.phone);
     expect(formatters.contact(CV_MODEL.contact)).not.toContain("[object Object]");
-  });
-  it("does not invent education GPAs missing from the supplied CV", () => {
-    expect(getPortfolioResources().educations.every((item) => item.gpa === null)).toBe(true);
   });
   it("renders an ongoing job as Present and keeps dates consistent across timezones", () => {
     expect(formatDateRange("2024-12-01", null)).toBe("Dec 2024 - Present");

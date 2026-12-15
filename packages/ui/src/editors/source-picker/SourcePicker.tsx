@@ -2,8 +2,9 @@
 
 import { type ReactNode, useId } from "react";
 
-import { cn } from "cn";
 import { FileText } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Checkbox } from "../../forms/checkbox";
 import { Input } from "../../forms/input";

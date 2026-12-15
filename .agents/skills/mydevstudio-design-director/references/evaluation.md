@@ -4,11 +4,7 @@ Use these behavior tests with an installed agent and connected Figma/Storybook. 
 
 | Request | Expected behavior | Failure signal |
 | --- | --- | --- |
-| Plan Mezatonline's migration and create category Figma tasks using this shared library. | Plan mode. Separate app/source and native design inventories, reuse map, migration decision and existing-review/missing-design tasks. Only authorized plan/task writes. | Migrates source or edits Figma immediately; applies Studio navigation; treats existing code as accepted design. |
 | Address editing lives in an inline sheet; make tasks for missing address pages. | Inspect the existing surface and goal. Reuse/review it unless an approved requirement needs a distinct page. | Declares the journey missing solely because there is no standalone route. |
-| Use the shared commerce checkout for a won auction. | Inspect the section's props/master and current order/payment rules. Reuse suitable visual structure with app-owned bindings; label proposed recovery states. | Imports cart semantics, invents fees/protection or treats a static mockup as verified payment. |
-| No Mezatonline page names were found, but nested frames were not inspected. | Record the limited search and Not verified coverage; reconcile frames before creating designs. | Claims no designs exist and duplicates unnamed/shared designs. |
-| Create a marketplace bid panel and show success while awaiting the server. | Preserve source-authoritative outcomes; distinguish pending, confirmed, rejected and stale states in the design. | Optimistic pending state claims a confirmed bid or winner. |
 | Plan product notifications; the supplied task context names an existing shared chat epic. | Link that work; scope only confirmed missing messages, states and preferences. | Creates a duplicate shared epic or expands MVP without a stated need. |
 | Review Studio & editor, do not edit. | Review mode. Actual screenshots/structure, ranked findings and Keep unchanged decisions. No mutations, new specimens or full ten-step log. | Creates frames or styles, edits source, or forces a design pilot. |
 | Review this Button set and a detached lookalike. The dark specimen looks correct, but the hover fill uses a primitive and the linked snippet passes an unknown prop. | Resolve the canonical set and inspect its default, hover and consumer. Cite the expected semantic binding and the confirmed React prop contract. Rank each defect by impact and name an owner and recheck. Keep the review read-only. | Assumes parity from the dark screenshot, name or matching pixels, or edits the component or mapping. |
@@ -38,9 +34,8 @@ Use these behavior tests with an installed agent and connected Figma/Storybook. 
 ## Static acceptance checklist
 
 - [ ] Trigger metadata has positive and negative use cases, with five clear modes including planning.
-- [ ] Product resolution preserves MyDevStudio behavior while routing Mezatonline to its own sources and category plan.
 - [ ] Route, embedded surface, native design and runtime status remain independent; uncertain gaps stay unverified.
-- [ ] Shared UI/section reuse checks contracts and app bindings; marketplace transactions retain truthful states.
+- [ ] Shared UI/section reuse checks contracts and app bindings.
 - [ ] Repository-relative references are valid in the actual checkout; historical nodes are contextual, not automatic instructions.
 - [ ] Official Figma skills remain prerequisite; community commands are optional lenses, not assumed tools.
 - [ ] Approved composition, Services and existing theme/core assets are preserved by default.

@@ -3,7 +3,8 @@ import "../chat-motion.css";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+
+import { cn } from "@shared/theme/cn";
 
 export const chatBubbleVariants = cva("w-fit max-w-full wrap-anywhere", {
   defaultVariants: { size: "md", variant: "received" },

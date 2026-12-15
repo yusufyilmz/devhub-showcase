@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 export type AspectRatioValue = "16:9" | "4:3" | "1:1";
 

@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type FlexDirection = "row" | "column";
 export type FlexGap = "none" | "xs" | "sm" | "md" | "lg" | "xl";

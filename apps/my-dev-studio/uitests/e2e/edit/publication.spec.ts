@@ -125,6 +125,6 @@ test("private saves, explicit snapshots, independent fields, rename and withdraw
     (await visitor.request.get(`http://localhost:3100/${username}-renamed/cv.pdf`)).status(),
   ).toBe(404);
   // Stale-revision conflicts and non-manager denial are server-action results now; they are covered by
-  // services/publication/publication.test.ts rather than by direct POSTs from this spec.
+  // services/profile/publishing/publication.test.ts rather than by direct POSTs from this spec.
   await visitor.close();
 });

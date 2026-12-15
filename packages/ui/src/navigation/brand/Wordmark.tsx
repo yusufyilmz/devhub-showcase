@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 export type WordmarkProps = ComponentProps<"span"> & {
   /** Short initials set in the wordmark, such as "ST". The dot is added by the component. */

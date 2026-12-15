@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 export type AgentAvatarAgent = "studio" | "portfolio" | "fitness";
 

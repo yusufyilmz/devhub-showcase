@@ -57,6 +57,20 @@ describe("RevealCard", () => {
     expect(isFolded(details)).toBe(true);
   });
 
+  it("pins a hovered preview open when the disclosure is clicked", () => {
+    const { container } = render(<RevealCard {...copy} />);
+    const card = container.querySelector("[data-slot='reveal-card']") as HTMLElement;
+    const button = screen.getByRole("button");
+
+    fireEvent.pointerEnter(card, { pointerType: "mouse" });
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(button);
+    fireEvent.pointerLeave(card, { pointerType: "mouse" });
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("collapses on Escape and returns focus to the disclosure button", () => {
     const onExpandedChange = vi.fn();
     const { container } = render(

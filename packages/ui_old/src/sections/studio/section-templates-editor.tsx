@@ -4,7 +4,7 @@ import "./section-templates-editor.css";
 
 import { useEffect, useState } from "react";
 
-import { importPageForge, parseSectionFile } from "@shared/lib/services/pageforge-import";
+import { importPageForge, parseSectionFile } from "@shared/pageforge/portfolio";
 import { useSectionLibrary } from "@shared/runtime/studio";
 import {
   applySectionTemplate,

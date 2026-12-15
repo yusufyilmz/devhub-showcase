@@ -17,12 +17,12 @@ Package `@shared/auth` in `packages/auth`.
 
 | App file | Role |
 | --- | --- |
-| `apps/my-dev-studio/services/admin/get-auth-handlers.ts` | Builds handlers with portfolio paths and `requireWorkspace` |
-| `apps/my-dev-studio/services/admin/get-auth.ts` | Workspace guard used after identity exists |
-| `apps/my-dev-studio/app/auth/callback/route.ts` | Callback route |
-| `apps/my-dev-studio/app/login/actions.ts` | Google start |
-| `apps/my-dev-studio/app/api/auth/session/route.ts` | Session |
-| `apps/my-dev-studio/app/login/page.tsx` | Login page |
+| `apps/my-dev-studio/src/features/auth/get-auth-handlers.ts` | Builds handlers with portfolio paths and `requireWorkspace` |
+| `apps/my-dev-studio/src/features/auth/get-auth.ts` | Workspace guard used after identity exists |
+| `apps/my-dev-studio/src/app/(platform)/auth/callback/route.ts` | Callback route |
+| `apps/my-dev-studio/src/app/(platform)/login/actions.ts` | Google start |
+| `apps/my-dev-studio/src/app/api/auth/session/route.ts` | Session |
+| `apps/my-dev-studio/src/app/(platform)/login/page.tsx` | Login page |
 
 Keep login presentation in the app view or shared UI. Pass actions from the login route.
 

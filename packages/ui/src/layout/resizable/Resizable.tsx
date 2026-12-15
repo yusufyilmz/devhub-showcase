@@ -3,8 +3,9 @@
 import type { ReactNode } from "react";
 import { Group, type Layout, Panel, Separator } from "react-resizable-panels";
 
-import { cn } from "cn";
 import { GripVerticalIcon } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 export type ResizableOrientation = "horizontal" | "vertical";
 /** `default` gives the first panel a narrow share; `resized` splits the space evenly. */

@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";

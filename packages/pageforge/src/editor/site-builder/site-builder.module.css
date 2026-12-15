@@ -1,0 +1,259 @@
+.site {
+  --rail: 4.25rem;
+  --tool-position: fixed;
+  --tool-top: calc(var(--studio-masthead-height, 4.5rem) + 1.25rem);
+  --drawer-height: calc(100dvh - var(--tool-top) - 1rem);
+  min-height: calc(100dvh - var(--studio-masthead-height, 4.5rem));
+  padding: clamp(0.85rem, 3vw, 3rem);
+  padding-right: calc(var(--rail) + 1rem);
+  background:
+    radial-gradient(
+      ellipse 75% 30rem at 40% 0%,
+      color-mix(in srgb, var(--primary) 12%, transparent),
+      transparent
+    ),
+    var(--background);
+}
+.site [data-shell] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  max-width: 70rem;
+  margin: auto;
+}
+.site p {
+  font-size: 0.92rem;
+  color: var(--muted-foreground);
+}
+.site header,
+.site [data-actions],
+.site [data-title],
+.site header p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+.site header {
+  gap: 1.25rem;
+  justify-content: space-between;
+}
+.site header > div:first-child {
+  min-width: 0;
+}
+.site header a:first-child:has(+ h1) {
+  padding-left: 0;
+}
+.site h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.site section {
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  scroll-margin-top: 6rem;
+  box-shadow: var(--shadow-sm);
+}
+.site [id="pages"] {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: 0 12px 50px color-mix(in srgb, var(--primary) 7%, transparent);
+}
+.site small {
+  padding: 0.25rem 0.55rem;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  vertical-align: middle;
+  background: var(--muted);
+  border-radius: var(--radius-pill, 2rem);
+}
+.site [data-page-grid] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+.site [data-page] {
+  --inset: clamp(0.8rem, 2vw, 1.3rem);
+  position: relative;
+  min-width: 0;
+  padding: var(--inset);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+}
+.site [data-page]:has([data-title] a:is(:hover, :focus-visible)) {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent),
+    var(--shadow-md);
+}
+.site [data-thumbnail] {
+  aspect-ratio: 16 / 10;
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) var(--inset);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.site [data-thumbnail] iframe {
+  display: block;
+  width: 250%;
+  max-width: none;
+  height: 250%;
+  border: none;
+  transform: scale(0.4);
+  transform-origin: top left;
+}
+.site [data-title] a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+.site [data-page-actions] {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.site [data-home="true"] {
+  background: color-mix(in srgb, var(--primary) 5%, var(--background));
+}
+.site [data-title] {
+  flex-wrap: nowrap;
+  gap: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.site [data-title] > svg {
+  flex-shrink: 0;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0.65rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.site [data-page] a {
+  max-width: 100%;
+  min-height: 2.5rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.site [data-drawer-body] > div:not([hidden]),
+.site nav,
+.site [data-new-page] {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.site [data-drawer-body] :is(section, form, div, fieldset, input, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+.site [data-drawer-body] section {
+  padding: 0;
+  overflow-wrap: anywhere;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.site [data-drawer-body] [data-slot="select-trigger"] {
+  width: 100%;
+}
+.site [data-drawer-body] section + section {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.site [data-drawer-body] h2 {
+  font-size: 0.94rem;
+}
+.site [data-drawer-body] p {
+  font-size: 0.84rem;
+}
+.site details {
+  padding: 0.7rem;
+  margin: 0;
+  font-size: 0.88rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.site details + details {
+  margin-top: 0.6rem;
+}
+.site summary {
+  font-weight: 550;
+  cursor: pointer;
+}
+.site [data-new-page] {
+  padding-top: 0.75rem;
+}
+@media (max-width: 64rem) {
+  .site {
+    padding-right: clamp(0.85rem, 3vw, 3rem);
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 44rem) {
+  .site [data-actions] a,
+  .site [data-page] a[data-slot="button"] {
+    padding-inline: 0.6rem;
+    font-size: 0.83rem;
+  }
+}
+.site [data-drawer-body] :is(nav a, summary) {
+  display: flex;
+  gap: var(--spacing-s);
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+.site [data-drawer-body] summary::-webkit-details-marker {
+  display: none;
+}
+.site [data-drawer-body] :is(nav a, summary) svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+.site [data-drawer-body] :is(nav a, summary) svg:last-child {
+  margin-left: auto;
+}
+.site [data-drawer-body] details[open] > summary svg:last-child {
+  transform: rotate(90deg);
+}
+.site [data-drawer-body] details[open] {
+  border-color: var(--primary);
+}
+.site [data-drawer-body] section > h2 {
+  padding-bottom: var(--spacing-s);
+  font-size: 1.04rem;
+  border-bottom: 1px solid var(--border);
+}
+.site [data-drawer-body] [data-image-row] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding: var(--spacing-s);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.site [data-image-row] > span {
+  flex: 1 0 75%;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.site [data-drawer-body] :is(form button[type="submit"], form > div:has(> button[type="submit"])) {
+  width: 100%;
+}

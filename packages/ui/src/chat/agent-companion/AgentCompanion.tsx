@@ -4,8 +4,9 @@ import "./agent-companion.css";
 
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
-import { cn } from "cn";
 import { ArrowLeftRight, MoveDiagonal } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";

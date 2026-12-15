@@ -1,7 +1,8 @@
-export { Agenda, type AgendaEntry, type AgendaProps } from "./Agenda";
-export { EventList, type EventListItem, type EventListProps } from "./EventList";
+export { Agenda, type AgendaEntryItem, type AgendaProps } from "./Agenda";
 export {
-  SchedulingAgendaEntry,
-  type SchedulingAgendaEntryProps,
-  type SchedulingAgendaEntryState,
-} from "./SchedulingAgendaEntry";
+  AgendaEntry as SchedulingAgendaEntry,
+  AgendaEntry,
+  type AgendaEntryProps,
+  type AgendaEntryState,
+} from "./AgendaEntry";
+export { EventList, type EventListItem, type EventListProps } from "./EventList";

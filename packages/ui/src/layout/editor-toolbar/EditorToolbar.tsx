@@ -11,9 +11,10 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import { Toolbar } from "../../actions/toolbar";
-import { cn } from "../../theme/cn";
 
 export const editorSaveStatuses = [
   "draft",

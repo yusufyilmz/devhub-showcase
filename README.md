@@ -1,10 +1,8 @@
 # devhub-showcase
 
-DevHub Showcase contains two Next.js apps with separate Supabase projects and a Storybook workspace for shared UI.
+DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
 
 - **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/mydevstudio-product-direction/references/product-model.md).
-
-- **Mezatonline** ([`apps/mezatonline`](apps/mezatonline/README.md)) is a bilingual auction marketplace with catalog browsing, bidding and seller tools. See the [product baseline](apps/mezatonline/docs/project/01-PRD.md).
 
 [MyDevStudio](https://mydevstudio.vercel.app) · [My Fitness Studio](https://myfitnessstudio.vercel.app) · [Yusuf's portfolio](https://yusufdevhub.vercel.app) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -43,22 +41,22 @@ pnpm dev:setup
 pnpm --filter my-dev-studio dev
 ```
 
-MyDevStudio serves <http://localhost:3001>. For Mezatonline on <http://127.0.0.1:3100>, follow its [local setup](apps/mezatonline/docs/development.md#first-run). `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
+MyDevStudio serves <http://localhost:3001>. `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
 
 For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `pnpm devstudio:db:start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
 
 ### Local database commands
 
-Run database helpers from the repository root. MyDevStudio uses API/Postgres ports 54321/54322. Mezatonline uses 55321/55322. Start and restart skip Supabase Studio and the image transformation service. Stop the project's stack before switching between startup modes.
+Run database helpers from the repository root. MyDevStudio uses API/Postgres ports 54321/54322. Start and restart skip Supabase Studio and the image transformation service. Stop the project's stack before switching between startup modes.
 
-| Action                  | MyDevStudio                    | Mezatonline                      |
-| ----------------------- | ------------------------------ | -------------------------------- |
-| Start                   | `pnpm devstudio:db:start`      | `pnpm mezatonline:db:start`      |
-| Start with all services | `pnpm devstudio:db:start:full` | `pnpm mezatonline:db:start:full` |
-| Status                  | `pnpm devstudio:db:status`     | `pnpm mezatonline:db:status`     |
-| Apply local migrations  | `pnpm devstudio:db:migrate`    | `pnpm mezatonline:db:migrate`    |
-| Stop                    | `pnpm devstudio:db:stop`       | `pnpm mezatonline:db:stop`       |
-| Restart                 | `pnpm devstudio:db:restart`    | `pnpm mezatonline:db:restart`    |
+| Action                  | Command                        |
+| ----------------------- | ------------------------------ |
+| Start                   | `pnpm devstudio:db:start`      |
+| Start with all services | `pnpm devstudio:db:start:full` |
+| Status                  | `pnpm devstudio:db:status`     |
+| Apply local migrations  | `pnpm devstudio:db:migrate`    |
+| Stop                    | `pnpm devstudio:db:stop`       |
+| Restart                 | `pnpm devstudio:db:restart`    |
 
 ### Application environment
 
@@ -93,13 +91,11 @@ Run these from the repository root.
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
 | `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
 | `pnpm test` / `pnpm test:watch` | Unit tests / watch mode |
-| `pnpm --filter mezatonline test` | Mezatonline unit tests |
 | `pnpm test:coverage` | V8 coverage for the configured source subset |
 | `pnpm build` | Full workspace production build |
-| `pnpm build:studio` / `pnpm build:mezatonline` | Production build for one app |
+| `pnpm build:studio` | MyDevStudio production build |
 | `pnpm build:storybook` | Static Storybook build |
-| `pnpm test:db:mezatonline` | Marketplace database tests (local fixtures required) |
-| `pnpm test:e2e` / `pnpm --filter mezatonline test:e2e` | MyDevStudio / Mezatonline Playwright suites |
+| `pnpm test:e2e` | MyDevStudio Playwright suite |
 | `pnpm test:e2e:report` | Open the Studio browser test report |
 | `pnpm storybook` | Storybook for shared UI on port 6006 |
 | `pnpm cv:generate` | Generate a local PDF from a public profile |
@@ -108,17 +104,15 @@ See [testing](docs/testing.md) for browser prerequisites and coverage limitation
 
 ## Architecture
 
-Next.js App Router and React run in a pnpm/Turborepo workspace. TypeScript, Biome and Tailwind CSS support both apps. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml); internal dependencies use `workspace:*`.
+Next.js App Router and React run in a pnpm/Turborepo workspace. The app uses TypeScript, Biome and Tailwind CSS. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml); internal dependencies use `workspace:*`.
 
 | Location | Responsibility |
 | --- | --- |
 | `apps/my-dev-studio` | Portfolio routes, server adapters, metadata, and composition |
-| `apps/mezatonline` | Marketplace routes, public and account views, and app theme |
 | `apps/storybook-app` | Storybook for shared UI |
 | `packages/config` | Profile types, portfolio themes, section metadata, and page copy |
 | `packages/i18n` | English and Turkish message catalogs and locale helpers |
 | `packages/lib` | Shared database access, repositories, validation, and Fitness persistence |
-| `packages/mezatonline-lib`, `packages/mezatonline-i18n` | Marketplace services, Supabase bindings and localized messages |
 | `packages/auth` | Shared sign-in helpers |
 | `packages/ui` | Controls, sections, layout, theme tokens, and global CSS |
 | `packages/runtime` | Browser hooks and client stores, including appearance preferences |
@@ -129,9 +123,9 @@ Next.js App Router and React run in a pnpm/Turborepo workspace. TypeScript, Biom
 | `packages/env` | Shared environment schema and validation |
 | `packages/assistant` | Studio, portfolio, and fitness assistant compositions, plus CV PDFs |
 | `packages/utils` | Logging and generic utilities |
-| `apps/my-dev-studio/supabase`, `apps/mezatonline/supabase` | App-owned configuration and migration history |
+| `apps/my-dev-studio/supabase` | App-owned configuration and migration history |
 
-Each app uses its own Supabase configuration for authentication and persistence. Prisma is not used. Install, check and build commands do not apply migrations. The published main profile, when configured, supplies the original portfolio content and chat context; bundled content supplies the supported fallback. Named private or missing profiles must never fall back to another person's data. A Fitness account is the same signed-in user, with its own plans and tasks.
+MyDevStudio uses Supabase for authentication and persistence. Prisma is not used. Install, check and build commands do not apply migrations. The published main profile, when configured, supplies the original portfolio content and chat context; bundled content supplies the supported fallback. Named private or missing profiles must never fall back to another person's data. A Fitness account is the same signed-in user, with its own plans and tasks.
 
 ## Documentation
 
@@ -142,7 +136,6 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 | Guide | Read it for |
 | --- | --- |
 | [Studio features](docs/features.md) | MyDevStudio capabilities, flows and limitations |
-| [Mezatonline docs](apps/mezatonline/docs/README.md) | Marketplace setup, architecture and tests |
 | [Architecture](docs/architecture.md) | Package boundaries, data flow and trust boundaries |
 | [Contributing](CONTRIBUTING.md) | Setup, development workflow and PR expectations |
 | [Testing](docs/testing.md) | Verification commands, coverage and debugging |
@@ -185,7 +178,7 @@ The generator does not overwrite existing output. See [personal workspaces](/doc
 
 [CI / CD](.github/workflows/ci.yml) runs code quality, unit tests, the production build and the Storybook build in separate jobs. The `Verify` job requires the unit, production build and Storybook build jobs. The [Studio browser workflow](.github/workflows/e2e.yml) has its own reports and runs without blocking verification.
 
-The checked-in workflow can deploy MyDevStudio on eligible pushes to `main` after verification. See the [repository deployment guide](docs/deployments.md) and [Mezatonline hosting notes](apps/mezatonline/docs/deployments.md) for each app's setup.
+The checked-in workflow can deploy MyDevStudio on eligible pushes to `main` after verification. See the [repository deployment guide](docs/deployments.md) for setup and release verification.
 
 Require `Verify` before merging. If GitHub Actions is the intended sole release path, check the project's automatic Git deployment settings separately. A successful build does not confirm a deployment, migration or external provider setup.
 

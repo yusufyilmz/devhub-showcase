@@ -65,6 +65,13 @@ test("an administrator creates, edits, publishes, hides and transfers an importe
     name: "portfolio.json",
   });
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Creative Import");
+  const layout = dialog.getByRole("combobox", { name: "Portfolio layout" });
+  await expect(layout).toHaveText("Designer");
+  await layout.click();
+  await page.getByRole("option", { name: "Minimal" }).click();
+  await expect(layout).toHaveText("Minimal");
+  await layout.click();
+  await page.getByRole("option", { name: "Designer" }).click();
   await page.getByRole("button", { name: "Create private portfolio" }).click();
   await expect(page).toHaveURL(/\/studio\/portfolios\/[a-f0-9-]+$/);
   const editorUrl = page.url();
@@ -144,8 +151,11 @@ test("admin appearance controls stay separate and compact", async ({ page, seedO
   }
   await settings.click();
   await page.getByRole("button", { exact: true, name: "Font size: 6xl" }).click();
-  await page.getByRole("button", { exact: true, name: "Spacing: spacious" }).click();
-  await page.getByRole("button", { exact: true, name: "Palette: violet" }).click();
+  await page.getByRole("button", { exact: true, name: "Spacing: Spacious" }).click();
+  await page
+    .getByRole("group", { name: "Brand palette" })
+    .getByText("Violet", { exact: true })
+    .click();
   await expect(page.getByRole("dialog")).toBeInViewport();
   await page.keyboard.press("Escape");
   await page.reload();

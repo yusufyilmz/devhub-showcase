@@ -1,20 +1,21 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "cn";
 import { Plus } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
 import { Typography } from "../../typography/typography";
 import { PlanningEmpty } from "../PlanningEmpty";
-import { SchedulingAgendaEntry, type SchedulingAgendaEntryState } from "./SchedulingAgendaEntry";
+import { AgendaEntry, type AgendaEntryState } from "./AgendaEntry";
 
-export type AgendaEntry = {
+export type AgendaEntryItem = {
   id: string;
   time: string;
   title: string;
   detail?: string;
-  state?: SchedulingAgendaEntryState;
+  state?: AgendaEntryState;
   /** Set false for events that are not tasks, which get no completion control. */
   completable?: boolean;
   icon?: ReactNode;
@@ -26,7 +27,7 @@ export type AgendaProps = Omit<ComponentProps<"section">, "children"> & {
   /** Day shown under the heading, such as "Wednesday, 9 December". */
   date: string;
   /** Entries for the day, already sorted by time. */
-  entries: AgendaEntry[];
+  entries: AgendaEntryItem[];
   /** Heading and line shown instead of the entries when there are none. */
   emptyTitle?: string;
   emptyLabel?: string;
@@ -93,7 +94,7 @@ export function Agenda({
           <ul className="flex flex-col divide-y divide-border">
             {entries.map((entry) => (
               <li key={entry.id}>
-                <SchedulingAgendaEntry
+                <AgendaEntry
                   detail={entry.detail}
                   icon={entry.icon}
                   onCompletedChange={(done) => onToggleEntry?.(entry.id, done)}

@@ -3,9 +3,8 @@
 import type { FC, ReactNode } from "react";
 import { Component, type ErrorInfo, useMemo, useState } from "react";
 
-import { cn } from "cn";
-
 import { useNotification } from "@shared/runtime/notifications";
+import { cn } from "@shared/theme/cn";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
 import { Button } from "@shared/ui/button";
 import { Flex } from "@shared/ui/flex";

@@ -13,7 +13,10 @@ describe("home-section entrypoint", () => {
     expect(manifest.exports["./home-section"]).toBe("./src/sections/home-section/index.ts");
 
     const homepage = readFileSync(
-      new URL("../../../../../apps/my-dev-studio/views/home/HomePage.tsx", import.meta.url),
+      new URL(
+        "../../../../../apps/my-dev-studio/src/features/platform/home/HomePage.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
     expect(homepage).toContain('from "@shared/ui_old/home-section"');

@@ -12,8 +12,9 @@ import {
 
 import { ChevronDown } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 
 export type CardGroupVariant = "metrics" | "focus" | "expandable";

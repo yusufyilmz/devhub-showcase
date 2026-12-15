@@ -1,6 +1,6 @@
 import "./background.css";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { LoginOrbitArtwork } from "../../icons/artwork";
 import { OrbitArtwork } from "./OrbitArtwork";

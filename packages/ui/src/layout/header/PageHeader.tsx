@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Brand } from "../../navigation/brand";
 import { MobileMenu } from "../../navigation/mobile-menu";
 import { MenuItems } from "../../navigation/navigation-menu/MenuItems";
-import { cn } from "../../theme/cn";
 import { Header, type HeaderProps } from "./Header";
 
 type PageHeaderProps = Pick<HeaderProps, "actions" | "context" | "search" | "settings"> & {

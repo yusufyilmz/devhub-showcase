@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 type ProgressBase = Omit<ComponentProps<"div">, "children" | "role">;
 

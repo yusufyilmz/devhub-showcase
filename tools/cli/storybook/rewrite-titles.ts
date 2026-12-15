@@ -1,7 +1,7 @@
 /**
  * Rewrites CSF `meta.title` from monorepo-relative paths.
  *
- * `packages/<pkg>/src/...` and `apps/<app>/src/...` become
+ * Workspace source paths under `packages/`, `apps/`, and `tools/` become
  * `<Package>/<folders…>/<Leaf>`. `src`, `components`, `stories`, and `__stories__`
  * are omitted. A story basename that repeats its folder (`ChatBubble` beside
  * `chat-bubble`, or `flex.stories` beside `flex`) is omitted, and so are `index` and `examples`.
@@ -57,10 +57,13 @@ const WORD_LABELS: Record<string, string> = {
 /** Folder names that organize files and are not Storybook groups. */
 const SKIPPED_TITLE_PATH_SEGMENTS = new Set(["__stories__", "components", "src", "stories"]);
 
+const WORKSPACE_DIRS = ["packages", "apps", "tools"];
+
 const PACKAGE_ROOTS: Record<string, string> = {
   assistant: "Assistant",
   "my-dev-studio": "Studio",
   "my-fitness-app": "Fitness",
+  pageforge: "PageForge",
   "storybook-app": "Storybook",
   trello: "Trello",
   ui: "UI",
@@ -156,7 +159,7 @@ function packageRoot(packageDir: string): string {
 
 function packageLocation(dirParts: string[]): { name: string; srcIndex: number } | null {
   const name = dirParts[1];
-  if ((dirParts[0] !== "packages" && dirParts[0] !== "apps") || !name) return null;
+  if (!WORKSPACE_DIRS.includes(dirParts[0] ?? "") || !name) return null;
   const srcIndex = dirParts.indexOf("src", 2);
   if (srcIndex === -1) return null;
   return { name, srcIndex };
@@ -172,9 +175,38 @@ function humanizeLeaf(baseName: string): string | null {
   return label || null;
 }
 
+// The live workflow spans Studio views and package stories. Trials stay separate.
+function storyPath(file: string) {
+  return file
+    .replace(/^apps\/my-dev-studio\/src\/features\/pageforge\//, "packages/pageforge/src/")
+    .replace(
+      /^apps\/my-dev-studio\/src\/features\/portfolios\/public\//,
+      "packages/pageforge/src/portfolio/",
+    )
+    .replace(/^packages\/pageforge\/src\/editor\//, "packages/pageforge/src/")
+    .replace(
+      /^apps\/storybook-app\/src\/stories\/pageforge-mockups\//,
+      "packages/pageforge/src/trials/",
+    )
+    .replace(
+      /^apps\/storybook-app\/src\/stories\/pageforge-guide\./,
+      "packages/pageforge/src/start-here.",
+    );
+}
+
+const pageForgeTitles: Record<string, string> = {
+  "PageForge/Page Builder": "PageForge/Original/Page Builder",
+  "PageForge/Site Builder/Create Page Form": "PageForge/Site/Create Page Form",
+  "PageForge/Site Builder/Site Apps View": "PageForge/Site/Apps",
+  "PageForge/Site Builder/Site Languages": "PageForge/Site/Languages",
+  "PageForge/Site Builder/Sites View": "PageForge/Live builders",
+  "PageForge/Start Here": "PageForge/Start here",
+  "PageForge/Trials/Page Forge": "PageForge/Trials/Builders",
+};
+
 /** Derive Storybook `meta.title` from a monorepo-relative story or MDX path. */
 export function pathToMetaTitle(relativePath: string): string {
-  const normalized = relativePath.replaceAll("\\", "/");
+  const normalized = storyPath(relativePath.replaceAll("\\", "/"));
   const dirParts = path.posix.dirname(normalized).split("/").filter(Boolean);
   const located = packageLocation(dirParts);
   const folderParts = located ? dirParts.slice(located.srcIndex + 1) : dirParts;
@@ -190,7 +222,8 @@ export function pathToMetaTitle(relativePath: string): string {
   if (!omittedLeaf && (!parent || titleKey(leaf) !== titleKey(parent))) {
     segments.push(leaf);
   }
-  return segments.length > 0 ? segments.join("/") : "Overview";
+  const title = segments.join("/") || "Overview";
+  return title.startsWith("PageForge/") ? (pageForgeTitles[title] ?? title) : title;
 }
 
 function relativeTitlePath(absFilePath: string, root: string, monorepoRoot: string | null): string {
@@ -373,7 +406,6 @@ export function rewriteStoryTitle(
 ): { next: string; previousTitle: string | null } {
   const meta = inspectMeta(content);
   if (!meta?.title) return { next: content, previousTitle: null };
-
   let next = content;
   let previousTitle: string | null = null;
   if (meta.title.kind === "string" && meta.title.value !== expectedTitle) {
@@ -472,24 +504,18 @@ function logUpdate(result: UpdateResult): void {
   logInfo(`   New: ${result.new}\n`);
 }
 
-const LOCAL_STORY_GLOBS = ["src/**/*.stories.tsx", "src/**/*.stories.ts", "src/**/*.stories.mjs"];
+const STORY_GLOB = "**/*.stories.{js,jsx,mjs,ts,tsx}";
 const REPO_MDX_GLOBS = [
   "packages/**/*.mdx",
   "apps/**/*.mdx",
+  "tools/**/*.stories.mdx",
   "docs/**/*.mdx",
   "documentation/**/*.mdx",
 ];
-const REPO_STORY_GLOBS = [
-  "packages/**/*.stories.tsx",
-  "packages/**/*.stories.ts",
-  "packages/**/*.stories.mjs",
-  "apps/**/*.stories.tsx",
-  "apps/**/*.stories.ts",
-  "apps/**/*.stories.mjs",
-];
+const REPO_STORY_GLOBS = WORKSPACE_DIRS.map((dir) => `${dir}/${STORY_GLOB}`);
 
 async function globUnique(patterns: string[], cwd: string): Promise<string[]> {
-  const matches = await glob(patterns, { absolute: true, cwd, ignore: GLOB_IGNORE });
+  const matches = await glob(patterns, { absolute: true, cwd, ignore: GLOB_IGNORE, nodir: true });
   return [...new Set(matches)];
 }
 
@@ -538,7 +564,7 @@ export async function runRewriteMdTitles(options: RewriteMdxTitlesOptions = {}):
     monorepoRoot ?? root,
   );
   const storyFiles = await globUnique(
-    monorepoRoot ? REPO_STORY_GLOBS : LOCAL_STORY_GLOBS,
+    monorepoRoot ? REPO_STORY_GLOBS : [STORY_GLOB],
     monorepoRoot ?? root,
   );
   const scope = monorepoRoot ? ` + repo stories (${path.basename(monorepoRoot)})` : "";

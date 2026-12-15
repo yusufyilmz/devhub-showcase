@@ -23,6 +23,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const InlineContent: Story = {
+  args: {
+    description: (
+      <>
+        Projects from <em>this year</em>.
+      </>
+    ),
+    eyebrow: <span>Selected work</span>,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("this year")).toBeVisible();
+  },
+};
 export const DisplaySmall: Story = { args: { variant: "display-sm" } };
 export const Display: Story = { args: { variant: "display" } };
 export const DisplayLarge: Story = { args: { variant: "display-lg" } };

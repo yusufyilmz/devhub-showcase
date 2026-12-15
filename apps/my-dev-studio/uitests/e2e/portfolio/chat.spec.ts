@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("public portfolio chat opens a full page and keeps history in the tab", async ({
-  page,
-}, info) => {
+test("public portfolio chat opens a full page and keeps history in the tab", async ({ page }) => {
   const question = "What projects are featured?";
   const answer = "The portfolio lists the featured projects in Selected work.";
   await page.route("**/api/chat/stream", async (route) => {
@@ -23,6 +21,7 @@ test("public portfolio chat opens a full page and keeps history in the tab", asy
   const companion = page.getByRole("link", { exact: true, name: "Portfolio assistant" });
   const position = page.locator(".agent-companion[data-agent=portfolio]");
   await expect(position).toHaveAttribute("data-side", "left");
+  await expect(companion).toBeVisible();
   const avatar = await companion.boundingBox();
   if (!avatar) throw new Error("The portfolio companion is outside the viewport");
   const y = avatar.y + avatar.height / 2;
@@ -54,11 +53,18 @@ test("public portfolio chat opens a full page and keeps history in the tab", asy
   const screen = page.getByRole("region", { name: "Portfolio assistant conversation" });
   const welcome = screen.getByRole("heading", { name: /What would you like to know about/ });
   await expect(welcome).toBeVisible();
-  const sources = screen.getByRole("navigation", { name: "Published portfolio sources" });
-  await expect(sources.getByRole("link").first()).toHaveAttribute("href", /^\/yusufyilmz#/);
+  const sources = page.getByRole("navigation", { name: "Published portfolio sources" });
+  await expect(async () => {
+    await screen.getByRole("textbox").focus();
+    await screen.getByRole("button", { name: "More about this assistant" }).focus();
+    await expect(sources.getByRole("link").first()).toHaveAttribute("href", /^\/yusufyilmz#/, {
+      timeout: 1000,
+    });
+  }).toPass({ timeout: 10_000 });
   await expect(screen.getByRole("button", { name: "Send message" })).toBeInViewport({ ratio: 1 });
 
-  await screen.getByRole("button", { name: question }).click();
+  await page.keyboard.press("Escape");
+  await screen.getByRole("button", { name: /^Featured projects/ }).click();
   await expect(screen.getByRole("textbox")).toHaveValue(question);
   await screen.getByRole("button", { name: "Send message" }).click();
   await expect(screen.getByRole("log")).toContainText(answer);
@@ -70,8 +76,6 @@ test("public portfolio chat opens a full page and keeps history in the tab", asy
       Object.keys(localStorage).some((key) => key.startsWith("mydevstudio:premium-chat:")),
     ),
   ).toBe(false);
-  if (info.project.name.startsWith("mobile"))
-    await screen.getByText("Workspace", { exact: true }).click();
   await page.getByRole("button", { name: "New chat" }).click();
   await expect(welcome).toBeVisible();
   await page.getByRole("link", { name: "Back to portfolio" }).click();

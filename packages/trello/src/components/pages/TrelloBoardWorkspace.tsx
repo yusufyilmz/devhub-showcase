@@ -6,11 +6,11 @@ import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
+import { Select } from "@shared/ui/select";
 import { Textarea } from "@shared/ui/textarea";
 import { Typography } from "@shared/ui/typography";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
 import { Feedback } from "@shared/ui_old/feedback";
-import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "../../board-workspace";
@@ -376,11 +376,10 @@ export function TrelloBoardWorkspace({
               <>
                 <div className="grid gap-2">
                   <Label htmlFor="trello-move">Move to list</Label>
-                  <NativeSelect
+                  <Select
                     disabled={pending}
-                    id="trello-move"
-                    onChange={(event) =>
-                      submit({ cardId: card.id, listId: event.target.value, type: "moveCard" })
+                    onValueChange={(value) =>
+                      submit({ cardId: card.id, listId: value, type: "moveCard" })
                     }
                     value={card.idList}
                   >
@@ -389,7 +388,7 @@ export function TrelloBoardWorkspace({
                         {list.name}
                       </option>
                     ))}
-                  </NativeSelect>
+                  </Select>
                 </div>
                 <CardComments
                   cardId={card.id}

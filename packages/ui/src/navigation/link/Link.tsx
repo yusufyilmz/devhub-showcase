@@ -2,7 +2,8 @@ import NextLink from "next/link";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import type { LinkProps, LinkVariant } from "./types";
 
 const linkVariants = {

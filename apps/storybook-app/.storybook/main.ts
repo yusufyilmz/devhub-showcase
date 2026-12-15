@@ -27,6 +27,10 @@ const guideOrder = [
   "storybook-foundations--visual-effects",
   "storybook-foundations--motion",
   "storybook-foundations--themes",
+  "pageforge-start-here--start-here",
+  "apps-my-dev-studio-views-pageforge-site-builder--pages",
+  "apps-my-dev-studio-views-pageforge-site-builder--page-editor",
+  "apps-my-dev-studio-views-pageforge-site-builder--section-editor",
 ];
 
 function guideRank(id: string) {
@@ -76,9 +80,11 @@ const config: StorybookConfig = {
       { find: "/artwork", replacement: artworkDir },
       ...existing,
       ...getMonorepoAliases(),
-      // Studio view stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).
-      { find: /^@\/views\//, replacement: `${studioDir}views/` },
-      { find: /^@\/services\//, replacement: `${studioDir}services/` },
+      // Studio stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).
+      { find: /^@\/components\//, replacement: `${studioDir}src/components/` },
+      { find: /^@\/features\//, replacement: `${studioDir}src/features/` },
+      { find: /^@\/lib\//, replacement: `${studioDir}src/lib/` },
+      { find: "@/env", replacement: `${studioDir}src/lib/env.ts` },
       { find: "next/font/google", replacement: nextFontGoogle },
       { find: "next/image", replacement: nextImage },
       { find: "next/link", replacement: nextLink },

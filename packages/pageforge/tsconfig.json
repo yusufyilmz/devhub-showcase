@@ -1,11 +1,9 @@
 {
   "compilerOptions": {
     "allowImportingTsExtensions": true,
-    "allowJs": true,
-    "jsx": "react-jsx",
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["node"]
+    "types": ["node", "react"]
   },
   "exclude": ["node_modules", "dist"],
   "extends": "@shared/typescript-config/react-library.json",

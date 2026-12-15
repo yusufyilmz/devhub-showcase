@@ -1,6 +1,6 @@
 # Plan a product app in the shared design system
 
-Use `plan` mode to convert current code, native Figma inventory and product requirements into category work. For Mezatonline, first read [the marketplace profile](../references/mezatonline.md). Reuse the current DevHub process: dependency inventory, family decisions, scoped review, evidence and incremental handoff.
+Use `plan` mode to convert current code, native Figma inventory and product requirements into category work. Reuse the current DevHub process: dependency inventory, family decisions, scoped review, evidence and incremental handoff.
 
 ## 1. Capture the baseline
 
@@ -33,7 +33,7 @@ Search the current UI catalog and suitable section families before adding a comp
 - **Extend shared:** a concrete reusable capability with named consumers and a scoped dependency review.
 - **App-specific:** domain behavior or presentation with no stable cross-product contract yet.
 
-Do not clone an entire `packages/ui` or merge same-named packages blindly. Keep marketplace transaction state and access rules out of generic sections. A missing shared dependency blocks only the scope that needs it; continue independent categories.
+Do not clone an entire `packages/ui` or merge same-named packages blindly. Keep app transaction state and access rules out of generic sections. A missing shared dependency blocks only the scope that needs it; continue independent categories.
 
 ## 4. Write executable tasks
 

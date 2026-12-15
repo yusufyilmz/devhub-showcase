@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export const badgeVariants = cva(
   "inline-flex h-5.5 w-fit shrink-0 items-center justify-center gap-xs overflow-hidden whitespace-nowrap rounded-full border border-transparent px-s text-xs leading-4 font-medium [&_svg]:pointer-events-none [&_svg]:size-3",

@@ -989,7 +989,7 @@
   --sidebar-ring: var(--clr-emerald-700);
 }
 
-/* === Burgundy, Graphite, Copper, Aurora and Studio brands (ported from mezatonline) === */
+/* === Burgundy, Graphite, Copper, Aurora and Studio brands === */
 [data-mode="light"][data-brand="burgundy"] {
   --background: var(--clr-burgundy-27);
   --foreground: var(--clr-burgundy-5);

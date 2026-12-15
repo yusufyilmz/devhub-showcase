@@ -1,0 +1,173 @@
+.theme [data-slot="theme-customizer"],
+.theme [data-slot="palette-picker"],
+:is(.tiles, .trio)[data-slot="layout-picker"] {
+  gap: var(--spacing-s);
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.theme [data-slot="theme-customizer"] > header {
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-s);
+}
+.theme header h2 {
+  padding-bottom: var(--spacing-sm);
+  font-size: 1.18rem;
+  border-bottom: 1px solid var(--border);
+}
+.theme header p {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.theme legend,
+:is(.tiles, .trio) legend {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.theme [data-slot="appearance-categories"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+.theme [data-slot="appearance-categories"] button {
+  min-width: 0;
+  min-height: 2rem;
+  padding-inline: 0;
+  font-size: 0.75rem;
+  border-radius: var(--radius-md);
+}
+.theme [data-slot="appearance-categories"] svg {
+  display: none;
+}
+.theme [data-slot="theme-picker"] {
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+.theme [data-slot="palette-picker"] > div,
+.trio [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-s);
+}
+.theme [data-kind="radius"][data-radius]::before {
+  width: 65%;
+  height: 65%;
+  content: "";
+  background: var(--primary);
+  border-radius: var(--radius-xl);
+}
+:is(.tiles, .trio) [data-slot="choice-tile"] > span:last-child > span {
+  padding: var(--spacing-xs);
+  font-size: 0.78rem;
+  background: var(--muted);
+  border-radius: var(--radius-sm);
+}
+:is(.tiles, .trio) [data-slot="choice-tile"] span[id] {
+  font-size: 0.78rem;
+}
+.trio [data-slot="choice-tile"] > span:last-child > span {
+  justify-content: center;
+  padding-inline: 0;
+}
+.trio [data-slot="choice-tile"] [aria-hidden] + span span[aria-hidden] {
+  display: none;
+}
+.trio [data-slot="choice-tile"]:has(:checked) > span:last-child > span {
+  color: var(--primary);
+}
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected] {
+  width: 100%;
+  padding: var(--spacing-xs);
+  font-size: 0.7rem;
+  line-height: 1.25;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected] > [aria-hidden] {
+  width: 100%;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+}
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected] > [aria-hidden],
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected] > [aria-hidden] > span {
+  border-radius: var(--radius-sm);
+}
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected="true"],
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected]:hover {
+  background: var(--muted);
+  border-color: var(--primary);
+}
+.theme [data-slot="palette-picker"][data-variant="swatch"] [data-selected="true"] {
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.theme
+  [data-slot="palette-picker"][data-variant="swatch"]
+  label:has(input[value=""])
+  [data-selected]
+  > [aria-hidden]
+  > span {
+  background: linear-gradient(
+    135deg,
+    var(--muted) 49%,
+    var(--muted-foreground) 49% 51%,
+    var(--muted) 51%
+  );
+}
+.theme [data-slot="theme-picker"] [role="radiogroup"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.theme [data-slot="theme-picker"] [data-slot="choice-tile"] {
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+}
+.theme [data-slot="theme-picker"] [data-slot="choice-tile"] span[id] {
+  font-size: 0.75rem;
+}
+.diagram {
+  display: grid;
+  gap: 4px;
+  align-content: stretch;
+  width: 100%;
+  max-width: 5.5rem;
+  height: 3rem;
+  padding: var(--spacing-xs);
+  margin: var(--spacing-xs) auto;
+}
+.diagram i {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--primary);
+  border-radius: 2px;
+}
+.diagram i::before {
+  position: absolute;
+  inset: 3px 20% auto 3px;
+  height: 2px;
+  color: var(--primary-foreground);
+  content: "";
+  background: currentColor;
+  box-shadow:
+    0 5px,
+    0 10px;
+  opacity: 0.6;
+}
+.diagram[data-diagram="row"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+.diagram[data-diagram="grid"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+.diagram[data-diagram="split"] {
+  grid-template-columns: 1fr 2fr;
+}
+.diagram[data-diagram="tight"] {
+  gap: 2px;
+}
+.diagram[data-diagram="roomy"] {
+  gap: 8px;
+}

@@ -5,7 +5,7 @@
     "hooks": "@/hooks",
     "lib": "@shared/ui/lib",
     "ui": "@shared/ui/core",
-    "utils": "@shared/ui/lib/utils"
+    "utils": "@shared/ui/utils"
   },
   "iconLibrary": "lucide",
   "rsc": true,

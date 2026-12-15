@@ -2,9 +2,9 @@
 
 import type { CSSProperties, FC } from "react";
 
-import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
+import { cn } from "@shared/theme/cn";
 import { Button } from "@shared/ui/button";
 import { Flex } from "@shared/ui/flex";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";

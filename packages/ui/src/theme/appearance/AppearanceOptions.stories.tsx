@@ -9,6 +9,7 @@ import { getPortfolioThemeAppearance } from "@shared/types";
 
 import { Button } from "../../actions/button";
 import { CardGroup } from "../../cards/card/CardGroup";
+import { LayoutPicker } from "../../editors/layout-picker";
 import { ThemeCustomizer } from "../theme-customizer";
 import { ThemeScope } from "../theme-scope";
 import {
@@ -262,4 +263,89 @@ export const Effects: Story = {
     await expect(getComputedStyle(grid, "::before").backgroundSize).toBe("32px 32px");
   },
   render: () => <EffectsPreview />,
+};
+
+function ScopedAppearance({ tabs = false }: { tabs?: boolean }) {
+  const [values, setValues] = useState<AppearanceValues>({ brand: "copper", mode: "dark" });
+  const [layout, setLayout] = useState("stack");
+  const [category, setCategory] =
+    useState<ControlledAppearanceOptionsProps["activeCategory"]>("Theme");
+  return (
+    <div className="max-w-xs">
+      <ThemeCustomizer
+        activeCategory={tabs ? category : undefined}
+        layoutControls={
+          tabs && (
+            <LayoutPicker
+              onValueChange={setLayout}
+              options={["Stack", "Split"].map((label) => ({
+                id: label.toLowerCase(),
+                label,
+                preview: (
+                  <span
+                    className={
+                      label === "Stack" ? "grid h-12 gap-xs" : "grid h-12 grid-cols-2 gap-xs"
+                    }
+                  >
+                    <span className="rounded-sm bg-primary" />
+                    <span className="rounded-sm bg-muted-foreground" />
+                  </span>
+                ),
+              }))}
+              title="Section layout"
+              value={layout}
+              viewport="compact"
+            />
+          )
+        }
+        mode={values.mode}
+        navigation="builder"
+        onCategoryChange={setCategory}
+        onModeChange={(mode) => setValues({ ...values, mode })}
+        onValueChange={(key, value) => setValues({ ...values, [key]: value })}
+        section={tabs ? undefined : ["mode", "brand", "font", "radius"]}
+        systemModeLabel="Inherit"
+        title="Section theme"
+        values={values}
+        viewport="compact"
+      />
+    </div>
+  );
+}
+
+export const ScopedEditor: Story = {
+  render: () => <ScopedAppearance />,
+};
+
+export const BuilderCategories: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Layout" }));
+    const split = canvas.getByRole("radio", { name: "Split" });
+    await userEvent.click(split);
+    await expect(split).toBeChecked();
+    await userEvent.click(canvas.getByRole("button", { name: "Spacing" }));
+    await expect(canvas.getByRole("button", { name: "Spacing: Compact" })).toBeVisible();
+  },
+  render: () => <ScopedAppearance tabs />,
+};
+
+export const InheritedEffects: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const glow = canvas.getByRole("button", { name: /^Glow/ });
+    await expect(glow).not.toHaveTextContent("selected");
+    await userEvent.click(glow);
+    await expect(canvas.getByRole("button", { name: "Glow blur: 8px" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  },
+  render: () => (
+    <ControlledAppearanceOptions
+      inheritedValues={{ "effect-glow-blur": "8px" }}
+      onModeChange={() => {}}
+      onValueChange={() => {}}
+      section="Effects"
+      values={{}}
+    />
+  ),
 };

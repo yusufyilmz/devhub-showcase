@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { importPageForge, parseSectionFile } from "@shared/lib/services/pageforge-import";
+import { importPageForge, parseSectionFile } from "@shared/pageforge/portfolio";
 import {
   applySectionTemplate,
   authorableSectionTypes,

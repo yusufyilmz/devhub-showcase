@@ -2,8 +2,9 @@ import "../chat-motion.css";
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "cn";
 import { X } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Typography } from "../../typography/typography";

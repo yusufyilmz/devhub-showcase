@@ -25,7 +25,7 @@ The folder name and `name` should match, using lowercase kebab-case. Write the d
 ## Repository-specific correctness
 
 - Follow `AGENTS.md` and `docs/conventions.md` before prescribing code paths.
-- Use `apps/my-dev-studio/app` for routes, `apps/my-dev-studio/views` for app-only screens, and `apps/my-dev-studio/services/<domain>` for app bindings.
+- Use `apps/my-dev-studio/src/app` for routes, `apps/my-dev-studio/src/features` for app-only screens and their server bindings.
 - Use `packages/ui` for portable primitives, `packages/assistant` for assistant and studio compositions, and `packages/lib` for portable domain services.
 - Do not hand-edit generated package catalogs or invent deep package exports.
 - Keep auth, tenant identity and secrets server-side. No production changes, automatic merging or external tool actions without the user's authorization.

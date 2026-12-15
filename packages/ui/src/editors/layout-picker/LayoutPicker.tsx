@@ -2,7 +2,7 @@
 
 import { type ReactNode, type Ref, useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 import { type ChoiceTile, ChoiceTiles } from "../ChoiceTiles";

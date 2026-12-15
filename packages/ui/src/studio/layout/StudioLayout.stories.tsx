@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
-import { StudioHeading } from "../studio-heading/StudioHeading";
+import { StudioHeading } from "../heading/StudioHeading";
 import { StudioFooter, StudioHeader, StudioLayout } from "./index";
 
 const meta = {

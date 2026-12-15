@@ -5,7 +5,6 @@
   "exports": {
     "./core": "./src/core/index.ts",
     "./display": "./src/display/index.ts",
-    "./pageforge": "./src/pageforge/index.ts",
     "./actions": "./src/actions/index.ts",
     "./core/calendar": "./src/forms/calendar/index.ts",
     "./core/checkbox": "./src/forms/checkbox/index.ts",
@@ -255,11 +254,9 @@
     "./portfolio/field-visibility": "./src/portfolio/field-visibility.tsx",
     "./portfolio/language-settings": "./src/portfolio/language-settings-editor.tsx",
     "./portfolio/preview": "./src/portfolio/portfolio-preview/index.ts",
-    "./studio": "./src/studio/index.ts",
     "./chat/guides": "./src/chat/agent-companion/guides.ts",
     "./chat/studio-companion": "./src/chat/agent-companion/studio-companion.tsx",
     "./chat/fitness-companion": "./src/chat/agent-companion/fitness-companion.tsx",
-    "./appearance": "./src/effects/appearance/index.ts",
     "./hover-card": "./src/cards/hover-card/HoverCard.tsx",
     "./theme/studio": "./src/theme/studio/index.ts",
     "./google-import": "./src/display/google-import/index.ts"
@@ -303,6 +300,7 @@
     "@shared/env": "workspace:*",
     "@shared/i18n": "workspace:*",
     "@shared/lib": "workspace:*",
+    "@shared/pageforge": "workspace:*",
     "@shared/runtime": "workspace:*",
     "@shared/theme": "workspace:*",
     "@shared/types": "workspace:*",

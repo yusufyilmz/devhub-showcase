@@ -2,9 +2,6 @@
   "compilerOptions": {
     "moduleResolution": "bundler",
     "paths": {
-      "@/env": ["../../apps/my-dev-studio/env.ts"],
-      "@/services/*": ["../../apps/my-dev-studio/services/*"],
-      "@/views/*": ["../../apps/my-dev-studio/views/*"],
       "@shared/ui_old/*": ["./src/*"]
     },
     "resolvePackageJsonImports": true,

@@ -1,9 +1,12 @@
 "use client";
 
+import "./background.css";
+
 import { type CSSProperties, useEffect, useRef } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { useMotionPreference } from "../../motion/useMotionPreference";
-import { cn } from "../../theme/cn";
 import { layerBase, maskGrid, maskWindow } from "./styles";
 
 /**

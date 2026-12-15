@@ -2,8 +2,9 @@ import "../chat-motion.css";
 
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
 import { CheckCheck } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Avatar } from "../../feedback/avatar";
 import { ChatBubble } from "../chat-bubble";

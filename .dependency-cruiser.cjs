@@ -20,8 +20,22 @@ module.exports = {
       name: "no-ui-importing-v1-or-domain",
       severity: "error",
       to: {
-        path: "^packages/(ui|lib|assistant|trello|billing|auth|notifications|mezatonline-lib|mezatonline-i18n)/",
+        path: "^packages/(ui|lib|pageforge|assistant|trello|billing|auth|notifications)/",
       },
+    },
+    {
+      comment: "The section builder runs on both client and server with no UI or service bindings.",
+      from: { path: "^packages/pageforge/src/(?!editor/)" },
+      name: "pageforge-shared-contracts-only",
+      severity: "error",
+      to: { path: "^packages/(?!pageforge/src/(?!editor/)|types/)" },
+    },
+    {
+      comment: "PageForge editors use the current design system and portable page contracts.",
+      from: { path: "^packages/pageforge/src/editor/" },
+      name: "pageforge-editor-imports",
+      severity: "error",
+      to: { path: "^packages/(?!pageforge/src/|types/|ui/|config/|i18n/)" },
     },
     {
       comment: "Shared packages must not depend on applications.",

@@ -2,9 +2,10 @@
 
 import type { ReactNode } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { CollectionCard } from "../../cards/card";
 import { ContentTabs } from "../../navigation/tabs";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 import { AccordionCollection } from "../accordion";
 import {

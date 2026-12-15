@@ -1,5 +1,6 @@
-import { cn } from "cn";
 import { Reply, ThumbsUp } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";

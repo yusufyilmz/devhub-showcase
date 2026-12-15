@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "cn";
 import { Clock } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";

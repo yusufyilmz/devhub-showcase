@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { Agenda } from "./Agenda";
+import { AgendaEntry as AgendaEntryComponent } from "./AgendaEntry";
 import { EventList } from "./EventList";
-import { SchedulingAgendaEntry } from "./SchedulingAgendaEntry";
 
 const meta = {
   component: Agenda,
   parameters: { layout: "padded" },
-  subcomponents: { EventList, SchedulingAgendaEntry },
+  subcomponents: { EventList, SchedulingAgendaEntry: AgendaEntryComponent },
   tags: ["autodocs"],
   title: "UI/Planning/Agenda",
 } satisfies Meta<typeof Agenda>;
@@ -95,11 +95,11 @@ const agendaEntryStory = {
   argTypes: {
     state: { control: "select", options: agendaEntryStates },
   },
-  render: (args) => <SchedulingAgendaEntry {...args} />,
-} satisfies Meta<typeof SchedulingAgendaEntry>;
+  render: (args) => <AgendaEntryComponent {...args} />,
+} satisfies Meta<typeof AgendaEntryComponent>;
 
 type AgendaEntryStory = StoryObj<
-  typeof agendaEntryStory & { component: typeof SchedulingAgendaEntry }
+  typeof agendaEntryStory & { component: typeof AgendaEntryComponent }
 >;
 
 export const AgendaEntry: AgendaEntryStory = { ...agendaEntryStory };
@@ -109,7 +109,7 @@ export const AgendaEntryVariants: AgendaEntryStory = {
   render: (args) => (
     <div className="flex w-[560px] max-w-full flex-col gap-xs">
       {agendaEntryStates.map((state) => (
-        <SchedulingAgendaEntry key={state} {...args} state={state} stateLabel={state} />
+        <AgendaEntryComponent key={state} {...args} state={state} stateLabel={state} />
       ))}
     </div>
   ),

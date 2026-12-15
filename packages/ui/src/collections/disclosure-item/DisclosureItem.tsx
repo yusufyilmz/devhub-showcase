@@ -4,9 +4,10 @@ import type { ReactNode } from "react";
 
 import { ChevronDown } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import { RevealCard } from "../../cards/reveal-card";
-import { cn } from "../../theme/cn";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
 import {
   disclosureFrame,

@@ -5,7 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 /** A single disclosure: a card with a trigger that shows or hides its content. */
 export function Collapsible({

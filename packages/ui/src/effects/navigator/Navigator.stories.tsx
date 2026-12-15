@@ -34,6 +34,33 @@ export const Automatic: StoryObj<typeof navigatorStory & { component: typeof Nav
   ),
 };
 
+export const ExistingAnchorFormat: StoryObj<
+  typeof navigatorStory & { component: typeof Navigator }
+> = {
+  ...navigatorStory,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Go to Selected work" })).toHaveAttribute(
+      "href",
+      "#work",
+    );
+    await expect(canvas.getByRole("link", { name: "Go to Contact" })).toHaveAttribute(
+      "href",
+      "#page-section-2",
+    );
+  },
+  render: () => (
+    <main>
+      <section className="min-h-[65vh] p-8" id="work">
+        <h2>Selected work</h2>
+      </section>
+      <section className="min-h-[65vh] p-8">
+        <h2>Contact</h2>
+      </section>
+      <Navigator getFallbackId={(index) => `page-section-${index}`} />
+    </main>
+  ),
+};
+
 export const ExplicitTargets: StoryObj<typeof navigatorStory & { component: typeof Navigator }> = {
   ...navigatorStory,
   render: () => (

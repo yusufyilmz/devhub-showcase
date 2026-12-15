@@ -1,7 +1,8 @@
 "use client";
 
-import { cn } from "cn";
 import { Search, X } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Chip } from "../../feedback/chip";

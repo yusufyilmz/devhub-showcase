@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Eyebrow } from "../../typography/eyebrow";
 import { headingTextEffect, textEffectClass } from "../../typography/heading-styles";
@@ -108,7 +108,13 @@ export function SectionHeading({
   );
 }
 
-function HeadingEyebrow({ children, editorial }: { children: string; editorial: boolean }) {
+function HeadingEyebrow({
+  children,
+  editorial,
+}: {
+  children: SectionHeadingProps["eyebrow"];
+  editorial: boolean;
+}) {
   return (
     <Eyebrow
       className={cn(

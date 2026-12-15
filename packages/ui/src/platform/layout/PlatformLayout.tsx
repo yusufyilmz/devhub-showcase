@@ -1,7 +1,7 @@
 import { getMessages } from "@shared/i18n";
+import { cn } from "@shared/theme/cn";
 
 import { SkipLink } from "../../navigation/skip-link";
-import { cn } from "../../theme/cn";
 import { PlatformFooter } from "./PlatformFooter";
 import { PlatformHeader } from "./PlatformHeader";
 import type { PlatformLayoutProps } from "./types";

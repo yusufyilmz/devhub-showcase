@@ -2,11 +2,6 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["es2025", "DOM", "DOM.Iterable"],
-    "paths": {
-      "@/env": ["../../apps/my-dev-studio/env.ts"],
-      "@/services/*": ["../../apps/my-dev-studio/services/*"],
-      "@/views/*": ["../../apps/my-dev-studio/views/*"]
-    },
     "types": ["node"],
     "verbatimModuleSyntax": true
   },

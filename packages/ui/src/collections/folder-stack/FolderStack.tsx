@@ -4,8 +4,9 @@ import { type ComponentProps, type CSSProperties, type ReactNode, useId, useStat
 
 import { Folder, RotateCcw } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 
 export type FolderStackDirection = "vertical" | "horizontal";

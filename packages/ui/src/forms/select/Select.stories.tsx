@@ -7,6 +7,7 @@ import { VariantGallery } from "../../story-helpers/VariantGallery";
 import {
   Select,
   SelectContent,
+  SelectField,
   SelectGroup,
   SelectItem,
   SelectLabel,
@@ -247,4 +248,28 @@ export const InsideDialog: Story = {
     await userEvent.click(dialog.getByRole("button", { name: "Close" }));
   },
   render: () => <DialogSelect />,
+};
+
+export const FormField: Story = {
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole("combobox", { name: "Filter by tag" });
+    const form = field.closest("form");
+    if (!form) throw new Error("Missing form");
+    const choose = async (name: string) => {
+      await userEvent.click(field);
+      await userEvent.click(await screen.findByRole("option", { name }));
+    };
+    await choose("Projects");
+    await expect(new FormData(form).getAll("tag")).toEqual(["projects"]);
+    await choose("All tags");
+    await expect(new FormData(form).getAll("tag")).toEqual([""]);
+  },
+  render: () => (
+    <form>
+      <SelectField aria-label="Filter by tag" emptyLabel="All tags" name="tag">
+        <SelectItem value="projects">Projects</SelectItem>
+        <SelectItem value="events">Events</SelectItem>
+      </SelectField>
+    </form>
+  ),
 };

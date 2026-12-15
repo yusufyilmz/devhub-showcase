@@ -4,11 +4,11 @@ import { type ComponentProps, useState } from "react";
 
 import { ArrowUpRight, MapPin } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
 import { getPortfolioCopy, type PortfolioLanguage } from "@shared/types";
 
 import { Button, buttonVariants } from "../../actions/button";
 import { Spinner } from "../../feedback/spinner";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 
 export type LocationMapProps = Omit<ComponentProps<"div">, "title"> & {

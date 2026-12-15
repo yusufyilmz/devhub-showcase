@@ -6,9 +6,10 @@ import type { ReactNode } from "react";
 
 import { Menu, X } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "../../overlays/popover";
-import { cn } from "../../theme/cn";
 import { navigationMenuShadow } from "../menu-styles";
 
 export type MobileMenuProps = {

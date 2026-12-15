@@ -1,10 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
 
+import { applyPageForgeEdits, type PageForgeEditRequest } from "@shared/pageforge/pages/edits";
 import type { PageForgePageScope } from "@shared/types";
 
 import type { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
 import { PageForgePersistenceError } from "./errors";
-import { applyPageForgeEdits, type PageForgeEditRequest } from "./page-edits";
 
 export async function savePageForgeEdits(
   repository: Pick<PageForgeDraftRepository, "readPage" | "readRequest" | "savePage">,

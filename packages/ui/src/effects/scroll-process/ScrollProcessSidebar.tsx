@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Steps } from "../../collections/steps";
 import { useMotionPreference } from "../../motion/useMotionPreference";

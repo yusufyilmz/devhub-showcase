@@ -4,9 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./mezatonline": "./src/mezatonline.ts",
-    "./mezatonline-test": "./src/mezatonline-test.ts"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "test": "vitest run",

@@ -1,8 +1,8 @@
 import { type CSSProperties, type FC, useEffect, useState } from "react";
 
-import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
+import { cn } from "@shared/theme/cn";
 import { Button } from "@shared/ui/button";
 import { Flex } from "@shared/ui/flex";
 import { TextField } from "@shared/ui/text-field";

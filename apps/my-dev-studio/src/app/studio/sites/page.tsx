@@ -1,0 +1,18 @@
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { SitesView } from "@/features/pageforge/site-builder/SitesView";
+
+import { createSite } from "./actions";
+
+export default async function SitesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const drafts = await requirePageForgeBuilder();
+  const [sites, usage, { error }] = await Promise.all([
+    drafts.listSites(),
+    drafts.usage(),
+    searchParams,
+  ]);
+  return <SitesView createSite={createSite} error={error} sites={sites} usage={usage} />;
+}

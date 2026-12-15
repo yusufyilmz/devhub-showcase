@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport" ><title>PageForge divider study</title></head><body>
+<div class="viz-dotted-background" id="pf-split-paper" >
+<style>
+#pf-split-paper {
+  --pf-sheet:light-dark(#fff,#212329);
+  --pf-surface:light-dark(#f7f8fb,#292c33);
+  --pf-stroke:light-dark(#dce0e7,#3d414c);
+  --pf-ink:light-dark(#20232c,#f3f5fc);
+  --pf-meta:light-dark(#646b7a,#b1b8c8);
+  --pf-accent:light-dark(#5b47cc,#af9fff);
+  --pf-tint:light-dark(#f1efff,#332f4d);
+  --pf-danger:light-dark(#b9334f,#ff91a3);
+  --pf-drop:light-dark(#22255014,#0004);
+  padding:15px;
+  container-type:inline-size;
+  font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--pf-ink);
+}
+#pf-split-paper * {box-sizing:border-box}
+#pf-split-paper button,#pf-split-paper input {min-width:0;margin:0;font:inherit;color:inherit;}
+#pf-split-paper button {display:inline-flex;gap:6px;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:0;cursor:default;background:transparent;border:0;border-radius:7px;}
+#pf-split-paper button:disabled {opacity:.34}
+#pf-split-paper button:focus-visible,#pf-split-paper input:focus-visible {outline:2px solid var(--pf-accent);outline-offset:-2px}
+#pf-split-paper svg {flex-shrink:0;width:17px;height:17px;}
+#pf-split-paper .studio {max-width:680px;margin:auto;overflow:hidden;background:var(--pf-sheet);border:1px solid var(--pf-stroke);border-radius:15px;box-shadow:0 6px 25px var(--pf-drop);}
+#pf-split-paper .heading,#pf-split-paper .inspector {display:flex;gap:7px;align-items:center;padding:11px 15px;}
+#pf-split-paper .heading strong {font-weight:600;letter-spacing:-.3px}
+#pf-split-paper .mark {display:flex;color:var(--pf-accent)}
+#pf-split-paper .heading .mark svg {width:20px;height:20px}
+#pf-split-paper .ratio {max-width:44%;margin-inline:auto;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--pf-meta);letter-spacing:.3px;white-space:nowrap;}
+#pf-split-paper button.tool:hover:enabled {color:var(--pf-accent);background:var(--pf-surface);}
+#pf-split-paper .stage {position:relative;border-block:1px solid var(--pf-stroke);isolation:isolate;}
+#pf-split-paper .paper {height:480px}
+#pf-split-paper .tracks {position:relative;display:grid;min-width:0;min-height:0}
+#pf-split-paper .slot {position:relative;display:grid;grid-template:100% / 100%;min-width:0;min-height:0;}
+#pf-split-paper button.leaf {flex-direction:column;gap:3px;width:100%;min-width:0;height:100%;min-height:0;padding:0 5px;color:var(--pf-ink);background:var(--pf-surface);border-radius:0;}
+#pf-split-paper button.leaf:hover {background:var(--pf-tint)}
+#pf-split-paper button.leaf[aria-pressed=true] {color:var(--pf-accent);background:var(--pf-tint);box-shadow:inset 0 0 0 1.5px var(--pf-accent);}
+#pf-split-paper .label {max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:550;white-space:nowrap;}
+#pf-split-paper .value {font-size:12px;font-variant-numeric:tabular-nums;color:var(--pf-meta);}
+#pf-split-paper button.leaf.narrow {flex-direction:row;gap:8px}
+#pf-split-paper button.leaf.narrow .value {flex-shrink:0}
+#pf-split-paper .controls {display:flex;gap:2px;align-items:center;padding:3px;font-size:13px;background:var(--pf-sheet);border:1px solid var(--pf-stroke);border-radius:10px;box-shadow:0 2px 6px var(--pf-drop);}
+#pf-split-paper .controls {width:max-content;white-space:nowrap}
+#pf-split-paper .controls.float {position:absolute;z-index:5}
+#pf-split-paper .controls .tool {padding:0 8px}
+#pf-split-paper .controls .tool[data-op=delete] {color:var(--pf-danger)}
+#pf-split-paper .controls .tool[data-op=delete]:hover:enabled {color:var(--pf-danger);background:color-mix(in srgb,var(--pf-danger) 10%,var(--pf-sheet));}
+#pf-split-paper .line {width:1px;height:19px;background:var(--pf-stroke)}
+#pf-split-paper button.handle {position:absolute;z-index:3;min-width:0;min-height:0;touch-action:none;user-select:none;border-radius:0;}
+#pf-split-paper .handle::before,#pf-split-paper .handle::after {position:absolute;content:"";background:var(--pf-stroke);}
+#pf-split-paper .handle::after {background:var(--pf-accent);border-radius:9px;box-shadow:0 0 0 3px var(--pf-sheet)}
+#pf-split-paper .handle.rows {bottom:-10px;left:0;width:100%;height:20px;cursor:row-resize;}
+#pf-split-paper .handle.rows::before {width:100%;height:1px}
+#pf-split-paper .handle.rows::after {width:36px;height:5px}
+#pf-split-paper .handle.columns {top:8px;right:-10px;bottom:8px;width:20px;cursor:col-resize;}
+#pf-split-paper .handle.columns::before {width:1px;height:calc(100% + 16px)}
+#pf-split-paper .handle.columns::after {width:5px;height:min(36px,60%)}
+#pf-split-paper .handle:hover::before,#pf-split-paper .handle.moving::before {background:var(--pf-accent)}
+#pf-split-paper .inspector {flex-wrap:wrap;gap:10px;}
+#pf-split-paper .inspector label {font-size:13px;color:var(--pf-meta)}
+#pf-split-paper .inspector input {flex:1 1 112px;padding:7px 10px;background:var(--pf-sheet);border:1px solid var(--pf-stroke);border-radius:8px;}
+#pf-split-paper .inspector .controls {margin-inline-start:auto;box-shadow:none;}
+#pf-split-paper .feedback {padding:0 15px 11px;font-size:12px;color:var(--pf-meta);}
+#pf-split-paper .feedback:empty {display:none}
+#pf-split-paper .live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+@container(max-width:450px){
+ #pf-split-paper .heading,#pf-split-paper .inspector {gap:4px;padding:8px;}
+ #pf-split-paper .heading strong {font-size:13px}
+ #pf-split-paper .heading .mark {display:none}
+ #pf-split-paper .inspector label {margin-inline-end:4px}
+ #pf-split-paper .controls .tool {padding:0 5px}
+ #pf-split-paper .heading {flex-wrap:wrap}
+ #pf-split-paper .heading strong {margin-right:auto}
+ #pf-split-paper .ratio {flex:0 0 100%;order:3;max-width:100%;font-size:12px;text-align:center;white-space:normal;}
+ #pf-split-paper .inspector input {font-size:16px}
+}
+@media(pointer:coarse){
+ #pf-split-paper button.tool {min-width:44px;min-height:44px;}
+ #pf-split-paper .handle.rows {bottom:-15px;height:30px;}
+ #pf-split-paper .handle.columns {right:-15px;width:30px;}
+}
+</style>
+<section aria-label="PageForge layout editor" class="studio" >
+  <div class="heading">
+    <span class="mark"><span aria-hidden="true">▦</span></span>
+    <strong>PageForge</strong>
+    <output aria-label="Row weights" aria-live="off" class="ratio" ></output>
+    <button aria-label="Undo" class="tool" data-op="undo" type="button" ><span aria-hidden="true">↶</span></button>
+    <button aria-label="Redo" class="tool" data-op="redo" type="button" ><span aria-hidden="true">↷</span></button>
+  </div>
+  <div class="stage">
+    <div class="paper tracks"></div>
+    <fieldset aria-label="Selected item actions" class="controls">
+      <button aria-label="Add row" class="tool" data-op="rows" type="button" >+ Row</button>
+      <button aria-label="Add column" class="tool" data-op="columns" type="button" >+ Column</button>
+      <span class="line"></span>
+      <button aria-label="Delete selected item" class="tool" data-op="delete" type="button" ><span aria-hidden="true">Delete</span></button>
+    </fieldset>
+  </div>
+  <div class="inspector">
+    <label for="pf-split-name">Section name</label>
+    <input autocomplete="off" id="pf-split-name" maxlength="40" placeholder="Untitled" type="text" >
+  </div>
+  <div class="feedback" role="status"></div>
+  <div aria-live="polite" class="live" ></div>
+</section>
+</div>
+<script type="module">
+import * as PageForge from "@shared/pageforge/sections";
+
+(()=> {
+const root=document.getElementById("pf-split-paper");
+const find=selector=>root.querySelector(selector);
+const paper=find(".paper");
+const stage=find(".stage");
+const controls=find(".controls");
+const inspector=find(".inspector");
+const field=find("input");
+const cmd=key=>find(`[data-op="${key}"]`);
+const uid=()=>crypto.randomUUID();
+const writer=uid();
+const display=n=>String(Math.round(n*100)/100);
+const format=layout=>layout.rows.map(row=>display(row.weight)).join(" / ");
+const api=PageForge;
+const leaves=layout=>layout.rows.flatMap(function trace(c){return c.split?c.split.cells.flatMap(trace):[c]});
+function initial(){
+  const rows=[1,3,1].map(weight=>({id:uid(),placementId:uid(), weight}));
+  return {layout:api.createSectionLayout(rows),names:Object.fromEntries(rows.map((c,i)=>[c.placementId,["Header","Content","Footer"][i]]))};
+}
+function restored(state){
+  try{
+    const data=state?.modelContent;
+    if(data?.layout?.schemaVersion!==1) return null;
+    const layout=api.createSectionLayout(data.layout.rows);
+    const names={};
+    for(const c of leaves(layout)){
+      if(c.placementId) names[c.placementId]=String(data.names?.[c.placementId]??"").slice(0,40);
+    }
+    return {layout,names};
+  }catch{return null}
+}
+const old=window.openai?.widgetState;
+let history=api.createHistory(restored(old)??initial());
+let selected=old?.privateContent?.selected??history.present.layout.rows[1]?.id;
+let drag=null;
+const locs=new Map();
+const get=()=>api.getLayoutCell(history.present.layout,selected);
+const title=c=>history.present.names[c.placementId]||"Untitled";
+function save(){
+  window.openai?.setWidgetState?.({modelContent:history.present,privateContent:{selected,writer}})?.catch(()=>{});
+}
+function finish(message){
+  render();
+  find(".live").textContent=`${message} · ${format(history.present.layout)}`;
+  save();
+}
+function commit(layout,names,message){
+  history=api.recordChange(history,{layout,names});
+  finish(message);
+}
+function position(){
+  const loc=locs.get(selected);
+  if(!loc)return;
+  const r=loc.el.getBoundingClientRect();
+  const p=paper.getBoundingClientRect();
+  const canFloat=r.height>=158&&r.width>controls.offsetWidth+44;
+  controls.classList.toggle("float",canFloat);
+  if(canFloat){
+    if(controls.parentElement!==stage) stage.append(controls);
+    controls.style.right=`${p.right-r.right+16}px`;
+    controls.style.top=`${r.top-p.top+16}px`;
+  }else if(controls.parentElement!==inspector) inspector.append(controls);
+  cmd("rows").disabled=r.height<90||loc.depth>=6&&loc.axis!=="rows";
+  cmd("columns").disabled=r.width<159||loc.depth>=6&&loc.axis!=="columns";
+}
+function paint(group,cells,axis,depth){
+  const total=cells.reduce((sum,c)=>sum+c.weight,0);
+  group.style[axis==="rows"?"gridTemplateRows":"gridTemplateColumns"]=cells.map(c=>`minmax(0,${c.weight}fr)`).join(" ");
+  cells.forEach((c,i)=>{
+    const slot=group.children[i];
+    if(c.split)paint(slot.firstElementChild,c.split.cells,c.split.axis,depth+1);
+    else{
+      const leaf=slot.firstElementChild;
+      leaf.lastElementChild.textContent=depth?`${Math.round(c.weight/total*100)}%`:display(c.weight);
+      leaf.classList.toggle("narrow",slot.clientHeight<78);
+    }
+    if(i<cells.length-1){
+      const handle=slot.lastElementChild;
+      handle.setAttribute("aria-valuenow",Math.round(100*c.weight/(c.weight+cells[i+1].weight)));
+    }
+  });
+}
+function preview(layout){
+  find(".ratio").textContent=format(layout);
+  paint(paper,layout.rows,"rows",0);
+  position();
+}
+function build(group,cells,axis,depth){
+  cells.forEach((c,i)=>{
+    const slot=document.createElement("div");
+    slot.className="slot";
+    group.append(slot);
+    if(c.split){
+      const sub=document.createElement("div");
+      sub.className="tracks";
+      slot.append(sub);
+      build(sub,c.split.cells,c.split.axis,depth+1);
+    }else{
+      const leaf=document.createElement("button");
+      leaf.type="button";leaf.className="leaf";
+      leaf.setAttribute("aria-pressed",String(c.id===selected));
+      const name=document.createElement("span");
+      const value=document.createElement("span");
+      name.className="label";name.textContent=title(c);value.className="value";
+      leaf.append(name,value);
+      leaf.onclick=()=>{
+        selected=c.id;
+        for(const [id,entry] of locs)entry.el.setAttribute("aria-pressed",String(id===selected));
+        sync();
+        field.focus({preventScroll:true});field.select();
+        save();
+      };
+      slot.append(leaf);
+      locs.set(c.id,{axis,depth, el:leaf});
+    }
+    if(i<cells.length-1) addHandle(slot,axis,{afterId:cells[i+1].id, beforeId:c.id},i);
+  });
+}
+function sync(){
+  const c=get();
+  field.value=history.present.names[c.placementId]??"";
+  cmd("undo").disabled=!history.past.length;
+  cmd("redo").disabled=!history.future.length;
+  cmd("delete").disabled=locs.size===1;
+  controls.setAttribute("aria-label",`${title(c)} actions`);
+  find(".feedback").textContent="";
+  position();
+}
+function render(){
+  const layout=history.present.layout;
+  const list=leaves(layout);
+  if(!list.some(c=>c.id===selected))selected=list[0].id;
+  locs.clear();
+  paper.replaceChildren();
+  build(paper,layout.rows,"rows",0);
+  preview(layout);
+  sync();
+}
+function addHandle(slot,axis,divider,index){
+  const h=document.createElement("button");
+  const rows=axis==="rows";
+  h.type="button";h.className=`handle ${axis}`;
+  h.setAttribute("role","separator");
+  h.setAttribute("aria-orientation",rows?"horizontal":"vertical");
+  h.setAttribute("aria-label",`Resize ${axis} ${index+1} and ${index+2}`);
+  h.dataset.before=divider.beforeId;
+  slot.append(h);
+  const measure=point=>{
+    const dim=rows?"height":"width";
+    const extent=slot.getBoundingClientRect()[dim]+slot.nextElementSibling.getBoundingClientRect()[dim];
+    return api.beginDividerDrag(history.present.layout,divider,point,extent,rows?44:79);
+  };
+  h.onpointerdown=e=>{
+    if(drag||e.button!==0)return;
+    e.preventDefault();e.stopPropagation();
+    h.focus({preventScroll:true});
+    h.setPointerCapture(e.pointerId);
+    drag={h, pointer:e.pointerId,session:measure(e)};
+    h.classList.add("moving");
+  };
+  h.onpointermove=e=>{
+    if(drag?.pointer===e.pointerId)preview(api.previewDividerDrag(drag.session,e));
+  };
+  h.onpointerup=e=>{
+    if(drag?.pointer!==e.pointerId)return;
+    const next=api.previewDividerDrag(drag.session,e);
+    drag=null;
+    h.classList.remove("moving");
+    if(next!==history.present.layout)commit(next,history.present.names,`Resized ${axis}`);
+  };
+  h.onpointercancel=h.onlostpointercapture=e=>{if(drag?.pointer===e.pointerId)cancel()};
+  h.onkeydown=e=>{
+    const keys=rows?["ArrowUp","ArrowDown"]:["ArrowLeft","ArrowRight"];
+    if(!keys.includes(e.key)||drag)return;
+    e.preventDefault();
+    const m=measure({clientX:0,clientY:0});
+    const step=(e.key===keys[0]?-1:1)*m.extent*(e.shiftKey?.1:.01);
+    const next=api.previewDividerDrag(m,{clientX:step,clientY:step});
+    if(next!==history.present.layout){
+      commit(next,history.present.names,`Resized ${axis}`);
+      find(`[data-before="${divider.beforeId}"]`).focus({preventScroll:true});
+    }
+  };
+}
+function cancel(){
+  if(!drag)return;
+  drag.h.classList.remove("moving");
+  drag=null;
+  preview(history.present.layout);
+}
+window.addEventListener("keydown",e=>{if(e.key==="Escape")cancel()});
+field.onkeydown=e=>{
+  if(e.key==="Enter")field.blur();
+  if(e.key==="Escape"){field.value=history.present.names[get().placementId]??"";field.blur()}
+};
+field.onchange=()=>{
+  const cell=get();
+  const label=field.value.trim();
+  if(label===(history.present.names[cell.placementId]??""))return;
+  const placement=cell.placementId??uid();
+  const layout=cell.placementId?history.present.layout:api.setLayoutPlacement(history.present.layout,selected,placement);
+  const names={...history.present.names,[placement]:label};
+  history=api.recordChange(history,{layout,names});
+  locs.get(selected).el.firstElementChild.textContent=label||"Untitled";
+  sync();
+  save();
+};
+function deleteSelected(layout,names){
+  const items=leaves(layout);
+  const index=items.findIndex(c=>c.id===selected);
+  const result=api.deleteLayoutCell(layout,selected);
+  const updated={...names};
+  for(const id of result.detachedPlacementIds)delete updated[id];
+  selected=items[index-1]?.id??items[index+1].id;
+  commit(result.layout,updated,"Item deleted");
+}
+for(const op of ["undo","redo","rows","columns","delete"]){
+  cmd(op).onclick=()=>{
+    cancel();
+    if(op==="undo"||op==="redo"){
+      history=api[op](history);finish(op);return;
+    }
+    const {layout,names}=history.present;
+    try{
+      if(op==="delete"){
+        deleteSelected(layout,names);
+        return;
+      }
+      const newId=uid();
+      const direction=locs.get(selected).axis;
+      const next=op===direction?api.addLayoutCell(layout,selected,op,newId):api.splitLayoutCell(layout,selected,op,[uid(),newId]);
+      const name=op==="rows"?"New row":"New column";
+      const placement=uid();
+      const filled=api.setLayoutPlacement(next,newId,placement);
+      selected=newId;
+      commit(filled,{...names,[placement]:name},name);
+    }catch{find(".feedback").textContent="This space cannot be divided further."}
+  };
+}
+window.addEventListener("openai:set_globals",e=>{
+  const state=e.detail?.globals?.widgetState;
+  if(state?.privateContent?.writer===writer)return;
+  const data=restored(state);
+  if(!data||JSON.stringify(data)===JSON.stringify(history.present))return;
+  cancel();
+  selected=state.privateContent?.selected;
+  history=api.createHistory(data);
+  render();
+});
+render();
+const observer=new ResizeObserver(position);
+observer.observe(paper);
+observer.observe(controls);
+})();
+</script>
+
+</body></html>

@@ -11,9 +11,11 @@ export const pageForgeReviewSchema = z.object({
   history: z.array(z.object({ createdAt: z.string(), id: pageForgeIdSchema, number: z.number() })),
   pages: z.array(
     z.object({
+      builderRevision: z.number().nullable().optional(),
       id: pageForgeIdSchema,
       revision: z.number(),
       slug: z.string(),
+      stale: z.boolean().optional(),
       title: z.string(),
       visible: z.boolean(),
     }),

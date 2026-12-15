@@ -1,0 +1,260 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { describe, expect, it } from "vitest";
+
+import {
+  type PageForgePageContent,
+  type PageForgePageDraft,
+  pageForgeLayouts,
+} from "@shared/types/page";
+
+import { readPage, serializePage } from "../../pages";
+import { createSectionPreset } from "../../sections";
+import { PageForgePageComposition } from "../original";
+import { PageDocument } from "./PageDocument";
+
+const id = (n: number) => `10000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const props = {
+  assetUrl: (key: string) => `/images/${key}`,
+  hrefForPage: () => "/preview",
+  navigationLabels: { [id(1)]: "Home" },
+  pageId: id(1),
+  settings: {
+    homePageId: id(1),
+    navigation: [],
+    schemaVersion: 1 as const,
+    theme: "light" as const,
+    title: "Example",
+  },
+};
+function old(layout: PageForgePageContent["document"]["layout"]): PageForgePageContent {
+  return {
+    document: {
+      layout,
+      placements: [
+        {
+          id: id(2),
+          presentation: { surface: "plain", variant: "centered", width: "bleed" },
+          region: "hero",
+          sectionId: id(3),
+          visible: true,
+        },
+        {
+          id: id(4),
+          presentation: { surface: "plain", variant: "prose", width: "reading" },
+          region: "main",
+          sectionId: id(5),
+          visible: true,
+        },
+        {
+          id: id(6),
+          presentation: { surface: "plain", variant: "prose", width: "reading" },
+          region: layout === "split-scroll" ? "aside" : "footer",
+          sectionId: id(7),
+          visible: false,
+        },
+      ],
+      schemaVersion: 1,
+      title: "Welcome",
+    },
+    sections: [
+      { document: { body: "Hidden", kind: "text", schemaVersion: 1 }, id: id(7) },
+      { document: { body: "Details", kind: "text", schemaVersion: 1 }, id: id(5) },
+      {
+        document: {
+          heading: "Greeting",
+          image: { alt: "Photo", assetId: id(8) },
+          kind: "hero",
+          schemaVersion: 1,
+        },
+        id: id(3),
+      },
+    ],
+  };
+}
+function grouped(): PageForgePageDraft {
+  let n = 20;
+  const section = createSectionPreset(
+    { images: [{ alt: "Kitchen photo", assetId: id(8) }], kind: "mixed" },
+    () => id(n++),
+  );
+  section.document.theme = { mode: "dark" };
+  section.document.cover = { alt: "Cover", assetId: id(8), enabled: true };
+  const first = old("flow").sections[1];
+  if (!first) throw new Error("Missing text");
+  return {
+    document: {
+      groups: [
+        {
+          id: id(10),
+          slots: [
+            {
+              id: id(11),
+              placements: [
+                {
+                  id: id(12),
+                  presentation: { surface: "plain", variant: "composition", width: "contained" },
+                  sectionId: section.id,
+                  visible: true,
+                },
+                {
+                  id: id(13),
+                  presentation: { surface: "plain", variant: "prose", width: "reading" },
+                  sectionId: first.id,
+                  visible: true,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      schemaVersion: 2,
+      title: "Welcome",
+    },
+    sections: [first, section],
+  };
+}
+describe("PageForge document preview", () => {
+  it("uses saved dimensions without exposing editor controls or reserving hidden rows", () => {
+    const content = grouped();
+    const section = content.sections[1]?.document;
+    const row = content.document.groups[0];
+    if (section?.kind !== "composition" || !row) throw new Error("Missing section");
+    row.minHeight = 540;
+    section.content = [
+      {
+        children: [
+          { body: "First", id: id(71), kind: "text", minHeight: 182 },
+          { body: "Second", id: id(72), kind: "text" },
+        ],
+        id: id(70),
+        kind: "group",
+        layout: "grid",
+        leftPercent: 60,
+      },
+    ];
+    const render = () =>
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={readPage(serializePage(content))} />,
+      );
+    const html = render();
+    expect(html).toContain("min-height:540px");
+    expect(html).toContain("min-height:182px");
+    expect(html).toContain("minmax(0,60fr) minmax(0,40fr)");
+    expect(html).not.toMatch(/data-resize|data-actions|data-design-item/);
+    for (const slot of row.slots) for (const item of slot.placements) item.visible = false;
+    expect(render()).not.toContain("min-height:540px");
+  });
+  it("inherits site defaults on original pages and retains narrower overrides", () => {
+    const settings = {
+      ...props.settings,
+      appearance: { brand: "copper", font: "mono", spacing: "compact" } as const,
+    };
+    const render = (content: PageForgePageDraft | PageForgePageContent) =>
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={content} settings={settings} />,
+      );
+    expect(render(old("flow"))).toContain('data-brand="copper"');
+    const page = grouped();
+    page.document.theme = { brand: "emerald" };
+    const section = page.sections[1]?.document;
+    if (section?.kind !== "composition") throw new Error("Missing section");
+    section.theme = { font: "serif" };
+    const html = render(page);
+    expect(html).toMatch(/data-brand="emerald"[^>]*data-font="mono"/);
+    expect(html).toMatch(/data-brand="emerald"[^>]*data-font="serif"[^>]*data-spacing="compact"/);
+    page.document.theme = undefined;
+    expect(render(page)).toMatch(/data-brand="copper"[^>]*data-font="serif"/);
+  });
+  it("inherits site defaults and resolves a visible field from an eligible entry only", () => {
+    const content = grouped();
+    const section = content.sections[1]?.document;
+    const slot = content.document.groups[0]?.slots[0];
+    if (section?.kind !== "composition" || !slot) throw new Error("Missing section");
+    slot.theme = { font: "serif" };
+    section.content = [
+      {
+        children: [
+          {
+            binding: { collection: "journal", entry: "summer", field: "summary", kind: "post" },
+            body: "Fallback article",
+            id: id(71),
+            kind: "text",
+            theme: { brand: "copper" },
+          },
+        ],
+        id: id(70),
+        kind: "group",
+        layout: "grid",
+        visibility: { phone: false },
+      },
+    ];
+    const journal = {
+      entries: [{ slug: "summer", summary: "Saturday lunch", tags: [], title: "New" }],
+      kind: "post" as const,
+      page: 1,
+      slug: "journal",
+      tags: [],
+      title: "News",
+      total: 1,
+    };
+    const render = (device: "phone" | "desktop", collections = [journal]) =>
+      renderToStaticMarkup(
+        <PageDocument
+          {...props}
+          assets={[id(8)]}
+          collections={collections}
+          content={content}
+          device={device}
+          siteTheme={{ brand: "blue" }}
+        />,
+      );
+    const html = render("desktop");
+    expect(html).toContain("Saturday lunch");
+    expect(html).toMatch(/data-brand="blue".*data-font="serif".*data-brand="copper"/s);
+    expect(render("desktop", [])).toContain("Fallback article");
+    expect(render("phone")).not.toMatch(/Saturday lunch|Fallback article/);
+  });
+  it.each(pageForgeLayouts)(
+    "preserves the original %s markup and identities through serialization",
+    (layout) => {
+      const content = old(layout);
+      const baseline = renderToStaticMarkup(
+        <PageForgePageComposition {...props} content={content} />,
+      );
+      const saved = readPage(serializePage(content));
+      expect(saved).toEqual(content);
+      const actual = renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={saved} />,
+      );
+      expect(actual).toEqual(baseline);
+      expect(actual).not.toContain("Hidden");
+      if (layout === "split-scroll") expect(actual).not.toContain("<aside");
+      if (layout === "cover") expect(actual).toContain("place-content-center");
+      if (layout === "gallery") expect(actual).toContain("grid-cols-2");
+    },
+  );
+  it("renders mixed content and scoped media in placement order after a reload", () => {
+    const content = grouped();
+    const html = renderToStaticMarkup(
+      <PageDocument {...props} assets={[id(8)]} content={readPage(serializePage(content))} />,
+    );
+    expect(html).toMatch(
+      /In the kitchen.*Cover.*A look inside.*Kitchen photo.*Enquire.*Come and visit us.*Details/s,
+    );
+    expect(html).toContain('data-mode="dark"');
+    expect(html).toContain(`/images/${id(8)}`);
+  });
+  it("keeps the editor accessible when an image has been revoked", () => {
+    const html = renderToStaticMarkup(
+      <PageDocument {...props} assets={[]} content={grouped()} ownerPreview />,
+    );
+    expect(html).toContain("Unavailable image or link");
+    expect(html).not.toContain("/images/");
+  });
+  it("refuses a grouped draft when a referenced asset is unavailable", () => {
+    expect(() =>
+      renderToStaticMarkup(<PageDocument {...props} assets={[]} content={grouped()} />),
+    ).toThrow(/Ineligible/);
+  });
+});

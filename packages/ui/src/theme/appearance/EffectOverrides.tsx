@@ -1,5 +1,7 @@
 "use client";
 
+import "./appearance-options.css";
+
 import { animate } from "framer-motion";
 
 import { type EffectVariable, effectOptions, isAppearanceValue } from "@shared/config/theme";
@@ -80,10 +82,13 @@ function EffectPreview({ effect, value }: { effect: EffectVariable; value?: stri
  */
 export function EffectOverrides({
   values,
+  renderField,
+  overrides = values,
   groups = matchingEffects(""),
   searching,
   onValueChange,
-}: Pick<ControlledAppearanceOptionsProps, "values" | "onValueChange"> & {
+}: Pick<ControlledAppearanceOptionsProps, "values" | "onValueChange" | "renderField"> & {
+  overrides?: ControlledAppearanceOptionsProps["values"];
   groups?: ReturnType<typeof matchingEffects>;
   searching?: boolean;
 }) {
@@ -102,7 +107,7 @@ export function EffectOverrides({
       type="multiple"
     >
       {groups.map(({ group, keys }) => {
-        const count = keys.filter((key) => values[key] !== undefined).length;
+        const count = keys.filter((key) => overrides[key] !== undefined).length;
         return (
           <AccordionItem key={group} value={group}>
             <AccordionTrigger>
@@ -113,7 +118,7 @@ export function EffectOverrides({
               {keys.map((key) => {
                 const label = appearanceLabel(key.slice("effect-".length));
                 const tiles: (string | undefined)[] = [undefined, ...effectOptions[key]];
-                return (
+                const control = (
                   <fieldset className="appearance-group" key={key}>
                     <legend>{label}</legend>
                     <div className="v2-effect-tiles">
@@ -148,6 +153,7 @@ export function EffectOverrides({
                     </div>
                   </fieldset>
                 );
+                return renderField ? renderField(key, label, control) : control;
               })}
             </AccordionContent>
           </AccordionItem>

@@ -34,12 +34,28 @@ test("Studio opens a private first page before a public handle is claimed", asyn
   await page.goto("/studio");
   await expect(page.getByRole("heading", { name: "Your sites" })).toBeVisible();
   await page.getByRole("link", { name: "Create a site" }).click();
+  await expect(page.getByRole("heading", { name: "Site Builder" })).toBeVisible();
+  await page.getByRole("link", { name: "Create a site from a page" }).click();
   await page.getByRole("textbox", { name: "Page title" }).fill("Studio fixture");
   await page.getByRole("button", { name: "Create page" }).click();
   await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+\/pages\/[a-f0-9-]+$/);
-  const site = page.url().replace(/\/pages\/[^/]+$/, "");
-  await page.goto(site);
+  await page.getByRole("link", { name: "Back to Site Builder" }).click();
   await expect(page.getByText("Private draft", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+  await expect(page.getByRole("group", { name: "Site tools" })).toBeVisible();
+  const url = page.url();
+  await page.getByRole("link", { name: "Review publication" }).click();
+  await page.getByRole("link", { name: "Choose a public address before publishing" }).click();
+  await expect(page).toHaveURL(`${url}#public-handle`);
+  await expect(page.getByRole("button", { exact: true, name: "Settings" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await expect(page.getByRole("textbox", { name: "Site handle" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.goto(`${url}?media=uploaded#images`);
+  await expect(page.getByRole("button", { name: "Upload image" })).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { exact: true, name: "Create page" }).click();
   await page.getByRole("textbox", { name: "Page title" }).fill("About");
   await page.getByRole("button", { name: "Create page" }).click();
@@ -51,6 +67,8 @@ test("a blank site publishes two isolated pages and withdraws both public routes
   context,
   browser,
 }, info) => {
+  // Three browser contexts cover both editors, a site theme save, two releases and a restore.
+  test.slow();
   const mobile = info.project.name.startsWith("mobile");
   const owner = `65656565-6565-4565-8565-65656565656${mobile ? "1" : "0"}`;
   const other = `33333333-3333-4333-8333-33333333333${mobile ? "1" : "0"}`;
@@ -66,10 +84,14 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await page.getByRole("button", { exact: true, name: "Create site" }).click();
     await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
     const site = page.url();
+    await page.getByRole("button", { exact: true, name: "Add" }).click();
+    await page.getByText("Create a page with a custom URL").click();
     await page.getByRole("textbox", { name: "Page name" }).fill("Home");
     await page.getByRole("textbox", { name: "Page slug" }).fill("home");
     await page.getByRole("button", { name: "Create page" }).click();
-    await page.getByRole("combobox", { name: "Section type" }).selectOption("hero");
+    await page.getByRole("link", { name: "Return to original editor" }).click();
+    await page.getByRole("combobox", { name: "Section type" }).click();
+    await page.getByRole("option", { exact: true, name: "Hero" }).click();
     await page.getByRole("button", { name: "Add section" }).click();
     await expect(page.getByRole("button", { exact: true, name: "Hero" })).toBeFocused();
     await page.getByRole("textbox", { name: "Heading" }).fill("Original hero");
@@ -87,18 +109,26 @@ test("a blank site publishes two isolated pages and withdraws both public routes
       .getByRole("link", { name: "Open saved preview" })
       .getAttribute("href");
     if (!preview) throw new Error("The owner preview link is missing");
+    const savedPreview = await context.newPage();
+    await savedPreview.goto(preview);
+    await expect(savedPreview.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    await savedPreview.close();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Original hero" })).toBeVisible();
     expect((await foreign.request.get(preview)).status()).toBe(404);
 
     await page.goto(site);
+    await page.getByRole("button", { exact: true, name: "Add" }).click();
+    await page.getByText("Create a page with a custom URL").click();
     await page.getByRole("textbox", { name: "Page name" }).fill("About");
     await page.getByRole("textbox", { name: "Page slug" }).fill("about");
     await page.getByRole("button", { name: "Create page" }).click();
+    await page.getByRole("link", { name: "Return to original editor" }).click();
     await page.getByText("Split", { exact: true }).click();
     await expect(page.getByRole("radio", { name: "Split" })).toBeChecked();
     await page.getByRole("button", { name: "Add section" }).click();
-    await page.getByLabel("Region for Text").selectOption("aside");
+    await page.getByLabel("Region for Text").click();
+    await page.getByRole("option", { exact: true, name: "aside" }).click();
     await page.getByRole("button", { name: "Save page" }).click();
     await expect(page.getByRole("status")).toContainText("All changes saved");
     await page.goto(site);
@@ -128,7 +158,133 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await guest.goto(`/${handle}`);
     await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
     await expect(guest.getByText("Private replacement")).toHaveCount(0);
-    await page.goto(`${site}/release`);
+    await page.goto(site);
+    const siteTools = page.getByRole("group", { name: "Site tools" });
+    await siteTools.getByRole("button", { exact: true, name: "Font" }).click();
+    await page.getByRole("button", { name: "Font: Editorial Serif" }).click();
+    const siteFont = '[data-font="serif"]';
+    await expect(
+      page.getByTitle("Saved draft of Home").contentFrame().locator(siteFont).first(),
+    ).toBeVisible();
+    await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          response.request().method() === "POST" && response.url().includes("/studio/sites/"),
+      ),
+      page.getByRole("button", { name: "Save site settings" }).click(),
+    ]);
+    await page.goto(site);
+    await expect(
+      page.getByTitle("Saved draft of Home").contentFrame().locator(siteFont).first(),
+    ).toBeVisible();
+    await page.getByRole("link", { exact: true, name: "Home" }).click();
+    await expect(page.getByRole("heading", { name: /Page design · Home/ })).toBeVisible();
+    const canvas = page.getByRole("region", { name: "Page canvas" });
+    const width = await canvas.evaluate((el) => el.clientWidth);
+    const tools = page.getByRole("group", { name: "Page tools" });
+    const position = await tools.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { bottom: innerHeight - rect.bottom, right: innerWidth - rect.right };
+    });
+    expect(mobile ? position.bottom : position.right).toBeLessThan(24);
+    await tools.getByRole("button", { exact: true, name: "Font" }).click();
+    const resetFont = page.getByRole("button", { name: "Reset Font to inherited value" });
+    const inheritedFont = page.getByRole("button", {
+      name: "Font: Editorial Serif",
+      pressed: true,
+    });
+    await expect(inheritedFont).toBeVisible();
+    await expect(resetFont).toBeDisabled();
+    await page.getByRole("button", { name: "Font: Monospace" }).click();
+    await resetFont.click();
+    await expect(inheritedFont).toBeVisible();
+    const add = tools.getByRole("button", { exact: true, name: "Add" });
+    await add.click();
+    await expect(add).toHaveAttribute("aria-expanded", "true");
+    expect(await canvas.evaluate((el) => el.clientWidth)).toBe(width);
+    await page.getByRole("heading", { name: "Page design · Home" }).click();
+    await expect(add).toHaveAttribute("aria-expanded", "false");
+    await tools.getByRole("button", { name: "Catalog" }).click();
+    await page.getByRole("button", { exact: true, name: "Services" }).click();
+    await page.getByRole("button", { name: "Add Services section" }).click();
+    await expect(page.getByRole("group", { name: "Section tools" })).toBeVisible();
+    expect(await canvas.evaluate((el) => el.clientWidth)).toBe(width);
+    await page.getByRole("textbox", { exact: true, name: "Heading" }).fill("Dinner reservations");
+    const sectionTools = page.getByRole("group", { name: "Section tools" });
+    await sectionTools.getByRole("button", { name: "Catalog" }).click();
+    await page.getByRole("button", { exact: true, name: "Profile" }).click();
+    await page.getByRole("button", { name: "Add Profile blocks" }).click();
+    await expect(canvas.getByText("Mira Sato")).toBeVisible();
+    await sectionTools.getByRole("button", { exact: true, name: "Font" }).click();
+    await page.getByRole("button", { name: "Weight: Semibold" }).click();
+    await page.getByRole("button", { name: "Font: Monospace" }).click();
+    await resetFont.click();
+    await expect(inheritedFont).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Weight: Semibold", pressed: true }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    const blockSize = canvas.getByRole("separator", { name: "Resize block height" }).first();
+    await blockSize.press("ArrowDown");
+    const blockHeight = await blockSize.getAttribute("aria-valuetext");
+    expect(blockHeight).toMatch(/^\d+px$/);
+    if (!mobile) {
+      const split = canvas.getByRole("separator", { name: "Resize block columns" });
+      await split.press("ArrowRight");
+      await expect(split).toHaveAttribute("aria-valuenow", "55");
+    }
+    await page.getByRole("button", { exact: true, name: "Done" }).click();
+    const lastRow = canvas.getByRole("separator", { name: "Resize row height" }).last();
+    await lastRow.press("ArrowDown");
+    const rowHeight = await lastRow.getAttribute("aria-valuetext");
+    expect(rowHeight).toMatch(/^\d+px$/);
+    await page.getByRole("button", { name: "Save design" }).click();
+    await expect(page.getByRole("status")).toContainText("All changes saved");
+    await page.getByRole("link", { name: "Back to Site Builder" }).click();
+    const thumbnail = page.getByTitle("Saved draft of Home");
+    await expect(
+      thumbnail.contentFrame().getByRole("heading", { name: "Dinner reservations" }),
+    ).toBeVisible();
+    await page
+      .getByRole("listitem")
+      .filter({ has: thumbnail })
+      .click({ position: { x: 80, y: 70 } });
+    await expect(page.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
+    await expect(lastRow).toHaveAttribute("aria-valuetext", rowHeight ?? "");
+    await page.getByRole("heading", { name: "Dinner reservations" }).click();
+    await expect(canvas.locator('[data-weight="semibold"]').first()).toBeVisible();
+    await expect(blockSize).toHaveAttribute("aria-valuetext", blockHeight ?? "");
+    if (!mobile)
+      await expect(canvas.getByRole("separator", { name: "Resize block columns" })).toHaveAttribute(
+        "aria-valuenow",
+        "55",
+      );
+    await page.goto(preview);
+    await expect(page.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
+    await expect(page.getByRole("separator", { name: /Resize/ })).toHaveCount(0);
+    await expect(page.getByText("Make it an occasion").locator("..")).toHaveCSS(
+      "min-height",
+      blockHeight ?? "",
+    );
+    expect((await foreign.request.get(preview)).status()).toBe(404);
+    await guest.reload();
+    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
+    await page.goto(homeEditor);
+    await page.getByRole("link", { name: "Review & publish" }).click();
+    await page.getByRole("button", { name: "Publish reviewed draft" }).click();
+    await expect(page.getByRole("status")).toContainText("is live");
+    await guest.reload();
+    await expect(guest.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
+    await expect(guest.getByRole("heading", { exact: true, name: "Private dining" })).toBeVisible();
+    await expect(guest.locator(siteFont).first()).toBeVisible();
+    await expect(guest.locator('[data-weight="semibold"]').first()).toBeVisible();
+    await expect(guest.getByText("Mira Sato")).toBeVisible();
+    await page.getByRole("button", { name: /Restore release/ }).click();
+    await expect(page.getByRole("status")).toContainText("live again");
+    await guest.reload();
+    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
     await page.getByRole("button", { name: "Withdraw live site" }).click();
     await expect(page.getByRole("status")).toContainText("withdrawn");
     expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
@@ -204,8 +360,8 @@ const expansion = [
   },
 ] as const;
 
-// Every starter is validated in services/pageforge/block-templates.test.ts; the
-// browser journey only needs one pilot and one expansion starter.
+// PageForge tests cover every starter in packages/pageforge/src/templates.
+// The browser journey uses one pilot and one expansion starter.
 for (const starter of [...pilots.slice(0, 1), ...expansion.slice(0, 1)]) {
   test(`owner applies and publishes the ${starter.key} starter`, async ({
     page,
@@ -219,7 +375,7 @@ for (const starter of [...pilots.slice(0, 1), ...expansion.slice(0, 1)]) {
     await expect(page.getByRole("heading", { name: starter.heading })).toBeVisible();
     await page.getByLabel("Site name").fill("Pilot fixture");
     await page.getByLabel("Site handle").fill(handle);
-    await page.getByRole("button", { name: "Create site from template" }).click();
+    await page.getByRole("button", { name: "Create site and manage pages" }).click();
     await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
     await page.getByRole("link", { name: "Review publication" }).click();
     await expect(page.getByText(/Unedited starter content/)).toBeVisible();
@@ -275,8 +431,9 @@ fixtureTest(
       await page.getByLabel("Site name").fill("Starter retry fixture");
       await page.getByLabel("Site handle").fill(claimed);
       await page.getByRole("checkbox", { exact: true, name: "Home" }).uncheck();
-      await page.getByRole("combobox", { name: "Homepage" }).selectOption("about");
-      await page.getByRole("button", { name: "Create site from template" }).click();
+      await page.getByRole("combobox", { name: "Homepage" }).click();
+      await page.getByRole("option", { exact: true, name: "About" }).click();
+      await page.getByRole("button", { name: "Create site and edit About" }).click();
       await expect(
         page.getByRole("alert").filter({ hasText: "That site handle is already taken" }),
       ).toBeVisible();
@@ -285,12 +442,14 @@ fixtureTest(
       await expect(page.getByLabel("Site handle")).toHaveValue(claimed);
       await expect(page.getByRole("checkbox", { exact: true, name: "Home" })).not.toBeChecked();
       await expect(page.getByRole("checkbox", { exact: true, name: "About" })).toBeChecked();
-      await expect(page.getByRole("combobox", { name: "Homepage" })).toHaveValue("about");
+      await expect(page.getByRole("combobox", { name: "Homepage" })).toContainText("About");
       await page.getByLabel("Site handle").fill(`${claimed}-retry`);
-      await page.getByRole("button", { name: "Create site from template" }).click();
-      await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+      await page.getByRole("button", { name: "Create site and edit About" }).click();
+      await expect(page.getByRole("heading", { name: "Page design · About" })).toBeVisible();
+      await page.getByRole("link", { name: "Back to Site Builder" }).click();
       await expect(page.getByRole("heading", { name: "Starter retry fixture" })).toBeVisible();
 
+      await page.getByRole("button", { exact: true, name: "More" }).click();
       await page.getByRole("link", { name: "App pages" }).click();
       await expect(page.getByRole("heading", { name: "App pages" })).toBeVisible();
       await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(6);
@@ -301,17 +460,35 @@ fixtureTest(
       await page.getByLabel("Site name").fill("Capacity retry fixture");
       await page.getByLabel("Site handle").fill(`${claimed}-capacity`);
       await page.getByRole("checkbox", { exact: true, name: "Home" }).uncheck();
-      await page.getByRole("combobox", { name: "Homepage" }).selectOption("about");
-      await page.getByRole("button", { name: "Create site from template" }).click();
+      await page.getByRole("combobox", { name: "Homepage" }).click();
+      await page.getByRole("option", { exact: true, name: "About" }).click();
+      await page.getByRole("button", { name: "Create site and edit About" }).click();
       await expect(
         page.getByRole("alert").filter({ hasText: "Your plan limit has been reached" }),
       ).toBeVisible();
       await expect(page.getByLabel("Site name")).toHaveValue("Capacity retry fixture");
       await expect(page.getByLabel("Site handle")).toHaveValue(`${claimed}-capacity`);
       await expect(page.getByRole("checkbox", { exact: true, name: "Home" })).not.toBeChecked();
-      await expect(page.getByRole("combobox", { name: "Homepage" })).toHaveValue("about");
+      await expect(page.getByRole("combobox", { name: "Homepage" })).toContainText("About");
     } finally {
       await other.close();
     }
   },
 );
+
+fixtureTest("SaaS Minimal opens its saved homepage directly", async ({ page, seedOwner }) => {
+  await seedOwner("pageforge");
+  await page.goto("/studio/sites/templates?starter=saas-minimal#apply-template");
+  await page.getByLabel("Site name").fill("Invoice studio");
+  await page.getByLabel("Site handle").fill(`invoice-${randomUUID().slice(0, 8)}`);
+  await page.getByRole("button", { name: "Create site and edit Home" }).click();
+  await expect(page.getByRole("heading", { name: "Page design · Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Invoices that chase themselves" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Site Builder" }).click();
+  await expect(page.getByRole("link", { exact: true, name: "Home" })).toBeVisible();
+  await page.getByRole("button", { name: "Page options for Home" }).click();
+  await page.getByText("Rename", { exact: true }).click();
+  await expect(
+    page.getByRole("form", { name: "Rename page" }).getByRole("textbox", { name: "Page name" }),
+  ).toHaveValue("Home");
+});

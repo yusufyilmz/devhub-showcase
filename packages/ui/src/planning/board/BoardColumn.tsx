@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
 import { ArrowDown, Plus } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Badge } from "../../feedback/badge";

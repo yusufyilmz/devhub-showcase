@@ -399,7 +399,7 @@ const themed = portfolioThemes.flatMap((theme, themeIndex) =>
       portfolioType: type,
     },
     id: `55555555-5555-4555-8555-${String(themeIndex * 4 + typeIndex).padStart(12, "0")}`,
-    username: `${theme}-${type}`,
+    username: `${theme.id}-${type}`,
   })),
 );
 const systemTheme = {

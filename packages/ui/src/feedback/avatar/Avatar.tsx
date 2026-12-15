@@ -3,7 +3,8 @@
 import { type ComponentProps, useState } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+
+import { cn } from "@shared/theme/cn";
 
 import { isMediaUrl } from "../../displays/media/sources";
 

@@ -9,6 +9,7 @@
 | Import                           | Source / condition                  | Declared symbols |
 | -------------------------------- | ----------------------------------- | ---------------- |
 | `@shared/theme/browser-base.css` | `./src/foundation/browser-base.css` | —                |
+| `@shared/theme/cn`               | `./src/utils/cn.ts`                 | `cn`             |
 | `@shared/theme/document.css`     | `./src/foundation/document.css`     | —                |
 | `@shared/theme/foundation.css`   | `./src/foundation.css`              | —                |
 | `@shared/theme/platform-rgb.css` | `./src/foundation/platform-rgb.css` | —                |
@@ -23,6 +24,7 @@ No package scripts are declared.
 
 | Dependency       | Declared version | Kind         |
 | ---------------- | ---------------- | ------------ |
+| `cn`             | `^0.5.2`         | dependencies |
 | `shadcn`         | `^4.23.1`        | dependencies |
 | `tailwindcss`    | `4.3.5`          | dependencies |
 | `tw-animate-css` | `^1.4.0`         | dependencies |

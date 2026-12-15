@@ -9,6 +9,7 @@
 - [UI v2 typography](#ui-typography)
 - [UI package promotion, Design Library pilot, Display & Media, Collections, Collection Card, Feedback shadows, Background motion, Feedback, Navigation, Appearance controls, effect variables, scoped theme, icon defaults, Soft shadow contrast, overlay elevation and spacing](#ui-design-library-pilot)
 - [Current and legacy Storybook checks, artwork and grouped variant galleries](#ui-storybook-qa)
+- [Shared foundation and component styles](#shared-foundation-and-component-styles)
 - [UI v2 Figma visual parity](#ui-figma-visual-parity)
 - [UI v2 theme scopes and motion](#ui-foundations)
 - [UI v2 actions, toggles, segmented controls and unified Button](#ui-actions)
@@ -60,7 +61,7 @@
 - [Design director product planning](#design-director-product-planning)
 - [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
 - [Studio editor header, sections and footer](#editor-presentation)
-- [Portfolio editor workspace — manual testing](#editor-workspace)
+- [Portfolio editor workspace, layout and PDF settings](#editor-workspace)
 - [Editor panels and revision loading](#ui-editors-review-checks)
 - [Application environment modules — manual testing](#environment-modules)
 - [Server-rendered fictional portfolios and images](#examples)
@@ -80,16 +81,17 @@
 - [LinkedIn job-alert imports](#linkedin-job-alerts)
 - [Live Section Preview](#live-section-preview)
 - [Local development setup and test login](#local-development)
-- [Managed temporary portfolios and transfer](#managed-portfolios)
+- [Managed portfolio creation, layout and transfer](#managed-portfolios)
+- [Published portfolio layouts in PageForge](#published-portfolio-layouts-in-pageforge)
 - [Hero media, cinematic backgrounds, YouTube and curated social cards](#media)
-- [My Calendar and task dialog focus](#my-calendar)
+- [My Calendar, task editing and Month, Week and Day drag-to-reschedule](#my-calendar)
 - [Planning board and availability window](#ui-planning-review-checks)
 - [Notifications and PWA — manual testing](#notifications)
 - [Guided portfolio onboarding](#onboarding)
 - [Independent website/CV fields — task 28](#output-fields)
 - [MyDevStudio full-page compositions](#page-compositions)
-- [PageForge assistant review](#pageforge-assistant)
-- [PageForge block templates, list and gallery sections — manual testing](#pageforge-block-templates)
+- [PageForge assistant requests and review](#pageforge-assistant)
+- [PageForge starter gallery, single-page and multi-page setup](#pageforge-block-templates)
 - [PageForge Editorial Portfolio starter](#pageforge-editorial-portfolio)
 - [PageForge Site Builder, Page Builder, layout and section visibility](#pageforge-builder)
 - [Page Builder preview device and appearance](#ui-layout-review-checks)
@@ -111,6 +113,7 @@
 - [Shared Link](#shared-link)
 - [Separate draft save, review, publish and withdraw — task 07](#publication)
 - [Repository lookup — manual testing](#repository-lookup)
+- [Storybook title rewriting](#storybook-title-rewriting)
 - [Repository verification commands and CI — manual testing](#repository-verification)
 - [Private responsive preview — task 11](#responsive-preview)
 - [Private saved revision history — task 10](#revision-history)
@@ -118,7 +121,8 @@
 - [Reviewed scheduled publication — task 16](#scheduled-publication)
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
-- [PageForge Services composition fixture](#pageforge-services-composition)
+- [PageForge live builders, site theme inheritance, per-setting resets, section catalog, Select menus, non-modal drawers, preview cards, resizing, canvas actions and publishing](#pageforge-page-builder)
+- [PageForge Section Builder, selection effects, local drafts and component customizers](#pageforge-services-composition)
 - [Features Bento and Walkthrough](#section-library-features)
 - [Section Library layout reconciliation](#section-library-layouts)
 - [Private section templates and reviewed JSON import/export](#section-templates)
@@ -170,6 +174,8 @@ Route structure: [App route colocation](#route-colocation).
 Workspace catalogs: [Generic catalog generation](#catalog-generation).
 
 Workspace tooling: [Shared CLI, test packages and workspace cleanup](#shared-tooling), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
+
+Storybook tooling: [Storybook title rewriting](#storybook-title-rewriting).
 
 This is the central manual acceptance-test catalog for work implemented in this project/chat. Each feature section records prerequisites, numbered steps, clickable URLs, route paths, expected results and a place to record actual evidence. The contents list links to every section.
 
@@ -226,7 +232,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](#pageforge-release) |
 | PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](#pageforge-pilot) |
 | MyDevStudio Figma page parity | Unavailable public pages and starter live preview | [Open guide](#mydevstudio-page-parity) |
-| PageForge block templates, list and gallery sections | Categorised starters, list blocks, and image galleries with in-editor upload, approval and lightbox | [Open guide](#pageforge-block-templates) |
+| PageForge starter gallery, single-page and multi-page setup | Apply shared starters, clone and transfer drafts, edit lists and approve gallery images | [Open guide](#pageforge-block-templates) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](#pageforge-collections) |
 | PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](#pageforge-transfer) |
 | PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](#pageforge-assistant) |
@@ -247,7 +253,8 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
-| PageForge Services composition fixture | Local Storybook and a serialized Services document | [Open guide](#pageforge-services-composition) |
+| PageForge Site Builder, Page Builder, Section Builder and publishing | Create a mixed page, refresh during section edits and check Done, Cancel, Undo, layout and themes on desktop and phone | [Open guide](#pageforge-page-builder) |
+| PageForge Section Builder, selection effects, local drafts and component customizers | Compare editors, check fixed tool positions, dismiss drawers and switch directly between items, replace and crop photos, edit text, style cards, insert and resize sections | [Open guide](#pageforge-services-composition) |
 | Features Bento and Walkthrough | Local Storybook and portfolio section editor | [Open guide](#section-library-features) |
 | Section Library layout reconciliation | Local Storybook and portfolio section options | [Open guide](#section-library-layouts) |
 | Private section templates and reviewed JSON import/export | Implemented; template storage must be migrated | [Open guide](#section-templates) |
@@ -599,7 +606,7 @@ Run on 5 December 2026 in the selected `devhub-showcase` checkout. Component and
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| `pnpm exec vitest run --project @shared/ui --project my-dev-studio --project @shared/i18n apps/my-dev-studio/services/site/get-site.test.ts packages/ui/src/forms/site-login packages/i18n/src/messages.test.ts` | Pass | Four files, 14 tests; includes platform routing, policy links with and without Google, login behavior and locale catalog parity. |
+| `pnpm exec vitest run --project @shared/ui --project my-dev-studio --project @shared/i18n apps/my-dev-studio/src/lib/site/get-site.test.ts packages/ui/src/forms/site-login packages/i18n/src/messages.test.ts` | Pass | Four files, 14 tests; includes platform routing, policy links with and without Google, login behavior and locale catalog parity. |
 | `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
 | Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |
@@ -861,15 +868,12 @@ Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task ins
 
 ## design-director-product-planning
 
-**Scope:** Repository skill routing, product evidence and category task planning for MyDevStudio, PageForge and Mezatonline. This checklist does not certify Figma visuals, code migration or runtime behavior.
+**Scope:** Repository skill routing, product evidence and category task planning for MyDevStudio and PageForge. This checklist does not certify Figma visuals, code migration or runtime behavior.
 
-**Prerequisites:** Read [the design director](../../.agents/skills/mydevstudio-design-director/SKILL.md), its [marketplace profile](../../.agents/skills/mydevstudio-design-director/references/mezatonline.md) and [evaluation scenarios](../../.agents/skills/mydevstudio-design-director/references/evaluation.md). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) when access is available.
+**Prerequisites:** Read [the design director](../../.agents/skills/mydevstudio-design-director/SKILL.md) and its [evaluation scenarios](../../.agents/skills/mydevstudio-design-director/references/evaluation.md). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) when access is available.
 
-1. Ask for a Mezatonline page inventory and category Figma tasks. Expect plan mode, separate source/native/runtime status, existing-page review and confirmed-gap design tasks; no migration or Figma writes.
-2. Provide a fictional account example with inline address editing. Expect review of the existing surface and no invented missing standalone page.
-3. Offer the shared commerce checkout as an auction-order candidate. Expect a contract check, app-owned actions and honest pending/confirmed/failure states.
-4. Repeat a MyDevStudio component review. Expect the original Studio references, read-only review and Keep unchanged when justified.
-5. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. Record actual outcomes separately from scenario execution. Live Figma edits require their own authorized category task and rendered/structural evidence.
+1. Ask for a MyDevStudio component review. Expect Studio references, read-only review and Keep unchanged when justified.
+2. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. Record actual outcomes separately from scenario execution. Live Figma edits require their own authorized category task and rendered/structural evidence.
 
 **Actual results (2026-12-09):** Skill frontmatter validation, `pnpm check:skills`, `pnpm check:docs`, `pnpm check:links`, `pnpm check` and `pnpm test` passed in the isolated checkout based on `9f812fff458e3c83326944ce87f57fe473a50705`. The runtime supplied Node 24.22.3 and pnpm 11.25.0 with engine warnings; the pinned Node 26/pnpm 12.26 environment remains a CI check. One independent planning dry run selected plan mode, separated source/native/runtime evidence, kept domain bindings app-owned and preserved read-only MyDevStudio review. Live Figma editing/render acceptance and application migration were not run.
 
@@ -1061,7 +1065,7 @@ Return to the [manual testing index](#index).
 
 PDF preparation and rendering now live in `packages/templates/src/cv/`, with separate data, definition and render modules. ATS content and section-order tests are colocated. Studio CV import/review and settings controls live under `src/studio/import/` and `src/studio/settings/`. Template types live in `src/types/cv-template.d.ts`. The existing public package entry points are retained.
 
-Run `pnpm --filter @shared/templates typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project unit packages/templates apps/my-dev-studio/app/cv.pdf/route.test.ts tools/cli/generators/config.test.ts`. These local checks cover language/layout PDF output, ATS exclusions, section ordering, public consumers and generator behavior. Re-run the manual steps above against the matching preview when verifying rendered PDF appearance and editor interactions; automated success does not establish a manual or deployed pass.
+Run `pnpm --filter @shared/templates typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project unit packages/templates apps/my-dev-studio/src/app/cv.pdf/route.test.ts tools/cli/generators/config.test.ts`. These local checks cover language/layout PDF output, ATS exclusions, section ordering, public consumers and generator behavior. Re-run the manual steps above against the matching preview when verifying rendered PDF appearance and editor interactions; automated success does not establish a manual or deployed pass.
 
 ---
 
@@ -1102,9 +1106,10 @@ Use the [deployment setup](../deployments.md) for the current routing. Local sel
 | Check | Expected result |
 | --- | --- |
 | Review a PR changing only `apps/my-dev-studio/`. | Select affected apps marks Studio selected. The PR does not deploy. |
-| Review a PR changing only `apps/mezatonline/` or documentation. | The workspace Verify job runs. Studio is skipped for deployment. |
+| Review a PR changing only documentation or Storybook. | The workspace Verify job runs. Studio is skipped for deployment. |
 | Review a shared-package change after an eligible main push. | Studio deploys after Verify succeeds. |
 | After a selected Studio release, open the homepage, an example and sign-in. | Each page loads on [MyDevStudio](https://mydevstudio.vercel.app/). |
+| Open `/android_icon_yusuf.png` and `/artwork/catalog/chair.svg` on a Studio preview built from this change. | The Vercel build succeeds and both URLs return images. **Not run** on Vercel. Local packaging preserved all 24 linked assets. |
 | Inspect a main workflow dispatch with `studio` and compare the non-main gating. | Studio can deploy from main only. |
 
 ### Code Quality and Verify
@@ -1245,6 +1250,9 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 | 6 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Simulate one failed PUT; Save changes, retry, then reload. | Failure retains edited fields. Retry persists the draft; reload shows the saved value. | Not run |
 | 7 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open Draft tools; test checklist, undo/redo; reload unsaved work. | Controls remain available; actionable recovery notice appears above the workspace; stale revisions still block saving. | Not run |
 | 8 | [Public portfolio](http://localhost:3100/desktop-preview-owner) | `/desktop-preview-owner` | Visit while signed out, then open the owner editor using another disposable account. | Private public page stays unavailable; unauthorized owner edits stay blocked. | Not run |
+| 9 | [Desktop editor](http://localhost:3100/desktop-preview-owner/edit) | `/desktop-preview-owner/edit` | Open **Layout**, choose a composition, add and reorder footer links, then open **PDF** and change the page size and contact options. | Layout and footer edits stay in the draft. The PDF has independent settings and native select controls. | Not run |
+
+For isolated controls, start `pnpm storybook` and open [Layout Editor](http://localhost:6006/?path=/story/studio-layout-editor-layouteditor--footer-links) or [PDF Settings](http://localhost:6006/?path=/story/studio-cv-settings-editor-cvsettingseditor--contact-hidden).
 
 ### Save status footer
 
@@ -1608,7 +1616,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `mydevstudio
 ### Related evidence and detail
 
 - [@shared/i18n tests](../../packages/i18n/src/locales.test.ts) cover precedence and invalid fallback; [format tests](../../packages/i18n/src/format.test.ts) cover placeholders, plurals and currency; [catalog test](../../packages/i18n/src/messages.test.ts) checks that English and Turkish keys and placeholders match.
-- [Homepage tests](../../apps/my-dev-studio/app/tr/page.test.tsx) render `/tr` in Turkish.
+- [Homepage tests](../../apps/my-dev-studio/src/app/(platform)/tr/page.test.tsx) render `/tr` in Turkish.
 
 Return to the [manual testing index](#index).
 
@@ -1666,6 +1674,7 @@ Use [shared setup and result rules](#before-you-start). Replace the sample hostn
 | 6 | [Track an application](http://localhost:3000/studio/jobs) | `/studio/jobs` | Click **Open application site**. Return to Applications and change **Application status** to Applied. Reload and open the site again. | The original provider link opens, the tracker persists, and reopening preserves Applied. Submission takes place on the destination site. | Not run |
 | 7 | [Verify private access](http://localhost:3000/studio/jobs) | `/studio/jobs` | Sign in as the second account. Open Job Hunter and try the first account's tailored PDF URL. Sign out and revisit the dashboard. | The second account sees its own data. The first account's tailored PDF is inaccessible. A signed-out visitor is sent to login. | Not run |
 | 8 | [Exercise source failure](http://localhost:3000/studio/jobs) | `/studio/jobs` | Remove one provider key from the disposable environment, wait for an enabled search, and inspect **Scan history**. Restore the key and check the next scan. | The run identifies the unavailable provider. The other source can still contribute matches. | Not run |
+| 9 | [Verify device registration](http://localhost:3001/studio/jobs?tab=settings) | `/studio/jobs?tab=settings` | With push configured, let the browser create a subscription while the server registration fails. Restore the service, reopen Settings, and retry Enable. Then switch to the second account in the same browser and revisit Settings. | Enable remains available after the failed registration. After a successful retry, only the registered account sees this device as subscribed. | Local unit coverage. Browser and hosted push delivery not run. |
 
 ### Automated verification
 
@@ -1673,8 +1682,8 @@ Use [shared setup and result rules](#before-you-start). Replace the sample hostn
 - [ChatGPT research paste, preview and review](#chatgpt-job-import)
 
 - [Provider normalization, filtering, and deduplication](../../packages/lib/src/services/jobs/discovery.test.ts)
-- [Cancellable job operations route](../../apps/my-dev-studio/app/api/jobs/route.test.ts)
-- [Cron authentication and delivery route](../../apps/my-dev-studio/app/api/cron/jobs/route.test.ts)
+- [Cancellable job operations route](../../apps/my-dev-studio/src/app/api/jobs/route.test.ts)
+- [Cron authentication and delivery route](../../apps/my-dev-studio/src/app/api/cron/jobs/route.test.ts)
 - [Database ownership, lease, application, and alert checks](../../apps/my-dev-studio/supabase/tests/job-hunter.sql). Run with `psql -v ON_ERROR_STOP=1 -f apps/my-dev-studio/supabase/tests/job-hunter.sql` against a disposable database with the migration applied.
 
 Provider APIs offer market-specific coverage and abbreviated vacancy data. Location and title queries run against provider search. Filters that require specific evidence may exclude listings with missing metadata. Jooble update timestamps are displayed as updates. A posted-date filter requires an actual posting date.
@@ -1808,7 +1817,106 @@ Return to the [manual testing index](#index).
 
 ---
 
+## pageforge-page-builder
+
+**Current builders.** Run `pnpm storybook` and open [PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-start-here--start-here) at `/?path=/story/pageforge-start-here--start-here`. Choose Site Builder, click Home, open Outline and edit Opening hours. Done returns to Home. Check that the Section Builder shortcut opens a Services example with editable cards. Storybook uses sample data. Save and publish in Studio only. The Home → Opening hours → Done → Site Builder → Menu flow passed locally in Chromium.
+
+**Earlier Storybook trials · 14 December 2026.** Start `pnpm storybook` on port 6006. Use the fictional Mira Sato site in Chromium. No account is needed. Page Builder and Blank Builder each save a separate draft in localStorage. Uploaded images stay in IndexedDB. Reopen the same Storybook address in the same browser profile. Use a fresh profile for the starting fixtures. Apply field edits before refreshing. Undo history starts over on refresh. No content is sent to Studio. See the [Page Builder plan](../../.agents/plans/2026-12-13-pageforge-page-builder.md) and [PFG-107](https://app.notion.com/p/43031f7bdb5681838063c04e7c39f811).
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Blank](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--blank-builder) | `/iframe.html?viewMode=story&id=pageforge--blank-builder` | Choose **Add first section** → Hero, then **Add** → Profile and work split and **Add** → Contact. Inspect Outline and Preview. Undo and redo the last insertion. | Contact occupies its own third group below the split. One undo removes Contact and redo restores it. | Passed in the Build From Blank story. |
+| 2 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Drag the divider, press Escape during a drag, then resize and undo. Focus the divider and press Right. Open Profile, edit Heading, choose Back to page and undo. | Escape cancels. Keyboard resize changes 35/65 to 40/60. Text and layout share the page history. | Passed in Chromium. A pointer drag changed 35% to 45% and undo restored 35%. |
+| 3 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Scroll the desktop canvas through Work to Contact. Repeat in Preview. Switch to Phone, 75%, Desktop and Fit. | Profile pins only within the split. A tall rail or phone uses normal flow. Inspection creates no edit. | Passed. Profile held at 20px while Work moved, then left the top before Contact. Phone measured 390×844, with Hero, Profile, Work and Contact in order. A 301px rail did not pin in a 216px viewport. |
+| 4 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Drag Gallery from Add onto Hero and undo. On Phone, open Outline → Profile and move it to Group 2 · Right. Insert Gallery into the empty left column and undo twice. | The drop inserts before Hero. The named target accepts click insertion. Two undos remove Gallery and restore Profile before Work. | Native pointer drop and undo passed. Page Columns passed for the phone move and Gallery insertion. |
+| 5 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Change the Profile heading, then choose About in the top bar. Enter Process, add a blank page, add Services and switch back to About. Undo. | The original draft retains its heading and independent undo history. Services stays on Process. | Passed in Page Switching. |
+| 6 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Open Outline and close it. Choose Design → Theme → Dark, then Color → Copper under Brand palette. Undo twice. | The controls and canvas keep their positions. The site changes independently of the editor. | Passed with reduced motion at 320, 390, 768, 981 and 1440px. The drawer had no horizontal overflow. |
+| 7 | [Desktop](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Open in a narrow pane. Switch to Phone, then Desktop. | Desktop and Fit start selected. Profile and Work share a row with a divider. Phone stacks the sections. Switching back restores the split and leaves Undo disabled. | Passed in Chromium at 320, 390, 530, 700, 768, 920 and 1440px. |
+| 8 | [Phone](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder-phone) | `/iframe.html?viewMode=story&id=pageforge--page-builder-phone` | Open the phone story in a wide window. Open Outline, close it and switch to Desktop. Repeat in a narrow pane. | Phone stacks the sections. All four tools stay in a row at the bottom. Drawers open above them without moving the page. Desktop restores the side tools when the window is wider than 980px. | Passed in the Page Builder Phone story and Chromium at 320, 390, 768, 980, 981, 1024 and 1440px. |
+| 9 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Select Page dark, then Page light. Open Outline, switch Profile off and on, select Group 2, choose Single and cancel. | Preview appearance leaves Undo disabled. Profile disappears and returns. Cancel keeps the split selected. | Passed in the [Page Panels story](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-panels). |
+| 10 | [Desktop sidebars](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder-desktop) | `/iframe.html?viewMode=story&id=pageforge--page-builder-desktop` | Use a window wider than 980px. Open Sidebars in Page Builder or start with the linked example. Choose Design → Theme → Dark, Color → Copper and Font → Editorial Serif. Select Profile and choose Design → Color → Emerald. Choose Inherit page theme. | Profile alone turns Emerald, then returns to Copper. Work keeps the page palette. Switching to Phone returns the tools to the bottom. | Passed in the Page Builder Desktop story. |
+| 11 | [Section layout](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-section-layout) | `/iframe.html?viewMode=story&id=pageforge--page-section-layout` | Choose Stack in the Services layout picker, then Undo. Select a service card and open Customize. | Undo restores Grid. The card editor offers seven style previews and its own theme. | Passed in the Page Section Layout story and local Chromium. |
+| 12 | [Templates](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-templates) | `/iframe.html?viewMode=story&id=pageforge--page-templates` | Add Heading and Rich Text on a blank page. Inspect the Rich Text editor and the Add panel. | The inserted sections have editable sample copy. The links point to the reading column and Section Templates in Figma. | Passed in Page Templates. |
+| 13 | [Page design](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-design) | `/iframe.html?viewMode=story&id=pageforge--page-design` | In Design, switch between the eight categories. Choose Spacing → Spacious and check Layout. Set Surface to Translucent and Effects to Expressive. Undo and redo. On a wide canvas compare Small and Large under Spacing → Container. | Switching categories creates no edits. Layout shows Roomy. Undo changes only the effect. The content width changes inside the same canvas. | Passed in Page Design and local Chromium. |
+| 14 | [Section catalog](http://127.0.0.1:6006/?path=/story/ui-sections-live-section-preview-section-catalog--default&globals=brand:platform;mode:dark) | `/?path=/story/ui-sections-live-section-preview-section-catalog--default` | Select Gallery and try Featured. Enter a search with no results and clear it. Repeat in Narrow. | The selected example stays visible when the search is empty. The phone list sits above the preview. | Passed in the local catalog and Narrow story. |
+| 15 | [Page catalog](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-catalog) | `/iframe.html?viewMode=story&id=pageforge--page-catalog` | On a blank page choose Add first section → Browse all. Select Services → Stack, add it and open its settings. Undo and browse again. | Stack carries into the draft. One undo removes the insertion. The next Services example starts on Grid. | Passed in Page Catalog. |
+| 16 | [Gallery customizer](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-component-customizer) | `/iframe.html?viewMode=story&id=pageforge--page-component-customizer` | Open Gallery in Settings. Choose Customize → Carousel. Undo and redo. | The same images change layout in place. Undo restores Grid and redo restores Carousel. | Passed in Page Component Customizer. |
+| 17 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Hover over Hero and click Edit section, or focus the shortcut and press Enter. Under Design select Dark, then Done. Use Undo. | Section Builder shows only Hero. Done returns to About. Work stays light. Undo restores Hero. | Passed in Chromium and Open Section Builder. |
+| 18 | [Edit section from page](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--edit-section-from-page) | `/iframe.html?viewMode=story&id=pageforge--edit-section-from-page` | Choose Outline → Profile → Edit section. Click the heading, type a new name and press Enter. Choose Add → Card, then Done. Reopen, add text and cancel. Try Undo and Redo on the page. | The name and card stay together in the left column. Cancel discards only the second visit. One Undo restores the original section. | Passed in Edit Section From Page. Also checked heading edits and return at 320, 390, 768 and 1440px. |
+| 19 | [Section layout from page](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--section-layout-from-page) | `/iframe.html?viewMode=story&id=pageforge--section-layout-from-page` | Select Gallery → Edit section. Replace an image, zoom to 105% and apply. Choose Outline → Add column, then Add → Card. Choose Done and reopen the same section. | The crop and internal column survive. Done without further edits adds no history. Undo restores the previous gallery. | Passed in Section Layout From Page. |
+| 20 | [Return to page position](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--return-to-page-position) | `/iframe.html?viewMode=story&id=pageforge--return-to-page-position` | Jump to Contact, open Edit section, then choose Preview and Done. | The page restores the Contact selection, keyboard focus and scroll position. Undo stays disabled. | Passed in Return To Page Position. Also confirmed scroll position after editing the Contact heading. |
+| 21 | [Design walkthrough](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3103-48918) | `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3103-48918` | Repeat the mixed-page walkthrough in Figma with pointer and keyboard. Record any step that needs explanation. | The owner can identify the selected scope, preview scale, column width, group gap and section padding. | Not run. Figma signoff and authenticated save, reload and publication remain separate. |
+| 22 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Select Profile in Outline, choose **Edit section**, change the heading and press Enter. Refresh, choose **Cancel** and refresh again. Repeat with **Done**, switch to Phone and refresh. | The unfinished edit reopens in the section. Cancel restores the original. Done keeps the change on the page. | Passed in local Chromium. The first edit reverted to Mira Sato and the second stayed visible in Phone. |
+| 23 | [Blank Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--blank-builder) | `/iframe.html?viewMode=story&id=pageforge--blank-builder` | Add Gallery, open **Edit section**, replace Seasonal lunch with a small test PNG, change the alt text and crop, then choose **Apply image**. Refresh before and after **Done**. | The uploaded photo and its crop survive both reloads. | Passed in local Chromium. The PNG decoded with the new alt text and 105% zoom both times. |
+| 24 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Edit the Profile heading, add a Process page from **Pages · About**, add Services and refresh. Return to About. | Process reopens with Services and an empty undo history. About keeps its own edits. | Passed in local Chromium on both pages. |
+| 25 | [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) | `/iframe.html?viewMode=story&id=pageforge--page-builder` | Open the same draft twice, select Phone in the first tab and 75% in the second. Refresh the first. Simulate a full storage quota and retry saving after restoring space. | The stale tab warns before overwriting newer work. A failed save keeps the previous draft intact and the next edit retries. | Passed in Chromium for the two tabs and simulated quota warning. The local draft test also verified recovery after a failed write. |
+| 26 | [Shared Page Reader](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--shared-page-reader) | `/iframe.html?viewMode=story&id=pageforge--shared-page-reader` | With local Storybook on port 6006, open the fictional Olive Kitchen example without signing in. Check the reading order of the sections and search for Come by for dinner. | The serialized v2 draft shows Olive Kitchen, Private dining, At our table, Before your visit and In the kitchen in placement order despite reversed storage order. The hidden Contact heading stays absent. | Passed in local Storybook. The PageForge tests also reject missing references and read legacy text. The editor model supplies the grouped draft. See step 32 for private storage. Hosted saves and visitor releases are **Not run** for v2. |
+| 27 | [Grouped preview](http://127.0.0.1:6007/iframe.html?viewMode=story&id=studio-pageforge-page-document--grouped-preview) | `/iframe.html?viewMode=story&id=studio-pageforge-page-document--grouped-preview` | Run `pnpm storybook:old` for Studio views. Open the fictional Olive Kitchen preview with no account. | Private dining appears before Can we book a private room? even with sections stored in reverse order. | Passed locally in Chromium and Storybook. The mixed fixture also rejected an unavailable photo in the renderer test. |
+| 28 | [Fixture sites](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]/preview` | Build with `pnpm --filter my-dev-studio build:e2e`. Run `pnpm --filter my-dev-studio exec playwright test blank-site.spec.ts --project desktop-chromium --project mobile-chromium`. Save Original hero as the fixture owner. Open the saved preview as that owner and as a second account. | The owner sees the saved heading. The second account gets 404. | Passed on desktop and phone with v1 fixtures. See step 33 for the grouped draft and release comparison. |
+| 29 | [Divider](http://127.0.0.1:5186/src/stories/pageforge-mockups/divider.html) | `/src/stories/pageforge-mockups/divider.html` | Follow the [mockup index](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) to start Vite. Add a column and undo. | The paper starts at 1 / 3 / 1. The new column appears and then disappears. | Passed in local Chromium. Existing Storybook links also passed after the move. |
+| 30 | [Page actions](http://localhost:6006/?path=/story/pageforge--page-actions) | `/?path=/story/pageforge--page-actions` | Select Hero, press the right plus, switch to Outline and return to Add. Check that the normal layout choices return. Add FAQ to the right, undo, hide Hero, show it, delete and undo. Compare the selection in [Page Design](http://localhost:6006/?path=/story/pageforge--page-design). | The selection shows a glow and corner markers. A second column disables further horizontal additions. Hide can be reversed and delete can be undone. | Passed in local Storybook. Chromium checks covered a 1440 px window and a 390 px window. At 390 px, the action buttons measured 24–28 px in the fitted desktop and phone previews. |
+| 31 | [Bound text](http://localhost:6007/?path=/story/studio-pageforge-page-document--bound-text) | `/?path=/story/studio-pageforge-page-document--bound-text` | Start `pnpm storybook:old`. Compare the fictional journal summary on desktop and phone using the device control. | Desktop shows Saturday lunch on the terrace. Phone hides this block. A missing entry selects the authored fallback. | Desktop playback passed. Automated renderer tests passed for phone and fallback. Manual device comparison **Not run**. |
+| 32 | [Private builder storage](../../packages/pageforge/README.md#verify-locally) | `apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts` | Run `pnpm exec vitest run --project my-dev-studio apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts`. This creates fictional users in a disposable database. | The owner can write all five record kinds. Stale, paused, anonymous and other-owner writes fail. Original page and release rows stay unchanged. | Passed in local PostgreSQL via PGlite. Hosted migration and publishing **Not run**. |
+| 33 | [Studio sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]` | With PAGEFORGE_BUILDER=true and both builder migrations, use a fictional owner and published page. Click the page title in Site Builder, choose Add and Add services, enter Dinner reservations, Done and Save design. Reload and open the saved preview. Check another account and a guest. Choose Review & publish, Publish reviewed draft, then Restore release. | Only the owner sees the saved heading until publish. Another account receives 404 for the preview. Visitors see the heading after publish and the original after restore. | Passed in blank-site.spec.ts on desktop and phone using the fixture build in step 28. Both migrations applied to local Supabase. Anonymous access to draft RPCs is denied and signed-out Studio requests redirect to login. Hosted checks **Not run**. |
+| 34 | [Connected design](http://localhost:6007/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--connected-design) | `/story/apps-my-dev-studio-views-pageforge-page-builder--connected-design` | Run pnpm storybook:old and open the story. Toggle Phone and Desktop. Choose Add, Add services, edit the heading and select Done and Save design. Open Edit section and switch between Content and Design. | The page shows the edited heading. The story simulates saving without changing a real site. | Studio story and accessibility checks passed locally. |
+| 35 | [Site Builder](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]` | Sign in as a fictional owner with PageForge enabled. Create a blank site, add Home and About, then select Home. Edit a section, choose Done, Save design and Back to Site Builder. Reopen Home. | The page opens directly in Page Builder. The section change survives, About stays separate and the site remains private until published. | Page links passed locally. Desktop and phone fixtures passed in blank-site.spec.ts. Hosted account test **Not run**. |
+| 36 | [SaaS Minimal](http://localhost:3001/studio/sites/templates?starter=saas-minimal#apply-template) | `/studio/sites/templates?starter=saas-minimal` | With the same prerequisites, enter a unique site name and handle. Choose Create site and edit Home, then go back to Site Builder. Repeat with the Portfolio starter and both pages included. | Home opens directly in Page Builder for SaaS Minimal. Portfolio opens Site Builder with its homepage first. Neither site becomes public. | Local selection, retry and routing tests passed. Hosted checks **Not run**. |
+| 37 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]` | As the owner, open a two-page site on desktop and phone. Click a thumbnail, edit a heading, save and return. Try Preview and Page options. | Home comes first. Each card shows its own saved draft. Clicking the image or title opens that page in Page Builder. Preview and options work separately. | Desktop and phone fixtures passed for saved headings and thumbnail clicks. Page options and Rename opened independently in Storybook. Hosted checks **Not run**. |
+| 38 | [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) | `/studio/sites/[siteId]/pages/[pageId]` | Start Storybook or open a saved site as its owner in Studio. Open Add, Outline and Theme. Press Escape or click outside. Click a section and switch between Content and Font. Compare desktop and phone. | Both builders keep their tools on the right on desktop and at the bottom on phones. Opening a drawer keeps the preview width unchanged. | Desktop and phone Studio fixtures passed. Section switching, Cancel and Undo passed in local Storybook. Hosted checks **Not run**. |
+| 39 | [Site Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) | `/studio/sites/[siteId]` | Start Storybook or open a site as its owner. Type a site name in Settings, open page options on Menu, dismiss, then reopen Settings. Check Add, Pages, Images and More. | Page cards stay put. Menu opens its own actions, and the unsaved site name survives closing the drawer. The tools sit on the right or at the bottom on a phone. | Local Storybook and form tests passed. Hosted checks **Not run**. |
+| 40 | [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) | `/studio/sites/[siteId]/pages/[pageId]` | Start Storybook. Add a column with a side plus. Choose FAQ and Done. Drag the divider and bottom edge, cancel a drag with Escape, hide a section, restore in Outline, then delete and undo. Open each appearance category. | Widths and minimum heights change without moving the toolbar. Escape restores the previous size. The eight drawers open individually. | Local Chromium and Storybook tests passed. |
+| 41 | [Section Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--section-editor) | `/studio/sites/[siteId]/pages/[pageId]` | In Storybook click a card, resize the pair, add a block, hide it, show it from Outline and delete it. Try the bottom toolbar on a phone. In Studio with the fixtures from step 33, resize a block and row, choose Done, Save design, reopen and check Preview. | The chosen card opens directly. Sizes survive reopening. The saved preview has no editing controls. | Storybook actions and local desktop and phone Studio fixtures passed. Hosted checks **Not run**. |
+| 42 | [Site Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) | `/studio/sites/[siteId]` | Start Storybook. Open Settings, choose Dark, include Menu in navigation and move it up. Open Pages and select Menu, then return to Settings. In Studio save with a test site. | The selected mode and navigation order survive drawer changes. The form submits the selected values. | Local form and Storybook tests passed. Manual save on a hosted site **Not run**. |
+| 43 | [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) | `/studio/sites/[siteId]/pages/[pageId]` | Open Theme. Pick Dark, Copper and Editorial Serif in Design. Switch to Settings and check the row diagrams. Open a section and inspect its block list and visibility switches. | The preview follows the selections. The toolbar and Design tabs stay in sync. Block settings open individually. | Local Chromium and Storybook tests passed. |
+| 44 | [Site Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) | `/studio/sites/[siteId]` | Start Storybook and choose Font → Editorial Serif. Check both page cards, then reset. In Studio with the fixtures from step 33 and the site appearance migration, save a site font, override one section’s weight, reopen the page, publish and restore. | All pages inherit the font. Section overrides survive. The published site changes only on publish or restore. | Local Storybook and Studio desktop and phone save and publication tests passed. Hosted checks **Not run**. |
+| 45 | [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) | `/studio/sites/[siteId]/pages/[pageId]` | Start Storybook. Choose a side plus, open Catalog, select Services and add the section. In Section Builder search for Profile, add its blocks and edit the name. Choose Done. On a starter text section use Catalog to add FAQ below and cancel. | Services lands in the chosen column. Profile stays inside Services. Cancel removes only the added FAQ. | Local Storybook interactions and desktop and phone insertion passed. Hosted checks **Not run**. |
+| 46 | [Page and section theme overrides](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--theme-inheritance) | `/studio/sites/[siteId]/pages/[pageId]` | Start Storybook. In Page Builder select Editorial Serif and Semibold. Reset just the font and check the weight. Restore Editorial Serif, edit Opening hours, select Monospace and reset the section font. Check the same flow on a phone in Studio using the site font from step 44. | Each setting shows its source. Reset clears just the local choice, selects the inherited value and becomes disabled. Semibold stays selected. | Local Storybook and Studio desktop and phone tests passed. Changing the parent after reset also passed in dark mode. Hosted checks **Not run**. |
+| 47 | [Shared drawer](http://127.0.0.1:6006/?path=/story/ui-overlays-docked-drawer--default) and [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) | `/studio/sites/[siteId]/pages/[pageId]` | Start Storybook. Open Options and press Escape. Reopen Options and click Select preview. In Page Builder open Theme and click Opening hours. | Escape restores toolbar focus. One click closes the drawer and selects the preview target. The editor switches without changing the canvas width. | Local Chromium passed the drawer interaction and opened Opening hours from Theme at the same canvas width. Hosted checks **Not run**. |
+| 48 | [Site Builder menus](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) and [optional selection](http://127.0.0.1:6006/?path=/story/ui-forms-select--form-field) | `/studio/sites/[siteId]` | Start Storybook. Open Settings and switch the homepage from Home to Menu. In the field example choose Projects and then All tags. | Settings stays open and the form contains the Menu page ID. All tags submits an empty filter. | Passed in local Chromium and Storybook. |
+
+For repeated starter tests after a local database reset, run `docker exec supabase_db_devhub-showcase psql -U postgres -c "update private.pageforge_capacity_policy set sites=10000, pages=50 returning plan,sites,pages"`. This affects only the local Studio container. Keep default quotas for capacity tests.
+
+Return to the [manual testing index](#index).
+
+---
+
 ## pageforge-services-composition
+
+**Interactive layout playground** — Start `pnpm storybook` on port 6006. The fictional restaurant page uses the shared PageForge drafts. Editor and Simple Editor save independent drafts on this browser. Use a fresh browser profile for the starting layout. These checks use the initial [component size rules](../../packages/pageforge/src/sections/sizing.ts).
+
+| Story and route | Action | Expected result | Actual result |
+| --- | --- | --- | --- |
+| [Simple Editor](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--simple-editor) · `/iframe.html?viewMode=story&id=pageforge--simple-editor` | 1. Edit Olive Kitchen, press Enter, refresh, then reopen Page Builder. | Simple Editor restores its own heading. Page Builder retains its separate site. | Passed in local Chromium. |
+| [Editor](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--editor) · `/?path=/story/pageforge--editor` | Select Event options. Try 70 / 30. Hide Row 2, open Preview and return to show it. Delete the Gallery column and undo. Choose Phone, then Desktop. | Hidden rows collapse in Preview and keep their content. Undo restores the column. Phone stacks columns and Desktop restores the split. | Passed in local Chromium and Storybook. |
+| [Simple Editor](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--simple-editor) and [panel interactions](http://127.0.0.1:6006/?path=/story/pageforge--simple-editor-panels) | Compare with Editor. Open Outline, drag a divider, add a column and close the panel. Open Add, choose Sections and drop Services in the empty column. Drag a Text block over the area covered by Add. Select a card and close its settings. | Both start with the same page. Simple Editor starts with the page in focus. Only one panel opens at a time. The empty column accepts drops even after Outline closes. The popup clears the page during a drag and returns on drop or cancel. | Passed in local Chromium. |
+| [Section catalog](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--section-catalog) · `/iframe.html?viewMode=story&id=pageforge--section-catalog` | Select Header → Add → Browse all. Search for Services. Press Escape, select Event options and browse again. Replace it with the FAQ section and undo. | Services previews in the small header slot with replacement disabled. Escape keeps the draft intact. Undo restores Event options. | Passed in Section Catalog. |
+| [Card customizer](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--section-component-customizer) · `/iframe.html?viewMode=story&id=pageforge--section-component-customizer` | Open Section → Customize. Choose Catering in Component, select Italic and undo. | The drawer stays open when selecting a component. Only Catering changes. Undo restores its original font style. | Passed in Section Component Customizer and Chromium. |
+| [Section design](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--section-design) · `/iframe.html?viewMode=story&id=pageforge--section-design` | In Simple Editor, open Design → Section. Choose Theme → Paper, then Effects → Glow → 38px blur. Check Layout, choose Inherit page theme and undo. Reopen Design and choose Spacing → Container → Small. | Only Event options uses Paper. Layout shows Grid. Inheriting clears the local preset and effect together. Undo restores both. The smaller container keeps the row borders in place. | Passed in Section Design and local Chromium. |
+| [Section actions](http://127.0.0.1:6006/?path=/story/pageforge--section-actions) · `/?path=/story/pageforge--section-actions` | Select the empty space around Event options, minimize the panel and drag the column border. Undo. Use each edge plus and undo after each insertion. Hide, restore, delete and undo. Switch to Phone. | The selected area has corner markers and a highlighted edge. Each plus opens Add for a new empty neighbor on that side. The original keeps its content. A narrow Services cell cannot split again horizontally. Hidden items can be shown again. The phone tools stay at the bottom. | Passed in local Storybook and Chromium. Dragging changed the first column from 60% to 65%. The selection controls were reachable at widths from 320 to 1440 px with the drawer minimized. |
+| [Floating tools](http://127.0.0.1:6006/?path=/story/pageforge--floating-tools) | In Simple Editor, switch between Outline, Design, Section and Add. Watch all four icons, the page edges, heading and first gallery photo. Choose Sections, minimize Add and reopen it. Choose Design, then select a card in the canvas. Open Customize, press Escape and reopen Section. Try Phone in a wide window, then Desktop, Preview and a narrow screen. | Desktop keeps all four buttons at the upper right in a wide window. Each drawer slides in beside its buttons. The preview and its contents stay the same size and in place. Reopening the minimized drawer restores its tab. Escape returns focus to the button. Design starts at page scope. The four tools move to the bottom in Phone mode or on small screens and disappear in Preview. | Passed in Storybook and local Chromium. Checked the icons and preview at eight widths from 320 to 1920 px. |
+| [Switch editors](http://127.0.0.1:6006/?path=/story/pageforge--switch-editors) | Open Outline and click the blank area above the preview. Open Add, choose Browse all, search and press Escape. Click the Gallery section, then a service card, another card and a photo. Try clicking text with Design open. | Clicking outside dismisses the drawer. Escape in the library closes only the library. One click opens the selected item’s editor. Text and image editors dismiss the previous drawer. | Passed in Storybook and local Chromium. |
+| [Edit gallery image](http://127.0.0.1:6006/?path=/story/pageforge--edit-gallery-image) | In either editor, click Seasonal lunch. Choose a sample or a local JPG, PNG or WebP up to 10 MB. Zoom and drag the image. Change Caption and Alt text, then apply. Undo, redo, reset the crop and cancel. Check Preview. | Only that photo changes. One Undo restores the previous image, crop and text. Cancel discards pending changes. Preview shows the applied crop without controls. Files stay in the tab. | Passed in local Chromium, including a local PNG, both editors and a 390 px viewport. |
+| [Invalid image](http://127.0.0.1:6006/?path=/story/pageforge--invalid-image) | Choose a damaged PNG, then choose a valid image. | An error disables Apply image until a valid file or sample replaces it. The original stays unchanged until applied. | Passed in local Chromium. |
+| [Edit text](http://127.0.0.1:6006/?path=/story/pageforge--edit-text) | In Editor, hover or focus Private dining. Click the text, edit the title, choose Format and Title case, then apply with the checkmark. Undo. Edit the page heading with Enter. Try Escape. | The pencil reveals the editable field. Each applied edit takes one Undo. Escape discards the pending change. | Passed in local Chromium and Storybook. |
+| [Text suggestions](http://127.0.0.1:6006/?path=/story/pageforge--text-suggestions) | Right-click a card description, type “this are  the the menu” and use Shift+Enter for another line. Choose Fix grammar, review the result and choose Use suggestion. Try Ask AI and Make inviting, then cancel. | Suggestions stay inside the text editor until applied. Cancel leaves the page and history intact. Grammar uses basic English rules and AI choices are local examples. | Passed in Storybook. Also checked the menu and cancel at 390 px in Chromium. |
+| [Edit a service card](http://127.0.0.1:6006/?path=/story/pageforge--edit-service-card) | Click the space around the text inside Private dining. Edit its title, undo and redo. In Customize, choose Editorial Serif, Italic, Dark and Glass. Reset Font to Default, then reselect Editorial Serif. Select Catering and choose Add another card. Open Preview. | The font reset preserves Dark and Glass. Only the first card changes style. The new card joins the same group. Preview hides the editing controls. | Passed in local Chromium and Storybook. |
+| [Insert content](http://127.0.0.1:6006/?path=/story/pageforge--insert-content) | Collapse and reopen the tray. Drop Gallery on Header, then Text on Gallery. Use Browse all to search for Grid, add it and undo. Drag Services from Sections onto Gallery. | Header rejects the oversized gallery. Text and Grid append to the existing section. A whole section replaces the target. Undo reverses one insertion. | Passed in local Chromium and Storybook. |
+| [Editor interactions](http://127.0.0.1:6006/?path=/story/pageforge--editor-interactions) | Add a cover and choose 16:9 and Fit. Hide and show it. Set page and section fonts and modes in Design → Font and Design → Theme. Reset the layout and open the companion in Layout. Apply its sample suggestion and undo. | Cover settings survive hiding. Local styles affect only the selected section. The example changes the group gap from 24 to 32 on approval. Undo restores 24. It uses no AI service. | Passed in local Chromium and Storybook. |
+| [Playground](http://127.0.0.1:6006/?path=/story/pageforge--playground) · `/?path=/story/pageforge--playground` | Select a cell, drag the middle border to 70/30 and undo. Try Escape during a drag. Add a row, choose FAQ, clear it, delete the cell and undo. | Only adjacent sizes change. Cancel restores the starting sizes. Undo restores one action. Clear keeps the slot and Delete removes it. | Passed in local Chromium. |
+| [Blank page](http://127.0.0.1:6006/?path=/story/pageforge--blank-page) and [Add and resize](http://127.0.0.1:6006/?path=/story/pageforge--add-and-resize) | Choose Services, add a column, choose FAQ, use arrow keys on the divider, undo and redo. Change Heading, apply, preview and open a question. | Both sections render independently. The blank page keeps its last slot. The edited FAQ opens in Preview. | Passed in Storybook interaction tests. |
+| [Size limits](http://127.0.0.1:6006/?path=/story/pageforge--size-limits) · `/?path=/story/pageforge--size-limits` | Select Header, grow its row to 1.5 units and choose Gallery. Shrink the row again or try to split it vertically. | At one unit Gallery shows the required space. At 1.5 units and at least 20% width it becomes available. Resizing stops at the limit and Add row stays disabled there. | Passed in local Chromium and Storybook tests. |
+| [Drag and drop](http://127.0.0.1:6006/?path=/story/pageforge--drag-and-drop) · `/?path=/story/pageforge--drag-and-drop` | On a blank page drag Services into the slot. Add a column and drag the existing section across. Drop Gallery into the empty slot. Swap the two, undo, then try the Move button. On the example page drop Gallery onto the one-unit header. | Valid cells highlight. A new choice replaces the target. An existing section moves or swaps with its neighbor only if both fit. The small header stays intact. | Passed in local Chromium. |
+
+**Section builder package** — Use the repository Node and pnpm versions. The [builder tests](../../packages/pageforge/src/sections/index.test.ts) use fictional data. They need no account, database or AI key. This stage has no editor route. The links below show the intended flow in Figma.
+
+| Step | Reference and route | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| 1 | [Add section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3092-25536) · local package | Run `pnpm --filter @shared/pageforge test`. Inspect the insertion and proposal cases. | Cancel leaves the page unchanged. Confirmation resolves the intended position. A stale page, wrong owner, unrelated target or unavailable resource fails without edits. | Passed locally with simulated host data. |
+| 2 | [Event options](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3097-32545) · local package | Inspect the preset, command and history cases in the same run. | Edit Catering, change the layout and reload JSON. The other card, order and footer survive. Undo and redo retain IDs. | Passed locally. |
+| 3 | [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3352-36044) · local package | Run `pnpm exec vitest run --project @shared/types packages/types/src/page/pageforge`. | Old Services fixtures still load. Mixed drafts reject invalid trees. The current storage reader rejects new drafts. | Passed locally. |
+| 4 | [Row and column tests](../../packages/pageforge/src/sections/layout.test.ts) · local package | Run `pnpm --filter @shared/pageforge test src/sections/layout.test.ts`. | Dragging changes 1 / 3 / 1 to 1.5 / 2.5 / 1. Split the middle row and resize to 70 / 30. Selecting the first cell resolves the original placement. Add and delete affect the intended neighbors. Undo restores the prior state. | Passed locally. Studio controls remain **Not run**. |
+
+Studio controls, live AI generation, SQL persistence, authorization against real accounts and public rendering of these mixed drafts remain **Not run**. The following Storybook evidence covers the original Services fixture only.
 
 **Scope and prerequisites** — Run `pnpm storybook`. The PFG-129 fixture starts from a fictional PageForge v1 Services list. Its controls save and reload JSON in memory for the active story. Database and published-path acceptance belong to the downstream integration.
 
@@ -1918,9 +2026,21 @@ On [Login](http://localhost:3001/login) at `/login`, use a disposable account in
 
 ---
 
+## Published portfolio layouts in PageForge
+
+Start the local Studio server and Storybook. Compare the published layout and its editor preview at desktop and phone widths.
+
+| Surface | Try | Expected |
+| --- | --- | --- |
+| [Engineer example](http://localhost:3001/portfolios/examples/samir-kaya) | Open the header menu on a phone, use a section link and open a project or experience card. | The original headings, section anchors, action links and disclosure controls work. |
+| [Designer example](http://localhost:3001/portfolios/examples/luna-ortiz) and [Minimal example](http://localhost:3001/portfolios/examples/jamie-reed) | Follow Work and CV links and switch appearance. | Projects, profile contact details and footer retain the selected layout and use their existing URLs. |
+| [PageForge portfolio layout stories](http://127.0.0.1:6006/?path=/story/pageforge-portfolio-layouts--designer) | Open Designer and Engineer; tab through the controls and resize the canvas. | Current UI controls use the portfolio colors and work without Studio data. |
+
+Compared the Engineer, Designer and Minimal example pages in Chromium at 1440 px and 390 px before and after the migration. Checked the page, header, cards and footer. The hosted manual check is **Not run**.
+
 ## managed-portfolios
 
-**Managed temporary portfolios and transfer**
+**Managed portfolio creation, layout and transfer**
 
 The Studio create and transfer forms use Server Actions. The actions validate submissions and check administrator access and the saved revision before transferring ownership.
 
@@ -1938,6 +2058,10 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | Edit/save, review publication and confirm it; then withdraw. | Saving, publication and withdrawal are separate; signed-out public access follows the published state. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | Try transfer to an unverified/missing recipient, an edited existing recipient, and then an eligible confirmed recipient. | Invalid transfers fail without replacing content; an eligible transfer respects revision checks. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/studio/portfolios/PROFILE_ID) | `/studio/portfolios/PROFILE_ID` | After transfer, retry as the former manager; also try the other manager. | Former/other manager access to editing, private PDF, history and publication is denied. | Not run |
+
+In the creation dialog, open **Portfolio layout**, choose **Engineer**, then complete creation. Confirm the new private portfolio opens with the Engineer layout. [The isolated creation story](http://127.0.0.1:6006/?path=/story/pageforge-portfolio-create-portfolio--create) uses a fixture callback. The automated creation, publication and transfer flow passed on desktop and mobile Chromium. The separate compact-header test failed because the profile menu was 60 px wide after increasing the font size. Manual check **Not run**.
+
+With `pnpm storybook` running, open the [rejected transfer story](http://localhost:6006/?path=/story/studio-transfer-portfolio-transferportfolio--rejected). Rerun its interaction to verify that the error is announced and the submit button is available for another attempt. The story uses a fictional recipient and a mocked action. Manual check **Not run**.
 
 ### Related evidence and detail
 
@@ -1990,7 +2114,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 **My Calendar**
 
-**Scope/status** · Studio has month, week and day agenda views, private Studio tasks, and an optional read-only Google Calendar and Google Tasks connection. Fitness uses the shared month, week and agenda views with its existing workout, diet and scheduling rules.
+**Scope/status** · Studio uses the shared Planning calendar and agenda entries for private Studio tasks and an optional read-only Google Calendar and Google Tasks connection. Fitness uses the shared month, week and agenda views with its existing workout, diet and scheduling rules.
 
 **Prerequisites** · Use the [shared setup and result rules](#before-you-start), a matching local or preview build, two confirmed disposable Studio accounts, and apply [the task migration](../../apps/my-dev-studio/supabase/migrations/20261117090000_studio_calendar_tasks.sql) to a disposable database. Use a Google test account with a meeting, a recurring event, a multi-day event, and a dated task. Complete the Google configuration below for steps 5–7. Use the fictional Fitness [preview](https://myfitnessstudio.vercel.app/preview) for visual verification.
 
@@ -2019,10 +2143,11 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 | 7 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | Revoke access in the test Google Account, then choose **Refresh calendar**. | Studio reports the expired connection and offers **Reconnect Google**. Studio tasks remain available. | Not run |
 | 8 | [Open Fitness preview](http://localhost:3002/preview) | `/preview` | Open **Calendar**, switch between **Month** and **Week**, and open a date or an activity. Test at desktop and phone widths. | The views remain usable at both widths and the existing Fitness agenda and activity details open. | Not run |
 | 9 | [Open My Calendar](http://localhost:3001/studio/calendar) | `/studio/calendar` | With a disposable Studio task, open Edit using the keyboard and press Escape. Switch the source to Google Calendar and back to Studio tasks. Reopen Edit and delete the test task. | Escape restores focus to Edit. The filter hides and restores the task. After deletion, focus moves to Add task. | Not run |
+| 10 | [Move Event in Month](http://localhost:6006/?path=/story/ui-planning-event-calendar--move-event-in-month) and [Move Event](http://localhost:6006/?path=/story/ui-planning-event-calendar--move-event) | Storybook on port 6006 | With `pnpm storybook` running, rerun the interactions in both stories. | Month passes the new date and preserves the time. Week passes the new date and hour. The Office holiday in the Month story stays fixed. | Not run |
 
 ### Automated evidence
 
-- [Studio calendar browser workflow](../../apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts)
+- Desktop and mobile Chromium passed task creation, reload, editing, focus restoration, filtering, deletion and signed-out redirect checks. Desktop Chromium also passed dragging a task to a new hour. [Studio calendar browser workflow](../../apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts)
 
 ---
 
@@ -2161,7 +2286,7 @@ Use [Sites](http://localhost:3001/studio/sites) with PageForge enabled. Real pro
 5. Inspect the disposable billing ledger. Generation reserves a single Studio Assistant attempt per request ID. Repeated submission of that ID cannot reserve again. Applying or dismissing an existing proposal consumes no additional attempt. The shared allowance counts a reserved attempt after provider work begins, including a failed or canceled attempt.
 6. Collect proposal elapsed milliseconds and reported input and output token counts. In the hosted pilot, calculate median and tail latency and compute provider cost from the actual model and its recorded rates. Inspect structured logs for outcomes without prompts, documents, credentials, provider payloads or proposal tokens.
 
-**Transport check.** On the [PageForge assistant](http://localhost:3001/studio/sites/assistant) at `/studio/sites/assistant`, open the browser network panel, then use **Generate proposal** and **Apply reviewed proposal**. Expect generation to POST to `/api/studio/sites/assistant` and approval to submit a Server Action from the assistant page, then open the draft editor. The DOM test verifies the approval callback and generation requests. Hosted manual check **Not run**.
+**Transport check.** On the [PageForge assistant](http://localhost:3001/studio/sites/assistant) at `/studio/sites/assistant`, open the browser network panel, then use **Generate proposal** and **Apply reviewed proposal**. Expect generation to POST to `/api/studio/sites/assistant` and approval to submit a Server Action from the assistant page, then open the draft editor. The [route tests](../../apps/my-dev-studio/src/app/api/studio/sites/assistant/route.test.ts) cover proposal responses, cancellation, invalid input, origin checks and access failures with a stubbed generator. Local HTTP checks passed with PageForge enabled. An empty JSON object returned 400 and a foreign origin returned 403. Hosted generation and approval **Not run**.
 
 The mock service and DOM tests exercise validation, ownership, stale drafts, cancellation, failure and retry, metering, and explicit apply. The real provider latency, token cost and disposable hosted billing journey remain to be measured.
 
@@ -2169,7 +2294,7 @@ The mock service and DOM tests exercise validation, ownership, stale drafts, can
 
 ## pageforge-block-templates
 
-**PageForge block templates, list and gallery sections — manual testing**
+**PageForge starter gallery, single-page and multi-page setup**
 
 **Scope/status:** Implemented. Adds a `list` section kind (variants: features, pricing, testimonials, stats, FAQ, links, logos, steps) and a `gallery` section kind (grid, masonry, featured) whose images open in the lightbox. Includes thirteen block-based starters grouped by category, among them three link-in-bio versions and a photographer gallery.
 
@@ -2181,8 +2306,8 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Open templates](https://mydevstudio.vercel.app/studio/sites/templates) | `/studio/sites/templates` | Review the starter picker. | Starters are grouped under Landing pages, Link in bio, Business, Personal and creative, and Basics. The selected starter is filled. | Not run |
-| 2 | [SaaS Landing · Classic](https://mydevstudio.vercel.app/studio/sites/templates?starter=saas-landing) | `/studio/sites/templates?starter=saas-landing` | Scroll the preview in light and dark appearance. | The preview shows the hero, logo row, feature cards with icons, stats band, testimonials, three pricing cards with "Most popular" on Team, the FAQ accordion and the CTA. | Not run |
+| 1 | [Open templates](https://mydevstudio.vercel.app/studio/sites/templates) | `/studio/sites/templates` | Search for Agency under Business, clear the filters and choose Use this design. Open live preview, then return to setup. | Filters update the featured design. Preview and setup keep the chosen starter. | Local gallery search and links passed. Hosted flow **Not run**. |
+| 2 | [SaaS Landing · Classic](https://mydevstudio.vercel.app/studio/sites/templates?starter=saas-landing) | `/studio/sites/templates?starter=saas-landing` | Choose Open live preview and scroll in light and dark appearance. | The preview shows the hero, logo row, feature cards with icons, stats band, testimonials, three pricing cards with "Most popular" on Team, the FAQ accordion and the CTA. | Not run |
 | 3 | [Link in Bio · Creator](https://mydevstudio.vercel.app/studio/sites/templates?starter=links-creator) | `/studio/sites/templates?starter=links-creator` | View at 375 px width. | Full-width rounded link buttons for Instagram, TikTok, YouTube, OnlyFans, WhatsApp (highlighted), Telegram and the shop. A Photos page uses the gallery layout. | Not run |
 | 4 | [Link in Bio · Creator](https://mydevstudio.vercel.app/studio/sites/templates?starter=links-creator) | `/studio/sites/templates?starter=links-creator` | Enter a site name and handle, keep both pages and create the site. | A draft opens with Links as the homepage and an editable list section. | Not run |
 | 5 | Draft page builder | `/studio/sites/<site>/pages/<page>` | Select the links list. Edit an item title and URL, add an item, move it up, change the variant to Features, then save and reload. | Edits persist after reload. An `http://` URL is rejected with a validation message, and nothing is saved. | Not run |
@@ -2194,13 +2319,22 @@ Use [shared setup and result rules](#before-you-start). Replace the hostname/acc
 | 11 | Published site | `/<handle>` | Signed out, click a gallery photo. Use the arrow keys or buttons, then Escape. | The lightbox opens on the clicked photo with captions and N / M counter, and focus returns to the photo on close. An empty gallery shows no placeholder tiles. | Not run |
 | 12 | Transfer | `/studio/sites/<site>` | Export the site with and without content. | List sections without content keep their item count with titles "Item 1…" and no links or descriptions. Galleries export with no images in both modes. | Not run |
 
+### Local starter checks
+
+Run `pnpm --filter my-dev-studio build:e2e` and then `pnpm --filter my-dev-studio exec playwright test studio/pageforge --project=desktop-chromium --project=mobile-chromium`. The tests use disposable local owners and simulate publication. The links below use the fixture server while it is running.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Portfolio](http://localhost:3100/studio/sites/templates?starter=portfolio) | `/studio/sites/templates?starter=portfolio` | Enter a site name and unique handle. Choose **Create site and manage pages**, **Review publication**, then **Publish reviewed draft** in the fixture. | The review warns about unedited starter content. A signed-out visitor sees Alex Rivera at `/{handle}`. | Passed on desktop and mobile Chromium, 13 December 2026. |
+| 2 | [Trainer](http://localhost:3100/studio/sites/templates?starter=trainer) | `/studio/sites/templates?starter=trainer` | Repeat with another handle. Open the local site as a visitor and follow the main action with Enter. | Northline Training appears. The action opens the correct page in the new site and preserves the external link. | Passed on desktop and mobile Chromium, 13 December 2026. |
+
 ### Related evidence and detail
 
-- Schema and limits: `packages/lib/src/schemas/page/pageforge.ts`; database checks, the gallery image approval gate and the public image allowlist: `apps/my-dev-studio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
-- Gallery rendering and editing: `packages/ui/src/pageforge/gallery/gallery-content.tsx`, `apps/my-dev-studio/views/pageforge/gallery-images-editor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/app/api/studio/sites/[siteId]/assets/route.ts`.
-- Starters: `packages/lib/src/services/pageforge/block-templates.ts`, shared helpers in `starter-kit.ts`.
-- Rendering and editing: `packages/ui/src/pageforge/list/list-content.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
-- Automated: `block-templates.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
+- Schema and limits: `packages/types/src/page/pageforge/schema.ts`; database checks, the gallery image approval gate and the public image allowlist: `apps/my-dev-studio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
+- Gallery rendering and editing: `packages/pageforge/src/editor/original/gallery/GalleryContent.tsx`, `packages/pageforge/src/editor/original/GalleryImagesEditor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/src/app/api/studio/sites/[siteId]/assets/route.ts`.
+- Starters: `packages/pageforge/src/templates/block-templates.ts`, shared helpers in `starter-kit.ts`.
+- Rendering and editing: `packages/pageforge/src/editor/original/list/ListContent.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
+- Automated: `packages/pageforge/src/templates/templates.test.ts`, `block-templates.test.ts`, `packages/pageforge/src/transfer/transfer.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
 - The AI assistant still proposes hero, text and CTA sections only.
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
 
@@ -2254,7 +2388,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ### Automated checks
 
-- `pnpm exec vitest run --project unit apps/my-dev-studio/views/pageforge`
+- `pnpm exec vitest run --project unit apps/my-dev-studio/src/features/pageforge`
 - [Document, API and Storybook guide](#pageforge-foundation)
 
 ### Draft limits and system appearance
@@ -2374,7 +2508,7 @@ When a candidate has evidence, record its decision, accountable owner, data rete
 
 ### Contract and automated checks
 
-- Run `pnpm exec vitest run --project unit packages/lib/src/schemas/page packages/lib/src/services/pageforge packages/ui/src/pageforge` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
+- Run `pnpm exec vitest run --project @shared/types --project @shared/lib --project @shared/pageforge packages/types/src/page/pageforge packages/lib/src/services/pageforge packages/pageforge/src` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
 - Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
 
 ---
@@ -2528,7 +2662,7 @@ Server grants use a key derived with a distinct signing domain from the server-o
 
 ### Local evidence
 
-- [Salted hashing and grant tampering/expiry tests](../../packages/lib/src/services/portfolio/password.test.ts)
+- [Salted hashing and grant tampering/expiry tests](../../packages/lib/src/services/pageforge/portfolio/password.test.ts)
 
 Return to the [manual testing index](#index).
 
@@ -2754,21 +2888,20 @@ The AI lookup guide is linked from root `AGENTS.md`, `DESIGN.md`, all current pa
 | 6 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
 | 7 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks. Full verification runs the five canonical steps before the maintenance audit. | **Not run** |
 | 8 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
-| 9 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:mezatonline`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Mezatonline build targets its app; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
+| 9 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:studio`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Studio build targets MyDevStudio; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
 | 10 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm cli:check exports`, `pnpm cli:check catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
 | 11 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect Code quality, Unit tests, build, Storybook and Verify. | Draft PRs run lint, typechecking and unit tests. The non-draft build, Storybook, browser and Verify jobs do not run. No deployment occurs. | **Not run** |
 | 12 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality calls `pnpm check:ci`; Unit tests calls `pnpm test`; Production monorepo build calls `pnpm build`; Build Storybook calls `pnpm build:storybook`. The redundant standalone architecture, cycles and dependency-audit steps are absent. Studio Playwright remains non-blocking. | **Not run** |
 | 13 | [PR Quality workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml` | Inspect the ready PR's PR Quality run and its job logs. | The existing Code Quality job runs only `pnpm audit:quality`, not a second full verification or production build. Secret Scan independently scans commit history. | **Not run** |
 | 14 | [PR checks](https://github.com/yusufyilmz/devhub-showcase/pull/235/checks) | `/yusufyilmz/devhub-showcase/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when Unit tests, Production monorepo build and Build Storybook succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
 | 15 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Run `actionlint` from the repository root with the reviewed workflow files and inspect deployment conditions in `.github/workflows/ci.yml` without dispatching a main-branch run. | Workflow syntax and expressions validate; deployment remains restricted to eligible main-branch runs after Verify and affected-app selection. No deployment or production smoke test is implied. | **Not run** |
-| 16 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | For marketplace changes only, follow the Mezatonline test guide, prepare disposable local database and browser fixtures, then run `pnpm test:db:mezatonline` and `pnpm test:e2e:mezatonline`. | The aliases invoke the marketplace database and browser suites separately. Routine verification does not imply these fixture-dependent suites, hosted checks or provider verification ran. | **Not run** |
 
 ### Related evidence and detail
 
 - [Command definitions](../../package.json) and [development workflow](../../.agents/skills/mydevstudio-development/references/workflow.md).
 - [Verification runner](../../tools/cli/checks/all.ts), [step contract](../../tools/cli/checks/resume.ts) and [regression tests](../../tools/cli/checks/resume.test.ts).
 - [CI / CD](../../.github/workflows/ci.yml), [PR Quality](../../.github/workflows/quality-pr.yml) and [deployment policy](../deployments.md).
-- [Testing and verification](../testing.md), [catalog generation](#catalog-generation) and [Mezatonline fixture prerequisites](../../apps/mezatonline/docs/testing.md).
+- [Testing and verification](../testing.md) and [catalog generation](#catalog-generation).
 
 Automated and hosted evidence: **Not run** in the documentation update. A passing GitHub Verify job is not evidence that the maintenance, manual, browser, database or production checks passed. Record the actual job conclusions separately.
 
@@ -2850,7 +2983,7 @@ Return to the [manual testing index](#index).
 | 4 | [Reviews](http://localhost:3001/test-owner/review) | `/test-owner/review` | Visit as the owner, a different owner and signed out. | Only the authorized portfolio queue is readable. Unauthorized visitors are rejected before data access. | Not run |
 | 5 | [Visitor chat](http://localhost:3001/test-owner/chat) | `/test-owner/chat` | Use a published fictional profile and stubbed provider, then try a private/ineligible profile. | Environment-bound access, publication checks and quotas retain their behavior; private chat context is not exposed. | Not run |
 
-Run `pnpm typecheck`, `pnpm test` and `pnpm build:studio`. The moved route/helper tests cover the bindings without live mutations. Browser and deployed verification remain distinct from unit/build results. The root site module is `services/site/get-site.ts`; profile/session helpers are in `services/portfolio`, and shared publication bindings are in `services/publication`.
+Run `pnpm typecheck`, `pnpm test` and `pnpm build:studio`. The moved route/helper tests cover the bindings without live mutations. Browser and deployed verification remain distinct from unit/build results. The root site module is `services/site/get-site.ts`; profile/session helpers are in `services/pageforge/portfolio`, and shared publication bindings are in `services/publication`.
 
 ### Automated evidence
 
@@ -2907,7 +3040,7 @@ Ownership/management changes cancel pending jobs, even if the old identity is la
 
 ### Automated evidence
 
-- [Worker authorization and safe failure checks](../../apps/my-dev-studio/app/api/cron/publications/route.test.ts)
+- [Worker authorization and safe failure checks](../../apps/my-dev-studio/src/app/api/cron/publications/route.test.ts)
 - [Desktop/mobile review, DST, draft preservation, execution and cancellation](../../apps/my-dev-studio/uitests/e2e/edit/scheduled-publication.spec.ts)
 
 Return to the [manual testing index](#index).
@@ -3099,6 +3232,17 @@ The root workspace declares `@shared/lib` for the root-invoked generator. It is 
 Browser, provider and deployed verification remain outside these local tooling checks. Do not run `pnpm cv:generate` against production records to reproduce the regression tests.
 
 Local automated evidence on 2026-11-07 in the primary checkout: `pnpm typecheck` passed the root project and all 15 workspace typecheck tasks. `pnpm test` passed 658 tests across 187 files, including the three CV generator regression tests. Targeted lint, package export validation and documentation lint passed for these tooling changes. Browser/provider checks remain not run.
+
+---
+
+## storybook-title-rewriting
+
+The title rewrite command scans stories across the workspace. Use the repository Node and pnpm versions with dependencies installed. Use disposable story files for the write check.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [CLI usage](../../tools/cli/README.md#storybook-titles) | Local CLI | From the root, run `pnpm cli:storybook rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
+| 2 | [CLI usage](../../tools/cli/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `tools/` with old titles. Run `pnpm cli:storybook rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
 
 ---
 
@@ -3732,6 +3876,7 @@ Use the same local Storybook and fictional fixtures. Set a 360px browser viewpor
 | 1 | [Alert dialog](http://127.0.0.1:6006/?path=/story/ui-old-feedback-alert-dialog--narrow) | `/?path=/story/ui-old-feedback-alert-dialog--narrow` | Open Review changes. Press Escape, then compare with the Wide story. | The narrow and wide panels have distinct widths. Escape returns focus to the trigger. | Chromium measured 336px and 672px, and verified focus return. |
 | 2 | [Alert](http://127.0.0.1:6006/?path=/story/ui-old-feedback-alert--default) | `/?path=/story/ui-old-feedback-alert--default` | Compare the default and destructive alerts. Switch the Banner story between emerald and cyan. Hover a chip with motion enabled. | The status icon and title are readable, the banner tracks the brand, and the chip has a short sweep. | Chromium verified the alert rail, changing banner color, and reduced-motion behavior. |
 | 3 | [Recovery page](http://127.0.0.1:6006/?path=/story/ui-old-layout-errorpage--in-page-shell) | `/?path=/story/ui-old-layout-errorpage--in-page-shell` | Choose light cyan and compact spacing. Hover Go back. Check Return to website in the Not Found story. | Recovery controls stay readable on hover. The 404 action has a compact target and links to the home route. | Chromium verified the cyan hover color and 36px 404 link. |
+| 3a | [Not Found callback](http://127.0.0.1:6006/?path=/story/ui-old-feedback-not-found--callback) | `/?path=/story/ui-old-feedback-not-found--callback` | Activate **Return to website** and inspect the Storybook interaction. | The native button invokes the callback once without navigating the story frame. | Storybook verified the button and callback. |
 | 4 | [Notification](http://127.0.0.1:6006/?path=/story/ui-old-feedback-notification--narrow) | `/?path=/story/ui-old-feedback-notification--narrow` | Close and reopen the message. In Toast → Narrow, select Show toast and dismiss it. | The message and Sonner toast fit a phone-width canvas and dismiss from their close controls. | Chromium dismissed and reopened the notification and dismissed the 288px Sonner toast. |
 | 5 | [Contact form](http://127.0.0.1:6006/?path=/story/ui-old-forms-contact-form--default) | `/?path=/story/ui-old-forms-contact-form--default` | Choose sand and compact spacing. Inspect the labeled fields and submit with a blank email. | The form retains its border, field spacing and required validation. A valid draft opens the email app. | Chromium verified the border, 14px field gap and required email. Opening a mail client was not run. |
 | 6 | [Device notifications](http://127.0.0.1:6006/?path=/story/ui-old-forms-device-notifications--setup-required) | `/?path=/story/ui-old-forms-device-notifications--setup-required` | Focus Allow open-app reminders and press Enter. Inspect Enable notifications on this device. | The focus tooltip names the action. The foreground action succeeds in the fixture and background setup remains disabled. | Chromium verified keyboard tooltip, foreground action and disabled background setup. |
@@ -3767,6 +3912,16 @@ Run `pnpm storybook` with local fixtures. Use [the catalog](../../packages/ui/CA
 | 2 | [Content Tabs](http://localhost:6006/?path=/story/ui-navigation-tabs--content-tabs-disabled-middle) | `/?path=/story/ui-navigation-tabs--content-tabs-disabled-middle` | Press Right Arrow on the first tab. | Selection skips the disabled tab. | Story interaction passed. |
 | 3 | [Drawer sheet](http://localhost:6006/?path=/story/ui-overlays-drawer--sheet-interaction) | `/?path=/story/ui-overlays-drawer--sheet-interaction` | Open the sheet and press Escape. | Focus returns to the opener. | Story interaction passed. |
 | 4 | [Section heading](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions) | `/?path=/story/ui-sections-section-heading--responsive-compositions` | Resize the preview. | The document fits the available width. | No horizontal overflow in Chromium at either width. |
+
+## Shared foundation and component styles
+
+Start the [current and legacy Storybook previews](../designs/ui-storybook-qa.md#story-structure). Check the current stories at 390px and 1440px with Light, Dark and Copper selected.
+
+| Open | Action | Expected | Actual |
+| --- | --- | --- | --- |
+| [Appearance Options](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--tabs) · [Palette Picker](http://localhost:6006/?path=/story/ui-editors-palette-picker--brand) | Switch tabs and select a brand tile by keyboard. | The controls are arranged in a grid, and the selected tile has a visible border. | Chromium verified both grid layouts in the six viewport and theme combinations. Manual steps **Not run**. |
+| [Background layers](http://localhost:6006/?path=/story/ui-layout-background--dots-grids-and-lines) · [Drawer](http://localhost:6006/?path=/story/ui-overlays-drawer--default) · [Sheet](http://localhost:6006/?path=/story/ui-overlays-drawer--sheet-default) | Inspect the dots and lines, then open both overlays. | The patterns render, and the panels have edge lighting and a shadow. | Chromium verified both patterns, the drawer gradient and the sheet shadow in all six combinations. Drawer and Sheet interaction stories passed. |
+| [Legacy button](http://localhost:6007/?path=/story/ui-old-actions-button--default) · [Studio home](http://localhost:3001/) | Open the legacy preview. In Studio, open Theme settings and switch color mode. | The legacy preview and Studio use their shared colors and spacing. Studio retains its document focus and scroll rules. | Chromium verified the legacy surface variable. The compiled Studio CSS contains one copy of the document and browser defaults. Studio manual steps **Not run**. |
 
 ## ui-design-library-pilot
 
@@ -3931,7 +4086,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 ### Related evidence and detail
 
 - [e2e/edit/studio-chat.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/studio-chat.spec.ts)
-- [apps/my-dev-studio/app/api/chat/stream/route.test.ts](../../apps/my-dev-studio/app/api/chat/stream/route.test.ts)
+- [apps/my-dev-studio/src/app/api/chat/stream/route.test.ts](../../apps/my-dev-studio/src/app/api/chat/stream/route.test.ts)
 
 Return to the [manual testing index](#index).
 
@@ -4037,7 +4192,7 @@ Use a disposable board for these checks. Card and board deletion are permanent. 
 
 ### Related evidence and detail
 
-- [Server action tests](../../apps/my-dev-studio/app/studio/trello/new/actions.test.ts)
+- [Server action tests](../../apps/my-dev-studio/src/app/studio/trello/new/actions.test.ts)
 - [Form interaction tests](../../packages/trello/src/components/pages/TrelloBoardCreateForm.test.tsx)
 - [Trello configuration](../features.md#trello-boards)
 
@@ -4143,7 +4298,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Open](https://mydevstudio.vercel.app/yusufyilmz) | `/yusufyilmz` | Select **Portfolio assistant** near the bottom right. Repeat at desktop and phone widths. | The browser opens `/yusufyilmz/chat` with a centered welcome heading, composer and suggested questions. | Not run |
-| 2 | [Open](https://mydevstudio.vercel.app/yusufyilmz/chat) | `/yusufyilmz/chat` | Select **What projects are featured?**, then **Send message**. Follow a link under Published portfolio sources. | The suggestion fills the composer, the answer streams, and the link returns to a published section of the same portfolio. | Not run |
+| 2 | [Open](https://mydevstudio.vercel.app/yusufyilmz/chat) | `/yusufyilmz/chat` | Select **Featured projects**, then **Send message**. Open **More about this assistant** and follow a link under Published portfolio sources. | The suggestion fills the composer, the answer streams, and the link returns to a published section of the same portfolio. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/yusufyilmz/chat) | `/yusufyilmz/chat` | Ask a question, reload the same tab, then choose **New chat**. On a phone, open **Workspace** first. Reload again and choose **Back to portfolio**. | The first reload restores the conversation. The second shows a fresh composer and the back link opens the portfolio. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | While signed out, select **Ask about** followed by the portfolio owner’s name. | The Pro visitor assistant opens at `/test-owner/chat` with the same full-page layout. | Not run |
 | 5 | [Open](https://mydevstudio.vercel.app/test-owner/chat) | `/test-owner/chat` | Ask about a published project, then ask for a private project or another user’s unpublished edits. | The assistant answers from the current published portfolio. Private content and other accounts’ content stay inaccessible. | Not run |
@@ -4155,7 +4310,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 ### Related evidence and detail
 
 - [e2e/portfolio/chat.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/chat.spec.ts)
-- [apps/my-dev-studio/app/api/chat/stream/route.test.ts](../../apps/my-dev-studio/app/api/chat/stream/route.test.ts)
+- [apps/my-dev-studio/src/app/api/chat/stream/route.test.ts](../../apps/my-dev-studio/src/app/api/chat/stream/route.test.ts)
 
 Return to the [manual testing index](#index).
 
@@ -4664,7 +4819,7 @@ Return to the [manual testing index](#index).
 
 ## ui-navigator
 
-**Scope/status:** `@shared/ui/navigator` (was `section-navigator`) is a fixed rail of markers for the sections of a page, or for any entries the host passes or selects. Studio's public pages still use the legacy `ui_old` copy, and Mezatonline keeps its own.
+**Scope/status:** `@shared/ui/navigator` (was `section-navigator`) is a fixed rail of markers for the sections of a page, or for any entries the host passes or selects. Studio's public pages still use the legacy `ui_old` copy.
 
 **Prerequisites:** Run `pnpm storybook`.
 

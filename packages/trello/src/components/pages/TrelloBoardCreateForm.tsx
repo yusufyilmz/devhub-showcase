@@ -6,9 +6,9 @@ import { Button } from "@shared/ui/button";
 import { Card, CardBody } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
+import { Select } from "@shared/ui/select";
 import { Textarea } from "@shared/ui/textarea";
 import { Feedback } from "@shared/ui_old/feedback";
-import { NativeSelect } from "@shared/ui_old/native-select";
 
 import {
   BOARD_DESCRIPTION_LIMIT,
@@ -109,15 +109,15 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
               </div>
               <div className="grid gap-2">
                 <Label htmlFor={`${id}-layout`}>Starting layout</Label>
-                <NativeSelect
-                  id={`${id}-layout`}
+                <Select
+                  key={`${id}-layout`}
                   name="layout"
-                  onChange={(event) => setLayout(event.target.value)}
+                  onValueChange={(value) => setLayout(value)}
                   value={layout}
                 >
                   <option value="starter">To Do, Doing, Done</option>
                   <option value="blank">Empty board</option>
-                </NativeSelect>
+                </Select>
               </div>
             </fieldset>
             <p className="text-sm text-muted-foreground">

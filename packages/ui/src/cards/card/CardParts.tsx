@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { Typography } from "../../typography/typography";
 
 /** Title and description, with an optional action in the top corner. */

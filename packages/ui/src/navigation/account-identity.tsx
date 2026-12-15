@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { cn } from "../../../theme/src/utils/cn";
 import { Avatar } from "../feedback/avatar";
-import { cn } from "../theme/cn";
 
 type AccountIdentityProps = {
   avatar: ComponentProps<typeof Avatar>;

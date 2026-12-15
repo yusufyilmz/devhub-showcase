@@ -4,10 +4,11 @@ import type { CSSProperties, PointerEvent } from "react";
 
 import { Slot } from "radix-ui";
 
+import { cn } from "@shared/theme/cn";
+
 import { LightingLayer } from "../../effects/surface/LightingLayer";
 import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
 import { EffectLayer } from "../../layout/background/EffectLayers";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 import {
   cardAccentVariants,

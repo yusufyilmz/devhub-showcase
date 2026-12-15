@@ -2,9 +2,10 @@
 
 import type * as React from "react";
 
-import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
@@ -18,6 +19,7 @@ export type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Tri
   size?: "default" | "sm";
   /** Marks the selection as invalid. Also sets `aria-invalid` on the trigger. */
   invalid?: boolean;
+  id?: string;
 };
 
 export function SelectTrigger({
@@ -41,6 +43,7 @@ export function SelectTrigger({
       )}
       data-size={size}
       data-slot="select-trigger"
+      id={props.id}
       {...props}
     >
       {children}

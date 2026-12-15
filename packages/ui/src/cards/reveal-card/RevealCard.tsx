@@ -10,8 +10,9 @@ import {
   useState,
 } from "react";
 
-import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Typography } from "../../typography/typography";
@@ -99,7 +100,7 @@ function useRevealState({
   };
 
   const onToggle = () => {
-    const next = !open;
+    const next = isControlled ? !open : !pinned.current;
     pinned.current = next;
     pointerIntent.current = false;
     setOpen(next);

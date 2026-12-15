@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Input } from "../../forms/input";
 import { Label } from "../label";

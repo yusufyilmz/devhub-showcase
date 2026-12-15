@@ -1,0 +1,956 @@
+"use client";
+
+import styles from "./design-builder.module.css";
+
+import { useEffect, useState } from "react";
+
+import {
+  type PageForgeAsset,
+  type PageForgeDraft,
+  type PageForgePageDraft,
+  type PageForgeSectionDraft,
+  type PageForgeSectionNode,
+  type PageForgeSectionTheme,
+  type PageForgeSettings,
+  pageForgePageDraftSchema,
+} from "@shared/types/page";
+import { Button } from "@shared/ui/button";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
+  CircleHelp,
+  Columns2,
+  Eye,
+  FileText,
+  Images,
+  Layers,
+  LayoutGrid,
+  PanelRightClose,
+  PanelsTopLeft,
+  PanelTop,
+  Plus,
+  Redo2,
+  Trash2,
+  Type,
+  Undo2,
+} from "@shared/ui/icons";
+import {
+  type PreviewAppearance,
+  type PreviewDevice,
+  PreviewToolbar,
+} from "@shared/ui/preview-toolbar";
+import { Slider } from "@shared/ui/slider";
+import { Switch } from "@shared/ui/switch";
+
+import { pageEditor as model } from "../../pages/editor";
+import type { Side } from "../../sections/block-layout";
+import { useSystemPageForgeTheme } from "../original/page-theme/PageForgeTheme";
+import type { CanvasTools } from "../preview/canvas-layout";
+import { PageDocument } from "../preview/PageDocument";
+import { type BlockTarget, SectionBuilder, type SectionPanel } from "../section-builder";
+import { BuilderDock, MoveButtons } from "../shared/BuilderDock";
+import { CanvasActions, ResizeHandle } from "../shared/CanvasControls";
+import {
+  appearanceTools,
+  type Category,
+  Field,
+  LayoutSample,
+  SpacingPicker,
+  StylePicker,
+  sectionName,
+  ThemeParents,
+  VisualPicker,
+} from "../shared/DesignFields";
+import { SectionCatalog } from "../shared/SectionCatalog";
+
+type Page = PageForgePageDraft;
+type Section = Page["sections"][number];
+export type PageBuilderProps = {
+  initial: PageForgeDraft;
+  snapshot: { page: Page; base: number | null; revision: number } | null;
+  links: { site: string; original: string; preview: string; release: string };
+  navigationLabels: Record<string, string>;
+  assetUrl: (id: string) => string;
+  pageId: string;
+  settings: PageForgeSettings;
+  assets: PageForgeAsset[];
+
+  save: (
+    base: number,
+    revision: number,
+    body: string,
+  ) => Promise<{ error: string } | { revision: number }>;
+};
+const sectionIcons = { faq: CircleHelp, gallery: Images, services: LayoutGrid, text: Type };
+function designStatus(editing: Section | undefined, saved: boolean) {
+  if (editing) return "Finish this section to save the page.";
+  return saved ? "Saved draft" : "Unsaved changes";
+}
+
+export function PageBuilder({
+  initial,
+  snapshot,
+  links,
+  settings,
+  assets,
+  pageId,
+  assetUrl,
+  navigationLabels,
+  save,
+}: PageBuilderProps) {
+  const system = useSystemPageForgeTheme();
+  const {
+    createHistory,
+    groupOriginal,
+    placementFor,
+    updateSection,
+    recordChange,
+    removeSection,
+    undo,
+    redo,
+  } = model;
+  const [history, setHistory] = useState(() =>
+    createHistory(snapshot?.page ?? groupOriginal(initial)),
+  );
+  const [saved, setSaved] = useState<Page | undefined>(snapshot?.page);
+  const [revision, setRevision] = useState(snapshot?.revision ?? 0);
+  const [selection, setSelection] = useState<{
+    section: Section;
+    dirty: boolean;
+    theme?: PageForgeSectionTheme;
+  }>();
+  const editing = selection?.section;
+  const [selectedBlock, setSelectedBlock] = useState<string>();
+  const [blockTarget, setBlockTarget] = useState<BlockTarget>();
+  function openBlock(id?: string) {
+    setBlockTarget(undefined);
+    setSelectedBlock(id);
+    setSectionPanel("content");
+  }
+  const [sectionPanel, setSectionPanel] = useState<SectionPanel>("content");
+  const [panel, setPanel] = useState<Panel>(null);
+  const [full, setFull] = useState(false);
+  const [device, setDevice] = useState<PreviewDevice>("desktop");
+  const [appearance, setAppearance] = useState<PreviewAppearance>();
+
+  const [live, setLive] = useState<Page>();
+  const [message, setMessage] = useState("");
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const [saving, setSaving] = useState(false);
+  const previewMode = appearance ?? (settings.theme === "system" ? system : settings.theme);
+  const busy = !ready || saving;
+  const pageLocked = busy || !!editing;
+  const [target, setTarget] = useState<Target>();
+  const page = history.present;
+  const [confirmed, setConfirmed] = useState(false);
+  const [beforeAdd, setBeforeAdd] = useState<typeof history>();
+  const stale = snapshot && snapshot.base !== initial.revision && !confirmed;
+
+  function selectSection(key: string) {
+    if (editing?.id === key) {
+      setSectionPanel("content");
+      return;
+    }
+    if (editing && !finishSection(true)) return;
+    openSection(page.sections.find((section) => section.id === key));
+  }
+  function openSection(section: Section | undefined) {
+    setPanel(null);
+    setTarget(undefined);
+    openBlock();
+    setMessage("");
+    setSelection(
+      section && {
+        dirty: false,
+        section,
+        theme: placementFor(page, section.id)?.presentation.theme,
+      },
+    );
+  }
+  function change(update: (draft: Page) => void, origin = history, source = page) {
+    const draft = structuredClone(source);
+    update(draft);
+    const parsed = pageForgePageDraftSchema.safeParse(draft);
+    if (!parsed.success) {
+      setMessage(parsed.error.issues[0]?.message ?? "Check section fields");
+      return false;
+    }
+    const next = recordChange(origin, parsed.data);
+    setHistory(next);
+    setTarget(undefined);
+    setMessage("");
+    return next;
+  }
+  function finishSection(apply: boolean) {
+    if (!editing) return false;
+    if (!apply && beforeAdd) setHistory(beforeAdd);
+    const next =
+      apply && selection?.dirty
+        ? change((d) => updateSection(d, editing, selection.theme), beforeAdd ?? history)
+        : history;
+    if (!next) {
+      setSectionPanel("content");
+      return false;
+    }
+    setLive(undefined);
+    setSelection(undefined);
+    setBeforeAdd(undefined);
+    setMessage("");
+    return next;
+  }
+  function insertBelow(section: PageForgeSectionDraft) {
+    if (!editing) return;
+    const row = page.document.groups.findIndex((group) =>
+      group.slots.some((slot) =>
+        slot.placements.some((placement) => placement.sectionId === editing.id),
+      ),
+    );
+    if (row < 0) return;
+    const origin = finishSection(true);
+    if (origin) insertSection(section, { row, side: "below" }, origin);
+  }
+  function add(kind: "text" | "services" | "faq" | "gallery") {
+    insertSection(model.createStarterSection(assets, kind));
+  }
+  function insertSection(section: PageForgeSectionDraft, position = target, origin = history) {
+    const added = change(
+      (d) => model.insertPageSection(d, section, position),
+      origin,
+      origin.present,
+    );
+    if (added) {
+      setBeforeAdd(origin);
+      openSection(section);
+    }
+  }
+  function preview(section: Section, theme?: PageForgeSectionTheme) {
+    setSelection({ dirty: true, section, theme });
+    const draft = structuredClone(page);
+    updateSection(draft, section, theme);
+    const check = pageForgePageDraftSchema.safeParse(draft);
+    if (check.success) setLive(check.data);
+    setMessage(check.success ? "" : (check.error.issues[0]?.message ?? "Check section fields"));
+  }
+  function changeBlock(
+    id: string,
+    update: (node: PageForgeSectionNode, content: PageForgeSectionNode[]) => void,
+  ) {
+    if (!editing) return;
+    const draft = structuredClone(editing);
+    if (draft.document.kind !== "composition") return;
+    const content = draft.document.content;
+    const match = model.blocks.locate(content, id);
+    if (!match) return;
+    update(match.node, content);
+    preview(draft, selection?.theme);
+  }
+  function canvasTools(): CanvasTools | undefined {
+    if (busy || full) return;
+    if (editing) {
+      const doc = editing.document;
+      if (doc.kind !== "composition") return;
+      return {
+        blocks: {
+          block: (node) => {
+            const sides = model.blocks.sides(doc.content, node.id);
+            return (
+              <>
+                <CanvasActions
+                  hide={() =>
+                    changeBlock(node.id, (item) => {
+                      item.enabled = false;
+                    })
+                  }
+                  insert={(side) => {
+                    setSelectedBlock(node.id);
+                    setBlockTarget({ id: node.id, side });
+                    setSectionPanel("add");
+                  }}
+                  kind="block"
+                  remove={() =>
+                    changeBlock(node.id, (_, nodes) => model.blocks.removeBlock(nodes, node.id))
+                  }
+                  sides={sides}
+                />
+                <ResizeHandle
+                  commit={(size) =>
+                    changeBlock(node.id, (item) => {
+                      item.minHeight = size;
+                    })
+                  }
+                  label="Resize block height"
+                  value={node.minHeight}
+                />
+              </>
+            );
+          },
+          selected: selectedBlock,
+          split: (group, percent) => (
+            <ResizeHandle
+              columns
+              commit={(size) =>
+                changeBlock(group.id, (item) => {
+                  if (item.kind === "group") item.leftPercent = size;
+                })
+              }
+              label="Resize block columns"
+              value={percent}
+            />
+          ),
+        },
+      };
+    }
+    const rows = page.document.groups;
+    return {
+      row: (row) => {
+        const resize = (field: "minHeight" | "leftPercent", size: number) =>
+          change((d) => {
+            const group = d.document.groups.find((g) => g.id === row.id);
+            if (group) group[field] = size;
+          });
+        return (
+          <>
+            <ResizeHandle
+              commit={(size) => resize("minHeight", size)}
+              label="Resize row height"
+              value={row.minHeight}
+            />
+            {row.slots.length === 2 && (
+              <ResizeHandle
+                columns
+                commit={(size) => resize("leftPercent", size)}
+                label="Resize page columns"
+                value={row.leftPercent}
+              />
+            )}
+          </>
+        );
+      },
+      section: (key) => {
+        const index = rows.findIndex((row) =>
+          row.slots.some((slot) => slot.placements.some((p) => p.sectionId === key)),
+        );
+        const row = rows[index];
+        if (!row) return null;
+        return (
+          <CanvasActions
+            hide={() =>
+              change((d) => {
+                const placement = placementFor(d, key);
+                if (placement) placement.visible = false;
+              })
+            }
+            insert={(side) => {
+              setTarget({ row: index, side });
+              setPanel("add");
+            }}
+            kind="section"
+            remove={() => change((d) => removeSection(d, key))}
+            sides={
+              row.slots.length === 2 ? ["above", "below"] : ["above", "below", "left", "right"]
+            }
+          />
+        );
+      },
+    };
+  }
+  async function persist() {
+    setSaving(true);
+    setMessage("");
+    try {
+      const result = await save(initial.revision, revision, JSON.stringify(page));
+      if ("error" in result) setMessage(result.error);
+      else {
+        setSaved(page);
+        setRevision(result.revision);
+        setMessage("All changes saved");
+      }
+    } catch {
+      setMessage("Could not save. Check your connection and try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  return (
+    <main className={styles.studio} id="admin-content">
+      <header className="flex flex-wrap items-center gap-sm">
+        <Button aria-label="Back to Site Builder" href={links.site} variant="link">
+          <ArrowLeft /> <span>Site Builder</span>
+        </Button>
+        <h1 className="mr-auto text-xl font-semibold">
+          {editing ? "Section design" : "Page design"} · {page.document.title}
+        </h1>
+        <Button
+          aria-label="Undo"
+          disabled={pageLocked || !history.past.length}
+          onClick={() => {
+            setHistory(undo(history));
+            setTarget(undefined);
+            setMessage("");
+          }}
+          presentation="icon"
+          variant="outline"
+        >
+          <Undo2 />
+        </Button>
+        <Button
+          aria-label="Redo"
+          disabled={pageLocked || !history.future.length}
+          onClick={() => {
+            setHistory(redo(history));
+            setTarget(undefined);
+            setMessage("");
+          }}
+          presentation="icon"
+          variant="outline"
+        >
+          <Redo2 />
+        </Button>
+        {editing && (
+          <>
+            <Button onClick={() => finishSection(false)} variant="outline">
+              Cancel
+            </Button>
+            <Button onClick={() => finishSection(true)}>Done</Button>
+          </>
+        )}
+        <DesignActions
+          disabled={pageLocked || !!stale}
+          editing={!!editing}
+          full={full}
+          links={links}
+          persist={persist}
+          saved={saved === page}
+          saving={saving}
+          toggle={() => setFull(!full)}
+        />
+      </header>
+      {!revision && (
+        <p>
+          Saving opens this page in Page design from now on. Check the new row layout before saving.{" "}
+          <Button href={links.original} variant="link">
+            Return to original editor
+          </Button>
+        </p>
+      )}
+      {stale && (
+        <p role="alert">
+          The original page changed. Review both versions before replacing your design.{" "}
+          <Button
+            onClick={() => {
+              setConfirmed(true);
+              setSaved(undefined);
+              setMessage("Confirm the reviewed design by saving again.");
+            }}
+          >
+            Keep this design over the changed source
+          </Button>
+        </p>
+      )}
+      <p role="status">{message || designStatus(editing, saved === page)}</p>
+      <div className={styles.workspace} data-full={full}>
+        <ThemeParents.Provider
+          value={{
+            blockId: selectedBlock,
+            page,
+            section: editing,
+            site: {
+              ...settings.appearance,
+              mode: previewMode,
+            },
+          }}
+        >
+          {editing ? (
+            <SectionBuilder
+              assets={assets}
+              assetUrl={assetUrl}
+              insertBelow={insertBelow}
+              key={editing.id}
+              openBlock={openBlock}
+              panel={sectionPanel}
+              placementTheme={selection?.theme}
+              preview={preview}
+              section={editing}
+              selected={selectedBlock}
+              setPanel={(next) => {
+                setBlockTarget(undefined);
+                if (next === "content") setSelectedBlock(undefined);
+                setSectionPanel(next);
+              }}
+              target={blockTarget}
+            />
+          ) : (
+            <PagePanels
+              add={add}
+              assets={assets}
+              assetUrl={assetUrl}
+              busy={busy}
+              change={change}
+              insertSection={insertSection}
+              openSection={openSection}
+              page={page}
+              panel={panel}
+              setPanel={setPanel}
+              setTarget={setTarget}
+              target={target}
+            />
+          )}
+        </ThemeParents.Provider>
+        <section aria-label="Page canvas" className={styles.canvas}>
+          <div data-frame="">
+            <div data-panel-title="">
+              <PanelsTopLeft size={16} /> {page.document.title} <small>Private draft</small>
+            </div>
+            <PreviewToolbar
+              appearance={previewMode}
+              device={device}
+              onAppearanceChange={setAppearance}
+              onDeviceChange={setDevice}
+            />
+          </div>
+          <div
+            data-device={device}
+            onClickCapture={(event) => {
+              const target = event.target;
+              if (
+                busy ||
+                full ||
+                !(target instanceof Element) ||
+                target.closest("button, input, select, textarea, summary, [data-resize]")
+              )
+                return;
+              const key = target.closest<HTMLElement>("[data-design-item]")?.dataset.designItem;
+              if (key) {
+                event.preventDefault();
+                const block = target.closest<HTMLElement>("[data-block]")?.dataset.block;
+                if (editing?.id === key) openBlock(block);
+                else selectSection(key);
+              }
+            }}
+          >
+            <PageDocument
+              assets={assets.map((a) => a.id)}
+              assetUrl={assetUrl}
+              content={live ?? page}
+              device={device}
+              editingId={editing?.id}
+              editSection={!busy && !full ? selectSection : undefined}
+              embedded
+              hrefForPage={() => undefined}
+              navigationLabels={navigationLabels}
+              ownerPreview
+              pageId={pageId}
+              settings={{ ...settings, theme: appearance ?? settings.theme }}
+              tools={canvasTools()}
+            />
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+type Target = { row: number; side: Side } | { row: number; side: "inside"; slot: number };
+type Panel = "catalog" | "add" | "outline" | "page" | Category | null;
+function pagePanelTitle(panel: Panel, target?: Target) {
+  switch (panel) {
+    case "catalog":
+      return "Section catalog";
+    case "add":
+      return target ? `Add ${target.side} row ${target.row + 1}` : "Add section";
+    case "outline":
+      return "Page layout";
+    case "page":
+      return "Page settings";
+    default:
+      return `Page ${panel}`;
+  }
+}
+
+function ColumnWidth({
+  row,
+  index,
+  change,
+}: {
+  row: Page["document"]["groups"][number];
+  index: number;
+  change: (update: (draft: Page) => void) => void;
+}) {
+  const width = row.leftPercent ?? 50;
+  return (
+    <div className="grid gap-xs text-sm">
+      Left column {width}%
+      <Slider
+        aria-label="Left column width"
+        max={75}
+        min={25}
+        onValueChange={([value]) =>
+          change((d) => {
+            const target = d.document.groups[index];
+            if (target && value !== undefined) target.leftPercent = value;
+          })
+        }
+        value={[width]}
+      />
+    </div>
+  );
+}
+
+function PagePanels({
+  assetUrl,
+  insertSection,
+  add,
+  assets,
+  busy,
+  change,
+  openSection,
+  page,
+  panel,
+  setPanel,
+  setTarget,
+  target,
+}: {
+  assetUrl: PageBuilderProps["assetUrl"];
+  insertSection: (draft: PageForgeSectionDraft) => void;
+  add: (kind: keyof typeof sectionIcons) => void;
+  assets: PageBuilderProps["assets"];
+  busy: boolean;
+  change: (update: (draft: Page) => void) => void;
+  openSection: (section: Section) => void;
+  page: Page;
+  panel: Panel;
+  setPanel: (value: Panel) => void;
+  setTarget: (target: Target | undefined) => void;
+  target?: Target;
+}) {
+  const { removeSection, placementFor } = model;
+  function changeTheme(theme: PageForgeSectionTheme) {
+    change((d) => {
+      d.document.theme = theme;
+    });
+  }
+  const layout = (
+    <div className="grid min-w-0 gap-md">
+      <SpacingPicker name="Page spacing" theme={page.document.theme} write={changeTheme} />
+      <p className="text-sm text-muted-foreground">
+        Rows and sections follow this spacing unless you override it.
+      </p>
+      {page.document.groups.length > 0 && <h3>Row layouts</h3>}
+      {page.document.groups.map((row, index) => {
+        const labels = row.slots.flatMap((slot) =>
+          slot.placements.map((placement) => {
+            const item = page.sections.find((section) => section.id === placement.sectionId);
+            return item && sectionName(item);
+          }),
+        );
+        return (
+          <details className="min-w-0 rounded-lg border p-sm" key={row.id}>
+            <summary className="flex cursor-pointer items-center gap-sm">
+              <span className="w-16 shrink-0">
+                <LayoutSample
+                  layout={row.slots.length === 2 ? "split" : "single"}
+                  width={row.leftPercent ?? 50}
+                />
+              </span>
+              <span className="grid min-w-0 flex-1 text-sm font-medium">
+                Row {index + 1}
+                <span className="truncate text-xs text-muted-foreground">{labels.join(" · ")}</span>
+              </span>
+              <ChevronDown size={16} />
+            </summary>
+            <div className="grid gap-sm pt-sm">
+              <VisualPicker
+                choose={(gap) =>
+                  change((d) => {
+                    const target = d.document.groups[index];
+                    if (target) target.gap = gap;
+                  })
+                }
+                name="Row spacing"
+                options={["tight", "normal", "roomy"] as const}
+                value={row.gap ?? "normal"}
+              />
+              {row.slots.length === 2 ? (
+                <ColumnWidth change={change} index={index} row={row} />
+              ) : (
+                <Button
+                  onClick={() => {
+                    setTarget({ row: index, side: "right" });
+                    setPanel("add");
+                  }}
+                  variant="ghost"
+                >
+                  <Plus />
+                  Add column
+                </Button>
+              )}
+            </div>
+          </details>
+        );
+      })}
+      <Button
+        onClick={() => {
+          setTarget(undefined);
+          setPanel("add");
+        }}
+        variant="ghost"
+      >
+        <Plus />
+        Add row or section
+      </Button>
+    </div>
+  );
+  return (
+    <BuilderDock
+      actions={["add", "catalog", "outline", "page", ...appearanceTools]}
+      disabled={busy}
+      inspector={{ design: "Theme", settings: "page" }}
+      label="Page tools"
+      panel={panel}
+      select={(next) => {
+        if (next !== "catalog") setTarget(undefined);
+        setPanel(next);
+      }}
+      title={pagePanelTitle(panel, target)}
+    >
+      {panel === "catalog" ? (
+        <SectionCatalog assets={assets} assetUrl={assetUrl} onAdd={insertSection} />
+      ) : panel === "add" || panel === "outline" ? (
+        <fieldset data-outline="" disabled={busy}>
+          {panel === "add" ? (
+            <>
+              <div data-insert="">
+                {(["text", "services", "faq", "gallery"] as const).map((kind) => {
+                  const Icon = sectionIcons[kind];
+                  return (
+                    <Button
+                      disabled={kind === "gallery" && !assets.length}
+                      key={kind}
+                      onClick={() => add(kind)}
+                      variant="outline"
+                    >
+                      <Icon />
+                      Add {kind === "faq" ? "FAQ" : kind}
+                    </Button>
+                  );
+                })}
+                <Button onClick={() => setPanel("catalog")} variant="outline">
+                  Browse catalog
+                </Button>
+                {target && (
+                  <Button onClick={() => setTarget(undefined)} variant="ghost">
+                    Cancel
+                  </Button>
+                )}
+              </div>
+              {!assets.length && <small>Add an image in Site Builder to use a gallery.</small>}
+            </>
+          ) : (
+            <>
+              <Button data-menu-row="" onClick={() => setPanel("page")} variant="outline">
+                <FileText />
+                <span className="min-w-0 flex-1 truncate text-left">{page.document.title}</span>
+                <ChevronRight />
+              </Button>
+              {page.document.groups.map((row, i) => (
+                <div className="grid gap-xs pl-sm" key={row.id}>
+                  <div data-menu-row="">
+                    {row.slots.length === 2 ? <Columns2 /> : <PanelTop />}
+                    <span className="flex-1">Row {i + 1}</span>
+                    <MoveButtons
+                      count={page.document.groups.length}
+                      index={i}
+                      label={`row ${i + 1}`}
+                      move={(step) =>
+                        change((d) => {
+                          const groups = d.document.groups;
+                          const [moving] = groups.splice(i, 1);
+                          if (moving) groups.splice(i + step, 0, moving);
+                        })
+                      }
+                    />
+                  </div>
+                  {row.slots.map((slot, j) => (
+                    <div className="grid gap-xs pl-sm" key={slot.id}>
+                      <div data-menu-row="">
+                        <span className="flex-1">
+                          {row.slots.length === 1
+                            ? "Full width"
+                            : j === 0
+                              ? "Left column"
+                              : "Right column"}
+                        </span>
+                        <Button
+                          aria-label={`Add to row ${i + 1}, column ${j + 1}`}
+                          onClick={() => {
+                            setTarget({ row: i, side: "inside", slot: j });
+                            setPanel("add");
+                          }}
+                          presentation="icon"
+                          size="sm"
+                          variant="ghost"
+                        >
+                          <Plus />
+                        </Button>
+                      </div>
+                      {slot.placements.map((p) => {
+                        const section = page.sections.find((s) => s.id === p.sectionId);
+                        if (!section) return null;
+                        const title = sectionName(section);
+                        return (
+                          <div data-menu-row="" key={p.id}>
+                            <Button
+                              aria-label={`Edit ${title}`}
+                              data-item-label=""
+                              onClick={() => openSection(section)}
+                              variant="ghost"
+                            >
+                              <Layers />
+                              <span className="truncate">{title}</span>
+                            </Button>
+                            <Button
+                              aria-label="Delete section"
+                              onClick={() => change((d) => removeSection(d, section.id))}
+                              presentation="icon"
+                              size="sm"
+                              variant="ghost"
+                            >
+                              <Trash2 />
+                            </Button>
+                            <Switch
+                              aria-label={`Show ${title}`}
+                              checked={p.visible}
+                              onCheckedChange={(show) =>
+                                change((d) => {
+                                  const placement = placementFor(d, section.id);
+                                  if (placement) placement.visible = show;
+                                })
+                              }
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))}
+                  <details data-row-menu="">
+                    <summary>
+                      Row options
+                      <ChevronDown />
+                    </summary>
+                    <div className="grid grid-cols-2 gap-xs">
+                      {(["above", "below", "left", "right"] as const).map((side) =>
+                        row.slots.length === 2 && (side === "left" || side === "right") ? null : (
+                          <Button
+                            key={side}
+                            onClick={() => {
+                              setTarget({ row: i, side });
+                              setPanel("add");
+                            }}
+                            size="sm"
+                            variant="ghost"
+                          >
+                            <Plus />
+                            {side}
+                          </Button>
+                        ),
+                      )}
+                    </div>
+                    {row.slots.length === 2 && <ColumnWidth change={change} index={i} row={row} />}
+                  </details>
+                </div>
+              ))}
+              <Button
+                onClick={() => {
+                  setTarget(undefined);
+                  setPanel("add");
+                }}
+                variant="ghost"
+              >
+                <Plus />
+                Add section
+              </Button>
+            </>
+          )}
+        </fieldset>
+      ) : panel === "page" ? (
+        <>
+          <Field
+            label="Page title"
+            value={page.document.title}
+            write={(title) =>
+              change((d) => {
+                d.document.title = title;
+              })
+            }
+          />
+          {layout}
+        </>
+      ) : (
+        <StylePicker
+          category={panel ?? "Theme"}
+          layout={layout}
+          scope="page"
+          select={setPanel}
+          theme={page.document.theme}
+          write={changeTheme}
+        />
+      )}
+    </BuilderDock>
+  );
+}
+
+function DesignActions({
+  editing,
+  saved,
+  saving,
+  disabled,
+  full,
+  toggle,
+  persist,
+  links,
+}: {
+  editing: boolean;
+  saved: boolean;
+  saving: boolean;
+  disabled: boolean;
+  full: boolean;
+  toggle: () => void;
+  persist: () => void;
+  links: PageBuilderProps["links"];
+}) {
+  if (editing) return null;
+  return (
+    <>
+      <Button
+        aria-label="Toggle tools"
+        aria-pressed={!full}
+        onClick={toggle}
+        presentation="icon"
+        title={full ? "Show tools" : "Hide tools"}
+        variant="outline"
+      >
+        <PanelRightClose />
+      </Button>
+      {saved && !disabled ? (
+        <>
+          <Button
+            aria-label="Open saved preview"
+            href={links.preview}
+            target="_blank"
+            variant="outline"
+          >
+            <Eye />
+            <span>Preview</span>
+          </Button>
+          <Button href={links.release}>Review &amp; publish</Button>
+        </>
+      ) : (
+        <Button disabled={disabled || saved} onClick={persist}>
+          {saving ? "Saving…" : "Save design"}
+        </Button>
+      )}
+    </>
+  );
+}

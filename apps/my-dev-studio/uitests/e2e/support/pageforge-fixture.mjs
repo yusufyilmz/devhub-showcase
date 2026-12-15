@@ -20,6 +20,10 @@ const migrations = [
   "20261204100000_pageforge_draft_handles",
   "20261204100100_pageforge_published_routes",
   "20261204100200_handle_path_integrity",
+  "20261205100000_pageforge_list_gallery_sections",
+  "20261214090000_pageforge_builder_records",
+  "20261214100000_pageforge_grouped_releases",
+  "20261214110000_pageforge_site_appearance",
 ];
 let database;
 
@@ -76,6 +80,7 @@ const rpcArgs = {
   pageforge_domain_route: ["hostname", "target_handle"],
   pageforge_list_assets: ["target_site"],
   pageforge_public_paths: [],
+  pageforge_read_builder_record: ["target_site", "target_id", "record_kind"],
   pageforge_read_collection: [
     "target_handle",
     "collection_slug",
@@ -90,6 +95,13 @@ const rpcArgs = {
   pageforge_release_review: ["target_site"],
   pageforge_report_release: ["target_handle", "report_reason"],
   pageforge_restore_draft_page: ["target_site", "target_page"],
+  pageforge_save_builder_record: [
+    "target_site",
+    "target_id",
+    "expected_revision",
+    "base_page_revision",
+    "payload",
+  ],
   pageforge_set_asset_approval: ["target_site", "target_asset", "approved"],
   pageforge_upload_asset: ["target_site", "asset_label", "png_base64"],
   pageforge_usage: ["target_site"],
@@ -155,6 +167,15 @@ async function queryTable(tx, relation, request, url, input) {
     ).rows;
   }
   const site = equal(url, "site_id");
+  const ids = url.searchParams.get("id")?.match(/^in\.\((.*)\)$/)?.[1];
+  if (relation === "site_pages" && ids) {
+    return (
+      await tx.query(
+        "select id from public.site_pages where site_id=$1 and owner_id=$2 and archived_at is null and id = any($3::uuid[])",
+        [site, owner, ids.split(",")],
+      )
+    ).rows;
+  }
   if (relation === "site_page_revisions") {
     return (
       await tx.query(

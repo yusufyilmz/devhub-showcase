@@ -4,6 +4,7 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
+    "./appearance": "./src/appearance.ts",
     "./api": "./src/api/index.ts",
     "./calendar": "./src/calendar/index.ts",
     "./chat": "./src/chat/index.ts",

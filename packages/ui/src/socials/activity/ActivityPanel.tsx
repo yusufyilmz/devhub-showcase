@@ -2,9 +2,10 @@
 
 import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "react";
 
-import { cn } from "cn";
 import { ExternalLink, Settings } from "lucide-react";
 import { Popover } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { usePortalScope } from "../../overlays/portal-scope";

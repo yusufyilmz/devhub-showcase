@@ -7,7 +7,7 @@ Start with [README.md](README.md), [architecture](docs/architecture.md) and [con
 1. Fork the repository if you do not have write access, then clone your fork.
 2. Use the Node engine and exact pnpm package-manager version in [package.json](package.json).
 3. Run `pnpm install --frozen-lockfile`.
-4. Use the [MyDevStudio quick start](README.md#start-locally) or [Mezatonline local setup](apps/mezatonline/docs/development.md#first-run) for the app you're changing.
+4. Use the [MyDevStudio quick start](README.md#start-locally) for the app you're changing.
 5. Keep local credentials in the owning app and use synthetic records.
 
 Create a focused branch from current `main`, such as `docs/testing-guide` or `fix/profile-validation`. Inspect existing local changes before editing; do not reset another contributor's work.

@@ -1,7 +1,8 @@
 "use client";
 
-import { cn } from "cn";
 import { ToggleGroup as Primitive } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 import { toggleBase } from "../toggle/styles";
 import type { ToggleGroupItemProps, ToggleGroupProps } from "./types";

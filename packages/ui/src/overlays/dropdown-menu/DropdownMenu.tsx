@@ -4,7 +4,8 @@ import { type ComponentProps, createContext, type ReactNode, useContext } from "
 
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import {
   type MenuItemDensity,
   type MenuItemPresentation,

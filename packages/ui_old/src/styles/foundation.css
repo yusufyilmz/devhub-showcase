@@ -32,12 +32,11 @@
   --glow: transparent;
 }
 
-@source "../../../../apps/my-dev-studio/app";
-@source "../../../../apps/my-dev-studio/views";
-@source "../../../../apps/my-dev-studio/services";
+@source "../../../../apps/my-dev-studio/src";
 @source "../../../../apps/storybook-app/src";
 @source "..";
 @source "../../../ui/src";
+@source "../../../pageforge/src/editor";
 @source "../../../assistant/src";
 @source "../../../billing/src";
 @source "../../../trello/src";

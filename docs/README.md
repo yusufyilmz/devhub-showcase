@@ -20,7 +20,6 @@ Open the matching source when editing it. For Figma inventory data, use the [rec
 ## App guides
 
 - [MyDevStudio](dev-studio/README.md) covers Studio, portfolios and PageForge.
-- [Mezatonline](../apps/mezatonline/docs/README.md) covers marketplace development, architecture and tests.
 - [Local database commands](../README.md#local-database-commands) selects the Supabase project for each app.
 
 ## Features

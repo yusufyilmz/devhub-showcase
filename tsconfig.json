@@ -4,11 +4,11 @@
     "allowImportingTsExtensions": true,
     "allowJs": true,
     "paths": {
-      "@/app/*": ["./apps/my-dev-studio/app/*"],
-      "@/env": ["./apps/my-dev-studio/env.ts"],
-      "@/features/*": ["./apps/my-dev-studio/features/*"],
-      "@/services/*": ["./apps/my-dev-studio/services/*"],
-      "@/views/*": ["./apps/my-dev-studio/views/*"],
+      "@/app/*": ["./apps/my-dev-studio/src/app/*"],
+      "@/components/*": ["./apps/my-dev-studio/src/components/*"],
+      "@/env": ["./apps/my-dev-studio/src/lib/env.ts"],
+      "@/features/*": ["./apps/my-dev-studio/src/features/*"],
+      "@/lib/*": ["./apps/my-dev-studio/src/lib/*"],
       "@shared/auth": ["./packages/auth/src/index.ts"],
       "@shared/auth/*": ["./packages/auth/src/*"],
       "@shared/billing": ["./packages/billing/src/index.ts"],
@@ -17,12 +17,13 @@
       "@shared/notifications": ["./packages/notifications/src/index.ts"],
       "@shared/notifications/*": ["./packages/notifications/src/*"],
       "@shared/test/*": ["./tools/test/*.ts"],
+      "@shared/theme/*": ["./packages/theme/src/*"],
       "@shared/types": ["./packages/types/src/index.ts"],
       "@shared/ui_old": ["./packages/ui_old/src/core/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },
-  "exclude": ["node_modules", "**/dist/**", "packages/pageforge/**", "wip"],
+  "exclude": ["node_modules", "**/dist/**", "wip"],
   "extends": "./tools/typescript-config/react-library.json",
   "include": [
     "packages/**/*.test.ts",
@@ -32,7 +33,7 @@
     "tools/cli/**/*.ts",
     "tools/cli/**/*.tsx",
     "vitest.config.mts",
-    "apps/my-dev-studio/e2e/**/*.ts",
+    "apps/my-dev-studio/uitests/e2e/**/*.ts",
     "apps/my-dev-studio/playwright.config.ts",
     "apps/my-dev-studio/next.config.test.mjs"
   ]

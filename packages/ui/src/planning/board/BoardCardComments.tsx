@@ -1,5 +1,6 @@
-import { cn } from "cn";
 import { Plus, Reply } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Comments, type CommentsProps } from "../../socials/comment";

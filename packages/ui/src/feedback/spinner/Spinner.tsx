@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 export type SpinnerProps = {
   /** Accessible name announced while the spinner is shown. */

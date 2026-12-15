@@ -5,8 +5,9 @@ import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 
+import { cn } from "@shared/theme/cn";
+
 import { menuTriggerClass } from "../../overlays/menu-styles";
-import { cn } from "../../theme/cn";
 
 export type NavigationMenuNavbarItemProps = {
   /** Text of the top-level item, such as "Explore". */

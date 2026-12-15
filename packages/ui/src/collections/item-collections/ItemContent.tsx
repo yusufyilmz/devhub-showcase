@@ -2,10 +2,10 @@ import type { ComponentProps } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
 import { safeLink } from "@shared/utils";
 
 import { buttonVariants } from "../../actions/button";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 
 export type ItemContentProps = ComponentProps<"div"> & {
