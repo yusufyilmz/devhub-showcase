@@ -17,6 +17,13 @@ const copy = {
 };
 
 describe("RevealCard", () => {
+  it("names the disclosure by its subject when several cards share the page", () => {
+    render(<RevealCard {...copy} subject="Case study" />);
+    const toggle = screen.getByRole("button", { name: "Show details for Case study" });
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Hide details for Case study" })).toBe(toggle);
+  });
+
   it("keeps details hidden until the disclosure button is clicked", () => {
     const { container } = render(<RevealCard {...copy} />);
     const details = container.querySelector("[data-slot='reveal-card-details']") as HTMLElement;
@@ -55,6 +62,20 @@ describe("RevealCard", () => {
     expect(isFolded(details)).toBe(false);
     fireEvent.pointerLeave(card, { pointerType: "mouse" });
     expect(isFolded(details)).toBe(true);
+  });
+
+  it("pins a hovered preview open when the disclosure is clicked", () => {
+    const { container } = render(<RevealCard {...copy} />);
+    const card = container.querySelector("[data-slot='reveal-card']") as HTMLElement;
+    const button = screen.getByRole("button");
+
+    fireEvent.pointerEnter(card, { pointerType: "mouse" });
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(button);
+    fireEvent.pointerLeave(card, { pointerType: "mouse" });
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-expanded")).toBe("false");
   });
 
   it("collapses on Escape and returns focus to the disclosure button", () => {

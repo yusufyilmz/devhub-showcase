@@ -38,6 +38,15 @@ function Controlled({ list = items, label = "Gallery preview", initial = null as
 }
 
 describe("Lightbox", () => {
+  it("unmounts the previous interactive preview when the selection changes", () => {
+    const props = { items, onIndexChange: vi.fn() };
+    const { rerender } = render(<Lightbox {...props} index={0} layout="preview" />);
+    expect(screen.getByText("Image A")).toBeTruthy();
+    rerender(<Lightbox {...props} index={1} layout="preview" />);
+    expect(screen.queryByText("Image A")).toBeNull();
+    expect(screen.getByText("Image B")).toBeTruthy();
+  });
+
   it("shows the active item with its position and a labelled dialog", () => {
     render(<Controlled initial={0} />);
     const dialog = screen.getByRole("dialog", { name: "Night altitude" });

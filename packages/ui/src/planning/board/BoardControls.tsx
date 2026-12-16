@@ -2,8 +2,9 @@
 
 import { type ReactNode, useId, useRef, useState } from "react";
 
-import { cn } from "cn";
 import { ArrowRightLeft, Check, X } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Textarea } from "../../forms/textarea";

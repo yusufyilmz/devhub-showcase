@@ -2,6 +2,8 @@
 
 Use this plan for one component, family, composition or category at a time. Start with **reuse**, then check the owning surface, its nested parts and a real use of the component. Forms was the first category reviewed on December 12, 2026.
 
+`pnpm check:ui-effects` compares current components against the [saved component effects](../../tools/cli/checks/ui-effects/component-baseline.json) from the previous library. Keep this baseline fixed when updating current styles.
+
 ## Active UI plans
 
 Choose the plan that owns the master. Use this same audit for every plan. Each plan tracks its own progress and links to the existing Notion tasks.
@@ -84,7 +86,7 @@ Use the exact utilities declared in [spacing-utilities.css](../../packages/theme
 
 For density-aware spacing, match the comfortable value in [spacing.css](../../packages/theme/src/tokens/sizing/spacing.css). At a 16px root, 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px map to `xs` / `s` / `sm` / `md` / `lg` / `xl` / `2xl` / `3xl`. Keep the variable form for missing combinations such as `gap-y-(--spacing-sm)`, `pb-(--spacing-s)` and `ml-(--spacing-md)`. Preserve zero, auto, fixed geometry, deliberate offsets and sizes without an exact match.
 
-Use the [UI v2 class merger](../../packages/ui/src/theme/cn.ts) for named spacing and caller overrides. Check computed styles at compact, comfortable and spacious densities. Verify that `gap-0`, `p-0` and axis-specific spacing still win. Check for clipping, overflow and changes to hit targets.
+Use the [shared class merger](../../packages/theme/src/utils/cn.ts) for named spacing and caller overrides. Check computed styles at compact, comfortable and spacious densities. Verify that `gap-0`, `p-0` and axis-specific spacing still win. Check for clipping, overflow and changes to hit targets.
 
 ## 3. Compare Figma bindings with the active theme
 
@@ -160,7 +162,13 @@ Keep layout wrappers, backgrounds, full-bleed artwork, editorial text and inline
 
 | Component kind | Shadow |
 | --- | --- |
-| Input, textarea, select trigger, checkbox, unchecked radio, OTP digit, date dropdown | `xs` |
+| Input, including its multiline variant | One `md` on the visible field. Unstyled controls inside ChatInput stay flat. |
+| Standalone Textarea, select trigger, checkbox, unchecked radio, OTP digit, date dropdown | `xs` |
+| SearchBar with filters | Frame `xs`, field `md`, Chip `sm` |
+| AgentAvatar, AssistantFeedbackItem and AgentCompanion | Avatar `md` when thinking or writing and `sm` otherwise. Feedback item `xs`. The companion notice owns `md`. |
+| LookPicker and PreviewFrame | Picker `md`, frame `lg` |
+| SortableList | Panel `sm`, dragged row `lg` until drop or cancellation |
+| ThemeCustomizer | Outer panel `sm`, appearance categories `xs` |
 | Slider thumb, switch thumb, resize handle | `sm` (resize handle `xs`) |
 | [DatePicker](../../packages/ui/src/forms/calendar/DatePicker.tsx) | Picker `lg`, [schedule](../../packages/ui/src/planning/event-calendar/EventCalendar.tsx) `md` by request. Figma uses `sm`. The inner dropdown controls keep `xs`. |
 | Standalone cards, including metric, project and all surfaced catalogue states | `md` |

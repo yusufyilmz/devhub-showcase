@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette } from "@shared/types";
+import { getThemePalette, portfolioThemes } from "@shared/types";
 
 const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
 
@@ -9,7 +9,7 @@ test("reveal controls stay readable on hover and activation pins the open card",
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/studio-engineer");
-  const toggle = page.locator(".reveal-toggle").first();
+  const toggle = page.locator("[data-reveal-toggle]").first();
   for (const mode of ["dark", "light"] as const) {
     if ((await page.locator("html").getAttribute("data-mode")) !== mode) {
       await page.getByRole("button", { name: "Appearance controls" }).hover();
@@ -56,7 +56,11 @@ test("portfolio icon controls use matching foreground and surface colors in both
       await page.getByRole("button", { name: "Appearance controls" }).hover();
       await page.getByRole("button", { name: `Switch to ${mode} theme` }).click();
     }
-    const palette = getThemePalette("studio", mode);
+    const theme = await page.locator("html").getAttribute("data-portfolio-theme");
+    const palette = getThemePalette(
+      portfolioThemes.find(({ id }) => id === theme)?.id ?? "studio",
+      mode,
+    );
     const assistant = page.getByRole("link", { exact: true, name: "Portfolio assistant" });
     await expect(assistant).toBeVisible();
     await expect(assistant).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -76,12 +80,20 @@ test("portfolio icon controls use matching foreground and surface colors in both
   await page.getByRole("button", { exact: true, name: "Referral Chat" }).click();
   await expect(page.locator(".chat-panel")).toBeVisible();
   await page.getByRole("button", { exact: true, name: "Close chat" }).click();
-  if (info.project.name.startsWith("mobile")) {
-    const menu = page.getByRole("button", { exact: true, name: "Menu" });
-    await menu.click();
-    await expect(menu).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("dialog")).toBeVisible();
-  }
+});
+
+test("mobile portfolio menu keeps the published section links", async ({ page }, info) => {
+  // biome-ignore lint/suspicious/noSkippedTests: The menu is rendered at mobile widths.
+  test.skip(!info.project.name.startsWith("mobile"), "Mobile menu only");
+  await page.goto("/yusufyilmz");
+  const menu = page.getByRole("button", { exact: true, name: "Menu" });
+  await menu.click();
+  const navigation = page.getByRole("menu", { name: "Menu" });
+  await expect(navigation).toBeVisible();
+  const about = navigation.getByRole("menuitem", { name: "About me" });
+  await expect(about).toHaveAttribute("href", "#about-me");
+  await about.click();
+  await expect(page).toHaveURL(/\/yusufyilmz#about-me$/);
 });
 
 test("featured hero keeps its backdrop behind readable text and selected work", async ({

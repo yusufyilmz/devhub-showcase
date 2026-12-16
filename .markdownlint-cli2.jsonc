@@ -57,7 +57,6 @@
     "MD058": true
   },
 
-  "fix": true,
   "gitignore": true,
 
   "globs": ["**/*.md"],

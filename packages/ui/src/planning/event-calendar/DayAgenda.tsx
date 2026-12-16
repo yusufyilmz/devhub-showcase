@@ -3,7 +3,7 @@ import { CalendarDays, ChevronRight } from "lucide-react";
 import { Button } from "../../actions/button";
 import { Checkbox } from "../../forms/checkbox";
 import { Typography } from "../../typography/typography";
-import { SchedulingAgendaEntry } from "../agenda/SchedulingAgendaEntry";
+import { AgendaEntry } from "../agenda/AgendaEntry";
 import { longDay } from "./dates";
 import type { CalendarEvent, EventCalendarHandlers } from "./types";
 
@@ -58,6 +58,13 @@ function WeekAgendaRow({
   );
 }
 
+export type DayAgendaProps = Omit<EventCalendarHandlers, "onSelectDate"> & {
+  events: CalendarEvent[];
+  limit?: number;
+  weekly?: boolean;
+  selectedDate: string;
+};
+
 /** The selected day as a list, for narrow calendars where cells cannot hold titles. */
 export function DayAgenda({
   events,
@@ -66,12 +73,7 @@ export function DayAgenda({
   onToggleEvent,
   selectedDate,
   weekly = false,
-}: Omit<EventCalendarHandlers, "onSelectDate"> & {
-  events: CalendarEvent[];
-  limit?: number;
-  weekly?: boolean;
-  selectedDate: string;
-}) {
+}: DayAgendaProps) {
   return (
     <div className="grid gap-xs" data-slot="event-calendar-agenda">
       <div className="flex items-center justify-between gap-s">
@@ -97,7 +99,7 @@ export function DayAgenda({
         <ul className="grid gap-xs">
           {events.slice(0, limit ?? events.length).map((event) => (
             <li key={event.id}>
-              <SchedulingAgendaEntry
+              <AgendaEntry
                 className="min-h-19 gap-s px-xs"
                 detail={event.description}
                 onCompletedChange={(done) => onToggleEvent?.(event, done)}

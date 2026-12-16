@@ -29,7 +29,7 @@ State which diff you reviewed. For a PR, stop if it is closed or a draft, unless
 ## 2. Load only the rules that apply
 
 - [AGENTS.md](https://github.com/yusufyilmz/devhub-showcase/blob/main/AGENTS.md), always. Read "Hard constraints" and "Verification gates".
-- Any `AGENTS.md` in or above a changed folder: [MyDevStudio](https://github.com/yusufyilmz/devhub-showcase/blob/main/apps/my-dev-studio/AGENTS.md), [Mezatonline](https://github.com/yusufyilmz/devhub-showcase/blob/main/apps/mezatonline/AGENTS.md).
+- Any `AGENTS.md` in or above a changed folder: [MyDevStudio](https://github.com/yusufyilmz/devhub-showcase/blob/main/apps/my-dev-studio/AGENTS.md).
 - The matching skill from the AGENTS.md skill map for each changed app or package.
 - [SECURITY.md](https://github.com/yusufyilmz/devhub-showcase/blob/main/SECURITY.md) for auth, API routes, server actions, billing, database or publication changes.
 - [DESIGN.md](https://github.com/yusufyilmz/devhub-showcase/blob/main/DESIGN.md) for visual changes (relevant sections only).

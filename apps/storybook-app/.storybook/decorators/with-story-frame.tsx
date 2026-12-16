@@ -9,7 +9,6 @@ export const withStoryFrame: Decorator = (Story, context) => {
     componentId !== "section-library" &&
     (title.startsWith("UI/Sections/") ||
       title.startsWith("Section Library/") ||
-      title.startsWith("UI Old/Sections/") ||
       parameters.sectionCanvas !== undefined);
   const page = parameters.pageCanvas === true || parameters.layout === "fullscreen";
   const canvas = title.startsWith("UI/") && !section && !page && viewMode === "story";

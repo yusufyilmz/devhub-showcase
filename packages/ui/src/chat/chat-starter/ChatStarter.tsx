@@ -2,7 +2,6 @@
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "cn";
 import {
   ArrowUpRight,
   type LucideIcon,
@@ -10,6 +9,8 @@ import {
   PenLine,
   TextAlignStart,
 } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { LightingLayer } from "../../effects/surface/LightingLayer";

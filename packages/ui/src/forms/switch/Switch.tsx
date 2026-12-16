@@ -2,8 +2,9 @@
 
 import type * as React from "react";
 
-import { cn } from "cn";
 import { Switch as SwitchPrimitive } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 export type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root>;
 

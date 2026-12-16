@@ -24,10 +24,9 @@
     "@shared/config": "workspace:*",
     "@shared/env": "workspace:*",
     "@shared/runtime": "workspace:*",
+    "@shared/theme": "workspace:*",
     "@shared/ui": "workspace:*",
-    "@shared/ui_old": "workspace:*",
     "@shared/utils": "workspace:*",
-    "cn": "catalog:",
     "react": "catalog:",
     "uuid": "catalog:",
     "zustand": "catalog:"
@@ -35,9 +34,11 @@
   "devDependencies": {
     "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
+    "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

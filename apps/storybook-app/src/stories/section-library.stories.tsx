@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { SectionHeading } from "@shared/ui/section-heading";
 
-import { sectionLibrary } from "../../.storybook/legacy/section-library";
+import { sectionLibrary } from "../../.storybook/section-library";
 import { figmaNode, storyHref } from "../links";
 
 type Category = (typeof sectionLibrary)[number];
@@ -66,8 +66,8 @@ function categoryArgs(overview: string) {
 
 const meta = {
   component: CategoryOverview,
-  id: "section-library",
   parameters: { layout: "fullscreen", pageCanvas: true },
+  title: "Section Library",
 } satisfies Meta<typeof CategoryOverview>;
 
 export default meta;
@@ -75,26 +75,26 @@ type Story = StoryObj<typeof meta>;
 
 export const StructureAndComposition: Story = {
   args: categoryArgs("StructureAndComposition"),
-  name: "Overview",
+  name: "03.00 · Structure & Composition",
 };
 
 export const ServicesAndPricing: Story = {
   args: categoryArgs("ServicesAndPricing"),
-  name: "Overview",
+  name: "03.01 · Services & Pricing",
 };
 
 export const IntroductionAndIdentity: Story = {
   args: categoryArgs("IntroductionAndIdentity"),
-  name: "Overview",
+  name: "03.02 · Introduction & Identity",
 };
 
 export const PortfolioAndResume: Story = {
   args: categoryArgs("PortfolioAndResume"),
-  name: "Overview",
+  name: "03.03 · Portfolio & Resume",
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("link", { name: /^Experience$/ })).toHaveAttribute(
       "href",
-      "./?path=/story/ui-old-sections-experience--role-dossier",
+      "./?path=/story/pageforge-portfolio-section-examples--experience",
     );
     await expect(
       canvas.getByRole("heading", { name: /^Project facts · Case study$/ }),
@@ -104,55 +104,55 @@ export const PortfolioAndResume: Story = {
 
 export const MediaAndEditorial: Story = {
   args: categoryArgs("MediaAndEditorial"),
-  name: "Overview",
+  name: "03.04 · Media & Editorial",
 };
 
 export const ContactAndConversion: Story = {
   args: categoryArgs("ContactAndConversion"),
-  name: "Overview",
+  name: "03.05 · Contact & Conversion",
 };
 
 export const EducationAndLearning: Story = {
   args: categoryArgs("EducationAndLearning"),
-  name: "Overview",
+  name: "03.06 · Education & Learning",
 };
 
 export const HelpAndReference: Story = {
   args: categoryArgs("HelpAndReference"),
-  name: "Overview",
+  name: "03.07 · Help & Reference",
 };
 
 export const TasksAndProductivity: Story = {
   args: categoryArgs("TasksAndProductivity"),
-  name: "Overview",
+  name: "03.08 · Tasks & Productivity",
 };
 
 export const CommerceAndCatalogs: Story = {
   args: categoryArgs("CommerceAndCatalogs"),
-  name: "Overview",
+  name: "03.09 · Commerce & Catalogs",
 };
 
 export const EventsAndBooking: Story = {
   args: categoryArgs("EventsAndBooking"),
-  name: "Overview",
+  name: "03.10 · Events & Booking",
 };
 
 export const TrustAndSocialProof: Story = {
   args: categoryArgs("TrustAndSocialProof"),
-  name: "Overview",
+  name: "03.11 · Trust & Social Proof",
 };
 
 export const FitnessAndNutrition: Story = {
   args: categoryArgs("FitnessAndNutrition"),
-  name: "Overview",
+  name: "03.12 · Fitness & Nutrition",
 };
 
 export const JobsAndCareer: Story = {
   args: categoryArgs("JobsAndCareer"),
-  name: "Overview",
+  name: "03.13 · Jobs & Career",
 };
 
 export const AssistantAndChat: Story = {
   args: categoryArgs("AssistantAndChat"),
-  name: "Overview",
+  name: "03.14 · Assistant & Chat",
 };

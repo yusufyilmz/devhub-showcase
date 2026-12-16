@@ -2,8 +2,9 @@
 
 import { type FormEvent, useId, useState } from "react";
 
-import { cn } from "cn";
 import { ImagePlus, Send, Smile } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";

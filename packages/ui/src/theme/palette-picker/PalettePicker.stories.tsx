@@ -8,17 +8,9 @@ import { portfolioAccents } from "@shared/types";
 
 import { themePalette } from "../appearance/options";
 import { appearanceLabel } from "../appearance/styles";
+import { paletteOptions } from "./options";
 import { PalettePicker } from "./PalettePicker";
 
-const paletteOptions = (values: readonly string[]) =>
-  values.map((value) => ({
-    color:
-      value === "white"
-        ? "var(--clr-white)"
-        : `var(--palette-${value}-primary, var(--clr-${value}-600, var(--primary)))`,
-    label: appearanceLabel(value),
-    value,
-  }));
 const brand = paletteOptions(themeOptions.brand);
 const companion = paletteOptions(themeOptions.companion);
 const accents = Object.entries(portfolioAccents).map(([value, color]) => ({

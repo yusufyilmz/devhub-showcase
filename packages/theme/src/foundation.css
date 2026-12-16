@@ -1,4 +1,2 @@
 @import "./tokens/index.css";
-@import "./foundation/platform-rgb.css";
-@import "./foundation/sidebar.css";
-@import "./foundation/surfaces.css";
+@import "./foundation/index.css";

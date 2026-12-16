@@ -5,8 +5,9 @@ import { type ComponentProps, useState } from "react";
 
 import { Check } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 
 export type CodeBlockProps = Omit<ComponentProps<"pre">, "children"> & {
   /** Source to show. Line breaks are kept as written. */

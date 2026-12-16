@@ -27,6 +27,7 @@ export const MobileError: Story = {
     viewport: "mobile",
   },
   play: async ({ canvas }) => {
+    await expect(canvas.getByRole("navigation")).toHaveClass("shadow-xs");
     await expect(canvas.getByText("Appearance").closest("li")).toHaveAttribute(
       "aria-current",
       "step",

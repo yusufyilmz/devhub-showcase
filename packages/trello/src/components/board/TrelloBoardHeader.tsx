@@ -2,14 +2,14 @@
 
 import type { CSSProperties, FC } from "react";
 
-import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
+import { cn } from "@shared/theme/cn";
+import { Avatar } from "@shared/ui/avatar";
 import { Button } from "@shared/ui/button";
 import { Flex } from "@shared/ui/flex";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 import { Typography } from "@shared/ui/typography";
-import { Avatar, AvatarFallback } from "@shared/ui_old/avatar";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard } from "../../types";
@@ -87,11 +87,10 @@ export const TrelloBoardHeader: FC<TrelloBoardHeaderProps> = ({
         <Flex align="center" gap="md" wrap>
           {showUserInfo && currentMember && (
             <Flex align="center" gap="sm">
-              <Avatar className="size-8 border border-white/30 bg-white/20">
-                <AvatarFallback className="bg-transparent text-sm font-semibold text-white">
-                  {currentMember.initials}
-                </AvatarFallback>
-              </Avatar>
+              <Avatar
+                className="border border-white/30 bg-white/20 font-semibold text-white"
+                initials={currentMember.initials}
+              />
               <Flex direction="column" gap="none">
                 <Typography as="span" className="text-white" variant="body2">
                   {currentMember.fullName}

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 export type ToolbarLayout = "wrap" | "stacked";
 

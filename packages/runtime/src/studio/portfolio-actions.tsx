@@ -5,14 +5,14 @@ import { createContext, useContext } from "react";
 
 import type { GoogleProfileCategory } from "@shared/auth/providers";
 import type {
-  PublicationChangeResult,
-  PublicationStatusResult,
-} from "@shared/lib/services/portfolio-publication";
-import type {
+  GoogleProfileReview,
+  PortfolioProfile,
   ProfileHistoryListResult,
   ProfileHistoryReadResult,
-} from "@shared/lib/services/profile-history";
-import type { GoogleProfileReview, PortfolioProfile, ProfileSnapshot } from "@shared/types";
+  ProfileSnapshot,
+  PublicationChangeResult,
+  PublicationStatusResult,
+} from "@shared/types";
 
 export type PublicationChangeInput = {
   publish: boolean;

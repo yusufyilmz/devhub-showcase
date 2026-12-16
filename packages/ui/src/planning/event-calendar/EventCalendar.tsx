@@ -1,15 +1,17 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import { type ComponentProps, useRef } from "react";
 
-import { cn } from "cn";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { SegmentedControl } from "../../actions/segmented-control";
 import { Typography } from "../../typography/typography";
 import { DayAgenda } from "./DayAgenda";
 import { longDay, parseDate, periodTitle, WEEKDAYS, weekdayIndex, weekOf } from "./dates";
+import { type CalendarDrag, calendarDrag } from "./event-drag";
 import { MonthGrid } from "./MonthGrid";
 import { SchedulingDayHeading } from "./SchedulingDayHeading";
 import { Timeline } from "./Timeline";
@@ -35,6 +37,10 @@ export type EventCalendarProps = Omit<ComponentProps<"section">, "children"> &
     timezone?: string;
     /** Short time zone label for the wide week gutter, supplied for the visible dates. */
     timezoneLabel?: string;
+    /** Enables drag-to-move. Month drops omit the hour, and Anytime drops pass null. */
+    onMoveEvent?: (event: CalendarEvent, date: string, hour?: number | null) => void;
+    /** Restricts which events can be dragged when onMoveEvent is set. */
+    canMoveEvent?: (event: CalendarEvent) => boolean;
     onViewChange?: (view: EventCalendarView) => void;
     onNavigate?: (direction: "next" | "previous" | "today") => void;
     /** Called when the user creates an event. Hidden when omitted. */
@@ -169,6 +175,7 @@ function WeekStrip({
 type BodyProps = EventCalendarHandlers & {
   compact: boolean;
   dayEvents: CalendarEvent[];
+  drag?: CalendarDrag;
   events: CalendarEvent[];
   hideMonthAgenda: boolean;
   previewLimit?: number;
@@ -181,6 +188,7 @@ type BodyProps = EventCalendarHandlers & {
 function CalendarBody({
   compact,
   dayEvents,
+  drag,
   events,
   hideMonthAgenda,
   previewLimit,
@@ -205,6 +213,7 @@ function CalendarBody({
       <>
         <MonthGrid
           compact={compact}
+          drag={compact ? undefined : drag}
           events={events}
           onSelectDate={handlers.onSelectDate}
           selectedDate={selectedDate}
@@ -225,6 +234,7 @@ function CalendarBody({
   return (
     <Timeline
       days={view === "week" ? weekOf(selectedDate) : [selectedDate]}
+      drag={drag}
       events={events}
       onOpenEvent={handlers.onOpenEvent}
       selectedDate={selectedDate}
@@ -286,11 +296,13 @@ function CalendarFooter({
 
 /** Month, week and day calendar. The caller owns the date, the view and the events. */
 export function EventCalendar({
+  canMoveEvent = () => true,
   className,
   events = [],
   footerSummary,
   layout = "wide",
   onAddEvent,
+  onMoveEvent,
   onNavigate,
   onOpenDay,
   onOpenEvent,
@@ -306,6 +318,8 @@ export function EventCalendar({
   view = "month",
   ...props
 }: EventCalendarProps) {
+  const dragged = useRef<CalendarEvent | null>(null);
+  const drag = onMoveEvent ? calendarDrag(dragged, events, onMoveEvent, canMoveEvent) : undefined;
   const compact = layout === "compact";
   const hideMonthAgenda = compact && view === "month" && !showAgenda;
   const dayEvents = events.filter((event) => event.date === selectedDate);
@@ -334,6 +348,7 @@ export function EventCalendar({
       <CalendarBody
         compact={compact}
         dayEvents={dayEvents}
+        drag={drag}
         events={events}
         hideMonthAgenda={hideMonthAgenda}
         onOpenEvent={onOpenEvent}

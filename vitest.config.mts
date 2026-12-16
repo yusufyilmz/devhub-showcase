@@ -6,7 +6,6 @@ import { defineConfig, mergeConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
-import { mezatonlineUnitProject } from "./apps/mezatonline/vitest.config.mjs";
 import { baseConfig } from "./tools/test/vitest/base";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,10 +21,10 @@ export default mergeConfig(
     test: {
       coverage: {
         include: [
-          "packages/lib/src/services/portfolio/index.ts",
-          "packages/lib/src/services/portfolio/formatter.ts",
-          "packages/lib/src/services/portfolio/resource-manager.ts",
-          "packages/lib/src/repositories/portfolio/**",
+          "packages/pageforge/src/portfolio/resources.ts",
+          "packages/lib/src/services/pageforge/portfolio/formatter.ts",
+          "packages/lib/src/services/pageforge/portfolio/resource-manager.ts",
+          "packages/lib/src/repositories/pageforge/portfolio/**",
           "packages/utils/src/date/**",
           "packages/assistant/src/cv/model/formatter.ts",
         ],
@@ -34,7 +33,6 @@ export default mergeConfig(
 
       projects: [
         "apps/*/vitest.config.mts",
-        mezatonlineUnitProject,
         "packages/*/vitest.config.mts",
         "tools/*/vitest.config.mts",
 
@@ -43,6 +41,8 @@ export default mergeConfig(
           // Not `extends: true`: the unit-test base empties every CSS file, which would leave
           // stories unstyled. Storybook's own config supplies aliases and plugins.
           extends: false,
+          // Studio leaves JSX for Next.js to compile. Browser tests need the same transform as unit tests.
+          oxc: baseConfig.oxc,
 
           plugins: [
             storybookTest({

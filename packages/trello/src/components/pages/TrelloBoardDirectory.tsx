@@ -1,15 +1,8 @@
 import { Badge } from "@shared/ui/badge";
 import { Button } from "@shared/ui/button";
 import { Card, CardBody, CardFooter, CardHeader } from "@shared/ui/card";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@shared/ui_old/empty";
-import { DashboardIcon, ExternalLinkIcon, InboxIcon } from "@shared/ui_old/icons";
+import { EmptyState } from "@shared/ui/empty-state";
+import { ExternalLink, Inbox, LayoutDashboard } from "@shared/ui/icons";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { TrelloBoard } from "../../types";
@@ -31,18 +24,12 @@ export function TrelloBoardDirectory({
 }) {
   if (!boards.length) {
     return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <InboxIcon aria-hidden="true" />
-          </EmptyMedia>
-          <EmptyTitle>No open boards</EmptyTitle>
-          <EmptyDescription>Create a board for your next project.</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button href={createHref}>Create board</Button>
-        </EmptyContent>
-      </Empty>
+      <EmptyState
+        actions={<Button href={createHref}>Create board</Button>}
+        description="Create a board for your next project."
+        icon={<Inbox />}
+        title="No open boards"
+      />
     );
   }
 
@@ -63,7 +50,7 @@ export function TrelloBoardDirectory({
               <CardHeader className="grid gap-3 border-b border-border/60 bg-linear-to-br from-primary/12 via-primary/4 to-card p-5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="grid size-10 place-items-center rounded-lg border border-primary/15 bg-card text-primary [&_svg]:size-5">
-                    <DashboardIcon aria-hidden="true" />
+                    <LayoutDashboard aria-hidden="true" />
                   </span>
                   {label && <Badge variant="secondary">{label}</Badge>}
                 </div>
@@ -94,7 +81,7 @@ export function TrelloBoardDirectory({
                     size="sm"
                     variant={boardHref ? "ghost" : "outline"}
                   >
-                    Open in Trello <ExternalLinkIcon aria-hidden="true" />
+                    Open in Trello <ExternalLink aria-hidden="true" />
                   </Button>
                 )}
               </CardFooter>

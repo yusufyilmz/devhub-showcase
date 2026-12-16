@@ -5,6 +5,8 @@ export type NavigatorDiscovery = {
   selector?: string;
   /** Which heading names an entry. Elements without their own heading are skipped. */
   headingSelector?: string;
+  /** Supply IDs for sections without one. The index starts at 1. */
+  getFallbackId?: (index: number) => string;
 };
 
 export type NavigatorProps = NavigatorDiscovery & {

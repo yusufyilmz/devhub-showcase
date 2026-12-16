@@ -1,6 +1,13 @@
 # MyDevStudio app
 
-Next.js app for the portfolio studio, package name `my-dev-studio`. Routes, metadata, and app-only bindings live in `app/`. Shared persistence is `@shared/lib`. Studio, portfolio, and chat compositions are `@shared/assistant`. Controls are `@shared/ui`. There is no `apps/web` package and no `lib` folder in this app.
+Next.js app for MyDevStudio. The workspace package is `my-dev-studio`.
+
+- `src/app` owns routes, layouts, metadata and route-bound Server Actions.
+- `src/features` groups screens, server bindings, stories and tests by feature.
+- `src/components` and `src/lib` hold UI and infrastructure shared within the app.
+- `public`, `supabase`, `scripts` and `uitests` hold static assets, database setup, tooling and browser tests.
+
+Reusable UI lives in `@shared/ui`, editor building blocks in `@shared/pageforge`, and reusable server operations in `@shared/lib`.
 
 ## Run
 

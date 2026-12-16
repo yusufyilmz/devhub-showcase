@@ -4,7 +4,7 @@ import {
   pageForgeAssetsSchema,
   pageForgeCollectionProjectionSchema,
   pageForgeIdSchema,
-  pageForgePageContentSchema,
+  pageForgePageReaderSchema,
   pageForgeReviewSchema,
   pageForgeSettingsSchema,
 } from "@shared/types";
@@ -14,8 +14,9 @@ import { PageForgePersistenceError } from "../../services/pageforge/errors";
 
 const releaseSchema = z.object({
   alternates: z.record(z.string(), z.string()).default({}),
+  assets: z.array(pageForgeIdSchema).default([]),
   collections: z.array(pageForgeCollectionProjectionSchema).default([]),
-  content: pageForgePageContentSchema,
+  content: pageForgePageReaderSchema,
   handle: z.string().optional(),
   id: pageForgeIdSchema,
   locale: z.string().optional(),

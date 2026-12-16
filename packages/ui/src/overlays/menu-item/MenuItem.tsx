@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 import {
   type MenuItemDensity,
   type MenuItemPresentation,

@@ -20,7 +20,34 @@ export type InterviewPrepResult = { gaps: string[]; questions: string[]; summary
  * signed-in owner, the saved revision and the Pro allowance; the client never chooses identity.
  */
 export type AssistantActions = {
-  status: () => Promise<AssistantActionResult<{ enabled: boolean; limit: number; usage: number }>>;
+  status: () => Promise<
+    AssistantActionResult<{
+      enabled: boolean;
+      limit: number;
+      usage: number;
+      canEdit?: boolean;
+      freeRemaining?: number;
+    }>
+  >;
+  question?: (input: {
+    message: string;
+    requestId: string;
+    profileId: string;
+  }) => Promise<
+    | { ok: true; text: string; remaining: number }
+    | { ok: false; reason: "oversize" | "unavailable" | "limit" | "readOnly" }
+  >;
+  edit?: (input: {
+    message: string;
+    profileId: string;
+    ticket?: string;
+    confirm?: boolean;
+  }) => Promise<
+    | { kind: "preview"; summary: string; ticket: string; destructive: boolean }
+    | { kind: "applied"; summary: string }
+    | { kind: "denied" | "unavailable" | "unknown" }
+    | { kind: "clarify"; summary: string }
+  >;
   propose: (
     input: unknown,
   ) => Promise<AssistantActionResult<{ proposal: unknown; revision: number }>>;

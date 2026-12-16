@@ -1,7 +1,7 @@
+import type { PageForgeEditRequest } from "@shared/pageforge/pages/edits";
 import type { PageForgePageScope } from "@shared/types";
 
 import { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
-import type { PageForgeEditRequest } from "./page-edits";
 import { savePageForgeEdits } from "./save-page";
 import { requirePageForgeSession } from "./session";
 
@@ -20,11 +20,14 @@ export async function getPageForgeDrafts() {
     listPages: drafts.listPages.bind(drafts),
     listSites: drafts.listSites.bind(drafts),
     managePage: drafts.managePage.bind(drafts),
+    readBuilderRecord: drafts.readBuilderRecord.bind(drafts),
     readPage: drafts.readPage.bind(drafts),
+    readPreview: drafts.readPreview.bind(drafts),
     readSite: drafts.readSite.bind(drafts),
     restorePage: drafts.restorePage.bind(drafts),
-    saveEdits: (scope: PageForgePageScope, edit: PageForgeEditRequest) =>
-      savePageForgeEdits(drafts, scope, edit),
+    saveBuilderRecord: drafts.saveBuilderRecord.bind(drafts),
+    saveEdits: (scope: PageForgePageScope, edit: PageForgeEditRequest, source?: "companion") =>
+      savePageForgeEdits(drafts, scope, edit, source),
     updateSiteSettings: drafts.updateSiteSettings.bind(drafts),
     usage: drafts.usage.bind(drafts),
   };

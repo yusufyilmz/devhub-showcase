@@ -1,4 +1,4 @@
-import { cn } from "../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type MenuItemPresentation = "standard" | "rounded";
 export type MenuItemDensity = "compact" | "comfortable";

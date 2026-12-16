@@ -161,6 +161,9 @@ type Story = StoryObj<typeof meta>;
 
 /** The public site moves navigation into the menu when the full set of links no longer fits. */
 export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Sign in" })).toHaveClass("shadow-sm");
+  },
   render: (args) => (
     <div className="@container min-h-96">
       <div className="hidden @5xl:block">

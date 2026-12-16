@@ -26,6 +26,14 @@ export const studioTr: StudioMessages = {
     save: "Taslak kaydedilemedi. Tekrar deneyin.",
     title: "Sayfa başlığı",
   },
+  draftRecovery: {
+    back: "Tüm siteler",
+    description:
+      "Kayıtlı taslağınız korundu. Studio bu sürümü okuyabilene kadar düzenleme ve önizleme kullanılamaz.",
+    retry: "Tekrar dene",
+    title: "Studio bu taslağı açamıyor",
+    warning: "Bu taslak desteklenmeyen bir biçimde kaydedilmiş.",
+  },
   home: {
     account: "Hesap ayarları",
     allSites: "Tüm siteler",
@@ -80,6 +88,19 @@ export const studioTr: StudioMessages = {
     signOutError: "Çıkış yapılamadı. Tekrar deneyin.",
     studioAssistant: "Stüdyo asistanı",
     trello: "Trello panoları",
+  },
+  sectionLayouts: {
+    accordion: "Akordeon",
+    cards: "Kartlar",
+    carousel: "Karusel",
+    faq: "Sorular ve yanıtlar",
+    faqLayout: "SSS düzeni",
+    featured: "Öne çıkan",
+    gallery: "Galeri",
+    galleryLayout: "Galeri düzeni",
+    grid: "Izgara",
+    masonry: "Duvar düzeni",
+    tabs: "Sekmeler",
   },
   shell: {
     examples: "Örnekler",

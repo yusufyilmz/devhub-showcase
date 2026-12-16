@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { ListContext, type ListStyle } from "./ListContext";
 
 export type ListProps = {

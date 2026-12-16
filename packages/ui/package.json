@@ -103,6 +103,7 @@
     },
     "./gallery": "./src/collections/gallery/index.ts",
     "./header": "./src/layout/header/index.ts",
+    "./home-section": "./src/platform/home-section/index.ts",
     "./hover-card": "./src/overlays/hover-card/index.ts",
     "./hover-overlay-card": "./src/cards/hover-overlay-card/index.ts",
     "./icons": "./src/icons/index.ts",
@@ -206,6 +207,7 @@
     "./status-indicator": "./src/feedback/status-indicator/index.ts",
     "./steps": "./src/collections/steps/index.ts",
     "./studio-layout": "./src/studio/layout/index.ts",
+    "./studio": "./src/studio/index.ts",
     "./switch": "./src/forms/switch/index.ts",
     "./tabs": "./src/navigation/tabs/index.ts",
     "./tag": "./src/feedback/tag/index.ts",
@@ -237,6 +239,7 @@
     "./wordmark": "./src/navigation/brand/Wordmark.tsx"
   },
   "scripts": {
+    "generate:portfolio-tokens": "node scripts/generate-portfolio-tokens.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -250,9 +253,9 @@
     "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "@tanstack/react-table": "catalog:",
+    "@testing-library/dom": "catalog:",
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
-    "cn": "catalog:",
     "embla-carousel-react": "catalog:",
     "framer-motion": "catalog:",
     "input-otp": "catalog:",
@@ -276,7 +279,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "jsdom": "catalog:",
-    "next-themes": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

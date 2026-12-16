@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 const dataTableRowVariants = cva(
   "h-11 border-b border-border text-sm transition-colors last:border-b-0",

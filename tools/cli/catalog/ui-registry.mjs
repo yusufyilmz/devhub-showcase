@@ -3,11 +3,17 @@ import { isDeepStrictEqual } from "node:util";
 import { themeOptions } from "@shared/config/theme";
 import { portfolioAccentIds, portfolioThemes } from "@shared/types/portfolio/themes";
 import { authorableSectionTypes } from "@shared/types/section/authorable";
-import registry from "@shared/ui_old/registry.json" with { type: "json" };
 
 import { code, table } from "./table.ts";
 
-export function renderUiCatalogMarkers(template) {
+export function renderUiCatalogMarkers(template, registry) {
+  // A package can show the supported section count without a component inventory.
+  if (!registry) {
+    return template.replaceAll(
+      "<!-- registry:section-count -->",
+      String(authorableSectionTypes.length),
+    );
+  }
   const checks = [
     ["section IDs", Object.keys(registry.sections).sort(), [...authorableSectionTypes].sort()],
     ["theme IDs", registry.themes.presets.map(({ id }) => id), portfolioThemes.map(({ id }) => id)],

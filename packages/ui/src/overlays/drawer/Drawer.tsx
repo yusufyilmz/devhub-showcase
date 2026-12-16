@@ -4,7 +4,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { Drawer as DrawerPrimitive } from "vaul";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import {
   modalBackdropClass,
   modalContentClass,

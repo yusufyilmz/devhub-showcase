@@ -2,7 +2,15 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogPanel,
+  DialogTitle,
+  DialogTrigger,
+} from "./Dialog";
 
 afterEach(cleanup);
 
@@ -29,6 +37,22 @@ function Example({ onSave = () => {} }: { onSave?: () => void }) {
 }
 
 describe("Dialog", () => {
+  it("supports a custom step header and respects an Escape guard", () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogPanel onEscapeKeyDown={(event) => event.preventDefault()}>
+          <DialogTitle>Review draft</DialogTitle>
+          <DialogDescription>Step 3</DialogDescription>
+        </DialogPanel>
+      </Dialog>,
+    );
+    const panel = screen.getByRole("dialog", { description: "Step 3", name: "Review draft" });
+    fireEvent.keyDown(panel, { key: "Escape" });
+    expect(screen.getByRole("dialog")).toBe(panel);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("opens from the trigger with an accessible name and description", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));

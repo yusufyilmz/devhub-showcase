@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 /** Decorative theme glow behind the profile identity. Shared by the desktop and mobile menus. */
 export function ProfileMenuBackdrop({ className, ...props }: ComponentProps<"div">) {

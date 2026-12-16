@@ -9,8 +9,6 @@ The monorepo keeps reusable infrastructure separate from portfolio features:
 | `@shared/theme` | Design tokens and foundation CSS | Apps and UI packages |
 | `@shared/lib` | Portfolio schemas, repositories, ownership and provisioning | Application route implementations |
 | `apps/my-dev-studio` | Portfolio routes, page content and auth configuration | Other apps |
-| `apps/mezatonline` | Marketplace routes, views and its own Supabase configuration | Other apps |
-| `@shared/mezatonline-lib` | Marketplace services, repositories and Supabase bindings | Application route implementations |
 
 Authentication verifies identity. Application guards and database policies still authorize access. The portfolio's `requireWorkspace` and main-owner review moderation stay in the portfolio app. They are not part of generic sign in and must not be reused to authorize workouts.
 

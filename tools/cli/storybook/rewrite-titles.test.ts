@@ -1,15 +1,70 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { pathToMetaTitle, rewriteStoryTitle } from "./rewrite-titles.ts";
+import { pathToMetaTitle, rewriteStoryTitle, runRewriteMdTitles } from "./rewrite-titles.ts";
+
+describe("runRewriteMdTitles", () => {
+  it("finds stories across workspace packages and skips generated output", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "rewrite-titles-"));
+    const original = 'export default { title: "Old" };\n';
+    const stories = [
+      ["apps/storybook-app/src/stories/welcome.stories.tsx", "Storybook/Welcome"],
+      ["packages/new-package/stories/button.stories.jsx", "Packages/New Package/Button"],
+      ["packages/new-package/root.stories.ts", "Packages/New Package/Root"],
+      ["tools/demo/src/stories/preview.stories.js", "Demo/Preview"],
+      ["tools/demo/src/stories/overview.stories.mjs", "Demo/Overview"],
+    ] as const;
+    const generated = "packages/new-package/dist/button.stories.jsx";
+    try {
+      fs.writeFileSync(
+        path.join(root, "pnpm-workspace.yaml"),
+        "packages: [apps/*, packages/*, tools/*]\n",
+      );
+      for (const relativePath of [...stories.map(([file]) => file), generated]) {
+        const file = path.join(root, relativePath);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, original);
+      }
+
+      const cwd = path.join(root, "packages/new-package");
+      await runRewriteMdTitles({ cwd, dryRun: true });
+      for (const [file] of stories) {
+        expect(fs.readFileSync(path.join(root, file), "utf8"), file).toBe(original);
+      }
+
+      await runRewriteMdTitles({ cwd });
+      for (const [file, title] of stories) {
+        expect(fs.readFileSync(path.join(root, file), "utf8"), file).toContain(`title: "${title}"`);
+      }
+      expect(fs.readFileSync(path.join(root, generated), "utf8")).toBe(original);
+    } finally {
+      fs.rmSync(root, { force: true, recursive: true });
+    }
+  });
+});
 
 describe("pathToMetaTitle", () => {
   it.each([
-    ["ui", "UI"],
-    ["ui_old", "UI Old"],
-  ])("keeps the %s library title distinct for matching story paths", (folder, title) => {
-    expect(pathToMetaTitle(`packages/${folder}/src/layout/flex/Flex.stories.tsx`)).toBe(
-      `${title}/Layout/Flex`,
-    );
+    ["apps/my-dev-studio/src/features/pageforge/site-builder/SiteAppsView", "Site/Apps"],
+    ["apps/my-dev-studio/src/features/pageforge/site-builder/SiteLanguages", "Site/Languages"],
+    ["apps/my-dev-studio/src/features/pageforge/site-builder/SitesView", "Live builders"],
+    [
+      "apps/my-dev-studio/src/features/portfolios/public/engineer/EngineerPage",
+      "Portfolio/Engineer/Engineer Page",
+    ],
+    ["packages/pageforge/src/editor/templates/StarterGallery", "Templates/Starter Gallery"],
+    ["apps/storybook-app/src/stories/pageforge-mockups/PageForge", "Trials/Builders"],
+    ["apps/storybook-app/src/stories/pageforge-mockups/new-trial", "Trials/New Trial"],
+    ["apps/storybook-app/src/stories/pageforge-guide", "Start here"],
+  ])("groups %s under PageForge", (file, group) => {
+    expect(pathToMetaTitle(`${file}.stories.tsx`)).toBe(`PageForge/${group}`);
+  });
+
+  it("uses the UI library title for shared components", () => {
+    expect(pathToMetaTitle("packages/ui/src/layout/flex/Flex.stories.tsx")).toBe("UI/Layout/Flex");
   });
 
   it("names UI stories from the package, area, and component", () => {

@@ -77,7 +77,7 @@ Semantic bindings were present on all five foundation groups. Sample fills on Co
 
 ## Stylesheet disposition
 
-Paths in the left column refer to the original `packages/ui/src/styles/` directory, except the card sheet. See [exports](../../packages/theme/CATALOG.md) and [v1 entry points](../../packages/ui_old/src/styles/STYLES.md).
+Paths in the left column refer to the original `packages/ui/src/styles/` directory, except the card sheet. See [exports](../../packages/theme/CATALOG.md).
 
 | Original sheets | Owner and action |
 | --- | --- |

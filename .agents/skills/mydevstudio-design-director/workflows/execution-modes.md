@@ -6,7 +6,6 @@ This file owns scope, permissions, rollback safety, coverage and reporting. It t
 
 | Request | Mode | Expected behavior |
 | --- | --- | --- |
-| Categorize Mezatonline pages and create Figma review/design tasks. | plan | Inspect sources and native inventory; write the requested plan/tasks without editing Figma or migrating code. |
 | Review this component; is anything wrong? | review | Inspect, classify, report; do not edit. |
 | Move Project Card to Cards and fix the Cover links. | organize | Relocate the original master and verify the same keys, properties, consumers and navigation. |
 | Review this and improve the styles if useful. | polish | Inspect first; edit only demonstrated issues. A no-change result is valid. |

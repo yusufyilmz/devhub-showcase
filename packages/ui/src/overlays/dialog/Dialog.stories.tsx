@@ -4,7 +4,15 @@ import { expect, waitFor, within } from "storybook/test";
 import { Button } from "../../actions/button";
 import { figmaDesign } from "../../story-helpers/figmaDesign";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "./Dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogPanel,
+  DialogTitle,
+  DialogTrigger,
+} from "./Dialog";
 
 const meta = {
   args: {
@@ -125,5 +133,25 @@ export const AllVariants: Story = {
         </Dialog>,
       ])}
     />
+  ),
+};
+
+export const CustomHeader: Story = {
+  play: async ({ userEvent, canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await waitFor(() =>
+      expect(page.getByRole("dialog", { name: "Review your draft" })).toBeVisible(),
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(page.queryByRole("dialog")).toBeNull());
+  },
+  render: () => (
+    <DialogPanel onPointerDownOutside={(event) => event.preventDefault()}>
+      <header className="grid gap-xs pe-xl">
+        <DialogTitle>Review your draft</DialogTitle>
+        <DialogDescription>Step 3 of 3</DialogDescription>
+      </header>
+      Check your details before saving.
+    </DialogPanel>
   ),
 };

@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type CollectionGridColumns = 1 | 2 | 3 | 4;
 

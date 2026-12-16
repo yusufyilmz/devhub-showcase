@@ -1,0 +1,112 @@
+import { describe, expect, it } from "vitest";
+
+import { pageForgeBuilderRecordSchema } from "./builder";
+
+const id = "10000000-0000-4000-8000-000000000001";
+const tag = { key: "case-study", source: "custom", version: 2 };
+const theme = {
+  animation: "smooth",
+  brand: "copper",
+  container: "small",
+  "effect-beam-width": "2px",
+  "effect-intensity": "subtle",
+  font: "serif",
+  "font-size": "xl",
+  gradient: "vivid",
+  "portfolio-theme": "ink",
+  shadow: "soft",
+  spacing: "compact",
+  surface: "filled",
+  theme: "restaurant",
+};
+const binding = { collection: "journal", entry: "summer", field: "summary", kind: "post" };
+const text = { binding, body: "Fallback", id, kind: "text", theme };
+const group = {
+  children: [text],
+  id: "10000000-0000-4000-8000-000000000002",
+  kind: "group",
+  layout: "grid",
+  smallScreens: "stack",
+  theme,
+};
+const section = {
+  document: { content: [group], kind: "composition", schemaVersion: 2, sectionType: tag },
+  id: "10000000-0000-4000-8000-000000000003",
+};
+const page = {
+  document: { groups: [], pageType: tag, schemaVersion: 2, theme, title: "About" },
+  sections: [],
+};
+
+describe("PageForge builder records", () => {
+  it("preserves bounded row heights and section split sizes across JSON saves", () => {
+    const row = { id, minHeight: 420, slots: [{ id: group.id, placements: [] }] };
+    const saved = {
+      kind: "page",
+      page: { ...page, document: { ...page.document, groups: [row] } },
+      schemaVersion: 1,
+    };
+    expect(pageForgeBuilderRecordSchema.parse(saved)).toEqual(saved);
+    row.minHeight = 2001;
+    expect(pageForgeBuilderRecordSchema.safeParse(saved).success).toBe(false);
+    const split = {
+      ...group,
+      children: [
+        { ...text, minHeight: 165 },
+        { ...text, id: "10000000-0000-4000-8000-000000000004" },
+      ],
+      leftPercent: 65,
+    };
+    const template = {
+      kind: "section-template",
+      name: "Pair",
+      schemaVersion: 1,
+      section: { ...section, document: { ...section.document, content: [split] } },
+    };
+    expect(pageForgeBuilderRecordSchema.parse(template)).toEqual(template);
+    split.leftPercent = 100;
+    expect(pageForgeBuilderRecordSchema.safeParse(template).success).toBe(false);
+  });
+  it("round trips site defaults, pages, custom types, presets and bound blocks", () => {
+    for (const record of [
+      { kind: "site", theme },
+      { kind: "page", page },
+      { kind: "page-template", name: "Journal", page },
+      { kind: "section-template", name: "Reading", section },
+      { kind: "group-template", name: "Highlights", section },
+    ]) {
+      const saved = { ...record, schemaVersion: 1 };
+      expect(pageForgeBuilderRecordSchema.parse(JSON.parse(JSON.stringify(saved)))).toEqual(saved);
+    }
+  });
+  it("rejects foreign shapes, invalid bindings and nested sections", () => {
+    for (const node of [
+      section,
+      { ...text, binding: { ...binding, field: "email" } },
+      { ...text, theme: { surface: "url()" } },
+      { ...text, theme: { "effect-beam-width": "30px" } },
+      { ...text, binding: { ...binding, entry: "../private" } },
+    ]) {
+      const invalid = { ...section, document: { ...section.document, content: [node] } };
+      expect(
+        pageForgeBuilderRecordSchema.safeParse({
+          kind: "section-template",
+          name: "Bad",
+          schemaVersion: 1,
+          section: invalid,
+        }).success,
+      ).toBe(false);
+    }
+    expect(
+      pageForgeBuilderRecordSchema.safeParse({
+        kind: "group-template",
+        name: "Bad",
+        schemaVersion: 1,
+        section: { ...section, document: { ...section.document, content: [text] } },
+      }).success,
+    ).toBe(false);
+    expect(
+      pageForgeBuilderRecordSchema.safeParse({ kind: "page", page, schemaVersion: 2 }).success,
+    ).toBe(false);
+  });
+});

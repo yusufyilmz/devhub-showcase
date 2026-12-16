@@ -66,7 +66,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | --------------------------- | ---------------- | --------------- |
 | `@shared/auth`              | `workspace:*`    | dependencies    |
 | `@shared/config`            | `workspace:*`    | dependencies    |
-| `@shared/lib`               | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
@@ -74,7 +73,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@testing-library/react`    | `16.3.3`         | devDependencies |
-| `@types/node`               | `26.6.6`         | devDependencies |
-| `@types/react`              | `19.3.0`         | devDependencies |
+| `@types/node`               | `26.6.12`        | devDependencies |
+| `@types/react`              | `19.3.3`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
-| `vitest`                    | `5.1.1`          | devDependencies |
+| `vitest`                    | `5.1.2`          | devDependencies |

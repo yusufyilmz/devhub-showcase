@@ -1,6 +1,6 @@
 import { Children, type ReactNode } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { buttonVariants } from "../../actions/button";
 import {

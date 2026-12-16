@@ -1,6 +1,6 @@
 import { type ComponentProps, Fragment } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 
@@ -14,6 +14,11 @@ export type SchedulingDayCellProps = Omit<ComponentProps<"button">, "children"> 
   state?: SchedulingDayCellState;
   /** Event titles. The full presentation shows the first two. */
   events?: string[];
+  /** Drag behavior for the visible event chips, in event order. */
+  eventDragProps?: (
+    | Pick<ComponentProps<"span">, "draggable" | "onDragEnd" | "onDragStart">
+    | undefined
+  )[];
   /** Event count, shown in the compact presentation. */
   count?: number;
   /** Extra context for the accessible name, such as the month. Read after the visible text. */
@@ -30,6 +35,7 @@ export function SchedulingDayCell({
   presentation = "full",
   state = "default",
   events = [],
+  eventDragProps,
   count,
   moreLabel,
   dateContext,
@@ -86,9 +92,12 @@ export function SchedulingDayCell({
       {/* The spaces keep the visible pieces separate words for assistive tech. */}{" "}
       {isFull ? (
         <>
-          {events.slice(0, 2).map((title) => (
+          {events.slice(0, 2).map((title, index) => (
             <Fragment key={title}>
-              <span className="w-full truncate rounded-md border-l-2 border-primary bg-muted px-s text-xs font-medium leading-normal text-foreground">
+              <span
+                className="w-full truncate rounded-md border-l-2 border-primary bg-muted px-s text-xs font-medium leading-normal text-foreground draggable:cursor-grab"
+                {...eventDragProps?.[index]}
+              >
                 {title}
               </span>{" "}
             </Fragment>

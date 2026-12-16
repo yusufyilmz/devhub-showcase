@@ -15,9 +15,9 @@ export type SectionHeadingVariant =
 
 export type SectionHeadingProps = {
   id: string;
-  eyebrow?: string;
+  eyebrow?: ReactNode;
   title: ReactNode;
-  description?: string;
+  description?: ReactNode;
   level: SectionHeadingLevel;
   variant?: SectionHeadingVariant;
   layout?: "standalone" | "responsive";

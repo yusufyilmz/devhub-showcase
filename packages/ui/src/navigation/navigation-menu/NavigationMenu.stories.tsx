@@ -145,6 +145,7 @@ export const OpenPanel: NavigationMenuStory = {
     if (!panel) throw new Error("Missing open menu panel");
     const effect = panel.querySelector('[data-background-effect="orbs"]');
     if (!effect) throw new Error("Missing featured card artwork");
+    await expect(effect.closest('[data-slot="card"]')).toHaveClass("shadow-md");
     await expect(getComputedStyle(effect).opacity).toBe("0.65");
     const action = canvas.getByRole("button", { name: "Browse templates" });
     await expect(action.scrollWidth).toBeLessThanOrEqual(action.clientWidth + 1);

@@ -1,7 +1,8 @@
 import type { MouseEventHandler, ReactNode } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button, buttonVariants } from "../../actions/button";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 import { Card } from "../card";
 

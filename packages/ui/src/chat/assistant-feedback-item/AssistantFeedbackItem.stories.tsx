@@ -29,6 +29,7 @@ export const Default: Story = {
     ),
   ],
   play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole("listitem")).toHaveClass("shadow-xs");
     await userEvent.click(canvas.getByRole("button", { name: "Open editor to review summary" }));
     await expect(args.onEdit).toHaveBeenCalledOnce();
   },

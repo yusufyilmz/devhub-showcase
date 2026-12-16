@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type TimelineItemProps = {
   children: ReactNode;

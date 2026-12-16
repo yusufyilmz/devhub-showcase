@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { localTestLoginCredentials, localTestLoginEnabled } from "./local-test-login";
 
 const base = {
-  LOCAL_TEST_EMAIL: "pilot@mezatonline.test",
+  LOCAL_TEST_EMAIL: "pilot@example.test",
   LOCAL_TEST_LOGIN: "true",
   LOCAL_TEST_PASSWORD: "secret",
   NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:55321",
@@ -42,7 +42,7 @@ describe("localTestLoginEnabled", () => {
 describe("localTestLoginCredentials", () => {
   it("returns credentials when enabled and configured", () => {
     expect(localTestLoginCredentials(base)).toEqual({
-      email: "pilot@mezatonline.test",
+      email: "pilot@example.test",
       password: "secret",
     });
   });

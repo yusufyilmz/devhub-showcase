@@ -1,7 +1,8 @@
 import type { HTMLAttributes } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Masonry } from "../../collections/masonry";
-import { cn } from "../../theme/cn";
 
 export type ContentGroupLayout = "stack" | "row" | "grid" | "split" | "masonry";
 

@@ -1,5 +1,6 @@
-import { cn } from "cn";
 import { ArrowRightLeft, MessageSquare, Paperclip } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";

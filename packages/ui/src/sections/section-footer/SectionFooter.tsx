@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Separator } from "../../layout/separator";
 import { Typography } from "../../typography/typography";
@@ -18,7 +18,7 @@ export interface SectionFooterProps {
   /** Rule above the footer. Defaults to shown. */
   showDivider?: boolean;
   /** A short sentence that invites the next step. */
-  supportingText?: string;
+  supportingText?: ReactNode;
 }
 
 const rowClasses = {

@@ -2,8 +2,9 @@
 
 import { type ReactNode, useRef, useState } from "react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Card } from "../../cards/card";
-import { cn } from "../../theme/cn";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./Tabs";
 
 export type ContentTabsItem = {

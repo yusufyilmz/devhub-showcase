@@ -28,6 +28,29 @@ describe("Navigator", () => {
     expect(screen.getByRole("link", { name: "Go to Contact" })).toBeTruthy();
   });
 
+  it("keeps authored anchors and resolves collisions in host-generated anchors", () => {
+    vi.spyOn(HTMLElement.prototype, "getClientRects").mockReturnValue([
+      {},
+    ] as unknown as DOMRectList);
+    render(
+      <main>
+        <section id="page-section-2">
+          <h2>Work</h2>
+        </section>
+        <section>
+          <h2>Experience</h2>
+        </section>
+        <Navigator getFallbackId={(index) => `page-section-${index}`} />
+      </main>,
+    );
+    expect(screen.getByRole("link", { name: "Go to Work" }).getAttribute("href")).toBe(
+      "#page-section-2",
+    );
+    expect(screen.getByRole("link", { name: "Go to Experience" }).getAttribute("href")).toBe(
+      "#page-section-2-nav",
+    );
+  });
+
   it("takes the host's wording for the landmark and links", () => {
     render(
       <Navigator

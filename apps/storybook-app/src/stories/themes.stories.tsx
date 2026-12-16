@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "@shared/ui_old/button";
-import { Card } from "@shared/ui_old/cards";
-import { Input } from "@shared/ui_old/input";
+import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { Input } from "@shared/ui/input";
 
 function ThemeGallery() {
   return (
@@ -12,7 +12,7 @@ function ThemeGallery() {
         Choose White, Sand or Aqua and light or dark in the toolbar. Portals inherit the same
         document theme.
       </p>
-      <Card className="p-6">
+      <Card className="p-6" interaction="static" layout="custom">
         <h2 className="mb-4 text-xl font-semibold">Controls</h2>
         <div className="flex flex-wrap gap-3">
           <Button>Primary action</Button>

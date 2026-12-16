@@ -9,3 +9,4 @@ export {
   type SelectTriggerProps,
   SelectValue,
 } from "./Select";
+export { SelectField, type SelectFieldProps } from "./SelectField";

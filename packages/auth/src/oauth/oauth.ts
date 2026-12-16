@@ -1,6 +1,6 @@
 import { env } from "@shared/env";
 
-export const oauthLotCookie = "mezatonline_oauth_lot";
+export const oauthLotCookie = "mydevstudio_oauth_lot";
 
 export function authCallbackPath(locale: string) {
   return `/${locale}/auth/callback`;

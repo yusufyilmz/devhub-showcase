@@ -1,5 +1,6 @@
 export {
   Carousel,
+  type CarouselApi,
   CarouselAutoplayToggle,
   CarouselContent,
   CarouselItem,

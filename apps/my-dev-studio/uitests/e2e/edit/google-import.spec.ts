@@ -1,33 +1,26 @@
-import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
-import { urls } from "@shared/config/urls";
+import type { Route } from "@playwright/test";
 
 import { openEditor, selectEditorSection } from "../support/editor";
+import { expect, test } from "../support/fixture-owners";
 
-const profileApi = urls.studio.profile();
-const googleProfileApi = urls.studio.googleProfile();
+// Return an action-only Flight response so the real editor can review fictional Google data.
+function respond(route: Route, result: object) {
+  return route.fulfill({
+    body: `0:${JSON.stringify({ a: { ok: true, ...result } })}\n`,
+    contentType: "text/x-component",
+  });
+}
 
 test("new owner chooses Google details, reviews fields and applies without saving", async ({
   page,
-  context,
-}, info) => {
-  const index = info.project.name.startsWith("mobile") ? 1 : 0;
-  const device = index ? "mobile" : "desktop";
-  const id = `71717171-7171-4171-8171-71717171717${index}`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    "fixture",
-    Buffer.from(JSON.stringify({ exp, sub: id })).toString("base64url"),
-    "signature",
-  ].join(".");
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: "http://localhost:3100",
-      value: `base64-${Buffer.from(JSON.stringify({ access_token: token, expires_at: exp, expires_in: 3600, refresh_token: "fixture-refresh", token_type: "bearer", user: { email: "google-owner@example.test", id } })).toString("base64url")}`,
-    },
-  ]);
+  seedOwner,
+}) => {
+  const { username } = await seedOwner("google");
+  const { node: actions } = JSON.parse(
+    await readFile(".next/server/server-reference-manifest.json", "utf8"),
+  );
   // Exercise the consent/review UI with fictional Google transport. Real OAuth requires separate verification.
   await page.route("https://accounts.google.com/gsi/client", (route) =>
     route.fulfill({
@@ -35,25 +28,30 @@ test("new owner chooses Google details, reviews fields and applies without savin
       contentType: "text/javascript",
     }),
   );
-  await page.route(`**${googleProfileApi}`, (route) => {
-    if (route.request().method() === "POST") {
-      expect(route.request().postDataJSON()).toEqual({
-        categories: ["basic"],
-        token: "fictional-google-token",
-      });
-      return route.fulfill({
-        json: { notes: [], suggestions: [{ field: "name", value: "Alex Google Demo" }] },
-      });
-    }
-    return route.fulfill({
-      json: { clientId: "123-fixture.apps.googleusercontent.com", enabled: true },
-    });
-  });
   let saves = 0;
-  page.on("request", (request) => {
-    if (request.url().endsWith(profileApi) && request.method() === "PUT") saves++;
+  await page.route(`**/${username}/edit*`, (route) => {
+    const request = route.request();
+    const id = request.headers()["next-action"];
+    if (!id) return route.continue();
+    switch (actions[id]?.exportedName) {
+      case "googleProfileSetupAction":
+        return respond(route, {
+          clientId: "123-fixture.apps.googleusercontent.com",
+          enabled: true,
+        });
+      case "importGoogleProfileAction":
+        expect(request.postDataJSON()).toEqual([
+          { categories: ["basic"], token: "fictional-google-token" },
+        ]);
+        return respond(route, {
+          review: { notes: [], suggestions: [{ field: "name", value: "Alex Google Demo" }] },
+        });
+      case "saveProfileAction":
+        saves++;
+    }
+    return route.continue();
   });
-  await page.goto(`/${device}-google-owner/edit`);
+  await page.goto(`/${username}/edit`);
   await openEditor(page);
   await selectEditorSection(page, "Import Google");
   const read = page.getByRole("button", { name: "Read selected Google details" });
@@ -70,12 +68,20 @@ test("new owner chooses Google details, reviews fields and applies without savin
   await page.getByLabel("Replace Full name").check();
   await apply.click();
   await selectEditorSection(page, "Profile");
-  await expect(page.getByLabel("Full name", { exact: true })).toHaveValue("Alex Google Demo");
-  expect(saves).toBe(0);
-  expect((await (await page.request.get(profileApi)).json()).profile.name).toBe(
-    "Google Import Owner",
+  await expect(page.getByRole("textbox", { exact: true, name: "Full name" })).toHaveValue(
+    "Alex Google Demo",
   );
+  expect(saves).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
     false,
   );
+  // A fresh tab reads the saved profile without the first tab's unsaved edits.
+  const saved = await page.context().newPage();
+  await saved.goto(`/${username}/edit`);
+  await openEditor(saved);
+  await selectEditorSection(saved, "Profile");
+  await expect(saved.getByRole("textbox", { exact: true, name: "Full name" })).toHaveValue(
+    "Google Import Owner",
+  );
+  await saved.close();
 });

@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { headingAnchors, validateLocalLinks } from "./markdown-links.ts";
+import { affectedLinkSources, headingAnchors, validateLocalLinks } from "./markdown-links.ts";
 
 let root: string;
 beforeEach(() => {
@@ -18,6 +18,14 @@ const write = (name: string, content: string) => {
   return file;
 };
 describe("offline local links", () => {
+  it("selects guides linking to edited headings and removed assets, including encoded paths", () => {
+    const guide = write("docs/guide.md", "[section](../API%20guide.md#old)\n");
+    const image = write("README.md", "![logo](/images/old.png)\n");
+    const other = write("elsewhere.md", "[link](elsewhere.md)\n");
+    expect(
+      affectedLinkSources([guide, image, other], root, ["API guide.md", "images/old.png"]),
+    ).toEqual([guide, image]);
+  });
   it("checks heading-only links and duplicate heading suffixes", () => {
     const file = write("guide.md", "# Hello\n# Hello\n[ok](#hello-1)\n[bad](#missing)\n");
     const issues = validateLocalLinks([file], root);

@@ -53,6 +53,17 @@ describe("NotificationPreferences", () => {
     if ("disabled" in override)
       expect(screen.getAllByRole("button").every((b) => b.hasAttribute("disabled"))).toBe(true);
   });
+  it("allows foreground reminders without background delivery", async () => {
+    const props = fixture();
+    render(<NotificationPreferences {...props} configured={false} />);
+    fireEvent.click(screen.getByRole("button", { name: /Allow open-app reminders/ }));
+    expect(await screen.findByText(/Open-app reminders allowed/)).toBeTruthy();
+    expect(props.onAllowForeground).toHaveBeenCalledTimes(1);
+    expect(props.onEnable).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole("button", { name: /Enable notifications/ }).hasAttribute("disabled"),
+    ).toBe(true);
+  });
   it("lets a subscribed device test and disable", () => {
     render(<NotificationPreferences {...fixture()} enabled permission="granted" />);
     expect(screen.getByRole("button", { name: /Send test/ }).hasAttribute("disabled")).toBe(false);

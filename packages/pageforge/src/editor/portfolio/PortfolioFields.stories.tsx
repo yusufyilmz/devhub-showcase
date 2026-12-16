@@ -1,0 +1,34 @@
+import { useState } from "react";
+
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
+
+import { LinesField } from "./PortfolioFields";
+
+const meta = {
+  args: { label: "Highlights", onChange: fn(), value: ["Design"] },
+  component: LinesField,
+  render: function Editable(args) {
+    const [value, setValue] = useState(args.value);
+    return (
+      <LinesField
+        {...args}
+        onChange={(lines) => {
+          setValue(lines);
+          args.onChange(lines);
+        }}
+        value={value}
+      />
+    );
+  },
+  title: "PageForge/Portfolio/Fields",
+} satisfies Meta<typeof LinesField>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Lines: Story = {
+  play: async ({ canvas, userEvent, args }) => {
+    const field = canvas.getByRole("textbox", { name: "Highlights" });
+    await userEvent.type(field, "{end}{enter}Research");
+    await expect(args.onChange).toHaveBeenLastCalledWith(["Design", "Research"]);
+  },
+};

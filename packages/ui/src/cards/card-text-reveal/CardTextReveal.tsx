@@ -4,8 +4,9 @@ import { type ComponentProps, type ReactNode, useId, useState } from "react";
 
 import { ChevronDown } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
-import { cn } from "../../theme/cn";
 
 export type CardTextRevealState = "closed" | "open";
 

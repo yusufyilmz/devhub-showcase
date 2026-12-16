@@ -1,5 +1,6 @@
-import { cn } from "cn";
 import { Compass, House } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { buttonVariants } from "../../actions/button/styles";
@@ -47,10 +48,9 @@ export function NotFound({
           ) : (
             <Button
               className={recoveryPageStyles.button}
-              href={onReturnHome ? "" : homeHref}
-              onClick={onReturnHome}
               startIcon={homeIcon}
               variant="outline"
+              {...(onReturnHome ? { onClick: onReturnHome } : { href: homeHref })}
             >
               {buttonText}
             </Button>

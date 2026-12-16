@@ -4,8 +4,9 @@ import { type ComponentProps, type ElementType, type ReactNode, useContext } fro
 
 import { ChevronRight } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { menuRowBaseClass, menuRowFocusClass } from "../../overlays/menu-styles";
-import { cn } from "../../theme/cn";
 import { SidebarCollapsedContext } from "./collapsed-context";
 
 const slotClass = "grid size-4 shrink-0 place-items-center text-muted-foreground [&_svg]:size-4";

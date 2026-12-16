@@ -2,7 +2,7 @@
 
 import { type ReactNode, type Ref, useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 import { type ChoiceTile, ChoiceTiles } from "../ChoiceTiles";
@@ -36,7 +36,7 @@ export function LayoutPicker({
   return (
     <fieldset
       className={cn(
-        "@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground",
+        "@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground shadow-sm",
         className,
       )}
       data-slot="layout-picker"

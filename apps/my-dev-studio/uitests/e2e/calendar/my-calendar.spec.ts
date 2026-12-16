@@ -36,21 +36,14 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
   await expect(page.getByRole("heading", { name: "My Calendar" })).toBeVisible();
   const title = "Review the fixture roadmap";
   const month = page.getByRole("region", { name: "Month calendar" });
-  const cell = month
-    .locator("div.relative:not([data-outside]):not([data-selected])")
-    .filter({
-      has: page.getByRole("button", { name: /^Select / }),
-    })
-    .filter({ hasNot: page.getByRole("button", { name: /^Select /, pressed: true }) })
-    .first();
-  const select = cell.getByRole("button", { name: /^Select / });
-  const dayLabel = await select.getAttribute("aria-label");
-  await cell.click({ position: { x: 12, y: 40 } });
-  await expect(month.getByRole("button", { exact: true, name: dayLabel ?? "" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
+  const day = month.locator('[data-slot="scheduling-day-cell"][data-state="default"]').first();
+  const selectedDate = await day.getAttribute("data-date");
+  expect(selectedDate).toBeTruthy();
+  const selectedDay = month.locator(
+    `[data-slot="scheduling-day-cell"][data-date="${selectedDate}"]`,
   );
-  const selectedDate = await page.locator("time[datetime]").first().getAttribute("datetime");
+  await selectedDay.click();
+  await expect(selectedDay).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Add task for this day" }).click();
   const add = page.getByRole("dialog", { name: "Add task" });
   await expect(add.getByLabel("Date", { exact: true })).toHaveValue(selectedDate ?? "");
@@ -61,12 +54,20 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
   const editButton = page.getByRole("button", { name: `Edit ${title}` });
   await expect(editButton).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { exact: true, name: dayLabel ?? "" }).click();
+  await selectedDay.click();
   await editButton.click();
   const edit = page.getByRole("dialog", { name: "Edit task" });
   await expect(edit.getByLabel("Time (optional)")).toHaveValue("09:30");
   await page.keyboard.press("Escape");
   await expect(editButton).toBeFocused();
+  if (!mobile) {
+    await page.getByRole("radio", { name: "Week" }).click();
+    const week = page.getByRole("region", { name: "Week calendar" });
+    const event = week.getByRole("button", { name: new RegExp(title) });
+    await event.dragTo(week.locator(`[data-date="${selectedDate}"] [data-calendar-hour="10"]`));
+    await expect(page.getByText("Task moved.")).toBeVisible();
+    await expect(event).toContainText("10:00–11:00");
+  }
   await editButton.click();
   await edit.getByLabel("Completed").check();
   await edit.getByRole("button", { name: "Save changes" }).click();
@@ -74,7 +75,7 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
     page.getByRole("region", { name: /^Agenda for/ }).getByText("Completed"),
   ).toBeVisible();
 
-  await page.getByRole("button", { exact: true, name: "Week" }).click();
+  await page.getByRole("radio", { name: "Week" }).click();
   await expect(page.getByRole("region", { name: "Week calendar" })).toBeVisible();
   const source = page.getByRole("combobox", { name: "Calendar source" });
   await source.click();

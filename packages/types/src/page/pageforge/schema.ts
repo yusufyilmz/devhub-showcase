@@ -3,6 +3,7 @@ import { z } from "zod";
 import { usernameSchema } from "../../profile/username";
 import { layoutSupportsRegion } from "../document/layouts";
 import { pageLimits, pageRegionIds, placementSurfaces, placementWidths } from "../document/types";
+import { pageForgeSectionThemeSchema } from "./section-presentation";
 import type { PageForgePage } from "./types";
 
 export const pageForgeLayouts = ["flow", "split-scroll", "cover", "gallery"] as const;
@@ -98,12 +99,15 @@ const httpsUrl = z
     return url && !url.username && !url.password;
   }, "Use an HTTPS URL without credentials");
 
-const linkSchema = z.discriminatedUnion("type", [
+export const pageForgeLinkSchema = z.discriminatedUnion("type", [
   z.strictObject({ pageId: pageForgeIdSchema, type: z.literal("page") }),
   z.strictObject({ type: z.literal("external"), url: httpsUrl }),
 ]);
 
+// Color mode retains its original settings.theme field for older readers.
+export const pageForgeSiteAppearanceSchema = pageForgeSectionThemeSchema.omit({ mode: true });
 const settingsV1 = z.strictObject({
+  appearance: pageForgeSiteAppearanceSchema.optional(),
   footer: z.string().max(300).optional(),
   homePageId: pageForgeIdSchema.nullable(),
   language: z
@@ -197,7 +201,7 @@ const sectionV1 = z.discriminatedUnion("kind", [
     schemaVersion: z.literal(1),
   }),
   z.strictObject({
-    destination: linkSchema,
+    destination: pageForgeLinkSchema,
     heading: title.optional(),
     kind: z.literal("cta"),
     label: title,

@@ -3,6 +3,7 @@ import type { NavigatorDiscovery, NavigatorEntry } from "./types";
 export function discoverEntries({
   selector = "main section, main [data-page-section]",
   headingSelector = "h1, h2",
+  getFallbackId,
 }: NavigatorDiscovery = {}): NavigatorEntry[] {
   return Array.from(document.querySelectorAll<HTMLElement>(selector))
     .filter((node) => {
@@ -18,8 +19,16 @@ export function discoverEntries({
     .map((node, index) => {
       if (!node.id) {
         let number = index + 1;
-        while (document.getElementById(`navigator-entry-${number}`)) number += 1;
-        node.id = `navigator-entry-${number}`;
+        let id = getFallbackId?.(number) || `navigator-entry-${number}`;
+        if (getFallbackId) {
+          while (document.getElementById(id)) id += "-nav";
+        } else {
+          while (document.getElementById(id)) {
+            number += 1;
+            id = `navigator-entry-${number}`;
+          }
+        }
+        node.id = id;
       }
       return {
         description: Array.from(node.querySelectorAll("p:not(.eyebrow)"))

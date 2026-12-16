@@ -68,11 +68,13 @@ pnpm cli:storybook rewrite-titles
 pnpm cli:storybook rewrite-titles --cwd /absolute/project/root --verbose
 ```
 
-`--dry-run` prints changes and does not write files. `--cwd` selects the project; the default is the current directory. The command walks up to the Storybook app and, when this monorepo is found, rewrites stories under `packages/` and `apps/`.
+`--dry-run` prints changes and does not write files. `--cwd` selects the project and defaults to the current directory. In this monorepo the command scans `apps/`, `packages/`, and `tools/` for `.stories.js`, `.stories.jsx`, `.stories.mjs`, `.stories.ts`, and `.stories.tsx` at any depth. It also checks `.stories.mdx` under those directories and skips generated output.
 
-Titles come from the path. `packages/<pkg>/src/.../<file>` and `apps/<app>/src/.../<file>` become `<Package>/<folders>/<Leaf>`. `src`, `components`, `stories`, and `__stories__` are left out. A leaf that repeats its folder is left out, so `button/Button.stories.tsx` is `UI/Buttons/Button`, `icon-button/IconButton.stories.tsx` is `UI/Buttons/Icon Button`, and `chat-bubble/ChatBubble.stories.tsx` is `Assistant/Chat/Chat Bubble`. `index` and `examples` are left out too.
+Titles come from the path. Workspace paths under a `src` directory become `<Package>/<folders>/<Leaf>`. `src`, `components`, `stories`, and `__stories__` are left out. A leaf that repeats its folder is left out, so `button/Button.stories.tsx` is `UI/Buttons/Button`, `icon-button/IconButton.stories.tsx` is `UI/Buttons/Icon Button`, and `chat-bubble/ChatBubble.stories.tsx` is `Assistant/Chat/Chat Bubble`. `index` and `examples` are left out too.
 
-Package roots are `UI`, `Assistant`, `Trello`, `Storybook`, `Studio`, and `Fitness`. Other package directories are humanized from their folder name.
+PageForge editor stories, Studio PageForge views and the guide share the `PageForge` root. The three editors appear together under `Live builders`. Stories in `pageforge-mockups` go under `Trials`.
+
+Package roots are `PageForge`, `UI`, `Assistant`, `Trello`, `Storybook`, `Studio`, and `Fitness`. Other package directories are humanized from their folder name.
 
 The rewrite changes the top-level `title` on `const meta` (including `const meta: Meta<...> = {`) and `export default { ... }`. A co-located `const STORY_TITLE = "..."` stays in sync when `meta.title` uses it. Nested `title` props, including `args.title` and JSX `title="..."`, stay as they are. MDX `<Meta title>` uses the same path title when an MDX file is present.
 

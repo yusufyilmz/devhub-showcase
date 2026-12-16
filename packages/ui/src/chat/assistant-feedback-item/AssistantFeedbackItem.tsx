@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Typography } from "../../typography/typography";
@@ -36,7 +36,7 @@ export function AssistantFeedbackItem({
   return (
     <li
       className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-xl wrap-anywhere bg-card p-4 shadow-md inset-ring inset-ring-border",
+        "flex min-w-0 flex-col gap-2 rounded-xl wrap-anywhere bg-card p-4 shadow-xs inset-ring inset-ring-border",
         className,
       )}
       data-resolution={resolution}

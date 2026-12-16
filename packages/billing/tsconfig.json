@@ -1,11 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "jsx": "react-jsx",
     "rootDir": "./",
     "types": ["node"]
   },
   "exclude": ["node_modules", "dist"],
-  "extends": "@shared/typescript-config/library.json",
+  "extends": "@shared/typescript-config/react-library.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

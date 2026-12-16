@@ -22,7 +22,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | --------------------------- | ---------------- | --------------- |
 | `react`                     | `19.3.1`         | dependencies    |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@types/node`               | `26.6.6`         | devDependencies |
-| `@types/react`              | `19.3.0`         | devDependencies |
+| `@types/node`               | `26.6.12`        | devDependencies |
+| `@types/react`              | `19.3.3`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
-| `vitest`                    | `5.1.1`          | devDependencies |
+| `vitest`                    | `5.1.2`          | devDependencies |

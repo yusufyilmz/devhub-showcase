@@ -5,7 +5,8 @@ import type { ComponentProps, ReactNode } from "react";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { useThemeScope } from "../../theme/theme-scope/context";
 
 export const HoverCard = HoverCardPrimitive.Root;

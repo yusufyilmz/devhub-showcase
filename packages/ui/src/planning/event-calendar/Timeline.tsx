@@ -1,4 +1,6 @@
-import { parseDate, WEEKDAYS, weekdayIndex } from "./dates";
+import { Button } from "../../actions/button";
+import { longDay, parseDate, WEEKDAYS, weekdayIndex } from "./dates";
+import type { CalendarDrag } from "./event-drag";
 import { SchedulingDayHeading } from "./SchedulingDayHeading";
 import { SchedulingEvent } from "./SchedulingEvent";
 import type { CalendarEvent } from "./types";
@@ -56,12 +58,16 @@ function placeEvents(events: CalendarEvent[]) {
 }
 
 function DayColumn({
+  date,
+  drag,
   events,
   first,
   hours,
   onOpenEvent,
   single,
 }: {
+  date: string;
+  drag?: CalendarDrag;
   events: CalendarEvent[];
   first: number;
   hours: number[];
@@ -69,14 +75,28 @@ function DayColumn({
   single: boolean;
 }) {
   return (
-    <div className="relative min-w-0 border-l border-border">
+    <div
+      className="relative min-w-0 border-l border-border"
+      data-date={date}
+      {...drag?.target(date, (event) => {
+        const { top, height } = event.currentTarget.getBoundingClientRect();
+        const index = Math.floor(((event.clientY - top) / height) * hours.length);
+        return first + Math.min(Math.max(index, 0), hours.length - 1);
+      })}
+    >
       {hours.map((hour) => (
-        <div className="h-14 border-t border-border" key={hour} />
+        <div
+          className="h-14 border-t border-border"
+          data-calendar-hour={hour}
+          key={hour}
+          {...drag?.target(date, hour)}
+        />
       ))}
-      <div className="absolute inset-x-1 inset-y-0">
+      <div className="pointer-events-none absolute inset-x-1 inset-y-0">
         {placeEvents(events).map(({ end, event, lane, lanes, start }) => (
           <div
-            className="absolute px-0.5 py-0.5"
+            className="pointer-events-auto absolute px-0.5 py-0.5"
+            {...drag?.source(event)}
             key={event.id}
             style={{
               height: `${((end - start) / hours.length) * 100}%`,
@@ -104,14 +124,18 @@ function DayColumn({
 /** Hour rows for one day or a week, with an "Anytime" row for events without a time. */
 export function Timeline({
   days,
+  drag,
   events,
   onOpenEvent,
+  onSelectDate,
   selectedDate,
   timezoneLabel,
 }: {
   days: string[];
+  drag?: CalendarDrag;
   events: CalendarEvent[];
   onOpenEvent?: (event: CalendarEvent) => void;
+  onSelectDate?: (date: string) => void;
   selectedDate: string;
   timezoneLabel?: string;
 }) {
@@ -129,29 +153,46 @@ export function Timeline({
           <span className="text-center text-xs text-muted-foreground wrap-anywhere">
             {timezoneLabel}
           </span>
-          {days.map((iso) => (
-            <SchedulingDayHeading
-              date={String(parseDate(iso).getUTCDate())}
-              key={iso}
-              state={iso === selectedDate ? "selected" : "default"}
-              weekday={WEEKDAYS[weekdayIndex(parseDate(iso))] ?? ""}
-            />
-          ))}
+          {days.map((iso) => {
+            const date = String(parseDate(iso).getUTCDate());
+            const weekday = WEEKDAYS[weekdayIndex(parseDate(iso))] ?? "";
+            const state = iso === selectedDate ? "selected" : "default";
+            return onSelectDate ? (
+              <Button
+                aria-label={`${weekday} ${date}, ${longDay(iso)}`}
+                aria-pressed={iso === selectedDate}
+                className="cursor-pointer rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                key={iso}
+                onClick={() => onSelectDate(iso)}
+                type="button"
+                unstyled
+              >
+                <SchedulingDayHeading date={date} state={state} weekday={weekday} />
+              </Button>
+            ) : (
+              <SchedulingDayHeading date={date} key={iso} state={state} weekday={weekday} />
+            );
+          })}
         </div>
       ) : null}
-      {anytime.length > 0 ? (
+      {anytime.length > 0 || drag ? (
         <div className="grid min-h-10 items-center" style={columns}>
           <span className="text-xs text-muted-foreground">Anytime</span>
           {days.map((iso) => (
-            <div className="flex min-w-0 flex-col gap-xs px-xs" key={iso}>
+            <div
+              className="flex min-h-10 min-w-0 flex-col gap-xs px-xs"
+              key={iso}
+              {...drag?.target(iso, null)}
+            >
               {anytime
                 .filter((event) => event.date === iso)
                 .map((event) => (
-                  <SchedulingEvent
-                    key={event.id}
-                    onSelect={onOpenEvent ? () => onOpenEvent(event) : undefined}
-                    title={event.title}
-                  />
+                  <div key={event.id} {...drag?.source(event)}>
+                    <SchedulingEvent
+                      onSelect={onOpenEvent ? () => onOpenEvent(event) : undefined}
+                      title={event.title}
+                    />
+                  </div>
                 ))}
             </div>
           ))}
@@ -167,6 +208,8 @@ export function Timeline({
         </div>
         {days.map((iso) => (
           <DayColumn
+            date={iso}
+            drag={drag}
             events={visible.filter((event) => event.date === iso)}
             first={first}
             hours={hours}

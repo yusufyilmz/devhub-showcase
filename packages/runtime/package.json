@@ -33,7 +33,6 @@
   "dependencies": {
     "@shared/auth": "workspace:*",
     "@shared/config": "workspace:*",
-    "@shared/lib": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "react": "catalog:",

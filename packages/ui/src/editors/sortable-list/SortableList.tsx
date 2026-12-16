@@ -259,6 +259,7 @@ export function SortableList({
           );
           return (
             <li
+              className="data-dragging:shadow-lg"
               data-draggable={(!disabled && items.length > 1) || undefined}
               data-dragging={active.current?.id === item.id || undefined}
               data-drop={

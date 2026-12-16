@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { AccountIdentity } from "../account-identity";
 import { navigationMenuShadow } from "../menu-styles";
 import { ProfileMenuBackdrop } from "./ProfileMenuBackdrop";

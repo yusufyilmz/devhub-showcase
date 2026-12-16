@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type PaperRadius = "lg" | "xl";
 export type PaperTitleLevel = 2 | 3 | 4 | 5 | 6;

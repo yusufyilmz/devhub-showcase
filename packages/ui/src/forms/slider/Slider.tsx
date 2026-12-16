@@ -2,8 +2,9 @@
 
 import * as React from "react";
 
-import { cn } from "cn";
 import { Slider as SliderPrimitive } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 const positionKeys = new Set([
   "ArrowDown",

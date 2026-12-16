@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,12 +20,35 @@ const { entries } = JSON.parse(readFileSync(indexPath, "utf8")) as {
 };
 
 const errors: string[] = [];
+const ui = new URL("packages/ui/", repository);
+const { exports: exportsMap } = JSON.parse(readFileSync(new URL("package.json", ui), "utf8"));
+function validateExport(name: string, label: string) {
+  const subpath = name.replace("@shared/ui/", "./");
+  if (!(subpath in exportsMap)) errors.push(`${label}: missing UI export ${name}`);
+}
+for (const line of readFileSync(new URL("catalog.template.md", ui), "utf8").split("\n")) {
+  if (!line.startsWith("| ") || line.startsWith("| Component name |")) continue;
+  const label = line.split("|")[1]?.trim() ?? "UI catalogue";
+  const entry = /\[Entry\]\(([^)]+)\)/.exec(line)?.[1];
+  if (entry && !existsSync(new URL(entry, ui))) errors.push(`${label}: missing entry ${entry}`);
+  for (const [name] of line.matchAll(/@shared\/ui\/[\w-]+/g)) validateExport(name, label);
+  for (const [, id] of line.matchAll(/path=\/story\/([\w-]+)/g)) {
+    if (id && entries[id]?.type !== "story") errors.push(`${label}: missing story ${id}`);
+  }
+}
 const canonicalNodes = new Set<string>();
 let mappedVariants = 0;
 let indexedFamilies = 0;
 
 for (const row of rows) {
   const { family, figma, figma_nodes: node } = row;
+  for (const field of ["source", "prop_sources", "stories", "tests", "css", "code_connect"]) {
+    for (const file of registerList(row[field] ?? "")) {
+      if (!existsSync(new URL(file, repository)))
+        errors.push(`${family}: missing ${field} file ${file}`);
+    }
+  }
+  for (const name of registerList(row.export)) validateExport(name, family);
   const storyIds = registerList(row.story_ids);
   const paths = registerList(row.stories).map((path) => resolve(fileURLToPath(repository), path));
   const variantNodes = new Set(registerList(row.variants).map((variant) => variant.split(" ")[0]));

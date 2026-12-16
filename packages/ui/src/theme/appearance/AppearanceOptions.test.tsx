@@ -7,6 +7,55 @@ import { AppearanceOptions, ControlledAppearanceOptions } from "./AppearanceOpti
 describe("AppearanceOptions", () => {
   afterEach(cleanup);
 
+  it("limits a scoped editor to the requested fields without changing personal settings", () => {
+    const change = vi.fn();
+    const mode = vi.fn();
+    render(
+      <ControlledAppearanceOptions
+        onModeChange={mode}
+        onValueChange={change}
+        section={["mode", "brand", "font"]}
+        values={{ font: "serif" }}
+      />,
+    );
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    expect(screen.queryByRole("group", { name: "Corners" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Mode: dark" }));
+    expect(mode).toHaveBeenCalledWith("dark");
+    fireEvent.click(screen.getByRole("radio", { name: "Copper" }));
+    expect(change).toHaveBeenCalledWith("brand", "copper");
+    fireEvent.click(screen.getByRole("button", { name: "Font: Page default" }));
+    expect(change).toHaveBeenCalledWith("font", undefined);
+  });
+
+  it("shows host layout controls in their own category and retains appearance search", () => {
+    render(
+      <ControlledAppearanceOptions
+        layoutControls={<button type="button">Split columns</button>}
+        navigation="builder"
+        onModeChange={vi.fn()}
+        onValueChange={vi.fn()}
+        values={{}}
+      />,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Portfolio themes" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Color" }));
+    expect(screen.queryByRole("radiogroup", { name: "Portfolio themes" })).toBeNull();
+    expect(
+      screen.getByRole("group", { name: "Brand palette" }).querySelector(".palette-tile"),
+    ).toBeTruthy();
+    expect(screen.queryByText("Split columns")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Layout" }));
+    expect(screen.getByText("Split columns")).toBeTruthy();
+    expect(screen.queryByText("Color mode")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "spacing" } });
+    expect(screen.queryByText("Split columns")).toBeNull();
+    expect(screen.getByRole("button", { name: "Spacing: Compact" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Spacing" }));
+    expect(screen.getByRole("button", { name: "Corners: Square" })).toBeTruthy();
+  });
+
   it("isolates effect fields and clears an explicit preset back to inherited", () => {
     const change = vi.fn();
     render(

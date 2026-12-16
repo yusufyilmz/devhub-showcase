@@ -3,8 +3,9 @@
 
 import { type ReactNode, useCallback, useState } from "react";
 
-import { cn } from "cn";
 import { ArrowUp } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { useMotionPreference } from "../../motion/useMotionPreference";

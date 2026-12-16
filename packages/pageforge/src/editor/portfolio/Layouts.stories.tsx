@@ -1,0 +1,67 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
+
+import { createEmptyProfile } from "@shared/types";
+
+import { getPortfolioResources } from "../../portfolio";
+import { EngineerPage } from "./EngineerPage";
+import { PortfolioLayout } from "./PortfolioLayout";
+
+const sample = {
+  ...createEmptyProfile({ email: "alex@example.test" }),
+  about: ["I build web interfaces with a focus on accessibility."],
+  name: "Alex Morgan",
+  portfolioLanguage: "en" as const,
+  projects: [
+    {
+      company: "Example Studio",
+      description: "An accessible interface for browsing community events.",
+      experienceId: null,
+      id: "event-directory",
+      name: "Event Directory",
+      public: true,
+      skills: ["TypeScript"],
+      sourceUrl: null,
+      url: "https://example.test/events",
+    },
+  ],
+  summary: "Design and engineering for the web.",
+  title: "Product engineer",
+};
+const meta = {
+  component: PortfolioLayout,
+  parameters: { layout: "fullscreen", pageCanvas: true },
+  title: "PageForge/Portfolio/Layouts",
+} satisfies Meta<typeof PortfolioLayout>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Designer: Story = {
+  args: { profile: { ...sample, portfolioType: "designer" }, username: "alex-morgan" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: /Download CV/ })).toHaveAttribute(
+      "href",
+      "/alex-morgan/cv.pdf",
+    );
+    await expect(canvas.getByRole("main")).toHaveAttribute("id", "main-content");
+  },
+};
+
+export const Engineer: Story = {
+  args: { profile: { ...sample, portfolioType: "engineer" }, username: "alex-morgan" },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Alex Morgan");
+    await expect(canvas.getByRole("navigation", { name: "Portfolio sections" })).toBeVisible();
+    const reveal = canvas.getByRole("button", { name: /Hover to explore|Tap for details/ });
+    await userEvent.click(reveal);
+    await expect(reveal).toHaveAttribute("aria-expanded", "true");
+    await expect(await canvas.findByRole("link", { name: "Visit project" })).toHaveAttribute(
+      "href",
+      "https://example.test/events",
+    );
+  },
+  render: ({ profile: example }) => (
+    <EngineerPage featured profile={example} resources={getPortfolioResources(example)} />
+  ),
+};

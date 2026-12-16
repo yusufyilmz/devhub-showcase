@@ -5,9 +5,10 @@ import { type ComponentProps, type ReactNode, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button, buttonVariants } from "../../actions/button";
 import { useReturnFocus } from "../../overlays/return-focus";
-import { cn } from "../../theme/cn";
 import { useThemeScope } from "../../theme/theme-scope/context";
 
 export type LightboxItem = {
@@ -24,6 +25,8 @@ export type LightboxItem = {
 
 export type LightboxProps = {
   items: LightboxItem[];
+  /** A scrollable stage for interactive previews. Only the active preview is mounted. */
+  layout?: "media" | "preview";
   /** The visible item, or null when the lightbox is closed. */
   index: number | null;
   onIndexChange: (index: number | null) => void;
@@ -110,7 +113,7 @@ function LightboxProgress({ ids, index }: { ids: string[]; index: number }) {
   );
 }
 
-type LightboxPanelProps = {
+type LightboxPanelProps = Pick<LightboxProps, "layout"> & {
   item: LightboxItem;
   index: number;
   ids: string[];
@@ -164,6 +167,7 @@ function LightboxStage({ item }: { item: LightboxItem }) {
 
 function LightboxPanel({
   item,
+  layout,
   index,
   ids,
   label,
@@ -199,8 +203,23 @@ function LightboxPanel({
       }}
       ref={ref}
     >
-      <div className="relative col-span-full row-start-1 aspect-video w-full bg-muted max-sm:aspect-4/3">
-        <LightboxStage item={item} />
+      <div
+        className={cn(
+          "relative col-span-full row-start-1 w-full bg-muted",
+          layout === "preview" ? "pt-[4.5rem]" : "aspect-video max-sm:aspect-4/3",
+        )}
+      >
+        {layout === "preview" ? (
+          <div
+            className="max-h-[60dvh] overflow-auto overscroll-contain sm:px-20"
+            data-slot="lightbox-stage"
+            key={item.id}
+          >
+            {item.content}
+          </div>
+        ) : (
+          <LightboxStage item={item} />
+        )}
         <div className="absolute inset-x-0 top-0 flex items-center justify-center gap-sm p-sm sm:p-md">
           {label ? (
             <span className="mt-2.5 max-w-[calc(100%-7rem)] truncate rounded-full bg-card px-sm py-1.5 font-mono text-xs leading-[1.4] font-medium text-foreground">
@@ -268,6 +287,7 @@ function LightboxPanel({
  */
 export function Lightbox({
   items,
+  layout,
   index,
   onIndexChange,
   trigger,
@@ -309,6 +329,7 @@ export function Lightbox({
             index={last.index}
             item={last.item}
             label={label}
+            layout={layout}
             onMove={move}
             showImageLabels={showImageLabels}
           />

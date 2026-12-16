@@ -2,8 +2,8 @@ import { z } from "zod";
 
 import { type PageForgeSection, pageForgeSiteSchema } from "@shared/types";
 
+import { editorialPortfolioStarter, portfolioStarter } from "../portfolio/starters";
 import { pageForgeBlockStarters } from "./block-templates";
-import { editorialPortfolioStarter } from "./portfolio-starter";
 import {
   copy,
   fixtureId,
@@ -84,28 +84,7 @@ export const pageForgeStarter = {
 
 // Sample checkout and inquiry destinations use the existing HTTPS validator.
 export const pageForgePilotStarters: readonly Starter[] = [
-  {
-    category: "Personal and creative",
-    id: "portfolio",
-    label: "Portfolio",
-    pages: [
-      starterPage(10, "intro", "Home", "split-scroll", [
-        intro("Alex Rivera", "Independent designer and frontend engineer."),
-        copy("About", "I build accessible product interfaces and design systems."),
-        copy(
-          "Projects",
-          "Field Notes · a searchable archive. Studio Kit · a reusable component library.",
-        ),
-        copy("Experience", "Studio North · frontend engineer. Paper Works · product designer."),
-        link("Contact Alex", { pageId: fixtureId(11), type: "page" }),
-      ]),
-      starterPage(11, "contact", "Contact", "flow", [
-        copy("Contact", "For project inquiries, describe your team, goals and timing."),
-        link("Open inquiry form", { type: "external", url: "https://example.com/inquiry" }),
-      ]),
-    ],
-    version: 1,
-  },
+  portfolioStarter,
   {
     category: "Landing pages",
     id: "product-launch",

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { ThemeScope } from "../../theme/theme-scope";
 import { PreviewFrame } from "./PreviewFrame";
@@ -20,7 +21,13 @@ const meta = {
 } satisfies Meta<typeof PreviewFrame>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const DesktopDraft: Story = {};
+export const DesktopDraft: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('[data-slot="preview-frame"]')).toHaveClass(
+      "shadow-lg",
+    );
+  },
+};
 export const DesktopLive: Story = { args: { mode: "live" } };
 export const PhoneDraft: Story = { args: { device: "phone" } };
 export const PhoneLive: Story = {

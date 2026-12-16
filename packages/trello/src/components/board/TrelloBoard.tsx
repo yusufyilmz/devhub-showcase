@@ -1,13 +1,13 @@
 import { type CSSProperties, type FC, useEffect, useState } from "react";
 
-import { cn } from "cn";
 import { shallow } from "zustand/shallow";
 
+import { cn } from "@shared/theme/cn";
+import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
 import { Flex } from "@shared/ui/flex";
 import { TextField } from "@shared/ui/text-field";
 import { Typography } from "@shared/ui/typography";
-import { Alert, AlertDescription } from "@shared/ui_old/alert";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard as TrelloBoardType } from "../../types";
@@ -46,23 +46,12 @@ interface ErrorAlertProps {
 }
 
 const ErrorAlert: FC<ErrorAlertProps> = ({ error, onClose }) => (
-  <Alert
-    className="mx-4 mb-2 border-destructive/40 bg-destructive/90 text-white"
-    variant="destructive"
-  >
-    <Flex align="center" className="w-full" justify="between">
-      <AlertDescription className="text-white">⚠️ {error}</AlertDescription>
-      <Button
-        className="text-white hover:bg-white/10"
-        onClick={onClose}
-        size="sm"
-        type="button"
-        variant="ghost"
-      >
-        ✕
-      </Button>
-    </Flex>
-  </Alert>
+  <Flex align="center" className="mx-4 mb-2" gap="sm">
+    <Alert title={error} variant="destructive" />
+    <Button aria-label="Dismiss error" onClick={onClose} size="sm" type="button" variant="outline">
+      ✕
+    </Button>
+  </Flex>
 );
 
 const LoadingState: FC = () => (

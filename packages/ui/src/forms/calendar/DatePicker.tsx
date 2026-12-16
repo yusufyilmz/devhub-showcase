@@ -6,8 +6,9 @@ import "./calendar.css";
 import * as React from "react";
 import { type DayButton, DayPicker, getDefaultClassNames, labelDayButton } from "react-day-picker";
 
-import { cn } from "cn";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button, buttonVariants } from "../../actions/button";
 import { EventCalendar, type EventCalendarProps } from "../../planning/event-calendar";

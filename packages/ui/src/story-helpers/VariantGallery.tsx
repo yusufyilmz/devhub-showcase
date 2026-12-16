@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 type VariantSamples = readonly (readonly [string, ReactNode])[];
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "extends": "//",
   "linter": {
     "rules": {
@@ -10,7 +10,7 @@
             "patterns": [
               {
                 "group": ["@shared/pageforge", "@shared/pageforge/**"],
-                "message": "Use relative imports within @shared/runtime instead of the package alias."
+                "message": "Use relative imports within @shared/pageforge instead of the package alias."
               }
             ]
           }

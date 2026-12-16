@@ -23,7 +23,7 @@ const clampSize = (size: number) => clamp(Math.round(size), 48, 208);
 /**
  * Position, docking side and size of the floating companion. Drag moves it, the resize
  * handle grows or shrinks it, and the result is saved per assistant for the next visit.
- * Ported from the live `@shared/ui_old` companion.
+ * Ported from the live `@shared/ui` companion.
  */
 export function useCompanionDock(
   agent: string,
@@ -128,7 +128,7 @@ export function useCompanionDock(
   }
 
   function resizeBy(delta: number) {
-    const size = launcherWidth();
+    const size = launcherWidth() || current.size || 84;
     if (size) save({ ...current, size: clampSize(size + delta) });
   }
 

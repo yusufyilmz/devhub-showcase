@@ -2,7 +2,7 @@
 
 ## When to read
 
-Use this guide to check how CI selects a production release and to find the workflow that owns it. The [workspace CI](../.github/workflows/ci.yml) verifies the monorepo and deploys MyDevStudio on eligible main runs. See the [Mezatonline hosting guide](../apps/mezatonline/docs/deployments.md) for Marketplace verification and release history.
+Use this guide to check how CI selects a production release and to find the workflow that owns it. The [workspace CI](../.github/workflows/ci.yml) verifies the monorepo and deploys MyDevStudio on eligible main runs.
 
 ## What deploys
 
@@ -10,7 +10,7 @@ Use this guide to check how CI selects a production release and to find the work
 | --- | --- |
 | `apps/my-dev-studio/**` | Selected |
 | `packages/**`, `tools/**`, workspace build configuration and GitHub workflows/actions | Selected |
-| Changes limited to `apps/mezatonline/**`, Storybook or documentation | Skipped |
+| Changes limited to Storybook or documentation | Skipped |
 
 The [change selector](../tools/cli/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
@@ -23,6 +23,8 @@ The [change selector](../tools/cli/ci/changes.ts) compares the full push range, 
 | MyDevStudio | `devhub-showcase` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
 
 The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/my-dev-studio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
+
+The Studio Vercel build copies linked public assets into real files and directories before Next.js packages them. Run `vercel build` in a disposable checkout when testing locally, since this step replaces the links in that checkout.
 
 ## Cutover and rollback
 
@@ -50,8 +52,7 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node tools/cli/ci/changes.ts --paths apps/my-dev-studio/app/layout.tsx
-node tools/cli/ci/changes.ts --paths apps/mezatonline/app/layout.tsx
+node tools/cli/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
 node tools/cli/ci/changes.ts --paths packages/ui/src/example.tsx
 node tools/cli/ci/changes.ts --paths docs/example.md
 ```

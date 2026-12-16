@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from "react";
 
-import { cn } from "cn";
 import { ArrowDown, ArrowUp } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { useMotionPreference } from "../../motion/useMotionPreference";

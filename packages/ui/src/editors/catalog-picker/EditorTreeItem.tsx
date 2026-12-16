@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
-import { cn } from "cn";
 import { EyeOff, Layers, Lock } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 
@@ -55,7 +56,7 @@ export function EditorTreeItem({
       className={cn(
         "flex min-h-15 min-w-0 items-center gap-s rounded-lg border border-border bg-card p-sm text-card-foreground transition-colors motion-duration-fast",
         selected && "border-primary bg-primary/10",
-        dragging && "border-primary shadow-md",
+        dragging && "border-primary shadow-lg",
         className,
       )}
       data-dragging={dragging || undefined}

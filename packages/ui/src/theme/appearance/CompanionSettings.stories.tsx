@@ -1,0 +1,14 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
+
+import { CompanionSettings } from "./CompanionSettings";
+
+const meta = { component: CompanionSettings } satisfies Meta<typeof CompanionSettings>;
+export default meta;
+export const Visibility: StoryObj<typeof meta> = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Hide companion" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Show companion" }));
+    await expect(canvas.getByRole("button", { name: "Hide companion" })).toBeVisible();
+  },
+};

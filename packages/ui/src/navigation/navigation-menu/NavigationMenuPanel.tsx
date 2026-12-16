@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
+
 import { navigationMenuShadow } from "../menu-styles";
 
 /**

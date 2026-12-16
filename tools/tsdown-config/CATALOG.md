@@ -16,4 +16,4 @@ No package scripts are declared.
 
 | Dependency | Declared version | Kind         |
 | ---------- | ---------------- | ------------ |
-| `tsdown`   | `0.23.8`         | dependencies |
+| `tsdown`   | `0.23.10`        | dependencies |

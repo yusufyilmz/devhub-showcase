@@ -18,6 +18,7 @@ export function Navigator({
   items,
   label = "Page sections",
   getItemLabel = goTo,
+  getFallbackId,
   selector,
   headingSelector,
 }: NavigatorProps) {
@@ -27,7 +28,7 @@ export function Navigator({
     let frame = 0;
     let found: NavigatorEntry[] = [];
     const refresh = () => {
-      found = items ?? discoverEntries({ headingSelector, selector });
+      found = items ?? discoverEntries({ getFallbackId, headingSelector, selector });
       setEntries((previous) =>
         JSON.stringify(previous) === JSON.stringify(found) ? previous : found,
       );
@@ -54,7 +55,7 @@ export function Navigator({
       window.removeEventListener("scroll", update, { capture: true });
       window.removeEventListener("resize", refresh);
     };
-  }, [items, selector, headingSelector]);
+  }, [items, selector, headingSelector, getFallbackId]);
   if (entries.length < 2) return null;
   return (
     <nav

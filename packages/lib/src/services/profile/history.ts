@@ -1,6 +1,10 @@
 import { ZodError } from "zod";
 
-import type { PortfolioWorkspace } from "@shared/types";
+import type {
+  PortfolioWorkspace,
+  ProfileHistoryListResult,
+  ProfileHistoryReadResult,
+} from "@shared/types";
 import { validateProfile } from "@shared/types";
 
 import { ProfileAccessError } from "./index";
@@ -9,25 +13,6 @@ import { getProfileWorkspaceClient } from "./workspace-client";
 export type ProfileHistoryServiceDependencies = {
   workspace: (id?: string) => Promise<PortfolioWorkspace>;
 };
-
-export type ProfileHistoryListResult =
-  | {
-      ok: true;
-      currentRevision: number;
-      retention: { count: number; days: number };
-      revisions: { revision: number; created_at: string }[];
-    }
-  | { ok: false; error: string };
-
-export type ProfileHistoryReadResult =
-  | {
-      ok: true;
-      createdAt: string;
-      currentRevision: number;
-      profile: ReturnType<typeof validateProfile>;
-      revision: number;
-    }
-  | { ok: false; error: string };
 
 const storageError = "Revision storage is unavailable. Your draft is unchanged.";
 

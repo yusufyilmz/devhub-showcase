@@ -1,39 +1,16 @@
-import { expect, test } from "@playwright/test";
-
 import { openEditor, selectEditorSection } from "../support/editor";
+import { expect, test } from "../support/fixture-owners";
 import { confirmPublication } from "../support/publication";
 
 test("owner saves a video hero and YouTube section and visitors with reduced motion see a paused background", async ({
   page,
   context,
-}, info) => {
-  const device = info.project.name.startsWith("mobile") ? "mobile" : "desktop";
-  const id = `eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee${device === "mobile" ? 1 : 0}`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url"),
-    Buffer.from(JSON.stringify({ aud: "authenticated", exp, sub: id })).toString("base64url"),
-    Buffer.from("fixture-only-signature").toString("base64url"),
-  ].join(".");
-  const session = {
-    access_token: token,
-    expires_at: exp,
-    expires_in: 3600,
-    refresh_token: "fixture-refresh",
-    token_type: "bearer",
-    user: { email: "media-owner@example.test", id },
-  };
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: "http://localhost:3100",
-      value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
-    },
-  ]);
+  seedOwner,
+}) => {
+  const { username } = await seedOwner("media");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.route("**/test-background.mp4", (route) => route.abort());
-  await page.goto(`/${device}-media-owner/edit`);
+  await page.goto(`/${username}/edit`);
   await openEditor(page);
   await selectEditorSection(page, "Appearance");
   await page.getByLabel("Use hero background").check();
@@ -44,8 +21,10 @@ test("owner saves a video hero and YouTube section and visitors with reduced mot
   await page.getByLabel("Section starter").selectOption("youtube");
   await page.getByRole("button", { exact: true, name: "Add custom section" }).click();
   await page.getByRole("button", { exact: true, name: "+ Add section items" }).click();
-  await page.getByLabel("Item title", { exact: true }).fill("A new film");
-  await page.getByLabel("Item link").fill("https://youtu.be/M7lc1UVf-VE");
+  await page.getByRole("textbox", { exact: true, name: "Item title" }).fill("A new film");
+  await page
+    .getByRole("textbox", { exact: true, name: "Item link" })
+    .fill("https://youtu.be/M7lc1UVf-VE");
   await page.getByRole("button", { exact: true, name: "Save changes" }).click();
   await confirmPublication(page);
   await expect(page.getByRole("status")).toContainText("Saved privately.");
@@ -56,7 +35,7 @@ test("owner saves a video hero and YouTube section and visitors with reduced mot
     "http://localhost:3100/test-background.mp4",
   );
   await context.clearCookies();
-  await page.goto(`/${device}-media-owner`);
+  await page.goto(`/${username}`);
   await expect(
     page.getByRole("button", { exact: true, name: "Play background video" }),
   ).toBeVisible();
@@ -65,6 +44,9 @@ test("owner saves a video hero and YouTube section and visitors with reduced mot
       .locator(".hero-surface video")
       .evaluate((node: HTMLVideoElement) => node.paused && node.muted),
   ).toBe(true);
-  await expect(page.locator(".composition-youtube")).toContainText("A new film");
-  await expect(page.locator(".composition-youtube iframe")).toHaveCount(0);
+  const film = page.getByRole("article").filter({
+    has: page.getByRole("heading", { exact: true, name: "A new film" }),
+  });
+  await expect(film.getByRole("button", { name: "Load YouTube video: A new film" })).toBeVisible();
+  await expect(film.locator("iframe")).toHaveCount(0);
 });

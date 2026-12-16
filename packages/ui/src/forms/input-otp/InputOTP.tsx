@@ -1,7 +1,8 @@
 "use client";
 
-import { cn } from "cn";
 import { OTPInput, type OTPInputProps, type SlotProps } from "input-otp";
+
+import { cn } from "@shared/theme/cn";
 
 export type InputOTPProps = Omit<OTPInputProps, "maxLength" | "render" | "children"> & {
   /** Number of digit slots. The design uses six. */

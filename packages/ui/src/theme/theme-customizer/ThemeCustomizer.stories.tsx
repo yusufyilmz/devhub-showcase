@@ -84,7 +84,12 @@ function ScopedAppearance({
 }
 
 export const IndependentScopes: Story = {
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const panel = canvasElement.querySelector('[data-slot="theme-customizer"]');
+    await expect(panel).toHaveClass("shadow-sm");
+    const category = panel?.querySelector(".appearance-section");
+    if (!category) throw new Error("Missing appearance category");
+    await expect(getComputedStyle(category).boxShadow).toContain("0.5px 1px");
     const sectionRegion = canvas.getByRole("region", { name: /^Section appearance$/ });
     const section = within(sectionRegion);
     const page = within(canvas.getByRole("region", { name: "Page appearance" }));

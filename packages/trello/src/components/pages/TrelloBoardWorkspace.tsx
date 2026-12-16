@@ -2,15 +2,15 @@
 
 import { type DragEvent, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
+import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
+import { Dialog, DialogContent } from "@shared/ui/dialog";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
+import { SelectField, SelectItem } from "@shared/ui/select";
 import { Textarea } from "@shared/ui/textarea";
 import { Typography } from "@shared/ui/typography";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
-import { Feedback } from "@shared/ui_old/feedback";
-import { NativeSelect } from "@shared/ui_old/native-select";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "../../board-workspace";
@@ -101,11 +101,12 @@ function CardComments({
           Loading comments…
         </p>
       ) : "error" in result ? (
-        <Feedback description={result.error} variant="danger">
+        <div className="grid justify-items-start gap-sm">
+          <Alert title={result.error} variant="destructive" />
           <Button onClick={load} type="button" variant="outline">
             Reload comments
           </Button>
-        </Feedback>
+        </div>
       ) : (
         <>
           {result.comments.length ? (
@@ -159,7 +160,7 @@ function BoardStatus({
           Updating board…
         </p>
       )}
-      {error && <Feedback description={error} variant="danger" />}
+      {error && <Alert title={error} variant="destructive" />}
       {empty && (
         <p className="text-sm text-muted-foreground">Add a list to start organizing cards.</p>
       )}
@@ -334,10 +335,8 @@ export function TrelloBoardWorkspace({
         open={Boolean(editor)}
       >
         {editor && (
-          <DialogContent>
-            <DialogTitle>{title[editor.type]}</DialogTitle>
-            <DialogDescription>{initial?.name ?? board.name}</DialogDescription>
-            {error && <Feedback description={error} variant="danger" />}
+          <DialogContent description={initial?.name ?? board.name} title={title[editor.type]}>
+            {error && <Alert title={error} variant="destructive" />}
             <form className="grid gap-2" key={initial?.id ?? editor.type} onSubmit={save}>
               <Label htmlFor="trello-name">Name</Label>
               <Input
@@ -376,20 +375,20 @@ export function TrelloBoardWorkspace({
               <>
                 <div className="grid gap-2">
                   <Label htmlFor="trello-move">Move to list</Label>
-                  <NativeSelect
+                  <SelectField
                     disabled={pending}
                     id="trello-move"
-                    onChange={(event) =>
-                      submit({ cardId: card.id, listId: event.target.value, type: "moveCard" })
+                    onValueChange={(value) =>
+                      submit({ cardId: card.id, listId: value, type: "moveCard" })
                     }
                     value={card.idList}
                   >
                     {lists.map((list) => (
-                      <option key={list.id} value={list.id}>
+                      <SelectItem key={list.id} value={list.id}>
                         {list.name}
-                      </option>
+                      </SelectItem>
                     ))}
-                  </NativeSelect>
+                  </SelectField>
                 </div>
                 <CardComments
                   cardId={card.id}

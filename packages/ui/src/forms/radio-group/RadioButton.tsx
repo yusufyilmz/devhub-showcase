@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useContext, useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Input } from "../../forms/input";
 import { Label } from "../../forms/label";

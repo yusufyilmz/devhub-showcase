@@ -4,10 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Slot } from "radix-ui";
 
 import { getNameInitials } from "@shared/config";
+import { cn } from "@shared/theme/cn";
 import { getPortfolioCopy } from "@shared/types";
 
 import { Brand, Wordmark } from "../../navigation/brand";
-import { cn } from "../../theme/cn";
 import { Typography } from "../../typography/typography";
 import { Separator } from "../separator";
 import type { FooterLink, FooterLinkGroup, FooterProps, FooterViewport } from "./types";

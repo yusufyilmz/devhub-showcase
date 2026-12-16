@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 export type QuickLinkItemProps = Omit<ComponentProps<"a">, "title"> & {
   title: string;

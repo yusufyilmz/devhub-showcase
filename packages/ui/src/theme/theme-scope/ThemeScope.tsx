@@ -2,10 +2,9 @@
 
 import { useContext, useMemo } from "react";
 
-import { cn } from "cn";
-
 import { interfaceThemePresets } from "@shared/config/theme";
 import { cleanThemePreferences } from "@shared/runtime/storage";
+import { cn } from "@shared/theme/cn";
 
 import { useRootAttribute } from "../../hooks/useRootAttribute";
 import { ThemeScopeContext, themeScopeAttributes } from "./context";

@@ -1,3 +1,4 @@
+export { DockedDrawer, type DockedDrawerProps } from "./DockedDrawer";
 export {
   Drawer,
   DrawerClose,

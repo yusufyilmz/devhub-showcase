@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Separator } from "../../layout/separator";
 import { SectionHeading, type SectionHeadingProps } from "../../sections/section-heading";

@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 import { Eyebrow } from "../eyebrow";

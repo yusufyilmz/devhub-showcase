@@ -25,7 +25,7 @@ pnpm --silent lookup design "spacing" --limit 1 --max-tokens 1000
 
 ## Product scope
 
-Use the [workspace map](skills/mydevstudio-development/references/workspace.md) to choose an owner. Read [Studio instructions](../apps/my-dev-studio/AGENTS.md) for MyDevStudio or [marketplace instructions](../apps/mezatonline/AGENTS.md) for Mezatonline. Marketplace guides live [inside the app](../apps/mezatonline/docs/README.md).
+Use the [workspace map](skills/mydevstudio-development/references/workspace.md) to choose an owner. Read [Studio instructions](../apps/my-dev-studio/AGENTS.md) for MyDevStudio.
 
 ## Keep context small and complete
 

@@ -1,31 +1,30 @@
 const current = "../../../packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)";
-const legacy = "../../../packages/ui_old/src/**/*.stories.@(js|jsx|mjs|ts|tsx)";
-const views = "../../../apps/my-dev-studio/views/**/*.stories.@(js|jsx|mjs|ts|tsx)";
-
-export function usesLegacyUI(scope?: string) {
-  return scope === "old" || scope === "combined";
-}
-
-export function previewStylesheet(scope?: string) {
-  return usesLegacyUI(scope) ? "./legacy/preview.css" : "./preview.css";
-}
+const mockups = "../src/stories/pageforge-mockups/*.stories.tsx";
+const assistant = "../../../packages/assistant/src/**/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)";
+const pageforge = "../../../packages/pageforge/src/editor/**/*.stories.@(js|jsx|mjs|ts|tsx)";
+const studio = "../../../apps/my-dev-studio/src/**/*.stories.@(js|jsx|mjs|ts|tsx)";
 
 export function storyGlobs(scope?: string) {
   switch (scope) {
-    case "old":
-      return [legacy, "../src/stories/**/*.stories.tsx", views];
     case "ui":
       return [current];
     case "combined":
       return [
         "../src/stories/*.stories.@(js|jsx|mjs|ts|tsx)",
+        mockups,
         "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-        views,
+        studio,
       ];
     default:
       return [
         current,
-        "../src/stories/@(welcome|foundations|services-composition|effects).stories.tsx",
+        assistant,
+        pageforge,
+        "../../../packages/trello/src/**/*.stories.tsx",
+        "../src/stories/@(welcome|foundations|effects|pageforge-guide|migration-qa|section-library|themes).stories.tsx",
+        "../../../apps/my-dev-studio/src/features/pageforge/**/*.stories.tsx",
+        "../../../apps/my-dev-studio/src/features/platform/home/**/*.stories.tsx",
+        mockups,
       ];
   }
 }

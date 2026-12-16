@@ -1,7 +1,8 @@
 "use client";
 
-import { cn } from "cn";
 import { Search, X } from "lucide-react";
+
+import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { Chip } from "../../feedback/chip";
@@ -59,7 +60,7 @@ export function SearchBar({
       className={cn(
         "flex w-full min-w-0",
         framed
-          ? "flex-col gap-3 rounded-md border border-border bg-card p-4"
+          ? "flex-col gap-3 rounded-md border border-border bg-card p-4 shadow-xs"
           : "relative items-center",
         className,
       )}

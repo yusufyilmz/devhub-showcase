@@ -294,7 +294,6 @@
     "**/.storybook-reports/**": true,
     "**/.turbo": true,
     "**/*.tsbuildinfo": true,
-    "**/apps/mezatonline/**": true,
     "**/build": true,
     "**/CHANGELOG.md": true,
     "**/coverage": true,

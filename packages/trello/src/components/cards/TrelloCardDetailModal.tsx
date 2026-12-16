@@ -2,15 +2,14 @@
 
 import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { cn } from "cn";
-
+import { cn } from "@shared/theme/cn";
 import { Button } from "@shared/ui/button";
+import { Dialog, DialogDescription, DialogPanel, DialogTitle } from "@shared/ui/dialog";
 import { Flex } from "@shared/ui/flex";
 import { Separator } from "@shared/ui/separator";
 import { TextField } from "@shared/ui/text-field";
 import { Textarea } from "@shared/ui/textarea";
 import { Typography } from "@shared/ui/typography";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
 import { logger } from "@shared/utils/client-logger";
 
 import { trelloActions } from "../../stores/trelloStore";
@@ -404,7 +403,7 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
 
   return (
     <Dialog onOpenChange={(open) => !open && requestClose()} open={isOpen}>
-      <DialogContent
+      <DialogPanel
         className="flex max-h-[90vh] w-full max-w-[900px] flex-col gap-0 overflow-hidden p-0 sm:max-w-[900px]"
         onEscapeKeyDown={(event) => {
           if (isEditingTitle || isEditingDesc) event.preventDefault();
@@ -536,7 +535,7 @@ export const TrelloCardDetailModal: FC<TrelloCardDetailModalProps> = ({
             </Flex>
           </aside>
         </div>
-      </DialogContent>
+      </DialogPanel>
     </Dialog>
   );
 };

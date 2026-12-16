@@ -2,8 +2,9 @@
 
 import type { ComponentProps } from "react";
 
-import { cn } from "cn";
 import { Toggle as TogglePrimitive } from "radix-ui";
+
+import { cn } from "@shared/theme/cn";
 
 import { toggleBase, toggleSizes } from "./styles";
 

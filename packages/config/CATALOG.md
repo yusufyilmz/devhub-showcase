@@ -42,4 +42,4 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@shared/utils`             | `workspace:*`    | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
-| `vitest`                    | `5.1.1`          | devDependencies |
+| `vitest`                    | `5.1.2`          | devDependencies |

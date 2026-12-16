@@ -1,0 +1,66 @@
+export {
+  availableSides,
+  type BlockTarget,
+  insertBlock,
+  locate,
+  removeBlock,
+  type Side,
+} from "./block-layout";
+export { allowedSectionChildren, sectionCapabilities, sectionToolSchema } from "./capabilities";
+export { createSectionCatalog } from "./catalog";
+export {
+  type SectionCommand,
+  sectionCommandBatchSchema,
+  sectionCommandSchema,
+} from "./command-schema";
+export { applySectionCommands } from "./commands";
+export {
+  createSection,
+  importServicesComposition,
+  readSection,
+  resolveSectionTheme,
+  serializeSection,
+} from "./documents";
+export { createHistory, type DraftHistory, recordChange, redo, undo } from "./history";
+export {
+  checkSectionReferences,
+  copySection,
+  type SectionResources,
+  sectionReferences,
+} from "./identity";
+export {
+  confirmInsertion,
+  contentPosition,
+  prepareInsertion,
+  type SectionInsertion,
+} from "./insertion";
+export {
+  addLayoutCell,
+  beginDividerDrag,
+  createSectionLayout,
+  deleteLayoutCell,
+  getLayoutCell,
+  previewDividerDrag,
+  resizeDivider,
+  setLayoutPlacement,
+  splitLayoutCell,
+} from "./layout";
+export { createSectionPreset, type SectionPreset } from "./presets";
+export {
+  acceptSectionProposal,
+  reviewSectionProposal,
+  type SectionHost,
+  type SectionProposal,
+  sectionRequestSchema,
+} from "./proposals";
+export { renderSectionBody } from "./render";
+export {
+  constrainDividerDrag,
+  defaultSectionSizeRules,
+  layoutSizes,
+  moveLayoutPlacement,
+  type SectionSize,
+  type SectionSizeRules,
+  sectionFits,
+  sectionMinimumSize,
+} from "./sizing";

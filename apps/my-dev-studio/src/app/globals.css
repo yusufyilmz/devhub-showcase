@@ -1,0 +1,10 @@
+@import "@shared/ui/foundation.css";
+@import "@shared/theme/browser-base.css";
+@import "@shared/theme/document.css";
+@import "@shared/pageforge/portfolio/styles.css";
+
+@source "..";
+@source "../../../../packages/pageforge/src";
+@source "../../../../packages/assistant/src";
+@source "../../../../packages/billing/src";
+@source "../../../../packages/trello/src";

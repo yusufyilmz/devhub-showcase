@@ -122,6 +122,57 @@ export const WeeklyOverviewInteraction: EventCalendarStory = {
   },
 };
 
+export const MoveEvent: EventCalendarStory = {
+  ...WeekView,
+  args: {
+    ...eventCalendarStory.args,
+    events: [{ date: "2026-12-09", hour: 9, id: "design", title: "Design review" }],
+    onMoveEvent: fn(),
+    view: "week",
+  },
+  play: async ({ args, canvas, canvasElement }) => {
+    const source = canvas.getByRole("button", { name: /Design review/ }).closest("[draggable]");
+    const target = canvasElement.querySelector(
+      '[data-date="2026-12-10"] [data-calendar-hour="10"]',
+    );
+    if (!(source instanceof HTMLElement) || !(target instanceof HTMLElement)) {
+      throw new Error("The event or target time is missing from the week view.");
+    }
+    const dataTransfer = new DataTransfer();
+    source.dispatchEvent(new DragEvent("dragstart", { bubbles: true, dataTransfer }));
+    await expect(dataTransfer.types).toHaveLength(1);
+    target.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer }));
+    await expect(args.onMoveEvent).toHaveBeenCalledWith(args.events?.[0], "2026-12-10", 10);
+  },
+};
+
+export const MoveEventInMonth: EventCalendarStory = {
+  ...eventCalendarStory,
+  args: {
+    ...eventCalendarStory.args,
+    canMoveEvent: (event) => event.id === "design",
+    events: [
+      { date: "2026-12-09", hour: 9, id: "design", time: "09:00", title: "Design review" },
+      { date: "2026-12-09", id: "holiday", title: "Office holiday" },
+    ],
+    onMoveEvent: fn(),
+  },
+  play: async ({ args, canvas }) => {
+    const source = canvas.getByText("09:00 Design review");
+    const destination = canvas.getByRole("button", { name: "10, December" });
+    await expect(source).toHaveAttribute("draggable", "true");
+    await expect(canvas.getByText("Office holiday")).not.toHaveAttribute("draggable");
+
+    const dataTransfer = new DataTransfer();
+    source.dispatchEvent(new DragEvent("dragstart", { bubbles: true, dataTransfer }));
+    destination.dispatchEvent(
+      new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer }),
+    );
+    await expect(args.onMoveEvent).toHaveBeenCalledTimes(1);
+    await expect(args.onMoveEvent).toHaveBeenCalledWith(args.events?.[0], "2026-12-10", undefined);
+  },
+};
+
 export const AllVariants: EventCalendarStory = {
   ...eventCalendarStory,
   render: () => <ScheduleVariants />,

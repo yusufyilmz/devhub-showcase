@@ -1,0 +1,54 @@
+import { createHash } from "node:crypto";
+
+import { z } from "zod";
+
+import { readOwnedPortfolioTransferSource } from "@shared/lib/services/profile";
+import { importPortfolioDraft, portfolioTransferFields } from "@shared/pageforge/portfolio";
+import { pageForgeTransferByteLimit, readPageForgeTransfer } from "@shared/pageforge/transfer";
+
+const modeSchema = z.enum(["published", "draft", "file"]);
+const fieldsSchema = z.array(z.enum(portfolioTransferFields)).max(portfolioTransferFields.length);
+
+export class PageForgeSourceUnavailable extends Error {}
+
+async function readOwnedPortfolio(isDraft: boolean) {
+  const profile = await readOwnedPortfolioTransferSource(isDraft ? "draft" : "public");
+  if (!profile) throw new PageForgeSourceUnavailable();
+  return profile;
+}
+
+async function getRawFile(form: FormData) {
+  const supplied = form.get("file");
+  if (supplied instanceof File && supplied.size) {
+    if (supplied.size > pageForgeTransferByteLimit) throw new Error("File too large");
+    return supplied.text();
+  }
+  return z.string().max(pageForgeTransferByteLimit).parse(form.get("raw"));
+}
+
+export async function reviewPageForgeSource(form: FormData) {
+  const mode = modeSchema.parse(form.get("mode"));
+  const isDraft = mode === "draft";
+  const fields = isDraft ? fieldsSchema.min(1).parse(form.getAll("field")) : [];
+  const raw = mode === "file" ? await getRawFile(form) : undefined;
+  const source =
+    raw === undefined
+      ? {
+          draft: importPortfolioDraft(
+            await readOwnedPortfolio(isDraft),
+            isDraft ? fields : portfolioTransferFields,
+          ),
+          warnings: [
+            "Copies the selected website fields as editable text. Contact details, CV variants, reviews and private projects stay in the original portfolio.",
+          ],
+        }
+      : readPageForgeTransfer(raw);
+  const digest = createHash("sha256")
+    .update(JSON.stringify([mode, fields, source.draft]))
+    .digest("hex");
+  return { ...source, digest, fields, mode, raw };
+}
+
+export type TransferReview =
+  | { error: string }
+  | (Awaited<ReturnType<typeof reviewPageForgeSource>> & { requestId: string });

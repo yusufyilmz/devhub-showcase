@@ -1,4 +1,4 @@
-import { Card } from "@shared/ui_old/cards";
+import { Card } from "@shared/ui/card";
 
 import { type BillingSummary, premiumFeatureStatus } from "../schemas/premium-status";
 
@@ -58,7 +58,7 @@ export function AccountOverview({ billing, aiConfigured, profile }: AccountStatu
         const label = feature === "studio_assistant" ? "Private editing assistant" : "Visitor chat";
         const status = premiumFeatureStatus(billing, profile, feature, aiConfigured);
         return (
-          <Card asChild key={feature} layout="plain" surface="portfolio">
+          <Card asChild key={feature} layout="plain">
             <section className="my-4 p-5 shadow-none!">
               <h4 className="mb-2 text-base leading-[1.65] font-semibold">{label}</h4>
               <p>{featureLabels[status]}</p>

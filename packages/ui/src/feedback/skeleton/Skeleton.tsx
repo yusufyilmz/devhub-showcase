@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+
+import { cn } from "@shared/theme/cn";
 
 export const skeletonVariants = cva("block bg-muted motion-pulse [--motion-pulse-duration:1.5s]", {
   defaultVariants: { shape: "line" },

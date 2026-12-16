@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowUpRight } from "lucide-react";
 
-import { cn } from "../../theme/cn";
+import { cn } from "@shared/theme/cn";
 
 const galleryItemVariants = cva(
   "group relative flex min-w-0 flex-col rounded-2xl before:pointer-events-none before:absolute before:inset-0 before:z-10 before:rounded-[inherit] before:inset-ring before:inset-ring-border bg-card text-card-foreground shadow-lg",

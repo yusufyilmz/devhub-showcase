@@ -3,8 +3,8 @@
 import type { ComponentProps } from "react";
 
 import { useNotification } from "@shared/runtime/notifications";
+import { cn } from "@shared/theme/cn";
 
-import { cn } from "../../theme/cn";
 import { Toast } from "./Toast";
 
 const types = { error: "danger", info: "info", success: "success", warning: "warning" } as const;

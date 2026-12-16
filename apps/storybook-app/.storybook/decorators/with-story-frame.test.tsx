@@ -21,7 +21,7 @@ describe("Storybook canvas decorator", () => {
     expect(page.querySelector("[data-story-canvas]")).toBeNull();
   });
 
-  it.each(["UI/Sections/Header", "UI Old/Sections/Header", "Section Library/Header"])(
+  it.each(["UI/Sections/Header", "Section Library/Header"])(
     "uses one section canvas for %s",
     (title) => {
       const section = frame(title);

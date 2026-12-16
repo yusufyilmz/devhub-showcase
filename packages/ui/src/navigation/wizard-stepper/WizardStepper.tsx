@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Typography } from "../../typography/typography";
 
@@ -73,7 +73,7 @@ export function WizardStepper({
     <nav
       aria-label={label}
       className={cn(
-        "flex flex-col gap-4 rounded-md border border-border bg-card px-5 py-[18px]",
+        "flex flex-col gap-4 rounded-md border border-border bg-card px-5 py-[18px] shadow-xs",
         className,
       )}
       data-slot="wizard-stepper"

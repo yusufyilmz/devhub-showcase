@@ -8,6 +8,7 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 
 | Guide | Read it for |
 | --- | --- |
+| [PageForge](../../packages/pageforge/README.md#where-to-make-changes) | Site, page and section builders, saving, publication and [where code belongs](../conventions.md#pageforge) |
 | [Personal workspaces](multiuser-cvs.md) | Profile setup, publication, and private downloads |
 | [Google login](google-login.md) | Supabase Google sign-in and workspace access |
 | [Google profile import](google-profile-import.md) | Optional import of a Google profile |

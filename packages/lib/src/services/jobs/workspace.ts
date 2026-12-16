@@ -70,6 +70,7 @@ export function createJobWorkspaceService({
     z.object({ action: z.literal("open"), id: jobId }),
     z.object({ action: z.literal("draft"), id: jobId }),
     z.object({ action: z.literal("editDraft"), draft: applicationDraft, id: jobId }),
+    z.object({ action: z.literal("pushStatus"), endpoint: z.url().max(2048) }),
     z.object({ action: z.literal("subscribe"), subscription: z.unknown() }),
     z.object({ action: z.literal("unsubscribe"), endpoint: z.url().max(2048) }),
   ]);
@@ -510,6 +511,17 @@ export function createJobWorkspaceService({
           ),
         );
         break;
+      }
+      case "pushStatus": {
+        const device = dataOrThrow(
+          await jobsServiceClient()
+            .from("job_push_devices")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("id", subscriptionFingerprint(command.endpoint))
+            .maybeSingle(),
+        );
+        return { registered: Boolean(device) };
       }
       case "subscribe":
       case "unsubscribe":

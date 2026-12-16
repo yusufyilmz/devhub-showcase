@@ -7,10 +7,11 @@ import { useFormStatus } from "react-dom";
 
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 
+import { cn } from "@shared/theme/cn";
+
 import { Button } from "../../actions/button";
 import { Background } from "../../layout/background";
 import { Separator } from "../../layout/separator";
-import { cn } from "../../theme/cn";
 import { Input } from "../input";
 import { Label } from "../label";
 

@@ -1,8 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 import { storage } from "@shared/config/storage";
-import { themeOptions } from "@shared/config/theme";
-import { themeStorage } from "@shared/runtime/storage";
+import { appearanceOptions, effectOptions } from "@shared/config/theme";
+import { themePreferenceAliases, themeStorage } from "@shared/runtime/storage";
 
 test("keeps saved guest appearance across reloads and tabs", async ({ page }) => {
   await page.addInitScript(
@@ -46,23 +46,38 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator("select, details")).toHaveCount(0);
-  for (const [key, values] of Object.entries(themeOptions)) {
-    if (key === "accent" || key === "mode") continue;
-    await expect(dialog.locator(`[data-options="${key}"] button`)).toHaveCount(values.length + 1);
+  const brand = dialog.getByRole("group", { name: "Brand palette" });
+  const portfolio = dialog.getByRole("radiogroup", { name: "Portfolio preset" });
+  const pickers: Record<string, Locator> = {
+    brand: brand.getByRole("radio"),
+    companion: dialog.getByRole("group", { name: "Companion" }).getByRole("radio"),
+    "portfolio-theme": portfolio.getByRole("radio"),
+    theme: dialog.getByRole("group", { name: "Interface theme" }).getByRole("button"),
+  };
+  for (const [key, values] of Object.entries(appearanceOptions)) {
+    if (key === "accent" || key === "mode" || Object.hasOwn(effectOptions, key)) continue;
+    // Legacy aliases are accepted when reading saved preferences but aren't separate choices.
+    const options = values.filter(
+      (value) => !Object.hasOwn(themePreferenceAliases[key] ?? {}, value),
+    );
+    const controls = pickers[key] ?? dialog.locator(`[data-options="${key}"] button`);
+    await expect(controls).toHaveCount(options.length + 1);
   }
-  await dialog.getByRole("button", { name: "Interface theme: studio" }).click();
+  await dialog.getByRole("button", { name: "Interface theme: Studio" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "studio");
-  await page.getByRole("button", { exact: true, name: "Palette: pink" }).click();
+  await brand.getByText("Pink", { exact: true }).click();
+  await expect(brand.getByRole("radio", { name: "Pink" })).toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "pink");
   await expect(page.locator("html")).toHaveAttribute("data-brand", "pink");
-  await page.getByRole("button", { exact: true, name: "Theme: gloom" }).click();
+  await portfolio.getByText("Gloom", { exact: true }).click();
+  await expect(portfolio.getByRole("radio", { name: "Gloom" })).toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", "gloom");
-  await page.getByRole("button", { exact: true, name: "Border: thick" }).click();
+  await dialog.getByRole("button", { exact: true, name: "Border: Thick" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-border", "thick");
-  await page.getByRole("button", { exact: true, name: "Border: Page default" }).click();
-  await page.getByRole("button", { exact: true, name: "Spacing: spacious" }).click();
-  await page.getByRole("button", { exact: true, name: "Corners: pill" }).click();
-  await page.getByRole("button", { exact: true, name: "Font: serif" }).click();
+  await dialog.getByRole("button", { exact: true, name: "Border: Page default" }).click();
+  await dialog.getByRole("button", { exact: true, name: "Spacing: Spacious" }).click();
+  await dialog.getByRole("button", { exact: true, name: "Corners: Pill" }).click();
+  await dialog.getByRole("button", { exact: true, name: "Font: Editorial Serif" }).click();
   await expect(page.locator("body")).toHaveCSS("font-family", /Georgia/);
   await expect(page.locator("html")).toHaveAttribute("data-spacing", "spacious");
   await expect(page.locator("html")).toHaveAttribute("data-accent", "pink");
@@ -86,37 +101,52 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
   await expect(
-    page.getByRole("button", { exact: true, name: "Spacing: spacious" }),
+    dialog.getByRole("button", { exact: true, name: "Spacing: Spacious" }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Reset appearance" }).click();
+  await dialog.getByText("Reset appearance", { exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "cyan");
   await expect(page.locator("html")).not.toHaveAttribute("data-portfolio-theme");
 });
 
-test("portfolio swatches match their applied accent in light and dark", async ({ page }) => {
-  await page.goto("/portfolios/examples/maya-chen");
-  await page.getByRole("button", { name: "Appearance controls" }).click();
-  await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
+for (const mode of ["light", "dark"]) {
+  test(`portfolio swatches match their applied accent in ${mode} mode`, async ({ page }) => {
+    await page.goto("/portfolios/examples/maya-chen");
+    await page.getByRole("button", { name: "Appearance controls" }).click();
+    await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
 
-  const root = page.locator("html");
-  const dialog = page.getByRole("dialog");
-  const palettes = themeOptions.brand;
-  for (const mode of ["light", "dark"]) {
+    const root = page.locator("html");
+    const dialog = page.getByRole("dialog");
+    const brand = dialog.getByRole("group", { name: "Brand palette" });
+    const palettes = appearanceOptions.brand;
     await dialog.getByRole("button", { name: `Mode: ${mode}` }).click();
     await expect(root).toHaveAttribute("data-mode", mode);
     const colors = new Set<string>();
     for (const palette of palettes) {
-      const choice = dialog.getByRole("button", { exact: true, name: `Palette: ${palette}` });
-      const swatch = choice.locator('[data-kind="brand"]');
+      const choice = brand.getByRole("radio", { name: palette });
+      const swatch = brand.locator(`[data-brand="${palette}"]`);
+      await expect(swatch).toHaveAttribute("data-mode", mode);
       const color = await swatch.evaluate((node) => getComputedStyle(node).backgroundColor);
       expect(color).not.toBe("rgba(0, 0, 0, 0)");
       colors.add(color);
-      await choice.click();
+      await swatch.click();
+      await expect(choice).toBeChecked();
       await expect(root).toHaveAttribute("data-accent", palette);
       await expect(root).toHaveAttribute("data-portfolio-theme", "paper");
-      await expect(choice).toHaveCSS("border-top-color", color);
+      // Resolve the page's actual accent as a browser color, independently of the picker.
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const probe = document.createElement("span");
+            probe.style.backgroundColor = "var(--primary)";
+            document.body.append(probe);
+            const applied = getComputedStyle(probe).backgroundColor;
+            probe.remove();
+            return applied;
+          }),
+        )
+        .toBe(color);
       await expect(swatch).toHaveCSS("background-color", color);
     }
     expect(colors.size).toBe(palettes.length);
-  }
-});
+  });
+}

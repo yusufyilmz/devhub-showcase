@@ -1,0 +1,28 @@
+.portfolio-inner {
+  display: grid;
+  gap: var(--spacing-2xl);
+  width: 100%;
+  max-width: 1200px;
+  padding-block-end: var(--spacing-2xl);
+  padding-inline: 22px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .portfolio-inner {
+    gap: var(--spacing-3xl);
+    padding-block-end: var(--spacing-3xl);
+    padding-inline: 40px;
+  }
+}
+
+.portfolio-main [data-reveal-toggle] {
+  font-size: 0.75rem;
+  color: var(--foreground);
+}
+
+.portfolio-main [data-reveal-toggle][aria-expanded="true"],
+.portfolio-main [data-reveal-toggle]:focus-visible {
+  color: var(--card-foreground);
+  background-color: var(--card);
+}

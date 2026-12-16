@@ -25,8 +25,8 @@ Lua results become booleans (`1` allowed, `0` refused). The Lua constants in the
 ## Call sites
 
 - Visitor limits: `packages/assistant/src/chat/visitor/main-portfolio-chat.ts` and `packages/assistant/src/chat/visitor/premium-portfolio-chat.ts`.
-- CV imports: `apps/my-dev-studio/services/cv-import/cv-import.ts`.
-- Studio/job assistant: `apps/my-dev-studio/services/assistant/studio-assistant.ts`.
+- CV imports: `apps/my-dev-studio/src/features/cv/cv-import.ts`.
+- Studio/job assistant: `apps/my-dev-studio/src/features/assistant/studio-assistant.ts`.
 
 ## Other owners
 

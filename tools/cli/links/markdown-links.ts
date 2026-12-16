@@ -469,6 +469,25 @@ function anchorIssue(
   return `Heading/HTML anchor #${fragment} does not exist`;
 }
 
+function localTarget(root: string, file: string, pathname: string): string {
+  if (!pathname) return file;
+  return pathname.startsWith("/")
+    ? path.resolve(root, `.${pathname}`)
+    : path.resolve(path.dirname(file), pathname);
+}
+
+/** An unchanged guide can lose a link when a target is removed or a heading changes. */
+export function affectedLinkSources(files: string[], root: string, targets: string[]): string[] {
+  const changed = new Set(targets.map((target) => path.resolve(root, target)));
+  return files.filter((file) =>
+    extractLinks(fs.readFileSync(file, "utf8")).some(({ url }) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) return false;
+      const decoded = decodeLocalUrl(url);
+      return decoded?.pathname && changed.has(localTarget(root, file, decoded.pathname));
+    }),
+  );
+}
+
 function localLinkMessage(
   link: LinkOccurrence,
   file: string,
@@ -481,12 +500,7 @@ function localLinkMessage(
   if (/[{}]/.test(link.url)) return undefined;
   const decoded = decodeLocalUrl(link.url);
   if (!decoded) return "Invalid URL encoding";
-  const target = decoded.pathname
-    ? path.resolve(
-        decoded.pathname.startsWith("/") ? root : path.dirname(file),
-        decoded.pathname.startsWith("/") ? `.${decoded.pathname}` : decoded.pathname,
-      )
-    : file;
+  const target = localTarget(root, file, decoded.pathname);
   if (!isWithin(root, target)) return "Target escapes --root";
   if (!fs.existsSync(target)) return "Target does not exist";
   const real = fs.realpathSync(target);

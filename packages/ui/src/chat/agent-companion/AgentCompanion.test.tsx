@@ -7,6 +7,14 @@ import { AgentCompanion } from "./AgentCompanion";
 describe("AgentCompanion", () => {
   afterEach(cleanup);
 
+  it("uses a real named link for a chat destination and keeps the dock controls", () => {
+    render(<AgentCompanion href="/alex/chat" name="Portfolio assistant" />);
+    const link = screen.getByRole("link", { name: "Portfolio assistant" });
+    expect(link.getAttribute("href")).toBe("/alex/chat");
+    expect(link.getAttribute("draggable")).toBe("false");
+    expect(screen.getByRole("button", { name: "Resize companion" })).toBeTruthy();
+  });
+
   it("names the assistant, opens it when pressed and shows its notice", () => {
     const onOpen = vi.fn();
     const { container } = render(

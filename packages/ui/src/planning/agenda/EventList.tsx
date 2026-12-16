@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@shared/theme/cn";
 
 import { Card } from "../../cards/card";
 import { Typography } from "../../typography/typography";

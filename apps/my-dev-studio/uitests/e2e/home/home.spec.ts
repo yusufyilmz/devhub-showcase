@@ -62,10 +62,7 @@ test("homepage introduces PageForge and starts page creation", async ({ page }) 
     "href",
     "#examples",
   );
-  await page
-    .getByRole("link", { name: /^Create a page/ })
-    .first()
-    .click();
+  await page.locator(".home-hero").getByRole("link", { name: "Create your website" }).click();
   await expect(page).toHaveURL("/login?next=%2Fstudio%2Fsites%2Fnew");
 });
 
@@ -95,6 +92,26 @@ test("preview supports keyboard tabs and accent selection", async ({ page }) => 
   );
 });
 
+test("the section gallery follows the preview controls and returns keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("/#themes");
+  await page.locator("#themes").getByRole("radio", { name: "magenta" }).click();
+  const library = page.locator("#section-library");
+  await expect(library.locator(".home-section-frame")).toHaveAttribute(
+    "data-preview-accent",
+    "magenta",
+  );
+  const trigger = library.getByRole("button", { name: "Open section gallery" });
+  await trigger.click();
+  const gallery = page.getByRole("dialog");
+  await expect(gallery.getByText(/^01 \/ /)).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(gallery.getByText(/^02 \/ /)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});
+
 test("Platform defaults to dark and an explicit light choice survives navigation and reload", async ({
   page,
 }) => {
@@ -103,7 +120,7 @@ test("Platform defaults to dark and an explicit light choice survives navigation
   await expect(root).toHaveAttribute("data-theme", "platform");
   await expect(root).toHaveAttribute("data-mode", "dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 17, 27)");
-  await expect(page.locator(".home-hero-background")).toHaveCSS(
+  await expect(page.locator('.home-hero-background [data-layer="gradient"]')).toHaveCSS(
     "background-image",
     /radial-gradient/,
   );
@@ -146,11 +163,11 @@ test("Platform appearance clears when navigating to a portfolio example and retu
 test("FAQs expand and the layout fits the viewport", async ({ page }) => {
   await page.goto("/");
   const question = page.getByRole("button", {
-    name: /details for Is my portfolio public as soon as I sign up\?/,
+    name: /details for Is my site public as soon as I sign up\?/,
   });
   await question.click();
   await expect(question).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText(/Your portfolio starts private/)).toBeVisible();
+  await expect(page.getByText(/New pages and portfolios start private/)).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
@@ -162,7 +179,9 @@ test("portfolio preview stays straight and matches the active theme and accent",
   await page.goto("/");
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
-  await page.getByRole("button", { exact: true, name: "Accent: emerald" }).click();
+  const palettePicker = page.getByRole("group", { name: "Brand palette" });
+  await palettePicker.getByText("Emerald", { exact: true }).click();
+  await expect(palettePicker.getByRole("radio", { name: "Emerald" })).toBeChecked();
   await page.keyboard.press("Escape");
   const preview = page.locator("#preview .home-preview-browser");
   const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
@@ -175,7 +194,7 @@ test("portfolio preview stays straight and matches the active theme and accent",
     const palette = getThemePalette("studio", mode);
     await expect(preview).toHaveCSS("background-color", rgb(palette.surface));
     await expect(preview).toHaveCSS("color", rgb(palette.text));
-    await expect(page.locator(".home-preview-chrome")).toHaveCSS(
+    await expect(preview.locator(".home-preview-chrome")).toHaveCSS(
       "background-color",
       rgb(palette.soft),
     );
@@ -202,7 +221,7 @@ test("portfolio preview stays straight and matches the active theme and accent",
 test("homepage effects preserve the backdrop and controls in reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const backdrop = page.locator('[data-slot="background"][data-effect="aurora"]');
+  const backdrop = page.locator('.home-hero-background [data-background-effect="aurora"]');
   const heroTitle = page.getByRole("heading", { level: 1 });
   await expect(heroTitle).toHaveCSS("animation-name", "home-enter");
   expect(

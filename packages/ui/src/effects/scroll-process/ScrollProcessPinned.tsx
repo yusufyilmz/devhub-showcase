@@ -3,7 +3,6 @@
 
 import { type RefObject, useEffect, useRef, useState } from "react";
 
-import { cn } from "cn";
 import {
   domAnimation,
   LazyMotion,
@@ -12,6 +11,8 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+
+import { cn } from "@shared/theme/cn";
 
 import { motionDurations, motionEasings } from "../../motion/tokens";
 import { Typography } from "../../typography/typography";

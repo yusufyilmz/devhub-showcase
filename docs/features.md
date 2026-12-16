@@ -32,6 +32,8 @@ New owners and existing owners using **Start from scratch** enter the same setup
 
 The signed-in [profile menu](testing/manual-testing.md#profile-menu) provides account navigation. Studio appearance and companion preferences sync with the signed-in account once the preferences migration is applied. Saved portfolio appearance is controlled in the portfolio editor. The companion feature guide tracks progress for signed-in users. See [appearance](testing/manual-testing.md#appearance) and the [companion guide](testing/manual-testing.md#companion-feature-guide).
 
+[Agent Companion](testing/manual-testing.md#agent-companion) offers public help on the homepage. Members can open Studio chat and review their own new Job Hunter alerts. Hide, restore, recolor or resize the robot from Appearance. Tips and alerts run without a model. Free chat uses Redis and the editor model for up to two successful replies per UTC day (80 words in, 150 out). Pro owners can preview account settings and private PageForge edits, then cancel or confirm. Page edits require PageForge and its local migrations. Publishing remains separate.
+
 Code: portfolio setup and the companion are shared Studio compositions in `@shared/assistant`. Studio account preferences use `/api/account-preferences` and are stored separately from saved portfolio appearance.
 
 ## Job Hunter and LinkedIn alerts
@@ -40,7 +42,7 @@ Confirmed owners can use `/studio/jobs` to keep private saved searches, matches,
 
 LinkedIn email alerts can be forwarded to a private inbox when the inbound relay is configured. Owners review imported links and choose what to keep. A reviewed job can be saved without a score. See [LinkedIn alert setup and verification](testing/manual-testing.md#linkedin-job-alerts).
 
-Code: the Job Hunter UI lives in `packages/assistant/src/portfolio/components/jobs`. The Studio app owns `/studio/jobs`, `/api/jobs`, and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`.
+Code: the Job Hunter UI lives in `packages/pageforge/src/editor/portfolio/jobs`. The Studio app owns `/studio/jobs`, `/api/jobs`, and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`.
 
 ## Personal workspaces and sharing
 
@@ -126,9 +128,9 @@ With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/s
 
 The theme preview (Portfolio/CV tabs, eight themes, accents) and the section explorer share one demo theme and accent; the explorer renders registered sections with their supported layouts. These are local demos and never save changes.
 
-Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/services/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
+Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/src/features/platform/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
 
-Homepage routes and metadata live under `apps/my-dev-studio/app`. Update the [English](../packages/i18n/src/messages/en/home.ts) and [Turkish](../packages/i18n/src/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
+Homepage routes and metadata live under `apps/my-dev-studio/src/app`. Update the [English](../packages/i18n/src/messages/en/home.ts) and [Turkish](../packages/i18n/src/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
 
 ## Search and public branding
 

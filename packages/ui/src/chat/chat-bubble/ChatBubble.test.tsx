@@ -22,6 +22,13 @@ describe("ChatBubble", () => {
     expect(screen.getByText("Saved").classList.contains("bg-primary/5")).toBe(true);
   });
 
+  it("uses a lighter shadow on sent messages than on received messages", () => {
+    const { rerender } = render(<ChatBubble>Received</ChatBubble>);
+    expect(screen.getByText("Received").classList.contains("shadow-sm")).toBe(true);
+    rerender(<ChatBubble variant="sent">Sent</ChatBubble>);
+    expect(screen.getByText("Sent").classList.contains("shadow-xs")).toBe(true);
+  });
+
   it("opts in to arrival motion without remounting during streaming", () => {
     const { rerender } = render(<ChatBubble>History</ChatBubble>);
     expect(screen.getByText("History").hasAttribute("data-arriving")).toBe(false);

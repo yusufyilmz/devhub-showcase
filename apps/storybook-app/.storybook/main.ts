@@ -3,8 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { withSectionLibrary } from "./legacy/section-library-indexer.ts";
-import { previewStylesheet, storyGlobs, usesLegacyUI } from "./story-scope.ts";
+import { storyGlobs } from "./story-scope.ts";
 import { skipExtraSnapshots } from "./tooling/chromatic-default-stories.ts";
 import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
@@ -27,6 +26,10 @@ const guideOrder = [
   "storybook-foundations--visual-effects",
   "storybook-foundations--motion",
   "storybook-foundations--themes",
+  "pageforge-start-here--start-here",
+  "apps-my-dev-studio-views-pageforge-site-builder--pages",
+  "apps-my-dev-studio-views-pageforge-site-builder--page-editor",
+  "apps-my-dev-studio-views-pageforge-site-builder--section-editor",
 ];
 
 function guideRank(id: string) {
@@ -47,9 +50,8 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-vitest"),
     getAbsolutePath("@storybook/addon-a11y"),
   ],
-  experimental_indexers: usesLegacyUI(scope) ? withSectionLibrary : undefined,
   framework: getAbsolutePath("@storybook/react-vite"),
-  previewAnnotations: usesLegacyUI(scope) ? [`${storybookDir}legacy/providers.tsx`] : [],
+  previewAnnotations: scope === "combined" ? [`${storybookDir}providers.tsx`] : [],
   staticDirs: [
     { from: "../../../packages/ui/src/assets/examples", to: "/examples" },
     { from: artworkDir, to: "/artwork" },
@@ -57,9 +59,10 @@ const config: StorybookConfig = {
   stories: storyGlobs(scope),
   storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
   async viteFinal(config) {
-    config.cacheDir = usesLegacyUI(scope)
-      ? "node_modules/.vite/storybook-old"
-      : "node_modules/.vite/storybook-ui";
+    config.cacheDir =
+      scope === "combined"
+        ? "node_modules/.vite/storybook-combined"
+        : "node_modules/.vite/storybook-ui";
     config.resolve ??= {};
     const alias = config.resolve.alias;
     const existing = Array.isArray(alias)
@@ -68,17 +71,15 @@ const config: StorybookConfig = {
           typeof replacement === "string" ? [{ find, replacement }] : [],
         );
     config.resolve.alias = [
-      {
-        find: "storybook-scope.css",
-        replacement: fileURLToPath(new URL(previewStylesheet(scope), import.meta.url)),
-      },
       // Let Vite bundle CSS artwork URLs for builds hosted under a subpath.
       { find: "/artwork", replacement: artworkDir },
       ...existing,
       ...getMonorepoAliases(),
-      // Studio view stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).
-      { find: /^@\/views\//, replacement: `${studioDir}views/` },
-      { find: /^@\/services\//, replacement: `${studioDir}services/` },
+      // Studio stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).
+      { find: /^@\/components\//, replacement: `${studioDir}src/components/` },
+      { find: /^@\/features\//, replacement: `${studioDir}src/features/` },
+      { find: /^@\/lib\//, replacement: `${studioDir}src/lib/` },
+      { find: "@/env", replacement: `${studioDir}src/lib/env.ts` },
       { find: "next/font/google", replacement: nextFontGoogle },
       { find: "next/image", replacement: nextImage },
       { find: "next/link", replacement: nextLink },

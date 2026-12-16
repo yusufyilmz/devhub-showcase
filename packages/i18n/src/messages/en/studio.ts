@@ -24,6 +24,14 @@ export const studioEn = {
     save: "The draft could not be saved. Try again.",
     title: "Page title",
   },
+  draftRecovery: {
+    back: "All sites",
+    description:
+      "Your saved draft is unchanged. Editing and preview are unavailable until Studio can read this version.",
+    retry: "Try again",
+    title: "Studio can’t open this draft",
+    warning: "This draft uses an unsupported format.",
+  },
   home: {
     account: "Account settings",
     allSites: "All sites",
@@ -78,6 +86,19 @@ export const studioEn = {
     signOutError: "Could not sign out. Try again.",
     studioAssistant: "Studio assistant",
     trello: "Trello boards",
+  },
+  sectionLayouts: {
+    accordion: "Accordion",
+    cards: "Cards",
+    carousel: "Carousel",
+    faq: "Questions and answers",
+    faqLayout: "FAQ layout",
+    featured: "Featured",
+    gallery: "Gallery",
+    galleryLayout: "Gallery layout",
+    grid: "Grid",
+    masonry: "Masonry",
+    tabs: "Tabs",
   },
   shell: {
     examples: "Examples",

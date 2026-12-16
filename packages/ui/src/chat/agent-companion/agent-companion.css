@@ -1,5 +1,5 @@
 /*
- * AgentCompanion, ported from the live @shared/ui_old companion and the Figma interaction review.
+ * AgentCompanion, shared companion styles from the Figma interaction review.
  * Layout and docking need custom properties, so they live here; colours use theme tokens only.
  * Decorative motion multiplies by --motion-decor, which the motion preference sets to 0.
  */
@@ -38,6 +38,19 @@
   z-index: 55;
   justify-items: center;
   width: var(--agent-width);
+}
+
+[data-slot="agent-companion"][data-zoom] {
+  --agent-width: max(var(--agent-size), 182px);
+}
+[data-companion] [data-slot="agent-avatar"] {
+  --primary: var(--companion-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="agent-companion"],
+  [data-slot="agent-companion"] * {
+    --motion-decor: 0;
+  }
 }
 
 /* The launcher is the robot itself: no pill, no border. */

@@ -1,9 +1,17 @@
 export {
+  DayAgenda,
+  type DayAgendaProps,
+} from "./DayAgenda";
+export {
   type CalendarEvent,
   EventCalendar,
   type EventCalendarProps,
   type EventCalendarView,
 } from "./EventCalendar";
+export {
+  MonthGrid,
+  type MonthGridProps,
+} from "./MonthGrid";
 export {
   SchedulingDayCell,
   type SchedulingDayCellPresentation,
