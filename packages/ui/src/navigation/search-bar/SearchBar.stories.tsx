@@ -100,6 +100,9 @@ export const Idle: Story = {
   parameters: filterDesign,
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole("searchbox");
+    await expect(field.closest('[data-slot="search-bar"]')).toHaveClass("shadow-xs");
+    const chip = canvas.getByRole("button", { name: "Media" }).closest('[data-slot="tag"]');
+    await expect(chip).toHaveClass("shadow-sm");
     await userEvent.type(field, "gallery");
     await userEvent.click(canvas.getByRole("button", { name: "Media" }));
     await expect(canvas.getByRole("status")).toHaveTextContent("Media filter active");

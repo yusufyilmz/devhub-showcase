@@ -5,6 +5,7 @@ import { companionEdit } from "./companion-edit";
 const mock = vi.hoisted(() => ({
   account: vi.fn(),
   billing: vi.fn(),
+  builder: vi.fn(),
   manage: vi.fn(),
   page: vi.fn(),
   save: vi.fn(),
@@ -25,6 +26,7 @@ vi.mock("@shared/lib/services/pageforge-drafts", () => ({
       { handle: "alex", id: "site", settings: { homePageId: "home", title: "Alex" } },
     ],
     managePage: mock.manage,
+    readBuilderRecord: mock.builder,
     readPage: mock.page,
     saveEdits: mock.sections,
   }),
@@ -44,6 +46,7 @@ const page = {
 describe("reviewed companion edits", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    mock.builder.mockResolvedValue(null);
     mock.workspace.mockResolvedValue({
       readProfile: async () => ({ id: "mine" }),
       user: { id: "alex" },
@@ -137,6 +140,40 @@ describe("reviewed companion edits", () => {
           }),
         ],
       }),
+      "companion",
     );
+  });
+
+  it.each([
+    "Add section alex/work titled Intro",
+    "Update section alex/work #1 to About",
+    "Delete section alex/work #1",
+    "Rename page alex/work to Jobs",
+    input.message,
+  ])("redirects saved design changes to the builder: %s", async (message) => {
+    mock.builder.mockResolvedValue({ basePageRevision: 1, revision: 4 });
+    expect(await companionEdit({ ...input, message })).toMatchObject({
+      kind: "clarify",
+      summary: expect.stringContaining("Page Builder"),
+    });
+    expect(mock.builder).toHaveBeenCalledWith({ kind: "page", recordId: "page", siteId: "site" });
+    expect(mock.page).not.toHaveBeenCalled();
+    expect(mock.sections).not.toHaveBeenCalled();
+    expect(mock.manage).not.toHaveBeenCalled();
+  });
+  it("refuses confirmation when a design was saved after preview", async () => {
+    const command = { ...input, message: "Add section alex/work titled Hello" };
+    const review = await companionEdit(command);
+    if (review.kind !== "preview") throw new Error();
+    mock.builder.mockResolvedValue({ basePageRevision: 2, revision: 1 });
+    expect((await companionEdit({ ...command, confirm: true, ticket: review.ticket })).kind).toBe(
+      "clarify",
+    );
+    expect(mock.sections).not.toHaveBeenCalled();
+  });
+  it("fails closed when the design cannot be checked", async () => {
+    mock.builder.mockRejectedValue(new Error());
+    expect((await companionEdit(input)).kind).toBe("unavailable");
+    expect(mock.page).not.toHaveBeenCalled();
   });
 });

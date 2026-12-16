@@ -35,6 +35,22 @@ const categories = [
   "files",
 ] as const;
 
+function* issueFindings(issue: Record<string, unknown>) {
+  for (const category of categories) {
+    const entries = issue[category];
+    if (!Array.isArray(entries)) continue;
+    for (const entry of entries) {
+      const detail =
+        typeof entry === "string"
+          ? { name: entry }
+          : entry && typeof entry === "object"
+            ? (entry as Record<string, unknown>)
+            : {};
+      yield { category, file: issue.file, ...detail };
+    }
+  }
+}
+
 /** One normalized finding per issue; owners and engine metadata are not findings. */
 export function normalizeFindings(native: unknown): Record<string, unknown>[] {
   if (!native || typeof native !== "object") return [];
@@ -57,22 +73,28 @@ export function normalizeFindings(native: unknown): Record<string, unknown>[] {
     for (const row of report.issues) {
       if (!row || typeof row !== "object") continue;
       const issue = row as Record<string, unknown>;
-      for (const category of categories) {
-        const entries = issue[category];
-        if (!Array.isArray(entries)) continue;
-        for (const entry of entries) {
-          const detail =
-            typeof entry === "string"
-              ? { name: entry }
-              : entry && typeof entry === "object"
-                ? (entry as Record<string, unknown>)
-                : {};
-          add({ category, file: issue.file, ...detail });
-        }
-      }
+      for (const finding of issueFindings(issue)) add(finding);
     }
   }
   return findings;
+}
+
+function addNativeFindings(payload: Record<string, unknown>, native: unknown) {
+  if (
+    native &&
+    typeof native === "object" &&
+    Array.isArray((native as Record<string, unknown>).issues)
+  ) {
+    payload.findings = (native as Record<string, unknown>).issues;
+    payload.findingCount = (payload.findings as unknown[]).length;
+    payload.totalFiles = (native as Record<string, unknown>).totalFiles;
+    if (payload.engine === "links") payload.checks = (native as Record<string, unknown>).checks;
+    if (payload.engine === "docs-reachability") {
+      const details = native as Record<string, unknown>;
+      for (const key of ["scope", "entries", "warnings", "limitations"])
+        payload[key] = details[key];
+    }
+  } else payload.findings = native;
 }
 
 /** Project internal engine results into a stable, non-duplicated CLI payload. */
@@ -92,21 +114,7 @@ export function publicCheckReport(report: unknown): unknown {
     payload.findings = findings;
     payload.findingCount = findings.length;
   } else if (native !== undefined) {
-    if (
-      native &&
-      typeof native === "object" &&
-      Array.isArray((native as Record<string, unknown>).issues)
-    ) {
-      payload.findings = (native as Record<string, unknown>).issues;
-      payload.findingCount = (payload.findings as unknown[]).length;
-      payload.totalFiles = (native as Record<string, unknown>).totalFiles;
-      if (rest.engine === "links") payload.checks = (native as Record<string, unknown>).checks;
-      if (rest.engine === "docs-reachability") {
-        const details = native as Record<string, unknown>;
-        for (const key of ["scope", "entries", "warnings", "limitations"])
-          payload[key] = details[key];
-      }
-    } else payload.findings = native;
+    addNativeFindings(payload, native);
   }
   if (typeof diagnosticPath === "string") payload.diagnosticsFile = diagnosticPath;
   return payload;
@@ -115,50 +123,61 @@ export function publicCheckReport(report: unknown): unknown {
 function formatBaseConsole(report: unknown, pretty = true): string {
   const payload = publicCheckReport(report) as Record<string, unknown>;
   const lines = [String(payload.summary ?? "")];
-  if (payload.engine !== "knip" || !Array.isArray(payload.findings)) {
-    if (
-      Array.isArray(payload.findings) &&
-      ["links", "actionlint", "ai-quality", "docs-reachability"].includes(String(payload.engine))
-    ) {
-      if (payload.engine === "links" && payload.checks && typeof payload.checks === "object") {
-        const checks = payload.checks as Record<string, unknown>;
-        lines.push(
-          `Local validation: ${payload.totalFiles ?? 0} file(s), ${checks.localFindings ?? 0} finding(s)`,
-        );
-        lines.push(
-          checks.networkEnabled
-            ? `Network: ${checks.external ?? 0} external URL(s), ${checks.githubVerified ?? 0}/${checks.github ?? 0} GitHub paths verified`
-            : "Network: disabled (--no-external)",
-        );
-        if (payload.totalFiles === 0) lines.push("No documents selected; checks skipped.");
-      }
-      let previousFile: unknown;
-      const findings = [...payload.findings] as Record<string, unknown>[];
-      findings.sort(
-        (a, b) =>
-          String(a.file).localeCompare(String(b.file)) || Number(a.line ?? 0) - Number(b.line ?? 0),
-      );
-      for (const finding of findings) {
-        if (pretty && finding.file !== previousFile) {
-          lines.push(`\n${finding.file ?? "(unknown file)"}`);
-          previousFile = finding.file;
-        }
-        const location = finding.line ? `:${finding.line}` : "";
-        lines.push(
-          pretty
-            ? `  ${finding.severity} ${finding.rule}${location}: ${finding.message}`
-            : `${finding.file}${location}: ${finding.severity} ${finding.rule}: ${finding.message}`,
-        );
-      }
+  if (Array.isArray(payload.findings)) {
+    if (payload.engine === "knip") {
+      appendKnip(lines, payload.findings, pretty);
       return lines.join("\n");
     }
-    // Preserve existing duplicate-code details; only Knip's JSON blobs are replaced.
-    const original = report as Record<string, unknown>;
-    return String(original.summary ?? "");
+    if (
+      ["links", "actionlint", "ai-quality", "docs-reachability"].includes(String(payload.engine))
+    ) {
+      appendLinkChecks(lines, payload);
+      appendDiagnostics(lines, payload.findings, pretty);
+      return lines.join("\n");
+    }
   }
+  return String((report as Record<string, unknown>).summary ?? "");
+}
+
+function appendLinkChecks(lines: string[], payload: Record<string, unknown>) {
+  if (payload.engine === "links" && payload.checks && typeof payload.checks === "object") {
+    const checks = payload.checks as Record<string, unknown>;
+    lines.push(
+      `Local validation: ${payload.totalFiles ?? 0} file(s), ${checks.localFindings ?? 0} finding(s)`,
+    );
+    lines.push(
+      checks.networkEnabled
+        ? `Network: ${checks.external ?? 0} external URL(s), ${checks.githubVerified ?? 0}/${checks.github ?? 0} GitHub paths verified`
+        : "Network: disabled (--no-external)",
+    );
+    if (payload.totalFiles === 0) lines.push("No documents selected; checks skipped.");
+  }
+}
+
+function appendDiagnostics(lines: string[], entries: Record<string, unknown>[], pretty: boolean) {
   let previousFile: unknown;
-  for (const entry of payload.findings) {
-    const finding = entry as Record<string, unknown>;
+  const findings = [...entries];
+  findings.sort(
+    (a, b) =>
+      String(a.file).localeCompare(String(b.file)) || Number(a.line ?? 0) - Number(b.line ?? 0),
+  );
+  for (const finding of findings) {
+    if (pretty && finding.file !== previousFile) {
+      lines.push(`\n${finding.file ?? "(unknown file)"}`);
+      previousFile = finding.file;
+    }
+    const location = finding.line ? `:${finding.line}` : "";
+    lines.push(
+      pretty
+        ? `  ${finding.severity} ${finding.rule}${location}: ${finding.message}`
+        : `${finding.file}${location}: ${finding.severity} ${finding.rule}: ${finding.message}`,
+    );
+  }
+}
+
+function appendKnip(lines: string[], entries: Record<string, unknown>[], pretty: boolean) {
+  let previousFile: unknown;
+  for (const finding of entries) {
     if (pretty && finding.file !== previousFile) {
       lines.push(`\n${finding.file ?? "(unknown file)"}`);
       previousFile = finding.file;
@@ -170,7 +189,6 @@ function formatBaseConsole(report: unknown, pretty = true): string {
         : `${finding.file}${location} ${finding.category}: ${finding.name ?? "unused file"}`,
     );
   }
-  return lines.join("\n");
 }
 
 /** Always expose fix previews/status without leaking engine diagnostics. */

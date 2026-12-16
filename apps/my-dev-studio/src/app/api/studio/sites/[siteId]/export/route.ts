@@ -6,6 +6,8 @@ import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 
+const noStore = { "Cache-Control": "private, no-store" };
+
 type Context = { params: Promise<{ siteId: string }> };
 
 async function download(context: Context, includesContent: boolean) {
@@ -25,15 +27,34 @@ async function download(context: Context, includesContent: boolean) {
   if (pages.some((page) => !page))
     return Response.json(
       { error: "The site changed during export. Retry from site settings." },
-      { status: 409 },
+      { headers: noStore, status: 409 },
     );
+  // The v1 transfer schema cannot represent grouped pages or site design records.
+  try {
+    const designs = await Promise.all([
+      drafts.readBuilderRecord({ kind: "site", recordId: siteId, siteId }),
+      ...list.map(({ id }) => drafts.readBuilderRecord({ kind: "page", recordId: id, siteId })),
+    ]);
+    if (designs.some((design) => design !== null))
+      return Response.json(
+        {
+          error:
+            "This site has a saved Page Builder design that the export format cannot preserve. No file was created.",
+        },
+        { headers: noStore, status: 409 },
+      );
+  } catch {
+    return Response.json(
+      { error: "Could not check saved designs. Retry from site settings." },
+      { headers: noStore, status: 503 },
+    );
+  }
   const payload = JSON.stringify(
     createPageForgeTransfer(
       { pages: pages.filter((page) => page !== null), settings: site.settings },
       includesContent,
     ),
   );
-  const noStore = { "Cache-Control": "private, no-store" };
   if (new TextEncoder().encode(payload).length > pageForgeTransferByteLimit)
     return Response.json(
       { error: "The export exceeds 500 KB." },

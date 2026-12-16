@@ -37,7 +37,13 @@ export function AgentAvatar({
   return (
     <svg
       aria-hidden="true"
-      className={cn("size-full overflow-visible [filter:drop-shadow(var(--shadow-sm))]", className)}
+      className={cn(
+        "size-full overflow-visible",
+        activity === "thinking" || activity === "writing"
+          ? "[filter:drop-shadow(var(--shadow-md))]"
+          : "[filter:drop-shadow(var(--shadow-sm))]",
+        className,
+      )}
       data-activity={activity}
       data-agent={agent}
       data-part="body"

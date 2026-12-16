@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "./AgentAvatar";
 
@@ -36,6 +37,14 @@ export const Default: Story = {
 };
 
 export const Variants: Story = {
+  play: async ({ canvasElement }) => {
+    for (const activity of ["thinking", "writing", "happy"]) {
+      const avatar = canvasElement.querySelector(`[data-activity="${activity}"]`);
+      await expect(avatar?.getAttribute("class")).toContain(
+        activity === "happy" ? "--shadow-sm" : "--shadow-md",
+      );
+    }
+  },
   render: () => (
     <div className="grid grid-cols-6 gap-3">
       {agents.flatMap((agent) =>

@@ -93,6 +93,11 @@ export const Default: Story = {
 /** A feature tip as a speech bubble pointing at the robot, with the unread dot. */
 export const FeatureTip: Story = {
   args: { notice: tip },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('[data-slot="agent-notice"]')).toHaveClass(
+      "shadow-md",
+    );
+  },
   render: (args) => (
     <div className="flex justify-end pt-48">
       <AgentCompanion {...args} />

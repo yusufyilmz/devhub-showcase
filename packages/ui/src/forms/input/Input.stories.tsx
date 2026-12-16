@@ -30,6 +30,7 @@ export const LeadingIcon: Story = {
   args: { "aria-label": "Find a project", icon: <Search />, placeholder: "Find a project" },
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole("textbox", { name: "Find a project" });
+    await expect(field).toHaveClass("shadow-md");
     await userEvent.type(field, "Services");
     await expect(field).toHaveFocus();
     await expect(field).toHaveValue("Services");

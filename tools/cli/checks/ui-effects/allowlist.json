@@ -243,5 +243,45 @@
     "component": "navigation/sidebar",
     "effect": "glow",
     "reason": "The expanded and collapsed rails at 951:19623 are flat with a separator. Glow does not belong to the navigation rail."
+  },
+  {
+    "component": "chat/chat-input",
+    "effect": "shadow-xs",
+    "reason": "The nested Control in 990:20361 is transparent. ChatInput.stories.tsx checks the single shadow-md on the composer around the unstyled textarea."
+  },
+  {
+    "component": "forms/calendar:DatePicker",
+    "effect": "shadow-sm",
+    "reason": "The elevation guide overrides 240:4173 with shadow-lg on the calendar surface. DatePicker.test.tsx covers it."
+  },
+  {
+    "component": "forms/input",
+    "effect": "shadow-xs",
+    "reason": "In 199:2228 only the transparent control inside the textarea carries xs. The native field owns one md shadow, shared with the single-line control."
+  },
+  {
+    "component": "layout/header",
+    "effect": "shadow-sm",
+    "reason": "In 713:5616 only the action buttons use sm. Header.stories.tsx checks the supplied Sign in button. The header keeps its separate scroll treatment."
+  },
+  {
+    "component": "navigation/language-selector",
+    "effect": "shadow-md",
+    "reason": "The elevation guide raises the floating locale menu in 709:5297 to xl. LanguageSelector.stories.tsx checks the open menu."
+  },
+  {
+    "component": "navigation/navigation-menu:NavigationMenuPanel",
+    "effect": "shadow-md",
+    "reason": "In 775:12600 md belongs to the featured card slot. NavigationMenu.stories.tsx checks the card and the separate xl viewport."
+  },
+  {
+    "component": "navigation/search-bar:SearchBarFilters",
+    "effect": "shadow-sm",
+    "reason": "In 868:18268 sm belongs to the Chip rendered by Tag. SearchBar.stories.tsx checks the chip and its xs frame."
+  },
+  {
+    "component": "planning/event-calendar",
+    "effect": "shadow-sm",
+    "reason": "The elevation guide overrides 801:16789 with shadow-md on the schedule. EventCalendar.test.tsx covers it."
   }
 ]

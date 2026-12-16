@@ -162,7 +162,13 @@ Keep layout wrappers, backgrounds, full-bleed artwork, editorial text and inline
 
 | Component kind | Shadow |
 | --- | --- |
-| Input, textarea, select trigger, checkbox, unchecked radio, OTP digit, date dropdown | `xs` |
+| Input, including its multiline variant | One `md` on the visible field. Unstyled controls inside ChatInput stay flat. |
+| Standalone Textarea, select trigger, checkbox, unchecked radio, OTP digit, date dropdown | `xs` |
+| SearchBar with filters | Frame `xs`, field `md`, Chip `sm` |
+| AgentAvatar, AssistantFeedbackItem and AgentCompanion | Avatar `md` when thinking or writing and `sm` otherwise. Feedback item `xs`. The companion notice owns `md`. |
+| LookPicker and PreviewFrame | Picker `md`, frame `lg` |
+| SortableList | Panel `sm`, dragged row `lg` until drop or cancellation |
+| ThemeCustomizer | Outer panel `sm`, appearance categories `xs` |
 | Slider thumb, switch thumb, resize handle | `sm` (resize handle `xs`) |
 | [DatePicker](../../packages/ui/src/forms/calendar/DatePicker.tsx) | Picker `lg`, [schedule](../../packages/ui/src/planning/event-calendar/EventCalendar.tsx) `md` by request. Figma uses `sm`. The inner dropdown controls keep `xs`. |
 | Standalone cards, including metric, project and all surfaced catalogue states | `md` |

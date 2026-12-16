@@ -26,8 +26,8 @@ export async function getPageForgeDrafts() {
     readSite: drafts.readSite.bind(drafts),
     restorePage: drafts.restorePage.bind(drafts),
     saveBuilderRecord: drafts.saveBuilderRecord.bind(drafts),
-    saveEdits: (scope: PageForgePageScope, edit: PageForgeEditRequest) =>
-      savePageForgeEdits(drafts, scope, edit),
+    saveEdits: (scope: PageForgePageScope, edit: PageForgeEditRequest, source?: "companion") =>
+      savePageForgeEdits(drafts, scope, edit, source),
     updateSiteSettings: drafts.updateSiteSettings.bind(drafts),
     usage: drafts.usage.bind(drafts),
   };

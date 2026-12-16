@@ -38,6 +38,14 @@ function List() {
 export const Ready: Story = {
   play: async ({ canvas, userEvent }) => {
     const handle = canvas.getByRole("button", { name: "Reorder Services" });
+    const row = handle.closest("li");
+    await expect(canvas.getByRole("list").parentElement).toHaveClass("shadow-sm");
+    await userEvent.pointer({ keys: "[MouseLeft>]", target: handle });
+    await expect(row).toHaveAttribute("data-dragging", "true");
+    await expect(row).toHaveClass("data-dragging:shadow-lg");
+    await userEvent.keyboard("{Escape}");
+    await userEvent.pointer({ keys: "[/MouseLeft]", target: handle });
+    await expect(row).not.toHaveAttribute("data-dragging");
     handle.focus();
     await userEvent.keyboard("{ArrowUp}");
     await expect(canvas.getByRole("status")).toHaveTextContent(

@@ -95,6 +95,42 @@ describe("Private builder storage", () => {
     }
   }, 30000);
 
+  it("rolls back companion writes when a builder record wins the race", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
+        site,
+        page,
+        draft,
+      ]);
+      await expect(
+        db.query("select public.save_site_page($1,$2,1,$3,$4,$5,'[]')", [
+          site,
+          page,
+          id(42),
+          { operations: [], source: "companion" },
+          { layout: "flow", placements: [], schemaVersion: 1, title: "Changed" },
+        ]),
+      ).rejects.toMatchObject({ code: "40001" });
+      for (const op of ["rename", "archive"]) {
+        await expect(
+          db.query("select public.reviewed_site_page_change($1,$2,$3,1,'Work','about')", [
+            site,
+            page,
+            op,
+          ]),
+        ).rejects.toMatchObject({ code: "40001" });
+      }
+      expect(
+        (await db.query("select revision,document->>'title' as title from public.site_pages")).rows,
+      ).toEqual([{ revision: 1, title: "Old" }]);
+      expect((await db.query("select revision from public.site_page_revisions")).rows).toEqual([]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("isolates owners, protects the original page and rejects stale or invalid writes", async () => {
     const db = new PGlite();
     try {

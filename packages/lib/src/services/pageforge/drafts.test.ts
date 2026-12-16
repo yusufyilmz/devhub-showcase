@@ -172,6 +172,25 @@ describe("PageForge draft service", () => {
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
+  it("marks companion writes for the database guard and replays the same request safely", async () => {
+    const request = { operations: edit.operations, source: "companion" };
+    mocks.from
+      .mockReturnValueOnce(pageQuery())
+      .mockReturnValueOnce(query(null))
+      .mockReturnValueOnce(pageQuery())
+      .mockReturnValueOnce(query({ request, revision: 3 }));
+    mocks.rpc.mockResolvedValueOnce({ data: { revision: 3 }, error: null });
+    const drafts = await getPageForgeDrafts();
+
+    await expect(drafts.saveEdits(scope, edit, "companion")).resolves.toEqual({ revision: 3 });
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      "save_site_page",
+      expect.objectContaining({ edit_request: request, expected_revision: 2 }),
+    );
+    await expect(drafts.saveEdits(scope, edit, "companion")).resolves.toEqual({ revision: 3 });
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
+  });
+
   it("rejects a stale edit before the atomic database write", async () => {
     mocks.from.mockReturnValueOnce(pageQuery()).mockReturnValueOnce(query(null));
     const drafts = await getPageForgeDrafts();

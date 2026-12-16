@@ -118,6 +118,18 @@ async function resolveTarget(
   }
   if (!page) return { question: "Which page? Use an existing page address in this workspace." };
   const scope = { pageId: page.id, siteId: site.id };
+  // This runs for both the preview and the signed confirmation. A saved design
+  // has its own section tree and revision, even if its base is stale.
+  const design = await drafts.readBuilderRecord({
+    kind: "page",
+    recordId: page.id,
+    siteId: site.id,
+  });
+  if (design !== null)
+    return {
+      question:
+        "This page has a saved design. Open Page Builder to edit it, or manage the page in Sites.",
+    };
   const draft = await drafts.readPage(scope);
   if (!draft || draft.slug !== slug) throw new Error("Page unavailable");
   return existingDraftChange(drafts, site, intent, page, scope, draft, label);
@@ -178,19 +190,23 @@ function existingDraftChange(
     });
     return {
       apply: (requestId) =>
-        drafts.saveEdits(scope, {
-          expectedRevision,
-          operations: [
-            {
-              index: placements.length,
-              presentation: { surface: "plain", variant: "prose", width: "contained" },
-              region: "main",
-              section,
-              type: "add",
-            },
-          ],
-          requestId,
-        }),
+        drafts.saveEdits(
+          scope,
+          {
+            expectedRevision,
+            operations: [
+              {
+                index: placements.length,
+                presentation: { surface: "plain", variant: "prose", width: "contained" },
+                region: "main",
+                section,
+                type: "add",
+              },
+            ],
+            requestId,
+          },
+          "companion",
+        ),
       summary: `${label} · Add text section “${title}” at the end of Main`,
       target,
     };
@@ -215,7 +231,11 @@ function existingDraftChange(
       };
   return {
     apply: (requestId) =>
-      drafts.saveEdits(scope, { expectedRevision, operations: [operation], requestId }),
+      drafts.saveEdits(
+        scope,
+        { expectedRevision, operations: [operation], requestId },
+        "companion",
+      ),
     destructive: deleting,
     summary: `${label} · ${description}`,
     target: [...target, placementId],

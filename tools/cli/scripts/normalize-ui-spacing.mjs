@@ -85,6 +85,14 @@ function rewriteClasses(text, aliases, stats, { start = true, end = true } = {})
   );
 }
 
+function* childNodes(node) {
+  for (const value of Object.values(node)) {
+    for (const child of Array.isArray(value) ? value : [value]) {
+      if (child && typeof child === "object" && "type" in child) yield child;
+    }
+  }
+}
+
 function rewriteCode(file, code, aliases, stats) {
   const plugins = [];
   if (/\.[cm]?tsx?$/.test(file)) plugins.push("typescript");
@@ -112,11 +120,7 @@ function rewriteCode(file, code, aliases, stats) {
       return;
     }
 
-    for (const value of Object.values(node)) {
-      for (const child of Array.isArray(value) ? value : [value]) {
-        if (child && typeof child === "object" && "type" in child) visit(child);
-      }
-    }
+    for (const child of childNodes(node)) visit(child);
   }
 
   visit(program);

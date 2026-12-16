@@ -36,7 +36,7 @@ export function AssistantFeedbackItem({
   return (
     <li
       className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-xl wrap-anywhere bg-card p-4 shadow-md inset-ring inset-ring-border",
+        "flex min-w-0 flex-col gap-2 rounded-xl wrap-anywhere bg-card p-4 shadow-xs inset-ring inset-ring-border",
         className,
       )}
       data-resolution={resolution}

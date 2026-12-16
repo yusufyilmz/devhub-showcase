@@ -32,7 +32,7 @@ export const contentEditorStyles = {
 
 export const sortableListStyles = {
   element1:
-    "sortable-panel min-w-0 [&>p]:my-sm [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground",
+    "sortable-panel min-w-0 rounded-xl bg-card p-sm shadow-sm [&>p]:my-sm [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground",
   element2:
     "sortable-list m-0 grid list-none gap-xs p-0 [&>li]:flex [&>li]:min-w-0 [&>li]:items-center [&>li]:gap-xs [&>li]:rounded-lg [&>li]:border [&>li]:border-border/75 [&>li]:bg-card [&>li]:px-sm [&>li]:py-xs [&>li[data-draggable]]:touch-none [&>li[data-dragging]]:cursor-grabbing [&>li[data-dragging]]:border-ring data-[content]:gap-md data-[content]:[&>li]:relative data-[content]:[&>li[data-draggable]]:touch-auto data-[content]:[&_.sortable-handle]:touch-none data-[content]:[&>li[data-drop=before]]:border-t-primary data-[content]:[&>li[data-drop=after]]:border-b-primary",
   element3:

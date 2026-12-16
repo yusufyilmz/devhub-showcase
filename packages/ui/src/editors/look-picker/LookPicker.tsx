@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@shared/theme/cn";
 import { portfolioAccents } from "@shared/types";
 
 import { PalettePicker, type PalettePickerProps } from "../../theme/palette-picker";
@@ -22,5 +23,13 @@ export function isLook(value: unknown): value is Look {
 }
 
 export function LookPicker({ label = "Look", ...props }: LookPickerProps) {
-  return <PalettePicker {...props} label={label} options={looks} variant="swatch" />;
+  return (
+    <PalettePicker
+      {...props}
+      className={cn("shadow-md", props.className)}
+      label={label}
+      options={looks}
+      variant="swatch"
+    />
+  );
 }

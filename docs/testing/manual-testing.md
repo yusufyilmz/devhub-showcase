@@ -10,7 +10,7 @@
 - [UI package promotion, Design Library pilot, catalogue links, picker and chat shadows, Display & Media, Collections, Collection Card, Feedback shadows, Background motion, Feedback, Navigation, Appearance controls, effect variables, scoped theme, icon defaults, Soft shadow contrast, overlay elevation and spacing](#ui-design-library-pilot)
 - [Storybook checks, artwork and grouped variant galleries](#ui-storybook-qa)
 - [Shared foundation and component styles](#shared-foundation-and-component-styles)
-- [UI v2 Figma visual parity](#ui-figma-visual-parity)
+- [UI v2 Figma visual parity and custom shadows](#ui-figma-visual-parity)
 - [UI v2 theme scopes and motion](#ui-foundations)
 - [UI v2 actions, toggles, segmented controls and unified Button](#ui-actions)
 - [UI v2 cards](#ui-cards)
@@ -32,7 +32,7 @@
 - [Scheduling, Board scrolling, selection, moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
 - [UI v2 navigation, WizardStepper and sidebar controls](#ui-navigation)
 - [Manual feature testing](#index)
-- [Agent Companion, builder notifications, guest chat, Free limits and Pro edits](#agent-companion)
+- [Agent Companion, builder notifications, guest chat, Free limits and reviewed Pro edits](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
 - [Saved private and published public AI knowledge](#ai-knowledge)
 - [AI change review, apply and undo — task 17](#ai-review)
@@ -103,7 +103,7 @@
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
 - [Studio routing, app pages and public site checks](#pageforge-studio-routing)
-- [PageForge import and export](#pageforge-transfer)
+- [PageForge transfer and saved designs](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
 - [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
@@ -357,6 +357,7 @@ Prerequisites: local fixture apps on ports 3100/3200, Storybook on 6006, and a f
 | 18 | [Free questions](http://localhost:3100/studio/chat) | `/studio/chat` | Ask 81 words, then send two valid questions. Try a third, a workspace change and a retry after a failed reply. | The counter shows 80 input words, 150 output words and the 00:00 UTC reset. Only two successful replies count. Workspace edits require Pro. | Desktop and mobile Chromium passed with simulated replies. An isolated Redis instance passed reservation, duplicate, expiry, failure and reset checks. Hosted provider **Not run**. |
 | 19 | [Pro edits](http://localhost:3100/studio/chat) | `/studio/chat` | Try “Switch to light theme”. Cancel, resend, apply and reload. With a private site named alex, try “Add section alex/work titled Intro” and “Delete section alex/work #1”. | The preview names the change. Cancel writes nothing. Only explicit confirmation changes the private draft. | Desktop and mobile Chromium passed settings, page and section changes through server actions using private fixture data. Hosted writes **Not run**. |
 | 20 | [Page review](http://localhost:3100/studio/chat) | `/studio/chat` | Preview “Delete page alex/work”. Rename the draft in a second tab before confirming. Try again after losing Pro or switching owners. | Stale or unauthorized changes fail. The page and its sections stay intact. | Local database tests rejected stale revisions and other owners. Action tests rejected expired access. |
+| 21 | [Saved design](http://localhost:3100/studio/chat) | `/studio/chat` | With Pro, preview “Add section alex/work titled Intro”. Save that page in Page Builder in a second tab before confirming. Try the command again. | Both attempts direct the owner to Page Builder. The design and underlying revision stay unchanged. | Local command and database tests passed. Browser check not run. |
 
 Validation on the PR branch: `pnpm check` passed, including all workspace typechecks. The two focused component files passed all four tests. Local Storybook Chromium checks passed again on current main at 1440px and 390px, with no browser errors. All six reactions rendered for all three characters. Reduced motion disabled all avatar animations. Captures are local artifacts under `artifacts/companion-pr`. `pnpm test` passed all 627 tests in 183 files. The MyDevStudio production build passed. The portfolio and Studio chat Playwright specs passed all four desktop and mobile fixture checks. Full provider/deployed verification remains pending.
 
@@ -2661,9 +2662,10 @@ Use [Sites](http://localhost:3001/studio/sites) with disposable accounts and a t
 1. Make a portfolio website publication with fictional About and Projects content. Edit those fields privately without updating the publication. Open **Import a site**, choose **Review published portfolio**, and confirm that the review shows the publicly available versions. Portfolio email, phone, private projects, CV variants and reviews stay in the portfolio.
 2. Select a private draft field and choose **Review selected draft fields**. Confirm that only the selected field contributes content. Edit it in the original workspace before applying and confirm the import asks for a fresh review.
 3. Review the pages and imported text, provide an available site handle and confirm. Open the independent draft in the Page Builder. Check that its public route returns 404. Repeat using a site or page count over the plan limit and confirm that no new draft appears.
-4. In an existing site's settings, choose **Download configuration**. Inspect the JSON for layouts, regions and internal navigation without authored copy, original slugs, asset IDs or external destinations. Confirm **Download with content** and inspect the authored text and links. Assets, collections and release history remain outside the file.
+4. In the settings of a site without a saved builder design, choose **Download configuration**. Inspect the JSON for layouts, regions and internal navigation without authored copy, original slugs, asset IDs or external destinations. Confirm **Download with content** and inspect the authored text and links. Assets, collections and release history remain outside the file.
 5. Reimport the configuration and the content export as separate drafts. Follow the internal page links in the editor preview. Use an unsupported version or a file referencing a nonexistent page and confirm that review rejects it.
 6. Preview a legacy PageForge JSON file with hero, main and sidebar sections. Verify that sidebar content maps to Aside and adapted blocks display as editable prose. Check the source portfolio, editor, chat and CV routes after import.
+7. Save a design for one page in a two-page site. In [Sites](http://localhost:3001/studio/sites) at `/studio/sites`, open its settings. Try both downloads. Expect HTTP 409 with a saved design warning and no attachment. A failed design lookup should return 503. Local route tests passed. Browser check not run.
 
 A file can be up to 500 KB. The existing builder validates links and enforces current plan limits during draft creation. Content exports require a confirmed owner and an explicit confirmation.
 
@@ -4396,6 +4398,13 @@ Return to the [manual testing index](#index).
 ## ui-figma-visual-parity
 
 Use Node from `.nvmrc` and run `pnpm storybook` from the repository root. Start in Platform Light, repeat in Platform Dark and Sand Light, and check a 360 px viewport and the reduced-motion setting. Open the linked Figma master through each component's Code Connect entry.
+
+**Custom shadows**. Run the following Storybook fixtures without signing in. Use Platform Light at 1200 px, then Platform Dark and Studio Light at 360 px. Compare computed shadows with the [elevation guide](../designs/ui-token-effect-audit.md). Results below are from local Chromium.
+
+1. Open [Sortable List](http://localhost:6006/?path=/story/ui-editors-sortable-list--ready) at `/?path=/story/ui-editors-sortable-list--ready`. Hold a row by its handle, then release it. Expect a small panel shadow and a large shadow only while dragging. Passed for pointer press and release.
+2. Open [Agent Avatar](http://localhost:6006/?path=/story/ui-chat-agent-avatar--variants) at `/?path=/story/ui-chat-agent-avatar--variants`. Compare Writing and Happy. Expect medium and small drop shadows respectively. Passed for both states.
+3. Open [Search Bar](http://localhost:6006/?path=/story/ui-navigation-search-bar--filtered) at `/?path=/story/ui-navigation-search-bar--filtered`. Inspect the frame and a filter chip. Expect extra small and small shadows respectively. Passed for both surfaces.
+4. Open [Theme Customizer](http://localhost:6006/?path=/story/ui-theme-theme-customizer--compact) at `/?path=/story/ui-theme-theme-customizer--compact`. Inspect the panel and its first category. Expect small and extra small shadows respectively. Passed for both surfaces.
 
 | Open | Action | Expected result | Actual result |
 | --- | --- | --- | --- |

@@ -47,6 +47,7 @@ export const Compact: Story = {
     trigger.focus();
     await userEvent.keyboard("{Enter}");
     const spanish = await screen.findByRole("menuitemradio", { name: /Español/ });
+    await expect(spanish.closest('[role="menu"]')).toHaveClass("shadow-xl");
     await userEvent.click(spanish);
     await expect(args.onValueChange).toHaveBeenCalledWith("es");
     await waitFor(() => expect(trigger).toHaveFocus());

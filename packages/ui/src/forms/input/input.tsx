@@ -55,7 +55,7 @@ function inputClassName({
   const scale = large ? "lg" : (density ?? "compact");
   const controlSize = textareaSizing ? "multiline" : "field";
   return cn(
-    "block w-full min-w-0 rounded-2xl border border-border bg-card px-sm text-sm leading-5 text-foreground shadow-sm outline-none placeholder:text-muted-foreground enabled:hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[border-color,box-shadow] motion-duration-fast",
+    "block w-full min-w-0 rounded-2xl border border-border bg-card px-sm text-sm leading-5 text-foreground shadow-md outline-none placeholder:text-muted-foreground enabled:hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[border-color,box-shadow] motion-duration-fast",
     textareaSizing && "resize-none py-2",
     textareaSizing === "content" && "field-sizing-content max-h-40",
     heights[scale][controlSize],

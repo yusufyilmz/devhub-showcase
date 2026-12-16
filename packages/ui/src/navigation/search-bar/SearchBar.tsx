@@ -60,7 +60,7 @@ export function SearchBar({
       className={cn(
         "flex w-full min-w-0",
         framed
-          ? "flex-col gap-3 rounded-md border border-border bg-card p-4"
+          ? "flex-col gap-3 rounded-md border border-border bg-card p-4 shadow-xs"
           : "relative items-center",
         className,
       )}

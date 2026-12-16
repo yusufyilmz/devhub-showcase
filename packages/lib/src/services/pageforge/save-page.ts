@@ -10,11 +10,12 @@ export async function savePageForgeEdits(
   repository: Pick<PageForgeDraftRepository, "readPage" | "readRequest" | "savePage">,
   scope: PageForgePageScope,
   { requestId, expectedRevision, operations }: PageForgeEditRequest,
+  source?: "companion",
 ) {
   const current = await repository.readPage(scope);
   if (!current) throw new PageForgePersistenceError("P0002");
 
-  const request = { operations };
+  const request = source ? { operations, source } : { operations };
   const previous = await repository.readRequest(scope, requestId);
   if (previous) {
     if (

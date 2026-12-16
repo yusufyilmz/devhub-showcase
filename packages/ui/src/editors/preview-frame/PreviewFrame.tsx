@@ -30,7 +30,7 @@ export function PreviewFrame({
   return (
     <div
       className={cn(
-        "grid w-full min-w-0 overflow-hidden rounded-lg border border-border bg-card text-card-foreground",
+        "grid w-full min-w-0 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-lg",
         device === "phone" && "mx-auto max-w-[380px]",
         className,
       )}

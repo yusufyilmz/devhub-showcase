@@ -42,7 +42,7 @@ export function ThemeCustomizer({
 }: ThemeCustomizerProps) {
   return (
     <section
-      className="@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground"
+      className="@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground shadow-sm"
       data-slot="theme-customizer"
     >
       <header className="grid gap-xs">
@@ -58,6 +58,7 @@ export function ThemeCustomizer({
       <div
         className={cn(
           "grid min-w-0 gap-md",
+          "[&>.appearance-visual-options_.appearance-section]:rounded-lg [&>.appearance-visual-options_.appearance-section]:bg-card [&>.appearance-visual-options_.appearance-section]:p-sm [&>.appearance-visual-options_.appearance-section]:shadow-xs",
           viewport === "wide" &&
             preview &&
             "@min-[44rem]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]",

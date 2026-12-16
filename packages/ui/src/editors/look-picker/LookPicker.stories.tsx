@@ -34,6 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Warm: Story = {
   play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole("group")).toHaveClass("shadow-md");
     await userEvent.click(canvas.getByText("Fresh"));
     await expect(canvas.getByRole("radio", { name: "Fresh" })).toBeChecked();
     await expect(args.onChange).toHaveBeenCalledWith("fresh");
