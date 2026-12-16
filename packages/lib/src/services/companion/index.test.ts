@@ -46,6 +46,26 @@ describe("companion progress", () => {
     expect((await handlers.POST(request({ ids: ["../bad"] }))).status).toBe(400);
     expect(from).not.toHaveBeenCalled();
   });
+  it("rejects malformed or oversized activity cursors before querying the feed", async () => {
+    const { handlers, from } = setup();
+    const timestamp = "2026-12-01T10:00:00Z";
+    for (const cursor of [
+      "",
+      "30",
+      "-1",
+      "3.5",
+      "invalid",
+      "2026-02-31T10:00:00Z|abc",
+      `${timestamp}|abc,listing_id.gt.other`,
+      `${timestamp}|${"a".repeat(65)}`,
+      `${timestamp}|a|b`,
+    ]) {
+      expect((await handlers.GET(new Request(`${url}?events=1&cursor=${cursor}`))).status).toBe(
+        400,
+      );
+    }
+    expect(from).not.toHaveBeenCalled();
+  });
   it("keeps both read and write unavailable to visitors", async () => {
     const { handlers, from } = setup(false);
     expect((await handlers.GET(new Request(url))).status).toBe(401);
