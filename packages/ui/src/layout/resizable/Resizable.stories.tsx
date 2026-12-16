@@ -53,7 +53,8 @@ export const Horizontal: Story = {
     const handle = canvas.getByRole("separator", { name: "Resize navigation" });
     const grip = handle.querySelector("span");
     if (!grip) throw new Error("Missing grip");
-    await expect(getComputedStyle(grip).boxShadow).toContain("0.5px 1px");
+    // The shared surface rule raises the grip to the shadow-sm minimum.
+    await expect(getComputedStyle(grip).boxShadow).toContain("0px 1px 3px 0px");
     await expect(grip.getBoundingClientRect().height).toBe(18);
     await expect(getComputedStyle(handle, "::before").width).toBe("1px");
   },

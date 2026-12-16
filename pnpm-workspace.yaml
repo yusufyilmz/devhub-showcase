@@ -4,6 +4,8 @@ packages:
   - tools/*
 
 overrides:
+  micromark-extension-math>katex: 0.18.2
+  minimatch@>=7 <11.0.8: 11.0.10
   parse5: ^8.1.1
   parse5-parser-stream: ^8.1.1
   re2js: ">=2.8.7"
@@ -13,13 +15,6 @@ overrides:
 allowBuilds:
   "@parcel/watcher": true
   esbuild: true
-
-# picomatch 4.0.7 is the newest release and GHSA-fc5q-39xc-vjpf still lists it
-# as affected, with no patched version. The override above already pins 4.0.7.
-# Remove this entry when a fixed release is published.
-audit:
-  ignore:
-    - GHSA-fc5q-39xc-vjpf
 
 minimumReleaseAgeExclude:
   - axios@1.21.1
@@ -159,3 +154,7 @@ permissions:
 skills:
   dirs:
     - .agents/skills
+
+# Use minimatch 11's named export in depcheck's file and Gulp matchers.
+patchedDependencies:
+  depcheck@1.4.7: patches/depcheck@1.4.7.patch

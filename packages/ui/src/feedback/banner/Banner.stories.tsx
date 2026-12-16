@@ -35,7 +35,7 @@ export const Tones: Story = {
       if (!banner || !tile) {
         throw new Error("Missing banner or icon tile");
       }
-      await expect(getComputedStyle(banner).boxShadow).toContain("0px 0.5px 1px 0px");
+      await expect(getComputedStyle(banner).boxShadow).toContain("0px 1px 3px 0px");
       await expect(getComputedStyle(message).lineHeight).toBe("18px");
       const tint = getComputedStyle(tile).backgroundColor;
       await expect(tint).toMatch(/\b0\.14\)$/);
