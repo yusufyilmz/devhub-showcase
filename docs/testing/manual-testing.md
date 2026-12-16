@@ -113,7 +113,6 @@
 - [Shared Link](#shared-link)
 - [Separate draft save, review, publish and withdraw — task 07](#publication)
 - [Repository lookup — manual testing](#repository-lookup)
-- [Storybook title rewriting](#storybook-title-rewriting)
 - [Repository verification commands and CI — manual testing](#repository-verification)
 - [Private responsive preview — task 11](#responsive-preview)
 - [Private saved revision history — task 10](#revision-history)
@@ -284,7 +283,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Public/unlisted discovery — partial task 15 | Public/unlisted implemented in PR #87; protected flow locally verified, separate migration pending | [Open guide](#unlisted) |
 | Published branding, metadata and private/missing responses | Implemented | [Open guide](#seo) |
 | Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
-| Repository verification commands and CI | Parallel local checks and builds, retry, affected checks and CI | [Open guide](#repository-verification) |
+| Repository verification commands and CI | Command hierarchy, retry, affected checks and parallel CI; manual and hosted acceptance pending | [Open guide](#repository-verification) |
 | Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
 
 ### Password access
@@ -2908,11 +2907,19 @@ The AI lookup guide is linked from root `AGENTS.md`, `DESIGN.md`, all current pa
 
 ## repository-verification
 
-**Repository verification commands and CI — manual testing**
+**PR preparation, repository verification and CI**
 
 **Scope/status:** Verification command hierarchy, fresh-by-default runner, explicit catalog generation, affected workspaces, maintenance audits, CLI delegation and CI orchestration. Changes are proposed in [PR #235](https://github.com/yusufyilmz/devhub-showcase/pull/235) and also applied to the UI v2 foundation branch. Local verification and hosted acceptance are pending; the deployment gate policy is unchanged.
 
 **Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
+
+**PR preparation.** Use a disposable checkout with the toolchain above. These checks do not publish a PR.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Add an unformatted TypeScript file, append a test marker to a generated catalog and run `pnpm pr:prepare` twice. Compare `git diff --cached` before and after. | Biome formats the file, the generator restores the catalog and the second run writes nothing. The index is unchanged. | Local fixture passed. One file formatted and one catalog refreshed. All 27 catalogs passed again on retry. |
+| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Leave edits uncommitted and run `pnpm pr:prepare --require-clean`. | Preparation exits nonzero before verification or push and asks for a review and commit. | Local fixture passed with exit code 1. |
+| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | With staged work and unrelated unstaged edits, run `pnpm pr:prepare --staged`. Inspect the staged diff and local edits. | Only staged files receive lint-staged fixes. The catalog check reads an isolated index snapshot. | Partial coverage. Snapshot check passed for 27 catalogs with unstaged edits and no staged files. Mixed staging remains **Not run**. |
 
 **Manual result:** **Not run**. Record the branch and exact commit, local toolchain or Actions run URL, tester/date, prerequisite availability, command exit codes and safe log evidence. Follow the [shared result rules](#before-you-start); record failures and blockers rather than marking unexecuted checks as passed. Browser, database, deployment and provider evidence remain separate.
 

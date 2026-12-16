@@ -37,7 +37,10 @@ if (extraArgs.length > 0 || message?.trim() === "") {
   process.exit(1);
 }
 
-if (mode === "all") run("git", ["add", "-A"]);
+if (mode === "all") {
+  run("pnpm", ["pr:prepare"]);
+  run("git", ["add", "-A"]);
+}
 
 const paths = execFileSync("git", ["diff", "--cached", "--name-only", "--no-renames", "-z"], {
   encoding: "utf8",
@@ -53,6 +56,7 @@ const topic = fixTopic(paths[0]);
 const sharedTopic = paths.every((path) => fixTopic(path) === topic) ? topic : "problems";
 const commitMessage = formatCommitMessage(message, sharedTopic);
 
+if (mode === "staged") run("pnpm", ["pr:prepare", "--staged"]);
 run("pnpm", ["verify:affected"]);
 run("git", ["commit", "-m", commitMessage]);
 run("pnpm", ["pr:push"]);

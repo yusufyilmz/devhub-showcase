@@ -94,15 +94,16 @@
     "lookup": "node tools/cli/lookup/cli.ts",
     "pr:commit-push": "node tools/cli/scripts/commit-and-push.mjs staged",
     "pr:merge": "gh pr merge --squash",
-    "pr:new": "sh -c 'branch=$(git branch --show-current) || exit $?; case \"$branch\" in \"\"|main) echo \"Switch to a feature branch before creating a PR.\" >&2; exit 1 ;; esac; pnpm verify && pnpm pr:push && gh pr create --draft --base main --fill \"$@\"' --",
+    "pr:new": "sh -c 'branch=$(git branch --show-current) || exit $?; case \"$branch\" in \"\"|main) echo \"Switch to a feature branch before creating a PR.\" >&2; exit 1 ;; esac; pnpm pr:prepare --require-clean && pnpm verify && pnpm pr:push && gh pr create --draft --base main --fill \"$@\"' --",
+    "pr:prepare": "node tools/cli/scripts/prepare-pr.ts",
     "pr:push": "git push --set-upstream origin HEAD",
     "pr:rebase": "git fetch origin && git rebase origin/main",
     "pr:stage-commit-push": "node tools/cli/scripts/commit-and-push.mjs all",
     "pr:status": "gh pr status",
-    "precommit": "pnpm run lint:staged && pnpm check:secrets",
+    "precommit": "pnpm pr:prepare --staged && pnpm check:secrets",
     "prepare": "husky",
     "prepare:commit": "pnpm run generate:catalogs && pnpm run format",
-    "prepush": "pnpm run lint:staged && pnpm check:secrets",
+    "prepush": "node tools/cli/checks/prepush.ts",
     "setup": "node tools/cli/scripts/setup-repository.mjs",
     "setup:e2e": "pnpm exec playwright install chromium",
     "start": "pnpm --filter web start",
@@ -151,10 +152,10 @@
     ],
     "*.md": [
       "biome check --write --no-errors-on-unmatched",
-      "markdownlint-cli2 --fix"
+      "markdownlint-cli2 --fix --no-globs"
     ],
     "*.mdx": [
-      "markdownlint-cli2 --fix"
+      "markdownlint-cli2 --fix --no-globs"
     ]
   },
   "devDependencies": {
