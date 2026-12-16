@@ -9,6 +9,7 @@ const mock = vi.hoisted(() => ({
   manage: vi.fn(),
   page: vi.fn(),
   save: vi.fn(),
+  saveBuilder: vi.fn(),
   sections: vi.fn(),
   workspace: vi.fn(),
 }));
@@ -28,6 +29,7 @@ vi.mock("@shared/lib/services/pageforge-drafts", () => ({
     managePage: mock.manage,
     readBuilderRecord: mock.builder,
     readPage: mock.page,
+    saveBuilderRecord: mock.saveBuilder,
     saveEdits: mock.sections,
   }),
 }));
@@ -42,6 +44,50 @@ const page = {
     },
   ],
   slug: "work",
+};
+const key = crypto.randomUUID();
+const snapshot = {
+  basePageRevision: 2,
+  record: {
+    kind: "page",
+    page: {
+      document: {
+        groups: [
+          {
+            id: crypto.randomUUID(),
+            slots: [
+              {
+                id: crypto.randomUUID(),
+                placements: [
+                  {
+                    id: crypto.randomUUID(),
+                    presentation: { surface: "plain", variant: "composition", width: "contained" },
+                    sectionId: key,
+                    visible: true,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        schemaVersion: 2,
+        title: "Design title",
+      },
+      sections: [
+        {
+          document: {
+            content: [],
+            header: { title: "Saved heading" },
+            kind: "composition",
+            schemaVersion: 2,
+          },
+          id: key,
+        },
+      ],
+    },
+    schemaVersion: 1,
+  },
+  revision: 4,
 };
 describe("reviewed companion edits", () => {
   beforeEach(() => {
@@ -145,29 +191,97 @@ describe("reviewed companion edits", () => {
   });
 
   it.each([
-    "Add section alex/work titled Intro",
-    "Update section alex/work #1 to About",
-    "Delete section alex/work #1",
-    "Rename page alex/work to Jobs",
-    input.message,
-  ])("redirects saved design changes to the builder: %s", async (message) => {
-    mock.builder.mockResolvedValue({ basePageRevision: 1, revision: 4 });
-    expect(await companionEdit({ ...input, message })).toMatchObject({
-      kind: "clarify",
-      summary: expect.stringContaining("Page Builder"),
+    ["Add section alex/work titled Intro", 2],
+    ["Update section alex/work #1 to About", 1],
+    ["Delete section alex/work #1", 0],
+  ] as const)("saves the reviewed design for %s", async (message, count) => {
+    mock.builder.mockResolvedValue(snapshot);
+    const review = await companionEdit({ ...input, message });
+    if (review.kind !== "preview") throw new Error("Missing preview");
+    expect(mock.saveBuilder).not.toHaveBeenCalled();
+    const result = await companionEdit({ ...input, confirm: true, message, ticket: review.ticket });
+    expect(result.kind).toBe("applied");
+    const write = mock.saveBuilder.mock.calls[0]?.[0];
+    expect(write).toMatchObject({
+      basePageRevision: 2,
+      expectedRevision: 4,
+      recordId: "page",
+      siteId: "site",
     });
-    expect(mock.builder).toHaveBeenCalledWith({ kind: "page", recordId: "page", siteId: "site" });
-    expect(mock.page).not.toHaveBeenCalled();
+    expect(write.record.page.sections).toHaveLength(count);
+    expect(write.record.page.document.groups).toHaveLength(count);
+    if (count === 1) expect(write.record.page.sections[0].document.header.title).toBe("About");
+    if (count === 2) expect(write.record.page.sections[1].document.header.title).toBe("Intro");
     expect(mock.sections).not.toHaveBeenCalled();
+  });
+  it("follows slot order and leaves hidden header content hidden when changing its title", async () => {
+    const design = structuredClone(snapshot);
+    const { document, sections } = design.record.page;
+    const row = document.groups[0]!;
+    const slot = structuredClone(row.slots[0]!);
+    const section = structuredClone(sections[0]!);
+    section.id = crypto.randomUUID();
+    Object.assign(section.document.header, {
+      description: "Hidden text",
+      enabled: false,
+      title: "First",
+    });
+    slot.id = crypto.randomUUID();
+    slot.placements[0]!.id = crypto.randomUUID();
+    slot.placements[0]!.sectionId = section.id;
+    sections.push(section);
+    row.slots.unshift(slot);
+    mock.builder.mockResolvedValue(design);
+    const message = "Update section alex/work #1 to About";
+    const review = await companionEdit({ ...input, message });
+    if (review.kind !== "preview") throw new Error();
+    expect(review.summary).toContain("First");
+    expect(review.summary).toContain("hidden");
+    await companionEdit({ ...input, confirm: true, message, ticket: review.ticket });
+    const written = mock.saveBuilder.mock.calls[0]?.[0].record.page;
+    expect(written.document).toEqual(document);
+    expect(written.sections[0]).toEqual(sections[0]);
+    expect(written.sections[1].document.header).toEqual({
+      description: "Hidden text",
+      enabled: false,
+      title: "About",
+    });
+  });
+  it.each(["Rename page alex/work to Jobs", input.message])(
+    "guards both revisions for %s",
+    async (message) => {
+      mock.builder.mockResolvedValue(snapshot);
+      const review = await companionEdit({ ...input, message });
+      if (review.kind !== "preview") throw new Error();
+      expect(review.summary).toContain("Design title");
+      if (message === input.message) expect(review.summary).toContain("Saved heading");
+      await companionEdit({ ...input, confirm: true, message, ticket: review.ticket });
+      expect(mock.manage).toHaveBeenCalledWith(
+        "site",
+        message === input.message ? "archive" : "rename",
+        expect.objectContaining({ expectedBuilderRevision: 4, expectedRevision: 2 }),
+      );
+    },
+  );
+  it("denies stale designs and invalidates a ticket when only the design revision changes", async () => {
+    mock.builder.mockResolvedValue(snapshot);
+    const review = await companionEdit(input);
+    if (review.kind !== "preview") throw new Error();
+    mock.builder.mockResolvedValue({ ...snapshot, revision: 5 });
+    expect((await companionEdit({ ...input, confirm: true, ticket: review.ticket })).kind).toBe(
+      "denied",
+    );
+    mock.builder.mockResolvedValue({ ...snapshot, basePageRevision: 1 });
+    expect((await companionEdit(input)).kind).toBe("clarify");
     expect(mock.manage).not.toHaveBeenCalled();
   });
   it("refuses confirmation when a design was saved after preview", async () => {
     const command = { ...input, message: "Add section alex/work titled Hello" };
     const review = await companionEdit(command);
     if (review.kind !== "preview") throw new Error();
-    mock.builder.mockResolvedValue({ basePageRevision: 2, revision: 1 });
+    mock.builder.mockResolvedValue(snapshot);
     expect((await companionEdit({ ...command, confirm: true, ticket: review.ticket })).kind).toBe(
-      "clarify",
+      "denied",
     );
     expect(mock.sections).not.toHaveBeenCalled();
   });

@@ -52,9 +52,11 @@ export function groupOriginal({ document, sections }: PageForgeDraft): Page {
 export function removeSection(page: Page, key: string) {
   page.sections = page.sections.filter((s) => s.id !== key);
   for (const row of page.document.groups) {
-    for (const col of row.slots) col.placements = col.placements.filter((p) => p.sectionId !== key);
-    row.slots = row.slots.filter((s) => s.placements.length);
-    if (row.slots.length < 2) {
+    const slot = row.slots.find((col) => col.placements.some((p) => p.sectionId === key));
+    if (!slot) continue;
+    slot.placements = slot.placements.filter((p) => p.sectionId !== key);
+    if (!slot.placements.length) {
+      row.slots = row.slots.filter((col) => col !== slot);
       row.leftPercent = undefined;
       row.pinSlotId = undefined;
     }

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import type { APIRequestContext } from "@playwright/test";
+import type { APIRequestContext, Page } from "@playwright/test";
 
 import { mockAssistantActions } from "../support/assistant-actions";
 import {
@@ -119,7 +119,7 @@ async function createChatSite(request: APIRequestContext, owner: SeededOwner) {
   return { handle, pages, site };
 }
 
-test("a saved design blocks a pending companion edit and a new preview", async ({
+test("a saved design invalidates the old ticket and receives newly reviewed edits", async ({
   page,
   context,
   seedOwner,
@@ -141,15 +141,16 @@ test("a saved design blocks a pending companion edit and a new preview", async (
   await saveFaqDesign(builder);
 
   await apply.click();
-  const guidance = page.getByText(/This page has a saved design. Open Page Builder/);
-  await expect(guidance).toHaveCount(1);
   await expect(apply).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Your message" })).toHaveValue(command);
   await send.click();
-  await expect(guidance).toHaveCount(2);
-  await expect(apply).toHaveCount(0);
+  await expect(page.getByText(/Intro.*at the end of the page/)).toBeVisible();
+  await apply.click();
+  await expect(page.getByRole("log", { name: "Conversation" })).toContainText("Changes saved.");
   expect(await pages()).toEqual([home]);
   await builder.goto(`${path}/preview`);
   await expect(builder.getByText("Can we book a private room?")).toBeVisible();
+  await expect(builder.getByRole("heading", { name: "Intro" })).toHaveCount(1);
 });
 
 test("a Pro owner manages a private page and its sections through reviewed changes", async ({
@@ -187,6 +188,52 @@ test("a Pro owner manages a private page and its sections through reviewed chang
   expect((await pages())[1].site_sections).toHaveLength(0);
   await change(`Delete page ${handle}/work`, "Archive “Projects”", true);
   expect(await pages()).toHaveLength(1);
+});
+
+async function saveActivity(page: Page, name: string) {
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/account-preferences") &&
+      response.request().method() === "PATCH" &&
+      !!response.request().postDataJSON().preferences["activity:studio"],
+  );
+  await page.getByRole("button", { name }).click();
+  expect((await saved).ok()).toBe(true);
+}
+
+test("snooze and dismissal follow the same member between isolated browsers", async ({
+  page,
+  browser,
+  seedOwner,
+}) => {
+  const owner = await seedOwner("chat");
+  await page.goto("/studio");
+  const alert = "You have new job matches.";
+  await expect(page.getByText(alert)).toBeVisible();
+  await page.getByRole("button", { name: "Open feature guide" }).click();
+  await saveActivity(page, "Snooze for one hour");
+  const second = await browser.newContext();
+  try {
+    await signInAs(second, owner);
+    const other = await second.newPage();
+    await other.goto(page.url());
+    await other.getByRole("button", { name: "Open feature guide" }).click();
+    await expect(other.getByRole("link", { name: "Review matches" })).toBeVisible();
+    await saveActivity(other, "Resume notifications");
+    await other.keyboard.press("Escape");
+    await expect(other.getByText(alert)).toBeVisible();
+    await saveActivity(other, "Dismiss notification");
+  } finally {
+    await second.close();
+  }
+  await page.bringToFront();
+  await page.reload();
+  await page.getByRole("button", { name: "Open feature guide" }).click();
+  await expect(page.getByRole("button", { name: "Snooze for one hour" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Review matches" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-slot="agent-companion-dot"]')).toHaveCount(0);
+  await expect(page.getByText(alert)).toHaveCount(0);
 });
 
 test("dismissal stays with the signed-in member when accounts change", async ({

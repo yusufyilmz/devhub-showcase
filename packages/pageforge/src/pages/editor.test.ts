@@ -5,6 +5,25 @@ import { type PageForgePageDraft, pageForgePageDraftSchema } from "@shared/types
 import { createStarterSection, insertPageSection, placementFor, removeSection } from "./editor";
 
 describe("Page editor", () => {
+  it("preserves an unrelated split with an empty pinned slot during removal", () => {
+    const page: PageForgePageDraft = {
+      document: { groups: [], schemaVersion: 2, title: "Projects" },
+      sections: [],
+    };
+    const first = createStarterSection([], "text");
+    const second = createStarterSection([], "faq");
+    insertPageSection(page, first);
+    insertPageSection(page, second);
+    const split = page.document.groups[0]!;
+    const pin = crypto.randomUUID();
+    split.slots.push({ id: pin, placements: [] });
+    split.pinSlotId = pin;
+    split.leftPercent = 40;
+    const before = structuredClone(split);
+    removeSection(page, second.id);
+    expect(page.document.groups).toEqual([before]);
+    expect(pageForgePageDraftSchema.safeParse(page).success).toBe(true);
+  });
   it("keeps placements and sections aligned when adding and removing columns", () => {
     const page: PageForgePageDraft = {
       document: { groups: [], schemaVersion: 2, title: "Projects" },
