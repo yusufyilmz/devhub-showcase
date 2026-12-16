@@ -25,6 +25,6 @@ No package scripts are declared.
 | Dependency       | Declared version | Kind         |
 | ---------------- | ---------------- | ------------ |
 | `cn`             | `^0.5.2`         | dependencies |
-| `shadcn`         | `^4.23.1`        | dependencies |
+| `shadcn`         | `^4.24.1`        | dependencies |
 | `tailwindcss`    | `4.3.5`          | dependencies |
 | `tw-animate-css` | `^1.4.0`         | dependencies |

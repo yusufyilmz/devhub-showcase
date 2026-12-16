@@ -48,10 +48,10 @@ Symbol names are read statically from TypeScript declarations without executing 
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
-| `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
+| `@supabase/supabase-js`     | `2.120.0`        | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
 | `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@types/node`               | `26.6.6`         | devDependencies |
+| `@types/node`               | `26.6.12`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
-| `vitest`                    | `5.1.1`          | devDependencies |
+| `vitest`                    | `5.1.2`          | devDependencies |

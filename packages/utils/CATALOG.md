@@ -74,7 +74,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
 | `@shared/env`               | `workspace:*`    | dependencies    |
-| `axios`                     | `1.21.1`         | dependencies    |
+| `axios`                     | `1.22.0`         | dependencies    |
 | `flat`                      | `^6.0.1`         | dependencies    |
 | `pino`                      | `10.4.0`         | dependencies    |
 | `pino-pretty`               | `13.2.0`         | dependencies    |
@@ -82,8 +82,8 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `short-uuid`                | `^6.0.3`         | dependencies    |
 | `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@types/node`               | `26.6.6`         | devDependencies |
-| `@types/react`              | `19.3.0`         | devDependencies |
+| `@types/node`               | `26.6.12`        | devDependencies |
+| `@types/react`              | `19.3.3`         | devDependencies |
 | `beautify-console-log`      | `^1.4.0`         | devDependencies |
 | `remark`                    | `^15.0.1`        | devDependencies |
 | `remark-gfm`                | `4.0.1`          | devDependencies |
@@ -91,4 +91,4 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `remark-math`               | `^6.0.0`         | devDependencies |
 | `remark-parse`              | `11.0.0`         | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
-| `vitest`                    | `5.1.1`          | devDependencies |
+| `vitest`                    | `5.1.2`          | devDependencies |

@@ -22,6 +22,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@t3-oss/env-nextjs`        | `0.13.11`        | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@types/node`               | `26.6.6`         | devDependencies |
+| `@types/node`               | `26.6.12`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
-| `vitest`                    | `5.1.1`          | devDependencies |
+| `vitest`                    | `5.1.2`          | devDependencies |
