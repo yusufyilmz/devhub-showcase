@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 
 import { type BrowserContext, expect, test } from "@playwright/test";
 
@@ -64,7 +65,7 @@ test("Studio opens a private first page before a public handle is claimed", asyn
 });
 
 fixtureTest(
-  "a saved design on a second page blocks both site downloads",
+  "a second page design survives export, review and private import",
   async ({ page, seedOwner }) => {
     await seedOwner("pageforge");
     await page.goto("/studio/sites/new");
@@ -86,16 +87,32 @@ fixtureTest(
         .click();
       if (method === "POST")
         await page.getByRole("checkbox", { name: /Include authored text/ }).check();
-      const response = page.waitForResponse(
-        (res) => res.url().endsWith("/export") && res.request().method() === method,
-      );
+      const download = page.waitForEvent("download");
       if (method === "POST")
         await page.getByRole("button", { name: "Download with content" }).click();
       else await page.getByRole("link", { name: "Download configuration" }).click();
-      const result = await response;
-      expect(result.status()).toBe(409);
-      expect(await result.headerValue("content-disposition")).toBeNull();
-      expect((await result.json()).error).toContain("saved Page Builder design");
+      const file = await download;
+      const path = await file.path();
+      const data = await readFile(path, "utf8");
+      expect(data.includes("Can we book a private room?")).toBe(method === "POST");
+      expect(JSON.parse(data).version).toBe(2);
+      if (method === "POST") {
+        await seedOwner("pageforge");
+        await page.goto("/studio/sites/import");
+        await page.getByLabel("JSON file").setInputFiles({
+          buffer: Buffer.from(data),
+          mimeType: "application/json",
+          name: file.suggestedFilename(),
+        });
+        await page.getByRole("button", { name: "Review file" }).click();
+        await expect(page.getByText(/Review content and links/).first()).toBeAttached();
+        await page.getByLabel("Site handle").fill(`copied-${randomUUID().slice(0, 8)}`);
+        await page.getByLabel("Copy the reviewed content").check();
+        await page.getByRole("button", { name: "Create reviewed draft" }).click();
+        await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+        await page.getByRole("link", { name: /About/ }).first().click();
+        await expect(page.getByText("Can we book a private room?").first()).toBeVisible();
+      }
     }
   },
 );

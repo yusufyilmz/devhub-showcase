@@ -27,6 +27,7 @@ const migrations = [
   "20261216090000_pageforge_reviewed_site_page_change",
   "20261216100000_pageforge_prune_empty_release_groups",
   "20261216110000_pageforge_guard_companion_edits",
+  "20261217090000_pageforge_active_designs",
 ];
 let database;
 
@@ -114,6 +115,15 @@ const rpcArgs = {
     "entry_slug",
     "expected_revision",
     "input",
+  ],
+  reviewed_builder_page_change: [
+    "target_site",
+    "target_page",
+    "operation",
+    "expected_revision",
+    "expected_builder_revision",
+    "page_title",
+    "page_slug",
   ],
   reviewed_site_page_change: [
     "target_site",
