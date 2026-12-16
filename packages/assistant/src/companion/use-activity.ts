@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { companionStorage } from "@shared/runtime/storage";
+import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 
 import { selectEvents } from "./events";
 import type { CompanionEvent, CompanionFeed } from "./types";
@@ -19,94 +19,197 @@ function canInterrupt() {
   );
 }
 
+// A Web Lock hands presentation to the next focused tab, including during
+// fast switches where the old tab has not yet finished releasing its feed.
+function usePresenter(scope: string | undefined) {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    if (!scope) return;
+    let release: (() => void) | undefined;
+    function leave() {
+      release?.();
+      release = undefined;
+      setActive(false);
+    }
+    function enter() {
+      if (document.hidden || release) return;
+      const controller = new AbortController();
+      const done = Promise.withResolvers<void>();
+      release = () => {
+        controller.abort();
+        done.resolve();
+      };
+      if (!navigator.locks) {
+        setActive(true);
+        return;
+      }
+      navigator.locks
+        .request(`companion:${scope}`, { signal: controller.signal }, async () => {
+          if (controller.signal.aborted) return;
+          setActive(true);
+          await done.promise;
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setActive(document.hasFocus());
+        });
+    }
+    function visibility() {
+      if (document.hidden) leave();
+      else if (document.hasFocus() || !navigator.locks) enter();
+    }
+    visibility();
+    window.addEventListener("focus", enter);
+    window.addEventListener("blur", leave);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      release?.();
+      window.removeEventListener("focus", enter);
+      window.removeEventListener("blur", leave);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, [scope]);
+  return active;
+}
+
+function useFeed(scope: string | undefined, feed: CompanionFeed | undefined, active: boolean) {
+  const [latest, setLatest] = useState<CompanionEvent[]>([]);
+  const [older, setOlder] = useState<CompanionEvent[]>([]);
+  const [receivedAt, setReceivedAt] = useState(0);
+  const [cursor, setCursor] = useState<string>();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const load = useRef<(cursor?: string) => void>(() => {});
+  const failed = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!active || !feed) {
+      reset();
+      setLoading(false);
+      return;
+    }
+    let controller: AbortController | undefined;
+    function reset() {
+      setLatest([]);
+      setOlder([]);
+      setCursor(undefined);
+    }
+    function fetchPage(after?: string) {
+      if (!feed || controller || document.hidden) return;
+      const request = new AbortController();
+      controller = request;
+      setLoading(true);
+      feed(request.signal, after)
+        .then((result) => {
+          if (request.signal.aborted) return;
+          setError(false);
+          if (result.scope !== scope) return reset();
+          setReceivedAt(Date.now());
+          if (after) setOlder((previous) => [...previous, ...result.events]);
+          else {
+            setLatest(result.events);
+            setOlder([]);
+          }
+          setCursor(result.cursor);
+        })
+        .catch(() => {
+          if (request.signal.aborted) return;
+          failed.current = after;
+          if (!after) reset();
+          setError(true);
+        })
+        .finally(() => {
+          if (request.signal.aborted) return;
+          controller = undefined;
+          setLoading(false);
+        });
+    }
+    load.current = fetchPage;
+    const refresh = () => fetchPage();
+    refresh();
+    const timer = window.setInterval(() => {
+      if (!document.querySelector('[role="dialog"]:not([hidden])')) refresh();
+    }, 60000);
+    window.addEventListener("online", refresh);
+    return () => {
+      load.current = () => {};
+      controller?.abort();
+      window.clearInterval(timer);
+      window.removeEventListener("online", refresh);
+    };
+  }, [active, feed, scope]);
+  return {
+    error,
+    latest,
+    loading,
+    more: cursor ? () => load.current(cursor) : undefined,
+    older,
+    receivedAt,
+    retry: () => load.current(failed.current),
+  };
+}
+
+function useAnnouncement(scope: string | undefined, event: CompanionEvent | undefined) {
+  const id = event?.id;
+  const announce = useMemo(
+    () => !!scope && !!id && !companionStorage.announced(scope).includes(id),
+    [scope, id],
+  );
+  useEffect(() => {
+    if (scope && id && announce) companionStorage.markAnnounced(scope, id);
+  }, [announce, id, scope]);
+  return event && { ...event, announce: announce && event.announce !== false };
+}
+
 /** A host supplies an authoritative unread snapshot. Never persist notification text. */
 export function useActivity(
   scope: string | undefined,
   feed: CompanionFeed | undefined,
   blocked: boolean,
 ) {
-  const [events, setEvents] = useState<CompanionEvent[]>([]);
+  const active = usePresenter(scope);
+  const { latest, older, receivedAt, ...pagination } = useFeed(scope, feed, active);
+  // selectEvents keeps the last copy of an ID when feed pages overlap.
+  const events = useMemo(() => [...older, ...latest], [older, latest]);
   const [state, setState] = useState({ read: [] as string[], until: 0 });
-  const [now, setNow] = useState(0);
-  const [ready, setReady] = useState(false);
-  const [error, setError] = useState(false);
-  const [attempt, retry] = useState(0);
+  const [clock, setClock] = useState(0);
+  const now = Math.max(clock, receivedAt);
+  const nextChange = useMemo(() => {
+    const changes = events.flatMap((event) => [event.occurredAt, event.expiresAt ?? 0]);
+    return Math.min(...[state.until, ...changes].filter((time) => time > now));
+  }, [events, now, state.until]);
   useEffect(() => {
-    if (!scope) return;
-    const refresh = () => setState(companionStorage.readActivity(scope));
+    if (!active || !Number.isFinite(nextChange)) return;
+    const timer = window.setTimeout(
+      () => setClock(Date.now()),
+      Math.min(2147483647, Math.max(0, nextChange - Date.now())),
+    );
+    return () => window.clearTimeout(timer);
+  }, [active, nextChange]);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!scope || !active) return;
+    const refresh = () => {
+      setClock(Date.now());
+      setState(companionStorage.readActivity(scope));
+    };
+    const tick = () => setReady(canInterrupt());
     refresh();
-    let active = !document.hidden && (document.hasFocus() || !navigator.locks);
-    let controller: AbortController | undefined;
-    let next = 0;
-    if (attempt > 0) setError(false);
-    function tick() {
-      const time = Date.now();
-      const available = active && canInterrupt();
-      setReady(available);
-      if (!active || document.hidden) return;
-      setNow((previous) => (!previous || time - previous >= 60000 ? time : previous));
-      if (!feed || controller || time < next) return;
-      const request = new AbortController();
-      controller = request;
-      feed(request.signal)
-        .then((result) => {
-          if (request.signal.aborted) return;
-          setNow(Date.now());
-          setEvents(result.scope === scope ? result.events : []);
-          setError(false);
-        })
-        .catch(() => {
-          if (!request.signal.aborted) {
-            setEvents([]);
-            setError(true);
-          }
-        })
-        .finally(() => {
-          if (controller === request) {
-            controller = undefined;
-            next = Date.now() + 60000;
-          }
-        });
-    }
-    function background() {
-      active = false;
-      setReady(false);
-      setEvents([]);
-      controller?.abort();
-      controller = undefined;
-    }
-    function foreground() {
-      active = true;
-      next = 0;
-      refresh();
-      tick();
-    }
-    function visibility() {
-      if (document.hidden) background();
-      else foreground();
-    }
     tick();
     const timer = window.setInterval(tick, 1000);
-    window.addEventListener("focus", foreground);
-    window.addEventListener("blur", background);
-    window.addEventListener("online", foreground);
+    const stop = accountPreferenceSession.subscribe(refresh);
     window.addEventListener("storage", refresh);
-    document.addEventListener("visibilitychange", visibility);
     document.addEventListener("focusin", tick);
     return () => {
-      controller?.abort();
+      stop();
       window.clearInterval(timer);
-      window.removeEventListener("focus", foreground);
-      window.removeEventListener("blur", background);
-      window.removeEventListener("online", foreground);
       window.removeEventListener("storage", refresh);
-      document.removeEventListener("visibilitychange", visibility);
       document.removeEventListener("focusin", tick);
     };
-  }, [attempt, scope, feed]);
-  const { current, group, history } = selectEvents(events, state.read, now);
+  }, [active, scope]);
+  // Browsing history must not add old alerts to the bounded dismissal list.
+  const { current, group, history: recent } = selectEvents(latest, state.read, now);
+  const history = older.length ? selectEvents(events, [], now).history : recent;
   const snoozed = state.until > now;
-  const paused = !!scope && (!ready || snoozed || blocked);
+  const paused = !!scope && (!active || !ready || snoozed || blocked);
   function update(ids: string[], until?: number) {
     if (!scope) return;
     const stored = companionStorage.readActivity(scope);
@@ -118,13 +221,12 @@ export function useActivity(
     setState(next);
   }
   return {
-    current: paused ? undefined : current,
+    ...pagination,
+    current: useAnnouncement(scope, paused ? undefined : current),
     dismiss: () => update(group),
-    error,
     history,
     paused,
     read: (id: string) => update([id]),
-    retry: () => retry(attempt + 1),
     snooze: () => update([], snoozed ? 0 : Date.now() + 3600000),
     snoozed,
     unread: !!current,

@@ -17,18 +17,36 @@ const tipPreference = (key: string) => {
 const isFraction = (value: unknown): value is number =>
   typeof value === "number" && value >= 0 && value <= 1;
 
+function activityData(input: unknown) {
+  const value = input as { read?: unknown; until?: unknown; updatedAt?: unknown } | null;
+  return {
+    read: Array.isArray(value?.read)
+      ? value.read.filter((id): id is string => typeof id === "string").slice(-100)
+      : [],
+    until: typeof value?.until === "number" ? value.until : 0,
+    updatedAt: typeof value?.updatedAt === "number" ? value.updatedAt : 0,
+  };
+}
+
 export const companionStorage = {
+  announced(scope: string) {
+    return activityData(localStorageBase.readJSON(agentKey(scope, "announced"))).read;
+  },
+  markAnnounced(scope: string, id: string) {
+    const read = [...this.announced(scope), id].slice(-100);
+    localStorageBase.writeJSON(agentKey(scope, "announced"), { read });
+  },
   readActivity(scope: string) {
-    const value = localStorageBase.readJSON(agentKey(scope, "activity")) as {
-      read?: unknown;
-      until?: unknown;
-    } | null;
-    return {
-      read: Array.isArray(value?.read)
-        ? value.read.filter((id): id is string => typeof id === "string").slice(-100)
-        : [],
-      until: typeof value?.until === "number" ? value.until : 0,
-    };
+    const local = activityData(localStorageBase.readJSON(agentKey(scope, "activity")));
+    const remote = activityData(
+      accountPreferenceSession.scope() === scope
+        ? accountPreferenceSession.get("activity:studio")
+        : null,
+    );
+    const [older, latest] = remote.updatedAt > local.updatedAt ? [local, remote] : [remote, local];
+    const recent = new Set(latest.read);
+    const read = [...older.read.filter((id) => !recent.has(id)), ...recent].slice(-100);
+    return { read, until: latest.until };
   },
   readLayout(agent: string): Layout | undefined {
     const value = accountPreferenceSession.active()
@@ -81,7 +99,13 @@ export const companionStorage = {
   },
   tipsKey: (guide: string) => `${storage.agentCompanion}:${encodeURIComponent(guide)}:feature-tips`,
   writeActivity(scope: string, data: { read: string[]; until: number }) {
-    localStorageBase.writeJSON(agentKey(scope, "activity"), data);
+    const next = { ...data, updatedAt: Date.now() };
+    localStorageBase.writeJSON(agentKey(scope, "activity"), next);
+    if (accountPreferenceSession.scope() === scope)
+      accountPreferenceSession.update("activity:studio", {
+        ...next,
+        read: next.read.filter((id) => /^[A-Za-z0-9_:-]{1,64}$/.test(id)).slice(-100),
+      });
   },
   writeLayout(agent: string, layout: Layout) {
     if (!accountPreferenceSession.update(`layout:${agent}`, layout)) {

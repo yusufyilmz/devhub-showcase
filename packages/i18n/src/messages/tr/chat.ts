@@ -130,6 +130,7 @@ export const chatTr: ChatMessages = {
     matches: "Yeni iş eşleşmelerin var.",
     moveLeft: "Asistanı sola taşı",
     moveRight: "Asistanı sağa taşı",
+    older: "Daha eski etkinlikleri göster",
     oneLeft: "soru hakkın kaldı · Soru başına 80, yanıt başına 150 kelime · 00:00 UTC’de yenilenir",
     open: "Studio asistanını aç",
     oversize: "Sorunu 80 kelimeyle sınırla.",
