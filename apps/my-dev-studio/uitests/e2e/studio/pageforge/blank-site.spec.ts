@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { type BrowserContext, expect, test } from "@playwright/test";
 
 import { test as fixtureTest, signInAs } from "../../support/fixture-owners";
+import { saveFaqDesign } from "../../support/pageforge-design";
 
 async function signIn(context: BrowserContext, id: string) {
   const expires_at = Math.floor(Date.now() / 1000) + 3600;
@@ -61,6 +62,43 @@ test("Studio opens a private first page before a public handle is claimed", asyn
   await page.getByRole("button", { name: "Create page" }).click();
   await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+\/pages\/[a-f0-9-]+$/);
 });
+
+fixtureTest(
+  "a saved design on a second page blocks both site downloads",
+  async ({ page, seedOwner }) => {
+    await seedOwner("pageforge");
+    await page.goto("/studio/sites/new");
+    await page.getByRole("textbox", { name: "Page title" }).fill("Home");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await page.getByRole("link", { name: "Back to Site Builder" }).click();
+    await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+    const site = page.url();
+    await page.getByRole("link", { exact: true, name: "Create page" }).click();
+    await page.getByRole("textbox", { name: "Page title" }).fill("About");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await saveFaqDesign(page);
+
+    for (const method of ["GET", "POST"]) {
+      await page.goto(site);
+      await page
+        .getByRole("group", { name: "Site tools" })
+        .getByRole("button", { exact: true, name: "More" })
+        .click();
+      if (method === "POST")
+        await page.getByRole("checkbox", { name: /Include authored text/ }).check();
+      const response = page.waitForResponse(
+        (res) => res.url().endsWith("/export") && res.request().method() === method,
+      );
+      if (method === "POST")
+        await page.getByRole("button", { name: "Download with content" }).click();
+      else await page.getByRole("link", { name: "Download configuration" }).click();
+      const result = await response;
+      expect(result.status()).toBe(409);
+      expect(await result.headerValue("content-disposition")).toBeNull();
+      expect((await result.json()).error).toContain("saved Page Builder design");
+    }
+  },
+);
 
 test("a newer saved design cannot be overwritten by opening the original builder", async ({
   page,

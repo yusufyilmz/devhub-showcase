@@ -64,6 +64,26 @@ describe("Studio companion chat", () => {
     await waitFor(() => expect(edit).toHaveBeenCalledTimes(3));
     expect(screen.getAllByText("Which page?")).toHaveLength(2);
   });
+  it("shows the builder guidance when a design is saved before confirmation", async () => {
+    const message = "Add section alex/work titled Intro";
+    const summary = "This page has a saved design. Open Page Builder to edit it.";
+    const edit = vi
+      .fn()
+      .mockResolvedValueOnce({
+        destructive: false,
+        kind: "preview",
+        summary: "Add Intro",
+        ticket: "review",
+      })
+      .mockResolvedValueOnce({ kind: "clarify", summary });
+    open({ edit });
+    await send(message);
+    fireEvent.click(await screen.findByRole("button", { name: "Apply change" }));
+    expect(await screen.findByText(summary)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Apply change" })).toBeNull();
+    expect(screen.queryByText(/Changes saved/)).toBeNull();
+    expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe(message);
+  });
   it("cancels without saving, then confirms the reviewed deletion", async () => {
     const edit = vi.fn().mockResolvedValue({
       destructive: true,

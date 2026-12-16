@@ -104,3 +104,35 @@ export const ConfirmDeletion: Story = {
     await expect(await canvas.findByRole("button", { name: "Confirm deletion" })).toBeVisible();
   },
 };
+
+export const DesignSavedBeforeConfirmation: Story = {
+  args: {
+    assistantActions: {
+      ...meta.args.assistantActions,
+      edit: async ({ confirm }) =>
+        confirm
+          ? {
+              kind: "clarify",
+              summary:
+                "This page has a saved design. Open Page Builder to edit it, or manage the page in Sites.",
+            }
+          : {
+              destructive: false,
+              kind: "preview",
+              summary: "Studio · alex/work · Add text section “Intro” at the end of Main",
+              ticket: "demo",
+            },
+    },
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const input = canvas.getByRole("textbox");
+    const message = "Add section alex/work titled Intro";
+    await waitFor(() => expect(input).toBeEnabled());
+    await userEvent.type(input, `${message}{Enter}`);
+    await userEvent.click(await canvas.findByRole("button", { name: "Apply change" }));
+    await expect(await canvas.findByText(/Open Page Builder/)).toBeVisible();
+    await expect(input).toHaveValue(message);
+    await expect(canvas.queryByRole("button", { name: "Apply change" })).not.toBeInTheDocument();
+    await expect(args.saveProfile).not.toHaveBeenCalled();
+  },
+};

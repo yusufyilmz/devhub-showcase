@@ -1,7 +1,17 @@
 import { randomUUID } from "node:crypto";
 
+import type { APIRequestContext } from "@playwright/test";
+
 import { mockAssistantActions } from "../support/assistant-actions";
-import { expect, fixtureServerUrl, fixtureToken, signInAs, test } from "../support/fixture-owners";
+import {
+  expect,
+  fixtureServerUrl,
+  fixtureToken,
+  type SeededOwner,
+  signInAs,
+  test,
+} from "../support/fixture-owners";
+import { saveFaqDesign } from "../support/pageforge-design";
 
 test("guest can resize, hide, restore and chat without a workspace", async ({ page }) => {
   await page.goto("/");
@@ -73,12 +83,7 @@ test("a Pro owner reviews, cancels and then confirms an account setting", async 
   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
 });
 
-test("a Pro owner manages a private page and its sections through reviewed changes", async ({
-  page,
-  seedOwner,
-  request,
-}) => {
-  const owner = await seedOwner("chat");
+async function createChatSite(request: APIRequestContext, owner: SeededOwner) {
   const handle = `chat-${randomUUID().slice(0, 8)}`;
   const headers = {
     authorization: `Bearer ${fixtureToken(owner, Math.floor(Date.now() / 1000) + 3600)}`,
@@ -111,6 +116,48 @@ test("a Pro owner manages a private page and its sections through reviewed chang
     headers,
   });
   expect(claim.ok()).toBe(true);
+  return { handle, pages, site };
+}
+
+test("a saved design blocks a pending companion edit and a new preview", async ({
+  page,
+  context,
+  seedOwner,
+  request,
+}) => {
+  const { handle, pages, site } = await createChatSite(request, await seedOwner("chat"));
+  const [home] = await pages();
+  await page.goto("/studio/chat");
+  const command = `Add section ${handle}/home titled Intro`;
+  const send = page.getByRole("button", { exact: true, name: "Send message" });
+  await page.getByRole("textbox", { name: "Your message" }).fill(command);
+  await send.click();
+  const apply = page.getByRole("button", { name: "Apply change" });
+  await expect(apply).toBeVisible();
+
+  const builder = await context.newPage();
+  const path = `/studio/sites/${site}/pages/${home.id}`;
+  await builder.goto(path);
+  await saveFaqDesign(builder);
+
+  await apply.click();
+  const guidance = page.getByText(/This page has a saved design. Open Page Builder/);
+  await expect(guidance).toHaveCount(1);
+  await expect(apply).toHaveCount(0);
+  await send.click();
+  await expect(guidance).toHaveCount(2);
+  await expect(apply).toHaveCount(0);
+  expect(await pages()).toEqual([home]);
+  await builder.goto(`${path}/preview`);
+  await expect(builder.getByText("Can we book a private room?")).toBeVisible();
+});
+
+test("a Pro owner manages a private page and its sections through reviewed changes", async ({
+  page,
+  seedOwner,
+  request,
+}) => {
+  const { handle, pages } = await createChatSite(request, await seedOwner("chat"));
   await page.goto("/studio/chat");
   const change = async (command: string, preview: string, destructive = false) => {
     await page.getByRole("textbox", { name: "Your message" }).fill(command);

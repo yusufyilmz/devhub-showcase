@@ -32,7 +32,7 @@
 - [Scheduling, Board scrolling, selection, moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
 - [UI v2 navigation, WizardStepper and sidebar controls](#ui-navigation)
 - [Manual feature testing](#index)
-- [Agent Companion, builder notifications, guest chat, Free limits and reviewed Pro edits](#agent-companion)
+- [Agent Companion, builder notifications, guest chat, Free limits and reviewed Pro edits with saved designs](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
 - [Saved private and published public AI knowledge](#ai-knowledge)
 - [AI change review, apply and undo — task 17](#ai-review)
@@ -103,7 +103,7 @@
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
 - [Studio routing, app pages and public site checks](#pageforge-studio-routing)
-- [PageForge transfer and saved designs](#pageforge-transfer)
+- [PageForge transfer and blocked exports for saved designs](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
 - [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
@@ -222,7 +222,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
 | Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
 | Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and the featured hero | [Open guide](#featured-portfolio) |
-| Assistant companions | Animated launchers, chat input companions, request reactions, guest guidance and notices | [Open guide](#agent-companion) |
+| Assistant companions | Animated launchers, guest guidance, notices and reviewed edits when a design changes | [Open guide](#agent-companion) |
 | Portfolio referral reviews | Owner-only moderation under the original portfolio username | [Guide](#portfolio-reviews) |
 | Companion feature guides | Timed contextual tips, feature catalogs, and private completion progress | [Guide](#companion-feature-guide) |
 | Full-page compositions and Storybook previews | Implemented for MyDevStudio screen families | [Open guide](#page-compositions) |
@@ -234,7 +234,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | MyDevStudio Figma page parity | Unavailable public pages and starter live preview | [Open guide](#mydevstudio-page-parity) |
 | PageForge starter gallery, single-page and multi-page setup | Apply shared starters, clone and transfer drafts, edit lists and approve gallery images | [Open guide](#pageforge-block-templates) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](#pageforge-collections) |
-| PageForge import and export | Confirmed owner transfer from a portfolio or JSON into an independent site draft | [Open guide](#pageforge-transfer) |
+| PageForge import and export | Owner transfers and protection against incomplete downloads of saved designs | [Open guide](#pageforge-transfer) |
 | PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](#pageforge-assistant) |
 | PageForge custom domains | Premium domain ownership, public routing and hosted fallback | [Open guide](#pageforge-domains) |
 | PageForge platform expansion | Pilot evidence, cost scenarios and independent acceptance criteria for integrations | [Open guide](#pageforge-expansion) |
@@ -320,7 +320,7 @@ Environment configuration: [Application environment modules](#environment-module
 
 **Scope and status.** MyDevStudio and My Fitness Studio use animated characters to launch their existing assistant chats. Studio can show a draft save and Fitness can show a due activity reminder. An in-app reminder uses the workspace reminders setting. Device notifications still require browser permission.
 
-**Prerequisites.** Run the local apps with Playwright fixtures and start Storybook on port 6006. Use disposable confirmed Free and Pro owners. For live Free replies, configure the editor model and Redis. For page changes, enable PageForge, apply the local migrations through `20261216090000_pageforge_reviewed_site_page_change.sql` and use a disposable private site. For a Fitness reminder, use an editable workspace with reminders enabled and an activity scheduled for the current minute in the workspace time zone.
+**Prerequisites.** Run the local apps with Playwright fixtures and start Storybook on port 6006. Use disposable confirmed Free and Pro owners. For live Free replies, configure the editor model and Redis. For page changes, enable PageForge, apply the local migrations through `20261216110000_pageforge_guard_companion_edits.sql` and use a disposable private site. For a Fitness reminder, use an editable workspace with reminders enabled and an activity scheduled for the current minute in the workspace time zone.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result or evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -356,7 +356,7 @@ Prerequisites: local fixture apps on ports 3100/3200, Storybook on 6006, and a f
 | 18 | [Free questions](http://localhost:3100/studio/chat) | `/studio/chat` | Ask 81 words, then send two valid questions. Try a third, a workspace change and a retry after a failed reply. | The counter shows 80 input words, 150 output words and the 00:00 UTC reset. Only two successful replies count. Workspace edits require Pro. | Desktop and mobile Chromium passed with simulated replies. An isolated Redis instance passed reservation, duplicate, expiry, failure and reset checks. Hosted provider **Not run**. |
 | 19 | [Pro edits](http://localhost:3100/studio/chat) | `/studio/chat` | Try “Switch to light theme”. Cancel, resend, apply and reload. With a private site named alex, try “Add section alex/work titled Intro” and “Delete section alex/work #1”. | The preview names the change. Cancel writes nothing. Only explicit confirmation changes the private draft. | Desktop and mobile Chromium passed settings, page and section changes through server actions using private fixture data. Hosted writes **Not run**. |
 | 20 | [Page review](http://localhost:3100/studio/chat) | `/studio/chat` | Preview “Delete page alex/work”. Rename the draft in a second tab before confirming. Try again after losing Pro or switching owners. | Stale or unauthorized changes fail. The page and its sections stay intact. | Local database tests rejected stale revisions and other owners. Action tests rejected expired access. |
-| 21 | [Saved design](http://localhost:3100/studio/chat) | `/studio/chat` | With Pro, preview “Add section alex/work titled Intro”. Save that page in Page Builder in a second tab before confirming. Try the command again. | Both attempts direct the owner to Page Builder. The design and underlying revision stay unchanged. | Local command and database tests passed. Browser check not run. |
+| 21 | [Studio chat](http://localhost:3100/studio/chat) and [Sites](http://localhost:3100/studio/sites) | `/studio/chat` and `/studio/sites` | As a Pro owner, preview “Add section alex/home titled Intro” using your own site handle and an original page. In a second tab open that page and choose Add → Add FAQ → Done → Save design. Return to chat, click Apply change, then resend the command. Open the saved preview. | Both attempts direct the owner to Page Builder. The pending confirmation clears, the original revision stays unchanged and the FAQ remains in the preview. | Passed with desktop and mobile Chromium fixtures. Local database tests also verified rollback if the design is saved during the write. |
 
 Validation on the PR branch: `pnpm check` passed, including all workspace typechecks. The two focused component files passed all four tests. Local Storybook Chromium checks passed again on current main at 1440px and 390px, with no browser errors. All six reactions rendered for all three characters. Reduced motion disabled all avatar animations. Captures are local artifacts under `artifacts/companion-pr`. `pnpm test` passed all 627 tests in 183 files. The MyDevStudio production build passed. The portfolio and Studio chat Playwright specs passed all four desktop and mobile fixture checks. Full provider/deployed verification remains pending.
 
@@ -2661,10 +2661,10 @@ Use [Sites](http://localhost:3001/studio/sites) with disposable accounts and a t
 1. Make a portfolio website publication with fictional About and Projects content. Edit those fields privately without updating the publication. Open **Import a site**, choose **Review published portfolio**, and confirm that the review shows the publicly available versions. Portfolio email, phone, private projects, CV variants and reviews stay in the portfolio.
 2. Select a private draft field and choose **Review selected draft fields**. Confirm that only the selected field contributes content. Edit it in the original workspace before applying and confirm the import asks for a fresh review.
 3. Review the pages and imported text, provide an available site handle and confirm. Open the independent draft in the Page Builder. Check that its public route returns 404. Repeat using a site or page count over the plan limit and confirm that no new draft appears.
-4. In the settings of a site without a saved builder design, choose **Download configuration**. Inspect the JSON for layouts, regions and internal navigation without authored copy, original slugs, asset IDs or external destinations. Confirm **Download with content** and inspect the authored text and links. Assets, collections and release history remain outside the file.
+4. In Site Builder for a site without a saved builder design, choose **More** → **Download configuration**. Inspect the JSON for layouts, regions and internal navigation without authored copy, original slugs, asset IDs or external destinations. Confirm **Download with content** and inspect the authored text and links. Assets, collections and release history remain outside the file.
 5. Reimport the configuration and the content export as separate drafts. Follow the internal page links in the editor preview. Use an unsupported version or a file referencing a nonexistent page and confirm that review rejects it.
 6. Preview a legacy PageForge JSON file with hero, main and sidebar sections. Verify that sidebar content maps to Aside and adapted blocks display as editable prose. Check the source portfolio, editor, chat and CV routes after import.
-7. Save a design for one page in a two-page site. In [Sites](http://localhost:3001/studio/sites) at `/studio/sites`, open its settings. Try both downloads. Expect HTTP 409 with a saved design warning and no attachment. A failed design lookup should return 503. Local route tests passed. Browser check not run.
+7. In [Sites](http://localhost:3100/studio/sites) at `/studio/sites`, use a two-page fixture site. On the second page choose **Add** → **Add FAQ** → **Done** → **Save design**. Return to Site Builder and choose **More** → **Download configuration**. Reopen **More**, check **Include authored text and links in the download** and choose **Download with content**. Both requests should return HTTP 409 with a saved design warning and no attachment. Both passed in desktop and mobile Chromium. Local route tests also verified HTTP 503 when the design lookup fails.
 
 A file can be up to 500 KB. The existing builder validates links and enforces current plan limits during draft creation. Content exports require a confirmed owner and an explicit confirmation.
 

@@ -275,16 +275,17 @@ function AssistantWorkspace({
     setAvailability((previous) => previous && { ...previous, freeRemaining: result.remaining });
     recordTurn("assistant", result.text);
   }
+  function clarifyEdit(text: string, summary: string) {
+    setMessage(text);
+    if (clarifications.current >= 2) return showError(copy.clarify);
+    clarifications.current++;
+    recordTurn("assistant", summary);
+  }
   async function previewEdit(text: string, profileId: string, signal: AbortSignal) {
     if (!assistant.edit) return showError(copy.unavailable);
     const result = await assistant.edit({ message: text, profileId });
     if (signal.aborted) return;
-    if (result.kind === "clarify") {
-      setMessage(text);
-      if (clarifications.current >= 2) return showError(copy.clarify);
-      clarifications.current++;
-      return recordTurn("assistant", result.summary);
-    }
+    if (result.kind === "clarify") return clarifyEdit(text, result.summary);
     clarifications.current = 0;
     if (result.kind === "preview") setPendingEdit({ ...result, message: text });
     else if (result.kind === "denied") showError(copy.readOnly);
@@ -341,6 +342,7 @@ function AssistantWorkspace({
         profileId,
         ticket: pendingEdit.ticket,
       });
+      if (result.kind === "clarify") return clarifyEdit(pendingEdit.message, result.summary);
       if (result.kind !== "applied") throw new Error();
       recordTurn("assistant", `${copy.applied} ${result.summary}`);
       window.dispatchEvent(new Event("studio-preferences-saved"));
