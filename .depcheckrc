@@ -58,3 +58,4 @@ ignore-patterns:
   - storybook-static
   - playwright-report
   - test-results
+  - wip

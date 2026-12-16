@@ -36,6 +36,10 @@
     "apps/*": {
       "includeEntryExports": true
     },
+    "apps/storybook-app": {
+      "entry": ["src/stories/*.stories.tsx"],
+      "includeEntryExports": true
+    },
     "packages/*": {
       "includeEntryExports": true
     },

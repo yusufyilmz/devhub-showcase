@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "@shared/ui/button";
-
+import { Button } from "../../actions/button";
 import { StudioPageHeading } from "./StudioPageHeading";
 
 const meta = {
