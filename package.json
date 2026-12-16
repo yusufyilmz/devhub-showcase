@@ -180,7 +180,7 @@
     "@types/node": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "chromatic": "^18.18.0",
+    "chromatic": "^18.19.1",
     "depcheck": "catalog:",
     "dependency-cruiser": "catalog:",
     "husky": "catalog:",
