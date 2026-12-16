@@ -80,7 +80,9 @@ describe("PR preparation", () => {
 
   it("prepares before verification while keeping install and verification read-only for sources", () => {
     expect(scripts.prepare).toBe("husky");
-    expect(scripts.check).toContain("pnpm check:format");
+    expect(scripts.check).toContain(
+      "turbo run '//#check:static' --env-mode=loose && pnpm check:types",
+    );
     expect(scripts.check).not.toContain("pnpm format &&");
     expect(scripts["pr:new"]).toContain(
       "pnpm pr:prepare --require-clean && pnpm verify && pnpm pr:push",
