@@ -45,7 +45,7 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
-    "react-docgen": "^8.0.2",
+    "react-docgen": "^8.0.5",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
