@@ -68,6 +68,7 @@
       "!**/*.gen.*",
       "!!.agents/plans",
       "!!.claude/skills",
+      "!!.codex/skills",
       "!!**/skills/tsdown",
       "!CLAUDE.md"
     ],
