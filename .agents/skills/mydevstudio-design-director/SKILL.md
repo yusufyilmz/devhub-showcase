@@ -2,13 +2,12 @@
 name: mydevstudio-design-director
 description: >-
   Plan, review, create and update editable MyDevStudio, PageForge pages in their
-  shared Figma library. Use for page/component
-  inventories, category design tasks, shared UI and section reuse, visual art
-  direction, page and section composition, responsive polish, component and
-  variant reviews, library organization, and Figma Code Connect parity. Also
-  covers visual critiques, sections, templates and Figma-to-code handoff.
-  Backend, tests and code-only fixes without visual design work are outside
-  scope.
+  shared Figma library. Use for page/component inventories, category design
+  tasks, shared UI and section reuse, visual art direction, page and section
+  composition, responsive polish, component and variant reviews, library
+  organization, and Figma Code Connect parity. Also covers visual critiques,
+  sections, templates and Figma-to-code handoff. Backend, tests and code-only
+  fixes without visual design work are outside scope.
 ---
 
 # MyDevStudio Design Director

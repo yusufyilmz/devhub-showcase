@@ -10,7 +10,6 @@ function normalize(name) {
     .trim();
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: script
 function findCandidates(rows) {
   const groups = new Map();
   function add(reason, bucket, row) {
