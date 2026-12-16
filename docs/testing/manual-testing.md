@@ -32,7 +32,7 @@
 - [Scheduling, Board scrolling, selection, moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
 - [UI v2 navigation, WizardStepper and sidebar controls](#ui-navigation)
 - [Manual feature testing](#index)
-- [Agent Companion, job alert history, guest chat, Free limits and reviewed Pro edits with saved designs](#agent-companion)
+- [Agent Companion, job alerts and account preferences, guest chat, Free limits and reviewed Pro edits with saved designs](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
 - [Saved private and published public AI knowledge](#ai-knowledge)
 - [AI change review, apply and undo — task 17](#ai-review)
@@ -320,7 +320,7 @@ Environment configuration: [Application environment modules](#environment-module
 
 **Scope and status.** MyDevStudio and My Fitness Studio use animated characters to launch their existing assistant chats. Studio can show a draft save and Fitness can show a due activity reminder. An in-app reminder uses the workspace reminders setting. Device notifications still require browser permission.
 
-**Prerequisites.** Run the local apps with Playwright fixtures and start Storybook on port 6006. Use disposable confirmed Free and Pro owners. For live Free replies, configure the editor model and Redis. For page changes, enable PageForge, apply the local migrations through `20261216110000_pageforge_guard_companion_edits.sql` and use a disposable private site. For a Fitness reminder, use an editable workspace with reminders enabled and an activity scheduled for the current minute in the workspace time zone.
+**Prerequisites.** Run the local apps with Playwright fixtures and start Storybook on port 6006. Use disposable confirmed Free and Pro owners. For live Free replies, configure the editor model and Redis. For page changes, enable PageForge, apply the local migrations through `20261217100000_companion_activity_preferences.sql` and use a disposable private site. For a Fitness reminder, use an editable workspace with reminders enabled and an activity scheduled for the current minute in the workspace time zone.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result or evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -358,6 +358,7 @@ Prerequisites: local fixture apps on ports 3100/3200, Storybook on 6006, and a f
 | 20 | [Page review](http://localhost:3100/studio/chat) | `/studio/chat` | Preview “Delete page alex/work”. Rename the draft in a second tab before confirming. Try again after losing Pro or switching owners. | Stale or unauthorized changes fail. The page and its sections stay intact. | Local database tests rejected stale revisions and other owners. Action tests rejected expired access. |
 | 21 | [Studio chat](http://localhost:3100/studio/chat) and [Sites](http://localhost:3100/studio/sites) | `/studio/chat` and `/studio/sites` | As a Pro owner, preview “Add section alex/home titled Intro” using your own site handle and an original page. In a second tab open that page and choose Add → Add FAQ → Done → Save design. Return to chat, click Apply change, then resend the command. Open the saved preview. | Both attempts direct the owner to Page Builder. The pending confirmation clears, the original revision stays unchanged and the FAQ remains in the preview. | Passed with desktop and mobile Chromium fixtures. Local database tests also verified rollback if the design is saved during the write. |
 | 22 | [Activity feed](http://localhost:3001/api/companion-progress?events=1) | `/api/companion-progress?events=1` | Sign in as an owner with 31 new notified matches. Read the first page, mark one match as saved and request the next page with the returned cursor. Repeat with an invalid cursor. | The last match still appears. A malformed cursor returns 400. Only the current owner’s alerts appear. | Local service and handler tests passed. Hosted pagination **Not run**. |
+| 23 | [Studio](http://localhost:3001/studio) | `/studio` | With the activity migration on a local database, retry a failed activity save with 100 read IDs and a theme change queued. Reopen Studio as another owner. | Activity and theme save separately. The second account cannot read the first account’s history. | Local retry, size limit and database policy tests passed. Hosted sync **Not run**. |
 
 Validation on the PR branch: `pnpm check` passed, including all workspace typechecks. The two focused component files passed all four tests. Local Storybook Chromium checks passed again on current main at 1440px and 390px, with no browser errors. All six reactions rendered for all three characters. Reduced motion disabled all avatar animations. Captures are local artifacts under `artifacts/companion-pr`. `pnpm test` passed all 627 tests in 183 files. The MyDevStudio production build passed. The portfolio and Studio chat Playwright specs passed all four desktop and mobile fixture checks. Full provider/deployed verification remains pending.
 

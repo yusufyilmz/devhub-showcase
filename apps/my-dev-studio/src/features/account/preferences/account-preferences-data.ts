@@ -6,6 +6,12 @@ import { readAccountPreferenceRows } from "@shared/lib/services/account-preferen
 
 export type AccountPreferencesData = { accountId: string; preferences: Record<string, unknown> };
 
+const activity = z.strictObject({
+  read: z.array(z.string().regex(/^[A-Za-z0-9_:-]{1,64}$/)).max(100),
+  until: z.number().int().nonnegative(),
+  updatedAt: z.number().int().nonnegative(),
+});
+
 const layout = z.strictObject({
   hidden: z.boolean().optional(),
   size: z.number().int().min(48).max(208).optional(),
@@ -15,6 +21,7 @@ const layout = z.strictObject({
 
 /** Whether one stored preference key and value are accepted. Shared by the read and the save. */
 export function validAccountPreference(key: string, value: unknown) {
+  if (key === "activity:studio") return activity.safeParse(value).success;
   if (key === "mode")
     return (
       value === null || (typeof value === "string" && ["light", "dark", "system"].includes(value))
