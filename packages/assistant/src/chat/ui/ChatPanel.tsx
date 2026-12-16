@@ -1,0 +1,88 @@
+import { useEffect, useRef } from "react";
+
+import { X } from "lucide-react";
+
+import { Button } from "@shared/ui/button";
+import { ChatInput } from "@shared/ui/chat-input";
+
+import { Conversation, type ConversationMessage } from "./Conversation";
+
+export function ChatPanel({
+  title,
+  titleId,
+  notice,
+  messages,
+  emptyDescription,
+  value,
+  onValueChange,
+  onSubmit,
+  busy,
+  error,
+  inputLabel,
+  sendLabel,
+  onClose,
+  closeLabel,
+  onClear,
+  disabled,
+}: {
+  title: string;
+  titleId: string;
+  notice?: string;
+  messages: ConversationMessage[];
+  emptyDescription: string;
+  value: string;
+  onValueChange: (value: string) => void;
+  onSubmit: (value: string) => void;
+  busy: boolean;
+  error?: string;
+  inputLabel: string;
+  sendLabel: string;
+  onClose: () => void;
+  closeLabel: string;
+  onClear?: () => void;
+  disabled?: boolean;
+}) {
+  const thread = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (messages.length && thread.current) thread.current.scrollTop = thread.current.scrollHeight;
+  }, [messages]);
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <header className="flex items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold" id={titleId}>
+          {title}
+        </h2>
+        <Button aria-label={closeLabel} onClick={onClose} presentation="icon" variant="ghost">
+          <X aria-hidden="true" />
+        </Button>
+      </header>
+      {notice && <p className="text-sm text-muted-foreground">{notice}</p>}
+      <div className="min-h-16 flex-1 overflow-y-auto" ref={thread}>
+        {!messages.length && <p className="text-sm text-muted-foreground">{emptyDescription}</p>}
+        <Conversation
+          busy={busy}
+          label={title}
+          messages={messages}
+          working="Preparing an answer…"
+        />
+      </div>
+      {error && <p role="alert">{error}</p>}
+      <ChatInput
+        busy={busy}
+        disabled={disabled}
+        label={inputLabel}
+        maxLength={2000}
+        onChange={onValueChange}
+        onSubmit={() => onSubmit(value.trim())}
+        placeholder={inputLabel}
+        sendLabel={sendLabel}
+        value={value}
+      />
+      {onClear && (
+        <Button disabled={busy} onClick={onClear} variant="ghost">
+          Clear conversation
+        </Button>
+      )}
+    </div>
+  );
+}

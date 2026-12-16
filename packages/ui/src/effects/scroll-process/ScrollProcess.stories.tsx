@@ -150,7 +150,7 @@ function NestedPreview({ label, steps }: { label: string; steps: ScrollProcessSt
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div
-      className="relative h-[600px] overflow-y-auto rounded-lg border border-border p-lg"
+      className="relative h-[600px] overflow-y-auto rounded-lg border border-border bg-background p-lg text-foreground"
       ref={ref}
     >
       <Prose>Content above the nested process.</Prose>

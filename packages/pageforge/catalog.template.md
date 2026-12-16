@@ -10,10 +10,20 @@ Use `@shared/pageforge/sections` for the portable section builder, catalog entri
 
 Use `@shared/pageforge/pages` to edit, validate and render draft pages and resolve inherited theme values. `readPage` and `serializePage` support existing pages and v2 groups with ordered slots. `renderPage` delegates v1 pages to their original renderer and resolves each visible v2 placement by ID. The host owns access, asset approval and persistence.
 
+Use `@shared/pageforge/portfolio/fields` for text and multiline inputs. Load `@shared/pageforge/portfolio/section-editors` for profile editing and `@shared/pageforge/portfolio/section-catalog` for browsing examples. Published layouts resolve saved portfolio sections through `@shared/pageforge/portfolio/ui`.
+
 ## Editor components
 
 | Task | Import | Source |
 | --- | --- | --- |
+| Edit profile fields, undo changes and recover drafts | `@shared/pageforge/portfolio/editor` | [Workspace](src/editor/portfolio/editor-workspace/EditorWorkspace.tsx) |
+| Choose a portfolio theme, accent and hero background | `@shared/pageforge/portfolio/appearance` | [Appearance editor](src/editor/portfolio/appearance/AppearanceEditor.tsx) |
+| Apply portfolio presets and palette variables | `@shared/pageforge/portfolio/styles.css` | [Portfolio styles](src/editor/portfolio/portfolio.css) |
+| Preview a private draft at different widths | `@shared/pageforge/portfolio/preview` | [Responsive preview](src/editor/portfolio/preview/ResponsivePortfolioPreview.tsx) |
+| Review publication and schedule changes | `@shared/pageforge/portfolio/publication` | [Publication controls](src/editor/portfolio/publication/PublicationControls.tsx) |
+| Review and restore earlier drafts | `@shared/pageforge/portfolio/revision-history` | [Revision history](src/editor/portfolio/revision-history/RevisionHistory.tsx) |
+| Edit private CV versions | `@shared/pageforge/portfolio/cv-versions` | [CV versions](src/editor/portfolio/cv-versions/CvVersionsEditor.tsx) |
+| Manage saved searches and applications | `@shared/pageforge/portfolio/jobs` | [Job Hunter](src/editor/portfolio/jobs/JobsDashboard.tsx) |
 | Manage pages, site defaults and settings | `@shared/pageforge/site-builder` | [Site Editor](src/editor/site-builder/SiteEditor.tsx) |
 | Edit a page, open the section catalog and resize columns | `@shared/pageforge/page-builder` | [Page Builder](src/editor/page-builder/PageBuilder.tsx) |
 | Edit a section or a block | `@shared/pageforge/section-builder` | [Section Builder](src/editor/section-builder/SectionBuilder.tsx) |

@@ -1,9 +1,0 @@
-.work-media button {
-  padding: 10px 14px;
-  font: inherit;
-  color: var(--foreground);
-  cursor: pointer;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}

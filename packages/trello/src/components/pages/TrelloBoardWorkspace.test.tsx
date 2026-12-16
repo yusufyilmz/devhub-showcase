@@ -56,6 +56,7 @@ describe("Trello workspace", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: card.name }));
     expect(await screen.findByText("Ready for review")).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "Move to list" })).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Publish release notes" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

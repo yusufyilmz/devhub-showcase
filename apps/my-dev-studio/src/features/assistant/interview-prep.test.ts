@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
-vi.mock("@shared/assistant", () => ({ proposeInterviewPrep: mocks.prep }));
+vi.mock("@shared/assistant/jobs", () => ({ proposeInterviewPrep: mocks.prep }));
 vi.mock("@shared/billing/server", async () => {
   const { runPremiumOperation } = await import("@shared/billing");
   return {

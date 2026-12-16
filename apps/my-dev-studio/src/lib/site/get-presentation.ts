@@ -19,6 +19,8 @@ export function getPagePresentation(
   const editing = isStudioPath(path) || path.endsWith("/edit");
   // Platform and workspace pages use the interface locale; visitor portfolios keep their own.
   const interfacePage = editing || (platform && !example);
+  const { defaultMode, defaultTheme } = getRouteAppearance(path);
+  const portfolioMode = interfacePage ? undefined : profile?.appearance?.defaultTheme;
   const appearance = (editing ? undefined : profile?.appearance) ?? {
     accent: "cyan" as const,
     defaultTheme: "light" as const,
@@ -29,8 +31,9 @@ export function getPagePresentation(
       ? storage.theme
       : profileStorageKey(snapshot.id);
   return {
-    ...getRouteAppearance(path),
     appearance,
+    defaultMode: portfolioMode ?? defaultMode,
+    defaultTheme,
     documentLanguage: interfacePage ? interfaceLocale : (profile?.portfolioLanguage ?? "en"),
     example,
     portfolioTheme: interfacePage ? undefined : (profile?.appearance?.theme ?? "studio"),

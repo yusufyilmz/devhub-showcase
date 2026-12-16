@@ -2,6 +2,8 @@
 
 Use this plan for one component, family, composition or category at a time. Start with **reuse**, then check the owning surface, its nested parts and a real use of the component. Forms was the first category reviewed on December 12, 2026.
 
+`pnpm check:ui-effects` compares current components against the [saved component effects](../../tools/cli/checks/ui-effects/component-baseline.json) from the previous library. Keep this baseline fixed when updating current styles.
+
 ## Active UI plans
 
 Choose the plan that owns the master. Use this same audit for every plan. Each plan tracks its own progress and links to the existing Notion tasks.

@@ -31,7 +31,20 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { studioEditorGuide } from "@shared/assistant/companion";
+import { StudioCompanion } from "@shared/assistant/companion/ui";
 import { urls } from "@shared/config/urls";
+import {
+  DraftPreviewPane,
+  DraftRecovery,
+  EditorGuidance,
+  EditorWorkspace,
+  ProfileFields,
+  type SetupStep,
+  useDraftRecovery,
+  usePortfolioHistory,
+} from "@shared/pageforge/portfolio/editor";
+import { ResponsivePortfolioPreview } from "@shared/pageforge/portfolio/preview";
 import { draftStorage } from "@shared/runtime/storage";
 import {
   type ProfileActionResult,
@@ -54,75 +67,81 @@ import { Card } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label as LibraryLabel } from "@shared/ui/label";
 import { StudioPageHeading } from "@shared/ui/studio";
-import { AgentCompanion } from "@shared/ui_old/chat";
-import { studioEditorGuide } from "@shared/ui_old/chat/guides";
-import { DraftPreviewPane } from "@shared/ui_old/portfolio/draft-preview-pane";
-import { DraftRecovery } from "@shared/ui_old/portfolio/draft-recovery";
-import { EditorGuidance } from "@shared/ui_old/portfolio/editor-guidance";
-import { EditorWorkspace } from "@shared/ui_old/portfolio/editor-workspace";
-import { ResponsivePortfolioPreview } from "@shared/ui_old/portfolio/preview";
-import { ProfileFields } from "@shared/ui_old/portfolio/profile-fields";
-import type { SetupStep } from "@shared/ui_old/portfolio/recovery-types";
-import { useDraftRecovery } from "@shared/ui_old/portfolio/use-draft-recovery";
-import { usePortfolioHistory } from "@shared/ui_old/portfolio/use-portfolio-history";
 
 import type { SetupPosition } from "./PortfolioSetup";
 
 // Keep the initial Profile editor lightweight; inactive tab bodies are separate chunks.
 const CustomSectionsEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.CustomSectionsEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then(
+      (module) => module.CustomSectionsEditor,
+    ),
   { loading: () => null },
 );
 const EducationEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.EducationEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then((module) => module.EducationEditor),
   { loading: () => null },
 );
 const ExperienceEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.ExperienceEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then((module) => module.ExperienceEditor),
   { loading: () => null },
 );
 const LanguagesEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.LanguagesEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then((module) => module.LanguagesEditor),
   { loading: () => null },
 );
 const ProjectsEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.ProjectsEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then((module) => module.ProjectsEditor),
   { loading: () => null },
 );
 const SectionOrderEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.SectionOrderEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then(
+      (module) => module.SectionOrderEditor,
+    ),
   { loading: () => null },
 );
 const SectionSettingsEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.SectionSettingsEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then(
+      (module) => module.SectionSettingsEditor,
+    ),
   { loading: () => null },
 );
 const SectionTemplatesEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.SectionTemplatesEditor),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then(
+      (module) => module.SectionTemplatesEditor,
+    ),
   { loading: () => null },
 );
 const SkillsEditor = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.SkillsEditor),
+  () => import("@shared/pageforge/portfolio/section-editors").then((module) => module.SkillsEditor),
   { loading: () => null },
 );
 const SectionsSettings = dynamic(
-  () => import("@shared/ui_old/section-editors").then((module) => module.SectionsSettings),
+  () =>
+    import("@shared/pageforge/portfolio/section-editors").then((module) => module.SectionsSettings),
   { loading: () => null },
 );
 const GoogleImportEditor = dynamic(
-  () => import("@shared/ui_old/google-import").then((module) => module.GoogleImportEditor),
+  () => import("../google-import/GoogleImportEditor").then((module) => module.GoogleImportEditor),
   { loading: () => null },
 );
 const AppearanceEditor = dynamic(
-  () => import("@shared/ui_old/theme/studio").then((module) => module.AppearanceEditor),
+  () => import("@shared/pageforge/portfolio/appearance").then((module) => module.AppearanceEditor),
   { loading: () => null },
 );
 const AiAssistantEditor = dynamic(
-  () => import("../../../assistant/AiAssistantEditor").then((module) => module.AiAssistantEditor),
+  () => import("@shared/assistant/studio/ui").then((module) => module.AiAssistantEditor),
   { loading: () => null },
 );
 const AiProfileEditor = dynamic(
-  () => import("../../../assistant/AiProfileEditor").then((module) => module.AiProfileEditor),
+  () => import("@shared/assistant/studio/ui").then((module) => module.AiProfileEditor),
   { loading: () => null },
 );
 const CvImportEditor = dynamic(
@@ -151,14 +170,14 @@ const PortfolioSetup = dynamic(
 );
 const FieldVisibilityEditor = dynamic(
   () =>
-    import("@shared/ui_old/portfolio/field-visibility").then(
+    import("@shared/pageforge/portfolio/field-visibility").then(
       (module) => module.FieldVisibilityEditor,
     ),
   { loading: () => null },
 );
 const LanguageSettingsEditor = dynamic(
   () =>
-    import("@shared/ui_old/portfolio/language-settings").then(
+    import("@shared/pageforge/portfolio/language-settings").then(
       (module) => module.LanguageSettingsEditor,
     ),
   { loading: () => null },
@@ -691,30 +710,29 @@ export function ProfileEditor({
         </EditorWorkspace>
       </form>
       {tab !== "AI assistant" && (
-        <AgentCompanion
-          agent="studio"
-          className="editor-companion md:[--agent-inset-left:248px]"
-          guide={studioEditorGuide({
-            ask: (prompt) => {
-              setWorkspaceView("edit");
-              setAssistantPrompt(prompt);
-              setTab("AI assistant");
-              document.querySelector(".editor-workspace")?.scrollIntoView({ block: "start" });
-            },
-            draft,
-            managed,
-            paused: busy,
-            preview: arrangeLayout,
-            saved,
-            tab,
-          })}
-          href="/studio/chat"
-          label="Open Studio assistant"
-          notice={
-            message
+        <StudioCompanion
+          defaultSide="left"
+          editor={{
+            className: "editor-companion md:[--agent-inset-left:248px]",
+            guide: studioEditorGuide({
+              ask: (prompt) => {
+                setWorkspaceView("edit");
+                setAssistantPrompt(prompt);
+                setTab("AI assistant");
+                document.querySelector(".editor-workspace")?.scrollIntoView({ block: "start" });
+              },
+              draft,
+              managed,
+              paused: busy,
+              preview: arrangeLayout,
+              saved,
+              tab,
+            }),
+            notice: message
               ? { announce: false, id: `saved:${saved.revision}`, message, title: "Studio update" }
-              : undefined
-          }
+              : undefined,
+          }}
+          signedIn={!managed}
         />
       )}
     </div>

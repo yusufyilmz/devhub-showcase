@@ -106,6 +106,7 @@ function Example({
 }
 export const Choose: Story = {
   play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("group")).toHaveClass("shadow-sm");
     await userEvent.tab();
     await expect(canvas.getByRole("radio", { name: "Flow" })).toHaveFocus();
     await userEvent.click(canvas.getByText("Split Scroll"));

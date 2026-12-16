@@ -42,6 +42,8 @@ export const Feature: Story = {
     details:
       "Choose a layout and a CV format. One update keeps both ready, and nothing is public until you publish it.",
     heading: "Your work. Your story.",
+    intro: <p className="mb-s text-xs text-muted-foreground">Portfolio</p>,
+    subject: "Your work. Your story.",
   },
 };
 export const Project: Story = {

@@ -63,7 +63,7 @@ The public imports stayed the same. Keep the existing Figma masters available. I
 
 **Keep the remaining Editors folder and Figma components for now.** These ideas were reviewed, with no moves made in this session.
 
-- SortableList could move to Collections. Keep the [current behavior](http://localhost:6006/?path=/story/ui-editors-sortable-list--ready), including the check for item changes during a drag. Bring back the wider [legacy section-card example](../../packages/ui_old/src/editors/sortable-list/sortable-list.stories.tsx) and compare keyboard, pointer and button reordering.
+- SortableList could move to Collections. Keep the [current behavior](http://localhost:6006/?path=/story/ui-editors-sortable-list--ready), including the check for item changes during a drag. Use the [sortable list examples](../../packages/ui/src/editors/sortable-list/SortableList.stories.tsx) to compare keyboard, pointer and button reordering.
 - PreviewFrame could join Displays. Review generic filters and pickers for Forms or Collections. Build the actual Studio page and section editing flows before deciding how much of the inspector, workspace, draft recovery and publishing UI should be shared.
 - Before deleting code, migrate remaining imports. ThemePicker still uses ChoiceTiles. Planning and published section arrangement use SortableList. Legacy consumers still use LayoutPicker, SourcePicker and CatalogPicker.
 

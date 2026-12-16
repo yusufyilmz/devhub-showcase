@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 
 import { ThemeScope } from "../../theme/theme-scope";
 import type { AgentAvatarActivity } from "../agent-avatar";
@@ -253,4 +253,26 @@ export const Floating: Story = {
       <AgentCompanion {...args} />
     </div>
   ),
+};
+
+export const PortfolioLink: Story = {
+  args: { agent: "portfolio", href: "/alex/chat", onOpen: undefined },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Portfolio assistant" })).toHaveAttribute(
+      "href",
+      "/alex/chat",
+    );
+  },
+};
+
+export const CompactDock: Story = {
+  args: { placement: "floating", size: 84, zoomControls: true },
+  parameters: { layout: "fullscreen" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
+    await waitFor(() =>
+      expect(canvas.getByRole("button", { name: "Open Studio assistant" })).toBeVisible(),
+    );
+  },
 };

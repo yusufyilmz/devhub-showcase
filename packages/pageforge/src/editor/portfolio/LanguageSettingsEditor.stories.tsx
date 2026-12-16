@@ -1,0 +1,22 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
+
+import { profile } from "@shared/types";
+
+import { LanguageSettingsEditor } from "./LanguageSettingsEditor";
+
+const meta = {
+  component: LanguageSettingsEditor,
+} satisfies Meta<typeof LanguageSettingsEditor>;
+export default meta;
+
+export const IndependentLanguages: StoryObj<typeof meta> = {
+  args: { onChange: fn(), profile: { ...profile, cvLanguage: "tr", portfolioLanguage: "en" } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.selectOptions(
+      canvas.getByRole("combobox", { name: "Portfolio language" }),
+      "es",
+    );
+    await expect(args.onChange).toHaveBeenCalledWith({ ...args.profile, portfolioLanguage: "es" });
+  },
+};

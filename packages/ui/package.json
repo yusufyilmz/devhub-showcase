@@ -103,6 +103,7 @@
     },
     "./gallery": "./src/collections/gallery/index.ts",
     "./header": "./src/layout/header/index.ts",
+    "./home-section": "./src/platform/home-section/index.ts",
     "./hover-card": "./src/overlays/hover-card/index.ts",
     "./hover-overlay-card": "./src/cards/hover-overlay-card/index.ts",
     "./icons": "./src/icons/index.ts",
@@ -238,6 +239,7 @@
     "./wordmark": "./src/navigation/brand/Wordmark.tsx"
   },
   "scripts": {
+    "generate:portfolio-tokens": "node scripts/generate-portfolio-tokens.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

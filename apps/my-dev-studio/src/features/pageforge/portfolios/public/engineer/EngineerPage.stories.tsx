@@ -4,7 +4,6 @@ import { getPortfolioResources } from "@shared/pageforge/portfolio";
 import { EngineerPage } from "@shared/pageforge/portfolio/ui";
 import { pageProfile } from "@shared/test-fixtures/page-profile";
 import type { PortfolioProfile } from "@shared/types";
-import { PortfolioStoryFrame } from "@shared/ui_old/storybook";
 
 const meta = {
   args: {
@@ -20,13 +19,7 @@ const meta = {
     resources: { educations: [], experiences: [], projects: [], referrals: [], skills: {} },
   },
   component: EngineerPage,
-  decorators: [
-    (Story) => (
-      <PortfolioStoryFrame fullBleed>
-        <Story />
-      </PortfolioStoryFrame>
-    ),
-  ],
+  decorators: [(Story) => <Story />],
   id: "apps-my-dev-studio-views-porfolio-engineer-engineer-page",
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "PageForge/Portfolio/Engineer/Engineer Page",

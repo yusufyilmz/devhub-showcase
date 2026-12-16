@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { type ComponentProps, useState } from "react";
 
+import { SectionCatalog } from "@shared/pageforge/portfolio/section-catalog";
 import { CreatePortfolio } from "@shared/pageforge/portfolio/ui";
 import { Button } from "@shared/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@shared/ui/dialog";
-import { SectionCatalog } from "@shared/ui_old/sections";
 
 export function CreatePortfolioDialog({
   createAction,

@@ -150,11 +150,6 @@
     "reason": "Keep the existing in-page value; The Figma update is pending."
   },
   {
-    "component": "chat/chat-input",
-    "effect": "shadow-sm",
-    "reason": "Keep the existing in-page value; The Figma update is pending."
-  },
-  {
     "component": "chat/assistant-proposal",
     "effect": "shadow-sm",
     "reason": "Keep the existing in-page value; The Figma update is pending."
@@ -200,11 +195,6 @@
     "reason": "Keep the existing in-page value; The Figma update is pending."
   },
   {
-    "component": "displays/video-player",
-    "effect": "shadow-lg/md/xs",
-    "reason": "Keep the existing in-page value; The Figma update is pending."
-  },
-  {
     "component": "feedback/feedback",
     "effect": "shadow-xs",
     "reason": "Keep the existing in-page value; The Figma update is pending."
@@ -215,16 +205,6 @@
     "reason": "Designs cap shadows at lg; The Figma update is pending."
   },
   {
-    "component": "displays/video-player",
-    "effect": "shadow-lg/md",
-    "reason": "Native player keeps shadow-sm; its embed delegates the consent and preview states to WorkMedia."
-  },
-  {
-    "component": "displays/masonry",
-    "effect": "gradient",
-    "reason": "Masonry lays out arbitrary children. The Figma gradient is on the cards, represented by Card type gradient in Storybook."
-  },
-  {
     "component": "cards/card:Card.hover-effect",
     "effect": "blur",
     "reason": "The Figma specimen blurs the outer brand-tinted halo. CSS uses a blurred box shadow with the semantic primary token."
@@ -233,5 +213,35 @@
     "component": "cards/card:Card.spotlight",
     "effect": "shader",
     "reason": "The React equivalent is the radial-gradient and backdrop-blur spotlight with pointer tracking; the Figma shader remains its own implementation."
+  },
+  {
+    "component": "collections/masonry",
+    "effect": "gradient",
+    "reason": "Master 1372:3010 applies the gradient to the Studio workspace card. Masonry positions arbitrary children. Its gradient example uses the Card gradient variant."
+  },
+  {
+    "component": "sections/collection-grid",
+    "effect": "shadow-md",
+    "reason": "Master 2540:1385 raises the individual items. The story supplies Paper with shadow-md. The layout grid stays flat."
+  },
+  {
+    "component": "displays/video-player",
+    "effect": "shadow-sm",
+    "reason": "The Studio elevation guide explicitly overrides the smaller player in 2572:3245. VideoPlayer.test.tsx checks one shadow-lg on the visible media and no outer elevation."
+  },
+  {
+    "component": "chat/chat-bubble",
+    "effect": "gradient",
+    "reason": "The approved Chat review keeps solid message tints. Master 995:20923 uses small shadows on received messages and extra small shadows on sent messages."
+  },
+  {
+    "component": "chat/chat-input",
+    "effect": "blur",
+    "reason": "Master 990:20361 uses an opaque composer surface, a medium shadow and an animated border. Its field has no blur."
+  },
+  {
+    "component": "navigation/sidebar",
+    "effect": "glow",
+    "reason": "The expanded and collapsed rails at 951:19623 are flat with a separator. Glow does not belong to the navigation rail."
   }
 ]

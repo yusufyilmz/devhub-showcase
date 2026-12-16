@@ -7,6 +7,7 @@ import { readAccountPreferenceRows } from "@shared/lib/services/account-preferen
 export type AccountPreferencesData = { accountId: string; preferences: Record<string, unknown> };
 
 const layout = z.strictObject({
+  hidden: z.boolean().optional(),
   size: z.number().int().min(48).max(208).optional(),
   x: z.number().min(0).max(1),
   y: z.number().min(0).max(1),

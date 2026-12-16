@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 
 import type {
   CustomSection,
-  PortfolioLanguage,
   PortfolioProfile,
   PortfolioSection,
   SectionRendererId,
 } from "@shared/types";
 
 import type { SectionItem } from "../frame/types";
+import type { SectionProps } from "../types";
 
 export type ConfiguredSectionOptions = {
   emptyState?: ReactNode;
@@ -24,10 +24,7 @@ export type SectionViewOptions = {
   items: SectionItem[];
   label: string;
 };
-export type CustomPortfolioSectionOptions = {
-  section: CustomSection;
-  language?: PortfolioLanguage;
-};
+export type CustomPortfolioSectionOptions = SectionProps;
 
 export type CustomViewOptions = {
   columns?: NonNullable<CustomSection["options"]>["columns"];

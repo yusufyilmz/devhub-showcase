@@ -1,13 +1,7 @@
 import { parseArgs } from "node:util";
 
 /** Full local verification. Turbo owns task caching; this runner never skips a step. */
-export const CHECK_ALL_STEPS = [
-  "check:ci",
-  "check:secrets",
-  "test",
-  "build",
-  "build:storybook",
-] as const;
+export const CHECK_ALL_STEPS = ["check:verify", "test", "build:verify"] as const;
 
 type CheckAllLog = {
   error: (message: string) => void;

@@ -4,7 +4,11 @@ import { describe, expect, it } from "vitest";
 
 import { PGlite } from "@electric-sql/pglite";
 
-import { pageForgeBuilderRecordSchema } from "@shared/types/page";
+import {
+  pageForgeBuilderRecordSchema,
+  pageForgeBuilderSnapshotSchema,
+  pageForgePageReaderSchema,
+} from "@shared/types/page";
 
 const owner = "10000000-0000-4000-8000-000000000001";
 const other = "10000000-0000-4000-8000-000000000002";
@@ -68,6 +72,29 @@ async function seed(db: PGlite) {
 }
 
 describe("Private builder storage", () => {
+  it("only lets the owner apply the reviewed page revision", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const apply = (operation: string, revision: number) =>
+        db.query("select public.reviewed_site_page_change($1,$2,$3,$4,'Work','about') as changed", [
+          site,
+          page,
+          operation,
+          revision,
+        ]);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      await expect(apply("archive", 1)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      await expect(apply("create", 1)).rejects.toMatchObject({ code: "22023" });
+      expect((await apply("rename", 1)).rows).toEqual([{ changed: page }]);
+      await expect(apply("archive", 1)).rejects.toMatchObject({ code: "40001" });
+      expect((await apply("archive", 2)).rows).toEqual([{ changed: page }]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("isolates owners, protects the original page and rejects stale or invalid writes", async () => {
     const db = new PGlite();
     try {
@@ -110,6 +137,7 @@ describe("Private builder storage", () => {
       });
       await expect(save(1, draft, 2)).rejects.toMatchObject({ code: "40001" });
       for (const changes of [
+        { schemaVersion: 3 },
         { cover: { alt: "Unapproved", assetId: id(9), enabled: false } },
         { content: [{ ...group, children: [{ ...group, children: [group] }] }] },
         { content: [{ ...leaf, kind: "composition" }] },
@@ -178,35 +206,174 @@ describe("Private builder storage", () => {
   }, 30000);
 });
 
+async function releaseActions(db: PGlite) {
+  await seed(db);
+  await db.exec(
+    `reset role; update public.sites set handle='olive-example',settings=jsonb_set(settings,'{homePageId}',to_jsonb('${page}'::text)); set role authenticated`,
+  );
+  const review = async () =>
+    (
+      await db.query<{ token: string }>(
+        "select public.pageforge_release_review($1)->>'token' token",
+        [site],
+      )
+    ).rows[0]?.token;
+  const change = async (token: string | undefined, restore?: string) =>
+    (
+      await db.query<{ release: string }>(
+        "select public.pageforge_change_release($1,$2,$3,gen_random_uuid(),$4)->>'releaseId' as release",
+        [site, restore ? "restore" : "publish", token, restore ?? null],
+      )
+    ).rows[0]?.release;
+  return { change, review };
+}
+
+function mixedDesign(title: string, terrace: string) {
+  const service = {
+    id: id(11),
+    item: { body: "A table for six", title: "Private dining" },
+    kind: "service",
+    media: { alt: "Dining table", assetId: id(51) },
+  };
+  const gallery = {
+    id: id(12),
+    images: [{ alt: "Terrace", assetId: terrace, caption: "Outside", id: id(13) }],
+    kind: "gallery",
+    layout: "featured",
+    visibility: { phone: false },
+  };
+  const faq = {
+    id: id(14),
+    items: [
+      {
+        answer: "Use the garden gate.",
+        id: id(15),
+        media: { alt: "Garden gate", assetId: id(53) },
+        question: "Where is the entrance?",
+      },
+    ],
+    kind: "faq",
+    layout: "accordion",
+  };
+  const hidden = {
+    enabled: false,
+    id: id(16),
+    kind: "media",
+    media: { alt: "Unpublished photo", assetId: id(54) },
+  };
+  const action = {
+    destination: { nodeId: faq.id, type: "node" },
+    id: id(17),
+    kind: "button",
+    label: "Read FAQ",
+  };
+  const document = {
+    ...section.document,
+    content: [{ ...group, children: [service, gallery, faq] }],
+    footer: { actions: [action], supportingText: "Book a table" },
+    header: { showActions: false, title },
+    theme: { brand: "copper", mode: "dark" },
+  };
+  const authored = {
+    ...document,
+    content: [{ ...group, children: [service, hidden, gallery, faq] }],
+    cover: { alt: "Private cover", assetId: id(54), enabled: false },
+    header: { ...document.header, actions: [{ ...action, id: id(18), label: "Private action" }] },
+  };
+  const visible = { ...row, slots: [{ id: id(6), placements: [{ ...placement, visible: true }] }] };
+  const design = {
+    document: { ...draft.page.document, groups: [visible] },
+    sections: [{ ...section, document: authored }],
+  };
+  return {
+    record: pageForgeBuilderRecordSchema.parse({ ...draft, page: design }),
+    visible: { ...design, sections: [{ ...section, document }] },
+  };
+}
+
 describe("Reviewed grouped releases", () => {
+  it("keeps a mixed section private until publish and restores its visible blocks and assets", async () => {
+    const db = new PGlite();
+    try {
+      const { review, change } = await releaseActions(db);
+      await db.exec(`reset role;
+        insert into private.pageforge_assets (id,site_id,owner_id,label,rendition,approved_at)
+        select key::uuid,'${site}','${owner}','Test image',decode('89504e470d0a1a0a'||repeat('00',40),'hex'),
+          case when key in ('${id(51)}','${id(53)}','${id(55)}') then now() end
+        from unnest(array['${id(51)}','${id(52)}','${id(53)}','${id(54)}','${id(55)}']) key;
+        set role authenticated`);
+      const save = (revision: number, record: unknown) =>
+        db.query("select public.pageforge_save_builder_record($1,$2,$3,1,$4)", [
+          site,
+          page,
+          revision,
+          JSON.stringify(record),
+        ]);
+      const guest = async () => {
+        await db.exec("set role anon; set request.jwt.claim.sub=''");
+        const result = await db.query<{ snapshot: { assets: string[]; content: unknown } | null }>(
+          "select public.pageforge_read_release('olive-example','') snapshot",
+        );
+        await db.exec(`set role authenticated; set request.jwt.claim.sub='${owner}'`);
+        const snapshot = result.rows[0]?.snapshot;
+        return snapshot && { ...snapshot, assets: snapshot.assets.toSorted() };
+      };
+      const readDraft = async () => {
+        const saved = await db.query<{ snapshot: unknown }>(
+          "select public.pageforge_read_builder_record($1,$2,'page') snapshot",
+          [site, page],
+        );
+        return pageForgeBuilderSnapshotSchema.parse(saved.rows[0]?.snapshot);
+      };
+      const first = mixedDesign("Plan your visit", id(52));
+      await save(0, first.record);
+      expect(await readDraft()).toEqual({
+        basePageRevision: 1,
+        record: first.record,
+        revision: 1,
+      });
+      // The gallery is visible on desktop, so it requires approval despite being hidden on phones.
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      expect(await guest()).toBeNull();
+      await db.exec(
+        `reset role; update private.pageforge_assets set approved_at=now() where id='${id(52)}'; set role authenticated`,
+      );
+      const original = await change(await review());
+      expect(original).toBeTruthy();
+      const published = await guest();
+      expect(pageForgePageReaderSchema.parse(published?.content)).toEqual(first.visible);
+      expect(published?.assets).toEqual([id(51), id(52), id(53)]);
+      const edited = mixedDesign("Visit in winter", id(55));
+      await save(1, edited.record);
+      expect(await guest()).toEqual(published);
+      await change(await review());
+      expect(await guest()).toMatchObject({
+        assets: [id(51), id(53), id(55)],
+        content: edited.visible,
+      });
+      await change(await review(), original);
+      expect(await guest()).toEqual(published);
+      expect(await readDraft()).toEqual({
+        basePageRevision: 1,
+        record: edited.record,
+        revision: 2,
+      });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("publishes only the reviewed visible tree and restores an earlier snapshot", async () => {
     const db = new PGlite();
     try {
-      await seed(db);
-      await db.exec(
-        `reset role; update public.sites set handle='olive-example',settings=jsonb_set(settings,'{homePageId}',to_jsonb('${page}'::text)); set role authenticated`,
-      );
-      const review = async () =>
-        (
-          await db.query<{ token: string }>(
-            "select public.pageforge_release_review($1)->>'token' token",
-            [site],
-          )
-        ).rows[0]?.token;
-      const change = async (token: string | undefined, restore?: string) =>
-        (
-          await db.query<{ release: string }>(
-            "select public.pageforge_change_release($1,$2,$3,gen_random_uuid(),$4)->>'releaseId' as release",
-            [site, restore ? "restore" : "publish", token, restore ?? null],
-          )
-        ).rows[0]?.release;
+      const { change, review } = await releaseActions(db);
       const read = async () =>
         (
           await db.query<{ content: unknown }>(
             "select public.pageforge_read_release('olive-example','')->'content' content",
           )
         ).rows[0]?.content;
-      async function save(rev: number, title: string, linkHidden = false) {
+      async function save(rev: number, title: string, linkHidden?: "leaf" | "group") {
         const next = structuredClone(draft);
         next.page.document.title = title;
         const p = next.page.document.groups[0]?.slots[0]?.placements[0];
@@ -222,14 +389,19 @@ describe("Reviewed grouped releases", () => {
                 document: {
                   ...section.document,
                   content: [
-                    group,
+                    linkHidden === "group"
+                      ? { ...group, children: [{ ...leaf, enabled: false }] }
+                      : group,
                     { body: "Private note", enabled: false, id: id(42), kind: "text" },
                   ],
                   footer: linkHidden
                     ? {
                         actions: [
                           {
-                            destination: { nodeId: id(42), type: "node" },
+                            destination: {
+                              nodeId: linkHidden === "group" ? group.id : id(42),
+                              type: "node",
+                            },
                             id: id(43),
                             kind: "button",
                             label: "Read note",
@@ -322,10 +494,13 @@ describe("Reviewed grouped releases", () => {
       expect(publicResult.rows[0]?.snapshot).toMatchObject({ assets: [id(51)] });
       expect(JSON.stringify(publicResult.rows)).not.toContain(id(52));
       const before = await read();
-      await save(3, "Hidden link", true);
+      await save(3, "Hidden link", "leaf");
       await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
       expect(await read()).toEqual(before);
-      await save(4, "Valid");
+      await save(4, "Empty group link", "group");
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      expect(await read()).toEqual(before);
+      await save(5, "Valid");
       await db.exec(
         "reset role;update public.site_pages set revision=revision+1;set role authenticated",
       );

@@ -7,6 +7,7 @@ import { type AppearanceValue, themeOptions } from "@shared/config/theme";
 
 import { Button } from "../actions/button";
 import { VariantGallery } from "../story-helpers/VariantGallery";
+import { ThemeScope } from "../theme/theme-scope";
 import {
   ArrowRight,
   Check,
@@ -155,10 +156,10 @@ export const ThemeDefaults: Story = {
   render: () => (
     <div className="grid gap-md sm:grid-cols-2">
       {(["light", "dark"] as const).map((mode) => (
-        <div
+        <ThemeScope
           className="grid gap-sm rounded-lg border bg-card p-md text-card-foreground"
-          data-mode={mode}
           key={mode}
+          mode={mode}
         >
           {themeOptions["icon-color"].map((role) => (
             <div className="flex items-center gap-sm" data-icon-color={role} key={role}>
@@ -172,7 +173,7 @@ export const ThemeDefaults: Story = {
               </Button>
             </div>
           ))}
-        </div>
+        </ThemeScope>
       ))}
     </div>
   ),

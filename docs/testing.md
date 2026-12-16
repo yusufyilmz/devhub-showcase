@@ -25,7 +25,11 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm test:coverage`   | V8 coverage of the configured source subset               |
 | `pnpm build`           | Production workspace build                                |
 
-`verify` starts every step on each invocation; Turbo can still reuse valid task caches. It requires Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. Affected runs are a development shortcut, not a substitute for full verification: inspect the selected tasks and use full checks if local or new files are not included. Use the [browser testing prerequisites](#browser-environment) for the Studio fixtures.
+`verify` starts with static checks, the dependency audit and the staged secret scan in parallel, then runs typechecks and unit tests. After tests pass, Turbo schedules production and Storybook builds together. Turbo respects build dependencies and can reuse valid task caches. `check` reports formatting issues, and `pnpm format` applies fixes. `verify:affected` runs quick checks, typechecks and tests in that order. `verify:full` runs the maintenance audits in parallel after `verify` passes.
+
+Parallel checks and builds use Turbo's interactive task view in a terminal and stream logs in non-interactive CI runs. To stream logs locally, run `TURBO_UI=0 pnpm verify`.
+
+`verify` requires Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. For affected runs, inspect the selected tasks and use full checks if local or new files are omitted. Use the [browser testing prerequisites](#browser-environment) for the Studio fixtures.
 
 See [focused runs](#focused-runs) for fixture-backed browser tests.
 

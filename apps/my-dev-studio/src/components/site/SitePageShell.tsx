@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { type ComponentProps, useEffect, useState } from "react";
+import { type ComponentProps, useState } from "react";
 
 import { Navigator } from "@shared/ui/navigator";
 import { PageShell } from "@shared/ui/page-shell";
@@ -19,13 +19,12 @@ export function SitePageShell({
   ...props
 }: SitePageShellProps) {
   const pathname = usePathname();
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-  // The root layout stays mounted across navigations. Use the server defaults through hydration
-  // so rewritten URLs agree with the first paint, then follow navigation on the platform host.
+  // The root layout stays mounted across navigations. Its server defaults (including
+  // a portfolio's saved mode) belong only to the original URL, even after hydration.
+  const [initialPathname] = useState(pathname);
   const appearance = customDomain
     ? { defaultMode: "light" as const }
-    : hydrated && pathname
+    : pathname && pathname !== initialPathname
       ? getRouteAppearance(pathname)
       : { defaultMode, defaultTheme };
 

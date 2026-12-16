@@ -6,7 +6,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { RegisteredSections } from "@shared/pageforge/portfolio/ui";
+import {
+  EducationEditor,
+  SectionSettingsEditor,
+} from "@shared/pageforge/portfolio/section-editors";
+import { ConfiguredSection, RegisteredSections } from "@shared/pageforge/portfolio/ui";
 import type {
   CvLibrary,
   PortfolioActions,
@@ -21,7 +25,6 @@ import {
   profileSchema,
   selectPortfolioContent,
 } from "@shared/types";
-import { ConfiguredSection, EducationEditor, SectionSettingsEditor } from "@shared/ui_old/sections";
 
 import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
 

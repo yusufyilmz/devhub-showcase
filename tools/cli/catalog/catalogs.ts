@@ -43,24 +43,14 @@ const header =
 const reference =
   "\n\n## Generated package reference\n\n<!-- catalog:exports -->\n\n<!-- catalog:scripts -->\n\n<!-- catalog:dependencies -->\n";
 const packageTemplatePath = fileURLToPath(new URL("./templates/package.md.hbs", import.meta.url));
-const legacyUiName = "@shared/ui_old";
 function sharedCatalogSource(pkg: WorkspacePackage, existing: string | undefined): string {
   const depth = pkg.relative.split(/[\\/]/).filter(Boolean).length;
   const rootPrefix = "../".repeat(depth);
   const guidance = packageGuidance(existing);
-  const renderedGuidance =
-    pkg.manifest.name === legacyUiName
-      ? guidance
-          .replace(
-            /^\| Attribute +\| Values +\|\n(?:\|[^\n]*\n)*?\| Portfolio accents [^\n]*\n/m,
-            "<!-- registry:theme-options -->\n",
-          )
-          .replace(/(^## Actions\n\n)(?:\|[^\n]*\n)+/m, "$1<!-- registry:actions -->\n")
-      : guidance;
   return renderHbs(fs.readFileSync(packageTemplatePath, "utf8"), {
     agentsReadme: `${rootPrefix}.agents/README.md`,
     cliReadme: `${rootPrefix}tools/cli/README.md#token-bounded-repository-lookup`,
-    guidance: renderedGuidance,
+    guidance,
     name: pkg.manifest.name,
     query: catalogQuery(pkg.manifest.name, existing),
     title: catalogTitle(pkg.manifest.name, existing),
@@ -293,9 +283,14 @@ function renderTemplate(
     return render();
   });
   if (rendered.includes("<!-- registry:")) {
-    if (pkg.manifest.name !== legacyUiName && pkg.manifest.name !== "@shared/ui")
-      throw new Error(`Registry markers require @shared/ui or ${legacyUiName}: ${pkg.relative}`);
-    rendered = renderUiCatalogMarkers(rendered);
+    if (pkg.manifest.name !== "@shared/ui")
+      throw new Error(`Registry markers require @shared/ui: ${pkg.relative}`);
+    const registryPath = path.join(pkg.directory, "registry.json");
+    safePath(pkg.directory, registryPath);
+    const registry = fs.existsSync(registryPath)
+      ? JSON.parse(fs.readFileSync(registryPath, "utf8"))
+      : undefined;
+    rendered = renderUiCatalogMarkers(rendered, registry);
   }
   if (/<!--\s*(?:catalog|registry):/.test(rendered))
     throw new Error(`Malformed or unresolved catalog marker in ${pkg.relative}`);

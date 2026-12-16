@@ -1,5 +1,5 @@
 "use client";
-import "@shared/ui_old/examples.css";
+import "./examples.css";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
@@ -7,6 +7,7 @@ import { type PortfolioType, portfolioTypes } from "@shared/types";
 import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
 import { Lightbox } from "@shared/ui/lightbox";
+import { SectionHeading } from "@shared/ui/section-heading";
 
 import { examplePath, type PortfolioExample } from "@/features/platform/examples/data";
 
@@ -74,23 +75,16 @@ export function ExampleCarouselClient({
     );
   }
   return (
-    <section
-      aria-labelledby="examples-title"
-      className="home-container home-examples"
-      id="examples"
-    >
-      <div className="home-section-intro">
-        <p className="home-eyebrow">FIND YOUR STARTING POINT</p>
-        <h2 id="examples-title">
-          Different work.
-          <br />
-          <span>Different ways to show it.</span>
-        </h2>
-        <p>
-          Explore fictional portfolios for every layout. Open an example to see the complete page
-          and download its sample CV.
-        </p>
-      </div>
+    <section aria-labelledby="examples-title" className="example-gallery" id="examples">
+      <SectionHeading
+        accent="Different ways to show it."
+        description="Explore fictional portfolios for every layout. Open an example to see the complete page and download its sample CV."
+        eyebrow="Find your starting point"
+        id="examples-title"
+        level={2}
+        title="Different work."
+        variant="display"
+      />
       <div className="example-toolbar">
         <fieldset aria-label="Filter portfolio examples" className="example-filters">
           <Button

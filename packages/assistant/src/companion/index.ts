@@ -1,0 +1,16 @@
+export {
+  fitnessCompanionFeatures,
+  portfolioVisitorFeatures,
+  studioCompanionFeatures,
+} from "@shared/config";
+
+export { fitnessGuide } from "./fitness-guide";
+export { portfolioGuide, studioEditorGuide, studioHomeGuide, studioPublicGuide } from "./guides";
+export type {
+  AgentCompanionProps,
+  AgentFeature,
+  AgentGuide,
+  AgentNotice,
+  CompanionEvent,
+  CompanionFeed,
+} from "./types";

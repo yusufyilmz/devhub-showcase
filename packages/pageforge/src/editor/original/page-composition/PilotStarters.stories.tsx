@@ -39,7 +39,6 @@ const meta = {
       </div>
     ),
   ],
-  id: "ui-old-pageforge-page-composition-pilot-starters",
   parameters: { layout: "fullscreen" },
   title: "PageForge/Original/Page Composition/Pilot Starters",
 } satisfies Meta<typeof PageForgePageComposition>;

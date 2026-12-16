@@ -30,7 +30,7 @@ export function RegisteredSections({
   profile,
   renderers,
   arrange,
-  customSection: TypedSection,
+  customSection: TypedSection = CustomPortfolioSection,
 }: {
   arrange?: ArrangePortfolioSections;
   customSection?: PortfolioCustomRenderer;
@@ -59,9 +59,9 @@ export function RegisteredSections({
     if (!section.visible) return null;
     const resolved = resolveSectionSource(section, profile);
     if (resolved.sectionType)
-      return TypedSection ? (
+      return (
         <TypedSection anchors={anchors} language={profile.portfolioLanguage} section={resolved} />
-      ) : null;
+      );
     if (!resolved.items.length) return null;
     return <CustomPortfolioSection language={profile.portfolioLanguage} section={resolved} />;
   }

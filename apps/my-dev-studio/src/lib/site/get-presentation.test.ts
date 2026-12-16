@@ -44,6 +44,21 @@ describe("Platform appearance", () => {
     expect(getPagePresentation(path, false, null)).toMatchObject({ defaultMode: "light" });
     expect(getPagePresentation(path, false, null).defaultTheme).toBeUndefined();
   });
+
+  it.each(["system", "dark", "light"] as const)(
+    "uses the published portfolio's %s mode for the first paint",
+    (defaultTheme) => {
+      const snapshot = {
+        profile: { appearance: { accent: "violet", defaultTheme, theme: "paper" } },
+      } as ProfileSnapshot;
+      expect(getPagePresentation("/ada", false, snapshot)).toMatchObject({
+        defaultMode: defaultTheme,
+        defaultTheme: undefined,
+        portfolioTheme: "paper",
+      });
+      expect(getPagePresentation("/studio", true, snapshot).defaultMode).toBe("dark");
+    },
+  );
 });
 
 describe("Examples", () => {

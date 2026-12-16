@@ -1,14 +1,14 @@
-import "@shared/ui_old/globals.css";
+import "./globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { cache } from "react";
 
+import { StudioCompanion } from "@shared/assistant/companion/ui";
 import { BillingProvider } from "@shared/billing/provider";
 import { urls } from "@shared/config";
 import { LocaleProvider } from "@shared/i18n/react";
-import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
 
 import { SitePageShell } from "@/components/site/SitePageShell";
 import { AccountPreferences } from "@/features/account/AccountPreferences";

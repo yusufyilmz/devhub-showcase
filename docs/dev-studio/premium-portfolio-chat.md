@@ -1,6 +1,6 @@
 # Premium portfolio chat
 
-The reusable PortfolioChat UI lives in `@shared/assistant/portfolio-chat` (`packages/assistant/src/chat/components/portfolio-chat`), with a small app transport adapter in `apps/my-dev-studio/src/features/visitor-chat/get-stream-access.ts` and `services/chat/get-access.ts`. Published named portfolios across all four layouts can display it when their current owner has an active assigned Pro entitlement and explicitly enabled chat. Free, private, transferred, unassigned or disabled portfolios cannot invoke it. The existing main portfolio assistant retains its original configuration and limits; it is not charged twice.
+MyDevStudio renders `PortfolioVisitorChat` from `@shared/assistant/chat/ui` at `/[username]/chat`. The same entry point provides the optional `PortfolioChat` dialog. The app supplies [premium access](../../apps/my-dev-studio/src/features/assistant/visitor-chat/get-access.ts) and [main portfolio stream access](../../apps/my-dev-studio/src/features/assistant/visitor-chat/get-stream-access.ts). Published named portfolios across all four layouts can display it when their current owner has an active assigned Pro entitlement and explicitly enabled chat. Free, private, transferred, unassigned or disabled portfolios cannot invoke it. The existing main portfolio assistant retains its original configuration and limits; it is not charged twice.
 
 ## Owner setup
 

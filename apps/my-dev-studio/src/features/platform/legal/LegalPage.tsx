@@ -1,8 +1,9 @@
 import type { Locale } from "@shared/i18n";
 import { getMessages } from "@shared/i18n";
+import { Card } from "@shared/ui/card";
 import { PlatformLayout } from "@shared/ui/platform-layout";
+import { Section } from "@shared/ui/section";
 import { SectionHeading } from "@shared/ui/section-heading";
-import { SectionFrame } from "@shared/ui_old/sections/section";
 
 export function LegalPage({
   policy,
@@ -15,8 +16,10 @@ export function LegalPage({
   const document = legal[policy];
   return (
     <PlatformLayout contentId="legal-content" locale={locale} mainClassName="px-md py-xl sm:py-2xl">
-      <SectionFrame
-        heading={
+      <Section
+        aria-labelledby="legal-heading"
+        className="px-0 py-0"
+        header={
           <SectionHeading
             description={document.description}
             eyebrow={legal.lastUpdated}
@@ -25,7 +28,7 @@ export function LegalPage({
             title={document.title}
           />
         }
-        width="reading"
+        layout="reading"
       >
         <div className="grid gap-xl text-sm leading-relaxed sm:text-base">
           {document.sections.map((section) => (
@@ -34,7 +37,7 @@ export function LegalPage({
               <p className="text-muted-foreground">{section.body}</p>
             </section>
           ))}
-          <SectionFrame surface="card">
+          <Card className="p-lg">
             <div className="grid gap-sm">
               <h2 className="text-xl font-semibold tracking-tight">{legal.contact}</h2>
               <p className="text-muted-foreground">{legal.contactDescription}</p>
@@ -53,9 +56,9 @@ export function LegalPage({
                 </a>
               )}
             </div>
-          </SectionFrame>
+          </Card>
         </div>
-      </SectionFrame>
+      </Section>
     </PlatformLayout>
   );
 }

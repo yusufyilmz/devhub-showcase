@@ -17,6 +17,13 @@ const copy = {
 };
 
 describe("RevealCard", () => {
+  it("names the disclosure by its subject when several cards share the page", () => {
+    render(<RevealCard {...copy} subject="Case study" />);
+    const toggle = screen.getByRole("button", { name: "Show details for Case study" });
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Hide details for Case study" })).toBe(toggle);
+  });
+
   it("keeps details hidden until the disclosure button is clicked", () => {
     const { container } = render(<RevealCard {...copy} />);
     const details = container.querySelector("[data-slot='reveal-card-details']") as HTMLElement;

@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=795-13029
-// source=packages/ui/src/planning/agenda/SchedulingAgendaEntry.tsx
+// source=packages/ui/src/planning/agenda/AgendaEntry.tsx
 // component=SchedulingAgendaEntry
 
 import figma from "figma";

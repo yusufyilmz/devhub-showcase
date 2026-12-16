@@ -15,7 +15,7 @@ export type AgentAvatarProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
 
 const eyePaths: Record<AgentAvatarActivity, string> = {
   error: "m31 39 7 3m12 0 7-3",
-  happy: "M31 40q4 5 8 0m10 0q4 5 8 0",
+  happy: "M31 42q4-7 8 0m10 0q4-7 8 0",
   idle: "M31 40q4 5 8 0m10 0q4 5 8 0",
   listening: "M35 37v5m18-5v5",
   thinking: "M30 37h8m12 3h8",

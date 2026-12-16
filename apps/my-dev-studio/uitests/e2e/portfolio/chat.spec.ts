@@ -19,7 +19,7 @@ test("public portfolio chat opens a full page and keeps history in the tab", asy
   });
   await page.goto("/yusufyilmz");
   const companion = page.getByRole("link", { exact: true, name: "Portfolio assistant" });
-  const position = page.locator(".agent-companion[data-agent=portfolio]");
+  const position = page.locator("[data-slot=agent-companion][data-agent=portfolio]");
   await expect(position).toHaveAttribute("data-side", "left");
   await expect(companion).toBeVisible();
   const avatar = await companion.boundingBox();
@@ -55,8 +55,8 @@ test("public portfolio chat opens a full page and keeps history in the tab", asy
   await expect(welcome).toBeVisible();
   const sources = page.getByRole("navigation", { name: "Published portfolio sources" });
   await expect(async () => {
-    await screen.getByRole("textbox").focus();
-    await screen.getByRole("button", { name: "More about this assistant" }).focus();
+    const details = screen.getByRole("button", { name: "More about this assistant" });
+    if ((await details.getAttribute("aria-expanded")) !== "true") await details.click();
     await expect(sources.getByRole("link").first()).toHaveAttribute("href", /^\/yusufyilmz#/, {
       timeout: 1000,
     });

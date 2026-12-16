@@ -22,6 +22,7 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 export const DialogTitle = DialogPrimitive.DialogTitle;
+export const DialogDescription = DialogPrimitive.DialogDescription;
 
 const contentVariants = cva([modalContentClass, modalPanelClass, "gap-sm"], {
   defaultVariants: { size: "md" },
@@ -68,6 +69,66 @@ export function DialogContent({
   size,
   className,
 }: DialogContentProps) {
+  return (
+    <DialogPanel
+      className={className}
+      onCloseAutoFocus={onCloseAutoFocus}
+      showCloseButton={showCloseButton}
+      size={size}
+      {...(!description && { "aria-describedby": undefined })}
+    >
+      <div className={cn("flex min-w-0 flex-col gap-s", showCloseButton && "pr-10")}>
+        <DialogPrimitive.Title className={cn(modalTitleClass, "font-semibold text-xl")}>
+          {title}
+        </DialogPrimitive.Title>
+        {description ? (
+          <DialogPrimitive.Description
+            className={cn(modalDescriptionClass, !showDescription && "sr-only")}
+          >
+            {description}
+          </DialogPrimitive.Description>
+        ) : null}
+      </div>
+      {children ? (
+        <div
+          className={cn(
+            "rounded-xl bg-muted bg-[linear-gradient(145deg,var(--card),transparent)] p-sm text-sm",
+            bodyClassName,
+          )}
+        >
+          {children}
+        </div>
+      ) : null}
+      {actions ? (
+        <div className="flex flex-wrap justify-end gap-s" data-slot="dialog-actions">
+          {actions}
+        </div>
+      ) : null}
+    </DialogPanel>
+  );
+}
+
+export type DialogPanelProps = VariantProps<typeof contentVariants> &
+  Pick<
+    DialogPrimitive.DialogContentProps,
+    | "children"
+    | "className"
+    | "onEscapeKeyDown"
+    | "onPointerDownOutside"
+    | "onCloseAutoFocus"
+    | "aria-describedby"
+  > & {
+    showCloseButton?: boolean;
+  };
+
+/** A custom modal layout. Supply DialogTitle and DialogDescription inside the panel. */
+export function DialogPanel({
+  children,
+  className,
+  size,
+  showCloseButton = true,
+  ...props
+}: DialogPanelProps) {
   const scope = usePortalScope();
   return (
     <DialogPrimitive.Portal>
@@ -79,22 +140,9 @@ export function DialogContent({
         className={cn(contentVariants({ size }), className, scope.className)}
         data-size={size ?? "md"}
         data-slot="dialog-content"
-        onCloseAutoFocus={onCloseAutoFocus}
-        {...(!description && { "aria-describedby": undefined })}
+        {...props}
         {...scope.attributes}
       >
-        <div className={cn("flex min-w-0 flex-col gap-s", showCloseButton && "pr-10")}>
-          <DialogPrimitive.Title className={cn(modalTitleClass, "font-semibold text-xl")}>
-            {title}
-          </DialogPrimitive.Title>
-          {description ? (
-            <DialogPrimitive.Description
-              className={cn(modalDescriptionClass, !showDescription && "sr-only")}
-            >
-              {description}
-            </DialogPrimitive.Description>
-          ) : null}
-        </div>
         {showCloseButton ? (
           <DialogPrimitive.Close
             aria-label="Close"
@@ -103,21 +151,7 @@ export function DialogContent({
             <X aria-hidden className="size-4" />
           </DialogPrimitive.Close>
         ) : null}
-        {children ? (
-          <div
-            className={cn(
-              "rounded-xl bg-muted bg-[linear-gradient(145deg,var(--card),transparent)] p-sm text-sm",
-              bodyClassName,
-            )}
-          >
-            {children}
-          </div>
-        ) : null}
-        {actions ? (
-          <div className="flex flex-wrap justify-end gap-s" data-slot="dialog-actions">
-            {actions}
-          </div>
-        ) : null}
+        {children}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );

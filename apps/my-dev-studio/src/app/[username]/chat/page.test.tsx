@@ -6,8 +6,10 @@ const mocks = vi.hoisted(() => ({ available: vi.fn(), read: vi.fn() }));
 vi.mock("@shared/lib/services/published-profile", () => ({
   readPublicProfileByUsername: mocks.read,
 }));
-vi.mock("@/features/visitor-chat/get-access", () => ({ premiumChatAvailable: mocks.available }));
-vi.mock("@/features/visitor-chat", () => ({ PortfolioVisitorChat: () => null }));
+vi.mock("@/features/assistant/visitor-chat/get-access", () => ({
+  premiumChatAvailable: mocks.available,
+}));
+vi.mock("@shared/assistant/chat/ui", () => ({ PortfolioVisitorChat: () => null }));
 
 import PortfolioChatPage from "./page";
 
@@ -54,7 +56,7 @@ describe("Portfolio chat page", () => {
     mocks.available.mockResolvedValue(true);
     const page = await openChat();
     expect(page.props).toMatchObject({ isMainPortfolio: false, username: "alice" });
-    expect(page.props.sources.length).toBeGreaterThan(0);
-    for (const source of page.props.sources) expect(source.href).toMatch(/^\/alice#/);
+    expect(page.props.sources.props.sources.length).toBeGreaterThan(0);
+    for (const source of page.props.sources.props.sources) expect(source.href).toMatch(/^\/alice#/);
   });
 });

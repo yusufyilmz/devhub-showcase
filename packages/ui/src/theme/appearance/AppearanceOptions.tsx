@@ -38,6 +38,7 @@ import { ColorPicker } from "../color-picker";
 import { PalettePicker, paletteOptions } from "../palette-picker";
 import { ThemePicker } from "../theme-picker";
 import { useThemeScopeValue } from "../theme-scope/context";
+import { CompanionSettings } from "./CompanionSettings";
 import { EffectOverrides } from "./EffectOverrides";
 import {
   type AppearancePreference,
@@ -542,6 +543,16 @@ export function AppearanceOptions({
         chooseAppearance(key, value);
         onPreferenceChange?.(key);
       }}
+      renderField={(key, _label, control) =>
+        key === "companion" ? (
+          <div className="grid gap-sm" key={key}>
+            {control}
+            <CompanionSettings />
+          </div>
+        ) : (
+          control
+        )
+      }
     />
   );
 }

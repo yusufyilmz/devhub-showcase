@@ -11,7 +11,8 @@ For Studio, choose the first matching owner:
 1. URL, metadata, handler or Server Action → `apps/my-dev-studio/src/app`.
 2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/components` or `src/lib`.
 3. PageForge builder, renderer or document operation → [PageForge](#pageforge).
-4. Generic presentation → `@shared/ui`. Reusable server operations → `@shared/lib`. Shared contracts → `@shared/types`.
+4. Chat screens, guide workflows and proposal review → [Assistant](../packages/assistant/README.md#integration-boundaries).
+5. Generic presentation → `@shared/ui`. Reusable server operations → `@shared/lib`. Shared contracts → `@shared/types`.
 
 See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 
@@ -49,18 +50,18 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 
 - Use PascalCase for React files, such as `StarterApplyForm.tsx`, with matching `.stories.tsx` and `.test.tsx` names. Use kebab-case for plain TypeScript, such as `render-service.ts` or `save-design.ts`. Tests follow their source file's name, including when a test for a plain TypeScript hook uses JSX. Keep folder names in kebab-case and follow Next.js conventions for files like `page.tsx` and `layout.tsx`.
 - In Studio, group screens under `site-builder`, `page-builder`, `portfolio`, `assistant`, `publishing` or `public-site`. Section Builder opens inside Page Builder and lives in the [editor package](../packages/pageforge/src/editor/section-builder). Name Studio helpers for their job, such as `read-builder-page.ts`. Keep tests and stories beside their source.
-- Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Builder access, URL helpers and sign-in return paths are shared across screens and stay at the root of `src/features/pageforge`.
-- Portfolio is a PageForge feature. Put starters and conversions in [`src/portfolio`](../packages/pageforge/src/portfolio), and portable portfolio components in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). The package owns both public layout families and the preview uses the same components. Studio supplies the renderer for saved registered section types. Studio keeps request-bound portfolio code in [`src/features/portfolios/public`](../apps/my-dev-studio/src/features/portfolios/public) and [loads an authorized source](../apps/my-dev-studio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
+- Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Share builder access and sign-in return paths in `src/features/pageforge/access` and URL helpers in `src/features/pageforge/routes.ts`.
+- Portfolio is a PageForge feature. Put starters and conversions in [`src/portfolio`](../packages/pageforge/src/portfolio), and portable portfolio components in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). The package owns both public layout families and the preview uses the same components. Studio supplies the renderer for saved registered section types. Studio keeps request-bound portfolio code in [`src/features/pageforge/portfolios/public`](../apps/my-dev-studio/src/features/pageforge/portfolios/public) and [loads an authorized source](../apps/my-dev-studio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
 - In lib, use the same domain name for related services and repositories, such as `drafts.ts`, `collections.ts`, `domains.ts` or `releases.ts`. Studio imports `@shared/lib/services/pageforge-drafts`. Only lib imports the private repository.
 - Inside PageForge, keep React in `editor`. Pass data and callbacks into the builders. Put shared document schemas in [`@shared/types/page`](../packages/types/src/page/pageforge) and generic controls in [`@shared/ui`](../packages/ui/src). Use the [declared PageForge exports](../packages/pageforge/package.json) from other workspaces.
 
-**Choosing a route.** Use [`src/app/studio/sites`](../apps/my-dev-studio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/my-dev-studio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/my-dev-studio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/my-dev-studio/src/features/pageforge/builder-paths.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
+**Choosing a route.** Use [`src/app/studio/sites`](../apps/my-dev-studio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/my-dev-studio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/my-dev-studio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/my-dev-studio/src/features/pageforge/routes.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
 
 See the [PageForge folder map and save example](../packages/pageforge/README.md#where-to-make-changes).
 
 ### `packages/ui` — reusable interface
 
-Find the closest exported composition in the [UI catalog](../packages/ui/CATALOG.md). UI owns portable controls, sections, theme and chat presentation. Assistant model workflows and PDF rendering live in `@shared/assistant`.
+Find the closest exported composition in the [UI catalog](../packages/ui/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@shared/assistant`.
 
 Organize UI v2 (`@shared/ui`) by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Use one kebab-case folder per component or component family. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `@shared/theme`.
 
@@ -92,7 +93,7 @@ packages/ui/
 
 Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog template](../packages/ui/catalog.template.md#component-index) and Code Connect metadata. When setting up Code Connect for UI v2, include its source tree in the applicable discovery configuration.
 
-Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and UI v1. Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/cli/checks/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/cli/checks/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
+Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../tools/cli/checks/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/cli/checks/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/cli/checks/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
 #### Public component imports
 
@@ -112,7 +113,7 @@ Consumers use `import { Button } from "@shared/ui/button"`. Update the component
 
 Create a category folder with its first component. The Design Library categories map to `typography`, `icons`, `actions`, `forms`, `cards`, `overlays`, `feedback`, `layout`, `navigation`, `displays` and `collections`. Product families also use `planning`, `socials`, `chat` and `editors`. Keep shared artwork in `assets` and shared behavior in `theme`, `effects`, `motion` and `hooks`.
 
-Keep SVG files in `packages/ui/src/assets`. Group reusable illustrations under `artwork/<family>` and profile examples under `examples`. Studio and both Storybooks serve these at `/artwork/…` and `/examples/…`. App-specific icons and fixtures live in `studio` or `storybook`. Keep public links relative so existing URLs survive checkout moves. Only put public files in these directories.
+Keep SVG files in `packages/ui/src/assets`. Group reusable illustrations under `artwork/<family>` and profile examples under `examples`. Studio and Storybook serve these at `/artwork/…` and `/examples/…`. App-specific icons and fixtures live in `studio` or `storybook`. Keep public links relative so existing URLs survive checkout moves. Only put public files in these directories.
 
 UI v2 may import `@shared/config`, `@shared/runtime`, `@shared/theme`, `@shared/types` and `@shared/utils`. It does not import `@shared/ui`, domain packages or apps. [`boundaries.test.ts`](../packages/ui/src/boundaries.test.ts) enforces this. `pnpm check:architecture` does not read TypeScript sources with TypeScript 7.0.
 
@@ -120,7 +121,7 @@ Entries are server-safe unless their module starts with `"use client"`. Put hook
 
 #### Adopting UI v2 beside UI v1
 
-Use `@shared/ui` for new work and `@shared/ui_old` for existing features that still need v1 contracts. Load one foundation per document. Studio loads `@shared/ui_old/globals.css`. Current Storybook loads `@shared/theme/foundation.css`. A standalone UI host can use `@shared/ui/foundation.css` to register the shared UI source alongside the same foundation. Keep existing providers and saved settings. The [migration register](designs/ui-migration-register.csv) maps UI v1 exports to UI v2 owners.
+Use `@shared/ui` for shared controls and the owning feature package for editors. Load one foundation per document. Studio loads [its global stylesheet](../apps/my-dev-studio/src/app/globals.css). Current Storybook loads `@shared/theme/foundation.css`. A standalone UI host can use `@shared/ui/foundation.css` to register the shared UI source alongside the same foundation. Keep existing providers and saved settings. The [migration register](designs/ui-migration-register.csv) maps UI v1 exports to UI v2 owners.
 
 To roll back a consumer, restore its previous import from `@shared/ui` and the matching props. Keep the provider and saved settings intact. Recheck types and the [affected browser flow](testing/manual-testing.md#ui-design-library-pilot).
 
@@ -149,7 +150,7 @@ Nothing animates by default. Use a CSS class first; use `MotionPresence` from `@
 | `motion-shine` | Sweeps the host's `::after` paint on hover or focus | 800ms |
 | `motion-float`, `-pulse`, `-glow`, `-spin`, `-bounce`, `-ping`, `-wiggle` | Optional decorative loops | Per effect, 1–3s |
 
-The "None" transition preference stops functional motion, "None" animation stops decorative motion, and the device's reduced-motion setting stops both. Disabled controls drop decorative motion; show loading with a status indicator, not a decorative class. Content that is leaving is `inert`, so move focus before removing a focused element. Native timing comes from the [Figma motion board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2615-1402); Figma's decorative previews are not CSS timing specifications. UI v1 keeps its own keyframes.
+The "None" transition preference stops functional motion, "None" animation stops decorative motion, and the device's reduced-motion setting stops both. Disabled controls drop decorative motion; show loading with a status indicator, not a decorative class. Content that is leaving is `inert`, so move focus before removing a focused element. Native timing comes from the [Figma motion board](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2615-1402); Figma's decorative previews are not CSS timing specifications.
 
 On December 10, 2026, `MotionPresence` bundled to 35 kB gzip with esbuild, React excluded, against 50 kB for `motion` with `AnimatePresence`. CSS presets add no JavaScript.
 

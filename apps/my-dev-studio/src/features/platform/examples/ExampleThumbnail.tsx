@@ -1,3 +1,5 @@
+import "./examples.css";
+
 import Image from "next/image";
 import type { CSSProperties } from "react";
 

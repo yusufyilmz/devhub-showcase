@@ -55,7 +55,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
 | `@shared/theme`             | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
-| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `cn`                        | `^0.5.2`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
@@ -63,8 +62,10 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `zustand`                   | `5.1.0`          | dependencies    |
 | `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
+| `@storybook/react-vite`     | `^11.0.2`        | devDependencies |
 | `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.6`         | devDependencies |
 | `@types/react`              | `19.3.0`         | devDependencies |
+| `storybook`                 | `^11.0.2`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `vitest`                    | `5.1.1`          | devDependencies |

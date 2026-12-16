@@ -6,7 +6,9 @@ import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts
 import { POST } from "./route";
 
 const mocks = vi.hoisted(() => ({ enabled: vi.fn(), generate: vi.fn() }));
-vi.mock("@/features/pageforge/builder-access", () => ({ isPageForgeEnabled: mocks.enabled }));
+vi.mock("@/features/pageforge/access/builder-access", () => ({
+  isPageForgeEnabled: mocks.enabled,
+}));
 vi.mock("@/features/pageforge/assistant/assistant", () => ({
   generatePageForgeProposal: mocks.generate,
 }));

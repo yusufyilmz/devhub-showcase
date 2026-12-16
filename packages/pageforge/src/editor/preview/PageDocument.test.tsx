@@ -115,6 +115,104 @@ function grouped(): PageForgePageDraft {
   };
 }
 describe("PageForge document preview", () => {
+  it.each(["accordion", "tabs", "carousel"] as const)(
+    "renders saved FAQ %s without changing the question data",
+    (layout) => {
+      const content = grouped();
+      const section = content.sections[1]?.document;
+      if (section?.kind !== "composition") throw new Error("Missing section");
+      section.content = [
+        {
+          id: id(80),
+          items: [
+            {
+              answer: "From seven",
+              id: id(81),
+              links: [
+                { destination: { anchor: "hours", type: "anchor" }, id: id(83), label: "Hours" },
+              ],
+              media: { alt: "Dining table", assetId: id(8) },
+              question: "When is dinner?",
+            },
+            { answer: "On the terrace", id: id(82), question: "Any outdoor tables?" },
+          ],
+          kind: "faq",
+          layout,
+        },
+      ];
+      const saved = serializePage(content);
+      const html = renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={readPage(saved)} />,
+      );
+      expect(html).toContain(`data-renderer="${layout}"`);
+      expect(html.indexOf("When is dinner?")).toBeLessThan(html.indexOf("Any outdoor tables?"));
+      expect(html).toContain("From seven");
+      expect(html).toContain('href="#hours"');
+      expect(html).toContain('alt="Dining table"');
+      expect(serializePage(content)).toBe(saved);
+    },
+  );
+  it.each([
+    ["masonry", 'data-renderer="masonry"'],
+    ["cards", 'data-renderer="cards"'],
+    ["grid", 'data-layout="grid"'],
+    ["featured", 'data-layout="mosaic"'],
+    ["carousel", 'data-layout="carousel"'],
+  ] as const)("keeps ordered gallery entries in the saved %s layout", (layout, marker) => {
+    const content = grouped();
+    const section = content.sections[1]?.document;
+    if (section?.kind !== "composition") throw new Error("Missing section");
+    section.content = [
+      {
+        id: id(80),
+        images: [
+          { alt: "Plate", assetId: id(8), caption: "First course", id: id(81) },
+          { alt: "Cake", assetId: id(9), caption: "Dessert", id: id(82) },
+        ],
+        kind: "gallery",
+        layout,
+      },
+    ];
+    const saved = serializePage(content);
+    const html = renderToStaticMarkup(
+      <PageDocument {...props} assets={[id(8), id(9)]} content={readPage(saved)} />,
+    );
+    expect(html).toContain(marker);
+    expect(html).toContain('alt="Plate"');
+    expect(html).toContain('alt="Cake"');
+    expect(html).toContain("First course");
+    expect(html.indexOf("First course")).toBeLessThan(html.indexOf("Dessert"));
+    expect(serializePage(content)).toBe(saved);
+  });
+  it("honours placement and nested visibility in responsive hosts and fixed previews", () => {
+    const content = grouped();
+    const [main, legacy] = content.document.groups[0]?.slots[0]?.placements ?? [];
+    const section = content.sections[1]?.document;
+    if (!main || !legacy || section?.kind !== "composition") throw new Error("Missing section");
+    main.visibility = { phone: false };
+    legacy.visibility = { desktop: false, phone: false };
+    section.content = [
+      {
+        children: [{ body: "Nested", id: id(71), kind: "text", visibility: { desktop: false } }],
+        id: id(70),
+        kind: "group",
+        layout: "stack",
+        visibility: { tablet: false },
+      },
+    ];
+    const render = (device?: "desktop" | "phone" | "tablet") =>
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={content} device={device} />,
+      );
+    const html = render();
+    expect(html).toContain("max-md:hidden");
+    expect(html).toContain("md:max-lg:hidden");
+    expect(html).toContain("lg:hidden");
+    expect(render("phone")).not.toMatch(/Nested|Details|Cover/);
+    expect(render("tablet")).toContain("Details");
+    expect(render("tablet")).not.toContain("Nested");
+    expect(render("desktop")).not.toMatch(/Nested|Details|max-md:hidden/);
+  });
   it("uses saved dimensions without exposing editor controls or reserving hidden rows", () => {
     const content = grouped();
     const section = content.sections[1]?.document;

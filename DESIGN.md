@@ -248,7 +248,7 @@ components:
 
 ## Overview
 
-Use [packages/ui](packages/ui/CATALOG.md#component-index) for shared components and [packages/theme](packages/theme/src/tokens/index.css) for design tokens. Run `pnpm storybook` to review the [current library](http://localhost:6006/?path=/story/storybook-guide-welcome--welcome). Use `pnpm storybook:old` on port 6007 for existing legacy consumers only.
+Use [packages/ui](packages/ui/CATALOG.md#component-index) for shared components and [packages/theme](packages/theme/src/tokens/index.css) for design tokens. Run `pnpm storybook` to review the [current library](http://localhost:6006/?path=/story/storybook-welcome--welcome).
 
 Published portfolios read as a dark studio: navy canvas, one cyan accent, Geist for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
 
@@ -963,9 +963,9 @@ Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@sha
 
 Find the [section primitives](packages/ui/CATALOG.md#sections) in `packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
 
-Use `@shared/ui/section` for new compositions. The frame owns width and spacing and accepts background, header, cover, content and footer. Existing legacy sections retain the following `.library-section` contract ([stylesheet](packages/ui_old/src/sections/section/section-presentation.css)). The published portfolio page chrome is described under Published page chrome.
+Use `@shared/ui/section` for new compositions. The frame owns width and spacing and accepts background, header, cover, content and footer. PageForge portfolio sections use the following `.library-section` contract ([stylesheet](packages/pageforge/src/editor/portfolio/sections/section-presentation.css)). The published portfolio page chrome is described under Published page chrome.
 
-**Legacy `.library-section`.** The base stylesheet applies a top `--border` hairline and `3.5rem` (56px) vertical padding. An unvarianted direct h2 uses `clamp(27px, 3vw, 42px)`, line height 1.15 and a `1.5rem` bottom margin. Body copy is muted with line height 1.8. Links use `--foreground`. Use `data-alignment` for centered or right alignment. The content grid defaults to 3 columns and accepts 1, 2 or 4 with `data-columns`. At 700px and narrower, the gallery and section-view grids collapse to one column.
+**Portfolio `.library-section`.** The base stylesheet applies a top `--border` hairline and `3.5rem` (56px) vertical padding. An unvarianted direct h2 uses `clamp(27px, 3vw, 42px)`, line height 1.15 and a `1.5rem` bottom margin. Body copy is muted with line height 1.8. Links use `--foreground`. Use `data-alignment` for centered or right alignment. The content grid defaults to 3 columns and accepts 1, 2 or 4 with `data-columns`. At 700px and narrower, the gallery and section-view grids collapse to one column.
 
 **Services** — The standard Cards layout places the introduction beside stacked cards from a 64rem section width, uses a two-card row from 32rem, and stacks the introduction and cards below 32rem. Gallery and compact use the same cards. Numbered editorial uses a ruled list with inline number, title and description from 48rem, and stacks the three elements at narrower widths. Breakpoints follow the section container in both the portfolio and its preview.
 

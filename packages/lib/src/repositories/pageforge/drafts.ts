@@ -47,6 +47,17 @@ export class PageForgeDraftRepository {
 
   async saveBuilderRecord(input: PageForgeBuilderWrite) {
     const write = pageForgeBuilderWriteSchema.parse(input);
+    // A client from an older deployment must be able to read the record it replaces.
+    // The RPC still checks the revision atomically under the owner lock.
+    if (write.expectedRevision > 0) {
+      const current = await this.readBuilderRecord({
+        kind: write.record.kind,
+        recordId: write.recordId,
+        siteId: write.siteId,
+      });
+      if (current?.revision !== write.expectedRevision)
+        throw new PageForgePersistenceError("40001");
+    }
     const { data, error } = await this.client.rpc("pageforge_save_builder_record", {
       base_page_revision: write.basePageRevision,
       expected_revision: write.expectedRevision,
@@ -268,6 +279,7 @@ export class PageForgeDraftRepository {
       title?: string;
       slug?: string;
       replacementHome?: string;
+      expectedRevision?: number;
       requestId?: string;
     },
   ) {
@@ -284,6 +296,20 @@ export class PageForgeDraftRepository {
         slug,
         title,
       });
+    }
+    if (options.expectedRevision !== undefined) {
+      if (!options.pageId || !(operation === "rename" || operation === "archive"))
+        throw new PageForgePersistenceError("22023");
+      const { data, error } = await this.client.rpc("reviewed_site_page_change", {
+        expected_revision: options.expectedRevision,
+        operation,
+        page_slug: slug,
+        page_title: title,
+        target_page: options.pageId,
+        target_site: siteId,
+      });
+      if (error) throw new PageForgePersistenceError(error.code);
+      return data;
     }
     const { data, error } = await this.client.rpc("manage_site_page", {
       operation,

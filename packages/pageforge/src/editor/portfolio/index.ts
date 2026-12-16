@@ -8,3 +8,5 @@ export {
   type PortfolioCustomRenderer,
   RegisteredSections,
 } from "./RegisteredSections";
+export { CustomPortfolioSection } from "./sections/configured/CustomPortfolioSection";
+export { ConfiguredSection } from "./sections/configured/configured-section";

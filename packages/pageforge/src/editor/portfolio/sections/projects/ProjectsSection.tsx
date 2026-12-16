@@ -9,11 +9,10 @@ import { Button as StudioButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
 import { Media as WorkMedia } from "@shared/ui/media";
 
+import { isWebLink } from "../../is-web-link";
 import { Section } from "../frame/Section";
 import { ProjectItem } from "./ProjectItem";
 import type { ProjectsSectionProps } from "./types";
-
-const isWebLink = (url: string) => /^https?:\/\//i.test(url);
 
 function FeaturedProject({
   project,

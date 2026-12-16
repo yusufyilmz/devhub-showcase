@@ -11,14 +11,14 @@ const packages = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 describe("UI foundation entry points", () => {
   it("emits document and browser defaults once in the Studio stylesheet", async () => {
-    const manifest = resolve(packages, "ui_old/package.json");
-    const entry = createRequire(manifest).resolve("@shared/ui_old/globals.css");
+    const entry = resolve(packages, "../apps/my-dev-studio/src/app/globals.css");
     const compiler = await compile(await readFile(entry, "utf8"), {
       base: dirname(entry),
       onDependency() {},
     });
     const output = compiler.build([]);
 
+    expect(output).toContain("--portfolio-accent-dark");
     expect(output.match(/scroll-padding-top: 100px;/g)).toHaveLength(1);
     expect(output.match(/-moz-osx-font-smoothing: grayscale;/g)).toHaveLength(1);
   });
@@ -46,7 +46,7 @@ describe("UI foundation entry points", () => {
     expect(matches("light")).toBe(false);
   });
 
-  for (const workspace of ["theme", "ui_old", "ui"]) {
+  for (const workspace of ["theme", "ui"]) {
     it(`compiles the public @shared/${workspace} foundation with density and mode utilities`, async () => {
       const manifest = resolve(packages, workspace, "package.json");
       const entry = createRequire(manifest).resolve(`@shared/${workspace}/foundation.css`);

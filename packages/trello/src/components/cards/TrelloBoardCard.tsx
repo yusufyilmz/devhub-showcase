@@ -4,9 +4,10 @@ import { type FC, type MouseEvent, useState } from "react";
 
 import { Badge } from "@shared/ui/badge";
 import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { Dialog, DialogContent } from "@shared/ui/dialog";
+import { Flex } from "@shared/ui/flex";
 import { Typography } from "@shared/ui/typography";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@shared/ui_old/dialog";
-import { Flex } from "@shared/ui_old/flex";
 
 import { TRELLO_LABEL_COLORS } from "../../constants";
 import type { TrelloBoardCardProps } from "../../types";
@@ -43,9 +44,9 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
     const bgColor = board.prefs?.backgroundColor;
     if (bgColor) {
       const colorMatch = TRELLO_LABEL_COLORS.find((c) => c.value === bgColor);
-      return colorMatch?.hex || "var(--brand-solid)";
+      return colorMatch?.hex || "var(--primary)";
     }
-    return "var(--brand-solid)";
+    return "var(--primary)";
   };
 
   const formatDate = (dateString: string) => {
@@ -58,37 +59,21 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
 
   return (
     <>
-      <Flex
-        as="article"
-        background="card"
-        border="subtle"
-        className="trello-board-card transition-colors"
-        cursor="pointer"
+      <Card
+        accent="top"
+        accentGradient={getBoardColor()}
+        accentSize={3}
+        className="trello-board-card relative min-h-[200px] cursor-pointer overflow-hidden rounded-md"
+        layout="custom"
         onClick={handleCardClick}
-        overflow="hidden"
-        position="relative"
-        radius="md"
-        style={{ minHeight: 200 }}
       >
-        {/* Simple color accent bar */}
-        <div
-          style={{
-            backgroundColor: getBoardColor(),
-            height: "3px",
-            left: 0,
-            position: "absolute",
-            right: 0,
-            top: 0,
-          }}
-        />
-
-        <Flex direction="column" fitHeight gap="md" padding="md">
+        <Flex className="h-full" direction="column" gap="md" padding="md">
           {/* Clean header */}
-          <Flex gap="sm" horizontal="between" vertical="start">
+          <Flex align="start" gap="sm" justify="between">
             <Typography
               as="h3"
               style={{
-                color: "var(--neutral-on-background-strong)",
+                color: "var(--foreground)",
                 flex: 1,
                 fontWeight: 600,
                 lineHeight: 1.3,
@@ -169,7 +154,7 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
           </Flex>
 
           {/* Clean footer */}
-          <Flex gap="none" horizontal="between" paddingTop="sm" vertical="center">
+          <Flex align="center" className="pt-sm" gap="none" justify="between">
             <Typography color="muted" variant="caption">
               {formatDate(board.dateLastActivity)}
             </Typography>
@@ -187,27 +172,31 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
                   View
                 </Button>
               )}
-              <Button onClick={handleCardClick} size="sm" variant="secondary">
+              <Button
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleCardClick();
+                }}
+                size="sm"
+                variant="secondary"
+              >
                 Open
               </Button>
             </Flex>
           </Flex>
         </Flex>
-      </Flex>
+      </Card>
 
       {/* Delete Confirmation Dialog */}
       <Dialog onOpenChange={setShowDeleteDialog} open={showDeleteDialog}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Delete Board</DialogTitle>
-          </DialogHeader>
+        <DialogContent title="Delete Board">
           <Flex direction="column" gap="md">
             <Typography variant="body2">
               Are you sure you want to delete the board "{board.name}"? This action cannot be
               undone.
             </Typography>
 
-            <Flex gap="sm" horizontal="end">
+            <Flex gap="sm" justify="end">
               <Button onClick={() => setShowDeleteDialog(false)} variant="secondary">
                 Cancel
               </Button>

@@ -7,20 +7,23 @@ import { CHECK_ALL_STEPS, runCheckAll, validateVerifyArgs } from "./resume.ts";
 const packageScripts = JSON.parse(
   readFileSync(new URL("../../../package.json", import.meta.url), "utf8"),
 ).scripts as Record<string, string>;
+const turboConfig = JSON.parse(
+  readFileSync(new URL("../../../turbo.json", import.meta.url), "utf8"),
+);
 
 describe("repository verification", () => {
   it("uses the canonical quality, security, test and build steps exactly once", () => {
-    expect(CHECK_ALL_STEPS).toEqual([
-      "check:ci",
-      "check:secrets",
-      "test",
-      "build",
-      "build:storybook",
-    ]);
+    expect(CHECK_ALL_STEPS).toEqual(["check:verify", "test", "build:verify"]);
     for (const script of CHECK_ALL_STEPS) {
       expect(packageScripts[script]).toBeDefined();
     }
-    expect(packageScripts["check:ci"]).toBe("pnpm check && pnpm check:security");
+    expect(packageScripts["check:verify"]).toBe(
+      "turbo run '//#check:static' '//#check:security' '//#check:secrets' --env-mode=loose && pnpm check:types",
+    );
+    expect(turboConfig.global.ui).toBe("tui");
+    expect(turboConfig.tasks["//#check:security"].cache).toBe(false);
+    expect(turboConfig.tasks["//#check:secrets"].cache).toBe(false);
+    expect(packageScripts["build:verify"]).toBe("turbo run build storybook-app#build-storybook");
     expect(packageScripts["verify:full"]).toBe("pnpm verify && pnpm audit:quality");
     expect(packageScripts["verify:affected"]).toBe(
       "pnpm check:quick && pnpm typecheck:affected && pnpm test:affected",

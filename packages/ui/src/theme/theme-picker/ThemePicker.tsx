@@ -35,7 +35,7 @@ export function ThemePicker({
   if (allowInherited) options.unshift({ id: inherited, name: "Page default" });
   return (
     <fieldset
-      className="grid min-w-0 gap-sm rounded-xl border border-border bg-card p-md text-card-foreground"
+      className="grid min-w-0 gap-sm rounded-xl border border-border bg-card p-md text-card-foreground shadow-sm"
       data-slot="theme-picker"
       disabled={!onValueChange}
     >

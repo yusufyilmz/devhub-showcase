@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { proposeInterviewPrep } from "@shared/assistant";
+import { proposeInterviewPrep } from "@shared/assistant/jobs";
 import { premiumAiConfigured, runBilledOperation } from "@shared/billing/server";
 import { ProfileAccessError } from "@shared/lib/services/profile";
 import { allowStudioAssistant } from "@shared/lib/services/rate-limits";

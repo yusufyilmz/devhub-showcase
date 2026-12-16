@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 
+import {
+  CustomSectionsEditor,
+  SectionSettingsEditor,
+} from "@shared/pageforge/portfolio/section-editors";
+import { PortfolioTypePicker } from "@shared/pageforge/portfolio/type-picker";
 import type { PortfolioProfile, PortfolioType } from "@shared/types";
 import { Button } from "@shared/ui/button";
-import { PortfolioTypePicker } from "@shared/ui_old/portfolio";
-import { CustomSectionsEditor, SectionSettingsEditor } from "@shared/ui_old/sections";
 
 import { CvImportEditor } from "../../../../cv/import/CvImportEditor";
 import { SetupProfile } from "./Profile";

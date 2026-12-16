@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
-vi.mock("@shared/assistant", () => ({
+vi.mock("@shared/assistant/studio", () => ({
   PortfolioEditModel: class {
     propose = mocks.propose;
   },
@@ -86,6 +86,18 @@ describe("studio assistant service", () => {
   describe("status", () => {
     it("reports availability for the owner's assigned Pro profile", async () => {
       expect(await assistantStatus()).toEqual({ enabled: true, limit: 10, ok: true, usage: 0 });
+    });
+
+    it("keeps reviewed commands available to the assigned Pro owner without a model", async () => {
+      vi.stubEnv("OPENAI_API_KEY", "");
+      expect(await assistantStatus(true)).toMatchObject({ canEdit: true, enabled: false });
+      mocks.summary.mockResolvedValue({
+        assignedProfileId: "another-profile",
+        limits: { studio_assistant: 10 },
+        plan: "pro",
+        usage: { studio_assistant: 0 },
+      });
+      expect(await assistantStatus(true)).toMatchObject({ canEdit: false, enabled: false });
     });
 
     it("reports exhausted allowance as unavailable", async () => {

@@ -10,6 +10,7 @@ import {
 import { sectionCapabilities } from "./capabilities";
 import { type SectionCommand, sectionCommandBatchSchema } from "./command-schema";
 import { applySectionCommands } from "./commands";
+import { serializeSection } from "./documents";
 import { checkSectionReferences, type SectionResources } from "./identity";
 import { pageTargetSchema } from "./insertion";
 import { findNode } from "./tree";
@@ -103,9 +104,11 @@ export function acceptSectionProposal(
   proposal: SectionProposal,
 ) {
   const replay = reviewSectionProposal(host, source, proposal.request);
+  // Storage may reorder object keys. Decode the stored snapshots in the same schema
+  // order as the validated replay, preserving the authored order of every list.
   if (
-    JSON.stringify(replay.before) !== JSON.stringify(proposal.before) ||
-    JSON.stringify(replay.after) !== JSON.stringify(proposal.after)
+    JSON.stringify(replay.before) !== serializeSection(proposal.before) ||
+    JSON.stringify(replay.after) !== serializeSection(proposal.after)
   )
     throw new RangeError("Review the updated draft");
   return replay.after;

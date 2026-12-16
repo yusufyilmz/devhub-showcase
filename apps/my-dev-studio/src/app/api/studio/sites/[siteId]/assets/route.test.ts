@@ -7,7 +7,7 @@ vi.mock("@shared/auth", () => ({
   AuthAccessError: class extends Error {},
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://studio.test",
 }));
-vi.mock("@/features/pageforge/builder-access", () => ({ isPageForgeEnabled: () => true }));
+vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("@shared/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ uploadAsset: mocks.upload }),
 }));

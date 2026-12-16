@@ -56,7 +56,7 @@ export function EditorTreeItem({
       className={cn(
         "flex min-h-15 min-w-0 items-center gap-s rounded-lg border border-border bg-card p-sm text-card-foreground transition-colors motion-duration-fast",
         selected && "border-primary bg-primary/10",
-        dragging && "border-primary shadow-md",
+        dragging && "border-primary shadow-lg",
         className,
       )}
       data-dragging={dragging || undefined}

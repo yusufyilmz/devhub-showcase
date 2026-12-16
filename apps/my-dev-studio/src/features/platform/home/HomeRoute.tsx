@@ -1,7 +1,7 @@
+import { HomeChatLauncher, PublicChat } from "@shared/assistant/chat/ui";
+import { StudioCompanion } from "@shared/assistant/companion/ui";
 import { getMessages, type Locale } from "@shared/i18n";
 import type { PageAction } from "@shared/types";
-import { HomeChatLauncher } from "@shared/ui_old/chat";
-import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 import { saveAccountLocaleAction } from "@/features/account/locale/save-account-locale";
@@ -11,7 +11,8 @@ import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { HomePage } from "@/features/platform/home/HomePage";
 
 /** The English homepage at `/` and the Turkish homepage at `/tr` share this route body. */
-export async function renderHome(locale: Locale) {
+export async function renderHome(locale: Locale, preview = false) {
+  if (preview) return <PublicChat locale={locale} />;
   const action = localizeAction(await getHomeAction(), locale);
   // The new-site route sends signed-out visitors through sign-in and back.
   const createHref = isPageForgeEnabled() ? newSitePath : undefined;
@@ -20,12 +21,16 @@ export async function renderHome(locale: Locale) {
       <HomePage
         accountMenu={await getAccountMenu({ action })}
         action={action}
-        chatLauncher={<HomeChatLauncher locale={locale} />}
+        chatLauncher={<HomeChatLauncher locale={locale} signedIn={action.signedIn} />}
         createHref={createHref}
         locale={locale}
         saveLocaleAction={action.signedIn ? saveAccountLocaleAction : undefined}
       />
-      <StudioCompanion autoTips={false} defaultSide="right" signedIn={action.signedIn} />
+      <StudioCompanion
+        locale={locale}
+        origin={locale === "tr" ? "/tr" : "/"}
+        signedIn={action.signedIn}
+      />
     </>
   );
 }

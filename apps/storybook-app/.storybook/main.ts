@@ -3,8 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { withSectionLibrary } from "./legacy/section-library-indexer.ts";
-import { previewStylesheet, storyGlobs, usesLegacyUI } from "./story-scope.ts";
+import { storyGlobs } from "./story-scope.ts";
 import { skipExtraSnapshots } from "./tooling/chromatic-default-stories.ts";
 import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
@@ -51,9 +50,8 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-vitest"),
     getAbsolutePath("@storybook/addon-a11y"),
   ],
-  experimental_indexers: usesLegacyUI(scope) ? withSectionLibrary : undefined,
   framework: getAbsolutePath("@storybook/react-vite"),
-  previewAnnotations: usesLegacyUI(scope) ? [`${storybookDir}legacy/providers.tsx`] : [],
+  previewAnnotations: scope === "combined" ? [`${storybookDir}providers.tsx`] : [],
   staticDirs: [
     { from: "../../../packages/ui/src/assets/examples", to: "/examples" },
     { from: artworkDir, to: "/artwork" },
@@ -61,9 +59,10 @@ const config: StorybookConfig = {
   stories: storyGlobs(scope),
   storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
   async viteFinal(config) {
-    config.cacheDir = usesLegacyUI(scope)
-      ? "node_modules/.vite/storybook-old"
-      : "node_modules/.vite/storybook-ui";
+    config.cacheDir =
+      scope === "combined"
+        ? "node_modules/.vite/storybook-combined"
+        : "node_modules/.vite/storybook-ui";
     config.resolve ??= {};
     const alias = config.resolve.alias;
     const existing = Array.isArray(alias)
@@ -72,10 +71,6 @@ const config: StorybookConfig = {
           typeof replacement === "string" ? [{ find, replacement }] : [],
         );
     config.resolve.alias = [
-      {
-        find: "storybook-scope.css",
-        replacement: fileURLToPath(new URL(previewStylesheet(scope), import.meta.url)),
-      },
       // Let Vite bundle CSS artwork URLs for builds hosted under a subpath.
       { find: "/artwork", replacement: artworkDir },
       ...existing,

@@ -153,19 +153,28 @@ describe("workspace catalog generation", () => {
     expect(() => generateCatalogs({ root })).toThrow("Unknown catalog marker");
     expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
   });
-  it.each(["@shared/ui", "@shared/ui_old"])(
-    "renders the UI registry in %s catalogs",
-    (packageName) => {
-      write("packages/example/package.json", manifest(packageName));
-      write(
-        "packages/example/catalog.template.md",
-        "# UI catalog\n\nSections: <!-- registry:section-count -->\n",
-      );
-      generateCatalogs({ root });
-      expect(read("packages/example/CATALOG.md")).toMatch(/^Sections: \d+$/m);
-      expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
-    },
-  );
+  it("renders the shared UI registry in its catalog", () => {
+    write("packages/example/package.json", manifest("@shared/ui"));
+    write(
+      "packages/example/catalog.template.md",
+      "# UI catalog\n\nSections: <!-- registry:section-count -->\n",
+    );
+    generateCatalogs({ root });
+    expect(read("packages/example/CATALOG.md")).toMatch(/^Sections: \d+$/m);
+    expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
+  });
+  it("validates the catalog owner's own UI registry", () => {
+    write("packages/example/package.json", manifest("@shared/ui"));
+    write("packages/example/catalog.template.md", "<!-- registry:section-count -->");
+    write(
+      "packages/example/registry.json",
+      JSON.stringify({
+        sections: {},
+        themes: { attributes: {}, portfolioAccents: [], presets: [] },
+      }),
+    );
+    expect(() => generateCatalogs({ root })).toThrow("UI registry section IDs differ");
+  });
   it("rejects symlinked output and unsafe workspace paths", () => {
     const outside = fs.mkdtempSync(path.join(os.tmpdir(), "catalog-outside-"));
     try {

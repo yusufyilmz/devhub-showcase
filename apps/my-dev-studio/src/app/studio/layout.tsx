@@ -5,7 +5,6 @@ import { getMessages } from "@shared/i18n";
 import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@shared/types";
 import { StudioLayout } from "@shared/ui/studio-layout";
-import { StudioCompanion } from "@shared/ui_old/chat/studio-companion";
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 import { PageLanguage } from "@/components/i18n/PageLanguage";
@@ -14,6 +13,7 @@ import {
   saveAccountLocaleAction,
   saveStudioLocaleAction,
 } from "@/features/account/locale/save-account-locale";
+import { StudioRouteCompanion } from "@/features/assistant/StudioRouteCompanion";
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { sitePath, sitesPath } from "@/features/pageforge/routes";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
@@ -27,8 +27,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const path = (await headers()).get("x-profile-path") ?? "";
   if (path === "/studio/chat" || /^\/studio\/sites\/[^/]+\/pages\/[^/]+\/preview$/.test(path))
     return children;
-  const showCompanion =
-    path === "/studio/billing" || path === "/studio/portfolios" || path.endsWith("/review");
+
   const action = await getHomeAction();
   const locale = await getInterfaceLocale(path);
   const labels = getMessages(locale).studio.shell;
@@ -63,7 +62,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       }
     >
       {children}
-      {showCompanion && <StudioCompanion signedIn={action.signedIn} />}
+      {action.signedIn && !editor && <StudioRouteCompanion locale={locale} />}
     </StudioLayout>
   );
 }

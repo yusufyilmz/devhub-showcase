@@ -3,8 +3,8 @@ import { type Ref, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@shared/ui/button";
+import { DialogDescription, DialogTitle } from "@shared/ui/dialog";
 import { Eyebrow } from "@shared/ui/eyebrow";
-import { DialogDescription, DialogTitle } from "@shared/ui_old/dialog";
 
 import { progressSteps, type SetupPosition, sections, stages } from "./steps";
 
@@ -19,14 +19,18 @@ export function SetupHeader({
   const index = stage === 2 ? 2 + section : stage === 3 ? progressSteps.length - 1 : stage;
   const copy = stages[stage] ?? stages[0];
   return (
-    <header className="grid gap-2 border-b border-border p-6 pe-[max(3rem,1.5rem)] [&_[data-slot=dialog-title]]:text-[clamp(1.375rem,4vw,2rem)]">
+    <header className="grid gap-2 border-b border-border p-6 pe-[max(3rem,1.5rem)]">
       <Eyebrow>
         Step {index + 1} of {progressSteps.length}
       </Eyebrow>
-      <DialogTitle ref={heading} tabIndex={-1}>
+      <DialogTitle
+        className="text-[clamp(1.375rem,4vw,2rem)] font-semibold tracking-tight"
+        ref={heading}
+        tabIndex={-1}
+      >
         {stage === 2 ? sections[section]?.title : copy.title}
       </DialogTitle>
-      <DialogDescription>
+      <DialogDescription className="text-sm text-muted-foreground">
         {stage === 2 && section > 0
           ? "Optional. You can return to this section later."
           : copy.description}

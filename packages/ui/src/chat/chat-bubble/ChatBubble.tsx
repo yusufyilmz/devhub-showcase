@@ -17,7 +17,7 @@ export const chatBubbleVariants = cva("w-fit max-w-full wrap-anywhere", {
     variant: {
       received:
         "rounded-2xl border border-primary/20 bg-primary/10 text-foreground shadow-sm motion-lift",
-      sent: "ml-auto rounded-2xl border border-primary/35 bg-primary/20 text-foreground shadow-sm motion-lift",
+      sent: "ml-auto rounded-2xl border border-primary/35 bg-primary/20 text-foreground shadow-xs motion-lift",
       system:
         "mx-auto rounded-xl bg-primary/5 shadow-sm backdrop-blur-sm text-center text-muted-foreground",
     },

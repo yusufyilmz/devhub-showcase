@@ -1,1 +1,1 @@
-export function renderUiCatalogMarkers(template: string): string;
+export function renderUiCatalogMarkers(template: string, registry?: unknown): string;

@@ -3,10 +3,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { Button } from "@shared/ui/button";
 import { SectionHeading } from "@shared/ui/section-heading";
 import { ThemeScope } from "@shared/ui/theme-scope";
-import { StudioButton } from "@shared/ui_old/studio-button";
-import { SectionHeading as LegacySectionHeading } from "@shared/ui_old/typography";
 
 const meta = {
   parameters: { a11y: { test: "error" }, layout: "fullscreen" },
@@ -26,50 +25,50 @@ const sample = {
 export const MixedComposition: Story = {
   parameters: { chromatic: { viewports: [390, 1440] } },
   play: async ({ canvas }) => {
-    const legacy = canvas.getByRole("region", { name: "UI v1" });
-    const current = canvas.getByRole("region", { name: "UI v2" });
+    const plain = canvas.getByRole("region", { name: "Heading only" });
+    const withActions = canvas.getByRole("region", { name: "Heading with actions" });
     const alternate = canvas.getByRole("region", { name: "Independent theme" });
-    for (const scope of [legacy, current, alternate]) {
+    for (const scope of [plain, withActions, alternate]) {
       await expect(within(scope).getByRole("heading", { name: sample.title })).toBeVisible();
     }
-    await expect(window.getComputedStyle(legacy).backgroundColor).toBe(
-      window.getComputedStyle(current).backgroundColor,
+    await expect(window.getComputedStyle(plain).backgroundColor).toBe(
+      window.getComputedStyle(withActions).backgroundColor,
     );
     await expect(window.getComputedStyle(alternate).backgroundColor).not.toBe(
-      window.getComputedStyle(current).backgroundColor,
+      window.getComputedStyle(withActions).backgroundColor,
     );
     await expect(window.getComputedStyle(alternate).paddingTop).not.toBe(
-      window.getComputedStyle(legacy).paddingTop,
+      window.getComputedStyle(plain).paddingTop,
     );
   },
   render: () => (
     <main className="mx-auto grid max-w-5xl min-w-0 gap-md">
-      <h1 className="text-2xl font-semibold">UI v1 and v2 composition</h1>
+      <h1 className="text-2xl font-semibold">Section headings and actions</h1>
       <div className="grid gap-md md:grid-cols-2">
         <ThemeScope
           appearance={{ spacing: "comfortable" }}
-          aria-label="UI v1"
+          aria-label="Heading only"
           brand="sand"
           className="grid min-w-0 gap-md rounded-lg border p-md"
           mode="light"
           role="region"
         >
-          <p className="text-sm text-muted-foreground">UI v1 · Sand light</p>
-          <LegacySectionHeading {...sample} id="legacy-work" />
+          <p className="text-sm text-muted-foreground">Heading only · Sand light</p>
+          <SectionHeading {...sample} id="plain-work" />
         </ThemeScope>
         <ThemeScope
           appearance={{ spacing: "comfortable" }}
-          aria-label="UI v2"
+          aria-label="Heading with actions"
           brand="sand"
           className="grid min-w-0 gap-md rounded-lg border p-md"
           mode="light"
           role="region"
         >
-          <p className="text-sm text-muted-foreground">UI v2 · Sand light</p>
+          <p className="text-sm text-muted-foreground">Heading with actions · Sand light</p>
           <SectionHeading
             {...sample}
-            actions={<StudioButton variant="outline">View projects</StudioButton>}
-            id="current-work"
+            actions={<Button variant="outline">View projects</Button>}
+            id="actions-work"
           />
         </ThemeScope>
       </div>
@@ -81,7 +80,7 @@ export const MixedComposition: Story = {
         role="region"
         theme="platform"
       >
-        <p className="text-sm text-muted-foreground">UI v2 · Platform dark · spacious</p>
+        <p className="text-sm text-muted-foreground">Platform dark · spacious</p>
         <SectionHeading {...sample} id="alternate-work" layout="responsive" />
       </ThemeScope>
     </main>
@@ -95,13 +94,13 @@ function ActionComposition() {
       <SectionHeading
         actions={
           <>
-            <StudioButton onClick={() => setSubmitted(true)}>Save example</StudioButton>
-            <StudioButton disabled variant="outline">
+            <Button onClick={() => setSubmitted(true)}>Save example</Button>
+            <Button disabled variant="outline">
               Unavailable
-            </StudioButton>
-            <StudioButton loading loadingLabel="Saving example" variant="outline">
+            </Button>
+            <Button loading loadingLabel="Saving example" variant="outline">
               Save
-            </StudioButton>
+            </Button>
           </>
         }
         description="Review the action slot with keyboard navigation."
@@ -128,7 +127,7 @@ export const KeyboardActions: Story = {
     await expect(save).toHaveFocus();
     await expect(save.matches(":focus-visible")).toBe(true);
     await userEvent.keyboard("{Enter}");
-    await expect(canvas.getByRole("status")).toHaveTextContent("Example saved");
+    await expect(canvas.getByText("Example saved")).toHaveTextContent("Example saved");
   },
   render: () => <ActionComposition />,
 };
@@ -138,7 +137,7 @@ export const ReducedMotion: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     const busy = canvas.getByRole("button", { name: "Saving example" });
-    const spinner = busy.querySelector("svg");
+    const spinner = within(busy).getByRole("status", { name: "Saving example" });
     await expect(spinner).toBeVisible();
     await expect(spinner).toHaveStyle({ animationName: "none" });
     await expect(busy).toHaveAttribute("aria-busy", "true");

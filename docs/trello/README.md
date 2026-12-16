@@ -650,7 +650,7 @@ Every component includes CSS classes for styling:
 .ui-card {
   /* Base card styles */
 }
-.ui-old-card--dragging {
+.board-card--dragging {
   /* Dragging state */
 }
 
@@ -658,10 +658,10 @@ Every component includes CSS classes for styling:
 .ui-button {
   /* Base button styles */
 }
-.ui-old-button--primary {
+.board-button--primary {
   /* Primary variant */
 }
-.ui-old-button--small {
+.board-button--small {
   /* Small size */
 }
 

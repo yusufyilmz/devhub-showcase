@@ -58,6 +58,8 @@ Run database helpers from the repository root. MyDevStudio uses API/Postgres por
 | Stop                    | `pnpm devstudio:db:stop`       |
 | Restart                 | `pnpm devstudio:db:restart`    |
 
+Run `pnpm supabase:setup` to start the local stack if needed and apply local migrations. For the Supabase Studio dashboard, run `pnpm supabase:start:full` and then `pnpm supabase:studio`. Use `pnpm supabase:connect` separately to link a hosted project for type generation.
+
 ### Application environment
 
 | Configuration | Purpose |

@@ -1,4 +1,4 @@
-// Compares the visual effects of UI v2 components with their Figma masters and live (v1) versions.
+// Compare the current UI with Figma and the component effects recorded before the migration.
 // It matches class names, so a pass proves an effect is declared, not that it looks right.
 import fs from "node:fs";
 import path from "node:path";
@@ -17,11 +17,6 @@ type Snapshot = {
 const dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "ui-effects");
 const ignored = /\.(test|stories|figma(?:\.batch)?)\.tsx?$/;
 const source = /\.(tsx?|css)$/;
-
-/** Live sources that name matching cannot find: the v1 folder only exposes them through an index. */
-const liveAliases: Record<string, string> = {
-  "navigation/profile-menu:ProfileMenu": "navigation/profile-menu",
-};
 
 export function codeFlags(text: string) {
   return {
@@ -48,22 +43,28 @@ const effectNames = {
   m: "motion",
 } as const;
 
+type EffectGaps = { manual: string[]; missing: string[]; size: string[] };
+
+function compareShadowSizes(flag: string, code: ReturnType<typeof codeFlags>, gaps: EffectGaps) {
+  const absent = flag
+    .slice(2)
+    .split(",")
+    .filter((size) => !code.sizes.includes(size));
+  if (!absent.length) return;
+  const label = `shadow-${absent.join("/")}`;
+  if (code.custom) gaps.manual.push(label);
+  else if (code.sizes.length) gaps.size.push(`${label} (code: ${code.sizes.toSorted().join("/")})`);
+  else gaps.missing.push(label);
+}
+
 export function figmaGaps(figma: string[], code: ReturnType<typeof codeFlags>) {
-  const gaps = { manual: [] as string[], missing: [] as string[], size: [] as string[] };
+  const gaps: EffectGaps = { manual: [], missing: [], size: [] };
   for (const flag of figma) {
     if (flag === "shader") gaps.manual.push("shader");
     else if (flag === "s:custom") {
       if (!code.custom && !code.sizes.length) gaps.missing.push("shadow");
     } else if (flag.startsWith("s:")) {
-      const absent = flag
-        .slice(2)
-        .split(",")
-        .filter((size) => !code.sizes.includes(size));
-      if (!absent.length) continue;
-      const label = `shadow-${absent.join("/")}`;
-      if (code.custom) gaps.manual.push(label);
-      else if (code.sizes.length) gaps.size.push(`${label} (code: ${code.sizes.sort().join("/")})`);
-      else gaps.missing.push(label);
+      compareShadowSizes(flag, code, gaps);
     } else {
       const key = flag as keyof typeof effectNames;
       if (!code[key]) gaps.missing.push(effectNames[key]);
@@ -73,7 +74,7 @@ export function figmaGaps(figma: string[], code: ReturnType<typeof codeFlags>) {
   return gaps;
 }
 
-export function liveFlags(text: string) {
+export function componentFlags(text: string) {
   return {
     blur: /backdrop-blur|blur-|filter:\s*blur/.test(text),
     glow: /glow|drop-shadow|shadow-\[0_0/.test(text),
@@ -84,8 +85,11 @@ export function liveFlags(text: string) {
   };
 }
 
-export function liveGaps(v1: ReturnType<typeof liveFlags>, v2: ReturnType<typeof liveFlags>) {
-  return (Object.keys(v1) as (keyof typeof v1)[]).filter((key) => v1[key] && !v2[key]).sort();
+export function baselineGaps(
+  baseline: (keyof ReturnType<typeof componentFlags>)[],
+  current: ReturnType<typeof componentFlags>,
+) {
+  return baseline.filter((key) => !current[key]).sort();
 }
 
 /** Removes the effects a component has a written reason to differ on. */
@@ -104,43 +108,54 @@ function walk(dir: string): string[] {
   });
 }
 
-function folderText(dir: string) {
-  return fs
-    .readdirSync(dir)
-    .filter((name) => source.test(name) && !ignored.test(name))
-    .map((name) => fs.readFileSync(path.join(dir, name), "utf8"))
-    .join("");
+/** Only include the recipe selected by this component, never the entire theme. */
+function materialStyles(text: string, css: string) {
+  const materials = new Set(
+    Array.from(text.matchAll(/data-material="([\w-]+)"/g), (match) => match[1]),
+  );
+  return Array.from(css.matchAll(/\[data-material="([\w-]+)"\]\s*\{([^{}]*)\}/g))
+    .filter((match) => materials.has(match[1]))
+    .map((match) => match[2])
+    .join("\n");
 }
 
-/** A component's folder plus the folders it imports relatively. */
-function componentText(dir: string, root: string) {
-  const own = folderText(dir);
-  const seen = new Set([dir]);
-  let text = own;
-  for (const [, specifier] of own.matchAll(/from "(\.\.?\/[^"]+)"/g)) {
-    const target = path.resolve(dir, specifier ?? "");
-    const folder =
-      fs.existsSync(target) && fs.statSync(target).isDirectory() ? target : path.dirname(target);
-    if (seen.has(folder) || !folder.startsWith(root) || !fs.existsSync(folder)) continue;
-    seen.add(folder);
-    text += folderText(folder);
+function resolveStyleImport(target: string, file: string, dir: string, includeChildren: boolean) {
+  const helper = [target, `${target}.ts`, `${target}.tsx`, `${target}.css`].find((candidate) =>
+    fs.statSync(candidate, { throwIfNoEntry: false })?.isFile(),
+  );
+  const direct = path.dirname(file) === dir;
+  // Direct file imports can carry a colocated stylesheet, as in AppearanceOptions.
+  if (helper) return includeChildren || direct || !helper.endsWith(".tsx") ? helper : undefined;
+  // Count direct visual children for the composed Figma specimen only.
+  if (!includeChildren || !direct || /^index\.tsx?$/.test(path.basename(file))) return;
+  return ["index.ts", "index.tsx"]
+    .map((name) => path.join(target, name))
+    .find((candidate) => fs.existsSync(candidate));
+}
+
+// Follow files that provide the component's styles, including side-effect CSS imports.
+// A helper imported from a parent directory does not own every file in that directory.
+function componentText(dir: string, root: string, includeChildren: boolean) {
+  const seen = new Set<string>();
+  const chunks: string[] = [];
+  function visit(file: string) {
+    if (seen.has(file) || ignored.test(file) || !source.test(file)) return;
+    seen.add(file);
+    const text = fs.readFileSync(file, "utf8");
+    chunks.push(text);
+    for (const [, specifier] of text.matchAll(/(?:from|import)\s*["'](\.\.?\/[^"']+)["']/g)) {
+      if (!specifier) continue;
+      const target = path.resolve(path.dirname(file), specifier);
+      if (!target.startsWith(root + path.sep)) continue;
+      const imported = resolveStyleImport(target, file, dir, includeChildren);
+      if (imported) visit(imported);
+    }
   }
-  return text;
+  for (const name of fs.readdirSync(dir)) visit(path.join(dir, name));
+  return chunks.join("\n");
 }
 
 const kebab = (name: string) => name.replace(/(?<!^)(?=[A-Z])/g, "-").toLowerCase();
-
-function liveIndex(root: string) {
-  const byName = new Map<string, string[]>();
-  for (const file of walk(root)) {
-    if (!source.test(file) || /\.(test|stories|figma)\./.test(file)) continue;
-    const stem = path.basename(file).split(".")[0]?.toLowerCase() ?? "";
-    const names =
-      stem === "index" ? [stem, path.basename(path.dirname(file)).toLowerCase()] : [stem];
-    for (const name of names) byName.set(name, [...(byName.get(name) ?? []), file]);
-  }
-  return byName;
-}
 
 type BatchGroup = { components: { component: string; source: string; url: string }[] };
 
@@ -163,14 +178,17 @@ function mappings(file: string, repo: string, root: string) {
 
 export function audit(repo: string) {
   const v2 = path.join(repo, "packages/ui/src");
-  const v1 = path.join(repo, "packages/ui_old/src");
+  const baseline: Record<string, (keyof ReturnType<typeof componentFlags>)[]> = JSON.parse(
+    fs.readFileSync(path.join(dataDir, "component-baseline.json"), "utf8"),
+  );
   const snapshot: Snapshot = JSON.parse(
     fs.readFileSync(path.join(dataDir, "figma-snapshot.json"), "utf8"),
   );
   const allow: AllowEntry[] = JSON.parse(
     fs.readFileSync(path.join(dataDir, "allowlist.json"), "utf8"),
   );
-  const byName = liveIndex(v1);
+  const materials = path.join(repo, "packages/theme/src/tokens/effects/materials.css");
+  const recipes = fs.existsSync(materials) ? fs.readFileSync(materials, "utf8") : "";
   const nodeIds: string[] = [];
   const rows = walk(v2)
     .filter((file) => file.endsWith(".figma.ts") || file.endsWith(".figma.batch.json"))
@@ -182,22 +200,14 @@ export function audit(repo: string) {
       const id = /node-id=(\d+)-(\d+)/.exec(url);
       const nodeId = id ? `${id[1]}:${id[2]}` : "";
       if (nodeId) nodeIds.push(nodeId);
-      const text = componentText(dir, v2);
+      const componentSource = componentText(dir, v2, true);
+      const text = `${componentSource}\n${materialStyles(componentSource, recipes)}`;
       const figma = figmaGaps(snapshot.nodes[nodeId] ?? [], codeFlags(text));
 
-      const alias = liveAliases[`${folder}:${name}`];
-      const base = name.split(".")[0] ?? name;
-      const matches = alias
-        ? walk(path.join(v1, alias)).filter(
-            (f) => source.test(f) && !/\.(test|stories|figma)\./.test(f),
-          )
-        : [...(byName.get(kebab(base)) ?? []), ...(byName.get(base.toLowerCase()) ?? [])];
-      const live = matches.length
-        ? liveGaps(
-            liveFlags([...new Set(matches)].map((f) => fs.readFileSync(f, "utf8")).join("")),
-            liveFlags(folderText(dir)),
-          )
-        : [];
+      const live = baselineGaps(
+        baseline[component] ?? [],
+        componentFlags(componentText(dir, v2, false)),
+      );
       return {
         component,
         live: unlisted(component, live, allow),
@@ -213,7 +223,7 @@ const sections = [
   ["A. Effect missing entirely", "missing"],
   ["B. Shadow present but a different size", "size"],
   ["C. Manual check", "manual"],
-  ["D. Live (v1) has it, UI v2 does not", "live"],
+  ["D. Component effects missing since migration", "live"],
 ] as const;
 
 function main(args: string[]) {

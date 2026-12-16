@@ -299,7 +299,6 @@
     "**/coverage": true,
     "**/dist": true,
     "**/node_modules": true,
-    "**/packages/ui_old/**": true,
     "**/playwright-report": true,
     "**/pnpm-lock.yaml": true,
     "**/storybook-static": true,

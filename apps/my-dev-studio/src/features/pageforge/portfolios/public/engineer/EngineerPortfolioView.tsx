@@ -2,12 +2,15 @@
 
 import type { ComponentProps, ReactNode } from "react";
 
+import { ChatSection } from "@shared/assistant/chat/ui";
 import { getPortfolioResources } from "@shared/pageforge/portfolio";
-import { type ArrangePortfolioSections, EngineerPage } from "@shared/pageforge/portfolio/ui";
+import {
+  type ArrangePortfolioSections,
+  EngineerPage,
+  PortfolioSources,
+} from "@shared/pageforge/portfolio/ui";
 import type { ChatMessage } from "@shared/types";
 import { type PortfolioProfile, publicChatSources, selectPortfolioContent } from "@shared/types";
-import { ChatSection } from "@shared/ui_old/chat";
-import { CustomPortfolioSection } from "@shared/ui_old/sections";
 
 interface EngineerPortfolioProps {
   arrange?: ArrangePortfolioSections;
@@ -48,21 +51,24 @@ export function EngineerPortfolioView({
         identity={chatIdentity}
         leading={ownerLink}
         portfolioChatHref={`/${encodeURIComponent(chatIdentity.username)}/chat`}
-        sources={publicChatSources({
-          id: chatIdentity.id,
-          isPublic: true,
-          profile: canonicalProfile,
-          revision: chatIdentity.revision,
-          updatedAt: "",
-          username: chatIdentity.username,
-        })}
+        sources={
+          <PortfolioSources
+            sources={publicChatSources({
+              id: chatIdentity.id,
+              isPublic: true,
+              profile: canonicalProfile,
+              revision: chatIdentity.revision,
+              updatedAt: "",
+              username: chatIdentity.username,
+            })}
+          />
+        }
       />
     ) : null;
   return (
     <EngineerPage
       arrange={arrange}
       chat={chat}
-      customSection={CustomPortfolioSection}
       extras={extras}
       featured={featured}
       ownerLink={chat ? undefined : ownerLink}

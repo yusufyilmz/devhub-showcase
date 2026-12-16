@@ -63,13 +63,8 @@ describe("pathToMetaTitle", () => {
     expect(pathToMetaTitle(`${file}.stories.tsx`)).toBe(`PageForge/${group}`);
   });
 
-  it.each([
-    ["ui", "UI"],
-    ["ui_old", "UI Old"],
-  ])("keeps the %s library title distinct for matching story paths", (folder, title) => {
-    expect(pathToMetaTitle(`packages/${folder}/src/layout/flex/Flex.stories.tsx`)).toBe(
-      `${title}/Layout/Flex`,
-    );
+  it("uses the UI library title for shared components", () => {
+    expect(pathToMetaTitle("packages/ui/src/layout/flex/Flex.stories.tsx")).toBe("UI/Layout/Flex");
   });
 
   it("names UI stories from the package, area, and component", () => {

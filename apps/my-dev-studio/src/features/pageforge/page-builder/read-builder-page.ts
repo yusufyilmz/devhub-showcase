@@ -2,9 +2,10 @@ import { notFound } from "next/navigation";
 
 import { z } from "zod";
 
+import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
 import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { pageForgeIdSchema } from "@shared/types";
+import { type PageForgeCollectionProjection, pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "../access/builder-access";
 
@@ -21,19 +22,22 @@ async function load<T>(
   if (!scope.success) notFound();
 
   const { siteId, pageId } = scope.data;
-  const [site, page, pages] = await Promise.all([
+  const [site, page] = await Promise.all([
     drafts.readSite(siteId),
-    read(drafts, scope.data),
-    drafts.listPages(siteId),
+    read(drafts, scope.data).catch(unreadableDraft),
   ]);
   if (!site || !page) notFound();
-  const snapshot = await drafts
-    .readBuilderRecord({ kind: "page", recordId: pageId, siteId })
-    .catch((error: unknown) => {
-      // Deploy readers before the database functions. Only the absent RPC allows legacy fallback.
+  const recovery = { pageId, siteId, unreadable: true } as const;
+  if (page === unreadable) return recovery;
+  const [pages, snapshot] = await Promise.all([
+    drafts.listPages(siteId).catch(unreadableDraft),
+    drafts.readBuilderRecord({ kind: "page", recordId: pageId, siteId }).catch((error: unknown) => {
+      // Only a missing RPC permits fallback during a rolling deployment.
       if (error instanceof PageForgePersistenceError && error.code === "PGRST202") return undefined;
-      throw error;
-    });
+      return unreadableDraft(error);
+    }),
+  ]);
+  if (pages === unreadable || snapshot === unreadable) return recovery;
   const design =
     snapshot?.record.kind === "page"
       ? { base: snapshot.basePageRevision, page: snapshot.record.page, revision: snapshot.revision }
@@ -41,17 +45,50 @@ async function load<T>(
   return { design, designAvailable: snapshot !== undefined, page, pageId, pages, site, siteId };
 }
 
-export function readPageForgeBuilderPage(params: Params) {
-  return load(params, (drafts, scope) => drafts.readPage(scope));
+const unreadable = Symbol("unreadable draft");
+function unreadableDraft(error: unknown): typeof unreadable {
+  if (error instanceof z.ZodError) return unreadable;
+  throw error;
 }
+
+async function pageCollections(siteId: string, pageId: string) {
+  const drafts = await (await getPageForgeCollections()).list(siteId);
+  // Match pageforge_read_release, which embeds the first six published summaries by slug.
+  return drafts
+    .filter((item) => item.pageIds.includes(pageId))
+    .map(({ slug, kind, title, entries }): PageForgeCollectionProjection => {
+      const published = entries
+        .filter((entry) => entry.status === "published")
+        .sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+      return {
+        entries: published.slice(0, 6).map(({ status, revision, body, ...summary }) => summary),
+        kind,
+        page: 1,
+        slug,
+        tags: [...new Set(published.flatMap((entry) => entry.tags))].sort().slice(0, 50),
+        title,
+        total: published.length,
+      };
+    });
+}
+
+export async function readPageForgeBuilderPage(params: Params) {
+  const context = await load(params, (drafts, scope) => drafts.readPage(scope));
+  if ("unreadable" in context) return context;
+  const collections = context.design ? await pageCollections(context.siteId, context.pageId) : [];
+  return { ...context, collections };
+}
+
 export async function readPageForgePreview(params: Params) {
   const context = await load(params, (drafts, scope) => drafts.readPreview(scope));
-  if (context.design) context.page.content = context.design.page;
-  const assets =
-    context.page.content.document.schemaVersion === 2
-      ? (await (await getPageForgeReleases()).listAssets(context.siteId))
-          .filter((asset) => asset.status !== "revoked")
-          .map((asset) => asset.id)
-      : [];
-  return { ...context, assets };
+  if ("unreadable" in context) return context;
+  const page = { ...context.page, content: context.design?.page ?? context.page.content };
+  if (page.content.document.schemaVersion !== 2)
+    return { ...context, assets: [], collections: [], page };
+  const [media, collections] = await Promise.all([
+    (await getPageForgeReleases()).listAssets(context.siteId),
+    pageCollections(context.siteId, context.pageId),
+  ]);
+  const assets = media.filter((asset) => asset.status !== "revoked").map((asset) => asset.id);
+  return { ...context, assets, collections, page };
 }

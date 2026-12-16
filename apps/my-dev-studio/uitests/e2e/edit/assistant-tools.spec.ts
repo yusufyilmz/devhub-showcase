@@ -1,76 +1,46 @@
-import { expect, test } from "@playwright/test";
-
-import { urls } from "@shared/config/urls";
-
+import { mockAssistantActions } from "../support/assistant-actions";
 import { openEditor, selectEditorSection } from "../support/editor";
+import { expect, test } from "../support/fixture-owners";
 
 test("writing alternatives and section feedback require review and never autosave", async ({
   page,
-  context,
-}, info) => {
-  const mobile = info.project.name.startsWith("mobile");
-  const id = `67676767-6767-4767-8767-67676767676${mobile ? 1 : 0}`;
-  const exp = Math.floor(Date.now() / 1000) + 3600;
-  const token = [
-    "fixture",
-    Buffer.from(JSON.stringify({ exp, sub: id })).toString("base64url"),
-    "signature",
-  ].join(".");
-  await context.addCookies([
-    {
-      name: "sb-127-auth-token",
-      sameSite: "Lax",
-      url: "http://localhost:3100",
-      value: `base64-${Buffer.from(JSON.stringify({ access_token: token, expires_at: exp, expires_in: 3600, refresh_token: "fixture-refresh", token_type: "bearer", user: { email: "owner@example.test", id } })).toString("base64url")}`,
-    },
-  ]);
-
-  let saves = 0;
-  page.on("request", (request) => {
-    if (request.method() === "PUT" && request.url().endsWith(urls.studio.profile())) saves++;
-  });
+  seedOwner,
+}) => {
+  const { username } = await seedOwner("assistant-tools");
   let selectedTask: unknown;
-  await page.route(`**${urls.studio.assistant()}`, (route) => {
-    if (route.request().method() === "GET")
-      return route.fulfill({ json: { enabled: true, limit: 10, usage: 0 } });
-    const body = route.request().postDataJSON();
-    selectedTask = body.task;
-    const feedback = body.task.kind === "feedback";
-    return route.fulfill({
-      json: {
-        proposal: {
-          changes: feedback
-            ? [
-                {
-                  field: "title",
-                  reason: "Shorter wording",
-                  value: JSON.stringify("Frontend engineer"),
-                },
-              ]
-            : [
-                {
-                  field: "summary",
-                  reason: "Same facts, friendly tone",
-                  value: JSON.stringify("Creates accessible interfaces."),
-                },
-              ],
-          feedback: feedback
-            ? [
-                {
-                  field: "summary",
-                  issue: "No audience is supplied",
-                  needsInput: true,
-                  recommendation: "Add the audience if you can support it.",
-                },
-              ]
-            : [],
-          summary: feedback ? "A clearer introduction" : "A writing alternative",
-        },
-        revision: body.revision,
-      },
-    });
+  const assistant = await mockAssistantActions(page, ({ task }) => {
+    selectedTask = task;
+    const feedback = task?.kind === "feedback";
+    return {
+      changes: feedback
+        ? [
+            {
+              field: "title",
+              reason: "Shorter wording",
+              value: JSON.stringify("Frontend engineer"),
+            },
+          ]
+        : [
+            {
+              field: "summary",
+              reason: "Same facts, friendly tone",
+              value: JSON.stringify("Creates accessible interfaces."),
+            },
+          ],
+      feedback: feedback
+        ? [
+            {
+              field: "summary",
+              issue: "No audience is supplied",
+              needsInput: true,
+              recommendation: "Add the audience if you can support it.",
+            },
+          ]
+        : [],
+      summary: feedback ? "A clearer introduction" : "A writing alternative",
+    };
   });
-  await page.goto(`/${mobile ? "mobile" : "desktop"}-assistant-tools/edit`);
+  await page.goto(`/${username}/edit`);
   await openEditor(page);
   await selectEditorSection(page, "AI assistant");
   await page.getByRole("combobox", { name: /^What do you want help with/ }).selectOption("writing");
@@ -106,5 +76,5 @@ test("writing alternatives and section feedback require review and never autosav
   await expect(page.getByRole("textbox", { exact: true, name: "Short introduction" })).toHaveValue(
     "Builds accessible interfaces.",
   );
-  expect(saves).toBe(0);
+  expect(assistant.saves).toBe(0);
 });

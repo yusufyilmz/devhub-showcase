@@ -79,6 +79,23 @@ describe("PageForge draft service", () => {
     });
     await expect(service.readBuilderRecord({ ...key, kind: "page" })).rejects.toThrow();
   });
+  it("refuses to overwrite a newer stored design even with its revision", async () => {
+    const service = await getPageForgeDrafts();
+    const key = { recordId: page.id, siteId: "10000000-0000-4000-8000-000000000022" };
+    const record: PageForgeBuilderRecord = {
+      kind: "page",
+      page: { document: { groups: [], schemaVersion: 2, title: "Sample" }, sections: [] },
+      schemaVersion: 1,
+    };
+    mocks.rpc.mockResolvedValueOnce({
+      data: { basePageRevision: 1, record: { ...record, schemaVersion: 3 }, revision: 4 },
+      error: null,
+    });
+    await expect(
+      service.saveBuilderRecord({ ...key, basePageRevision: 1, expectedRevision: 4, record }),
+    ).rejects.toThrow();
+    expect(mocks.rpc.mock.calls.map(([name]) => name)).toEqual(["pageforge_read_builder_record"]);
+  });
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.getUser.mockResolvedValue({

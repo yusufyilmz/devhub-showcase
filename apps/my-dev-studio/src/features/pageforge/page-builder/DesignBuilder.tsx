@@ -10,7 +10,10 @@ import {
   sitePath,
 } from "@/features/pageforge/routes";
 
-type Props = Pick<PageBuilderProps, "initial" | "snapshot" | "settings" | "save" | "assets"> & {
+type Props = Pick<
+  PageBuilderProps,
+  "initial" | "snapshot" | "settings" | "save" | "assets" | "collections"
+> & {
   siteId: string;
   pageId: string;
   pages: { id: string; title: string }[];

@@ -2,13 +2,13 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 
+import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
 import { Card, CardBody } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
-import { Select } from "@shared/ui/select";
+import { SelectField, SelectItem } from "@shared/ui/select";
 import { Textarea } from "@shared/ui/textarea";
-import { Feedback } from "@shared/ui_old/feedback";
 
 import {
   BOARD_DESCRIPTION_LIMIT,
@@ -43,11 +43,7 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
       <CardBody className="p-6 sm:p-8">
         {state.status === "created" ? (
           <div className="grid gap-4" ref={result} tabIndex={-1}>
-            <Feedback
-              description={`“${state.name}” is ready to use.`}
-              title="Board created"
-              variant="success"
-            />
+            <Alert description={`“${state.name}” is ready to use.`} title="Board created" />
             <div className="flex flex-wrap gap-3">
               {state.workspaceHref && <Button href={state.workspaceHref}>Open board</Button>}
               {state.href && (
@@ -64,7 +60,7 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
           <form action={submit} aria-busy={pending} className="grid gap-5">
             {state.status === "error" && (
               <div ref={result} tabIndex={-1}>
-                <Feedback description={state.message} variant="danger" />
+                <Alert title={state.message} variant="destructive" />
               </div>
             )}
             <fieldset className="grid min-w-0 gap-5" disabled={pending}>
@@ -109,15 +105,16 @@ export function TrelloBoardCreateForm({ action, boardsHref }: TrelloBoardCreateF
               </div>
               <div className="grid gap-2">
                 <Label htmlFor={`${id}-layout`}>Starting layout</Label>
-                <Select
-                  key={`${id}-layout`}
+                <SelectField
+                  disabled={pending}
+                  id={`${id}-layout`}
                   name="layout"
-                  onValueChange={(value) => setLayout(value)}
+                  onValueChange={setLayout}
                   value={layout}
                 >
-                  <option value="starter">To Do, Doing, Done</option>
-                  <option value="blank">Empty board</option>
-                </Select>
+                  <SelectItem value="starter">To Do, Doing, Done</SelectItem>
+                  <SelectItem value="blank">Empty board</SelectItem>
+                </SelectField>
               </div>
             </fieldset>
             <p className="text-sm text-muted-foreground">

@@ -1,1 +1,0 @@
-export { WorkMedia } from "./WorkMedia";

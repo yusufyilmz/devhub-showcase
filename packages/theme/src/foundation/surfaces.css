@@ -60,9 +60,35 @@
   }
 }
 
-/* Raise smaller utility shadows without replacing larger ones or the scoped shadow preference. */
+/* Keep the resting minimum on controls and raised panels. Plain content, such
+ * as a chat message or a theme sample, keeps its explicit elevation. */
 @layer utilities {
-  :is(.shadow-xs, .shadow-2xs):not(.shadow-sm),
+  :where(
+    button,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="dialog"],
+    [role="alertdialog"],
+    [role="menu"],
+    [role="menubar"],
+    [role="tab"],
+    [role="tooltip"],
+    [role="toolbar"],
+    [role="listbox"],
+    [data-slot="button"],
+    [data-slot="card"],
+    [data-slot$="-card"],
+    [data-slot$="-panel"],
+    [data-slot="banner"],
+    [data-slot="input-otp-slot"],
+    [data-slot="segmented-indicator"],
+    [data-slot="sidebar-nav-row"],
+    [data-slot="palette-picker"],
+    [data-slot="resizable-handle"] > span,
+    .rdp-dropdown_root
+  ):is(.shadow-xs, .shadow-2xs):not(.shadow-sm),
   :is(
     button,
     [role="dialog"],

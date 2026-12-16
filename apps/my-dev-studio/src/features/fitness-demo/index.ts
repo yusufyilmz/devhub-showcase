@@ -1,4 +1,4 @@
-export { FitnessCompanion } from "@shared/ui_old/chat/fitness-companion";
+export { FitnessCompanion } from "@shared/assistant/companion/ui";
 
 export { PlanAssistant } from "./PlanAssistant";
 export type { TaskEditorTarget } from "./types";

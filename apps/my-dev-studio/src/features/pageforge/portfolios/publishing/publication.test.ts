@@ -22,7 +22,7 @@ vi.mock("@shared/lib/services/portfolio-password", () => ({
   accessAttemptBucket: () => "bucket",
   hashPortfolioPassword: mocks.hash,
 }));
-vi.mock("@/features/portfolios/public/get-access-session", () => ({
+vi.mock("@/features/pageforge/portfolios/public/get-access-session", () => ({
   portfolioAccessConfiguration: () => ({ secret: "test", url: "https://example.test" }),
 }));
 

@@ -1,13 +1,13 @@
 import { ZodError } from "zod";
 
-import { PortfolioEditModel } from "@shared/assistant";
+import { PortfolioEditModel } from "@shared/assistant/studio";
 import {
   premiumAiConfigured,
   readAccountBillingSummary,
   runBilledOperation,
 } from "@shared/billing/server";
 import { ProfileAccessError, ProfileConflictError } from "@shared/lib/services/profile";
-import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
+import { allowStudioAssistant, freeChatAllowance } from "@shared/lib/services/rate-limits";
 import {
   aiEditRequestSchema,
   buildOwnerPortfolioKnowledge,
@@ -22,7 +22,14 @@ const providerTimeoutMs = 45_000;
 type AssistantFailure = { ok: false; error: string; status: number };
 
 export type AssistantStatusResult =
-  | { ok: true; enabled: boolean; limit: number; usage: number }
+  | {
+      ok: true;
+      enabled: boolean;
+      limit: number;
+      usage: number;
+      canEdit?: boolean;
+      freeRemaining?: number;
+    }
   | AssistantFailure;
 
 export type AssistantProposalResult =
@@ -37,16 +44,20 @@ async function workspace() {
 }
 
 /** Whether the owner's assigned Pro profile can use the studio assistant now. */
-export async function assistantStatus(): Promise<AssistantStatusResult> {
+export async function assistantStatus(includeFree = false): Promise<AssistantStatusResult> {
   try {
     const { user, snapshot } = await workspace();
     const billing = await readAccountBillingSummary(user.id);
+    const freeRemaining =
+      includeFree && billing.plan === "free" ? await freeChatAllowance(user.id, "read") : undefined;
+    const canEdit =
+      billing.plan === "pro" &&
+      billing.assignedProfileId === snapshot.id &&
+      billing.limits.studio_assistant > billing.usage.studio_assistant;
     return {
-      enabled:
-        premiumAiConfigured() &&
-        billing.plan === "pro" &&
-        billing.assignedProfileId === snapshot.id &&
-        billing.limits.studio_assistant > billing.usage.studio_assistant,
+      ...(includeFree && { canEdit }),
+      ...(freeRemaining !== undefined && { freeRemaining }),
+      enabled: canEdit && premiumAiConfigured(),
       limit: billing.limits.studio_assistant,
       ok: true,
       usage: billing.usage.studio_assistant,

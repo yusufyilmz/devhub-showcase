@@ -7,6 +7,13 @@ import { isPageForgeEnabled } from "../access/builder-access";
 
 export type CollectionQuery = { page?: string | string[]; tag?: string | string[] };
 
+export function collectionPageUrl(index: string, tag: string, page: number) {
+  const params = new URLSearchParams();
+  if (tag) params.set("tag", tag);
+  if (page > 1) params.set("page", String(page));
+  return params.size ? `${index}?${params}` : index;
+}
+
 export const getPublicCollection = cache(
   async (
     rawHandle: string,

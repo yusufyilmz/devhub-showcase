@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { PreviewFrame } from "../preview-frame";
 import { CatalogPicker, type CatalogPickerProps } from "./CatalogPicker";
 import { EditorTreeItem } from "./EditorTreeItem";
@@ -99,5 +100,33 @@ export const MobileEmpty: Story = {
     <div className="max-w-[375px]">
       <CatalogFixture initial="missing" viewport="mobile" />
     </div>
+  ),
+};
+
+export const TreeStates: Story = {
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=863-16828",
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Gallery" })).toHaveFocus();
+    await expect(
+      canvas.getByText("Services").closest('[data-slot="editor-tree-item"]'),
+    ).toHaveClass("shadow-lg");
+  },
+  render: () => (
+    <VariantGallery
+      variants={[
+        ["Default", <EditorTreeItem key="default" title="Intro" />],
+        ["Selected", <EditorTreeItem key="selected" selected title="About" />],
+        ["Hidden", <EditorTreeItem hidden key="hidden" title="Draft" />],
+        ["Locked", <EditorTreeItem key="locked" locked title="Contact" />],
+        ["Dragging", <EditorTreeItem dragging key="dragging" title="Services" />],
+        ["Focused", <EditorTreeItem key="focused" onSelect={() => {}} title="Gallery" />],
+      ]}
+    />
   ),
 };

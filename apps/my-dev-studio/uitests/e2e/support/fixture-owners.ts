@@ -73,6 +73,28 @@ export async function seedFixtureOwner<T extends OwnerTemplate>(
   return response.json();
 }
 
+const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
+
+export function fixtureToken(owner: Pick<SeededOwner, "ownerId">, exp: number) {
+  return [
+    encode({ alg: "HS256", typ: "JWT" }),
+    encode({ aud: "authenticated", exp, sub: owner.ownerId }),
+    Buffer.from("fixture-only-signature").toString("base64url"),
+  ].join(".");
+}
+
+export async function readFixtureProfile(request: APIRequestContext, owner: SeededProfileOwner) {
+  const token = fixtureToken(owner, Math.floor(Date.now() / 1000) + 3600);
+  const response = await request.get(
+    `${fixtureServerUrl}/rest/v1/portfolio_profiles?id=eq.${owner.profileId}`,
+    {
+      headers: { authorization: `Bearer ${token}` },
+    },
+  );
+  if (!response.ok()) throw new Error("Could not read the fixture profile");
+  return response.json();
+}
+
 // The one place that builds the fake Supabase session cookie. The fixture
 // server trusts the JWT `sub` and never checks the signature.
 export async function signInAs(
@@ -80,12 +102,7 @@ export async function signInAs(
   owner: Pick<SeededOwner, "email" | "ownerId">,
 ) {
   const exp = Math.floor(Date.now() / 1000) + 3600;
-  const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
-  const accessToken = [
-    encode({ alg: "HS256", typ: "JWT" }),
-    encode({ aud: "authenticated", exp, sub: owner.ownerId }),
-    Buffer.from("fixture-only-signature").toString("base64url"),
-  ].join(".");
+  const accessToken = fixtureToken(owner, exp);
   const session = {
     access_token: accessToken,
     expires_at: exp,

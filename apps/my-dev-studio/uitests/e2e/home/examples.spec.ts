@@ -17,10 +17,22 @@ test("five miniature sites link to their sample or matching starter", async ({ p
     "/studio/sites/templates?starter=showroom",
     "/studio/sites/templates?starter=service-event",
   ]);
-  for (const image of await examples.locator("img").all())
+  // Visit every slide so the browser requests artwork outside the initial viewport.
+  for (const dot of await examples.getByRole("button", { name: /^Show example/ }).all()) {
+    await dot.click();
+    await expect(dot).toHaveAttribute("aria-current", "true");
+  }
+  for (const image of await examples.locator("img").all()) {
+    // The compact layout hides split-screen artwork, so the browser skips its lazy load.
+    if (!(await image.isVisible())) {
+      const url = await image.evaluate((node) => (node as HTMLImageElement).src);
+      await expect(await page.request.get(url)).toBeOK();
+      continue;
+    }
     await expect
       .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
     false,
   );

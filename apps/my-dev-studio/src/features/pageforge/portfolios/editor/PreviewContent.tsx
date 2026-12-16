@@ -1,11 +1,8 @@
 "use client";
+import { type ArrangePortfolioSections, PortfolioLayout } from "@shared/pageforge/portfolio/ui";
 import { type PortfolioProfile, projectPublicProfile } from "@shared/types";
 
 import { EngineerPortfolioView } from "@/features/pageforge/portfolios/public/engineer/EngineerPortfolioView";
-import {
-  type ArrangePortfolioSections,
-  PortfolioLayoutView,
-} from "@/features/pageforge/portfolios/public/published/PortfolioLayoutView";
 
 export function PreviewContent({
   arrange,
@@ -30,7 +27,5 @@ export function PreviewContent({
         profile={profile}
       />
     );
-  return (
-    <PortfolioLayoutView arrange={arrange} profile={profile} username={username || "preview"} />
-  );
+  return <PortfolioLayout arrange={arrange} profile={profile} username={username || "preview"} />;
 }

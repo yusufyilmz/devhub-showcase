@@ -2,6 +2,7 @@ import { sameOrigin } from "@shared/auth";
 import type { SupabaseDbClient } from "@shared/types/supabase";
 
 import { createClient } from "../../db/clients/server";
+import { readCompanionEvents } from "./events";
 
 type App = "studio" | "fitness";
 type Identity = { client: SupabaseDbClient; user: { id: string } | null };
@@ -32,6 +33,10 @@ export function companionProgressHandlers({ app, identify, sameOrigin }: Compani
       try {
         const { client, user } = await identify(request);
         if (!user) return response(401);
+        if (app === "studio" && new URL(request.url).searchParams.has("events")) {
+          const events = await readCompanionEvents(client, user.id);
+          return Response.json({ events, scope: user.id }, { headers });
+        }
         const [catalog, completed] = await Promise.all([
           client
             .from("companion_features")

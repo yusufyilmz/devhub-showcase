@@ -575,6 +575,37 @@ createServer(async (request, response) => {
   response.setHeader("Content-Type", "application/json");
   if (await fixtureMaintenance(request, response, url)) return;
   const owner = fixtureOwner(request);
+  if (
+    owner &&
+    url.searchParams.get("account_id") === `eq.${owner.owner_id}` &&
+    owner.username?.startsWith("chat-")
+  ) {
+    if (url.pathname === "/rest/v1/billing_entitlements") {
+      response.end(
+        JSON.stringify([
+          {
+            account_id: owner.owner_id,
+            chat_limit: 10,
+            editor_limit: 10,
+            period_end: "2099-01-01T00:00:00Z",
+            period_start: "2026-01-01T00:00:00Z",
+            plan: "pro",
+            status: "active",
+          },
+        ]),
+      );
+      return;
+    }
+    if (url.pathname === "/rest/v1/billing_assignments") {
+      response.end(JSON.stringify([{ chat_enabled: true, profile_id: owner.id }]));
+      return;
+    }
+    if (url.pathname === "/rest/v1/billing_usage") {
+      response.setHeader("Content-Range", "*/0");
+      response.end();
+      return;
+    }
+  }
   if (await personalWorkspaceFixture(request, response, url, owner)) return;
   if (request.method === "GET" && url.pathname === "/health") {
     response.end("{}");

@@ -7,7 +7,7 @@ vi.mock("@/features/platform/home/get-home-links", () => ({
 vi.mock("@/lib/i18n/get-interface-locale", () => ({
   getInterfaceLocale: async () => "en",
 }));
-vi.mock("@/features/pageforge/builder-access", () => ({
+vi.mock("@/features/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: () => false,
 }));
 

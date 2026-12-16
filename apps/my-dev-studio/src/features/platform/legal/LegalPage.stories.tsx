@@ -1,19 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { PortfolioStoryFrame } from "@shared/ui_old/storybook";
-
 import { LegalPage } from "./LegalPage";
 
 const meta = {
   args: { policy: "privacy" },
   component: LegalPage,
-  decorators: [
-    (Story) => (
-      <PortfolioStoryFrame fullBleed>
-        <Story />
-      </PortfolioStoryFrame>
-    ),
-  ],
+  decorators: [(Story) => <Story />],
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "Apps/My Dev Studio/Views/Legal/Legal Page",
 } satisfies Meta<typeof LegalPage>;

@@ -24,6 +24,8 @@ const migrations = [
   "20261214090000_pageforge_builder_records",
   "20261214100000_pageforge_grouped_releases",
   "20261214110000_pageforge_site_appearance",
+  "20261216090000_pageforge_reviewed_site_page_change",
+  "20261216100000_pageforge_prune_empty_release_groups",
 ];
 let database;
 
@@ -111,6 +113,14 @@ const rpcArgs = {
     "entry_slug",
     "expected_revision",
     "input",
+  ],
+  reviewed_site_page_change: [
+    "target_site",
+    "target_page",
+    "operation",
+    "expected_revision",
+    "page_title",
+    "page_slug",
   ],
   save_site_page: [
     "target_site",
@@ -228,6 +238,18 @@ export async function pageForgeFixture(request, response, url, owner) {
       const rows = await queryTable(tx, relation, request, url, input);
       return request.headers.accept?.includes("vnd.pgrst.object") ? (rows[0] ?? null) : rows;
     });
+    // The last desktop and mobile owners simulate a newer builder deployment.
+    // Keep the installed database schema intact, including its write guards.
+    if (relation === "pageforge_read_builder_record" && owner?.startsWith("f9000000-")) {
+      response.end(
+        JSON.stringify({
+          basePageRevision: 1,
+          record: { kind: "page", schemaVersion: 3, source: "future-only-field" },
+          revision: 1,
+        }),
+      );
+      return true;
+    }
     response.end(JSON.stringify(data));
   } catch (error) {
     response.writeHead(error.code === "42501" ? 403 : 400).end(

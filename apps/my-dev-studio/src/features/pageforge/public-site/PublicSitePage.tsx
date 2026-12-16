@@ -10,6 +10,7 @@ import { Button } from "@shared/ui/button";
 
 import {
   type CollectionQuery,
+  collectionPageUrl,
   getPublicCollection,
 } from "@/features/pageforge/public-site/public-collection";
 import { getPublicRelease } from "@/features/pageforge/public-site/public-release";
@@ -48,7 +49,11 @@ async function load({ params, searchParams }: Props) {
     : collection.slug;
   const origin = await getPageForgeCustomOrigin(collection.handle);
   const canonical = pageForgePublicUrl(collection.handle, collectionPath, origin);
-  if (handle !== collection.handle || path.join("/") !== collectionPath) redirect(canonical);
+  if (handle !== collection.handle || requested !== collectionPath) {
+    redirect(
+      collection.entry ? canonical : collectionPageUrl(canonical, collection.tag, collection.page),
+    );
+  }
   return { canonical, collection, kind: "collection" as const, origin };
 }
 

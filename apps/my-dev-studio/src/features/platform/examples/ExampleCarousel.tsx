@@ -1,11 +1,15 @@
 import type { CSSProperties } from "react";
 
+import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
 import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/types";
 
-import { exampleViewProfile, portfolioExamples } from "@/features/platform/examples/data";
+import {
+  examplePath,
+  exampleViewProfile,
+  portfolioExamples,
+} from "@/features/platform/examples/data";
 
 import { ExamplePortfolioPreview } from "../../pageforge/portfolios/public/engineer/ExamplePortfolioPreview";
-import { PortfolioLayoutView } from "../../pageforge/portfolios/public/published/PortfolioLayoutView";
 import { ExampleCarouselClient } from "./ExampleCarouselClient";
 
 export function ExampleCarousel() {
@@ -19,7 +23,7 @@ export function ExampleCarousel() {
           preview: (
             <div className="example-preview-viewport">
               <div
-                className="example-rendered-preview theme-preview"
+                className="example-rendered-preview theme-preview [&_:where(.folio,.portfolio-inner)]:px-md"
                 data-mode={profile.appearance?.defaultTheme}
                 data-portfolio-theme={theme}
                 style={
@@ -32,7 +36,7 @@ export function ExampleCarousel() {
                 {profile.portfolioType === "engineer" ? (
                   <ExamplePortfolioPreview profile={profile} />
                 ) : (
-                  <PortfolioLayoutView profile={profile} username={`p/examples/${item.slug}`} />
+                  <PortfolioLayout profile={profile} username={examplePath(item.slug).slice(1)} />
                 )}
               </div>
             </div>

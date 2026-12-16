@@ -227,7 +227,7 @@ function AssistantForm({
           timezone={workspace.settings.timezone}
           turns={turns}
         />
-        <div className="fitness-assistant-compose [display:grid] [gap:12px] [&_.studio-chat-input]:[padding:12px] [color:var(--ink)] [background:var(--surface)] [border:1px_solid_var(--line)] [border-radius:22px] [box-shadow:0_8px_24px_rgb(0_0_0\_/\_6%)] [&_.studio-chat-input:focus-within]:[border-color:var(--accent)] [&_.studio-chat-input_textarea.ui-input]:[min-height:62px] [max-height:180px] [padding:8px_10px] [margin:0] [font:inherit] [font-size:16px] [line-height:1.5] [resize:none] [outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]:0] [background:transparent] [border:0] [&_>_.fitness-assistant-proposal]:[padding:16px] [border-radius:16px]">
+        <div className="fitness-assistant-compose [display:grid] [gap:12px] [&_.studio-chat-input]:[padding:12px] [color:var(--foreground)] [background:var(--card)] [border:1px_solid_var(--border)] [border-radius:22px] [box-shadow:0_8px_24px_rgb(0_0_0\_/\_6%)] [&_.studio-chat-input:focus-within]:[border-color:var(--accent)] [&_.studio-chat-input_textarea.ui-input]:[min-height:62px] [max-height:180px] [padding:8px_10px] [margin:0] [font:inherit] [font-size:16px] [line-height:1.5] [resize:none] [outline [display:inline-flex] [gap:9px] [align-items:center] [justify-content:center] [min-height:42px] [padding:12px_17px] [font-size:12px] [font-weight:600] [border-radius:8px] max-[700px]:[min-height:38px] [padding:9px_12px] [font-size:10px] hover:[color:var(--accent)] [border-color:var(--accent)]:0] [background:transparent] [border:0] [&_>_.fitness-assistant-proposal]:[padding:16px] [border-radius:16px]">
           <FitnessComposer
             busy={busy}
             error={error}
@@ -321,7 +321,7 @@ function FitnessComposer({
   );
   if (utility)
     return (
-      <div className="fitness-assistant-toolbar [display:flex] [flex-wrap:wrap] [gap:6px] [align-items:center] [&_label]:[flex:0_1_auto] [min-width:0] [margin:0] [&_select]:[width:auto] [max-width:min(100%,_13rem)] [padding:6px_9px] [font-size:13px] [color:var(--ink)] [background:var(--surface-soft)] [border-radius:10px]">
+      <div className="fitness-assistant-toolbar [display:flex] [flex-wrap:wrap] [gap:6px] [align-items:center] [&_label]:[flex:0_1_auto] [min-width:0] [margin:0] [&_select]:[width:auto] [max-width:min(100%,_13rem)] [padding:6px_9px] [font-size:13px] [color:var(--foreground)] [background:var(--secondary)] [border-radius:10px]">
         {picker}
       </div>
     );
@@ -332,7 +332,7 @@ function FitnessComposer({
         busy={pending}
         companion={{ activity: error ? "error" : hasReply ? "happy" : "idle", agent: "fitness" }}
         controls={
-          <div className="fitness-assistant-toolbar [display:flex] [flex-wrap:wrap] [gap:6px] [align-items:center] [&_label]:[flex:0_1_auto] [min-width:0] [margin:0] [&_select]:[width:auto] [max-width:min(100%,_13rem)] [padding:6px_9px] [font-size:13px] [color:var(--ink)] [background:var(--surface-soft)] [border-radius:10px]">
+          <div className="fitness-assistant-toolbar [display:flex] [flex-wrap:wrap] [gap:6px] [align-items:center] [&_label]:[flex:0_1_auto] [min-width:0] [margin:0] [&_select]:[width:auto] [max-width:min(100%,_13rem)] [padding:6px_9px] [font-size:13px] [color:var(--foreground)] [background:var(--secondary)] [border-radius:10px]">
             {picker}
             <PromptContext
               disabled={disabled}
@@ -435,7 +435,7 @@ function Conversation({
     >
       {turns.map((turn) => (
         <article className="fitness-assistant-turn [display:grid] [gap:14px]" key={turn.id}>
-          <p className="fitness-assistant-user [justify-self:end] [max-width:min(84%,_38rem)] [padding:10px_15px] [color:var(--ink)] [overflow-wrap:anywhere] [white-space:pre-wrap] [background:var(--accent-soft)] [border-radius:18px_18px_4px_18px]">
+          <p className="fitness-assistant-user [justify-self:end] [max-width:min(84%,_38rem)] [padding:10px_15px] [color:var(--foreground)] [overflow-wrap:anywhere] [white-space:pre-wrap] [background:var(--secondary)] [border-radius:18px_18px_4px_18px]">
             {turn.prompt}
           </p>
           <div className="fitness-assistant-reply [min-width:0] [overflow-wrap:anywhere]">
@@ -453,7 +453,7 @@ function Conversation({
         </article>
       ))}
       {(pending || error) && (
-        <p className="fitness-assistant-user [justify-self:end] [max-width:min(84%,_38rem)] [padding:10px_15px] [color:var(--ink)] [overflow-wrap:anywhere] [white-space:pre-wrap] [background:var(--accent-soft)] [border-radius:18px_18px_4px_18px]">
+        <p className="fitness-assistant-user [justify-self:end] [max-width:min(84%,_38rem)] [padding:10px_15px] [color:var(--foreground)] [overflow-wrap:anywhere] [white-space:pre-wrap] [background:var(--secondary)] [border-radius:18px_18px_4px_18px]">
           {submitted}
         </p>
       )}
@@ -571,7 +571,7 @@ function AssistantProposal({
     return (
       <section
         aria-label="Task edit proposal"
-        className="fitness-assistant-proposal [display:grid] [gap:12px] [&_li]:[display:grid] [&_li]:[padding-block:12px] [border-block-start:1px_solid_var(--line)]"
+        className="fitness-assistant-proposal [display:grid] [gap:12px] [&_li]:[display:grid] [&_li]:[padding-block:12px] [border-block-start:1px_solid_var(--border)]"
       >
         <p>{summary}</p>
         {title !== null && <p>New title: {title}</p>}
@@ -595,7 +595,7 @@ function AssistantProposal({
     return (
       <section
         aria-label="Reminder proposal"
-        className="fitness-assistant-proposal [display:grid] [gap:12px] [&_li]:[display:grid] [&_li]:[padding-block:12px] [border-block-start:1px_solid_var(--line)]"
+        className="fitness-assistant-proposal [display:grid] [gap:12px] [&_li]:[display:grid] [&_li]:[padding-block:12px] [border-block-start:1px_solid_var(--border)]"
       >
         <p>{result.proposal.summary}</p>
         <p>
@@ -628,7 +628,7 @@ function AssistantProposal({
   return (
     <section
       aria-label="Plan proposal"
-      className="fitness-assistant-proposal [display:grid] [gap:12px] [&_li]:[display:grid] [&_li]:[padding-block:12px] [border-block-start:1px_solid_var(--line)]"
+      className="fitness-assistant-proposal [display:grid] [gap:12px] [&_li]:[display:grid] [&_li]:[padding-block:12px] [border-block-start:1px_solid_var(--border)]"
     >
       <p>{result.proposal.summary}</p>
       <ul>

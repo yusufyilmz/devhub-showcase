@@ -2,9 +2,9 @@
 import { useCallback } from "react";
 
 import { urls } from "@shared/config/urls";
+import { CvVersionsEditor } from "@shared/pageforge/portfolio/cv-versions";
 import { useAssistantActions, useCvLibrary } from "@shared/runtime/studio";
 import type { CvVariant, PortfolioProfile } from "@shared/types";
-import { CvVersionsEditor } from "@shared/ui_old/portfolio";
 
 const downloadHref = (id: string) => `${urls.studio.cvVariants()}/${encodeURIComponent(id)}/pdf`;
 export function PrivateCvVersions({

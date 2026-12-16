@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=865-17347
-// source=packages/ui/src/cards/catalog-item-card/CatalogItemCard.tsx
+// source=packages/ui/src/cards/catalog-card/CatalogCard.tsx
 // component=CatalogItemCard
 
 import figma from "figma";
@@ -20,7 +20,7 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<CatalogItemCard${renderProp("kind", kind)}${renderProp("state", state)} title=${instance.getString("Title#865:13")} summary=${instance.getString("Summary#865:26")} metadata=${instance.getString("Metadata#865:39")} />`,
-  id: "mydevstudio-v2-catalog-item-card",
-  imports: ['import { CatalogItemCard } from "@shared/ui/catalog-item-card";'],
+  id: "mydevstudio-v2-catalog-card",
+  imports: ['import { CatalogItemCard } from "@shared/ui/catalog-card";'],
   metadata: { nestable: false },
 };

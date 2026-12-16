@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { JobsClient } from "./JobsClient";
 
-vi.mock("@shared/ui_old/portfolio", () => ({
+vi.mock("@shared/pageforge/portfolio/jobs", () => ({
   JobsDashboard: ({ feedback, run }: { feedback: string; run: (command: object) => void }) => (
     <>
       <button onClick={() => run({ action: "state", id: "job", state: "saved" })} type="button">

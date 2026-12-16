@@ -84,7 +84,7 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       try {
         // Read browser preferences before the account overlay so later provider hydration cannot replace it.
         if (!useThemeStore.persist.hasHydrated()) useThemeStore.persist.rehydrate();
-        accountPreferenceSession.load(data.preferences);
+        accountPreferenceSession.load(data.preferences, data.accountId);
         const saved = readAccountTheme(data.preferences);
         const current = useThemeStore.getState();
         useThemeStore.setState({
@@ -105,7 +105,15 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       const revision = editRevision;
       try {
         const data = await readAccountPreferencesAction();
-        if (!data || revision !== editRevision || !canApply()) return;
+        if (revision !== editRevision || !canApply()) return;
+        if (!data) {
+          if (accountId) {
+            accountId = undefined;
+            accountPreferenceSession.load(undefined);
+            useThemeStore.persist.rehydrate();
+          }
+          return;
+        }
         applyAccount(data);
       } catch {
         // Guest preferences stay available if the account cannot be read.
@@ -129,11 +137,13 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     }
     refresh();
     window.addEventListener("focus", onFocus);
+    window.addEventListener("studio-preferences-saved", onFocus);
     return () => {
       controller.abort();
       stopTheme();
       stopCompanion();
       window.removeEventListener("focus", onFocus);
+      window.removeEventListener("studio-preferences-saved", onFocus);
       if (accountId) {
         accountPreferenceSession.load(undefined);
         useThemeStore.persist.rehydrate();

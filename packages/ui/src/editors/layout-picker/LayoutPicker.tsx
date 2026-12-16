@@ -36,7 +36,7 @@ export function LayoutPicker({
   return (
     <fieldset
       className={cn(
-        "@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground",
+        "@container grid min-w-0 gap-md rounded-xl border border-border bg-card p-md text-card-foreground shadow-sm",
         className,
       )}
       data-slot="layout-picker"

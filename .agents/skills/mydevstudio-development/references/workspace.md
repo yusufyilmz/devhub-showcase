@@ -15,4 +15,4 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 
 Keep UI callbacks and fixtures independent of request credentials. Bind session, navigation and transport in the app.
 
-Other package owners include `auth` (identity and sessions), `billing` (Stripe and entitlements), `env` (validated settings), `notifications` (web push), `config` (URLs, templates and appearance), `runtime` (browser hooks and client state), `trello` (board integrations) and `utils` (generic helpers and logging). Use the [Storybook scopes](../../../../apps/storybook-app/.storybook/story-scope.ts) to distinguish current components, legacy Studio views and combined migration checks.
+Other package owners include `auth` (identity and sessions), `billing` (Stripe and entitlements), `env` (validated settings), `notifications` (web push), `config` (URLs, templates and appearance), `runtime` (browser hooks and client state), `trello` (board integrations) and `utils` (generic helpers and logging). Use the [Storybook scopes](../../../../apps/storybook-app/.storybook/story-scope.ts) to select focused previews, UI snapshots or the full library with Studio views.

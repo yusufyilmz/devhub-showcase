@@ -5,14 +5,41 @@ import { runInNewContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
 
-import { audit, codeFlags, figmaGaps, liveFlags, liveGaps, unlisted } from "./ui-effects.ts";
+import {
+  audit,
+  baselineGaps,
+  codeFlags,
+  componentFlags,
+  figmaGaps,
+  unlisted,
+} from "./ui-effects.ts";
 
 describe("scoped Figma export", () => {
+  it("follows imported menu helpers without borrowing styles from unrelated sibling files", () => {
+    const repo = mkdtempSync(join(tmpdir(), "ui-effects-"));
+    try {
+      const src = join(repo, "packages/ui/src/overlays");
+      const dir = join(src, "popover");
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(
+        join(dir, "Popover.figma.ts"),
+        "// url=https://figma.com/design/test?node-id=1-3",
+      );
+      writeFileSync(join(dir, "Popover.tsx"), 'import { panel } from "../menu-styles";');
+      writeFileSync(join(src, "menu-styles.ts"), 'export const panel = "shadow-lg transition";');
+      expect(audit(repo).rows[0]?.live).not.toContain("shadow");
+      writeFileSync(join(src, "menu-styles.ts"), 'export const panel = "transition";');
+      writeFileSync(join(src, "unused.ts"), 'export const other = "shadow-lg";');
+      expect(audit(repo).rows[0]?.live).toContain("shadow");
+    } finally {
+      rmSync(repo, { force: true, recursive: true });
+    }
+  });
+
   it("includes each shared template entry under its source folder alongside standalone mappings", () => {
     const repo = mkdtempSync(join(tmpdir(), "ui-effects-"));
     try {
       const src = join(repo, "packages/ui/src");
-      mkdirSync(join(repo, "packages/ui_old/src"), { recursive: true });
       mkdirSync(join(src, "socials/activity"), { recursive: true });
       writeFileSync(
         join(src, "Other.figma.ts"),
@@ -30,6 +57,35 @@ describe("scoped Figma export", () => {
       const { nodeIds, rows } = audit(repo);
       expect(nodeIds).toEqual(["1:1", "1:2", "1:3"]);
       expect(rows.map((row) => row.component)).toContain("socials/activity:ActivityItemLoading");
+    } finally {
+      rmSync(repo, { force: true, recursive: true });
+    }
+  });
+
+  it("checks the selected material recipe and does not infer a blur if the stylesheet is absent", () => {
+    const repo = mkdtempSync(join(tmpdir(), "ui-effects-"));
+    try {
+      const header = join(repo, "packages/ui/src/layout/header");
+      const effects = join(repo, "packages/theme/src/tokens/effects");
+      mkdirSync(header, { recursive: true });
+      mkdirSync(effects, { recursive: true });
+      writeFileSync(
+        join(header, "Header.figma.ts"),
+        "// url=https://figma.com/design/test?node-id=713-5616",
+      );
+      writeFileSync(join(header, "Header.tsx"), '<header data-material="floating" />');
+      expect(audit(repo).rows[0]?.missing).toContain("backdrop-blur");
+      writeFileSync(
+        join(effects, "materials.css"),
+        '[data-material="glass"] { backdrop-filter: blur(2px); }',
+      );
+      expect(audit(repo).rows[0]?.missing).toContain("backdrop-blur");
+      writeFileSync(
+        join(effects, "materials.css"),
+        '[data-material="floating"] { backdrop-filter: blur(8px); box-shadow: inset 0 1px red; }',
+      );
+      expect(audit(repo).rows[0]?.missing).not.toContain("backdrop-blur");
+      expect(audit(repo).rows[0]?.missing).not.toContain("inset");
     } finally {
       rmSync(repo, { force: true, recursive: true });
     }
@@ -102,9 +158,9 @@ describe("figmaGaps", () => {
   });
 });
 
-describe("liveGaps", () => {
-  it("lists effects the live component has and UI v2 lacks", () => {
-    expect(liveGaps(liveFlags("shadow-sm ring-1 shadow-glow"), liveFlags("shadow-sm"))).toEqual([
+describe("baselineGaps", () => {
+  it("reports baseline effects missing from the current component", () => {
+    expect(baselineGaps(["shadow", "ring", "glow"], componentFlags("shadow-sm"))).toEqual([
       "glow",
       "ring",
     ]);

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import {
   type PageForgeAsset,
+  type PageForgeCollectionProjection,
   type PageForgeDraft,
   type PageForgePageDraft,
   type PageForgeSectionDraft,
@@ -75,6 +76,8 @@ export type PageBuilderProps = {
   pageId: string;
   settings: PageForgeSettings;
   assets: PageForgeAsset[];
+  /** Read-only summaries authorized by the host for the current page. */
+  collections?: readonly PageForgeCollectionProjection[];
 
   save: (
     base: number,
@@ -94,6 +97,7 @@ export function PageBuilder({
   links,
   settings,
   assets,
+  collections,
   pageId,
   assetUrl,
   navigationLabels,
@@ -533,6 +537,7 @@ export function PageBuilder({
             <PageDocument
               assets={assets.map((a) => a.id)}
               assetUrl={assetUrl}
+              collections={collections}
               content={live ?? page}
               device={device}
               editingId={editing?.id}

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 
+import { portfolioGuide } from "@shared/assistant/companion";
+import { GuidedCompanion } from "@shared/assistant/companion/ui";
+import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
 import { builderSnapshotIsPublic } from "@shared/types";
-import { AgentCompanion } from "@shared/ui_old/chat";
-import { portfolioGuide } from "@shared/ui_old/chat/guides";
 
 import { premiumChatAvailable } from "@/features/assistant/visitor-chat/get-access";
 import { OwnerEditLink } from "@/features/pageforge/portfolios/OwnerEditLink";
 import { getUsernameProfile } from "@/features/pageforge/portfolios/public/get-profile";
 import { loadPageResources } from "@/features/pageforge/portfolios/public/get-resources";
 import { createPortfolioMetadata } from "@/features/pageforge/portfolios/public/portfolio-metadata";
-import { PortfolioLayoutView } from "@/features/pageforge/portfolios/public/published/PortfolioLayoutView";
 import { platformSeo } from "@/lib/site/get-site";
 
 import { EngineerPortfolio } from "../engineer/EngineerPortfolio";
@@ -40,7 +40,7 @@ export default async function PortfolioPage({ params, sendMessage }: PortfolioPa
     saved.publicationVisibility !== "password" &&
     (await premiumChatAvailable(id));
   const widget = mainPortfolioChat ? null : (
-    <AgentCompanion
+    <GuidedCompanion
       agent="portfolio"
       guide={portfolioGuide}
       href={canChat ? `/${encodeURIComponent(username)}/chat` : "#main-content"}
@@ -52,7 +52,7 @@ export default async function PortfolioPage({ params, sendMessage }: PortfolioPa
       <>
         {widget}
         <OwnerEditLink offset={Boolean(widget)} username={username} />
-        <PortfolioLayoutView profile={saved} username={username} />
+        <PortfolioLayout profile={saved} username={username} />
       </>
     );
   const referrals = original ? (await loadPageResources()).referrals : [];

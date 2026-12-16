@@ -44,6 +44,11 @@ export type RevealCardHints = {
 export type RevealCardMode = "quiet" | "rich" | "standard";
 
 export type RevealCardProps = {
+  id?: string;
+  /** A visual or eyebrow above the heading, outside its accessible name. */
+  intro?: ReactNode;
+  /** Identifies this disclosure amongst several cards on a page. */
+  subject?: string;
   /** Figma `Heading`. */
   heading: ReactNode;
   /** Line under the heading, such as a role. */
@@ -155,16 +160,19 @@ function useRevealState({
 
 function RevealToggle({
   detailsId,
+  subject,
   hints,
   onToggle,
   open,
 }: {
   detailsId: string;
+  subject?: string;
   hints: boolean | RevealCardHints | undefined;
   onToggle: () => void;
   open: boolean;
 }) {
-  const label = open ? "Hide details" : "Show details";
+  const action = open ? "Hide details" : "Show details";
+  const label = subject ? `${action} for ${subject}` : action;
   const arrow = <ArrowUpRight aria-hidden="true" className={cn(arrowClass, open && "rotate-90")} />;
 
   if (!hints) {
@@ -226,6 +234,9 @@ export function RevealCard({
   details,
   expanded,
   heading,
+  id,
+  intro,
+  subject,
   hints,
   media,
   mode = "standard",
@@ -254,6 +265,7 @@ export function RevealCard({
       data-mode={mode}
       data-slot="reveal-card"
       data-state={open ? "expanded" : "compact"}
+      id={id}
       interaction={surfaced ? "lift" : "static"}
       layout="stack"
       {...cardEvents}
@@ -261,6 +273,7 @@ export function RevealCard({
       type={surfaced ? "default" : "ghost"}
     >
       <div className="flex min-w-0 flex-col wrap-anywhere">
+        {intro}
         {showMedia ? (
           <div
             className="mb-md min-w-0 overflow-hidden rounded-lg [&_img]:aspect-video [&_img]:w-full [&_img]:object-cover"
@@ -298,7 +311,13 @@ export function RevealCard({
             </div>
           </div>
         ) : null}
-        <RevealToggle detailsId={detailsId} hints={hints} onToggle={onToggle} open={open} />
+        <RevealToggle
+          detailsId={detailsId}
+          hints={hints}
+          onToggle={onToggle}
+          open={open}
+          subject={subject}
+        />
         <div
           aria-hidden={!open}
           className={cn(

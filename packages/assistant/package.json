@@ -8,7 +8,7 @@
     "./fitness": "./src/fitness/index.ts",
     "./jobs": "./src/jobs/index.ts",
     "./chat": "./src/chat/index.ts",
-    "./companion": "./src/chat/companion/index.ts",
+    "./companion": "./src/companion/index.ts",
     "./pageforge-proposal": "./src/studio/pageforge-proposal.ts",
     "./fitness-context": "./src/fitness/fitness-context.ts",
     "./cv": "./src/cv/index.ts",
@@ -17,7 +17,10 @@
     "./cv.hbs": {
       "types": "./src/cv/pdf/cv-template.d.ts",
       "default": "./templates/cv.json.hbs"
-    }
+    },
+    "./studio/ui": "./src/studio/ui/index.ts",
+    "./chat/ui": "./src/chat/ui/index.ts",
+    "./companion/ui": "./src/companion/ui/index.ts"
   },
   "main": "src/index.ts",
   "scripts": {
@@ -34,24 +37,37 @@
   },
   "dependencies": {
     "@shared/billing": "workspace:*",
+    "@shared/config": "workspace:*",
     "@shared/env": "workspace:*",
     "@shared/i18n": "workspace:*",
     "@shared/lib": "workspace:*",
+    "@shared/pageforge": "workspace:*",
+    "@shared/runtime": "workspace:*",
     "@shared/types": "workspace:*",
+    "@shared/ui": "workspace:*",
     "compromise": "catalog:",
     "handlebars": "catalog:",
     "js-tiktoken": "catalog:",
+    "lucide-react": "catalog:",
     "openai": "catalog:",
     "pdfmake": "catalog:",
     "pino": "catalog:",
+    "react": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@shared/test-fixtures": "workspace:*",
     "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/pdfmake": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

@@ -1,11 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 
 import { format, getMessages, type Locale, localeNames, locales } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
-import { Select } from "@shared/ui/select";
+import { SelectField, SelectItem } from "@shared/ui/select";
 
 import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
 
@@ -19,6 +19,7 @@ export function InterfaceLanguageForm({
   locale: Locale;
 }) {
   const [state, submit, pending] = useActionState(action, {});
+  const languageId = useId();
   const labels = getMessages(locale).studio.account;
   const target = locale === "tr" ? "en" : "tr";
   return (
@@ -26,16 +27,22 @@ export function InterfaceLanguageForm({
       {compact ? (
         <input name="locale" type="hidden" value={target} />
       ) : (
-        <Label className="grid gap-xs">
-          {labels.language}
-          <Select defaultValue={locale} disabled={pending} key={locale} name="locale">
+        <div className="grid gap-xs">
+          <Label htmlFor={languageId}>{labels.language}</Label>
+          <SelectField
+            defaultValue={locale}
+            disabled={pending}
+            id={languageId}
+            key={locale}
+            name="locale"
+          >
             {locales.map((option) => (
-              <option key={option} lang={option} value={option}>
+              <SelectItem key={option} lang={option} value={option}>
                 {localeNames[option]}
-              </option>
+              </SelectItem>
             ))}
-          </Select>
-        </Label>
+          </SelectField>
+        </div>
       )}
       <Button
         aria-label={

@@ -13,7 +13,7 @@ vi.mock("@shared/lib/services/published-profile", () => ({
   readPublicProfileByUsername: mocks.read,
   resolvePublishedUsername: mocks.resolve,
 }));
-vi.mock("@/features/portfolios/public/get-access-session", () => ({
+vi.mock("@/features/pageforge/portfolios/public/get-access-session", () => ({
   readProtectedProfile: mocks.protectedRead,
 }));
 vi.mock("next/navigation", () => ({

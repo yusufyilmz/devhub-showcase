@@ -38,7 +38,6 @@ function fixture(
 const meta = {
   args: fixture("saas-landing"),
   component: PageForgePageComposition,
-  id: "ui-old-pageforge-page-composition-block-starters",
   parameters: { layout: "fullscreen" },
   title: "PageForge/Original/Page Composition/Block Starters",
 } satisfies Meta<typeof PageForgePageComposition>;

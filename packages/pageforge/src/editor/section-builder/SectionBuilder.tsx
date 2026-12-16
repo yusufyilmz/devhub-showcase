@@ -1,5 +1,6 @@
 "use client";
 
+import { useMessages } from "@shared/i18n/react";
 import type {
   PageForgeAsset,
   PageForgePageDraft,
@@ -7,6 +8,7 @@ import type {
   PageForgeSectionNode,
   PageForgeSectionTheme,
 } from "@shared/types/page";
+import { pageForgeSectionBlocks } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
 import {
   ChevronRight,
@@ -47,6 +49,7 @@ function NodeFields({
   node: PageForgeSectionNode;
   refresh: () => void;
 }) {
+  const labels = useMessages().studio.sectionLayouts;
   const body = node.kind === "service" ? node.item : node;
   return (
     <fieldset className="grid min-w-0 gap-sm">
@@ -101,6 +104,28 @@ function NodeFields({
             value={(node.kind === "service" ? node.item : node).body ?? ""}
           />
         </label>
+      )}
+      {(node.kind === "faq" || node.kind === "gallery") && (
+        <Label>
+          {node.kind === "faq" ? labels.faqLayout : labels.galleryLayout}
+          <SelectField
+            aria-label={node.kind === "faq" ? labels.faqLayout : labels.galleryLayout}
+            className="w-full"
+            onValueChange={(choice) => {
+              if (node.kind === "faq")
+                node.layout = pageForgeSectionBlocks.faq.shape.layout.parse(choice);
+              else node.layout = pageForgeSectionBlocks.gallery.shape.layout.parse(choice);
+              refresh();
+            }}
+            value={node.layout}
+          >
+            {pageForgeSectionBlocks[node.kind].shape.layout.options.map((layout) => (
+              <SelectItem key={layout} value={layout}>
+                {labels[layout]}
+              </SelectItem>
+            ))}
+          </SelectField>
+        </Label>
       )}
       {node.kind === "faq" &&
         node.items.map((item) => (
@@ -449,7 +474,7 @@ function ContentFields({
       ) : (
         doc.content.length > 0 && (
           <div className="grid gap-sm">
-            <h3 className="font-semibold">Content blocks</h3>
+            <h2 className="font-semibold">Content blocks</h2>
             <BlockList nodes={doc.content} openBlock={openBlock} refresh={refresh} />
           </div>
         )

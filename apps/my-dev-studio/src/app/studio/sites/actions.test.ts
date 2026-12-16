@@ -6,7 +6,7 @@ import { applyStarter, saveSiteSettings } from "./actions";
 
 const mocks = vi.hoisted(() => ({ applyTemplate: vi.fn(), requireBuilder: vi.fn() }));
 
-vi.mock("@/features/pageforge/builder-access", () => ({
+vi.mock("@/features/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: mocks.requireBuilder,
 }));
 

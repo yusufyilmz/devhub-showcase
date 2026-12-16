@@ -1,15 +1,17 @@
 import { redirect } from "next/navigation";
 
+import { StudioChat } from "@shared/assistant/studio/ui";
 import { Background } from "@shared/ui/background";
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
-import { StudioChat } from "@/features/assistant/chat";
 import { requireWorkspace } from "@/features/auth/get-auth";
 
 import {
   chatAssistantProposeAction,
   chatAssistantStatusAction,
+  chatEditAction,
   chatInterviewPrepAction,
+  chatQuestionAction,
   saveChatProfileAction,
 } from "./actions";
 
@@ -18,7 +20,16 @@ export const metadata = {
   title: "Studio assistant",
 };
 
-export default async function ChatPage() {
+export default async function ChatPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ from?: string }>;
+} = {}) {
+  const from = (await searchParams)?.from;
+  const returnTo =
+    typeof from === "string" && /^\/(?:tr|studio(?:\/[a-zA-Z0-9_-]+)*)?$/.test(from)
+      ? from
+      : undefined;
   let workspace: Awaited<ReturnType<typeof requireWorkspace>>;
   try {
     workspace = await requireWorkspace();
@@ -32,11 +43,14 @@ export default async function ChatPage() {
       <StudioChat
         accountMenu={await getAccountMenu({ protectDraft: true })}
         assistantActions={{
+          edit: chatEditAction,
           interviewPrep: chatInterviewPrepAction,
           propose: chatAssistantProposeAction,
+          question: chatQuestionAction,
           status: chatAssistantStatusAction,
         }}
         initial={snapshot}
+        returnTo={returnTo}
         saveProfile={saveChatProfileAction}
       />
     </Background>

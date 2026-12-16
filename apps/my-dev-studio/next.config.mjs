@@ -28,7 +28,6 @@ const nextConfig = {
     "@shared/env",
     "@shared/i18n",
     "@shared/ui",
-    "@shared/ui_old",
     "@shared/auth",
     "@shared/config",
     "@shared/types",

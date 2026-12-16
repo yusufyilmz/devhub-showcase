@@ -13,14 +13,14 @@ Use Node from `.nvmrc` and pnpm from the root `packageManager`. Install with `pn
 ## Quick commands
 
 - MyDevStudio runs on port 3001 with `pnpm dev:studio`. Build with `pnpm build:studio`.
-- Run `pnpm devstudio:db:start` for the local Studio database. Use `db:start:full` when you need Supabase Studio. Run `pnpm storybook` for the current UI and shared theme on port 6006. Use `pnpm storybook:old` on port 6007 only for legacy comparisons and existing Studio views.
+- Run `pnpm devstudio:db:start` for the local Studio database. Use `db:start:full` when you need Supabase Studio. Run `pnpm storybook` for the current UI and shared theme on port 6006.
 - Tests: `pnpm test` (Turbo), `pnpm test:unit` (single Vitest run), `pnpm test:affected` (changed workspaces). One file: `pnpm exec vitest run --project <workspace-name> <file>`.
 - More commands and fixture builds: [development workflow](.agents/skills/mydevstudio-development/references/workflow.md). Workspace sanity check: `node .agents/skills/mydevstudio-development/scripts/check-workspace.mjs`.
 
 ## Working notes
 
 - Commands: on macOS `sed -i` needs a suffix (`sed -i ''`). For multi-line edits, use the editor tool or a short Python script.
-- Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/ui_old`, `@shared/cli`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
+- Tests: from the repo root, `pnpm exec vitest run --project <name> [--project <name>] <files or dirs>` (names: `@shared/lib`, `@shared/ui`, `@shared/cli`, `@shared/assistant`, `my-dev-studio`). Without `--project` the run fails on a Storybook `groupOrder` conflict. App view tests that render the DOM need `// @vitest-environment jsdom` on the first line.
 - Typecheck: `cd packages/<pkg> && pnpm exec tsc --noEmit -p .`. Don't pipe it, or the exit code is lost.
 - Formatting: `pnpm exec biome check --write <paths>` rewrites files in place, so re-read any file you touched before editing it again.
 - New workspace dependency: run `pnpm install --offline` before typechecking.

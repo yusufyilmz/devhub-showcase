@@ -49,7 +49,6 @@ No public package export map or main entry is declared.
 | `@shared/trello`            | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
-| `@shared/ui_old`            | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `@supabase/supabase-js`     | `2.119.2`        | dependencies    |
 | `lucide-react`              | `^1.87.0`        | dependencies    |
@@ -69,5 +68,6 @@ No public package export map or main entry is declared.
 | `@types/react`              | `19.3.0`         | devDependencies |
 | `@types/react-dom`          | `19.3.0`         | devDependencies |
 | `postcss`                   | `8.5.33`         | devDependencies |
+| `storybook`                 | `^11.0.2`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `vitest`                    | `5.1.1`          | devDependencies |

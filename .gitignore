@@ -94,6 +94,7 @@ debug-storybook.log
 .agents/handoffs/
 
 catalog.template.md
+!/packages/assistant/catalog.template.md
 !/packages/pageforge/catalog.template.md
 !/packages/ui/catalog.template.md
 debug-storybook.log

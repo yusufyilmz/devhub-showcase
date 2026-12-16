@@ -14,7 +14,7 @@ vi.mock("@/features/auth/get-auth", () => ({
 vi.mock("@shared/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managed,
 }));
-vi.mock("../../../lib/env", () => ({ env: process.env }));
+vi.mock("@/env", () => ({ env: process.env }));
 
 import { mockProfileWorkspace } from "@/features/auth/workspace-fixture";
 

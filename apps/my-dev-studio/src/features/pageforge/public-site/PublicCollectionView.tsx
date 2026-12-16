@@ -11,6 +11,8 @@ import { SelectField, SelectItem } from "@shared/ui/select";
 import { pageForgePublicUrl } from "@/features/pageforge/publishing/domain-routing";
 import { publicSitePath } from "@/features/pageforge/routes";
 
+import { collectionPageUrl } from "./public-collection";
+
 export function PublicCollectionView({
   collection,
   entry,
@@ -30,12 +32,6 @@ export function PublicCollectionView({
     ? pageForgePublicUrl(handle, collection.slug, origin)
     : publicSitePath(handle, collection.slug);
   const href = (path: string) => pageForgePublicUrl(handle, path, origin);
-  function pageLink(page: number) {
-    const params = new URLSearchParams();
-    if (tag) params.set("tag", tag);
-    if (page > 1) params.set("page", String(page));
-    return `${index}${params.size ? `?${params}` : ""}`;
-  }
   return (
     <PageForgePageComposition
       content={{
@@ -90,12 +86,12 @@ export function PublicCollectionView({
           />
           <nav aria-label="Collection pages" className="flex flex-wrap gap-sm">
             {collection.page > 1 && (
-              <Button href={pageLink(collection.page - 1)} variant="outline">
+              <Button href={collectionPageUrl(index, tag, collection.page - 1)} variant="outline">
                 Previous page
               </Button>
             )}
             {collection.total > collection.page * 12 && (
-              <Button href={pageLink(collection.page + 1)} variant="outline">
+              <Button href={collectionPageUrl(index, tag, collection.page + 1)} variant="outline">
                 Next page
               </Button>
             )}

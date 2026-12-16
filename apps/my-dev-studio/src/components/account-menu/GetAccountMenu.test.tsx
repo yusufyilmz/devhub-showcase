@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/features/platform/home/get-home-links", () => ({ getHomeSession: mocks.session }));
 vi.mock("@/features/jobs/get-config", () => ({ jobAlertConfig: mocks.relay }));
-vi.mock("@/features/trello/get-config", () => ({ trelloConfig: mocks.trello }));
+vi.mock("@/features/boards/get-config", () => ({ trelloConfig: mocks.trello }));
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 

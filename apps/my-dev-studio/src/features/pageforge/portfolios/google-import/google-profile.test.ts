@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@/features/portfolios/google-import/get-google-profile", () => ({
+vi.mock("@/features/pageforge/portfolios/google-import/get-google-profile", () => ({
   googleProfileClientId: mocks.clientId,
 }));
 vi.mock("@shared/lib/services/google-profile", () => ({ readGoogleProfile: mocks.read }));

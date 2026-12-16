@@ -1,0 +1,106 @@
+import type { ComponentProps } from "react";
+
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, waitFor } from "storybook/test";
+
+import type { AssistantActions } from "@shared/runtime/studio";
+import { profile, validateProfile } from "@shared/types";
+
+import { StudioChat } from "./StudioChat";
+
+const initial = {
+  id: "story-owner",
+  profile: validateProfile(profile),
+  revision: 1,
+  updatedAt: "2026-01-01",
+  username: "alex",
+};
+const meta = {
+  args: {
+    assistantActions: {
+      interviewPrep: fn<AssistantActions["interviewPrep"]>(),
+      propose: fn<AssistantActions["propose"]>(async () => ({
+        ok: true as const,
+        proposal: {
+          changes: [
+            {
+              field: "title",
+              reason: "Clarify the role",
+              value: JSON.stringify("Frontend engineer"),
+            },
+          ],
+          summary: "A clearer title",
+        },
+        revision: 1,
+      })),
+      status: fn<AssistantActions["status"]>(async () => ({
+        enabled: true,
+        limit: 10,
+        ok: true as const,
+        usage: 0,
+      })),
+    },
+    initial,
+    saveProfile: fn<ComponentProps<typeof StudioChat>["saveProfile"]>(async (_managed, input) => ({
+      ok: true as const,
+      snapshot: { ...initial, profile: input.profile, revision: 2 },
+    })),
+  },
+  component: StudioChat,
+  id: "assistant-src-studio-ui-studiochat",
+  parameters: { layout: "fullscreen", pageCanvas: true },
+} satisfies Meta<typeof StudioChat>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Welcome: Story = {};
+export const ReviewAndSave: Story = {
+  play: async ({ canvas, userEvent, args }) => {
+    await waitFor(() => expect(canvas.getByRole("textbox")).toBeEnabled());
+    await userEvent.type(canvas.getByRole("textbox"), "Clarify my title{Enter}");
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Accept all proposed changes" }),
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Apply selected changes to draft" }));
+    await expect(args.saveProfile).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole("button", { name: "Save draft" }));
+    await waitFor(() => expect(args.saveProfile).toHaveBeenCalledOnce());
+    await expect(await canvas.findByText(/Saved privately/)).toBeVisible();
+  },
+};
+
+export const Free: Story = {
+  args: {
+    assistantActions: {
+      ...meta.args.assistantActions,
+      question: async () => ({
+        ok: true,
+        remaining: 0,
+        text: "Choose Sites in Studio, then select your site and add a page.",
+      }),
+      status: async () => ({ enabled: false, freeRemaining: 1, limit: 0, ok: true, usage: 0 }),
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText(/1 question left today/);
+    await userEvent.type(canvas.getByRole("textbox"), "How can I add a page?{Enter}");
+    await expect(await canvas.findByText(/0 questions left today/)).toBeVisible();
+  },
+};
+export const ConfirmDeletion: Story = {
+  args: {
+    assistantActions: {
+      ...meta.args.assistantActions,
+      edit: async () => ({
+        destructive: true,
+        kind: "preview",
+        summary: "Studio · alex/work · Archive Work and its 2 sections (Intro, Projects)",
+        ticket: "demo",
+      }),
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(canvas.getByRole("textbox")).toBeEnabled());
+    await userEvent.type(canvas.getByRole("textbox"), "Delete page alex/work{Enter}");
+    await expect(await canvas.findByRole("button", { name: "Confirm deletion" })).toBeVisible();
+  },
+};

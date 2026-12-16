@@ -15,7 +15,7 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `packages/config`, `packages/env` | Non-text defaults and portfolio templates in config. Environment access in env. Keep credentials server-side. |
 | `packages/types`, `packages/utils` | Shared validation and contracts in types. Domain-independent helpers in utils. |
 | `packages/lib`, `packages/auth` | Domain operations and private persistence in lib. Identity and session integration in auth. |
-| `packages/assistant` | Model orchestration, proposals, visitor chat and PDF rendering. Domain services authorize persisted changes. |
+| `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
 | `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
 | `packages/billing`, `packages/notifications`, `packages/trello` | Billing, notification and Trello integrations respectively |
 | `tools/test-fixtures` | Reusable test data |
@@ -29,7 +29,7 @@ Studio and its shared packages call domain operations through `@shared/lib/servi
 
 A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@shared/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
 
-`@shared/assistant` owns model calls, chat orchestration, proposal generation, and PDF rendering. It calls lib services for persisted data and domain operations. For example, the assistant can propose a Fitness workout and the Fitness service in lib applies it. The shared CV extraction contract lives in `@shared/types`, the provider adapter in `@shared/assistant`, and reviewed draft transforms in `@shared/lib`.
+`@shared/assistant` owns model calls, chat orchestration, proposal generation, and PDF rendering. Its [client entry points](../packages/assistant/README.md#integration-boundaries) compose shared chat controls and receive verified data and actions from Studio. It calls lib services for persisted data and domain operations. For example, the assistant can propose a Fitness workout and the Fitness service in lib applies it. The shared CV extraction contract lives in `@shared/types`, the provider adapter in `@shared/assistant`, and reviewed draft transforms in `@shared/lib`.
 
 ## Enforced workspace boundaries
 
@@ -75,7 +75,7 @@ flowchart TD
   Assistant --> Types
 ```
 
-PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/my-dev-studio/src/features/portfolios/public` and use reusable SEO helpers from `packages/ui`.
+PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/my-dev-studio/src/features/pageforge/portfolios/public` and use reusable SEO helpers from `packages/ui`.
 
 ### Services and authorization packages
 

@@ -30,6 +30,7 @@ function Demo() {
 }
 export const ThemeOptions: Story = {
   play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("group")).toHaveClass("shadow-sm");
     const inherited = canvas.getByRole("radio", { name: "Page default" });
     await expect(inherited).toBeChecked();
     await userEvent.tab();

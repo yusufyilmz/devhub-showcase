@@ -1,19 +1,19 @@
 "use client";
 
 import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@shared/lib/services/cv-import";
-import type { PortfolioProfile } from "@shared/types";
-import { profileSchema } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label as LibraryLabel } from "@shared/ui/label";
-import { EditorField, LinesField } from "@shared/ui_old/forms";
+import { EditorField, LinesField } from "@shared/pageforge/portfolio/fields";
 import {
   EducationEditor,
   ExperienceEditor,
   LanguagesEditor,
   ProjectsEditor,
   SkillsEditor,
-} from "@shared/ui_old/sections";
+} from "@shared/pageforge/portfolio/section-editors";
+import type { PortfolioProfile } from "@shared/types";
+import { profileSchema } from "@shared/types";
+import { Button } from "@shared/ui/button";
+import { Checkbox } from "@shared/ui/checkbox";
+import { Label as LibraryLabel } from "@shared/ui/label";
 
 const labels: Record<CvImportGroup, string> = {
   about: "About",

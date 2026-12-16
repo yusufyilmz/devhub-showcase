@@ -43,6 +43,12 @@
   width: 5rem;
   font-size: var(--text-xs);
 }
+/* Portfolio pages apply just the accent. Interface themes apply the full brand palette. */
+:root[data-portfolio-theme]:not([data-brand], [data-theme])
+  .appearance-palette
+  [data-preview-palette] {
+  --primary: var(--palette-accent);
+}
 .appearance-categories {
   display: flex;
   flex-wrap: wrap;

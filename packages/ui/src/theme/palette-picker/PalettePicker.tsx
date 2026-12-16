@@ -156,6 +156,7 @@ export function PalettePicker<Value extends string>({
                   className="grid size-full place-items-center rounded-full"
                   data-brand={option.brand}
                   data-mode={option.brand ? option.mode : undefined}
+                  data-preview-palette={variant === "swatch" ? option.brand : undefined}
                   style={{ backgroundColor: option.color }}
                 >
                   {variant === "swatch" && value === option.value && (

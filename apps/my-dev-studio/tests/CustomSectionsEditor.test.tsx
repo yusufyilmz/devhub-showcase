@@ -5,7 +5,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { RegisteredSections } from "@shared/pageforge/portfolio/ui";
+import {
+  CustomSectionsEditor,
+  SectionSettingsEditor,
+} from "@shared/pageforge/portfolio/section-editors";
+import { CustomPortfolioSection, RegisteredSections } from "@shared/pageforge/portfolio/ui";
 import type {
   CvLibrary,
   PortfolioActions,
@@ -22,11 +26,6 @@ import {
   profile,
   profileSchema,
 } from "@shared/types";
-import {
-  CustomPortfolioSection,
-  CustomSectionsEditor,
-  SectionSettingsEditor,
-} from "@shared/ui_old/sections";
 
 import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
 
@@ -134,7 +133,9 @@ describe("CustomSections", () => {
         "Community award",
       ),
     ).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Section name"), { target: { value: "New awards" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Section name" }), {
+      target: { value: "New awards" },
+    });
     const updated = onChange.mock.lastCall?.[0] as PortfolioProfile;
     expect(updated.sectionSequence).toEqual([section.id]);
     rerender(<CustomSectionsEditor focused onChange={onChange} profile={updated} />);
@@ -273,7 +274,6 @@ describe("CustomSections", () => {
     };
     const markup = renderToStaticMarkup(
       <RegisteredSections
-        customSection={CustomPortfolioSection}
         profile={saved}
         renderers={Object.fromEntries(
           getPortfolioSections(saved).map(({ renderer }) => [
@@ -313,11 +313,11 @@ describe("CustomSections", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Custom sections" }));
     fireEvent.click(await screen.findByRole("button", { name: "Add custom section" }));
-    fireEvent.change(screen.getByLabelText("Section name"), {
+    fireEvent.change(screen.getByRole("textbox", { name: "Section name" }), {
       target: { value: "Awards" },
     });
     fireEvent.click(screen.getByRole("button", { name: "+ Add section items" }));
-    fireEvent.change(screen.getByLabelText("Item title"), {
+    fireEvent.change(screen.getByRole("textbox", { name: "Item title" }), {
       target: { value: "Community award" },
     });
     fireEvent.change(screen.getByLabelText(/^Item details/), {
@@ -359,8 +359,8 @@ describe("CustomSections", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Custom sections" }));
-    expect(((await screen.findByLabelText("Section name")) as HTMLInputElement).value).toBe(
-      "Awards copy",
-    );
+    expect(
+      ((await screen.findByRole("textbox", { name: "Section name" })) as HTMLInputElement).value,
+    ).toBe("Awards copy");
   });
 });

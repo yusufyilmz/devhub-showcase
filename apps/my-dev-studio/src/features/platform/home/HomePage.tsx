@@ -2,21 +2,22 @@ import type { ReactNode } from "react";
 
 import { urls } from "@shared/config";
 import type { Locale } from "@shared/i18n";
-import { PlatformLayout } from "@shared/ui/platform-layout";
+import type { PageAction } from "@shared/types";
 import {
   HomeCTASection,
   HomeFAQSection,
   HomeHeroSection,
-  HomeLibrarySection,
   HomePreviewThemeProvider,
   HomeStudioSection,
   HomeThemeSection,
   HomeWebsitesSection,
-  type PageAction,
-} from "@shared/ui_old/home-section";
+} from "@shared/ui/home-section";
+import { PlatformLayout } from "@shared/ui/platform-layout";
 
 import { PageLanguage } from "@/components/i18n/PageLanguage";
 import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
+
+import { SectionLibrary } from "./SectionLibrary";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 
@@ -90,7 +91,7 @@ export function HomePage({
       />
       <HomePreviewThemeProvider>
         <HomeThemeSection locale={locale} />
-        <HomeLibrarySection action={action} locale={locale} />
+        <SectionLibrary action={action} locale={locale} />
       </HomePreviewThemeProvider>
       <HomeFAQSection locale={locale} />
       <HomeCTASection action={action} createHref={createHref} locale={locale} />

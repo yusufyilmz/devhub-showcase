@@ -27,7 +27,7 @@
 - Mutation and routing rules: `workflows/execution-modes.md` (baseline and dependency gate, coverage and evidence).
 - Review plan: `docs/designs/ui-token-effect-audit.md`.
 - Figma library map: `references/figma-library-map.md`.
-- Working tree already has unrelated staged and unstaged changes (plans, `packages/ui_old/src/layout/background/*`, `docs/testing/manual-testing.md`). Do not touch or stage them.
+- Working tree already has unrelated staged and unstaged changes (plans, background styles, `docs/testing/manual-testing.md`). Do not touch or stage them.
 
 ## Architecture and boundaries
 

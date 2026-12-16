@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import type { PortfolioProfile, PortfolioType } from "@shared/types";
-import { Dialog, DialogContent } from "@shared/ui_old/dialog";
+import { Dialog, DialogPanel } from "@shared/ui/dialog";
 
 import { SetupActions } from "./portfolio-setup/Actions";
 import { SetupHeader } from "./portfolio-setup/Header";
@@ -75,7 +75,7 @@ export function PortfolioSetup({
       }}
       open
     >
-      <DialogContent
+      <DialogPanel
         className="setup-dialog portfolio-setup grid w-[calc(100%-2rem)] sm:max-w-none md:max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] rounded-xl border-border bg-card p-0 text-foreground max-[767px]:h-dvh max-[767px]:max-h-dvh max-[767px]:w-screen max-[767px]:max-w-screen max-[767px]:rounded-none"
         onEscapeKeyDown={(event) => {
           if (busy) event.preventDefault();
@@ -111,7 +111,7 @@ export function PortfolioSetup({
           ready={ready}
           stale={stale}
         />
-      </DialogContent>
+      </DialogPanel>
     </Dialog>
   );
 }

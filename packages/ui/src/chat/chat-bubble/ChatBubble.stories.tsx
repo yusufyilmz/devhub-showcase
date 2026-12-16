@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { ChatBubble } from "./ChatBubble";
 
@@ -22,6 +23,13 @@ export const Arrival: Story = { args: { arriving: true } };
 export const Default: Story = {};
 
 export const Variants: Story = {
+  play: async ({ canvas }) => {
+    const sent = canvas.getByText(/^sent:/);
+    const received = canvas.getByText(/^received:/);
+    const sentShadow = getComputedStyle(sent).boxShadow;
+    await expect(sentShadow).not.toBe("none");
+    await expect(sentShadow).not.toEqual(getComputedStyle(received).boxShadow);
+  },
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-3">
       {(["received", "sent", "system"] as const).map((variant) => (

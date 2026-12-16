@@ -25,7 +25,6 @@
   "devDependencies": {
     "@babel/parser": "catalog:",
     "@shared/typescript-config": "workspace:*",
-    "@shared/ui_old": "workspace:*",
     "@turbo/gen": "catalog:",
     "commander": "catalog:",
     "glob": "catalog:",

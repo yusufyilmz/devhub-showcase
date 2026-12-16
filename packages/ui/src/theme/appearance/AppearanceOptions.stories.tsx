@@ -178,9 +178,10 @@ export const Default: Story = {
     const icons = canvas.getByRole("group", { name: "Icon color" });
     await expect(icons.querySelector('[data-icon-color="primary"] svg')).toBeInTheDocument();
     const palette = canvas.getByRole("group", { name: "Brand palette" });
-    for (const name of ["burgundy", "graphite", "copper", "aurora"]) {
+    for (const name of ["white", "cyan", "burgundy", "graphite", "copper", "aurora"]) {
       const choice = palette.querySelector(`[data-brand="${name}"]`);
       await expect(choice).toHaveAttribute("data-brand", name);
+      await expect(choice).toHaveAttribute("data-preview-palette", name);
     }
     await userEvent.click(canvas.getByRole("button", { name: "Theme" }));
   },

@@ -67,7 +67,6 @@ const PACKAGE_ROOTS: Record<string, string> = {
   "storybook-app": "Storybook",
   trello: "Trello",
   ui: "UI",
-  ui_old: "UI Old",
 };
 
 const EXCLUDED_SEGMENTS = ["storybook-app.mdx"];

@@ -88,6 +88,7 @@ export const Generating: Story = {
 export const AllVariants: Story = {
   play: async ({ canvas, canvasElement }) => {
     for (const form of canvasElement.querySelectorAll("form")) {
+      await expect(form).toHaveClass("shadow-md");
       await expect(form).toHaveAttribute("data-effect-border", "shimmer");
       const border = getComputedStyle(form);
       const shimmer = getComputedStyle(form, "::before");

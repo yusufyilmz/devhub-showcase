@@ -5,7 +5,7 @@ import {
   LanguagesEditor,
   ProjectsEditor,
   SkillsEditor,
-} from "@shared/ui_old/sections";
+} from "@shared/pageforge/portfolio/section-editors";
 
 export const stages = [
   {

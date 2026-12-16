@@ -34,12 +34,14 @@ function Scene({ src }: { src: string }) {
 
 function LightboxDemo({
   items,
+  layout,
   label,
   showImageLabels,
   onIndexChange,
   triggerLabel = "Open gallery",
 }: {
   items: LightboxItem[];
+  layout?: "media" | "preview";
   label?: string;
   showImageLabels?: boolean;
   onIndexChange?: (index: number | null) => void;
@@ -51,6 +53,7 @@ function LightboxDemo({
       index={index}
       items={items}
       label={label}
+      layout={layout}
       onIndexChange={(next) => {
         onIndexChange?.(next);
         setIndex(next);
@@ -125,6 +128,25 @@ export const Open: Story = {
     await waitFor(async () =>
       expect(await within(document.body).findByRole("dialog")).toBeVisible(),
     );
+  },
+};
+
+export const ScrollablePreview: Story = {
+  ...Open,
+  args: {
+    items: fixtures.map((item) => ({
+      ...item,
+      content: (
+        <div className="grid gap-md p-md">
+          {item.content}
+          <details>
+            <summary>About this view</summary>
+            {item.description}
+          </details>
+        </div>
+      ),
+    })),
+    layout: "preview",
   },
 };
 

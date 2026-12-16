@@ -40,9 +40,47 @@
       "enabled": true,
       "signature": true
     },
-    "ui": "stream"
+    "ui": "tui"
   },
   "tasks": {
+    "//#check:architecture": { "cache": false },
+    "//#check:circular": { "cache": false },
+    "//#check:complexity": { "cache": false },
+    "//#check:depcheck": { "cache": false },
+    "//#check:depcheck:workspaces": { "cache": false },
+    "//#check:dependencies:tasks": {
+      "dependsOn": ["//#check:architecture", "//#check:circular"]
+    },
+    "//#check:docs:format": { "cache": false },
+    "//#check:duplicates": { "cache": false },
+    "//#check:exports": { "cache": false },
+    "//#check:links": { "cache": false },
+    "//#check:lint": { "cache": false },
+    "//#check:packages": { "cache": false },
+    "//#check:quick:tasks": {
+      "dependsOn": ["//#check:complexity", "//#check:exports", "//#check:lint"]
+    },
+    "//#check:repository:tasks": {
+      "dependsOn": ["//#check:links", "//#check:skills:tasks"]
+    },
+    "//#check:secrets": { "cache": false },
+    "//#check:security": { "cache": false },
+    "//#check:skills:tasks": {
+      "dependsOn": ["//#check:skills:validate", "//#test:agent-authoring"]
+    },
+    "//#check:skills:validate": { "cache": false },
+    "//#check:static": {
+      "dependsOn": [
+        "//#check:dependencies:tasks",
+        "//#check:quick:tasks",
+        "//#check:repository:tasks"
+      ]
+    },
+    "//#check:strict:biome": { "cache": false },
+    "//#check:unused:code": { "cache": false },
+    "//#check:unused:deps": { "cache": false },
+    "//#lint:docs": { "cache": false },
+    "//#test:agent-authoring": { "cache": false },
     "build": {
       "dependsOn": ["^build"],
       "description": "Compile a package or app for production.",

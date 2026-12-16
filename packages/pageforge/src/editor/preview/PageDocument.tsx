@@ -19,6 +19,7 @@ import {
 } from "../original";
 import { ComposedSection, scopeProps } from "./ComposedSection";
 import { type CanvasTools, splitStyle } from "./canvas-layout";
+import { rowVisibility, visibilityClasses } from "./visibility";
 
 type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
   content: PageForgePageCompositionProps["content"] | PageForgePageDraft;
@@ -72,10 +73,9 @@ function renderDocument({
     content,
     {
       group: (group, slots) => {
-        const visible = group.slots.some((slot) =>
-          slot.placements.some((p) => p.visible && (!device || p.visibility?.[device] !== false)),
-        );
-        if (!visible) return <Fragment key={group.id} />;
+        const visibility = rowVisibility(group.slots.flatMap((slot) => slot.placements));
+        if (device ? !visibility[device] : !Object.values(visibility).some(Boolean))
+          return <Fragment key={group.id} />;
         const percent = group.leftPercent ?? 50;
         const style = {
           ...splitStyle(percent, gaps[group.gap ?? "normal"]),
@@ -93,7 +93,7 @@ function renderDocument({
         return (
           <ThemeScope
             {...scopeProps(group.theme)}
-            className={`grid min-w-0 bg-cover ${slots.length === 2 ? "@min-[48rem]:grid-cols-(--columns)" : ""} ${group.width === "reading" ? "mx-auto w-full max-w-prose" : ""}`}
+            className={`grid min-w-0 bg-cover ${visibilityClasses(device, visibility)} ${slots.length === 2 ? "@min-[48rem]:grid-cols-(--columns)" : ""} ${group.width === "reading" ? "mx-auto w-full max-w-prose" : ""}`}
             data-row={tools?.row ? group.id : undefined}
             key={group.id}
             style={style}
@@ -116,6 +116,7 @@ function renderDocument({
         if (variant === "composition") throw new Error("Missing legacy variant");
         return (
           <ThemeScope
+            className={visibilityClasses(device, placement.visibility)}
             data-design-item={editSection || editingId ? section.id : undefined}
             data-editing={editingId ? editingId === section.id : undefined}
             key={placement.id}
@@ -167,6 +168,7 @@ function renderDocument({
       section: (section, placement) => (
         <ThemeScope
           {...scopeProps(placement.presentation.theme)}
+          className={`@container/placement min-w-0 ${visibilityClasses(device, placement.visibility)}`}
           data-design-item={editSection || editingId ? section.id : undefined}
           data-editing={editingId ? editingId === section.id : undefined}
           key={placement.id}
@@ -189,6 +191,7 @@ function renderDocument({
             collections={collections}
             device={device}
             hrefForPage={host.hrefForPage}
+            language={host.settings.language}
             padding={placement.presentation.padding && gaps[placement.presentation.padding]}
             section={section}
             tools={editingId === section.id ? tools?.blocks : undefined}

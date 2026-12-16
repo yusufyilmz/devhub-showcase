@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { getMessages } from "@shared/i18n";
 import type {
   PageForgeCollectionProjection,
   PageForgeDevice,
@@ -12,23 +13,27 @@ import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
 import { Card } from "@shared/ui/card";
 import { ContentGroup } from "@shared/ui/content-group";
 import { Gallery, GalleryItem } from "@shared/ui/gallery";
+import { ItemCollections } from "@shared/ui/item-collections";
 import { Media } from "@shared/ui/media";
 import { Section } from "@shared/ui/section";
 import { SectionBackground } from "@shared/ui/section-background";
 import { SectionContent } from "@shared/ui/section-content";
 import { SectionFooter } from "@shared/ui/section-footer";
 import { SectionHeader } from "@shared/ui/section-header";
+import { ContentTabs } from "@shared/ui/tabs";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
 import { renderSectionBody } from "../../sections/render";
 import { type BlockTools, splitStyle } from "./canvas-layout";
+import { visibilityClasses } from "./visibility";
 
 type Host = {
   assetUrl: (id: string) => string;
   hrefForPage: (id: string) => string | undefined;
   collections?: readonly PageForgeCollectionProjection[];
   device?: PageForgeDevice;
+  language?: string;
 };
 type Body = PageForgeSectionDraft["document"];
 type ImageData = Omit<NonNullable<Body["cover"]>, "enabled">;
@@ -118,6 +123,10 @@ function card(node: Extract<Leaf, { kind: "service" | "card" }>, host: Host) {
     </ThemeScope>
   );
 }
+function collectionLabels(host: Host) {
+  return getMessages(host.language?.split("-")[0] === "tr" ? "tr" : "en").studio.sectionLayouts;
+}
+
 function leaf(node: Leaf, host: Host): ReactNode {
   switch (node.kind) {
     case "text":
@@ -146,9 +155,25 @@ function leaf(node: Leaf, host: Host): ReactNode {
     case "service":
     case "card":
       return card(node, host);
-    case "gallery":
+    case "gallery": {
+      const label = collectionLabels(host).gallery;
+      if (node.layout === "masonry" || node.layout === "cards") {
+        return (
+          <ItemCollections
+            items={node.images.map((image) => ({
+              content: null,
+              id: image.id,
+              media: photo({ ...image, caption: undefined }, host),
+              title: image.caption || image.alt,
+            }))}
+            label={label}
+            renderer={node.layout}
+          />
+        );
+      }
       return (
         <Gallery
+          label={label}
           layout={
             node.layout === "featured" ? "mosaic" : node.layout === "carousel" ? "carousel" : "grid"
           }
@@ -164,15 +189,34 @@ function leaf(node: Leaf, host: Host): ReactNode {
           ))}
         </Gallery>
       );
-    case "faq":
-      return node.items.map((item) => (
-        <details key={item.id}>
-          <summary>{item.question}</summary>
-          <p>{item.answer}</p>
-          {item.media && photo(item.media, host)}
-          {item.links?.map((entry) => link(entry, host))}
-        </details>
-      ));
+    }
+    case "faq": {
+      const label = collectionLabels(host).faq;
+      const items = node.items.map((item) => ({
+        content: (
+          <>
+            <p className="whitespace-pre-wrap">{item.answer}</p>
+            {item.media && photo(item.media, host)}
+            {item.links?.map((entry) => link(entry, host))}
+          </>
+        ),
+        id: item.id,
+        title: item.question,
+      }));
+      if (node.layout === "tabs")
+        return (
+          <ContentTabs
+            className="[&_[role=tab]]:basis-48"
+            data-renderer="tabs"
+            items={items.map((item) => ({
+              ...item,
+              title: <span className="min-w-0 wrap-anywhere whitespace-normal">{item.title}</span>,
+            }))}
+            label={label}
+          />
+        );
+      return <ItemCollections items={items} label={label} renderer={node.layout} />;
+    }
     case "widget":
       return null;
   }
@@ -239,6 +283,7 @@ export function ComposedSection({
     block: (node) => (
       <ThemeScope
         {...scopeProps(node.theme)}
+        className={visibilityClasses(host.device, node.visibility)}
         data-block={tools ? node.id : undefined}
         data-selected={tools?.selected === node.id || undefined}
         id={`node-${node.id}`}
@@ -256,15 +301,12 @@ export function ComposedSection({
         node.layout === "grid" ||
         node.layout === "split" ||
         (node.layout === "row" && children.length === 2);
+      const split = pair && children.length > 1;
       const percent = node.leftPercent ?? (node.layout === "split" ? 33 : 50);
       const gap = gaps[node.gap ?? 24];
       const group = (
         <ContentGroup
-          className={
-            pair && children.length > 1
-              ? "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)"
-              : undefined
-          }
+          className={split ? "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)" : undefined}
           data-pair={(tools && pair) || undefined}
           id={`node-${node.id}`}
           key={node.id}
@@ -276,11 +318,12 @@ export function ComposedSection({
           }}
         >
           {children}
-          {pair && children.length > 1 ? tools?.split(node, percent) : null}
+          {split ? tools?.split(node, percent) : null}
         </ContentGroup>
       );
-      return node.theme ? (
-        <ThemeScope key={node.id} {...scopeProps(node.theme)}>
+      const visibility = visibilityClasses(host.device, node.visibility);
+      return node.theme || visibility ? (
+        <ThemeScope className={visibility} key={node.id} {...scopeProps(node.theme)}>
           {group}
         </ThemeScope>
       ) : (
@@ -293,6 +336,7 @@ export function ComposedSection({
       <Section
         aria-labelledby={header?.title && header.enabled !== false ? headingId : undefined}
         background={decoration(background)}
+        className="wrap-anywhere @max-[24rem]/placement:px-md"
         cover={cover?.enabled && photo(cover, host)}
         footer={
           footer &&

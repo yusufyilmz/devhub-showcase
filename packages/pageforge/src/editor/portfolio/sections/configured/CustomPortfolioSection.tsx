@@ -2,31 +2,40 @@ import { getPortfolioCopy, getSocialWork } from "@shared/types";
 import { Masonry } from "@shared/ui/masonry";
 import { Media } from "@shared/ui/media";
 
+import { isWebLink } from "../../is-web-link";
+import { PreviewEmbed } from "../content/PreviewEmbed";
 import { SectionAccordion } from "../frame/SectionAccordion";
 import { SectionCarousel } from "../frame/SectionCarousel";
 import { SectionGrid } from "../frame/SectionGrid";
 import { SectionItemCard } from "../frame/SectionItemCard";
 import { SectionTabs } from "../frame/SectionTabs";
 import type { SectionItem } from "../frame/types";
+import { RenderSection } from "../RenderSection";
 import { customPortfolioSectionClassName, customPortfolioSectionInlineStyle1 } from "./styles";
 import type { CustomPortfolioSectionOptions, CustomViewOptions } from "./types";
 
-export function CustomPortfolioSection({ section, language }: CustomPortfolioSectionOptions) {
+export function CustomPortfolioSection(props: CustomPortfolioSectionOptions) {
+  const { section, language } = props;
+  if (section.sectionType) return <RenderSection {...props} />;
   if (!section.visible || !section.items.length) return null;
   const text = getPortfolioCopy(language);
   const items: SectionItem[] = section.items.map((item) => ({
     content: (
       <>
         {(item.imageUrl || getSocialWork(item.url)) && (
-          <Media
-            className="rounded-none border-0 p-0 shadow-none"
-            imageUrl={item.imageUrl}
-            loadLabel={text.loadVideo}
-            sourceUrl={getSocialWork(item.url) ? item.url : undefined}
-            title={item.title}
-            unloadLabel={text.unloadVideo}
-            youtubeId={section.composition === "youtube" ? getSocialWork(item.url)?.id : undefined}
-          />
+          <PreviewEmbed>
+            <Media
+              className="rounded-none border-0 p-0 shadow-none"
+              imageUrl={item.imageUrl}
+              loadLabel={text.loadVideo}
+              sourceUrl={getSocialWork(item.url) ? item.url : undefined}
+              title={item.title}
+              unloadLabel={text.unloadVideo}
+              youtubeId={
+                section.composition === "youtube" ? getSocialWork(item.url)?.id : undefined
+              }
+            />
+          </PreviewEmbed>
         )}
         {item.body
           .split(/\n\s*\n/)
@@ -45,15 +54,13 @@ export function CustomPortfolioSection({ section, language }: CustomPortfolioSec
               {paragraph}
             </p>
           ))}
-        {/^https?:\/\//i.test(item.url) && !getSocialWork(item.url) && (
-          <a href={item.url}>{item.title} ↗</a>
-        )}
+        {isWebLink(item.url) && !getSocialWork(item.url) && <a href={item.url}>{item.title} ↗</a>}
       </>
     ),
     id: item.id,
     title: item.title,
   }));
-  const props = { items, label: section.title };
+  const view = { items, label: section.title };
   return (
     <section
       aria-labelledby={`${section.id}-heading`}
@@ -61,7 +68,7 @@ export function CustomPortfolioSection({ section, language }: CustomPortfolioSec
       id={section.id}
     >
       <h2 id={`${section.id}-heading`}>{section.title}</h2>
-      <CustomView columns={section.options?.columns} renderer={section.renderer} {...props} />
+      <CustomView columns={section.options?.columns} renderer={section.renderer} {...view} />
     </section>
   );
 }

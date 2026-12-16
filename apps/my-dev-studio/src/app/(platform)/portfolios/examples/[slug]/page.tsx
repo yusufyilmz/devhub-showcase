@@ -1,10 +1,11 @@
-import "@shared/ui_old/examples.css";
+import "@/features/platform/examples/examples.css";
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
+
 import { ExamplePortfolioPreview } from "@/features/pageforge/portfolios/public/engineer/ExamplePortfolioPreview";
-import { PortfolioLayoutView } from "@/features/pageforge/portfolios/public/published/PortfolioLayoutView";
 import {
   examplePath,
   exampleViewProfile,
@@ -52,7 +53,7 @@ export default async function ExamplePage({ params }: Props) {
       {profile.portfolioType === "engineer" ? (
         <ExamplePortfolioPreview profile={profile} />
       ) : (
-        <PortfolioLayoutView profile={profile} username={`p/examples/${item.slug}`} />
+        <PortfolioLayout profile={profile} username={examplePath(item.slug).slice(1)} />
       )}
     </>
   );

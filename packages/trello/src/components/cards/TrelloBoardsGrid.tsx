@@ -3,12 +3,12 @@
 import { type FC, useState } from "react";
 
 import { Button } from "@shared/ui/button";
+import { Dialog, DialogContent } from "@shared/ui/dialog";
 import { Flex } from "@shared/ui/flex";
 import { Input } from "@shared/ui/input";
 import { Spinner } from "@shared/ui/spinner";
 import { Textarea } from "@shared/ui/textarea";
 import { Typography } from "@shared/ui/typography";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@shared/ui_old/dialog";
 
 import { useTrelloBoards } from "../../hooks/useTrelloBoards";
 import type { BoardService } from "../../services/BoardService";
@@ -195,10 +195,7 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
 
       {/* Create Board Dialog */}
       <Dialog onOpenChange={(open) => !open && resetCreateForm()} open={showCreateDialog}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Create New Board</DialogTitle>
-          </DialogHeader>
+        <DialogContent title="Create New Board">
           <Flex direction="column" gap="lg" style={{ minWidth: "400px" }}>
             <div>
               <Typography className="mb-1" variant="small">

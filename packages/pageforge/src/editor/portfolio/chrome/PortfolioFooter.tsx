@@ -10,10 +10,9 @@ import { Brand } from "@shared/ui/brand";
 import { Footer } from "@shared/ui/footer";
 import { Wordmark } from "@shared/ui/wordmark";
 
+import { isWebLink } from "../is-web-link";
 import { footerStyles } from "./footer-styles";
 import type { FooterLink, FooterLinkGroup, FooterOptions } from "./footer-types";
-
-const isWebLink = (href: string) => /^https?:\/\//i.test(href);
 
 /** Slot 4 on user pages: the MyDevStudio brand with an invitation to build your own. */
 export function PortfolioFooterPlatform({ locale = "en" }: { locale?: Locale }) {
