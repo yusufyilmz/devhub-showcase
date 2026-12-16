@@ -285,6 +285,9 @@ catalogs:
     '@tanstack/react-table':
       specifier: ^9.3.1
       version: 9.3.1
+    '@testing-library/dom':
+      specifier: 10.4.2
+      version: 10.4.2
     '@testing-library/jest-dom':
       specifier: 8.0.0
       version: 8.0.0
@@ -411,9 +414,6 @@ catalogs:
     next:
       specifier: 16.5.1
       version: 16.5.1
-    next-themes:
-      specifier: ^0.4.6
-      version: 0.4.6
     openai:
       specifier: 7.74.0
       version: 7.74.0
@@ -729,9 +729,6 @@ importers:
 
   apps/storybook-app:
     dependencies:
-      '@shared/billing':
-        specifier: workspace:*
-        version: link:../../packages/billing
       '@shared/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -760,6 +757,9 @@ importers:
       '@chromatic-com/storybook':
         specifier: 'catalog:'
         version: 5.6.1(storybook@11.0.5(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1))
+      '@shared/billing':
+        specifier: workspace:*
+        version: link:../../packages/billing
       '@storybook/addon-a11y':
         specifier: 'catalog:'
         version: 11.0.6(storybook@11.0.5(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1))
@@ -1303,9 +1303,6 @@ importers:
       '@shared/utils':
         specifier: workspace:*
         version: link:../utils
-      cn:
-        specifier: 'catalog:'
-        version: 0.5.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1398,15 +1395,15 @@ importers:
       '@tanstack/react-table':
         specifier: 'catalog:'
         version: 9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/dom':
+        specifier: 'catalog:'
+        version: 10.4.2
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
       cmdk:
         specifier: 'catalog:'
         version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      cn:
-        specifier: 'catalog:'
-        version: 0.5.2
       embla-carousel-react:
         specifier: 'catalog:'
         version: 8.6.0(react@19.3.1)
@@ -1471,9 +1468,6 @@ importers:
       jsdom:
         specifier: 'catalog:'
         version: 31.2.0(@noble/hashes@2.4.0)
-      next-themes:
-        specifier: 'catalog:'
-        version: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       storybook:
         specifier: 'catalog:'
         version: 11.0.5(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1)
@@ -1561,9 +1555,6 @@ importers:
       '@shared/types':
         specifier: workspace:*
         version: link:../../packages/types
-      '@shared/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
     devDependencies:
       '@babel/parser':
         specifier: 'catalog:'
@@ -6319,12 +6310,6 @@ packages:
 
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
-
-  next-themes@0.4.6:
-    resolution: {integrity: sha512-pZvgD5L0IEvX5/9GWyHMf3m8BKiVQwsCMHfoFosXtXBMnaS0ZnIJ9ST4b4NqLVKDEm8QBxoNNGNaBv2JNF6XNA==}
-    peerDependencies:
-      react: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
 
   next@16.5.1:
     resolution: {integrity: sha512-xGxfPz9+YECp/Cc9ayKaIYvAJ9QvsHIcI3EI2dffX0f4XRN6JJTOGuys7zZVvQPfYCC5turaww9qfpUjrhGCHw==}
@@ -12019,11 +12004,6 @@ snapshots:
     optional: true
 
   neo-async@2.6.2: {}
-
-  next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   next@16.5.1(@babel/core@7.29.17(supports-color@10.2.2))(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

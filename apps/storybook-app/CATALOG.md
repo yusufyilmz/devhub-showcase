@@ -30,7 +30,6 @@ No public package export map or main entry is declared.
 
 | Dependency                   | Declared version | Kind            |
 | ---------------------------- | ---------------- | --------------- |
-| `@shared/billing`            | `workspace:*`    | dependencies    |
 | `@shared/config`             | `workspace:*`    | dependencies    |
 | `@shared/pageforge`          | `workspace:*`    | dependencies    |
 | `@shared/runtime`            | `workspace:*`    | dependencies    |
@@ -40,6 +39,7 @@ No public package export map or main entry is declared.
 | `react`                      | `19.3.1`         | dependencies    |
 | `react-dom`                  | `19.3.1`         | dependencies    |
 | `@chromatic-com/storybook`   | `^5.6.1`         | devDependencies |
+| `@shared/billing`            | `workspace:*`    | devDependencies |
 | `@storybook/addon-a11y`      | `^11.0.5`        | devDependencies |
 | `@storybook/addon-vitest`    | `^11.0.5`        | devDependencies |
 | `@storybook/react-vite`      | `^11.0.5`        | devDependencies |

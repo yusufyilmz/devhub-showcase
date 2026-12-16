@@ -253,9 +253,9 @@
     "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "@tanstack/react-table": "catalog:",
+    "@testing-library/dom": "catalog:",
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
-    "cn": "catalog:",
     "embla-carousel-react": "catalog:",
     "framer-motion": "catalog:",
     "input-otp": "catalog:",
@@ -279,7 +279,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "jsdom": "catalog:",
-    "next-themes": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

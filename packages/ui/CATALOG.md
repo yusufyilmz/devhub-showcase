@@ -604,9 +604,9 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/types`              | `workspace:*`    | dependencies    |
 | `@shared/utils`              | `workspace:*`    | dependencies    |
 | `@tanstack/react-table`      | `^9.3.1`         | dependencies    |
+| `@testing-library/dom`       | `10.4.2`         | dependencies    |
 | `class-variance-authority`   | `^0.7.1`         | dependencies    |
 | `cmdk`                       | `^1.1.1`         | dependencies    |
-| `cn`                         | `^0.5.2`         | dependencies    |
 | `embla-carousel-react`       | `^8.6.0`         | dependencies    |
 | `framer-motion`              | `^15.0.2`        | dependencies    |
 | `input-otp`                  | `^1.5.0`         | dependencies    |
@@ -628,7 +628,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@types/react`               | `19.3.3`         | devDependencies |
 | `@types/react-dom`           | `19.3.0`         | devDependencies |
 | `jsdom`                      | `31.2.0`         | devDependencies |
-| `next-themes`                | `^0.4.6`         | devDependencies |
 | `storybook`                  | `^11.0.5`        | devDependencies |
 | `typescript`                 | `7.0.2`          | devDependencies |
 | `vitest`                     | `5.1.2`          | devDependencies |

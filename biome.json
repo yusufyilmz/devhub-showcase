@@ -67,6 +67,7 @@
       "!**/*.generated.*",
       "!**/*.gen.*",
       "!!.agents/plans",
+      "!!**/skills/tsdown",
       "!CLAUDE.md"
     ],
     "maxSize": 1048576

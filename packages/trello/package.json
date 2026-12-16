@@ -27,7 +27,6 @@
     "@shared/theme": "workspace:*",
     "@shared/ui": "workspace:*",
     "@shared/utils": "workspace:*",
-    "cn": "catalog:",
     "react": "catalog:",
     "uuid": "catalog:",
     "zustand": "catalog:"
