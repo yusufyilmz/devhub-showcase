@@ -44,6 +44,7 @@ export type AgentCompanionProps = Omit<ComponentProps<"div">, "children"> & {
 
 const names = {
   fitness: "Fitness assistant",
+  neutral: "Assistant",
   portfolio: "Portfolio assistant",
   studio: "Studio assistant",
 } as const;

@@ -23,6 +23,19 @@ describe("companion activity preferences", () => {
     expect(accountPreferenceSession.get("activity:studio")).toBeUndefined();
   });
 
+  it("keeps neutral host preferences out of Studio account settings", () => {
+    const settings = {};
+    accountPreferenceSession.load(settings, "owner");
+    const layout = { x: 1, y: 0 };
+    const key = companionStorage.tipsKey("neutral:demo");
+    companionStorage.writeLayout("neutral", layout);
+    companionStorage.writeTips(key, { enabled: false, last: 0, seen: [] });
+    companionStorage.setTipsEnabled(key, false);
+    expect(settings).toEqual({});
+    expect(companionStorage.readLayout("neutral")).toMatchObject(layout);
+    expect(companionStorage.readTips(key)?.enabled).toBe(false);
+  });
+
   it("keeps the most recent account changes when the local history is already full", () => {
     const read = Array.from({ length: 100 }, (_, i) => String(i));
     companionStorage.writeActivity("owner", { read, until: 123 });

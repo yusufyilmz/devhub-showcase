@@ -1,4 +1,9 @@
 {
   "extends": ["//"],
-  "tags": ["shared"]
+  "tags": ["shared"],
+  "tasks": {
+    "test": {
+      "env": ["$TURBO_EXTENDS$", "TEST_COMPANION_REDIS"]
+    }
+  }
 }

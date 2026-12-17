@@ -137,6 +137,8 @@ export const chatEn = {
     resume: "Resume notifications",
     retry: "Try again",
     review: "Review matches",
+    reviewAgain:
+      "This approval is no longer valid. Send the command again to review the latest version.",
     settings: "Companion",
     show: "Show companion",
     signIn: "Sign in to open your workspace",

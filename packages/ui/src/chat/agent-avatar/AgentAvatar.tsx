@@ -2,12 +2,12 @@ import type { SVGProps } from "react";
 
 import { cn } from "@shared/theme/cn";
 
-export type AgentAvatarAgent = "studio" | "portfolio" | "fitness";
+export type AgentAvatarAgent = "studio" | "portfolio" | "fitness" | "neutral";
 
 export type AgentAvatarActivity = "idle" | "listening" | "thinking" | "writing" | "happy" | "error";
 
 export type AgentAvatarProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
-  /** Which assistant is drawn. Each has its own accent detail. */
+  /** Use neutral to omit product badges and accessories. */
   agent?: AgentAvatarAgent;
   /** What the assistant is doing. Shapes the eyes and adds a small prop. */
   activity?: AgentAvatarActivity;

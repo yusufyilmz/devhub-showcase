@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "./AgentAvatar";
 
-const agents: readonly AgentAvatarAgent[] = ["studio", "portfolio", "fitness"];
+const agents: readonly AgentAvatarAgent[] = ["studio", "portfolio", "fitness", "neutral"];
 const activities: readonly AgentAvatarActivity[] = [
   "idle",
   "listening",
@@ -46,14 +46,16 @@ export const Variants: Story = {
     }
   },
   render: () => (
-    <div className="grid grid-cols-6 gap-3">
+    <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
       {agents.flatMap((agent) =>
         activities.map((activity) => (
           <div className="flex flex-col items-center gap-1" key={`${agent}-${activity}`}>
             <div className="size-16">
               <AgentAvatar activity={activity} agent={agent} />
             </div>
-            <span className="text-xs text-muted-foreground">{activity}</span>
+            <span className="text-center text-xs text-muted-foreground">
+              {agent} · {activity}
+            </span>
           </div>
         )),
       )}

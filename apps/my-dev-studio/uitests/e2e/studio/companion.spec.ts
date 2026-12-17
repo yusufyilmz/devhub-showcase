@@ -142,6 +142,7 @@ test("a saved design invalidates the old ticket and receives newly reviewed edit
 
   await apply.click();
   await expect(apply).toHaveCount(0);
+  await expect(page.getByText(/Send the command again to review/)).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Your message" })).toHaveValue(command);
   await send.click();
   await expect(page.getByText(/Intro.*at the end of the page/)).toBeVisible();
@@ -188,6 +189,56 @@ test("a Pro owner manages a private page and its sections through reviewed chang
   expect((await pages())[1].site_sections).toHaveLength(0);
   await change(`Delete page ${handle}/work`, "Archive “Projects”", true);
   expect(await pages()).toHaveLength(1);
+});
+
+test("reviewed companion color, size and dock survive navigation and account changes", async ({
+  page,
+  seedOwner,
+  context,
+}) => {
+  const first = await seedOwner("chat");
+  // The initial dock can be rendered from the server seed. Wait for the
+  // account refresh before switching cookies or removing the fixture owner.
+  const loadStudio = async (reload = false) => {
+    const refreshed = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === "/studio" &&
+        !!response.request().headers()["next-action"],
+    );
+    if (reload) await page.reload();
+    else await page.goto("/studio");
+    expect((await refreshed).ok()).toBe(true);
+  };
+  const checkDock = async (side: string, width: string, color: string) => {
+    await expect(page.locator("html")).toHaveAttribute("data-companion", color);
+    await expect(page.locator('[data-placement="floating"][data-agent="studio"]')).toHaveAttribute(
+      "data-side",
+      side,
+    );
+    await expect(page.locator('[data-slot="agent-companion-launcher"]')).toHaveCSS("width", width);
+  };
+  const configure = async (commands: string[]) => {
+    await page.goto("/studio/chat");
+    for (const command of commands) {
+      await page.getByRole("textbox", { name: "Your message" }).fill(command);
+      await page.getByRole("button", { exact: true, name: "Send message" }).click();
+      await page.getByRole("button", { name: "Apply change" }).click();
+      await expect(page.getByRole("log", { name: "Conversation" })).toContainText(
+        `Changes saved. Studio · ${command}`,
+      );
+    }
+    await loadStudio();
+  };
+  await configure(["Set companion color pink", "Move companion left", "Resize companion 100"]);
+  await checkDock("left", "100px", "pink");
+  await loadStudio(true);
+  await checkDock("left", "100px", "pink");
+  await seedOwner("chat");
+  await configure(["Set companion color indigo", "Move companion right", "Resize companion 84"]);
+  await checkDock("right", "84px", "indigo");
+  await signInAs(context, first);
+  await loadStudio(true);
+  await checkDock("left", "100px", "pink");
 });
 
 async function saveActivity(page: Page, name: string) {

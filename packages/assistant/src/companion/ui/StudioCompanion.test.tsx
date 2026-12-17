@@ -253,7 +253,7 @@ describe("Studio companion", () => {
         scope: "owner",
       };
     };
-    const { result } = renderHook(() => useActivity("owner", feed, false));
+    const { result } = renderHook(() => useActivity("owner", feed, false, "studio"));
     await waitFor(() => expect(result.current.current?.id).toBe("job-0"));
     for (const count of [60, 90, 120]) {
       await act(async () => result.current.more?.());
