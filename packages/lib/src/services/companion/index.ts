@@ -33,9 +33,11 @@ export function companionProgressHandlers({ app, identify, sameOrigin }: Compani
       try {
         const { client, user } = await identify(request);
         if (!user) return response(401);
-        if (app === "studio" && new URL(request.url).searchParams.has("events")) {
-          const events = await readCompanionEvents(client, user.id);
-          return Response.json({ events, scope: user.id }, { headers });
+        const { searchParams } = new URL(request.url);
+        if (app === "studio" && searchParams.has("events")) {
+          const page = await readCompanionEvents(client, user.id, searchParams.get("cursor"));
+          if (!page) return response(400);
+          return Response.json({ ...page, scope: user.id }, { headers });
         }
         const [catalog, completed] = await Promise.all([
           client
