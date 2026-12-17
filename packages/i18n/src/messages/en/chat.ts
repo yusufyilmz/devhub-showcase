@@ -127,6 +127,7 @@ export const chatEn = {
     matches: "You have new job matches.",
     moveLeft: "Move companion to the left",
     moveRight: "Move companion to the right",
+    older: "Show older activity",
     oneLeft: "question left today · 80 words per question, 150 per answer · Resets at 00:00 UTC",
     open: "Open Studio assistant",
     oversize: "Keep your question within 80 words.",

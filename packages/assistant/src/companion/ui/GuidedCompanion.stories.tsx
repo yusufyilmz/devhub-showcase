@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
@@ -103,5 +105,46 @@ export const BuilderActivity: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Open feature guide" }));
     await expect(await screen.findAllByRole("link", { name: "Review matches" })).toHaveLength(2);
     await userEvent.keyboard("{Escape}");
+  },
+};
+
+export const RetryAndHistory: Story = {
+  ...JobMatches,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open feature guide" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    const more = await screen.findByRole("button", { name: "Show older activity" });
+    await expect(screen.queryByText(/Earlier match/)).toBeNull();
+    await userEvent.click(more);
+    await expect(await screen.findByText(/Earlier match/)).toBeVisible();
+    await expect(screen.getAllByText(/New match ·/)).toHaveLength(1);
+    await userEvent.keyboard("{Escape}");
+  },
+  render: function Activity(args) {
+    const feed = useMemo(() => {
+      let offline = true;
+      return async (_signal: AbortSignal, cursor?: string) => {
+        if (offline) {
+          offline = false;
+          throw new Error("Offline fixture");
+        }
+        const now = Date.now();
+        const match = {
+          category: "jobs",
+          id: "new",
+          message: "A job matches your search.",
+          occurredAt: now - 1000,
+          priority: 1,
+          title: "New match",
+        };
+        const older = { ...match, id: "old", occurredAt: now - 60000, title: "Earlier match" };
+        return {
+          cursor: cursor ? undefined : "next",
+          events: cursor ? [older, match] : [match, match, { ...older, expiresAt: now - 1 }],
+          scope: "demo",
+        };
+      };
+    }, []);
+    return <GuidedCompanion {...args} feed={feed} href={undefined} onOpen={args.onOpen ?? fn()} />;
   },
 };

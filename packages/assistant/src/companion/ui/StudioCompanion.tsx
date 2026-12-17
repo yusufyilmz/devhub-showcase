@@ -40,15 +40,20 @@ export function StudioCompanion({
   );
   const off = useSyncExternalStore(accountPreferenceSession.subscribe, hidden, () => false);
   const feed = useMemo<CompanionFeed>(
-    () => async (signal) => {
-      const response = await fetch("/api/companion-progress?events=1", {
+    () => async (signal, cursor) => {
+      const query = cursor ? `&cursor=${encodeURIComponent(cursor)}` : "";
+      const response = await fetch(`/api/companion-progress?events=1${query}`, {
         cache: "no-store",
         signal,
       });
       if (!response.ok) throw new Error("Notifications unavailable");
-      const result: { scope: string; events: { id: string; occurredAt: number }[] } =
-        await response.json();
+      const result: {
+        cursor?: string;
+        scope: string;
+        events: { id: string; occurredAt: number }[];
+      } = await response.json();
       return {
+        cursor: result.cursor,
         events: result.events.map((event) => ({
           ...event,
           action: { href: "/studio/jobs", label: copy.review },

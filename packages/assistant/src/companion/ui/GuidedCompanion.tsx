@@ -118,6 +118,16 @@ function GuideDialog({
                 ))}
               </section>
             )}
+            {activity.more && !activity.error && (
+              <Button
+                disabled={activity.loading}
+                onClick={activity.more}
+                type="button"
+                variant="link"
+              >
+                {copy.older}
+              </Button>
+            )}
             {activity.error && (
               <p role="status">
                 {copy.failed}{" "}

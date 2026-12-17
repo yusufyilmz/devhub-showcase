@@ -1,10 +1,19 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { accountPreferenceSession } from "@shared/runtime/storage";
 
 import type { CompanionEvent } from "../types";
+import { useActivity } from "../use-activity";
 import { GuidedCompanion } from "./GuidedCompanion";
 import { StudioCompanion } from "./StudioCompanion";
 
@@ -16,6 +25,7 @@ describe("Studio companion", () => {
     sessionStorage.clear();
     vi.useRealTimers();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
   it("links to a read-only preview and pauses optional suggestions while typing", async () => {
     vi.useFakeTimers();
@@ -140,6 +150,123 @@ describe("Studio companion", () => {
     fireEvent.click(screen.getByLabelText("Dismiss notification"));
     expect(await screen.findByText("You have new job matches.")).toBeTruthy();
   });
+  it("keeps background tabs quiet on reconnect and announces a match only once", async () => {
+    const feed = vi.fn().mockResolvedValue({
+      events: [
+        {
+          category: "jobs",
+          id: "a",
+          message: "New listing",
+          occurredAt: 1,
+          priority: 1,
+          title: "Match",
+        },
+      ],
+      scope: "a",
+    });
+    render(<GuidedCompanion agent="studio" feed={feed} href="/chat" label="Chat" scope="a" />);
+    expect((await screen.findByText("New listing")).closest('[role="status"]')).toBeTruthy();
+    fireEvent(window, new Event("blur"));
+    fireEvent(window, new Event("online"));
+    expect(feed).toHaveBeenCalledTimes(1);
+    fireEvent(window, new Event("focus"));
+    expect((await screen.findByText("New listing")).closest('[role="status"]')).toBeNull();
+  });
+  it("resumes a paused burst at the snooze deadline and expires the last alert on time", async () => {
+    vi.useFakeTimers();
+    const now = Date.now();
+    accountPreferenceSession.load(
+      {
+        "activity:studio": { read: [], until: now + 2000, updatedAt: now },
+      },
+      "owner",
+    );
+    const event = {
+      category: "jobs",
+      expiresAt: now + 3500,
+      id: "job",
+      message: "Match received",
+      occurredAt: now,
+      priority: 1,
+      title: "Match",
+    };
+    const feed = async () => ({
+      events: [
+        event,
+        event,
+        { ...event, expiresAt: now + 1500, id: "urgent", message: "Expired", priority: 3 },
+      ],
+      scope: "owner",
+    });
+    render(<GuidedCompanion agent="studio" feed={feed} href="/chat" label="Chat" scope="owner" />);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    await act(() => vi.advanceTimersByTimeAsync(1500));
+    await act(() => vi.advanceTimersByTimeAsync(499));
+    expect(screen.queryByText("Match received")).toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(screen.getByText("Match received")).toBeTruthy();
+    expect(screen.queryByText("Expired")).toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(1500));
+    expect(screen.queryByText("Match received")).toBeNull();
+  });
+  it("loads older activity on demand without repeating matches", async () => {
+    accountPreferenceSession.load({}, "owner");
+    const api = vi.fn(async (url: string) =>
+      Response.json(
+        !url.includes("events")
+          ? { completed: [], features: [], scope: "owner" }
+          : url.includes("cursor=")
+            ? {
+                events: [
+                  { id: "job", occurredAt: 2 },
+                  { id: "previous", occurredAt: 1 },
+                ],
+                scope: "owner",
+              }
+            : { cursor: "30", events: [{ id: "job", occurredAt: 2 }], scope: "owner" },
+      ),
+    );
+    vi.stubGlobal("fetch", api);
+    render(<StudioCompanion signedIn />);
+    await screen.findByText("You have new job matches.");
+    fireEvent.click(screen.getByLabelText("Open feature guide"));
+    fireEvent.click(await screen.findByRole("button", { name: "Show older activity" }));
+    await waitFor(() =>
+      expect(screen.getAllByRole("link", { name: "Review matches" })).toHaveLength(2),
+    );
+    expect(screen.queryByRole("button", { name: "Show older activity" })).toBeNull();
+  });
+  it("keeps older pages in history without repeating a dismissed alert", async () => {
+    accountPreferenceSession.load({}, "owner");
+    const feed = async (_signal: AbortSignal, cursor = "0") => {
+      const offset = Number(cursor);
+      return {
+        cursor: offset < 90 ? String(offset + 30) : undefined,
+        events: Array.from({ length: 30 }, (_, index) => ({
+          category: "jobs",
+          id: `job-${offset + index}`,
+          message: "Match",
+          occurredAt: 120 - offset - index,
+          priority: 1,
+          title: "New match",
+        })),
+        scope: "owner",
+      };
+    };
+    const { result } = renderHook(() => useActivity("owner", feed, false));
+    await waitFor(() => expect(result.current.current?.id).toBe("job-0"));
+    for (const count of [60, 90, 120]) {
+      await act(async () => result.current.more?.());
+      expect(result.current.history).toHaveLength(count);
+    }
+    act(() => result.current.dismiss());
+    expect(result.current.current).toBeUndefined();
+    expect(result.current.unread).toBe(false);
+    expect(result.current.history).toHaveLength(120);
+    expect(accountPreferenceSession.get("activity:studio")).toMatchObject({
+      read: Array.from({ length: 30 }, (_, index) => `job-${index}`),
+    });
+  });
   it("dismisses a real feed bubble and keeps the link in recent activity", async () => {
     accountPreferenceSession.load({}, "owner");
     vi.stubGlobal(
@@ -155,6 +282,10 @@ describe("Studio companion", () => {
     render(<StudioCompanion signedIn />);
     fireEvent.click(await screen.findByLabelText("Dismiss notification"));
     expect(screen.queryByText("You have new job matches.")).toBeNull();
+    expect(accountPreferenceSession.get("activity:studio")).toMatchObject({
+      read: ["job"],
+      until: 0,
+    });
     fireEvent.click(screen.getByLabelText("Open feature guide"));
     expect((await screen.findByRole("link", { name: "Review matches" })).getAttribute("href")).toBe(
       "/studio/jobs",

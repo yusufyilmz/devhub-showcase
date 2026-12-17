@@ -14,7 +14,8 @@ export type CompanionEvent = AgentNotice & {
 };
 export type CompanionFeed = (
   signal: AbortSignal,
-) => Promise<{ scope: string; events: CompanionEvent[] }>;
+  cursor?: string,
+) => Promise<{ cursor?: string; scope: string; events: CompanionEvent[] }>;
 export type AgentActivity = "idle" | "listening" | "thinking" | "writing" | "happy" | "error";
 
 export type AgentCompanionProps = {
