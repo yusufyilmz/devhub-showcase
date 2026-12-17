@@ -47,7 +47,11 @@ export async function applySiteImport(form: FormData) {
   if (usage && draft.pages.length > usage.pages.limit) redirect(`${importPath}?error=capacity`);
   let site: string;
   try {
-    site = await drafts.applyTemplate("site-import@1", handle.data, draft, undefined, {
+    const key =
+      draft.builderTheme || draft.pages.some((page) => page.design)
+        ? "site-import@2"
+        : "site-import@1";
+    site = await drafts.applyTemplate(key, handle.data, draft, undefined, {
       id: requestId.data,
       selection: { digest: source.digest },
     });

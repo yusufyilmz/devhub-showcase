@@ -16,7 +16,7 @@ import {
   pageForgePageDocumentReaderSchema,
   pageForgePageReaderSchema,
   pageForgeSettingsSchema,
-  pageForgeSiteSchema,
+  pageForgeTransferDraftSchema,
   pageForgeUsageSchema,
 } from "@shared/types";
 import type { Json, SupabaseDbClient } from "@shared/types/supabase";
@@ -165,12 +165,22 @@ export class PageForgeDraftRepository {
   async applyTemplate(
     key: string,
     handle: string | undefined,
-    template: z.input<typeof pageForgeSiteSchema>,
+    template: z.input<typeof pageForgeTransferDraftSchema>,
     siteId?: string,
     request?: { id: string; selection: Json },
   ) {
-    const { pages, settings } = pageForgeSiteSchema.parse(template);
+    const { pages, settings, builderTheme } = pageForgeTransferDraftSchema.parse(template);
     const targetHandle = handle === undefined ? "" : pageForgeHandleSchema.parse(handle);
+    if (builderTheme || pages.some((page) => page.design)) {
+      if (!request || siteId || key !== "site-import@2")
+        throw new PageForgePersistenceError("22023");
+      return this.allocate(
+        request.id,
+        "import-design",
+        { handle: targetHandle, selection: request.selection },
+        { builderTheme, pages, settings },
+      );
+    }
     if (request)
       return this.allocate(
         request.id,
@@ -280,6 +290,7 @@ export class PageForgeDraftRepository {
       slug?: string;
       replacementHome?: string;
       expectedRevision?: number;
+      expectedBuilderRevision?: number;
       requestId?: string;
     },
   ) {
@@ -300,14 +311,21 @@ export class PageForgeDraftRepository {
     if (options.expectedRevision !== undefined) {
       if (!options.pageId || !(operation === "rename" || operation === "archive"))
         throw new PageForgePersistenceError("22023");
-      const { data, error } = await this.client.rpc("reviewed_site_page_change", {
+      const change = {
         expected_revision: options.expectedRevision,
         operation,
         page_slug: slug,
         page_title: title,
         target_page: options.pageId,
         target_site: siteId,
-      });
+      };
+      const { data, error } =
+        options.expectedBuilderRevision === undefined
+          ? await this.client.rpc("reviewed_site_page_change", change)
+          : await this.client.rpc("reviewed_builder_page_change", {
+              ...change,
+              expected_builder_revision: options.expectedBuilderRevision,
+            });
       if (error) throw new PageForgePersistenceError(error.code);
       return data;
     }

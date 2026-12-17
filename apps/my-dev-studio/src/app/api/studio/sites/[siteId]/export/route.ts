@@ -18,43 +18,65 @@ async function download(context: Context, includesContent: boolean) {
   const site = await drafts.readSite(siteId);
   if (!site) notFound();
   const list = await drafts.listPages(siteId);
-  const pages = await Promise.all(
-    list.map(async ({ id }) => {
-      const page = await drafts.readPage({ pageId: id, siteId });
-      return page && { document: page.document, id, sections: page.sections, slug: page.slug };
-    }),
-  );
-  if (pages.some((page) => !page))
-    return Response.json(
-      { error: "The site changed during export. Retry from site settings." },
-      { headers: noStore, status: 409 },
-    );
-  // The v1 transfer schema cannot represent grouped pages or site design records.
+  let payload: string;
   try {
-    const designs = await Promise.all([
+    const [appearance, ...pages] = await Promise.all([
       drafts.readBuilderRecord({ kind: "site", recordId: siteId, siteId }),
-      ...list.map(({ id }) => drafts.readBuilderRecord({ kind: "page", recordId: id, siteId })),
-    ]);
-    if (designs.some((design) => design !== null))
+      ...list.map(async ({ id, slug }) => {
+        const [saved, original] = await Promise.all([
+          drafts.readBuilderRecord({ kind: "page", recordId: id, siteId }),
+          drafts.readPage({ pageId: id, siteId }),
+        ]);
+        if (
+          !original ||
+          original.slug !== slug ||
+          (saved && saved.basePageRevision !== original.revision)
+        )
+          return null;
+        if (saved) {
+          if (saved.record.kind !== "page") throw new Error("Unexpected design");
+          const design = saved.record.page;
+          return {
+            design,
+            document: {
+              layout: "flow" as const,
+              placements: [],
+              schemaVersion: 1 as const,
+              title: design.document.title,
+            },
+            id,
+            sections: [],
+            slug,
+          };
+        }
+        return { document: original.document, id, sections: original.sections, slug };
+      }),
+    ] as const);
+    if (pages.some((page) => !page))
       return Response.json(
-        {
-          error:
-            "This site has a saved Page Builder design that the export format cannot preserve. No file was created.",
-        },
+        { error: "The site changed during export. Retry from site settings." },
         { headers: noStore, status: 409 },
       );
+    if (appearance && appearance.record.kind !== "site") throw new Error("Unexpected site design");
+    payload = JSON.stringify(
+      createPageForgeTransfer(
+        {
+          builderTheme: appearance?.record.kind === "site" ? appearance.record.theme : undefined,
+          pages: pages.filter((page) => page !== null),
+          settings: site.settings,
+        },
+        includesContent,
+      ),
+    );
   } catch {
     return Response.json(
-      { error: "Could not check saved designs. Retry from site settings." },
+      {
+        error:
+          "Could not export the saved designs. Check the site links and retry from site settings.",
+      },
       { headers: noStore, status: 503 },
     );
   }
-  const payload = JSON.stringify(
-    createPageForgeTransfer(
-      { pages: pages.filter((page) => page !== null), settings: site.settings },
-      includesContent,
-    ),
-  );
   if (new TextEncoder().encode(payload).length > pageForgeTransferByteLimit)
     return Response.json(
       { error: "The export exceeds 500 KB." },

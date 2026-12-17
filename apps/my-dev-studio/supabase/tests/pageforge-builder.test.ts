@@ -95,6 +95,191 @@ describe("Private builder storage", () => {
     }
   }, 30000);
 
+  it("uses the requested slug as the destination of a reviewed design rename", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
+        site,
+        page,
+        draft,
+      ]);
+      await db.query(
+        "select public.reviewed_builder_page_change($1,$2,'rename',1,1,'Team','team')",
+        [site, page],
+      );
+      const result = await db.query(
+        `select slug, revision, public.pageforge_read_builder_record(site_id,id,'page') as saved
+         from public.site_pages where id=$1`,
+        [page],
+      );
+      expect(result.rows).toMatchObject([
+        {
+          revision: 2,
+          saved: {
+            basePageRevision: 2,
+            record: { page: { document: { title: "Team" } } },
+            revision: 2,
+          },
+          slug: "team",
+        },
+      ]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("keeps the active design and its base aligned for reviewed rename and archive", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
+        site,
+        page,
+        draft,
+      ]);
+      const change = (operation: string, base: number, revision: number) =>
+        db.query("select public.reviewed_builder_page_change($1,$2,$3,$4,$5,'Updated','about')", [
+          site,
+          page,
+          operation,
+          base,
+          revision,
+        ]);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      await expect(change("rename", 1, 1)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      await expect(change("archive", 1, 2)).rejects.toMatchObject({ code: "40001" });
+      await change("rename", 1, 1);
+      expect(
+        (
+          await db.query("select public.pageforge_read_builder_record($1,$2,'page') as saved", [
+            site,
+            page,
+          ])
+        ).rows,
+      ).toMatchObject([
+        {
+          saved: {
+            basePageRevision: 2,
+            record: { page: { document: { groups: [row], title: "Updated" } } },
+            revision: 2,
+          },
+        },
+      ]);
+      await expect(change("archive", 1, 2)).rejects.toMatchObject({ code: "40001" });
+      await db.query("select public.reviewed_builder_page_change($1,$2,'archive',2,2)", [
+        site,
+        page,
+      ]);
+      expect(
+        (await db.query("select id from public.site_pages where archived_at is not null")).rows,
+      ).toEqual([{ id: page }]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("protects a plain destination linked by a hidden saved design on every archive path", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const target = id(80);
+      await db.exec(`reset role;
+        insert into public.site_pages(id,site_id,owner_id,slug,document)
+          select '${target}',site_id,owner_id,'contact',document from public.site_pages where id='${page}';
+        set role authenticated;`);
+      const action = {
+        destination: { pageId: target, type: "page" },
+        id: id(82),
+        kind: "button",
+        label: "Contact",
+      };
+      const document = { ...section.document, footer: { actions: [action] } };
+      const linked = { ...draft, page: { ...draft.page, sections: [{ ...section, document }] } };
+      const save = (revision: number, record: unknown) =>
+        db.query("select public.pageforge_save_builder_record($1,$2,$3,1,$4)", [
+          site,
+          page,
+          revision,
+          pageForgeBuilderRecordSchema.parse(record),
+        ]);
+      await save(0, linked);
+      const archive = () =>
+        db.query("select public.manage_site_page($1,'archive',$2)", [site, target]);
+      await expect(archive()).rejects.toMatchObject({ code: "22023" });
+      await expect(
+        db.query("select public.reviewed_site_page_change($1,$2,'archive',1)", [site, target]),
+      ).rejects.toMatchObject({ code: "22023" });
+      await save(1, draft);
+      await archive();
+      expect(
+        (await db.query("select id from public.site_pages where archived_at is null")).rows,
+      ).toEqual([{ id: page }]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("imports site and page designs atomically with the new page revision and replays once", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      const newPage = id(88);
+      const template = {
+        builderTheme: { mode: "dark" },
+        pages: [
+          {
+            design: draft.page,
+            document: { layout: "flow", placements: [], schemaVersion: 1, title: "New" },
+            id: newPage,
+            sections: [],
+            slug: "home",
+          },
+        ],
+        settings: {
+          homePageId: newPage,
+          navigation: [newPage],
+          schemaVersion: 1,
+          theme: "light",
+          title: "Copy",
+        },
+      };
+      const apply = () =>
+        db.query<{ result: string }>(
+          "select public.pageforge_allocate($1,'import-design',$2,$3) as result",
+          [id(89), { handle: "new-studio", selection: { digest: "one" } }, template],
+        );
+      // The collection binding belongs to the source site, so the first allocation rolls back.
+      await expect(apply()).rejects.toMatchObject({ code: "22023" });
+      expect(
+        (await db.query("select id from public.sites where handle='new-studio'")).rows,
+      ).toEqual([]);
+      const clean = JSON.parse(
+        JSON.stringify(draft.page, (key, value) => (key === "binding" ? undefined : value)),
+      );
+      template.pages[0]!.design = clean;
+      const created = (await apply()).rows[0]!.result;
+      expect((await apply()).rows[0]!.result).toBe(created);
+      expect(
+        (
+          await db.query(
+            "select public.pageforge_read_builder_record($1,$2,'page') as saved, public.pageforge_read_builder_record($1,$1,'site') as appearance",
+            [created, newPage],
+          )
+        ).rows,
+      ).toMatchObject([
+        {
+          appearance: { record: { theme: { mode: "dark" } } },
+          saved: { basePageRevision: 2, record: { page: clean }, revision: 1 },
+        },
+      ]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("rolls back companion writes when a builder record wins the race", async () => {
     const db = new PGlite();
     try {

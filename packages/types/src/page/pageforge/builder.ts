@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { pageLimits } from "../document/types";
 import { pageForgePageDraftSchema } from "./page-draft";
-import { pageForgeIdSchema } from "./schema";
+import { pageForgeIdSchema, pageForgeSiteSchema } from "./schema";
 import { type PageForgeSectionNode, pageForgeSectionDraftSchema } from "./section-draft";
 import { pageForgeSectionThemeSchema } from "./section-presentation";
 
@@ -60,3 +60,16 @@ export const pageForgeBuilderSnapshotSchema = z.strictObject({
   record: pageForgeBuilderRecordSchema,
   revision,
 });
+
+// A grouped design has a v1 page shell for the site index and original editor.
+export const pageForgeTransferDraftSchema = pageForgeSiteSchema.safeExtend({
+  builderTheme: pageForgeSectionThemeSchema.optional(),
+  pages: z
+    .array(
+      pageForgeSiteSchema.shape.pages.element.extend({
+        design: pageForgePageDraftSchema.optional(),
+      }),
+    )
+    .max(50),
+});
+export type PageForgeTransferDraft = z.output<typeof pageForgeTransferDraftSchema>;

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { pageEditor } from "@shared/pageforge/pages";
 import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
 import { readPageForgeTransfer } from "@shared/pageforge/transfer";
 
@@ -38,30 +39,66 @@ describe("owner site exports", () => {
     drafts.readBuilderRecord.mockResolvedValue(null);
     drafts.readSite.mockResolvedValue(site);
     drafts.listPages.mockResolvedValue(site.pages);
-    drafts.readPage.mockImplementation(async ({ pageId }) =>
-      site.pages.find((p) => p.id === pageId),
-    );
+    drafts.readPage.mockImplementation(async ({ pageId }) => ({
+      ...site.pages.find((p) => p.id === pageId),
+      revision: 1,
+    }));
   });
   it.each([false, true])(
-    "rejects a mixed site even for a stale snapshot (content %s)",
+    "exports the active grouped design and site appearance (content %s)",
     async (content) => {
-      const recordId = site.pages[1]?.id;
+      const original = site.pages[1]!;
+      const design = pageEditor.groupOriginal({ ...structuredClone(original), revision: 1 });
+      design.document.title = "Private design";
+      const section = pageEditor.createStarterSection([], "text");
+      section.document.header = { title: "Only in builder" };
+      pageEditor.insertPageSection(design, section);
       drafts.readBuilderRecord.mockImplementation(async (key) =>
-        key.recordId === recordId ? { basePageRevision: 1, revision: 2 } : null,
+        key.kind === "site"
+          ? { record: { kind: "site", schemaVersion: 1, theme: { mode: "dark" } } }
+          : key.recordId === original.id
+            ? {
+                basePageRevision: 1,
+                record: { kind: "page", page: design, schemaVersion: 1 },
+                revision: 2,
+              }
+            : null,
+      );
+      const response = await (content ? POST : GET)(request(content), context);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-disposition")).toContain("attachment");
+      const text = await response.text();
+      expect(text.includes("Only in builder")).toBe(content);
+      expect(text.includes("Private design")).toBe(content);
+      const { draft } = readPageForgeTransfer(text);
+      expect(draft).toMatchObject({ builderTheme: { mode: "dark" } });
+      expect(draft.pages[1]).toMatchObject({
+        design: { document: { schemaVersion: 2 } },
+        sections: [],
+      });
+    },
+  );
+  it.each([false, true])("rejects stale or missing source pages (content %s)", async (content) => {
+    const source = site.pages[0]!;
+    const design = pageEditor.groupOriginal({ ...structuredClone(source), revision: 1 });
+    drafts.readBuilderRecord.mockImplementation(async (key) =>
+      key.recordId === source.id
+        ? {
+            basePageRevision: 1,
+            record: { kind: "page", page: design, schemaVersion: 1 },
+            revision: 3,
+          }
+        : null,
+    );
+    for (const original of [null, { ...source, revision: 2 }]) {
+      drafts.readPage.mockImplementation(async ({ pageId }) =>
+        pageId === source.id ? original : site.pages.find((p) => p.id === pageId),
       );
       const response = await (content ? POST : GET)(request(content), context);
       expect(response.status).toBe(409);
       expect(response.headers.has("content-disposition")).toBe(false);
       expect(response.headers.get("cache-control")).toContain("no-store");
-      expect((await response.json()).error).toMatch(/Page Builder/);
-      expect(drafts.readBuilderRecord).toHaveBeenCalledWith({ kind: "page", recordId, siteId });
-    },
-  );
-  it("rejects saved site settings", async () => {
-    drafts.readBuilderRecord.mockImplementation(async (key) =>
-      key.kind === "site" && key.recordId === siteId ? { revision: 1 } : null,
-    );
-    expect((await GET(request(false), context)).status).toBe(409);
+    }
   });
   it("fails closed on unreadable designs", async () => {
     drafts.readBuilderRecord.mockRejectedValue(new Error("private diagnostic"));

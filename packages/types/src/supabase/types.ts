@@ -1030,6 +1030,18 @@ export interface Database {
         };
         Returns: Json;
       };
+      reviewed_builder_page_change: {
+        Args: {
+          target_site: string;
+          target_page: string;
+          operation: string;
+          expected_revision: number;
+          expected_builder_revision: number;
+          page_title?: string;
+          page_slug?: string;
+        };
+        Returns: string;
+      };
       reviewed_site_page_change: {
         Args: {
           target_site: string;
