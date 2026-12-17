@@ -33,10 +33,12 @@ export async function exportSiteResources(siteId: string, pages: PageForgeTransf
   const store = await getPageForgeCollections();
   const drafts = await store.list(siteId);
   const assets = await exportImages(siteId, pageForgeTransferAssetIds(pages));
+  // Archived pages retain their collection links for restoration on the source site.
+  const exportedPageIds = new Set(pages.map(({ id }) => id));
   const collections = drafts.map(({ kind, slug, title, pageIds, entries }) => ({
     entries: entries.map(({ revision: _revision, ...entry }) => entry),
     kind,
-    pageIds,
+    pageIds: pageIds.filter((id) => exportedPageIds.has(id)),
     slug,
     title,
   }));

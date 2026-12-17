@@ -103,7 +103,7 @@
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
 - [Studio routing, app pages and public site checks](#pageforge-studio-routing)
-- [PageForge transfers, reviewed page changes, images and collections](#pageforge-transfer)
+- [PageForge transfers, reviewed page changes, images, collections and archived pages](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
 - [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
@@ -2680,6 +2680,7 @@ Use [Sites](http://localhost:3001/studio/sites) with disposable accounts and a t
 15. Open [With Resources](http://localhost:6006/?path=/story/pageforge-site-review-draft--with-resources) at `/?path=/story/pageforge-site-review-draft--with-resources`. Expand **Travel journal**. Expect the draft and withdrawn statuses, linked page and plain text URLs. The local interaction and accessibility checks passed.
 
 16. At [Studio chat](http://localhost:3100/studio/chat) on `/studio/chat`, use the imported handle and secondary page slug in `Update section handle/gallery #1 to Travel`, then `Add section handle/gallery titled Notes`. Choose **Apply change** for each. Send `Delete section handle/gallery #2` and choose **Cancel**. Repeat and choose **Confirm deletion**. Apply `Rename page handle/gallery to Travel log`. Check the image and journal references again. Expect both intact and the public page unavailable. Desktop and mobile Chromium passed.
+17. In [Sites](http://localhost:3100/studio/sites) at `/studio/sites`, open a private site. Under **More** → **Collections**, link a journal with a draft entry to Gallery and Old gallery, then choose **Save collection**. On Old gallery choose **Archive** → **Archive page**. Under **More**, confirm the content export and choose **Download with content**. At [Import a site](http://localhost:3100/studio/sites/import) on `/studio/sites/import`, review and import the file. Expect the journal and draft entry linked only to Gallery. The original keeps its Old gallery link. Desktop and mobile Chromium passed with local fixtures. The route test also verified that a collection linked only to archived pages keeps its entries with no page links.
 
 Site files are limited to 3.9 MB including encoded images. Legacy section files are limited to 500 KB. Content exports require owner confirmation. Only referenced images travel with the file. Imported images need fresh approval. Entry statuses are preserved and published entries can become visible when the new site is published.
 

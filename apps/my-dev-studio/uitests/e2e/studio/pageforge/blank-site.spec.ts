@@ -121,11 +121,17 @@ fixtureTest(
       approved: true,
       target_asset: assetId,
     });
+    const archived = await original("manage_site_page", {
+      ...target,
+      operation: "create",
+      page_slug: "old-gallery",
+      page_title: "Old gallery",
+    });
     const collection = { ...target, collection_slug: "journal", expected_revision: 0 };
     await original("pageforge_write_collection", {
       ...collection,
       entry_slug: "",
-      input: { kind: "post", pageIds: [id], title: "Travel journal" },
+      input: { kind: "post", pageIds: [id, archived], title: "Travel journal" },
     });
     await original("pageforge_write_collection", {
       ...collection,
@@ -138,6 +144,7 @@ fixtureTest(
         title: "Day by the sea",
       },
     });
+    await original("manage_site_page", { ...target, operation: "archive", target_page: archived });
     const design = source.record.page;
     design.document.groups[0].backgroundAssetId = assetId;
     design.sections[0].document.content.push({
@@ -165,6 +172,8 @@ fixtureTest(
     const buffer = await readFile(await file.path());
     expect(buffer.byteLength).toBeGreaterThan(1024 * 1024);
     expect(JSON.parse(buffer.toString()).version).toBe(3);
+    const [sourceJournal] = await original("pageforge_collection_drafts", target);
+    expect(sourceJournal.pageIds).toContain(archived);
     const second = siteRpc(request, await seedOwner("chat"));
     await page.goto("/studio/sites/import");
     await page
@@ -188,6 +197,7 @@ fixtureTest(
     expect(image.id).not.toBe(assetId);
     const [journal] = await second("pageforge_collection_drafts", copy);
     expect(journal.entries).toMatchObject([{ body: "Private travel notes", status: "draft" }]);
+    expect(journal.pageIds).toHaveLength(1);
     expect(journal.pageIds[0]).not.toBe(id);
     const saved = await second("pageforge_read_builder_record", {
       ...copy,

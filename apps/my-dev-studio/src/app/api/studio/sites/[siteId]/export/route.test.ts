@@ -138,6 +138,38 @@ describe("owner site exports", () => {
     expect((await POST(request(true), context)).status).toBe(413);
     expect(resources.readDraftAsset).toHaveBeenCalledTimes(2);
   });
+  it("omits archived page links while keeping active links and unbound collections", async () => {
+    const archived = crypto.randomUUID();
+    const entry = {
+      body: "Travel notes",
+      slug: "summer",
+      status: "draft",
+      summary: "Trip",
+      tags: [],
+      title: "Summer",
+    };
+    const journal = {
+      entries: [{ ...entry, revision: 3 }],
+      kind: "post",
+      revision: 2,
+      slug: "journal",
+      title: "Journal",
+    };
+    resources.list.mockResolvedValue([
+      { ...journal, pageIds: [archived, site.pages[1]!.id] },
+      { ...journal, pageIds: [archived], slug: "archive", title: "Archive" },
+    ]);
+
+    const response = await POST(request(true), context);
+    expect(response.status).toBe(200);
+    const raw = await response.text();
+    expect(raw).not.toContain(archived);
+    const { draft } = readPageForgeTransfer(raw);
+    expect(draft.resources?.collections).toMatchObject([
+      { entries: [entry], pageIds: [draft.pages[1]!.id], slug: "journal" },
+      { entries: [entry], pageIds: [], slug: "archive" },
+    ]);
+  });
   it("keeps product and property drafts without a design or image", async () => {
     const entry = {
       availability: "inquiry",
