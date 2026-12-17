@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+
 import { z } from "zod";
 
 import {
@@ -47,26 +49,37 @@ export class PageForgeDraftRepository {
 
   async saveBuilderRecord(input: PageForgeBuilderWrite) {
     const write = pageForgeBuilderWriteSchema.parse(input);
+    const key = { kind: write.record.kind, recordId: write.recordId, siteId: write.siteId };
     // A client from an older deployment must be able to read the record it replaces.
     // The RPC still checks the revision atomically under the owner lock.
-    if (write.expectedRevision > 0) {
-      const current = await this.readBuilderRecord({
-        kind: write.record.kind,
-        recordId: write.recordId,
-        siteId: write.siteId,
+    let current = write.expectedRevision > 0 ? await this.readBuilderRecord(key) : null;
+    if ((current?.revision ?? 0) === write.expectedRevision) {
+      const { data, error } = await this.client.rpc("pageforge_save_builder_record", {
+        base_page_revision: write.basePageRevision,
+        expected_revision: write.expectedRevision,
+        payload: write.record,
+        target_id: write.recordId,
+        target_site: write.siteId,
       });
-      if (current?.revision !== write.expectedRevision)
-        throw new PageForgePersistenceError("40001");
+      if (!error) return revisionSchema.shape.revision.parse(data);
+      if (error.code !== "40001" || key.kind !== "page")
+        throw new PageForgePersistenceError(error.code);
+      // Another copy of this request may have committed between the read and write.
+      current = await this.readBuilderRecord(key);
     }
-    const { data, error } = await this.client.rpc("pageforge_save_builder_record", {
-      base_page_revision: write.basePageRevision,
-      expected_revision: write.expectedRevision,
-      payload: write.record,
-      target_id: write.recordId,
-      target_site: write.siteId,
-    });
-    if (error) throw new PageForgePersistenceError(error.code);
-    return revisionSchema.shape.revision.parse(data);
+    // A lost response is recoverable only for the exact next page snapshot.
+    // Never reapply the write against a newer revision, even if an undo restored its content.
+    if (
+      key.kind === "page" &&
+      current?.revision === write.expectedRevision + 1 &&
+      current.basePageRevision === write.basePageRevision &&
+      // The RPC drops undefined settings and JSONB can reorder object keys.
+      isDeepStrictEqual(current.record, JSON.parse(JSON.stringify(write.record)))
+    ) {
+      const source = await this.loadPage({ pageId: key.recordId, siteId: key.siteId });
+      if (source?.revision === write.basePageRevision) return current.revision;
+    }
+    throw new PageForgePersistenceError("40001");
   }
 
   async usage(siteId?: string) {

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AuthAccessError } from "@shared/auth";
+import { createHistory, recordChange, redo, undo } from "@shared/pageforge/sections";
 import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
 import type { PageForgeBuilderRecord } from "@shared/types/page";
 
@@ -52,6 +53,54 @@ function pageQuery() {
   });
 }
 
+function groupedDesign(
+  body = "Moved",
+  slot: "left" | "right" = "right",
+): Extract<PageForgeBuilderRecord, { kind: "page" }> {
+  const id = (n: number) => `20000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+  const placement = {
+    id: id(1),
+    presentation: {
+      surface: "plain",
+      theme: { brand: "copper" },
+      variant: "composition",
+      width: "contained",
+    },
+    sectionId: id(2),
+    visible: false,
+  } as const;
+  const slots = [
+    { id: id(3), placements: slot === "left" ? [placement] : [] },
+    { id: id(4), placements: slot === "right" ? [placement] : [] },
+  ];
+  return {
+    kind: "page",
+    page: {
+      document: { groups: [{ id: id(5), slots }], schemaVersion: 2, title: "Work" },
+      sections: [
+        {
+          document: {
+            content: [{ body, id: id(6), kind: "text" }],
+            kind: "composition",
+            schemaVersion: 2,
+          },
+          id: placement.sectionId,
+        },
+      ],
+    },
+    schemaVersion: 1,
+  };
+}
+
+const designWrite = {
+  basePageRevision: 2,
+  expectedRevision: 4,
+  record: groupedDesign(),
+  recordId: page.id,
+  siteId: "10000000-0000-4000-8000-000000000022",
+};
+const savedDesign = { basePageRevision: 2, record: groupedDesign(), revision: 5 };
+
 describe("PageForge draft service", () => {
   it("validates private builder records on both sides of the owner RPC", async () => {
     const service = await getPageForgeDrafts();
@@ -95,6 +144,119 @@ describe("PageForge draft service", () => {
       service.saveBuilderRecord({ ...key, basePageRevision: 1, expectedRevision: 4, record }),
     ).rejects.toThrow();
     expect(mocks.rpc.mock.calls.map(([name]) => name)).toEqual(["pageforge_read_builder_record"]);
+  });
+
+  it("recovers a lost grouped save response without writing a second revision", async () => {
+    const service = await getPageForgeDrafts();
+    const source = pageQuery();
+    mocks.from.mockReturnValueOnce(source);
+    mocks.rpc.mockResolvedValueOnce({ data: savedDesign, error: null });
+    const record = groupedDesign();
+    // Reset settings are omitted from the JSON stored by the RPC.
+    record.page.document.theme = undefined;
+    await expect(service.saveBuilderRecord({ ...designWrite, record })).resolves.toBe(5);
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("pageforge_read_builder_record", {
+      record_kind: "page",
+      target_id: page.id,
+      target_site: designWrite.siteId,
+    });
+    expect(source.eq).toHaveBeenCalledWith("owner_id", "owner");
+    expect(source.eq).toHaveBeenCalledWith("site_id", designWrite.siteId);
+    expect(source.eq).toHaveBeenCalledWith("id", page.id);
+    expect(source.is).toHaveBeenCalledWith("archived_at", null);
+    expect(source.is).toHaveBeenCalledWith("sites.archived_at", null);
+  });
+
+  it("rejects a stale undo and saves the whole move and section change together on undo and redo", async () => {
+    const service = await getPageForgeDrafts();
+    const previous = groupedDesign("Before", "left");
+    const history = recordChange(createHistory(previous.page), designWrite.record.page);
+    const back = undo(history);
+    const restore = { ...designWrite, record: { ...designWrite.record, page: back.present } };
+    mocks.rpc
+      .mockResolvedValueOnce({ data: savedDesign, error: null })
+      .mockResolvedValueOnce({ data: savedDesign, error: null })
+      .mockResolvedValueOnce({ data: 6, error: null })
+      .mockResolvedValueOnce({
+        data: { ...savedDesign, record: previous, revision: 6 },
+        error: null,
+      })
+      .mockResolvedValueOnce({ data: 7, error: null });
+    await expect(service.saveBuilderRecord(restore)).rejects.toMatchObject({ code: "40001" });
+    const revision = await service.saveBuilderRecord({ ...restore, expectedRevision: 5 });
+    await expect(
+      service.saveBuilderRecord({
+        ...designWrite,
+        expectedRevision: revision,
+        record: { ...designWrite.record, page: redo(back).present },
+      }),
+    ).resolves.toBe(7);
+    const writes = mocks.rpc.mock.calls.filter(
+      ([name]) => name === "pageforge_save_builder_record",
+    );
+    expect(
+      writes.map(([, { expected_revision, payload }]) => [expected_revision, payload]),
+    ).toEqual([
+      [5, previous],
+      [6, designWrite.record],
+    ]);
+  });
+
+  it.each([0, 4])(
+    "recognizes an identical save racing the write at revision %i",
+    async (expectedRevision) => {
+      const service = await getPageForgeDrafts();
+      if (expectedRevision > 0) {
+        mocks.rpc.mockResolvedValueOnce({
+          data: { ...savedDesign, record: groupedDesign("Before"), revision: expectedRevision },
+          error: null,
+        });
+      }
+      const revision = expectedRevision + 1;
+      mocks.rpc
+        .mockResolvedValueOnce({ data: null, error: { code: "40001" } })
+        .mockResolvedValueOnce({ data: { ...savedDesign, revision }, error: null });
+      mocks.from.mockReturnValueOnce(pageQuery());
+      await expect(service.saveBuilderRecord({ ...designWrite, expectedRevision })).resolves.toBe(
+        revision,
+      );
+      expect(
+        mocks.rpc.mock.calls.filter(([name]) => name === "pageforge_save_builder_record"),
+      ).toHaveLength(1);
+    },
+  );
+
+  it.each([
+    ["changed section", { ...savedDesign, record: groupedDesign("Changed in another tab") }],
+    ["later identical draft", { ...savedDesign, revision: 6 }],
+    ["different base", { ...savedDesign, basePageRevision: 3 }],
+    ["missing record", null],
+  ] as const)("keeps a %s in conflict after a grouped save", async (_, data) => {
+    const service = await getPageForgeDrafts();
+    mocks.rpc.mockResolvedValueOnce({ data, error: null });
+    await expect(service.saveBuilderRecord(designWrite)).rejects.toMatchObject({ code: "40001" });
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it.each([null, { revision: 3 }])(
+    "rejects a replay if the source page disappeared or advanced (%j)",
+    async (source) => {
+      const service = await getPageForgeDrafts();
+      mocks.rpc.mockResolvedValueOnce({ data: savedDesign, error: null });
+      mocks.from.mockReturnValueOnce(query(source));
+      await expect(service.saveBuilderRecord(designWrite)).rejects.toMatchObject({ code: "40001" });
+      expect(mocks.rpc).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("preserves write errors other than revision conflicts without inferring success", async () => {
+    const service = await getPageForgeDrafts();
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: { code: "P0002" } });
+    await expect(
+      service.saveBuilderRecord({ ...designWrite, expectedRevision: 0 }),
+    ).rejects.toMatchObject({ code: "P0002" });
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
   });
   beforeEach(() => {
     vi.resetAllMocks();

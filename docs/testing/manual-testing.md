@@ -93,7 +93,7 @@
 - [PageForge assistant requests and review](#pageforge-assistant)
 - [PageForge starter gallery, single-page and multi-page setup](#pageforge-block-templates)
 - [PageForge Editorial Portfolio starter](#pageforge-editorial-portfolio)
-- [PageForge Site Builder, Page Builder, layout and section visibility](#pageforge-builder)
+- [PageForge Site Builder, Page Builder, save retries, layout and section visibility](#pageforge-builder)
 - [Page Builder preview device and appearance](#ui-layout-review-checks)
 - [PageForge collections, preview bindings and filtered redirects](#pageforge-collections)
 - [PageForge custom domains](#pageforge-domains)
@@ -2427,10 +2427,12 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 | 5 | [Open saved owner preview](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002/preview) | `/studio/sites/:siteId/pages/:pageId/preview` | Open the saved preview as the owner and revisit it with a different account and signed out. Use **Phone** and **Desktop** in the editor to compare the canvas. | Only the owner can render the preview. It reflects the saved draft and is excluded from indexing. The canvas shows local edits with the same composition. | Phone control verified in the DOM. Hosted owner-preview check **Not run**. |
 | 6 | [Exercise a two-tab conflict](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open the same page in two tabs. Save in tab A, then try saving different changes in tab B. Review saved preview and choose **Reapply my edits** in tab B. Finally repeat with the network temporarily disconnected. | Conflict keeps tab B's edits visible. Reapply loads the latest revision for review before saving. Retry uses the same request ID after a network failure. | Both recovery paths verified in DOM request tests. Hosted manual check **Not run**. |
 | 7 | [Edit a fixture page](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Select **Split**, move a section into Aside, then select **Cover**. Choose **Cancel** once, then **Move and switch**. Turn off **Show** for that section and save. Reload, turn it on again and save. | Cancel keeps Aside and restores focus. Confirmation moves the section to Main. Hiding it updates the canvas and keeps its content and placement in the draft. | Local Storybook and DOM checks verified layout selection, relocation confirmation and visibility. DOM tests checked the save request. Hosted manual check **Not run**. |
+| 8 | [Open Sites](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]` | With a disposable owner, save a grouped design, drop the response and repeat **Save design** without editing. Run the first-save and later-save cases in `drafts.test.ts`. | Only an identical next revision with the same current source page is acknowledged. No extra write succeeds. | Passed with simulated responses, including an overlapping save and a reset theme. A dropped response on a hosted site is **Not run**. |
+| 9 | [Open Sites](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]` | Move a section between columns, edit text, save in another tab, then try **Undo** from the older revision. Retry from the confirmed revision and redo. | Stale undo cannot overwrite the other tab. A current undo restores the entire change including placement, theme and visibility. | Passed with service fixtures. PGlite separately rejected stale writes and other owners and kept private images out of the public release. |
 
 ### Automated checks
 
-- `pnpm exec vitest run --project unit apps/my-dev-studio/src/features/pageforge`
+- `pnpm exec vitest run --project my-dev-studio --project @shared/lib apps/my-dev-studio/src/features/pageforge packages/lib/src/services/pageforge apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts`
 - [Document, API and Storybook guide](#pageforge-foundation)
 
 ### Draft limits and system appearance
