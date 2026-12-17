@@ -34,7 +34,7 @@ begin
   perform 1 from public.sites where id=target_site and owner_id=actor and archived_at is null for update;
   if not found then raise exception 'Site not found' using errcode='P0002'; end if;
   perform 1 from public.site_pages where id=target_page and site_id=target_site and owner_id=actor
-    and slug=page_slug and archived_at is null and revision=expected_revision for update;
+    and archived_at is null and revision=expected_revision for update;
   if not found then raise exception 'Page changed' using errcode='40001'; end if;
   select document into saved from private.pageforge_builder_records
     where site_id=target_site and record_id=target_page and owner_id=actor and kind='page'

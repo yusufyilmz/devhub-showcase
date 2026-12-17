@@ -95,6 +95,40 @@ describe("Private builder storage", () => {
     }
   }, 30000);
 
+  it("uses the requested slug as the destination of a reviewed design rename", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
+        site,
+        page,
+        draft,
+      ]);
+      await db.query(
+        "select public.reviewed_builder_page_change($1,$2,'rename',1,1,'Team','team')",
+        [site, page],
+      );
+      const result = await db.query(
+        `select slug, revision, public.pageforge_read_builder_record(site_id,id,'page') as saved
+         from public.site_pages where id=$1`,
+        [page],
+      );
+      expect(result.rows).toMatchObject([
+        {
+          revision: 2,
+          saved: {
+            basePageRevision: 2,
+            record: { page: { document: { title: "Team" } } },
+            revision: 2,
+          },
+          slug: "team",
+        },
+      ]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("keeps the active design and its base aligned for reviewed rename and archive", async () => {
     const db = new PGlite();
     try {
@@ -134,7 +168,13 @@ describe("Private builder storage", () => {
         },
       ]);
       await expect(change("archive", 1, 2)).rejects.toMatchObject({ code: "40001" });
-      await change("archive", 2, 2);
+      await db.query("select public.reviewed_builder_page_change($1,$2,'archive',2,2)", [
+        site,
+        page,
+      ]);
+      expect(
+        (await db.query("select id from public.site_pages where archived_at is not null")).rows,
+      ).toEqual([{ id: page }]);
     } finally {
       await db.close();
     }
