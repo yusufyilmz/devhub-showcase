@@ -5,6 +5,9 @@ import { z } from "zod";
 import { readOwnedPortfolioTransferSource } from "@shared/lib/services/profile";
 import { importPortfolioDraft, portfolioTransferFields } from "@shared/pageforge/portfolio";
 import { pageForgeTransferByteLimit, readPageForgeTransfer } from "@shared/pageforge/transfer";
+import type { PageForgeTransferDraft } from "@shared/types/page";
+
+import { makePageForgeRendition } from "@/features/pageforge/media/image-rendition";
 
 const modeSchema = z.enum(["published", "draft", "file"]);
 const fieldsSchema = z.array(z.enum(portfolioTransferFields)).max(portfolioTransferFields.length);
@@ -31,7 +34,7 @@ export async function reviewPageForgeSource(form: FormData) {
   const isDraft = mode === "draft";
   const fields = isDraft ? fieldsSchema.min(1).parse(form.getAll("field")) : [];
   const raw = mode === "file" ? await getRawFile(form) : undefined;
-  const source =
+  const source: { draft: PageForgeTransferDraft; warnings: string[] } =
     raw === undefined
       ? {
           draft: importPortfolioDraft(
@@ -43,6 +46,17 @@ export async function reviewPageForgeSource(form: FormData) {
           ],
         }
       : readPageForgeTransfer(raw);
+  // Treat uploaded bundles as untrusted even when they identify as Studio files.
+  // Process in sequence to bound native decoder memory on multi-image sites.
+  if (source.draft.resources) {
+    for (const asset of source.draft.resources.assets) {
+      const bytes = Buffer.from(asset.png, "base64");
+      if (bytes.toString("base64") !== asset.png) throw new Error("Invalid image encoding");
+      asset.png = await makePageForgeRendition(
+        new File([bytes], "image.png", { type: "image/png" }),
+      );
+    }
+  }
   const digest = createHash("sha256")
     .update(JSON.stringify([mode, fields, source.draft]))
     .digest("hex");

@@ -221,6 +221,131 @@ describe("Private builder storage", () => {
     }
   }, 30000);
 
+  it("restores shared private images and entry bindings as one owner-scoped allocation", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      const target = id(88);
+      const photo = id(77);
+      const png =
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+      const design = {
+        ...draft.page,
+        document: { ...draft.page.document, groups: [{ ...row, backgroundAssetId: photo }] },
+      };
+      const entry = {
+        body: "Notes",
+        slug: "summer",
+        status: "draft",
+        summary: "Trip",
+        tags: [],
+        title: "Summer",
+      };
+      const collection = {
+        entries: [entry],
+        kind: "post",
+        pageIds: [target],
+        slug: "journal",
+        title: "Journal",
+      };
+      const image = { alt: "Trip", assetId: photo };
+      const template = {
+        builderTheme: { mode: "dark" },
+        pages: [
+          {
+            design,
+            document: { layout: "flow", placements: [], schemaVersion: 1, title: "New" },
+            id: target,
+            sections: [],
+            slug: "home",
+          },
+          {
+            document: {
+              layout: "flow",
+              placements: [
+                {
+                  ...placement,
+                  id: id(71),
+                  presentation: { ...placement.presentation, variant: "stacked" },
+                  region: "hero",
+                  sectionId: id(72),
+                },
+              ],
+              schemaVersion: 1,
+              title: "Trip",
+            },
+            id: id(70),
+            sections: [
+              { document: { heading: "Trip", image, kind: "hero", schemaVersion: 1 }, id: id(72) },
+            ],
+            slug: "trip",
+          },
+        ],
+        resources: { assets: [{ id: photo, label: "Beach", png }], collections: [collection] },
+        settings: {
+          homePageId: target,
+          navigation: [target],
+          schemaVersion: 1,
+          theme: "light",
+          title: "Copy",
+        },
+      };
+      const apply = (digest = "one") =>
+        db.query<{ result: string }>(
+          "select public.pageforge_allocate($1,'import-bundle',$2,$3) as result",
+          [id(89), { handle: "new-studio", selection: { digest } }, template],
+        );
+      await db.exec("set request.jwt.claim.sub=''");
+      await expect(apply()).rejects.toMatchObject({ code: "42501" });
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      collection.entries.push(
+        ...Array.from({ length: 30 }, (_, index) => ({ ...entry, slug: `extra-${index}` })),
+      );
+      await expect(apply()).rejects.toMatchObject({ code: "PFG01" });
+      collection.entries.splice(1);
+      entry.slug = "missing";
+      await expect(apply()).rejects.toMatchObject({ code: "22023" });
+      expect(
+        (await db.query("select id from public.sites where handle='new-studio'")).rows,
+      ).toEqual([]);
+      entry.slug = "summer";
+      image.assetId = id(90);
+      await expect(apply()).rejects.toMatchObject({ code: "22023" });
+      image.assetId = photo;
+      const created = (await apply()).rows[0]!.result;
+      expect((await apply()).rows[0]!.result).toBe(created);
+      await expect(apply("changed")).rejects.toMatchObject({ code: "23505" });
+      const read = () =>
+        db.query<{ assets: { id: string }[]; collections: unknown; saved: unknown }>(
+          "select public.pageforge_list_assets($1) assets, public.pageforge_collection_drafts($1) collections, public.pageforge_read_builder_record($1,$2,'page') saved",
+          [created, target],
+        );
+      const copy = (await read()).rows[0]!;
+      expect(copy.assets).toMatchObject([{ label: "Beach", status: "pending" }]);
+      const assetId = copy.assets[0]!.id;
+      expect(assetId).not.toBe(photo);
+      expect(copy.collections).toMatchObject([collection]);
+      expect(copy.saved).toMatchObject({
+        basePageRevision: 2,
+        record: {
+          page: { document: { groups: [{ backgroundAssetId: assetId }] }, sections: [section] },
+        },
+      });
+      expect(
+        (
+          await db.query(
+            "select document#>>'{image,assetId}' as asset from public.site_sections where id=$1",
+            [id(72)],
+          )
+        ).rows,
+      ).toEqual([{ asset: assetId }]);
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      expect((await read()).rows[0]).toMatchObject({ assets: [], collections: [], saved: null });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
   it("imports site and page designs atomically with the new page revision and replays once", async () => {
     const db = new PGlite();
     try {
