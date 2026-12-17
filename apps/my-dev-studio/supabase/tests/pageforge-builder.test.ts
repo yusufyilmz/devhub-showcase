@@ -1,13 +1,36 @@
 import { readdir, readFile } from "node:fs/promises";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it } from "vitest";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { PageDocument } from "@shared/pageforge/preview";
 import {
+  acceptSectionProposal,
+  applySectionCommands,
+  createHistory,
+  createSectionPreset,
+  readSection,
+  recordChange,
+  redo,
+  reviewSectionProposal,
+  type SectionCommand,
+  type SectionHost,
+  type SectionPreset,
+  sectionCapabilities,
+  sectionReferences,
+  serializeSection,
+  undo,
+} from "@shared/pageforge/sections";
+import {
+  type PageForgeSectionDraft,
   pageForgeBuilderRecordSchema,
   pageForgeBuilderSnapshotSchema,
   pageForgePageReaderSchema,
+  pageForgeReviewSchema,
+  pageForgeSettingsSchema,
 } from "@shared/types/page";
 
 const owner = "10000000-0000-4000-8000-000000000001";
@@ -557,13 +580,14 @@ async function releaseActions(db: PGlite) {
   await db.exec(
     `reset role; update public.sites set handle='olive-example',settings=jsonb_set(settings,'{homePageId}',to_jsonb('${page}'::text)); set role authenticated`,
   );
-  const review = async () =>
-    (
-      await db.query<{ token: string }>(
-        "select public.pageforge_release_review($1)->>'token' token",
-        [site],
-      )
-    ).rows[0]?.token;
+  const reviewDraft = async () => {
+    const result = await db.query<{ review: unknown }>(
+      "select public.pageforge_release_review($1) review",
+      [site],
+    );
+    return pageForgeReviewSchema.parse(result.rows[0]?.review);
+  };
+  const review = async () => (await reviewDraft()).token;
   const change = async (token: string | undefined, restore?: string) =>
     (
       await db.query<{ release: string }>(
@@ -571,7 +595,133 @@ async function releaseActions(db: PGlite) {
         [site, restore ? "restore" : "publish", token, restore ?? null],
       )
     ).rows[0]?.release;
-  return { change, review };
+  const save = (revision: number, record: unknown) =>
+    db.query("select public.pageforge_save_builder_record($1,$2,$3,1,$4)", [
+      site,
+      page,
+      revision,
+      JSON.stringify(record),
+    ]);
+  const guest = async () => {
+    await db.exec("set role anon; set request.jwt.claim.sub=''");
+    const result = await db.query<{
+      snapshot: { assets: string[]; content: unknown; settings: unknown } | null;
+    }>("select public.pageforge_read_release('olive-example','') snapshot");
+    await db.exec(`set role authenticated; set request.jwt.claim.sub='${owner}'`);
+    const snapshot = result.rows[0]?.snapshot;
+    return snapshot && { ...snapshot, assets: snapshot.assets.toSorted() };
+  };
+  const readDraft = async () => {
+    const saved = await db.query<{ snapshot: unknown }>(
+      "select public.pageforge_read_builder_record($1,$2,'page') snapshot",
+      [site, page],
+    );
+    return pageForgeBuilderSnapshotSchema.nullable().parse(saved.rows[0]?.snapshot);
+  };
+  return { change, guest, readDraft, review, reviewDraft, save };
+}
+
+function presetEdits({ document }: PageForgeSectionDraft): SectionCommand[] {
+  const [first, second] = document.content;
+  if (first?.kind === "text" && second?.kind === "group" && second.children[1]?.kind === "service")
+    return [
+      { id: second.id, settings: { layout: "stack" }, type: "layout" },
+      {
+        changes: { item: { title: "Office catering" }, kind: "service" },
+        id: second.children[1].id,
+        type: "update",
+      },
+    ];
+  if (first?.kind === "gallery" && first.images[0])
+    return [
+      { changes: { kind: "gallery", layout: "cards" }, id: first.id, type: "update" },
+      {
+        id: first.images[0].id,
+        item: { ...first.images[0], caption: "Garden supper" },
+        type: "replace-item",
+      },
+    ];
+  if (first?.kind === "faq" && first.items[0])
+    return [
+      { changes: { kind: "faq", layout: "tabs" }, id: first.id, type: "update" },
+      {
+        id: first.items[0].id,
+        item: { ...first.items[0], answer: "Yes, for up to twelve guests." },
+        type: "replace-item",
+      },
+    ];
+  if (first?.kind === "group" && first.layout === "split" && first.children[0]?.kind === "text")
+    return [
+      {
+        changes: { body: "Meet our bakers.", kind: "text" },
+        id: first.children[0].id,
+        type: "update",
+      },
+    ];
+  throw new Error(`Unexpected preset: ${document.name}`);
+}
+
+function presetFixtures() {
+  const images = [
+    { alt: "Dining table", assetId: id(51) },
+    { alt: "Terrace", assetId: id(52) },
+  ];
+  const presets = [
+    { kind: "services" },
+    { images, kind: "gallery" },
+    { kind: "faq" },
+    { images, kind: "mixed" },
+  ] satisfies SectionPreset[];
+  let next = 100;
+  const allocate = () => id(next++);
+  return presets.map((preset) => {
+    const source = createSectionPreset(preset, allocate);
+    const item = { ...placement, id: allocate(), sectionId: source.id, visible: true };
+    const commands = presetEdits(source);
+    const manual = applySectionCommands(source, commands);
+    const host: SectionHost = {
+      assets: images.map((image) => image.assetId),
+      collections: [],
+      commands: ["update", "replace-item", "layout"],
+      pages: [page],
+      target: {
+        ownerId: owner,
+        pageId: page,
+        placementId: item.id,
+        revision: 1,
+        sectionId: source.id,
+        selection: "section",
+        siteId: site,
+      },
+    };
+    const proposal = reviewSectionProposal(host, source, {
+      commands,
+      registryVersion: sectionCapabilities.version,
+      requestId: allocate(),
+      schemaVersion: sectionCapabilities.schemaVersion,
+      target: host.target,
+    });
+    const accepted = acceptSectionProposal(host, source, proposal);
+    return { accepted, item, manual, source };
+  });
+}
+
+function renderPresets(
+  snapshot: { assets: string[]; content: unknown; settings: unknown },
+  ownerPreview = false,
+) {
+  return renderToStaticMarkup(
+    createElement(PageDocument, {
+      assets: snapshot.assets,
+      assetUrl: (key) => `/images/${key}`,
+      content: pageForgePageReaderSchema.parse(snapshot.content),
+      hrefForPage: () => "/olive-example",
+      navigationLabels: { [page]: "Home" },
+      ownerPreview,
+      pageId: page,
+      settings: pageForgeSettingsSchema.parse(snapshot.settings),
+    }),
+  );
 }
 
 function mixedDesign(title: string, terrace: string) {
@@ -638,39 +788,82 @@ function mixedDesign(title: string, terrace: string) {
 }
 
 describe("Reviewed grouped releases", () => {
+  it("publishes the same edited Event options, Gallery, FAQ and mixed presets the owner reviewed", async () => {
+    const db = new PGlite();
+    try {
+      const { reviewDraft, change, save, guest, readDraft } = await releaseActions(db);
+      await db.exec(`reset role;
+        update public.sites set settings=jsonb_set(settings,'{appearance}','{"brand":"copper"}');
+        insert into private.pageforge_assets (id,site_id,owner_id,label,rendition,approved_at)
+        select key::uuid,'${site}','${owner}','Test image',decode('89504e470d0a1a0a'||repeat('00',40),'hex'),now()
+        from unnest(array['${id(51)}','${id(52)}']) key;
+        set role authenticated`);
+      const fixtures = presetFixtures();
+      const placements = fixtures.map(({ item }) => item);
+      const sections = fixtures.map(({ accepted, manual, source }) => {
+        expect(accepted).toEqual(manual);
+        expect(sectionReferences(accepted)).toEqual(sectionReferences(source));
+        expect(accepted.document.theme).toBeUndefined();
+        expect(accepted.document.footer).toEqual(source.document.footer);
+        const reverted = undo(recordChange(createHistory(source), accepted));
+        expect(reverted.present).toEqual(source);
+        const exported = serializeSection(redo(reverted).present);
+        const imported = readSection(exported);
+        expect(imported).toEqual(manual);
+        expect(serializeSection(imported)).toBe(exported);
+        return imported;
+      });
+      const groups = [{ ...row, slots: [{ id: id(6), placements }] }];
+      const document = { ...draft.page.document, groups, theme: { font: "serif" } };
+      const record = pageForgeBuilderRecordSchema.parse({ ...draft, page: { document, sections } });
+      await save(0, record);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      expect(await readDraft()).toBeNull();
+      await expect(save(1, record)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      const saved = await readDraft();
+      expect(saved).toEqual({ basePageRevision: 1, record, revision: 1 });
+      if (saved?.record.kind !== "page") throw new Error("Missing saved page");
+      const reviewed = await reviewDraft();
+      expect(reviewed.unapprovedImages).toBe(0);
+      const assets = [id(51), id(52)];
+      const preview = renderPresets(
+        { assets, content: saved.record.page, settings: reviewed.settings },
+        true,
+      );
+      expect(await guest()).toBeNull();
+      await change(reviewed.token);
+      const published = await guest();
+      if (!published) throw new Error("Missing published page");
+      expect(published.assets).toEqual(assets);
+      expect(published.content).toEqual(saved.record.page);
+      const html = renderPresets(published);
+      expect(html).toBe(preview);
+      expect(html).toMatch(/data-brand="copper"[^>]*data-font="serif"/);
+      expect(html).toContain("Office catering");
+      expect(html).toMatch(/Plan your event.*See the menu/s);
+      expect(html).toContain('data-renderer="cards"');
+      expect(html).toContain("Garden supper");
+      expect(html).toContain('data-renderer="tabs"');
+      expect(html).toContain("Yes, for up to twelve guests.");
+      expect(html).toMatch(
+        /In the kitchen.*Meet our bakers.*Dining table.*Terrace.*Enquire.*Come and visit us/s,
+      );
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("keeps a mixed section private until publish and restores its visible blocks and assets", async () => {
     const db = new PGlite();
     try {
-      const { review, change } = await releaseActions(db);
+      const { review, change, save, guest, readDraft } = await releaseActions(db);
       await db.exec(`reset role;
         insert into private.pageforge_assets (id,site_id,owner_id,label,rendition,approved_at)
         select key::uuid,'${site}','${owner}','Test image',decode('89504e470d0a1a0a'||repeat('00',40),'hex'),
           case when key in ('${id(51)}','${id(53)}','${id(55)}') then now() end
         from unnest(array['${id(51)}','${id(52)}','${id(53)}','${id(54)}','${id(55)}']) key;
         set role authenticated`);
-      const save = (revision: number, record: unknown) =>
-        db.query("select public.pageforge_save_builder_record($1,$2,$3,1,$4)", [
-          site,
-          page,
-          revision,
-          JSON.stringify(record),
-        ]);
-      const guest = async () => {
-        await db.exec("set role anon; set request.jwt.claim.sub=''");
-        const result = await db.query<{ snapshot: { assets: string[]; content: unknown } | null }>(
-          "select public.pageforge_read_release('olive-example','') snapshot",
-        );
-        await db.exec(`set role authenticated; set request.jwt.claim.sub='${owner}'`);
-        const snapshot = result.rows[0]?.snapshot;
-        return snapshot && { ...snapshot, assets: snapshot.assets.toSorted() };
-      };
-      const readDraft = async () => {
-        const saved = await db.query<{ snapshot: unknown }>(
-          "select public.pageforge_read_builder_record($1,$2,'page') snapshot",
-          [site, page],
-        );
-        return pageForgeBuilderSnapshotSchema.parse(saved.rows[0]?.snapshot);
-      };
       const first = mixedDesign("Plan your visit", id(52));
       await save(0, first.record);
       expect(await readDraft()).toEqual({
