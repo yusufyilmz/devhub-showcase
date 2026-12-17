@@ -169,6 +169,7 @@ export class PageForgeDraftRepository {
     siteId?: string,
     request?: { id: string; selection: Json },
   ) {
+    if (template.resources) throw new PageForgePersistenceError("22023");
     const { pages, settings, builderTheme } = pageForgeTransferDraftSchema.parse(template);
     const targetHandle = handle === undefined ? "" : pageForgeHandleSchema.parse(handle);
     if (builderTheme || pages.some((page) => page.design)) {

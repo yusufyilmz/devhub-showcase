@@ -54,7 +54,7 @@ describe("PageForge draft transfer", () => {
     expect(() => readPageForgeTransfer(JSON.stringify(unknown))).toThrow();
   });
 
-  it("never carries site images in a transfer file", () => {
+  it("only carries original-editor images with confirmed bundled content", () => {
     const starter = pageForgeStarters.find(({ id }) => id === "photographer");
     if (!starter) throw new Error("missing starter");
     const site = instantiatePageForgeTemplate({
@@ -78,6 +78,29 @@ describe("PageForge draft transfer", () => {
       expect(exported.length).toBeGreaterThan(0);
       for (const section of exported) expect(section.images).toEqual([]);
     }
+    const resources = {
+      assets: [
+        {
+          id: gallerySection.document.images[0]!.assetId,
+          label: "Coast",
+          png: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+        },
+      ],
+      collections: [],
+    };
+    const file = createPageForgeTransfer({ ...site, resources }, true);
+    const copy = clonePageForgeDraft(readPageForgeTransfer(JSON.stringify(file)).draft);
+    expect(copy.pages[0]?.sections).toContainEqual(
+      expect.objectContaining({
+        document: expect.objectContaining({
+          images: [{ alt: "Shore", assetId: copy.resources?.assets[0]?.id, caption: "Dawn" }],
+        }),
+      }),
+    );
+    expect(() =>
+      readPageForgeTransfer(JSON.stringify({ ...file, includesContent: false })),
+    ).toThrow();
+    expect(() => readPageForgeTransfer(JSON.stringify({ ...file, version: 1 }))).toThrow();
   });
 
   it("drops list copy and links from a structure-only transfer", () => {

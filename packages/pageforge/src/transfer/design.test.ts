@@ -123,3 +123,85 @@ describe("portable page designs", () => {
     expect(() => readPageForgeTransfer(raw)).toThrow();
   });
 });
+
+const png =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+function bundle() {
+  const site = fixture();
+  const id = crypto.randomUUID();
+  const page = site.pages[0]!;
+  if (!("design" in page)) throw new Error();
+  page.design.document.groups[0]!.backgroundAssetId = id;
+  const section = page.design.sections[0]!.document;
+  if (section.kind !== "composition") throw new Error();
+  for (const node of section.content)
+    if (node.kind === "card" || node.kind === "media")
+      node.media = { alt: "Portrait", assetId: id };
+  return {
+    ...site,
+    resources: {
+      assets: [{ id, label: "Portrait", png }],
+      collections: [
+        {
+          entries: (["draft", "published", "withdrawn"] as const).map((status, i) => ({
+            body: "Confidential",
+            byline: "Writer",
+            slug: i ? status : "secret",
+            status,
+            summary: "Draft",
+            tags: ["notes"],
+            title: "Memo",
+          })),
+          kind: "post" as const,
+          pageIds: [page.id],
+          slug: "private",
+          title: "Private journal",
+        },
+      ],
+    },
+  };
+}
+
+describe("portable site resources", () => {
+  it("keeps shared media, collections, statuses and links under fresh local IDs", () => {
+    const site = bundle();
+    const file = createPageForgeTransfer(site, true);
+    expect(file.version).toBe(3);
+    const raw = JSON.stringify(file);
+    expect(raw).not.toContain(site.resources.assets[0]!.id);
+    const copy = clonePageForgeDraft(readPageForgeTransfer(raw).draft);
+    const asset = copy.resources!.assets[0]!;
+    expect(asset.png).toBe(png);
+    expect(raw).not.toContain(asset.id);
+    expect(copy.resources!.collections).toEqual([
+      { ...site.resources.collections[0], pageIds: [copy.pages[0]!.id] },
+    ]);
+    const design = copy.pages[0]!.design!;
+    expect(design.document.groups[0]!.backgroundAssetId).toBe(asset.id);
+    expect(JSON.stringify(design.sections).split(asset.id)).toHaveLength(3);
+    expect(JSON.stringify(design.sections)).toContain('"collection":"private"');
+    expect(createPageForgeTransfer(copy, true)).toEqual(file);
+  });
+  it("omits all private resources from configuration", () => {
+    const file = createPageForgeTransfer(bundle(), false);
+    expect(file.version).toBe(2);
+    expect(JSON.stringify(file)).not.toMatch(
+      /iVBOR|Portrait|private|Confidential|resources|binding/i,
+    );
+  });
+  it.each(["asset", "duplicate", "page", "entry", "kind", "png", "unused"])(
+    "fails closed on invalid %s",
+    (problem) => {
+      const site = bundle();
+      const { assets, collections } = site.resources;
+      if (problem === "asset") assets.pop();
+      if (problem === "duplicate") assets.push(assets[0]!);
+      if (problem === "unused") assets.push({ ...assets[0]!, id: crypto.randomUUID() });
+      if (problem === "page") collections[0]!.pageIds = [];
+      if (problem === "entry") collections[0]!.entries.shift();
+      if (problem === "kind") Object.assign(collections[0]!, { kind: "property" });
+      if (problem === "png") assets[0]!.png = "invalid";
+      expect(() => createPageForgeTransfer(site, true)).toThrow();
+    },
+  );
+});

@@ -103,7 +103,7 @@
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
 - [Studio routing, app pages and public site checks](#pageforge-studio-routing)
-- [PageForge transfer, saved design round trips and reviewed page changes](#pageforge-transfer)
+- [PageForge transfers, reviewed page changes and portable resources](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
 - [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
 - [Portfolio blocks and Sections settings](#portfolio-blocks)
@@ -2672,6 +2672,7 @@ Use [Sites](http://localhost:3001/studio/sites) with disposable accounts and a t
 8. As a second owner open [Import a site](http://localhost:3100/studio/sites/import) at `/studio/sites/import`. Select the content JSON, choose **Review file**, expand **Review content and links**, supply an unused handle, check **Copy the reviewed content** and choose **Create reviewed draft**. Open the second page. Expect the saved FAQ in an independent private design. Repeat with the configuration file and expect placeholder copy. Reconnect site media and collection fields after import. Desktop and mobile Chromium passed the content round trip. Local unit tests covered both formats, linked pages and grouped layouts. Local database tests verified rollback and duplicate submissions. Hosted import **Not run**.
 9. Open [Review Draft](http://localhost:6006/?path=/story/pageforge-site-review-draft--saved-design) at `/?path=/story/pageforge-site-review-draft--saved-design`. Check the Opening hours URL and expand Review content and links. Expect plain text for the imported address and a visible FAQ. The local interaction and accessibility checks passed. In [Sites](http://localhost:3100/studio/sites) at `/studio/sites`, try archiving a page linked by a hidden saved section. Remove the link and retry. Local SQL tests verified that only the second archive succeeds. Manual archive **Not run**.
 10. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites`, use a saved design on a secondary page. Run `pnpm exec vitest run --project my-dev-studio apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts` for the local database fixtures. Rename `about` to `team` with matching page and design revisions. Expect the new slug and aligned revisions. Archive a saved page without a slug. Expect the page to be archived and stale or foreign requests to fail. All nine local database tests passed. Hosted checks **Not run**.
+11. At [Import a site](http://localhost:3100/studio/sites/import) on `/studio/sites/import`, choose **Review file** with a version 3 fixture containing a shared image and a journal. Try a missing image, an unknown entry and a duplicate page link. Each invalid file should be refused before any write. The format is available to package callers first. Studio restoration and downloads follow separately. Browser **Not run**.
 
 A file can be up to 500 KB. The existing builder validates links and enforces current plan limits during draft creation. Content exports require a confirmed owner and an explicit confirmation.
 
