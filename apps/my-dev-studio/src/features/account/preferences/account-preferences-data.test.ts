@@ -5,6 +5,14 @@ import { validAccountPreference } from "./account-preferences-data";
 vi.mock("@shared/lib/services/account-preferences", () => ({ readAccountPreferenceRows: vi.fn() }));
 
 describe("account appearance preferences", () => {
+  it("accepts bounded job activity without notification copy", () => {
+    const state = { read: ["abc123"], until: 0, updatedAt: 123 };
+    expect(validAccountPreference("activity:studio", state)).toBe(true);
+    expect(validAccountPreference("activity:studio", { ...state, message: "private" })).toBe(false);
+    expect(
+      validAccountPreference("activity:studio", { ...state, read: new Array(101).fill("a") }),
+    ).toBe(false);
+  });
   it("accepts listed effects and resets, refusing unknown keys or arbitrary values", () => {
     expect(validAccountPreference("theme:effect-glow-blur", "8px")).toBe(true);
     expect(validAccountPreference("theme:effect-glow-blur", null)).toBe(true);

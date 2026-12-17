@@ -47,8 +47,13 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     async function save() {
       if (writing || !accountId || !Object.keys(pending).length) return;
       const entries = Object.entries(pending);
-      const patch = Object.fromEntries(entries.slice(0, preferenceBatchSize));
-      pending = Object.fromEntries(entries.slice(preferenceBatchSize));
+      // A full activity history needs most of the 8 KB request. Flush earlier keys
+      // first, then send activity alone even when a failed save is requeued.
+      const batch = entries.slice(0, preferenceBatchSize);
+      const activityIndex = batch.findIndex(([key]) => key === "activity:studio");
+      if (activityIndex >= 0) batch.splice(Math.max(1, activityIndex));
+      const patch = Object.fromEntries(batch);
+      pending = Object.fromEntries(entries.slice(batch.length));
       writing = true;
       try {
         const response = await fetch("/api/account-preferences", {

@@ -4,7 +4,7 @@ import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { effectOptions } from "@shared/config/theme";
-import { companionStorage } from "@shared/runtime/storage";
+import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
 
 import { AccountPreferences } from "@/features/account/AccountPreferences";
@@ -59,6 +59,37 @@ describe("Studio account preference sync", () => {
       Object.fromEntries(resets.map((key) => [key, null])),
     );
   });
+
+  it.each(["activity", "theme"])(
+    "retries %s separately from other pending preferences",
+    async (first) => {
+      const activity = {
+        read: Array.from({ length: 100 }, (_, i) => String(i).padStart(64, "0")),
+        until: 0,
+        updatedAt: Date.now(),
+      };
+      const requests: Record<string, unknown>[] = [];
+      vi.stubGlobal("fetch", async (_url: string, options: RequestInit) => {
+        requests.push(JSON.parse(String(options.body)).preferences);
+        return new Response(null, { status: requests.length === 1 ? 503 : 200 });
+      });
+
+      const view = render(<AccountPreferences initial={{ accountId, preferences: {} }} />);
+      await act(async () => {
+        if (first === "activity") accountPreferenceSession.update("activity:studio", activity);
+        useThemeStore.getState().setActiveMode("light");
+        if (first === "theme") accountPreferenceSession.update("activity:studio", activity);
+      });
+      expect(view.getByRole("status")).toBeTruthy();
+      await act(async () => {
+        window.dispatchEvent(new Event("focus"));
+      });
+      expect(view.queryByRole("status")).toBeNull();
+      expect(requests.slice(1)).toEqual(
+        expect.arrayContaining([{ "activity:studio": activity }, { mode: "light" }]),
+      );
+    },
+  );
 
   it("keeps a theme change when an older refresh finishes after the save", async () => {
     const refresh = Promise.withResolvers<AccountPreferencesData>();
