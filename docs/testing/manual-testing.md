@@ -121,7 +121,7 @@
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
 - [PageForge live builders, Home and About isolation, draft recovery, collection layouts and bindings, device visibility, site theme inheritance, per-setting resets, section catalog, Select menus, non-modal drawers, preview cards, resizing, canvas actions and publishing](#pageforge-page-builder)
-- [PageForge Section Builder, selection effects, local drafts and component customizers](#pageforge-services-composition)
+- [PageForge Section Builder, four saved presets, selection effects, local drafts and component customizers](#pageforge-services-composition)
 - [Features Bento and Walkthrough](#section-library-features)
 - [Section Library and PageForge examples](#section-library-layouts)
 - [Private section templates and reviewed JSON import/export](#section-templates)
@@ -1963,10 +1963,16 @@ Return to the [manual testing index](#index).
 | --- | --- | --- | --- | --- |
 | 1 | [Add section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3092-25536) · local package | Run `pnpm --filter @shared/pageforge test`. Inspect the insertion and proposal cases. | Cancel leaves the page unchanged. Confirmation resolves the intended position. A stale page, wrong owner, unrelated target or unavailable resource fails without edits. | Passed locally with simulated host data. |
 | 2 | [Event options](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3097-32545) · local package | Inspect the preset, command and history cases in the same run. | Edit Catering, change the layout and reload JSON. The other card, order and footer survive. Undo and redo retain IDs. | Passed locally. |
-| 3 | [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3352-36044) · local package | Run `pnpm exec vitest run --project @shared/types packages/types/src/page/pageforge`. | Old Services fixtures still load. Mixed drafts reject invalid trees. The current storage reader rejects new drafts. | Passed locally. |
+| 3 | [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3352-36044) · local package | Run `pnpm exec vitest run --project @shared/types packages/types/src/page/pageforge`. | Old Services fixtures still load. The grouped reader accepts valid compositions and rejects invalid trees. | Passed locally. |
 | 4 | [Row and column tests](../../packages/pageforge/src/sections/layout.test.ts) · local package | Run `pnpm --filter @shared/pageforge test src/sections/layout.test.ts`. | Dragging changes 1 / 3 / 1 to 1.5 / 2.5 / 1. Split the middle row and resize to 70 / 30. Selecting the first cell resolves the original placement. Add and delete affect the intended neighbors. Undo restores the prior state. | Passed locally. Studio controls remain **Not run**. |
 
-Studio controls, live AI generation, SQL persistence, authorization against real accounts and public rendering of these mixed drafts remain **Not run**. The following Storybook evidence covers the original Services fixture only.
+**Gate A, four saved presets.** Run `pnpm exec vitest run --project my-dev-studio apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts` from the root. The test creates a disposable database, two fictional owners and two approved images. The links below identify the corresponding Studio and visitor routes. The database test renders the saved content directly.
+
+1. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites/[siteId]/pages/[pageId]`, compare manual edits with the same commands from a reviewed mock proposal. Expect one reversible edit per preset. **Passed** for Event options in a stack with Office catering, Gallery cards with Garden supper, FAQ tabs with the twelve-guest answer and the mixed split with Meet our bakers, two images, Enquire and the footer.
+2. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites/[siteId]/pages/[pageId]/preview`, undo, redo, export and read each section, then save the page and reopen it. Expect stable identities and references. **Passed** for all four. A second owner saw no draft and could not write.
+3. At [the fixture homepage](http://localhost:3100/olive-example) on `/olive-example`, compare anonymous reads before and after the reviewed publication. Expect no draft, then the approved content with inherited site brand and page font. **Passed** with identical owner and guest markup and both approved asset IDs. Final editor interaction, full visual review, live AI and hosted publication are **Not run**.
+
+The test uses `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal`, `acceptSectionProposal`, history, `serializeSection` and `readSection` from `@shared/pageforge/sections`, and `PageDocument` from `@shared/pageforge/preview`. A section allows 250,000 bytes, two nested groups, 24 siblings, 48 nodes and 48 gallery images.
 
 **Scope and prerequisites** — Run `pnpm storybook`. The PFG-129 fixture starts from a fictional PageForge v1 Services list. Its controls save and reload JSON in memory for the active story. Database and published-path acceptance belong to the downstream integration.
 
