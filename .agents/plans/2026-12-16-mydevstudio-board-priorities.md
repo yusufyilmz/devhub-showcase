@@ -70,7 +70,7 @@ Update the [manual testing guide](../../docs/testing/manual-testing.md#contents)
 
 ## Execution checklist
 
-- [ ] **P1.1** Reconcile PFG-010 against the current desktop and mobile tests and document each remaining gap.
+- [x] **P1.1** Reconcile PFG-010 against the current desktop and mobile tests and document each remaining gap.
 - [ ] **P1.2** Verify handle isolation and identify the remaining shared UI review blockers.
 - [ ] **P2.1** Prove compatible section readers and recovery across every rendering path.
 - [ ] **P2.2** Verify atomic writes, retries, conflicts, private assets and undo against saved pages.
@@ -82,3 +82,9 @@ Update the [manual testing guide](../../docs/testing/manual-testing.md#contents)
 - [ ] **P4.3** Reconcile the marketplace handoff and event tests on their existing board.
 - [ ] **P5.1** Record pilot, rights, billing and rollback evidence against the relevant release cards.
 - [ ] **P5.2** Update original cards, documentation and check results, then record the explicit release decision.
+
+## Completion evidence
+
+| Task | Verified evidence |
+| --- | --- |
+| P1.1 | PFG-010 · Both Chromium projects passed the blank site journey on 17 December. Step 49 records keyboard reopening, both layouts, preview isolation, stale saves, guest access, restore, withdrawal and legacy links. The old browser launch blocker is cleared. PFG-029 visual approval and hosted access remain separate. |

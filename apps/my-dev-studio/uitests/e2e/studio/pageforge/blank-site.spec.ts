@@ -371,7 +371,10 @@ test("a blank site publishes two isolated pages and withdraws both public routes
   const other = `33333333-3333-4333-8333-33333333333${mobile ? "1" : "0"}`;
   const handle = `fixture-${randomUUID().slice(0, 8)}`;
   await signIn(context, owner);
-  const visitor = await browser.newContext({ baseURL: "http://localhost:3100" });
+  const visitor = await browser.newContext({
+    baseURL: "http://localhost:3100",
+    viewport: page.viewportSize(),
+  });
   const foreign = await browser.newContext({ baseURL: "http://localhost:3100" });
   try {
     await signIn(foreign, other);
@@ -409,7 +412,6 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     const savedPreview = await context.newPage();
     await savedPreview.goto(preview);
     await expect(savedPreview.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await savedPreview.close();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Original hero" })).toBeVisible();
     expect((await foreign.request.get(preview)).status()).toBe(404);
@@ -426,20 +428,39 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await page.getByRole("button", { name: "Add section" }).click();
     await page.getByLabel("Region for Text").click();
     await page.getByRole("option", { exact: true, name: "aside" }).click();
+    await page.getByRole("textbox", { name: "Heading" }).fill("Meet our team");
+    await page.getByRole("button", { name: "Apply section changes" }).click();
     await page.getByRole("button", { name: "Save page" }).click();
     await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
     await page.goto(site);
+    const canvas = page.getByRole("region", { name: "Page canvas" });
+    for (const [title, own, otherPage] of [
+      ["About", "Meet our team", "Original hero"],
+      ["Home", "Original hero", "Meet our team"],
+    ] as const) {
+      await page.getByRole("link", { exact: true, name: title }).press("Enter");
+      await expect(page.getByRole("heading", { name: `Page design · ${title}` })).toBeVisible();
+      await expect(canvas.getByRole("heading", { name: own })).toBeVisible();
+      await expect(canvas.getByText(otherPage)).toHaveCount(0);
+      await page.getByRole("link", { name: "Back to Site Builder" }).press("Enter");
+    }
+    expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
+    expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
     await page.getByRole("link", { name: "Review publication" }).click();
     await page.getByRole("button", { name: "Publish reviewed draft" }).click();
     await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
     const guest = await visitor.newPage();
     await guest.goto(`/${handle}`);
     await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+    await expect(guest.getByText("Meet our team")).toHaveCount(0);
     await guest.goto(`/${handle}/about`);
-    await expect(guest.getByRole("complementary", { name: "Related content" })).toBeVisible();
+    const aside = guest.getByRole("complementary", { name: "Related content" });
+    await expect(aside.getByRole("heading", { name: "Meet our team" })).toBeVisible();
+    await expect(guest.getByText("Original hero")).toHaveCount(0);
 
     const stale = await context.newPage();
     await stale.goto(homeEditor);
+    await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Original hero");
     await page.goto(homeEditor);
     await page.getByRole("textbox", { name: "Heading" }).fill("Private replacement");
     await page.getByRole("button", { name: "Apply section changes" }).click();
@@ -450,6 +471,10 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await stale.getByRole("button", { name: "Save page" }).click();
     await expect(stale.getByRole("main").getByRole("status")).toContainText("A newer revision");
     await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Stale editor text");
+    await savedPreview.reload();
+    await expect(savedPreview.getByRole("heading", { name: "Private replacement" })).toBeVisible();
+    await expect(savedPreview.getByText("Stale editor text")).toHaveCount(0);
+    await savedPreview.close();
     await stale.close();
 
     await guest.goto(`/${handle}`);
@@ -476,7 +501,6 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     ).toBeVisible();
     await page.getByRole("link", { exact: true, name: "Home" }).click();
     await expect(page.getByRole("heading", { name: /Page design · Home/ })).toBeVisible();
-    const canvas = page.getByRole("region", { name: "Page canvas" });
     const width = await canvas.evaluate((el) => el.clientWidth);
     const tools = page.getByRole("group", { name: "Page tools" });
     const position = await tools.evaluate((el) => {
@@ -551,6 +575,10 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await page.getByRole("heading", { name: "Dinner reservations" }).click();
     await expect(canvas.locator('[data-weight="semibold"]').first()).toBeVisible();
     await expect(blockSize).toHaveAttribute("aria-valuetext", blockHeight ?? "");
+    await info.attach("Home in Page Builder", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    });
     if (!mobile)
       await expect(canvas.getByRole("separator", { name: "Resize block columns" })).toHaveAttribute(
         "aria-valuenow",
@@ -577,17 +605,29 @@ test("a blank site publishes two isolated pages and withdraws both public routes
     await expect(guest.locator(siteFont).first()).toBeVisible();
     await expect(guest.locator('[data-weight="semibold"]').first()).toBeVisible();
     await expect(guest.getByText("Mira Sato")).toBeVisible();
+    await info.attach("Home after publication", {
+      body: await guest.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    });
+    await guest.goto(`/${handle}/about`);
+    await expect(aside.getByRole("heading", { name: "Meet our team" })).toBeVisible();
+    await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
     await page.getByRole("button", { name: /Restore release/ }).click();
     await expect(page.getByRole("main").getByRole("status")).toContainText("live again");
-    await guest.reload();
+    await guest.goto(`/${handle}`);
     await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
     await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
     await page.getByRole("button", { name: "Withdraw live site" }).click();
     await expect(page.getByRole("main").getByRole("status")).toContainText("withdrawn");
     expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
     expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
-    expect((await visitor.request.get("/yusufyilmz")).status()).toBe(200);
-    expect((await visitor.request.get("/yusufyilmz/cv.pdf")).status()).toBe(200);
+    expect((await guest.goto("/yusufyilmz"))?.status()).toBe(200);
+    await expect(guest).toHaveURL("/yusufyilmz");
+    await expect(guest.getByRole("heading", { level: 1 })).toContainText("Yusuf");
+    const cv = await visitor.request.get("/yusufyilmz/cv.pdf", { maxRedirects: 0 });
+    expect(cv.status()).toBe(200);
+    expect(cv.headers()["content-type"]).toContain("application/pdf");
+    expect((await cv.body()).subarray(0, 5).toString()).toBe("%PDF-");
   } finally {
     await visitor.close();
     await foreign.close();
