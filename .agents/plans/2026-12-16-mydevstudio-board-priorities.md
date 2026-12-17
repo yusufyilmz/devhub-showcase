@@ -79,7 +79,7 @@ Update the [manual testing guide](../../docs/testing/manual-testing.md#contents)
 - [x] **P1.1** Reconcile PFG-010 against the current desktop and mobile tests and document each remaining gap.
 - [x] **P1.2** Verify handle isolation and identify the remaining shared UI review blockers.
 - [x] **P2.1** Prove compatible section readers and recovery across every rendering path.
-- [ ] **P2.2** Verify atomic writes, retries, conflicts, private assets and undo against saved pages.
+- [x] **P2.2** Verify atomic writes, retries, conflicts, private assets and undo against saved pages.
 - [ ] **P2.3** Attach the four fixture results to PFG-138 Gate A and its dependent cards.
 - [ ] **P3.1** Connect the reviewed Section Builder to the owning page and accessible layout controls.
 - [ ] **P3.2** Verify Gate B and record the advanced publication journey under PFG-117.
@@ -96,3 +96,4 @@ Update the [manual testing guide](../../docs/testing/manual-testing.md#contents)
 | P1.1 | PFG-010 · Both Chromium projects passed the blank site journey on 17 December. Step 49 records keyboard reopening, both layouts, preview isolation, stale saves, guest access, restore, withdrawal and legacy links. The old browser launch blocker is cleared. PFG-029 visual approval and hosted access remain separate. |
 | P1.2 | PFG-030 · Both handle tests passed on desktop and phone. Two independent PostgreSQL 16 transactions confirmed one claim winner. The older UIV2-039 and UIV2-042 import notes are stale. This plan records current consumers, UIV2-041 evidence and the remaining review boundaries. |
 | P2.1 | PFG-134 and PFG-144 · 127 focused tests passed. Original layouts and a grouped mixed page produced matching eligible preview and guest markup. Unsupported versions preserve private recovery and stop public routing before portfolio or collection fallback. New writers and visual approval remain separate. |
+| P2.2 | PFG-110 and PFG-135 · 40 service and local database tests passed. Identical grouped retries recover only the exact next owner snapshot with a current base. Changed content, stale undo, private assets, competing writes and unchanged public snapshots were checked. Full command and comparison UI work remains open. |
