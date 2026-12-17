@@ -112,7 +112,7 @@ for (const row of removed) {
 // Join the original catalog by mapping file, then by the explicit source metadata.
 // Several layouts use the same component, so filename matching alone loses masters.
 const headers = new Map();
-for (const line of git("grep", "-E", "^// (url|source|component)=", review, "--", root)) {
+for (const line of git("grep", "-E", "^// (url|source|component)=", final, "--", root)) {
   const [, file, key, value] = line.match(/^[^:]+:([^:]+):\/\/ (\w+)=(.*)$/);
   if (!headers.has(file)) headers.set(file, {});
   headers.get(file)[key] = value;
@@ -141,7 +141,17 @@ for (const line of git(
   );
   const { url, source, component } = headers.get(file);
   ok(url.endsWith(`node-id=${id}`) && source.startsWith(families.at(-1).dir), file);
-  families.at(-1).masters.push({ component, file, id, label, source });
+  const [, kind, count] = line.match(/\| (Component|Variant set) \|.*Verified \((\d+) snippets?\)/);
+  families.at(-1).masters.push({
+    component,
+    file,
+    historicalSnippets: Number(count),
+    id,
+    kind,
+    label,
+    source,
+    variantReview: "Not verified",
+  });
 }
 families.sort((a, b) => a.owner.localeCompare(b.owner));
 const masters = families.flatMap((f) => f.masters);
@@ -171,6 +181,58 @@ deepStrictEqual(
     .sort(),
   ["BlogPageSection.figma.ts", "SectionFrame.figma.ts"],
 );
+
+// Inspect literals in this pinned archive without evaluating template or story code.
+// Each enum is one property on a specific instance. Multiplying property choices would
+// invent variants, e.g. every nested checkbox state at every possible viewport.
+const archive = new Map();
+for (const line of git("grep", "-e", "^", final, "--", `${root}*.figma.ts`)) {
+  const [, file, body] = line.match(/^[^:]+:([^:]+):(.*)$/);
+  archive.set(file, `${archive.get(file) ?? ""}${body}\n`);
+}
+for (const row of mappings) {
+  const code = archive.get(row.path);
+  const fields = [...code.matchAll(/(\w+)\.getEnum\("([^"]+)", \{([^{}]*)\}\)/g)];
+  strictEqual(fields.length, code.split(".getEnum(").length - 1, row.path);
+  row.properties = fields.map((match) => {
+    const [, instance, property, choices] = match;
+    const option = /("[^"]+"|\w+): ("[^"]*"|true|false|\d+|undefined),?/g;
+    const values = [...choices.matchAll(option)].map(([, name, literal]) => ({
+      label: name.replace(/^"|"$/g, ""),
+      literal,
+      variantReview: "Not verified",
+    }));
+    ok(values.length && !choices.replace(option, "").trim(), row.path);
+    return {
+      instance,
+      line: code.slice(0, match.index).split("\n").length,
+      property,
+      values,
+    };
+  });
+  row.switches = [...code.matchAll(/(\w+)\.getBoolean\(([^)]+)\)/g)].map(([, instance, name]) => ({
+    instance,
+    name,
+    variantReview: "Not verified",
+  }));
+  strictEqual(row.switches.length, code.split(".getBoolean(").length - 1, row.path);
+}
+const catalogMappings = mappings.filter((m) => m.catalog);
+const properties = catalogMappings.flatMap((m) => m.properties);
+const variants = {
+  booleanReads: catalogMappings.flatMap((m) => m.switches).length,
+  enumChoices: properties.flatMap((p) => p.values).length,
+  enumReads: properties.length,
+  historicalSnippets: masters.reduce((sum, m) => sum + m.historicalSnippets, 0),
+  sets: masters.filter((m) => m.kind === "Variant set").length,
+};
+deepStrictEqual(variants, {
+  booleanReads: 85,
+  enumChoices: 237,
+  enumReads: 90,
+  historicalSnippets: 534,
+  sets: 133,
+});
 
 // Evidence of an import or a starter is deliberately separate from behavior and design checks.
 const renderer = read(`${portfolio}sections/RenderSection.tsx`);
@@ -251,6 +313,37 @@ for (const [file, name] of [
   }
 }
 const checkout = git("ls-files", "--", "packages", "apps");
+// Use the built index only when requested. A file with the same basename is a
+// comparison candidate, even if an export also has the same name.
+const index = process.argv.includes("--storybook")
+  ? Object.values(JSON.parse(read("apps/storybook-app/storybook-static/index.json")).entries)
+  : null;
+const storyFiles = paths.filter((s) => s.role === "story" && s.final !== "D");
+const byPath = new Map(storyFiles.map((s) => [s.path, s]));
+for (const file of storyFiles) {
+  file.family = families.find((f) => file.path.startsWith(f.dir))?.id;
+  file.candidates = file.current
+    ? [file.current]
+    : checkout.filter((p) => basename(p) === basename(file.path));
+  file.stories = [];
+}
+for (const line of git("grep", "-n", "^export const ", final, "--", `${root}*.stories.tsx`)) {
+  const [, file, number, name] = line.match(/^[^:]+:([^:]+):(\d+):export const (\w+)\b/);
+  const row = byPath.get(file);
+  if (!row) continue; // Already present on the base and outside PR #233.
+  const matches = index
+    ?.filter(
+      (s) =>
+        s.type === "story" &&
+        s.exportName === name &&
+        row.candidates.some((path) => s.importPath === `../../${path}`),
+    )
+    .map((s) => s.id);
+  row.stories.push({ line: Number(number), matches, name, variantReview: "Not verified" });
+}
+const stories = storyFiles.flatMap((f) => f.stories);
+deepStrictEqual([storyFiles.length, stories.length], [131, 417]);
+ok(storyFiles.every((f) => f.stories.length));
 const support = {
   "faq.tsx": "packages/ui/src/platform/home-section/HomeFAQSection.tsx",
   "hero.tsx": "packages/ui/src/platform/home-section/HomeHeroSection.tsx",
@@ -258,6 +351,7 @@ const support = {
   "section-content-frame.tsx": `${portfolio}sections/frame/section-frame.tsx`,
 };
 for (const row of sources) {
+  row.variantReview = "Not verified";
   row.family = families.find((f) => row.path.startsWith(f.dir))?.id;
   row.class = !row.family
     ? "support"
@@ -284,6 +378,7 @@ for (const family of families) {
   const members = sources.filter((s) => s.family === family.id);
   ok(members.length > 0, family.dir);
   family.sources = members.map((s) => s.path);
+  family.storyFiles = storyFiles.filter((s) => s.family === family.id).map((s) => s.path);
   family.traced = members.filter((s) => s.current).length;
   family.aliases = members.flatMap((s) => s.aliases);
   family.recipes = recipes.filter(
@@ -335,11 +430,14 @@ const summary = {
   samples: samples.length,
   sourceRoles: tally(sources, "class"),
   sources: tally(sources, "disposition"),
+  stories: stories.length,
+  storyCandidates: index ? stories.filter((s) => s.matches.length).length : undefined,
   unmatchedOriginals: originalNames.filter(
     (name) => !families.some((f) => f.starters.includes(name)),
   ),
   unmatchedRecipes: recipes.filter((r) => !families.some((f) => f.recipes.includes(r))),
   unmatchedRenderers: adapters.filter((a) => !families.some((f) => f.aliases.includes(a.key))),
+  variants,
 };
 const report = process.argv.includes("--json")
   ? { base, families, final, merge, paths, review, summary }
