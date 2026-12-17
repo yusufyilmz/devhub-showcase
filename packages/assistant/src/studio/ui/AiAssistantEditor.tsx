@@ -49,6 +49,10 @@ type Availability =
   | undefined;
 const accessError = "Could not load assistant access. Check your subscription or try later.";
 
+function nextUtcMidnight() {
+  return new Date().setUTCHours(24, 0, 0, 0);
+}
+
 function ChatPresentation({
   availability,
   profileId,
@@ -170,21 +174,29 @@ function AssistantWorkspace({
   }, [assistant]);
   useEffect(() => {
     if (remaining === undefined) return;
-    const now = new Date();
-    const midnight = new Date(now);
-    midnight.setUTCHours(24, 0, 0, 0);
-    const timer = window.setTimeout(
-      () => {
-        assistant
-          .status()
-          .then((result) => {
-            if (result.ok) setAvailability(result);
-          })
-          .catch(() => showError(copy.unavailable));
-      },
-      midnight.getTime() - now.getTime() + 100,
-    );
-    return () => window.clearTimeout(timer);
+    let active = true;
+    let timer: number;
+    async function refresh() {
+      try {
+        const result = await assistant.status();
+        if (!result.ok) throw new Error(result.error);
+        if (!active) return;
+        setAvailability(result);
+        showError((previous) => (previous === copy.limit ? "" : previous));
+      } catch {
+        if (active) showError(copy.unavailable);
+      } finally {
+        if (active) schedule();
+      }
+    }
+    function schedule() {
+      timer = window.setTimeout(refresh, nextUtcMidnight() - Date.now() + 100);
+    }
+    schedule();
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [assistant, remaining, copy]);
   const current = JSON.stringify(profile);
   const stale = Boolean(review && (review.baseline !== current || review.revision !== revision));
@@ -264,8 +276,14 @@ function AssistantWorkspace({
     signal: AbortSignal,
   ) {
     if (!assistant.question) return;
+    const resetAt = nextUtcMidnight();
     const result = await assistant.question({ message: text, profileId, requestId });
     if (signal.aborted) return;
+    // The server charges the day of the reservation, even if the answer arrives tomorrow.
+    if (Date.now() >= resetAt) {
+      if (result.ok) return recordTurn("assistant", result.text);
+      if (result.reason === "limit") return setMessage(text);
+    }
     if (!result.ok) {
       if (result.reason === "limit")
         setAvailability((previous) => previous && { ...previous, freeRemaining: 0 });
@@ -343,6 +361,10 @@ function AssistantWorkspace({
         ticket: pendingEdit.ticket,
       });
       if (result.kind === "clarify") return clarifyEdit(pendingEdit.message, result.summary);
+      if (result.kind === "denied") {
+        setMessage(pendingEdit.message);
+        return showError(copy.reviewAgain);
+      }
       if (result.kind !== "applied") throw new Error();
       recordTurn("assistant", `${copy.applied} ${result.summary}`);
       window.dispatchEvent(new Event("studio-preferences-saved"));

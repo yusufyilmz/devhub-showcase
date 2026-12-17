@@ -7,6 +7,13 @@ import { AgentCompanion } from "./AgentCompanion";
 describe("AgentCompanion", () => {
   afterEach(cleanup);
 
+  it("provides an unbranded assistant without a product-specific icon or label", () => {
+    render(<AgentCompanion agent="neutral" onOpen={vi.fn()} placement="inline" />);
+    const launcher = screen.getByRole("button", { name: "Open Assistant" });
+    expect(launcher.querySelector('svg[data-agent="neutral"]')).toBeTruthy();
+    expect(launcher.querySelector("circle")).toBeNull();
+  });
+
   it("uses a real named link for a chat destination and keeps the dock controls", () => {
     render(<AgentCompanion href="/alex/chat" name="Portfolio assistant" />);
     const link = screen.getByRole("link", { name: "Portfolio assistant" });

@@ -10,9 +10,11 @@ const agentKey = (agent: string, setting: string) =>
   `${storage.agentCompanion}:${encodeURIComponent(agent)}:${setting}`;
 
 type Layout = { x: number; y: number; size?: number; hidden?: boolean };
+const accountAgent = (agent?: string) => agent === "studio" || agent === "portfolio";
 const tipPreference = (key: string) => {
   const guide = key.slice(storage.agentCompanion.length + 1, -":feature-tips".length);
-  return `tips:${decodeURIComponent(guide).split(":")[0]}`;
+  const agent = decodeURIComponent(guide).split(":")[0];
+  return accountAgent(agent) ? `tips:${agent}` : undefined;
 };
 const isFraction = (value: unknown): value is number =>
   typeof value === "number" && value >= 0 && value <= 1;
@@ -49,9 +51,10 @@ export const companionStorage = {
     return { read, until: latest.until };
   },
   readLayout(agent: string): Layout | undefined {
-    const value = accountPreferenceSession.active()
-      ? accountPreferenceSession.get(`layout:${agent}`)
-      : localStorageBase.readJSON(agentKey(agent, "layout"));
+    const value =
+      accountAgent(agent) && accountPreferenceSession.active()
+        ? accountPreferenceSession.get(`layout:${agent}`)
+        : localStorageBase.readJSON(agentKey(agent, "layout"));
     if (!value || typeof value !== "object") return undefined;
     const { x, y, size, hidden } = value as Partial<Layout>;
     if (!isFraction(x) || !isFraction(y)) return undefined;
@@ -72,9 +75,11 @@ export const companionStorage = {
       : "left",
   readTips(key: string): TipSettings | null {
     const value = localStorageBase.readJSON(key);
-    const accountEnabled = accountPreferenceSession.active()
-      ? accountPreferenceSession.get(tipPreference(key)) !== false
-      : undefined;
+    const preference = tipPreference(key);
+    const accountEnabled =
+      preference && accountPreferenceSession.active()
+        ? accountPreferenceSession.get(preference) !== false
+        : undefined;
     if (!value || typeof value !== "object")
       return accountEnabled === undefined ? null : { enabled: accountEnabled, last: 0, seen: [] };
     const { day, enabled, last, seen } = value as Partial<TipSettings>;
@@ -89,7 +94,8 @@ export const companionStorage = {
     };
   },
   setTipsEnabled(key: string, enabled: boolean) {
-    accountPreferenceSession.update(tipPreference(key), enabled);
+    const preference = tipPreference(key);
+    if (preference) accountPreferenceSession.update(preference, enabled);
   },
   shownTip(key: string) {
     sessionStorageBase.setItem(key, String(this.tipCount(key) + 1));
@@ -108,7 +114,7 @@ export const companionStorage = {
       });
   },
   writeLayout(agent: string, layout: Layout) {
-    if (!accountPreferenceSession.update(`layout:${agent}`, layout)) {
+    if (!accountAgent(agent) || !accountPreferenceSession.update(`layout:${agent}`, layout)) {
       localStorageBase.writeJSON(agentKey(agent, "layout"), layout);
       accountPreferenceSession.refresh();
     }

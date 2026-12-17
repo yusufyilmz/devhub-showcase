@@ -26,6 +26,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Neutral: Story = {
+  args: { agent: "neutral" },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open Assistant" }));
+    await expect(args.onOpen).toHaveBeenCalledOnce();
+  },
+};
+
 const activities: AgentAvatarActivity[] = [
   "idle",
   "listening",

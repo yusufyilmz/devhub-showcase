@@ -80,6 +80,12 @@ export const Free: Story = {
       status: async () => ({ enabled: false, freeRemaining: 1, limit: 0, ok: true, usage: 0 }),
     },
   },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2379-3911",
+    },
+  },
   play: async ({ canvas, userEvent }) => {
     await canvas.findByText(/1 question left today/);
     await userEvent.type(canvas.getByRole("textbox"), "How can I add a page?{Enter}");
@@ -98,6 +104,12 @@ export const ConfirmDeletion: Story = {
       }),
     },
   },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2379-4073",
+    },
+  },
   play: async ({ canvas, userEvent }) => {
     await waitFor(() => expect(canvas.getByRole("textbox")).toBeEnabled());
     await userEvent.type(canvas.getByRole("textbox"), "Delete page alex/work{Enter}");
@@ -111,11 +123,7 @@ export const DesignSavedBeforeConfirmation: Story = {
       ...meta.args.assistantActions,
       edit: async ({ confirm }) =>
         confirm
-          ? {
-              kind: "clarify",
-              summary:
-                "This page has a saved design. Open Page Builder to edit it, or manage the page in Sites.",
-            }
+          ? { kind: "denied" }
           : {
               destructive: false,
               kind: "preview",
@@ -130,9 +138,38 @@ export const DesignSavedBeforeConfirmation: Story = {
     await waitFor(() => expect(input).toBeEnabled());
     await userEvent.type(input, `${message}{Enter}`);
     await userEvent.click(await canvas.findByRole("button", { name: "Apply change" }));
-    await expect(await canvas.findByText(/Open Page Builder/)).toBeVisible();
+    await expect(await canvas.findByText(/Send the command again to review/)).toBeVisible();
     await expect(input).toHaveValue(message);
     await expect(canvas.queryByRole("button", { name: "Apply change" })).not.toBeInTheDocument();
+    await expect(args.saveProfile).not.toHaveBeenCalled();
+  },
+};
+
+export const SavedDesignEdit: Story = {
+  args: {
+    assistantActions: {
+      ...meta.args.assistantActions,
+      edit: async ({ confirm }) => {
+        const summary = "Studio · alex/work · Add text section “Intro” at the end of the page";
+        return confirm
+          ? { kind: "applied", summary }
+          : { destructive: false, kind: "preview", summary, ticket: "saved-design" };
+      },
+    },
+  },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2379-4106",
+    },
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const input = canvas.getByRole("textbox");
+    await waitFor(() => expect(input).toBeEnabled());
+    await userEvent.type(input, "Add section alex/work titled Intro{Enter}");
+    await expect(await canvas.findByText(/at the end of the page/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Apply change" }));
+    await expect(await canvas.findByText(/Changes saved/)).toBeVisible();
     await expect(args.saveProfile).not.toHaveBeenCalled();
   },
 };

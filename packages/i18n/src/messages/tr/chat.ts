@@ -141,6 +141,7 @@ export const chatTr: ChatMessages = {
     resume: "Bildirimleri sürdür",
     retry: "Tekrar dene",
     review: "Eşleşmeleri incele",
+    reviewAgain: "Bu onay artık geçerli değil. Son sürümü incelemek için komutu yeniden gönderin.",
     settings: "Asistan",
     show: "Asistanı göster",
     signIn: "Çalışma alanını açmak için giriş yap",

@@ -956,6 +956,7 @@ Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@sha
 - **Conversation layout** keeps 6px between the thread and composer. Scrollable threads use a short edge fade where there are more messages to reveal.
 - **Motion** uses a 200ms fade and 6px rise for new messages and notices. Respect reduced motion for entrances and the dots in `@shared/ui/chat-typing`.
 - **Companion** uses `@shared/ui/agent-companion` and `@shared/ui/agent-notice`. The notice carries `shadow-md`. Keep the wrapper transparent.
+- **Neutral assistant** uses `agent="neutral"` on the avatar, companion or guided companion to omit the product badge and accessories. Supply the host’s translated name. Studio remains the default avatar.
 
 ### 09 Sections and page compositions
 

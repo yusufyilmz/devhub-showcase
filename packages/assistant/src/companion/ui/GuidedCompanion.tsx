@@ -90,7 +90,7 @@ function GuideDialog({
         }
         title={guide.title}
       >
-        {agent === "studio" && (
+        {(agent === "studio" || agent === "neutral") && (
           <>
             {activity.history.length > 0 && (
               <section className="grid gap-xs">
@@ -200,7 +200,7 @@ function GuideDialog({
 }
 
 export function GuidedCompanion(props: AgentCompanionProps) {
-  return <CompanionSession key={props.scope ?? props.agent} {...props} />;
+  return <CompanionSession key={`${props.agent}:${props.scope ?? ""}`} {...props} />;
 }
 function CompanionSession({
   agent,
@@ -222,6 +222,7 @@ function CompanionSession({
     scope ?? (agent === "studio" ? guide?.id : undefined),
     feed,
     !!guide?.paused || !!direct,
+    agent,
   );
   const visibleNotice = direct ?? activity.current;
   const state = useAgentGuide(guide, Boolean(visibleNotice) || !autoTips || activity.paused);

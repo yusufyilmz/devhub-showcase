@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { AssistantActions } from "@shared/runtime/studio";
@@ -32,7 +32,53 @@ async function send(message: string) {
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
 }
 describe("Studio companion chat", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+  it.each([
+    { ok: true, remaining: 0, text: "Open Sites." },
+    { ok: false, reason: "limit" },
+  ] as const)(
+    "keeps the new UTC allowance when yesterday's request finishes late (ok=$ok)",
+    async (result) => {
+      vi.useFakeTimers({ now: Date.parse("2026-12-17T23:59:59Z") });
+      const reply = Promise.withResolvers<typeof result>();
+      const free = { enabled: false, limit: 0, ok: true, usage: 0 };
+      const status = vi
+        .fn()
+        .mockResolvedValueOnce({ ...free, freeRemaining: 1 })
+        .mockResolvedValue({ ...free, freeRemaining: 2 });
+      await act(async () => {
+        open({ question: () => reply.promise, status });
+      });
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: "How do I start?" } });
+      fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+      await act(() => vi.advanceTimersByTimeAsync(1200));
+      expect(screen.getByText(/2 questions left today/)).toBeTruthy();
+      await act(async () => reply.resolve(result));
+      if (result.ok) expect(screen.getByText(result.text)).toBeTruthy();
+      else expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("How do I start?");
+      expect(screen.queryByText(/Daily limit reached/)).toBeNull();
+      expect(screen.getByText(/2 questions left today/)).toBeTruthy();
+    },
+  );
+  it("checks again every midnight even when the previous reset returned the same count", async () => {
+    vi.useFakeTimers({ now: Date.parse("2026-12-17T23:59:59Z") });
+    const free = { enabled: false, limit: 0, ok: true, usage: 0 };
+    const status = vi
+      .fn()
+      .mockResolvedValueOnce({ ...free, freeRemaining: 0 })
+      .mockResolvedValueOnce({ ...free, freeRemaining: 0 })
+      .mockResolvedValue({ ...free, freeRemaining: 2 });
+    await act(async () => {
+      open({ status });
+    });
+    await act(() => vi.advanceTimersByTimeAsync(1200));
+    expect(screen.getByText(/0 questions left today/)).toBeTruthy();
+    await act(() => vi.advanceTimersByTimeAsync(86_400_000));
+    expect(screen.getByText(/2 questions left today/)).toBeTruthy();
+  });
   it("shows free limits and sends only the question without the draft", async () => {
     const actions = open({
       edit: vi.fn(),
@@ -64,9 +110,8 @@ describe("Studio companion chat", () => {
     await waitFor(() => expect(edit).toHaveBeenCalledTimes(3));
     expect(screen.getAllByText("Which page?")).toHaveLength(2);
   });
-  it("shows the builder guidance when a design is saved before confirmation", async () => {
+  it("clears an invalidated review and offers a fresh review of the saved design", async () => {
     const message = "Add section alex/work titled Intro";
-    const summary = "This page has a saved design. Open Page Builder to edit it.";
     const edit = vi
       .fn()
       .mockResolvedValueOnce({
@@ -75,11 +120,11 @@ describe("Studio companion chat", () => {
         summary: "Add Intro",
         ticket: "review",
       })
-      .mockResolvedValueOnce({ kind: "clarify", summary });
+      .mockResolvedValueOnce({ kind: "denied" });
     open({ edit });
     await send(message);
     fireEvent.click(await screen.findByRole("button", { name: "Apply change" }));
-    expect(await screen.findByText(summary)).toBeTruthy();
+    expect(await screen.findByText(/Send the command again to review/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Apply change" })).toBeNull();
     expect(screen.queryByText(/Changes saved/)).toBeNull();
     expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe(message);

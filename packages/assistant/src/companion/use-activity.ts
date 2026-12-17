@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 
 import { selectEvents } from "./events";
-import type { CompanionEvent, CompanionFeed } from "./types";
+import type { AgentCompanionProps, CompanionEvent, CompanionFeed } from "./types";
 
 function canInterrupt() {
   return (
@@ -161,12 +161,15 @@ function useAnnouncement(scope: string | undefined, event: CompanionEvent | unde
 
 /** A host supplies an authoritative unread snapshot. Never persist notification text. */
 export function useActivity(
-  scope: string | undefined,
+  recipient: string | undefined,
   feed: CompanionFeed | undefined,
   blocked: boolean,
+  agent: AgentCompanionProps["agent"],
 ) {
+  // Keep existing Studio keys while isolating other hosts on the same origin.
+  const scope = recipient && agent !== "studio" ? `${agent}:${recipient}` : recipient;
   const active = usePresenter(scope);
-  const { latest, older, receivedAt, ...pagination } = useFeed(scope, feed, active);
+  const { latest, older, receivedAt, ...pagination } = useFeed(recipient, feed, active);
   // selectEvents keeps the last copy of an ID when feed pages overlap.
   const events = useMemo(() => [...older, ...latest], [older, latest]);
   const [state, setState] = useState({ read: [] as string[], until: 0 });

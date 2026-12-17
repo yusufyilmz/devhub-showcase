@@ -1,3 +1,5 @@
+import type { AgentAvatarAgent } from "@shared/ui/agent-avatar";
+
 export type AgentNotice = {
   id: string;
   message: string;
@@ -20,7 +22,7 @@ export type AgentActivity = "idle" | "listening" | "thinking" | "writing" | "hap
 
 export type AgentCompanionProps = {
   activity?: AgentActivity;
-  agent: "studio" | "portfolio" | "fitness";
+  agent: AgentAvatarAgent;
   className?: string;
   label: string;
   guide?: AgentGuide;
