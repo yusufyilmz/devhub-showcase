@@ -6,6 +6,17 @@ import { readPageForgeTransfer } from "@shared/pageforge/transfer";
 
 import { GET, POST } from "./route";
 
+const resources = vi.hoisted(() => ({
+  list: vi.fn(),
+  listAssets: vi.fn(),
+  readDraftAsset: vi.fn(),
+}));
+vi.mock("@shared/lib/services/pageforge-collections", () => ({
+  getPageForgeCollections: async () => resources,
+}));
+vi.mock("@shared/lib/services/pageforge-releases", () => ({
+  getPageForgeReleases: async () => resources,
+}));
 const drafts = vi.hoisted(() => ({
   listPages: vi.fn(),
   readBuilderRecord: vi.fn(),
@@ -36,6 +47,8 @@ function request(content: boolean, origin = "https://studio.test", confirm = "ye
 describe("owner site exports", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    resources.list.mockResolvedValue([]);
+    resources.listAssets.mockResolvedValue([]);
     drafts.readBuilderRecord.mockResolvedValue(null);
     drafts.readSite.mockResolvedValue(site);
     drafts.listPages.mockResolvedValue(site.pages);
@@ -43,6 +56,156 @@ describe("owner site exports", () => {
       ...site.pages.find((p) => p.id === pageId),
       revision: 1,
     }));
+  });
+  it("only bundles referenced images and all authored collections on confirmed POST", async () => {
+    const page = site.pages[0]!;
+    const design = pageEditor.groupOriginal({ ...structuredClone(page), revision: 1 });
+    const id = crypto.randomUUID();
+    design.document.groups[0]!.backgroundAssetId = id;
+    const section = pageEditor.createStarterSection([], "text");
+    section.document.content = [
+      {
+        binding: { collection: "journal", entry: "summer", field: "title", kind: "post" },
+        body: "Fallback",
+        id: crypto.randomUUID(),
+        kind: "text",
+      },
+      { id: crypto.randomUUID(), kind: "media", media: { alt: "Coast", assetId: id } },
+    ];
+    pageEditor.insertPageSection(design, section);
+    drafts.readBuilderRecord.mockImplementation(async (key) =>
+      key.recordId === page.id
+        ? {
+            basePageRevision: 1,
+            record: { kind: "page", page: design, schemaVersion: 1 },
+            revision: 2,
+          }
+        : null,
+    );
+    const png =
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+    resources.list.mockResolvedValue([
+      {
+        entries: [
+          {
+            body: "Private entry",
+            revision: 3,
+            slug: "summer",
+            status: "draft",
+            summary: "Trip",
+            tags: [],
+            title: "Summer",
+          },
+        ],
+        kind: "post",
+        pageIds: [page.id],
+        revision: 4,
+        slug: "journal",
+        title: "Journal",
+      },
+    ]);
+    resources.listAssets.mockResolvedValue([
+      { bytes: 68, id, label: "Sunset", status: "approved" },
+      { bytes: 68, id: crypto.randomUUID(), label: "Unused", status: "pending" },
+    ]);
+    resources.readDraftAsset.mockResolvedValue(`${png.slice(0, 76)}\n${png.slice(76)}`);
+    const config = await GET(request(false), context);
+    expect(await config.text()).not.toMatch(/Sunset|Private entry|binding|iVBOR/);
+    expect(resources.list).not.toHaveBeenCalled();
+    expect(resources.listAssets).not.toHaveBeenCalled();
+    const response = await POST(request(true), context);
+    const raw = await response.text();
+    expect(response.status).toBe(200);
+    expect(resources.list).toHaveBeenCalledWith(siteId);
+    expect(resources.readDraftAsset).toHaveBeenCalledExactlyOnceWith(siteId, id);
+    expect(raw).not.toContain(id);
+    expect(raw).not.toMatch(/approved|Unused|revision/);
+    const { draft } = readPageForgeTransfer(raw);
+    expect(draft.resources?.assets).toMatchObject([{ label: "Sunset", png }]);
+    expect(draft.resources?.collections).toMatchObject([
+      { entries: [{ body: "Private entry", status: "draft" }], pageIds: [draft.pages[0]?.id] },
+    ]);
+    expect(draft.pages[0]?.design?.document.groups[0]?.backgroundAssetId).toBe(
+      draft.resources?.assets[0]?.id,
+    );
+    resources.readDraftAsset.mockResolvedValue(null);
+    expect((await POST(request(true), context)).status).toBe(409);
+    resources.listAssets.mockResolvedValue([{ bytes: 68, id, label: "Sunset", status: "revoked" }]);
+    expect((await POST(request(true), context)).status).toBe(409);
+    resources.listAssets.mockResolvedValue([
+      { bytes: 3000000, id, label: "Sunset", status: "pending" },
+    ]);
+    expect((await POST(request(true), context)).status).toBe(413);
+    expect(resources.readDraftAsset).toHaveBeenCalledTimes(2);
+  });
+  it("keeps product and property drafts without a design or image", async () => {
+    const entry = {
+      availability: "inquiry",
+      body: "Details",
+      price: { amount: 26, currency: "EUR" },
+      revision: 5,
+      slug: "summer",
+      status: "withdrawn",
+      summary: "Trip",
+      tags: [],
+      title: "Summer",
+    };
+    resources.list.mockResolvedValue([
+      {
+        entries: [entry],
+        kind: "product",
+        pageIds: [],
+        revision: 2,
+        slug: "books",
+        title: "Books",
+      },
+      {
+        entries: [{ ...entry, location: "Beach" }],
+        kind: "property",
+        pageIds: [],
+        revision: 2,
+        slug: "places",
+        title: "Places",
+      },
+    ]);
+    const result = await POST(request(true), context);
+    expect(result.status).toBe(200);
+    const raw = await result.text();
+    expect(raw).not.toContain("revision");
+    const { draft } = readPageForgeTransfer(raw);
+    expect(draft.resources?.collections).toMatchObject([
+      { entries: [{ price: entry.price, status: "withdrawn" }], kind: "product" },
+      { entries: [{ availability: "inquiry", location: "Beach" }], kind: "property" },
+    ]);
+    expect(resources.listAssets).not.toHaveBeenCalled();
+  });
+  it("refuses a stale design binding even when the last collection disappeared", async () => {
+    const page = site.pages[0]!;
+    const design = pageEditor.groupOriginal({ ...structuredClone(page), revision: 1 });
+    const section = pageEditor.createStarterSection([], "text");
+    section.document.content = [
+      {
+        binding: { collection: "removed", entry: "summer", field: "title", kind: "post" },
+        body: "Fallback",
+        id: crypto.randomUUID(),
+        kind: "text",
+      },
+    ];
+    pageEditor.insertPageSection(design, section);
+    drafts.readBuilderRecord.mockImplementation(async (key) =>
+      key.recordId === page.id
+        ? {
+            basePageRevision: 1,
+            record: { kind: "page", page: design, schemaVersion: 1 },
+            revision: 2,
+          }
+        : null,
+    );
+    expect((await POST(request(true), context)).status).toBe(503);
+  });
+  it("never downgrades a failed collection read to an incomplete download", async () => {
+    resources.list.mockRejectedValue(new Error("Unavailable"));
+    expect((await POST(request(true), context)).status).toBe(503);
   });
   it.each([false, true])(
     "exports the active grouped design and site appearance (content %s)",

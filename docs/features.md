@@ -92,6 +92,8 @@ Each account can save up to five templates in its private library. The library h
 
 Configuration-only export omits personal authored content by default. Including authored content, media and bindings is explicit. Imports are validated and reviewed before applying; append or confirmed replacement creates fresh section/item IDs. Imports cannot change identity, ownership, username, publication or CV settings. See [template limits and formats](dev-studio/section-templates.md).
 
+In PageForge, **Download configuration** keeps the layout without authored content. **Download with content** includes saved designs, referenced site images and all collections, including unpublished entries. [Import a site](testing/manual-testing.md#pageforge-transfer) creates a private copy with new identifiers and restored links. Site files can be up to 3.9 MB. Images require fresh publication approval.
+
 ## CV generation and extraction
 
 Public and private PDF downloads share `packages/assistant` and its Handlebars/JSON template. The canonical saved profile supplies content; there is no committed CV PDF to keep in sync. Page size, text size, inclusion and contact preferences remain independent where exposed in the editor. Local public generation uses `pnpm cv:generate`.

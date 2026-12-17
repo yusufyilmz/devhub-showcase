@@ -239,10 +239,15 @@ export function SiteEditor({
               <Download />
               Download configuration
             </Button>
+            <p className="text-sm text-muted-foreground">
+              Configuration leaves out private content. Content files can include unpublished work.
+              Keep them private. Maximum file size is 3.9 MB.
+            </p>
             <form action={links.export} className="grid gap-sm" method="post">
               <Label className="flex items-center gap-sm">
                 <input name="includeContent" required type="checkbox" value="yes" />
-                Include authored text and links in the download
+                Include authored text, links, referenced images and all collections, including draft
+                and withdrawn entries
               </Label>
               <Button className="w-fit" type="submit" variant="outline">
                 <Download />

@@ -1,9 +1,16 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-import { type BrowserContext, expect, test } from "@playwright/test";
+import { type APIRequestContext, type BrowserContext, expect, test } from "@playwright/test";
+import sharp from "sharp";
 
-import { test as fixtureTest, signInAs } from "../../support/fixture-owners";
+import {
+  fixtureServerUrl,
+  test as fixtureTest,
+  fixtureToken,
+  type SeededOwner,
+  signInAs,
+} from "../../support/fixture-owners";
 import { saveFaqDesign } from "../../support/pageforge-design";
 
 async function signIn(context: BrowserContext, id: string) {
@@ -63,6 +70,169 @@ test("Studio opens a private first page before a public handle is claimed", asyn
   await page.getByRole("button", { name: "Create page" }).click();
   await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+\/pages\/[a-f0-9-]+$/);
 });
+
+function siteRpc(request: APIRequestContext, owner: SeededOwner) {
+  return async (name: string, data: Record<string, unknown>) => {
+    const response = await request.post(`${fixtureServerUrl}/rest/v1/rpc/${name}`, {
+      data,
+      headers: {
+        authorization: `Bearer ${fixtureToken(owner, Math.floor(Date.now() / 1000) + 3600)}`,
+      },
+    });
+    expect(response.ok(), name).toBe(true);
+    return response.json();
+  };
+}
+
+fixtureTest(
+  "media and journal bindings survive a confirmed transfer between owners",
+  async ({ page, request, seedOwner }) => {
+    const original = siteRpc(request, await seedOwner("pageforge"));
+    await page.goto("/studio/sites/new");
+    await page.getByRole("textbox", { name: "Page title" }).fill("Home");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await page.getByRole("link", { name: "Back to Site Builder" }).click();
+    await page.getByRole("link", { exact: true, name: "Create page" }).click();
+    await page.getByRole("textbox", { name: "Page title" }).fill("Gallery");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await saveFaqDesign(page);
+    const [, site, id] = page.url().match(/sites\/([a-f0-9-]+)\/pages\/([a-f0-9-]+)/) ?? [];
+    if (!id || !site) throw new Error("Missing editor URL");
+    const target = { target_site: site };
+    const source = await original("pageforge_read_builder_record", {
+      ...target,
+      record_kind: "page",
+      target_id: id,
+    });
+    // Exercise multipart submission above 1 MB with an actual, decodable test image.
+    const png = (
+      await sharp(randomBytes(960 * 960), { raw: { channels: 1, height: 960, width: 960 } })
+        .toColourspace("b-w")
+        .png()
+        .toBuffer()
+    ).toString("base64");
+    const assetId = await original("pageforge_upload_asset", {
+      ...target,
+      asset_label: "Shore",
+      png_base64: png,
+    });
+    await original("pageforge_set_asset_approval", {
+      ...target,
+      approved: true,
+      target_asset: assetId,
+    });
+    const collection = { ...target, collection_slug: "journal", expected_revision: 0 };
+    await original("pageforge_write_collection", {
+      ...collection,
+      entry_slug: "",
+      input: { kind: "post", pageIds: [id], title: "Travel journal" },
+    });
+    await original("pageforge_write_collection", {
+      ...collection,
+      entry_slug: "coast",
+      input: {
+        body: "Private travel notes",
+        status: "draft",
+        summary: "Trip",
+        tags: [],
+        title: "Day by the sea",
+      },
+    });
+    const design = source.record.page;
+    design.document.groups[0].backgroundAssetId = assetId;
+    design.sections[0].document.content.push({
+      binding: { collection: "journal", entry: "coast", field: "title", kind: "post" },
+      body: "Fallback",
+      id: randomUUID(),
+      kind: "text",
+    });
+    await original("pageforge_save_builder_record", {
+      ...target,
+      base_page_revision: source.basePageRevision,
+      expected_revision: source.revision,
+      payload: source.record,
+      target_id: id,
+    });
+    await page.goto(`/studio/sites/${site}`);
+    await page
+      .getByRole("group", { name: "Site tools" })
+      .getByRole("button", { exact: true, name: "More" })
+      .click();
+    await page.getByRole("checkbox", { name: /Include authored text/ }).check();
+    const pending = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download with content" }).click();
+    const file = await pending;
+    const buffer = await readFile(await file.path());
+    expect(buffer.byteLength).toBeGreaterThan(1024 * 1024);
+    expect(JSON.parse(buffer.toString()).version).toBe(3);
+    const second = siteRpc(request, await seedOwner("chat"));
+    await page.goto("/studio/sites/import");
+    await page
+      .getByLabel("JSON file")
+      .setInputFiles({ buffer, mimeType: "application/json", name: file.suggestedFilename() });
+    await page.getByRole("button", { name: "Review file" }).click();
+    await expect(page.getByText("Shore", { exact: true })).toBeVisible();
+    await page
+      .getByText(/Travel journal/)
+      .first()
+      .click();
+    await expect(page.getByText(/Day by the sea.*draft/i)).toBeVisible();
+    const handle = `gallery-${randomUUID().slice(0, 8)}`;
+    await page.getByLabel("Site handle").fill(handle);
+    await page.getByLabel("Copy the reviewed content").check();
+    await page.getByRole("button", { name: "Create reviewed draft" }).click();
+    await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+    const copy = { target_site: page.url().split("/").at(-1) };
+    const [image] = await second("pageforge_list_assets", copy);
+    expect(image).toMatchObject({ label: "Shore", status: "pending" });
+    expect(image.id).not.toBe(assetId);
+    const [journal] = await second("pageforge_collection_drafts", copy);
+    expect(journal.entries).toMatchObject([{ body: "Private travel notes", status: "draft" }]);
+    expect(journal.pageIds[0]).not.toBe(id);
+    const saved = await second("pageforge_read_builder_record", {
+      ...copy,
+      record_kind: "page",
+      target_id: journal.pageIds[0],
+    });
+    expect(saved.record.page.document.groups[0].backgroundAssetId).toBe(image.id);
+    expect(saved.record.page.sections[0].document.content.at(-1).binding.entry).toBe("coast");
+    expect(await original("pageforge_list_assets", copy)).toEqual([]);
+    expect(await original("pageforge_collection_drafts", copy)).toEqual([]);
+    // Continue on the imported secondary page. The companion must write to the
+    // active design without replacing the restored media and collection links.
+    await page.goto("/studio/chat");
+    const command = async (message: string, button = "Apply change") => {
+      await page.getByRole("textbox", { name: "Your message" }).fill(message);
+      await page.getByRole("button", { exact: true, name: "Send message" }).click();
+      const confirmation = page.getByRole("button", { exact: true, name: button });
+      await confirmation.click();
+      await expect(confirmation).toHaveCount(0);
+    };
+    const scope = `${handle}/gallery`;
+    const current = () =>
+      second("pageforge_read_builder_record", {
+        ...copy,
+        record_kind: "page",
+        target_id: journal.pageIds[0],
+      });
+    await command(`Update section ${scope} #1 to Travel`);
+    await expect
+      .poll(async () => (await current()).record.page.sections[0].document.header?.title)
+      .toBe("Travel");
+    await command(`Add section ${scope} titled Notes`);
+    await expect.poll(async () => (await current()).record.page.sections.length).toBe(2);
+    await command(`Delete section ${scope} #2`, "Cancel");
+    expect((await current()).record.page.sections).toHaveLength(2);
+    await command(`Delete section ${scope} #2`, "Confirm deletion");
+    await expect.poll(async () => (await current()).record.page.sections.length).toBe(1);
+    await command(`Rename page ${scope} to Travel log`);
+    await expect.poll(async () => (await current()).record.page.document.title).toBe("Travel log");
+    const edited = (await current()).record.page;
+    expect(edited.document.groups[0].backgroundAssetId).toBe(image.id);
+    expect(edited.sections[0].document.content.at(-1).binding.entry).toBe("coast");
+    expect((await request.get(`/${handle}/gallery`)).status()).toBe(404);
+  },
+);
 
 fixtureTest(
   "a second page design survives export, review and private import",
