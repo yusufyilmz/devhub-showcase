@@ -326,6 +326,11 @@ describe("PageForge document preview", () => {
         <PageDocument {...props} assets={[id(8)]} content={saved} />,
       );
       expect(actual).toEqual(baseline);
+      expect(
+        renderToStaticMarkup(
+          <PageDocument {...props} assets={[id(8)]} content={saved} ownerPreview />,
+        ),
+      ).toEqual(actual);
       expect(actual).not.toContain("Hidden");
       if (layout === "split-scroll") expect(actual).not.toContain("<aside");
       if (layout === "cover") expect(actual).toContain("place-content-center");
@@ -333,10 +338,15 @@ describe("PageForge document preview", () => {
     },
   );
   it("renders mixed content and scoped media in placement order after a reload", () => {
-    const content = grouped();
+    const content = readPage(serializePage(grouped()));
     const html = renderToStaticMarkup(
-      <PageDocument {...props} assets={[id(8)]} content={readPage(serializePage(content))} />,
+      <PageDocument {...props} assets={[id(8)]} content={content} />,
     );
+    expect(
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={content} ownerPreview />,
+      ),
+    ).toEqual(html);
     expect(html).toMatch(
       /In the kitchen.*Cover.*A look inside.*Kitchen photo.*Enquire.*Come and visit us.*Details/s,
     );

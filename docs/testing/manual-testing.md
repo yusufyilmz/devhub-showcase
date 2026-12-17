@@ -98,7 +98,7 @@
 - [PageForge collections, preview bindings and filtered redirects](#pageforge-collections)
 - [PageForge custom domains](#pageforge-domains)
 - [PageForge platform expansion decisions](#pageforge-expansion)
-- [PageForge foundation manual testing](#pageforge-foundation)
+- [PageForge foundation, compatible previews and unreadable releases](#pageforge-foundation)
 - [PageForge template pilot and rollout](#pageforge-pilot)
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
@@ -2550,6 +2550,8 @@ When a candidate has evidence, record its decision, accountable owner, data rete
 | 4 | [Open the populated composition](http://localhost:6006/iframe.html?id=pageforge-original-page-composition--populated) | `/iframe.html?id=pageforge-original-page-composition--populated` | Inspect the page at 320 and 1440 pixels. Press Tab, activate **Skip to content**, then navigate the site links and CTA by keyboard. | There is one page heading. The Aside stacks at 320 pixels and is beside Main at 1440 pixels. The long word wraps. Skip focuses Main. | Storybook build and static markup test passed. |
 | 5 | [Open the empty composition](http://localhost:6006/iframe.html?id=pageforge-original-page-composition--empty) | `/iframe.html?id=pageforge-original-page-composition--empty` | Open About with no placements. | The shell still renders. No blank section headings or links appear inside Main. | Storybook build passed. |
 | 6 | [Change the layout](http://localhost:6006/iframe.html?id=pageforge-original-page-composition--layout-change) | `/iframe.html?id=pageforge-original-page-composition--layout-change` | In **Page layout**, choose **Flow**. Cancel once, then choose Flow and activate **Move and switch**. | Cancel restores Split Scroll. Confirmation moves Aside into Main, keeps section order and restores focus to the selector. | The layout operation unit test passed. |
+| 7 | [Fixture sites](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]/preview` and `/[handle]` | Run `PageDocument.test.tsx` with serialized original layouts and a grouped page, then `public-release.test.ts` with an unsupported page or section version. | Eligible owner and guest markup matches after reload. An unreadable published route stops at 404 without displaying a portfolio or collection. A missing site can still serve a portfolio. | Passed locally with fixture content. The layout kept a neutral language or the valid home language. Service errors still surfaced. A hosted malformed release is **Not run**. |
+| 8 | [Open Sites](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]` | Run `read-builder-page.test.ts` with a newer stored record and check save rejection in the draft tests. | The owner gets recovery instead of an empty editable page. Saving cannot replace unreadable data. | Passed with stubbed reads. The browser fixture also reopened Home, About and the saved FAQ. |
 
 ### Contract and automated checks
 
