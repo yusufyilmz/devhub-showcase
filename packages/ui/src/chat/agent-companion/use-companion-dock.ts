@@ -4,6 +4,8 @@ import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from 
 
 import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 
+import { clampLauncherSize } from "./sizing";
+
 type Layout = NonNullable<ReturnType<typeof companionStorage.readLayout>>;
 type Gesture = {
   pointer: number;
@@ -18,7 +20,6 @@ type Gesture = {
 const margin = 16;
 const launcherSelector = '[data-slot="agent-companion-launcher"]';
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const clampSize = (size: number) => clamp(Math.round(size), 48, 208);
 
 /**
  * Position, docking side and size of the floating companion. Drag moves it, the resize
@@ -29,6 +30,7 @@ export function useCompanionDock(
   agent: string,
   floating: boolean,
   defaultSide: "left" | "right" = "right",
+  initialSize?: number,
 ) {
   const restingX = defaultSide === "right" ? 1 : 0;
   const [layout, setLayout] = useState<Layout>();
@@ -79,7 +81,7 @@ export function useCompanionDock(
   function nextLayout(event: PointerEvent<HTMLElement>, active: Gesture): Layout {
     const dx = event.clientX - active.x;
     const dy = event.clientY - active.y;
-    if (active.resize) return { ...(layout ?? current), size: clampSize(active.size - dy) };
+    if (active.resize) return { ...(layout ?? current), size: clampLauncherSize(active.size - dy) };
     const viewport = document.documentElement;
     return {
       ...layout,
@@ -128,8 +130,8 @@ export function useCompanionDock(
   }
 
   function resizeBy(delta: number) {
-    const size = launcherWidth() || current.size || 84;
-    if (size) save({ ...current, size: clampSize(size + delta) });
+    const size = launcherWidth() || current.size || initialSize;
+    if (size) save({ ...current, size: clampLauncherSize(size + delta) });
   }
 
   return {

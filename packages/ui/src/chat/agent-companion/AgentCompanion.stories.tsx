@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, waitFor } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { ThemeScope } from "../../theme/theme-scope";
 import type { AgentAvatarActivity } from "../agent-avatar";
@@ -92,6 +92,7 @@ function Draft() {
 
 /** At rest: the robot floats and waves. Hover or focus it to see its name. */
 export const Default: Story = {
+  args: { size: 60 },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Open Studio assistant" }));
     await expect(args.onOpen).toHaveBeenCalledTimes(1);
@@ -279,13 +280,20 @@ export const PortfolioLink: Story = {
 };
 
 export const CompactDock: Story = {
-  args: { placement: "floating", size: 84, zoomControls: true },
-  parameters: { layout: "fullscreen" },
+  args: { placement: "floating", size: undefined, zoomControls: true },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=4390-5924",
+    },
+    layout: "fullscreen",
+  },
   play: async ({ canvas, userEvent }) => {
+    const launcher = canvas.getByRole("button", { name: "Open Studio assistant" });
+    await expect(launcher).toHaveStyle({ height: "60px", width: "60px" });
     await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }));
+    await expect(launcher).toHaveStyle({ width: "76px" });
     await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
-    await waitFor(() =>
-      expect(canvas.getByRole("button", { name: "Open Studio assistant" })).toBeVisible(),
-    );
+    await expect(launcher).toHaveStyle({ width: "60px" });
   },
 };

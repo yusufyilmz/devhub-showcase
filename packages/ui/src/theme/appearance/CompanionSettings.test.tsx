@@ -20,16 +20,30 @@ describe("companion settings", () => {
       render(
         <>
           <CompanionSettings />
-          <AgentCompanion agent="studio" size={84} zoomControls />
+          <AgentCompanion agent="studio" zoomControls />
         </>,
       );
+      expect(screen.getByRole("status").textContent).toBe("60 px");
       fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
-      expect(companionStorage.readLayout("studio")?.size).toBe(100);
+      expect(screen.getByRole("status").textContent).toBe("76 px");
       fireEvent.click(screen.getByRole("button", { name: "Hide companion" }));
       expect(screen.queryByRole("button", { name: "Open Studio assistant" })).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: "Show companion" }));
       expect(screen.getByRole("button", { name: "Open Studio assistant" })).toBeTruthy();
-      expect(companionStorage.readLayout("studio")?.size).toBe(100);
+      expect(companionStorage.readLayout("studio")?.size).toBe(76);
     },
   );
+
+  it("uses a saved size even when it matches the previous default", () => {
+    companionStorage.writeLayout("studio", { size: 84, x: 0, y: 1 });
+    render(
+      <>
+        <CompanionSettings />
+        <AgentCompanion agent="studio" zoomControls />
+      </>,
+    );
+    expect(screen.getByRole("status").textContent).toBe("84 px");
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    expect(screen.getByRole("status").textContent).toBe("100 px");
+  });
 });

@@ -5,6 +5,13 @@ import { useMessages } from "@shared/i18n/react";
 import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 
 import { Button } from "../../actions/button";
+import {
+  clampLauncherSize,
+  compactLauncherSize,
+  launcherZoomStep,
+  maxLauncherSize,
+  minLauncherSize,
+} from "../../chat/agent-companion/sizing";
 
 export function CompanionSettings() {
   const copy = useMessages().chat.companion;
@@ -14,7 +21,7 @@ export function CompanionSettings() {
     refresh();
     return accountPreferenceSession.subscribe(refresh);
   }, []);
-  const size = layout?.size ?? 84;
+  const size = layout?.size ?? compactLauncherSize;
   function change(patch: { hidden?: boolean; size?: number }) {
     companionStorage.writeLayout("studio", { x: 1, y: 1, ...layout, ...patch });
   }
@@ -30,8 +37,8 @@ export function CompanionSettings() {
       </Button>
       <Button
         aria-label={`${copy.settings} −`}
-        disabled={size <= 48}
-        onClick={() => change({ size: Math.max(48, size - 16) })}
+        disabled={size <= minLauncherSize}
+        onClick={() => change({ size: clampLauncherSize(size - launcherZoomStep) })}
         size="sm"
         type="button"
         variant="ghost"
@@ -41,8 +48,8 @@ export function CompanionSettings() {
       <output className="text-sm tabular-nums">{size} px</output>
       <Button
         aria-label={`${copy.settings} +`}
-        disabled={size >= 208}
-        onClick={() => change({ size: Math.min(208, size + 16) })}
+        disabled={size >= maxLauncherSize}
+        onClick={() => change({ size: clampLauncherSize(size + launcherZoomStep) })}
         size="sm"
         type="button"
         variant="ghost"

@@ -123,7 +123,6 @@ export const JobMatches: Story = {
       scope: "demo",
     }),
     scope: "demo",
-    size: 84,
     zoomControls: true,
   },
   beforeEach: () => {
