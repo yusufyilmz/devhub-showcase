@@ -11,6 +11,7 @@ import { cn } from "@shared/theme/cn";
 
 import { Button } from "../../actions/button";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
+import { compactLauncherSize, launcherZoomStep } from "./sizing";
 import { useCompanionDock } from "./use-companion-dock";
 
 export type AgentCompanionProps = Omit<ComponentProps<"div">, "children"> & {
@@ -30,7 +31,7 @@ export type AgentCompanionProps = Omit<ComponentProps<"div">, "children"> & {
   onOpen?: () => void;
   /** Open a real link, retaining keyboard navigation and drag suppression. */
   href?: string;
-  /** Launcher size in pixels. Figma uses 60 and 84; the live default is 134 (60 beside a composer). */
+  /** Initial size in pixels. Floating Studio and composer launchers start at 60. Saved sizes win. */
   size?: number;
   /** Side a floating companion starts on before the visitor moves it. */
   defaultSide?: "left" | "right";
@@ -138,7 +139,7 @@ function Controls({ dock, extra, zoom }: { dock: Dock; extra?: ReactNode; zoom?:
         <ArrowLeftRight aria-hidden="true" className="size-[15px]" />
       </Button>
       {zoom ? (
-        ([-16, 16] as const).map((delta) => (
+        [-launcherZoomStep, launcherZoomStep].map((delta) => (
           <Button
             aria-label={delta > 0 ? copy.zoomIn : copy.zoomOut}
             data-slot="agent-companion-control"
@@ -159,12 +160,12 @@ function Controls({ dock, extra, zoom }: { dock: Dock; extra?: ReactNode; zoom?:
           data-control="resize"
           data-slot="agent-companion-control"
           onClick={(event) => {
-            if (!dock.suppressDragClick(event)) dock.resizeBy(16);
+            if (!dock.suppressDragClick(event)) dock.resizeBy(launcherZoomStep);
           }}
           onKeyDown={(event) => {
             if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
             event.preventDefault();
-            dock.resizeBy(event.key === "ArrowUp" ? 16 : -16);
+            dock.resizeBy(event.key === "ArrowUp" ? launcherZoomStep : -launcherZoomStep);
           }}
           onLostPointerCapture={dock.cancel}
           onPointerCancel={dock.cancel}
@@ -206,9 +207,10 @@ export function AgentCompanion({
   ...props
 }: AgentCompanionProps) {
   const floating = placement === "floating";
-  const dock = useCompanionDock(agent, floating, defaultSide);
+  const compact = placement === "composer" || (floating && agent === "studio");
+  const launcherSize = size ?? (compact ? compactLauncherSize : undefined);
+  const dock = useCompanionDock(agent, floating, defaultSide, launcherSize);
   if (floating && dock.current.hidden) return null;
-  const launcherSize = size ?? (placement === "composer" ? 60 : undefined);
 
   return (
     <div

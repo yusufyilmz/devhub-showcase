@@ -955,7 +955,7 @@ Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@sha
 - **Conversation details** use a small monospace note with a transparent background. An optional info button reveals the detail and closes it with Escape.
 - **Conversation layout** keeps 6px between the thread and composer. Scrollable threads use a short edge fade where there are more messages to reveal.
 - **Motion** uses a 200ms fade and 6px rise for new messages and notices. Respect reduced motion for entrances and the dots in `@shared/ui/chat-typing`.
-- **Companion** uses `@shared/ui/agent-companion` and `@shared/ui/agent-notice`. The notice carries `shadow-md`. Keep the wrapper transparent.
+- **Companion** uses `@shared/ui/agent-companion` and `@shared/ui/agent-notice`. The floating Studio launcher starts at [60 px](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=4390-5924) on the homepage and in Studio. The dock and Theme settings share a 16 px zoom step and a 48–208 px range. Preserve saved sizes and positions. The notice carries `shadow-md`. Keep the wrapper transparent.
 - **Neutral assistant** uses `agent="neutral"` on the avatar, companion or guided companion to omit the product badge and accessories. Supply the host’s translated name. Studio remains the default avatar.
 
 ### 09 Sections and page compositions

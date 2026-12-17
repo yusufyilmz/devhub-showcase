@@ -27,6 +27,13 @@ describe("Studio companion", () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
+  it.each([false, true])("starts at 60 px without a saved size, signed in %s", (signedIn) => {
+    const { container } = render(<StudioCompanion autoTips={false} signedIn={signedIn} />);
+    const dock = container.querySelector<HTMLElement>('[data-slot="agent-companion"]');
+    expect(dock?.style.getPropertyValue("--agent-launcher-size")).toBe("60px");
+    expect(dock?.style.getPropertyValue("--agent-custom-size")).toBe("");
+  });
+
   it("links to a read-only preview and pauses optional suggestions while typing", async () => {
     vi.useFakeTimers();
     render(

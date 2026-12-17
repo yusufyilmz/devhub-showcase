@@ -117,7 +117,6 @@ export function StudioCompanion({
       label={onLoginPage ? copy.examples : copy.open}
       notice={editor?.notice}
       scope={signedIn ? scope : "guest"}
-      size={84}
       zoomControls
     />
   );
