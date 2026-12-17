@@ -28,6 +28,12 @@ Use the [project roadmap](https://app.notion.com/p/30f31f7bdb5683029ca18143e0f65
 
 **Shared UI — [PFG-030](https://app.notion.com/p/42b31f7bdb5681d5bad8fd1337db67e5) and UI review.** Recheck PFG-002, PFG-004 and PFG-012 before accepting clean handles. Verify collisions, aliases and draft privacy in `apps/my-dev-studio/uitests/e2e/studio/pageforge/handle-paths.spec.ts`. Compare current imports and actual consumers against [UIV2-039](https://app.notion.com/p/43131f7bdb56813cabe9eba45dde5081), [UIV2-041](https://app.notion.com/p/43131f7bdb568177956ece906bb040d4) and [UIV2-042](https://app.notion.com/p/43131f7bdb5681c69bedc136fbd22d91). Record remaining defects against the owning UI pair. Keep UIV2-040 and the other product builds separate. Close each review only when its own acceptance criteria pass.
 
+**Shared UI recheck, 17 December.** The tracked workspace has one UI package. No source or manifest references to `@shared/ui_old` or `@shared/ui-v2` remain. The original PageComposition imports Section, Footer and Button from `@shared/ui`. ComposedSection imports Section, SectionBackground, Card, Gallery, ContentTabs and ThemeScope through the same public package. The public route also uses its Button. Export checks passed.
+
+- UIV2-039 still needs the wider consumer review across themes, devices and owner flows. No compatibility adapter is active in these paths.
+- UIV2-041 still needs the cross-category visual and keyboard review. The effects check found no unlisted gaps in 226 components. Three Services stories passed with no accessibility violations.
+- UIV2-042 still needs the final Code Connect and rollback review. Compare against the pre-retirement tree at `4297d90a` when testing rollback. Confirm installed app slug selection separately before closing PFG-030.
+
 ### 2. Make saved sections reliable
 
 **Readers first.** Review PFG-107–109 and PFG-129–133 plus PFG-142. Extend [PFG-134](https://app.notion.com/p/43131f7bdb5681499af1ca0d35fca995) and [PFG-144](https://app.notion.com/p/43431f7bdb5681af87a6fecbfc5a3376) from the current Section Builder SB3.1 checkpoint. Exercise old and composed documents in `packages/types/src/page/pageforge`, `packages/pageforge/src/sections/render.ts` and `packages/pageforge/src/editor/original/page-composition/PageComposition.tsx`. Compare private preview and public rendering. Unknown versions must leave the saved document intact.
@@ -71,7 +77,7 @@ Update the [manual testing guide](../../docs/testing/manual-testing.md#contents)
 ## Execution checklist
 
 - [x] **P1.1** Reconcile PFG-010 against the current desktop and mobile tests and document each remaining gap.
-- [ ] **P1.2** Verify handle isolation and identify the remaining shared UI review blockers.
+- [x] **P1.2** Verify handle isolation and identify the remaining shared UI review blockers.
 - [ ] **P2.1** Prove compatible section readers and recovery across every rendering path.
 - [ ] **P2.2** Verify atomic writes, retries, conflicts, private assets and undo against saved pages.
 - [ ] **P2.3** Attach the four fixture results to PFG-138 Gate A and its dependent cards.
@@ -88,3 +94,4 @@ Update the [manual testing guide](../../docs/testing/manual-testing.md#contents)
 | Task | Verified evidence |
 | --- | --- |
 | P1.1 | PFG-010 · Both Chromium projects passed the blank site journey on 17 December. Step 49 records keyboard reopening, both layouts, preview isolation, stale saves, guest access, restore, withdrawal and legacy links. The old browser launch blocker is cleared. PFG-029 visual approval and hosted access remain separate. |
+| P1.2 | PFG-030 · Both handle tests passed on desktop and phone. Two independent PostgreSQL 16 transactions confirmed one claim winner. The older UIV2-039 and UIV2-042 import notes are stale. This plan records current consumers, UIV2-041 evidence and the remaining review boundaries. |
