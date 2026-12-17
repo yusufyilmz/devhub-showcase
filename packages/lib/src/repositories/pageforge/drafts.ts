@@ -169,17 +169,17 @@ export class PageForgeDraftRepository {
     siteId?: string,
     request?: { id: string; selection: Json },
   ) {
-    if (template.resources) throw new PageForgePersistenceError("22023");
-    const { pages, settings, builderTheme } = pageForgeTransferDraftSchema.parse(template);
+    const { pages, settings, builderTheme, resources } =
+      pageForgeTransferDraftSchema.parse(template);
     const targetHandle = handle === undefined ? "" : pageForgeHandleSchema.parse(handle);
-    if (builderTheme || pages.some((page) => page.design)) {
-      if (!request || siteId || key !== "site-import@2")
+    if (resources || builderTheme || pages.some((page) => page.design)) {
+      if (!request || siteId || key !== (resources ? "site-import@3" : "site-import@2"))
         throw new PageForgePersistenceError("22023");
       return this.allocate(
         request.id,
-        "import-design",
+        resources ? "import-bundle" : "import-design",
         { handle: targetHandle, selection: request.selection },
-        { builderTheme, pages, settings },
+        { builderTheme, pages, settings, ...(resources && { resources }) },
       );
     }
     if (request)
