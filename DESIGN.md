@@ -399,7 +399,7 @@ The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Time
 
 On platform pages (`data-platform="mydevstudio"`), `portfolio/bundle.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/color/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
 
-Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/views`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
+Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/src/features`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
 
 #### Reference palette
 
@@ -505,7 +505,7 @@ Component and body type is Geist, loaded by the app root layout as `--font-geist
 
 The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 19, 20, 24, and 30px. The 11px eyebrow and 36px display sizes are fixed and are not multiplied. Section body copy uses `text-body` (`--text-body`, 15px); item titles use `text-item` (`--text-item`, 19px). Both follow the existing Small/Base/Large scale.
 
-`SectionHeading` separates semantic `level` (1/2/3) from visual `variant`. The default `standard` uses `text-section`, capped at 42px (`clamp(27px, 3vw, 42px)`). Approved editorial display headings are opt-in: `display-sm` caps at 52px, `display` at 60px, and `display-lg` at 64px. These viewport clamps do not multiply by the body text scale. Preserve intermediate approved Figma display sizes as art direction; they are not standard section headings or a claim that every composition ships in React. Published portfolio hero titles have their own `clamp(54px, 7vw, 110px)`, weight 600, and tracking `-0.07em` (other portfolio types use smaller clamps; see [PortfolioLayout](apps/my-dev-studio/views/pageforge/porfolio/published/PortfolioLayout.tsx)).
+`SectionHeading` separates semantic `level` (1/2/3) from visual `variant`. The default `standard` uses `text-section`, capped at 42px (`clamp(27px, 3vw, 42px)`). Approved editorial display headings are opt-in: `display-sm` caps at 52px, `display` at 60px, and `display-lg` at 64px. These viewport clamps do not multiply by the body text scale. Preserve intermediate approved Figma display sizes as art direction; they are not standard section headings or a claim that every composition ships in React. Published portfolio hero titles have their own `clamp(54px, 7vw, 110px)`, weight 600, and tracking `-0.07em` (other portfolio types use smaller clamps; see [PortfolioLayout](packages/pageforge/src/editor/portfolio/PortfolioLayout.tsx)).
 
 In `@shared/ui`, `layout="responsive"` picks the Figma mobile, desktop or wide size from the width of the heading's own column. The `theme-accent` second line, and the PageHeading `cinematic` and `standard-accent` accent lines, fade from the text colour into the theme colour; `landing` uses a solid mix of the two.
 
@@ -534,7 +534,7 @@ Saved Relaxed, Cozy, Wide, and Extra preferences resolve to Spacious.
 
 Fixed 40px spacing uses Tailwind's existing ten-unit step (`spacing/10` in Figma, `--spacing-10 = 10 × --spacing` in code). It remains 40px across density modes. Use `spacing/xl` for density-aware 24/32/40px spacing; do not bind a fixed Comfortable 40px padding to its 32px default. Invariant pill rounding uses the existing `--radius-full: 9999px`, mapped to `radius/full` in every Figma radius mode.
 
-Published portfolios ([PortfolioLayout](apps/my-dev-studio/views/pageforge/porfolio/published/PortfolioLayout.tsx)) are at most 1440px wide with 56px side padding (28px below 900px, 20px below 600px). Standard published `.folio-section` blocks use 56px vertical padding (38px below 600px). See [Published page chrome](#published-page-chrome) for heading and layout variants.
+Published portfolios ([PortfolioLayout](packages/pageforge/src/editor/portfolio/PortfolioLayout.tsx)) are at most 1440px wide with 56px side padding (28px below 900px, 20px below 600px). Standard published `.folio-section` blocks use 56px vertical padding (38px below 600px). See [Published page chrome](#published-page-chrome) for heading and layout variants.
 
 Disclosure indicators stay 44px and carousel controls 48px at every density.
 
@@ -1128,7 +1128,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 
 1. Search the [UI catalog](packages/ui/CATALOG.md) and check [public exports](packages/ui/package.json). Prefer `@shared/ui/button`, `@shared/ui/card`, `@shared/ui/header`, `@shared/ui/carousel`, `@shared/ui/empty-state`, `@shared/ui/skeleton`, `@shared/ui/dialog` and `@shared/ui/theme-scope`.
 2. Build shared primitives under the owning family in `packages/ui/src`. Put token definitions in `packages/theme/src/tokens`. Keep global styles shared.
-3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/views/<domain>`, shared sections and published compositions in `packages/ui/src/sections`. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
+3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/src/features/<domain>`, shared sections and published compositions in `packages/ui/src/sections`. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
 4. Storybook must cover default, hover/focus, disabled, loading, error and dark states for new shared controls. Keep examples fictional, accessible and independent of live provider credentials.
 5. For reusable compositional inspiration, use [Once UI blocks](https://docs.once-ui.com/basics/structure) conceptually, adapting to the current shared UI system rather than introducing a competing component library.
 
