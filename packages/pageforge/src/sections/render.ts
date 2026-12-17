@@ -6,20 +6,23 @@ type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
 export function renderSectionBody<T>(
   nodes: readonly PageForgeSectionNode[],
   render: {
-    group: (node: Group, children: T[]) => T;
-    block: (node: Exclude<PageForgeSectionNode, Group>) => T;
+    group: (node: Group, children: T[], visible: readonly PageForgeSectionNode[]) => T;
+    block: (node: Exclude<PageForgeSectionNode, Group>, parent?: Group) => T;
     device?: PageForgeDevice;
   },
 ): T[] {
-  const result: T[] = [];
-  for (const node of nodes) {
-    if (node.enabled === false || (render.device && node.visibility?.[render.device] === false))
-      continue;
-    result.push(
-      node.kind === "group"
-        ? render.group(node, renderSectionBody(node.children, render))
-        : render.block(node),
+  function visible(node: PageForgeSectionNode) {
+    return node.enabled !== false && (!render.device || node.visibility?.[render.device] !== false);
+  }
+  function visit(node: PageForgeSectionNode, parent?: Group): T {
+    if (node.kind !== "group") return render.block(node, parent);
+    // Keep collection labels paired with their rendered children after filtering.
+    const children = node.children.filter(visible);
+    return render.group(
+      node,
+      children.map((child) => visit(child, node)),
+      children,
     );
   }
-  return result;
+  return nodes.filter(visible).map((node) => visit(node));
 }

@@ -51,6 +51,9 @@ function fixture() {
       kind: "card",
       media: { alt: "Site-only photo", assetId: crypto.randomUUID() },
       title: "Private card",
+      titleSource: {
+        binding: { collection: "private", entry: "published", field: "title", kind: "post" },
+      },
     },
     {
       id: crypto.randomUUID(),
@@ -58,6 +61,12 @@ function fixture() {
       media: { alt: "Site-only photo", assetId: crypto.randomUUID() },
     },
     { id: crypto.randomUUID(), kind: "video", title: "Private video", youtubeId: "123456789ab" },
+    {
+      details: ["Private service detail"],
+      id: crypto.randomUUID(),
+      item: { title: "Private service" },
+      kind: "service",
+    },
   ];
   pageEditor.insertPageSection(page, section);
   const group = page.document.groups[0]!;
@@ -85,6 +94,7 @@ describe("portable page designs", () => {
       expect(file.version).toBe(2);
       const raw = JSON.stringify(file);
       expect(raw).not.toContain("binding");
+      expect(raw).not.toContain("titleSource");
       expect(raw).not.toContain("assetId");
       expect(raw).not.toContain("Site-only photo");
       expect(raw.includes("123456789ab")).toBe(content);
@@ -92,6 +102,7 @@ describe("portable page designs", () => {
       expect(raw).not.toContain("backgroundAssetId");
       expect(raw).not.toContain("Alex Rivera");
       expect(raw.includes("Private copy")).toBe(content);
+      expect(raw.includes("Private service detail")).toBe(content);
       if (!content) expect(raw.toLowerCase()).not.toContain("private");
       const copy = clonePageForgeDraft(readPageForgeTransfer(raw).draft);
       const page = copy.pages[0]!.design!;
@@ -180,7 +191,17 @@ describe("portable site resources", () => {
     expect(design.document.groups[0]!.backgroundAssetId).toBe(asset.id);
     expect(JSON.stringify(design.sections).split(asset.id)).toHaveLength(3);
     expect(JSON.stringify(design.sections)).toContain('"collection":"private"');
+    const card = design.sections[0]?.document;
+    if (card?.kind !== "composition") throw new Error("Missing section");
+    expect(card.content[2]).toMatchObject({
+      titleSource: { binding: { collection: "private", entry: "published", field: "title" } },
+    });
     expect(createPageForgeTransfer(copy, true)).toEqual(file);
+  });
+  it("rejects a missing card title reference even if the body source is available", () => {
+    const site = bundle();
+    site.resources.collections[0]!.entries.splice(1, 1);
+    expect(() => createPageForgeTransfer(site, true)).toThrow(/Missing linked collection entry/);
   });
   it("omits all private resources from configuration", () => {
     const file = createPageForgeTransfer(bundle(), false);

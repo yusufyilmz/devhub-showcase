@@ -264,6 +264,36 @@ describe("PageForge document preview", () => {
     page.document.theme = undefined;
     expect(render(page)).toMatch(/data-brand="copper"[^>]*data-font="serif"/);
   });
+  it("shows a readable fallback for missing sources even with blank authored body text", () => {
+    const content = grouped();
+    const doc = content.sections[1]?.document;
+    if (doc?.kind !== "composition") throw new Error("Missing section");
+    const binding = {
+      collection: "journal",
+      entry: "summer",
+      field: "summary",
+      kind: "post",
+    } as const;
+    doc.content = [
+      { binding, id: id(78), kind: "card", title: "Plans" },
+      { binding, body: "   ", id: id(79), kind: "text" },
+      { body: "", id: id(80), kind: "text" },
+    ];
+    for (const [language, message] of [
+      ["en", "Content unavailable."],
+      ["tr", "İçerik kullanılamıyor."],
+    ] as const) {
+      const html = renderToStaticMarkup(
+        <PageDocument
+          {...props}
+          assets={[id(8)]}
+          content={content}
+          settings={{ ...props.settings, language }}
+        />,
+      );
+      expect(html.split(message)).toHaveLength(3);
+    }
+  });
   it("inherits site defaults and resolves a visible field from an eligible entry only", () => {
     const content = grouped();
     const section = content.sections[1]?.document;

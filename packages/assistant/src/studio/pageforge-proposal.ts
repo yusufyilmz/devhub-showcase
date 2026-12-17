@@ -13,7 +13,7 @@ import {
 
 import { AssistantService } from "../generation/provider";
 
-// The model proposes copy-only blocks; structured lists are authored in the editor.
+// The original site generator proposes copy-only blocks.
 const kinds = [
   "hero",
   "text",
@@ -29,6 +29,18 @@ const fields = {
   label: z.string().max(120),
 };
 const sectionWire = z.strictObject({ ...fields, ...metadata });
+const headingWire = z.strictObject({ ...metadata, heading: z.string().trim().min(1).max(120) });
+const compositionWire = headingWire.extend({
+  body: fields.body,
+  services: z
+    .array(
+      z.strictObject({
+        body: z.string().max(600),
+        title: z.string().trim().min(1).max(120),
+      }),
+    )
+    .max(6),
+});
 const block = z.strictObject({
   ...fields,
   kind: z.enum(kinds),
@@ -166,6 +178,20 @@ export class PageForgeProposalModel {
       signal,
     );
     return editPageForgeSectionCopy(selected, raw);
+  }
+
+  async composition(prompt: string, heading?: string, signal?: AbortSignal) {
+    const create = heading === undefined;
+    const raw = await this.generate(
+      JSON.stringify({ heading, request: prompt }),
+      create
+        ? "Draft one section with a heading and a short introduction. Include ordered services only when requested. Otherwise return an empty services array."
+        : "Revise only the selected heading, leaving its language unchanged unless requested.",
+      z.toJSONSchema(create ? compositionWire : headingWire),
+      signal,
+    );
+    if (create) return compositionWire.parse(raw);
+    return { ...headingWire.parse(raw), body: "", services: [] };
   }
 
   private async generate(

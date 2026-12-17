@@ -163,8 +163,13 @@ const longLines =
 
 export const CodeBlockLongLines: CodeBlockStory = {
   ...codeBlockStory,
-  args: { ...codeBlockStory.args, children: longLines },
+  args: { ...codeBlockStory.args, "aria-label": "Example component", children: longLines },
   decorators: [(Story) => <div className="max-w-sm">{<Story />}</div>],
+  play: async ({ canvas, userEvent }) => {
+    const region = canvas.getByRole("region", { name: "Example component" });
+    await userEvent.tab();
+    await expect(region.querySelector("pre")).toHaveFocus();
+  },
 };
 
 export const CodeBlockCopyCode: CodeBlockStory = {

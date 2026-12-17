@@ -56,7 +56,11 @@ function CopyCodeButton({ code }: { code: string }) {
 /** A keyboard-focusable, horizontally scrollable code sample with optional copying. */
 export function CodeBlock({ children, className, copyable = false, ...props }: CodeBlockProps) {
   return (
-    <section aria-label="Code sample" className="grid min-w-0 gap-xs" data-slot="code-block-region">
+    <section
+      aria-label={props["aria-label"] || "Code sample"}
+      className="grid min-w-0 gap-xs"
+      data-slot="code-block-region"
+    >
       <pre
         className={cn(
           "overflow-x-auto rounded-2xl bg-muted p-md font-mono text-sm leading-4.5 font-medium inset-ring inset-ring-border text-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",

@@ -75,7 +75,9 @@ async function pageCollections(siteId: string, pageId: string) {
 export async function readPageForgeBuilderPage(params: Params) {
   const context = await load(params, (drafts, scope) => drafts.readPage(scope));
   if ("unreadable" in context) return context;
-  const collections = context.design ? await pageCollections(context.siteId, context.pageId) : [];
+  const collections = context.designAvailable
+    ? await pageCollections(context.siteId, context.pageId)
+    : [];
   return { ...context, collections };
 }
 

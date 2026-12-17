@@ -43,7 +43,8 @@ export function resolveBoundText(
     (c) => c.kind === binding.kind && c.slug === binding.collection,
   );
   const entry = collection?.entries.find((e) => e.slug === binding.entry);
-  return entry?.[binding.field] ?? fallback;
+  const value = entry?.[binding.field];
+  return value?.trim() ? value : fallback;
 }
 
 export type PageRenderers<T> = {

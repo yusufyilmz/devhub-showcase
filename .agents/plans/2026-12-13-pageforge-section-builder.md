@@ -2,9 +2,17 @@
 
 **In progress · 13 December 2026 · based on `ba2f4dac`.** The goal is for an owner to start blank or from a preset, edit a section, undo, save, reopen it and see the same approved content on the published site.
 
-**Current focus · SB3.1–3.3.** See the [compatibility checks](#section-builder-compatibility--16-december-2026) before enabling more writers. The [Event options prototype](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3097-32545) is the reference for the Services group, layout switching, duplication, undo and JSON round trip in `packages/pageforge/src/sections/`.
+**Current focus · SB4 and SB5.** See the [connected editor checks](../../docs/testing/manual-testing.md#pageforge-section-authoring) and [migration register](../../docs/reference/section-builder-inventory.md). The [Event options prototype](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3097-32545) remains the reference for the Services group.
 
-This is the engineering workstream for the [Sections plan](2026-12-12-ui-sections.md). The [Editors plan](2026-12-12-ui-editors.md) owns controls and the [page plan](mydevstudio-page-creation-and-editing-plan.md) owns the broader creation journey. Use the existing [34 Section Builder tickets](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752), [epic and SB-R01–12](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [product requirements](https://app.notion.com/p/42b31f7bdb5681bfa0afc50523907a8a). Ticket IDs below identify the owners of the work.
+This is the engineering workstream for the [Sections plan](2026-12-12-ui-sections.md). The [Editors plan](2026-12-12-ui-editors.md) owns controls and the [page plan](mydevstudio-page-creation-and-editing-plan.md) owns the broader creation journey. Use the [33 DevHub tickets](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752), [epic and SB-R01–12](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [product requirements](https://app.notion.com/p/42b31f7bdb5681bfa0afc50523907a8a).
+
+## Connected editor · 17 December 2026
+
+The [PFG-139 handoff](https://app.notion.com/p/43131f7bdb56810a9fe2c5f1d91b681a) moved to the separate [Mezatonline backlog](https://app.notion.com/p/41f31f7bdb5680088a79de7c044be391) as [MT-127](https://app.notion.com/p/43931f7bdb5681dc8f0ccf98290abb0e), [MT-128](https://app.notion.com/p/43931f7bdb56814f9153c5415538bb0c) and [MT-129](https://app.notion.com/p/43931f7bdb56812d9feadd7d8fb2cdfc). These track marketplace structure, collections and authenticated cutover separately. Fitness stays in DevHub.
+
+- **Gate A.** [PR 263](https://github.com/yusufyilmz/devhub-showcase/pull/263) compares Services, Gallery, FAQ and Mixed with their public releases. The compatible reader, asset checks, lost-response retry and release isolation are covered locally. The Studio host uses `pageForgeSectionDraftSchema` from `@shared/types/page` and `createSectionPreset`, `copySection`, `applySectionCommands` and the proposal operations from `@shared/pageforge/sections`.
+- **Gate B.** The connected [Page Builder](../../packages/pageforge/src/editor/page-builder/PageBuilder.tsx) supplies the owner-approved assets, published collection fields, current revision, return focus and save action. Done groups the local section edits into one page change. Cancel restores the prior page. A duplicate receives new internal identities. The same [preview](../../packages/pageforge/src/editor/preview/PageDocument.tsx) consumes saved and released documents. Two pages, four presets, conflict recovery and collection withdrawal passed local desktop and phone fixture checks. Creation and heading review ran with simulated provider responses. A reusable private library remains with PFG-123.
+- **Adoption.** See the [per-family register](../../docs/reference/section-builder-inventory.md) for all 79 families, 142 mapped masters and 232 source files. The [release privacy migration](../../apps/my-dev-studio/supabase/migrations/20261217120000_pageforge_release_privacy.sql) filters hidden card content, withdrawn sources and anonymous image access on new and old releases. It was checked locally with owner, other-owner and anonymous queries. Hosted application is pending. A catalog example proves authored insertion only. The remaining review includes variant fidelity, live domain behavior, native design approval and deployed verification.
 
 ## Section Builder compatibility · 16 December 2026
 
@@ -137,7 +145,7 @@ Use the [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa03
 | [PFG-143](https://app.notion.com/p/43131f7bdb5681a3a982d2c1224708d1) reusable bodies | Add Quote, Facts, Metrics, Steps and Timeline as matched consumers need them. Preserve semantics and provenance. Verify two consumers per family or record a specific exception. |
 | [PFG-149](https://app.notion.com/p/43431f7bdb568197a5e3c979d5ef10de) Portfolio & Resume | 22 presets and 66 responsive examples. Preserve case studies, categorical language levels, real file permissions and publication actions. |
 | [PFG-150](https://app.notion.com/p/43431f7bdb56817eac2cc31deebfea57) Education & Learning | Four presets against eight source variants. Preserve program artwork, grouped academic terms, long titles and density. |
-| [PFG-139](https://app.notion.com/p/43131f7bdb56810a9fe2c5f1d91b681a) and [PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) | Reconcile app widgets and remaining SEC-CC-00–14 families. Document real consumers and permissions. Keep native approval, React behavior, Code Connect and retirement evidence separate. |
+| [PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) | Reconcile app widgets and remaining SEC-CC-00–14 families. Document real consumers and permissions. Keep native approval, React behavior, Code Connect and retirement evidence separate. |
 
 ## Verification and evidence
 
@@ -153,7 +161,7 @@ Focused tests cover the limits, all five layouts, atomic commands, nested ID rem
 | Integration | `pnpm exec vitest run --project @shared/lib --project my-dev-studio --project @shared/ui packages/lib/src/services/pageforge apps/my-dev-studio/src/features/pageforge apps/my-dev-studio/src/app/studio/sites packages/ui/src/sections packages/pageforge/src/editor/original/page-composition`. Verify reducer, compatibility, actions and assistant results. |
 | Local database | `pnpm devstudio:db:start` in a disposable local environment. Exercise migration, RPC, RLS, retry, approval and release reads with owner, other owner and visitor fixtures. Record actual SQL outcomes independently of mocked repositories. |
 | Browser | `pnpm storybook` and `pnpm --filter storybook-app exec storybook tools test run src/stories/pageforge-mockups/services-composition.stories.tsx` plus new pilot stories. Compare 1440/768/375px and narrow slots, long labels, light/dark/alternate theme, touch, keyboard, reduced motion and transparent contrast. Run `pnpm --filter my-dev-studio build:e2e` then `pnpm --filter my-dev-studio exec playwright test studio/pageforge --project=desktop-chromium --project=mobile-chromium` with new authoring fixtures. |
-| Workspace | `pnpm generate:catalogs`, `pnpm check:catalogs`, `pnpm check:exports`, `pnpm check:architecture`, `pnpm check:circular`, `pnpm check:docs`, `pnpm check:links`, `pnpm verify:affected`, `pnpm build:studio`, `pnpm build:storybook`. Verify actual package selection, affected marketplace checks at PFG-139 and `pnpm verify` before a PR. |
+| Workspace | `pnpm generate:catalogs`, `pnpm check:catalogs`, `pnpm check:exports`, `pnpm check:architecture`, `pnpm check:circular`, `pnpm check:docs`, `pnpm check:links`, `pnpm verify:affected`, `pnpm build:studio`, `pnpm build:storybook`. Verify actual package selection and `pnpm verify` before a PR. |
 
 Update [manual testing](../../docs/testing/manual-testing.md) and its contents with each changed flow. Record How to test on the existing tickets during implementation, including environment, revision, expected and actual results. Keep unavailable provider, hosted and visual checks marked **Not run**.
 
@@ -178,8 +186,8 @@ Update [manual testing](../../docs/testing/manual-testing.md) and its contents w
 - [x] **SB2.13** Check that the tool buttons stay in place when drawers slide in and out. Verify outside clicks, direct switching between preview items and nested dialogs.
 - [ ] **SB3.1** Integrate shared structure and legacy adapters across all rendering entry points. Verify old documents and unknown-version recovery.
 - [ ] **SB3.2** Prove reader, SQL, asset, release and revision compatibility locally before enabling composed writes.
-- [ ] **SB3.3** Record Gate A evidence for Services, Gallery, FAQ and mixed content.
-- [ ] **SB4.1** Integrate the reviewed focused editor and its shared AI review flow with one Studio draft.
+- [x] **SB3.3** Record Gate A evidence for Services, Gallery, FAQ and mixed content.
+- [x] **SB4.1** Integrate the focused editor and its shared AI review flow with one Studio draft. Live provider verification is pending.
 - [ ] **SB4.2** Pass Gate B across two pages, including compact selection, conflict recovery and AI creation and editing. Hand off draft copy behavior and the preset contract to Page Builder and PFG-123.
 - [ ] **SB5.1** Reconcile each approved template category and recurring body in its owning ticket.
-- [ ] **SB5.2** Verify marketplace consumers, remaining migration rows, workspace checks, manual guides and rollout readiness.
+- [ ] **SB5.2** Verify remaining DevHub migration rows, workspace checks, manual guides and rollout readiness.

@@ -1,3 +1,4 @@
+import { premiumAiConfigured } from "@shared/billing/server";
 import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
 
 import { DesignBuilder } from "@/features/pageforge/page-builder/DesignBuilder";
@@ -9,6 +10,9 @@ import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
 
 import { setEditorImageApproval } from "../../../actions";
 import { loadPageDraftAction, saveDesignAction, savePageDraftAction } from "./actions";
+import { acceptSectionAction, proposeSectionAction } from "./section-actions";
+
+export const maxDuration = 60;
 
 export default async function EditPage({
   searchParams,
@@ -24,7 +28,8 @@ export default async function EditPage({
   }
   const { collections, design, designAvailable, site, page, pages, siteId, pageId } = result;
   const assets = await (await getPageForgeReleases()).listAssets(siteId);
-  if (design || (designAvailable && (await searchParams).builder !== "original"))
+  if (design || (designAvailable && (await searchParams).builder !== "original")) {
+    const scope = { base: page.revision, pageId, siteId };
     return (
       <DesignBuilder
         assets={assets.filter((a) => a.status !== "revoked")}
@@ -33,11 +38,20 @@ export default async function EditPage({
         pageId={pageId}
         pages={pages}
         save={saveDesignAction.bind(null, siteId, pageId)}
+        sectionAssistant={
+          premiumAiConfigured()
+            ? {
+                accept: acceptSectionAction.bind(null, scope),
+                propose: proposeSectionAction.bind(null, scope),
+              }
+            : undefined
+        }
         settings={site.settings}
         siteId={siteId}
         snapshot={design}
       />
     );
+  }
   return (
     <PageBuilder
       approveImage={setEditorImageApproval.bind(null, siteId)}

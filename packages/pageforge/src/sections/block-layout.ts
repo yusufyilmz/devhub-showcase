@@ -27,6 +27,7 @@ function inColumns(parent?: Group) {
 }
 
 export function availableSides({ siblings, depth, parent }: Location): Side[] {
+  if (parent?.collection) return [];
   if (inColumns(parent)) return depth < pageForgeSectionLimits.depth ? ["above", "below"] : [];
   const sides: Side[] = [];
   if (siblings.length < pageForgeSectionLimits.children) sides.push("above", "below");

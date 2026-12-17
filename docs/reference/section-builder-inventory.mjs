@@ -1,0 +1,347 @@
+// Run from the repository root with full history. See section-builder-inventory.md.
+import { deepStrictEqual, ok, strictEqual } from "node:assert";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { basename } from "node:path";
+
+const base = "a33ccfe5437571806ff13a9ce8904a226191031d";
+const review = "d940422f0ab7485ef046df422ce9f1a57ee58cb9";
+const final = "6131d196ee6b4f9bb6c83f30af8e6264f97c07bd";
+const merge = "a14674ad32a9bea4099e0fffcc88d6e2b7b5003d";
+const root = "packages/ui/src/sections/";
+const portfolio = "packages/pageforge/src/editor/portfolio/";
+const read = (file) => readFileSync(file, "utf8");
+const git = (...args) =>
+  execFileSync("git", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 })
+    .trimEnd()
+    .split("\n");
+const digest = (paths) =>
+  createHash("sha256")
+    .update(`${[...paths].sort().join("\n")}\n`)
+    .digest("hex");
+
+function changes(revision) {
+  return new Map(
+    git("diff", "--name-status", "-M50%", "-l0", base, revision).map((line) => {
+      const [status, from, to] = line.split("\t");
+      return [to ?? from, { previous: to ? from : undefined, status }];
+    }),
+  );
+}
+const draft = changes(review);
+const merged = changes(final);
+deepStrictEqual(git("show", "-s", "--format=%P", merge), [`${base} ${final}`]);
+deepStrictEqual([draft.size, merged.size], [821, 849]);
+// GitHub PR #233 file API and Notion source inventory. Sorted UTF-8 paths, each ending in LF.
+strictEqual(
+  digest(merged.keys()),
+  "22af99f647629c76e8c473b8577fec3671957df06f27879b9841efa7f9ef6f90",
+);
+ok([...draft.keys()].every((path) => merged.has(path)));
+
+function role(path) {
+  if (!path.startsWith(root)) return "outside sections";
+  if (path.endsWith(".figma.ts")) return "mapping";
+  if (path.endsWith(".stories.tsx")) return "story";
+  if (/\.test\.tsx?$/.test(path)) return "test";
+  if (/\/index\.tsx?$/.test(path)) return "entry point";
+  if (path.endsWith(".tsx")) return "implementation";
+  if (path.endsWith(".css")) return "style";
+  if (path.endsWith(".svg")) return "asset";
+  return "support";
+}
+const changesAfterReview = new Set(git("diff", "--name-only", review, final));
+const paths = [...merged].map(([path, { status, previous }]) => ({
+  changedAfterReview: changesAfterReview.has(path),
+  current: status === "D" ? null : path,
+  final: status,
+  lineage: [],
+  path,
+  previous,
+  review: draft.get(path)?.status,
+  role: role(path),
+}));
+// Follow each integration step. A direct diff misses the temporary ui_old paths.
+const tracked = new Map(paths.filter((row) => row.current).map((row) => [row.path, row]));
+let commit;
+for (const line of git(
+  "log",
+  "--first-parent",
+  "--reverse",
+  "--name-status",
+  "-M50%",
+  "-l0",
+  "--format=!%H",
+  `${merge}..HEAD`,
+)) {
+  if (line.startsWith("!")) commit = line.slice(1);
+  const [status, from, to] = line.split("\t");
+  const row = tracked.get(from);
+  if (!row || (status !== "D" && !status.startsWith("R"))) continue;
+  tracked.delete(from);
+  row.lineage.push({ commit, to: to ?? null });
+  row.current = to ?? null;
+  if (to) tracked.set(to, row);
+}
+for (const row of paths) {
+  row.disposition = !row.current
+    ? row.final === "D"
+      ? "removed in PR"
+      : "removed later"
+    : !existsSync(row.current)
+      ? "missing in checkout"
+      : row.current === row.path
+        ? "same path"
+        : "renamed";
+}
+const sources = paths.filter((row) => row.role === "implementation" && row.final !== "D");
+const removed = paths.filter((row) => row.role === "implementation" && row.final === "D");
+deepStrictEqual([sources.length, removed.length], [232, 8]);
+strictEqual(
+  digest(sources.map((row) => row.path)),
+  "b2b2ebdcc0b3984937acead5d12bc89defce16e7d1b59e6a1a7c0fba9196c1f5",
+);
+for (const row of removed) {
+  row.candidates = sources
+    .filter((s) => basename(s.path) === basename(row.path))
+    .map((s) => s.path);
+  strictEqual(row.candidates.length, 1);
+}
+
+// Join the original catalog by mapping file, then by the explicit source metadata.
+// Several layouts use the same component, so filename matching alone loses masters.
+const headers = new Map();
+for (const line of git("grep", "-E", "^// (url|source|component)=", review, "--", root)) {
+  const [, file, key, value] = line.match(/^[^:]+:([^:]+):\/\/ (\w+)=(.*)$/);
+  if (!headers.has(file)) headers.set(file, {});
+  headers.get(file)[key] = value;
+}
+const families = [];
+let owner;
+let name;
+for (const line of git(
+  "grep",
+  "-h",
+  "-E",
+  "^(# |### |\\[Figma family\\]|\\| .*\\.figma\\.ts)",
+  review,
+  "--",
+  ".agents/plans/figma-section-catalog/*.md",
+)) {
+  if (line.startsWith("# 03.")) owner = line.slice(2);
+  if (line.startsWith("### ")) name = line.slice(4);
+  if (line.startsWith("[Figma family]")) {
+    const [, id, dir] = line.match(/node-id=([\d-]+).*?(packages\/ui\/src\/sections\/[^@]+\/)/);
+    families.push({ dir, id, masters: [], name, owner });
+  }
+  if (!line.startsWith("| ")) continue;
+  const [, label, id, file] = line.match(
+    /^\| \[(.*?)\].*?node-id=([\d-]+).*?\((?:\.\.\/)+(packages\/ui\/src\/sections\/[^)]+\.figma\.ts)\)/,
+  );
+  const { url, source, component } = headers.get(file);
+  ok(url.endsWith(`node-id=${id}`) && source.startsWith(families.at(-1).dir), file);
+  families.at(-1).masters.push({ component, file, id, label, source });
+}
+families.sort((a, b) => a.owner.localeCompare(b.owner));
+const masters = families.flatMap((f) => f.masters);
+const direct = new Set(masters.map((m) => m.source));
+strictEqual(new Set(families.map((f) => f.id)).size, 79);
+strictEqual(new Set(masters.map((m) => m.id)).size, 142);
+ok(masters.every((m) => draft.has(m.file)));
+deepStrictEqual(
+  [new Set(families.map((f) => f.owner)).size, families.length, masters.length, direct.size],
+  [15, 79, 142, 134],
+);
+strictEqual(digest(direct), "a6b5b836d245f7dd5544b572b5a782a2ca1e519c666a68b3f05da726d81b47c7");
+// Notion's family register lists category, family, master count and source directory.
+strictEqual(
+  digest(families.map((f) => [f.owner, f.name, f.masters.length, f.dir].join("|"))),
+  "0ab55c20cd5a0b53fcd04519e94aa8a340d37d21e0cfefd0afbaf5c9f98a85ca",
+);
+const mappings = paths.filter((row) => row.role === "mapping" && row.final !== "D");
+for (const row of mappings) {
+  row.mapping = headers.get(row.path);
+  row.catalog = masters.some((m) => m.file === row.path);
+}
+deepStrictEqual(
+  mappings
+    .filter((m) => !m.catalog)
+    .map((m) => basename(m.path))
+    .sort(),
+  ["BlogPageSection.figma.ts", "SectionFrame.figma.ts"],
+);
+
+// Evidence of an import or a starter is deliberately separate from behavior and design checks.
+const renderer = read(`${portfolio}sections/RenderSection.tsx`);
+const imports = new Map(
+  [...renderer.matchAll(/import \{ (\w+) \} from "\.\/([^"]+)"/g)].map(([, symbol, file]) => [
+    symbol,
+    `${portfolio}sections/${file}.tsx`,
+  ]),
+);
+const adapters = [...renderer.matchAll(/^ {2}"?([\w-]+)"?: (\w+),$/gm)].map(([, key, symbol]) => ({
+  file: imports.get(symbol),
+  key,
+}));
+ok(adapters.length && adapters.every((a) => a.file && existsSync(a.file)));
+const starters = read("packages/pageforge/src/sections/catalog.ts");
+const originalNames = [...starters.matchAll(/^ {2}"([^"]+)",$/gm)].map(([, label]) => label);
+const catalog = read("packages/pageforge/src/sections/catalog-recipes.ts");
+const recipeList = catalog.match(/const recipes: Recipe\[\] = \[([\s\S]*?)\];/)[1];
+function entries(list, sourceFile) {
+  const found = [...list.matchAll(/\{[^{}]*\bsource: "([^"]+)"[^{}]*\}/g)];
+  strictEqual(found.length, [...list.matchAll(/\bsource:/g)].length, sourceFile);
+  return found.map(([recipe, key]) => ({
+    key,
+    name: recipe.match(/kind: "([^"]+)"/)[1],
+    sourceFile,
+  }));
+}
+const recipes = entries(recipeList, "catalog-recipes.ts");
+// Explicit story provenance for authored examples outside the current renderer registry.
+// The coaching starter has no historical workout or training log counterpart.
+const archivedStories = {
+  "case-study": "CaseStudySection",
+  courses: "ResearchTeachingSection",
+  "editorial-services": "ServicesSection",
+  events: "EventListingsSection",
+  "featured-program": "ProgramsSection",
+  languages: "Languages",
+  programs: "ProgramsSection",
+  research: "ResearchTeachingSection",
+  "service-cards": "ServicesSection",
+  "service-index": "ServicesSection",
+  "service-packages": "ServicesSection",
+  "weekly-sessions": "EventScheduleSection",
+  workshop: "OfferComparisonSection",
+};
+const comparisonStories = {
+  "Plan comparison": "PlansSection",
+  "Pricing comparison": "PricingSection",
+};
+for (const recipe of recipes) {
+  if (["programme", "subscription", "tickets"].includes(recipe.key)) {
+    recipe.modeledOn = "plans";
+  }
+  const story = comparisonStories[recipe.name] ?? archivedStories[recipe.key];
+  if (!story) continue;
+  const matches = paths.filter(
+    (p) => p.final !== "D" && basename(p.path) === `${story}.stories.tsx`,
+  );
+  strictEqual(matches.length, 1, story);
+  recipe.story = matches[0].path;
+}
+ok(recipes.length && starters.includes("catalogRecipes("));
+// Public samples have independent, literal family keys. No app data or provider is inferred.
+const samples = [];
+for (const [file, name] of [
+  ["public-examples.ts", "publicEditorialRecipes"],
+  ["sample-content.ts", "sampleRecipes"],
+]) {
+  ok(recipeList.includes(`...${name}`), name);
+  const list = read(`packages/pageforge/src/sections/${file}`)
+    .split(`export const ${name} = [`)[1]
+    .split("] as const")[0];
+  for (const sample of entries(list, file)) {
+    const slug = sample.key === "weekly-planner" ? "task-planner" : sample.key;
+    const family = families.find((f) => basename(f.dir) === slug);
+    ok(family, sample.key);
+    samples.push({ ...sample, family: family.id });
+  }
+}
+const checkout = git("ls-files", "--", "packages", "apps");
+const support = {
+  "faq.tsx": "packages/ui/src/platform/home-section/HomeFAQSection.tsx",
+  "hero.tsx": "packages/ui/src/platform/home-section/HomeHeroSection.tsx",
+  "renderers.tsx": `${portfolio}sections/RenderSection.tsx`,
+  "section-content-frame.tsx": `${portfolio}sections/frame/section-frame.tsx`,
+};
+for (const row of sources) {
+  row.family = families.find((f) => row.path.startsWith(f.dir))?.id;
+  row.class = !row.family
+    ? "support"
+    : direct.has(row.path)
+      ? "direct"
+      : row.path.endsWith("/BlogPageSection.tsx")
+        ? "extra blog mapping"
+        : "other family source";
+  if (!row.current)
+    row.candidates = support[basename(row.path)]
+      ? [support[basename(row.path)]]
+      : checkout.filter((p) => basename(p) === basename(row.path));
+  const targets = row.current ? [row.current] : row.candidates;
+  row.aliases = adapters.filter((a) => targets.includes(a.file)).map((a) => a.key);
+}
+strictEqual(sources.filter((s) => s.class === "support").length, 6);
+const recipeGroups = {
+  "authored sample": "@shared/pageforge/sections",
+  "authored starter": "@shared/pageforge/sections",
+  "portfolio renderer": "@shared/pageforge/portfolio/ui",
+  "retained source": "@shared/pageforge/portfolio/section-catalog",
+};
+for (const family of families) {
+  const members = sources.filter((s) => s.family === family.id);
+  ok(members.length > 0, family.dir);
+  family.sources = members.map((s) => s.path);
+  family.traced = members.filter((s) => s.current).length;
+  family.aliases = members.flatMap((s) => s.aliases);
+  family.recipes = recipes.filter(
+    (recipe) =>
+      family.aliases.includes(recipe.modeledOn ?? recipe.key) ||
+      recipe.story?.startsWith(family.dir),
+  );
+  family.samples = samples.filter((s) => s.family === family.id);
+  family.starters = originalNames.filter((label) => family.name === label);
+  family.evidence =
+    family.recipes.length || family.starters.length
+      ? "authored starter"
+      : family.samples.length
+        ? "authored sample"
+        : family.aliases.length
+          ? "portfolio renderer"
+          : family.traced
+            ? "retained source"
+            : "unresolved";
+  family.consumer =
+    family.name === "Reviews" && family.evidence === "retained source"
+      ? "@shared/ui/review-section"
+      : (recipeGroups[family.evidence] ?? null);
+}
+const scope = paths.filter((s) => s.path.startsWith(root));
+const reviewed = scope.filter((s) => s.review);
+deepStrictEqual(
+  [reviewed.length, scope.length, paths.filter((s) => s.previous).length],
+  [752, 753, 447],
+);
+function tally(rows, key) {
+  const counts = {};
+  for (const row of rows) counts[row[key]] = (counts[row[key]] ?? 0) + 1;
+  return counts;
+}
+const summary = {
+  catalog: originalNames.length + recipes.length + samples.length,
+  checkout: git("rev-parse", "HEAD")[0],
+  draft: draft.size,
+  families: tally(families, "evidence"),
+  files: tally(scope, "disposition"),
+  finalSections: scope.length,
+  mappings: tally(mappings, "disposition"),
+  masters: masters.length,
+  merged: merged.size,
+  recipes: recipes.length + samples.length,
+  removed: removed.length,
+  reviewedSections: reviewed.length,
+  samples: samples.length,
+  sourceRoles: tally(sources, "class"),
+  sources: tally(sources, "disposition"),
+  unmatchedOriginals: originalNames.filter(
+    (name) => !families.some((f) => f.starters.includes(name)),
+  ),
+  unmatchedRecipes: recipes.filter((r) => !families.some((f) => f.recipes.includes(r))),
+  unmatchedRenderers: adapters.filter((a) => !families.some((f) => f.aliases.includes(a.key))),
+};
+const report = process.argv.includes("--json")
+  ? { base, families, final, merge, paths, review, summary }
+  : summary;
+process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

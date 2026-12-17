@@ -167,9 +167,25 @@ export function StylePicker({
   );
 }
 
-type Diagram = "single" | "stack" | "row" | "grid" | "split" | "tight" | "normal" | "roomy";
+type Diagram =
+  | "masonry"
+  | "single"
+  | "stack"
+  | "row"
+  | "grid"
+  | "split"
+  | "tight"
+  | "normal"
+  | "roomy";
 export function LayoutSample({ layout, width }: { layout: Diagram; width?: number }) {
-  const count = layout === "single" ? 1 : layout === "split" ? 2 : layout === "grid" ? 4 : 3;
+  const count =
+    layout === "single"
+      ? 1
+      : layout === "split"
+        ? 2
+        : layout === "grid" || layout === "masonry"
+          ? 4
+          : 3;
   return (
     <span
       aria-hidden="true"
@@ -182,7 +198,10 @@ export function LayoutSample({ layout, width }: { layout: Diagram; width?: numbe
       }
     >
       {["a", "b", "c", "d"].slice(0, count).map((id) => (
-        <i key={id} />
+        <i
+          key={id}
+          style={layout === "masonry" && (id === "b" || id === "c") ? { height: "60%" } : undefined}
+        />
       ))}
     </span>
   );

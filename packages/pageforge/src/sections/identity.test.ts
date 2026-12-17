@@ -5,6 +5,28 @@ import { applySectionCommands } from "./commands";
 import { copySection, sectionReferences } from "./identity";
 
 describe("Section copies", () => {
+  it("keeps local title and summary references when duplicating cards and sections", () => {
+    const source = { collection: "news", entry: "spring", kind: "post" } as const;
+    const card = {
+      binding: { ...source, field: "summary" },
+      body: "Check back soon",
+      id: id(5),
+      kind: "card",
+      title: "Menu",
+      titleSource: { binding: { ...source, field: "title" } },
+    } as const;
+    const draft = applySectionCommands(services(), [
+      { index: 1, node: card, parentId: null, type: "insert" },
+      { id: card.id, ids: [id(6)], type: "duplicate" },
+    ]);
+    expect(draft.document.content.slice(1)).toEqual([card, { ...card, id: id(6) }]);
+    let next = 20;
+    const copy = copySection(draft, () => id(next++));
+    for (const item of copy.document.content.slice(1)) {
+      expect(item).toEqual({ ...card, id: item.id });
+      expect([card.id, id(6)]).not.toContain(item.id);
+    }
+  });
   it("remaps nested actions and internal links while retaining asset and page references", () => {
     const draft = applySectionCommands(services(), [
       {

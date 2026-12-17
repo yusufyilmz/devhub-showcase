@@ -28,6 +28,12 @@ describe("CodeBlock", () => {
     expect(region.querySelector("pre")?.getAttribute("tabindex")).toBe("0");
   });
 
+  it("uses each code sample's label for its region and keyboard target", () => {
+    render(<CodeBlock aria-label="Install dependencies">pnpm install</CodeBlock>);
+    const region = screen.getByRole("region", { name: "Install dependencies" });
+    expect(region.querySelector("pre")?.getAttribute("aria-label")).toBe("Install dependencies");
+  });
+
   it("copies the exact source and confirms success", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { clipboard: { writeText } });

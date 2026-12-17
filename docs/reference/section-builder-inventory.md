@@ -1,0 +1,95 @@
+# Section Builder migration register
+
+[PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) · 17 December 2026 · [Section Builder plan](../../.agents/plans/2026-12-13-pageforge-section-builder.md)
+
+**All 79 families have an editable example in the 109-entry catalog.** Of those families, 46 use existing starters, renderer examples or archived stories. The other 33 use fictional public content. Full variant compatibility, provider integration, design review and publication remain open.
+
+## Reproduce the register
+
+Run the [inventory check](section-builder-inventory.mjs) from the root of a full checkout. The first command verifies the baseline and prints counts. The second emits one record per family and path, including every master, source, prior filename, later rename or deletion, current candidate, renderer key and starter match.
+
+```sh
+node docs/reference/section-builder-inventory.mjs
+node docs/reference/section-builder-inventory.mjs --json > /tmp/section-builder-inventory.json
+```
+
+The check compares sorted path lists with SHA-256 digests from GitHub and the [Notion source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). It reads each [pinned category](https://github.com/yusufyilmz/devhub-showcase/tree/d940422f0ab7485ef046df422ce9f1a57ee58cb9/.agents/plans/figma-section-catalog), joins the master ID to its local mapping and uses the mapping's explicit source. Look up a family's `sources` or a master's `file` in `paths`. Each mapping's historical blob contains the original variant and property definitions. A path retained by Git can still have changed behavior.
+
+## Which revision counts
+
+[PR #233](https://github.com/yusufyilmz/devhub-showcase/pull/233) used base `a33ccfe5`. The [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) captured the draft at `d940422f`. The [second commit](https://github.com/yusufyilmz/devhub-showcase/commit/6131d196ee6b4f9bb6c83f30af8e6264f97c07bd) touched 31 paths, including three already in the draft. The final diff matches all 849 filenames returned by GitHub. Both diffs have 447 renames at 50% similarity.
+
+| Compared with base     | All paths | Section tree | Other paths | Surviving section mappings |
+| ---------------------- | --------: | -----------: | ----------: | -------------------------: |
+| Reviewed draft         |       821 |          752 |          69 |                        143 |
+| Merged head `6131d196` |       849 |          753 |          96 |                        144 |
+
+The final commit changed the Assistant Conversation and Offer Comparison mappings and added the previously unchanged Section Frame mapping to the diff. The family and implementation counts stayed constant. The remaining 27 additional paths cover shared UI, documentation and tooling. The report retains them under `outside sections`.
+
+Starting at merge `a14674ad`, the check follows first-parent renames through `ui_old`. At `e78c2cd3` plus the current editor changes, one of 753 section paths remains at its location, 214 moved, 16 were deleted by the PR and 522 were deleted later. For the other 96 paths the corresponding counts are 13, seven, one and 75. These are path dispositions. Replacement equivalence and retirement still need review.
+
+## Family evidence
+
+The first column corresponds to SEC-CC-00 through SEC-CC-14. **Traced** counts current Git-linked TSX paths out of each category's original family files. The six cross-category files are listed separately. Every family occurs once.
+
+- **Starter** means a matching [catalog entry](../../packages/pageforge/src/sections/catalog.ts) or a [recipe](../../packages/pageforge/src/sections/catalog-recipes.ts) using a [registered example](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) or [archived story](../../packages/pageforge/src/sections/catalog-examples.ts). The ten original choices are joined by 48 recipes using renderer keys, 13 based on historical stories, three additional authored plans and one independent Trainer programs recipe. The Pricing and Plan comparison entries correspond to the earlier PlanComparison stories, and Workshop comparison to TwoOffers. Subscription plans, Tickets and Programme are new examples.
+- **Public example** means an editable illustration made with [19 editorial recipes](../../packages/pageforge/src/sections/public-examples.ts) or [15 app examples](../../packages/pageforge/src/sections/sample-content.ts). Weekly planner also belongs to Task Planner, so these 34 additions represent 33 families. Each uses authored data. None grants access to a private workspace or connects a live provider.
+
+| Category | Task | Masters | Traced | Starter | Public example |
+| --- | --- | --: | --: | --- | --- |
+| 03.00 · Structure & Composition | [PFG-155](https://app.notion.com/p/43631f7bdb5681678746e145d5ffb7c5) | 8 | 8/13 | Heading, Rich Text, Accordion Section, Tabbed Section, Custom Content | — |
+| 03.01 · Services & Pricing | [PFG-145](https://app.notion.com/p/43431f7bdb5681449653da28ac475409), [PFG-146](https://app.notion.com/p/43431f7bdb568134a879ed437476d017), [PFG-147](https://app.notion.com/p/43431f7bdb56816f9cbeddf47a379ff5) | 9 | 6/16 | Services, Features, Pricing & Plans | — |
+| 03.02 · Introduction & Identity | [PFG-148](https://app.notion.com/p/43431f7bdb5681dfa41cf656f24893cc) | 10 | 11/18 | Hero, About, Profile, Team | Summary |
+| 03.03 · Portfolio & Resume | [PFG-149](https://app.notion.com/p/43431f7bdb568197a5e3c979d5ef10de) | 23 | 15/37 | Projects, Case Study, Experience, Education, Skills & Expertise, Languages, Timeline | Downloads, Project facts · Case study |
+| 03.04 · Media & Editorial | [PFG-156](https://app.notion.com/p/43631f7bdb5681cb8414e44532cfa6c3) | 15 | 16/32 | Showcase, Gallery, Video, Posts Grid, Blog Post | Social Feed, Article Content, Article intro · Reading layout |
+| 03.05 · Contact & Conversion | [PFG-157](https://app.notion.com/p/43631f7bdb5681c5b80dcfccde4a5481) | 10 | 8/17 | Contact Information, CTA, Social Links | Contact Form, Newsletter, Announcement |
+| 03.06 · Education & Learning | [PFG-150](https://app.notion.com/p/43431f7bdb56817eac2cc31deebfea57) | 4 | 0/4 | Programs, Research & Teaching | — |
+| 03.07 · Help & Reference | [PFG-158](https://app.notion.com/p/43631f7bdb56811dbc20c60b642529b5) | 9 | 12/18 | FAQ, How To, Quickstart, Legal Text, Table of Contents | — |
+| 03.08 · Tasks & Productivity | [PFG-159](https://app.notion.com/p/43631f7bdb56813aaac0cbc8bbfcb47d) | 13 | 3/15 | Dashboard Summary | Calendar, Task Planner, Board Collection, Kanban Board, Reminders, Notifications |
+| 03.09 · Commerce & Catalogs | [PFG-160](https://app.notion.com/p/43631f7bdb56814e9cccff970f80d4cb) | 12 | 2/14 | Product Grid, Menu, Property Listings | Product Detail, Collection Grid, Cart & Checkout, Order Summary |
+| 03.10 · Events & Booking | [PFG-161](https://app.notion.com/p/43631f7bdb568135a9aacabfd9ebcbb7) | 6 | 1/6 | Event Listings, Event Schedule, Booking Link | Event Detail |
+| 03.11 · Trust & Social Proof | [PFG-162](https://app.notion.com/p/43631f7bdb568134982efff02d276c06) | 7 | 11/15 | Testimonials, Clients, Credentials & Recognition, Stats | Reviews, Referrals |
+| 03.12 · Fitness & Nutrition | [PFG-163](https://app.notion.com/p/43631f7bdb56814382b6d36ecb2da689) | 7 | 0/10 | — | Fitness Metrics, Fitness Agenda, Fitness Week, Workout, Meal |
+| 03.13 · Jobs & Career | [PFG-164](https://app.notion.com/p/43631f7bdb5681c88c43ecd29d7f759d) | 6 | 3/8 | Job Listings | Job Tracker, Role overview, Job Detail |
+| 03.14 · Assistant & Chat | [PFG-165](https://app.notion.com/p/43631f7bdb56816fbf42f41d2126d6aa) | 3 | 0/3 | — | Assistant Conversation, Chat Welcome, AI Prompt Starter |
+
+The current `map` renderer falls outside the changed family files. The Work, Contact and Mixed starters have no one-to-one name match. Keep these visible in the [catalog](../../packages/pageforge/src/sections/catalog.ts) without assigning them additional historical master IDs.
+
+### Related work still requiring evidence
+
+- [CustomPortfolioSection](../../packages/pageforge/src/editor/portfolio/sections/configured/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../../packages/pageforge/src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../packages/ui/src/sections/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
+- Downloads, Contact Form, Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. File delivery, submissions, subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
+- Calendar, boards, notifications, chat, fitness and jobs use example copy. Existing routes such as `/studio/calendar`, `/studio/chat` and `/studio/jobs` need explicit adapter and privacy review before reusing account data on a site. Never infer permission to publish from an example.
+
+## Source and mapping outcomes
+
+| Reviewed TSX role                                 | Survived PR | Traced now | Deleted later |
+| ------------------------------------------------- | ----------: | ---------: | ------------: |
+| Named by the 142 catalog masters                  |         134 |         60 |            74 |
+| Other family helpers, editors and implementations |          91 |         35 |            56 |
+| Extra Blog Page mapping                           |           1 |          1 |             0 |
+| Shared or consumer support                        |           6 |          2 |             4 |
+| Total                                             |         232 |         98 |           134 |
+
+Of the 98 traced implementations, 96 moved to PageForge and two to shared Reviews. Thirteen deleted paths have same-name candidates. Nine candidate files supply active renderer keys (`shop-items`, `property`, `social-links`, `projects`, `technical-skills`, `plans`, `pricing`, `dashboard`, `testimonials`). These matches establish a current consumer. They still require comparison with prior variants and saved data. The four named support replacements below are tracked independently.
+
+All 144 historical local mapping paths were later removed. The [Blog Page](../../packages/pageforge/src/editor/portfolio/sections/blog-post/BlogPageSection.tsx) component still serves `blog-page`. Its extra local mapping `435-6933` differed from the catalog Blog Post master `2293-846`. Recheck current native masters, local mapping validation, remote association and authorized publication independently. No current Code Connect state was inferred from the old snippets.
+
+### Eight implementations removed in the PR
+
+The PR supplied same-name candidates for all eight paths. [StepList](../../packages/pageforge/src/editor/portfolio/sections/how-to/StepList.tsx) still serves the [steps renderer](../../packages/pageforge/src/editor/portfolio/sections/content/ItemCollections.tsx). [TeamSection](../../packages/pageforge/src/editor/portfolio/sections/team/TeamSection.tsx) serves `team`. The replacement paths for AssistantConversation, CollectionGridSection, EventDetailSection, JobTracker, BoardCollectionSection and RoleOverview were later deleted. All eight need explicit compatibility or retirement evidence. The report retains the original path and candidate for each.
+
+### Six shared outcomes
+
+| Original file | Current consumer or candidate | Remaining review |
+| --- | --- | --- |
+| `home-section/faq.tsx` | [HomeFAQSection](../../packages/ui/src/platform/home-section/HomeFAQSection.tsx) via `@shared/ui/home-section` | Compare prior semantics and localized answers. |
+| `home-section/hero.tsx` | [HomeHeroSection](../../packages/ui/src/platform/home-section/HomeHeroSection.tsx) in [HomePage](../../apps/my-dev-studio/src/features/platform/home/HomePage.tsx) | Compare responsive media and actions. |
+| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../apps/my-dev-studio/src/features/platform/home/SectionGallery.tsx) via `@shared/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
+| `renderers/renderers.tsx` | [RenderSection](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) | Compare saved renderer aliases and visibility. |
+| `section/section-content-frame.tsx` | [Portfolio SectionFrame](../../packages/pageforge/src/editor/portfolio/sections/frame/section-frame.tsx) and [composed sections](../../packages/pageforge/src/editor/preview/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
+| `studio/configured-section.tsx` | [ConfiguredSection](../../packages/pageforge/src/editor/portfolio/sections/configured/configured-section.tsx) via `@shared/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
+
+## Verification boundary
+
+The local [catalog](../../packages/pageforge/src/sections/catalog.test.ts), [live examples](../../packages/pageforge/src/editor/portfolio/section-catalog/LiveSectionPreview.test.tsx) and [registered sections](../../packages/pageforge/src/editor/portfolio/RegisteredSections.test.tsx) tests passed. They exercise example rendering, selected layouts, saved sections, anchors and hidden content. Full responsive, keyboard, theme, reduced-motion and permission checks across the pinned variants remain open. Track app data and provider eligibility in [PFG-139](https://app.notion.com/p/43131f7bdb56810a9fe2c5f1d91b681a). Mezatonline work belongs to MT-127 through MT-129.

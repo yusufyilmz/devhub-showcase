@@ -4,6 +4,7 @@ import type {
   PageForgeCollectionProjection,
   PageForgeDevice,
   PageForgePageDraft,
+  PageForgeSectionNode,
   PageForgeSectionTheme,
 } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
@@ -56,6 +57,34 @@ export function PageDocument({ ownerPreview, ...props }: Props) {
   }
 }
 
+// Number repeated landmarks in reading order without changing a copied heading or its links.
+function landmarkNumbers(content: Props["content"]) {
+  const numbers = new Map<string, number>();
+  if (content.document.schemaVersion !== 2) return numbers;
+  const counts = new Map<string, number>();
+  function visit(key: string, id: string) {
+    const occurrence = (counts.get(key) ?? 0) + 1;
+    counts.set(key, occurrence);
+    if (occurrence > 1) numbers.set(id, occurrence);
+  }
+  function block(node: PageForgeSectionNode) {
+    if (node.enabled === false) return;
+    if (node.kind === "group") node.children.forEach(block);
+    else if (node.kind === "gallery" || node.kind === "faq") visit(node.kind, node.id);
+  }
+  for (const row of content.document.groups)
+    for (const slot of row.slots)
+      for (const placement of slot.placements) {
+        if (!placement.visible) continue;
+        const doc = content.sections.find((item) => item.id === placement.sectionId)?.document;
+        if (doc?.kind !== "composition") continue;
+        const title = doc.header?.title;
+        if (title && doc.header?.enabled !== false) visit(`title:${title}`, placement.sectionId);
+        doc.content.forEach(block);
+      }
+  return numbers;
+}
+
 function renderDocument({
   content,
   assetUrl,
@@ -69,6 +98,7 @@ function renderDocument({
   tools,
   ...host
 }: Props) {
+  const landmarks = landmarkNumbers(content);
   return renderPage<ReactElement>(
     content,
     {
@@ -191,6 +221,7 @@ function renderDocument({
             collections={collections}
             device={device}
             hrefForPage={host.hrefForPage}
+            landmarks={landmarks}
             language={host.settings.language}
             padding={placement.presentation.padding && gaps[placement.presentation.padding]}
             section={section}

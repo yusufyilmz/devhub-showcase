@@ -1,8 +1,11 @@
 "use client";
 
+import { useState } from "react";
+
 import { useMessages } from "@shared/i18n/react";
 import type {
   PageForgeAsset,
+  PageForgeCollectionProjection,
   PageForgePageDraft,
   PageForgeSectionDraft,
   PageForgeSectionNode,
@@ -25,7 +28,9 @@ import { SelectField, SelectItem } from "@shared/ui/select";
 import { Switch } from "@shared/ui/switch";
 import { Textarea } from "@shared/ui/textarea";
 
-import { type BlockTarget, insertBlock, locate, removeBlock } from "../../sections/block-layout";
+import { type BlockTarget, insertBlock, locate } from "../../sections/block-layout";
+import { applySectionCommands } from "../../sections/commands";
+import { sectionReferences } from "../../sections/identity";
 import { BuilderDock } from "../shared/BuilderDock";
 import {
   appearanceTools,
@@ -38,18 +43,30 @@ import {
   VisualPicker,
 } from "../shared/DesignFields";
 import { SectionCatalog } from "../shared/SectionCatalog";
+import { BindingFields } from "./BindingFields";
+import { ActionFields, Choice, type Dispatch, ItemControls, MediaFields } from "./ContentControls";
+import { type SectionAssistant, SectionProposalReview } from "./SectionProposalReview";
+import { ServiceDetailsField, ServiceLayoutFields } from "./ServiceLayoutFields";
+import { SurfaceFields } from "./SurfaceFields";
 
 type Section = PageForgePageDraft["sections"][number];
+type EditorProps = {
+  collections?: readonly PageForgeCollectionProjection[];
+  run: Dispatch;
+};
+type Assisted = { sectionAssistant?: SectionAssistant; revision: number };
 function NodeFields({
+  collections,
+  run,
   node,
   refresh,
   assets,
-}: {
+}: EditorProps & {
   assets: PageForgeAsset[];
   node: PageForgeSectionNode;
   refresh: () => void;
 }) {
-  const labels = useMessages().studio.sectionLayouts;
+  const t = useMessages().studio.sectionTools;
   const body = node.kind === "service" ? node.item : node;
   return (
     <fieldset className="grid min-w-0 gap-sm">
@@ -61,6 +78,7 @@ function NodeFields({
           refresh();
         }}
       />
+      <BindingFields collections={collections} node={node} refresh={refresh} />
       {"title" in body && (
         <Field
           label="Title"
@@ -105,87 +123,77 @@ function NodeFields({
           />
         </label>
       )}
-      {(node.kind === "faq" || node.kind === "gallery") && (
-        <Label>
-          {node.kind === "faq" ? labels.faqLayout : labels.galleryLayout}
-          <SelectField
-            aria-label={node.kind === "faq" ? labels.faqLayout : labels.galleryLayout}
-            className="w-full"
-            onValueChange={(choice) => {
-              if (node.kind === "faq")
-                node.layout = pageForgeSectionBlocks.faq.shape.layout.parse(choice);
-              else node.layout = pageForgeSectionBlocks.gallery.shape.layout.parse(choice);
+      {node.kind === "service" && <ServiceDetailsField node={node} refresh={refresh} />}
+      {node.kind === "card" && (
+        <Field
+          label="Description"
+          value={node.description}
+          write={(description) => {
+            node.description = description;
+            refresh();
+          }}
+        />
+      )}
+      {(node.kind === "card" || node.kind === "service") && (
+        <>
+          <SurfaceFields
+            kind="card"
+            value={node.card}
+            write={(value) => {
+              node.card = value;
               refresh();
             }}
-            value={node.layout}
-          >
-            {pageForgeSectionBlocks[node.kind].shape.layout.options.map((layout) => (
-              <SelectItem key={layout} value={layout}>
-                {labels[layout]}
-              </SelectItem>
-            ))}
-          </SelectField>
-        </Label>
+          />
+          <details>
+            <summary>{t.media}</summary>
+            <MediaFields
+              assets={assets}
+              media={node.media}
+              write={(media) => {
+                node.media = media;
+                refresh();
+              }}
+            />
+          </details>
+          <details>
+            <summary>{t.linkSettings}</summary>
+            <ActionFields items={node.actions} ownerId={node.id} refresh={refresh} run={run} />
+          </details>
+        </>
       )}
-      {node.kind === "faq" &&
-        node.items.map((item) => (
-          <div key={item.id}>
-            <Field
-              label="Question"
-              value={item.question}
-              write={(v) => {
-                item.question = v;
-                refresh();
-              }}
-            />
-            <Field
-              label="Answer"
-              value={item.answer}
-              write={(v) => {
-                item.answer = v;
-                refresh();
-              }}
-            />
-          </div>
-        ))}
-      {node.kind === "gallery" &&
-        node.images.map((item) => (
-          <div key={item.id}>
-            <Label>
-              Site image
-              <SelectField
-                className="w-full"
-                onValueChange={(choice) => {
-                  item.assetId = choice;
-                  refresh();
-                }}
-                value={item.assetId}
-              >
-                {assets.map((asset) => (
-                  <SelectItem key={asset.id} value={asset.id}>
-                    {asset.label} · {asset.status}
-                  </SelectItem>
-                ))}
-              </SelectField>
-            </Label>
-            <Field
-              label="Alternative text"
-              value={item.alt}
-              write={(v) => {
-                item.alt = v;
-                refresh();
-              }}
-            />
-            <Field
-              label="Caption"
-              value={item.caption}
-              write={(v) => {
-                item.caption = v;
-                refresh();
-              }}
-            />
-          </div>
-        ))}
+      {node.kind === "media" && (
+        <MediaFields
+          assets={assets}
+          media={node.media}
+          required
+          write={(media) => {
+            if (media) node.media = media;
+            refresh();
+          }}
+        />
+      )}
+      {node.kind === "video" && (
+        <Field
+          label={t.video}
+          value={node.youtubeId}
+          write={(value) => {
+            node.youtubeId = value;
+            refresh();
+          }}
+        />
+      )}
+      {node.kind === "links" && (
+        <ActionFields
+          items={node.items}
+          ownerId={node.id}
+          refresh={refresh}
+          run={run}
+          slot="items"
+        />
+      )}
+      {(node.kind === "faq" || node.kind === "gallery") && (
+        <ListFields assets={assets} node={node} refresh={refresh} run={run} />
+      )}
       <Button
         onClick={() => {
           node.enabled = node.enabled === false;
@@ -202,6 +210,9 @@ function NodeFields({
 
 export type SectionPanel = "catalog" | "add" | "outline" | "content" | Category | null;
 export function SectionBuilder({
+  collections,
+  sectionAssistant,
+  revision,
   insertBelow,
   assetUrl,
 
@@ -214,27 +225,55 @@ export function SectionBuilder({
   assets,
   preview,
   placementTheme,
-}: {
-  insertBelow: (section: PageForgeSectionDraft) => void;
-  assetUrl: (id: string) => string;
+}: Assisted &
+  Pick<EditorProps, "collections"> & {
+    insertBelow: (section: PageForgeSectionDraft) => void;
+    assetUrl: (id: string) => string;
 
-  selected?: string;
-  openBlock: (id?: string) => void;
-  target?: BlockTarget;
-  panel: SectionPanel;
-  setPanel: (panel: SectionPanel) => void;
-  section: Section;
-  assets: PageForgeAsset[];
-  preview: (draft: Section, theme?: PageForgeSectionTheme) => void;
-  placementTheme?: PageForgeSectionTheme;
-}) {
+    selected?: string;
+    openBlock: (id?: string) => void;
+    target?: BlockTarget;
+    panel: SectionPanel;
+    setPanel: (panel: SectionPanel) => void;
+    section: Section;
+    assets: PageForgeAsset[];
+    preview: (draft: Section, theme?: PageForgeSectionTheme, blockId?: string) => void;
+    placementTheme?: PageForgeSectionTheme;
+  }) {
+  const t = useMessages().studio.sectionTools;
+  const [problem, setProblem] = useState(false);
   const draft = structuredClone(section);
   const doc = draft.document;
-  const refresh = () => preview(draft, placementTheme);
+  const refresh = () => {
+    setProblem(false);
+    preview(draft, placementTheme);
+  };
+  const available = assets.find((a) => a.status !== "revoked");
+  const run: Dispatch = (commands, focus = selected) => {
+    if (doc.kind !== "composition") return false;
+    try {
+      const next = applySectionCommands({ document: doc, id: draft.id }, commands);
+      preview(next, placementTheme, focus);
+      setProblem(false);
+      return true;
+    } catch {
+      setProblem(true);
+      return false;
+    }
+  };
   function insert(node: Exclude<PageForgeSectionNode, { kind: "group" }>) {
     if (doc.kind !== "composition") return;
-    insertBlock(doc.content, node, target);
-    refresh();
+    if (!target) {
+      if (!run([{ index: doc.content.length, node, parentId: null, type: "insert" }], node.id))
+        return;
+    } else {
+      insertBlock(doc.content, node, target);
+      if (!locate(doc.content, node.id)) {
+        setProblem(true);
+        return;
+      }
+      preview(draft, placementTheme, node.id);
+    }
     openBlock(node.id);
   }
   const block = doc.kind === "composition" && selected && locate(doc.content, selected)?.node;
@@ -248,23 +287,7 @@ export function SectionBuilder({
   const layout = (
     <div className="grid gap-md">
       <SpacingPicker name="Section spacing" theme={theme} write={changeTheme} />
-      {doc.kind === "composition" &&
-        outline(doc.content).map(
-          (node, index) =>
-            node.kind === "group" && (
-              <VisualPicker
-                choose={(next) => {
-                  node.layout = next;
-                  node.leftPercent = undefined;
-                  refresh();
-                }}
-                key={node.id}
-                name={`Block group ${index + 1}`}
-                options={["stack", "row", "grid", "split"] as const}
-                value={node.layout}
-              />
-            ),
-        )}
+      <GroupLayouts doc={doc} refresh={refresh} />
     </div>
   );
   function catalog() {
@@ -276,9 +299,19 @@ export function SectionBuilder({
         assetUrl={assetUrl}
         destination={{ document: doc, id: draft.id }}
         onAdd={(sample) => {
-          doc.content.push(...sample.document.content);
-          refresh();
-          openBlock(sample.document.content[0]?.id);
+          const first = sample.document.content[0]?.id;
+          if (
+            run(
+              sample.document.content.map((node, index) => ({
+                index: doc.content.length + index,
+                node,
+                parentId: null,
+                type: "insert",
+              })),
+              first,
+            )
+          )
+            openBlock(first);
         }}
       />
     );
@@ -302,6 +335,7 @@ export function SectionBuilder({
       select={setPanel}
       title={isCategory(panel) ? `Section ${panel}` : titles[panel ?? "content"]}
     >
+      {problem && <p role="alert">{t.failed}</p>}
       {panel === "catalog" ? (
         catalog()
       ) : isCategory(panel) ? (
@@ -314,20 +348,7 @@ export function SectionBuilder({
           write={changeTheme}
         />
       ) : panel === "add" ? (
-        <div data-insert="">
-          <Button
-            onClick={() => insert({ body: "", id: crypto.randomUUID(), kind: "text" })}
-            variant="outline"
-          >
-            <Type /> Add text block
-          </Button>
-          <Button
-            onClick={() => insert({ id: crypto.randomUUID(), kind: "card", title: "New card" })}
-            variant="outline"
-          >
-            <LayoutGrid /> Add card
-          </Button>
-        </div>
+        <NewBlocks available={available} insert={insert} />
       ) : panel === "outline" && doc.kind === "composition" ? (
         <>
           <Button data-menu-row="" onClick={() => openBlock()} variant="outline">
@@ -347,9 +368,23 @@ export function SectionBuilder({
         <ContentFields
           assets={assets}
           block={block || undefined}
+          collections={collections}
           doc={doc}
           openBlock={openBlock}
+          proposal={
+            sectionAssistant &&
+            doc.kind === "composition" &&
+            !block && (
+              <SectionProposalReview
+                assistant={sectionAssistant}
+                onApply={(next) => preview(next, placementTheme)}
+                revision={revision}
+                section={{ document: doc, id: section.id }}
+              />
+            )
+          }
           refresh={refresh}
+          run={run}
         />
       )}
     </BuilderDock>
@@ -413,12 +448,16 @@ function BlockList({
 }
 
 function ContentFields({
+  collections,
+  run,
+  proposal,
   assets,
   block,
   doc,
   refresh,
   openBlock,
-}: {
+}: EditorProps & {
+  proposal?: React.ReactNode;
   assets: PageForgeAsset[];
 
   block?: PageForgeSectionNode;
@@ -426,6 +465,20 @@ function ContentFields({
   refresh: () => void;
   openBlock: (key?: string) => void;
 }) {
+  const t = useMessages().studio.sectionTools;
+  const location = block && doc.kind === "composition" ? locate(doc.content, block.id) : undefined;
+  const index = location?.siblings.indexOf(location.node) ?? 0;
+  function move(delta: number) {
+    if (location)
+      run([
+        {
+          id: location.node.id,
+          index: index + delta,
+          parentId: location.parent?.id ?? null,
+          type: "move",
+        },
+      ]);
+  }
   return doc.kind === "composition" ? (
     <>
       {block ? (
@@ -434,7 +487,7 @@ function ContentFields({
           All content
         </Button>
       ) : (
-        <>
+        <div className="grid gap-sm" data-section-regions="">
           <Field
             label="Heading"
             value={doc.header?.title}
@@ -451,19 +504,54 @@ function ContentFields({
               refresh();
             }}
           />
-        </>
+        </div>
       )}
       {block ? (
         <>
-          <NodeFields assets={assets} node={block} refresh={refresh} />
+          <div className="flex flex-wrap gap-xs">
+            <Button disabled={!index} onClick={() => move(-1)} size="sm" variant="outline">
+              {t.up}
+            </Button>
+            <Button
+              disabled={index + 1 === (location?.siblings.length ?? 1)}
+              onClick={() => move(1)}
+              size="sm"
+              variant="outline"
+            >
+              {t.down}
+            </Button>
+            <Button
+              onClick={() => {
+                const previous = sectionReferences(block).id;
+                const ids = previous.map(() => crypto.randomUUID());
+                const next = ids[previous.indexOf(block.id)];
+                if (next && run([{ id: block.id, ids, type: "duplicate" }], next)) openBlock(next);
+              }}
+              size="sm"
+              variant="outline"
+            >
+              {t.duplicate}
+            </Button>
+          </div>
+          <MoveBlock block={block} nodes={doc.content} parentId={location?.parent?.id} run={run} />
+          <NodeFields
+            assets={assets}
+            collections={collections}
+            node={block}
+            refresh={refresh}
+            run={run}
+          />
           {block.kind === "group" && (
             <BlockList nodes={block.children} openBlock={openBlock} refresh={refresh} />
           )}
           <Button
             onClick={() => {
-              removeBlock(doc.content, block.id);
-              openBlock();
-              refresh();
+              if (run([{ id: block.id, type: "remove" }])) {
+                openBlock();
+                requestAnimationFrame(() =>
+                  document.querySelector<HTMLInputElement>("[data-section-regions] input")?.focus(),
+                );
+              }
             }}
             variant="ghost"
           >
@@ -479,15 +567,19 @@ function ContentFields({
           </div>
         )
       )}
+      {proposal}
       {!block && (
-        <Field
-          label="Footer"
-          value={doc.footer?.supportingText}
-          write={(supportingText) => {
-            doc.footer = { ...doc.footer, supportingText };
-            refresh();
-          }}
-        />
+        <>
+          <Field
+            label="Footer"
+            value={doc.footer?.supportingText}
+            write={(supportingText) => {
+              doc.footer = { ...doc.footer, supportingText };
+              refresh();
+            }}
+          />
+          <RegionFields assets={assets} doc={doc} refresh={refresh} run={run} />
+        </>
       )}
     </>
   ) : (
@@ -522,4 +614,415 @@ function ContentFields({
       )}
     </>
   );
+}
+
+function RegionFields({
+  doc,
+  assets,
+  run,
+  refresh,
+}: {
+  doc: PageForgeSectionDraft["document"];
+  assets: PageForgeAsset[];
+  run: Dispatch;
+  refresh: () => void;
+}) {
+  const t = useMessages().studio.sectionTools;
+  function region(slot: "header" | "footer" | "cover") {
+    return (
+      <Label className="flex items-center justify-between" key={slot}>
+        {t[slot]}
+        <Switch
+          checked={doc[slot]?.enabled !== false}
+          onCheckedChange={(enabled) => run([{ enabled, slot, type: "visibility" }])}
+        />
+      </Label>
+    );
+  }
+  return (
+    <>
+      <details>
+        <summary>{t.layout}</summary>
+        <div className="grid gap-sm">
+          <Field
+            label={t.name}
+            value={doc.name}
+            write={(name) => {
+              doc.name = name || undefined;
+              refresh();
+            }}
+          />
+          <Field
+            label={t.anchor}
+            value={doc.anchor}
+            write={(anchor) => {
+              doc.anchor = anchor.replace(/^#/, "") || undefined;
+              refresh();
+            }}
+          />
+          <Choice
+            choices={["left", "center", "right"]}
+            empty={t.default}
+            label={t.align}
+            value={doc.alignment}
+            write={(v) => {
+              doc.alignment = v === "left" || v === "center" || v === "right" ? v : undefined;
+              refresh();
+            }}
+          />
+          <Choice
+            choices={["contained", "full"]}
+            empty={t.default}
+            label={t.width}
+            value={doc.width}
+            write={(v) => {
+              doc.width = v === "contained" || v === "full" ? v : undefined;
+              refresh();
+            }}
+          />
+          {region("header")}
+          {region("footer")}
+          <MediaFields
+            assets={assets}
+            label={t.coverImage}
+            media={doc.cover}
+            write={(media) => {
+              doc.cover = media ? { ...media, enabled: doc.cover?.enabled ?? true } : undefined;
+              refresh();
+            }}
+          />
+          {doc.cover && region("cover")}
+        </div>
+      </details>
+      <SurfaceFields
+        kind="background"
+        value={doc.background}
+        write={(value) => {
+          doc.background = value;
+          refresh();
+        }}
+      />
+      <details>
+        <summary>{t.linkSettings}</summary>
+        {(["header", "footer"] as const).map((slot) => (
+          <fieldset key={slot}>
+            <legend>{slot === "header" ? t.headerActions : t.footerActions}</legend>
+            <ActionFields
+              createOwner={!doc[slot]}
+              items={doc[slot]?.actions}
+              ownerId={slot}
+              refresh={refresh}
+              run={run}
+            />
+          </fieldset>
+        ))}
+        <fieldset>
+          <legend>{t.footerLinks}</legend>
+          <ActionFields
+            createOwner={!doc.footer}
+            items={doc.footer?.links}
+            ownerId="footer"
+            refresh={refresh}
+            run={run}
+            slot="links"
+          />
+        </fieldset>
+      </details>
+    </>
+  );
+}
+
+function ListFields({
+  node,
+  assets,
+  run,
+  refresh,
+}: {
+  node: Extract<PageForgeSectionNode, { kind: "faq" | "gallery" }>;
+  assets: PageForgeAsset[];
+  run: Dispatch;
+  refresh: () => void;
+}) {
+  const labels = useMessages().studio.sectionLayouts;
+  const available = assets.find((a) => a.status !== "revoked");
+  const t = useMessages().studio.sectionTools;
+  return (
+    <>
+      <Label>
+        {node.kind === "faq" ? labels.faqLayout : labels.galleryLayout}
+        <SelectField
+          aria-label={node.kind === "faq" ? labels.faqLayout : labels.galleryLayout}
+          className="w-full"
+          onValueChange={(choice) => {
+            if (node.kind === "faq")
+              node.layout = pageForgeSectionBlocks.faq.shape.layout.parse(choice);
+            else node.layout = pageForgeSectionBlocks.gallery.shape.layout.parse(choice);
+            refresh();
+          }}
+          value={node.layout}
+        >
+          {pageForgeSectionBlocks[node.kind].shape.layout.options.map((layout) => (
+            <SelectItem key={layout} value={layout}>
+              {labels[layout]}
+            </SelectItem>
+          ))}
+        </SelectField>
+      </Label>
+      {node.kind === "faq" &&
+        node.items.map((item, index) => (
+          <div key={item.id}>
+            <Field
+              label="Question"
+              value={item.question}
+              write={(v) => {
+                item.question = v;
+                refresh();
+              }}
+            />
+            <Field
+              label="Answer"
+              value={item.answer}
+              write={(v) => {
+                item.answer = v;
+                refresh();
+              }}
+            />
+            <details>
+              <summary>{t.media}</summary>
+              <MediaFields
+                assets={assets}
+                media={item.media}
+                write={(media) => {
+                  item.media = media;
+                  refresh();
+                }}
+              />
+            </details>
+            <details>
+              <summary>{t.linkSettings}</summary>
+              <ActionFields
+                items={item.links}
+                ownerId={item.id}
+                refresh={refresh}
+                run={run}
+                slot="links"
+              />
+            </details>
+            <ItemControls count={node.items.length} index={index} item={item} run={run} />
+          </div>
+        ))}
+      {node.kind === "faq" && (
+        <Button
+          onClick={() =>
+            run([
+              {
+                index: node.items.length,
+                item: { answer: "", id: crypto.randomUUID(), question: t.newQuestion },
+                ownerId: node.id,
+                slot: "items",
+                type: "insert-item",
+              },
+            ])
+          }
+          variant="outline"
+        >
+          {t.addFaq}
+        </Button>
+      )}
+      {node.kind === "gallery" &&
+        node.images.map((item, index) => (
+          <div key={item.id}>
+            <MediaFields
+              assets={assets}
+              media={item}
+              required
+              write={(media) => {
+                if (media) Object.assign(item, media);
+                refresh();
+              }}
+            />
+            <ItemControls count={node.images.length} index={index} item={item} run={run} />
+          </div>
+        ))}
+      {node.kind === "gallery" && available && (
+        <Button
+          onClick={() =>
+            run([
+              {
+                index: node.images.length,
+                item: { alt: available.label, assetId: available.id, id: crypto.randomUUID() },
+                ownerId: node.id,
+                slot: "images",
+                type: "insert-item",
+              },
+            ])
+          }
+          variant="outline"
+        >
+          {t.addPhoto}
+        </Button>
+      )}
+    </>
+  );
+}
+
+function NewBlocks({
+  available,
+  insert,
+}: {
+  available?: PageForgeAsset;
+  insert: (node: Exclude<PageForgeSectionNode, { kind: "group" }>) => void;
+}) {
+  const t = useMessages().studio.sectionTools;
+  const [video, setVideo] = useState("");
+  const [name, setName] = useState("");
+  const valid = pageForgeSectionBlocks.video.shape.youtubeId.safeParse(video).success;
+  return (
+    <div data-insert="">
+      <Button
+        onClick={() => insert({ body: "", id: crypto.randomUUID(), kind: "text" })}
+        variant="outline"
+      >
+        <Type /> Add text block
+      </Button>
+      <Button
+        onClick={() => insert({ id: crypto.randomUUID(), kind: "card", title: "New card" })}
+        variant="outline"
+      >
+        <LayoutGrid /> Add card
+      </Button>
+      <Button
+        disabled={!available}
+        onClick={() => {
+          if (available)
+            insert({
+              id: crypto.randomUUID(),
+              kind: "media",
+              media: { alt: available.label, assetId: available.id },
+            });
+        }}
+        variant="outline"
+      >
+        {t.addMedia}
+      </Button>
+      <Button
+        onClick={() =>
+          insert({
+            id: crypto.randomUUID(),
+            items: [
+              {
+                destination: { anchor: "contact", type: "anchor" },
+                id: crypto.randomUUID(),
+                label: t.newLink,
+              },
+            ],
+            kind: "links",
+          })
+        }
+        variant="outline"
+      >
+        {t.addLinks}
+      </Button>
+
+      <details>
+        <summary>{t.addVideo}</summary>
+        <div className="grid gap-sm">
+          <p>{t.videoHelp}</p>
+          <Field label={t.videoTitle} value={name} write={setName} />
+          <Field label={t.video} value={video} write={setVideo} />
+          <Button
+            disabled={!valid || !name.trim()}
+            onClick={() =>
+              insert({
+                id: crypto.randomUUID(),
+                kind: "video",
+                title: name.trim(),
+                youtubeId: video,
+              })
+            }
+          >
+            {t.addVideo}
+          </Button>
+        </div>
+      </details>
+    </div>
+  );
+}
+
+function MoveBlock({
+  nodes,
+  block,
+  parentId,
+  run,
+}: {
+  nodes: PageForgeSectionNode[];
+  block: PageForgeSectionNode;
+  parentId?: string;
+  run: Dispatch;
+}) {
+  const t = useMessages().studio.sectionTools;
+  if (block.kind === "group") return null;
+  const groups = outline(nodes).filter((node) => node.kind === "group");
+  if (!groups.length) return null;
+  return (
+    <Label className="grid gap-xs text-sm">
+      {t.moveTo}
+      <SelectField
+        aria-label={t.moveTo}
+        className="w-full"
+        onValueChange={(target) => {
+          const group = groups.find((item) => item.id === target);
+          run([
+            {
+              id: block.id,
+              index: group?.children.length ?? nodes.length,
+              parentId: group?.id ?? null,
+              type: "move",
+            },
+          ]);
+        }}
+        value={parentId ?? "root"}
+      >
+        <SelectItem value="root">{t.topLevel}</SelectItem>
+        {groups.map((item, index) => (
+          <SelectItem
+            disabled={!!item.collection && item.children.some((child) => child.kind !== block.kind)}
+            key={item.id}
+            value={item.id}
+          >
+            {t.group} {index + 1} · {item.collection ?? item.layout}
+          </SelectItem>
+        ))}
+      </SelectField>
+    </Label>
+  );
+}
+
+function GroupLayouts({ doc, refresh }: { doc: Section["document"]; refresh: () => void }) {
+  if (doc.kind !== "composition") return null;
+  return outline(doc.content)
+    .filter((node) => node.kind === "group")
+    .map((node, index) => (
+      <div className="grid gap-sm" key={node.id}>
+        <ServiceLayoutFields
+          group={node}
+          onChange={(collection) => {
+            node.collection = collection;
+            refresh();
+          }}
+        />
+        {!node.collection && (
+          <VisualPicker
+            choose={(next) => {
+              node.layout = next;
+              node.leftPercent = undefined;
+              refresh();
+            }}
+            name={`Block group ${index + 1}`}
+            options={["stack", "row", "grid", "split", "masonry"] as const}
+            value={node.layout}
+          />
+        )}
+      </div>
+    ));
 }

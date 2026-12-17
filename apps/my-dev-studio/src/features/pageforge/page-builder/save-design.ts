@@ -5,6 +5,31 @@ import { pageForgePageDraftSchema, pageLimits } from "@shared/types/page";
 
 import { requirePageForgeBuilder } from "../access/builder-access";
 
+async function compareDesign(
+  drafts: Awaited<ReturnType<typeof requirePageForgeBuilder>>,
+  siteId: string,
+  pageId: string,
+  base: number,
+  revision: number,
+) {
+  const unavailable = { error: "The draft changed. Reload before saving again." };
+  try {
+    // The owner-scoped page read excludes both archived pages and archived sites.
+    const source = await drafts.readPage({ pageId, siteId });
+    if (!source || source.revision !== base) return unavailable;
+    const saved = await drafts.readBuilderRecord({ kind: "page", recordId: pageId, siteId });
+    if (
+      saved?.record.kind !== "page" ||
+      saved.basePageRevision !== base ||
+      saved.revision <= revision
+    )
+      return unavailable;
+    return { conflict: { page: saved.record.page, revision: saved.revision } };
+  } catch {
+    return unavailable;
+  }
+}
+
 export async function saveDesign(
   siteId: string,
   pageId: string,
@@ -42,7 +67,7 @@ export async function saveDesign(
     return { revision: next };
   } catch (error) {
     if (error instanceof PageForgePersistenceError && error.code === "40001")
-      return { error: "The draft changed. Reload before saving again." };
+      return compareDesign(drafts, siteId, pageId, base, revision);
     return { error: "Could not save this design. Check required fields, links and images." };
   }
 }

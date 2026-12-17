@@ -156,6 +156,12 @@ export const pageForgeSectionBlocks = {
     description: description.optional(),
     kind: z.literal("card"),
     title,
+    // Keep the nested binding key so SQL and transfer validation check the title's source too.
+    titleSource: z
+      .strictObject({
+        binding: pageForgeBindingSchema.extend({ field: z.literal("title") }),
+      })
+      .optional(),
     ...card,
   }),
   faq: z.strictObject({
@@ -174,6 +180,10 @@ export const pageForgeSectionBlocks = {
   media: z.strictObject({ ...block, kind: z.literal("media"), media }),
   service: z.strictObject({
     ...block,
+    details: z
+      .array(z.string().max(pageForgeListLimits.body))
+      .max(pageForgeListLimits.items)
+      .optional(),
     item: pageForgeListItemSchema,
     kind: z.literal("service"),
     ...card,
@@ -196,6 +206,26 @@ export const pageForgeSectionBlocks = {
 };
 export const pageForgeGroupSettingsSchema = z.strictObject({
   alignment: alignment.optional(),
+  collection: z
+    .enum([
+      "list",
+      "gallery",
+      "carousel",
+      "accordion",
+      "tabs",
+      "numbered",
+      "packages",
+      "comparison",
+      "index",
+      "bento",
+      "walkthrough",
+      "quotes",
+      "facts",
+      "metrics",
+      "steps",
+      "timeline",
+    ])
+    .optional(),
   gap: z.union([z.literal(8), z.literal(16), z.literal(24), z.literal(32)]).optional(),
   layout: z.enum(pageForgeSectionGroupLayouts),
   leftPercent: z.number().int().min(25).max(75).optional(),
@@ -275,7 +305,26 @@ export const pageForgeSectionDraftSchema = draft.superRefine((section, ctx) => {
   const targets = new Set<string>();
   function collect(node: PageForgeSectionNode) {
     targets.add(node.id);
-    if (node.kind === "group") node.children.forEach(collect);
+    if (node.kind === "group") {
+      if (node.collection) {
+        const cardCollection = [
+          "bento",
+          "walkthrough",
+          "quotes",
+          "facts",
+          "metrics",
+          "steps",
+          "timeline",
+        ].includes(node.collection);
+        const expected = cardCollection ? "card" : "service";
+        if (node.children.some((child) => child.kind !== expected))
+          ctx.addIssue({
+            code: "custom",
+            message: `Expected ${expected} items in this collection`,
+          });
+      }
+      node.children.forEach(collect);
+    }
   }
   section.document.content.forEach(collect);
   visitPageForgeSectionIds(section, (key, value, path) => {

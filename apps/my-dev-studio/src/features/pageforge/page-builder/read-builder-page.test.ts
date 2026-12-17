@@ -159,8 +159,20 @@ describe("Owner preview", () => {
   });
   it("keeps editing on the existing reader and skips extra media lookups on v1", async () => {
     mocks.readPage.mockResolvedValue({ document: { schemaVersion: 1 } });
-    await readPageForgeBuilderPage(Promise.resolve(scope));
+    const journal = {
+      entries: [],
+      kind: "post",
+      pageIds: [scope.pageId],
+      slug: "journal",
+      title: "Journal",
+    };
+    mocks.list.mockResolvedValue([journal, { ...journal, pageIds: [], slug: "other" }]);
+    await expect(readPageForgeBuilderPage(Promise.resolve(scope))).resolves.toMatchObject({
+      collections: [{ slug: "journal" }],
+      design: null,
+    });
     expect(mocks.readPreview).not.toHaveBeenCalled();
+    mocks.list.mockClear();
     mocks.readPreview.mockResolvedValue({ content: { document: { schemaVersion: 1 } } });
     await readPageForgePreview(Promise.resolve(scope));
     expect(mocks.listAssets).not.toHaveBeenCalled();
