@@ -102,7 +102,7 @@
 - [PageForge template pilot and rollout](#pageforge-pilot)
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
-- [Studio routing, app pages and public site checks](#pageforge-studio-routing)
+- [Studio routing, handle isolation, app pages and public site checks](#pageforge-studio-routing)
 - [PageForge transfers, reviewed page changes, images, collections and archived pages](#pageforge-transfer)
 - [Password-protected access — task 15](#password-access)
 - [Platform palette, controls, status colors and Milky Way artwork](#platform-appearance)
@@ -2656,6 +2656,9 @@ Use the local PageForge fixture with a disposable signed-in owner, a second owne
 | App pages | From the [fixture site](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001), open **App pages** at `/studio/sites/:siteId/apps`. Try the URL as the second owner. | Tasks, Fitness, Calendar, Boards, Assistant and Jobs each show **Coming soon**. The second owner receives 404. Site publication leaves unrelated private app data in its original workspace. |
 | Translation | Create About and Hakkında. In **Languages**, link About to Hakkında and publish. Remove the link from the draft and visit the released site again. | The default URL remains unprefixed. The published Turkish URL uses `/tr/about`, exposes the Turkish document language and reciprocal alternate links, and remains live until a new release. |
 | Collections | Bind fixture listings to a Flow page, a Split Scroll page and a Gallery page. Publish and open each list and a released entry at desktop and phone widths. | Each list uses its intended layout and the same released detail URL. Article details use editorial presentation. Product and property details retain their projected summary and availability. |
+
+1. From [Fixture sites](http://localhost:3100/studio/sites) at `/studio/sites`, run `handle-paths.spec.ts` with two disposable owners. Claim the same handle, a seeded portfolio name, its old alias and `studio`. Expect one winner for the free name and no reassignment of protected names. **Passed** in desktop and mobile Chromium. The browser fixture serializes transactions. Separately, two PostgreSQL 16 connections using the same 26 migrations produced a lock wait, one commit and one rejection with code `23505`.
+2. From [Fixture sites](http://localhost:3100/studio/sites) at `/studio/sites/[siteId]`, open Home before claiming, publish Calendar as Jobs, then rename the site and edit the draft. Open the previous handle with `/studio` and both public paths as a guest. Expect the same editor ID, a single redirect to the published page, no draft title or draft path, and 404s after withdrawal. **Passed** on both devices, including stale review rejection and collection collisions. Installation of a real Calendar app and hosted checks are **Not run**.
 
 The fixture-backed production build and Studio typecheck passed. A built-app HTTP run exercised the sign-in return destination, Studio home, first draft submission and replay, private editor, Turkish release route and language metadata, and the old handle redirect. Focused Vitest runs passed 64 unit tests and 27 PGlite tests.
 

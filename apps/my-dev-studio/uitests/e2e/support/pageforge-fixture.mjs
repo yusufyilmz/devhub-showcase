@@ -40,6 +40,12 @@ async function initialize() {
     create table auth.users(id uuid primary key);
     create table public.portfolio_profiles(id text primary key, owner_id uuid, username text unique);
     create table private.portfolio_username_aliases(username text primary key, profile_id text);
+    -- These names predate PageForge. The migration must protect both the current name and the alias.
+    insert into auth.users(id) values ('aba00000-0000-4000-8000-000000000001');
+    insert into public.portfolio_profiles(id, owner_id, username)
+      values ('fixture-portfolio', 'aba00000-0000-4000-8000-000000000001', 'fixture-portfolio');
+    insert into private.portfolio_username_aliases(username, profile_id)
+      values ('fixture-old-portfolio', 'fixture-portfolio');
     create table public.billing_entitlements(account_id uuid primary key, plan text, status text, period_start timestamptz, period_end timestamptz);
     create function auth.uid() returns uuid language sql stable as $$
       select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
