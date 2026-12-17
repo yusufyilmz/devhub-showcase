@@ -16,6 +16,7 @@ import { env } from "@/env";
 import { validAccountPreference } from "@/features/account/preferences/account-preferences-data";
 import { requireWorkspace } from "@/features/auth/get-auth";
 
+import { archiveSummary, builderChange } from "./companion-design";
 import { parsePreference } from "./companion-preference";
 
 const command = z.strictObject({
@@ -24,13 +25,13 @@ const command = z.strictObject({
   profileId: z.string().min(1),
   ticket: z.string().max(128).optional(),
 });
-type Change = {
+export type Change = {
   summary: string;
   destructive?: boolean;
   target: unknown;
   apply: (requestId: string) => Promise<unknown>;
 };
-type Clarification = { question: string };
+export type Clarification = { question: string };
 
 async function accountChange(message: string, owner: string): Promise<Change | undefined> {
   const data = await readAccountPreferenceRows();
@@ -86,7 +87,7 @@ async function draftChange(message: string): Promise<Change | Clarification> {
 
 type Drafts = Awaited<ReturnType<typeof getPageForgeDrafts>>;
 type Site = Awaited<ReturnType<Drafts["listSites"]>>[number];
-type Intent = {
+export type Intent = {
   adding: boolean;
   deleting: boolean;
   kind?: string;
@@ -125,21 +126,25 @@ async function resolveTarget(
     recordId: page.id,
     siteId: site.id,
   });
-  if (design !== null)
-    return {
-      question:
-        "This page has a saved design. Open Page Builder to edit it, or manage the page in Sites.",
-    };
   const draft = await drafts.readPage(scope);
   if (!draft || draft.slug !== slug) throw new Error("Page unavailable");
+  if (design !== null) {
+    if (design.record.kind !== "page" || design.basePageRevision !== draft.revision)
+      return {
+        question: "This design is out of sync. Reconcile it in Page Builder before editing.",
+      };
+    return builderChange({
+      base: draft.revision,
+      design: design.record.page,
+      drafts,
+      home: site.settings.homePageId === page.id,
+      intent,
+      label,
+      revision: design.revision,
+      scope,
+    });
+  }
   return existingDraftChange(drafts, site, intent, page, scope, draft, label);
-}
-
-function archiveSummary(title: string, names: string[]) {
-  const page = `Archive “${title}”`;
-  if (!names.length) return page;
-  const children = names.length === 1 ? "section" : `${names.length} sections`;
-  return `${page} and its ${children} (${names.join(", ")})`;
 }
 
 function existingDraftChange(
