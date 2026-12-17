@@ -57,3 +57,57 @@ export const pageForgePublicCollectionSchema = pageForgeCollectionProjectionSche
 
 export type PageForgeCollectionDraft = z.output<typeof pageForgeCollectionDraftsSchema>[number];
 export type PageForgeCollectionProjection = z.output<typeof pageForgeCollectionProjectionSchema>;
+
+// A transfer contains authored fields only. Revisions and ownership start afresh.
+const transferredEntry = pageForgeEntryInputSchema
+  .extend({
+    price: money.strict().optional(),
+    slug: pageForgeSlugSchema,
+  })
+  .strict();
+const transferredCollection = collection
+  .extend({
+    entries: z.array(transferredEntry).max(500),
+    pageIds,
+  })
+  .strict()
+  .refine(
+    ({ kind, entries, pageIds }) =>
+      new Set(pageIds).size === pageIds.length &&
+      new Set(entries.map((entry) => entry.slug)).size === entries.length &&
+      entries.every((entry) =>
+        kind === "post"
+          ? !entry.availability && !entry.price && entry.location === undefined
+          : !!entry.availability &&
+            entry.byline === undefined &&
+            (kind === "property" || entry.location === undefined),
+      ),
+    "Invalid collection fields or duplicate references",
+  );
+
+export const pageForgeTransferResourcesSchema = z
+  .strictObject({
+    assets: z
+      .array(
+        z.strictObject({
+          id: pageForgeIdSchema,
+          label: title,
+          png: z
+            .string()
+            .min(60)
+            .max(2_796_204)
+            .regex(/^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/)
+            .refine((value) => value.length % 4 === 0),
+        }),
+      )
+      .max(100),
+    collections: z.array(transferredCollection).max(12),
+  })
+  .refine(
+    ({ assets, collections }) =>
+      new Set(assets.map((asset) => asset.id)).size === assets.length &&
+      new Set(collections.map((item) => item.slug)).size === collections.length &&
+      collections.reduce((sum, item) => sum + item.entries.length, 0) <= 500,
+    "Duplicate resource or too many entries",
+  );
+export type PageForgeTransferResources = z.output<typeof pageForgeTransferResourcesSchema>;

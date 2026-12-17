@@ -3,13 +3,19 @@ import { z } from "zod";
 import {
   type CustomSection,
   type PageForgeSection,
+  pageForgeDesignDraftSchema,
   pageForgeSiteSchema,
   pageForgeTransferDraftSchema,
+  pageForgeTransferResourcesSchema,
   pageLimits,
 } from "@shared/types";
 
 import { importPageForge, parseSectionFile } from "../portfolio/import-sections";
 import { transferDesign } from "./design";
+import { remapResources } from "./resources";
+
+export { pageForgeTransferAssetIds } from "./resources";
+
 import { localIds, type Slot, singlePage } from "./single-page";
 
 type Site = z.output<typeof pageForgeTransferDraftSchema>;
@@ -26,8 +32,13 @@ const original = z.strictObject({
 export const pageForgeTransferSchema = z.discriminatedUnion("version", [
   original,
   original.extend({
-    site: pageForgeTransferDraftSchema.refine(hasDesign, "Missing site or page design"),
+    site: pageForgeDesignDraftSchema.refine(hasDesign, "Missing site or page design"),
     version: z.literal(2),
+  }),
+  original.extend({
+    includesContent: z.literal(true),
+    site: pageForgeDesignDraftSchema.safeExtend({ resources: pageForgeTransferResourcesSchema }),
+    version: z.literal(3),
   }),
 ]);
 export type PageForgeTransfer = z.output<typeof pageForgeTransferSchema>;
@@ -36,13 +47,14 @@ const transferWarnings = [
   "Site images, uploaded assets, collection entries, and publication history stay with their original site.",
 ];
 function rekey(site: Site, nextId: () => string, content = true): Site {
+  const resources = content ? site.resources : undefined;
   const pageIds = new Map(site.pages.map(({ id }) => [id, nextId()]));
   const pages = site.pages.map((page, index) => {
     if (page.design) {
-      const design = transferDesign(page.design, pageIds, nextId, content);
+      const design = transferDesign(page.design, pageIds, nextId, content, !!resources);
       if (!content) design.document.title = `Page ${index + 1}`;
       design.sections = design.sections.map((section) =>
-        section.document.kind === "composition"
+        resources || section.document.kind === "composition"
           ? section
           : { document: portableSection(section.document, content), id: section.id },
       );
@@ -83,7 +95,7 @@ function rekey(site: Site, nextId: () => string, content = true): Site {
       })),
     };
   });
-  return pageForgeTransferDraftSchema.parse({
+  const parsed = pageForgeDesignDraftSchema.parse({
     builderTheme: site.builderTheme,
     pages,
     settings: {
@@ -97,6 +109,9 @@ function rekey(site: Site, nextId: () => string, content = true): Site {
       })),
     },
   });
+  return resources
+    ? { ...parsed, ...remapResources(resources, parsed.pages, pageIds, nextId) }
+    : parsed;
 }
 
 export function clonePageForgeDraft(draft: Site) {
@@ -110,7 +125,6 @@ function portableSection(section: PageForgeSection, content: boolean): PageForge
       ? { body: section.body, heading: section.heading, kind, schemaVersion }
       : { heading: "Hero", kind, schemaVersion };
   }
-  // Site images belong to the source site and never travel in a transfer file.
   if (kind === "gallery") {
     return content
       ? { body: section.body, heading: section.heading, images: [], kind, schemaVersion }
@@ -150,7 +164,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
           title: `Page ${index + 1}`,
         },
     sections: page.sections.map(({ id, document }) => ({
-      document: portableSection(document, includesContent),
+      document: source.resources ? document : portableSection(document, includesContent),
       id,
     })),
     slug: includesContent ? page.slug : `page-${index + 1}`,
@@ -159,6 +173,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
     format: "mydevstudio.pageforge-site",
     includesContent,
     site: {
+      ...(source.resources && { resources: source.resources }),
       ...(source.builderTheme && { builderTheme: source.builderTheme }),
       pages,
       settings: includesContent
@@ -169,7 +184,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
             title: "Imported site",
           },
     },
-    version: hasDesign(source) ? 2 : 1,
+    version: source.resources ? 3 : hasDesign(source) ? 2 : 1,
   });
 }
 
@@ -237,14 +252,19 @@ export function readPageForgeTransfer(raw: string) {
     if (!site.pages.length) throw new Error("The transfer has no pages");
     return {
       draft: site as Site,
-      warnings: [
-        ...transferWarnings,
-        ...(parsed.version === 2
+      warnings:
+        parsed.version === 3
           ? [
-              "The saved design replaces the original editor content. Collection fields use fallback text. Reconnect site media after import.",
+              "Site visibility, image approvals and publication history are not copied. Approve the new images before publishing.",
             ]
-          : []),
-      ],
+          : [
+              ...transferWarnings,
+              ...(parsed.version === 2
+                ? [
+                    "The saved design replaces the original editor content. Collection fields use fallback text. Reconnect site media after import.",
+                  ]
+                : []),
+            ],
     };
   }
   return importLegacy(input);

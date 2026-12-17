@@ -66,6 +66,7 @@ export function transferDesign(
   pageIds: Map<string, string>,
   allocate: () => string,
   content: boolean,
+  bundled = false,
 ) {
   const layout = new Map<string, string>();
   const nodes = new Map<string, string>();
@@ -80,7 +81,7 @@ export function transferDesign(
       if (key === "id" || key === "pinSlotId") return mapped(layout, value);
       if (key === "sectionId") return mapped(nodes, value);
       if (!content && (key === "seo" || key === "pageType")) return undefined;
-      if (key === "backgroundAssetId") return undefined;
+      if (!bundled && key === "backgroundAssetId") return undefined;
       return value;
     }),
   );
@@ -92,7 +93,8 @@ export function transferDesign(
         if (!target) throw new RangeError("Missing linked page");
         return target;
       }
-      return portableContent(key, value, content, anchors);
+      if (key === "collectionId") throw new RangeError("Cannot transfer a collection widget");
+      return bundled ? value : portableContent(key, value, content, anchors);
     }),
   );
   return pageForgePageDraftSchema.parse({ document, sections });
