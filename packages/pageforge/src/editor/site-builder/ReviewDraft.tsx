@@ -21,6 +21,7 @@ function reviewSections(
 // Keep imported links inert until the owner confirms the draft.
 const readable = new Set([
   "title",
+  "alt",
   "heading",
   "body",
   "answer",
@@ -40,6 +41,67 @@ function reviewText(value: unknown): string[] {
   if (!value || typeof value !== "object") return [];
   return Object.entries(value).flatMap(([key, item]) =>
     typeof item === "string" && readable.has(key) ? [item] : reviewText(item),
+  );
+}
+
+function ReviewResources({ draft }: { draft: PageForgeTransferDraft }) {
+  if (!draft.resources) return null;
+  const { assets, collections } = draft.resources;
+  const pages = new Map(draft.pages.map((page) => [page.id, page.document.title]));
+  return (
+    <section aria-label="Images and collections" className="grid gap-sm">
+      {assets.length > 0 && (
+        <div>
+          <h3 className="font-medium">Images awaiting approval ({assets.length})</h3>
+          <ul className="list-inside list-disc text-sm wrap-break-word">
+            {assets.map((asset) => (
+              <li key={asset.id}>{asset.label}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {collections.length > 0 && (
+        <h3 className="font-medium">Collections ({collections.length})</h3>
+      )}
+      {collections.map((collection) => (
+        <details
+          className="min-w-0 rounded-md border border-border p-md wrap-break-word"
+          key={collection.slug}
+        >
+          <summary className="cursor-pointer font-medium">
+            {collection.title} · {collection.entries.length}{" "}
+            {collection.entries.length === 1 ? "entry" : "entries"}
+          </summary>
+          <p className="mt-sm text-sm text-muted-foreground">
+            Linked pages · {collection.pageIds.map((id) => pages.get(id)).join(", ") || "None"}
+          </p>
+          {collection.entries.map((entry) => (
+            <div
+              className="mt-sm grid gap-xs border-t border-border pt-sm text-sm"
+              key={entry.slug}
+            >
+              <h4 className="font-medium">
+                {entry.title} · {entry.status}
+              </h4>
+              <p>
+                {[
+                  entry.byline,
+                  entry.location,
+                  entry.availability,
+                  entry.price && `${entry.price.amount} ${entry.price.currency}`,
+                  ...entry.tags,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <p className="whitespace-pre-wrap">
+                {[entry.summary, entry.body].filter(Boolean).join("\n")}
+              </p>
+            </div>
+          ))}
+        </details>
+      ))}
+    </section>
   );
 }
 
@@ -66,6 +128,7 @@ export function ReviewDraft({
           <li key={warning}>{warning}</li>
         ))}
       </ul>
+      <ReviewResources draft={result.draft} />
       {result.draft.pages.map(({ id, document, sections, slug, design }) => (
         <details
           className="min-w-0 rounded-md border border-border p-md"

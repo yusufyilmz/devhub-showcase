@@ -28,7 +28,7 @@ export async function reviewSiteImport(
       error:
         error instanceof PageForgeSourceUnavailable
           ? "There is no available portfolio for this source."
-          : "Choose a supported file under 500 KB or select the portfolio fields you want to copy.",
+          : "Choose a valid site file up to 3.9 MB (500 KB for legacy sections) or select portfolio fields.",
     };
   }
 }

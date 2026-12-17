@@ -36,9 +36,9 @@ function plain(value: unknown): string {
       .join("\n");
   return text(value);
 }
-export function parseSectionFile(raw: string): unknown {
-  if (new TextEncoder().encode(raw).length > 500_000)
-    throw new Error("Import files must be smaller than 500 KB");
+export function parseSectionFile(raw: string, byteLimit = 500_000): unknown {
+  if (new TextEncoder().encode(raw).length > byteLimit)
+    throw new Error(`Import files must be no larger than ${byteLimit / 1000} KB`);
   return JSON.parse(raw, (key, value) => {
     if (["__proto__", "prototype", "constructor"].includes(key))
       throw new Error("Unsupported JSON property");

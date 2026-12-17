@@ -5,8 +5,33 @@ import { createPageForgeTransfer, pageForgeTransferByteLimit } from "@shared/pag
 import { pageForgeIdSchema } from "@shared/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import {
+  ExportTooLarge,
+  exportSiteResources,
+  MissingExportImage,
+} from "@/features/pageforge/site-builder/export-resources";
 
 const noStore = { "Cache-Control": "private, no-store" };
+
+function exportFailure(error: unknown) {
+  if (error instanceof ExportTooLarge)
+    return Response.json(
+      { error: "The file exceeds 3.9 MB. Reduce the site content and try again." },
+      { headers: noStore, status: 413 },
+    );
+  if (error instanceof MissingExportImage)
+    return Response.json(
+      { error: "A linked image is unavailable. Check your site images before downloading." },
+      { headers: noStore, status: 409 },
+    );
+  return Response.json(
+    {
+      error:
+        "Could not export the saved designs. Check the site links and retry from site settings.",
+    },
+    { headers: noStore, status: 503 },
+  );
+}
 
 type Context = { params: Promise<{ siteId: string }> };
 
@@ -58,30 +83,24 @@ async function download(context: Context, includesContent: boolean) {
         { headers: noStore, status: 409 },
       );
     if (appearance && appearance.record.kind !== "site") throw new Error("Unexpected site design");
+    const active = pages.filter((page) => page !== null);
+    const resources = includesContent ? await exportSiteResources(siteId, active) : undefined;
     payload = JSON.stringify(
       createPageForgeTransfer(
         {
           builderTheme: appearance?.record.kind === "site" ? appearance.record.theme : undefined,
-          pages: pages.filter((page) => page !== null),
+          pages: active,
+          resources,
           settings: site.settings,
         },
         includesContent,
       ),
     );
-  } catch {
-    return Response.json(
-      {
-        error:
-          "Could not export the saved designs. Check the site links and retry from site settings.",
-      },
-      { headers: noStore, status: 503 },
-    );
+  } catch (error) {
+    return exportFailure(error);
   }
   if (new TextEncoder().encode(payload).length > pageForgeTransferByteLimit)
-    return Response.json(
-      { error: "The export exceeds 500 KB." },
-      { headers: noStore, status: 413 },
-    );
+    return exportFailure(new ExportTooLarge());
   return new Response(payload, {
     headers: {
       ...noStore,

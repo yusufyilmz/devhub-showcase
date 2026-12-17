@@ -22,7 +22,8 @@ type Site = z.output<typeof pageForgeTransferDraftSchema>;
 function hasDesign(site: Site) {
   return !!site.builderTheme || site.pages.some((page) => !!page.design);
 }
-export const pageForgeTransferByteLimit = 500_000;
+// Leave room for multipart fields below Studio's 4 MB server action limit.
+export const pageForgeTransferByteLimit = 3_900_000;
 const original = z.strictObject({
   format: z.literal("mydevstudio.pageforge-site"),
   includesContent: z.boolean(),
@@ -154,6 +155,10 @@ function portableSection(section: PageForgeSection, content: boolean): PageForge
 
 export function createPageForgeTransfer(site: Site, includesContent: boolean) {
   const source = rekey(pageForgeTransferDraftSchema.parse(site), localIds(), includesContent);
+  const resources =
+    source.resources?.assets.length || source.resources?.collections.length
+      ? source.resources
+      : undefined;
   const pages = source.pages.map((page, index) => ({
     ...page,
     document: includesContent
@@ -173,7 +178,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
     format: "mydevstudio.pageforge-site",
     includesContent,
     site: {
-      ...(source.resources && { resources: source.resources }),
+      ...(resources && { resources }),
       ...(source.builderTheme && { builderTheme: source.builderTheme }),
       pages,
       settings: includesContent
@@ -184,7 +189,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
             title: "Imported site",
           },
     },
-    version: source.resources ? 3 : hasDesign(source) ? 2 : 1,
+    version: resources ? 3 : hasDesign(source) ? 2 : 1,
   });
 }
 
@@ -244,18 +249,19 @@ function importLegacy(input: unknown) {
   return { draft: singlePage("Imported PageForge site", slots), warnings };
 }
 
-export function readPageForgeTransfer(raw: string) {
-  const input = parseSectionFile(raw);
+export function readPageForgeTransfer(raw: string): { draft: Site; warnings: string[] } {
+  const input = parseSectionFile(raw, pageForgeTransferByteLimit);
   if (input && typeof input === "object" && "format" in input) {
     const parsed = pageForgeTransferSchema.parse(input);
     const { site } = createPageForgeTransfer(parsed.site, parsed.includesContent);
     if (!site.pages.length) throw new Error("The transfer has no pages");
     return {
-      draft: site as Site,
+      draft: site,
       warnings:
         parsed.version === 3
           ? [
-              "Site visibility, image approvals and publication history are not copied. Approve the new images before publishing.",
+              "The copy starts private without publication history. Approve any imported images before publishing.",
+              "Entry statuses are preserved. Published entries can become visible when you publish this site.",
             ]
           : [
               ...transferWarnings,
@@ -267,5 +273,7 @@ export function readPageForgeTransfer(raw: string) {
             ],
     };
   }
+  if (new TextEncoder().encode(raw).length > 500_000)
+    throw new RangeError("Legacy file exceeds 500 KB");
   return importLegacy(input);
 }
