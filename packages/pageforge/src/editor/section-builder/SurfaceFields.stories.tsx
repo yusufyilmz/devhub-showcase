@@ -13,6 +13,7 @@ type Card = Extract<PageForgeSectionNode, { kind: "card" }>["card"];
 const meta = {
   args: { kind: "background", write: fn() },
   component: SurfaceFields,
+  id: "section-builder-surfacefields",
   render: function Editor(args) {
     const [paint, setPaint] = useState<Background>({ gradient: "ocean", surface: "muted" });
     const [card, setCard] = useState<Card>({ motion: "entrance", type: "glass" });

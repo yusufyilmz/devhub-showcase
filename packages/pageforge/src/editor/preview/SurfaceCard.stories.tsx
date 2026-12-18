@@ -58,6 +58,7 @@ const meta = {
     width: "contained",
   },
   component: ComposedSection,
+  id: "preview-surfacecard",
   parameters: { layout: "fullscreen" },
   render: (args) => (
     <div className="@container/placement min-w-0">

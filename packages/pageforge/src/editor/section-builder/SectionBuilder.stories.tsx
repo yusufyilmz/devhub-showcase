@@ -32,6 +32,7 @@ const meta = {
     setPanel: fn(),
   },
   component: SectionBuilder,
+  id: "section-builder-sectionbuilder",
   render: function Workshop(args) {
     const [current, update] = useState(args.section);
     const [panel, setPanel] = useState<SectionPanel>(args.panel);
