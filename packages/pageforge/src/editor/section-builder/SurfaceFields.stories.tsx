@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, within } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
 
@@ -50,12 +50,18 @@ export const BackgroundLayers: Story = {
     await userEvent.click(canvas.getByText("Custom gradient"));
     await userEvent.click(canvas.getByRole("combobox", { name: "Type" }));
     await userEvent.click(await menu.findByRole("option", { name: "linear" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
     await expect(args.write).toHaveBeenLastCalledWith({
       customGradient: { type: "linear" },
       surface: "muted",
     });
     await userEvent.click(await canvas.findByRole("combobox", { name: "Dots" }));
     await userEvent.click(await menu.findByRole("option", { name: "Custom" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
     const opacity = await canvas.findByRole("spinbutton", { name: "Opacity" });
     await userEvent.type(opacity, "1");
     await expect(args.write).toHaveBeenLastCalledWith({
@@ -80,5 +86,85 @@ export const CardMotion: Story = {
     });
     await userEvent.clear(field);
     await expect(args.write).toHaveBeenLastCalledWith({ motion: "entrance", type: "glass" });
+  },
+};
+
+export const RestoreBackground: Story = {
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    const menu = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByText("Section background"));
+    const visible = canvas.getByRole("combobox", { name: "Show background" });
+    await userEvent.click(visible);
+    await userEvent.click(await menu.findByRole("option", { name: "Off" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await expect(args.write).toHaveBeenLastCalledWith({
+      enabled: false,
+      gradient: "ocean",
+      surface: "muted",
+    });
+    await userEvent.click(visible);
+    await userEvent.click(await menu.findByRole("option", { name: "Default" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await expect(args.write).toHaveBeenLastCalledWith({ gradient: "ocean", surface: "muted" });
+    await userEvent.click(canvas.getByText("Custom gradient"));
+    await userEvent.click(canvas.getByRole("combobox", { name: "Type" }));
+    await userEvent.click(await menu.findByRole("option", { name: "radial" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await userEvent.type(canvas.getByRole("spinbutton", { name: "Gradient width (%)" }), "80");
+    await userEvent.click(canvas.getByRole("combobox", { name: "Show gradient" }));
+    await userEvent.click(await menu.findByRole("option", { name: "Off" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await expect(args.write).toHaveBeenLastCalledWith({
+      customGradient: { display: false, type: "radial", width: 80 },
+      surface: "muted",
+    });
+  },
+};
+
+export const CardPresentation: Story = {
+  args: { kind: "card" },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    const menu = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByText("Card appearance"));
+    const choice = canvas.getByRole("combobox", { name: "Card content" });
+    await userEvent.click(choice);
+    await userEvent.click(await menu.findByRole("option", { name: "content" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await userEvent.click(canvas.getByRole("combobox", { name: "Content layout" }));
+    await userEvent.click(await menu.findByRole("option", { name: "overlay" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await userEvent.click(canvas.getByRole("combobox", { name: "Overlay" }));
+    await userEvent.click(await menu.findByRole("option", { name: "heavy" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await expect(args.write).toHaveBeenLastCalledWith({
+      motion: "entrance",
+      presentation: { kind: "content", layout: "overlay", overlay: "heavy" },
+      type: "glass",
+    });
+    await userEvent.click(choice);
+    await userEvent.click(await menu.findByRole("option", { name: "text" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await expect(args.write).toHaveBeenLastCalledWith({
+      motion: "entrance",
+      presentation: { kind: "text" },
+      type: "glass",
+    });
+    await expect(canvas.queryByRole("combobox", { name: "Overlay" })).toBeNull();
   },
 };

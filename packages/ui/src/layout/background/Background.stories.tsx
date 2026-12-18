@@ -327,6 +327,21 @@ export const Gradients: Story = { render: () => galleries.gradients };
 
 export const CustomGradient: Story = { render: () => galleries.customGradients };
 
+export const SizedGradient: Story = {
+  args: {
+    customGradient: {
+      from: "accent",
+      height: 65,
+      opacity: 0.6,
+      type: "radial",
+      width: 80,
+      x: 40,
+      y: 25,
+    },
+    dots: "fine",
+  },
+};
+
 export const PlatformGradient: Story = {
   args: { className: "min-h-80 w-full p-xl", gradient: "platform", surface: "default" },
   globals: dark,

@@ -30,6 +30,7 @@ type ControlProps = {
 function Control(props: ControlProps) {
   const { option, current, label, change } = props;
   const t = useMessages().studio.sectionTools;
+  if (option instanceof z.ZodDiscriminatedUnion) return <CardPresentation {...props} />;
   if (option instanceof z.ZodBoolean)
     return (
       <Choice
@@ -60,6 +61,36 @@ function Control(props: ControlProps) {
 
   if (option instanceof z.ZodObject) return <Nested {...props} shape={option.shape} />;
   return <Preset {...props} />;
+}
+
+const presentations = card.shape.presentation.unwrap().options;
+function CardPresentation({ current, label, change }: ControlProps) {
+  const { sectionProperties: labels, sectionTools: t } = useMessages().studio;
+  const { kind, ...rest } = fields(current);
+  const selected = presentations.find((entry) => entry.shape.kind.value === kind);
+  const { kind: _kind, ...options } = selected?.shape ?? {};
+  return (
+    <div className="grid gap-xs">
+      <Choice
+        choices={presentations.map((entry) => entry.shape.kind.value)}
+        empty={t.default}
+        label={label}
+        value={selected?.shape.kind.value}
+        write={(next) => change(next ? { kind: next } : undefined)}
+      />
+      {selected && Object.keys(options).length > 0 && (
+        <fieldset className="grid min-w-0 rounded-md border p-sm">
+          <legend>{selected.shape.kind.value}</legend>
+          <Controls
+            names={{ layout: labels.contentLayout }}
+            shape={options}
+            value={rest}
+            write={(next) => change({ kind, ...next })}
+          />
+        </fieldset>
+      )}
+    </div>
+  );
 }
 
 function Preset({ option, current, label, change, optional }: ControlProps) {
@@ -106,6 +137,15 @@ function Nested({ shape, label, change, current }: ControlProps & { shape: z.Zod
       )}
       {(!type || current !== undefined) && (
         <Controls
+          names={
+            type
+              ? {
+                  height: labels.gradientHeight,
+                  opacity: labels.gradientOpacity,
+                  width: labels.gradientWidth,
+                }
+              : undefined
+          }
           shape={rest}
           value={fields(current)}
           write={(next) => change(Object.keys(next).length ? next : undefined)}
@@ -117,10 +157,12 @@ function Nested({ shape, label, change, current }: ControlProps & { shape: z.Zod
 
 // Enumerate only the closed presentation schemas. Each reset removes a local override.
 function Controls({
+  names,
   shape,
   value,
   write,
 }: {
+  names?: Record<string, string>;
   shape: z.ZodRawShape;
   value: Values;
   write: (value: Values) => void;
@@ -130,7 +172,7 @@ function Controls({
     <div className="grid min-w-0 gap-sm">
       {Object.entries(shape).map(([key, field]) => {
         const option = field instanceof z.ZodOptional ? field.unwrap() : field;
-        const label = labels[key as keyof typeof labels];
+        const label = names?.[key] ?? labels[key as keyof typeof labels];
         const current = value[key];
         function change(next: unknown) {
           const updated = { ...value };

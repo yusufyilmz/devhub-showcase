@@ -1,8 +1,8 @@
 # Section Builder migration register
 
-[PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) · 17 December 2026 · [Section Builder plan](../../.agents/plans/2026-12-13-pageforge-section-builder.md)
+[PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) · 18 December 2026 · [Section Builder plan](../../.agents/plans/2026-12-13-pageforge-section-builder.md)
 
-**All 79 families have an editable example in the 109-entry catalog.** Of those families, 46 use existing starters, renderer examples or archived stories. The other 33 use fictional public content. Full variant compatibility, provider integration, design review and publication remain open.
+**All 79 families have an editable example in the 168-entry catalog.** Of those families, 48 use starters, renderer examples, archived stories or the inquiry form. The other 31 use fictional public content. Full variant compatibility, provider integration, design review and publication remain open.
 
 ## Reproduce the register
 
@@ -41,17 +41,18 @@ Starting at merge `a14674ad`, the check follows first-parent renames through `ui
 
 The first column corresponds to SEC-CC-00 through SEC-CC-14. **Traced** counts current Git-linked TSX paths out of each category's original family files. The six cross-category files are listed separately. Every family occurs once.
 
-- **Starter** means a matching [catalog entry](../../packages/pageforge/src/sections/catalog.ts) or a [recipe](../../packages/pageforge/src/sections/catalog-recipes.ts) using a [registered example](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) or [archived story](../../packages/pageforge/src/sections/catalog-examples.ts). The ten original choices are joined by 48 recipes using renderer keys, 13 based on historical stories, three additional authored plans and one independent Trainer programs recipe. The Pricing and Plan comparison entries correspond to the earlier PlanComparison stories, and Workshop comparison to TwoOffers. Subscription plans, Tickets and Programme are new examples.
-- **Public example** means an editable illustration made with [19 editorial recipes](../../packages/pageforge/src/sections/public-examples.ts) or [15 app examples](../../packages/pageforge/src/sections/sample-content.ts). Weekly planner also belongs to Task Planner, so these 34 additions represent 33 families. Each uses authored data. None grants access to a private workspace or connects a live provider.
+- **Starter** means a matching [catalog entry](../../packages/pageforge/src/sections/catalog.ts) or a [recipe](../../packages/pageforge/src/sections/catalog-recipes.ts) using a [registered example](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) or [archived story](../../packages/pageforge/src/sections/catalog-examples.ts). The ten original choices are joined by 48 recipes using renderer keys, 40 based on historical stories, three additional authored plans and one independent Trainer programs recipe. The Pricing and Plan comparison entries correspond to the earlier PlanComparison stories, and Workshop comparison to TwoOffers. Subscription plans, Tickets and Programme are new examples.
+- **Public example** means an editable illustration made with [19 editorial recipes](../../packages/pageforge/src/sections/public-examples.ts) or [15 app examples](../../packages/pageforge/src/sections/sample-content.ts). Weekly planner also belongs to Task Planner, so these 34 entries represent 33 families. Summary and Contact Form now also have starters. Each uses authored data. None grants access to a private workspace or connects a live provider.
+- The [32 layout variations](../../packages/pageforge/src/sections/catalog-variations.ts) are listed under each family’s `variations` in the report. The inventory rejects an unassigned layout, duplicate name or unknown family. See the [section contract](section-contract.md) for controls, storage, unsupported actions and a round-trip example. The [surface contract](section-surfaces.md) separates shared appearance controls from app-specific behavior.
 
 | Category | Task | Masters | Traced | Starter | Public example |
 | --- | --- | --: | --: | --- | --- |
 | 03.00 · Structure & Composition | [PFG-155](https://app.notion.com/p/43631f7bdb5681678746e145d5ffb7c5) | 8 | 8/13 | Heading, Rich Text, Accordion Section, Tabbed Section, Custom Content | — |
 | 03.01 · Services & Pricing | [PFG-145](https://app.notion.com/p/43431f7bdb5681449653da28ac475409), [PFG-146](https://app.notion.com/p/43431f7bdb568134a879ed437476d017), [PFG-147](https://app.notion.com/p/43431f7bdb56816f9cbeddf47a379ff5) | 9 | 6/16 | Services, Features, Pricing & Plans | — |
-| 03.02 · Introduction & Identity | [PFG-148](https://app.notion.com/p/43431f7bdb5681dfa41cf656f24893cc) | 10 | 11/18 | Hero, About, Profile, Team | Summary |
+| 03.02 · Introduction & Identity | [PFG-148](https://app.notion.com/p/43431f7bdb5681dfa41cf656f24893cc) | 10 | 11/18 | Hero, About, Profile, Team, Summary | — |
 | 03.03 · Portfolio & Resume | [PFG-149](https://app.notion.com/p/43431f7bdb568197a5e3c979d5ef10de) | 23 | 15/37 | Projects, Case Study, Experience, Education, Skills & Expertise, Languages, Timeline | Downloads, Project facts · Case study |
 | 03.04 · Media & Editorial | [PFG-156](https://app.notion.com/p/43631f7bdb5681cb8414e44532cfa6c3) | 15 | 16/32 | Showcase, Gallery, Video, Posts Grid, Blog Post | Social Feed, Article Content, Article intro · Reading layout |
-| 03.05 · Contact & Conversion | [PFG-157](https://app.notion.com/p/43631f7bdb5681c5b80dcfccde4a5481) | 10 | 8/17 | Contact Information, CTA, Social Links | Contact Form, Newsletter, Announcement |
+| 03.05 · Contact & Conversion | [PFG-157](https://app.notion.com/p/43631f7bdb5681c5b80dcfccde4a5481) | 10 | 8/17 | Contact Information, Contact Form, CTA, Social Links | Newsletter, Announcement |
 | 03.06 · Education & Learning | [PFG-150](https://app.notion.com/p/43431f7bdb56817eac2cc31deebfea57) | 4 | 0/4 | Programs, Research & Teaching | — |
 | 03.07 · Help & Reference | [PFG-158](https://app.notion.com/p/43631f7bdb56811dbc20c60b642529b5) | 9 | 12/18 | FAQ, How To, Quickstart, Legal Text, Table of Contents | — |
 | 03.08 · Tasks & Productivity | [PFG-159](https://app.notion.com/p/43631f7bdb56813aaac0cbc8bbfcb47d) | 13 | 3/15 | Dashboard Summary | Calendar, Task Planner, Board Collection, Kanban Board, Reminders, Notifications |
@@ -67,7 +68,7 @@ The current `map` renderer falls outside the changed family files. The Work, Con
 ### Related work still requiring evidence
 
 - [CustomPortfolioSection](../../packages/pageforge/src/editor/portfolio/sections/configured/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../../packages/pageforge/src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../packages/ui/src/sections/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
-- Downloads, Contact Form, Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. File delivery, submissions, subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
+- Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. Downloads, Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. File delivery, submissions, subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
 - Calendar, boards, notifications, chat, fitness and jobs use example copy. Existing routes such as `/studio/calendar`, `/studio/chat` and `/studio/jobs` need explicit adapter and privacy review before reusing account data on a site. Never infer permission to publish from an example.
 
 ## Source and mapping outcomes

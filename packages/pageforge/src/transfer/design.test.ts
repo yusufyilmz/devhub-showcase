@@ -26,6 +26,7 @@ function fixture() {
       binding: { collection: "private", entry: "secret", field: "title", kind: "post" },
       body: "Private copy",
       id: nodeId,
+      inquiry: { recipient: "private-contact@example.test" },
       kind: "text",
     },
     {
@@ -102,6 +103,8 @@ describe("portable page designs", () => {
       expect(raw).not.toContain("backgroundAssetId");
       expect(raw).not.toContain("Alex Rivera");
       expect(raw.includes("Private copy")).toBe(content);
+      expect(raw.includes("private-contact@example.test")).toBe(content);
+      expect(raw).toContain('"inquiry"');
       expect(raw.includes("Private service detail")).toBe(content);
       if (!content) expect(raw.toLowerCase()).not.toContain("private");
       const copy = clonePageForgeDraft(readPageForgeTransfer(raw).draft);

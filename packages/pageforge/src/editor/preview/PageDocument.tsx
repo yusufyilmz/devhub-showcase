@@ -30,6 +30,7 @@ type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
   collections?: readonly PageForgeCollectionProjection[];
   device?: PageForgeDevice;
   ownerPreview?: boolean;
+  allowEmailDraft?: boolean;
   editingId?: string;
   tools?: CanvasTools;
   editSection?: (key: string) => void;
@@ -43,9 +44,9 @@ const gaps = {
 };
 
 /** Render only after resolving resources against the host's own page and image lists. */
-export function PageDocument({ ownerPreview, ...props }: Props) {
+export function PageDocument({ ownerPreview, allowEmailDraft, ...props }: Props) {
   try {
-    return renderDocument(props);
+    return renderDocument({ ...props, allowEmailDraft: !ownerPreview && allowEmailDraft });
   } catch (error) {
     if (!ownerPreview || !(error instanceof RangeError) || !error.message.startsWith("Ineligible"))
       throw error;
@@ -86,6 +87,7 @@ function landmarkNumbers(content: Props["content"]) {
 }
 
 function renderDocument({
+  allowEmailDraft,
   content,
   assetUrl,
   assets,
@@ -217,6 +219,7 @@ function renderDocument({
           )}
           {tools?.section?.(section.id)}
           <ComposedSection
+            allowEmailDraft={allowEmailDraft && !tools && !editSection}
             assetUrl={assetUrl}
             collections={collections}
             device={device}

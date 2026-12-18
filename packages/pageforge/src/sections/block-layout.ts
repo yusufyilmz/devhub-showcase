@@ -22,6 +22,33 @@ export function locate(
   return undefined;
 }
 
+function height(node: Block): number {
+  return node.kind === "group" ? 1 + Math.max(0, ...node.children.map(height)) : 0;
+}
+
+export function groupNeighbor({ node, siblings, parent, depth }: Location) {
+  const next = siblings[siblings.indexOf(node) + 1];
+  if (!next || parent?.collection) return;
+  return depth + 1 + Math.max(height(node), height(next)) <= pageForgeSectionLimits.depth
+    ? next
+    : undefined;
+}
+
+export function acceptsKind(group: Group, kind: Block["kind"]) {
+  if (group.children.length >= pageForgeSectionLimits.children) return false;
+  if (!group.collection) return true;
+  const cards = ["bento", "walkthrough", "quotes", "facts", "metrics", "steps", "timeline"];
+  return kind === (cards.includes(group.collection) ? "card" : "service");
+}
+
+/** Match the finite document depth and collection child rules before offering a move. */
+export function canNest(block: Block, group: Group, depth: number) {
+  if (depth + 1 + height(block) > pageForgeSectionLimits.depth) return false;
+  if (block.kind === "group" && (group.id === block.id || locate(block.children, group.id)))
+    return false;
+  return acceptsKind(group, block.kind);
+}
+
 function inColumns(parent?: Group) {
   return parent && ["row", "grid", "split"].includes(parent.layout);
 }

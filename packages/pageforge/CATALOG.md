@@ -106,6 +106,7 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `next`                      | `16.5.1`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |
+| `remark`                    | `^15.0.1`        | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
 | `@biomejs/biome`            | `2.6.10`         | devDependencies |
 | `@shared/theme`             | `workspace:*`    | devDependencies |

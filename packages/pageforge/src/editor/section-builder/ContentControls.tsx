@@ -5,6 +5,7 @@ import type {
   PageForgeAsset,
   PageForgeSectionDraft as Section,
 } from "@shared/types/page";
+import { pageForgeSectionFieldsSchema, pageForgeSectionLimits } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
 import { ArrowDown, ArrowUp, Copy, Trash2 } from "@shared/ui/icons";
 import { Label } from "@shared/ui/label";
@@ -23,11 +24,13 @@ export function ItemControls({
   item,
   index,
   count,
+  limit,
   run,
 }: {
   item: Item;
   index: number;
   count: number;
+  limit?: number;
   run: Dispatch;
 }) {
   const t = useMessages().studio.sectionTools;
@@ -56,6 +59,7 @@ export function ItemControls({
       </Button>
       <Button
         aria-label={t.duplicateItem}
+        disabled={limit !== undefined && count >= limit}
         onClick={() =>
           run([
             {
@@ -143,7 +147,9 @@ export function MediaFields({
 }) {
   const t = useMessages().studio.sectionTools;
   const choices = assets.filter((a) => a.status !== "revoked");
-  if (!choices.length && !media) return null;
+  const a = useMessages().studio.sectionAuthoring;
+  if (!choices.length && !media)
+    return <p className="text-sm text-muted-foreground">{a.noImages}</p>;
   return (
     <div className="grid min-w-0 gap-sm">
       <Label className="grid gap-xs text-sm">
@@ -166,6 +172,9 @@ export function MediaFields({
           ))}
         </SelectField>
       </Label>
+      {media && !choices.some((asset) => asset.id === media.assetId) && (
+        <p role="status">{a.mediaMissing}</p>
+      )}
       {media && (
         <>
           <Field label={t.alt} value={media.alt} write={(alt) => write({ ...media, alt })} />
@@ -205,16 +214,12 @@ export function MediaFields({
 type Action = NonNullable<NonNullable<Section["document"]["footer"]>["actions"]>[number];
 type Link = Extract<Node, { kind: "links" }>["items"][number];
 
-function LinkFields({ item, refresh }: Props & { item: Action | Link }) {
-  const t = useMessages().studio.sectionTools;
-  if ("items" in item)
-    return (
-      <>
-        {item.items.map((child) => (
-          <LinkFields item={child} key={child.id} refresh={refresh} />
-        ))}
-      </>
-    );
+const buttonShape = pageForgeSectionFieldsSchema.shape.header.unwrap().shape.actions.unwrap()
+  .element.options[0].shape;
+type ButtonEntry = Extract<Action, { destination: unknown }>;
+
+function LinkFields({ item, refresh }: Props & { item: ButtonEntry | Link }) {
+  const { sectionTools: t, sectionAuthoring: a } = useMessages().studio;
   const dest = item.destination;
   return (
     <>
@@ -226,6 +231,42 @@ function LinkFields({ item, refresh }: Props & { item: Action | Link }) {
           refresh();
         }}
       />
+      {"kind" in item && (
+        <details>
+          <summary>{a.buttonStyle}</summary>
+          <div className="grid gap-sm">
+            <Choice
+              choices={buttonShape.kind.options}
+              label={a.buttonType}
+              value={item.kind}
+              write={(value) => {
+                item.kind = buttonShape.kind.parse(value);
+                refresh();
+              }}
+            />
+            <Choice
+              choices={buttonShape.style.unwrap().options}
+              empty={t.default}
+              label={a.buttonStyle}
+              value={item.style}
+              write={(value) => {
+                item.style = buttonShape.style.parse(value || undefined);
+                refresh();
+              }}
+            />
+            <Choice
+              choices={buttonShape.size.unwrap().options}
+              empty={t.default}
+              label={a.buttonSize}
+              value={item.size}
+              write={(value) => {
+                item.size = buttonShape.size.parse(value || undefined);
+                refresh();
+              }}
+            />
+          </div>
+        </details>
+      )}
       {(dest.type === "external" || dest.type === "anchor") && (
         <Field
           label={t.target}
@@ -259,45 +300,71 @@ export function ActionFields({
   refresh,
   run,
   createOwner = false,
+  nestedButtons = false,
 }: Props & {
   createOwner?: boolean;
+  nestedButtons?: boolean;
   items?: (Action | Link)[];
   ownerId: string;
   slot?: "actions" | "items" | "links";
   run: Dispatch;
 }) {
-  const t = useMessages().studio.sectionTools;
+  const { sectionTools: t, sectionAuthoring: a } = useMessages().studio;
+  const limit = nestedButtons ? 2 : pageForgeSectionLimits.actions;
+  const full = items.length >= limit;
+  function add(kind?: Action["kind"]) {
+    const link: Link = {
+      destination: { anchor: "contact", type: "anchor" },
+      id: crypto.randomUUID(),
+      label: t.newLink,
+    };
+    let item: Action | Link = link;
+    if (kind === "quick-links") item = { id: crypto.randomUUID(), items: [link], kind };
+    else if (kind === "action-group")
+      item = { id: crypto.randomUUID(), items: [{ ...link, kind: "button" }], kind };
+    else if (kind) item = { ...link, kind };
+    const commands: SectionCommand[] = [];
+    if (createOwner && (ownerId === "header" || ownerId === "footer"))
+      commands.push({ fields: { [ownerId]: {} }, type: "set" });
+    commands.push({ index: items.length, item, ownerId, slot, type: "insert-item" });
+    run(commands);
+  }
+  const buttons = slot === "actions" || nestedButtons;
   return (
-    <div className="grid gap-sm">
+    <div className="grid min-w-0 gap-sm">
       {items.map((item, index) => (
-        <div className="grid gap-sm border-t pt-sm" key={item.id}>
-          <LinkFields item={item} refresh={refresh} />
-          <ItemControls count={items.length} index={index} item={item} run={run} />
+        <div className="grid min-w-0 gap-sm border-t pt-sm" key={item.id}>
+          {"items" in item ? (
+            <fieldset className="min-w-0 border-s ps-sm">
+              <legend>{item.kind === "quick-links" ? a.quickLinks : a.buttonGroup}</legend>
+              <ActionFields
+                items={item.items}
+                nestedButtons={item.kind === "action-group"}
+                ownerId={item.id}
+                refresh={refresh}
+                run={run}
+                slot="items"
+              />
+            </fieldset>
+          ) : (
+            <LinkFields item={item} refresh={refresh} />
+          )}
+          <ItemControls count={items.length} index={index} item={item} limit={limit} run={run} />
         </div>
       ))}
-      <Button
-        onClick={() => {
-          const item: Link = {
-            destination: { anchor: "contact", type: "anchor" },
-            id: crypto.randomUUID(),
-            label: t.newLink,
-          };
-          const commands: SectionCommand[] = [];
-          if (createOwner && (ownerId === "header" || ownerId === "footer"))
-            commands.push({ fields: { [ownerId]: {} }, type: "set" });
-          commands.push({
-            index: items.length,
-            item: slot === "actions" ? { ...item, kind: "button" } : item,
-            ownerId,
-            slot,
-            type: "insert-item",
-          });
-          run(commands);
-        }}
-        variant="outline"
-      >
-        {slot === "actions" ? t.action : t.addLinks}
+      <Button disabled={full} onClick={() => add(buttons ? "button" : undefined)} variant="outline">
+        {buttons ? t.action : t.addLinks}
       </Button>
+      {slot === "actions" && (
+        <>
+          <Button disabled={full} onClick={() => add("action-group")} variant="outline">
+            {a.addButtons}
+          </Button>
+          <Button disabled={full} onClick={() => add("quick-links")} variant="outline">
+            {a.addQuick}
+          </Button>
+        </>
+      )}
     </div>
   );
 }

@@ -264,17 +264,44 @@ const recipes = entries(recipeList, "catalog-recipes.ts");
 // Explicit story provenance for authored examples outside the current renderer registry.
 // The coaching starter has no historical workout or training log counterpart.
 const archivedStories = {
+  "about-editorial": "AboutSection",
+  "about-personal": "AboutMeSection",
+  "asymmetric-gallery": "ProjectsLayouts",
+  "career-history": "ExperienceSection",
+  "case-index": "ProjectsLayouts",
   "case-study": "CaseStudySection",
+  contributors: "TeamLayouts",
   courses: "ResearchTeachingSection",
+  diploma: "EducationSection",
   "editorial-services": "ServicesSection",
   events: "EventListingsSection",
+  "featured-collection": "ProjectsLayouts",
   "featured-program": "ProgramsSection",
+  "featured-project": "ProjectsSection",
+  "field-notes": "AboutSection",
+  "hero-editorial": "HeroLayouts",
+  "hero-photography": "HeroLayouts",
+  "hero-showcase": "HeroSection",
+  "hero-split": "HeroLayouts",
+  "hero-summary": "SummarySection",
   languages: "Languages",
   programs: "ProgramsSection",
+  "project-index": "ProjectsSection",
+  "project-offers": "OfferComparisonSection",
+  publications: "TimelineLayouts",
+  releases: "TimelineLayouts",
   research: "ResearchTeachingSection",
+  "role-dossier": "ExperienceSection",
   "service-cards": "ServicesSection",
   "service-index": "ServicesSection",
   "service-packages": "ServicesSection",
+  "skill-accordion": "SkillsRenderers",
+  "skill-cards": "SkillsRenderers",
+  "skill-groups": "SkillSection",
+  "skill-list": "SkillsRenderers",
+  speakers: "TeamLayouts",
+  "subscription-tiers": "PricingLayouts",
+  "training-programmes": "PricingLayouts",
   "weekly-sessions": "EventScheduleSection",
   workshop: "OfferComparisonSection",
 };
@@ -289,7 +316,10 @@ for (const recipe of recipes) {
   const story = comparisonStories[recipe.name] ?? archivedStories[recipe.key];
   if (!story) continue;
   const matches = paths.filter(
-    (p) => p.final !== "D" && basename(p.path) === `${story}.stories.tsx`,
+    (p) =>
+      p.final !== "D" &&
+      basename(p.path) === `${story}.stories.tsx` &&
+      (story !== "ProjectsSection" || p.path.includes("/project-section/")),
   );
   strictEqual(matches.length, 1, story);
   recipe.story = matches[0].path;
@@ -312,6 +342,45 @@ for (const [file, name] of [
     samples.push({ ...sample, family: family.id });
   }
 }
+// Register each authored layout once. Do not equate example content with a live integration.
+const variationFamilies = {
+  "Article Content": ["Photo essay"],
+  "Article intro · Reading layout": ["Reading layout"],
+  "Assistant Conversation": ["Visitor conversation"],
+  "Booking Link": ["Availability and booking"],
+  "Cart & Checkout": ["Inline basket"],
+  "Chat Welcome": ["Visitor welcome"],
+  "Collection Grid": ["Editorial collections"],
+  "Contact Form": ["Project inquiry", "Inline inquiry"],
+  "Contact Information": ["Opening hours", "Visit details"],
+  "Credentials & Recognition": ["Credentials"],
+  "Custom Content": ["Studio notebook"],
+  "Event Schedule": ["Two-day schedule"],
+  FAQ: ["FAQ with introduction", "Reversed FAQ"],
+  "Fitness Metrics": ["Fitness dashboard"],
+  "Fitness Week": ["Training and meals"],
+  Gallery: ["Artwork mosaic", "Artwork masonry", "Artwork cards", "Artwork carousel"],
+  "Job Listings": ["Compact job index"],
+  Menu: ["Featured menu", "Menu by course"],
+  "Research & Teaching": ["Course curriculum"],
+  Stats: ["Metric index"],
+  "Task Planner": ["Task grid", "Focus session", "Compact agenda"],
+  Workout: ["Workout focus", "Working set"],
+};
+const variations = [
+  ...read("packages/pageforge/src/sections/catalog-variations.ts").matchAll(
+    /\bpreset\(\s*"([^"]+)"/g,
+  ),
+].map(([, name]) => name);
+ok(starters.includes("catalogVariations("));
+deepStrictEqual(variations.toSorted(), Object.values(variationFamilies).flat().toSorted());
+strictEqual(new Set(variations).size, variations.length);
+for (const name of Object.keys(variationFamilies))
+  ok(
+    families.some((f) => f.name === name),
+    name,
+  );
+
 const checkout = git("ls-files", "--", "packages", "apps");
 // Use the built index only when requested. A file with the same basename is a
 // comparison candidate, even if an export also has the same name.
@@ -386,10 +455,11 @@ for (const family of families) {
       family.aliases.includes(recipe.modeledOn ?? recipe.key) ||
       recipe.story?.startsWith(family.dir),
   );
+  family.variations = variationFamilies[family.name] ?? [];
   family.samples = samples.filter((s) => s.family === family.id);
   family.starters = originalNames.filter((label) => family.name === label);
   family.evidence =
-    family.recipes.length || family.starters.length
+    family.recipes.length || family.starters.length || family.variations.includes("Project inquiry")
       ? "authored starter"
       : family.samples.length
         ? "authored sample"
@@ -415,7 +485,7 @@ function tally(rows, key) {
   return counts;
 }
 const summary = {
-  catalog: originalNames.length + recipes.length + samples.length,
+  catalog: originalNames.length + recipes.length + samples.length + variations.length,
   checkout: git("rev-parse", "HEAD")[0],
   draft: draft.size,
   families: tally(families, "evidence"),
@@ -438,6 +508,7 @@ const summary = {
   unmatchedRecipes: recipes.filter((r) => !families.some((f) => f.recipes.includes(r))),
   unmatchedRenderers: adapters.filter((a) => !families.some((f) => f.aliases.includes(a.key))),
   variants,
+  variations: variations.length,
 };
 const report = process.argv.includes("--json")
   ? { base, families, final, merge, paths, review, summary }

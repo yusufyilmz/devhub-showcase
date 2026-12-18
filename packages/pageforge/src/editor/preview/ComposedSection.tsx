@@ -10,7 +10,6 @@ import type {
   PlacementWidth,
 } from "@shared/types/page";
 import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
-import { Card } from "@shared/ui/card";
 import { ContentGroup } from "@shared/ui/content-group";
 import { Gallery, GalleryItem } from "@shared/ui/gallery";
 import { ItemCollections, ItemContent } from "@shared/ui/item-collections";
@@ -18,19 +17,22 @@ import { Media } from "@shared/ui/media";
 import { Section } from "@shared/ui/section";
 import { SectionBackground } from "@shared/ui/section-background";
 import { SectionContent } from "@shared/ui/section-content";
-import { SectionFooter } from "@shared/ui/section-footer";
-import { SectionHeader } from "@shared/ui/section-header";
 import { ContentTabs } from "@shared/ui/tabs";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
 import { renderSectionBody } from "../../sections/render";
 import { type BlockTools, splitStyle } from "./canvas-layout";
+import { FormattedText } from "./FormattedText";
+import { actions, heading, link, orderedLinks, sectionFooter } from "./SectionActions";
+import { SectionInquiry } from "./SectionInquiry";
 import { OrderedCards, semanticCopy } from "./SemanticCards";
 import { ServiceCollection } from "./ServiceCollection";
+import { SurfaceCard } from "./SurfaceCard";
 import { visibilityClasses } from "./visibility";
 
 type Host = {
+  allowEmailDraft?: boolean;
   landmarks?: ReadonlyMap<string, number>;
   assetUrl: (id: string) => string;
   hrefForPage: (id: string) => string | undefined;
@@ -40,10 +42,9 @@ type Host = {
 };
 type Body = PageForgeSectionDraft["document"];
 type ImageData = Omit<NonNullable<Body["cover"]>, "enabled">;
-type Link = Extract<PageForgeSectionNode, { kind: "links" }>["items"][number];
-type Actions = NonNullable<Body["header"]>["actions"];
 type Leaf = Exclude<PageForgeSectionNode, { kind: "group" }>;
-type Collection = Extract<PageForgeSectionNode, { kind: "group" }>["collection"];
+type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
+type Collection = Group["collection"];
 
 function interactive(value: Collection) {
   return (
@@ -63,54 +64,6 @@ export function scopeProps(value: PageForgeSectionTheme = {}) {
   return { appearance, brand, mode: mode === "system" ? undefined : mode, theme };
 }
 
-function link(item: Link, host: Host) {
-  const target = item.destination;
-  let href: string | undefined;
-  switch (target.type) {
-    case "page":
-      href = host.hrefForPage(target.pageId);
-      break;
-    case "external":
-      href = target.url;
-      break;
-    case "node":
-      href = `#node-${target.nodeId}`;
-      break;
-    case "anchor":
-      href = `#${target.anchor}`;
-      break;
-  }
-  return href ? (
-    <a
-      className="underline"
-      href={href}
-      key={item.id}
-      rel={item.newTab ? "noopener noreferrer" : undefined}
-      target={item.newTab ? "_blank" : undefined}
-    >
-      {item.label}
-    </a>
-  ) : null;
-}
-function actions(items: Actions, host: Host) {
-  return items?.flatMap((item) => {
-    const links = "items" in item ? item.items : [item];
-    return links.map((entry) =>
-      "disabled" in entry && entry.disabled ? (
-        <button
-          className="min-h-11 cursor-not-allowed text-muted-foreground"
-          disabled
-          key={entry.id}
-          type="button"
-        >
-          {entry.label}
-        </button>
-      ) : (
-        link(entry, host)
-      ),
-    );
-  });
-}
 function photo(image: ImageData, host: Host) {
   return (
     <Media
@@ -128,7 +81,11 @@ function card(
   host: Host,
   collection: Collection,
 ) {
-  const { theme, fontStyle, ...props } = node.card ?? {};
+  const { theme, presentation } = node.card ?? {};
+  // The project and content layouts constrain their image to a clipped frame.
+  // Captions belong with the copy in those layouts, outside the crop.
+  const framed = presentation?.kind === "content" || presentation?.kind === "project";
+  const image = node.media && (framed ? { ...node.media, caption: undefined } : node.media);
   const featured = node.kind === "service" && node.item.highlight;
   const title =
     node.kind === "card"
@@ -144,27 +101,23 @@ function card(
         };
   return (
     <ThemeScope {...scopeProps(theme)}>
-      <Card
-        {...props}
-        className={
-          featured && props.shimmer
-            ? "isolate motion-shimmer after:-z-1 after:[animation-duration:calc(1.2s*var(--motion-decor,1))] after:[animation-delay:var(--transition-medium)] motion-reduce:after:animate-none"
-            : undefined
-        }
-        data-featured-offer={featured || undefined}
+      <SurfaceCard
+        actions={actions(node.actions, host)}
         description={copy.description}
-        shimmer={node.kind === "card" && props.shimmer}
-        style={{ fontStyle }}
+        fallbackTitle={title}
+        featured={featured}
+        media={image && photo(image, host)}
+        surface={node.card}
         title={copy.title}
+        tools={node.card?.presentation?.kind === "tools" ? node.actions : undefined}
       >
-        {node.media && photo(node.media, host)}
+        {framed && node.media?.caption && <p className="text-sm">{node.media.caption}</p>}
         {copy.body}
         {node.kind === "service" && collection !== "comparison" && node.details?.length ? (
           <ItemContent body="" details={node.details.filter((line) => line.trim())} />
         ) : null}
         {node.kind === "service" && node.item.url && <a href={node.item.url}>{node.item.title}</a>}
-        {actions(node.actions, host)}
-      </Card>
+      </SurfaceCard>
     </ThemeScope>
   );
 }
@@ -200,13 +153,22 @@ function leaf(node: Leaf, host: Host, collection: Collection): ReactNode {
       return (
         <>
           {node.heading && <h3>{node.heading}</h3>}
-          <p className="whitespace-pre-wrap">{boundBody(node, host)}</p>
+          {node.format === "markdown" && !node.binding ? (
+            <FormattedText body={node.body} />
+          ) : (
+            <p className="whitespace-pre-wrap">{boundBody(node, host)}</p>
+          )}
+          {node.inquiry && (
+            <SectionInquiry
+              enabled={host.allowEmailDraft}
+              language={host.language}
+              recipient={node.inquiry.recipient}
+            />
+          )}
         </>
       );
     case "links":
-      return (
-        <div className="flex flex-wrap gap-md">{node.items.map((item) => link(item, host))}</div>
-      );
+      return orderedLinks(node.items, node.layout, host);
     case "media":
       return photo(node.media, host);
     case "video":
@@ -293,36 +255,9 @@ const gaps = {
   32: "var(--spacing-xl)",
 };
 
-function heading(header: Body["header"], id: string, host: Host) {
-  if (!header || header.enabled === false) return null;
-  const buttons = header.showActions !== false && actions(header.actions, host);
-  if (!header.title)
-    return (
-      <>
-        {header.eyebrow}
-        {header.description}
-        {buttons}
-      </>
-    );
-  return (
-    <SectionHeader
-      accent={header.accent}
-      actions={buttons}
-      description={header.description}
-      eyebrow={header.eyebrow}
-      id={id}
-      level={header.level ?? 2}
-      stat={header.stat}
-      textEffect={header.textEffect}
-      title={header.title}
-      variant={header.variant}
-    />
-  );
-}
-
 function decoration(background: Body["background"]) {
-  if (!background) return null;
-  const { gradient, customGradient, ...layers } = background;
+  if (!background || background.enabled === false) return null;
+  const { gradient, customGradient, enabled: _enabled, ...layers } = background;
   return customGradient ? (
     <SectionBackground {...layers} className="h-full" customGradient={customGradient} />
   ) : (
@@ -330,8 +265,17 @@ function decoration(background: Body["background"]) {
   );
 }
 
-function groupClass(collection: Collection, split: boolean, count: number) {
-  if (split) return "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)";
+function groupClass({ collection, layout, smallScreens }: Group, split: boolean, count: number) {
+  const keep = smallScreens === "keep";
+  if (split)
+    return keep
+      ? "grid grid-cols-(--columns)"
+      : "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)";
+  if (!collection && layout === "row" && count > 2)
+    return keep
+      ? "flex-row [&>*]:min-w-0 [&>*]:flex-1"
+      : "@min-[48rem]:flex-row @min-[48rem]:[&>*]:min-w-0 @min-[48rem]:[&>*]:flex-1";
+  if (!collection && layout === "masonry") return keep ? "columns-2" : "@max-[48rem]:columns-1";
   if (collection === "walkthrough") return "divide-y divide-border [&>*]:pb-md";
   if (count < 2) return undefined;
   if (collection === "bento")
@@ -437,12 +381,12 @@ export function ComposedSection({
       const gap = gaps[node.gap ?? 24];
       const group = (
         <ContentGroup
-          className={groupClass(collection, split, children.length)}
+          className={groupClass(node, split, children.length)}
           data-collection={collection}
           data-pair={(tools && pair) || undefined}
           id={`node-${node.id}`}
           key={node.id}
-          layout={pair || collection ? "stack" : node.layout}
+          layout={pair || collection || node.layout === "row" ? "stack" : node.layout}
           style={{
             ...splitStyle(percent, gap),
             minHeight: node.minHeight,
@@ -470,18 +414,7 @@ export function ComposedSection({
         background={decoration(background)}
         className="wrap-anywhere @max-[24rem]/placement:px-md"
         cover={cover?.enabled && photo(cover, host)}
-        footer={
-          footer &&
-          footer.enabled !== false && (
-            <SectionFooter
-              actions={footer.showActions !== false && actions(footer.actions, host)}
-              layout={footer.layout}
-              links={footer.links?.map((item) => link(item, host))}
-              showDivider={footer.showDivider}
-              supportingText={footer.supportingText}
-            />
-          )
-        }
+        footer={sectionFooter(footer, host)}
         header={heading(header, headingId, host)}
         id={anchor}
         layout={section.document.width === "full" ? "bleed" : (section.document.width ?? width)}

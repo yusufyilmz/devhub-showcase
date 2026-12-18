@@ -6,6 +6,14 @@
 
 This is the engineering workstream for the [Sections plan](2026-12-12-ui-sections.md). The [Editors plan](2026-12-12-ui-editors.md) owns controls and the [page plan](mydevstudio-page-creation-and-editing-plan.md) owns the broader creation journey. Use the [33 DevHub tickets](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752), [epic and SB-R01–12](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [product requirements](https://app.notion.com/p/42b31f7bdb5681bfa0afc50523907a8a).
 
+## Catalog and compatibility · 18 December 2026
+
+[Draft PR 265](https://github.com/yusufyilmz/devhub-showcase/pull/265) adds 27 portfolio and education choices and [32 other layouts](../../packages/pageforge/src/sections/catalog-variations.ts). The [register](../../docs/reference/section-builder-inventory.md) maps 168 entries across the same 79 families, including standalone examples. See the [contract](../../docs/reference/section-contract.md), [surface controls](../../docs/reference/section-surfaces.md) and [local checks](../../docs/testing/manual-testing.md#pageforge-section-authoring).
+
+- The isolated database test copies and edits every entry with approved images, saves it, reads it back and compares preview with published output. Local validation rejects duplicate identities, invalid destinations and incompatible presentation options.
+- The focused editor supports button groups, link layout, video posters, ordered collections, optional Markdown and an explicit public inquiry address. Changing a text source to a collection clears Markdown. Tool and owner previews keep the form inactive.
+- Full visual and behavioral comparison with the historical variants, connected app behavior, live provider checks and hosted rollout remain open. Local fixtures confer no access to private data.
+
 ## Connected editor · 17 December 2026
 
 The [PFG-139 handoff](https://app.notion.com/p/43131f7bdb56810a9fe2c5f1d91b681a) moved to the separate [Mezatonline backlog](https://app.notion.com/p/41f31f7bdb5680088a79de7c044be391) as [MT-127](https://app.notion.com/p/43931f7bdb5681dc8f0ccf98290abb0e), [MT-128](https://app.notion.com/p/43931f7bdb56814f9153c5415538bb0c) and [MT-129](https://app.notion.com/p/43931f7bdb56812d9feadd7d8fb2cdfc). These track marketplace structure, collections and authenticated cutover separately. Fitness stays in DevHub.
@@ -186,7 +194,7 @@ Update [manual testing](../../docs/testing/manual-testing.md) and its contents w
 - [x] **SB2.12** Check that switching popup tools leaves the page, heading and gallery image in place. Verify resizing and dropping content behind an open panel.
 - [x] **SB2.13** Check that the tool buttons stay in place when drawers slide in and out. Verify outside clicks, direct switching between preview items and nested dialogs.
 - [ ] **SB3.1** Integrate shared structure and legacy adapters across all rendering entry points. Verify old documents and unknown-version recovery.
-- [ ] **SB3.2** Prove reader, SQL, asset, release and revision compatibility locally before enabling composed writes.
+- [x] **SB3.2** Prove reader, SQL, asset, release and revision compatibility locally before enabling composed writes.
 - [x] **SB3.3** Record Gate A evidence for Services, Gallery, FAQ and mixed content.
 - [x] **SB4.1** Integrate the focused editor and its shared AI review flow with one Studio draft. Live provider verification is pending.
 - [ ] **SB4.2** Pass Gate B across two pages, including compact selection, conflict recovery and AI creation and editing. Hand off draft copy behavior and the preset contract to Page Builder and PFG-123.

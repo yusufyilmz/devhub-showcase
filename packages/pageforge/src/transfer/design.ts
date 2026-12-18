@@ -52,6 +52,7 @@ function portableContent(
     return undefined;
   if (key === "images") return [];
   if (!content) {
+    if (key === "inquiry") return {};
     // Drop the whole list before the replacer sees its numeric item keys.
     if (["seo", "preset", "pageType", "sectionType", "details"].includes(key)) return undefined;
     // Header accent is authored text. Card accent is an enum that controls a border.

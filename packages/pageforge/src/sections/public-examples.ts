@@ -64,8 +64,9 @@ export const publicEditorialExamples = {
   ),
   downloads: example(
     "Resources",
-    "Sample resource guide. Add links only to files cleared for sharing.",
+    "Sample resource guide. Only share files cleared for public access.",
     [
+      ["Curriculum vitae", "A summary of work experience and education."],
       ["Studio brief", "An outline for a project kickoff."],
       ["Planning worksheet", "A short exercise to agree on goals, dates and responsibilities."],
     ],

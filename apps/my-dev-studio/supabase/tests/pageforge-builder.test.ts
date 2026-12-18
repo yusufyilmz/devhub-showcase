@@ -10,7 +10,9 @@ import { PageDocument } from "@shared/pageforge/preview";
 import {
   acceptSectionProposal,
   applySectionCommands,
+  copySection,
   createHistory,
+  createSectionCatalog,
   createSectionPreset,
   readSection,
   recordChange,
@@ -506,8 +508,48 @@ describe("Private builder storage", () => {
         code: "22023",
       });
       await expect(save(1, draft, 2)).rejects.toMatchObject({ code: "40001" });
+      const second = { ...section, id: id(17) };
+      const placements = [placement, { ...placement, id: id(18), sectionId: second.id }];
+      const groups = [{ ...row, slots: [{ id: id(6), placements }] }];
+      await expect(
+        save(1, {
+          ...draft,
+          page: { document: { ...draft.page.document, groups }, sections: [section, second] },
+        }),
+      ).rejects.toMatchObject({ code: "22023" });
       for (const changes of [
         { schemaVersion: 3 },
+        { content: [leaf, leaf] },
+        { content: [{ ...leaf, inquiry: { recipient: "a..b@example.test" } }] },
+        { content: [{ ...leaf, format: "markdown" }] },
+        {
+          content: [
+            {
+              card: { presentation: { kind: "hover", width: "unknown" } },
+              id: id(8),
+              kind: "card",
+            },
+          ],
+        },
+        {
+          content: [
+            { card: { presentation: { kind: "project", width: "wide" } }, id: id(8), kind: "card" },
+          ],
+        },
+        { content: [{ ...leaf, inquiry: { recipient: "bad@example.test?bcc=other" } }] },
+        { content: [{ ...leaf, inquiry: { accountId: id(1) } }] },
+        { content: [{ ...leaf, format: "html" }] },
+        { content: [{ ...group, layout: "unknown" }] },
+        { content: [{ ...group, collection: "metrics" }] },
+        { content: [{ ...group, smallScreens: "unknown" }] },
+        { content: [{ card: { presentation: { kind: "unsafe" } }, id: id(8), kind: "card" }] },
+        { background: { customGradient: { type: "linear", width: 120 } } },
+        { footer: { linksLayout: "unknown" } },
+        {
+          footer: {
+            links: [{ destination: { nodeId: id(77), type: "node" }, id: id(8), label: "Missing" }],
+          },
+        },
         { cover: { alt: "Unapproved", assetId: id(9), enabled: false } },
         { content: [{ ...group, children: [{ ...group, children: [group] }] }] },
         { content: [{ ...leaf, kind: "composition" }] },
@@ -712,6 +754,24 @@ function presetFixtures() {
   });
 }
 
+function editCatalogCopy(source: PageForgeSectionDraft, title: string) {
+  const copy = copySection(source, () => crypto.randomUUID());
+  const commands: SectionCommand[] = [
+    { fields: { header: { enabled: true, title } }, type: "set" },
+  ];
+  const first = copy.document.content[0];
+  if (first?.kind === "group" && first.children[1])
+    commands.push({ id: first.children[1].id, index: 0, parentId: first.id, type: "move" });
+  else if (first && (first.kind === "links" || first.kind === "faq") && first.items[1])
+    commands.push({ id: first.items[1].id, index: 0, type: "move-item" });
+  else if (first?.kind === "gallery" && first.images[1])
+    commands.push({ id: first.images[1].id, index: 0, type: "move-item" });
+  else if (copy.document.content[1])
+    commands.push({ id: copy.document.content[1].id, index: 0, parentId: null, type: "move" });
+  const edited = applySectionCommands(copy, commands);
+  return readSection(serializeSection(edited));
+}
+
 function renderPresets(
   snapshot: { assets: string[]; collections?: unknown; content: unknown; settings: unknown },
   ownerPreview = false,
@@ -818,7 +878,7 @@ describe("Reviewed grouped releases", () => {
           actions: [action],
           binding: leaf.binding,
           body: "Hidden offer",
-          card: { showBody: false },
+          card: { presentation: { kind: "project" }, showBody: false },
           description: "Public details",
           id: id(11),
           kind: "card",
@@ -841,7 +901,10 @@ describe("Reviewed grouped releases", () => {
         },
         {
           body: "Public body",
-          card: { showDescription: false },
+          card: {
+            presentation: { kind: "content", layout: "overlay", overlay: "heavy" },
+            showDescription: false,
+          },
           description: "Hidden note",
           id: id(13),
           kind: "card",
@@ -856,7 +919,17 @@ describe("Reviewed grouped releases", () => {
       const design = {
         document: { ...draft.page.document, groups: [visible] },
         sections: [
-          { ...section, document: { ...section.document, content: [{ ...group, children }] } },
+          {
+            ...section,
+            document: {
+              ...section.document,
+              background: {
+                customGradient: { opacity: 0.5, type: "radial", width: 75 },
+                enabled: false,
+              },
+              content: [{ ...group, children }],
+            },
+          },
         ],
       };
       const record = pageForgeBuilderRecordSchema.parse({ ...draft, page: design });
@@ -867,6 +940,8 @@ describe("Reviewed grouped releases", () => {
         if (!snapshot) throw new Error("Missing public release");
         expect(JSON.stringify(snapshot)).not.toMatch(/hidden|binding/i);
         expect(snapshot.assets).toEqual([id(52)]);
+        expect(renderPresets(snapshot)).toContain('data-slot="card-content-scrim"');
+        expect(renderPresets(snapshot)).not.toContain('data-layer="custom-gradient"');
         expect(renderPresets(snapshot)).toMatch(
           /Special offer.*Public details.*Lunch.*Public body/s,
         );
@@ -983,6 +1058,76 @@ describe("Reviewed grouped releases", () => {
       await db.close();
     }
   }, 30000);
+
+  it("persists and publishes every edited catalog entry with the same preview and reading order", async () => {
+    const db = new PGlite();
+    try {
+      const { reviewDraft, change, save, guest, readDraft } = await releaseActions(db);
+      const images = [51, 52].map((n) => ({
+        bytes: 48,
+        id: id(n),
+        label: `Journal ${n}`,
+        status: "approved" as const,
+      }));
+      await db.exec(`reset role;
+        insert into private.pageforge_assets (id,site_id,owner_id,label,rendition,approved_at)
+        select key::uuid,'${site}','${owner}','Test image',decode('89504e470d0a1a0a'||repeat('00',40),'hex'),now()
+        from unnest(array['${id(51)}','${id(52)}']) key;
+        set role authenticated`);
+      const entries = createSectionCatalog(images);
+      expect(entries.length).toBeGreaterThanOrEqual(168);
+      let revision = 0;
+      // Use bounded pages so expanded templates stay within the real document limits.
+      for (let offset = 0; offset < entries.length; offset += 12) {
+        const batch = entries.slice(offset, offset + 12);
+        const sections = batch.map(({ draft: source, kind }, i) => {
+          if (!source) throw new Error(`Missing template for ${kind}`);
+          const title = `Journal example ${offset + i + 1}.`;
+          const edited = editCatalogCopy(source, title);
+          expect(sectionReferences(edited).id).not.toContain(source.id);
+          expect(source.document.header?.title).not.toBe(title);
+          return edited;
+        });
+        const placements = sections.map((entry, i) => ({
+          ...placement,
+          id: id(100 + i),
+          sectionId: entry.id,
+          visible: true,
+        }));
+        const groups = [{ ...row, slots: [{ id: id(6), placements }] }];
+        const document = { ...draft.page.document, groups, theme: { font: "serif" } };
+        const record = pageForgeBuilderRecordSchema.parse({
+          ...draft,
+          page: { document, sections },
+        });
+        const label = batch.map((entry) => entry.kind).join(", ");
+        await save(revision, record);
+        revision += 1;
+        const saved = await readDraft();
+        expect(saved, label).toEqual({ basePageRevision: 1, record, revision });
+        if (saved?.record.kind !== "page") throw new Error("Missing catalog page");
+        const reviewed = await reviewDraft();
+        expect(reviewed.unapprovedImages, label).toBe(0);
+        const assets = [...new Set(sections.flatMap((s) => sectionReferences(s).assetId))].sort();
+        const preview = renderPresets(
+          { assets, content: saved.record.page, settings: reviewed.settings },
+          true,
+        );
+        await change(reviewed.token);
+        const released = await guest();
+        if (!released) throw new Error(`Missing release for ${label}`);
+        expect(released.assets, label).toEqual(assets);
+        const html = renderPresets(released);
+        expect(html === preview, label).toBe(true);
+        const headings = [...html.matchAll(/<h[123]\b[^>]*>([\s\S]*?)<\/h[123]>/g)]
+          .map(([, body = ""]) => body.replace(/<[^>]*>/g, ""))
+          .filter((text) => text.startsWith("Journal example "));
+        expect(headings, label).toEqual(sections.map((s) => s.document.header?.title));
+      }
+    } finally {
+      await db.close();
+    }
+  }, 60000);
 
   it("publishes the same edited Event options, Gallery, FAQ and mixed presets the owner reviewed", async () => {
     const db = new PGlite();

@@ -19,6 +19,228 @@ function recipe(name: string) {
 }
 
 describe("Editable section catalog", () => {
+  it("keeps unavailable downloads separate from approved images and owner accounts", () => {
+    const { section } = recipe("Download guide");
+    expect(section.document.preset).toEqual({ key: "downloads", version: 1 });
+    expect(serializeSection(section)).not.toMatch(/assetId|destination|actions|profileId|cv\.pdf/);
+    expect(section.document.content).toMatchObject(
+      ["Curriculum vitae", "Studio brief", "Planning worksheet"].map((heading) => ({
+        children: [
+          { heading, kind: "text" },
+          {
+            children: [
+              { enabled: false, title: "File name" },
+              { enabled: false, title: "File type" },
+              { enabled: false, title: "File size" },
+              { description: "File unavailable", title: "Availability" },
+            ],
+            collection: "facts",
+          },
+        ],
+        kind: "group",
+      })),
+    );
+  });
+
+  it("moves an explicitly linked resource with its metadata and rejects unsafe file links", () => {
+    const { section, group } = recipe("Download guide");
+    const fields = group.children[1];
+    if (fields?.kind !== "group") throw new Error("Missing file metadata");
+    const values = ["flower.mp4", "MP4", "Size unknown", "Available"];
+    const link = (url: string) => ({
+      destination: { type: "external" as const, url },
+      id: id(7),
+      kind: "button" as const,
+      label: "Open flower.mp4 (MP4)",
+    });
+    const action = link("https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4");
+    const status = fields.children.at(-1);
+    if (!status) throw new Error("Missing availability");
+    const edited = applySectionCommands(section, [
+      ...fields.children.map(({ id }, index) => ({
+        changes: { description: values[index] ?? "", enabled: true, kind: "card" as const },
+        id,
+        type: "update" as const,
+      })),
+      { index: 0, item: action, ownerId: status.id, slot: "actions", type: "insert-item" },
+      { id: group.id, index: 2, parentId: null, type: "move" },
+    ]);
+    const saved = readSection(serializeSection(edited));
+    expect(saved.document.content[2]).toMatchObject({
+      children: [
+        group.children[0],
+        {
+          children: fields.children.map(({ id }, index) => ({
+            ...(id === status.id ? { actions: [action] } : {}),
+            description: values[index],
+            enabled: true,
+            id,
+          })),
+        },
+      ],
+      id: group.id,
+    });
+    expect(saved.document.content.slice(0, 2)).toEqual(section.document.content.slice(1));
+    for (const url of ["file:///cv.pdf", "/cv.pdf", "https://user:pass@example.org/file"]) {
+      expect(() =>
+        applySectionCommands(saved, [{ id: action.id, item: link(url), type: "replace-item" }]),
+      ).toThrow();
+    }
+  });
+
+  it("uses a single featured subscription tier and keeps every authored comparison row", () => {
+    const offers = recipe("Subscription tiers").group.children;
+    expect(offers).toMatchObject([
+      { item: { meta: "€0", title: "Solo" } },
+      {
+        card: { shimmer: true },
+        item: { highlight: true, meta: "€8 · Per person, monthly", title: "Team" },
+      },
+      { item: { meta: "Talk", title: "Company" } },
+    ]);
+    expect(offers.filter((offer) => offer.kind === "service" && offer.card?.shimmer)).toHaveLength(
+      1,
+    );
+    const training = recipe("Training programmes").group.children;
+    expect(training.map((offer) => offer.kind === "service" && offer.item.meta)).toEqual([
+      "8 weeks · 2× week",
+      "6 weeks · 3× week",
+      "10 weeks · 2× week",
+    ]);
+    expect(training.some((offer) => offer.kind === "service" && offer.card?.shimmer)).toBe(false);
+    const project = recipe("Project offers").group;
+    expect(project.collection).toBe("comparison");
+    expect(project.children[1]).toMatchObject({
+      details: [
+        "Best for — A complete small site",
+        "Pages — Up to 5 pages",
+        "Delivery — 3 weeks",
+        "Revisions — 2 rounds",
+        "Support — 30 days",
+      ],
+      item: { meta: "€2,400 / project" },
+    });
+  });
+
+  it("restores published profile examples without inventing account or file permissions", () => {
+    const catalog = createSectionCatalog([image]);
+    const document = (name: string) =>
+      catalog.find((entry) => entry.kind === name)?.draft?.document;
+    expect(document("Editorial hero")?.header).toMatchObject({
+      level: 1,
+      title: "Designer who ships the front end.",
+    });
+    expect(document("Split image hero")?.content[0]).toMatchObject({
+      children: [{ kind: "text" }, { kind: "media", media: { assetId: image.id, crop: "fit" } }],
+      layout: "split",
+    });
+    expect(document("Photography hero")?.cover).toMatchObject({
+      aspect: "16:9",
+      assetId: image.id,
+      enabled: true,
+    });
+    expect(document("Portfolio summary")?.content[0]).toMatchObject({
+      actions: [{ destination: { url: "https://example.com/archive" } }],
+      title: "The Atlas archive",
+    });
+    expect(JSON.stringify(document("About personal"))).not.toMatch(
+      /cv\.pdf|mailto|email|profileId/,
+    );
+    const contributors = recipe("Contributors").group;
+    expect(contributors.children).toHaveLength(9);
+    expect(contributors.children[8]).toMatchObject({ title: "Contributor 9" });
+    expect(recipe("Speaker grid").group.children[1]).toMatchObject({
+      description: "Product engineer",
+      title: "Marco Reyes",
+    });
+  });
+
+  it("keeps all projects when optional artwork is missing and all academic terms when stacked", () => {
+    const assets = [image, revoked, { ...image, id: id(3), label: "Second illustration" }];
+    const catalog = createSectionCatalog(assets);
+    const gallery = catalog.find((entry) => entry.kind === "Asymmetric gallery")?.draft;
+    const group = gallery?.document.content[0];
+    if (group?.kind !== "group") throw new Error("Missing projects");
+    expect(group.layout).toBe("masonry");
+    expect(
+      group.children.every(
+        (node) => node.kind === "card" && node.card?.presentation?.kind === "project",
+      ),
+    ).toBe(true);
+    expect(group.children).toMatchObject([
+      { media: { assetId: image.id }, title: "Wayfinder, a walking companion" },
+      { media: { assetId: id(3) }, title: "Night Programme" },
+      { title: "Ledger for small studios" },
+      { title: "Corner Press" },
+    ]);
+    expect(recipe("Featured program").group.children[1]).toMatchObject({
+      children: [{ title: "School kits" }, { title: "Street adoption" }],
+      kind: "group",
+      layout: "stack",
+    });
+    expect(recipe("Courses by term").group).toMatchObject({
+      children: [{ description: "Autumn" }, { description: "Spring" }],
+      layout: "split",
+      smallScreens: "stack",
+    });
+  });
+
+  it("uses an editable split presentation for biographies without losing the text when images are absent", () => {
+    for (const assets of [[image], []]) {
+      const catalog = createSectionCatalog(assets);
+      for (const name of ["About personal", "About studio"]) {
+        const node = catalog.find((entry) => entry.kind === name)?.draft?.document.content[0];
+        if (node?.kind !== "card") throw new Error("Missing biography");
+        expect(node.body).toBeTruthy();
+        expect(node.card?.presentation).toMatchObject({
+          kind: "content",
+          layout: assets.length ? "split" : "stacked",
+        });
+        expect(node.media?.assetId).toBe(assets[0]?.id);
+      }
+    }
+  });
+
+  it("preserves individual skills, roles and publication destinations when reordered", () => {
+    for (const kind of ["Skill groups", "Skill accordion", "Skill cards", "Skill list"]) {
+      const { section, group } = recipe(kind);
+      const first = group.children[0];
+      if (first?.kind !== "service") throw new Error("Missing authored skill group");
+      expect(first.details).toContain(kind === "Skill groups" ? "React" : "Prototyping");
+      const updated = applySectionCommands(section, [
+        { id: first.id, index: 2, parentId: group.id, type: "move" },
+      ]);
+      const saved = readSection(serializeSection(updated)).document.content[0];
+      if (saved?.kind !== "group") throw new Error("Missing group");
+      expect(saved.children[2]).toEqual(first);
+    }
+    expect(recipe("Role dossier").group.collection).toBe("accordion");
+    expect(recipe("Career history").group.children).toMatchObject([
+      { description: "Atlas Studio · June 2023 – Present" },
+      { description: "North Press · April 2020 – May 2023" },
+    ]);
+    const paper = recipe("Publications").group.children[0];
+    expect(paper).toMatchObject({
+      actions: [
+        {
+          items: [
+            {
+              destination: { url: "https://example.com/publications/publications-1/pdf" },
+              label: "PDF",
+            },
+            { label: "Data" },
+            { label: "Cite" },
+          ],
+          kind: "quick-links",
+        },
+      ],
+    });
+    expect(recipe("Releases").group.children[0]).toMatchObject({
+      description: "v0.4.0",
+      title: "Retry with back-off",
+    });
+  });
+
   it("allocates independent, serializable blocks and never imports sample URLs or revoked images", () => {
     const ids = new Set<string>();
     for (const asContent of [false, true]) {
@@ -170,7 +392,12 @@ describe("Editable section catalog", () => {
       ]);
     }
     for (const item of createSectionCatalog([revoked])) {
-      if (item.kind === "Gallery" || item.kind === "Mixed" || item.kind === "Gallery grid")
+      if (
+        item.kind.startsWith("Artwork ") ||
+        item.kind === "Gallery" ||
+        item.kind === "Mixed" ||
+        item.kind === "Gallery grid"
+      )
         expect(item.draft).toBeUndefined();
       else {
         if (!item.draft) throw new Error("Missing no-image fallback");

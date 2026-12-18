@@ -103,10 +103,12 @@ const header = z.strictObject({
     ])
     .optional(),
 });
+const linksLayout = z.enum(["row", "grid", "stack"]).optional();
 const footer = z.strictObject({
   ...actionRegion,
   layout: z.enum(["inline", "stacked"]).optional(),
   links: links.optional(),
+  linksLayout,
   showDivider: z.boolean().optional(),
   supportingText: description.optional(),
 });
@@ -176,7 +178,7 @@ export const pageForgeSectionBlocks = {
     kind: z.literal("gallery"),
     layout: z.enum(["grid", "masonry", "featured", "cards", "carousel"]),
   }),
-  links: z.strictObject({ ...block, items: links, kind: z.literal("links") }),
+  links: z.strictObject({ ...block, items: links, kind: z.literal("links"), layout: linksLayout }),
   media: z.strictObject({ ...block, kind: z.literal("media"), media }),
   service: z.strictObject({
     ...block,
@@ -192,7 +194,10 @@ export const pageForgeSectionBlocks = {
     ...block,
     binding: pageForgeBindingSchema.optional(),
     body,
+    format: z.literal("markdown").optional(),
     heading: title.optional(),
+    // No implicit account address. An empty inquiry stays a disabled preview.
+    inquiry: z.strictObject({ recipient: z.email().max(254).optional() }).optional(),
     kind: z.literal("text"),
   }),
   video: z.strictObject({
@@ -237,7 +242,13 @@ const group = z.strictObject({
   ...pageForgeGroupSettingsSchema.shape,
 });
 const { text, ...otherBlocks } = pageForgeSectionBlocks;
-const leaves = [text, ...Object.values(otherBlocks)] as const;
+// Public projection replaces the body and removes the binding. Enforce plain text
+// on complete nodes while keeping the base shape available for partial updates.
+const textNode = text.refine((node) => !node.binding || !node.format, {
+  message: "Collection text cannot use Markdown",
+  path: ["format"],
+});
+const leaves = [textNode, ...Object.values(otherBlocks)] as const;
 const leaf = z.discriminatedUnion("kind", leaves);
 const innerGroup = group.extend({ children: z.array(leaf).max(pageForgeSectionLimits.children) });
 const inner = z.discriminatedUnion("kind", [...leaves, innerGroup]);

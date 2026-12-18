@@ -55,6 +55,7 @@
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "remark": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

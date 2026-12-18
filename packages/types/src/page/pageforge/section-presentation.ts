@@ -70,18 +70,24 @@ const percent = z.number().min(0).max(100);
 const angle = z.number().min(-360).max(360);
 const size = z.number().positive().max(512);
 const tuning = { color, opacity: z.number().min(0).max(1) };
+const extent = z.number().positive().max(100);
 
 // Background artwork keys are distinct from a visitor-visible asset reference.
 export const pageForgeSectionBackgroundSchema = z
   .strictObject({
+    enabled: z.boolean(),
     ...surface,
     animation: z.enum(["float", "pulse", "glow", "spin", "bounce", "ping", "wiggle"]),
     blur: z.enum(["sm", "md", "lg", "xl", "2xl", "3xl"]),
     customGradient: z.strictObject({
       angle: angle.optional(),
+      display: z.boolean().optional(),
       from: color.optional(),
+      height: extent.optional(),
+      opacity: tuning.opacity.optional(),
       to: color.optional(),
       type: z.enum(["radial", "linear", "layered-radial", "spotlight-preview"]),
+      width: extent.optional(),
       x: percent.optional(),
       y: percent.optional(),
     }),
@@ -144,19 +150,49 @@ export const pageForgeSectionBackgroundSchema = z
     "Choose a named or a custom gradient",
   );
 
+// Authored slots stay on the node. A presentation cannot add an unvalidated URL,
+// image, callback or second set of content that might bypass release redaction.
+const presentation = z.discriminatedUnion("kind", [
+  z.strictObject({
+    descriptionRole: z.enum(["author", "metadata"]).optional(),
+    kind: z.literal("content"),
+    layout: z.enum(["stacked", "split", "overlay"]).optional(),
+    overlay: z.enum(["none", "light", "medium", "heavy", "gradient"]).optional(),
+    size: z.enum(["sm", "md", "lg", "xl"]).optional(),
+    tone: z.enum(["semantic", "media"]).optional(),
+    treatment: z
+      .enum(["default-empty", "default-media", "solid", "gradient", "minimal"])
+      .optional(),
+  }),
+  z.strictObject({ descriptionRole: z.enum(["team"]).optional(), kind: z.literal("project") }),
+  z.strictObject({
+    defaultOpen: z.boolean().optional(),
+    kind: z.literal("reveal"),
+    style: z.enum(["quiet", "standard", "rich"]).optional(),
+  }),
+  z.strictObject({ defaultOpen: z.boolean().optional(), kind: z.literal("text") }),
+  z.strictObject({ kind: z.literal("tools") }),
+  z.strictObject({ kind: z.literal("hover"), width: z.enum(["default", "wide"]).optional() }),
+]);
+
 export const pageForgeSectionCardSchema = z
   .strictObject({
     ...surface,
     accent: z.enum(["off", "top", "right", "bottom", "left"]),
+    accentGradient: z.strictObject({ from: color.optional(), to: color.optional() }),
+    accentSize: z.number().positive().max(32),
+    allowOverflow: z.boolean(),
     appearance: z.enum(["default", "header", "muted", "none", "subtle"]),
     backdrop: z.enum(["none", "accent"]),
     fontStyle: z.enum(["normal", "italic"]),
+    fullWidth: z.boolean(),
     hoverEffect: z.enum(["none", "glow", "tilt", "glow-and-tilt"]),
     interaction: z.enum(["lift", "static"]),
-    layout: z.enum(["stack", "plain"]),
+    layout: z.enum(["stack", "plain", "custom"]),
     motion: z.enum(["none", "pulse", "entrance", "fade-in", "float"]),
     motionDelay: z.number().int().min(0).max(10000),
     pattern: z.enum(["off", "dots", "grid"]),
+    presentation,
     shimmer: z.boolean(),
     showBody: z.boolean(),
     showDescription: z.boolean(),

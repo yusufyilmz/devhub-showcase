@@ -7,6 +7,7 @@ import {
 } from "@shared/types/page";
 
 import { archivedExamples } from "./catalog-examples";
+import { portfolioExamples } from "./portfolio-examples";
 import { publicEditorialExamples, publicEditorialRecipes } from "./public-examples";
 import { sampleExamples, sampleRecipes } from "./sample-content";
 import { type StoryContent, sectionContent } from "./section-content";
@@ -39,6 +40,36 @@ const offers = {
     ],
     title: "Design programme",
   },
+  "project-offers": {
+    description: "Compare scope, delivery and support before choosing.",
+    items: [
+      {
+        body: "",
+        details: [
+          "Best for — One focused page",
+          "Pages — 1 page",
+          "Delivery — 1 week",
+          "Revisions — 1 round",
+          "Support — 7 days",
+        ],
+        title: "Essentials",
+        value: "€900 / project",
+      },
+      {
+        body: "",
+        details: [
+          "Best for — A complete small site",
+          "Pages — Up to 5 pages",
+          "Delivery — 3 weeks",
+          "Revisions — 2 rounds",
+          "Support — 30 days",
+        ],
+        title: "Complete",
+        value: "€2,400 / project",
+      },
+    ],
+    title: "Compare offers",
+  },
   subscription: {
     description: "Example monthly membership rates.",
     items: [
@@ -58,6 +89,15 @@ const offers = {
       },
     ],
     title: "Studio subscriptions",
+  },
+  "subscription-tiers": {
+    description: "Sample plans only. Connect your own signup before publishing.",
+    items: [
+      { body: "One person", title: "Solo", value: "€0" },
+      { body: "", period: "Per person, monthly", title: "Team", value: "€8" },
+      { body: "Several teams", title: "Company", value: "Talk" },
+    ],
+    title: "Sample pricing",
   },
   tickets: {
     description: "Sample admission options for the studio open day.",
@@ -80,6 +120,23 @@ const offers = {
       },
     ],
     title: "Workshop tickets",
+  },
+  "training-programmes": {
+    description: "",
+    items: [
+      { body: "Learn the lifts without ego.", period: "8 weeks · 2× week", title: "Foundation" },
+      {
+        body: "Conditioning that leaves you functional.",
+        period: "6 weeks · 3× week",
+        title: "Engine",
+      },
+      {
+        body: "After a long break or an injury sign-off.",
+        period: "10 weeks · 2× week",
+        title: "Return",
+      },
+    ],
+    title: "Programmes",
   },
   workshop: {
     description: "Choose the workshop format that suits your team.",
@@ -110,6 +167,7 @@ const examples = {
   ...sectionContent((file) => file),
   ...archivedExamples,
   ...offers,
+  ...portfolioExamples,
   ...publicEditorialExamples,
   ...sampleExamples,
 };
@@ -139,22 +197,49 @@ const recipes: Recipe[] = [
   { collection: "packages", kind: "Tickets", source: "tickets" },
   { collection: "packages", kind: "Programme", source: "programme" },
   { collection: "packages", kind: "Workshop plans", source: "plans" },
+  { collection: "comparison", kind: "Project offers", source: "project-offers" },
+  { collection: "packages", kind: "Training programmes", source: "training-programmes" },
+  { collection: "packages", kind: "Subscription tiers", source: "subscription-tiers" },
   { kind: "Personal hero", source: "hero" },
   { kind: "About hero", source: "about-hero" },
+  { kind: "Showcase hero", source: "hero-showcase" },
+  { kind: "Split image hero", source: "hero-split" },
+  { collection: "facts", kind: "Editorial hero", source: "hero-editorial" },
+  { kind: "Photography hero", source: "hero-photography" },
+  { kind: "Portfolio summary", source: "hero-summary" },
   { kind: "About", source: "about" },
+  { kind: "About personal", source: "about-personal" },
+  { kind: "About studio", source: "about-editorial" },
+  { collection: "steps", kind: "Field notes", source: "field-notes" },
   { collection: "facts", kind: "Studio profile", source: "profile" },
   { kind: "Team", source: "team" },
+  { kind: "Speaker grid", source: "speakers" },
+  { kind: "Contributors", layout: "grid", source: "contributors" },
   { kind: "Projects", layout: "row", source: "projects" },
+  { kind: "Featured project", source: "featured-project" },
+  { collection: "index", kind: "Project index", source: "project-index" },
+  { kind: "Featured collection", layout: "split", source: "featured-collection" },
+  { kind: "Asymmetric gallery", layout: "masonry", source: "asymmetric-gallery" },
+  { collection: "index", kind: "Case index", source: "case-index" },
   { kind: "Case study", source: "case-study" },
   { kind: "Languages", layout: "row", source: "languages" },
   { collection: "timeline", kind: "Project timeline", layout: "stack", source: "timeline" },
+  { collection: "timeline", kind: "Publications", layout: "stack", source: "publications" },
+  { collection: "timeline", kind: "Releases", layout: "stack", source: "releases" },
   { kind: "Technical skills", layout: "row", source: "technical-skills" },
+  { kind: "Skill groups", source: "skill-groups" },
+  { kind: "Skill cards", source: "skill-cards" },
+  { collection: "list", kind: "Skill list", source: "skill-list" },
+  { collection: "accordion", kind: "Skill accordion", source: "skill-accordion" },
   { collection: "timeline", kind: "Work experience", layout: "stack", source: "work-experience" },
+  { collection: "accordion", kind: "Role dossier", source: "role-dossier" },
+  { collection: "timeline", kind: "Career history", layout: "stack", source: "career-history" },
+  { kind: "Diploma", source: "diploma" },
   { collection: "timeline", kind: "Studies", layout: "stack", source: "studies" },
-  { kind: "Programs", layout: "row", source: "programs" },
+  { kind: "Programs", layout: "grid", source: "programs" },
   { kind: "Featured program", layout: "split", source: "featured-program" },
   { kind: "Research and teaching", source: "research" },
-  { kind: "Courses by term", layout: "stack", source: "courses" },
+  { kind: "Courses by term", layout: "split", source: "courses" },
   { kind: "Accordion section", source: "accordion" },
   { kind: "Tabbed section", source: "tabs" },
   { kind: "Custom content", source: "custom" },
@@ -201,10 +286,36 @@ function media(asset?: PageForgeAsset): Card["media"] {
 function decoration({ source, collection }: Recipe): Document["background"] {
   if (collection === "bento") return { effect: "aurora", lighting: "ambient" };
   if (collection === "walkthrough") return { effect: "spotlight", lighting: "edge" };
+  if (source === "hero-photography") return { effect: "grain", surface: "muted" };
+  if (source === "hero-editorial" || source === "editorial-services" || source === "field-notes")
+    return { borderEffect: "gradient", composition: "editorial" };
+  if (source === "hero-split" || source === "hero-showcase" || source === "subscription-tiers")
+    return { effect: "aurora", lighting: "ambient" };
+  if (
+    source === "training-programmes" ||
+    source === "hero-summary" ||
+    source === "featured-program"
+  )
+    return { effect: "spotlight", lighting: "edge" };
+  if (source === "project-offers") return { effect: "grid" };
   if (collection === "packages") return { effect: "mesh", surface: "muted" };
   if (source === "pricing") return { effect: "grid" };
   if (source === "hero" || source === "about-hero") return { effect: "aurora" };
   return undefined;
+}
+
+function offerSurface(source: Recipe["source"], index: number): Card["card"] {
+  // Only the middle tier in the subscription story and second offer in the
+  // paired pricing stories carry emphasis. A third tier must stay static.
+  if (index !== 1 || source === "training-programmes" || source === "project-offers")
+    return { borderEffect: "gradient", interaction: "static", type: "outline" };
+  return {
+    borderEffect: "gradient",
+    lighting: "accent",
+    motion: "entrance",
+    shimmer: true,
+    type: "elevated",
+  };
 }
 
 function presentation({ source, collection, layout }: Recipe, index: number): Card["card"] {
@@ -217,16 +328,22 @@ function presentation({ source, collection, layout }: Recipe, index: number): Ca
       type: index === 0 ? "elevated" : "outline",
     };
   if (source === "plans" || source === "pricing" || Object.hasOwn(offers, source))
-    return index === 0
-      ? { borderEffect: "gradient", interaction: "static", type: "outline" }
-      : {
-          borderEffect: "gradient",
-          lighting: "accent",
-          motion: "entrance",
-          shimmer: true,
-          type: "elevated",
-        };
+    return offerSurface(source, index);
   if (source === "testimonials") return { fontStyle: "italic", type: "subtle" };
+  if (source === "featured-collection" || source === "featured-program")
+    return index === 0
+      ? { borderEffect: "gradient", lighting: "edge", motion: "entrance", type: "elevated" }
+      : { type: "subtle" };
+  if (source === "speakers" || source === "team")
+    return {
+      borderEffect: "gradient",
+      motion: "entrance",
+      motionDelay: index * 60,
+      type: "outline",
+    };
+  if (source === "contributors") return { interaction: "static", type: "ghost" };
+  if (source === "hero-showcase" || source === "diploma")
+    return { borderEffect: "gradient", motion: "entrance", type: "elevated" };
   if (
     layout === "stack" ||
     collection === "index" ||
@@ -234,12 +351,83 @@ function presentation({ source, collection, layout }: Recipe, index: number): Ca
     collection === "numbered"
   )
     return { accent: "left", interaction: "static", type: "ghost" };
-  if (source === "services" || source === "service-cards" || source === "service-packages")
+  if (
+    source === "services" ||
+    source === "service-cards" ||
+    source === "service-packages" ||
+    source === "skill-groups"
+  )
     return { borderEffect: "gradient", motion: "entrance", type: "outline" };
   return { type: "outline" };
 }
 
 const id = () => crypto.randomUUID();
+
+function articleLinks(index: number): Card["actions"] {
+  return [
+    {
+      id: id(),
+      items: ["PDF", "Data", "Cite"].map((label) => ({
+        destination: {
+          type: "external",
+          url: `https://example.com/publications/publications-${index + 1}/${label.toLowerCase()}`,
+        },
+        id: id(),
+        label,
+      })),
+      kind: "quick-links",
+    },
+  ];
+}
+
+function itemMedia(
+  { source, collection }: Recipe,
+  item: Item,
+  asset?: PageForgeAsset,
+): Card["media"] {
+  const image = media(asset);
+  if (!image) return;
+  if (["team", "profile", "speakers", "contributors", "about-personal"].includes(source))
+    return { ...image, aspect: "1:1" };
+  if (source === "programs" || source === "featured-program") return { ...image, aspect: "3:2" };
+  return item.imageUrl || collection === "gallery" ? image : undefined;
+}
+
+function cardStyle(recipe: Recipe, index: number, image: Card["media"]): Card["card"] {
+  const { source } = recipe;
+  const style = presentation(recipe, index);
+  if (
+    [
+      "featured-project",
+      "featured-collection",
+      "asymmetric-gallery",
+      "hero-summary",
+      "hero-showcase",
+      "projects",
+    ].includes(source)
+  )
+    return { ...style, presentation: { kind: "project" } };
+  if (source === "about-personal" || source === "about-editorial")
+    return {
+      ...style,
+      layout: "plain",
+      presentation: {
+        kind: "content",
+        layout: image ? "split" : "stacked",
+        size: "lg",
+        treatment: "minimal",
+      },
+    };
+  return style;
+}
+
+function actionLabel(source: Recipe["source"], title: string, disabled: boolean) {
+  if (source === "hero-showcase") return "Explore my work";
+  if (source === "diploma") return "North Design School";
+  if (source === "featured-project" || source === "hero-summary") return "View the Atlas archive";
+  if (disabled) return "Sold out";
+  return Object.hasOwn(offers, source) ? `Choose ${title}` : title;
+}
 
 function entry(
   recipe: Recipe,
@@ -250,40 +438,39 @@ function entry(
   const { source, collection } = recipe;
   const meta = [item.value, item.period].filter(Boolean).join(" · ") || undefined;
   const disabled = source === "tickets" && index === 0;
-  const actions: Card["actions"] = item.url
-    ? [
-        {
-          destination: { type: "external", url: item.url },
-          disabled,
-          id: id(),
-          kind: "button",
-          label: disabled
-            ? "Sold out"
-            : Object.hasOwn(offers, source)
-              ? `Choose ${item.title}`
-              : item.title,
-        },
-      ]
-    : undefined;
+  const actions: Card["actions"] =
+    source === "publications"
+      ? articleLinks(index)
+      : item.url
+        ? [
+            {
+              destination: { type: "external", url: item.url },
+              disabled,
+              id: id(),
+              kind: "button",
+              label: actionLabel(source, item.title, disabled),
+            },
+          ]
+        : undefined;
+  const image = itemMedia(recipe, item, asset);
   const props = {
     actions,
-    card: presentation(recipe, index),
+    card: cardStyle(recipe, index, image),
     id: id(),
-    media:
-      item.imageUrl || collection === "gallery" || source === "team" || source === "profile"
-        ? media(asset)
-        : undefined,
+    media: image,
   };
   if (
     [
       "services",
       "service-cards",
       "editorial-services",
-      "service-index",
       "service-packages",
       "pricing",
       "plans",
+      "role-dossier",
     ].includes(source) ||
+    source.startsWith("skill-") ||
+    collection === "index" ||
     Object.hasOwn(offers, source)
   )
     return {
@@ -319,6 +506,26 @@ function collectionBlocks(recipe: Recipe, items: Item[], assets: PageForgeAsset[
         : [];
     });
   const children = items.map((item, index) => entry(recipe, item, index, assets[index]));
+  // Keep the featured entry first in reading order. A second, stacked column
+  // carries the remaining items at wide sizes instead of wrapping a third column.
+  if (
+    (source === "featured-program" || source === "featured-collection") &&
+    children[0] &&
+    children.length > 1
+  )
+    return [
+      {
+        children: [
+          children[0],
+          { children: children.slice(1), id: id(), kind: "group", layout: "stack" },
+        ],
+        id: id(),
+        kind: "group",
+        layout: "split",
+        leftPercent: 60,
+        smallScreens: "stack",
+      },
+    ];
   return children.length < 2 && !collection
     ? children
     : [
@@ -335,6 +542,60 @@ function collectionBlocks(recipe: Recipe, items: Item[], assets: PageForgeAsset[
 
 function blocks(recipe: Recipe, items: Item[], assets: PageForgeAsset[]): Node[] {
   switch (recipe.source) {
+    case "downloads":
+      // Site images grant no access to documents or profile CVs. Keep each
+      // resource movable as a unit and hide unknown details until supplied.
+      return items.map(({ title, body }) => ({
+        children: [
+          { body, heading: title, id: id(), kind: "text" },
+          {
+            children: [
+              ...["File name", "File type", "File size"].map(
+                (label): Card => ({
+                  card: { interaction: "static", type: "ghost" },
+                  description: "Not supplied",
+                  enabled: false,
+                  id: id(),
+                  kind: "card",
+                  title: label,
+                }),
+              ),
+              {
+                card: { interaction: "static", type: "subtle" },
+                description: "File unavailable",
+                id: id(),
+                kind: "card",
+                title: "Availability",
+              },
+            ],
+            collection: "facts",
+            gap: 8,
+            id: id(),
+            kind: "group",
+            layout: "grid",
+          },
+        ],
+        id: id(),
+        kind: "group",
+        layout: "split",
+        leftPercent: 40,
+        smallScreens: "stack",
+      }));
+    case "hero-split": {
+      const art = media(assets[0]);
+      const intro = { body: examples["hero-split"].description, id: id(), kind: "text" as const };
+      if (!art) return [intro];
+      return [
+        {
+          children: [intro, { id: id(), kind: "media", media: { ...art, aspect: "3:2" } }],
+          id: id(),
+          kind: "group",
+          layout: "split",
+          leftPercent: 42,
+          smallScreens: "stack",
+        },
+      ];
+    }
     case "testimonials":
       if (recipe.layout === "split")
         return collectionBlocks(
@@ -425,15 +686,25 @@ function blocks(recipe: Recipe, items: Item[], assets: PageForgeAsset[]): Node[]
 function materialize(recipe: Recipe, assets: PageForgeAsset[]): PageForgeSectionDraft {
   const { source, kind, collection } = recipe;
   const { title, description, items, options }: StoryContent = examples[source];
-  const hero = source === "hero" || source === "about-hero";
+  const hero = source === "hero" || source === "about-hero" || source.startsWith("hero-");
   const cover = (options?.mediaUrl || source === "case-study") && media(assets[0]);
   return pageForgeSectionDraftSchema.parse({
     document: {
       alignment: options?.alignment,
       background: decoration(recipe),
       content: blocks(recipe, items ?? [], assets),
-      cover: cover ? { ...cover, enabled: true } : undefined,
-      header: hero ? { description, level: 1, title, variant: "display" } : { description, title },
+      cover: cover
+        ? { ...cover, aspect: source === "hero-photography" ? "16:9" : undefined, enabled: true }
+        : undefined,
+      header: hero
+        ? {
+            description: source === "hero-split" ? undefined : description,
+            eyebrow: source === "hero-summary" ? "Independent designer" : undefined,
+            level: 1,
+            title,
+            variant: source === "hero-editorial" ? "display-lg" : "display",
+          }
+        : { description, title },
       kind: "composition",
       name: kind,
       preset: {
@@ -444,6 +715,7 @@ function materialize(recipe: Recipe, assets: PageForgeAsset[]): PageForgeSection
         version: 1,
       },
       schemaVersion: 2,
+      width: source === "hero-photography" ? "full" : undefined,
     },
     id: id(),
   });

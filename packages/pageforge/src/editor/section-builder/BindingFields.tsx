@@ -80,7 +80,10 @@ export function BindingFields({ node, collections = [], refresh }: Props) {
                 node.titleSource = selected
                   ? { binding: { ...selected, field: "title" } }
                   : undefined;
-              } else node.binding = selected;
+              } else {
+                node.binding = selected;
+                if (selected && node.kind === "text") node.format = undefined;
+              }
               refresh();
             }}
             value={value}

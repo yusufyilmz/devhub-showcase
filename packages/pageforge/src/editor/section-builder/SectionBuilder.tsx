@@ -11,7 +11,7 @@ import type {
   PageForgeSectionNode,
   PageForgeSectionTheme,
 } from "@shared/types/page";
-import { pageForgeSectionBlocks } from "@shared/types/page";
+import { pageForgeSectionBlocks, pageForgeSectionLimits } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
 import {
   ChevronRight,
@@ -28,7 +28,7 @@ import { SelectField, SelectItem } from "@shared/ui/select";
 import { Switch } from "@shared/ui/switch";
 import { Textarea } from "@shared/ui/textarea";
 
-import { type BlockTarget, insertBlock, locate } from "../../sections/block-layout";
+import { type BlockTarget, canNest, insertBlock, locate } from "../../sections/block-layout";
 import { applySectionCommands } from "../../sections/commands";
 import { sectionReferences } from "../../sections/identity";
 import { BuilderDock } from "../shared/BuilderDock";
@@ -45,6 +45,8 @@ import {
 import { SectionCatalog } from "../shared/SectionCatalog";
 import { BindingFields } from "./BindingFields";
 import { ActionFields, Choice, type Dispatch, ItemControls, MediaFields } from "./ContentControls";
+import { GroupCommands, GroupFields } from "./GroupFields";
+import { HeadingOptions, RegionOptions } from "./RegionOptions";
 import { type SectionAssistant, SectionProposalReview } from "./SectionProposalReview";
 import { ServiceDetailsField, ServiceLayoutFields } from "./ServiceLayoutFields";
 import { SurfaceFields } from "./SurfaceFields";
@@ -55,33 +57,86 @@ type EditorProps = {
   run: Dispatch;
 };
 type Assisted = { sectionAssistant?: SectionAssistant; revision: number };
-function NodeFields({
-  collections,
-  run,
+type Collection = Extract<PageForgeSectionNode, { kind: "group" }>["collection"];
+function TextOptions({
   node,
   refresh,
-  assets,
-}: EditorProps & {
-  assets: PageForgeAsset[];
-  node: PageForgeSectionNode;
+}: {
+  node: Extract<PageForgeSectionNode, { kind: "text" }>;
   refresh: () => void;
 }) {
-  const t = useMessages().studio.sectionTools;
-  const body = node.kind === "service" ? node.item : node;
+  const { sectionBindings: inquiryLabels, sectionAuthoring: a } = useMessages().studio;
   return (
-    <fieldset className="grid min-w-0 gap-sm">
-      <legend className="capitalize">{node.kind}</legend>
-      <StylePicker
-        theme={node.theme}
-        write={(theme) => {
-          node.theme = theme;
+    <>
+      {node.inquiry && (
+        <>
+          <Field
+            label={inquiryLabels.inquiryRecipient}
+            value={node.inquiry.recipient}
+            write={(value) => {
+              node.inquiry = value.trim() ? { recipient: value.trim() } : {};
+              refresh();
+            }}
+          />
+          {pageForgeSectionBlocks.text.shape.inquiry.safeParse(node.inquiry).success ? (
+            <p className="text-sm text-muted-foreground">{inquiryLabels.inquiryHelp}</p>
+          ) : (
+            <p className="text-sm text-destructive" role="alert">
+              {inquiryLabels.inquiryInvalid}
+            </p>
+          )}
+        </>
+      )}
+      <Field
+        label="Subheading"
+        value={node.heading}
+        write={(v) => {
+          node.heading = v || undefined;
           refresh();
         }}
       />
-      <BindingFields collections={collections} node={node} refresh={refresh} />
+      {!node.binding && (
+        <>
+          <Label className="flex items-center justify-between">
+            {a.markdown}
+            <Switch
+              checked={node.format === "markdown"}
+              onCheckedChange={(enabled) => {
+                node.format = enabled ? "markdown" : undefined;
+                refresh();
+              }}
+            />
+          </Label>
+          {node.format && <p className="text-sm text-muted-foreground">{a.markdownHelp}</p>}
+        </>
+      )}
+    </>
+  );
+}
+function CopyFields({
+  node,
+  collection,
+  refresh,
+}: {
+  node: PageForgeSectionNode;
+  collection?: Collection;
+  refresh: () => void;
+}) {
+  const { sectionTools: t, sectionAuthoring: a } = useMessages().studio;
+  const labels: Partial<Record<NonNullable<Collection>, readonly [string, string, string]>> = {
+    facts: [a.label, a.value, a.details],
+    metrics: [a.label, a.value, a.source],
+    quotes: [a.attribution, a.credit, a.quote],
+    steps: [a.step, a.description, a.details],
+    timeline: [a.title, a.date, a.details],
+  } as const;
+  const semantic = collection ? labels[collection] : undefined;
+  const body = node.kind === "service" ? node.item : node;
+  return (
+    <>
       {"title" in body && (
         <Field
-          label="Title"
+          label={semantic?.[0] ?? a.title}
           value={body.title}
           write={(v) => {
             body.title = v;
@@ -89,19 +144,9 @@ function NodeFields({
           }}
         />
       )}
-      {node.kind === "text" && (
-        <Field
-          label="Subheading"
-          value={node.heading}
-          write={(v) => {
-            node.heading = v || undefined;
-            refresh();
-          }}
-        />
-      )}
       {node.kind === "service" && (
         <Field
-          label="Description"
+          label={a.description}
           value={node.item.meta}
           write={(v) => {
             node.item.meta = v;
@@ -111,7 +156,7 @@ function NodeFields({
       )}
       {(node.kind === "service" || node.kind === "card" || node.kind === "text") && (
         <label>
-          Body
+          {semantic?.[2] ?? t.body}
           <Textarea
             className="block w-full rounded-md border bg-background p-sm"
             onChange={(e) => {
@@ -123,10 +168,13 @@ function NodeFields({
           />
         </label>
       )}
+      {collection === "steps" && node.kind === "card" && !node.binding && (
+        <p className="text-sm text-muted-foreground">{a.codeHelp}</p>
+      )}
       {node.kind === "service" && <ServiceDetailsField node={node} refresh={refresh} />}
       {node.kind === "card" && (
         <Field
-          label="Description"
+          label={semantic?.[1] ?? a.description}
           value={node.description}
           write={(description) => {
             node.description = description;
@@ -134,6 +182,38 @@ function NodeFields({
           }}
         />
       )}
+    </>
+  );
+}
+
+function NodeFields({
+  collection,
+  collections,
+  run,
+  node,
+  refresh,
+  assets,
+}: EditorProps & {
+  assets: PageForgeAsset[];
+  collection?: Collection;
+  node: PageForgeSectionNode;
+  refresh: () => void;
+}) {
+  const { sectionTools: t, sectionAuthoring: a } = useMessages().studio;
+  return (
+    <fieldset className="grid min-w-0 gap-sm">
+      <legend className="capitalize">{node.kind}</legend>
+      <StylePicker
+        theme={node.theme}
+        write={(theme) => {
+          node.theme = theme;
+          refresh();
+        }}
+      />
+      <BindingFields collections={collections} node={node} refresh={refresh} />
+      {node.kind === "text" && <TextOptions node={node} refresh={refresh} />}
+      <CopyFields collection={collection} node={node} refresh={refresh} />
+      {node.kind === "group" && <GroupFields group={node} refresh={refresh} />}
       {(node.kind === "card" || node.kind === "service") && (
         <>
           <SurfaceFields
@@ -173,23 +253,46 @@ function NodeFields({
         />
       )}
       {node.kind === "video" && (
-        <Field
-          label={t.video}
-          value={node.youtubeId}
-          write={(value) => {
-            node.youtubeId = value;
-            refresh();
-          }}
-        />
+        <>
+          <MediaFields
+            assets={assets}
+            label={a.poster}
+            media={node.poster}
+            write={(media) => {
+              node.poster = media;
+              refresh();
+            }}
+          />
+          <Field
+            label={t.video}
+            value={node.youtubeId}
+            write={(value) => {
+              node.youtubeId = value;
+              refresh();
+            }}
+          />
+        </>
       )}
       {node.kind === "links" && (
-        <ActionFields
-          items={node.items}
-          ownerId={node.id}
-          refresh={refresh}
-          run={run}
-          slot="items"
-        />
+        <>
+          <Choice
+            choices={pageForgeSectionBlocks.links.shape.layout.unwrap().options}
+            empty={t.default}
+            label={a.linksLayout}
+            value={node.layout}
+            write={(value) => {
+              node.layout = pageForgeSectionBlocks.links.shape.layout.parse(value || undefined);
+              refresh();
+            }}
+          />
+          <ActionFields
+            items={node.items}
+            ownerId={node.id}
+            refresh={refresh}
+            run={run}
+            slot="items"
+          />
+        </>
       )}
       {(node.kind === "faq" || node.kind === "gallery") && (
         <ListFields assets={assets} node={node} refresh={refresh} run={run} />
@@ -261,12 +364,14 @@ export function SectionBuilder({
       return false;
     }
   };
-  function insert(node: Exclude<PageForgeSectionNode, { kind: "group" }>) {
+  function insert(node: PageForgeSectionNode) {
     if (doc.kind !== "composition") return;
+    const focus = node.kind === "group" ? (node.children[0]?.id ?? node.id) : node.id;
     if (!target) {
-      if (!run([{ index: doc.content.length, node, parentId: null, type: "insert" }], node.id))
+      if (!run([{ index: doc.content.length, node, parentId: null, type: "insert" }], focus))
         return;
     } else {
+      if (node.kind === "group") return;
       insertBlock(doc.content, node, target);
       if (!locate(doc.content, node.id)) {
         setProblem(true);
@@ -274,7 +379,7 @@ export function SectionBuilder({
       }
       preview(draft, placementTheme, node.id);
     }
-    openBlock(node.id);
+    openBlock(focus);
   }
   const block = doc.kind === "composition" && selected && locate(doc.content, selected)?.node;
   function changeTheme(theme: PageForgeSectionTheme) {
@@ -348,7 +453,7 @@ export function SectionBuilder({
           write={changeTheme}
         />
       ) : panel === "add" ? (
-        <NewBlocks available={available} insert={insert} />
+        <NewBlocks allowGroups={!target} available={available} insert={insert} />
       ) : panel === "outline" && doc.kind === "composition" ? (
         <>
           <Button data-menu-row="" onClick={() => openBlock()} variant="outline">
@@ -397,6 +502,14 @@ function outline(nodes: PageForgeSectionNode[]): PageForgeSectionNode[] {
   );
 }
 
+function blockTitle(node: PageForgeSectionNode) {
+  if (node.kind === "service") return node.item.title;
+  if (node.kind === "text") return node.heading || "Text";
+  if (node.kind === "card") return node.title || node.kind;
+  if (node.kind === "group" && node.collection) return node.collection;
+  return node.kind;
+}
+
 function BlockList({
   nodes,
   selected,
@@ -411,12 +524,7 @@ function BlockList({
   return (
     <div className="grid gap-xs">
       {outline(nodes).map((node, index) => {
-        const title =
-          node.kind === "service"
-            ? node.item.title
-            : node.kind === "text"
-              ? node.heading || "Text"
-              : node.kind;
+        const title = blockTitle(node);
         const depth = locate(nodes, node.id)?.depth ?? 0;
         return (
           <div
@@ -504,6 +612,7 @@ function ContentFields({
               refresh();
             }}
           />
+          <HeadingOptions doc={doc} refresh={refresh} />
         </div>
       )}
       {block ? (
@@ -534,8 +643,10 @@ function ContentFields({
             </Button>
           </div>
           <MoveBlock block={block} nodes={doc.content} parentId={location?.parent?.id} run={run} />
+          {location && <GroupCommands location={location} openBlock={openBlock} run={run} />}
           <NodeFields
             assets={assets}
+            collection={location?.parent?.collection}
             collections={collections}
             node={block}
             refresh={refresh}
@@ -707,6 +818,7 @@ function RegionFields({
         {(["header", "footer"] as const).map((slot) => (
           <fieldset key={slot}>
             <legend>{slot === "header" ? t.headerActions : t.footerActions}</legend>
+            <RegionOptions doc={doc} refresh={refresh} slot={slot} />
             <ActionFields
               createOwner={!doc[slot]}
               items={doc[slot]?.actions}
@@ -867,13 +979,15 @@ function ListFields({
 }
 
 function NewBlocks({
+  allowGroups,
   available,
   insert,
 }: {
   available?: PageForgeAsset;
-  insert: (node: Exclude<PageForgeSectionNode, { kind: "group" }>) => void;
+  allowGroups: boolean;
+  insert: (node: PageForgeSectionNode) => void;
 }) {
-  const t = useMessages().studio.sectionTools;
+  const { sectionAuthoring: a, sectionTools: t, sectionLayouts: layouts } = useMessages().studio;
   const [video, setVideo] = useState("");
   const [name, setName] = useState("");
   const valid = pageForgeSectionBlocks.video.shape.youtubeId.safeParse(video).success;
@@ -883,14 +997,51 @@ function NewBlocks({
         onClick={() => insert({ body: "", id: crypto.randomUUID(), kind: "text" })}
         variant="outline"
       >
-        <Type /> Add text block
+        <Type /> {a.addText}
       </Button>
       <Button
-        onClick={() => insert({ id: crypto.randomUUID(), kind: "card", title: "New card" })}
+        onClick={() => insert({ id: crypto.randomUUID(), kind: "card", title: a.newCard })}
         variant="outline"
       >
-        <LayoutGrid /> Add card
+        <LayoutGrid /> {a.addCard}
       </Button>
+      <Button
+        onClick={() =>
+          insert({ id: crypto.randomUUID(), item: { title: a.newService }, kind: "service" })
+        }
+        variant="outline"
+      >
+        {a.addService}
+      </Button>
+      {allowGroups && (
+        <>
+          <Button
+            onClick={() =>
+              insert({ children: [], id: crypto.randomUUID(), kind: "group", layout: "stack" })
+            }
+            variant="outline"
+          >
+            {a.addGroup}
+          </Button>
+          {(["quotes", "facts", "metrics", "steps", "timeline"] as const).map((collection) => (
+            <Button
+              key={collection}
+              onClick={() =>
+                insert({
+                  children: [{ id: crypto.randomUUID(), kind: "card", title: a.entry }],
+                  collection,
+                  id: crypto.randomUUID(),
+                  kind: "group",
+                  layout: "stack",
+                })
+              }
+              variant="outline"
+            >
+              {layouts[collection]}
+            </Button>
+          ))}
+        </>
+      )}
       <Button
         disabled={!available}
         onClick={() => {
@@ -905,6 +1056,7 @@ function NewBlocks({
       >
         {t.addMedia}
       </Button>
+      {!available && <p className="text-sm text-muted-foreground">{a.noImages}</p>}
       <Button
         onClick={() =>
           insert({
@@ -961,8 +1113,9 @@ function MoveBlock({
   run: Dispatch;
 }) {
   const t = useMessages().studio.sectionTools;
-  if (block.kind === "group") return null;
-  const groups = outline(nodes).filter((node) => node.kind === "group");
+  const groups = outline(nodes)
+    .filter((node) => node.kind === "group")
+    .filter((node) => node.id !== block.id);
   if (!groups.length) return null;
   return (
     <Label className="grid gap-xs text-sm">
@@ -971,6 +1124,7 @@ function MoveBlock({
         aria-label={t.moveTo}
         className="w-full"
         onValueChange={(target) => {
+          if (target === (parentId ?? "root")) return;
           const group = groups.find((item) => item.id === target);
           run([
             {
@@ -983,10 +1137,17 @@ function MoveBlock({
         }}
         value={parentId ?? "root"}
       >
-        <SelectItem value="root">{t.topLevel}</SelectItem>
+        <SelectItem
+          disabled={!!parentId && nodes.length >= pageForgeSectionLimits.children}
+          value="root"
+        >
+          {t.topLevel}
+        </SelectItem>
         {groups.map((item, index) => (
           <SelectItem
-            disabled={!!item.collection && item.children.some((child) => child.kind !== block.kind)}
+            disabled={
+              item.id !== parentId && !canNest(block, item, locate(nodes, item.id)?.depth ?? 0)
+            }
             key={item.id}
             value={item.id}
           >

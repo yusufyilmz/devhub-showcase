@@ -115,6 +115,21 @@ function grouped(): PageForgePageDraft {
   };
 }
 describe("PageForge document preview", () => {
+  it("rejects invalid inquiry recipients and never turns a preview into a submitting form", () => {
+    const content = grouped();
+    const section = content.sections[1]?.document;
+    if (section?.kind !== "composition") throw new Error("Missing section");
+    const inquiry = { recipient: "owner@example.test" };
+    section.content = [{ body: "Request a quote", id: id(71), inquiry, kind: "text" }];
+    const saved = readPage(serializePage(content));
+    const html = renderToStaticMarkup(
+      <PageDocument {...props} assets={[id(8)]} content={saved} ownerPreview />,
+    );
+    expect(html).toContain('type="email"');
+    expect(html).not.toMatch(/<form\b|mailto:|owner@example.test/);
+    inquiry.recipient = "hello@example.com?cc=unapproved@example.com";
+    expect(() => serializePage(content)).toThrow();
+  });
   it.each(["accordion", "tabs", "carousel"] as const)(
     "renders saved FAQ %s without changing the question data",
     (layout) => {

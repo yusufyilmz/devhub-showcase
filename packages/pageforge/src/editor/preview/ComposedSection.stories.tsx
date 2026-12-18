@@ -150,3 +150,37 @@ export const MissingCollectionEntry: Story = {
     await expect(canvas.getByText("İçerik kullanılamıyor.")).toBeVisible();
   },
 };
+
+function narrowGroup(smallScreens: "stack" | "keep") {
+  const section = structuredClone(sample("Heading"));
+  section.document.header = { title: smallScreens === "keep" ? "Side by side" : "Stacked" };
+  section.document.content = [
+    {
+      children: [
+        { body: `East · ${smallScreens}`, id: crypto.randomUUID(), kind: "text" },
+        { body: `West · ${smallScreens}`, id: crypto.randomUUID(), kind: "text" },
+      ],
+      id: crypto.randomUUID(),
+      kind: "group",
+      layout: "split",
+      leftPercent: 45,
+      smallScreens,
+    },
+  ];
+  return section;
+}
+
+export const NarrowGroups: Story = {
+  play: async ({ canvas }) => {
+    const position = (name: string) => canvas.getByText(name).getBoundingClientRect();
+    await expect(position("West · stack").top).toBeGreaterThan(position("East · stack").top);
+    await expect(position("West · keep").left).toBeGreaterThan(position("East · keep").left);
+    await expect(position("West · keep").top).toBe(position("East · keep").top);
+  },
+  render: (args) => (
+    <div className="@container w-full max-w-sm">
+      <ComposedSection {...args} section={narrowGroup("stack")} />
+      <ComposedSection {...args} section={narrowGroup("keep")} />
+    </div>
+  ),
+};
