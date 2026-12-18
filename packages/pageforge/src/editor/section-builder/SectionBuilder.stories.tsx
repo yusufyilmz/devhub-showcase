@@ -205,6 +205,7 @@ export const BindFormattedText: Story = {
     });
     await expect(bound).not.toHaveProperty("format");
     await expect(canvas.queryByRole("switch", markdown)).toBeNull();
+    await waitFor(() => expect(getComputedStyle(source).pointerEvents).not.toBe("none"));
     await userEvent.click(source);
     await userEvent.click(await menu.findByRole("option", { name: "Use my text" }));
     await expect(await canvas.findByRole("switch", markdown)).not.toBeChecked();

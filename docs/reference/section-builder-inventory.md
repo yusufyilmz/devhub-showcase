@@ -2,7 +2,7 @@
 
 [PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) · 18 December 2026 · [Section Builder plan](../../.agents/plans/2026-12-13-pageforge-section-builder.md)
 
-**All 79 families have an editable example in the 168-entry catalog.** Of those families, 48 use starters, renderer examples, archived stories or the inquiry form. The other 31 use fictional public content. Full variant compatibility, provider integration, design review and publication remain open.
+**All 79 families have an editable example in the 178-entry catalog.** Of those families, 48 use starters, renderer examples, archived stories or the inquiry form. The other 31 use fictional public content. Full variant compatibility, provider integration, design review and publication remain open.
 
 ## Reproduce the register
 
@@ -24,6 +24,21 @@ After building Storybook with `pnpm verify`, run `node docs/reference/section-bu
 - Follow `storyFiles` to the story names and source lines. The final PR changed 131 surviving story files with 417 named exports. Of these, 369 belong to catalog families and 48 to shared or consumer files. The check looks for the same export in the traced file or a same-name candidate in the built Storybook index. Four matched in this build, one under Section and three under Review Section. The two current suites passed all 12 tests. Renamed or consolidated stories need manual matching.
 - `variantReview` records full historical equivalence. **Not verified** remains on each unresolved record. Names, file lineage, a successful local story or an older published snippet cannot establish visual or behavioral equivalence on their own.
 
+### Review the 237 historical choices
+
+The [comparison list](section-comparisons.mjs) gives every enum choice a review step in `properties[].values[].comparison`. The inventory fails if a catalog target disappears, a label is stale, a choice lacks a review step or the pinned counts change. `comparisonTemplates` can point outside the current family when the comparison uses another block, such as a video in a post. These are starting points for review. A saved example alone cannot establish equivalent behavior.
+
+| Compare | Choices | Next check |
+| --- | --: | --- |
+| Specific catalog entry | 119 | Load the named example, compare the authored fields, edit and reorder it, reopen it and inspect the released page. |
+| Responsive layout or artwork | 36 | Compare width, long copy, language, image proportions and crop with the pinned specimen. |
+| Interaction | 9 | Exercise focus, disclosure and pointer behavior with keyboard and touch. |
+| Heading or emphasis | 4 | Compare the timeline heading and emphasis against the original. |
+| App state | 60 | Verify the owning app with fictional signed-in fixtures. A public example must never inherit these records. |
+| Deferred behavior | 9 | Playback, countdown, filtering, search, payment and proposed timeline highlights still need explicit behavior or design evidence. The report gives a reason per choice. |
+
+The 85 boolean reads, named stories and non-variant components are tracked separately. They do not inflate the enum total. Follow the [manual checks](../testing/manual-testing.md#pageforge-section-authoring) and attach evidence to the owning ticket before approving a match.
+
 ## Which revision counts
 
 [PR #233](https://github.com/yusufyilmz/devhub-showcase/pull/233) used base `a33ccfe5`. The [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) captured the draft at `d940422f`. The [second commit](https://github.com/yusufyilmz/devhub-showcase/commit/6131d196ee6b4f9bb6c83f30af8e6264f97c07bd) touched 31 paths, including three already in the draft. The final diff matches all 849 filenames returned by GitHub. Both diffs have 447 renames at 50% similarity.
@@ -43,7 +58,7 @@ The first column corresponds to SEC-CC-00 through SEC-CC-14. **Traced** counts c
 
 - **Starter** means a matching [catalog entry](../../packages/pageforge/src/sections/catalog.ts) or a [recipe](../../packages/pageforge/src/sections/catalog-recipes.ts) using a [registered example](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) or [archived story](../../packages/pageforge/src/sections/catalog-examples.ts). The ten original choices are joined by 48 recipes using renderer keys, 40 based on historical stories, three additional authored plans and one independent Trainer programs recipe. The Pricing and Plan comparison entries correspond to the earlier PlanComparison stories, and Workshop comparison to TwoOffers. Subscription plans, Tickets and Programme are new examples.
 - **Public example** means an editable illustration made with [19 editorial recipes](../../packages/pageforge/src/sections/public-examples.ts) or [15 app examples](../../packages/pageforge/src/sections/sample-content.ts). Weekly planner also belongs to Task Planner, so these 34 entries represent 33 families. Summary and Contact Form now also have starters. Each uses authored data. None grants access to a private workspace or connects a live provider.
-- The [32 layout variations](../../packages/pageforge/src/sections/catalog-variations.ts) are listed under each family’s `variations` in the report. The inventory rejects an unassigned layout, duplicate name or unknown family. See the [section contract](section-contract.md) for controls, storage, unsupported actions and a round-trip example. The [surface contract](section-surfaces.md) separates shared appearance controls from app-specific behavior.
+- The [32 layout variations](../../packages/pageforge/src/sections/catalog-variations.ts) and [ten editorial layouts](../../packages/pageforge/src/sections/editorial-layouts.ts) are listed under each family’s `variations` in the report. The inventory rejects an unassigned layout, duplicate name or unknown family. See the [section contract](section-contract.md) for controls, storage, unsupported actions and a round-trip example. The [surface contract](section-surfaces.md) separates shared appearance controls from app-specific behavior.
 
 | Category | Task | Masters | Traced | Starter | Public example |
 | --- | --- | --: | --: | --- | --- |
@@ -68,7 +83,8 @@ The current `map` renderer falls outside the changed family files. The Work, Con
 ### Related work still requiring evidence
 
 - [CustomPortfolioSection](../../packages/pageforge/src/editor/portfolio/sections/configured/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../../packages/pageforge/src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../packages/ui/src/sections/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
-- Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. Downloads, Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. File delivery, submissions, subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
+- Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. The Download guide keeps author-entered file metadata and availability with each resource. By default no link is present. If an owner supplies an HTTPS link to a released portfolio CV, the [existing CV route](../../apps/my-dev-studio/src/app/%5Busername%5D/cv.pdf/route.ts) still checks public or password-protected access on each request. External hosts enforce their own file permissions. No file is uploaded or verified by the catalog.
+- Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. Subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
 - Calendar, boards, notifications, chat, fitness and jobs use example copy. Existing routes such as `/studio/calendar`, `/studio/chat` and `/studio/jobs` need explicit adapter and privacy review before reusing account data on a site. Never infer permission to publish from an example.
 
 ## Source and mapping outcomes

@@ -7,6 +7,7 @@ import {
 import { catalogRecipes } from "./catalog-recipes";
 import { catalogVariations } from "./catalog-variations";
 import { createSection, readSection, serializeSection } from "./documents";
+import { editorialLayouts } from "./editorial-layouts";
 import { createSectionPreset } from "./presets";
 
 const copy = {
@@ -110,10 +111,13 @@ export function createSectionCatalog(assets: PageForgeAsset[], asContent = false
         section?.document.header?.title ?? (kind === "Gallery" ? "At our table" : "In the kitchen"),
     };
   });
-  return [...originals, ...catalogRecipes(eligible), ...catalogVariations(eligible)].map(
-    ({ draft, ...entry }) => ({
-      ...entry,
-      draft: draft && asContent ? asBlocks(draft) : draft,
-    }),
-  );
+  return [
+    ...originals,
+    ...catalogRecipes(eligible),
+    ...catalogVariations(eligible),
+    ...editorialLayouts(eligible),
+  ].map(({ draft, ...entry }) => ({
+    ...entry,
+    draft: draft && asContent ? asBlocks(draft) : draft,
+  }));
 }

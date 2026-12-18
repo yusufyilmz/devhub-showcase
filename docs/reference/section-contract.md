@@ -109,7 +109,7 @@ The [inventory](section-builder-inventory.md#family-evidence) records family sou
 | 03.00 Structure | Headings, text, mixed groups, tabs and disclosures | Registered children only |
 | 03.01 Services and pricing | Services, features, plan cards and comparisons | No checkout or subscription |
 | 03.02 Identity | Hero, about, profile and team compositions | No account lookup or countdown |
-| 03.03 Portfolio | Projects, skills, roles, timelines and resource metadata | No protected file delivery |
+| 03.03 Portfolio | Projects, skills, roles, timelines and resource metadata | Explicit HTTPS resources only. The destination checks file access. |
 | 03.04 Editorial | Galleries, articles, posts and video | Site images and YouTube IDs only, no live social feed |
 | 03.05 Contact | Links, calls to action and email drafts | No hosted submission or mailing list |
 | 03.06 Education | Programs, research and teaching | No enrollment |

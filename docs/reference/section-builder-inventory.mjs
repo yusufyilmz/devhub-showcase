@@ -5,6 +5,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 
+import { assignComparisons } from "./section-comparisons.mjs";
+
 const base = "a33ccfe5437571806ff13a9ce8904a226191031d";
 const review = "d940422f0ab7485ef046df422ce9f1a57ee58cb9";
 const final = "6131d196ee6b4f9bb6c83f30af8e6264f97c07bd";
@@ -354,25 +356,35 @@ const variationFamilies = {
   "Contact Form": ["Project inquiry", "Inline inquiry"],
   "Contact Information": ["Opening hours", "Visit details"],
   "Credentials & Recognition": ["Credentials"],
-  "Custom Content": ["Studio notebook"],
+  "Custom Content": ["Studio notebook", "Specimen board"],
   "Event Schedule": ["Two-day schedule"],
   FAQ: ["FAQ with introduction", "Reversed FAQ"],
   "Fitness Metrics": ["Fitness dashboard"],
   "Fitness Week": ["Training and meals"],
-  Gallery: ["Artwork mosaic", "Artwork masonry", "Artwork cards", "Artwork carousel"],
+  Gallery: [
+    "Collection showcase",
+    "Artwork mosaic",
+    "Artwork masonry",
+    "Artwork cards",
+    "Artwork carousel",
+  ],
   "Job Listings": ["Compact job index"],
   Menu: ["Featured menu", "Menu by course"],
+  "Posts Grid": ["Featured article", "Issue index"],
+  "Project facts · Case study": ["Project facts row", "Project facts stack"],
   "Research & Teaching": ["Course curriculum"],
+  "Rich Text": ["Pull quote essay"],
+  "Social Links": ["Business links", "Creator links", "Musician links"],
   Stats: ["Metric index"],
   "Task Planner": ["Task grid", "Focus session", "Compact agenda"],
   Workout: ["Workout focus", "Working set"],
 };
-const variations = [
-  ...read("packages/pageforge/src/sections/catalog-variations.ts").matchAll(
-    /\bpreset\(\s*"([^"]+)"/g,
+const variations = ["catalog-variations.ts", "editorial-layouts.ts"].flatMap((file) =>
+  [...read(`packages/pageforge/src/sections/${file}`).matchAll(/\bpreset\(\s*"([^"]+)"/g)].map(
+    ([, name]) => name,
   ),
-].map(([, name]) => name);
-ok(starters.includes("catalogVariations("));
+);
+ok(starters.includes("catalogVariations(") && starters.includes("editorialLayouts("));
 deepStrictEqual(variations.toSorted(), Object.values(variationFamilies).flat().toSorted());
 strictEqual(new Set(variations).size, variations.length);
 for (const name of Object.keys(variationFamilies))
@@ -484,9 +496,22 @@ function tally(rows, key) {
   for (const row of rows) counts[row[key]] = (counts[row[key]] ?? 0) + 1;
   return counts;
 }
+const names = [
+  ...originalNames,
+  ...recipes.map((r) => r.name),
+  ...samples.map((r) => r.name),
+  ...variations,
+];
+strictEqual(new Set(names).size, names.length);
+const comparisons = assignComparisons(families, catalogMappings, new Set(names));
+strictEqual(
+  Object.values(comparisons).reduce((a, b) => a + b, 0),
+  variants.enumChoices,
+);
 const summary = {
   catalog: originalNames.length + recipes.length + samples.length + variations.length,
   checkout: git("rev-parse", "HEAD")[0],
+  comparisons,
   draft: draft.size,
   families: tally(families, "evidence"),
   files: tally(scope, "disposition"),
