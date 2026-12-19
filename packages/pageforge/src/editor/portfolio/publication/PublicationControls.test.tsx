@@ -88,6 +88,7 @@ describe("explicit saved revision publication", () => {
     await waitFor(() =>
       expect(change).toHaveBeenCalledWith(true, 3, "fictional-portfolio-password"),
     );
-    expect(screen.queryByLabelText("Publication password")).toBeNull();
+    // A call to change starts publication. The review closes after status reloads.
+    await waitFor(() => expect(screen.queryByLabelText("Publication password")).toBeNull());
   });
 });

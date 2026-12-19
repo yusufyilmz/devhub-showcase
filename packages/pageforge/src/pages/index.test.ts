@@ -85,6 +85,14 @@ describe("Page composition", () => {
       total: 1,
     };
     expect(resolveBoundText(binding, "Default", [collection])).toBe("Saturday");
+    const empty = {
+      ...collection,
+      entries: collection.entries.map((entry) => ({ ...entry, summary: "  " })),
+    };
+    expect(resolveBoundText(binding, "Default", [empty])).toBe("Default");
+    expect(resolveBoundText({ ...binding, kind: "property" }, "Default", [collection])).toBe(
+      "Default",
+    );
     expect(resolveBoundText(binding, "Default", [{ ...collection, slug: "other" }])).toBe(
       "Default",
     );

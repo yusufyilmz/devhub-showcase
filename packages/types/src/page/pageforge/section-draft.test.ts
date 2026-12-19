@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { pageForgeSectionSchema } from "./schema";
-import { pageForgeSectionDraftSchema } from "./section-draft";
+import { pageForgeSectionDraftSchema, pageForgeSectionNodeSchema } from "./section-draft";
 
 const id = (n: number) => `10000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const text = (n: number) => ({ body: "Hello", id: id(n), kind: "text" });
@@ -18,6 +18,18 @@ const draft = (content: unknown[], extra: object = {}) => ({
 const entries = (n: number, start = 10) => Array.from({ length: n }, (_, i) => text(i + start));
 
 describe("PageForge section draft boundary", () => {
+  it("only allows Markdown in authored text, including inside nested groups", () => {
+    const binding = { collection: "news", entry: "spring", field: "summary", kind: "post" };
+    const authored = { ...text(4), format: "markdown" };
+    const bound = { ...text(4), binding };
+    const combined = { ...authored, binding };
+    expect(pageForgeSectionNodeSchema.parse(authored)).toEqual(authored);
+    expect(pageForgeSectionNodeSchema.parse(bound)).toEqual(bound);
+    expect(pageForgeSectionNodeSchema.safeParse(combined).success).toBe(false);
+    expect(
+      pageForgeSectionDraftSchema.safeParse(draft([group(2, [group(3, [combined])])])).success,
+    ).toBe(false);
+  });
   it("round trips a blank or mixed body separately from saved documents", () => {
     for (const example of [
       draft([]),

@@ -64,6 +64,13 @@ export type BackgroundMaskOptions = {
 /** A structured gradient. Colours are semantic roles, so the theme decides the hue. */
 export type BackgroundCustomGradient = {
   type: BackgroundCustomGradientType;
+  /** Set false to hide this layer without losing its parameters. */
+  display?: boolean;
+  /** Optional painted area as percentages of the layer, without tiling. */
+  width?: number;
+  height?: number;
+  /** Layer opacity from 0 to 1, independent of the other layers and text. */
+  opacity?: number;
   /** Linear only, in degrees. Defaults to 135. */
   angle?: number;
   /** Start colour role. Defaults to `primary`. */

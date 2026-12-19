@@ -139,6 +139,7 @@ export default async function PublicSitePage(props: Props) {
   return (
     <>
       <PageDocument
+        allowEmailDraft
         assets={release.assets}
         assetUrl={(id) => publicAssetPath(release.handle, id)}
         collections={release.collections}

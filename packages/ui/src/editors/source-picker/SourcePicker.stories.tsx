@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Briefcase } from "lucide-react";
-import { expect } from "storybook/test";
+import { expect, fn } from "storybook/test";
 
 import { SourcePicker, type SourcePickerProps } from "./SourcePicker";
 
@@ -93,6 +93,28 @@ export const AllVariants: Story = {
       <SourcePicker {...args} itemIds={["studio", "case-study"]} source="projects" />
       <SourcePicker {...args} itemIds={[]} source="projects" />
       <SourcePicker {...args} items={[]} source="projects" />
+    </div>
+  ),
+};
+
+export const NarrowEditor: Story = {
+  args: {
+    onSourceChange: fn(),
+    options: [
+      { id: "projects", label: "Projects" },
+      { id: "experience", label: "Experience" },
+      { id: "education", label: "Education" },
+    ],
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const editor = canvas.getByTestId("narrow-editor");
+    await expect(editor.scrollWidth).toBeLessThanOrEqual(editor.clientWidth);
+    await userEvent.click(canvas.getByText("Education"));
+    await expect(args.onSourceChange).toHaveBeenCalledWith("education");
+  },
+  render: (args) => (
+    <div className="w-full max-w-[280px] [&_input]:w-full" data-testid="narrow-editor">
+      <SourcePicker {...args} />
     </div>
   ),
 };

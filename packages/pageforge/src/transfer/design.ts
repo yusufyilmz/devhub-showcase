@@ -48,10 +48,13 @@ function portableContent(
   content: boolean,
   anchors: Map<string, string>,
 ) {
-  if (["binding", "cover", "media", "poster", "backgroundAssetId"].includes(key)) return undefined;
+  if (["binding", "titleSource", "cover", "media", "poster", "backgroundAssetId"].includes(key))
+    return undefined;
   if (key === "images") return [];
   if (!content) {
-    if (["seo", "preset", "pageType", "sectionType"].includes(key)) return undefined;
+    if (key === "inquiry") return {};
+    // Drop the whole list before the replacer sees its numeric item keys.
+    if (["seo", "preset", "pageType", "sectionType", "details"].includes(key)) return undefined;
     // Header accent is authored text. Card accent is an enum that controls a border.
     if (key === "header" && value && typeof value === "object" && "accent" in value)
       return { ...value, accent: "Placeholder" };

@@ -85,6 +85,183 @@ function siteRpc(request: APIRequestContext, owner: SeededOwner) {
 }
 
 fixtureTest(
+  "concurrent section edits require comparing drafts and a second save",
+  async ({ page, context, seedOwner }) => {
+    await seedOwner("pageforge");
+    await page.goto("/studio/sites/new");
+    await page.getByRole("textbox", { name: "Page title" }).fill("Bookings");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await saveFaqDesign(page);
+    const editor = page.url();
+    const other = await context.newPage();
+    await other.goto(editor);
+    async function edit(tab: typeof page, title: string) {
+      await tab.getByRole("button", { exact: true, name: "Edit section" }).click();
+      await tab.getByRole("textbox", { exact: true, name: "Heading" }).fill(title);
+      await tab.getByRole("button", { exact: true, name: "Done" }).click();
+    }
+    await edit(other, "Second tab draft");
+    await edit(page, "First saved change");
+    await page.getByRole("button", { name: "Save design" }).click();
+    await expect(page.getByText("All changes saved", { exact: true })).toBeVisible();
+    await other.getByRole("button", { name: "Save design" }).click();
+    const dialog = other.getByRole("dialog", { name: "Review save conflict" });
+    await expect(dialog).toContainText("First saved change");
+    await expect(dialog).toContainText("Second tab draft");
+    await dialog.getByRole("button", { name: "Keep my changes for review" }).click();
+    await page.goto(`${editor}/preview`);
+    await expect(page.getByRole("heading", { name: "First saved change" })).toBeVisible();
+    await other.getByRole("button", { name: "Save design" }).click();
+    await expect(other.getByText("All changes saved", { exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Second tab draft" })).toBeVisible();
+    await other.close();
+  },
+);
+
+fixtureTest(
+  "four section presets survive two pages, owner preview and publication",
+  async ({ page, request, seedOwner }, info) => {
+    fixtureTest.setTimeout(100_000);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const rpc = siteRpc(request, await seedOwner("pageforge"));
+    const handle = `dining-${randomUUID().slice(0, 8)}`;
+    const button = (name: string) => page.getByRole("button", { exact: true, name });
+    const field = (name: string) => page.getByRole("textbox", { exact: true, name });
+    const heading = (name: string) => page.getByRole("heading", { exact: true, name });
+    const tool = (name: string) =>
+      page.getByRole("group", { name: "Page tools" }).getByRole("button", { exact: true, name });
+    await page.goto("/studio/sites");
+    await page.getByLabel("Site name").fill("Orchard");
+    await page.getByLabel("Site handle").fill(handle);
+    await button("Create site").click();
+    await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+    const site = page.url();
+    const target = { target_site: site.split("/").at(-1) };
+    const png = await sharp({
+      create: { background: "#324e46", channels: 3, height: 48, width: 64 },
+    })
+      .png()
+      .toBuffer();
+    const asset = await rpc("pageforge_upload_asset", {
+      ...target,
+      asset_label: "Garden",
+      png_base64: png.toString("base64"),
+    });
+    await rpc("pageforge_set_asset_approval", { ...target, approved: true, target_asset: asset });
+    const createPage = async (title: string) => {
+      await page.goto(site);
+      await button("Add").click();
+      await page.getByText("Create a page with a custom URL").click();
+      await field("Page name").fill(title);
+      await field("Page slug").fill(title.toLowerCase());
+      await button("Create page").click();
+      await expect(page).toHaveURL(/\/pages\/[a-f0-9-]+$/);
+      return page.url();
+    };
+    const save = async () => {
+      await button("Save design").click();
+      await expect(page.getByText("All changes saved", { exact: true })).toBeVisible();
+    };
+    const read = async (url: string) =>
+      (
+        await rpc("pageforge_read_builder_record", {
+          ...target,
+          record_kind: "page",
+          target_id: url.split("/").at(-1),
+        })
+      ).record.page.sections;
+    const home = await createPage("Home");
+    await tool("Add").click();
+    await button("Add services").click();
+    await field("Heading").fill("Dinner at the orchard");
+    await page.getByText("Links and actions", { exact: true }).click();
+    await field("Action label").first().fill("Request a table");
+    await button("3 · Private dining").press("Enter");
+    await field("Title").fill("Garden table");
+    await button("Duplicate block").press("Enter");
+    await button("Undo").press("Enter");
+    await expect(field("Title")).toHaveValue("Garden table");
+    await button("Done").press("Enter");
+    await expect(button("Edit section")).toBeFocused();
+    await tool("Add").click();
+    await button("Add FAQ").click();
+    await button("1 · faq").click();
+    await button("Add question").click();
+    await field("Question").last().fill("Can we sit outside?");
+    await field("Answer").last().fill("Yes, in the garden.");
+    await button("Done").click();
+    await save();
+    const before = await read(home);
+    expect(before).toMatchObject([
+      { document: { preset: { key: "services" } } },
+      { document: { preset: { key: "faq" } } },
+    ]);
+    await page.reload();
+    await expect(heading("Garden table")).toBeVisible();
+    await expect(page.getByText("Request a table", { exact: true })).toBeVisible();
+    await page.goto(`${home}/preview`);
+    await page.getByText("Can we sit outside?", { exact: true }).click();
+    await expect(page.getByText("Yes, in the garden.")).toBeVisible();
+
+    const journal = await createPage("Journal");
+    await tool("Add").click();
+    await button("Add gallery").click();
+    await field("Heading").fill("The garden");
+    await button("1 · gallery").click();
+    await field("Caption").first().fill("Orchard gate");
+    await button("Done").click();
+    await tool("Catalog").click();
+    await button("Mixed").click();
+    await button("Add Mixed section").click();
+    await field("Heading").fill("From the kitchen");
+    await field("Footer").fill("Come by on Friday.");
+    await button("Done").click();
+    await save();
+    const saved = await read(journal);
+    expect(saved).toMatchObject([
+      { document: { preset: { key: "gallery" } } },
+      { document: { preset: { key: "mixed" } } },
+    ]);
+    await page.reload();
+    await expect(heading("From the kitchen")).toBeVisible();
+    await page.goto(`${journal}/preview`);
+    await expect(page.getByText("Orchard gate", { exact: true })).toBeVisible();
+    await expect(page.getByText("Come by on Friday.")).toBeVisible();
+    await expect(heading("Garden table")).toHaveCount(0);
+    await page.goto(journal);
+    await page.getByRole("link", { name: "Review & publish" }).click();
+    await button("Publish reviewed draft").click();
+    await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
+    await page.goto(home);
+    await button("Edit section").first().click();
+    await field("Heading").fill("Unpublished changes");
+    await button("Done").click();
+    await save();
+    const changed = await read(home);
+    before[0].document.header.title = "Unpublished changes";
+    expect(changed).toEqual(before);
+    expect(await read(journal)).toEqual(saved);
+    const live = await request.get(`/${handle}`);
+    await expect(live).toBeOK();
+    const html = await live.text();
+    expect(html).toContain("Dinner at the orchard");
+    expect(html).toContain("Can we sit outside?");
+    expect(html).not.toContain("Unpublished changes");
+    await page.goto(`/${handle}/journal`);
+    await expect(heading("From the kitchen")).toBeVisible();
+    await expect(page.getByText("Orchard gate", { exact: true })).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await info.attach("Journal release", {
+      body: await page.screenshot(),
+      contentType: "image/png",
+    });
+  },
+);
+
+fixtureTest(
   "media and journal bindings survive a confirmed transfer between owners",
   async ({ page, request, seedOwner }) => {
     const original = siteRpc(request, await seedOwner("pageforge"));
@@ -359,280 +536,284 @@ test("a saved FAQ keeps its questions and keyboard navigation after changing lay
   }
 });
 
-test("a blank site publishes two isolated pages and withdraws both public routes", async ({
-  page,
-  context,
-  browser,
-}, info) => {
-  // Three browser contexts cover both editors, a site theme save, two releases and a restore.
-  test.slow();
-  const mobile = info.project.name.startsWith("mobile");
-  const owner = `65656565-6565-4565-8565-65656565656${mobile ? "1" : "0"}`;
-  const other = `33333333-3333-4333-8333-33333333333${mobile ? "1" : "0"}`;
-  const handle = `fixture-${randomUUID().slice(0, 8)}`;
-  await signIn(context, owner);
-  const visitor = await browser.newContext({
-    baseURL: "http://localhost:3100",
-    viewport: page.viewportSize(),
-  });
-  const foreign = await browser.newContext({ baseURL: "http://localhost:3100" });
-  try {
-    await signIn(foreign, other);
-    await page.goto("/studio/sites");
-    await page.getByLabel("Site name").fill("Fixture Studio");
-    await page.getByLabel("Site handle").fill(handle);
-    await page.getByRole("button", { exact: true, name: "Create site" }).click();
-    await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
-    const site = page.url();
-    await page.getByRole("button", { exact: true, name: "Add" }).click();
-    await page.getByText("Create a page with a custom URL").click();
-    await page.getByRole("textbox", { name: "Page name" }).fill("Home");
-    await page.getByRole("textbox", { name: "Page slug" }).fill("home");
-    await page.getByRole("button", { name: "Create page" }).click();
-    await page.getByRole("link", { name: "Return to original editor" }).click();
-    await page.getByRole("combobox", { name: "Section type" }).click();
-    await page.getByRole("option", { exact: true, name: "Hero" }).click();
-    await page.getByRole("button", { name: "Add section" }).click();
-    await expect(page.getByRole("button", { exact: true, name: "Hero" })).toBeFocused();
-    await page.getByRole("textbox", { name: "Heading" }).fill("Original hero");
-    await page.getByRole("button", { name: "Apply section changes" }).click();
-
-    await page.getByRole("button", { name: "Phone" }).click();
-    await expect(page.getByRole("button", { name: "Phone" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await page.getByRole("button", { name: "Save page" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
-    const homeEditor = page.url();
-    const preview = await page
-      .getByRole("link", { name: "Open saved preview" })
-      .getAttribute("href");
-    if (!preview) throw new Error("The owner preview link is missing");
-    const savedPreview = await context.newPage();
-    await savedPreview.goto(preview);
-    await expect(savedPreview.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    expect((await foreign.request.get(preview)).status()).toBe(404);
-
-    await page.goto(site);
-    await page.getByRole("button", { exact: true, name: "Add" }).click();
-    await page.getByText("Create a page with a custom URL").click();
-    await page.getByRole("textbox", { name: "Page name" }).fill("About");
-    await page.getByRole("textbox", { name: "Page slug" }).fill("about");
-    await page.getByRole("button", { name: "Create page" }).click();
-    await page.getByRole("link", { name: "Return to original editor" }).click();
-    await page.getByText("Split", { exact: true }).click();
-    await expect(page.getByRole("radio", { name: "Split" })).toBeChecked();
-    await page.getByRole("button", { name: "Add section" }).click();
-    await page.getByLabel("Region for Text").click();
-    await page.getByRole("option", { exact: true, name: "aside" }).click();
-    await page.getByRole("textbox", { name: "Heading" }).fill("Meet our team");
-    await page.getByRole("button", { name: "Apply section changes" }).click();
-    await page.getByRole("button", { name: "Save page" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
-    await page.goto(site);
-    const canvas = page.getByRole("region", { name: "Page canvas" });
-    for (const [title, own, otherPage] of [
-      ["About", "Meet our team", "Original hero"],
-      ["Home", "Original hero", "Meet our team"],
-    ] as const) {
-      await page.getByRole("link", { exact: true, name: title }).press("Enter");
-      await expect(page.getByRole("heading", { name: `Page design · ${title}` })).toBeVisible();
-      await expect(canvas.getByRole("heading", { name: own })).toBeVisible();
-      await expect(canvas.getByText(otherPage)).toHaveCount(0);
-      await page.getByRole("link", { name: "Back to Site Builder" }).press("Enter");
-    }
-    expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
-    expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
-    await page.getByRole("link", { name: "Review publication" }).click();
-    await page.getByRole("button", { name: "Publish reviewed draft" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
-    const guest = await visitor.newPage();
-    await guest.goto(`/${handle}`);
-    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await expect(guest.getByText("Meet our team")).toHaveCount(0);
-    await guest.goto(`/${handle}/about`);
-    const aside = guest.getByRole("complementary", { name: "Related content" });
-    await expect(aside.getByRole("heading", { name: "Meet our team" })).toBeVisible();
-    await expect(guest.getByText("Original hero")).toHaveCount(0);
-
-    const stale = await context.newPage();
-    await stale.goto(homeEditor);
-    await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Original hero");
-    await page.goto(homeEditor);
-    await page.getByRole("textbox", { name: "Heading" }).fill("Private replacement");
-    await page.getByRole("button", { name: "Apply section changes" }).click();
-    await page.getByRole("button", { name: "Save page" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
-    await stale.getByRole("textbox", { name: "Heading" }).fill("Stale editor text");
-    await stale.getByRole("button", { name: "Apply section changes" }).click();
-    await stale.getByRole("button", { name: "Save page" }).click();
-    await expect(stale.getByRole("main").getByRole("status")).toContainText("A newer revision");
-    await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Stale editor text");
-    await savedPreview.reload();
-    await expect(savedPreview.getByRole("heading", { name: "Private replacement" })).toBeVisible();
-    await expect(savedPreview.getByText("Stale editor text")).toHaveCount(0);
-    await savedPreview.close();
-    await stale.close();
-
-    await guest.goto(`/${handle}`);
-    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await expect(guest.getByText("Private replacement")).toHaveCount(0);
-    await page.goto(site);
-    const siteTools = page.getByRole("group", { name: "Site tools" });
-    await siteTools.getByRole("button", { exact: true, name: "Font" }).click();
-    await page.getByRole("button", { name: "Font: Editorial Serif" }).click();
-    const siteFont = '[data-font="serif"]';
-    await expect(
-      page.getByTitle("Saved draft of Home").contentFrame().locator(siteFont).first(),
-    ).toBeVisible();
-    await Promise.all([
-      page.waitForResponse(
-        (response) =>
-          response.request().method() === "POST" && response.url().includes("/studio/sites/"),
-      ),
-      page.getByRole("button", { name: "Save site settings" }).click(),
-    ]);
-    await page.goto(site);
-    await expect(
-      page.getByTitle("Saved draft of Home").contentFrame().locator(siteFont).first(),
-    ).toBeVisible();
-    await page.getByRole("link", { exact: true, name: "Home" }).click();
-    await expect(page.getByRole("heading", { name: /Page design · Home/ })).toBeVisible();
-    const width = await canvas.evaluate((el) => el.clientWidth);
-    const tools = page.getByRole("group", { name: "Page tools" });
-    const position = await tools.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      return { bottom: innerHeight - rect.bottom, right: innerWidth - rect.right };
+fixtureTest(
+  "a blank site publishes two isolated pages and withdraws both public routes",
+  async ({ page, context, browser, seedOwner }, info) => {
+    // Three browser contexts cover both editors, a site theme save, two releases and a restore.
+    fixtureTest.slow();
+    const mobile = info.project.name.startsWith("mobile");
+    // Each repeat needs a new site allowance as well as a fresh public handle.
+    await seedOwner("pageforge");
+    const other = await seedOwner("pageforge", { signIn: false });
+    const handle = `fixture-${randomUUID().slice(0, 8)}`;
+    const visitor = await browser.newContext({
+      baseURL: "http://localhost:3100",
+      viewport: page.viewportSize(),
     });
-    expect(mobile ? position.bottom : position.right).toBeLessThan(24);
-    await tools.getByRole("button", { exact: true, name: "Font" }).click();
-    const resetFont = page.getByRole("button", { name: "Reset Font to inherited value" });
-    const inheritedFont = page.getByRole("button", {
-      name: "Font: Editorial Serif",
-      pressed: true,
-    });
-    await expect(inheritedFont).toBeVisible();
-    await expect(resetFont).toBeDisabled();
-    await page.getByRole("button", { name: "Font: Monospace" }).click();
-    await resetFont.click();
-    await expect(inheritedFont).toBeVisible();
-    const add = tools.getByRole("button", { exact: true, name: "Add" });
-    await add.click();
-    await expect(add).toHaveAttribute("aria-expanded", "true");
-    expect(await canvas.evaluate((el) => el.clientWidth)).toBe(width);
-    await page.getByRole("heading", { name: "Page design · Home" }).click();
-    await expect(add).toHaveAttribute("aria-expanded", "false");
-    await tools.getByRole("button", { name: "Catalog" }).click();
-    await page.getByRole("button", { exact: true, name: "Services" }).click();
-    await page.getByRole("button", { name: "Add Services section" }).click();
-    await expect(page.getByRole("group", { name: "Section tools" })).toBeVisible();
-    expect(await canvas.evaluate((el) => el.clientWidth)).toBe(width);
-    await page.getByRole("textbox", { exact: true, name: "Heading" }).fill("Dinner reservations");
-    const sectionTools = page.getByRole("group", { name: "Section tools" });
-    await sectionTools.getByRole("button", { name: "Catalog" }).click();
-    await page.getByRole("button", { exact: true, name: "Profile" }).click();
-    await page.getByRole("button", { name: "Add Profile blocks" }).click();
-    await expect(canvas.getByText("Mira Sato")).toBeVisible();
-    await sectionTools.getByRole("button", { exact: true, name: "Font" }).click();
-    await page.getByRole("button", { name: "Weight: Semibold" }).click();
-    await page.getByRole("button", { name: "Font: Monospace" }).click();
-    await resetFont.click();
-    await expect(inheritedFont).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Weight: Semibold", pressed: true }),
-    ).toBeVisible();
-    await page.keyboard.press("Escape");
-    const blockSize = canvas.getByRole("separator", { name: "Resize block height" }).first();
-    await blockSize.press("ArrowDown");
-    const blockHeight = await blockSize.getAttribute("aria-valuetext");
-    expect(blockHeight).toMatch(/^\d+px$/);
-    if (!mobile) {
-      const split = canvas.getByRole("separator", { name: "Resize block columns" });
-      await split.press("ArrowRight");
-      await expect(split).toHaveAttribute("aria-valuenow", "55");
-    }
-    await page.getByRole("button", { exact: true, name: "Done" }).click();
-    const lastRow = canvas.getByRole("separator", { name: "Resize row height" }).last();
-    await lastRow.press("ArrowDown");
-    const rowHeight = await lastRow.getAttribute("aria-valuetext");
-    expect(rowHeight).toMatch(/^\d+px$/);
-    await page.getByRole("button", { name: "Save design" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
-    await page.getByRole("link", { name: "Back to Site Builder" }).click();
-    const thumbnail = page.getByTitle("Saved draft of Home");
-    await expect(
-      thumbnail.contentFrame().getByRole("heading", { name: "Dinner reservations" }),
-    ).toBeVisible();
-    await page
-      .getByRole("listitem")
-      .filter({ has: thumbnail })
-      .click({ position: { x: 80, y: 70 } });
-    await expect(page.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
-    await expect(lastRow).toHaveAttribute("aria-valuetext", rowHeight ?? "");
-    await page.getByRole("heading", { name: "Dinner reservations" }).click();
-    await expect(canvas.locator('[data-weight="semibold"]').first()).toBeVisible();
-    await expect(blockSize).toHaveAttribute("aria-valuetext", blockHeight ?? "");
-    await info.attach("Home in Page Builder", {
-      body: await page.screenshot({ animations: "disabled" }),
-      contentType: "image/png",
-    });
-    if (!mobile)
-      await expect(canvas.getByRole("separator", { name: "Resize block columns" })).toHaveAttribute(
-        "aria-valuenow",
-        "55",
+    const foreign = await browser.newContext({ baseURL: "http://localhost:3100" });
+    try {
+      await signInAs(foreign, other);
+      await page.goto("/studio/sites");
+      await page.getByLabel("Site name").fill("Fixture Studio");
+      await page.getByLabel("Site handle").fill(handle);
+      await page.getByRole("button", { exact: true, name: "Create site" }).click();
+      await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+      const site = page.url();
+      await page.getByRole("button", { exact: true, name: "Add" }).click();
+      await page.getByText("Create a page with a custom URL").click();
+      await page.getByRole("textbox", { name: "Page name" }).fill("Home");
+      await page.getByRole("textbox", { name: "Page slug" }).fill("home");
+      await page.getByRole("button", { name: "Create page" }).click();
+      await page.getByRole("link", { name: "Return to original editor" }).click();
+      await page.getByRole("combobox", { name: "Section type" }).click();
+      await page.getByRole("option", { exact: true, name: "Hero" }).click();
+      await page.getByRole("button", { name: "Add section" }).click();
+      await expect(page.getByRole("button", { exact: true, name: "Hero" })).toBeFocused();
+      await page.getByRole("textbox", { name: "Heading" }).fill("Original hero");
+      await page.getByRole("button", { name: "Apply section changes" }).click();
+
+      await page.getByRole("button", { name: "Phone" }).click();
+      await expect(page.getByRole("button", { name: "Phone" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
       );
-    await page.goto(preview);
-    await expect(page.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
-    await expect(page.getByRole("separator", { name: /Resize/ })).toHaveCount(0);
-    await expect(page.getByText("Make it an occasion").locator("..")).toHaveCSS(
-      "min-height",
-      blockHeight ?? "",
-    );
-    expect((await foreign.request.get(preview)).status()).toBe(404);
-    await guest.reload();
-    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
-    await page.goto(homeEditor);
-    await page.getByRole("link", { name: "Review & publish" }).click();
-    await page.getByRole("button", { name: "Publish reviewed draft" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
-    await guest.reload();
-    await expect(guest.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
-    await expect(guest.getByRole("heading", { exact: true, name: "Private dining" })).toBeVisible();
-    await expect(guest.locator(siteFont).first()).toBeVisible();
-    await expect(guest.locator('[data-weight="semibold"]').first()).toBeVisible();
-    await expect(guest.getByText("Mira Sato")).toBeVisible();
-    await info.attach("Home after publication", {
-      body: await guest.screenshot({ animations: "disabled" }),
-      contentType: "image/png",
-    });
-    await guest.goto(`/${handle}/about`);
-    await expect(aside.getByRole("heading", { name: "Meet our team" })).toBeVisible();
-    await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
-    await page.getByRole("button", { name: /Restore release/ }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("live again");
-    await guest.goto(`/${handle}`);
-    await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
-    await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
-    await page.getByRole("button", { name: "Withdraw live site" }).click();
-    await expect(page.getByRole("main").getByRole("status")).toContainText("withdrawn");
-    expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
-    expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
-    expect((await guest.goto("/yusufyilmz"))?.status()).toBe(200);
-    await expect(guest).toHaveURL("/yusufyilmz");
-    await expect(guest.getByRole("heading", { level: 1 })).toContainText("Yusuf");
-    const cv = await visitor.request.get("/yusufyilmz/cv.pdf", { maxRedirects: 0 });
-    expect(cv.status()).toBe(200);
-    expect(cv.headers()["content-type"]).toContain("application/pdf");
-    expect((await cv.body()).subarray(0, 5).toString()).toBe("%PDF-");
-  } finally {
-    await visitor.close();
-    await foreign.close();
-  }
-});
+      await page.getByRole("button", { name: "Save page" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
+      const homeEditor = page.url();
+      const preview = await page
+        .getByRole("link", { name: "Open saved preview" })
+        .getAttribute("href");
+      if (!preview) throw new Error("The owner preview link is missing");
+      const savedPreview = await context.newPage();
+      await savedPreview.goto(preview);
+      await expect(savedPreview.getByRole("heading", { name: "Original hero" })).toBeVisible();
+      await page.reload();
+      await expect(page.getByRole("heading", { name: "Original hero" })).toBeVisible();
+      expect((await foreign.request.get(preview)).status()).toBe(404);
+
+      await page.goto(site);
+      await page.getByRole("button", { exact: true, name: "Add" }).click();
+      await page.getByText("Create a page with a custom URL").click();
+      await page.getByRole("textbox", { name: "Page name" }).fill("About");
+      await page.getByRole("textbox", { name: "Page slug" }).fill("about");
+      await page.getByRole("button", { name: "Create page" }).click();
+      await page.getByRole("link", { name: "Return to original editor" }).click();
+      await page.getByText("Split", { exact: true }).click();
+      await expect(page.getByRole("radio", { name: "Split" })).toBeChecked();
+      await page.getByRole("button", { name: "Add section" }).click();
+      await page.getByLabel("Region for Text").click();
+      await page.getByRole("option", { exact: true, name: "aside" }).click();
+      await page.getByRole("textbox", { name: "Heading" }).fill("Meet our team");
+      await page.getByRole("button", { name: "Apply section changes" }).click();
+      await page.getByRole("button", { name: "Save page" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
+      await page.goto(site);
+      const canvas = page.getByRole("region", { name: "Page canvas" });
+      for (const [title, own, otherPage] of [
+        ["About", "Meet our team", "Original hero"],
+        ["Home", "Original hero", "Meet our team"],
+      ] as const) {
+        await page.getByRole("link", { exact: true, name: title }).press("Enter");
+        await expect(page.getByRole("heading", { name: `Page design · ${title}` })).toBeVisible();
+        await expect(canvas.getByRole("heading", { name: own })).toBeVisible();
+        await expect(canvas.getByText(otherPage)).toHaveCount(0);
+        await page.getByRole("link", { name: "Back to Site Builder" }).press("Enter");
+      }
+      expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
+      expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
+      await page.getByRole("link", { name: "Review publication" }).click();
+      await page.getByRole("button", { name: "Publish reviewed draft" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
+      const guest = await visitor.newPage();
+      await guest.goto(`/${handle}`);
+      await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+      await expect(guest.getByText("Meet our team")).toHaveCount(0);
+      await guest.goto(`/${handle}/about`);
+      const aside = guest.getByRole("complementary", { name: "Related content" });
+      await expect(aside.getByRole("heading", { name: "Meet our team" })).toBeVisible();
+      await expect(guest.getByText("Original hero")).toHaveCount(0);
+
+      const stale = await context.newPage();
+      await stale.goto(homeEditor);
+      await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue("Original hero");
+      await page.goto(homeEditor);
+      await page.getByRole("textbox", { name: "Heading" }).fill("Private replacement");
+      await page.getByRole("button", { name: "Apply section changes" }).click();
+      await page.getByRole("button", { name: "Save page" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
+      await stale.getByRole("textbox", { name: "Heading" }).fill("Stale editor text");
+      await stale.getByRole("button", { name: "Apply section changes" }).click();
+      await stale.getByRole("button", { name: "Save page" }).click();
+      await expect(stale.getByRole("main").getByRole("status")).toContainText("A newer revision");
+      await expect(stale.getByRole("textbox", { name: "Heading" })).toHaveValue(
+        "Stale editor text",
+      );
+      await savedPreview.reload();
+      await expect(
+        savedPreview.getByRole("heading", { name: "Private replacement" }),
+      ).toBeVisible();
+      await expect(savedPreview.getByText("Stale editor text")).toHaveCount(0);
+      await savedPreview.close();
+      await stale.close();
+
+      await guest.goto(`/${handle}`);
+      await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+      await expect(guest.getByText("Private replacement")).toHaveCount(0);
+      await page.goto(site);
+      const siteTools = page.getByRole("group", { name: "Site tools" });
+      await siteTools.getByRole("button", { exact: true, name: "Font" }).click();
+      await page.getByRole("button", { name: "Font: Editorial Serif" }).click();
+      const siteFont = '[data-font="serif"]';
+      await expect(
+        page.getByTitle("Saved draft of Home").contentFrame().locator(siteFont).first(),
+      ).toBeVisible();
+      await Promise.all([
+        page.waitForResponse(
+          (response) =>
+            response.request().method() === "POST" && response.url().includes("/studio/sites/"),
+        ),
+        page.getByRole("button", { name: "Save site settings" }).click(),
+      ]);
+      await page.goto(site);
+      await expect(
+        page.getByTitle("Saved draft of Home").contentFrame().locator(siteFont).first(),
+      ).toBeVisible();
+      await page.getByRole("link", { exact: true, name: "Home" }).click();
+      await expect(page.getByRole("heading", { name: /Page design · Home/ })).toBeVisible();
+      const width = await canvas.evaluate((el) => el.clientWidth);
+      const tools = page.getByRole("group", { name: "Page tools" });
+      const position = await tools.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        return { bottom: innerHeight - rect.bottom, right: innerWidth - rect.right };
+      });
+      expect(mobile ? position.bottom : position.right).toBeLessThan(24);
+      await tools.getByRole("button", { exact: true, name: "Font" }).click();
+      const resetFont = page.getByRole("button", { name: "Reset Font to inherited value" });
+      const inheritedFont = page.getByRole("button", {
+        name: "Font: Editorial Serif",
+        pressed: true,
+      });
+      await expect(inheritedFont).toBeVisible();
+      await expect(resetFont).toBeDisabled();
+      await page.getByRole("button", { name: "Font: Monospace" }).click();
+      await resetFont.click();
+      await expect(inheritedFont).toBeVisible();
+      const add = tools.getByRole("button", { exact: true, name: "Add" });
+      await add.click();
+      await expect(add).toHaveAttribute("aria-expanded", "true");
+      expect(await canvas.evaluate((el) => el.clientWidth)).toBe(width);
+      await page.getByRole("heading", { name: "Page design · Home" }).click();
+      await expect(add).toHaveAttribute("aria-expanded", "false");
+      await tools.getByRole("button", { name: "Catalog" }).click();
+      await page.getByRole("button", { exact: true, name: "Services" }).click();
+      await page.getByRole("button", { name: "Add Services section" }).click();
+      await expect(page.getByRole("group", { name: "Section tools" })).toBeVisible();
+      expect(await canvas.evaluate((el) => el.clientWidth)).toBe(width);
+      await page.getByRole("textbox", { exact: true, name: "Heading" }).fill("Dinner reservations");
+      const sectionTools = page.getByRole("group", { name: "Section tools" });
+      await sectionTools.getByRole("button", { name: "Catalog" }).click();
+      await page.getByRole("button", { exact: true, name: "Profile" }).click();
+      await page.getByRole("button", { name: "Add Profile blocks" }).click();
+      await expect(canvas.getByText("Mira Sato")).toBeVisible();
+      await sectionTools.getByRole("button", { exact: true, name: "Font" }).click();
+      await page.getByRole("button", { name: "Weight: Semibold" }).click();
+      await page.getByRole("button", { name: "Font: Monospace" }).click();
+      await resetFont.click();
+      await expect(inheritedFont).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Weight: Semibold", pressed: true }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+      const blockSize = canvas.getByRole("separator", { name: "Resize block height" }).first();
+      await blockSize.press("ArrowDown");
+      await expect(blockSize).toHaveAttribute("aria-valuetext", /^\d+px$/);
+      const blockHeight = await blockSize.getAttribute("aria-valuetext");
+      if (!mobile) {
+        const split = canvas.getByRole("separator", { name: "Resize block columns" });
+        await split.press("ArrowRight");
+        await expect(split).toHaveAttribute("aria-valuenow", "55");
+      }
+      await page.getByRole("button", { exact: true, name: "Done" }).click();
+      const lastRow = canvas.getByRole("separator", { name: "Resize row height" }).last();
+      await lastRow.press("ArrowDown");
+      await expect(lastRow).toHaveAttribute("aria-valuetext", /^\d+px$/);
+      const rowHeight = await lastRow.getAttribute("aria-valuetext");
+      await page.getByRole("button", { name: "Save design" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("All changes saved");
+      await page.getByRole("link", { name: "Back to Site Builder" }).click();
+      const thumbnail = page.getByTitle("Saved draft of Home");
+      await expect(
+        thumbnail.contentFrame().getByRole("heading", { name: "Dinner reservations" }),
+      ).toBeVisible();
+      await page
+        .getByRole("listitem")
+        .filter({ has: thumbnail })
+        .click({ position: { x: 80, y: 70 } });
+      await expect(page.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
+      await expect(lastRow).toHaveAttribute("aria-valuetext", rowHeight ?? "");
+      await page.getByRole("heading", { name: "Dinner reservations" }).click();
+      await expect(canvas.locator('[data-weight="semibold"]').first()).toBeVisible();
+      await expect(blockSize).toHaveAttribute("aria-valuetext", blockHeight ?? "");
+      await info.attach("Home in Page Builder", {
+        body: await page.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      });
+      if (!mobile)
+        await expect(
+          canvas.getByRole("separator", { name: "Resize block columns" }),
+        ).toHaveAttribute("aria-valuenow", "55");
+      await page.goto(preview);
+      await expect(page.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
+      await expect(page.getByRole("separator", { name: /Resize/ })).toHaveCount(0);
+      await expect(page.getByText("Make it an occasion").locator("..")).toHaveCSS(
+        "min-height",
+        blockHeight ?? "",
+      );
+      expect((await foreign.request.get(preview)).status()).toBe(404);
+      await guest.reload();
+      await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+      await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
+      await page.goto(homeEditor);
+      await page.getByRole("link", { name: "Review & publish" }).click();
+      await page.getByRole("button", { name: "Publish reviewed draft" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
+      await guest.reload();
+      await expect(guest.getByRole("heading", { name: "Dinner reservations" })).toBeVisible();
+      await expect(
+        guest.getByRole("heading", { exact: true, name: "Private dining" }),
+      ).toBeVisible();
+      await expect(guest.locator(siteFont).first()).toBeVisible();
+      await expect(guest.locator('[data-weight="semibold"]').first()).toBeVisible();
+      await expect(guest.getByText("Mira Sato")).toBeVisible();
+      await info.attach("Home after publication", {
+        body: await guest.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      });
+      await guest.goto(`/${handle}/about`);
+      await expect(aside.getByRole("heading", { name: "Meet our team" })).toBeVisible();
+      await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
+      await page.getByRole("button", { name: /Restore release/ }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("live again");
+      await guest.goto(`/${handle}`);
+      await expect(guest.getByRole("heading", { name: "Original hero" })).toBeVisible();
+      await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
+      await page.getByRole("button", { name: "Withdraw live site" }).click();
+      await expect(page.getByRole("main").getByRole("status")).toContainText("withdrawn");
+      expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
+      expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
+      expect((await guest.goto("/yusufyilmz"))?.status()).toBe(200);
+      await expect(guest).toHaveURL("/yusufyilmz");
+      await expect(guest.getByRole("heading", { level: 1 })).toContainText("Yusuf");
+      const cv = await visitor.request.get("/yusufyilmz/cv.pdf", { maxRedirects: 0 });
+      expect(cv.status()).toBe(200);
+      expect(cv.headers()["content-type"]).toContain("application/pdf");
+      expect((await cv.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    } finally {
+      await visitor.close();
+      await foreign.close();
+    }
+  },
+);
 
 const pilots = [
   { account: "62626262-6262-4262-8262-62626262626", heading: "Alex Rivera", key: "portfolio" },

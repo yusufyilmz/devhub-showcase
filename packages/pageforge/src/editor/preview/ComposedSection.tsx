@@ -10,25 +10,36 @@ import type {
   PlacementWidth,
 } from "@shared/types/page";
 import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
-import { Card } from "@shared/ui/card";
 import { ContentGroup } from "@shared/ui/content-group";
 import { Gallery, GalleryItem } from "@shared/ui/gallery";
-import { ItemCollections } from "@shared/ui/item-collections";
+import { ItemCollections, ItemContent } from "@shared/ui/item-collections";
 import { Media } from "@shared/ui/media";
 import { Section } from "@shared/ui/section";
 import { SectionBackground } from "@shared/ui/section-background";
 import { SectionContent } from "@shared/ui/section-content";
-import { SectionFooter } from "@shared/ui/section-footer";
-import { SectionHeader } from "@shared/ui/section-header";
 import { ContentTabs } from "@shared/ui/tabs";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
+import { isSearchCollection } from "../../sections/block-layout";
+import { sectionReferences } from "../../sections/identity";
 import { renderSectionBody } from "../../sections/render";
+import { BasketCollection } from "./BasketCollection";
 import { type BlockTools, splitStyle } from "./canvas-layout";
+import { FormattedText } from "./FormattedText";
+import { MotionBackground } from "./MotionBackground";
+import { SearchCollection } from "./SearchCollection";
+import { actions, heading, link, orderedLinks, sectionFooter } from "./SectionActions";
+import { SectionCountdown } from "./SectionCountdown";
+import { SectionInquiry } from "./SectionInquiry";
+import { OrderedCards, semanticCopy } from "./SemanticCards";
+import { ServiceCollection } from "./ServiceCollection";
+import { SurfaceCard } from "./SurfaceCard";
 import { visibilityClasses } from "./visibility";
 
 type Host = {
+  allowEmailDraft?: boolean;
+  landmarks?: ReadonlyMap<string, number>;
   assetUrl: (id: string) => string;
   hrefForPage: (id: string) => string | undefined;
   collections?: readonly PageForgeCollectionProjection[];
@@ -37,9 +48,20 @@ type Host = {
 };
 type Body = PageForgeSectionDraft["document"];
 type ImageData = Omit<NonNullable<Body["cover"]>, "enabled">;
-type Link = Extract<PageForgeSectionNode, { kind: "links" }>["items"][number];
-type Actions = NonNullable<Body["header"]>["actions"];
 type Leaf = Exclude<PageForgeSectionNode, { kind: "group" }>;
+type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
+type Collection = Group["collection"];
+
+function interactive(value: Collection) {
+  return (
+    value === "tabs" ||
+    value === "accordion" ||
+    value === "carousel" ||
+    value === "numbered" ||
+    value === "comparison" ||
+    value === "index"
+  );
+}
 
 export function scopeProps(value: PageForgeSectionTheme = {}) {
   const { mode, brand, theme, ...overrides } = value;
@@ -48,51 +70,11 @@ export function scopeProps(value: PageForgeSectionTheme = {}) {
   return { appearance, brand, mode: mode === "system" ? undefined : mode, theme };
 }
 
-function link(item: Link, host: Host) {
-  const target = item.destination;
-  let href: string | undefined;
-  switch (target.type) {
-    case "page":
-      href = host.hrefForPage(target.pageId);
-      break;
-    case "external":
-      href = target.url;
-      break;
-    case "node":
-      href = `#node-${target.nodeId}`;
-      break;
-    case "anchor":
-      href = `#${target.anchor}`;
-      break;
-  }
-  return href ? (
-    <a
-      className="underline"
-      href={href}
-      key={item.id}
-      rel={item.newTab ? "noopener noreferrer" : undefined}
-      target={item.newTab ? "_blank" : undefined}
-    >
-      {item.label}
-    </a>
-  ) : null;
-}
-function actions(items: Actions, host: Host) {
-  return items?.flatMap((item) => {
-    const links = "items" in item ? item.items : [item];
-    return links.map((entry) =>
-      "disabled" in entry && entry.disabled ? (
-        <span key={entry.id}>{entry.label}</span>
-      ) : (
-        link(entry, host)
-      ),
-    );
-  });
-}
 function photo(image: ImageData, host: Host) {
   return (
     <Media
       caption={image.caption}
+      className="data-[crop=fit]:[&_img]:object-contain data-[aspect='1:1']:[&_[data-slot=media-cover]]:aspect-square data-[aspect='16:9']:[&_[data-slot=media-cover]]:aspect-video"
       data-aspect={image.aspect}
       data-crop={image.crop}
       imageUrl={host.assetUrl(image.assetId)}
@@ -100,48 +82,106 @@ function photo(image: ImageData, host: Host) {
     />
   );
 }
-function card(node: Extract<Leaf, { kind: "service" | "card" }>, host: Host) {
-  const { theme, fontStyle, ...props } = node.card ?? {};
-  const item = node.kind === "service" ? node.item : node;
-  const body =
+function card(
+  node: Extract<Leaf, { kind: "service" | "card" }>,
+  host: Host,
+  collection: Collection,
+) {
+  const { theme, presentation } = node.card ?? {};
+  // The project and content layouts constrain their image to a clipped frame.
+  // Captions belong with the copy in those layouts, outside the crop.
+  const framed = presentation?.kind === "content" || presentation?.kind === "project";
+  const image = node.media && (framed ? { ...node.media, caption: undefined } : node.media);
+  const featured = node.kind === "service" && node.item.highlight;
+  const title =
     node.kind === "card"
-      ? resolveBoundText(node.binding, node.body ?? "", host.collections ?? [])
-      : item.body;
+      ? resolveBoundText(node.titleSource?.binding, node.title, host.collections ?? [])
+      : node.item.title;
+  const copy =
+    node.kind === "card"
+      ? semanticCopy(node, collection, title, boundBody(node, host))
+      : {
+          body: node.item.body && <p className="whitespace-pre-wrap">{node.item.body}</p>,
+          description: node.item.meta,
+          title: interactive(collection) && collection !== "index" ? undefined : title,
+        };
   return (
     <ThemeScope {...scopeProps(theme)}>
-      <Card
-        {...props}
-        description={node.kind === "service" ? node.item.meta : node.description}
-        style={{ fontStyle }}
-        title={item.title}
+      <SurfaceCard
+        actions={actions(node.actions, host)}
+        description={copy.description}
+        fallbackTitle={title}
+        featured={featured}
+        media={image && photo(image, host)}
+        surface={node.card}
+        title={copy.title}
+        tools={node.card?.presentation?.kind === "tools" ? node.actions : undefined}
       >
-        {node.media && photo(node.media, host)}
-        {body && <p className="whitespace-pre-wrap">{body}</p>}
+        {framed && node.media?.caption && <p className="text-sm">{node.media.caption}</p>}
+        {copy.body}
+        {node.kind === "service" && collection !== "comparison" && node.details?.length ? (
+          <ItemContent body="" details={node.details.filter((line) => line.trim())} />
+        ) : null}
         {node.kind === "service" && node.item.url && <a href={node.item.url}>{node.item.title}</a>}
-        {actions(node.actions, host)}
-      </Card>
+      </SurfaceCard>
     </ThemeScope>
   );
 }
+function sectionMessages(host: Host) {
+  return getMessages(host.language?.split("-")[0] === "tr" ? "tr" : "en").studio;
+}
 function collectionLabels(host: Host) {
-  return getMessages(host.language?.split("-")[0] === "tr" ? "tr" : "en").studio.sectionLayouts;
+  return sectionMessages(host).sectionLayouts;
+}
+function boundBody(node: Extract<Leaf, { kind: "text" | "card" }>, host: Host) {
+  const value = resolveBoundText(node.binding, node.body ?? "", host.collections ?? []);
+  return node.binding && !value.trim()
+    ? sectionMessages(host).sectionBindings.contentUnavailable
+    : value;
 }
 
-function leaf(node: Leaf, host: Host): ReactNode {
+function landmarkName(host: Host, id: string, name: string) {
+  const number = host.landmarks?.get(id);
+  return number ? `${name} · ${number}` : name;
+}
+
+function sectionLabel(host: Host, section: PageForgeSectionDraft, id: string) {
+  const header = section.document.header;
+  if (!header?.title || header.enabled === false) return {};
+  return host.landmarks?.has(section.id)
+    ? { "aria-label": landmarkName(host, section.id, header.title) }
+    : { "aria-labelledby": id };
+}
+
+function leaf(node: Leaf, host: Host, collection: Collection): ReactNode {
   switch (node.kind) {
     case "text":
       return (
         <>
           {node.heading && <h3>{node.heading}</h3>}
-          <p className="whitespace-pre-wrap">
-            {resolveBoundText(node.binding, node.body, host.collections ?? [])}
-          </p>
+          {node.format === "markdown" && !node.binding ? (
+            <FormattedText body={node.body} />
+          ) : (
+            <p className="whitespace-pre-wrap">{boundBody(node, host)}</p>
+          )}
+          {node.countdown && (
+            <SectionCountdown
+              config={node.countdown}
+              key={node.countdown.target}
+              language={host.language}
+            />
+          )}
+          {node.inquiry && (
+            <SectionInquiry
+              enabled={host.allowEmailDraft}
+              language={host.language}
+              recipient={node.inquiry.recipient}
+            />
+          )}
         </>
       );
     case "links":
-      return (
-        <div className="flex flex-wrap gap-md">{node.items.map((item) => link(item, host))}</div>
-      );
+      return orderedLinks(node.items, node.layout, host);
     case "media":
       return photo(node.media, host);
     case "video":
@@ -154,9 +194,9 @@ function leaf(node: Leaf, host: Host): ReactNode {
       );
     case "service":
     case "card":
-      return card(node, host);
+      return card(node, host, collection);
     case "gallery": {
-      const label = collectionLabels(host).gallery;
+      const label = landmarkName(host, node.id, collectionLabels(host).gallery);
       if (node.layout === "masonry" || node.layout === "cards") {
         return (
           <ItemCollections
@@ -191,7 +231,7 @@ function leaf(node: Leaf, host: Host): ReactNode {
       );
     }
     case "faq": {
-      const label = collectionLabels(host).faq;
+      const label = landmarkName(host, node.id, collectionLabels(host).faq);
       const items = node.items.map((item) => ({
         content: (
           <>
@@ -228,40 +268,127 @@ const gaps = {
   32: "var(--spacing-xl)",
 };
 
-function heading(header: Body["header"], id: string, host: Host) {
-  if (!header || header.enabled === false) return null;
-  const buttons = header.showActions !== false && actions(header.actions, host);
-  if (!header.title)
-    return (
-      <>
-        {header.eyebrow}
-        {header.description}
-        {buttons}
-      </>
-    );
-  return (
-    <SectionHeader
-      accent={header.accent}
-      actions={buttons}
-      description={header.description}
-      eyebrow={header.eyebrow}
-      id={id}
-      level={header.level ?? 2}
-      stat={header.stat}
-      textEffect={header.textEffect}
-      title={header.title}
-      variant={header.variant}
-    />
-  );
-}
-
 function decoration(background: Body["background"]) {
-  if (!background) return null;
-  const { gradient, customGradient, ...layers } = background;
+  if (!background || background.enabled === false) return null;
+  const {
+    gradient,
+    customGradient,
+    enabled: _enabled,
+    motionMedia: _motion,
+    ...layers
+  } = background;
   return customGradient ? (
     <SectionBackground {...layers} className="h-full" customGradient={customGradient} />
   ) : (
     <SectionBackground {...layers} className="h-full" gradient={gradient} />
+  );
+}
+
+function groupClass({ collection, layout, smallScreens }: Group, split: boolean, count: number) {
+  const keep = smallScreens === "keep";
+  if (split)
+    return keep
+      ? "grid grid-cols-(--columns)"
+      : "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)";
+  if (!collection && layout === "row" && count > 2)
+    return keep
+      ? "flex-row [&>*]:min-w-0 [&>*]:flex-1"
+      : "@min-[48rem]:flex-row @min-[48rem]:[&>*]:min-w-0 @min-[48rem]:[&>*]:flex-1";
+  if (!collection && layout === "masonry") return keep ? "columns-2" : "@max-[48rem]:columns-1";
+  if (collection === "walkthrough") return "divide-y divide-border [&>*]:pb-md";
+  if (count < 2) return undefined;
+  if (collection === "bento")
+    return "grid grid-cols-1 @min-[48rem]:grid-cols-2 @min-[48rem]:[&>:first-child]:row-span-2";
+  if (collection === "metrics") return "grid grid-cols-1 @min-[48rem]:grid-cols-3";
+  if (
+    collection === "gallery" ||
+    collection === "packages" ||
+    collection === "quotes" ||
+    collection === "facts"
+  )
+    return "grid grid-cols-1 @min-[48rem]:grid-cols-2";
+  return undefined;
+}
+
+function splitEligible({ collection, layout }: Group, count: number) {
+  return (
+    !collection && (layout === "grid" || layout === "split" || (layout === "row" && count === 2))
+  );
+}
+
+function cardEntries(visible: readonly PageForgeSectionNode[], children: ReactNode[], host: Host) {
+  // Match exactly the projected copy shown by card(). Never pass the binding,
+  // private collection, hidden fields or the whole draft to interactive filters.
+  return visible.flatMap((node, index) =>
+    node.kind === "card"
+      ? [
+          {
+            body: node.card?.showBody === false ? undefined : boundBody(node, host),
+            content: children[index],
+            description: node.card?.showDescription === false ? undefined : node.description,
+            id: node.id,
+            title: resolveBoundText(node.titleSource?.binding, node.title, host.collections ?? []),
+            visibility: host.device ? undefined : node.visibility,
+          },
+        ]
+      : [],
+  );
+}
+
+function collectionBody(
+  collection: Collection,
+  children: ReactNode[],
+  visible: readonly PageForgeSectionNode[],
+  host: Host,
+  header: Body["header"],
+  editing: boolean,
+) {
+  const title = header?.enabled !== false && header?.title;
+  if (collection === "basket" || isSearchCollection(collection)) {
+    const props = {
+      entries: cardEntries(visible, children, host),
+      label: title || collectionLabels(host)[collection],
+      language: host.language,
+    };
+    if (collection === "basket") return <BasketCollection {...props} />;
+    return <SearchCollection {...props} editing={editing} key={collection} layout={collection} />;
+  }
+  if (collection === "steps" || collection === "timeline")
+    return (
+      <OrderedCards
+        device={host.device}
+        label={title || collectionLabels(host)[collection]}
+        layout={collection}
+        nodes={visible}
+      >
+        {children}
+      </OrderedCards>
+    );
+  if (!interactive(collection)) return children;
+  const labels = collectionLabels(host);
+  const label = collection === "comparison" ? labels.comparison : labels.services;
+  return (
+    <ServiceCollection
+      entries={visible.flatMap((child, index) =>
+        child.kind === "service"
+          ? [
+              {
+                content: children[index],
+                details:
+                  collection === "comparison" && child.card?.showBody !== false
+                    ? child.details
+                    : undefined,
+                id: child.id,
+                title: child.item.title,
+                visibility: host.device ? undefined : child.visibility,
+              },
+            ]
+          : [],
+      )}
+      label={title ? `${title} · ${label}` : label}
+      language={host.language}
+      layout={collection}
+    />
   );
 }
 
@@ -278,9 +405,24 @@ export function ComposedSection({
   tools?: BlockTools;
 }) {
   const { header, cover, content, footer, theme, background, anchor, alignment } = section.document;
+  const motion = background?.enabled === false ? undefined : background?.motionMedia;
   const headingId = `heading-${section.id}`;
+  let linkTargets: Set<string> | undefined;
+  function emptyGroupTarget(node: Group) {
+    // Older published documents could link to a group that was empty when saved.
+    if (node.children.length) return null;
+    linkTargets ??= new Set(sectionReferences(section).nodeId);
+    return linkTargets.has(node.id) ? (
+      <span
+        aria-hidden="true"
+        className={`absolute ${visibilityClasses(host.device, node.visibility)}`}
+        id={`node-${node.id}`}
+        key={node.id}
+      />
+    ) : null;
+  }
   const body = renderSectionBody<ReactNode>(content, {
-    block: (node) => (
+    block: (node, parent) => (
       <ThemeScope
         {...scopeProps(node.theme)}
         className={visibilityClasses(host.device, node.visibility)}
@@ -290,34 +432,35 @@ export function ComposedSection({
         key={node.id}
         style={{ minHeight: node.minHeight }}
       >
-        {leaf(node, host)}
+        {leaf(node, host, parent?.collection)}
         {tools?.block(node)}
       </ThemeScope>
     ),
     device: host.device,
-    group: (node, children) => {
-      if (!children.length) return null;
-      const pair =
-        node.layout === "grid" ||
-        node.layout === "split" ||
-        (node.layout === "row" && children.length === 2);
+    group: (node, children, visible) => {
+      if (!children.length && !isSearchCollection(node.collection)) {
+        return emptyGroupTarget(node);
+      }
+      const { collection } = node;
+      const pair = splitEligible(node, children.length);
       const split = pair && children.length > 1;
       const percent = node.leftPercent ?? (node.layout === "split" ? 33 : 50);
       const gap = gaps[node.gap ?? 24];
       const group = (
         <ContentGroup
-          className={split ? "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)" : undefined}
+          className={groupClass(node, split, children.length)}
+          data-collection={collection}
           data-pair={(tools && pair) || undefined}
           id={`node-${node.id}`}
           key={node.id}
-          layout={pair ? "stack" : node.layout}
+          layout={pair || collection || node.layout === "row" ? "stack" : node.layout}
           style={{
             ...splitStyle(percent, gap),
             minHeight: node.minHeight,
             textAlign: node.alignment,
           }}
         >
-          {children}
+          {collectionBody(collection, children, visible, host, header, !!tools)}
           {split ? tools?.split(node, percent) : null}
         </ContentGroup>
       );
@@ -334,28 +477,26 @@ export function ComposedSection({
   return (
     <ThemeScope {...scopeProps(theme)}>
       <Section
-        aria-labelledby={header?.title && header.enabled !== false ? headingId : undefined}
+        {...sectionLabel(host, section, headingId)}
         background={decoration(background)}
-        className="wrap-anywhere @max-[24rem]/placement:px-md"
+        className="wrap-anywhere @max-[24rem]/placement:px-md data-[motion-alignment=center]:[&>[data-heading-layout]_p]:justify-self-center"
         cover={cover?.enabled && photo(cover, host)}
-        footer={
-          footer &&
-          footer.enabled !== false && (
-            <SectionFooter
-              actions={footer.showActions !== false && actions(footer.actions, host)}
-              layout={footer.layout}
-              links={footer.links?.map((item) => link(item, host))}
-              showDivider={footer.showDivider}
-              supportingText={footer.supportingText}
-            />
-          )
-        }
+        data-motion-alignment={motion && alignment}
+        footer={sectionFooter(footer, host)}
         header={heading(header, headingId, host)}
         id={anchor}
-        layout={width}
+        layout={section.document.width === "full" ? "bleed" : (section.document.width ?? width)}
         style={{ padding, textAlign: alignment }}
       >
         {body.length > 0 && <SectionContent>{body}</SectionContent>}
+        {motion && (
+          <MotionBackground
+            key={`${motion.kind}:${motion.assetId ?? ""}`}
+            kind={motion.kind}
+            language={host.language}
+            poster={motion.assetId && host.assetUrl(motion.assetId)}
+          />
+        )}
       </Section>
     </ThemeScope>
   );

@@ -4,8 +4,14 @@ import {
   pageForgeGalleryLimits,
 } from "@shared/types/page";
 
-import { createSection } from "./documents";
+import { catalogRecipes } from "./catalog-recipes";
+import { catalogVariations } from "./catalog-variations";
+import { createSection, readSection, serializeSection } from "./documents";
+import { editorialLayouts } from "./editorial-layouts";
+import { motionLayouts } from "./motion-layouts";
 import { createSectionPreset } from "./presets";
+import { searchLayouts } from "./search-layouts";
+import { timeLayouts } from "./time-layouts";
 
 const copy = {
   Contact: ["Let’s work together.", "hello@mira.example"],
@@ -79,8 +85,12 @@ function sample(kind: Kind, assets: PageForgeAsset[]) {
 // Inside a section the existing header, footer and local styles stay in place.
 // Convert any introduction to an editable text block and preview only what will be added.
 function asBlocks(section: PageForgeSectionDraft) {
-  const { header, content } = section.document;
+  const { header, content, cover } = section.document;
   const draft = createSection(section.id);
+  if (cover?.enabled) {
+    const { enabled: _, ...media } = cover;
+    draft.document.content.push({ id: id(), kind: "media", media });
+  }
   if (header?.title)
     draft.document.content.push({
       body: header.description ?? "",
@@ -89,17 +99,31 @@ function asBlocks(section: PageForgeSectionDraft) {
       kind: "text",
     });
   draft.document.content.push(...content);
-  return draft;
+  // Insertion commands distinguish explicit resets from omitted optional fields.
+  return readSection(serializeSection(draft));
 }
 
 export function createSectionCatalog(assets: PageForgeAsset[], asContent = false) {
-  return kinds.map((kind) => {
-    const section = sample(kind, assets);
+  const eligible = assets.filter((asset) => asset.status !== "revoked");
+  const originals = kinds.map((kind) => {
+    const section = sample(kind, eligible);
     return {
-      draft: section && asContent ? asBlocks(section) : section,
+      draft: section,
       kind,
       subtitle:
         section?.document.header?.title ?? (kind === "Gallery" ? "At our table" : "In the kitchen"),
     };
   });
+  return [
+    ...originals,
+    ...catalogRecipes(eligible),
+    ...catalogVariations(eligible),
+    ...editorialLayouts(eligible),
+    ...searchLayouts(eligible),
+    ...timeLayouts(eligible),
+    ...motionLayouts(eligible),
+  ].map(({ draft, ...entry }) => ({
+    ...entry,
+    draft: draft && asContent ? asBlocks(draft) : draft,
+  }));
 }

@@ -29,6 +29,7 @@ describe("draft autosave", () => {
   });
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
@@ -74,7 +75,8 @@ describe("draft autosave", () => {
     act(() => next.result.current.restore());
     expect(onRestore).not.toHaveBeenCalled();
   });
-  it("keeps saving usable if browser cross-tab notifications are blocked", async () => {
+  it("keeps saving usable if browser cross-tab notifications are blocked", () => {
+    vi.useFakeTimers();
     vi.stubGlobal(
       "BroadcastChannel",
       class {
@@ -84,7 +86,11 @@ describe("draft autosave", () => {
       },
     );
     const hook = renderHook(useDraftRecovery, { initialProps: options });
-    await waitFor(() => expect(hook.result.current.status).toBe("saved"));
+    expect(hook.result.current.status).toBe("pending");
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(hook.result.current.status).toBe("saved");
     expect(() => {
       act(() => hook.result.current.saved(2));
     }).not.toThrow();

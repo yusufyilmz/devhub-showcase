@@ -91,6 +91,18 @@ describe("Background", () => {
     expect(layer(container, "custom-gradient")).toBeNull();
   });
 
+  it("limits the gradient to its own geometry and opacity and hides just that layer", () => {
+    const paint = { height: 75, opacity: 0.6, type: "linear", width: 65, x: 25, y: 30 } as const;
+    const view = render(<Background customGradient={paint} dots="wide" />);
+    const gradient = layer(view.container, "custom-gradient") as HTMLElement;
+    expect(gradient.style.backgroundSize).toBe("65% 75%");
+    expect(gradient.style.backgroundPosition).toBe("25% 30%");
+    expect(gradient.style.opacity).toBe("0.6");
+    view.rerender(<Background customGradient={{ ...paint, display: false }} dots="wide" />);
+    expect(layer(view.container, "custom-gradient")).toBeNull();
+    expect(layer(view.container, "dots")).not.toBeNull();
+  });
+
   it("builds custom gradients from semantic roles only", () => {
     const image = customGradientImage({ from: "secondary", to: "info", type: "linear" });
     expect(image).toBe("linear-gradient(135deg, var(--secondary), var(--info))");

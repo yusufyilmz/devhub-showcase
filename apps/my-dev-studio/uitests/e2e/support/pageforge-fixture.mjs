@@ -29,6 +29,7 @@ const migrations = [
   "20261216110000_pageforge_guard_companion_edits",
   "20261217090000_pageforge_active_designs",
   "20261217110000_pageforge_resource_import",
+  "20261217120000_pageforge_release_privacy",
 ];
 let database;
 

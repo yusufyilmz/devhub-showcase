@@ -115,6 +115,21 @@ function grouped(): PageForgePageDraft {
   };
 }
 describe("PageForge document preview", () => {
+  it("rejects invalid inquiry recipients and never turns a preview into a submitting form", () => {
+    const content = grouped();
+    const section = content.sections[1]?.document;
+    if (section?.kind !== "composition") throw new Error("Missing section");
+    const inquiry = { recipient: "owner@example.test" };
+    section.content = [{ body: "Request a quote", id: id(71), inquiry, kind: "text" }];
+    const saved = readPage(serializePage(content));
+    const html = renderToStaticMarkup(
+      <PageDocument {...props} assets={[id(8)]} content={saved} ownerPreview />,
+    );
+    expect(html).toContain('type="email"');
+    expect(html).not.toMatch(/<form\b|mailto:|owner@example.test/);
+    inquiry.recipient = "hello@example.com?cc=unapproved@example.com";
+    expect(() => serializePage(content)).toThrow();
+  });
   it.each(["accordion", "tabs", "carousel"] as const)(
     "renders saved FAQ %s without changing the question data",
     (layout) => {
@@ -263,6 +278,36 @@ describe("PageForge document preview", () => {
     expect(html).toMatch(/data-brand="emerald"[^>]*data-font="serif"[^>]*data-spacing="compact"/);
     page.document.theme = undefined;
     expect(render(page)).toMatch(/data-brand="copper"[^>]*data-font="serif"/);
+  });
+  it("shows a readable fallback for missing sources even with blank authored body text", () => {
+    const content = grouped();
+    const doc = content.sections[1]?.document;
+    if (doc?.kind !== "composition") throw new Error("Missing section");
+    const binding = {
+      collection: "journal",
+      entry: "summer",
+      field: "summary",
+      kind: "post",
+    } as const;
+    doc.content = [
+      { binding, id: id(78), kind: "card", title: "Plans" },
+      { binding, body: "   ", id: id(79), kind: "text" },
+      { body: "", id: id(80), kind: "text" },
+    ];
+    for (const [language, message] of [
+      ["en", "Content unavailable."],
+      ["tr", "İçerik kullanılamıyor."],
+    ] as const) {
+      const html = renderToStaticMarkup(
+        <PageDocument
+          {...props}
+          assets={[id(8)]}
+          content={content}
+          settings={{ ...props.settings, language }}
+        />,
+      );
+      expect(html.split(message)).toHaveLength(3);
+    }
   });
   it("inherits site defaults and resolves a visible field from an eligible entry only", () => {
     const content = grouped();

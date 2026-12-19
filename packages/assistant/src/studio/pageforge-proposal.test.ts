@@ -1,8 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { PageForgeSection } from "@shared/types";
 
-import { buildPageForgeSiteProposal, editPageForgeSectionCopy } from "./pageforge-proposal";
+import type { AssistantService } from "../generation/provider";
+import {
+  buildPageForgeSiteProposal,
+  editPageForgeSectionCopy,
+  PageForgeProposalModel,
+} from "./pageforge-proposal";
 
 const hero = {
   body: "Original",
@@ -13,6 +18,31 @@ const hero = {
 } satisfies PageForgeSection;
 
 describe("PageForge assistant proposals", () => {
+  it("limits composition suggestions to editable copy and restricts heading edits", async () => {
+    const generate = vi.fn();
+    const model = new PageForgeProposalModel({ generate } as unknown as AssistantService);
+    const copy = { heading: "Our kitchen", missingFacts: [], summary: "Shorter heading" };
+    const section = {
+      ...copy,
+      body: "A summer menu",
+      services: [{ body: "On site", title: "Lunch" }],
+    };
+    const respond = (value: unknown) =>
+      generate.mockResolvedValueOnce({ output_text: JSON.stringify(value), status: "completed" });
+    respond(section);
+    await expect(model.composition("Draft a menu", undefined)).resolves.toEqual(section);
+    respond({ ...section, url: "https://example.test" });
+    await expect(model.composition("Draft a menu", undefined)).rejects.toThrow();
+    respond(section);
+    await expect(model.composition("Shorten", "Our summer kitchen")).rejects.toThrow();
+    respond(copy);
+    await expect(model.composition("Shorten", "Our summer kitchen")).resolves.toMatchObject(copy);
+    expect(generate.mock.calls.at(-1)?.[1]).toMatchObject({
+      input: JSON.stringify({ heading: "Our summer kitchen", request: "Shorten" }),
+      store: false,
+    });
+  });
+
   it("assembles a validated two-page proposal with an internal action", () => {
     const proposal = buildPageForgeSiteProposal(
       {

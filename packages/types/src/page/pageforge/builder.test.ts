@@ -39,6 +39,39 @@ const page = {
 };
 
 describe("PageForge builder records", () => {
+  it("binds a card title independently and only to a collection title", () => {
+    const record = (source: unknown) => ({
+      kind: "section-template",
+      name: "Latest article",
+      schemaVersion: 1,
+      section: {
+        ...section,
+        document: {
+          ...section.document,
+          content: [
+            {
+              binding,
+              body: "Coming soon",
+              id,
+              kind: "card",
+              title: "News",
+              titleSource: { binding: source },
+            },
+          ],
+        },
+      },
+    });
+    const title = { ...binding, field: "title" };
+    expect(pageForgeBuilderRecordSchema.parse(record(title))).toEqual(record(title));
+    for (const invalid of [
+      binding,
+      { ...title, field: "price" },
+      { ...title, siteId: id },
+      "{{private.title}}",
+    ]) {
+      expect(pageForgeBuilderRecordSchema.safeParse(record(invalid)).success).toBe(false);
+    }
+  });
   it("preserves bounded row heights and section split sizes across JSON saves", () => {
     const row = { id, minHeight: 420, slots: [{ id: group.id, placements: [] }] };
     const saved = {

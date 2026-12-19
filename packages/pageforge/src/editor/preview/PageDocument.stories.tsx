@@ -237,3 +237,37 @@ export const CardsAndCarousel: StoryObj<typeof meta> = {
     );
   },
 };
+
+const inquiryContent: PageForgePageDraft = {
+  ...meta.args.content,
+  sections: [
+    questions,
+    {
+      ...services,
+      document: {
+        ...services.document,
+        content: [
+          {
+            body: "Tell us about your project.",
+            id: allocate(),
+            inquiry: { recipient: "studio@example.test" },
+            kind: "text",
+          },
+        ],
+      },
+    },
+  ],
+};
+export const PublishedInquiry: StoryObj<typeof meta> = {
+  args: { allowEmailDraft: true, content: inquiryContent },
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(canvas.getAllByRole("textbox")[0]).toBeEnabled());
+  },
+};
+export const OwnerInquiry: StoryObj<typeof meta> = {
+  args: { allowEmailDraft: true, content: inquiryContent, ownerPreview: true },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getAllByRole("textbox")[0]).toBeDisabled();
+    await expect(canvasElement.querySelector("form")).toBeNull();
+  },
+};

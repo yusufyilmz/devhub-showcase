@@ -12,7 +12,7 @@ import {
 
 type Props = Pick<
   PageBuilderProps,
-  "initial" | "snapshot" | "settings" | "save" | "assets" | "collections"
+  "initial" | "snapshot" | "settings" | "save" | "assets" | "collections" | "sectionAssistant"
 > & {
   siteId: string;
   pageId: string;

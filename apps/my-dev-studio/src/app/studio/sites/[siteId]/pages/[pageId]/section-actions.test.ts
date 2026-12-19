@@ -1,0 +1,56 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+
+import { acceptSectionAction, proposeSectionAction } from "./section-actions";
+
+const mocks = vi.hoisted(() => ({ accept: vi.fn(), headers: vi.fn(), propose: vi.fn() }));
+vi.mock("next/headers", () => ({ headers: mocks.headers }));
+vi.mock("@/features/pageforge/assistant/section-assistant", () => ({
+  acceptSectionCopy: mocks.accept,
+  proposeSectionCopy: mocks.propose,
+}));
+const scope = { base: 1, pageId: crypto.randomUUID(), siteId: crypto.randomUUID() };
+
+describe("Section assistant actions", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    mocks.headers.mockResolvedValue(
+      new Headers({
+        host: "studio.test",
+        origin: "https://studio.test",
+        "x-forwarded-proto": "https",
+      }),
+    );
+  });
+
+  it("passes the page scope and review to the owner-checked operations", async () => {
+    mocks.propose.mockResolvedValue({ ticket: "review" });
+    mocks.accept.mockResolvedValue({ id: "proposal" });
+    await expect(proposeSectionAction(scope, { revision: 3 })).resolves.toEqual({
+      ticket: "review",
+    });
+    expect(mocks.propose).toHaveBeenCalledWith(scope, { revision: 3 });
+    await expect(acceptSectionAction(scope, "review")).resolves.toEqual({
+      section: { id: "proposal" },
+    });
+    expect(mocks.accept).toHaveBeenCalledWith(scope, "review");
+  });
+
+  it("refuses cross-origin or missing origins before calling the service", async () => {
+    mocks.headers
+      .mockResolvedValueOnce(new Headers({ host: "studio.test", origin: "https://elsewhere.test" }))
+      .mockResolvedValueOnce(new Headers({ host: "studio.test" }));
+    await expect(proposeSectionAction(scope, {})).resolves.toEqual({ error: "unavailable" });
+    await expect(acceptSectionAction(scope, "review")).resolves.toEqual({ error: "unavailable" });
+    expect(mocks.propose).not.toHaveBeenCalled();
+    expect(mocks.accept).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes stale suggestions and does not expose provider errors", async () => {
+    mocks.propose.mockRejectedValue(new Error("private provider details"));
+    mocks.accept.mockRejectedValue(new PageForgePersistenceError("40001"));
+    await expect(proposeSectionAction(scope, {})).resolves.toEqual({ error: "unavailable" });
+    await expect(acceptSectionAction(scope, "review")).resolves.toEqual({ error: "changed" });
+  });
+});

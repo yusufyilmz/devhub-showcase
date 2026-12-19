@@ -1,14 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  gate: vi.fn(),
+  protectedRead: vi.fn(),
   publicRead: vi.fn(),
   render: vi.fn(),
   resolve: vi.fn(),
 }));
 vi.mock("@shared/lib/services/published-profile", () => ({
-  readPortfolioAccessStatus: vi.fn().mockResolvedValue(null),
+  readPortfolioAccessStatus: mocks.gate,
   readPublicProfileByUsername: mocks.publicRead,
   resolvePublishedUsername: mocks.resolve,
+}));
+vi.mock("@/features/pageforge/portfolios/public/get-access-session", () => ({
+  readProtectedProfile: mocks.protectedRead,
 }));
 vi.mock("@/features/cv/get-response", () => ({ cvResponse: mocks.render }));
 
@@ -25,6 +30,33 @@ describe("CvPdf", () => {
     expect(response.status).toBe(404);
     expect(mocks.render).not.toHaveBeenCalled();
   });
+  it("does not grant access just because a section links to a protected CV", async () => {
+    mocks.publicRead.mockResolvedValue(null);
+    mocks.gate.mockResolvedValue({ id: "protected-profile" });
+    mocks.protectedRead.mockResolvedValue(null);
+    const response = await GET(new Request("https://example.com/alice/cv.pdf"), {
+      params: Promise.resolve({ username: "alice" }),
+    });
+    expect(mocks.protectedRead).toHaveBeenCalledWith("protected-profile", "cv");
+    expect(response.status).toBe(404);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(mocks.render).not.toHaveBeenCalled();
+  });
+
+  it("downloads only the CV snapshot returned by a protected visitor session", async () => {
+    const cv = { document: { title: "Released CV" }, id: "protected-profile" };
+    mocks.publicRead.mockResolvedValue(null);
+    mocks.gate.mockResolvedValue({ id: cv.id });
+    mocks.protectedRead.mockResolvedValue(cv);
+    mocks.render.mockResolvedValue(new Response(null));
+    await GET(new Request("https://example.com/alice/cv.pdf"), {
+      params: Promise.resolve({ username: "alice" }),
+    });
+    expect(mocks.protectedRead).toHaveBeenCalledWith(cv.id, "cv");
+    expect(mocks.render).toHaveBeenCalledWith(cv, "attachment");
+    expect(mocks.resolve).not.toHaveBeenCalled();
+  });
+
   it("redirects an eligible previous username directly to the current CV route", async () => {
     mocks.publicRead.mockResolvedValue(null);
     mocks.resolve.mockResolvedValue({ id: "same-profile", username: "current-owner" });

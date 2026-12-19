@@ -103,10 +103,12 @@ const header = z.strictObject({
     ])
     .optional(),
 });
+const linksLayout = z.enum(["row", "grid", "stack"]).optional();
 const footer = z.strictObject({
   ...actionRegion,
   layout: z.enum(["inline", "stacked"]).optional(),
   links: links.optional(),
+  linksLayout,
   showDivider: z.boolean().optional(),
   supportingText: description.optional(),
 });
@@ -153,9 +155,16 @@ export const pageForgeSectionBlocks = {
     ...block,
     binding: pageForgeBindingSchema.optional(),
     body: body.optional(),
+    current: z.boolean().optional(),
     description: description.optional(),
     kind: z.literal("card"),
     title,
+    // Keep the nested binding key so SQL and transfer validation check the title's source too.
+    titleSource: z
+      .strictObject({
+        binding: pageForgeBindingSchema.extend({ field: z.literal("title") }),
+      })
+      .optional(),
     ...card,
   }),
   faq: z.strictObject({
@@ -170,10 +179,14 @@ export const pageForgeSectionBlocks = {
     kind: z.literal("gallery"),
     layout: z.enum(["grid", "masonry", "featured", "cards", "carousel"]),
   }),
-  links: z.strictObject({ ...block, items: links, kind: z.literal("links") }),
+  links: z.strictObject({ ...block, items: links, kind: z.literal("links"), layout: linksLayout }),
   media: z.strictObject({ ...block, kind: z.literal("media"), media }),
   service: z.strictObject({
     ...block,
+    details: z
+      .array(z.string().max(pageForgeListLimits.body))
+      .max(pageForgeListLimits.items)
+      .optional(),
     item: pageForgeListItemSchema,
     kind: z.literal("service"),
     ...card,
@@ -182,7 +195,30 @@ export const pageForgeSectionBlocks = {
     ...block,
     binding: pageForgeBindingSchema.optional(),
     body,
+    countdown: z
+      .strictObject({
+        completion: title,
+        target: z.iso
+          .datetime({ precision: 0 })
+          .refine((value) => !value.startsWith("0000-"), "Invalid year"),
+        timeZone: z
+          .string()
+          .max(100)
+          .regex(/^(UTC|[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+)$/)
+          .refine((timeZone) => {
+            try {
+              new Intl.DateTimeFormat("en", { timeZone });
+              return true;
+            } catch {
+              return false;
+            }
+          }, "Unknown time zone"),
+      })
+      .optional(),
+    format: z.literal("markdown").optional(),
     heading: title.optional(),
+    // No implicit account address. An empty inquiry stays a disabled preview.
+    inquiry: z.strictObject({ recipient: z.email().max(254).optional() }).optional(),
     kind: z.literal("text"),
   }),
   video: z.strictObject({
@@ -194,8 +230,36 @@ export const pageForgeSectionBlocks = {
   }),
   widget: z.strictObject({ ...block, collectionId: id, kind: z.literal("widget") }),
 };
+const cardCollections = [
+  "bento",
+  "walkthrough",
+  "quotes",
+  "facts",
+  "metrics",
+  "steps",
+  "timeline",
+  "filtered-index",
+  "filtered-grid",
+  "search-hero",
+  "search-listings",
+  "basket",
+] as const;
 export const pageForgeGroupSettingsSchema = z.strictObject({
   alignment: alignment.optional(),
+  collection: z
+    .enum([
+      "list",
+      "gallery",
+      "carousel",
+      "accordion",
+      "tabs",
+      "numbered",
+      "packages",
+      "comparison",
+      "index",
+      ...cardCollections,
+    ])
+    .optional(),
   gap: z.union([z.literal(8), z.literal(16), z.literal(24), z.literal(32)]).optional(),
   layout: z.enum(pageForgeSectionGroupLayouts),
   leftPercent: z.number().int().min(25).max(75).optional(),
@@ -207,7 +271,13 @@ const group = z.strictObject({
   ...pageForgeGroupSettingsSchema.shape,
 });
 const { text, ...otherBlocks } = pageForgeSectionBlocks;
-const leaves = [text, ...Object.values(otherBlocks)] as const;
+// Public projection replaces the body and removes the binding. Enforce plain text
+// on complete nodes while keeping the base shape available for partial updates.
+const textNode = text.refine((node) => !node.binding || !node.format, {
+  message: "Collection text cannot use Markdown",
+  path: ["format"],
+});
+const leaves = [textNode, ...Object.values(otherBlocks)] as const;
 const leaf = z.discriminatedUnion("kind", leaves);
 const innerGroup = group.extend({ children: z.array(leaf).max(pageForgeSectionLimits.children) });
 const inner = z.discriminatedUnion("kind", [...leaves, innerGroup]);
@@ -275,7 +345,18 @@ export const pageForgeSectionDraftSchema = draft.superRefine((section, ctx) => {
   const targets = new Set<string>();
   function collect(node: PageForgeSectionNode) {
     targets.add(node.id);
-    if (node.kind === "group") node.children.forEach(collect);
+    if (node.kind === "group") {
+      if (node.collection) {
+        const cardCollection = cardCollections.some((kind) => kind === node.collection);
+        const expected = cardCollection ? "card" : "service";
+        if (node.children.some((child) => child.kind !== expected))
+          ctx.addIssue({
+            code: "custom",
+            message: `Expected ${expected} items in this collection`,
+          });
+      }
+      node.children.forEach(collect);
+    }
   }
   section.document.content.forEach(collect);
   visitPageForgeSectionIds(section, (key, value, path) => {

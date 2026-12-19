@@ -2,8 +2,9 @@
 
 import styles from "./design-builder.module.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import { useMessages } from "@shared/i18n/react";
 import {
   type PageForgeAsset,
   type PageForgeCollectionProjection,
@@ -22,6 +23,7 @@ import {
   ChevronRight,
   CircleHelp,
   Columns2,
+  Copy,
   Eye,
   FileText,
   Images,
@@ -46,10 +48,16 @@ import { Switch } from "@shared/ui/switch";
 
 import { pageEditor as model } from "../../pages/editor";
 import type { Side } from "../../sections/block-layout";
+import type { DraftHistory } from "../../sections/history";
+import { copySection } from "../../sections/identity";
 import { useSystemPageForgeTheme } from "../original/page-theme/PageForgeTheme";
 import type { CanvasTools } from "../preview/canvas-layout";
 import { PageDocument } from "../preview/PageDocument";
 import { type BlockTarget, SectionBuilder, type SectionPanel } from "../section-builder";
+import {
+  type SectionAssistant,
+  SectionProposalReview,
+} from "../section-builder/SectionProposalReview";
 import { BuilderDock, MoveButtons } from "../shared/BuilderDock";
 import { CanvasActions, ResizeHandle } from "../shared/CanvasControls";
 import {
@@ -64,10 +72,13 @@ import {
   VisualPicker,
 } from "../shared/DesignFields";
 import { SectionCatalog } from "../shared/SectionCatalog";
+import { SaveConflict, type SavedDesign } from "./SaveConflict";
 
 type Page = PageForgePageDraft;
 type Section = Page["sections"][number];
+type Edit = { section: Section; theme?: PageForgeSectionTheme; blockId?: string };
 export type PageBuilderProps = {
+  sectionAssistant?: SectionAssistant;
   initial: PageForgeDraft;
   snapshot: { page: Page; base: number | null; revision: number } | null;
   links: { site: string; original: string; preview: string; release: string };
@@ -83,7 +94,7 @@ export type PageBuilderProps = {
     base: number,
     revision: number,
     body: string,
-  ) => Promise<{ error: string } | { revision: number }>;
+  ) => Promise<{ error: string } | { revision: number } | { conflict: SavedDesign }>;
 };
 const sectionIcons = { faq: CircleHelp, gallery: Images, services: LayoutGrid, text: Type };
 function designStatus(editing: Section | undefined, saved: boolean) {
@@ -91,7 +102,12 @@ function designStatus(editing: Section | undefined, saved: boolean) {
   return saved ? "Saved draft" : "Unsaved changes";
 }
 
+function isStale(snapshot: PageBuilderProps["snapshot"], revision: number, confirmed: boolean) {
+  return snapshot !== null && snapshot.base !== revision && !confirmed;
+}
+
 export function PageBuilder({
+  sectionAssistant,
   initial,
   snapshot,
   links,
@@ -118,13 +134,23 @@ export function PageBuilder({
     createHistory(snapshot?.page ?? groupOriginal(initial)),
   );
   const [saved, setSaved] = useState<Page | undefined>(snapshot?.page);
+  const [conflict, setConflict] = useState<SavedDesign>();
   const [revision, setRevision] = useState(snapshot?.revision ?? 0);
-  const [selection, setSelection] = useState<{
-    section: Section;
-    dirty: boolean;
-    theme?: PageForgeSectionTheme;
-  }>();
+  const [session, setSession] = useState<DraftHistory<Edit>>();
+  const originalEdit = useRef<Edit | undefined>(undefined);
+  const selection = session?.present;
+  const textGesture = useRef<string | undefined>(undefined);
+  const canvas = useRef<HTMLElement>(null);
   const editing = selection?.section;
+  const returnTo = useRef<string | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (editing || !returnTo.current) return;
+    const trigger = canvas.current?.querySelector<HTMLButtonElement>(
+      `[data-design-item="${returnTo.current}"] > button[aria-label="Edit section"]`,
+    );
+    returnTo.current = undefined;
+    (trigger ?? canvas.current)?.focus({ preventScroll: true });
+  }, [editing]);
   const [selectedBlock, setSelectedBlock] = useState<string>();
   const [blockTarget, setBlockTarget] = useState<BlockTarget>();
   function openBlock(id?: string) {
@@ -150,7 +176,7 @@ export function PageBuilder({
   const page = history.present;
   const [confirmed, setConfirmed] = useState(false);
   const [beforeAdd, setBeforeAdd] = useState<typeof history>();
-  const stale = snapshot && snapshot.base !== initial.revision && !confirmed;
+  const stale = isStale(snapshot, initial.revision, confirmed);
 
   function selectSection(key: string) {
     if (editing?.id === key) {
@@ -165,13 +191,12 @@ export function PageBuilder({
     setTarget(undefined);
     openBlock();
     setMessage("");
-    setSelection(
-      section && {
-        dirty: false,
-        section,
-        theme: placementFor(page, section.id)?.presentation.theme,
-      },
-    );
+    const original = section && {
+      section,
+      theme: placementFor(page, section.id)?.presentation.theme,
+    };
+    originalEdit.current = original;
+    setSession(original && createHistory(original));
   }
   function change(update: (draft: Page) => void, origin = history, source = page) {
     const draft = structuredClone(source);
@@ -187,21 +212,26 @@ export function PageBuilder({
     setMessage("");
     return next;
   }
-  function finishSection(apply: boolean) {
+  function finishSection(apply: boolean, returnFocus = false) {
     if (!editing) return false;
     if (!apply && beforeAdd) setHistory(beforeAdd);
+    // Undo restores immutable snapshots, but the history limit can evict the original.
+    const changed =
+      editing !== originalEdit.current?.section || selection?.theme !== originalEdit.current?.theme;
     const next =
-      apply && selection?.dirty
-        ? change((d) => updateSection(d, editing, selection.theme), beforeAdd ?? history)
+      apply && changed
+        ? change((d) => updateSection(d, editing, selection?.theme), beforeAdd ?? history)
         : history;
     if (!next) {
       setSectionPanel("content");
       return false;
     }
     setLive(undefined);
-    setSelection(undefined);
+    originalEdit.current = undefined;
+    setSession(undefined);
     setBeforeAdd(undefined);
     setMessage("");
+    if (returnFocus) returnTo.current = editing.id;
     return next;
   }
   function insertBelow(section: PageForgeSectionDraft) {
@@ -229,13 +259,39 @@ export function PageBuilder({
       openSection(section);
     }
   }
-  function preview(section: Section, theme?: PageForgeSectionTheme) {
-    setSelection({ dirty: true, section, theme });
+  function showEdit({ section, theme }: Edit) {
     const draft = structuredClone(page);
     updateSection(draft, section, theme);
     const check = pageForgePageDraftSchema.safeParse(draft);
     if (check.success) setLive(check.data);
     setMessage(check.success ? "" : (check.error.issues[0]?.message ?? "Check section fields"));
+  }
+  function preview(section: Section, theme?: PageForgeSectionTheme, blockId = selectedBlock) {
+    if (!session) return;
+    const next = { blockId, section, theme };
+    const gesture = textGesture.current;
+    setSession(
+      recordChange(
+        { ...session, present: { ...session.present, blockId: selectedBlock } },
+        next,
+        gesture
+          ? { field: "content", gesture, kind: "text", target: selectedBlock ?? section.id }
+          : undefined,
+      ),
+    );
+    showEdit(next);
+  }
+  function stepHistory(direction: "undo" | "redo") {
+    if (session) {
+      const next = direction === "undo" ? undo(session) : redo(session);
+      setSession(next);
+      openBlock(next.present.blockId);
+      showEdit(next.present);
+    } else {
+      setHistory(direction === "undo" ? undo(history) : redo(history));
+      setTarget(undefined);
+      setMessage("");
+    }
   }
   function changeBlock(
     id: string,
@@ -366,7 +422,10 @@ export function PageBuilder({
     try {
       const result = await save(initial.revision, revision, JSON.stringify(page));
       if ("error" in result) setMessage(result.error);
-      else {
+      else if ("conflict" in result) {
+        setSaved(undefined);
+        setConflict(result.conflict);
+      } else {
         setSaved(page);
         setRevision(result.revision);
         setMessage("All changes saved");
@@ -377,8 +436,31 @@ export function PageBuilder({
       setSaving(false);
     }
   }
+  function resolveConflict(choice: "load" | "keep" | "dismiss") {
+    setConflict(undefined);
+    if (!conflict || choice === "dismiss") return;
+    setSaved(conflict.page);
+    setRevision(conflict.revision);
+    if (choice === "load") {
+      setHistory(recordChange(history, conflict.page));
+      setPanel(null);
+      setTarget(undefined);
+    }
+  }
   return (
-    <main className={styles.studio} id="admin-content">
+    <main
+      className={styles.studio}
+      id="admin-content"
+      onBlurCapture={() => {
+        textGesture.current = undefined;
+      }}
+      onFocusCapture={({ target }) => {
+        textGesture.current = target.matches("input:not([type=checkbox]), textarea")
+          ? crypto.randomUUID()
+          : undefined;
+      }}
+    >
+      <SaveConflict mine={page} resolve={resolveConflict} saved={conflict} />
       <header className="flex flex-wrap items-center gap-sm">
         <Button aria-label="Back to Site Builder" href={links.site} variant="link">
           <ArrowLeft /> <span>Site Builder</span>
@@ -388,12 +470,8 @@ export function PageBuilder({
         </h1>
         <Button
           aria-label="Undo"
-          disabled={pageLocked || !history.past.length}
-          onClick={() => {
-            setHistory(undo(history));
-            setTarget(undefined);
-            setMessage("");
-          }}
+          disabled={busy || !(session ?? history).past.length}
+          onClick={() => stepHistory("undo")}
           presentation="icon"
           variant="outline"
         >
@@ -401,12 +479,8 @@ export function PageBuilder({
         </Button>
         <Button
           aria-label="Redo"
-          disabled={pageLocked || !history.future.length}
-          onClick={() => {
-            setHistory(redo(history));
-            setTarget(undefined);
-            setMessage("");
-          }}
+          disabled={busy || !(session ?? history).future.length}
+          onClick={() => stepHistory("redo")}
           presentation="icon"
           variant="outline"
         >
@@ -414,10 +488,10 @@ export function PageBuilder({
         </Button>
         {editing && (
           <>
-            <Button onClick={() => finishSection(false)} variant="outline">
+            <Button onClick={() => finishSection(false, true)} variant="outline">
               Cancel
             </Button>
-            <Button onClick={() => finishSection(true)}>Done</Button>
+            <Button onClick={() => finishSection(true, true)}>Done</Button>
           </>
         )}
         <DesignActions
@@ -470,13 +544,16 @@ export function PageBuilder({
             <SectionBuilder
               assets={assets}
               assetUrl={assetUrl}
+              collections={collections}
               insertBelow={insertBelow}
               key={editing.id}
               openBlock={openBlock}
               panel={sectionPanel}
               placementTheme={selection?.theme}
               preview={preview}
+              revision={revision}
               section={editing}
+              sectionAssistant={sectionAssistant}
               selected={selectedBlock}
               setPanel={(next) => {
                 setBlockTarget(undefined);
@@ -496,13 +573,15 @@ export function PageBuilder({
               openSection={openSection}
               page={page}
               panel={panel}
+              revision={revision}
+              sectionAssistant={sectionAssistant}
               setPanel={setPanel}
               setTarget={setTarget}
               target={target}
             />
           )}
         </ThemeParents.Provider>
-        <section aria-label="Page canvas" className={styles.canvas}>
+        <section aria-label="Page canvas" className={styles.canvas} ref={canvas} tabIndex={-1}>
           <div data-frame="">
             <div data-panel-title="">
               <PanelsTopLeft size={16} /> {page.document.title} <small>Private draft</small>
@@ -604,6 +683,8 @@ function ColumnWidth({
 }
 
 function PagePanels({
+  sectionAssistant,
+  revision,
   assetUrl,
   insertSection,
   add,
@@ -618,7 +699,9 @@ function PagePanels({
   target,
 }: {
   assetUrl: PageBuilderProps["assetUrl"];
-  insertSection: (draft: PageForgeSectionDraft) => void;
+  sectionAssistant?: SectionAssistant;
+  revision: number;
+  insertSection: (draft: PageForgeSectionDraft, position?: Target) => void;
   add: (kind: keyof typeof sectionIcons) => void;
   assets: PageBuilderProps["assets"];
   busy: boolean;
@@ -631,6 +714,7 @@ function PagePanels({
   target?: Target;
 }) {
   const { removeSection, placementFor } = model;
+  const t = useMessages().studio.sectionTools;
   function changeTheme(theme: PageForgeSectionTheme) {
     change((d) => {
       d.document.theme = theme;
@@ -751,6 +835,14 @@ function PagePanels({
                 )}
               </div>
               {!assets.length && <small>Add an image in Site Builder to use a gallery.</small>}
+              {sectionAssistant && (
+                <SectionProposalReview
+                  assistant={sectionAssistant}
+                  key={JSON.stringify([target, page.document.groups])}
+                  onApply={(draft) => insertSection(draft)}
+                  revision={revision}
+                />
+              )}
             </>
           ) : (
             <>
@@ -815,6 +907,27 @@ function PagePanels({
                               <Layers />
                               <span className="truncate">{title}</span>
                             </Button>
+                            {section.document.kind === "composition" && (
+                              <Button
+                                aria-label={t.copySection}
+                                onClick={() => {
+                                  if (section.document.kind !== "composition") return;
+                                  const copy = copySection(
+                                    { document: section.document, id: section.id },
+                                    () => crypto.randomUUID(),
+                                  );
+                                  if (copy.document.anchor)
+                                    copy.document.anchor = `section-${copy.id}`;
+                                  insertSection(copy, { row: i, side: "below" });
+                                }}
+                                presentation="icon"
+                                size="sm"
+                                title={t.copySection}
+                                variant="ghost"
+                              >
+                                <Copy />
+                              </Button>
+                            )}
                             <Button
                               aria-label="Delete section"
                               onClick={() => change((d) => removeSection(d, section.id))}

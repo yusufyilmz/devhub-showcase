@@ -36,15 +36,22 @@ test("owner saves custom sections, reorders, duplicates and removes them, and vi
   await page.goto(editor);
   await selectEditorSection(page, "Custom sections");
   await page.getByRole("button", { exact: true, name: "Add custom section" }).click();
-  await page.getByLabel("Section name", { exact: true }).fill("Community work");
+  await page.getByRole("textbox", { exact: true, name: "Section name" }).fill("Community work");
   await page.getByLabel("Section display").selectOption("accordion");
   await page.getByRole("button", { exact: true, name: "+ Add section items" }).click();
-  await page.getByLabel("Item title", { exact: true }).fill("Mentoring");
+  await page.getByRole("textbox", { exact: true, name: "Item title" }).fill("Mentoring");
   await page
     .getByLabel("Item details")
     .fill("Helping new developers learn.\n\nA second paragraph.");
   await page.getByLabel("Item link").fill("https://example.com/mentoring");
-  await page.getByRole("button", { exact: true, name: "Duplicate section" }).click();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
+  const duplicate = page.getByRole("button", { exact: true, name: "Duplicate section" });
+  if (device === "mobile") await duplicate.tap();
+  else await duplicate.click();
   await selectEditorSection(page, "Section order");
   const handle = page.getByRole("button", {
     exact: true,
@@ -68,7 +75,9 @@ test("owner saves custom sections, reorders, duplicates and removes them, and vi
   await page.reload();
   await openEditor(page);
   await selectEditorSection(page, "Custom sections");
-  await expect(page.getByLabel("Section name", { exact: true })).toHaveValue("Community work copy");
+  await expect(page.getByRole("textbox", { exact: true, name: "Section name" })).toHaveValue(
+    "Community work copy",
+  );
   await context.clearCookies();
   await page.goto(`/${device}-custom-owner`);
   const firstSection = page.locator("#main-content section").filter({

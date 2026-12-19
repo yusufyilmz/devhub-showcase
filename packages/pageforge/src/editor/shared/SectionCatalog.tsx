@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { useMessages } from "@shared/i18n/react";
 import type { PageForgeAsset } from "@shared/types/page";
 import { type PageForgeSectionDraft, pageForgeSectionDraftSchema } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
@@ -9,8 +10,13 @@ import { CatalogPicker } from "@shared/ui/catalog-picker";
 import { ArrowLeft, ChevronRight, Images, Plus } from "@shared/ui/icons";
 
 import { createSectionCatalog } from "../../sections/catalog";
+import { applySectionCommands } from "../../sections/commands";
 import { ComposedSection } from "../preview/ComposedSection";
+import { ServiceLayoutFields } from "../section-builder/ServiceLayoutFields";
 import { VisualPicker } from "./DesignFields";
+
+const pageSize = 10;
+
 export type CatalogProps = {
   destination?: PageForgeSectionDraft;
   below?: boolean;
@@ -27,6 +33,8 @@ export function SectionCatalog({
   assetUrl: (id: string) => string;
 }) {
   const [entries] = useState(() => createSectionCatalog(assets, !!destination));
+  const [limit, setLimit] = useState(pageSize);
+  const labels = useMessages().studio.sectionLayouts;
   const [query, filter] = useState("");
   const [selected, select] = useState<(typeof entries)[number]>();
   const back = useRef<HTMLButtonElement>(null);
@@ -55,26 +63,34 @@ export function SectionCatalog({
       <CatalogPicker
         className="border-0 bg-transparent p-0"
         filterLabel="Find a section"
-        onQueryChange={filter}
+        onQueryChange={(value) => {
+          filter(value);
+          setLimit(pageSize);
+        }}
         query={query}
         resultsLabel="Sections"
         state={matches.length ? "results" : "empty"}
         viewport="compact"
       >
-        {matches.map((item) => (
+        {matches.slice(0, limit).map((item) => (
           <div data-catalog-row="" key={item.kind}>
             <div aria-hidden="true" data-thumbnail="">
               {item.draft ? preview(item.draft) : <Images />}
             </div>
             <Button aria-label={item.kind} onClick={() => select(item)} variant="outline">
               <span className="grid min-w-0 text-left">
-                <strong>{item.kind}</strong>
+                <strong className="truncate">{item.kind}</strong>
                 <span className="truncate text-xs text-muted-foreground">{item.subtitle}</span>
               </span>
               <ChevronRight />
             </Button>
           </div>
         ))}
+        {matches.length > limit && (
+          <Button onClick={() => setLimit(limit + pageSize)} type="button" variant="outline">
+            {labels.more}
+          </Button>
+        )}
       </CatalogPicker>
     );
   const { draft, kind } = selected;
@@ -104,12 +120,33 @@ export function SectionCatalog({
           )}
           <div data-catalog-preview="">{preview(draft)}</div>
           {group && (
+            <ServiceLayoutFields
+              group={group}
+              onChange={(collection) =>
+                select({
+                  ...selected,
+                  draft: applySectionCommands(draft, [
+                    collection
+                      ? {
+                          id: group.id,
+                          settings: { collection, layout: group.layout },
+                          type: "layout",
+                        }
+                      : { field: "collection", id: group.id, type: "reset-node" },
+                  ]),
+                })
+              }
+            />
+          )}
+          {group && !group.collection && (
             <VisualPicker
               choose={(layout) => {
-                const next = structuredClone(draft);
-                const target = next.document.content.find((node) => node.id === group.id);
-                if (target?.kind === "group") target.layout = layout;
-                select({ ...selected, draft: next });
+                select({
+                  ...selected,
+                  draft: applySectionCommands(draft, [
+                    { id: group.id, settings: { layout }, type: "layout" },
+                  ]),
+                });
               }}
               name="Layout"
               options={["grid", "stack", "row", "split"] as const}

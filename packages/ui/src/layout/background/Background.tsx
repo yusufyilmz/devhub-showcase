@@ -72,12 +72,21 @@ export function customGradientImage(gradient: BackgroundCustomGradient) {
 }
 
 function CustomGradientLayer({ customGradient }: { customGradient: BackgroundCustomGradient }) {
+  if (customGradient.display === false) return null;
   const spotlight = customGradient.type === "spotlight-preview";
+  const { width, height, opacity, x, y } = customGradient;
+  const sized = width != null || height != null;
   const customStyle: CSSProperties = {
     backgroundImage: customGradientImage(customGradient),
+    backgroundPosition: sized ? `${clampPercent(x, 50)}% ${clampPercent(y, 50)}%` : undefined,
+    backgroundRepeat: sized ? "no-repeat" : undefined,
+    backgroundSize: sized
+      ? `${clampPercent(width, 100)}% ${clampPercent(height, 100)}%`
+      : undefined,
     maskImage: spotlight
       ? `radial-gradient(ellipse 80% 80% at ${clampPercent(customGradient.x, 50)}% ${clampPercent(customGradient.y, 30)}%, black, transparent)`
       : undefined,
+    opacity: opacity == null ? undefined : Math.max(0, Math.min(1, opacity)),
   };
   return (
     <div aria-hidden="true" className={layerBase} data-layer="custom-gradient" style={customStyle}>

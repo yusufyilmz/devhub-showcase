@@ -11,6 +11,38 @@ import {
 import type { SectionCommand } from "./command-schema";
 
 type Fields = Extract<SectionCommand, { type: "set" | "reset" }>;
+type Background = NonNullable<PageForgeSectionDraft["document"]["background"]>;
+
+function patchBackground(patch: Background, previous: Background = {}): Background {
+  const next = { ...previous, ...patch };
+  if (patch.gradient) Reflect.deleteProperty(next, "customGradient");
+  if (patch.customGradient) {
+    Reflect.deleteProperty(next, "gradient");
+    if (patch.customGradient.type === previous.customGradient?.type) {
+      next.customGradient = { ...previous.customGradient, ...patch.customGradient };
+    }
+  }
+  // Keep the other controls on a custom layer. A preset replaces the whole layer.
+  for (const key of ["dots", "grid", "lines", "mask"] as const) {
+    const before = previous[key];
+    const after = patch[key];
+    if (typeof before === "object" && typeof after === "object")
+      next[key] = { ...before, ...after };
+  }
+  return next;
+}
+
+type Card = NonNullable<Extract<PageForgeSectionNode, { kind: "card" }>["card"]>;
+function patchCard(patch: Card, previous: Card = {}): Card {
+  const next = { ...previous, ...patch };
+  if (patch.theme) next.theme = { ...previous.theme, ...patch.theme };
+  if (patch.accentGradient)
+    next.accentGradient = { ...previous.accentGradient, ...patch.accentGradient };
+  if (patch.presentation && previous.presentation?.kind === patch.presentation.kind) {
+    next.presentation = Object.assign({}, previous.presentation, patch.presentation);
+  }
+  return next;
+}
 
 export function updateNode(
   node: PageForgeSectionNode,
@@ -25,8 +57,7 @@ export function updateNode(
     (changes.kind === "card" || changes.kind === "service") &&
     changes.card
   ) {
-    if (changes.card.theme) changes.card.theme = { ...node.card?.theme, ...changes.card.theme };
-    changes.card = { ...node.card, ...changes.card };
+    changes.card = patchCard(changes.card, node.card);
   }
   Object.assign(node, changes);
 }
@@ -66,7 +97,7 @@ export function editFields(document: PageForgeSectionDraft["document"], command:
     const { theme, background, header, footer, ...rest } = command.fields;
     Object.assign(document, rest);
     if (theme) document.theme = { ...document.theme, ...theme };
-    if (background) document.background = { ...document.background, ...background };
+    if (background) document.background = patchBackground(background, document.background);
     if (header) document.header = { ...document.header, ...header };
     if (footer) document.footer = { ...document.footer, ...footer };
     return;
