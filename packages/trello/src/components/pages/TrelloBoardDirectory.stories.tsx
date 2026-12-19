@@ -31,8 +31,27 @@ export const OpenBoards: Story = {
         id: "release",
         name: "Release notes",
         prefs: { backgroundColor: "", permissionLevel: "private" },
+        shortLink: "Release1",
         url: "",
       },
     ],
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Open board: Release notes" })).toHaveAttribute(
+      "href",
+      "/studio/trello/boards/release",
+    );
+    await expect(
+      canvas.getByRole("link", { name: "Open Release notes in Trello" }),
+    ).toHaveAttribute("href", "https://trello.com/b/Release1");
+    await expect(canvas.getByRole("time")).toHaveTextContent("2026-01-02");
+  },
+};
+
+export const NoCreatePermission: Story = {
+  args: { createHref: undefined },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("No open boards")).toBeVisible();
+    await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
   },
 };

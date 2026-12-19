@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
+import { getMessages, type Locale } from "@shared/i18n";
+import { Button } from "@shared/ui/button";
 import { ChatBubble } from "@shared/ui/chat-bubble";
+import { ChatTyping } from "@shared/ui/chat-typing";
 
 export type ConversationMessage = {
   id: string | number;
@@ -8,46 +11,66 @@ export type ConversationMessage = {
   text: string;
 };
 
+export function ConversationError({
+  error,
+  locale,
+  onRetry,
+}: {
+  error: string;
+  locale: Locale;
+  onRetry?: () => void;
+}) {
+  return (
+    <p className="text-destructive" role="alert">
+      {error}
+      {onRetry && (
+        <Button onClick={onRetry} type="button" variant="link">
+          {getMessages(locale).chat.companion.retry}
+        </Button>
+      )}
+    </p>
+  );
+}
+
 export function Conversation({
   messages,
   busy,
-  working,
+  locale,
   review,
   label,
 }: {
   messages: readonly ConversationMessage[];
   busy: boolean;
-  working: string;
+  locale: Locale;
   review?: ReactNode;
   label: string;
 }) {
+  const copy = getMessages(locale).chat.chatWindow;
   return (
-    <div
-      aria-busy={busy}
-      aria-label="Conversation"
-      aria-live="polite"
-      className="grid min-w-0 gap-3"
-      role="log"
-    >
-      {messages.map((item) => (
-        <ChatBubble
-          className="max-w-[90%] whitespace-pre-wrap"
-          data-role={item.role}
-          key={item.id}
-          variant={item.role === "user" ? "sent" : item.role === "system" ? "system" : "received"}
-        >
-          <span className="sr-only">
-            {item.role === "user" ? "You" : item.role === "system" ? "System" : label}:{" "}
-          </span>
-          {item.text}
-        </ChatBubble>
-      ))}
-      {busy && (
-        <p className="text-sm text-muted-foreground" role="status">
-          {working}
-        </p>
-      )}
+    <>
+      <div
+        aria-busy={busy}
+        aria-label={copy.conversation}
+        aria-live="polite"
+        className="grid min-w-0 gap-3"
+        role="log"
+      >
+        {messages.map((item) => (
+          <ChatBubble
+            className="max-w-[90%] whitespace-pre-wrap"
+            data-role={item.role}
+            key={item.id}
+            variant={item.role === "user" ? "sent" : item.role === "system" ? "system" : "received"}
+          >
+            <span className="sr-only">
+              {item.role === "user" ? copy.you : item.role === "system" ? copy.system : label}:{" "}
+            </span>
+            {item.text}
+          </ChatBubble>
+        ))}
+      </div>
+      {busy && <ChatTyping className="w-fit" label={copy.typing} users={[label]} />}
       {review}
-    </div>
+    </>
   );
 }

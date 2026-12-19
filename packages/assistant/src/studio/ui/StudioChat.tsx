@@ -16,13 +16,7 @@ import { Button } from "@shared/ui/button";
 
 import { AiAssistantEditor } from "./AiAssistantEditor";
 
-export function StudioChat({
-  initial,
-  accountMenu,
-  returnTo,
-  assistantActions,
-  saveProfile,
-}: {
+type StudioChatProps = {
   initial: ProfileSnapshot;
   accountMenu?: ReactNode;
   returnTo?: string;
@@ -31,7 +25,19 @@ export function StudioChat({
     managedId: string | undefined,
     input: ProfileSaveInput,
   ) => Promise<ProfileActionResult>;
-}) {
+};
+
+export function StudioChat(props: StudioChatProps) {
+  return <OwnerSession key={props.initial.id} {...props} />;
+}
+
+function OwnerSession({
+  initial,
+  accountMenu,
+  returnTo,
+  assistantActions,
+  saveProfile,
+}: StudioChatProps) {
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial.profile);
   const [saving, setSaving] = useState(false);

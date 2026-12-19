@@ -42,7 +42,7 @@ type Logger = {
   caption?: string;
   context?: string;
   history?: { title: string; sets: readonly (SetLogRowProps & { id: string })[] };
-  action?: Action;
+  action?: Action & { disabled?: boolean };
 } & (
   | { phase: "working-set" | "last-set"; inputs: SetInputs }
   | { phase: "rest"; restRemaining: string }
@@ -158,7 +158,7 @@ function SetLogger(props: Session & Logger) {
             value={phase === "rest" ? props.restRemaining : exercise}
           />
           {action && (
-            <Button disabled={!enabled} onClick={action.invoke} type="button">
+            <Button disabled={!enabled || action.disabled} onClick={action.invoke} type="button">
               {action.label}
             </Button>
           )}

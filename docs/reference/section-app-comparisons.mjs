@@ -129,13 +129,20 @@ register(
 
 function privateView(component, relatedTests) {
   const view = `packages/pageforge/src/editor/preview/${component}`;
+  const target =
+    component === "planning/DailyTasks"
+      ? "calendar/DayTasks"
+      : component === "planning/Reminders"
+        ? "fitness/FitnessWorkspace"
+        : "fitness/FitnessDay";
+  const host = `${app}/features/${target}`;
   return {
-    consumer: "packages/pageforge/src/editor/preview/index.ts",
-    coverage: "Host adapter",
+    consumer: `${host}.tsx`,
+    coverage: "Studio UI",
     relatedTests,
     source: `${view}.tsx`,
     stories: [`${view}.stories.tsx`],
-    tests: [`${view}.test.tsx`],
+    tests: [`${view}.test.tsx`, `${host}.test.tsx`],
   };
 }
 
@@ -206,8 +213,8 @@ register(
 
 const bell = "packages/ui/src/socials/notifications/Notifications";
 const notification = {
-  consumer: "packages/ui/src/socials/SocialsReview.examples.tsx",
-  coverage: "Shared UI",
+  consumer: `${app}/features/fitness/FitnessWorkspace.tsx`,
+  coverage: "Studio UI",
   source: `${bell}.tsx`,
   stories: [`${bell}.stories.tsx`],
 };
@@ -217,7 +224,7 @@ register(
   { ...notification, tests: [`${bell}.test.tsx`] },
   {
     Empty:
-      "Open the shared empty panel and check No notifications yet. The review fixture has no signed-in inbox.",
+      "Open the shared empty panel and check No notifications yet. Studio lists due fitness reminders for the confirmed account.",
     Error:
       "Use LoadFailed and check the alert and retry callback. Recovery against a real inbox remains unverified.",
     Loading: "Check the open panel announces loading. The shared test supplies the state directly.",
@@ -226,7 +233,7 @@ register(
   },
 );
 register("NotificationBell", "State", notification, {
-  Read: "Inspect ClosedRead with zero unread items and the panel closed. The story does not verify persisted read status.",
+  Read: "Inspect ClosedRead with zero unread items and the panel closed. Read status in Studio lasts for the current page visit.",
 });
 
 const schedule = privateView("fitness/FitnessAgendaSection", [

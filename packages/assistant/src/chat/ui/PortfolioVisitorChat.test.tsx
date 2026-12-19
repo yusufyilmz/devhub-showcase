@@ -18,6 +18,63 @@ describe("Portfolio visitor chat", () => {
     sessionStorage.clear();
   });
 
+  it("offers a deliberate retry for a failed question without duplicating it or leaking a private note", async () => {
+    const pending = Promise.withResolvers<string>();
+    const answer = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("provider details"))
+      .mockReturnValueOnce(pending.promise);
+    render(
+      <PortfolioVisitorChat
+        answerPremiumChat={answer}
+        identity={identity}
+        isMainPortfolio={false}
+        sources={null}
+        username="alex"
+      />,
+    );
+    send("What is on display?");
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).not.toContain("provider details");
+    expect(screen.queryByText("Private Studio")).toBeNull();
+    expect(screen.queryByText(/review every change/)).toBeNull();
+    expect(screen.getByText("Answers come only from the published portfolio.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.getByRole("status").textContent).toContain("Assistant is typing");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(answer).toHaveBeenCalledTimes(2);
+    expect(answer.mock.calls[1]?.slice(0, 3)).toEqual(answer.mock.calls[0]?.slice(0, 3));
+    expect(answer.mock.calls[1]?.[3]).not.toBe(answer.mock.calls[0]?.[3]);
+    await act(async () => pending.resolve("Two illustrations"));
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(
+      chatStorage.readVisitor(chatStorage.visitorKey(identity)).map((item) => item.text),
+    ).toEqual(["What is on display?", "Two illustrations"]);
+  });
+
+  it("clears the retry target when another question is typed or a new conversation starts", async () => {
+    const answer = vi.fn().mockRejectedValue(new Error("Unavailable"));
+    render(
+      <PortfolioVisitorChat
+        answerPremiumChat={answer}
+        identity={identity}
+        isMainPortfolio={false}
+        sources={null}
+        username="alex"
+      />,
+    );
+    send("First");
+    await screen.findByRole("button", { name: "Try again" });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Another question" } });
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    send("Second");
+    await screen.findByRole("button", { name: "Try again" });
+    fireEvent.click(screen.getByRole("button", { name: "New chat" }));
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(screen.queryByRole("log")).toBeNull();
+    expect(answer).toHaveBeenCalledTimes(2);
+  });
+
   it("ignores a stopped reply, then resets the current history", async () => {
     const pending = Promise.withResolvers<string>();
     const answer = vi

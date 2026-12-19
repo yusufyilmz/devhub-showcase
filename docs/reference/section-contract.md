@@ -132,6 +132,10 @@ The [inventory](section-builder-inventory.md#family-evidence) records family sou
 
 [Planner controls](../../packages/pageforge/src/editor/preview/planning/index.ts) accept the host’s authorized task list or reminder schedule. Missing handlers disable edits. Rejected saves retain the input for retry. [Fitness views](../../packages/pageforge/src/editor/preview/fitness/index.ts) accept a host-supplied agenda, workout or meal with explicit access. No access renders nothing. Pending and read-only views disable writes. These props never enter a builder record. The application remains responsible for authorization, scheduling, persistence and delivery.
 
+The [shop and event importer](../../packages/pageforge/src/sections/import-section.ts) translates the previous section inputs into the same validated blocks and actions. Product images need an approved asset on the current site. Check the preview and each link before adding. An owner may direct visitors to the merchant or registration page. Closed events omit the action. The importer stores no cart, checkout session or booking state.
+
+[Studio integrations](section-support.md#connected-checks) supply private controls in the relevant apps. The same controls cannot request an account or provider from a published composition.
+
 ## Verify the contract
 
 Run the focused checks from the repository root.

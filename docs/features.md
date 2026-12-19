@@ -36,9 +36,15 @@ The signed-in [profile menu](testing/manual-testing.md#profile-menu) provides ac
 
 Code: portfolio setup and the companion are shared Studio compositions in `@shared/assistant`. Studio account preferences use `/api/account-preferences` and are stored separately from saved portfolio appearance.
 
+## Private tools and Site imports
+
+Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](notifications.md) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#pageforge-section-authoring) uses the administrator's configured account.
+
+In Page Builder, Catalog → Import shop or event converts reviewed source data into editable cards, filters and links. Sellers and organizers handle checkout and registration. Private Studio data stays outside Site documents.
+
 ## Job Hunter and LinkedIn alerts
 
-Confirmed owners can use `/studio/jobs` to keep private saved searches, matches, alerts and application status. Configured provider discovery and CV matching can suggest jobs. Owners can prepare and edit a tailored CV summary and cover letter before applying on the original job site. Scheduled scans, AI matching and browser alerts require their documented configuration. See [Job Hunter](testing/manual-testing.md#job-hunter).
+Confirmed owners can use `/studio/jobs` to keep private saved searches, matches, alerts and application status. The Tracker tab groups Saved, Applied and Interview records. Role details link to the original application page when available. Configured provider discovery and CV matching can suggest jobs. Owners can prepare and edit a tailored CV summary and cover letter before applying on the original job site. Scheduled scans, AI matching and browser alerts require their documented configuration. See [Job Hunter](testing/manual-testing.md#job-hunter).
 
 LinkedIn email alerts can be forwarded to a private inbox when the inbound relay is configured. Owners review imported links and choose what to keep. A reviewed job can be saved without a score. See [LinkedIn alert setup and verification](testing/manual-testing.md#linkedin-job-alerts).
 

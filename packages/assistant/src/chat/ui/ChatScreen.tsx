@@ -2,16 +2,17 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 
-import { ArrowLeft, Plus, Sparkles, SquarePen } from "lucide-react";
+import { ArrowLeft, Plus, SquarePen } from "lucide-react";
 
 import { format, getMessages, type Locale } from "@shared/i18n";
 import { Brand } from "@shared/ui/brand";
 import { Button } from "@shared/ui/button";
+import { ChatContextBadge } from "@shared/ui/chat-context-badge";
 import { ChatWindow } from "@shared/ui/chat-window";
 import { Header } from "@shared/ui/header";
 import { ThemeToggle } from "@shared/ui/theme-toggle";
 
-import { Conversation } from "./Conversation";
+import { Conversation, ConversationError } from "./Conversation";
 import { chatWindowCopy } from "./copy";
 
 export type ChatScreenProps = {
@@ -75,7 +76,8 @@ export function ChatScreen({
   const started = messages.length > 0;
   const workspaceHref = visitor?.href ?? editorHref ?? "/";
   const copy = chatWindowCopy(locale, Boolean(visitor));
-  const help = getMessages(locale).chat.companion;
+  const { chatWindow, chatSectionInput, companion: help } = getMessages(locale).chat;
+  const badge = visitor || publicGuide === "guest" ? copy.badge : chatWindow.privateBadge;
   const starters = publicGuide
     ? [
         {
@@ -143,11 +145,7 @@ export function ChatScreen({
           <ChatWindow
             className={started ? undefined : "max-h-full overflow-y-auto"}
             composer={{
-              badge: (
-                <>
-                  <Sparkles aria-hidden="true" /> {copy.badge}
-                </>
-              ),
+              badge: <ChatContextBadge label={badge} />,
               busy,
               companion: {
                 activity: chatActivity({ busy, error, message, messages }),
@@ -164,7 +162,8 @@ export function ChatScreen({
               onStop,
               onSubmit,
               placeholder: started ? copy.placeholderStarted : copy.placeholder,
-              sendLabel: getMessages(locale).chat.chatSectionInput.sendMessage,
+              sendLabel: chatSectionInput.sendMessage,
+              stopLabel: chatWindow.stop,
               value: message,
             }}
             context={visitor ? "portfolio" : "studio"}
@@ -179,20 +178,12 @@ export function ChatScreen({
             status={
               (error || status) && (
                 <>
-                  {error && (
-                    <p className="text-destructive" role="alert">
-                      {error}
-                      {onRetry && (
-                        <Button onClick={onRetry} variant="link">
-                          {getMessages(locale).chat.companion.retry}
-                        </Button>
-                      )}
-                    </p>
-                  )}
+                  {error && <ConversationError error={error} locale={locale} onRetry={onRetry} />}
                   {status && <p role="status">{status}</p>}
                 </>
               )
             }
+            threadLabel={chatWindow.conversation}
             threadRef={thread}
             title={copy.title}
             titleAccent={format(copy.titleAccent, { name: visitor?.name ?? "" })}
@@ -201,9 +192,9 @@ export function ChatScreen({
             <Conversation
               busy={busy}
               label={copy.label}
+              locale={locale}
               messages={messages}
               review={review}
-              working={copy.working}
             />
           </ChatWindow>
         </div>

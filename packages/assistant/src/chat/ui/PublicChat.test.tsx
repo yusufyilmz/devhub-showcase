@@ -18,6 +18,8 @@ describe("Guest chat", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
     expect(screen.getByText(/Open appearance/)).toBeTruthy();
+    expect(screen.queryByText("Private Studio")).toBeNull();
+    expect(screen.queryByText(/review every change/)).toBeNull();
     expect(screen.getByRole("link", { name: /Sign in/ }).getAttribute("href")).toBe("/login");
     expect(network).not.toHaveBeenCalled();
   });

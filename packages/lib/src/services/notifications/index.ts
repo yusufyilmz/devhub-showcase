@@ -13,6 +13,7 @@ import {
 import { database } from "../../db/client";
 import {
   cleanNotifications,
+  deviceEnabled,
   disableDevice,
   enqueueReminder,
   fitnessDeliveryQueue,
@@ -23,6 +24,8 @@ import { WorkspaceRepository } from "../../repositories/workspace/index";
 import { dueFitnessReminders } from "./reminders";
 
 export type FitnessNotificationServiceDependencies = {
+  /** Fixed by the application, never inferred from the request or the subscription. */
+  application?: { id: string; url: string };
   configuration: () => {
     publicKey?: string;
     privateKey?: string;
@@ -34,15 +37,19 @@ export type FitnessNotificationServiceDependencies = {
 };
 
 const headers = { "Cache-Control": "private, no-store" };
+const device = z.strictObject({ endpoint: z.url().max(2048) });
+const deviceStatus = device.extend({ action: z.literal("status") });
 class AccessDenied extends Error {}
 
 class FitnessNotificationService {
   constructor(private readonly dependencies: FitnessNotificationServiceDependencies) {}
 
+  get appId() {
+    return this.dependencies.application?.id ?? "fitness-os";
+  }
+
   pushConfiguration() {
-    const publicKey = this.dependencies.configuration().publicKey;
-    const privateKey = this.dependencies.configuration().privateKey;
-    const subject = this.dependencies.configuration().subject;
+    const { publicKey, privateKey, subject } = this.dependencies.configuration();
     return publicKey && privateKey && subject ? { privateKey, publicKey, subject } : null;
   }
 
@@ -59,6 +66,11 @@ class FitnessNotificationService {
       const user = await this.accountId(request);
       const config = this.pushConfiguration();
       if (request.method === "GET") {
+        if (this.dependencies.application)
+          return Response.json(
+            { configured: Boolean(config), publicKey: config?.publicKey ?? null },
+            { headers },
+          );
         const rows = await database().execute(
           sql`select revision from public.task_workspaces where user_id=${user}::uuid`,
         );
@@ -75,19 +87,21 @@ class FitnessNotificationService {
       if (text.length > 8192) return new Response(null, { headers, status: 413 });
       const value: unknown = JSON.parse(text);
       if (request.method === "DELETE") {
-        const input = z
-          .object({ endpoint: z.url().max(2048) })
-          .strict()
-          .parse(value);
-        await disableDevice(user, input.endpoint);
+        const { endpoint } = device.parse(value);
+        if (!(await disableDevice(this.appId, user, endpoint))) throw new AccessDenied();
       } else {
+        const status = deviceStatus.safeParse(value);
+        if (status.success) {
+          const enabled = await deviceEnabled(this.appId, user, status.data.endpoint);
+          return Response.json({ enabled }, { headers });
+        }
         if (!config)
           return Response.json(
             { error: "Background reminders are not configured yet." },
             { headers, status: 503 },
           );
         const input = z.object({ subscription: z.unknown() }).strict().parse(value);
-        await saveDevice(user, validatePushSubscription(input.subscription));
+        await saveDevice(this.appId, user, validatePushSubscription(input.subscription));
       }
       return Response.json({ ok: true }, { headers });
     } catch (error) {
@@ -119,27 +133,28 @@ class FitnessNotificationService {
       const user = await this.accountId(request);
       const config = this.pushConfiguration();
       if (!config) throw new Error("setup");
-      const input = z
-        .object({ endpoint: z.url().max(2048) })
-        .strict()
-        .parse(await request.json());
+      const text = await request.text();
+      if (text.length > 8192) return new Response(null, { headers, status: 413 });
+      const input = device.parse(JSON.parse(text));
+      if (!(await deviceEnabled(this.appId, user, input.endpoint))) throw new AccessDenied();
       // One logical test/device/minute; only this owner's registered device is targeted.
       const key = await stableNotificationId(
         `test:${user}:${input.endpoint}:${Math.floor(Date.now() / 60000)}`,
       );
       await enqueueReminder(
+        this.appId,
         user,
         key,
         {
           body: "Notifications are working on this device.",
           id: key,
           title: "My Fitness Studio",
-          url: "/?view=More",
+          url: this.dependencies.application?.url ?? "/?view=More",
         },
         input.endpoint,
       );
       const result = await deliverQueuedNotifications(
-        fitnessDeliveryQueue(user, key),
+        fitnessDeliveryQueue(this.appId, user, key),
         createPushSender(config),
         10,
       );
@@ -173,7 +188,7 @@ class FitnessNotificationService {
     try {
       const config = this.pushConfiguration();
       if (!config) throw new Error("setup");
-      const accounts = await notificationAccountIds();
+      const accounts = await notificationAccountIds(this.appId);
       const repository = new WorkspaceRepository(database());
       const sender = createPushSender(config);
       const totals = { expired: 0, failed: 0, processed: 0, retry: 0, sent: 0 };
@@ -213,23 +228,24 @@ class FitnessNotificationService {
     const snapshot = await repository.find(user);
     if (snapshot) {
       for (const reminder of dueFitnessReminders(snapshot.state)) {
-        const key = await stableNotificationId(`fitness-os:${reminder.key}`);
+        const key = await stableNotificationId(`${this.appId}:${reminder.key}`);
         await enqueueReminder(
+          this.appId,
           user,
           key,
           {
             body: "You have a task due. Open the app to see it.",
             id: key,
             title: "My Fitness Studio reminder",
-            url: reminder.url,
+            url: this.dependencies.application?.url ?? reminder.url,
           },
           undefined,
           snapshot.revision,
         );
       }
     }
-    await cleanNotifications(user);
-    return deliverQueuedNotifications(fitnessDeliveryQueue(user), sender, 10);
+    await cleanNotifications(this.appId, user);
+    return deliverQueuedNotifications(fitnessDeliveryQueue(this.appId, user), sender, 10);
   }
 }
 

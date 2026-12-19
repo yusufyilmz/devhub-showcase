@@ -20,8 +20,10 @@ export class MealPlanningService {
   }
   private mealsForDate(workspace: Workspace, date: string): PlannedMeal[] {
     const snapshot = this.scheduling.ensureDay(workspace, date);
+    // A meal can contain individually checked foods. Only the parent is planned.
+    const meals = new Set(snapshot.tasks.filter((t) => t.kind === "meal").map((t) => t.id));
     return snapshot.tasks
-      .filter((task) => isScheduledMeal(task, date))
+      .filter((task) => isScheduledMeal(task, date) && !(task.parentId && meals.has(task.parentId)))
       .sort((left, right) => (left.time ?? "").localeCompare(right.time ?? ""))
       .map((meal) => plannedMeal(workspace, snapshot, meal, date));
   }

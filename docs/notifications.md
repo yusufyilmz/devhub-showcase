@@ -12,7 +12,18 @@ Keep reusable delivery and browser permission handling in `@shared/notifications
 
 Put product text rendered in HTML in `@shared/i18n`, with matching English and Turkish messages for notification settings, permission buttons, conflict toasts, and the reconnect page. See [interface text](conventions.md#interface-text).
 
-## Implemented flow
+## Studio fitness reminders
+
+The [Studio fitness page](http://localhost:3001/studio/fitness) uses the [Studio notification binding](../apps/my-dev-studio/src/features/fitness/push-server.ts) and the existing shared notification tables. The server fixes the app ID to `studio-fitness`. Device registration, delivery queues and cleanup are separate from Fitness OS and Job Hunter.
+
+1. Configure the Studio Supabase project and its server-only `SUPABASE_DB_URL` using the same project for authentication and storage. When that setting is empty, the app accepts a server-side `DATABASE_URL` only for the matching Supabase project, using the direct host or the project-specific pooler username, the `postgres` database and no extra options except `sslmode=require`. The fitness workspace and [notification tables](../apps/my-dev-studio/supabase/migrations/20261105120000_reusable_notifications.sql) must exist. Configure `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` and `WEB_PUSH_SUBJECT` for Studio. Only the public key is returned to the signed-in owner. Missing setup leaves in-app reminders available.
+2. Set `CRON_SECRET` to at least 32 characters on the server. An approved external scheduler can call `GET /studio/fitness/notifications/dispatch` on the Studio HTTPS origin every minute with an `Authorization: Bearer <CRON_SECRET>` header. Keep secrets out of URLs. The [dispatch handler](../apps/my-dev-studio/src/app/studio/fitness/notifications/dispatch/route.ts) checks that credential and returns aggregate counts. No schedule is installed by the app. The standalone Fitness OS SQL script targets a different endpoint.
+3. Sign in with a confirmed account. In **Reminders**, turn on **Fitness reminders** and save the schedule. Under **Notifications on this device**, choose **Enable on this device** and accept the browser prompt. **Send test** checks this device independently of the schedule. A successful response means the push provider accepted delivery. Check the physical device separately.
+4. Choose **Disable on this device** before signing out on a shared device. Subscriptions persist across sign-out. The [device settings](../apps/my-dev-studio/src/features/fitness/push.ts) check ownership before showing the registered state. A failed registration can be retried without removing a subscription another tab may own. The server confirms a matching owner and device before the browser unsubscribes.
+
+All Studio device requests use `x-fitness-account` and a verified session. The server checks the origin on writes, including `POST /studio/fitness/notifications/test`. The [worker](../apps/my-dev-studio/src/app/studio/fitness/notifications/worker.js/route.ts) is scoped to `/studio/fitness/notifications/` and caches only a public icon. Notification text is generic. Clicks open `/studio/fitness` without task details or account IDs in the URL.
+
+## Fitness OS flow
 
 1. A saved Fitness OS revision inserts a revision-only event in the same database transaction. The owner's Supabase Realtime WebSocket receives it. Other-device changes show a reload/conflict message without overwriting current edits. Reconnecting checks the current server revision to catch missed events.
 2. More → Notifications on this device requests permission only after a click, registers the worker and saves that owner's device subscription. Installation and notification consent remain separate actions. Allow open-app reminders requests foreground permission even when background keys are not configured.

@@ -57,6 +57,16 @@ export const calendarTr: CalendarMessages = {
     noTime: "Saatsiz",
     skipped: "Atlandı",
   },
+  inlineTasks: {
+    complete: "{title} durumunu değiştir",
+    edit: "{title} görevini yeniden adlandır",
+    field: "Görev adı",
+    fitness: "Egzersiz takvimi",
+    quick: "Hızlı ekle",
+    retry: "Kaydedilemedi. Görevi kontrol edip tekrar deneyin.",
+    title: "Stüdyo görevleri",
+    toggle: "Hızlı düzenle",
+  },
   scheduleFields: {
     date: "Tarih",
     time: "Saat",

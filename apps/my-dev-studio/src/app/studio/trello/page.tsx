@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { format, formatDate, getMessages } from "@shared/i18n";
 import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
 import { TrelloBoardDirectory } from "@shared/trello/pages";
 import { TrelloService } from "@shared/trello/service";
@@ -9,6 +10,7 @@ import { Skeleton } from "@shared/ui/skeleton";
 import { Toast } from "@shared/ui/toast";
 
 import { trelloConfig } from "@/features/boards/get-config";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
 
 export const metadata = { title: "Trello boards" };
 
@@ -19,11 +21,18 @@ async function ConnectedBoards({
 }) {
   const boards = await new TrelloService(config).boardService.getBoards();
   if (boards.success && boards.data) {
+    const locale = await getInterfaceLocale("/studio/trello");
+    const label = getMessages(locale).studio.lastBoardActivity;
     return (
       <TrelloBoardDirectory
         boardHref={(boardId) => `/studio/trello/boards/${encodeURIComponent(boardId)}`}
         boards={boards.data}
         createHref="/studio/trello/new"
+        formatActivity={(date) =>
+          format(label, {
+            date: formatDate(locale, date, { dateStyle: "medium", timeZone: "UTC" }),
+          })
+        }
       />
     );
   }

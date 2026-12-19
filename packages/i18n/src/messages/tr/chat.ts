@@ -38,8 +38,11 @@ export const chatTr: ChatMessages = {
     sendMessage: "Mesaj gönder",
   },
   chatWindow: {
+    conversation: "Sohbet",
     enterToSend: "ile gönder",
     newChat: "Yeni sohbet",
+    privateBadge: "Özel Stüdyo",
+    stop: "Yanıtı durdur",
     studio: {
       badge: "Stüdyo",
       description: "Web’deki köşen için yaratıcı bir yol arkadaşı.",
@@ -68,9 +71,10 @@ export const chatTr: ChatMessages = {
       startersLabel: "Ya da bir başlangıç seç",
       title: "Nereden",
       titleAccent: "başlamak istersin?",
-      working: "Önerin hazırlanıyor…",
       workspaceLink: "Portfolyo düzenleyici",
     },
+    system: "Sistem",
+    typing: "Asistan yazıyor…",
     visitor: {
       badge: "Asistan",
       description: "Yayımlanan deneyim, projeler ve beceriler hakkında sor.",
@@ -99,9 +103,9 @@ export const chatTr: ChatMessages = {
       startersLabel: "Ya da bir soru seç",
       title: "Neyi öğrenmek istersin,",
       titleAccent: "{name} hakkında?",
-      working: "Yanıtın hazırlanıyor…",
       workspaceLink: "Portfolyoya dön",
     },
+    you: "Sen",
   },
   companion: {
     applied: "Değişiklikler kaydedildi.",
@@ -140,6 +144,7 @@ export const chatTr: ChatMessages = {
     recent: "Son etkinlikler",
     resume: "Bildirimleri sürdür",
     retry: "Tekrar dene",
+    retryCost: "Tekrar denediğinde bir hakkın daha kullanılır.",
     review: "Eşleşmeleri incele",
     reviewAgain: "Bu onay artık geçerli değil. Son sürümü incelemek için komutu yeniden gönderin.",
     settings: "Asistan",

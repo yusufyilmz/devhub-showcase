@@ -16,9 +16,14 @@ export const fixturePublicEnv = {
 export const fixtureServerEnv = {
   ...fixturePublicEnv,
   CRON_SECRET: "fixture-only-scheduler-secret-32-characters",
+  DATABASE_URL: "",
   OPENAI_API_KEY: "",
   PAGEFORGE_BUILDER: "true",
   REDIS_TOKEN: "",
   REDIS_URL: "",
+  SUPABASE_DB_URL: "",
   SUPABASE_SERVICE_ROLE_KEY: "fixture-scheduler-service",
+  WEB_PUSH_PRIVATE_KEY: "",
+  WEB_PUSH_PUBLIC_KEY: "",
+  WEB_PUSH_SUBJECT: "",
 };

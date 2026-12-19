@@ -15,3 +15,11 @@ export {
   RevisionConflictError,
   type WorkspaceSnapshot,
 } from "../workspace/index";
+export { changeFitnessDay, fitnessDay, InvalidDayChange } from "./day";
+export {
+  type Activity,
+  type Day,
+  type FitnessChange,
+  fitnessChange,
+  type Reminder,
+} from "./day-contracts";

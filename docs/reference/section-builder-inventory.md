@@ -54,7 +54,7 @@ The [comparison list](section-comparisons.mjs) gives every enum choice a review 
 
 The two hero formats share one historical choice. The current marker appears in two separate timeline mappings. The other new comparisons cover countdown, post and product filters, property search and listings, and the basket. Use the [new checks](../testing/manual-testing.md#pageforge-section-authoring) to verify each one. The two marker mappings still describe a design proposal.
 
-The [app comparisons](section-app-comparisons.mjs) preserve all 60 reads, including both instances of the six bell states. Sixteen rows point to Studio, 15 to shared components and 29 to private host adapters. Each row points to its owner or closest surviving consumer and explains which states need a private fixture. The inventory fails if a referenced source or test disappears.
+The [app comparisons](section-app-comparisons.mjs) preserve all 60 reads, including both instances of the six bell states. Fifty-seven rows point to Studio and three to standalone shared controls. Each row points to its owner or closest surviving consumer and explains which states need a private fixture. The inventory fails if a referenced source or test disappears.
 
 The 85 boolean reads, named stories and non-variant components are tracked separately. They do not inflate the enum total. Follow the [manual checks](../testing/manual-testing.md#pageforge-section-authoring) and attach evidence to the owning ticket before approving a match.
 
@@ -104,7 +104,7 @@ The current `map` renderer falls outside the changed family files. The Work, Con
 - [CustomPortfolioSection](../../packages/pageforge/src/editor/portfolio/sections/configured/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../../packages/pageforge/src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../packages/ui/src/sections/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
 - Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. The Download guide keeps author-entered file metadata and availability with each resource. By default no link is present. If an owner supplies an HTTPS link to a released portfolio CV, the [existing CV route](../../apps/my-dev-studio/src/app/%5Busername%5D/cv.pdf/route.ts) still checks public or password-protected access on each request. External hosts enforce their own file permissions. No file is uploaded or verified by the catalog.
 - Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. Subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
-- Calendar, boards, notifications, chat, fitness and jobs use example copy. Existing routes such as `/studio/calendar`, `/studio/chat` and `/studio/jobs` need explicit adapter and privacy review before reusing account data on a site. Never infer permission to publish from an example.
+- Calendar, boards, notifications, chat, fitness and jobs keep fictional examples on Sites. Their [connected implementations](section-support.md#connected-checks) read private data through the owning app. Test provider eligibility separately.
 
 ## Source and mapping outcomes
 
@@ -122,7 +122,7 @@ All 144 historical local mapping paths were later removed. The [Blog Page](../..
 
 ### Eight implementations removed in the PR
 
-The PR supplied same-name candidates for all eight paths. [StepList](../../packages/pageforge/src/editor/portfolio/sections/how-to/StepList.tsx) still serves the [steps renderer](../../packages/pageforge/src/editor/portfolio/sections/content/ItemCollections.tsx). [TeamSection](../../packages/pageforge/src/editor/portfolio/sections/team/TeamSection.tsx) serves `team`. The replacement paths for AssistantConversation, CollectionGridSection, EventDetailSection, JobTracker, BoardCollectionSection and RoleOverview were later deleted. See [support and removed implementations](section-support.md) for per-path checks and retirement limits. The report retains the original path and candidate for each.
+The PR supplied same-name candidates for all eight paths. [StepList](../../packages/pageforge/src/editor/portfolio/sections/how-to/StepList.tsx) still serves the [steps renderer](../../packages/pageforge/src/editor/portfolio/sections/content/ItemCollections.tsx). [TeamSection](../../packages/pageforge/src/editor/portfolio/sections/team/TeamSection.tsx) serves `team`. The six later deletions now have replacements in Studio chat, Jobs, Trello and the shop and event importers. See [support and removed implementations](section-support.md) for per-path checks and retirement limits. The report retains the original path and candidate for each.
 
 ### Six shared outcomes
 
@@ -137,7 +137,7 @@ The PR supplied same-name candidates for all eight paths. [StepList](../../packa
 
 ## Private controls
 
-[Task and reminder controls](../../packages/pageforge/src/editor/preview/planning/index.ts) and [fitness views](../../packages/pageforge/src/editor/preview/fitness/index.ts) are available through `@shared/pageforge/preview`. Their stories supply fictional data and callbacks. The authenticated application must check the owner and permissions before passing data and verify every mutation on the server. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
+[Task and reminder controls](../../packages/pageforge/src/editor/preview/planning/index.ts) and [fitness views](../../packages/pageforge/src/editor/preview/fitness/index.ts) are available through `@shared/pageforge/preview`. Their stories supply fictional data and callbacks. The [calendar](../../apps/my-dev-studio/src/features/calendar/CalendarWorkspace.tsx) and [fitness agenda](../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
 
 ## Verification boundary
 

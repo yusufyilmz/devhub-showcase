@@ -32,6 +32,24 @@ const client = {
   NEXT_PUBLIC_TRELLO_API_KEY: text,
   NEXT_PUBLIC_TRELLO_API_TOKEN: text,
 };
+// A generic connection can belong to another application. Only use the
+// standard direct host or pooler identity of this Supabase Auth project.
+function matchingDatabase() {
+  const project = URL.parse(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+  const ref = project?.hostname.match(/^([a-z0-9]+)\.supabase\.co$/)?.[1];
+  if (!ref || project?.protocol !== "https:") return undefined;
+  const connection = URL.parse(process.env.DATABASE_URL ?? "");
+  if (!connection || !["postgres:", "postgresql:"].includes(connection.protocol)) return undefined;
+  if (connection.pathname !== "/postgres" || connection.hash) return undefined;
+  for (const [key, value] of connection.searchParams) {
+    if (key !== "sslmode" || value !== "require") return undefined;
+  }
+  const direct = connection.hostname === `db.${ref}.supabase.co`;
+  const pool =
+    connection.hostname.endsWith(".pooler.supabase.com") && connection.username.endsWith(`.${ref}`);
+  return direct || pool ? connection.href : undefined;
+}
+
 const server = {
   ADZUNA_APP_ID: text,
   ADZUNA_APP_KEY: text,
@@ -99,7 +117,7 @@ const server = {
   STRIPE_PRO_PRICE_ID: text,
   STRIPE_SECRET_KEY: text,
   STRIPE_WEBHOOK_SECRET: text,
-  SUPABASE_DB_URL: url,
+  SUPABASE_DB_URL: z.preprocess((value) => value ?? matchingDatabase(), url),
   SUPABASE_SERVICE_ROLE_KEY: text,
   TRELLO_API_KEY: text,
   TRELLO_API_TOKEN: text,

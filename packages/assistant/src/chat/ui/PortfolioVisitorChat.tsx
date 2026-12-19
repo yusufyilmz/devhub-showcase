@@ -79,6 +79,7 @@ function VisitorSession({
       }
       onMessageChange={chat.setQuestion}
       onReset={chat.reset}
+      onRetry={chat.retry}
       onStop={chat.stop}
       onSubmit={chat.submit}
       visitor={{ href: `/${encodeURIComponent(username)}`, name }}

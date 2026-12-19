@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, waitFor } from "storybook/test";
+import { expect, fn, mocked, waitFor } from "storybook/test";
 
 import type { AssistantActions } from "@shared/runtime/studio";
 import { profile, validateProfile } from "@shared/types";
@@ -53,6 +53,32 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Welcome: Story = {};
+export const OwnerThread: Story = {
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1021-4913",
+    },
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const input = canvas.getByRole("textbox");
+    await waitFor(() => expect(input).toBeEnabled());
+    await userEvent.type(input, "Clarify my title{Enter}");
+    await canvas.findByRole("heading", { name: "Review proposed changes" });
+    await expect(canvas.getByRole("log")).toHaveTextContent("A clearer title");
+    mocked(args.assistantActions.propose).mockReturnValueOnce(new Promise(() => {}));
+    await userEvent.type(input, "Can we make it shorter?{Enter}");
+    await expect(await canvas.findByRole("status")).toHaveTextContent("Assistant is typing");
+    await expect(canvas.getByText("Private Studio")).toBeVisible();
+    await expect(canvas.getByText("You review every change before it is saved.")).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Stop generating" })).toBeEnabled();
+    await expect(args.saveProfile).not.toHaveBeenCalled();
+  },
+};
+export const OwnerThreadPhone: Story = {
+  ...OwnerThread,
+  globals: { mode: "dark", viewport: { isRotated: false, value: "phone" } },
+};
 export const ReviewAndSave: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await waitFor(() => expect(canvas.getByRole("textbox")).toBeEnabled());

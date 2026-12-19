@@ -57,6 +57,19 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const OutsideRange: Story = {
+  args: {
+    ...set,
+    action: { ...set.action, disabled: true },
+    caption: "Enter up to 200 reps.",
+    inputs: { ...set.inputs, reps: "201" },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Log set" })).toBeDisabled();
+    await expect(canvas.getByLabelText("Reps")).toBeEnabled();
+  },
+};
+
 function PlanHost(props: WorkoutSectionProps) {
   const [rows, update] = useState<
     Extract<WorkoutSectionProps, { layout: "exercise-plan" }>["exercises"]

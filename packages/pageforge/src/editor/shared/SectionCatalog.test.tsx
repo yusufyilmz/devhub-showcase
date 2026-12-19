@@ -5,6 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { pageForgeSectionDraftSchema, pageForgeSectionLimits } from "@shared/types/page";
 
 import { createSection, sectionReferences } from "../../sections";
+import { readSection, serializeSection } from "../../sections/documents";
+import { ComposedSection } from "../preview/ComposedSection";
 import { SectionCatalog } from "./SectionCatalog";
 
 const asset = {
@@ -19,8 +21,111 @@ function click(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
 }
 
+function showPublishedSection(value: unknown) {
+  const section = readSection(serializeSection(pageForgeSectionDraftSchema.parse(value)));
+  render(
+    <ComposedSection
+      assetUrl={() => "/photo"}
+      hrefForPage={() => undefined}
+      section={section}
+      width="contained"
+    />,
+  );
+}
+
 describe("Section catalog", () => {
   afterEach(cleanup);
+  it("keeps example destinations out of the draft until the author replaces them", () => {
+    const add = vi.fn();
+    const catalog = render(<SectionCatalog assets={[]} assetUrl={() => ""} onAdd={add} />);
+    click("Import shop or event");
+    for (const example of ["Shop example", "Event example"]) {
+      click(example);
+      click("Preview import");
+      click("Add imported section");
+      expect(add).not.toHaveBeenCalled();
+    }
+    const input = screen.getByRole<HTMLTextAreaElement>("textbox", { name: "Section JSON" });
+    const data = JSON.parse(input.value);
+    data.registration.action.href = "https://studio.example/workshops";
+    fireEvent.change(input, { target: { value: JSON.stringify(data) } });
+    click("Preview import");
+    click("Add imported section");
+    expect(add).toHaveBeenCalledOnce();
+    catalog.unmount();
+    showPublishedSection(add.mock.calls[0]?.[0]);
+    expect(screen.getByText("Anna Cruz")).toBeDefined();
+    expect(screen.getByText("Beginners")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Reserve a place" }).getAttribute("href")).toBe(
+      "https://studio.example/workshops",
+    );
+  });
+  it("removes the preview when a referenced image loses approval", () => {
+    const add = vi.fn();
+    const props = { assetUrl: () => "/photo", onAdd: add };
+    const { rerender } = render(<SectionCatalog {...props} assets={[asset]} />);
+    click("Import shop or event");
+    fireEvent.change(screen.getByRole("textbox", { name: "Section JSON" }), {
+      target: {
+        value: JSON.stringify({
+          items: [{ id: "plate", image: { alt: "Clay plate", src: asset.id }, title: "Plate" }],
+          layout: "editorial",
+        }),
+      },
+    });
+    click("Preview import");
+    expect(screen.getByRole("button", { name: "Add imported section" })).toBeDefined();
+    rerender(<SectionCatalog {...props} assets={[{ ...asset, status: "revoked" }]} />);
+    expect(screen.getByRole("alert")).toBeDefined();
+    expect(screen.queryByRole("button", { name: "Add imported section" })).toBeNull();
+    expect(add).not.toHaveBeenCalled();
+  });
+  it("previews validated shop data and discards a stale preview after source changes", () => {
+    const add = vi.fn();
+    const catalog = render(
+      <SectionCatalog assets={[asset]} assetUrl={() => "/photo"} onAdd={add} />,
+    );
+    click("Import shop or event");
+    const input = screen.getByRole("textbox", { name: "Section JSON" });
+    const change = (value: string) => fireEvent.change(input, { target: { value } });
+    const json = JSON.stringify({
+      items: [
+        {
+          actionLabel: "Order now",
+          category: "Lighting",
+          href: "https://store.example/lamp",
+          id: "lamp",
+          price: "€30",
+          title: "Lamp",
+        },
+        { category: "Tableware", id: "vase", title: "Vase" },
+      ],
+      layout: "filtered",
+      title: "Lighting",
+    });
+    change(json);
+    click("Preview import");
+    expect(screen.getByText("https://store.example/lamp")).toBeDefined();
+    expect(add).not.toHaveBeenCalled();
+    change("{}");
+    expect(screen.queryByRole("button", { name: "Add imported section" })).toBeNull();
+    click("Preview import");
+    expect(screen.getByRole("alert")).toBeDefined();
+    change(json);
+    click("Preview import");
+    click("Add imported section");
+    expect(add).toHaveBeenCalledOnce();
+    expect(add.mock.calls[0]?.[0].document.header.title).toBe("Lighting");
+    catalog.unmount();
+    showPublishedSection(add.mock.calls[0]?.[0]);
+    expect(screen.getByText("€30")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Order now" }).getAttribute("href")).toBe(
+      "https://store.example/lamp",
+    );
+    click("Tableware");
+    expect(screen.queryByText("Lamp")).toBeNull();
+    expect(screen.getByText("Vase")).toBeDefined();
+  });
   it("creates independent valid drafts and only uses the current site's images", () => {
     const add = vi.fn();
     render(
@@ -30,6 +135,9 @@ describe("Section catalog", () => {
         onAdd={add}
       />,
     );
+    expect(
+      screen.getByRole("button", { description: "At our table", name: "Gallery" }),
+    ).toBeDefined();
     for (const kind of [
       "Services",
       "Hero",

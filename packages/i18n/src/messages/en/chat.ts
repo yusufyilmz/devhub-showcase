@@ -35,8 +35,11 @@ export const chatEn = {
     sendMessage: "Send message",
   },
   chatWindow: {
+    conversation: "Conversation",
     enterToSend: "to send",
     newChat: "New chat",
+    privateBadge: "Private Studio",
+    stop: "Stop generating",
     studio: {
       badge: "Studio",
       description: "A creative partner for your corner of the web.",
@@ -65,9 +68,10 @@ export const chatEn = {
       startersLabel: "Or try a starter",
       title: "Where would you",
       titleAccent: "like to start?",
-      working: "Preparing your proposal…",
       workspaceLink: "Portfolio editor",
     },
+    system: "System",
+    typing: "Assistant is typing…",
     visitor: {
       badge: "Assistant",
       description: "Ask about published experience, projects and skills.",
@@ -96,9 +100,9 @@ export const chatEn = {
       startersLabel: "Or try a question",
       title: "What would you like to know",
       titleAccent: "about {name}?",
-      working: "Preparing your answer…",
       workspaceLink: "Back to portfolio",
     },
+    you: "You",
   },
   companion: {
     applied: "Changes saved.",
@@ -136,6 +140,7 @@ export const chatEn = {
     recent: "Recent activity",
     resume: "Resume notifications",
     retry: "Try again",
+    retryCost: "Retrying uses another attempt.",
     review: "Review matches",
     reviewAgain:
       "This approval is no longer valid. Send the command again to review the latest version.",

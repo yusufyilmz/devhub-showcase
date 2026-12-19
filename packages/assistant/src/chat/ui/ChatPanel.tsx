@@ -2,10 +2,12 @@ import { useEffect, useRef } from "react";
 
 import { X } from "lucide-react";
 
+import { getMessages } from "@shared/i18n";
+import { useLocale } from "@shared/i18n/react";
 import { Button } from "@shared/ui/button";
 import { ChatInput } from "@shared/ui/chat-input";
 
-import { Conversation, type ConversationMessage } from "./Conversation";
+import { Conversation, ConversationError, type ConversationMessage } from "./Conversation";
 
 export function ChatPanel({
   title,
@@ -15,6 +17,8 @@ export function ChatPanel({
   emptyDescription,
   value,
   onValueChange,
+  onRetry,
+  onStop,
   onSubmit,
   busy,
   error,
@@ -32,6 +36,8 @@ export function ChatPanel({
   emptyDescription: string;
   value: string;
   onValueChange: (value: string) => void;
+  onRetry?: () => void;
+  onStop?: () => void;
   onSubmit: (value: string) => void;
   busy: boolean;
   error?: string;
@@ -42,6 +48,8 @@ export function ChatPanel({
   onClear?: () => void;
   disabled?: boolean;
 }) {
+  const locale = useLocale();
+  const { chatWindow } = getMessages(locale).chat;
   const thread = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (messages.length && thread.current) thread.current.scrollTop = thread.current.scrollHeight;
@@ -59,23 +67,20 @@ export function ChatPanel({
       {notice && <p className="text-sm text-muted-foreground">{notice}</p>}
       <div className="min-h-16 flex-1 overflow-y-auto" ref={thread}>
         {!messages.length && <p className="text-sm text-muted-foreground">{emptyDescription}</p>}
-        <Conversation
-          busy={busy}
-          label={title}
-          messages={messages}
-          working="Preparing an answer…"
-        />
+        <Conversation busy={busy} label={title} locale={locale} messages={messages} />
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && <ConversationError error={error} locale={locale} onRetry={onRetry} />}
       <ChatInput
         busy={busy}
         disabled={disabled}
         label={inputLabel}
         maxLength={2000}
         onChange={onValueChange}
+        onStop={onStop}
         onSubmit={() => onSubmit(value.trim())}
         placeholder={inputLabel}
         sendLabel={sendLabel}
+        stopLabel={chatWindow.stop}
         value={value}
       />
       {onClear && (
