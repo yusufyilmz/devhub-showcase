@@ -371,7 +371,7 @@ const variationFamilies = {
     "Artwork carousel",
   ],
   Hero: ["Video hero", "GIF hero", "Countdown hero"],
-  "Job Listings": ["Compact job index"],
+  "Job Listings": ["Compact job index", "Public role cards", "Public role index"],
   Menu: ["Featured menu", "Menu by course"],
   "Posts Grid": ["Featured article", "Issue index", "Filtered index"],
   "Project facts · Case study": ["Project facts row", "Project facts stack"],

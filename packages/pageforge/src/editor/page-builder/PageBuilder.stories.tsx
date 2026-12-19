@@ -142,14 +142,21 @@ export const EditServiceBlocks: StoryObj<typeof meta> = {
 };
 
 export const CancelSection: StoryObj<typeof meta> = {
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const click = (name: string) => userEvent.click(canvas.getByRole("button", { name }));
+    const canLeave = () =>
+      canvasElement.ownerDocument.defaultView?.dispatchEvent(
+        new Event("beforeunload", { cancelable: true }),
+      );
+    await expect(canLeave()).toBe(true);
     await click("Add");
     await click("Add FAQ");
     await click("1 · faq");
     await click("Add question");
     await expect(canvas.getAllByRole("textbox", { name: "Question" })).toHaveLength(3);
+    await expect(canLeave()).toBe(false);
     await click("Cancel");
+    await expect(canLeave()).toBe(true);
     await expect(canvas.getByRole("button", { name: "Undo" })).toBeDisabled();
     await expect(canvas.queryByText("Before your visit")).not.toBeInTheDocument();
   },

@@ -4,6 +4,7 @@ import { expect, waitFor } from "storybook/test";
 import { readSection, serializeSection } from "../../sections/documents";
 import { editorialLayouts } from "../../sections/editorial-layouts";
 import { ComposedSection } from "./ComposedSection";
+import { sectionLandmarks } from "./landmarks";
 
 const paths = new Map<string, string>();
 function sample(name: string, artwork: [label: string, path: string][] = []) {
@@ -58,13 +59,14 @@ export const ProjectFacts: Story = {
   },
   render: (args) => (
     <div className="grid grid-cols-1 gap-xl">
-      <ComposedSection {...args} section={row} />
-      <ComposedSection {...args} section={stack} />
+      <ComposedSection {...args} landmarks={factLabels} section={row} />
+      <ComposedSection {...args} landmarks={factLabels} section={stack} />
     </div>
   ),
 };
 const row = sample("Project facts row");
 const stack = sample("Project facts stack");
+const factLabels = sectionLandmarks([row, stack]);
 
 export const FeaturedArticle: Story = {
   args: {

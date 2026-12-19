@@ -203,8 +203,23 @@ export async function manageSitePage(
   let target: string;
   try {
     const action = z.enum(["create", "rename", "duplicate", "archive"]).parse(operation);
+    const recordId = action === "create" ? undefined : pageForgeIdSchema.parse(pageId);
+    // A rename must update the saved design and its base page in one transaction.
+    let expectedRevision: number | undefined;
+    let expectedBuilderRevision: number | undefined;
+    if (action === "rename" && recordId) {
+      const [page, design] = await Promise.all([
+        drafts.readPreview({ pageId: recordId, siteId: id }),
+        drafts.readBuilderRecord({ kind: "page", recordId, siteId: id }),
+      ]);
+      if (!page) notFound();
+      expectedRevision = page.revision;
+      expectedBuilderRevision = design?.revision;
+    }
     target = await drafts.managePage(id, action, {
-      pageId: pageId ? pageForgeIdSchema.parse(pageId) : undefined,
+      expectedBuilderRevision,
+      expectedRevision,
+      pageId: recordId,
       requestId:
         action === "create" || action === "duplicate"
           ? pageForgeIdSchema.parse(form.get("requestId"))
@@ -221,6 +236,13 @@ export async function manageSitePage(
           }),
     });
   } catch (error) {
+    if (
+      operation === "rename" &&
+      pageId &&
+      error instanceof PageForgePersistenceError &&
+      error.code === "40001"
+    )
+      redirect(pagePath(id, pageId));
     const issue = reason(error);
     redirect(
       `${sitePath(id)}?error=${operation === "archive" && issue === "invalid" ? "archive" : issue}`,

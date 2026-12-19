@@ -14,6 +14,19 @@ const items = [
 ];
 
 describe("AccordionCollection", () => {
+  it("uses the chapter layout while keeping single-select and numbering", () => {
+    render(
+      <AccordionCollection items={items} label="Chapters" presentation="chapter" type="single" />,
+    );
+    const first = screen.getByRole("button", { name: /01.*Can we start/ });
+    expect(first.classList.contains("numbered-question")).toBe(false);
+    fireEvent.click(first);
+    expect(first.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: /02.*How do we/ }));
+    expect(first.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByText("We work in weekly reviews.")).toBeTruthy();
+  });
+
   it("renders a named region with one trigger per item, all closed by default", () => {
     render(<AccordionCollection items={items} label="Questions" />);
 

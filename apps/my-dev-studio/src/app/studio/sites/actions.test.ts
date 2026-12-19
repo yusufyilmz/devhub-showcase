@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
 
-import { applyStarter, saveSiteSettings } from "./actions";
+import { applyStarter, manageSitePage, saveSiteSettings } from "./actions";
 
 const mocks = vi.hoisted(() => ({ applyTemplate: vi.fn(), requireBuilder: vi.fn() }));
 
@@ -23,6 +23,53 @@ function starterForm() {
   form.set("home", "work");
   return form;
 }
+
+describe("Site Builder rename", () => {
+  it("returns to the current editor on a conflict without retrying an unguarded rename", async () => {
+    const siteId = "10000000-0000-4000-8000-000000000001";
+    const pageId = "10000000-0000-4000-8000-000000000002";
+    const managePage = vi.fn().mockRejectedValue(new PageForgePersistenceError("40001"));
+    mocks.requireBuilder.mockResolvedValue({
+      managePage,
+      readBuilderRecord: async () => ({ basePageRevision: 7, revision: 3 }),
+      readPreview: async () => ({ revision: 7 }),
+    });
+    const form = new FormData();
+    form.set("title", "Field notes");
+    form.set("slug", "field-notes");
+    await expect(manageSitePage(siteId, "rename", pageId, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${pageId};`),
+    });
+    expect(managePage).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([null, { basePageRevision: 7, revision: 3 }])(
+    "guards the page and any saved design against a concurrent edit (%j)",
+    async (design) => {
+      const siteId = "10000000-0000-4000-8000-000000000001";
+      const pageId = "10000000-0000-4000-8000-000000000002";
+      const managePage = vi.fn().mockResolvedValue(pageId);
+      const readBuilderRecord = vi.fn().mockResolvedValue(design);
+      const readPreview = vi.fn().mockResolvedValue({ revision: 7 });
+      mocks.requireBuilder.mockResolvedValue({ managePage, readBuilderRecord, readPreview });
+      const form = new FormData();
+      form.set("title", "Field notes");
+      form.set("slug", "field-notes");
+      await expect(manageSitePage(siteId, "rename", pageId, form)).rejects.toMatchObject({
+        digest: expect.stringContaining(`/studio/sites/${siteId};`),
+      });
+      expect(readPreview).toHaveBeenCalledWith({ pageId, siteId });
+      expect(readBuilderRecord).toHaveBeenCalledWith({ kind: "page", recordId: pageId, siteId });
+      expect(managePage).toHaveBeenCalledExactlyOnceWith(siteId, "rename", {
+        expectedBuilderRevision: design?.revision,
+        expectedRevision: 7,
+        pageId,
+        slug: "field-notes",
+        title: "Field notes",
+      });
+    },
+  );
+});
 
 describe("applyStarter", () => {
   beforeEach(() => {

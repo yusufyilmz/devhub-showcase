@@ -19,6 +19,7 @@ type Props = {
   description?: string;
   fallbackTitle: string;
   featured?: boolean;
+  headingLevel?: 2 | 3;
   media?: ReactNode;
   surface?: Node["card"];
   title?: string;
@@ -108,6 +109,7 @@ function descriptionSlot(role: "author" | "metadata" | "team" | undefined, text?
 export function SurfaceCard({
   surface,
   featured,
+  headingLevel,
   media,
   title,
   fallbackTitle,
@@ -161,6 +163,7 @@ export function SurfaceCard({
         <CardProject
           {...props}
           {...descriptionSlot(presentation.descriptionRole, subtitle)}
+          headingLevel={headingLevel}
           images={image ? [image] : []}
           media={image ? "single" : "none"}
           title={heading}

@@ -142,6 +142,39 @@ export const AccordionCollectionPlain: AccordionCollectionStory = {
   ...accordionCollectionStory,
 };
 
+export const AccordionCollectionChapters: AccordionCollectionStory = {
+  ...accordionCollectionStory,
+  args: {
+    defaultOpenItemId: "research",
+    items: [
+      {
+        content: "We interviewed twelve readers about how they find reports.",
+        id: "research",
+        title: "Research",
+      },
+      {
+        content: "Most readers start with the publication date.",
+        id: "findings",
+        title: "Findings",
+      },
+    ],
+    label: "Report chapters",
+    presentation: "chapter",
+    type: "single",
+  },
+  play: async ({ canvas, userEvent }) => {
+    const first = canvas.getByRole("button", { name: /Research/ });
+    const second = canvas.getByRole("button", { name: /Findings/ });
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(second).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await expect(canvas.getByText(/Most readers/)).toBeVisible();
+  },
+};
+
 export const AccordionCollectionNumbered: AccordionCollectionStory = {
   ...accordionCollectionStory,
   args: { ...accordionCollectionStory.args, presentation: "numbered" },

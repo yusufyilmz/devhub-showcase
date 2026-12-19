@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { PageForgeDevice } from "@shared/types/page";
 
@@ -35,7 +35,30 @@ function fixture(name: string, asContent = false) {
 }
 
 describe("Reusable card collections", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it("uses the first visible current milestone on a phone without changing the saved order", () => {
+    vi.stubGlobal("matchMedia", () => ({
+      addEventListener: vi.fn(),
+      matches: false,
+      removeEventListener: vi.fn(),
+    }));
+    const { group, view } = fixture("Project timeline");
+    const [first, second] = group.children;
+    if (first?.kind !== "card" || second?.kind !== "card") throw new Error("Missing milestones");
+    first.visibility = { phone: false };
+    first.current = true;
+    second.current = true;
+    const visitor = view();
+    expect(visitor.querySelectorAll('[aria-current="step"]')).toHaveLength(1);
+    expect(visitor.querySelector('[aria-current="step"]')?.textContent).toContain(second.title);
+    expect(view("desktop").querySelector('[aria-current="step"]')?.textContent).toContain(
+      first.title,
+    );
+  });
 
   it.each(["Testimonials", "Project spotlight"])(
     "pairs each quotation with its own attribution in %s",

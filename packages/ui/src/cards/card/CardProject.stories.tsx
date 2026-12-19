@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { cardStoryImages } from "../story-images";
@@ -38,7 +39,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SingleImage: Story = {};
+export const SingleImage: Story = {
+  args: { headingLevel: 2 },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "Field photographs" }),
+    ).toBeVisible();
+  },
+};
 export const Carousel: Story = {
   args: {
     avatars: [{ initials: "MC" }, { initials: "SL" }],

@@ -106,6 +106,24 @@ function isStale(snapshot: PageBuilderProps["snapshot"], revision: number, confi
   return snapshot !== null && snapshot.base !== revision && !confirmed;
 }
 
+function useUnsavedWarning(
+  history: DraftHistory<Page>,
+  session: DraftHistory<Edit> | undefined,
+  saved: Page | undefined,
+  revision: number,
+) {
+  // An untouched first design has no saved snapshot yet. Resolving a conflict can also clear it.
+  const unsaved =
+    !!session?.past.length ||
+    (saved ? saved !== history.present : history.past.length > 0 || !!revision);
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
+}
+
 export function PageBuilder({
   sectionAssistant,
   initial,
@@ -177,6 +195,7 @@ export function PageBuilder({
   const [confirmed, setConfirmed] = useState(false);
   const [beforeAdd, setBeforeAdd] = useState<typeof history>();
   const stale = isStale(snapshot, initial.revision, confirmed);
+  useUnsavedWarning(history, session, saved, revision);
 
   function selectSection(key: string) {
     if (editing?.id === key) {

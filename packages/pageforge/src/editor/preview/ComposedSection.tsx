@@ -10,6 +10,7 @@ import type {
   PlacementWidth,
 } from "@shared/types/page";
 import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
+import { AccordionCollection } from "@shared/ui/accordion";
 import { ContentGroup } from "@shared/ui/content-group";
 import { Gallery, GalleryItem } from "@shared/ui/gallery";
 import { ItemCollections, ItemContent } from "@shared/ui/item-collections";
@@ -86,6 +87,7 @@ function card(
   node: Extract<Leaf, { kind: "service" | "card" }>,
   host: Host,
   collection: Collection,
+  headingLevel: 2 | 3,
 ) {
   const { theme, presentation } = node.card ?? {};
   // The project and content layouts constrain their image to a clipped frame.
@@ -108,10 +110,11 @@ function card(
   return (
     <ThemeScope {...scopeProps(theme)}>
       <SurfaceCard
-        actions={actions(node.actions, host)}
+        actions={actions(node.actions, host, undefined, title)}
         description={copy.description}
         fallbackTitle={title}
         featured={featured}
+        headingLevel={headingLevel}
         media={image && photo(image, host)}
         surface={node.card}
         title={copy.title}
@@ -153,7 +156,53 @@ function sectionLabel(host: Host, section: PageForgeSectionDraft, id: string) {
     : { "aria-labelledby": id };
 }
 
-function leaf(node: Leaf, host: Host, collection: Collection): ReactNode {
+function faq(node: Extract<Leaf, { kind: "faq" }>, host: Host) {
+  const label = landmarkName(host, node.id, collectionLabels(host).faq);
+  const items = node.items.map((item) => ({
+    content: (
+      <>
+        <p className="whitespace-pre-wrap">{item.answer}</p>
+        {item.media && photo(item.media, host)}
+        {item.links?.map((entry) => link(entry, host))}
+      </>
+    ),
+    id: item.id,
+    title: item.question,
+  }));
+  if (node.layout === "tabs")
+    return (
+      <ContentTabs
+        className="[&_[role=tab]]:basis-48"
+        data-renderer="tabs"
+        items={items.map((item) => ({
+          ...item,
+          title: <span className="min-w-0 wrap-anywhere whitespace-normal">{item.title}</span>,
+        }))}
+        label={label}
+      />
+    );
+  if (node.layout === "accordion" && host.landmarks?.has(node.id))
+    return (
+      <AccordionCollection
+        data-renderer="accordion"
+        data-slot="item-collections"
+        defaultOpenItemId={items[0]?.id}
+        items={items.map((item) => ({
+          ...item,
+          title: (
+            <>
+              {item.title}
+              <span className="sr-only"> · {label}</span>
+            </>
+          ),
+        }))}
+        label={label}
+      />
+    );
+  return <ItemCollections items={items} label={label} renderer={node.layout} />;
+}
+
+function leaf(node: Leaf, host: Host, collection: Collection, headingLevel: 2 | 3): ReactNode {
   switch (node.kind) {
     case "text":
       return (
@@ -194,7 +243,7 @@ function leaf(node: Leaf, host: Host, collection: Collection): ReactNode {
       );
     case "service":
     case "card":
-      return card(node, host, collection);
+      return card(node, host, collection, headingLevel);
     case "gallery": {
       const label = landmarkName(host, node.id, collectionLabels(host).gallery);
       if (node.layout === "masonry" || node.layout === "cards") {
@@ -230,33 +279,8 @@ function leaf(node: Leaf, host: Host, collection: Collection): ReactNode {
         </Gallery>
       );
     }
-    case "faq": {
-      const label = landmarkName(host, node.id, collectionLabels(host).faq);
-      const items = node.items.map((item) => ({
-        content: (
-          <>
-            <p className="whitespace-pre-wrap">{item.answer}</p>
-            {item.media && photo(item.media, host)}
-            {item.links?.map((entry) => link(entry, host))}
-          </>
-        ),
-        id: item.id,
-        title: item.question,
-      }));
-      if (node.layout === "tabs")
-        return (
-          <ContentTabs
-            className="[&_[role=tab]]:basis-48"
-            data-renderer="tabs"
-            items={items.map((item) => ({
-              ...item,
-              title: <span className="min-w-0 wrap-anywhere whitespace-normal">{item.title}</span>,
-            }))}
-            label={label}
-          />
-        );
-      return <ItemCollections items={items} label={label} renderer={node.layout} />;
-    }
+    case "faq":
+      return faq(node, host);
     case "widget":
       return null;
   }
@@ -432,7 +456,7 @@ export function ComposedSection({
         key={node.id}
         style={{ minHeight: node.minHeight }}
       >
-        {leaf(node, host, parent?.collection)}
+        {leaf(node, host, parent?.collection, header?.level === 1 ? 2 : 3)}
         {tools?.block(node)}
       </ThemeScope>
     ),

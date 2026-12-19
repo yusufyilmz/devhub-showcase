@@ -106,8 +106,8 @@ const examples = {
     "Video or GIF": "Video hero",
   },
   JobListingsPublic: {
-    "Compact index": "Compact job index",
-    "Role cards": "Open roles",
+    "Compact index": "Public role index",
+    "Role cards": "Public role cards",
   },
   Meal: {
     Checklist: "Meal",
