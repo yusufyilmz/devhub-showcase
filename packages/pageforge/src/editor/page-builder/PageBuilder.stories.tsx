@@ -163,10 +163,19 @@ export const CancelSection: StoryObj<typeof meta> = {
 };
 
 export const SectionUndoLimit: StoryObj<typeof meta> = {
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
     const button = (name: string) => canvas.getByRole("button", { name });
+    const canLeave = () =>
+      canvasElement.ownerDocument.defaultView?.dispatchEvent(
+        new Event("beforeunload", { cancelable: true }),
+      );
     await userEvent.click(button("Add"));
     await userEvent.click(button("Add FAQ"));
+    await userEvent.click(button("Done"));
+    await userEvent.click(button("Save design"));
+    await canvas.findByText("All changes saved");
+    await userEvent.click(button("Edit section"));
+    await expect(canLeave()).toBe(true);
     await userEvent.click(canvas.getByText("Structure"));
     const header = canvas.getByRole("switch", { name: "Show header" });
     const undo = button("Undo");
@@ -174,10 +183,12 @@ export const SectionUndoLimit: StoryObj<typeof meta> = {
     for (let i = 0; i < 51; i++) await userEvent.click(header);
     for (let i = 0; i < 50; i++) await userEvent.click(undo);
     await expect(undo).toBeDisabled();
+    await expect(canLeave()).toBe(false);
     await expect(canvas.queryByText("Before your visit")).not.toBeInTheDocument();
     await userEvent.click(button("Done"));
     await userEvent.click(button("Save design"));
     await canvas.findByText("All changes saved");
+    await expect(canLeave()).toBe(true);
     const saved = (args.save as typeof meta.args.save).mock.calls.at(-1)?.[2];
     await expect(JSON.parse(saved ?? "null").sections[0].document.header).toMatchObject({
       enabled: false,

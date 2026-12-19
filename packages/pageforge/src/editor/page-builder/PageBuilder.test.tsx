@@ -106,6 +106,21 @@ async function review(create = false) {
 describe("Page Builder section handoff", () => {
   afterEach(cleanup);
 
+  it("still warns when the first unsaved edit has fallen out of undo history", () => {
+    const { props } = setup();
+    render(<PageBuilder {...props} />);
+    click("Edit section");
+    const heading = screen.getByRole("textbox", { name: "Heading" });
+    const undo = screen.getByRole("button", { name: "Undo" });
+    for (let i = 1; i <= 51; i++) fireEvent.change(heading, { target: { value: `Edit ${i}` } });
+    for (let i = 0; i < 50; i++) fireEvent.click(undo);
+    expect(heading).toHaveProperty("value", "Edit 1");
+    expect(undo).toHaveProperty("disabled", true);
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+    click("Cancel");
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
+  });
+
   it("warns before leaving unfinished and unsaved edits, but not after cancel or save", async () => {
     const { props } = setup();
     const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));

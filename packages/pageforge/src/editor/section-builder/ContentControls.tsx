@@ -14,6 +14,7 @@ import { Switch } from "@shared/ui/switch";
 
 import type { SectionCommand } from "../../sections/command-schema";
 import { sectionReferences } from "../../sections/identity";
+import { samplePostingLabel } from "../../sections/search-layouts";
 import { Field } from "../shared/DesignFields";
 
 export type Dispatch = (commands: SectionCommand[], focus?: string) => boolean;
@@ -218,15 +219,20 @@ const buttonShape = pageForgeSectionFieldsSchema.shape.header.unwrap().shape.act
   .element.options[0].shape;
 type ButtonEntry = Extract<Action, { destination: unknown }>;
 
-function validExternal(destination: Link["destination"]) {
-  return destination.type === "external" && buttonShape.destination.safeParse(destination).success;
-}
-
 function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link; card?: boolean }) {
   const { sectionTools: t, sectionAuthoring: a, sectionLayouts } = useMessages().studio;
   const dest = item.destination;
   const editableTarget = dest.type === "external" || dest.type === "anchor";
   const configurable = card && editableTarget && "kind" in item && item.disabled !== undefined;
+  const samplePosting =
+    configurable && item.kind === "studio-button" && item.label === samplePostingLabel;
+  function canEnable(target: Link["destination"]) {
+    return (
+      (!samplePosting || target.type === "external") &&
+      buttonShape.destination.safeParse(target).success
+    );
+  }
+  const validTarget = configurable && canEnable(dest);
   return (
     <>
       <Field
@@ -281,7 +287,8 @@ function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link;
             item.destination = value.startsWith("#")
               ? { anchor: value.slice(1), type: "anchor" }
               : { type: "external", url: value };
-            if (configurable && !validExternal(item.destination)) item.disabled = true;
+            // Ordinary actions retain the owner's choice while typing an incomplete anchor or URL.
+            if (samplePosting && !canEnable(item.destination)) item.disabled = true;
             refresh();
           }}
         />
@@ -290,8 +297,8 @@ function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link;
         <Label className="flex items-center justify-between">
           {sectionLayouts.enableAction} · {item.label}
           <Switch
-            checked={!item.disabled}
-            disabled={item.disabled && !validExternal(dest)}
+            checked={!item.disabled && validTarget}
+            disabled={!validTarget}
             onCheckedChange={(enabled) => {
               item.disabled = !enabled;
               refresh();

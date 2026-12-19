@@ -26,6 +26,8 @@ const listings = {
   title: "Published listings",
 };
 
+export const samplePostingLabel = "View sample posting";
+
 // The draft requires a destination even for a disabled button. Keep this local
 // until the owner supplies a posting URL and explicitly enables the action.
 function publicRoles(layout: "cards" | "index"): Card[] {
@@ -42,7 +44,7 @@ function publicRoles(layout: "cards" | "index"): Card[] {
           disabled: true,
           id: id(),
           kind: "studio-button",
-          label: "View sample posting",
+          label: samplePostingLabel,
           style: "primary",
         },
       ],

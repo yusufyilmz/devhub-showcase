@@ -99,6 +99,52 @@ export const HeadingAndLinks: Story = {
     await expect(args.preview).toHaveBeenCalled();
   },
 };
+export const CardAnchorDestination: Story = {
+  args: {
+    section: {
+      ...draft,
+      document: {
+        ...draft.document,
+        content: [
+          {
+            actions: [
+              {
+                destination: { type: "external", url: "https://studio.test/" },
+                disabled: false,
+                id: id(3),
+                kind: "button",
+                label: "Contact us",
+              },
+            ],
+            id: id(2),
+            kind: "card",
+            title: "Office hours",
+          },
+        ],
+      },
+    },
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "1 · Office hours" }));
+    await userEvent.click(canvas.getByText("Links and actions"));
+    const destination = canvas.getByRole("textbox", { name: "Destination" });
+    const enable = canvas.getByRole("switch", { name: /Enable action · Contact us/ });
+    await userEvent.clear(destination);
+    await userEvent.type(destination, "#contact");
+    await expect(enable).toBeChecked();
+    await userEvent.click(enable);
+    await expect(canvas.queryByRole("link", { name: "Contact us" })).toBeNull();
+    await userEvent.click(enable);
+    await expect(canvas.getByRole("link", { name: "Contact us" })).toHaveAttribute(
+      "href",
+      "#contact",
+    );
+    await expect(saved(args.preview as typeof meta.args.preview).content[0]).toMatchObject({
+      actions: [{ destination: { anchor: "contact", type: "anchor" }, disabled: false }],
+    });
+  },
+};
+
 export const PublicRoleDestination: Story = {
   args: { section: searchLayouts([]).find(({ kind }) => kind === "Public role cards")?.draft },
   play: async ({ canvas, userEvent }) => {
